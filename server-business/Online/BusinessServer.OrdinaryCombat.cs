@@ -93,7 +93,7 @@ public sealed partial class BusinessServer
         }
         Send(peer,OrdinaryCombatOp.Reply,new OrdinaryCombatReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=accepted,Saved=AllBusinessSaved,WasReplay=replay,Code=code,State=OrdinaryCombatView(peer)});
         if(accepted&&packet.Opcode==OrdinaryCombatOp.Learn&&!replay)
-        {InvalidateStarterSessions(peer);State(peer,"");Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,peer.Character!.Value));PublishAdventureWorlds();}
+        {InvalidateStarterSessions(peer);if(_quest283Enabled&&_store.State.AdventurePlayers[peer.Character!.Value].Quest283 is not null)PublishQuest283Changed(peer,peer.Character.Value);State(peer,"");Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,peer.Character!.Value));PublishAdventureWorlds();}
     }
     private (bool Accepted,bool Replay,string Code) LearnOrdinaryCombat(Peer peer,OrdinaryCombatLearnRequest r)
     {

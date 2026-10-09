@@ -1,0 +1,9 @@
+QUEUED_EXPIRY finish=False connectionClosed=False actorStateLeaked=True hostFatal=False
+QUEUED_EXPIRY finish=True connectionClosed=False actorStateLeaked=True hostFatal=False
+Unhandled exception. System.InvalidOperationException: FAIL queued283 publication rechecks ticket expiry at final socket write and closes safely
+   at CompatSuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 19
+   at CompatSuite.QueuedPublicationExpiry() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/PublicationBoundaries.cs:line 68
+   at CompatSuite.Case(String label, Func`1 work) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 20
+   at CompatSuite.Run() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 49
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 12
+   at Program.<Main>(String[] args)

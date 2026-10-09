@@ -5,8 +5,10 @@ param(
     [string]$Python = 'python',
     [ValidateRange(1024,65535)][int]$Port = 9001,
     [switch]$Resume,
-    [switch]$EnableShaolinTravel
+    [switch]$EnableShaolinTravel,
+    [switch]$EnableQuest283
 )
+if ($EnableQuest283 -and -not $EnableShaolinTravel) { throw 'EnableQuest283 requires EnableShaolinTravel.' }
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
 $Root = Split-Path $PSScriptRoot -Parent
@@ -83,6 +85,8 @@ try {
         '--enable-starter-story', '--enable-ordinary-storage', '--enable-ordinary-combat', '--port', "$Port"
     )
     if ($EnableShaolinTravel) { $HostArguments += '--enable-shaolin-travel' }
+    if ($EnableQuest283) { $HostArguments += '--enable-quest283' }
+    Write-Host "Quest 283 enabled: $EnableQuest283 (requires Shaolin travel; disabled by default)."
     Write-Host "Shaolin departures enabled: $EnableShaolinTravel (return-to-departure is a NEW temporary rule)."
     Write-Host "Local playtest save: $SaveDirectory"
     Write-Host "Wait for business-ui listening 127.0.0.1:$Port before starting the client. Ctrl+C stops the server."
@@ -93,3 +97,4 @@ try {
     $env:STARTER_TOWN_SOURCE_CONTRACT = $OldContract
     Pop-Location
 }
+

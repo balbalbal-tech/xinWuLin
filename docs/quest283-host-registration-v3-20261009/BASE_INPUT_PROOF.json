@@ -1,0 +1,85 @@
+{
+  "baseCommit": "d922f310b4164b2a8e97ba84bfe9db4936822ae1",
+  "internalCompatibilityManifest": "quest283-travel-compat-v2-20261009/PUBLISH_MANIFEST.json",
+  "internalCompatibilitySha256": "0271a1caa4a03d64c6d4e855b45a766ea0c2e9f65fd6e2da3ac181ce51988dc1",
+  "internalCompatibilityStatus": "published cb9a9d6dd1cac8a5ec784d3239380c9199afb009; publisher97/97literalreadback confirmed by root",
+  "clientContracts": [
+    {
+      "path": "shared/Quest283Protocol.cs",
+      "sha256": "c13a9ca3c96d0d5df3dd46b67932511f49bdd6cc9b8b42748e911724678d2078"
+    },
+    {
+      "path": "shared/Quest283StoryBridge.cs",
+      "sha256": "d0f7d5bb641078a595f7017659b834b1fb76e80796a5d529d81b2033abf46b4a"
+    },
+    {
+      "path": "shared/StarterStoryProtocol.cs",
+      "sha256": "f5e0e8e650719157eefb270c2f6ebb8e561ad97f1dec5d3e047ad8485cf86de9"
+    },
+    {
+      "path": "shared/TaskJournalProtocol.cs",
+      "sha256": "77e4ba9dc7fd64d3bdce6d126fbdba2c58ea30485c72e8dee69041d549123cd4"
+    }
+  ],
+  "status": "working-fixed02-source-pending-exclusive-SDK; fixed-server01 immutable",
+  "questDefaultEnabled": false,
+  "verifiedPublishedMain": "3517c365ba1f79a55d27a604881a33195ef2adff",
+  "serverSharedInheritance": "Unique publisher fresh-read server-business/shared directory tree SHAs identical to d922; only client death lifecycle added.",
+  "sourceAssembly": "d922 base + exact published internal283v2 seven production files + exact published293 planning two production files + registration changes",
+  "quest293": {
+    "manifest": "quest293-integration-v3-20261009/PUBLISH_MANIFEST.json",
+    "sha256": "37ab726a930053fa653b56a729186bba8685700d826b80229f01e9120bea1c63",
+    "commit": "3517c365ba1f79a55d27a604881a33195ef2adff",
+    "files": [
+      {
+        "path": "server-business/Online/Quest293Planning/Quest293FlowPlan.cs",
+        "source": "overlay/server-business/Online/Quest293Planning/Quest293FlowPlan.cs",
+        "role": "production",
+        "kind": "add",
+        "mode": "100644",
+        "bytes": 11942,
+        "sha256": "2bedfe6cd7dd324472427a26501967eb677836522bd7580d6260cd67756c6014",
+        "gitBlob": "e69035af82330143db734a9b245f5906bfb93465"
+      },
+      {
+        "path": "server-business/Online/Quest293Planning/Quest293SourceCatalog.cs",
+        "source": "overlay/server-business/Online/Quest293Planning/Quest293SourceCatalog.cs",
+        "role": "production",
+        "kind": "add",
+        "mode": "100644",
+        "bytes": 7730,
+        "sha256": "f549e556a654d0bddccba9314e05e1ba82aee5c74913b39721bf643b97cd9606",
+        "gitBlob": "3f9778e4dcd87c083e6750525c30625ba9cf31df"
+      },
+      {
+        "path": "tests/Quest293Planning/Program.cs",
+        "source": "overlay/tests/Quest293Planning/Program.cs",
+        "role": "test",
+        "kind": "add",
+        "mode": "100644",
+        "bytes": 29985,
+        "sha256": "e5001be5396c1bf1fedbc9b7dfd4ebdee402b1f7f32eb6c9486f91adee002988",
+        "gitBlob": "a41f11d1b5befbea27d445bf364eccdaf5edeb3c"
+      },
+      {
+        "path": "tests/Quest293Planning/Quest293Planning.Tests.csproj",
+        "source": "overlay/tests/Quest293Planning/Quest293Planning.Tests.csproj",
+        "role": "test",
+        "kind": "add",
+        "mode": "100644",
+        "bytes": 517,
+        "sha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315",
+        "gitBlob": "f1c50629bfe43aca81f694fd7d031b1f7e465dd3"
+      }
+    ],
+    "publicationEvidence": "publisher full26literal/tree terminal verification",
+    "receiptPath": "quest293-integration-v3-20261009/publisher/FINAL_RESULT.json",
+    "receiptSha256": "0779e2b8d71ead4b83da693d48bd2ab14c9a8b9726adcb1a4c8028ce70bc362f"
+  },
+  "oldConsumer": {
+    "source": "shaolin-roundtrip-v4-20261009/old29ae-client",
+    "copy": "quest283-host-registration-20261009/old29ae-client",
+    "dllSha256": "247394935975763666df6b2ef304dd85811f6c60efa4fcde1f2df04fa3b09441",
+    "plan": "unmodified published29ae DLL, realMain17defaultOFF path recovery, not full legacy UI"
+  }
+}

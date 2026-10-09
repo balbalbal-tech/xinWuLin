@@ -58,7 +58,7 @@ public partial class BusinessMain
             !Match(world.RequestId, AdventureOp.WorldRequest, out var pending) || pending.Character != _selected) return;
         if (_adventureWorld is { } prior && (world.Sequence < prior.Sequence || world.Self.Revision < prior.Self.Revision)) return;
         if (world.RequestId.Length > 0) { _pending.Remove(world.RequestId); _pendingAdventureWorld = null; }
-        world = OrdinaryGrowthWorldObserved(world);
+        world = Quest283WorldObserved(OrdinaryGrowthWorldObserved(world));
         _adventureWorld = world;
         // World polling can establish a recovered persistence state even if no
         // position tick occurred. Keep command ownership and busy untouched.
@@ -72,7 +72,7 @@ public partial class BusinessMain
         }
         NpcApproachWorldObserved(world);
         _ui.UpdateAdventurePlayer(world.Self);
-        StarterStoryMovementObserved();
+        StarterStoryMovementObserved(); Quest283MovementObserved();
         StarterTrainingMovementObserved(); NoviceHuntingMovementObserved(); OrdinaryCombatMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.ApplyWorld(world);
     }

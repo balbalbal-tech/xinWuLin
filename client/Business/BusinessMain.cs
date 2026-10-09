@@ -35,7 +35,7 @@ public partial class BusinessMain : Node
             new BusinessChooseRequest { Npc = _npc, Session = dialogue.Session, Revision = dialogue.Revision, Option = choice.Token });
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
-        InitializeAdventure(); InitializeFactionTravel();
+        InitializeAdventure(); InitializeFactionTravel(); InitializeQuest283();
         InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
         InitializeTraining();
         InitializeWanted();
@@ -95,6 +95,7 @@ public partial class BusinessMain : Node
         if (IsAdventureCreationOpcode(opcode) && !CanSendAdventureCreation(opcode)) return;
         if (IsAdventureMovementOpcode(opcode) && !CanSendAdventureMovement(opcode)) return;
         if (IsStarterStoryOpcode(opcode) && !CanSendStarterStory(opcode)) return;
+        if (opcode is >= Quest283Op.StateRequest and <= Quest283Op.Changed) return; // Dedicated immutable request owner.
         // Ordinary growth owns an immutable request ID across lost-reply retries.
         if (opcode is >= OrdinaryStorageOp.Open and <= OrdinaryStorageOp.Reply) return;
         if (opcode is >= OrdinaryCraftingOp.StateRequest and <= OrdinaryCraftingOp.Changed) return;
@@ -188,13 +189,14 @@ public partial class BusinessMain : Node
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
-        ProcessFactionTravel(); ProcessPathMovement();
+        ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283();
         ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
         _adventure.SetNoviceHuntingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
     }
     private void Handle(Packet packet)
     {
+        if (HandleQuest283ConnectionFailure(packet)) return;
         if (HandleFactionTravelConnectionFailure(packet)) return;
         if (HandleFactionTravel(packet)) return;
         if (TravelGeometrySuppressed && packet.Opcode != Op.AuthResult)
@@ -203,6 +205,7 @@ public partial class BusinessMain : Node
                 _pendingTravel?.Request.RequestId != travelFailure.RequestId || _pendingTravel.Opcode != travelFailure.RequestOpcode) return;
         }
         if (HandlePathMovement(packet)) return;
+        if (HandleQuest283(packet)) return;
         switch (packet.Opcode)
         {
             case Op.AuthResult:
@@ -223,7 +226,7 @@ public partial class BusinessMain : Node
                 _ui.ShowCharacters(list.Characters, "已认证账号"); if (!WantedEnvelopeProbeOnly || AdventureProbeEnabled) RequestAdventureCatalog(); break;
             }
             case Op.Result:
-                if (_pendingOrdinaryCombat is not null || _pendingOrdinaryStorage is not null || _pendingOrdinaryCrafting is not null || _pendingOrdinaryGrowth is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null || _pendingStarterStory is not null || _pendingAdventureCatalog is not null || _pendingAdventureCreate is not null || _pendingAdventureMovement is not null || _pendingAdventureWorld is not null || _pendingTravel is not null)
+                if (_pendingQuest283 is not null || _pendingOrdinaryCombat is not null || _pendingOrdinaryStorage is not null || _pendingOrdinaryCrafting is not null || _pendingOrdinaryGrowth is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null || _pendingStarterStory is not null || _pendingAdventureCatalog is not null || _pendingAdventureCreate is not null || _pendingAdventureMovement is not null || _pendingAdventureWorld is not null || _pendingTravel is not null)
                 {
                     if (TryDecodeWantedLifecycleAction(packet, out var adventureAction)) HandleAction(adventureAction);
                 }
@@ -329,6 +332,7 @@ public partial class BusinessMain : Node
         if (IsOrdinaryCraftingRequest(result.RequestOpcode) && !OrdinaryCraftingActionMatches(result)) return;
         if (IsOrdinaryGrowthRequest(result.RequestOpcode) && !OrdinaryGrowthActionMatches(result)) return;
         if (IsStarterStoryOpcode(result.RequestOpcode) && !StarterStoryActionMatches(result)) return;
+        if (Quest283Envelope.IsRequest(result.RequestOpcode) && !Quest283ActionMatches(result)) return;
         if (IsActiveSkillRequest(result.RequestOpcode) && !ActiveSkillActionMatches(result)) return;
         if (IsOrdinaryCombatRequest(result.RequestOpcode) && !OrdinaryCombatActionMatches(result)) return;
         if (IsNoviceHuntingOpcode(result.RequestOpcode) && !NoviceHuntingActionMatches(result)) return;
@@ -345,6 +349,7 @@ public partial class BusinessMain : Node
         _pending.Remove(result.RequestId);
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
         if (FactionTravelActionFailure(result)) return;
+        if (Quest283ActionFailure(result)) return;
         AdventureActionFailure(result);
         OrdinaryCombatActionFailure(result); StarterStoryActionFailure(result); StarterTrainingActionFailure(result); NoviceHuntingActionFailure(result); CombatSkillActionFailure(result); ActiveSkillActionFailure(result); OrdinaryGrowthActionFailure(result); OrdinaryCraftingActionFailure(result); OrdinaryStorageActionFailure(result);
         TrainingActionFailure(result);

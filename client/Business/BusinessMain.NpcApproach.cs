@@ -13,11 +13,11 @@ public partial class BusinessMain
         long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination, NpcPathOwnership? Path = null);
     private sealed record NpcPathOwnership(PathMovementClientSession Owner,PathBinding Binding,long Input,
         long WorldSequence,long BaselineServiceSequence,string ConfirmationRequest="",string RouteId="",long ServiceSequence=0,ulong ConfirmationSent=0,long RouteGeneration=0);
-    private bool NpcApproachForeignBusy => _pendingStarterStory is not null || _pendingStarterTraining is not null ||
+    private bool NpcApproachForeignBusy => _pendingQuest283 is not null || _pendingStarterStory is not null || _pendingStarterTraining is not null ||
         _pendingNoviceHunting is not null || _pendingOrdinaryGrowth is not null || _pendingOrdinaryStorage is not null ||
         _pendingOrdinaryCrafting is not null || _ordinaryCraftingState?.Pending is not null ||
         _pendingOrdinaryCombat is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null;
-    private bool NpcApproachMutationBusy => _pendingTravel is { Opcode: FactionTravelOp.Commit } ||
+    private bool NpcApproachMutationBusy => _pendingQuest283 is { Opcode: Quest283Op.Commit } || _pendingTravel is { Opcode: FactionTravelOp.Commit } ||
         _pendingStarterStory is { Opcode: not (StarterStoryOp.StateRequest or StarterStoryOp.Open) } ||
         _pendingStarterTraining is { Opcode: not StarterTrainingOp.StateRequest } ||
         _pendingNoviceHunting is { Opcode: not NoviceHuntingOp.StateRequest } ||

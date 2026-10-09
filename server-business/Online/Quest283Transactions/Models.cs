@@ -98,6 +98,7 @@ internal static class Quest283Policy
         if (receipt?.Data is not { } r || r.Action != action || !AdventureInitialPolicy.HashValid(receipt.Sha256) ||
             ReceiptHash(r) != receipt.Sha256 || r.Request is not { } request ||
             !OrdinaryGrowthPolicy.RequestValid(request.RequestId) || request.Generation != p.CharacterGeneration ||
+            request.HostIntentSha256 is not null && !AdventureInitialPolicy.HashValid(request.HostIntentSha256) ||
             request.ExpectedActorRevision < 1 || request.ExpectedActorRevision == long.MaxValue ||
             request.ExpectedPlayerRevision < 1 || request.ExpectedPlayerRevision >= AdventureInitialPolicy.MaximumRevision ||
             r.ActorRevision != request.ExpectedActorRevision + 1 || r.ActorRevision > actorRevision ||

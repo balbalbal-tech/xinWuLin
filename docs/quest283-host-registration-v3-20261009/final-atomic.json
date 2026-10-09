@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": 564,
+  "scenarios": [
+    "earned282-level1-atomic-replay-cold-tampering",
+    "earned-level9-atomic-replay-cold-tampering",
+    "earned-level10-atomic-replay-cold-tampering",
+    "real-growth-pending-denied",
+    "Accept-pre-replace-failure-retry",
+    "Accept-post-replace-fault-cold-replay",
+    "Finish-pre-replace-failure-retry",
+    "Finish-post-replace-fault-cold-replay",
+    "authority-contact-reentry-time",
+    "value-equal-canonical-identity-fences",
+    "actual-growth-between-accept-finish-and-after-v3",
+    "legacy-v2-cold-retains-original-domain",
+    "explicit-exp-cap-boundary-arrangements"
+  ],
+  "realInputs": "exact private fresh TCP earned282 checkpoints L1,L9,L10; no synthetic growth receipts",
+  "contacts": "explicit test-only owner/contact callbacks; no live283 transport or actual\u7384\u6148 contact",
+  "persistence": "actual BusinessStore full validation/durable replacement/in-place publication/cold read",
+  "growth": "actual OrdinaryGrowthService and pinned modernLua, direct isolated test tick; not host scheduler proof",
+  "cap": "separate disclosed rejection/boundary EXP arrangements, not earned balances",
+  "productionRegistration": false,
+  "allHostFaultedReadGate": "SEPARATE_HOST_SUITE_REQUIRED",
+  "originalGsExecuted": false,
+  "map10007Tested": false
+}

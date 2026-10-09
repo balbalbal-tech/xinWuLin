@@ -20,14 +20,28 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
     private readonly object _gate=new();private readonly BusinessStore _store;private readonly TransferWorldCatalog _worlds;private readonly NpcLearningService _npc;private readonly TimeProvider _time;
     private readonly Dictionary<long,Peer> _peers=[];private readonly Dictionary<uint,long> _selected=[];private readonly Dictionary<string,Ticket> _tickets=[];private readonly List<Task> _tasks=[];
     private readonly CancellationTokenSource _stop=new();private readonly TcpListener _listener;private Task? _accept;private bool _started,_disposed;private long _nextPeer;
-    private sealed record Ticket(string Account,long Expires);
+    private sealed class Ticket(string account,long expires)
+    {
+        internal readonly string Account=account;
+        internal readonly long Expires=expires;
+        internal readonly object PublicationGate=new();
+        internal bool Revoked;
+    }
+    private void RevokeTicket(string hash)
+    {
+        if(!_tickets.TryGetValue(hash,out var ticket))return;
+        // Only the host gate mutates the ticket dictionary. Writers retain the
+        // exact ticket object and use this same narrow gate to start a write.
+        // A Logout on another resumed socket therefore revokes queued output.
+        lock(ticket.PublicationGate){ticket.Revoked=true;_tickets.Remove(hash);}
+    }
     public int Port=>_started?((IPEndPoint)_listener.LocalEndpoint).Port:0;
     internal Action<Packet>? BeforeHandle{get;set;}
     internal Func<ushort,CancellationToken,Task>? BeforeOutboundWriteForTest{get;set;}
@@ -59,6 +73,9 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _ordinaryCombatEnabled=options.OrdinaryCombatEnabled;
         if(_ordinaryCombatEnabled&&options.StarterTrainingRoot is null)throw new InvalidDataException("ordinary_combat_training_sources_required");
         if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
+        _quest283Enabled=options.Quest283Enabled;
+        if(_quest283Enabled&&(!options.StarterStoryEnabled||options.StarterStoryRoot is null||options.NoviceHuntingRoot is null||options.ShaolinNavigationPath is null))
+            throw new InvalidDataException("quest283_requires_story_novice_shaolin_sources");
         _factionTravelEnabled=options.FactionTravelEnabled;
         if(options.FactionTravelEnabled&&(options.AdventureNavigationPath is null||options.ShaolinNavigationPath is null))throw new InvalidDataException("travel_navigation_required");
         if(options.ShaolinNavigationPath is not null&&options.AdventureNavigationPath is null)throw new InvalidDataException("travel_quanzhou_navigation_required");
@@ -177,6 +194,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _starterStory=new(_store.State,storyCatalog,_adventureNavigation!,
                     StarterStoryAdmission,_store.CommitStarterStory,()=>AllBusinessSaved,time:_time,storageEnabled:options.OrdinaryStorageEnabled);
             }
+            if(_quest283Enabled)Quest283Transactions.Quest283HostSource.Verify(options.StarterStoryRoot!);
+            if(_adventureMaps?.ShaolinLoaded==true&&_starterStory is not null)
+                _quest283=new(_store,(caller,full)=>_peers.TryGetValue(caller.OwnerToken,out var peer)&&peer.Account==caller.Account?
+                    Quest283Authority(peer,caller.CharacterId,full):"not_selected",(caller,action)=>Quest283Contact(caller.CharacterId,action),TravelSourcesSaved,_time);
             if(options.OrdinaryStorageEnabled)
             {
                 if(_starterStory?.NoviceHuntingEnabled!=true)throw new InvalidDataException("storage_novice_sources_required");
@@ -207,7 +228,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 var client=await _listener.AcceptTcpClientAsync(_stop.Token);
                 try{client.NoDelay=true;AfterAccept?.Invoke();}catch{client.Dispose();throw;}Peer? peer=null;
                 lock(_gate){if(!_disposed&&_peers.Count<16){peer=new(checked(++_nextPeer),client,ObserveUnpublishedRecovery,(op,ct)=>BeforeOutboundWriteForTest?.Invoke(op,ct)??Task.CompletedTask,
-                    (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask);_peers.Add(peer.Id,peer);}}
+                    (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask,()=>Now);_peers.Add(peer.Id,peer);}}
                 if(peer is null){client.Dispose();continue;}
                 // An async method can execute synchronously up to its first
                 // incomplete await. Never enter a peer loop while holding gate.
@@ -259,12 +280,14 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void Handle(Peer p,Packet packet)
     {
         p.RecoveryResponseSent=false;
+        var previousQuestRpc=_quest283Rpc;_quest283Rpc=null;
         string id="",hash=Convert.ToHexString(SHA256.HashData(packet.Payload));
         try
         {
             using var doc=JsonDocument.Parse(packet.Payload,new(){MaxDepth=16});CheckJson(doc.RootElement);
             if(doc.RootElement.GetProperty("version").GetInt32()!=1)throw new InvalidDataException("unsupported_version");id=doc.RootElement.GetProperty("requestId").GetString()??"";
             if(id.Length is <1 or >64||id.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c is not('_' or '-' or '.')))throw new InvalidDataException("invalid_request_id");
+            CaptureQuest283Rpc(p,packet,id,doc.RootElement);
             if(HandleRecoveryOnly(p,packet,id))return;
             PruneOrdinaryGrowthRetries();
             if(p.Account is not null&&(!(_tickets.TryGetValue(p.TokenHash??"",out var live)&&live.Account==p.Account&&live.Expires>Now)))
@@ -273,6 +296,11 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 if(packet.Opcode is not(Op.AuthRegister or Op.AuthLogin or Op.AuthResume)){Result(p,packet.Opcode,id,false,"session_expired_or_revoked");return;}
             }
             if(HandleTravelTerminal(p,packet,id))return;
+            // Authenticated dialogue attempts retire the old optional quest
+            // capability even when the current map will reject that operation.
+            // Read-only bag/state requests keep it; no operation is newly allowed.
+            if(p.Account is not null&&packet.Opcode is StarterStoryOp.Open or FactionTravelOp.Open or OrdinaryCombatOp.Open or OrdinaryStorageOp.Open or BusinessOp.NpcOpen)
+                _quest283Menus.Remove(p.Id);
             if(p.Character is uint travelCharacter&&!TravelAllowsBusiness(p,travelCharacter,packet.Opcode)&&
                 packet.Opcode is not(Op.Ping or Op.Logout or Op.CharacterLeave or Op.CharacterList or Op.CharacterSelect or Op.AuthLogin or Op.AuthResume))
             {Result(p,packet.Opcode,id,false,_travelSelections[p.Id].Ready?"map_operation_unavailable":"map_loading");return;}
@@ -280,14 +308,14 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(PathClientOpcode(packet.Opcode)&&PathAuthorityFaulted)
             {if(p.Character is uint faulted&&TryResetAdventurePath(p,faulted,"path_authority_unpublished",id))return;
                 Result(p,packet.Opcode,id,false,"path_authority_unpublished");return;}
-            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayOrdinaryCombat(p,packet,id)&&!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
+            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayQuest283(p,packet,id,prior)&&!ReplayOrdinaryCombat(p,packet,id)&&!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
             p.Capture=[];
             switch(packet.Opcode)
             {
                 case Op.AuthRegister:case Op.AuthLogin:Authenticate(p,Read<AuthRequest>(packet),packet.Opcode==Op.AuthRegister,id);return;
                 case Op.AuthResume:Resume(p,Read<ResumeRequest>(packet),id);return;
                 case Op.Ping:Read<EmptyRequest>(packet);Send(p,Op.Pong,new ActionResult{RequestId=id,RequestOpcode=Op.Ping,Success=true});return;
-                case Op.Logout:Read<EmptyRequest>(packet);Unselect(p);if(p.TokenHash is not null)_tickets.Remove(p.TokenHash);p.TokenHash=null;p.Account=null;p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
+                case Op.Logout:Read<EmptyRequest>(packet);Unselect(p);if(p.TokenHash is not null)RevokeTicket(p.TokenHash);p.TokenHash=null;p.Account=null;p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
             }
             if(p.Account is null){Result(p,packet.Opcode,id,false,"authentication_required");return;}
             switch(packet.Opcode)
@@ -301,6 +329,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             }
             if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
             if(TravelOpcode(packet.Opcode)){HandleFactionTravel(p,cid,packet,id);return;}
+            if(Quest283Opcode(packet.Opcode)){HandleQuest283(p,cid,packet,id);return;}
             // Story has its own synchronous read-only admission for every shared
             // dirty producer and transition. It never checkpoints a denied request.
             if(packet.Opcode is PathMovementOp.Negotiate or PathMovementOp.Heartbeat){HandleAdventurePath(p,cid,packet);return;}
@@ -418,6 +447,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 SendRecoveryResult(p,packet.Opcode,safeId);
             }
             else if(p.Capture is { } frames){p.Cache(id,packet.Opcode,hash,frames);p.Capture=null;}
+            _quest283Rpc=previousQuestRpc;
         }
     }
     private static void CheckNpc(BusinessNpcIdentity? npc){if(npc is null||npc.Key!=NpcLearningService.LiFengShou.Token.Key||npc.Generation!=NpcLearningService.LiFengShou.Token.Generation)throw new InvalidOperationException("unknown_or_stale_npc");}
@@ -430,7 +460,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(Now-p.AuthWindow>=60000){p.AuthWindow=Now;p.AuthAttempts=0;}if(++p.AuthAttempts>10){AuthFailure(p,id,"auth_rate_limited");return;}
         string user=BusinessStore.NormalizeAccount(request.Username??""),password=request.Password??"";
         if(!BusinessStore.AccountNameValid(user)||password.Length is <8 or >128){AuthFailure(p,id,"invalid_credentials_format");return;}
-        foreach(var key in _tickets.Where(t=>t.Value.Expires<=Now).Select(t=>t.Key).ToArray())_tickets.Remove(key);
+        foreach(var key in _tickets.Where(t=>t.Value.Expires<=Now).Select(t=>t.Key).ToArray())RevokeTicket(key);
         if(_tickets.Count>=256&&!(p.TokenHash is not null&&_tickets.ContainsKey(p.TokenHash))){AuthFailure(p,id,"session_capacity");return;}
         bool exists=_store.State.Accounts.TryGetValue(user,out var account);
         if(register){if(exists){AuthFailure(p,id,"account_exists");return;}if(_store.State.Accounts.Count>=1000||BusinessStore.MetadataBytes(_store.State)>BusinessStore.MetadataLimit-1024){AuthFailure(p,id,"account_capacity");return;}
@@ -438,7 +468,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             var created=PasswordCredentials.Create(password);account=new(){Username=user,Salt=created.Salt,PasswordHash=created.Hash};_store.State.Accounts.Add(user,account);
             if(!_npc.Checkpoint()){_store.State.Accounts.Remove(user);AuthFailure(p,id,"registration_save_failed");return;}}
         else if(!exists||!PasswordCredentials.Verify(password,account!.Salt,account.PasswordHash,account.Iterations)){AuthFailure(p,id,"invalid_credentials");return;}
-        Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();if(p.TokenHash is not null)_tickets.Remove(p.TokenHash);
+        Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();if(p.TokenHash is not null)RevokeTicket(p.TokenHash);
         string token=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));string hash=TokenHash(token);_tickets.Add(hash,new(user,checked(Now+2*60*60*1000)));p.Account=user;p.TokenHash=hash;
         Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Success=true,Username=user,Token=token,Characters=Characters(user)});
     }
@@ -474,6 +504,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
+        p.RevokeQuest283PublicationAuthority();
         if(ObserveUnpublishedRecovery()){DetachPeerForRecovery(p);return;}
         if(p.TravelTerminal){DetachTravelPeer(p);PublishAdventureWorlds();return;}
         _travelSelections.Remove(p.Id);
@@ -521,14 +552,44 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void Result(Peer p,ushort op,string id,bool success,string code)
     {
         if(!success&&code is not ("path_not_negotiated" or "path_context_mismatch" or "request_id_payload_conflict")&&PathClientOpcode(op)&&p.Character is uint character&&TryResetAdventurePath(p,character,code=="path_lease_expired"?code:"path_command_denied",id))return;
+        if(!success&&SendQuest283ActorFreeFailure(p,op,id,code))return;
         Send(p,Op.Result,new ActionResult{RequestId=id,RequestOpcode=op,Success=success,Error=code});
     }
-    private static void Send<T>(Peer p,ushort op,T value)where T:Versioned{byte[] frame=FrameCodec.EncodeJson(op,value);p.Enqueue(frame);p.Capture?.Add(frame);}
+    private static void Send<T>(Peer p,ushort op,T value)where T:Versioned
+    {
+        byte[] frame=FrameCodec.EncodeJson(op,value);
+        if(p.Quest283PublicationFrames is{} pending)
+        {
+            // A committed283 publication contains at most Reply, Changed,
+            // legacyStory, State and World. It is never an unbounded outbox.
+            if(pending.Count>=8)throw new InvalidOperationException("quest283_publication_frame_budget");
+            pending.Add(frame);
+        }
+        else p.Enqueue(frame);
+        p.Capture?.Add(frame);
+    }
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
-    private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe);
-    private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck)
+    private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe,object SelectionStamp);
+    private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow)
     {
         internal long WholeSelectionEpoch;
+        internal List<byte[]>? Quest283PublicationFrames;
+        private sealed record Quest283SendAuthority(object SelectionStamp,Ticket Ticket);
+        private object _quest283SelectionStamp=new();
+        private Quest283SendAuthority? _quest283SendAuthority;
+        private bool _quest283SendTracked;
+        internal void AuthorizeQuest283Publication(Ticket ticket)
+        {
+            lock(_sendGate){_quest283SendTracked=true;_quest283SendAuthority=new(_quest283SelectionStamp,ticket);}
+        }
+        internal void RevokeQuest283PublicationAuthority()
+        {
+            // Same synchronization point as starting a write; old game frames
+            // retain their original selection identity and cannot be revived.
+            lock(_sendGate){_quest283SelectionStamp=new();_quest283SendAuthority=null;}
+        }
+        private static bool ConnectionOnlyReply(ushort op)=>op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult;
+
         internal readonly long Id=id;internal readonly TcpClient Client=client;internal readonly NetworkStream Stream=client.GetStream();internal readonly CancellationTokenSource Stop=new();
         private readonly TaskCompletionSource _close=new(TaskCreationOptions.RunContinuationsAsynchronously);
         private readonly Channel<OutboundFrame> _out=Channel.CreateBounded<OutboundFrame>(64);private int _queuedBytes,_cachedBytes,_recoveryMode;
@@ -543,7 +604,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             ClearReplies();Capture=null;
         }
         private static bool Map204OutboundAllowed(ushort op)=>op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult or BusinessOp.State or
-            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed;
+            AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed or FactionTravelOp.Reply or FactionTravelOp.Changed or Quest283Op.Reply or Quest283Op.Changed;
         internal bool RecoveryResponseSent;
         internal void EnterRecoveryMode()
         {
@@ -578,7 +639,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(Volatile.Read(ref _recoveryMode)!=0&&!recoverySafe)return;
             if(TravelTerminal&&!travelSafe&&!recoverySafe)return;
             if(TravelMap==204&&!recoverySafe&&!travelSafe&&!Map204OutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2))))return;
-            if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(new(frame,recoverySafe,travelSafe)))Close();
+            if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(new(frame,recoverySafe,travelSafe,_quest283SelectionStamp)))Close();
         }
         internal async Task WriteLoop(CancellationToken ct)
         {
@@ -596,7 +657,24 @@ public sealed partial class BusinessServer:IAsyncDisposable
                         // Starting the write and entering recovery share this gate;
                         // once started, bytes are in flight and cannot be recalled.
                         if(_recoveryMode!=0&&!frame.RecoverySafe||_travelTerminal!=0&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
-                        write=Stream.WriteAsync(frame.Bytes,ct);
+                        Ticket? ticket=null;
+                        if(!frame.RecoverySafe&&!frame.TravelSafe&&_quest283SendTracked)
+                        {
+                            ushort opcode=System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2));
+                            if(!ReferenceEquals(frame.SelectionStamp,_quest283SelectionStamp)&&!ConnectionOnlyReply(opcode))continue;
+                            var authority=_quest283SendAuthority;
+                            if(authority is not null&&ReferenceEquals(authority.SelectionStamp,_quest283SelectionStamp))ticket=authority.Ticket;
+                        }
+                        if(ticket is null)write=Stream.WriteAsync(frame.Bytes,ct);
+                        else lock(ticket.PublicationGate)
+                        {
+                            // No Store/dictionary/host lock is touched here.
+                            // Revocation and the exact write start serialize on
+                            // the shared ticket, including other resumed peers.
+                            if(ticket.Revoked||utcNow()>=ticket.Expires)
+                            { _travelTerminal=1;Close();continue; }
+                            write=Stream.WriteAsync(frame.Bytes,ct);
+                        }
                     }
                     await write;
                 }

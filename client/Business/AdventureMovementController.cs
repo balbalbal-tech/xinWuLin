@@ -23,7 +23,7 @@ public partial class BusinessMain
     private void RetireAdventureMovement()
     {
         CancelStaticTransferSelection();
-        RetireFactionTravel(); RetirePathMovement();
+        RetireQuest283(); RetireFactionTravel(); RetirePathMovement();
         CancelNpcApproach();
         RetireOrdinaryCombat(); RetireStarterStory(); RetireStarterTraining(); RetireNoviceHunting(); RetireCombatSkills(); CloseActiveSkills(); RetireOrdinaryGrowth();
         _adventureEpoch++; _inAdventure = false; RetireAdventureWorld();
@@ -34,7 +34,7 @@ public partial class BusinessMain
     }
     private bool CanSendAdventureMovement(ushort opcode) => !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && AdventureEnvelope.PlayerValid(_cachedBusinessState.Adventure) && _pendingAdventureMovement is null &&
-        (opcode == AdventureMovementOp.StateRequest || AdventureGameplayReady && _inAdventure && _adventureMovement is { } movement &&
+        (opcode == AdventureMovementOp.StateRequest || _pendingQuest283 is not { Opcode: Quest283Op.Commit } && AdventureGameplayReady && _inAdventure && _adventureMovement is { } movement &&
             movement.CharacterGeneration == _cachedBusinessState.Generation && (opcode == AdventureMovementOp.Stop || movement.Saved));
     private void TrackAdventureMovementRequest(string id, ushort opcode)
     {
@@ -115,7 +115,7 @@ public partial class BusinessMain
             RequestFactionTravelState();
         }
         _ui.UpdateAdventureWorld(actor, reply.State);
-        StarterStoryMovementObserved();
+        StarterStoryMovementObserved(); Quest283MovementObserved();
         StarterTrainingMovementObserved(); NoviceHuntingMovementObserved(); OrdinaryCombatMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, reply.State, _authenticationGeneration, _travelState?.MapEpoch ?? "");
         if (!reply.Accepted) { CancelNpcApproach(); _ui.SetAdventureNotice("行走请求未完成：" + reply.Code); }

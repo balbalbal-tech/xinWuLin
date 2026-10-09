@@ -51,6 +51,16 @@ public partial class GameUi
                     button.Pressed += () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; _journalSelected = task.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender); };
                 }
             }
+            if (_quest283Ui is { } quest && quest.CharacterId == state.CharacterId && quest.Generation == state.Generation && quest.PlayerRevision == state.Revision)
+            {
+                var row = p.CloneSubtree(template, grid); row.Position = template.Position + new Vector2(0, i * cell.Y);
+                TextIn(row, "$name", quest.Task.Name); VisibleIn(row, "$SelectOnObj", false); TaskJournalRowCount++;
+                if (FirstButton(row) is { } button)
+                {
+                    button.Name = "TaskJournalRow_283"; button.TooltipText = TaskJournalModel.Status(quest.Task);
+                    button.Pressed += () => { if (epoch == _journalRenderEpoch && _section == "starter-journal" && !_starterBusy) Quest283JournalRequested?.Invoke(); };
+                }
+            }
             var selected = tasks.SingleOrDefault(t => t.TaskId == _journalSelected);
             if (selected is not null)
             {

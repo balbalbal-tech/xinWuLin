@@ -34,7 +34,7 @@ public sealed partial class BusinessServer
         if (peer.Character is uint id && _selected.TryGetValue(id, out long selected) && selected == peer.Id)
             _selected.Remove(id);
         peer.Character = null;
-        if (peer.TokenHash is not null) _tickets.Remove(peer.TokenHash);
+        if (peer.TokenHash is not null) RevokeTicket(peer.TokenHash);
         peer.TokenHash = null; peer.Account = null;
         peer.EnterRecoveryMode();
     }

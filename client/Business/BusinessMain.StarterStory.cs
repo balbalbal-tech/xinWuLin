@@ -32,6 +32,7 @@ public partial class BusinessMain
     }
     private void CloseStarterStory(bool notify = true)
     {
+        CloseQuest283();
         if (notify) CancelNpcApproach();
         if (_starterStoryView.Length > 0 || _pendingStarterStory is not null) InvalidateOrdinaryGrowthConditions();
         string token = _starterStoryReply?.Menu?.Session ?? "";
@@ -47,7 +48,7 @@ public partial class BusinessMain
     }
     private bool CanSendStarterStory(ushort opcode) => QuanzhouGameplayReady && _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is { Moving: false, Saved: true } movement &&
-        movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingStarterStory is null && _pendingStarterTraining is null && _pendingNoviceHunting is null;
+        movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingQuest283 is null && _pendingStarterStory is null && _pendingStarterTraining is null && _pendingNoviceHunting is null;
     private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request)
     {
         if (!IsStarterStoryOpcode(opcode)) return;
@@ -67,8 +68,9 @@ public partial class BusinessMain
     }
     private void OpenStarterNpc(string key)
     {
+        if (key == Quest283Contract.XuanCi) { OpenQuest283Npc(key); return; }
         if (FactionTravelAssets.IsTravelNpc(key)) { OpenFactionTravelNpc(key); return; }
-        CancelFactionTravelNavigation();
+        CancelFactionTravelNavigation(); CloseQuest283();
         CloseActiveSkills();CloseCombatSkills();
         if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再与附近的人交谈"); return; }
         if (_adventureWorld?.Npcs.Any(n => n.Key == key && n.CanContact && n.InteractionImplemented) != true) { _ui.SetAdventureNotice("请先走到对方身旁"); return; }
@@ -76,7 +78,7 @@ public partial class BusinessMain
     }
     private void OpenStarterInventory()
     {
-        CancelFactionTravelNavigation();
+        CancelFactionTravelNavigation(); CloseQuest283();
         CloseActiveSkills();CloseCombatSkills();
         if (_starterStoryView == "inventory") { CloseStarterStory(); return; }
         if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再打开背包"); return; }
@@ -84,6 +86,7 @@ public partial class BusinessMain
     }
     private void CommitStarterTask(StarterStoryMenu menu, StarterStoryTaskState task, bool finish)
     {
+        if (task.TaskId == Quest283Contract.TaskId) { CommitQuest283(menu, task, finish); return; }
         ushort opcode = finish ? StarterStoryOp.Finish : StarterStoryOp.Accept;
         if (!CanSendStarterStory(opcode) || _starterStoryView != "npc" || _starterStoryReply?.Menu is not { } current || current.Session != menu.Session || current.Revision != menu.Revision ||
             current.CharacterId != menu.CharacterId || current.Generation != menu.Generation || current.Tasks.SingleOrDefault(t => t.TaskId == task.TaskId) is not { } offered ||
@@ -143,8 +146,11 @@ public partial class BusinessMain
             if (pending.Token.Length > 0 && pending.Token != (reply.RequestOpcode is StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.UseHeadgear
                 ? _starterStoryReply?.InventoryContext?.Session : _starterStoryReply?.Menu?.Session)) return;
         }
+        // Cached corroboration does not renew the old reply's UI ownership.
+        if (!changed && reply.State?.Quest283 is not null && RetireExpiredQuest283(includeStory: true)) return;
         if (reply.State is { } state)
         {
+            if (!Quest283StoryCurrent(state)) { ReconcileQuest283Story(packet, state); return; }
             if (!OrdinaryGrowthStoryCurrent(state))
             { if (!changed) { CloseStarterStory(false); _ui.SetAdventureNotice("角色状态已更新，请重新打开窗口"); } return; }
             if (!StarterStoryEnvelope.MatchesPlayerBranch(state,actor.Adventure) || state.CharacterId != _selected || state.Generation != actor.Generation || state.Revision < (actor.Adventure?.Revision ?? 0) ||
@@ -164,6 +170,7 @@ public partial class BusinessMain
         if (changed && _starterStoryView == "" || movement.Moving)
             reply = reply with { Menu = null, InventoryContext = null };
         _starterStoryReply = reply; if (reply.State is { } growthPlayer) OrdinaryGrowthStoryObserved(growthPlayer);
+        if (reply.State?.Tasks.Any(t => t.TaskId == 282 && t.Completed) == true && _quest283State?.PlayerRevision != reply.State.Revision) _quest283RefreshWanted = true;
         StarterTrainingStoryObserved(reply); NoviceHuntingStoryObserved(reply); StarterStoryObservedForQa?.Invoke(reply);
         _ui.ObserveAdventureHudTasks(reply, _adventureWorld?.Npcs ?? []);
         if (!reply.Accepted || !reply.Saved)
@@ -231,7 +238,7 @@ public partial class BusinessMain
         {
             if (key.Keycode == Key.Escape && _npcApproach is not null) { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.Escape && _ui.FactionTravelOpen) { CloseFactionTravel(); GetViewport().SetInputAsHandled(); return true; }
-            if (key.Keycode == Key.Escape && (_starterStoryView != "" || _ui.ModalOpen)) { CloseStarterStory(); GetViewport().SetInputAsHandled(); return true; }
+            if (key.Keycode == Key.Escape && (_quest283View != "" || _pendingQuest283 is not null || _starterStoryView != "" || _ui.ModalOpen)) { CloseStarterStory(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.F6) { OpenTaskJournal(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode is Key.I or Key.F4 or Key.F3) { OpenStarterInventory(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.E && !_ui.ModalOpen) { TalkToNearestStarterNpc(); GetViewport().SetInputAsHandled(); return true; }

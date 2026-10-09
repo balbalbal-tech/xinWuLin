@@ -1,0 +1,941 @@
+{
+  "baseCommit": "530203b3d1cf3aba55698f774cf1209f38036aa4",
+  "hostManifestSha256": "98551088f0115777f6f7e6d11aa360ef42d12e1f9bb34afa4b6ebe56f7ece3b5",
+  "continuousRoundTripPassed": false,
+  "runs": [
+    {
+      "name": "fixed04-owner-ready02",
+      "finalComposition": false,
+      "rawEvidenceSha256": {
+        "inputs.json": "876d63c6083933cae78a54c1d15a074387835219aa9b0914bb77987329a07fe5",
+        "quest283-live.json": "0fa77adbbee6d53ce39fa36dbd8401981461c63cd3e901a2a5894ad44a3c425e",
+        "quest-rpc-flow.json": "1a736e685bb3e898f05c5be045902a2d48e61b5cf779adc178124b61b88932eb",
+        "client.log": "fef73bf671f3293f105da08649dfcaf9f67849175cdb64f8fa3ad509b4d0952c",
+        "trace.json": "a93b59a6a470e6dfb8fd2a55f8d89d0d19b4ae12edc9d9431cd6bdda0108b2a2",
+        "host-ready.json": "a40322b589242ac084b6891bffa3a2d1c04ffdca6fa2b933c72036427a6b7188",
+        "host-final-facts.json": "eea8b679f44f04a8e8131714b56bc39028e761618699e4864b7f963e1ccb4bdc"
+      },
+      "inputFixtureSha256": "61866037381f8410035c07fac0ed22a2c3e8ae0566cb86a953a8d131b3f22071",
+      "facts": {
+        "source": "bounded read-only facts after Host shutdown; no credentials/save body",
+        "observed": [
+          {
+            "playerRevision": 2758,
+            "actorRevision": 2758,
+            "map": 100,
+            "Sect": 0,
+            "Experience": 2930,
+            "task3359": 21,
+            "phase": "accepted",
+            "acceptanceOperationId": "1ef722831a6545d48264774b4755955b",
+            "completionOperationId": null,
+            "acceptanceReceiptSha256": "82709cb85c7c9147bb01b5566feb6a4341cdd61178b80f295023b846c3b1a161",
+            "completionReceiptSha256": null,
+            "learned": []
+          }
+        ],
+        "durableSha256": "1af58a4b1c3e33a29617606730df22ccf2bded2c4085d3550699bbe9387eb703"
+      },
+      "commitEvents": [
+        {
+          "Kind": "sent",
+          "Tick": 8742,
+          "Opcode": 2452,
+          "RequestId": "2d132ce9610446638e06ded068131908",
+          "OperationId": "1ef722831a6545d48264774b4755955b",
+          "Accepted": null,
+          "Saved": null,
+          "Phase": "",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": null,
+          "ReplyPlayer": null,
+          "ReplyPosition": null,
+          "LocalActor": 2757,
+          "LocalPlayer": 2757,
+          "LocalPosition": 2757,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        },
+        {
+          "Kind": "received",
+          "Tick": 8802,
+          "Opcode": 2452,
+          "RequestId": "2d132ce9610446638e06ded068131908",
+          "OperationId": "1ef722831a6545d48264774b4755955b",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "accepted",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": 2758,
+          "ReplyPlayer": 2758,
+          "ReplyPosition": 2758,
+          "LocalActor": 2757,
+          "LocalPlayer": 2757,
+          "LocalPosition": 2757,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        },
+        {
+          "Kind": "rejected_snapshot_revision",
+          "Tick": 8803,
+          "Opcode": 2452,
+          "RequestId": "2d132ce9610446638e06ded068131908",
+          "OperationId": "1ef722831a6545d48264774b4755955b",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "accepted",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": 2758,
+          "ReplyPlayer": 2758,
+          "ReplyPosition": 2758,
+          "LocalActor": 2757,
+          "LocalPlayer": 2757,
+          "LocalPosition": 2757,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        },
+        {
+          "Kind": "closed",
+          "Tick": 8810,
+          "Opcode": 2452,
+          "RequestId": "2d132ce9610446638e06ded068131908",
+          "OperationId": "1ef722831a6545d48264774b4755955b",
+          "Accepted": null,
+          "Saved": null,
+          "Phase": "",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": null,
+          "ReplyPlayer": null,
+          "ReplyPosition": null,
+          "LocalActor": 2758,
+          "LocalPlayer": 2758,
+          "LocalPosition": 2758,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        }
+      ],
+      "clientExitCode": 1,
+      "guard": {
+        "status": "failed",
+        "launched": true,
+        "exitCode": 1,
+        "reason": null,
+        "exception": null,
+        "warningOrOomText": false,
+        "peakObservedOwnedRss": 2392666112,
+        "elapsedSeconds": 26.181927580000774,
+        "sourceBindingsUnchanged": true,
+        "globalOomCounters": "NOT_AVAILABLE"
+      }
+    },
+    {
+      "name": "fixed04-commit-live03",
+      "finalComposition": false,
+      "rawEvidenceSha256": {
+        "inputs.json": "70107ca3bf4a1fb7f92252bfa7f335a15d9b1ef0e28d3aa82378cca886aaff7e",
+        "quest283-live.json": "2e92732d4826cf9a3c2c2f40ad54b32acebf5cadfbd3a8f4a175c6af80a70b7c",
+        "quest-rpc-flow.json": "4c9ac361c18669cb3b8ba042a7f36eb098a1ea243d3a4c6d8a02c5abd65f43ef",
+        "client.log": "a03427812d5164cd38661c6309c20997fa05840f55faef503f9cce5708a9d236",
+        "trace.json": "382abeb170b39b404f941a1e684401b2f39de5d253412da64c6ac9d5a9b99610",
+        "host-ready.json": "a40322b589242ac084b6891bffa3a2d1c04ffdca6fa2b933c72036427a6b7188"
+      },
+      "inputFixtureSha256": "61866037381f8410035c07fac0ed22a2c3e8ae0566cb86a953a8d131b3f22071",
+      "commitEvents": [
+        {
+          "Kind": "sent",
+          "Tick": 8665,
+          "Opcode": 2452,
+          "RequestId": "c76c5ab8b7b040418bbd0227c4882fa4",
+          "OperationId": "457ea46c6e7740b9a455f780ab7c5986",
+          "Accepted": null,
+          "Saved": null,
+          "Phase": "",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": null,
+          "ReplyPlayer": null,
+          "ReplyPosition": null,
+          "LocalActor": 2757,
+          "LocalPlayer": 2757,
+          "LocalPosition": 2757,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        },
+        {
+          "Kind": "received",
+          "Tick": 8735,
+          "Opcode": 2452,
+          "RequestId": "c76c5ab8b7b040418bbd0227c4882fa4",
+          "OperationId": "457ea46c6e7740b9a455f780ab7c5986",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "accepted",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": 2758,
+          "ReplyPlayer": 2758,
+          "ReplyPosition": 2758,
+          "LocalActor": 2757,
+          "LocalPlayer": 2757,
+          "LocalPosition": 2757,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        },
+        {
+          "Kind": "held_commit_for_exact_authority",
+          "Tick": 8736,
+          "Opcode": 2452,
+          "RequestId": "c76c5ab8b7b040418bbd0227c4882fa4",
+          "OperationId": "457ea46c6e7740b9a455f780ab7c5986",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "accepted",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": 2758,
+          "ReplyPlayer": 2758,
+          "ReplyPosition": 2758,
+          "LocalActor": 2757,
+          "LocalPlayer": 2757,
+          "LocalPosition": 2757,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        },
+        {
+          "Kind": "consumed",
+          "Tick": 8742,
+          "Opcode": 2452,
+          "RequestId": "c76c5ab8b7b040418bbd0227c4882fa4",
+          "OperationId": "457ea46c6e7740b9a455f780ab7c5986",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "accepted",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": 2758,
+          "ReplyPlayer": 2758,
+          "ReplyPosition": 2758,
+          "LocalActor": 2758,
+          "LocalPlayer": 2758,
+          "LocalPosition": 2758,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 12
+        },
+        {
+          "Kind": "ui_success",
+          "Tick": 8743,
+          "Opcode": 2452,
+          "RequestId": "c76c5ab8b7b040418bbd0227c4882fa4",
+          "OperationId": "457ea46c6e7740b9a455f780ab7c5986",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "accepted",
+          "Code": "",
+          "ExpectedActor": 2757,
+          "ExpectedPlayer": 2757,
+          "ExpectedPosition": 2757,
+          "ReplyActor": 2758,
+          "ReplyPlayer": 2758,
+          "ReplyPosition": 2758,
+          "LocalActor": 2758,
+          "LocalPlayer": 2758,
+          "LocalPosition": 2758,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 13
+        }
+      ],
+      "guard": {
+        "status": "stopped",
+        "launched": true,
+        "exitCode": -15,
+        "reason": "owned-rss-limit",
+        "exception": null,
+        "warningOrOomText": false,
+        "peakObservedOwnedRss": 3336318976,
+        "elapsedSeconds": 31.224488503998145,
+        "sourceBindingsUnchanged": true,
+        "globalOomCounters": "NOT_AVAILABLE"
+      },
+      "wholeRunPassed": false,
+      "partialOnly": "Accept ACK and independent real 35/36 Changed refresh passed before 3GiB memory guard; later stages not passed in this process.",
+      "learningAssertions": [
+        "PASS QUEST283_LIVE actual_owned_learned_35",
+        "PASS QUEST283_LIVE actual2454_refresh_without2450_workaround_35",
+        "PASS QUEST283_LIVE learning_keeps283_receipt_35",
+        "PASS QUEST283_LIVE actual_owned_learned_36",
+        "PASS QUEST283_LIVE actual2454_refresh_without2450_workaround_36",
+        "PASS QUEST283_LIVE learning_keeps283_receipt_36",
+        "PASS QUEST283_LIVE both_source_skills_before_travel"
+      ]
+    },
+    {
+      "name": "fixed04-final530-shaolin06",
+      "finalComposition": true,
+      "rawEvidenceSha256": {
+        "inputs.json": "1637291a1c802f6391b27036048063a357e0ad6b8e9e36ec340aeb594ffe88a0",
+        "quest283-live.json": "59a124506b6013d6cd401cda665476b1c7d5e1608ab7d266166bf1c685039e4f",
+        "quest-rpc-flow.json": "54fb6db41b952348af4d48551fdc0683ba3feb40fd8625b1088352910075b3a8",
+        "client.log": "974f7f9a250f509a8aee4b7159f32dde17e4f99b48a34000c4d9510e91413121",
+        "trace.json": "2996a41bcf4f04403fe79e6e34f93c2e3a86d9a58f9a7468887828983adfedbf",
+        "host-ready.json": "35360abaf47a7699603b80ee59b2b11222275d9d28143498656a41827a028763",
+        "host-final-facts.json": "4966adc0a46d4ce5542d8d7b484e7ea72d96f6dc9e3f69b28d6ab7f7341a5ab0"
+      },
+      "inputFixtureSha256": "d96ccbdd65e87efa2739e2c98f92ae97d2ec6d3f664e1ddc6462c9617c99707e",
+      "facts": {
+        "source": "bounded read-only facts after Host shutdown; no credentials/save body",
+        "observed": [
+          {
+            "playerRevision": 2978,
+            "actorRevision": 2978,
+            "map": 204,
+            "Sect": 1,
+            "Experience": 3430,
+            "task3359": 21,
+            "phase": "completed",
+            "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+            "completionOperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+            "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+            "completionReceiptSha256": "0495c96817f1f1feaceb8d84df453742a49ea3110f7cca8c0a8d0fd52a52d16c",
+            "learned": [
+              35,
+              36
+            ]
+          }
+        ],
+        "durableSha256": "da78586a719cd0acd898acf1aae94cf19e60aa59fbd722ede342540dbad6d464"
+      },
+      "commitEvents": [
+        {
+          "Kind": "sent",
+          "Tick": 17982,
+          "Opcode": 2452,
+          "RequestId": "1b35ea38e11942ed835f2d265d1448ef",
+          "OperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+          "Accepted": null,
+          "Saved": null,
+          "Phase": "",
+          "Code": "",
+          "ExpectedActor": 2977,
+          "ExpectedPlayer": 2977,
+          "ExpectedPosition": 2977,
+          "ReplyActor": null,
+          "ReplyPlayer": null,
+          "ReplyPosition": null,
+          "LocalActor": 2977,
+          "LocalPlayer": 2977,
+          "LocalPosition": 2977,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 228
+        },
+        {
+          "Kind": "received",
+          "Tick": 18045,
+          "Opcode": 2452,
+          "RequestId": "1b35ea38e11942ed835f2d265d1448ef",
+          "OperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "completed",
+          "Code": "",
+          "ExpectedActor": 2977,
+          "ExpectedPlayer": 2977,
+          "ExpectedPosition": 2977,
+          "ReplyActor": 2978,
+          "ReplyPlayer": 2978,
+          "ReplyPosition": 2978,
+          "LocalActor": 2977,
+          "LocalPlayer": 2977,
+          "LocalPosition": 2977,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 228
+        },
+        {
+          "Kind": "held_commit_for_exact_authority",
+          "Tick": 18046,
+          "Opcode": 2452,
+          "RequestId": "1b35ea38e11942ed835f2d265d1448ef",
+          "OperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "completed",
+          "Code": "",
+          "ExpectedActor": 2977,
+          "ExpectedPlayer": 2977,
+          "ExpectedPosition": 2977,
+          "ReplyActor": 2978,
+          "ReplyPlayer": 2978,
+          "ReplyPosition": 2978,
+          "LocalActor": 2977,
+          "LocalPlayer": 2977,
+          "LocalPosition": 2977,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 228
+        },
+        {
+          "Kind": "consumed",
+          "Tick": 18047,
+          "Opcode": 2452,
+          "RequestId": "1b35ea38e11942ed835f2d265d1448ef",
+          "OperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "completed",
+          "Code": "",
+          "ExpectedActor": 2977,
+          "ExpectedPlayer": 2977,
+          "ExpectedPosition": 2977,
+          "ReplyActor": 2978,
+          "ReplyPlayer": 2978,
+          "ReplyPosition": 2978,
+          "LocalActor": 2978,
+          "LocalPlayer": 2978,
+          "LocalPosition": 2978,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 228
+        },
+        {
+          "Kind": "ui_success",
+          "Tick": 18057,
+          "Opcode": 2452,
+          "RequestId": "1b35ea38e11942ed835f2d265d1448ef",
+          "OperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+          "Accepted": true,
+          "Saved": true,
+          "Phase": "completed",
+          "Code": "",
+          "ExpectedActor": 2977,
+          "ExpectedPlayer": 2977,
+          "ExpectedPosition": 2977,
+          "ReplyActor": 2978,
+          "ReplyPlayer": 2978,
+          "ReplyPosition": 2978,
+          "LocalActor": 2978,
+          "LocalPlayer": 2978,
+          "LocalPosition": 2978,
+          "DeadlineExpired": false,
+          "Connection": 1,
+          "Authentication": 1,
+          "Epoch": 229
+        }
+      ],
+      "clientExitCode": 0,
+      "guard": {
+        "status": "phase-clean",
+        "launched": true,
+        "exitCode": 0,
+        "reason": null,
+        "exception": null,
+        "warningOrOomText": false,
+        "peakObservedOwnedRss": 2223824896,
+        "elapsedSeconds": 22.4154874809974,
+        "sourceBindingsUnchanged": true,
+        "globalOomCounters": "NOT_AVAILABLE"
+      },
+      "gui": {
+        "passed": true,
+        "stage": "shaolin_real_journal",
+        "mode": "resume-shaolin-finish",
+        "checks": [
+          "actual_rendered_cloud_display",
+          "authenticated_native_character",
+          "separate_process_cold_real_accepted_shaolin_checkpoint",
+          "rendered_pixels_segment-shaolin-accepted-selected283",
+          "capture_segment-shaolin-accepted-selected283",
+          "actual_away_fight1_legal_domain",
+          "native_ready_at_xuan-ci",
+          "empty_original_finish_dialogue",
+          "rendered_pixels_04-real-xuanci-menu",
+          "capture_04-real-xuanci-menu",
+          "enabled_StarterTask_283",
+          "in_viewport_StarterTask_283",
+          "one_actual_finish_preserves_acceptance",
+          "finish_matching2452_reply_consumed_once_with_success_notice_no_timeout",
+          "exact_saved500_and_authoritative_refresh",
+          "rendered_pixels_05-completed-quest283",
+          "capture_05-completed-quest283"
+        ],
+        "captures": [
+          {
+            "name": "segment-shaolin-accepted-selected283",
+            "pixelSha256": "2e04c7681d01ce05fc14c574f6e7578cd767c86774834119a89daa789433707e",
+            "colors": 4139
+          },
+          {
+            "name": "04-real-xuanci-menu",
+            "pixelSha256": "882e6eadcf37ffb3df027963c31d0b2d08afcc23f2344823e9ccc9dabfcd50a4",
+            "colors": 5873
+          },
+          {
+            "name": "05-completed-quest283",
+            "pixelSha256": "17a88dcee8f2fb3aa9962288dc87a46a75fbbf07e60d9c235949e2ce2623f5fe",
+            "colors": 3204
+          }
+        ],
+        "finalAuthority": {
+          "quest": {
+            "Phase": "completed",
+            "ActorRevision": 2978,
+            "PlayerRevision": 2978,
+            "PositionRevision": 2978,
+            "Experience": 3430,
+            "Sect": 1,
+            "Code": "state"
+          },
+          "actorRevision": 2978,
+          "worldRevision": 2978,
+          "movementRevision": 2978,
+          "learned": null,
+          "ordinaryRevision": null,
+          "pendingQuest": null,
+          "pendingCombat": null
+        }
+      }
+    },
+    {
+      "name": "fixed04-final530-return07",
+      "finalComposition": true,
+      "rawEvidenceSha256": {
+        "inputs.json": "1637291a1c802f6391b27036048063a357e0ad6b8e9e36ec340aeb594ffe88a0",
+        "quest283-live.json": "8caeb60b46236f784491291c57d852e2517cee6d7465e5e029f8b83f767a2aa9",
+        "quest-rpc-flow.json": "5cb67dc9d4a64feb5ae685ba1e21c424835e796c491a1b174e16e19dbda924a0",
+        "client.log": "efbc1d7735d9639be016f261cc89779b8a38d92734a865f903d6350d592868e7",
+        "trace.json": "04d18da30fe122287799fd59950aac3b2b10c77daeeabf990946a74ec0b8f701",
+        "host-ready.json": "461fdb0e0b4688d0c3ea12cc945d1810546653946fc1c5537abbcbf7a43f55cc",
+        "host-final-facts.json": "2d7ec04f033d49f0156a8981e4f42acfb2a15640853b9a765fd113ee754fb6ad"
+      },
+      "inputFixtureSha256": "da78586a719cd0acd898acf1aae94cf19e60aa59fbd722ede342540dbad6d464",
+      "facts": {
+        "source": "bounded read-only facts after Host shutdown; no credentials/save body",
+        "observed": [
+          {
+            "playerRevision": 3068,
+            "actorRevision": 3068,
+            "map": 100,
+            "Sect": 1,
+            "Experience": 3430,
+            "task3359": 21,
+            "phase": "completed",
+            "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+            "completionOperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+            "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+            "completionReceiptSha256": "0495c96817f1f1feaceb8d84df453742a49ea3110f7cca8c0a8d0fd52a52d16c",
+            "learned": [
+              35,
+              36
+            ]
+          }
+        ],
+        "durableSha256": "234a6779edc56fbe3097e51aa5e1f56507f629dfbbedd11f942bc4e32ff5b547"
+      },
+      "commitEvents": [],
+      "clientExitCode": 0,
+      "guard": {
+        "status": "phase-clean",
+        "launched": true,
+        "exitCode": 0,
+        "reason": null,
+        "exception": null,
+        "warningOrOomText": false,
+        "peakObservedOwnedRss": 2620215296,
+        "elapsedSeconds": 25.953727248001087,
+        "sourceBindingsUnchanged": true,
+        "globalOomCounters": "NOT_AVAILABLE"
+      },
+      "gui": {
+        "passed": true,
+        "stage": "segment-return_283_selected_detail",
+        "mode": "resume-shaolin-return",
+        "checks": [
+          "actual_rendered_cloud_display",
+          "authenticated_native_character",
+          "separate_process_cold_completed_shaolin_checkpoint",
+          "native_ready_at_jing-yuan",
+          "rendered_pixels_07-real-return",
+          "capture_07-real-return",
+          "enabled_FactionTravelCommit",
+          "in_viewport_FactionTravelCommit",
+          "fresh_transport_after_return",
+          "segment_return_no_repeat_quest_reward_or_operation",
+          "segment-return_20_tasks_17_receipts_independent283_bridge",
+          "rendered_pixels_segment-return-bag",
+          "capture_segment-return-bag",
+          "rendered_pixels_segment-return-journal",
+          "capture_segment-return-journal",
+          "rendered_pixels_segment-return-quest283-selected",
+          "capture_segment-return-quest283-selected"
+        ],
+        "captures": [
+          {
+            "name": "07-real-return",
+            "pixelSha256": "8410c50d001a50a631a8b5c31270b0c6936c78e4146b20b0c9501f16fb1d1804",
+            "colors": 8013
+          },
+          {
+            "name": "segment-return-bag",
+            "pixelSha256": "6835cb35854b47da47fb662a5e72527cb33e5f4679a83eae30216460e2364d9c",
+            "colors": 3522
+          },
+          {
+            "name": "segment-return-journal",
+            "pixelSha256": "7436c957f0f029c5f03585272cc7b7c525a29f4863b1268a209d264b6842eb41",
+            "colors": 2579
+          },
+          {
+            "name": "segment-return-quest283-selected",
+            "pixelSha256": "ef93045c17c6fff8422ff4c862c1f3dbdd8d54fb7a44d8a4b73e202d79ccf077",
+            "colors": 2544
+          }
+        ],
+        "finalAuthority": {
+          "quest": {
+            "Phase": "completed",
+            "ActorRevision": 3068,
+            "PlayerRevision": 3068,
+            "PositionRevision": 3068,
+            "Experience": 3430,
+            "Sect": 1,
+            "Code": "state"
+          },
+          "actorRevision": 3068,
+          "worldRevision": 3068,
+          "movementRevision": 3068,
+          "learned": [
+            35,
+            36
+          ],
+          "ordinaryRevision": 3068,
+          "pendingQuest": null,
+          "pendingCombat": null
+        }
+      }
+    },
+    {
+      "name": "fixed04-final530-cold08",
+      "finalComposition": true,
+      "rawEvidenceSha256": {
+        "inputs.json": "1637291a1c802f6391b27036048063a357e0ad6b8e9e36ec340aeb594ffe88a0",
+        "quest283-live.json": "4aaa0c176d34940b1732f264fd1472303dcf3c7c776285eb09b141237c03e6fe",
+        "quest-rpc-flow.json": "47ffa2cf82530e01b2b980f437aee2f54dd537ffdec206804d410c6e41d8f302",
+        "client.log": "3dbd5d6be7880a8ef94562bc39defa6e42613c49974ed08080982b8b3d13feab",
+        "trace.json": "de5b578365829955431676da432985a9f711d369541259775157469924839a6c",
+        "host-ready.json": "ac2f91fad57b1212161c76b52c5f87883c9ea38acee2d70982fa8fed552f954b",
+        "host-final-facts.json": "2d7ec04f033d49f0156a8981e4f42acfb2a15640853b9a765fd113ee754fb6ad"
+      },
+      "inputFixtureSha256": "234a6779edc56fbe3097e51aa5e1f56507f629dfbbedd11f942bc4e32ff5b547",
+      "facts": {
+        "source": "bounded read-only facts after Host shutdown; no credentials/save body",
+        "observed": [
+          {
+            "playerRevision": 3068,
+            "actorRevision": 3068,
+            "map": 100,
+            "Sect": 1,
+            "Experience": 3430,
+            "task3359": 21,
+            "phase": "completed",
+            "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+            "completionOperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+            "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+            "completionReceiptSha256": "0495c96817f1f1feaceb8d84df453742a49ea3110f7cca8c0a8d0fd52a52d16c",
+            "learned": [
+              35,
+              36
+            ]
+          }
+        ],
+        "durableSha256": "234a6779edc56fbe3097e51aa5e1f56507f629dfbbedd11f942bc4e32ff5b547"
+      },
+      "commitEvents": [],
+      "clientExitCode": 0,
+      "guard": {
+        "status": "phase-clean",
+        "launched": true,
+        "exitCode": 0,
+        "reason": null,
+        "exception": null,
+        "warningOrOomText": false,
+        "peakObservedOwnedRss": 2394243072,
+        "elapsedSeconds": 13.103494764000061,
+        "sourceBindingsUnchanged": true,
+        "globalOomCounters": "NOT_AVAILABLE"
+      },
+      "gui": {
+        "passed": true,
+        "stage": "cold-return_283_selected_detail",
+        "mode": "resume-return-observe",
+        "checks": [
+          "actual_rendered_cloud_display",
+          "authenticated_native_character",
+          "separate_process_cold_return_observation_no_mutation",
+          "cold-return_20_tasks_17_receipts_independent283_bridge",
+          "rendered_pixels_cold-return-bag",
+          "capture_cold-return-bag",
+          "rendered_pixels_cold-return-journal",
+          "capture_cold-return-journal",
+          "rendered_pixels_cold-return-quest283-selected",
+          "capture_cold-return-quest283-selected"
+        ],
+        "captures": [
+          {
+            "name": "cold-return-bag",
+            "pixelSha256": "242d75f5e260a3580386d078dc7d8dadc848b6d9ba1b5f8a2578805f5ed4955d",
+            "colors": 3526
+          },
+          {
+            "name": "cold-return-journal",
+            "pixelSha256": "96f761d5134fb6c8700e1fdc3b5492e8191dc9c46b8369cf5d1b4b84f4e0399c",
+            "colors": 2579
+          },
+          {
+            "name": "cold-return-quest283-selected",
+            "pixelSha256": "b26b662dccf3b22ea07f5c74a97d7f898d7eda55ced46544bbb24a1562ac7da8",
+            "colors": 2544
+          }
+        ],
+        "finalAuthority": {
+          "quest": {
+            "Phase": "completed",
+            "ActorRevision": 3068,
+            "PlayerRevision": 3068,
+            "PositionRevision": 3068,
+            "Experience": 3430,
+            "Sect": 1,
+            "Code": "state"
+          },
+          "actorRevision": 3068,
+          "worldRevision": 3068,
+          "movementRevision": 3068,
+          "learned": [
+            35,
+            36
+          ],
+          "ordinaryRevision": 3068,
+          "pendingQuest": null,
+          "pendingCombat": null
+        }
+      }
+    }
+  ],
+  "finalGateResults": {
+    "portable": 239,
+    "Quest283Gate": 565,
+    "Quest283Ui": 20,
+    "FactionTravelGate": 67,
+    "TaskJournalAcceptance": 52,
+    "OrdinaryCombatLife": 41,
+    "OrdinaryCombatFeedback": 141,
+    "NpcFacing": 142,
+    "NpcApproach": 57,
+    "NpcDeadline": 32,
+    "NpcPathOwnership": 159,
+    "AvatarLocomotion": 115,
+    "JournalTextLayout": 61,
+    "NpcAudioComponent": 40,
+    "NpcAudioNative": 84,
+    "initialHarnessExit": 1,
+    "initialHarnessFailure": "NpcFacing missing NPC_FACING_OUTPUT before assertions",
+    "sameSourceRetryExit": 0
+  },
+  "heldConflictOldControls": [
+    {
+      "kind": "reply",
+      "exit": 1,
+      "logSha256": "cb3432199d89b9e980682a4f96255bfab5c019598e48b49ff5d8cd796f30642a"
+    },
+    {
+      "kind": "result",
+      "exit": 1,
+      "logSha256": "3d75bb87773856db69058dd97a8394ad8414b2db20ad9156c736c4d508bf3a76"
+    }
+  ],
+  "privateDurableChain": {
+    "fixed04-live03-durable-checkpoints.json": [
+      {
+        "sha256": "d96ccbdd65e87efa2739e2c98f92ae97d2ec6d3f664e1ddc6462c9617c99707e",
+        "actorRevision": 2876,
+        "playerRevision": 2876,
+        "map": 204,
+        "phase": "accepted",
+        "sect": 0,
+        "experience": 2930,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": null,
+        "learned": [
+          35,
+          36
+        ]
+      }
+    ],
+    "final530-finish-durable-checkpoints06.json": [
+      {
+        "sha256": "da78586a719cd0acd898acf1aae94cf19e60aa59fbd722ede342540dbad6d464",
+        "actorRevision": 2978,
+        "playerRevision": 2978,
+        "map": 204,
+        "phase": "completed",
+        "sect": 1,
+        "experience": 3430,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+        "learned": [
+          35,
+          36
+        ]
+      },
+      {
+        "sha256": "d96ccbdd65e87efa2739e2c98f92ae97d2ec6d3f664e1ddc6462c9617c99707e",
+        "actorRevision": 2876,
+        "playerRevision": 2876,
+        "map": 204,
+        "phase": "accepted",
+        "sect": 0,
+        "experience": 2930,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": null,
+        "learned": [
+          35,
+          36
+        ]
+      },
+      {
+        "sha256": "d96ccbdd65e87efa2739e2c98f92ae97d2ec6d3f664e1ddc6462c9617c99707e",
+        "actorRevision": 2876,
+        "playerRevision": 2876,
+        "map": 204,
+        "phase": "accepted",
+        "sect": 0,
+        "experience": 2930,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": null,
+        "learned": [
+          35,
+          36
+        ]
+      }
+    ],
+    "final530-return-durable-checkpoints07.json": [
+      {
+        "sha256": "234a6779edc56fbe3097e51aa5e1f56507f629dfbbedd11f942bc4e32ff5b547",
+        "actorRevision": 3068,
+        "playerRevision": 3068,
+        "map": 100,
+        "phase": "completed",
+        "sect": 1,
+        "experience": 3430,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+        "learned": [
+          35,
+          36
+        ]
+      },
+      {
+        "sha256": "da78586a719cd0acd898acf1aae94cf19e60aa59fbd722ede342540dbad6d464",
+        "actorRevision": 2978,
+        "playerRevision": 2978,
+        "map": 204,
+        "phase": "completed",
+        "sect": 1,
+        "experience": 3430,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": "4cc27e66983f4257b013cc32c25a4f5f",
+        "learned": [
+          35,
+          36
+        ]
+      },
+      {
+        "sha256": "d96ccbdd65e87efa2739e2c98f92ae97d2ec6d3f664e1ddc6462c9617c99707e",
+        "actorRevision": 2876,
+        "playerRevision": 2876,
+        "map": 204,
+        "phase": "accepted",
+        "sect": 0,
+        "experience": 2930,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": null,
+        "learned": [
+          35,
+          36
+        ]
+      },
+      {
+        "sha256": "d96ccbdd65e87efa2739e2c98f92ae97d2ec6d3f664e1ddc6462c9617c99707e",
+        "actorRevision": 2876,
+        "playerRevision": 2876,
+        "map": 204,
+        "phase": "accepted",
+        "sect": 0,
+        "experience": 2930,
+        "task3359": 21,
+        "acceptanceOperationId": "457ea46c6e7740b9a455f780ab7c5986",
+        "acceptanceReceiptSha256": "b51ca71529ffbf68ea40b8a3cc15ec98e64e9636f5da8d6f16d50e3ff2c38a40",
+        "completionOperationId": null,
+        "learned": [
+          35,
+          36
+        ]
+      }
+    ]
+  }
+}

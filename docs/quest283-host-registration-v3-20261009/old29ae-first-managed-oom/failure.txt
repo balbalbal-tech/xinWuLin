@@ -1,0 +1,5 @@
+System.TimeoutException: main_active phase= reason=
+   at Jianxia2.Client.Business.BusinessMain.<>c__DisplayClass758_0.<<RunPathResyncPoseAcceptance>g__Until|2>d.MoveNext() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:line 16
+--- End of stack trace from previous location ---
+   at Jianxia2.Client.Business.BusinessMain.RunPathResyncPoseAcceptance() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:line 23
+   at Jianxia2.Client.QA.PathResyncPoseProbe._Ready() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/PathResyncPoseProbe.cs:line 8

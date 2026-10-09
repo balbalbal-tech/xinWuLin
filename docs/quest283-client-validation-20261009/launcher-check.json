@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "scope": "exact wiring and four-case semantic model; PowerShell/Windows not executed",
+  "launcherSha256": "1ae5cfd29f3f8f66cb9889ee52e74f186b635c3984d5bd958613501a88357a8a",
+  "cases": [
+    {
+      "shaolin": false,
+      "quest": false,
+      "rejected": false,
+      "flags": []
+    },
+    {
+      "shaolin": true,
+      "quest": false,
+      "rejected": false,
+      "flags": [
+        "--enable-shaolin-travel"
+      ]
+    },
+    {
+      "shaolin": true,
+      "quest": true,
+      "rejected": false,
+      "flags": [
+        "--enable-shaolin-travel",
+        "--enable-quest283"
+      ]
+    },
+    {
+      "shaolin": false,
+      "quest": true,
+      "rejected": true,
+      "flags": []
+    }
+  ]
+}

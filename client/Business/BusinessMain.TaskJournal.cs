@@ -9,6 +9,8 @@ public partial class BusinessMain
         _pendingOrdinaryGrowth is null && _pendingActiveSkill is null && _pendingCombatSkill is null;
     private void OpenTaskJournal()
     {
+        if (_quest283View == "npc" || _pendingQuest283 is not null && _quest283View != "journal") CloseQuest283();
+        if (_adventureMovement?.GsMap == 204 || _quest283State is { Phase: "accepted" or "completed" } && _starterStoryReply?.State is null) { OpenQuest283Journal(); return; }
         CancelFactionTravelNavigation();
         if (_starterStoryView == "journal") { CloseStarterStory(); return; }
         if (!TaskJournalReadAvailable || !CanSendStarterStory(StarterStoryOp.StateRequest))

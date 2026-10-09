@@ -1,0 +1,13 @@
+OWNER_POSTPUBLICATION finish=False utcRead=1 oldQueuedStateLeaked=False actorFree=True accepted=False hasState=False idleRetired=True hostFatal=False
+OWNER_POSTPUBLICATION finish=False utcRead=2 oldQueuedStateLeaked=True actorFree=True accepted=False hasState=False idleRetired=True hostFatal=False
+OWNER_POSTPUBLICATION finish=False utcRead=3 oldQueuedStateLeaked=True actorFree=False accepted=True hasState=True idleRetired=True hostFatal=False
+OWNER_POSTPUBLICATION finish=True utcRead=1 oldQueuedStateLeaked=False actorFree=True accepted=False hasState=False idleRetired=True hostFatal=False
+OWNER_POSTPUBLICATION finish=True utcRead=2 oldQueuedStateLeaked=True actorFree=True accepted=False hasState=False idleRetired=True hostFatal=False
+OWNER_POSTPUBLICATION finish=True utcRead=3 oldQueuedStateLeaked=True actorFree=False accepted=True hasState=True idleRetired=True hostFatal=False
+Unhandled exception. System.InvalidOperationException: FAIL postpublication UTC reads1-2-3 never emit expired owner state or old queued frames
+   at CompatSuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 19
+   at CompatSuite.PostPublicationOwner() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/PostPublicationOwner.cs:line 54
+   at CompatSuite.Case(String label, Func`1 work) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 20
+   at CompatSuite.Run() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 39
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 12
+   at Program.<Main>(String[] args)

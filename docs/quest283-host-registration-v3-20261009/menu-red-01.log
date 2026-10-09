@@ -1,0 +1,11 @@
+MAP_GATE_MENU opcode=2101 oldFinishAccepted=True code=
+MAP_GATE_MENU opcode=2432 oldFinishAccepted=True code=
+MAP_GATE_MENU opcode=2420 oldFinishAccepted=True code=
+MAP_GATE_MENU opcode=1902 oldFinishAccepted=True code=
+Unhandled exception. System.InvalidOperationException: FAIL authenticated known Open denied by204 map gate retires prior283 menu
+   at CompatSuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 19
+   at CompatSuite.MapGateMenuRetirement() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/PublicationBoundaries.cs:line 34
+   at CompatSuite.Case(String label, Func`1 work) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 20
+   at CompatSuite.Run() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 49
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-tree/tests/Quest283HostRegistration/Program.cs:line 12
+   at Program.<Main>(String[] args)

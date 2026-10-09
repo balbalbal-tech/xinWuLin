@@ -56,6 +56,8 @@ public sealed record StarterStoryState(uint CharacterId, int Generation, long Re
     int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1)
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Quest283StoryLink? Quest283 { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StarterTrainingStoryState? StarterTraining { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public TaskJournalRewardSnapshot? JournalRewards { get; init; }

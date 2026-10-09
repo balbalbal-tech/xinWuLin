@@ -1,0 +1,92 @@
+[
+  {
+    "pid": 9,
+    "start": 5517926,
+    "executableArgument": "bash",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x10000000",
+      "DOTNET_PROCESSOR_COUNT": "1",
+      "DOTNET_gcServer": "0"
+    }
+  },
+  {
+    "pid": 15,
+    "start": 5517927,
+    "executableArgument": "dotnet",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x08000000",
+      "DOTNET_gcServer": "0",
+      "DOTNET_PROCESSOR_COUNT": "1"
+    }
+  },
+  {
+    "pid": 38,
+    "start": 5518165,
+    "executableArgument": "dotnet",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x10000000",
+      "DOTNET_gcServer": "0",
+      "DOTNET_PROCESSOR_COUNT": "1"
+    }
+  },
+  {
+    "pid": 46,
+    "start": 5518176,
+    "executableArgument": "sleep",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x10000000",
+      "DOTNET_gcServer": "0",
+      "DOTNET_PROCESSOR_COUNT": "1"
+    }
+  },
+  {
+    "pid": 49,
+    "start": 5518196,
+    "executableArgument": "sleep",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x10000000",
+      "DOTNET_gcServer": "0",
+      "DOTNET_PROCESSOR_COUNT": "1"
+    }
+  },
+  {
+    "pid": 55,
+    "start": 5518217,
+    "executableArgument": "dotnet",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x08000000",
+      "DOTNET_gcServer": "0",
+      "DOTNET_PROCESSOR_COUNT": "1"
+    }
+  },
+  {
+    "pid": 72,
+    "start": 5518311,
+    "executableArgument": "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/dotnet/dotnet",
+    "budgetEnvironment": {
+      "DOTNET_PROCESSOR_COUNT": "1",
+      "DOTNET_gcServer": "0",
+      "DOTNET_GCHeapHardLimit": "0x80000000"
+    }
+  },
+  {
+    "pid": 90,
+    "start": 5518478,
+    "executableArgument": "timeout",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x60000000",
+      "DOTNET_gcServer": "0",
+      "DOTNET_PROCESSOR_COUNT": "1"
+    }
+  },
+  {
+    "pid": 91,
+    "start": 5518478,
+    "executableArgument": "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+    "budgetEnvironment": {
+      "DOTNET_GCHeapHardLimit": "0x60000000",
+      "DOTNET_gcServer": "0",
+      "DOTNET_PROCESSOR_COUNT": "1"
+    }
+  }
+]

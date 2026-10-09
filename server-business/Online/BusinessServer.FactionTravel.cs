@@ -158,21 +158,22 @@ public sealed partial class BusinessServer
         if(packet.Opcode is Op.Logout or Op.CharacterLeave)
         {
             DetachTravelPeer(peer);
-            if(packet.Opcode==Op.Logout){if(peer.TokenHash is not null)_tickets.Remove(peer.TokenHash);peer.TokenHash=null;peer.Account=null;}
+            if(packet.Opcode==Op.Logout){if(peer.TokenHash is not null)RevokeTicket(peer.TokenHash);peer.TokenHash=null;peer.Account=null;}
         }
         var reply=new ActionResult{RequestId=requestId,RequestOpcode=packet.Opcode,Success=allowed,Error=allowed?"":"reconnect_required"};
         peer.Enqueue(FrameCodec.EncodeJson(packet.Opcode==Op.Ping?Op.Pong:Op.Result,reply),travelSafe:true);return true;
     }
     private void DetachTravelPeer(Peer peer)
     {
+        peer.RevokeQuest283PublicationAuthority();
         if(peer.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==peer.Id)
         {_selected.Remove(id);_adventurePath?.Forget(id,peer.Id);_adventureMovement?.Unbind(id,peer.Id);}
-        _travelSelections.Remove(peer.Id);peer.Character=null;peer.TravelMap=0;peer.ClearReplies();
+        _quest283Menus.Remove(peer.Id);_travelSelections.Remove(peer.Id);peer.Character=null;peer.TravelMap=0;peer.ClearReplies();
     }
     private bool TravelAllowsBusiness(Peer peer,uint id,ushort op)
     {
         if(!_travelSelections.TryGetValue(peer.Id,out var selection)||!selection.Enabled)return true;
-        if(TravelOpcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
+        if(TravelOpcode(op)||Quest283Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
         if(!selection.Ready)return false;
         if(_store.State.AdventurePlayers[id].Position.Map==100)return true;
         return op is AdventureMovementOp.Move or AdventureMovementOp.Stop; // finite Shaolin capability
@@ -186,7 +187,7 @@ public sealed partial class BusinessServer
     {
         if(p.Position.Map==204)return AdventureMapCatalog.ShaolinNpcs.Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
             n.Key==FactionTravelContract.JingYuan?_adventureMaps!.CanContactJingYuan(p.Position):_adventureMaps!.CanContactXuanci(p.Position),
-            n.Key==FactionTravelContract.JingYuan)).ToArray();
+            n.Key==FactionTravelContract.JingYuan||n.Key==FactionTravelContract.XuanCi&&_quest283Enabled)).ToArray();
         var npcs=(_starterStory?.NpcBindingsFor(p.Gender)??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
             _starterStory?.CanContact(p.Position,n.Key)??_adventureNavigation!.CanContact(p.Position,n.Key),_starterStoryEnabled&&_starterStory?.CanOpenNpc(n.Key)==true));
         if(_factionTravelEnabled)

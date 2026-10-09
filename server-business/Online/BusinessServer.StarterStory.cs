@@ -211,7 +211,9 @@ public sealed partial class BusinessServer
         if (caller is null || !HasLiveIdentity(peer)) return;
         var view = _starterStory?.View(caller);
         var capture = peer.Capture; peer.Capture = null;
-        try { Send(peer, StarterStoryOp.Changed, new StoryReply { RequestOpcode = StarterStoryOp.Changed,
+        try {
+            if(_quest283Enabled&&_store.State.AdventurePlayers[caller.CharacterId].Quest283 is not null)PublishQuest283Changed(peer,caller.CharacterId);
+            Send(peer, StarterStoryOp.Changed, new StoryReply { RequestOpcode = StarterStoryOp.Changed,
             Enabled = _starterStoryEnabled, SwitchPolicy = StarterStorySwitchPolicy,
             Accepted = view is not null, Saved = AllBusinessSaved, State = view is null ? null : ProjectStarterState(view),
             Menu = CurrentStarterMenu(peer, caller),
@@ -238,7 +240,7 @@ public sealed partial class BusinessServer
     }
     private void InvalidateStarterSessions(Peer peer)
     {
-        _starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id); _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id);
+        _quest283Menus.Remove(peer.Id);_starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id); _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id);
     }
     private void ExpireStarterSessions()
     {
@@ -288,10 +290,10 @@ public sealed partial class BusinessServer
     // two copies of every dialogue in the unchanged65531-byte framing budget.
     private static StarterStoryTaskState ProjectStarterMenuTask(StarterStoryTaskView task, string npcKey, bool town) => !town ? ProjectStarterTask(task) :
         ProjectStarterTask(task) with { AcceptDialogue = task.FromNpcKey == npcKey ? task.AcceptDialogue : [], FinishDialogue = task.ToNpcKey == npcKey ? task.FinishDialogue : [] };
-    private static StarterStoryState ProjectStarterState(StarterStoryView view) => new(view.CharacterId, view.Generation,
+    private StarterStoryState ProjectStarterState(StarterStoryView view) => new(view.CharacterId, view.Generation,
         view.Revision, view.Level, view.Experience, view.Cash, view.FreeCells, view.CurrentWeight, view.MaximumWeight,
         view.Task3359, view.Task3378, view.Tasks.Select(task => view.StarterTown is null ? ProjectStarterTask(task) : ProjectStarterTask(task) with { AcceptDialogue = [], FinishDialogue = [] }).ToArray(), view.Items.Select(item =>
             new StarterStoryItemState(item.InstanceId, item.Generation, item.Genre, item.Detail, item.Particular, item.Name,
                 item.Quantity, item.BagCell, item.EquipmentSlot, item.Weight, item.RequiredLevel, item.SourceCatalogSha256)).ToArray(),
-        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion) { StarterTraining = view.StarterTraining, StarterTown = view.StarterTown, NoviceHunting = view.NoviceHunting, JournalRewards = view.JournalRewards };
+        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion) { StarterTraining = view.StarterTraining, StarterTown = view.StarterTown, NoviceHunting = view.NoviceHunting, JournalRewards = view.JournalRewards, Quest283 = Quest283StoryLinkFor(view) };
 }

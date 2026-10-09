@@ -1,0 +1,69 @@
+{
+  "status": "fixed-author-full-pass-awaiting-independent-review-and-final-client-pair",
+  "baseCommit": "3517c365ba1f79a55d27a604881a33195ef2adff",
+  "questDefaultEnabled": false,
+  "hostRegistrationImplemented": true,
+  "tests": {
+    "registeredHost": {
+      "report": "logs-final04/full-01.json",
+      "sha256": "0a61bb57035cb69421726671c7d8ab695f355edc9470c2aae89e0c7b19b3e103",
+      "checks": 799
+    },
+    "compatibility": {
+      "report": "logs-final04/compat-01.json",
+      "sha256": "89120200c781a16803e569446f53218a2d1901454bf1727396daeaecc07fca9d",
+      "checks": 721
+    },
+    "atomic": {
+      "report": "logs-final04/final-atomic.json",
+      "sha256": "8cb4f8d2639a0b5e1348f91bd3f557fd9bf56a900c233acbbc05a44964742bb7",
+      "checks": 564
+    },
+    "travel": {
+      "report": "logs-final04/final-travel.json",
+      "sha256": "5b546310ca393ae83302ff80f472be06c8d6dc9151843a86cf15bd20f7b85397",
+      "checks": 833
+    },
+    "globalFault": {
+      "report": "logs-final04/final-gate.json",
+      "sha256": "ead439f4ed99b632a81429a963250c356df81a0959b49533483a311595866cf8",
+      "checks": 188
+    },
+    "planning293": {
+      "report": "logs-final04/planning293-01.json",
+      "sha256": "1bef2f6c93a408f7373d27cc553b49b6d34af8cbea469c9d575764be8bc9c83e",
+      "checks": 342
+    },
+    "old29aeMain": {
+      "firstAttempt": "logs-final04/old29ae-01/client.log: managed256MiB OOM, incomplete; retained separately",
+      "effectiveManagedBudgetBytes": 1610612736,
+      "resourceProof": "guard-old29ae-retry02/result.json",
+      "log": "logs-final04/old29ae-retry-02/client.log",
+      "checks": 17,
+      "unchangedDllSha256": "247394935975763666df6b2ef304dd85811f6c60efa4fcde1f2df04fa3b09441",
+      "scope": "unmodified real Main default-OFF map/path recovery, not all legacy UI"
+    }
+  },
+  "producerManifestSha256": "98551088f0115777f6f7e6d11aa360ef42d12e1f9bb34afa4b6ebe56f7ece3b5",
+  "sourceCount": 421,
+  "pdbCount": 12,
+  "pdbDocuments": 519,
+  "allOwnedRunnerProcessesExited": true,
+  "resourceLimits": {
+    "ownedRssBytes": 3221225472,
+    "old29aeEffectiveManagedBudgetBytes": 1610612736,
+    "finalOld29aeObservedPeakRssBytes": 1991979008,
+    "firstOld29aeMonitoringLimit": "old timeout created another process group; first-run peak is not complete Godot RSS; authoritative retry uses foreground timeout and entire owned-session tracking"
+  },
+  "redInputs": [
+    "immutable fixed02 in red-tree",
+    "immutable prior-v3 producer in red-ticket-tree"
+  ],
+  "limits": [
+    "default-OFF; current client real-GUI pairing and independent review remain release gates",
+    "QA clock/outbound hooks and capacity boundaries are explicit synthetic test arrangements",
+    "previous v3 old29ae attempt was interrupted; only fresh final04 completion counts",
+    "no original GS/Lua4 binary executed; no user video, account/save/auth payload included",
+    "already-started network writes cannot be recalled; only unstarted queued writes can be suppressed"
+  ]
+}

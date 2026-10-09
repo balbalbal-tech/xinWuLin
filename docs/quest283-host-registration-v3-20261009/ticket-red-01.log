@@ -1,0 +1,11 @@
+QUEUED_TICKET_REVOKED finish=False thirdAction=logout connectionClosed=False actorStateLeaked=True hostFatal=False
+QUEUED_TICKET_REVOKED finish=False thirdAction=login connectionClosed=False actorStateLeaked=True hostFatal=False
+QUEUED_TICKET_REVOKED finish=True thirdAction=logout connectionClosed=False actorStateLeaked=True hostFatal=False
+QUEUED_TICKET_REVOKED finish=True thirdAction=login connectionClosed=False actorStateLeaked=True hostFatal=False
+Unhandled exception. System.InvalidOperationException: FAIL queued283 publication rejects third-socket shared-ticket revocation at final socket write
+   at CompatSuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-ticket-tree/tests/Quest283HostRegistration/Program.cs:line 19
+   at CompatSuite.QueuedPublicationTicketRevocation() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-ticket-tree/tests/Quest283HostRegistration/PublicationBoundaries.cs:line 125
+   at CompatSuite.Case(String label, Func`1 work) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-ticket-tree/tests/Quest283HostRegistration/Program.cs:line 20
+   at CompatSuite.Run() in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-ticket-tree/tests/Quest283HostRegistration/Program.cs:line 44
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-host-registration-v3-20261009/red-ticket-tree/tests/Quest283HostRegistration/Program.cs:line 12
+   at Program.<Main>(String[] args)

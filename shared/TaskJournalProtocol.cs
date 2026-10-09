@@ -14,6 +14,7 @@ public static class TaskJournalReceiptRules
     // An included snapshot is complete for every admitted receipt-backed task.
     public static bool Valid(StarterStoryState state)
     {
+        if (!Quest283StoryRules.Valid(state)) return false;
         if (state.JournalRewards is not { } snapshot) return true;
         if (snapshot.CharacterId != state.CharacterId || snapshot.Generation != state.Generation ||
             snapshot.Revision != state.Revision || snapshot.Receipts is null || snapshot.Receipts.Count > 17 ||

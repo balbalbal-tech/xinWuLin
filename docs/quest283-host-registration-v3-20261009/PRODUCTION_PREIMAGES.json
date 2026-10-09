@@ -1,0 +1,141 @@
+{
+  "baseCommit": "3517c365ba1f79a55d27a604881a33195ef2adff",
+  "inheritance": "main3517 baseline: original fourteen production/shared preimages plus unchanged published UnpublishedRecovery preimage; default off retained; no client/UI changes",
+  "files": [
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "kind": "modify",
+      "sha256": "5a9538a3e57e9aa914d3944c53f9a05a49e5be6a24aff918196781448afe908f",
+      "gitBlob": "ba882ce05f0ccfe32c2396ea4b30113129c66bc0",
+      "beforeSha256": "ba6ce23f5d03440a3bf30cfeefc6b542386baeec253601bec53287a46f1da728",
+      "beforeGitBlob": "8a295297c8c6f2a00f4cf4ef35eceae1b75cbbf3",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/BusinessEntry.cs"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.FactionTravel.cs",
+      "kind": "modify",
+      "sha256": "d577daca0e0dfa91c46f883c112958e837ffed177536503076609c7183262465",
+      "gitBlob": "13771ab455e16f54aa1293d74c52d5812aa870b8",
+      "beforeSha256": "30f87c36b726732e10ccf2fd960b41e53b2e49ce269e4a08676e48db486737b4",
+      "beforeGitBlob": "cd6c643043d25c28d4b12d78be1b840031b2bac1",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/BusinessServer.FactionTravel.cs"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryCombat.cs",
+      "kind": "modify",
+      "sha256": "a4c8bcf9fc97a1f5222d46c5a5af64f3b4569377a37f1b0b68c93dbabaf16f39",
+      "gitBlob": "a04b2d58ead41ec1c63dd69b564945da920e8afc",
+      "beforeSha256": "76dcf3b726599c441b2e66d4afae908cd1071e212b803ba619613c85a4248b3d",
+      "beforeGitBlob": "80594274e521b76f1bb2b8492570eb66c9375296",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/BusinessServer.OrdinaryCombat.cs"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Quest283.cs",
+      "kind": "add",
+      "sha256": "32f6532bc2567940339c61aa519f4d72d59287c262e98db9a7c34a91a2ad9e73",
+      "gitBlob": "1920f24e42375d8f8021d8b011b92bb935a92ca5",
+      "beforeSha256": null,
+      "beforeGitBlob": null,
+      "preimageSource": null
+    },
+    {
+      "path": "server-business/Online/BusinessServer.StarterStory.cs",
+      "kind": "modify",
+      "sha256": "07635784e7f5c304d86dff0b2d1efad1e38aefd288a3834da6bd32796ad5b894",
+      "gitBlob": "d8def93a67a52c1bf9966a9749205cf74d9ffe72",
+      "beforeSha256": "e90f68a135de3d0bd875a3bcfdb7991a9c336356eb5c8db721731cc3c56a2583",
+      "beforeGitBlob": "f7e220e52ac321330f4d4662bc0b1b05a1ffe09e",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/BusinessServer.StarterStory.cs"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "kind": "modify",
+      "sha256": "11fddb6c8cf34381667be3f2f696bf7cdd99d741ea5dffaecd84320db6d9fbae",
+      "gitBlob": "a313a8eeaca28dd574bfc643dd8088c45ac74b78",
+      "beforeSha256": "8ca71e9a86b76b5dfcc4424022734cd415cc741c24ed935d81dd30408be5f7b0",
+      "beforeGitBlob": "9dbd5b054ba0f3bf7418f73bef6c1fcd92c122d4",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/BusinessServer.cs"
+    },
+    {
+      "path": "server-business/Online/Quest283Transactions/Admission.cs",
+      "kind": "modify",
+      "sha256": "350e5f40bf666b5f88f41af65d01b44ce07e6ea414b71ac5168285ef646a1681",
+      "gitBlob": "ef630fdf90cd0755bb8e938560c4fe217c55b23c",
+      "beforeSha256": "ef830fe7f5bdd674661d7ed409bc04aa8904df6723353c4941ef918573fd83ba",
+      "beforeGitBlob": "652f2618e860fe78fb2979dccdd3b392e02d4ae7",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/Quest283Transactions/Admission.cs"
+    },
+    {
+      "path": "server-business/Online/Quest283Transactions/HostSource.cs",
+      "kind": "add",
+      "sha256": "f4d22131f87a2f76004a2acabecb3c4ebb015e9aead3a8984367991be57b5dec",
+      "gitBlob": "f243e40e4bf5e44000d73d3664519a7c66cd361a",
+      "beforeSha256": null,
+      "beforeGitBlob": null,
+      "preimageSource": null
+    },
+    {
+      "path": "server-business/Online/Quest283Transactions/Models.cs",
+      "kind": "modify",
+      "sha256": "e3e39f9074ead92bd9700a347a48c7a133a6bcc3c66cc5bb26a4d122c4d73d12",
+      "gitBlob": "11ce1036ceca7607c99174f66defde1d57af9092",
+      "beforeSha256": "8840c49157341d6050447e1cbb0cb499dbf8bbd0467c1a6eabebd41e8d28202d",
+      "beforeGitBlob": "0c6a5cef609c43c56612fd73796932a3d6120550",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/Quest283Transactions/Models.cs"
+    },
+    {
+      "path": "server-business/Online/Quest283Transactions/Transaction.cs",
+      "kind": "modify",
+      "sha256": "8c87176b334d3f4335da62a59ec891ae92f6afcecbaf7dcc76b7b8ed0219f11c",
+      "gitBlob": "19793f578936020088429f8bbcab9ebb3add7eca",
+      "beforeSha256": "b968009083d79926da93067539341bb0e8853c5de2e26710f800249a9eda428d",
+      "beforeGitBlob": "fecae060c374a6b3c2418e5250821f647f633d93",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/Quest283Transactions/Transaction.cs"
+    },
+    {
+      "path": "shared/Quest283Protocol.cs",
+      "kind": "add",
+      "sha256": "c13a9ca3c96d0d5df3dd46b67932511f49bdd6cc9b8b42748e911724678d2078",
+      "gitBlob": "c61060c882c1f0d5f724f5a6c610d505dc62fb74",
+      "beforeSha256": null,
+      "beforeGitBlob": null,
+      "preimageSource": null
+    },
+    {
+      "path": "shared/Quest283StoryBridge.cs",
+      "kind": "add",
+      "sha256": "d0f7d5bb641078a595f7017659b834b1fb76e80796a5d529d81b2033abf46b4a",
+      "gitBlob": "9b0d842e7b501a54a179334b0f8bb2b8c3ca1a90",
+      "beforeSha256": null,
+      "beforeGitBlob": null,
+      "preimageSource": null
+    },
+    {
+      "path": "shared/StarterStoryProtocol.cs",
+      "kind": "modify",
+      "sha256": "f5e0e8e650719157eefb270c2f6ebb8e561ad97f1dec5d3e047ad8485cf86de9",
+      "gitBlob": "e8e49656e15d474b815acf26c6486e084937a92e",
+      "beforeSha256": "88a73bbe40dbe1d09deea26ce005c7533af72e4c2f82ed6094d45324f29212b6",
+      "beforeGitBlob": "7f0d30a6e8bf3a46d53178590b7273e86ab0c814",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/shared/StarterStoryProtocol.cs"
+    },
+    {
+      "path": "shared/TaskJournalProtocol.cs",
+      "kind": "modify",
+      "sha256": "77e4ba9dc7fd64d3bdce6d126fbdba2c58ea30485c72e8dee69041d549123cd4",
+      "gitBlob": "3319a295a58df7f0b8ee222a6f2c471a93761766",
+      "beforeSha256": "d881d350a70cf0a3485337d2b7e8967f9997511447e40c3b26203a82641f779a",
+      "beforeGitBlob": "e1239213c68ecec58f7f80abda4341e91150695a",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/shared/TaskJournalProtocol.cs"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.UnpublishedRecovery.cs",
+      "kind": "modify",
+      "preimageSource": "quest283-travel-compat-v2-20261009/tree/server-business/Online/BusinessServer.UnpublishedRecovery.cs",
+      "sha256": "4f3db18647e7fa71aacae29b8ef7dd2c32c80aaca20abdab1cc22e8f0e94ef0a",
+      "gitBlob": "bd1e38674d5851dd10060ad39d3e66d3cca17433",
+      "beforeSha256": "79bcd1628eec313feaa178d232640f674da8429e53b13aac1a8548fe72e639b9",
+      "beforeGitBlob": "0c7be0a3c2e029bc0260bf732d03f20366f392c4"
+    }
+  ]
+}

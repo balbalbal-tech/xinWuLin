@@ -1,0 +1,39 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS PATH_RESYNC registered
+PASS PATH_RESYNC created
+ADVENTURE_PRESENTATION_FAILED OutOfMemoryException Exception of type 'System.OutOfMemoryException' was thrown.
+ERROR: System.TimeoutException: main_active phase= reason=
+   at Jianxia2.Client.Business.BusinessMain.<>c__DisplayClass758_0.<<RunPathResyncPoseAcceptance>g__Until|2>d.MoveNext() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:line 16
+--- End of stack trace from previous location ---
+   at Jianxia2.Client.Business.BusinessMain.RunPathResyncPoseAcceptance() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:line 23
+   at Jianxia2.Client.QA.PathResyncPoseProbe._Ready() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/PathResyncPoseProbe.cs:line 8
+   at: void Jianxia2.Client.QA.PathResyncPoseProbe+<_Ready>d__0.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/PathResyncPoseProbe.cs:8)
+   C# backtrace (most recent call first):
+       [0] void Godot.GD.PushError(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:366)
+       [1] void Jianxia2.Client.QA.PathResyncPoseProbe+<_Ready>d__0.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/PathResyncPoseProbe.cs:8)
+       [2] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [3] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [4] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [5] void System.Threading.Tasks.Task.RunContinuations(object)
+       [6] void System.Threading.Tasks.Task.FinishSlow(bool)
+       [7] bool System.Threading.Tasks.Task.TrySetException(object)
+       [8] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetException(System.Exception, System.Threading.Tasks.Task`1[TResult]&)
+       [9] void Jianxia2.Client.Business.BusinessMain+<RunPathResyncPoseAcceptance>d__758.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:23)
+       [10] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [11] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [12] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [13] void System.Threading.Tasks.Task.RunContinuations(object)
+       [14] void System.Threading.Tasks.Task.FinishSlow(bool)
+       [15] bool System.Threading.Tasks.Task.TrySetException(object)
+       [16] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetException(System.Exception, System.Threading.Tasks.Task`1[TResult]&)
+       [17] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass758_0+<<RunPathResyncPoseAcceptance>g__Until|2>d.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:16)
+       [18] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [19] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [20] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [21] void System.Threading.Tasks.Task.RunContinuations(object)
+       [22] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [23] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass758_0+<<RunPathResyncPoseAcceptance>g__Frame|1>d.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:14)
+       [24] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [25] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [26] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)

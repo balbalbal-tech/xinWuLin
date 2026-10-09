@@ -18,7 +18,7 @@ internal static class FactionTravelAssets
         {
             (100, GuideKey, "门派接引人", "npc_10041") => npc.Position == new Vec3(77.80000305175781f, 0, 53.099998474121094f),
             (204, ReturnKey, "净圆", "npc_10048") => npc.Position == new Vec3(73.77429962158203f, 0, 52.20989990234375f),
-            (204, XuanciKey, "玄慈", "npc_10018") => npc.Position == new Vec3(102.88800048828125f, 0, 70.89469909667969f) && !npc.InteractionImplemented,
+            (204, XuanciKey, "玄慈", "npc_10018") => npc.Position == new Vec3(102.88800048828125f, 0, 70.89469909667969f),
             _ => false
         });
     internal static string VerifyMap(string project, AdventureMapProfile profile, CancellationToken stop)

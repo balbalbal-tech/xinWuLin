@@ -11,7 +11,8 @@ internal sealed record Quest283Caller(uint CharacterId, int Generation, string A
 internal enum Quest283Action { Accept, Finish }
 internal sealed record Quest283Result(bool Accepted, bool Saved, string Code, bool WasReplay = false);
 
-// Internal infrastructure only. NOT instantiated by BusinessServer; no opcode.
+// Whole-store transaction; the optional production Host registration supplies
+// real same-gate authority. Internal callers do not gain wire authority.
 // The future host owns one synchronous serialization gate through this call.
 // authorize: CURRENT authenticated selected owner, alive/stopped/no pending combat,
 // no conflicting interaction. contact: server-owned 野叟/玄慈 contact for action.
@@ -38,7 +39,8 @@ internal sealed class Quest283Transaction(
             Quest283Admission.RequireStoreAvailable(store);
             if (action is not (Quest283Action.Accept or Quest283Action.Finish) || request is null ||
                 !OrdinaryGrowthPolicy.RequestValid(request.RequestId) || request.Generation < 1 ||
-                request.ExpectedActorRevision < 1 || request.ExpectedPlayerRevision < 1)
+                request.ExpectedActorRevision < 1 || request.ExpectedPlayerRevision < 1 ||
+                request.HostIntentSha256 is not null && !AdventureInitialPolicy.HashValid(request.HostIntentSha256))
                 return Reject("quest283_request_invalid");
             BusinessStore.Validate(store.State);
             if (caller is null || caller.OwnerToken <= 0 ||
@@ -190,7 +192,7 @@ internal sealed class Quest283Transaction(
             executing = false;
         }
     }
-    private static string FinishEligibility(OnlineState state, StoredAdventurePlayer p, LearningActor a, Quest283Request request, long now)
+    internal static string FinishEligibility(OnlineState state, StoredAdventurePlayer p, LearningActor a, Quest283Request request, long now)
     {
         if (p.Quest283 is null) return "quest283_acceptance_required";
         if (p.Quest283.Completion is not null) return "quest283_already_completed";

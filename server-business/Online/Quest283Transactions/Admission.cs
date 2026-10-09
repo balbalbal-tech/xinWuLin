@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.OrdinaryCrafting;
 using Jianxia2.BusinessHost.OrdinaryGrowth;
@@ -7,7 +8,13 @@ using Jianxia2.BusinessHost.StarterStory;
 
 namespace Jianxia2.BusinessHost.Quest283Transactions;
 
-internal sealed record Quest283Request(string RequestId, int Generation, long ExpectedActorRevision, long ExpectedPlayerRevision);
+internal sealed record Quest283Request(string RequestId, int Generation, long ExpectedActorRevision, long ExpectedPlayerRevision)
+{
+    // Optional registration binding. Null is omitted to preserve the exact old
+    // internal request serialization and every existing receipt/prefix digest.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyOrder(100)] public string? HostIntentSha256 { get; init; }
+}
 internal sealed record Quest283PrerequisiteResult(bool Ready, string Code, PreparedQuest283Prerequisites? Prepared = null);
 
 // An immutable, short-lived input to the future SAME whole-store transaction.
@@ -49,8 +56,8 @@ internal sealed class PreparedQuest283Prerequisites
     }
 }
 
-// Production-project infrastructure only: no BusinessServer construction, opcode,
-// save schema, acceptance, reward, faction write, NPC or map is enabled here.
+// Read-only infrastructure. The separate optional Host registration owns every
+// live permission check; preparation itself grants no NPC or write authority.
 // Unlike Detached283Transition, every accepted input is actual OnlineState and
 // passes the complete BusinessStore validators, including real282 consumption.
 internal static class Quest283Admission
@@ -83,7 +90,8 @@ internal static class Quest283Admission
         {
             RequireStoreAvailable(store);
             if (request is null || !OrdinaryGrowthPolicy.RequestValid(request.RequestId) || request.Generation < 1 ||
-                request.ExpectedActorRevision < 1 || request.ExpectedPlayerRevision < 1)
+                request.ExpectedActorRevision < 1 || request.ExpectedPlayerRevision < 1 ||
+                request.HostIntentSha256 is not null && !AdventureInitialPolicy.HashValid(request.HostIntentSha256))
                 return Reject("quest283_request_invalid");
             var state = store.State;
             BusinessStore.Validate(state);
