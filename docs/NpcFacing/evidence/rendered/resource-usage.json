@@ -1,0 +1,20 @@
+{
+  "exitCode": 0,
+  "reason": "completed",
+  "seconds": 14.559161092001887,
+  "maximumResidentSetKiB": 2454560,
+  "sampledResidentSetKiB": 2455832,
+  "residentSetLimitKiB": 3145728,
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+    "--audio-driver",
+    "Dummy",
+    "--max-fps",
+    "60",
+    "--rendering-method",
+    "gl_compatibility",
+    "--path",
+    "/workspace/scratch/82170c2f696a/npc-facing-parity-candidate-20261009/logs/rendered-r3/runtime/client",
+    "res://QA/NpcFacingProbe.tscn"
+  ]
+}

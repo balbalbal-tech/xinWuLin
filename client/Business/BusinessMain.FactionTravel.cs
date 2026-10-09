@@ -89,6 +89,7 @@ public partial class BusinessMain
             _selected, _cachedBusinessState!.Generation, _adventureMovement!.Session, Time.GetTicksMsec());
         _pending.Add(request.RequestId, new(opcode, _connectionGeneration, _authenticationGeneration, _selected));
         _ = _connection.SendAsync(opcode, request);
+        if (opcode == FactionTravelOp.Open && request is FactionTravelOpenRequest open) FaceDispatchedNpc(open.NpcKey);
     }
     private bool TravelPendingCurrent(TravelPending p) => TravelOwner && p.Connection == _connectionGeneration &&
         p.Authentication == _authenticationGeneration && p.Epoch == _travelEpoch && p.Character == _selected &&

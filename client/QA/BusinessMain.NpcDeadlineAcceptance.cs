@@ -13,7 +13,13 @@ public partial class BusinessMain
         {
             CloseStarterStory(false);_pending.Clear();_selected=7;_authenticated=true;_inAdventure=true;_leaving=false;
             _cachedBusinessState=new(){CharacterId=7,Generation=1,Revision=9,Level=1};_ui.ShowAdventureWorld(_cachedBusinessState);
-            _adventureMovement=new(){CharacterId=7,CharacterGeneration=1,Session="movement",PositionRevision=8,Moving=false,Saved=true};
+            _adventureMovement=new(){CharacterId=7,CharacterGeneration=1,Session="movement",PositionRevision=8,Moving=false,Saved=true,
+                GsMap=100,ClientMap=10025,PolicyId=AdventureEnvelope.MovementPolicy,PolicyVersion=1,NavigationSha256=AdventureEnvelope.NavigationHash};
+            // The published travel gate requires a current descriptor even when
+            // travel is disabled. This legacy deadline fixture omitted it.
+            _travelState=new(){CharacterId=7,Generation=1,PlayerRevision=9,ActorRevision=9,Enabled=false,Saved=true,Phase="disabled",GsMap=100,ClientMap=10025,
+                ProfileId=AdventureEnvelope.MovementPolicy,ProfileRevision=1,ProfileSemanticSha256=FactionTravelContract.QuanzhouSemanticSha256,
+                NavigationSha256=AdventureEnvelope.NavigationHash,MovementSession="movement",MapEpoch="initial"};
             _adventureWorld=new(){Npcs=[new("yesou","野叟","",new Vec3(0,0,0),0,true,true)]};
             _starterStoryView="npc";
             _pendingStarterStory=new(id,op,_starterStoryEpoch,7,1,"movement",8,9,"","yesou",Time.GetTicksMsec());

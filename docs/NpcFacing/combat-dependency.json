@@ -1,0 +1,116 @@
+{
+  "sourceManifestSha256": "170ff708b7e1438e27c09beb29a0c3bf94cd97157aebd11e8c28de9469d0dd08",
+  "productionFiles": 4,
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "kind": "modify",
+      "mode": "100644",
+      "source": "overlay/client/Business/BusinessMain.OrdinaryCombat.cs",
+      "bytes": 22269,
+      "sha256": "341fba8b31be17b1b61b429a0830ad0884e1695dcdb976ceb959b975b4476524",
+      "gitBlob": "c147bba7f983c968f9c137b3b56442df4b6e0de7",
+      "beforeSha256": "5a38540a31fd8a801ff763a7d85b9145fe602ebd93545cc76278a6f40f0e4586",
+      "beforeGitBlob": "b9ca7bbaee82ee1418a467f48549a8ab45fb22fb"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "kind": "modify",
+      "mode": "100644",
+      "source": "overlay/client/Business/BusinessMain.ActiveSkills.cs",
+      "bytes": 15541,
+      "sha256": "14551934c76a2337700a9a7a5784c583a1354eab030d4b237621f66eccc7835f",
+      "gitBlob": "d262d9c8136ab040c02ce57a2e3109f55adfec7d",
+      "beforeSha256": "593107d0f420651d46df300261d40c51933f343001ffed3a75db2519323679b3",
+      "beforeGitBlob": "62748c1a1c1c5a64a2235642315414de39abf756"
+    },
+    {
+      "path": "client/Business/OrdinaryCombatLifeFence.cs",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/client/Business/OrdinaryCombatLifeFence.cs",
+      "bytes": 1506,
+      "sha256": "799e95816d99ea7cf3e15f0cc620c3ffe7f91dd43a2c203dc70042005ca81839",
+      "gitBlob": "f1bc9473992a96f64b700ec1c3aa47005f012e1e",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombatLife.cs",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/client/Business/BusinessMain.OrdinaryCombatLife.cs",
+      "bytes": 1923,
+      "sha256": "e4bfd57750cf9aadfc4d11cf704f304852c05bb4efb8ae3ed365b25ee7a163c5",
+      "gitBlob": "be1984f544853b6d177f6b4fbebeb23da32f9060",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    },
+    {
+      "path": "client/QA/BusinessMain.OrdinaryCombatLifeProbe.cs",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/client/QA/BusinessMain.OrdinaryCombatLifeProbe.cs",
+      "bytes": 17969,
+      "sha256": "481cab02d58a69d8d11c1ab34605844e2ff1894236c37f845596207ec5a5b5f4",
+      "gitBlob": "4c05ad1694ea01837f0485aeae2d3346bba53567",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    },
+    {
+      "path": "client/QA/OrdinaryCombatLifeProbe.cs",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/client/QA/OrdinaryCombatLifeProbe.cs",
+      "bytes": 571,
+      "sha256": "97589d236fd4755743fd4fcf73d32154a3c5ae50f868ad4b1f4f710f51ba88e6",
+      "gitBlob": "c09d12a35c8a2c1ddb9c167a3a3d8ee90f72978f",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    },
+    {
+      "path": "client/QA/OrdinaryCombatLifeProbe.tscn",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/client/QA/OrdinaryCombatLifeProbe.tscn",
+      "bytes": 190,
+      "sha256": "8e59005b1a85192dbd055b080ebf11c4f4d8dcaeb33dee35955e1715a5e14e3d",
+      "gitBlob": "b3ff48b851a5fe24a938f35d36e7fa66f1e83f5e",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    },
+    {
+      "path": "client/QA/GameUi.OrdinaryCombatLifeProbe.cs",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/client/QA/GameUi.OrdinaryCombatLifeProbe.cs",
+      "bytes": 587,
+      "sha256": "4eaf2ca54eff7682a5de3ab42fcf3d7d50e0cacba51f83b65bc8eb3e1376f64d",
+      "gitBlob": "c5fe62e8111d3683ff02eb461e277eeac6d6da13",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    },
+    {
+      "path": "tests/OrdinaryCombatLifeFence/OrdinaryCombatLifeFence.csproj",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/tests/OrdinaryCombatLifeFence/OrdinaryCombatLifeFence.csproj",
+      "bytes": 344,
+      "sha256": "b81dd7832dca3778dacb71b268c8408d8bc5f1adb055b1b1401f6ec17aca456a",
+      "gitBlob": "d822859fb55ba15d72dd480567b8b042d930e0ac",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    },
+    {
+      "path": "tests/OrdinaryCombatLifeFence/Program.cs",
+      "kind": "add",
+      "mode": "100644",
+      "source": "overlay/tests/OrdinaryCombatLifeFence/Program.cs",
+      "bytes": 2387,
+      "sha256": "2fd0feb9b22adf9cc4d06bcdb7b1c16befa3540113f9a620dac47f52db0be4e3",
+      "gitBlob": "16c31e99b728fc22cb29ae7a901284fcfe67c216",
+      "beforeSha256": null,
+      "beforeGitBlob": null
+    }
+  ]
+}

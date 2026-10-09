@@ -175,7 +175,9 @@ public partial class BusinessMain
         if (pending?.Opcode == StarterStoryOp.StateRequest && _starterStoryView == "npc" && _starterNpcIntent.Length > 0 && reply.State is { } current)
         {
             string key = _starterNpcIntent; _starterNpcIntent = "";
-            Send(StarterStoryOp.Open, new StarterStoryOpenRequest { NpcKey = key, ExpectedRevision = current.Revision }); return;
+            Send(StarterStoryOp.Open, new StarterStoryOpenRequest { NpcKey = key, ExpectedRevision = current.Revision });
+            if (_pendingStarterStory is { Opcode: StarterStoryOp.Open } sent && sent.NpcKey == key) FaceDispatchedNpc(key);
+            return;
         }
         if (_starterStoryView == "npc")
         {

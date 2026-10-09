@@ -82,7 +82,7 @@ public partial class ActorView : Node3D
             return; // Authority snapshots cannot also advance predicted presentation.
         }
         var delta=point-DesiredPosition;
-        if(_snapshotMotion is null&&_initializedPosition&&!snap&&delta.LengthSquared()>.00002f){_desiredHeading=Mathf.Atan2(-delta.X,-delta.Z);}
+        if(!dead&&MovementMayFace&&_snapshotMotion is null&&_initializedPosition&&!snap&&delta.LengthSquared()>.00002f){_desiredHeading=Mathf.Atan2(-delta.X,-delta.Z);}
         DesiredPosition=point;_moving=moving;
         _snapshotMotion?.Push(new(point.X,point.Y,point.Z),moving,snap||dead);
         if(!_initializedPosition||snap||Position.DistanceSquaredTo(point)>100)Position=point;_initializedPosition=true;
@@ -117,7 +117,7 @@ public partial class ActorView : Node3D
     public void SetSourceHeading(float degrees)
     {
         if(!float.IsFinite(degrees))throw new InvalidDataException("Nonfinite source heading");
-        SourceHeadingDegrees=degrees;_heading=_desiredHeading=-Mathf.DegToRad(degrees);_facing.Rotation=new Vector3(0,_heading,0);
+        _npcFacingOwner=null;SourceHeadingDegrees=degrees;_heading=_desiredHeading=-Mathf.DegToRad(degrees);_facing.Rotation=new Vector3(0,_heading,0);
     }
     public void SetSourceScale(float scale)
     {
@@ -222,14 +222,16 @@ public partial class ActorView : Node3D
     {if(n is Skeleton3D s)return s;foreach(var c in n.GetChildren()){var found=FindSkeleton(c);if(found is not null)return found;}return null;}
     public void SetSelected(bool selected){if(_ring is not null)_ring.Visible=selected&&!Dead;}
     public void Action(string action,double duration=.55){if(Dead)return;_actionTime=duration;Play(action);}
-    public void FacePoint(Vector3 p){var d=p-Position;if(d.LengthSquared()>.001f)_desiredHeading=Mathf.Atan2(-d.X,-d.Z);}
+    public void FacePoint(Vector3 p){_npcFacingOwner=null;var d=p-Position;if(d.LengthSquared()>.001f)_desiredHeading=Mathf.Atan2(-d.X,-d.Z);}
     public override void _Process(double delta)
     {
         if(_predictedMotion is not null)
         {
-            var pose=_predictedMotion(delta,checked((long)Engine.GetProcessFrames()));
+            var before=Position;var pose=_predictedMotion(delta,checked((long)Engine.GetProcessFrames()));
             Position=pose.Position;_initializedPosition=true;_moving=pose.Moving&&!Dead;
-            if(pose.Direction.LengthSquared()>1e-10f)
+            // Retained idle route tangents have no heading ownership. Include
+            // actual displacement so the final arrival frame still turns.
+            if(MovementMayFace&&(pose.Moving||Position.DistanceSquaredTo(before)>1e-10f)&&pose.Direction.LengthSquared()>1e-10f)
                 _heading=_desiredHeading=Mathf.Atan2(-pose.Direction.X,-pose.Direction.Z);
         }
         else if(_snapshotMotion is not null)
@@ -237,7 +239,7 @@ public partial class ActorView : Node3D
             var before=Position;var point=_snapshotMotion.Step(delta);Position=new(point.X,point.Y,point.Z);
             var tangent=Position-before;tangent.Y=0;
             _moving=_snapshotMotion.WantsLocomotion&&!Dead;
-            if(tangent.LengthSquared()>1e-10f)
+            if(MovementMayFace&&tangent.LengthSquared()>1e-10f)
             {
                 // The reflected original forward axis is -Z. Follow the actual
                 // rendered segment, never the unreceived final destination.
@@ -245,7 +247,7 @@ public partial class ActorView : Node3D
             }
         }
         else Position=Position.Lerp(DesiredPosition,Mathf.Min(1,(float)delta*14));
-        _heading=Mathf.LerpAngle(_heading,_desiredHeading,Mathf.Min(1,(float)delta*12));if(_facing is not null)_facing.Rotation=new Vector3(0,_heading,0);
+        if(!Dead)_heading=Mathf.LerpAngle(_heading,_desiredHeading,Mathf.Min(1,(float)delta*12));if(_facing is not null)_facing.Rotation=new Vector3(0,_heading,0);
         if(_trainingPlayback||SourceSkillHoldsAnimation)return;
         if(_actionTime>0){_actionTime-=delta;return;}if(!Dead)Play(_moving?"run":"idle");
     }

@@ -1,0 +1,47 @@
+{
+  "status": "approved_for_exact_reviewed_source_publication",
+  "reviewedSourceManifestSha256": "ea292dc29ca59c74be2f916140e9d60fdd52932973c73634b252a21b7ecd53ab",
+  "reviewReportSha256": "9cec98f6e0ba97d9fc545186fa39e3aca57fdf6a0e744f73c0125c217457f003",
+  "baseCommit": "988d9bb3dc72fc0591bdda8478485bfb7ccf1d45",
+  "combatDependencyManifestSha256": "170ff708b7e1438e27c09beb29a0c3bf94cd97157aebd11e8c28de9469d0dd08",
+  "headless": {
+    "clientBuildWarnings": 0,
+    "clientBuildErrors": 0,
+    "lifeTestBuildWarnings": 0,
+    "lifeTestBuildErrors": 0,
+    "npcFacing": 142,
+    "npcApproach": 57,
+    "npcPathOwnership": 159,
+    "npcDeadline": 32,
+    "travelGate": 67,
+    "avatar701": 115,
+    "combatLifePure": 20,
+    "combatLifeCompactTcp": 41,
+    "combatLifeNativeTcp": 69
+  },
+  "rendered": {
+    "checks": 148,
+    "actualCloudDesktop": true,
+    "sourceAndBinariesIdenticalToHeadless": true,
+    "threeUneditedScreenshotsIndependentlyInspected": true,
+    "screenshotsPublished": false,
+    "substituteShaolinTexturePublished": false,
+    "originalPixelEquivalence": "unverified"
+  },
+  "redRegressions": {
+    "menuIdleAndDraining": true,
+    "confirmedIdle500ms": true,
+    "exact5000msUnpolledHandleToOpen": true
+  },
+  "maxRssKiB": {
+    "headless": 2245736,
+    "gui": 2454560,
+    "sampledGui": 2455832,
+    "limit": 3145728
+  },
+  "liveHost": false,
+  "serverGameplayRuleChanges": false,
+  "soundI022": "not implemented: exact resource unverified",
+  "earlierExit137": "retained as environmental termination, exact cause unestablished; not counted as success",
+  "publicationScope": "12 exact reviewed source/QA files plus the individually enumerated real text documentation/evidence in the release manifest"
+}
