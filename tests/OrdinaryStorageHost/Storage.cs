@@ -78,7 +78,8 @@ internal sealed partial class StarterTownSuite
             await Reject(f,c,OrdinaryStorageOp.Transfer,crossing,"storage_session_stale");
             var westState=await StorageOpen(c);Check(westState.Stored.Count==state.Stored.Count,"north and west share the same24-slot contents");
             var westIntent=StorageIntent(westState,loaf,true);
-            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);
+            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.EastKey);
+            CheckEastMenu(await Open(c,OrdinaryStorageNpcIdentity.EastKey));
             await Reject(f,c,OrdinaryStorageOp.Transfer,westIntent,"storage_session_stale");
             state=await StorageOpen(c);
             var p=f.Host.Store.State.AdventurePlayers[id];Check(state.Stored.Count==0&&state.Depositable.Any(x=>x.InstanceId==loaf),"earned-only inventory begins with empty box and eligible real crafted loaf");
@@ -99,7 +100,7 @@ internal sealed partial class StarterTownSuite
             await RejectUnknownStorageFields(f,c,OrdinaryStorageOp.Transfer,StorageIntent(state,loaf,true));
             var stale=StorageIntent(state,loaf,true);state=await StorageOpen(c);await Reject(f,c,OrdinaryStorageOp.Transfer,stale,"storage_session_stale");
             if(detailed)await StorageOwnerBoundaries(f,c,credentials,id,state,loaf);
-            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);
+            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.EastKey);
             state=await StorageOpen(c);
             foreach(long reward in state.Depositable.Where(x=>x.InstanceId!=loaf).Select(x=>x.InstanceId).ToArray())
             {
@@ -110,9 +111,22 @@ internal sealed partial class StarterTownSuite
             deposit=StorageIntent(state,loaf,true);
             await f.Fault(c,true);try{await Reject(f,c,OrdinaryStorageOp.Transfer,deposit,"storage_save_failed");}finally{await f.Fault(c,false);}
             state=await Transfer(f,c,deposit);Check(state.Stored.Single().InstanceId==loaf,"same failed intent succeeds once after BeforeReplace repaired");
+            foreach(var keeper in new[]{OrdinaryStorageNpcIdentity.NorthKey,OrdinaryStorageNpcIdentity.WestKey,OrdinaryStorageNpcIdentity.EastKey})
+            {
+                var previous=StorageIntent(state,loaf,false);await WalkNpc(f,c,keeper);
+                await Reject(f,c,OrdinaryStorageOp.Transfer,previous,"storage_session_stale");
+                state=await StorageOpen(c);
+                Check(state.Stored.Count(i=>i.InstanceId==loaf)==1&&state.Depositable.All(i=>i.InstanceId!=loaf),"east deposited exact singleton shared by keeper:"+keeper);
+            }
             string before=f.StateJson();byte[] disk=File.ReadAllBytes(f.StoreFile);
             var replay=(await c.Call(OrdinaryStorageOp.Transfer,deposit)).Json<OrdinaryStorageReply>();
             Check(replay.Accepted&&replay.WasReplay&&f.StateJson()==before&&disk.SequenceEqual(File.ReadAllBytes(f.StoreFile)),"identical wire deposit replay leaves live and durable bytes unchanged");
+            Check(replay.State is {} replayState&&replayState.Session==state.Session&&replayState.PlayerRevision==state.PlayerRevision,"durable replay retains the current east session and position-bound revision");
+            await Reject(f,c,OrdinaryStorageOp.Transfer,StorageIntent(state,loaf,false) with{Session=deposit.Session},"storage_session_stale");
+            await WalkNpc(f,c,"restaurant");
+            await Reject(f,c,OrdinaryStorageOp.Transfer,deposit,"storage_keeper_out_of_range");
+            await Reject(f,c,OrdinaryStorageOp.Transfer,StorageIntent(state,loaf,false),"storage_keeper_out_of_range");
+            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.EastKey);state=await StorageOpen(c);
             await Reject(f,c,OrdinaryStorageOp.Transfer,deposit with{Deposit=false},"request_id_payload_conflict","storage_request_id_conflict");
             await Reject(f,c,OrdinaryStorageOp.Transfer,StorageIntent(state,loaf,true),"storage_item_not_in_bag");
             canonicalItems=JsonSerializer.Serialize(f.Host.Store.State.AdventurePlayers[id].Inventory.Items,BusinessStore.Json);

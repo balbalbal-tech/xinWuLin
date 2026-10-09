@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "locator": {
+    "locatorIndex": 10,
+    "name": "物品保管人东",
+    "x": 1554,
+    "y": 3075,
+    "representedAcrossGenders": false
+  },
+  "sameThreeStationScriptBlob": "29eaa606084eae7996e505e07d4979618165c917",
+  "sameDecodedConnectorScript": true,
+  "globalMainNewBlob": "cc15b29d87de27a7c54bd319f30709e82a712d01",
+  "displayExportCommit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+  "displayExportSha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+  "modelClosure": [
+    {
+      "path": "client/assets/characters/npc_10076.gltf",
+      "bytes": 51298,
+      "sha256": "59db66e3f1b96d794633006efa751eac350d23b186347d51231fe86a44cecc19",
+      "matched": true
+    },
+    {
+      "path": "client/assets/characters/npc_10076.bin",
+      "bytes": 155628,
+      "sha256": "e4080e589f2ff08488c7bcb1f0f997d44d1d7c8a5ddca4de642c0bf0b071e6ec",
+      "matched": true
+    },
+    {
+      "path": "client/assets/characters/textures/6440fd582250b7ea.png",
+      "bytes": 57146,
+      "sha256": "6440fd582250b7ea961ef22ef9ea8fb9f76931e49f6607e142899d72f54c8282",
+      "matched": true
+    }
+  ],
+  "sourceMapping": "Explicit east name and entry; not model or nearest-point inference",
+  "sourceRuleBoundary": "worlddb-derived display-only; GS script establishes service family; no old GS execution",
+  "policy": "Existing NEW279/24-singleton; original805/level10/10tails not restored",
+  "displayIdentity": {
+    "name": "物品保管人（东）",
+    "spawnId": 24866,
+    "entryId": 1445,
+    "modelId": 4122,
+    "resource": "npc_10076",
+    "position": [
+      108.71700286865234,
+      0,
+      36.324798583984375
+    ],
+    "heading": 180
+  },
+  "navigation": {
+    "display": [
+      108.71700286865234,
+      36.324798583984375
+    ],
+    "polygons": [
+      1569
+    ],
+    "spawnPolygons": [
+      1054
+    ],
+    "minimumPortals": 35,
+    "gsLocatorProjection": [
+      108.59599975585937,
+      35.60060043334961
+    ],
+    "locatorDisplayDistance": 0.7342375056399669,
+    "note": "static containment/connectivity only; C# TryPlan and real movement pending"
+  },
+  "eastScriptUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E6%B1%9F%E5%8D%97%E5%8C%BA/%E6%B3%89%E5%B7%9E/npc/%E7%89%A9%E5%93%81%E4%BF%9D%E7%AE%A1%E4%BA%BA%E4%B8%9C.lua"
+}

@@ -48,6 +48,8 @@ internal sealed partial class StarterTownSuite
                 var north=await Open(c,OrdinaryStorageNpcIdentity.NorthKey);
                 CheckNorthMenu(north);
                 await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"storage_locked");
+                await WalkNpc(f,c,OrdinaryStorageNpcIdentity.EastKey);var east=await Open(c,OrdinaryStorageNpcIdentity.EastKey);CheckEastMenu(east);
+                await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"storage_locked");
             }
             await WalkNpc(f,c,"storage");await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),gender=="female"?"storage_not_enabled":"storage_locked");
             var story=await OrdinaryChain(f,c,gender);story=await Story(c,StarterStoryOp.Accept,Intent(story,273));Check(story.Accepted,"genuine accept273");
@@ -110,6 +112,9 @@ internal sealed partial class StarterTownSuite
                 await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);var north=await Open(c,OrdinaryStorageNpcIdentity.NorthKey);
                 CheckNorthMenu(north);
                 await Reject(f,c,StarterStoryOp.Finish,Intent(north,278),"starter_wrong_npc");
+                await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"storage_locked");
+                await WalkNpc(f,c,OrdinaryStorageNpcIdentity.EastKey);var east=await Open(c,OrdinaryStorageNpcIdentity.EastKey);CheckEastMenu(east);
+                await Reject(f,c,StarterStoryOp.Finish,Intent(east,278),"starter_wrong_npc");
                 await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"storage_locked");
             }
             await WalkNpc(f,c,"storage");story=await Open(c,"storage");CheckSourceMenu(story,actorName);story=await Story(c,StarterStoryOp.Finish,Intent(story,278));

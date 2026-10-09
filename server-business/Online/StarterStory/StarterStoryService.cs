@@ -56,6 +56,9 @@ internal sealed partial class StarterStoryService
         if (NorthStorageEnabled && (!AdventureNavigation.TryQuantize(OrdinaryStorageNpcIdentity.NorthPosition.X, OrdinaryStorageNpcIdentity.NorthPosition.Z, out var north) ||
             !navigation.Contains(north) || !navigation.TryPlan(AdventureNavigation.NewSpawn, OrdinaryStorageNpcIdentity.NorthPosition.X,
                 OrdinaryStorageNpcIdentity.NorthPosition.Z, out _, out _))) throw new InvalidDataException("north_storage_anchor_unreachable");
+        if (NorthStorageEnabled && (!AdventureNavigation.TryQuantize(OrdinaryStorageNpcIdentity.EastPosition.X, OrdinaryStorageNpcIdentity.EastPosition.Z, out var east) ||
+            !navigation.Contains(east) || !navigation.TryPlan(AdventureNavigation.NewSpawn, OrdinaryStorageNpcIdentity.EastPosition.X,
+                OrdinaryStorageNpcIdentity.EastPosition.Z, out _, out _))) throw new InvalidDataException("east_storage_anchor_unreachable");
         if (catalog.Novice is null && state.AdventurePlayers.Values.Any(p=>p.NoviceHunting is not null))throw new InvalidDataException("novice_catalog_required_for_existing_state");
         if (catalog.Training is null && state.AdventurePlayers.Values.Any(p => p.StarterTraining is not null))
             throw new InvalidDataException("starter_training_catalog_required_for_existing_state");
@@ -77,18 +80,27 @@ internal sealed partial class StarterStoryService
         OrdinaryStorageNpcIdentity.NorthSpawnId, OrdinaryStorageNpcIdentity.NorthEntryId, OrdinaryStorageNpcIdentity.Model,
         OrdinaryStorageNpcIdentity.NorthPosition, OrdinaryStorageNpcIdentity.Heading, 1.3504020601085944,
         "Explicitly named original Unity north display; NEW GS100 semantic contact, not native GS spawn proof");
+    private static readonly AdventureNavigationNpc EastStorageNpc = new(OrdinaryStorageNpcIdentity.EastKey,
+        OrdinaryStorageNpcIdentity.EastName, OrdinaryStorageNpcIdentity.EastGsHintX, OrdinaryStorageNpcIdentity.EastGsHintY,
+        OrdinaryStorageNpcIdentity.EastSpawnId, OrdinaryStorageNpcIdentity.EastEntryId, OrdinaryStorageNpcIdentity.Model,
+        OrdinaryStorageNpcIdentity.EastPosition, OrdinaryStorageNpcIdentity.Heading, 0.7342375056399669,
+        "Explicitly named original Unity east display; NEW GS100 semantic contact, not native GS spawn proof");
     private IReadOnlyList<AdventureNavigationNpc> WithStorageNpc(IReadOnlyList<AdventureNavigationNpc> npcs) =>
-        NorthStorageEnabled ? npcs.Append(NorthStorageNpc).ToArray() : npcs;
+        NorthStorageEnabled ? npcs.Append(NorthStorageNpc).Append(EastStorageNpc).ToArray() : npcs;
     internal IReadOnlyList<AdventureNavigationNpc> NpcBindings => WithStorageNpc(BaseNpcBindings);
     internal IReadOnlyList<AdventureNavigationNpc> NpcBindingsFor(string gender) => WithStorageNpc(BaseNpcBindingsFor(gender));
     // Service-only menu capability. No synthetic quest and no task endpoint alias.
-    internal bool CanOpenNpc(string key) => OffersNpc(key) || NorthStorageEnabled && key == OrdinaryStorageNpcIdentity.NorthKey;
+    internal bool CanOpenNpc(string key) => OffersNpc(key) || NorthStorageEnabled && (key is OrdinaryStorageNpcIdentity.NorthKey or OrdinaryStorageNpcIdentity.EastKey);
     private bool CanContactNorthStorage(AdventurePosition position, string key) => NorthStorageEnabled && key == OrdinaryStorageNpcIdentity.NorthKey &&
         navigation.Contains(position) && AdventureNavigation.TryQuantize(NorthStorageNpc.Position.X, NorthStorageNpc.Position.Z, out var target) &&
         AdventureNavigation.Distance(AdventureNavigation.Project(position), NorthStorageNpc.Position) <= AdventureNavigation.InteractionRadius &&
         navigation.ContainsSegment(position, target);
+    private bool CanContactEastStorage(AdventurePosition position, string key) => NorthStorageEnabled && key == OrdinaryStorageNpcIdentity.EastKey &&
+        navigation.Contains(position) && AdventureNavigation.TryQuantize(EastStorageNpc.Position.X, EastStorageNpc.Position.Z, out var target) &&
+        AdventureNavigation.Distance(AdventureNavigation.Project(position), EastStorageNpc.Position) <= AdventureNavigation.InteractionRadius &&
+        navigation.ContainsSegment(position, target);
     internal bool CanContactStorage(AdventurePosition position) => storageEnabled &&
-        (CanContact(position, OrdinaryStorageNpcIdentity.WestKey) || CanContactNorthStorage(position, OrdinaryStorageNpcIdentity.NorthKey));
+        (CanContact(position, OrdinaryStorageNpcIdentity.WestKey) || CanContactNorthStorage(position, OrdinaryStorageNpcIdentity.NorthKey) || CanContactEastStorage(position, OrdinaryStorageNpcIdentity.EastKey));
     internal bool NoviceHuntingEnabled => catalog.Novice is not null;
     internal bool CityTourEnabled => catalog.CityTour is not null;
     internal bool StarterTrainingEnabled => catalog.Training is not null;
@@ -96,7 +108,7 @@ internal sealed partial class StarterStoryService
     internal bool CanContact(AdventurePosition position, string key) => navigation.CanContact(position, key) ||
         catalog.CityTour is not null && CityTourContacts.CanContact(navigation, position, key) ||
         catalog.Town is not null && StarterTownContacts.CanContact(navigation, position, key) ||
-        catalog.Novice is not null && NoviceContacts.CanContact(navigation, position, key) || CanContactNorthStorage(position, key);
+        catalog.Novice is not null && NoviceContacts.CanContact(navigation, position, key) || CanContactNorthStorage(position, key) || CanContactEastStorage(position, key);
 
     internal StarterStoryReply Accept(StarterStoryCaller caller, string npcKey, int taskId, long expectedRevision) =>
         Execute(caller, expectedRevision, (player, actor) => AcceptCode(player, actor, npcKey, taskId), (next, player, actor, effects) =>

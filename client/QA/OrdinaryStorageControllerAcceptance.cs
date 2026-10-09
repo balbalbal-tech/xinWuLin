@@ -38,6 +38,17 @@ public partial class BusinessMain
         Check(_ordinaryStorageState==before,"north_replay_without_north_contact_rejected");
         Setup();_storageNpcKey=OrdinaryStorageNpcIdentity.NorthKey;RetireOrdinaryStorage();
         Check(_storageNpcKey.Length==0,"closing_north_view_retires_keeper_identity");
+        Setup();_storageNpcKey=OrdinaryStorageNpcIdentity.EastKey;
+        _adventureWorld=new(){Npcs=[new(OrdinaryStorageNpcIdentity.EastKey,OrdinaryStorageNpcIdentity.EastName,OrdinaryStorageNpcIdentity.Model,OrdinaryStorageNpcIdentity.EastPosition,180,true,true)]};
+        Check(StorageContact,"east_open_view_uses_exact_keeper_contact");
+        Inject(reply);Check(Matches(after)&&StorageFresh,"east_owned_saved_reply_commits_snapshot");
+        Setup();_storageNpcKey=OrdinaryStorageNpcIdentity.EastKey;
+        Check(!StorageContact,"east_open_view_cannot_borrow_west_contact");
+        _adventureWorld=new(){Npcs=[new(OrdinaryStorageNpcIdentity.NorthKey,OrdinaryStorageNpcIdentity.NorthName,OrdinaryStorageNpcIdentity.Model,OrdinaryStorageNpcIdentity.NorthPosition,180,true,true)]};
+        Check(!StorageContact,"east_open_view_cannot_borrow_north_contact");
+        Inject(reply with{WasReplay=true,State=after with{Session=new string('b',32)}});
+        Check(_ordinaryStorageState==before,"east_replay_without_east_contact_rejected");
+        RetireOrdinaryStorage();Check(_storageNpcKey.Length==0,"closing_east_view_retires_keeper_identity");
         Setup();var held=_pendingOrdinaryStorage;TransferOrdinaryStorage(before,item,true);TransferOrdinaryStorage(before,item,false);Check(ReferenceEquals(held,_pendingOrdinaryStorage)&&_pending.Count==1,"repeat_clicks_never_queue_extra_intents");
         Setup();Inject(reply);Check(Matches(after)&&_pendingOrdinaryStorage is null&&StorageFresh,"owned_saved_reply_commits_snapshot");
         Inject(reply);Check(Matches(after)&&_pendingOrdinaryStorage is null,"duplicate_reply_cannot_reacquire");

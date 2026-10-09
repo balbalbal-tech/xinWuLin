@@ -17,15 +17,16 @@ internal sealed partial class StarterTownSuite
     private async Task NorthWorldContract(TrainingHostFixture fixture,TrainingHostWire client,string gender,bool enabled)
     {
         var world=await TrainingHostFixture.World(client);
-        Check(world.Npcs.Count==(enabled?16:15),"finite normal world count with storage mode:"+enabled);
+        Check(world.Npcs.Count==(enabled?17:15),"finite normal world count with storage mode:"+enabled);
         Check(world.Npcs.Count(n=>n.Key==OrdinaryStorageNpcIdentity.NorthKey)==(enabled?1:0),"north only when actual storage service enabled");
         Check(!world.Npcs.Any(n=>n.Key==(gender=="female"?"mens-clothing":"womens-clothing")),"gender shop policy preserved");
-        Check(WireJson.Encode(world).Length<FrameCodec.MaxPayload,"16 NPC snapshot remains within existing wire byte budget");
+        Check(WireJson.Encode(world).Length<FrameCodec.MaxPayload,"17 NPC snapshot remains within existing wire byte budget");
         bool Decode(AdventureWorldState w)=>AdventureEnvelope.TryWorld(new(AdventureOp.World,WireJson.Encode(w)),out _);
         Check(Decode(world),"production world accepted");
+        await EastWorldContract(fixture,client,world,enabled);
         // Existing base-five validation previously admitted renamed/re-keyed actors.
         // Both15 and16 snapshots must reject complete-identity corruption.
-        foreach(var bounded in enabled?new[]{world,world with{Npcs=world.Npcs.Where(n=>n.Key!=OrdinaryStorageNpcIdentity.NorthKey).ToArray()}}:new[]{world})
+        foreach(var bounded in enabled?new[]{world,world with{Npcs=world.Npcs.Where(n=>n.Key!=OrdinaryStorageNpcIdentity.EastKey).ToArray()},world with{Npcs=world.Npcs.Where(n=>n.Key!=OrdinaryStorageNpcIdentity.NorthKey&&n.Key!=OrdinaryStorageNpcIdentity.EastKey).ToArray()}}:new[]{world})
         {
             var basics=bounded.Npcs.Where(n=>n.Key is "yesou" or "weapons" or "wang-ye-wei" or "xia-jie" or "li-feng-shou").ToArray();
             Check(basics.Length==5&&Decode(bounded),"base-five exact identities valid in count"+bounded.Npcs.Count);
@@ -51,13 +52,13 @@ internal sealed partial class StarterTownSuite
         Check(north.ModelResource==west.ModelResource&&StarterTownNpcAssets.SourceSpawnId(north)==24852&&StarterTownNpcAssets.SourceSpawnId(west)==24881,"same model retains two distinct source spawn identities");
         Check(fixture.Navigation.TryPlan(AdventureNavigation.NewSpawn,north.Position.X,north.Position.Z,out var plan,out var code)&&plan is not null,"real bounded native navigation plan to north:"+code);
         AdventureWorldState Replace(AdventureVisibleNpc value)=>world with{Npcs=world.Npcs.Select(n=>n.Key==north.Key?value:n).ToArray()};
-        Check(!Decode(world with{Npcs=world.Npcs.Append(north with{Key="unknown17"}).ToArray()}),"seventeenth NPC rejected");
+        Check(!Decode(world with{Npcs=world.Npcs.Append(north with{Key="unknown18"}).ToArray()}),"eighteenth NPC rejected");
         Check(!Decode(Replace(north with{Key="unknown-north"})),"unregistered north identity rejected");
         Check(!Decode(Replace(north with{Key=west.Key})),"duplicate keeper key rejected");
         Check(!Decode(Replace(north with{Name=west.Name})),"wrong north display name rejected");
         Check(!Decode(Replace(north with{Position=west.Position})),"wrong north display anchor rejected");
         Check(!Decode(Replace(north with{ModelResource="npc_10115"})),"wrong north model rejected");
         Check(!Decode(Replace(north with{HeadingDegrees=270})),"wrong north heading rejected");
-        Check(Decode(world with{Npcs=world.Npcs.Where(n=>n.Key!=north.Key).ToArray()}),"existing15 NPC wire remains accepted");
+        Check(Decode(world with{Npcs=world.Npcs.Where(n=>n.Key!=north.Key&&n.Key!=OrdinaryStorageNpcIdentity.EastKey).ToArray()}),"existing15 NPC wire remains accepted");
     }
 }

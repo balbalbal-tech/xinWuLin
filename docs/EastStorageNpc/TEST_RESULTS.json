@@ -1,0 +1,67 @@
+{
+  "baseCommit": "5579c35de3214b486d7ad7f64faa73b82f6991e5",
+  "status": "scoped candidate passed; not published",
+  "productionFiles": 6,
+  "testFiles": 8,
+  "hostBuild": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "clientBuild": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "tcp": {
+    "passed": true,
+    "assertions": 13584,
+    "movements": 101,
+    "storageTransfers": 520,
+    "coldStorageReplays": 4,
+    "storageCapacity": 24,
+    "storageHistoryLimit": 512,
+    "actualGenders": [
+      "male",
+      "female"
+    ],
+    "importedState": false,
+    "oldGsExecuted": false
+  },
+  "controller": {
+    "passed": true,
+    "checks": 52,
+    "headless": true,
+    "renderedNpcAcceptance": false
+  },
+  "compatibility": {
+    "LiveRabbitHost": "compile only passed0warnings0errors",
+    "OrdinaryCombatHost": "compile only passed0warnings0errors"
+  },
+  "testInputs": {
+    "files": 771,
+    "sha256": "52ab25ccae9dab77c872e75c78f0fa1ddda5f540d3d19814cfe3be3209164793"
+  },
+  "exceptionCoverage": [
+    "three distinct same-model identities",
+    "15/16 snapshots compatible;17 finite;18 rejected",
+    "remote menu refused",
+    "279 locked before genuine completion",
+    "task278 east completion refused",
+    "cross-station old sessions refused",
+    "saved receipt replay preserves live/disk/current session",
+    "old session cannot authorize new transfer",
+    "receipt replay and new transfer both refused away from a keeper",
+    "save failure/retry/duplicate/cold restart/capacity"
+  ],
+  "preservation": {
+    "AdventureView": "unchanged",
+    "sourceTaskCatalogs": "unchanged",
+    "skillAndPathCode": "unchanged",
+    "all19PublishedRunLoopFiles": "unchanged",
+    "newModelResources": false
+  },
+  "policy": "NEW genuine279 unlock and24-singleton retained; original805/level10/10tails/password/revival chain not restored",
+  "remoteBaseProof": "5579 commit parent701; all26 published north git blobs match preserved before-images",
+  "remainingGate": "publisher current remote preimages and CAS; actual pixels not verified"
+}

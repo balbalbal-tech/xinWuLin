@@ -154,7 +154,7 @@ internal sealed class TrainingHostFixture : IAsyncDisposable
     {
         var packet=await client.Call(AdventureOp.WorldRequest,new EmptyRequest());
         if(!Jianxia2.Client.Business.AdventureEnvelope.TryWorld(packet,out var world))throw new InvalidOperationException("novice_production_world_decoder");
-        if(world.Npcs.Count!=Jianxia2.BusinessHost.NoviceHunting.NoviceContacts.ForGender(world.Self.Gender).Count+(world.Npcs.Any(n=>n.Key==OrdinaryStorageNpcIdentity.NorthKey)?1:0))throw new InvalidOperationException("novice_world_catalog_count");
+        if(world.Npcs.Count!=Jianxia2.BusinessHost.NoviceHunting.NoviceContacts.ForGender(world.Self.Gender).Count+(world.Npcs.Any(n=>n.Key==OrdinaryStorageNpcIdentity.NorthKey)?1:0)+(world.Npcs.Any(n=>n.Key==OrdinaryStorageNpcIdentity.EastKey)?1:0))throw new InvalidOperationException("novice_world_catalog_count");
         if(world.Npcs.Count==15) {var invalid=world with{Npcs=world.Npcs.Append(world.Npcs[0] with{Key="unexpected16"}).ToArray()};if(Jianxia2.Client.Business.AdventureEnvelope.TryWorld(new(AdventureOp.World,WireJson.Encode(invalid)),out _))throw new InvalidOperationException("novice_world16_admitted");}
         return world;
     }

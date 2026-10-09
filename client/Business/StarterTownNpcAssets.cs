@@ -37,13 +37,16 @@ internal static class StarterTownNpcAssets
         return Files.Skip(range.Offset).Take(range.Count).Select(f => (f.Path["assets/characters/".Length..], f.Bytes, f.Sha256)).ToArray();
     }
     internal static bool IsTownModel(string model) => model is "npc_10076" or "npc_10104" or "npc_10115" or "npc_10132";
-    internal static uint SourceSpawnId(AdventureVisibleNpc npc) => npc.Key == OrdinaryStorageNpcIdentity.NorthKey
+    internal static uint SourceSpawnId(AdventureVisibleNpc npc) => npc.Key == OrdinaryStorageNpcIdentity.EastKey
+        ? OrdinaryStorageNpcIdentity.IsEastDisplay(npc) ? OrdinaryStorageNpcIdentity.EastSpawnId : throw new InvalidDataException("east_storage_npc_identity")
+        : npc.Key == OrdinaryStorageNpcIdentity.NorthKey
         ? OrdinaryStorageNpcIdentity.IsNorthDisplay(npc) ? OrdinaryStorageNpcIdentity.NorthSpawnId : throw new InvalidDataException("north_storage_npc_identity")
         : SourceSpawnId(npc.ModelResource);
     internal static uint SourceSpawnId(string model) => model switch
     { "npc_10076" => 24881u, "npc_10104" => 24873u, "npc_10115" => 24869u, "npc_10132"=>24870u, _ => throw new InvalidDataException("town_npc_model") };
     internal static bool NpcValid(AdventureVisibleNpc npc)
     {
+        if (npc.Key == OrdinaryStorageNpcIdentity.EastKey) return OrdinaryStorageNpcIdentity.IsEastDisplay(npc);
         if (npc.Key == OrdinaryStorageNpcIdentity.NorthKey) return OrdinaryStorageNpcIdentity.IsNorthDisplay(npc);
         var expected = npc.ModelResource switch
         {

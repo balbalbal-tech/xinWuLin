@@ -25,7 +25,7 @@ public partial class BusinessMain
         _adventureMovement is {Moving:false,Saved:true}&&_pendingAdventureMovement is null&&
         _adventureWorld?.Npcs.Any(n=>n.Key==key&&n.CanContact&&n.InteractionImplemented)==true;
     private bool StorageContact=>_storageNpcKey.Length>0?StorageContactFor(_storageNpcKey):
-        StorageContactFor(OrdinaryStorageNpcIdentity.WestKey)||StorageContactFor(OrdinaryStorageNpcIdentity.NorthKey);
+        StorageContactFor(OrdinaryStorageNpcIdentity.WestKey)||StorageContactFor(OrdinaryStorageNpcIdentity.NorthKey)||StorageContactFor(OrdinaryStorageNpcIdentity.EastKey);
     private bool StoragePositionCurrent=>_adventureMovement is {Moving:false,Saved:true} m&&m.Session==_storageMovementSession&&_storagePosition is {} p&&m.GsMap==p.GsMap&&m.ClientMap==p.ClientMap&&m.XQ16==p.XQ16&&m.YQ16==p.YQ16&&m.Position==p.Position;
     private bool StorageCurrent(StoragePending p)=>StorageOwner&&_storageOpen&&p.Epoch==_storageEpoch&&p.Connection==_connectionGeneration&&
         p.Authentication==_authenticationGeneration&&p.Character==_selected&&p.Generation==_cachedBusinessState?.Generation&&StoragePositionCurrent;
