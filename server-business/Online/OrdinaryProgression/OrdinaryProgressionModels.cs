@@ -33,6 +33,8 @@ internal sealed record OrdinaryProgressionResult(bool Accepted, bool Saved, stri
 internal static class OrdinaryProgressionPolicy
 {
     internal const int Version = 2;
+    internal const int Quest283Version = 3;
+    internal const string Quest283Id = "new-ordinary-quest283-actual-history-shaolin-v3";
     internal const string Id = "new-ordinary-growth-compatibility-shaolin-profile-v2";
     // Original gtask_prize.txt identity; prize783 is SetPlayerFaction(1).
     internal const string SourceSha256 = "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f";
@@ -47,12 +49,16 @@ internal static class OrdinaryProgressionPolicy
         {
             if (p.OrdinaryProgression is not { } m) continue;
             var a = state.Gameplay.Actors[id]; var growth = p.OrdinaryGrowth;
-            if (m.Version != Version || m.PolicyId != Id || m.SourceSha256 != SourceSha256 ||
+            bool quest283 = m.Version == Quest283Version && m.PolicyId == Quest283Id && p.Quest283?.Completion is not null;
+            var receipts = growth?.Receipts ?? [];
+            int minimum = quest283 ? 0 : 9;
+            if ((!quest283 && (m.Version != Version || m.PolicyId != Id)) || m.SourceSha256 != SourceSha256 ||
                 !AdventureInitialPolicy.ProfileValid(p) || p.Gender != "male" || m.CreationSha256 != p.PolicySha256 ||
                 m.Generation != p.CharacterGeneration || m.Generation != a.Generation || !OrdinaryGrowthPolicy.RequestValid(m.RequestId) ||
                 m.FromSect != 0 || m.FromRoute != 0 || m.ToSect != 1 || m.ToRoute != 0 || !GrowthProfileValid(p) ||
                 state.CombatSkills.ContainsKey(id) || (state.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,id)) ||
-                growth?.Receipts is not { Count: >= 9 and <= 11 } receipts || m.HistoricalReceiptCount is < 9 or > 11 ||
+                receipts.Count < minimum || receipts.Count > 11 || m.HistoricalReceiptCount < minimum || m.HistoricalReceiptCount > 11 ||
+                (receipts.Count == 0 && (growth is not null || a.Level != 1 || a.Potential != 0)) ||
                 m.HistoricalReceiptCount > receipts.Count || receipts.Any(r => r is null || r.Timer is null) ||
                 m.ExpectedActorRevision < 1 || m.ExpectedActorRevision >= a.Revision ||
                 m.ExpectedPlayerRevision < 1 || m.ExpectedPlayerRevision >= p.Revision ||

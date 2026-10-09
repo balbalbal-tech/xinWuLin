@@ -1,0 +1,74 @@
+--- a/server-business/Online/Quest283Transactions/Transaction.cs
++++ b/server-business/Online/Quest283Transactions/Transaction.cs
+@@ -30,11 +30,10 @@
+     internal Quest283Result Apply(Quest283Caller caller, Quest283Action action, Quest283Request request)
+     {
+         if (executing) return Reject("quest283_reentry");
++        if (Faulted) return Reject("quest283_cold_reload_required", false);
+         executing = true; bool ownsHold = false;
+         try
+         {
+-            // The aggregate store signal is a trusted callback too.
+-            if (Faulted) return Reject("quest283_cold_reload_required", false);
+             Quest283Admission.RequireStoreAvailable(store);
+             if (action is not (Quest283Action.Accept or Quest283Action.Finish) || request is null ||
+                 !OrdinaryGrowthPolicy.RequestValid(request.RequestId) || request.Generation < 1 ||
+@@ -48,44 +47,7 @@
+                 !store.State.Gameplay.Actors.TryGetValue(caller.CharacterId, out var heldActor) ||
+                 caller.Generation != heldPlayer.CharacterGeneration || caller.Generation != heldActor.Generation)
+                 return Reject("quest283_owner_required");
+-            var heldState = store.State; var heldGameplay = heldState.Gameplay;
+-            var heldPlayers = heldState.AdventurePlayers; var heldActors = heldGameplay.Actors;
+-            var heldCharacters = heldState.Characters; var heldAccounts = heldState.Accounts;
+-            var heldAccount = heldAccounts[caller.Account];
+-            var heldInventory = heldPlayer.Inventory; var heldEconomy = heldActor.Economy;
+-            var heldSkills = heldActor.Skills; var heldTravel = heldActor.Travel;
+-            var heldTasks = heldPlayer.Tasks; var heldGrowth = heldPlayer.OrdinaryGrowth;
+-            var heldGrowthReceipts = heldGrowth?.Receipts;
+-            var heldHunting = heldPlayer.NoviceHunting; var heldCrafting = heldPlayer.OrdinaryCrafting;
+-            var heldProgression = heldPlayer.OrdinaryProgression; var heldQuest = heldPlayer.Quest283;
+-            var heldResources = heldPlayer.CombatResources; var heldStorage = heldPlayer.OrdinaryStorage;
+-            var heldHeadgear = heldPlayer.HeadgearUse; var heldCity = heldPlayer.CityTour;
+-            var heldTraining = heldPlayer.StarterTraining; var heldTown = heldPlayer.StarterTown;
+-            var heldBag = heldInventory.BagSlots; var heldEquipment = heldInventory.Equipment;
+-            var heldItems = heldInventory.Items; var heldStorageSlots = heldInventory.StorageSlots;
+-            void RequireHeldIdentity()
+-            {
+-                if (!ReferenceEquals(store.State, heldState) || !ReferenceEquals(heldState.Gameplay, heldGameplay) ||
+-                    !ReferenceEquals(heldState.AdventurePlayers, heldPlayers) || !ReferenceEquals(heldGameplay.Actors, heldActors) ||
+-                    !ReferenceEquals(heldState.Characters, heldCharacters) || !ReferenceEquals(heldState.Accounts, heldAccounts) ||
+-                    !heldPlayers.TryGetValue(caller.CharacterId, out var currentPlayer) || !ReferenceEquals(currentPlayer, heldPlayer) ||
+-                    !heldActors.TryGetValue(caller.CharacterId, out var currentActor) || !ReferenceEquals(currentActor, heldActor) ||
+-                    !heldCharacters.TryGetValue(caller.CharacterId, out var currentCharacter) || !ReferenceEquals(currentCharacter, owned) ||
+-                    !heldAccounts.TryGetValue(caller.Account, out var currentAccount) || !ReferenceEquals(currentAccount, heldAccount) ||
+-                    !ReferenceEquals(heldPlayer.Inventory, heldInventory) || !ReferenceEquals(heldActor.Economy, heldEconomy) ||
+-                    !ReferenceEquals(heldActor.Skills, heldSkills) || !ReferenceEquals(heldActor.Travel, heldTravel) ||
+-                    !ReferenceEquals(heldPlayer.Tasks, heldTasks) || !ReferenceEquals(heldPlayer.OrdinaryGrowth, heldGrowth) ||
+-                    !ReferenceEquals(heldGrowth?.Receipts, heldGrowthReceipts) || !ReferenceEquals(heldPlayer.NoviceHunting, heldHunting) ||
+-                    !ReferenceEquals(heldPlayer.OrdinaryCrafting, heldCrafting) || !ReferenceEquals(heldPlayer.OrdinaryProgression, heldProgression) ||
+-                    !ReferenceEquals(heldPlayer.Quest283, heldQuest) || !ReferenceEquals(heldPlayer.CombatResources, heldResources) ||
+-                    !ReferenceEquals(heldPlayer.OrdinaryStorage, heldStorage) || !ReferenceEquals(heldPlayer.HeadgearUse, heldHeadgear) ||
+-                    !ReferenceEquals(heldPlayer.CityTour, heldCity) || !ReferenceEquals(heldPlayer.StarterTraining, heldTraining) ||
+-                    !ReferenceEquals(heldPlayer.StarterTown, heldTown) || !ReferenceEquals(heldInventory.BagSlots, heldBag) ||
+-                    !ReferenceEquals(heldInventory.Equipment, heldEquipment) || !ReferenceEquals(heldInventory.Items, heldItems) ||
+-                    !ReferenceEquals(heldInventory.StorageSlots, heldStorageSlots))
+-                    throw new InvalidOperationException("quest283_canonical_identity_changed");
+-            }
+-            string? denied = authorize(caller, false); RequireHeldIdentity(); if (denied is not null) return Reject(denied);
++            string? denied = authorize(caller, false); if (denied is not null) return Reject(denied);
+             var previous = new[] { heldPlayer.Quest283?.Acceptance, heldPlayer.Quest283?.Completion }
+                 .FirstOrDefault(r => r?.Data.Request.RequestId == request.RequestId);
+             string kind = action == Quest283Action.Accept ? "accept" : "finish";
+@@ -143,12 +105,10 @@
+             var success = new Quest283Result(true, true, ""); // allocate BEFORE durable replace.
+             void Fence()
+             {
+-                RequireHeldIdentity();
+                 if (Quest283Admission.Fingerprint(store.State) != before) throw new InvalidOperationException("quest283_preimage_stale");
+                 string? code = authorize(caller, true) ?? contact(caller, action);
+                 if (code is not null) throw new InvalidOperationException(code);
+                 if (!otherSaved()) throw new InvalidOperationException("quest283_other_save_pending");
+-                RequireHeldIdentity();
+                 if (Quest283Admission.Fingerprint(store.State) != before) throw new InvalidOperationException("quest283_preimage_stale");
+             }
+             prepared?.RequireUnchanged(store);

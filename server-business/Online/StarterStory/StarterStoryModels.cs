@@ -32,7 +32,7 @@ internal static class StarterStoryPolicy
     internal static int CompletionVariable(int taskId) => taskId >= 280 ? 3017 : 3016;
     internal static long CompletionMask(int taskId) => taskId switch
     { 261 => 1L << 12, 262 => 1L << 13, 263 => 1L << 14,
-      264 or 265 or 266 or 267 or 268 or 269 or 270 or 271 or 272 or 273 or 274 or 275 or 276 or 277 or 278 or 279 or 280 or 281 or 282 => 1L << ((taskId - 1) % 31),
+      264 or 265 or 266 or 267 or 268 or 269 or 270 or 271 or 272 or 273 or 274 or 275 or 276 or 277 or 278 or 279 or 280 or 281 or 282 or 283 => 1L << ((taskId - 1) % 31),
       _ => throw new ArgumentOutOfRangeException(nameof(taskId)) };
     internal static bool ValidRoute(int route) => route is 2 or 3 or 4 or 6 or 8 or 9 or 11 or 12 or 14 or 15 or 17 or 18 or 20 or 21 or 23 or 25 or 26 or 27 or 29 or 30 or 31 or 32;
     internal static long AwardExperience(long before, int requested)

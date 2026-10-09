@@ -28,12 +28,13 @@ internal sealed partial class StarterStoryService
             p.StarterTraining is null ? CityTourPolicy.FullTasks(p.Gender) : CityTourPolicy.FullTasks(p.Gender).Append(273).ToArray();
         if (p.StarterTown is not null) sequence = sequence.Concat(Enumerable.Range(274, 5)).ToArray();
         if(p.NoviceHunting is not null) sequence=sequence.Concat(Enumerable.Range(279,4)).ToArray();
+        if(p.Quest283 is not null) sequence=sequence.Append(283).ToArray();
         NoviceHunting.NovicePolicy.Validate(p,id=>Complete(p,id),id=>ActiveSlot(p,id));
         StarterTownPolicy.Validate(p, id => Complete(p, id), id => ActiveSlot(p, id));
         int trainingSlot = ActiveSlot(p, 273);
         StarterTrainingPolicy.Validate(p, Complete(p, 273), trainingSlot);
         long allBits = sequence.Where(id=>id<280).Aggregate(0L, (mask, id) => mask | StarterStoryPolicy.CompletionMask(id));
-        if ((p.Tasks.GetValueOrDefault(3017) & ~7L) != 0 || (p.Tasks[3016] & ~allBits) != 0 || p.Tasks[2956] != 0 &&
+        if ((p.Tasks.GetValueOrDefault(3017) & ~(p.Quest283 is null ? 7L : 15L)) != 0 || (p.Tasks[3016] & ~allBits) != 0 || p.Tasks[2956] != 0 &&
             (p.Tasks[2956] is < int.MinValue or > int.MaxValue || !sequence.Contains((int)p.Tasks[2956])) ||
             p.Tasks[3359] < 0 || p.Tasks[3359] > sequence.Count || p.Tasks[3378] is < int.MinValue or > int.MaxValue ||
             Enumerable.Range(2978, 30).Any(id => p.Tasks[id] != 0 && !(trainingSlot != 0 && (id == trainingSlot + 10 || id == trainingSlot + 20)))) throw new InvalidDataException("starter_task_domain");
