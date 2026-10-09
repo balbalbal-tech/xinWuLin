@@ -1,0 +1,883 @@
+{
+  "schema": 1,
+  "commit": "b3466ff7f2391090282941f6425a145720cccfc4",
+  "roots": [
+    "server-business/ModernLua/data/npc-learning",
+    "server-business/Online/StarterStory/Resources",
+    "server-business/Online/CityTour/Resources",
+    "server-business/Online/StarterTraining/Resources",
+    "server-business/Online/StarterTown/Resources",
+    "server-business/ModernLua/data/player-growth",
+    "server-business/Online/WantedCombat/ExperienceSources",
+    "server-business/Online/NoviceHunting/Resources",
+    "server-business/Online/OrdinaryCrafting/Resources"
+  ],
+  "extraFiles": [
+    "client/assets/maps/10025_quanzhou/navigation.json.gz"
+  ],
+  "files": [
+    {
+      "path": "client/assets/maps/10025_quanzhou/navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "gitBlob": "66aceba08f191c3d8a1540faf255c22bf8969b7d",
+      "knownLineEndingVariants": {}
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/autoexec.source.base64",
+      "bytes": 178181,
+      "sha256": "899b7048ccd7798ebe9c6864f6ead1ab279c4a63309a0db36c483d27d6492d71",
+      "gitBlob": "94ab3c9bb1ad9cba6300397830797ac15c8159d2",
+      "knownLineEndingVariants": {
+        "8eadb130931a7bea7f6462a1a335952fb865cff1b4ae4f250986073aa3139674": {
+          "bytes": 178182,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/functions.source.base64",
+      "bytes": 1525,
+      "sha256": "9c2d4b0d4bd7e4c68304f06d2b1c26c57f06d913730959fc7d3bec3ffb0b06fe",
+      "gitBlob": "a5ea2d0956c5b464794878729c41f77dead25458",
+      "knownLineEndingVariants": {
+        "2dbd0806534e04e70f750af761baff642da2c5d9ebf3f09b84a414513279b381": {
+          "bytes": 1526,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/gather-skills.source.base64",
+      "bytes": 2437,
+      "sha256": "367611bfbad6770c774ab742bfb88a153ade4af962a938ed7d0a2041004dc2d9",
+      "gitBlob": "484a54d428ec193ba3f49e3ca725f0292463f517",
+      "knownLineEndingVariants": {
+        "5e74c1d20fc6829c2246e0e31b22044fb79d75c06f196d3dc73d76cf880b81c1": {
+          "bytes": 2438,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/learning.module.base64",
+      "bytes": 10421,
+      "sha256": "9c8510e251831181c47f04a556da0f4d5a54dd5220d480d2534978b490eea4d9",
+      "gitBlob": "6854dd6e4bf0a760e183f283e25c47eaa86bb524",
+      "knownLineEndingVariants": {
+        "d649bcf7dc0b100967aad1157e652c4d1de14cc2bc7e97029593167afb1a33c2": {
+          "bytes": 10422,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/learning.source.base64",
+      "bytes": 10229,
+      "sha256": "e39243e84070f1ef073178d5f6cff32dfc571dad365a28b17ea539a0c6c57404",
+      "gitBlob": "e1cdde82cf025d3484c599da46ce849141d82bb7",
+      "knownLineEndingVariants": {
+        "d8dacaf27e78afb8e98d5456e0deb67c367bd57c0fd9baec0e63fe327d57fbb9": {
+          "bytes": 10230,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/old-system.source.base64",
+      "bytes": 5769,
+      "sha256": "b7cbfab4a2653d39bca5714dbc14b36f46c2b443430248375e1c2b0f3bb83642",
+      "gitBlob": "9fb9fe1a34cd829b24d977c0a3bf7de10e3957c8",
+      "knownLineEndingVariants": {
+        "c906e270cbf18ed3946cdfef93331a669a20f4352ea60506ca1d95d7b54a5c23": {
+          "bytes": 5770,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/sources.json",
+      "bytes": 1757,
+      "sha256": "e3e4b799b392522b32272cac88a06ba11c1f52552c5704315a0ab05e2382dee9",
+      "gitBlob": "63a65fa6ae98e20f476b01217be0ca2f737dbfc7",
+      "knownLineEndingVariants": {
+        "530d96bf6a108806f65996aea688acd853e883b32f813dbc0e3da2579ac41dcb": {
+          "bytes": 1812,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/switch.source.base64",
+      "bytes": 9321,
+      "sha256": "1001712efe34aa59dc494797d7e6039318aabd86ee36a814c4f8da4cd61a25fe",
+      "gitBlob": "3392336a3f59cebe6018aba9d34c7366729d8ea8",
+      "knownLineEndingVariants": {
+        "ded4b172f252c742da58147f0dd747a5aa5d4497b590df3320e7de3f61f869c4": {
+          "bytes": 9322,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/README.md",
+      "bytes": 2091,
+      "sha256": "f12fb4708c35d5d1c202d3af475e4d3999cc5ce64e55e16adea1c70ce0e3aac7",
+      "gitBlob": "ca81446bb0ec2941d1cdb67d22a4fc051889d7ed",
+      "knownLineEndingVariants": {
+        "ce5c6047c1b3f30f227a0016b42375bf94514669d5aeb99be68bf359be2dd4ef": {
+          "bytes": 2122,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/growth.module.lua",
+      "bytes": 4787,
+      "sha256": "dc04adfbce5b756fa4b98eb692720890d24b947406f09433e22984f07113e6a5",
+      "gitBlob": "7b7e02ca935cbb43eb4e386901b8117d2c766e70",
+      "knownLineEndingVariants": {
+        "8fe15cb4973727ef3b39b9582de92f652c5a53ed2250c3b8f4dc6c7e3dac47e2": {
+          "bytes": 4753,
+          "transform": "uniform-lf"
+        },
+        "c043f637cb4c2b83e2c7a78d757bc9a930b653e73cf6442b96d45205926955e7": {
+          "bytes": 4938,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/manifest.json",
+      "bytes": 5190,
+      "sha256": "dbbd21a126030222dadc0e7e4206fae9f346c85cc78790eece7fec413d5e3469",
+      "gitBlob": "6efed33f4c17e5c4bb632a2b9009c371ad20cf52",
+      "knownLineEndingVariants": {
+        "3690bebb3df6a601365331f59518c32b4027c7195c4e3a94a5e36514e878a295": {
+          "bytes": 5315,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/global/gm/creen_capture.lua",
+      "bytes": 2329,
+      "sha256": "75a011a813b23bac95f0d752075281ab60696e6e64a87a9c81a61418c146c534",
+      "gitBlob": "579c2dff42e065e3272e69496f8a83c33c673d1b",
+      "knownLineEndingVariants": {
+        "b7f90047ef305c3e4a603f297aa900cbea238c4696cef08fcfa1b61508db586c": {
+          "bytes": 2249,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/global/player_level_up.lua",
+      "bytes": 300,
+      "sha256": "df03af3f2f712a20ea326d5f19fb43ef44435860d8655c7b507ccdb663de145f",
+      "gitBlob": "2af7147dd2bd61f193923cc1f525b8bb2e26f76f",
+      "knownLineEndingVariants": {
+        "c4d38438d5dd759fb3c321358b810914a2e5ba5545d6b4324798d597d96435c5": {
+          "bytes": 289,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/global/playerloginin.lua",
+      "bytes": 53725,
+      "sha256": "332a18129b05a61ce8537882cddefffc6cb1d8341c29a6c99a98ac8ccb967349",
+      "gitBlob": "cc4214d6c746588652b578076abc72bde0f8215d",
+      "knownLineEndingVariants": {
+        "8743c217c8ab9933f03d2e63a5944bb00d45df5b60cd9257a6f750a2a3ffab77": {
+          "bytes": 55441,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "knownLineEndingVariants": {
+        "3be472b1e25a9b6b729f903aebcb1f6104dfadf968694e88660643f58d24caa3": {
+          "bytes": 119747,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/online_activites/xinshouzhiyin/head.lua",
+      "bytes": 31348,
+      "sha256": "56ef058d28756d966b9ca684cc63c8f8e2d45ffe521f2f02ab7d7f6ef12c6b96",
+      "gitBlob": "0e69c0b7b17160181bf0d89dd1c86f3034162873",
+      "knownLineEndingVariants": {
+        "11cb02d6044ce5d47d6de34541fb8029a333da99b3cbc1c886294e21d1b64d5c": {
+          "bytes": 30554,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/settings/static_script/lib/item_define.lua",
+      "bytes": 7288,
+      "sha256": "53d33660c8884d969239699dbaf77e1e184ecec8b24d7672d3041218cfe578ca",
+      "gitBlob": "9723bf38d92abd7425ad9e94405d1f7b9a2641ba",
+      "knownLineEndingVariants": {
+        "b11da65509d9367de19ed5df9ff33235541c40d5a147dc2af7dacbc28bf2c4f2": {
+          "bytes": 7084,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/settings/trigger/time.txt",
+      "bytes": 3082,
+      "sha256": "6d0107e2f74cf3bcc014401c84600f99a74cc5b5a367998b108f4a65c638e177",
+      "gitBlob": "a293d704cbc64ad592d3ccc2403cfc17c549b694",
+      "knownLineEndingVariants": {
+        "1195f7a9800d364be34c547fbc54d82ef9245114a9b0cf3a076e592e0388ed2b": {
+          "bytes": 3033,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/city-source-contract.json",
+      "bytes": 25121,
+      "sha256": "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085",
+      "gitBlob": "23d1d386fe86188bced162e20fabbf2b8ede37d2",
+      "knownLineEndingVariants": {
+        "58560c3a97c4b124c781d8e0562cbd807056d55eeb5191714b23bd7550b5ea42": {
+          "bytes": 26312,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/female-source-contract.json",
+      "bytes": 7177,
+      "sha256": "d5db7cc602d0a8b32064a8cc3470ec65b14871fc20d444e177944f54bb776941",
+      "gitBlob": "3b2c16629091c9ae4ba132aa18dc92d4e98d2316",
+      "knownLineEndingVariants": {
+        "6e51191de45d89e3e983b1523d0d847d898281388e39076ef3275260597c77d4": {
+          "bytes": 7656,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/female-visual-identity.json",
+      "bytes": 4617,
+      "sha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc",
+      "gitBlob": "c1ad64ed20f9fdbda5b80782c0dc1fd2f51f5200",
+      "knownLineEndingVariants": {
+        "af9df56579fa2c436e17de76fb91a4f42aee55e54df13d775bb8f1975aa244be": {
+          "bytes": 4829,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/manifest.json",
+      "bytes": 3163,
+      "sha256": "f7e2bdc98c3af7daedfa0fcdf2f2919b40fd0067f5f7afe85c78e90226851a7d",
+      "gitBlob": "e8637f71502ea4027613cf26eb2faa977a2f7750",
+      "knownLineEndingVariants": {
+        "b3fb3ef795e37c5a1ac758b25ffe3b04befe300d78f63177cdf55c388b007824": {
+          "bytes": 3227,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "knownLineEndingVariants": {
+        "de3aab57a6af3cbf4e6541a13e077d96b5958fbc811151badc78244b1b65a1d4": {
+          "bytes": 81267,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "gitBlob": "9d3f253591eb23f83dbc8fb1a901c6ec5808f3ec",
+      "knownLineEndingVariants": {
+        "f0b41266d573ed2a77f4eb9e48710d40712c664927948bf78d0a0656cd428fdf": {
+          "bytes": 842532,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "knownLineEndingVariants": {
+        "ac52f67232eee049626e50d2100c2d4bd97f4afe3c7ec1642013747d32e95dde": {
+          "bytes": 97321,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "knownLineEndingVariants": {
+        "9ab87193160d9cf502a0314324001667a3b886aac42b969dfb4386aa03fdba22": {
+          "bytes": 60334,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/item/other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "knownLineEndingVariants": {
+        "42bc2fa56b5cbcb155fc873b120cf86b78db1feb7857ce794359fa73591b02be": {
+          "bytes": 1909280,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/item/ring.txt",
+      "bytes": 481617,
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "gitBlob": "b6bd08d80bb7cc86d883544db5ef7707e36980d3",
+      "knownLineEndingVariants": {
+        "93180237e81afb6304c028b394e64402f559abc8fcea69fc9ed6c3d3d127983d": {
+          "bytes": 479496,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/item/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "gitBlob": "55597aab9f4d748a925bdc056cccb6c22c6d3dcb",
+      "knownLineEndingVariants": {
+        "0c083fd469c25c49ae49ec11a8f1daa09450305da4b2c2a2bbe1b42d5bb82e4f": {
+          "bytes": 115102,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/npc_search.ini",
+      "bytes": 29141,
+      "sha256": "5312e90d6b72a6fd95f975cb5e8f55c33ad625461f1ee2fc78b001fca034998a",
+      "gitBlob": "17049117a036d1fd7d686cd187606fb9cffac2dd",
+      "knownLineEndingVariants": {
+        "570b40bd680226515d963ac104344b468d2f6a319eb47bdef4af37bf431cbcb9": {
+          "bytes": 26938,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/Resources/source-contract.json",
+      "bytes": 51710,
+      "sha256": "3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3",
+      "gitBlob": "47a8aa7f35e766009754c12e4a85d8bddf45dc89",
+      "knownLineEndingVariants": {
+        "5a41fbee3f50abd5af043ed3d1098d49c167db4a0cc59683f3318da1e5173bc2": {
+          "bytes": 53550,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/recipe.txt",
+      "bytes": 84458,
+      "sha256": "fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812",
+      "gitBlob": "311971930306e6724e35691c7bba45e02b30c749",
+      "knownLineEndingVariants": {
+        "bac4a23a71a31b05f0b2a4e8d3f18ee2e8ef8398fe80f28bbfb95ec137e1876e": {
+          "bytes": 83344,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/skills_compose.txt",
+      "bytes": 1702,
+      "sha256": "9c846c5c9ba6836932f68b96fa81bd8a03a1444d874f92bbf1534bc77d56ea25",
+      "gitBlob": "f010f5d92b716d1efec98235939e7c3d055702c1",
+      "knownLineEndingVariants": {
+        "85b30d5cc9f3a141eebce783761633ce4f16dd75b6ba9e4dbc0511f14e6b193a": {
+          "bytes": 1691,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/source-manifest.json",
+      "bytes": 1032,
+      "sha256": "f96490bc727879ad30f9fb152b275b426371ab4b9fc7d5c9d495a8ce515dfea6",
+      "gitBlob": "97c7d0a26d15f4f294dbdff7fabaaaec39860a92",
+      "knownLineEndingVariants": {
+        "48f794c17c27447ec5b7817f2678a0dc90101ceb913ca0ef51e72755c5cf37f9": {
+          "bytes": 1057,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "gitBlob": "55597aab9f4d748a925bdc056cccb6c22c6d3dcb",
+      "knownLineEndingVariants": {
+        "0c083fd469c25c49ae49ec11a8f1daa09450305da4b2c2a2bbe1b42d5bb82e4f": {
+          "bytes": 115102,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/first-slice-source-contract.json",
+      "bytes": 13324,
+      "sha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+      "gitBlob": "087b10cb037030476be7667ad1738b246f955a0a",
+      "knownLineEndingVariants": {
+        "11cd9b0e1485bc2286c0ad6d3bd168ec18116a5d5f11b51fdd8cb3d2d58f9918": {
+          "bytes": 14035,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/manifest.json",
+      "bytes": 3878,
+      "sha256": "bfb37d6cad40025f5217d1a05db81146a331ce5117211d34ed3cf51ebab7deaf",
+      "gitBlob": "a7abb921ecedd1232b2a3b971d7172e6280c28a7",
+      "knownLineEndingVariants": {
+        "3bc2b4190bbc5654ba79f460a18e2102fcdf885283da3e9e940cdf46e5a7814f": {
+          "bytes": 3955,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "knownLineEndingVariants": {
+        "3be472b1e25a9b6b729f903aebcb1f6104dfadf968694e88660643f58d24caa3": {
+          "bytes": 119747,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/system_switch_config.lua",
+      "bytes": 6989,
+      "sha256": "e8aba782e0b8e3dff1ef18374d0c37ef51e5c0de6151c321ce139b78ca981eee",
+      "gitBlob": "860467f047e1d1417d237bb230b218ddc4008504",
+      "knownLineEndingVariants": {
+        "129c2d536de6353a18a1eb4a180358ba5c56473812faca893269788c58c3d09a": {
+          "bytes": 6729,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "gitBlob": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+      "knownLineEndingVariants": {
+        "d93f0113e6b07e98e5d8b4dfca01e53caf4ca1d71cabddaf3c4ea981086dab5d": {
+          "bytes": 14019,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "knownLineEndingVariants": {
+        "836486ec83460451831639e1a23efe8101af742146aa3ced9f15bd027cd644b8": {
+          "bytes": 54136,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/npc_talk.lua",
+      "bytes": 2238,
+      "sha256": "ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb",
+      "gitBlob": "87ec5b575a6068b78872bba3b17e8440b604b83c",
+      "knownLineEndingVariants": {
+        "a66f31221db08c3404cede2c35e56c664ace0d5844546d3bf75e7fad61422cf7": {
+          "bytes": 2177,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "knownLineEndingVariants": {
+        "de3aab57a6af3cbf4e6541a13e077d96b5958fbc811151badc78244b1b65a1d4": {
+          "bytes": 81267,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "gitBlob": "9d3f253591eb23f83dbc8fb1a901c6ec5808f3ec",
+      "knownLineEndingVariants": {
+        "f0b41266d573ed2a77f4eb9e48710d40712c664927948bf78d0a0656cd428fdf": {
+          "bytes": 842532,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "knownLineEndingVariants": {
+        "ac52f67232eee049626e50d2100c2d4bd97f4afe3c7ec1642013747d32e95dde": {
+          "bytes": 97321,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "knownLineEndingVariants": {
+        "9ab87193160d9cf502a0314324001667a3b886aac42b969dfb4386aa03fdba22": {
+          "bytes": 60334,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/item/weapon.txt",
+      "bytes": 671894,
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+      "knownLineEndingVariants": {
+        "6a1fdb6d446228166eb29ef3bbf034da4bad6ff70cd3b3474b43e304c1444de7": {
+          "bytes": 669121,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/display-resource-closure.json",
+      "bytes": 15793,
+      "sha256": "da715168044dce44d9cf05b8e14a855b296e7ce1ad27df8f8c9ad7e6af4a95c8",
+      "gitBlob": "5126f59ea1b9ae2b0c3da6e428ab65287a68fbb6",
+      "knownLineEndingVariants": {
+        "61d40f972adddf73fb9384e643e1a078c1aa05381e67e6092d6f645ed2c9aed2": {
+          "bytes": 16150,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/manifest.json",
+      "bytes": 3166,
+      "sha256": "0384e99cade88333f379194bae09c6dd67557f74fc25cf772922119b8891694a",
+      "gitBlob": "83436b254083be8de85fbce1fa141200c9ff5b71",
+      "knownLineEndingVariants": {
+        "39b028b3bc0da4aba4b083914c3e6300d86dce120335a01d84bc1b0c008d58ae": {
+          "bytes": 3229,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "knownLineEndingVariants": {
+        "3be472b1e25a9b6b729f903aebcb1f6104dfadf968694e88660643f58d24caa3": {
+          "bytes": 119747,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "gitBlob": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+      "knownLineEndingVariants": {
+        "d93f0113e6b07e98e5d8b4dfca01e53caf4ca1d71cabddaf3c4ea981086dab5d": {
+          "bytes": 14019,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "knownLineEndingVariants": {
+        "836486ec83460451831639e1a23efe8101af742146aa3ced9f15bd027cd644b8": {
+          "bytes": 54136,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/script/\u6c5f\u5357\u533a/\u6cc9\u5dde/npc/\u6b66\u5e08.lua",
+      "bytes": 2901,
+      "sha256": "7470035bb2c0fbe266db76f61798cb24df9ea3f1d4cd0f283503d97b88ee4f4f",
+      "gitBlob": "df22e91a16de2f77e1127429f3b3ed282b79e0c1",
+      "knownLineEndingVariants": {
+        "f8e7ce4cf818f2ff21162a3d84c8fe5a615cd0263c6ab3c9e910ed5eb3134d99": {
+          "bytes": 2823,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "knownLineEndingVariants": {
+        "de3aab57a6af3cbf4e6541a13e077d96b5958fbc811151badc78244b1b65a1d4": {
+          "bytes": 81267,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "gitBlob": "9d3f253591eb23f83dbc8fb1a901c6ec5808f3ec",
+      "knownLineEndingVariants": {
+        "f0b41266d573ed2a77f4eb9e48710d40712c664927948bf78d0a0656cd428fdf": {
+          "bytes": 842532,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "knownLineEndingVariants": {
+        "ac52f67232eee049626e50d2100c2d4bd97f4afe3c7ec1642013747d32e95dde": {
+          "bytes": 97321,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "knownLineEndingVariants": {
+        "9ab87193160d9cf502a0314324001667a3b886aac42b969dfb4386aa03fdba22": {
+          "bytes": 60334,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTown/Resources/source-contract.json",
+      "bytes": 13439,
+      "sha256": "86c437a2f7185f115e62953311ebc47412e60529925fb4cb74f6e2904cabe85a",
+      "gitBlob": "a3b1719be86986f44b37b7ee16cc034d84382f3e",
+      "knownLineEndingVariants": {
+        "ea6a31baa2cc753caff7e46c277abea5ab168fb287066c3761dbaaa5be063a86": {
+          "bytes": 13984,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/manifest.json",
+      "bytes": 2038,
+      "sha256": "1333451410010b4f731c64b7d433b0bfbefa3ba346524bb897670b8325d2f0de",
+      "gitBlob": "068a139277ba726869fa2686b376b7b8d60a015f",
+      "knownLineEndingVariants": {
+        "66bfe389b964259286efca50577aca5e0542ea1c5ab5a37420c6e64006159ba8": {
+          "bytes": 2093,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "knownLineEndingVariants": {
+        "3be472b1e25a9b6b729f903aebcb1f6104dfadf968694e88660643f58d24caa3": {
+          "bytes": 119747,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/script/task/global_task/gtask_data.lua",
+      "bytes": 14637,
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "gitBlob": "26b64652e64d0e941816643fd98c3a75734ee9b4",
+      "knownLineEndingVariants": {
+        "d93f0113e6b07e98e5d8b4dfca01e53caf4ca1d71cabddaf3c4ea981086dab5d": {
+          "bytes": 14019,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/script/task/global_task/gtask_head.lua",
+      "bytes": 56090,
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "gitBlob": "c092a7ea4dfa3eed0f7b7fe5f250aaab392b55ba",
+      "knownLineEndingVariants": {
+        "836486ec83460451831639e1a23efe8101af742146aa3ced9f15bd027cd644b8": {
+          "bytes": 54136,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e",
+      "knownLineEndingVariants": {
+        "de3aab57a6af3cbf4e6541a13e077d96b5958fbc811151badc78244b1b65a1d4": {
+          "bytes": 81267,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/settings/gtask/gtask_dialog.txt",
+      "bytes": 846291,
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "gitBlob": "9d3f253591eb23f83dbc8fb1a901c6ec5808f3ec",
+      "knownLineEndingVariants": {
+        "f0b41266d573ed2a77f4eb9e48710d40712c664927948bf78d0a0656cd428fdf": {
+          "bytes": 842532,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c",
+      "knownLineEndingVariants": {
+        "ac52f67232eee049626e50d2100c2d4bd97f4afe3c7ec1642013747d32e95dde": {
+          "bytes": 97321,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be",
+      "knownLineEndingVariants": {
+        "9ab87193160d9cf502a0314324001667a3b886aac42b969dfb4386aa03fdba22": {
+          "bytes": 60334,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/original/settings/trigger/kill.txt",
+      "bytes": 63659,
+      "sha256": "76b956bed14bb5b14b5423299d73b355f2c1c991264ba53f81995797f8e1084d",
+      "gitBlob": "aabc2615c8aa400ac35fd0336a11505834ff2afb",
+      "knownLineEndingVariants": {
+        "3a0cb6c5556f12770ccc1b6844aa5211eaf9b19e88b6338339205d352d215cba": {
+          "bytes": 62827,
+          "transform": "uniform-lf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/StarterTraining/Resources/source-contract.json",
+      "bytes": 3621,
+      "sha256": "0df625e0d71249c1a7b31e66f4022482151bebd3e1dcb01cfbe42e200d4006f7",
+      "gitBlob": "1d2e6841d6706b539e2791ea28aaef00487573c2",
+      "knownLineEndingVariants": {
+        "38212cbf037ece0aa4829c62dbe71fa68bb3d00782cbf6fb2fab898f8d8afd72": {
+          "bytes": 3851,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/WantedCombat/ExperienceSources/README.md",
+      "bytes": 4680,
+      "sha256": "d396058aa2566ca7565bfba5f40346fbc1b42441f21c844a5ff0c49c758a6f17",
+      "gitBlob": "99345f60bdf54ffdb4179da5fad5f917e3e9d03a",
+      "knownLineEndingVariants": {
+        "4d35dfc974ffd12cfd481a47a480f47d84f9beb6bf41b70f96c4f0d64c576c4b": {
+          "bytes": 4757,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/WantedCombat/ExperienceSources/manifest.json",
+      "bytes": 2117,
+      "sha256": "1369b94008bbbd3684ac9cbad0edcd2dc23512eb790ac9ec6e5b15c0902b4931",
+      "gitBlob": "066045525f61e66a555b7e5a080f6f6cba31fc04",
+      "knownLineEndingVariants": {
+        "fb386e5828b9a10eadc5d7a237314c90b7abd906f63705a4b5d87a28bd1f3107": {
+          "bytes": 2167,
+          "transform": "uniform-crlf"
+        }
+      }
+    },
+    {
+      "path": "server-business/Online/WantedCombat/ExperienceSources/settings/uplevel.txt",
+      "bytes": 1383,
+      "sha256": "48253d936e687e54cc4c52d7e2f0ece05809a68f249178680cab5e43f8eb8511",
+      "gitBlob": "5bfe179827e1549ff43eb6aa71668dfb56fab64d",
+      "knownLineEndingVariants": {
+        "9192b5caf83337289eaa926e74922ca286cc83eee4c1c6dc4b5e613aaa3e03c0": {
+          "bytes": 1484,
+          "transform": "uniform-crlf"
+        }
+      }
+    }
+  ]
+}
