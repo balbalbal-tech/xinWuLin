@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalGsExecuted": false,
+  "sourceFiles": [
+    {
+      "path": "settings/gtask/gtask_main.txt",
+      "bytes": 98596,
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "gitBlob": "e587a098932873da7a7b6b247dd06cf50a1c952c"
+    },
+    {
+      "path": "settings/gtask/gtask_condition.txt",
+      "bytes": 83139,
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "gitBlob": "95f0240e72e039491e49ea1ddd7cc66a4c2b286e"
+    },
+    {
+      "path": "settings/gtask/gtask_prize.txt",
+      "bytes": 61985,
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "gitBlob": "23bd21384101d72f3188f962513c6c18adbe61be"
+    }
+  ],
+  "rows": {
+    "Task_ID": [
+      {
+        "line": 228,
+        "Task_Name": "牛刀小试",
+        "Task_ID": "273",
+        "Task_Flag": "0",
+        "From_NPC": "武师",
+        "To_NPC": "武师",
+        "Ex_Condition": "1",
+        "Finish_Condition": "825",
+        "Task_Action": "241&966&706",
+        "Task_Prize": "248&252",
+        "Action_Room_Weight": "3;50",
+        "Prize_Room_Weight": "3;50",
+        "Cancel_Task": "-1",
+        "Skip_Task": "-1",
+        "Cancel_Action": ""
+      }
+    ],
+    "Condition_ID": [
+      {
+        "line": 3,
+        "Condition_ID": "1",
+        "Type": "ExTask",
+        "Value_1": "",
+        "Value_2": "",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "Lv（等级检测，填70表示大于等于70级）",
+        "": ""
+      },
+      {
+        "line": 775,
+        "Condition_ID": "825",
+        "Type": "Killer",
+        "Value_1": "新手练功木桩",
+        "Value_2": "3",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "击败%d/3个新手练功木桩",
+        "Remark": "",
+        "": ""
+      }
+    ],
+    "Prize_ID": [
+      {
+        "line": 172,
+        "Prize_ID": "241",
+        "Type": "Tv",
+        "Value_1": "3359",
+        "Value_2": "1",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "",
+        "": ""
+      },
+      {
+        "line": 179,
+        "Prize_ID": "248",
+        "Type": "Exp",
+        "Value_1": "80",
+        "Value_2": "",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "",
+        "": ""
+      },
+      {
+        "line": 183,
+        "Prize_ID": "252",
+        "Type": "Money",
+        "Value_1": "500",
+        "Value_2": "",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "",
+        "": ""
+      },
+      {
+        "line": 599,
+        "Prize_ID": "706",
+        "Type": "Trigger",
+        "Value_1": "0",
+        "Value_2": "1806",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "新手练功木桩",
+        "": ""
+      },
+      {
+        "line": 846,
+        "Prize_ID": "966",
+        "Type": "Stat",
+        "Value_1": "MainTask_New11B",
+        "Value_2": "1",
+        "Value_3": "",
+        "Value_4": "",
+        "Value_5": "",
+        "Value_6": "",
+        "Remark": "",
+        "": ""
+      }
+    ]
+  },
+  "sourceSemantics": {
+    "accept": "Condition1 = completed preceding task272; source actions241,966,706",
+    "objective": "Condition825: three credited 新手练功木桩 defeats",
+    "finishRewards": "Prize248=80EXP then252=500Money; unchanged existing source-rule host",
+    "newRule": "Read-only nearest living verified target guidance; Euclidean distance then TargetId; no automatic attack or task/reward mutation"
+  }
+}

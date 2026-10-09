@@ -9,7 +9,9 @@ public static class TaskJournalModel
         state.Tasks.OrderBy(t => t.Completed ? 2 : t.Accepted ? 0 : 1).ThenBy(t => t.TaskId).ToArray();
     public static string Status(StarterStoryTaskState task) => task.Completed ? "已完成" :
         task.Accepted ? task.ObjectiveMet ? "目标已达成 · 待交付" : "进行中" : "未接取";
-    public static string ContactKey(StarterStoryTaskState task) => task.Completed ? "" : task.Accepted ? task.ToNpcKey : task.FromNpcKey;
+    public static bool UsesPracticeTargets(StarterStoryTaskState task) =>
+        task.TaskId == 273 && task.Accepted && !task.Completed && !task.ObjectiveMet;
+    public static string ContactKey(StarterStoryTaskState task) => task.Completed || UsesPracticeTargets(task) ? "" : task.Accepted ? task.ToNpcKey : task.FromNpcKey;
     public static AdventureVisibleNpc? Contact(StarterStoryTaskState task, IReadOnlyList<AdventureVisibleNpc> npcs) =>
         npcs.SingleOrDefault(n => n.Key == ContactKey(task) && n.InteractionImplemented && n.Position.IsFinite);
     public static int Select(StarterStoryState state, int previous) =>
@@ -30,6 +32,7 @@ public static class TaskJournalModel
     {
         string status = Status(task);
         if (task.Completed) return status + "\n完成记录来自服务器；奖励不会再次发放。";
+        if (UsesPracticeTargets(task)) return status + "\n任务目标：击败3个新手练功木桩。\n点击前往尚未击倒的木桩；到达后仍需自行点击攻击。\n状态同步中时，请稍后再次点击；不会自动攻击或交付任务。";
         var contact = Contact(task, npcs);
         return status + "\n" + (task.Accepted ? "交付人物：" : "接取人物：") + (contact?.Name ?? "当前场景未提供") +
             (contact is null ? "" : "\n点击此处前往人物身旁；到达后按 E 交谈。") +

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "PASS_ADDITIVE_INPUT_SCOPE_QUALIFICATION",
+  "ordinaryPointer": {
+    "records": 4988,
+    "closureSha256": "ccb98dfa9cc0250d0ff122dd26712d6a77c5d68b6ffeb7e6adf627a28a52b183",
+    "checks": 31,
+    "scope": "Final ordinary-window pointer run; later snapshots preserve every one of these records unchanged"
+  },
+  "pointerResizeVerifiedUnion": {
+    "records": 4990,
+    "closureSha256": "49f92282eddf532c83de58b77ca109dcfa4d37f9bf23fde3870f5d3670f0d305",
+    "resizeChecks": 31,
+    "scope": "Programmatic-resize pointer run; adds exactly the two resize harness files to the ordinary-pointer input set",
+    "addedRecords": [
+      {
+        "role": "authored-or-source-sidecar",
+        "path": "client/QA/Task273PointerResizeProbe.gd",
+        "bytes": 874,
+        "sha256": "3afcd07633e6217db1ab58b3609b76dfd50c1dcf252eec663601a478e0cc3629"
+      },
+      {
+        "role": "authored-or-source-sidecar",
+        "path": "client/QA/Task273PointerResizeProbe.tscn",
+        "bytes": 192,
+        "sha256": "1f245f2e6bf7779749f253a7878e4b5e4a56c9bc788457a27a98b97558d7216a"
+      }
+    ]
+  },
+  "closeAndRegression": {
+    "records": 4992,
+    "closureSha256": "01b83aea1687da5d1c94d79053746d2e6cae5b31bb05f3860ce1c4a7023cfd8c",
+    "exactPrePostEqual": true,
+    "scope": "Later close-button and old journal/GS36/old35 regression checks only",
+    "addedRecords": [
+      {
+        "role": "authored-or-source-sidecar",
+        "path": "client/QA/Task273ClosePointerProbe.gd",
+        "bytes": 1487,
+        "sha256": "f603b2b9640e538559cd4aa8ee9d7e129b31c6c47705ed55d726d2c33dd17795"
+      },
+      {
+        "role": "authored-or-source-sidecar",
+        "path": "client/QA/Task273ClosePointerProbe.tscn",
+        "bytes": 190,
+        "sha256": "9f519bc82f156e0d4c2873a2d483e9598e79c6f8d19b5398800d5df4a244d71e"
+      }
+    ]
+  },
+  "allEarlierRecordsUnchanged": true,
+  "clientDllUnchangedAcrossQualifiedStages": true,
+  "qualification": "4992 is not represented as the exact input count present at the earlier pointer/resize runs. Cross-stage closure is additive, with all pre-existing hashes preserved.",
+  "rawPathsOrPrivateStateIncluded": false
+}

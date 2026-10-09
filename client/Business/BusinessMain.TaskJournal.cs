@@ -23,6 +23,24 @@ public partial class BusinessMain
             world.CharacterId != displayed.CharacterId || world.CharacterGeneration != displayed.Generation ||
             world.Self.Revision != displayed.Revision || !CanSendAdventureMovement(AdventureMovementOp.Move)) return;
         var task = displayed.Tasks.SingleOrDefault(t => t.TaskId == taskId);
+        if (task is not null && TaskJournalModel.UsesPracticeTargets(task))
+        {
+            var objective = TaskJournalPracticeNavigation.Resolve(displayed, taskId, world, _adventureMovement, _starterTrainingState);
+            if (!objective.CanNavigate)
+            {
+                // Refresh only. Never remember an automatic move/attack to run
+                // when the new reply arrives; another explicit click is required.
+                _starterTrainingNeedsRefresh = true;
+                RequestStarterStoryState();
+                _ui.SetAdventureNotice("木桩目标状态尚未同步，请稍后再次点击任务目标");
+                _ui.ShowTaskJournalNavigationPending();
+                return;
+            }
+            CloseStarterStory(); MoveAdventure(objective.Destination!.Position);
+            if (_pendingAdventureMovement is { Opcode: AdventureMovementOp.Move })
+                _ui.SetAdventureNotice("前往" + objective.Destination.Name + "；到达后点击木桩攻击，不会自动出招");
+            return;
+        }
         var contact = task is null ? null : TaskJournalModel.Contact(task, world.Npcs);
         if (contact is null) return;
         // Send only the normal server-validated movement intent. Never teleport,

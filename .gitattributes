@@ -696,3 +696,30 @@
 "/verification/jiaye-storage-merged/runs/storage-tcp-r1/inputs-before.json" -text
 "/verification/jiaye-storage-merged/runs/storage-tcp-r1/run.normalized.log" -text
 "/verification/jiaye-storage-merged/verify.py" -text
+
+# Task273 navigation r2: approved exact-path byte preservation.
+"/client/Business/BusinessMain.TaskJournal.cs" -text
+"/client/Business/Task273PracticeNavigation.cs" -text
+"/client/Business/TaskJournalModel.cs" -text
+"/client/QA/BusinessMain.Task273PointerProbe.cs" -text
+"/client/QA/Task273ClosePointerProbe.gd" -text
+"/client/QA/Task273ClosePointerProbe.tscn" -text
+"/client/QA/Task273PointerProbe.cs" -text
+"/client/QA/Task273PointerProbe.tscn" -text
+"/client/QA/Task273PointerResizeProbe.gd" -text
+"/client/QA/Task273PointerResizeProbe.tscn" -text
+"/client/UI/GameUi.TaskJournal.cs" -text
+"/docs/Task273Navigation/APPROVED_FINALIZATION.md" -text
+"/docs/Task273Navigation/BASE_PREIMAGES.json" -text
+"/docs/Task273Navigation/INPUT_BINDING_QUALIFICATION.json" -text
+"/docs/Task273Navigation/README.md" -text
+"/docs/Task273Navigation/SOURCE_CONTRACT.json" -text
+"/docs/Task273Navigation/VALIDATION.json" -text
+"/docs/Task273Navigation/evidence/task273-incomplete.png" -text
+"/docs/Task273Navigation/evidence/task273-pending.png" -text
+"/scripts/check-task273-navigation-model.sh" -text
+"/scripts/check-task273-navigation-native.sh" -text
+"/scripts/verify-task273-navigation-source.py" -text
+"/tests/Task273Navigation/NuGet.Config" -text
+"/tests/Task273Navigation/Program.cs" -text
+"/tests/Task273Navigation/Task273Navigation.Tests.csproj" -text

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaselineRoot Condition="'$(BaselineRoot)' == ''">$(MSBuildThisFileDirectory)../..</BaselineRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../client/Business/TaskJournalModel.cs" Link="TaskJournalModel.cs" />
+    <Compile Include="../../client/Business/Task273PracticeNavigation.cs" Link="Task273PracticeNavigation.cs" />
+    <Compile Include="$(BaselineRoot)/shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <Compile Include="$(BaselineRoot)/client/Business/StarterTrainingEnvelope.cs" Link="StarterTrainingEnvelope.cs" />
+    <Compile Include="$(BaselineRoot)/client/Business/AdventureEnvelope.cs" Link="AdventureEnvelope.cs" />
+    <Compile Include="$(BaselineRoot)/client/Business/AdventureNpcAssets.cs" Link="AdventureNpcAssets.cs" />
+    <Compile Include="$(BaselineRoot)/client/Business/CityTourNpcAssets.cs" Link="CityTourNpcAssets.cs" />
+    <Compile Include="$(BaselineRoot)/client/Business/StarterTownNpcAssets.cs" Link="StarterTownNpcAssets.cs" />
+  </ItemGroup>
+</Project>

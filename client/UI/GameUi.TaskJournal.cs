@@ -13,6 +13,12 @@ public partial class GameUi
     public int TaskJournalSelection => _journalSelected;
     public int TaskJournalRowCount { get; private set; }
     private void ResetTaskJournal() { _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0; ++_journalRenderEpoch; }
+    public void ShowTaskJournalNavigationPending()
+    {
+        if (Page != "adventure" || _section != "starter-journal" || _sourcePanel is not { } panel) return;
+        panel.SetText("$questStatus", "木桩目标状态尚未同步。\n已请求刷新，请稍后再次点击；不会自动攻击或交付任务。");
+        if (panel.Object("$questInfo") is { } info) panel.ReflowSourceTable(info);
+    }
     public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false, string actorName = "", string gender = "male")
     {
         if (Page != "adventure") return;
@@ -52,7 +58,21 @@ public partial class GameUi
                 p.SetText("$questDesc", TaskJournalSource.Description(selected, actorName, gender));
                 p.SetText("$chequeReward", TaskJournalModel.EarnedRewards(state, selected));
                 if (p.Bind("$questStatus", () => { if (epoch == _journalRenderEpoch && _section == "starter-journal" && !_starterBusy) StarterJournalNavigateRequested?.Invoke(state, selected.TaskId); }, "TaskJournalNavigate") is { } navigate)
-                { navigate.Disabled = TaskJournalModel.Contact(selected, npcs) is null; navigate.TooltipText = "前往当前泉州场景中的任务人物"; }
+                {
+                    navigate.Disabled = !TaskJournalModel.UsesPracticeTargets(selected) && TaskJournalModel.Contact(selected, npcs) is null;
+                    navigate.TooltipText = TaskJournalModel.UsesPracticeTargets(selected) ? "前往尚未击倒的木桩；只走路，不会自动攻击" : "前往当前泉州场景中的任务人物";
+                    if (p.Component<Label>("$questStatus") is { } status)
+                    {
+                        // NEW retained-label hitbox repair: follow only the
+                        // rendered status label, never the whole details panel.
+                        void FitStatusHitbox()
+                        {
+                            if (!GodotObject.IsInstanceValid(navigate) || navigate.IsQueuedForDeletion()) return;
+                            navigate.Position = status.Position; navigate.Size = status.Size;
+                        }
+                        status.ItemRectChanged += FitStatusHitbox; FitStatusHitbox();
+                    }
+                }
             }
             if (p.Object("$rewardTable") is { } rewards) p.ReflowSourceTable(rewards);
             if (p.Object("$questInfo") is { } info) p.ReflowSourceTable(info);

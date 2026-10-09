@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "PASS_BOUNDED_CLIENT_NAVIGATION",
+  "scope": "Task273 target guidance and retained task-status hitbox/pending-message repair",
+  "sourceTask": 273,
+  "sourceConditionsAndRewardsChanged": false,
+  "modelAssertions": 173,
+  "finalClientBuild": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "clientDllSha256": "b91be2a7dd3a052d13ca9f781ed4ce399e4199fa0d82bbe45bef9180f5cd0942"
+  },
+  "native": {
+    "ordinaryWindowChecks": 31,
+    "programmaticResizeChecks": 31,
+    "programmaticSize": [
+      1100,
+      740
+    ],
+    "actualPointer": true,
+    "actualTcpIntentCountsPerRun": {
+      "Move2011": 3,
+      "StateRequest2100": 1
+    },
+    "attackCastAcceptFinishCommands": 0,
+    "olderEpochAndStateRebindRejected": true,
+    "multilineHitboxSameParentAndLabelBounds": true,
+    "descriptionClickNoNavigation": true,
+    "pendingMessageInsideOriginalPanel": true,
+    "originalCloseButtonActualPointerPassed": true
+  },
+  "regressions": {
+    "oldTaskJournalChecks": 52,
+    "gs36PresentationChecks": 693,
+    "old35UiChecks": 18,
+    "allSceneExitCodes": 0
+  },
+  "inputBinding": {
+    "qualificationFile": "INPUT_BINDING_QUALIFICATION.json",
+    "ordinaryPointerRecords": 4988,
+    "ordinaryPointerClosureSha256": "ccb98dfa9cc0250d0ff122dd26712d6a77c5d68b6ffeb7e6adf627a28a52b183",
+    "pointerResizeVerifiedUnionRecords": 4990,
+    "pointerResizeClosureSha256": "49f92282eddf532c83de58b77ca109dcfa4d37f9bf23fde3870f5d3670f0d305",
+    "closeAndRegressionRecords": 4992,
+    "closeAndRegressionPrePostExactlyEqual": true,
+    "closeAndRegressionClosureSha256": "01b83aea1687da5d1c94d79053746d2e6cae5b31bb05f3860ce1c4a7023cfd8c",
+    "allEarlierRecordsUnchanged": true,
+    "qualification": "4992 exact pre/post applies to close/regression only; earlier pointer/resize scope is explicitly smaller and preserved as an additive prefix."
+  },
+  "genuineSourceShape": {
+    "existingEarned273PriorHostSuitePassed": true,
+    "realPriorHitRecords": 9,
+    "realPriorDeathRecords": 3,
+    "targetIdsGenerationsNamesMaxHpAndAnchorsMatched": true,
+    "rawSaveOrCredentialsIncluded": false
+  },
+  "qualification": [
+    "Native pointer context is synthetic and shape-bound to prior genuine273 evidence; no new live-host/fresh acquisition journey claimed",
+    "Real outbound TCP intents are observed; the fixture peer is not a production host and does not execute movement",
+    "Resize is programmatic; pointer actions after resize are actual CUA input",
+    "No original GS executable or stopped NPC16/Lua4 work",
+    "Actual Windows runtime not tested"
+  ],
+  "retainedIssues": [
+    {
+      "kind": "initial_client_build",
+      "detail": "First768MiB-capped build exited0 with analyzer OutOfMemory warning; later final build0warnings/errors"
+    },
+    {
+      "kind": "operator_timeout",
+      "detail": "Native r2 waited for pointer input and timed out; unchanged final binary passed subsequent bounded runs"
+    },
+    {
+      "kind": "gs36_exit_warning",
+      "detail": "GS36 smoke exited0 and passed693 checks but emitted ObjectDB instances leaked at exit; this warning is not claimed fixed"
+    },
+    {
+      "kind": "global_resources",
+      "detail": "Shared OOM/kill counts grew50/25 to72/34 during an earlier interval; attribution is unestablished. Final native checks remained72/34."
+    }
+  ],
+  "frozenBaselineChanged": false,
+  "published": false,
+  "excluded": [
+    "credentials",
+    "private saved accounts/player snapshots",
+    "raw logs with absolute environment paths",
+    "binaries",
+    "generated caches",
+    "copied baseline assets",
+    "local coordination manifests"
+  ]
+}
