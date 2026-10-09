@@ -1,0 +1,68 @@
+{
+  "status": "intermittent-exit-warning-not-localized",
+  "originalPublishedDllBaselineAvailable": false,
+  "allObservedRuns": [
+    {
+      "log": "final/jiaye.log",
+      "sha256": "dc2f8482d112ddc5d368dbdf14d08c0deef2f553cf272367563d9b47bf153a5b",
+      "assembly": "first-fixed",
+      "verbose": false,
+      "exitCode": 0,
+      "assertions": 628,
+      "objectDbExitWarning": true,
+      "engineErrors": 0,
+      "importStrideWarnings": 0,
+      "leakedObjectDetails": []
+    },
+    {
+      "log": "jiaye-exit-before/godot.log",
+      "sha256": "8408f0092afeb764ad20db8e54f6b6b31c0e457eeabbdd53c385ebdbd4288970",
+      "assembly": "first-fixed",
+      "verbose": true,
+      "exitCode": 0,
+      "assertions": 628,
+      "objectDbExitWarning": false,
+      "engineErrors": 0,
+      "importStrideWarnings": 44,
+      "leakedObjectDetails": []
+    },
+    {
+      "log": "final-r2/jiaye.log",
+      "sha256": "dc2f8482d112ddc5d368dbdf14d08c0deef2f553cf272367563d9b47bf153a5b",
+      "assembly": "final-90ac",
+      "verbose": false,
+      "exitCode": 0,
+      "assertions": 628,
+      "objectDbExitWarning": true,
+      "engineErrors": 0,
+      "importStrideWarnings": 0,
+      "leakedObjectDetails": []
+    },
+    {
+      "log": "jiaye-exit-after-1/godot.log",
+      "sha256": "8408f0092afeb764ad20db8e54f6b6b31c0e457eeabbdd53c385ebdbd4288970",
+      "assembly": "final-90ac",
+      "verbose": true,
+      "exitCode": 0,
+      "assertions": 628,
+      "objectDbExitWarning": false,
+      "engineErrors": 0,
+      "importStrideWarnings": 44,
+      "leakedObjectDetails": []
+    },
+    {
+      "log": "jiaye-exit-after-2/godot.log",
+      "sha256": "8408f0092afeb764ad20db8e54f6b6b31c0e457eeabbdd53c385ebdbd4288970",
+      "assembly": "final-90ac",
+      "verbose": true,
+      "exitCode": 0,
+      "assertions": 628,
+      "objectDbExitWarning": false,
+      "engineErrors": 0,
+      "importStrideWarnings": 44,
+      "leakedObjectDetails": []
+    }
+  ],
+  "assessment": "Two normal-verbosity runs report ObjectDB exit warning; three verbose runs do not. No leaked-object type captured, no claim of pre-existing origin or repair. No GS36 production or teardown change made. Clean process exit without warnings is not established; no evidence here of a persistent gameplay leak.",
+  "stoppingCondition": "Completed fixed two post-fix verbose observations; retained every run instead of retrying until clean."
+}

@@ -1,0 +1,23 @@
+{
+  "audio": {
+    "passed": false,
+    "count": 5,
+    "checks": [
+      "actual_original_actors_and_production_adapter",
+      "hurt_without_matching_damage_silent",
+      "cast_and_chant_silent",
+      "damage_marker_waits_for_paired_hurt",
+      "paired_root_hurt_accepted"
+    ],
+    "error": "System.InvalidOperationException: paired_root_hurt_allocates_one_original_hit_sound\n   at Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.Check(Boolean value, String name) in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:line 14\n   at Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready() in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:line 47"
+  },
+  "existingLuohan": {
+    "success": false,
+    "assertions": 196,
+    "error": "System.InvalidOperationException: same_path_same_length_modified_gltf_is_refused_by_actual_instance_proof\n   at Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance.<>c__DisplayClass5_0.<_Ready>g__Check|0(Boolean value, String name) in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:line 17\n   at Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance.VerifyLoadedAvatarProof(Func`4 create, Action`2 check, Func`1 frame, LuohanSourceData data, String output) in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:line 221\n   at Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance._Ready() in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:line 169",
+    "renderingTested": false
+  },
+  "audioExitCode": 1,
+  "luohanExitCode": 1,
+  "scope": "Actual failing published production and stale test-contract baselines, not simulated failures."
+}

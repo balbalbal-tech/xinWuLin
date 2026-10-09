@@ -29,7 +29,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             Near(weighted.Integral(1), quadrature, 1e-7, "weighted_curve_integral_matches_independent_quadrature");
             var data = LuohanSourceData.Load();
             TrainingAssets.Verify(ProjectSettings.GlobalizePath("res://"), CancellationToken.None);
-            Check(true, "accepted_original_avatar_six_file_hash_closure");
+            Check(true, "avatar_safe_path_and_structural_closure");
             Check(data.Tracks.Count == 123 && data.Tracks.Select(t => t.Path).Distinct().Count() == 41, "exact_original_clip_123_tracks_41_paths");
             Check(data.Vertices.Length == 24 && data.Indices.Length == 36, "original_mesh_24_vertices_12_triangles");
             Check(data.Vertices.Select(v => v.Z).Distinct().Count() > 2 && data.Vertices.Max(v => v.Z) - data.Vertices.Min(v => v.Z) > 3, "source_mesh_preserves_three_dimensional_geometry");
@@ -103,7 +103,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             Check(!module.PlayChant(fence, 1, 1, caster) && module.Diagnostic == "duplicate_event", "duplicate_chant_rejected_without_restart");
             Check(module.PlayImpact(fence, 1, 2, caster, target), "separate_real_hit_hook");
             Check(!module.PlayImpact(fence, 1, 2, caster, target) && module.Diagnostic == "duplicate_event", "duplicate_hit_allocates_once");
-            Check(module.ActiveCount == 2 && module.AcceptedEventCount == 2, "one_chant_one_original_effect");
+            Check(module.ActiveCount == 3 && module.AcceptedEventCount == 2 && module.HitSoundCount == 1, "one_chant_one_original_effect_one_original_sound");
             module.CancelCast(1); Check(module.ActiveCount == 0, "cancel_retires_animation_and_meshes");
             Check(!module.PlayImpact(fence, 1, 3, caster, target) && module.Diagnostic == "cancelled_cast", "late_cancelled_hit_rejected");
             Check(module.PlayImpact(fence, 2, 4, caster, target), "next_cast_not_cancelled"); module.Invalidate();
@@ -137,7 +137,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             caster.UpdateState(caster.Position + new Vector3(.1f, 0, 0), true, false); caster._Process(.01);
             Check(caster.CurrentClip == "run", "recovered_actor_runs_without_stale_skill_or_training_hold");
             caster.UpdateState(caster.Position, false, false); caster._Process(.01);
-            for (int i = 0; i < LuohanUnityVisuals.MaximumActiveVisuals; i++)
+            for (int i = 0; i < LuohanUnityVisuals.MaximumActiveVisuals / 2; i++)
                 Check(module.PlayImpact(capacityFence, 100 + i, 100 + i, caster, target), "capacity_accept_" + i);
             int acceptedAtCapacity = module.AcceptedEventCount;
             Check(!module.PlayImpact(capacityFence, 999, 999, caster, target) && module.Diagnostic == "visual_capacity"
@@ -166,7 +166,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             caster.Visible = false; target.Visible = false;
             await VerifyActiveAdapter(Actor, Check, Frame);
             caster.Visible = true; target.Visible = true;
-            await VerifyLoadedAvatarProof(Actor, Check, Frame, data, output);
+            await VerifyLoadedAvatarPathSafety(Actor, Check, Frame, data, output);
             await VerifyCastContracts(Check, Frame, target, data, Capture);
             module.QueueFree(); caster.QueueFree(); target.QueueFree(); await Frame(); SourceModelLoader.Clear();
             File.WriteAllText(Path.Combine(output, "luohan-unity-visual-report.json"), JsonSerializer.Serialize(new
@@ -187,7 +187,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
     private static IEnumerable<Node> Descendants(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (var descendant in Descendants(child)) yield return descendant; }
 
-    private async Task VerifyLoadedAvatarProof(Func<uint, Vector3, SourceModelLoader?, ActorView> create,
+    private async Task VerifyLoadedAvatarPathSafety(Func<uint, Vector3, SourceModelLoader?, ActorView> create,
         Action<bool, string> check, Func<Task> frame, LuohanSourceData data, string output)
     {
         string source = ProjectSettings.GlobalizePath(SourceModelLoader.AssetRoot);
@@ -211,17 +211,17 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             bool accepted = animation.Initialize(actor, data); animation.Stop(); actor.QueueFree(); await frame(); return accepted;
         }
         using var verifiedCache = new SourceModelLoader(2, SourceModelLoader.MaximumCachedPayloadBytes, sandbox);
-        check(await Admitted(verifiedCache), "actual_original_import_receives_avatar_proof");
+        check(await Admitted(verifiedCache), "actual_original_import_receives_loaded_path_closure");
         byte[] alteredGltf = originalGltf.ToArray();
         int generator = alteredGltf.AsSpan().IndexOf(System.Text.Encoding.UTF8.GetBytes("jianxia2 Unity YAML converter"));
         check(generator >= 0, "gltf_metadata_fixture_available"); alteredGltf[generator] = (byte)'J';
         File.WriteAllBytes(Path.Combine(sandbox, modelName), alteredGltf);
-        check(await Admitted(verifiedCache) && verifiedCache.CacheHits > 0, "verified_cached_instance_remains_original_after_disk_change");
-        using var poisonedCache = new SourceModelLoader(2, SourceModelLoader.MaximumCachedPayloadBytes, sandbox);
-        check(!await Admitted(poisonedCache), "same_path_same_length_modified_gltf_is_refused_by_actual_instance_proof");
+        check(await Admitted(verifiedCache) && verifiedCache.CacheHits > 0, "cached_import_remains_usable_after_disk_change");
+        using var editedCache = new SourceModelLoader(2, SourceModelLoader.MaximumCachedPayloadBytes, sandbox);
+        check(await Admitted(editedCache), "valid_metadata_edit_is_accepted_by_published_path_policy");
         File.WriteAllBytes(Path.Combine(sandbox, modelName), originalGltf);
-        check(!await Admitted(poisonedCache) && poisonedCache.CacheHits > 0, "restored_disk_cannot_launder_poisoned_cached_model");
-        poisonedCache.ClearCache(); check(await Admitted(poisonedCache), "cache_clear_and_actual_original_reload_restores_proof");
+        check(await Admitted(editedCache) && editedCache.CacheHits > 0, "edited_import_cache_remains_valid_after_original_disk_restore");
+        editedCache.ClearCache(); check(await Admitted(editedCache), "cache_clear_reloads_current_safe_path_bytes");
         // Exercise every remaining input read by GltfDocument, not just the path/JSON filename.
         foreach (string name in names.Where(n => n != modelName))
         {
@@ -230,9 +230,32 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             else altered = altered.Append((byte)0).ToArray(); // Valid PNG pixels with changed original bytes.
             File.WriteAllBytes(Path.Combine(sandbox, name), altered);
             using var changedInput = new SourceModelLoader(1, SourceModelLoader.MaximumCachedPayloadBytes, sandbox);
-            try { check(!await Admitted(changedInput), "actual_dependency_hash_refuses_" + name.Replace('/', '_')); }
+            try { check(await Admitted(changedInput), "valid_dependency_edit_is_accepted_" + name.Replace('/', '_')); }
             finally { File.WriteAllBytes(Path.Combine(sandbox, name), original[name]); }
         }
+        // Current path-based policy accepts valid content edits; unsafe references
+        // and structurally invalid dependencies must still fail before creating art.
+        var unsafeModel = System.Text.Json.Nodes.JsonNode.Parse(originalGltf)!;
+        unsafeModel["buffers"]![0]!["uri"] = "../outside.bin";
+        File.WriteAllText(Path.Combine(sandbox, modelName), unsafeModel.ToJsonString());
+        using (var unsafeInput = new SourceModelLoader(1, SourceModelLoader.MaximumCachedPayloadBytes, sandbox))
+            check(unsafeInput.Create(TrainingAssets.Model) is null && unsafeInput.Error.Contains("unsafe-buffer-uri"), "actual_import_rejects_parent_buffer_reference");
+        unsafeModel["buffers"]![0]!["uri"] = "https://example.invalid/asset.bin";
+        File.WriteAllText(Path.Combine(sandbox, modelName), unsafeModel.ToJsonString());
+        using (var remoteInput = new SourceModelLoader(1, SourceModelLoader.MaximumCachedPayloadBytes, sandbox))
+            check(remoteInput.Create(TrainingAssets.Model) is null && remoteInput.Error.Contains("unsafe-buffer-uri"), "actual_import_rejects_external_buffer_uri_without_fetch");
+        File.WriteAllBytes(Path.Combine(sandbox, modelName), originalGltf);
+        string binName = "player_unity_1011.bin";
+        File.WriteAllBytes(Path.Combine(sandbox, binName), original[binName][..^1]);
+        using (var shortInput = new SourceModelLoader(1, SourceModelLoader.MaximumCachedPayloadBytes, sandbox))
+            check(shortInput.Create(TrainingAssets.Model) is null && shortInput.Error.Contains("buffer-length-mismatch"), "actual_import_rejects_truncated_buffer");
+        File.WriteAllBytes(Path.Combine(sandbox, binName), original[binName]);
+        string imageName = names.First(n => n.EndsWith(".png", StringComparison.Ordinal));
+        byte[] badImage = original[imageName].ToArray(); badImage[0] = 0;
+        File.WriteAllBytes(Path.Combine(sandbox, imageName), badImage);
+        using (var badInput = new SourceModelLoader(1, SourceModelLoader.MaximumCachedPayloadBytes, sandbox))
+            check(badInput.Create(TrainingAssets.Model) is null, "actual_import_rejects_malformed_png");
+        File.WriteAllBytes(Path.Combine(sandbox, imageName), original[imageName]);
         foreach (var entry in original) check(File.ReadAllBytes(Path.Combine(source, entry.Key)).SequenceEqual(entry.Value), "shipped_original_unchanged_" + entry.Key.Replace('/', '_'));
     }
 }

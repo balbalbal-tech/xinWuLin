@@ -1,0 +1,1558 @@
+===== final/build.log | SHA256 f63fa20069669fa444f1c9d0d700b0a1ceac4b1af90e70b3a380f7b46b7a4f43 | 1323 bytes =====
+  Determining projects to restore...
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+  All projects are up-to-date for restore.
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/shared/bin/Debug/net8.0/Jianxia2.Shared.dll
+  Jianxia2.Client -> /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll
+
+Build succeeded.
+
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:29.34
+
+===== END =====
+===== final/audio.log | SHA256 97a611231c17031d6542748de4d2a40016319fe855f59e0af50d79369824ccb5 | 37085 bytes =====
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS LUOHAN_HIT_AUDIO actual_original_actors_and_production_adapter
+PASS LUOHAN_HIT_AUDIO hurt_without_matching_damage_silent
+PASS LUOHAN_HIT_AUDIO cast_and_chant_silent
+PASS LUOHAN_HIT_AUDIO damage_marker_waits_for_paired_hurt
+PASS LUOHAN_HIT_AUDIO paired_root_hurt_accepted
+PASS LUOHAN_HIT_AUDIO paired_root_hurt_allocates_one_original_hit_sound
+PASS LUOHAN_HIT_AUDIO actual_ogg_player_started_with_unmodified_pitch_volume
+PASS LUOHAN_HIT_AUDIO original_ogg_duration_decoded
+PASS LUOHAN_HIT_AUDIO replayed_receipt_does_not_allocate_or_restart
+PASS LUOHAN_HIT_AUDIO different_event_without_new_damage_is_silent
+PASS LUOHAN_HIT_AUDIO second_legitimate_root_impact_same_cast_not_suppressed
+PASS LUOHAN_HIT_AUDIO unmapped_child177_does_not_borrow_root_audio_new_boundary
+PASS LUOHAN_HIT_AUDIO completion_does_not_replay_audio
+PASS LUOHAN_HIT_AUDIO two_targets_independent_cast_events_no_sound_name_throttle
+PASS LUOHAN_HIT_AUDIO independent_cast_completion_keeps_each_audio_once
+PASS LUOHAN_HIT_AUDIO miss_is_silent
+PASS LUOHAN_HIT_AUDIO unmapped_child178_does_not_borrow_root_audio_new_boundary
+PASS LUOHAN_HIT_AUDIO missing_target_entity_silent
+PASS LUOHAN_HIT_AUDIO stale_target_generation_silent
+PASS LUOHAN_HIT_AUDIO other_presentation_identity_silent
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1764)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:63)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready()
+       [10] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [11] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [12] bool Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance_ScriptMethods.generated.cs:60)
+       [13] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#166782313769>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:63)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready()
+       [10] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [11] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [12] bool Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance_ScriptMethods.generated.cs:60)
+       [13] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1764)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:63)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready()
+       [10] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [11] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [12] bool Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance_ScriptMethods.generated.cs:60)
+       [13] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#166782313769>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:63)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready()
+       [10] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [11] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [12] bool Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance_ScriptMethods.generated.cs:60)
+       [13] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+PASS LUOHAN_HIT_AUDIO cancel_stops_only_owned_audio_immediately
+PASS LUOHAN_HIT_AUDIO late_cancelled_hurt_silent
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.RetireActor(Jianxia2.Client.SkillVisual.SkillVisualActor) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:246)
+       [8] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:66)
+       [9] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [10] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready()
+       [11] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [12] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [13] bool Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance_ScriptMethods.generated.cs:60)
+       [14] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#213120977756>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.RetireActor(Jianxia2.Client.SkillVisual.SkillVisualActor) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:246)
+       [8] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:66)
+       [9] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [10] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready()
+       [11] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [12] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [13] bool Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance_ScriptMethods.generated.cs:60)
+       [14] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+PASS LUOHAN_HIT_AUDIO actor_retirement_stops_owned_audio
+PASS LUOHAN_HIT_AUDIO snapshot_history_no_audio_replay
+PASS LUOHAN_HIT_AUDIO future_root_hit_after_snapshot_not_swallowed
+PASS LUOHAN_HIT_AUDIO disconnect_or_page_exit_stops_sound_and_fences_epoch
+PASS LUOHAN_HIT_AUDIO new_epoch_rebinds_without_history_playback
+PASS LUOHAN_HIT_AUDIO lethal_root_hurt_has_audio
+PASS LUOHAN_HIT_AUDIO death_receipt_no_extra_audio_or_cutoff
+PASS LUOHAN_HIT_AUDIO presentation_does_not_invent_target_distance_cutoff
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals+<>c__DisplayClass38_0.<PlayImpact>b__1() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:88)
+       [7] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [8] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [11] void Godot.Node.RemoveChild(Godot.Node) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:847)
+       [12] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:81)
+       [13] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [15] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#166782313769>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals+<>c__DisplayClass38_0.<PlayImpact>b__1() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:88)
+       [7] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [8] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [11] void Godot.Node.RemoveChild(Godot.Node) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:847)
+       [12] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:81)
+       [13] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [15] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS LUOHAN_HIT_AUDIO same_frame_target_detach_reentry_stops_sound_without_poll
+PASS LUOHAN_HIT_AUDIO bounded_module_context
+PASS LUOHAN_HIT_AUDIO capacity_chant_reserves_one_node
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_0
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_1
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_2
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_3
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_4
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_5
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_6
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_7
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_8
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_9
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_10
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_11
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_12
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_13
+PASS LUOHAN_HIT_AUDIO capacity_two_node_pair_14
+PASS LUOHAN_HIT_AUDIO one_free_slot_rejects_impact_and_sound_atomically
+PASS LUOHAN_HIT_AUDIO capacity_cleanup_stops_all_sounds
+PASS LUOHAN_HIT_AUDIO natural_completion_audio_started
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals+<>c__DisplayClass38_0.<PlayImpact>b__1() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:88)
+       [7] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [8] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [11] void Godot.Node.RemoveChild(Godot.Node) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:847)
+       [12] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:97)
+       [13] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [15] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#166782313769>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals+<>c__DisplayClass38_0.<PlayImpact>b__1() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:88)
+       [7] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [8] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [11] void Godot.Node.RemoveChild(Godot.Node) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:847)
+       [12] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:97)
+       [13] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [15] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS LUOHAN_HIT_AUDIO same_frame_caster_detach_reentry_stops_sound_without_poll
+PASS LUOHAN_HIT_AUDIO reentered_caster_cannot_replay_retired_cast
+PASS LUOHAN_HIT_AUDIO new_explicit_cast_after_reentry_plays_normally
+PASS LUOHAN_HIT_AUDIO natural_audio_finished_releases_player
+PASS LUOHAN_HIT_AUDIO effect_lifetime_leaves_no_audio_or_visual_nodes
+
+===== END =====
+===== final/luohan.log | SHA256 2e513bae63ff9256a5ccca740b2d57225d04a4db9c0e02fdb1e46f5106b57eed | 58986 bytes =====
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS LUOHAN_UNITY_VISUAL explicit_output_directory
+PASS LUOHAN_UNITY_VISUAL hermite_linear_value
+PASS LUOHAN_UNITY_VISUAL velocity_integral_is_angle
+PASS LUOHAN_UNITY_VISUAL weighted_curve_integral_matches_independent_quadrature
+PASS LUOHAN_UNITY_VISUAL avatar_safe_path_and_structural_closure
+PASS LUOHAN_UNITY_VISUAL exact_original_clip_123_tracks_41_paths
+PASS LUOHAN_UNITY_VISUAL original_mesh_24_vertices_12_triangles
+PASS LUOHAN_UNITY_VISUAL source_mesh_preserves_three_dimensional_geometry
+PASS LUOHAN_UNITY_VISUAL original_negative_uvs_preserved
+PASS LUOHAN_UNITY_VISUAL continuous_source_emitter_capacity_zero_preserved
+PASS LUOHAN_UNITY_VISUAL original_burst_schedule
+PASS LUOHAN_UNITY_VISUAL actual_weighted_rotation_curve_integrated
+PASS LUOHAN_UNITY_VISUAL real_original_avatar_meshes_loaded
+PASS LUOHAN_UNITY_VISUAL original_clip_binds_real_imported_skeleton
+PASS LUOHAN_UNITY_VISUAL no_missing_tracks_or_attack_alias
+PASS LUOHAN_UNITY_VISUAL chant_starts_at_source_zero
+PASS LUOHAN_UNITY_VISUAL real_bone_receives_original_first_position
+PASS LUOHAN_UNITY_VISUAL real_bone_receives_original_reflected_quaternion
+PASS LUOHAN_UNITY_VISUAL raw_source_clip_advances
+PASS LUOHAN_UNITY_VISUAL real_bone_pose_changes_from_original_curves
+PASS LUOHAN_UNITY_VISUAL new_bounded_playback_endpoint_at_curve_extent
+PASS LUOHAN_UNITY_VISUAL repeated_source_clip_restarts
+PASS LUOHAN_UNITY_VISUAL zero_capacity_allocates_no_fake_particle
+PASS LUOHAN_UNITY_VISUAL exact_original_hit_zero_socket
+PASS LUOHAN_UNITY_VISUAL first_two_bursts_four_particles
+PASS LUOHAN_UNITY_VISUAL source_start_size_times_original_curve
+PASS LUOHAN_UNITY_VISUAL original_socket_reparent_keeps_effect_alive
+PASS LUOHAN_UNITY_VISUAL source_4_by_3_sheet_mid_life
+PASS LUOHAN_UNITY_VISUAL local_particle_size_ignores_ancestor_scale
+PASS LUOHAN_UNITY_VISUAL local_particle_position_follows_source_hierarchy_scale
+PASS LUOHAN_UNITY_VISUAL third_burst_at_point_two_retires_first_two
+PASS LUOHAN_UNITY_VISUAL fourth_burst_at_point_four
+PASS LUOHAN_UNITY_VISUAL source_particles_end_before_root_lifetime
+PASS LUOHAN_UNITY_VISUAL new_bounded_cleanup_at_source_timer_one_point_five
+PASS LUOHAN_UNITY_VISUAL new_context_activates
+PASS LUOHAN_UNITY_VISUAL validated_chant_hook
+PASS LUOHAN_UNITY_VISUAL duplicate_chant_rejected_without_restart
+PASS LUOHAN_UNITY_VISUAL separate_real_hit_hook
+PASS LUOHAN_UNITY_VISUAL duplicate_hit_allocates_once
+PASS LUOHAN_UNITY_VISUAL one_chant_one_original_effect_one_original_sound
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:107)
+       [7] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [8] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [9] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [10] void System.Threading.Tasks.Task.RunContinuations(object)
+       [11] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [12] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [13] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [14] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [15] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [16] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [17] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#166782313769>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:107)
+       [7] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [8] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [9] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [10] void System.Threading.Tasks.Task.RunContinuations(object)
+       [11] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [12] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [13] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [14] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [15] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [16] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [17] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS LUOHAN_UNITY_VISUAL cancel_retires_animation_and_meshes
+PASS LUOHAN_UNITY_VISUAL late_cancelled_hit_rejected
+PASS LUOHAN_UNITY_VISUAL next_cast_not_cancelled
+PASS LUOHAN_UNITY_VISUAL logout_or_disconnect_retires_and_fences
+PASS LUOHAN_UNITY_VISUAL old_changed_cannot_reactivate_context
+PASS LUOHAN_UNITY_VISUAL new_selection_epoch_allowed
+PASS LUOHAN_UNITY_VISUAL prior_selection_reply_rejected
+PASS LUOHAN_UNITY_VISUAL new_selection_chant
+PASS LUOHAN_UNITY_VISUAL death_preempts_raw_clip_without_idle_overwrite
+PASS LUOHAN_UNITY_VISUAL hit_before_target_despawn
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Despawn(Jianxia2.Client.World.ActorView) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:137)
+       [7] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:118)
+       [8] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [9] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [10] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [11] void System.Threading.Tasks.Task.RunContinuations(object)
+       [12] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [13] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [15] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [16] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [18] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#166782313769>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Despawn(Jianxia2.Client.World.ActorView) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:137)
+       [7] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:118)
+       [8] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [9] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [10] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [11] void System.Threading.Tasks.Task.RunContinuations(object)
+       [12] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [13] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [15] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [16] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [18] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS LUOHAN_UNITY_VISUAL despawn_cancels_all_actor_visuals
+PASS LUOHAN_UNITY_VISUAL late_despawn_cast_hit_rejected
+PASS LUOHAN_UNITY_VISUAL chant_before_new_cosmetic_owner
+PASS LUOHAN_UNITY_VISUAL old_chant_cannot_clear_new_training_attack_ownership
+PASS LUOHAN_UNITY_VISUAL new_training_attack_survives_actual_actor_frame
+PASS LUOHAN_UNITY_VISUAL chant_before_invalidation_with_new_owner
+PASS LUOHAN_UNITY_VISUAL context_invalidation_cannot_clear_new_training_owner
+PASS LUOHAN_UNITY_VISUAL capacity_context_activates
+PASS LUOHAN_UNITY_VISUAL chant_before_ordinary_hurt
+PASS LUOHAN_UNITY_VISUAL ordinary_hurt_takes_over_skill_hold
+PASS LUOHAN_UNITY_VISUAL ordinary_hurt_timer_returns_to_idle_without_training_hold
+PASS LUOHAN_UNITY_VISUAL chant_before_death_recovery
+PASS LUOHAN_UNITY_VISUAL death_releases_skill_hold
+PASS LUOHAN_UNITY_VISUAL recovered_actor_runs_without_stale_skill_or_training_hold
+PASS LUOHAN_UNITY_VISUAL capacity_accept_0
+PASS LUOHAN_UNITY_VISUAL capacity_accept_1
+PASS LUOHAN_UNITY_VISUAL capacity_accept_2
+PASS LUOHAN_UNITY_VISUAL capacity_accept_3
+PASS LUOHAN_UNITY_VISUAL capacity_accept_4
+PASS LUOHAN_UNITY_VISUAL capacity_accept_5
+PASS LUOHAN_UNITY_VISUAL capacity_accept_6
+PASS LUOHAN_UNITY_VISUAL capacity_accept_7
+PASS LUOHAN_UNITY_VISUAL capacity_accept_8
+PASS LUOHAN_UNITY_VISUAL capacity_accept_9
+PASS LUOHAN_UNITY_VISUAL capacity_accept_10
+PASS LUOHAN_UNITY_VISUAL capacity_accept_11
+PASS LUOHAN_UNITY_VISUAL capacity_accept_12
+PASS LUOHAN_UNITY_VISUAL capacity_accept_13
+PASS LUOHAN_UNITY_VISUAL capacity_accept_14
+PASS LUOHAN_UNITY_VISUAL capacity_accept_15
+PASS LUOHAN_UNITY_VISUAL capacity_rejection_allocates_no_effect_or_receipt
+PASS LUOHAN_UNITY_VISUAL capacity_batch_cleanup
+PASS LUOHAN_UNITY_VISUAL removal_context_activates
+PASS LUOHAN_UNITY_VISUAL impact_before_unannounced_target_detach
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#26424116667>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals+<>c__DisplayClass38_0.<PlayImpact>b__1() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:88)
+       [7] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [8] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [11] void Godot.Node.RemoveChild(Godot.Node) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:847)
+       [12] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:149)
+       [13] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [15] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [16] void System.Threading.Tasks.Task.RunContinuations(object)
+       [17] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [18] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [19] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [20] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [21] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [22] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [23] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#166782313769>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals+<>c__DisplayClass38_0.<PlayImpact>b__1() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:88)
+       [7] void Godot.Callable.<From>g__Trampoline|1_0(object, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Callable.generics.cs:39)
+       [8] void Godot.DelegateUtils.InvokeWithVariantArgs(nint, System.Void*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/DelegateUtils.cs:86)
+       [9] void Godot.NativeInterop.NativeFuncs.godotsharp_method_bind_ptrcall(nint, nint, System.Void**, System.Void*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Godot.SourceGenerators.Internal/Godot.SourceGenerators.Internal.UnmanagedCallbacksGenerator/Godot.NativeInterop.NativeFuncs.generated.cs:380)
+       [10] void Godot.NativeCalls.godot_icall_1_56(nint, nint, nint) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:495)
+       [11] void Godot.Node.RemoveChild(Godot.Node) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:847)
+       [12] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:149)
+       [13] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [15] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [16] void System.Threading.Tasks.Task.RunContinuations(object)
+       [17] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [18] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [19] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [20] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [21] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [22] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [23] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS LUOHAN_UNITY_VISUAL unannounced_target_removal_retires_effect
+PASS LUOHAN_UNITY_VISUAL target_reentry_does_not_resurrect_old_effect
+PASS LUOHAN_UNITY_VISUAL late_detached_target_event_cannot_restart_old_cast
+PASS LUOHAN_UNITY_VISUAL chant_before_unannounced_caster_detach
+PASS LUOHAN_UNITY_VISUAL unannounced_caster_removal_retires_chant
+PASS LUOHAN_UNITY_VISUAL caster_reentry_has_no_stale_chant_owner
+PASS LUOHAN_UNITY_VISUAL caster_reentry_has_no_finished_animation_nodes
+PASS LUOHAN_UNITY_VISUAL repeat_detach_chant_0
+PASS LUOHAN_UNITY_VISUAL repeat_detach_resources_return_to_baseline_0
+PASS LUOHAN_UNITY_VISUAL repeat_detach_chant_1
+PASS LUOHAN_UNITY_VISUAL repeat_detach_resources_return_to_baseline_1
+PASS LUOHAN_UNITY_VISUAL repeat_detach_chant_2
+PASS LUOHAN_UNITY_VISUAL repeat_detach_resources_return_to_baseline_2
+PASS LUOHAN_UNITY_VISUAL adapter_actual_original_monster_body_and_two_claws
+PASS LUOHAN_UNITY_VISUAL adapter_context_activated
+PASS LUOHAN_UNITY_VISUAL adapter_rejects_missing_actor_binding
+PASS LUOHAN_UNITY_VISUAL adapter_binds_exact_generations
+PASS LUOHAN_UNITY_VISUAL adapter_damage_without_live_cast_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_hurt_without_damage_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_death_without_damage_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_never_replays_source_chant_for_child177
+PASS LUOHAN_UNITY_VISUAL adapter_source_id_mismatch_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_false_native_equivalence_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_live_cast_plays_original_chant
+PASS LUOHAN_UNITY_VISUAL adapter_cast_receipt_has_no_hit_effect
+PASS LUOHAN_UNITY_VISUAL adapter_duplicate_cast_event_no_restart
+PASS LUOHAN_UNITY_VISUAL adapter_same_cast_new_event_no_restart
+PASS LUOHAN_UNITY_VISUAL adapter_later_hurt_still_needs_damage
+PASS LUOHAN_UNITY_VISUAL adapter_timer_never_invents_hit_or_hurt
+PASS LUOHAN_UNITY_VISUAL adapter_committed_damage_marker_accepted
+PASS LUOHAN_UNITY_VISUAL adapter_damage_is_not_second_hit_or_local_vfx
+PASS LUOHAN_UNITY_VISUAL adapter_duplicate_damage_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_stale_target_generation_hurt_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_distinct_hurt_plays_source_impact
+PASS LUOHAN_UNITY_VISUAL adapter_actual_hurt_clip_and_mesh_effect
+PASS LUOHAN_UNITY_VISUAL adapter_effect_uses_real_target_source_anchor
+PASS LUOHAN_UNITY_VISUAL source_offset_no_double_projection_transform
+PASS LUOHAN_UNITY_VISUAL adapter_duplicate_hurt_no_second_effect
+PASS LUOHAN_UNITY_VISUAL adapter_second_hurt_needs_new_damage
+PASS LUOHAN_UNITY_VISUAL adapter_primary_cast_never_gets_second_damage_pair
+PASS LUOHAN_UNITY_VISUAL adapter_distinct_confirmed_death
+PASS LUOHAN_UNITY_VISUAL adapter_original_death_not_rotated_proxy
+PASS LUOHAN_UNITY_VISUAL adapter_damage_after_death_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_new_cast_accepted
+PASS LUOHAN_UNITY_VISUAL adapter_cancel_blocks_late_damage
+PASS LUOHAN_UNITY_VISUAL adapter_generation_replacement_needs_retirement
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#182485783358>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:146)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.RetireActor(Jianxia2.Client.SkillVisual.SkillVisualActor) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:246)
+       [8] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<VerifyActiveAdapter>d__0.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.Adapter.cs:98)
+       [9] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [10] System.Threading.Tasks.Task Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance.VerifyActiveAdapter(System.Func`4[System.UInt32,Godot.Vector3,Jianxia2.Client.World.SourceModelLoader,Jianxia2.Client.World.ActorView], System.Action`2[System.Boolean,System.String], System.Func`1[System.Threading.Tasks.Task])
+       [11] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:167)
+       [12] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [13] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [14] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [15] void System.Threading.Tasks.Task.RunContinuations(object)
+       [16] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [18] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [19] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [20] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [21] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [22] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Attempt to disconnect a nonexistent connection from '<Node3D#184381609224>'. Signal: 'tree_exiting', callable: 'Delegate::Invoke'.
+   at: _disconnect (core/object/object.cpp:1760)
+   C# backtrace (most recent call first):
+       [0] void Godot.NativeCalls.godot_icall_2_549(nint, nint, Godot.NativeInterop.godot_string_name, Godot.Callable&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:4602)
+       [1] void Godot.GodotObject.Disconnect(Godot.StringName, Godot.Callable) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/GodotObject.cs:952)
+       [2] void Godot.Node.remove_TreeExiting(System.Action) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2335)
+       [3] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Unwatch(Jianxia2.Client.SkillVisual.LuohanUnityVisuals+Active) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:147)
+       [4] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.Prune() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:162)
+       [5] void Jianxia2.Client.SkillVisual.LuohanUnityVisuals.CancelCast(long) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/LuohanUnityVisuals.cs:133)
+       [6] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.CancelCast(string) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:254)
+       [7] void Jianxia2.Client.SkillVisual.ActiveSkillVisualAdapter.RetireActor(Jianxia2.Client.SkillVisual.SkillVisualActor) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/ActiveSkillVisualAdapter.cs:246)
+       [8] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<VerifyActiveAdapter>d__0.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.Adapter.cs:98)
+       [9] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [10] System.Threading.Tasks.Task Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance.VerifyActiveAdapter(System.Func`4[System.UInt32,Godot.Vector3,Jianxia2.Client.World.SourceModelLoader,Jianxia2.Client.World.ActorView], System.Action`2[System.Boolean,System.String], System.Func`1[System.Threading.Tasks.Task])
+       [11] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<_Ready>d__5.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:167)
+       [12] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [13] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [14] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [15] void System.Threading.Tasks.Task.RunContinuations(object)
+       [16] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [18] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [19] void Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance+<>c__DisplayClass5_0+<<_Ready>g__Frame|2>d.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:19)
+       [20] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [21] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [22] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS LUOHAN_UNITY_VISUAL adapter_replacement_after_retirement
+PASS LUOHAN_UNITY_VISUAL adapter_old_generation_does_not_rebind
+PASS LUOHAN_UNITY_VISUAL adapter_invalidation_retires_old_selection_epoch
+PASS LUOHAN_UNITY_VISUAL adapter_new_epoch_can_activate
+PASS LUOHAN_UNITY_VISUAL adapter_prior_selection_receipt_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_resume_actual_actor_bindings
+PASS LUOHAN_UNITY_VISUAL adapter_pending_snapshot_context_no_chant_replay
+PASS LUOHAN_UNITY_VISUAL adapter_future_real_pending_impact_is_not_swallowed
+PASS LUOHAN_UNITY_VISUAL adapter_resumed_hurt_exactly_once
+PASS LUOHAN_UNITY_VISUAL whole_adapter_new_fenced_context
+PASS LUOHAN_UNITY_VISUAL whole_adapter_main_first_pair
+PASS LUOHAN_UNITY_VISUAL whole_adapter_repeated_main_impact_id_rejected
+PASS LUOHAN_UNITY_VISUAL whole_adapter_second_main_pair_uses_original_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_two_main_impacts_one_source_chant
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_damage_without_dispatch_rejected
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child177_explicit_logical_label
+PASS LUOHAN_UNITY_VISUAL whole_adapter_duplicate_child_dispatch_rejected
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_never_restarts_main_chant
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_hurt_requires_own_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_shared_hurt_without_cloned_skill_effect
+PASS LUOHAN_UNITY_VISUAL whole_adapter_death_cannot_bind_earlier_main_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_lethal_uses_original_monster_death
+PASS LUOHAN_UNITY_VISUAL whole_adapter_death_then_single_completion
+PASS LUOHAN_UNITY_VISUAL whole_adapter_terminal_blocks_duplicate_and_late_events
+PASS LUOHAN_UNITY_VISUAL whole_adapter_interrupted_then_completion
+PASS LUOHAN_UNITY_VISUAL whole_adapter_interruption_blocks_future_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_main_miss_is_nonterminal
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child178_explicit_logical_label
+PASS LUOHAN_UNITY_VISUAL whole_adapter_miss_then_child178_no_main_effect_clone
+PASS LUOHAN_UNITY_VISUAL whole_adapter_reopened_context
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seeds_pending_after_historical_main_and_dispatch
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seed_replays_no_chant_hurt_effect_or_logical_event
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seeded_history_cannot_replay
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seed_preserves_future_child_and_terminal_events
+PASS LUOHAN_UNITY_VISUAL whole_adapter_future_child_reaction_without_historical_vfx
+PASS LUOHAN_UNITY_VISUAL placement_restored_explicit_new_fixed_translation
+PASS LUOHAN_UNITY_VISUAL placement_config_rejects_out_of_bounds_translation
+PASS LUOHAN_UNITY_VISUAL placement_direct_constructor_rejects_nonfinite_translation
+PASS LUOHAN_UNITY_VISUAL placement_raw_source_mode_cannot_sneak_in_offset
+PASS LUOHAN_UNITY_VISUAL placement_fixed_root_on_actual_original_target_socket
+PASS LUOHAN_UNITY_VISUAL placement_world_aligned_fixed_root_has_no_double_projection
+PASS LUOHAN_UNITY_VISUAL placement_supported_original_mesh_effect_advances
+PASS LUOHAN_UNITY_VISUAL placement_scale_change_retires_existing_effect
+PASS LUOHAN_UNITY_VISUAL placement_scaled_target_cannot_admit_new_fixed_effect
+PASS LUOHAN_UNITY_VISUAL placement_raw_source_remains_independently_available
+PASS LUOHAN_UNITY_VISUAL isolated_avatar_test_copies_exact_six_inputs
+PASS LUOHAN_UNITY_VISUAL actual_original_import_receives_loaded_path_closure
+PASS LUOHAN_UNITY_VISUAL gltf_metadata_fixture_available
+PASS LUOHAN_UNITY_VISUAL cached_import_remains_usable_after_disk_change
+PASS LUOHAN_UNITY_VISUAL valid_metadata_edit_is_accepted_by_published_path_policy
+PASS LUOHAN_UNITY_VISUAL edited_import_cache_remains_valid_after_original_disk_restore
+PASS LUOHAN_UNITY_VISUAL cache_clear_reloads_current_safe_path_bytes
+PASS LUOHAN_UNITY_VISUAL valid_dependency_edit_is_accepted_player_unity_1011.bin
+PASS LUOHAN_UNITY_VISUAL valid_dependency_edit_is_accepted_textures_af1faf2ca7b9174e.png
+PASS LUOHAN_UNITY_VISUAL valid_dependency_edit_is_accepted_textures_4f4ab5e83064641f.png
+PASS LUOHAN_UNITY_VISUAL valid_dependency_edit_is_accepted_textures_4b84bbe1fba37b93.png
+PASS LUOHAN_UNITY_VISUAL valid_dependency_edit_is_accepted_textures_3ed8a31e4e6956c4.png
+PASS LUOHAN_UNITY_VISUAL actual_import_rejects_parent_buffer_reference
+PASS LUOHAN_UNITY_VISUAL actual_import_rejects_external_buffer_uri_without_fetch
+PASS LUOHAN_UNITY_VISUAL actual_import_rejects_truncated_buffer
+PASS LUOHAN_UNITY_VISUAL actual_import_rejects_malformed_png
+PASS LUOHAN_UNITY_VISUAL shipped_original_unchanged_player_unity_1011.gltf
+PASS LUOHAN_UNITY_VISUAL shipped_original_unchanged_player_unity_1011.bin
+PASS LUOHAN_UNITY_VISUAL shipped_original_unchanged_textures_af1faf2ca7b9174e.png
+PASS LUOHAN_UNITY_VISUAL shipped_original_unchanged_textures_4f4ab5e83064641f.png
+PASS LUOHAN_UNITY_VISUAL shipped_original_unchanged_textures_4b84bbe1fba37b93.png
+PASS LUOHAN_UNITY_VISUAL shipped_original_unchanged_textures_3ed8a31e4e6956c4.png
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_0
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_1
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_2
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_3
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_4
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_5
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_6
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_7
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_8
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_9
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_10
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_11
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_12
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_13
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_14
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_15
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_16
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_17
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_18
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_19
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_20
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_21
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_22
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_23
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_24
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_25
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_26
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_27
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_28
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_29
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_30
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_31
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_32
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_33
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_34
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_35
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_36
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_37
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_38
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_39
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_40
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_41
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_42
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_43
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_44
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_45
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_46
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_47
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_48
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_49
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_50
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_51
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_52
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_53
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_54
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_55
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_56
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_57
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_58
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_59
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_60
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_61
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_62
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_63
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_64
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_65
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_66
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_67
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_68
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_69
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_70
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_71
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_72
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_73
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_74
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_75
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_76
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_77
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_78
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_79
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_80
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_81
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_82
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_83
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_84
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_85
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_86
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_87
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_88
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_89
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_90
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_91
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_92
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_93
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_94
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_95
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_96
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_97
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_98
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_99
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_100
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_101
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_102
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_103
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_104
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_105
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_106
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_107
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_108
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_109
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_110
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_111
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_112
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_113
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_114
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_115
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_116
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_117
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_118
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_119
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_120
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_121
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_122
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_123
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_124
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_125
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_126
+PASS LUOHAN_UNITY_VISUAL authored_euler_reflection_oracle_127
+PASS LUOHAN_UNITY_VISUAL authored_world_transform_admitted
+PASS LUOHAN_UNITY_VISUAL world_offset_normalized_direction_not_socket_local
+PASS LUOHAN_UNITY_VISUAL authored_euler_left_x_flip_times_unamended_real_rotation_preserves_nonuniform_default
+PASS LUOHAN_UNITY_VISUAL world_transform_does_not_follow_or_double_amend
+PASS LUOHAN_UNITY_VISUAL default_scale_metadata_admitted_mixed_scale_fixture
+PASS LUOHAN_UNITY_VISUAL default_scale_preserved_mixed_scale_fixture
+PASS LUOHAN_UNITY_VISUAL default_scale_metadata_admitted_zero_scale_fixture
+PASS LUOHAN_UNITY_VISUAL default_scale_preserved_zero_scale_fixture
+PASS LUOHAN_UNITY_VISUAL authored_follow_scale_admitted_0
+PASS LUOHAN_UNITY_VISUAL follow_discards_both_offsets_no_rotation_overrides_euler_signed_scale_0
+PASS LUOHAN_UNITY_VISUAL authored_follow_scale_admitted_1
+PASS LUOHAN_UNITY_VISUAL follow_discards_both_offsets_no_rotation_overrides_euler_signed_scale_1
+PASS LUOHAN_UNITY_VISUAL authored_follow_scale_admitted_2
+PASS LUOHAN_UNITY_VISUAL follow_discards_both_offsets_no_rotation_overrides_euler_signed_scale_2
+PASS LUOHAN_UNITY_VISUAL authored_follow_scale_admitted_-2
+PASS LUOHAN_UNITY_VISUAL follow_discards_both_offsets_no_rotation_overrides_euler_signed_scale_-2
+PASS LUOHAN_UNITY_VISUAL zero_euler_admitted_False
+PASS LUOHAN_UNITY_VISUAL zero_euler_resets_local_rotation_False
+PASS LUOHAN_UNITY_VISUAL zero_euler_admitted_True
+PASS LUOHAN_UNITY_VISUAL zero_euler_resets_local_rotation_True
+PASS LUOHAN_UNITY_VISUAL following_authored_rotation_admitted
+PASS LUOHAN_UNITY_VISUAL following_authored_world_rotation_becomes_socket_relative_after_load
+PASS LUOHAN_UNITY_VISUAL delayed_pose_admitted
+PASS LUOHAN_UNITY_VISUAL position_capture_but_pose_sampled_at_load_finish
+PASS LUOHAN_UNITY_VISUAL overshot_delay_admitted
+PASS LUOHAN_UNITY_VISUAL overshot_delay_starts_fresh_lifetime_at_load
+PASS LUOHAN_UNITY_VISUAL delayed_duration_not_backdated
+PASS LUOHAN_UNITY_VISUAL delayed_duration_expires_from_load_finish
+PASS LUOHAN_UNITY_VISUAL delayed_recapture_transform_admitted
+PASS LUOHAN_UNITY_VISUAL position_and_direction_delayed_recapture
+PASS LUOHAN_UNITY_VISUAL component_scale_unknown_fails_closed
+PASS LUOHAN_UNITY_VISUAL unamended_actor_pose_required_not_inferred_from_socket
+PASS LUOHAN_UNITY_VISUAL unity_tiny_euler_uses_zero_branch_without_pose
+PASS LUOHAN_UNITY_VISUAL unity_tiny_euler_resets_local_identity
+PASS LUOHAN_UNITY_VISUAL unsupported_factory_cleanup_top_level_fixture
+PASS LUOHAN_UNITY_VISUAL unsupported_factory_cleanup_ambiguous_scale_fixture
+PASS LUOHAN_UNITY_VISUAL direct_record_nonfinite_scale_rejected
+PASS LUOHAN_UNITY_VISUAL nonuniform_parent_world_rotation_fails_closed_and_cleans
+PASS LUOHAN_UNITY_VISUAL mirrored_parent_rejected
+PASS LUOHAN_UNITY_VISUAL uniform_parent_signed_child_admitted
+PASS LUOHAN_UNITY_VISUAL uniform_parent_scale_preserved_under_no_rotation
+PASS LUOHAN_UNITY_VISUAL zero_direction_admitted
+PASS LUOHAN_UNITY_VISUAL zero_direction_has_zero_normalized_offset
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_0
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_0
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_1
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_1
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_2
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_2
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_3
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_3
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_4
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_4
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_5
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_5
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_6
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_6
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_7
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_7
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_8
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_8
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_9
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_9
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_10
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_10
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_11
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_11
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_12
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_12
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_13
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_13
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_14
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_14
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_15
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_15
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_16
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_16
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_17
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_17
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_18
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_18
+PASS LUOHAN_UNITY_VISUAL signed_scale_repeat_19
+PASS LUOHAN_UNITY_VISUAL signed_scale_expiry_19
+PASS LUOHAN_UNITY_VISUAL original_parser_defaults
+PASS LUOHAN_UNITY_VISUAL original_parser_all_twelve_fields
+PASS LUOHAN_UNITY_VISUAL skill34_readonly_dual_hand_descriptor
+PASS LUOHAN_UNITY_VISUAL cast_context_activate
+PASS LUOHAN_UNITY_VISUAL skill34_missing_live_mesh_fails_closed_before_animation
+PASS LUOHAN_UNITY_VISUAL effects_capture_both_hands_before_animation
+PASS LUOHAN_UNITY_VISUAL dual_world_binding_plays
+PASS LUOHAN_UNITY_VISUAL detached_hand_snapshots_stay_world_identity_after_move_turn
+PASS LUOHAN_UNITY_VISUAL same_cast_receipt_rejected
+PASS LUOHAN_UNITY_VISUAL independent_roots_before_expiry
+PASS LUOHAN_UNITY_VISUAL root_lifetime_retires_once
+PASS LUOHAN_UNITY_VISUAL repeat_cast_fresh_instances
+PASS LUOHAN_UNITY_VISUAL cancel_has_no_delayed_resurrection
+PASS LUOHAN_UNITY_VISUAL delayed_launch_admitted
+PASS LUOHAN_UNITY_VISUAL default_delay_captures_before_animation
+PASS LUOHAN_UNITY_VISUAL delayed_resample_admitted
+PASS LUOHAN_UNITY_VISUAL delay_field11_resamples_current_socket
+PASS LUOHAN_UNITY_VISUAL target_socket_follow_admitted
+PASS LUOHAN_UNITY_VISUAL generic_follow_forces_no_rotation_each_update
+PASS LUOHAN_UNITY_VISUAL delayed_before_logout
+PASS LUOHAN_UNITY_VISUAL logout_cancels_pending_and_fences_old_epoch
+PASS LUOHAN_UNITY_VISUAL new_epoch_can_resume
+PASS LUOHAN_UNITY_VISUAL pending_before_despawn
+PASS LUOHAN_UNITY_VISUAL despawn_readd_cannot_resurrect_pending_cast
+PASS LUOHAN_UNITY_VISUAL repeated_cast_0
+PASS LUOHAN_UNITY_VISUAL repeated_cast_1
+PASS LUOHAN_UNITY_VISUAL repeated_cast_2
+PASS LUOHAN_UNITY_VISUAL repeated_cast_3
+PASS LUOHAN_UNITY_VISUAL repeated_cast_4
+PASS LUOHAN_UNITY_VISUAL repeated_cast_5
+PASS LUOHAN_UNITY_VISUAL repeated_cast_6
+PASS LUOHAN_UNITY_VISUAL repeated_cast_7
+PASS LUOHAN_UNITY_VISUAL repeated_cast_8
+PASS LUOHAN_UNITY_VISUAL repeated_cast_9
+PASS LUOHAN_UNITY_VISUAL repeated_cast_10
+PASS LUOHAN_UNITY_VISUAL repeated_cast_11
+PASS LUOHAN_UNITY_VISUAL repeated_cast_12
+PASS LUOHAN_UNITY_VISUAL repeated_cast_13
+PASS LUOHAN_UNITY_VISUAL repeated_cast_14
+PASS LUOHAN_UNITY_VISUAL repeated_cast_15
+PASS LUOHAN_UNITY_VISUAL repeated_cast_16
+PASS LUOHAN_UNITY_VISUAL repeated_cast_17
+PASS LUOHAN_UNITY_VISUAL repeated_cast_18
+PASS LUOHAN_UNITY_VISUAL repeated_cast_19
+PASS LUOHAN_UNITY_VISUAL repeated_cast_cleanup_returns_to_baseline
+PASS LUOHAN_UNITY_VISUAL real_imported_avatar_has_both_source_hand_sockets
+PASS LUOHAN_UNITY_VISUAL real_avatar_dual_hand_descriptor_probe
+PASS LUOHAN_UNITY_VISUAL real_avatar_hands_capture_before_move_and_animation_callback
+PASS LUOHAN_UNITY_VISUAL factory_completion_after_retirement_does_not_attach
+PASS LUOHAN_UNITY_VISUAL stale_factory_has_no_owned_visual
+PASS LUOHAN_UNITY_VISUAL context_before_reentrant_epoch_replacement
+PASS LUOHAN_UNITY_VISUAL reentrant_new_epoch_rejects_old_animation_callback
+PASS LUOHAN_UNITY_VISUAL pending_before_socket_replacement
+PASS LUOHAN_UNITY_VISUAL socket_remove_readd_cancels_pending_cast_permanently
+PASS LUOHAN_UNITY_VISUAL following_before_socket_replacement
+PASS LUOHAN_UNITY_VISUAL socket_remove_readd_cleans_follow_visual
+PASS LUOHAN_UNITY_VISUAL 11069_hurt_follows_moving_target
+PASS LUOHAN_UNITY_VISUAL 11069_hurt_inherits_heading_after_initial_world_reset
+PASS LUOHAN_UNITY_VISUAL 11069_original_root_expiry_one_point_five
+
+===== END =====
+===== final/jiaye.log | SHA256 dc2f8482d112ddc5d368dbdf14d08c0deef2f553cf272367563d9b47bf153a5b | 46089 bytes =====
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS JIAYE_VISUAL original_123_tracks_41_paths
+PASS JIAYE_VISUAL original_three_burst_schedule
+PASS JIAYE_VISUAL original_mesh_shape
+PASS JIAYE_VISUAL gs36_profile_and_action_distinct_from35
+PASS JIAYE_VISUAL native_import_binds_all_original_tracks
+PASS JIAYE_VISUAL distinct_source_action_owns_actor
+PASS JIAYE_VISUAL original_curve_changes_real_bone
+PASS JIAYE_VISUAL new_point6_endpoint_returns_to_idle
+PASS JIAYE_VISUAL practice_actual_distinct_hit1_socket
+PASS JIAYE_VISUAL practice-top-yaw0_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-top-yaw0_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-top-yaw0_visible_at_0
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw0_visible_at_0.1
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw0_visible_at_0.2
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw0_visible_at_0.25
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw0_visible_at_0.3
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw0_visible_at_0.45
+PASS JIAYE_VISUAL practice-top-yaw0_root_outlives_particles
+PASS JIAYE_VISUAL practice-top-yaw0_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice-top-yaw90_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-top-yaw90_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-top-yaw90_visible_at_0
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw90_visible_at_0.1
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw90_visible_at_0.2
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw90_visible_at_0.25
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw90_visible_at_0.3
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw90_visible_at_0.45
+PASS JIAYE_VISUAL practice-top-yaw90_root_outlives_particles
+PASS JIAYE_VISUAL practice-top-yaw90_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice-top-yaw180_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-top-yaw180_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-top-yaw180_visible_at_0
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw180_visible_at_0.1
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw180_visible_at_0.2
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw180_visible_at_0.25
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw180_visible_at_0.3
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw180_visible_at_0.45
+PASS JIAYE_VISUAL practice-top-yaw180_root_outlives_particles
+PASS JIAYE_VISUAL practice-top-yaw180_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice-top-yaw270_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-top-yaw270_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-top-yaw270_visible_at_0
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-top-yaw270_visible_at_0.1
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-top-yaw270_visible_at_0.2
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-top-yaw270_visible_at_0.25
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-top-yaw270_visible_at_0.3
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-top-yaw270_visible_at_0.45
+PASS JIAYE_VISUAL practice-top-yaw270_root_outlives_particles
+PASS JIAYE_VISUAL practice-top-yaw270_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice-oblique-yaw0_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-oblique-yaw0_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-oblique-yaw0_visible_at_0
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw0_visible_at_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw0_visible_at_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw0_visible_at_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw0_visible_at_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw0_visible_at_0.45
+PASS JIAYE_VISUAL practice-oblique-yaw0_root_outlives_particles
+PASS JIAYE_VISUAL practice-oblique-yaw0_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice-oblique-yaw90_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-oblique-yaw90_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-oblique-yaw90_visible_at_0
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw90_visible_at_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw90_visible_at_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw90_visible_at_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw90_visible_at_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw90_visible_at_0.45
+PASS JIAYE_VISUAL practice-oblique-yaw90_root_outlives_particles
+PASS JIAYE_VISUAL practice-oblique-yaw90_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice-oblique-yaw180_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-oblique-yaw180_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-oblique-yaw180_visible_at_0
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw180_visible_at_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw180_visible_at_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw180_visible_at_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw180_visible_at_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw180_visible_at_0.45
+PASS JIAYE_VISUAL practice-oblique-yaw180_root_outlives_particles
+PASS JIAYE_VISUAL practice-oblique-yaw180_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice-oblique-yaw270_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL practice-oblique-yaw270_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL practice-oblique-yaw270_visible_at_0
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL practice-oblique-yaw270_visible_at_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL practice-oblique-yaw270_visible_at_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL practice-oblique-yaw270_visible_at_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL practice-oblique-yaw270_visible_at_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL practice-oblique-yaw270_visible_at_0.45
+PASS JIAYE_VISUAL practice-oblique-yaw270_root_outlives_particles
+PASS JIAYE_VISUAL practice-oblique-yaw270_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL practice_mutated_anchor_retires_effect
+PASS JIAYE_VISUAL rabbit_actual_distinct_hit1_socket
+PASS JIAYE_VISUAL rabbit-top-yaw0_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-top-yaw0_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-top-yaw0_visible_at_0
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw0_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw0_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw0_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw0_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw0_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-top-yaw0_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-top-yaw0_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit-top-yaw90_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-top-yaw90_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-top-yaw90_visible_at_0
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw90_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw90_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw90_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw90_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw90_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-top-yaw90_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-top-yaw90_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit-top-yaw180_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-top-yaw180_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-top-yaw180_visible_at_0
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw180_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw180_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw180_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw180_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw180_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-top-yaw180_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-top-yaw180_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit-top-yaw270_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-top-yaw270_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-top-yaw270_visible_at_0
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-top-yaw270_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-top-yaw270_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-top-yaw270_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-top-yaw270_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-top-yaw270_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-top-yaw270_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-top-yaw270_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_visible_at_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-oblique-yaw0_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_visible_at_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-oblique-yaw90_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_visible_at_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-oblique-yaw180_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_independent_raw_world_reset_chain
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_exact_six_particles_zero_fake_continuous
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_visible_at_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198568297425344267_0
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_visible_at_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198568297425344267_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198144017398049445_0.1
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_visible_at_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198144017398049445_0.2
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_visible_at_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198144017398049445_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198156589148306709_0.25
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_visible_at_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_authored_child_198156589148306709_0.3
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_visible_at_0.45
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_root_outlives_particles
+PASS JIAYE_VISUAL rabbit-oblique-yaw270_original_root_one_point5_cleanup
+PASS JIAYE_VISUAL rabbit_mutated_anchor_retires_effect
+PASS JIAYE_VISUAL new36_offset_derived_only_from_own_first_third_emitters
+PASS JIAYE_VISUAL new36_rabbit_policy_rejects_practice
+PASS JIAYE_VISUAL new36_wrong_offset_rejected
+PASS JIAYE_VISUAL new36_nonfinite_offset_rejected
+PASS JIAYE_VISUAL new36_config_wrong_socket_rejected
+PASS JIAYE_VISUAL new36_config_other_skill_offset_rejected
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw0-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw90-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw180-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-top-yaw270-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw0-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw90-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw180-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-hurt_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_exact_once_only_root_translation
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_actual_hit1_first_third_origin_0_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_retained_relative_child_198568297425344267_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_actual_hit1_first_third_origin_1_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_retained_relative_child_198144017398049445_0.1
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_actual_hit1_first_third_origin_0_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_retained_relative_child_198156589148306709_0.3
+PASS JIAYE_VISUAL new-rabbit-oblique-yaw270-death_actual_hit1_first_third_origin_1_0.3
+PASS JIAYE_VISUAL new36_first_burst_follows_translation_and_heading_without_recentering
+PASS JIAYE_VISUAL new36_actual_hit1_survives_original_death_pose
+PASS JIAYE_VISUAL new36_actor_scale_new_admission_rejected
+PASS JIAYE_VISUAL new36_actor_scale_existing_effect_safely_retires
+PASS JIAYE_VISUAL new36_source_rig_scale_new_admission_rejected
+PASS JIAYE_VISUAL new36_source_rig_scale_existing_effect_safely_retires
+PASS JIAYE_VISUAL new36_socket_position_new_admission_rejected
+PASS JIAYE_VISUAL new36_socket_position_existing_effect_safely_retires
+PASS JIAYE_VISUAL new36_parent_translation_new_admission_rejected
+PASS JIAYE_VISUAL new36_parent_translation_existing_effect_safely_retires
+PASS JIAYE_VISUAL new36_parent_shear_new_admission_rejected
+PASS JIAYE_VISUAL new36_parent_shear_existing_effect_safely_retires
+PASS JIAYE_VISUAL new36_projection_new_admission_rejected
+PASS JIAYE_VISUAL new36_projection_existing_effect_safely_retires
+PASS JIAYE_VISUAL new36_same_world_pose_changed_ancestor_identity_retires
+PASS JIAYE_VISUAL new36_external_root_recentering_rejected
+PASS JIAYE_VISUAL synthetic_current_owner_target_bound
+PASS JIAYE_VISUAL accepted_root_chant
+PASS JIAYE_VISUAL chant_has_no_hit_effect_or_sound
+PASS JIAYE_VISUAL unpaired_hurt_rejected
+PASS JIAYE_VISUAL committed_root_damage_receipt
+PASS JIAYE_VISUAL paired_root_hurt_single_effect_and_sound
+PASS JIAYE_VISUAL duplicate_hurt_does_not_replay_sound
+PASS JIAYE_VISUAL 179_logical_dispatch
+PASS JIAYE_VISUAL 179_logical_damage_reaction
+PASS JIAYE_VISUAL child_never_clones_root_visual_or_sound
+PASS JIAYE_VISUAL synthetic_cast_completed
+PASS JIAYE_VISUAL invalidating_presentation_preserves_borrowed_rabbit_lifetime
+PASS JIAYE_VISUAL retired_visual_nodes_removed
+PASS JIAYE_VISUAL retired_fence_rejected
+PASS JIAYE_VISUAL capacity_context_activated
+PASS JIAYE_VISUAL capacity_single_chant
+PASS JIAYE_VISUAL capacity_pair_0
+PASS JIAYE_VISUAL capacity_pair_1
+PASS JIAYE_VISUAL capacity_pair_2
+PASS JIAYE_VISUAL capacity_pair_3
+PASS JIAYE_VISUAL capacity_pair_4
+PASS JIAYE_VISUAL capacity_pair_5
+PASS JIAYE_VISUAL capacity_pair_6
+PASS JIAYE_VISUAL capacity_pair_7
+PASS JIAYE_VISUAL capacity_pair_8
+PASS JIAYE_VISUAL capacity_pair_9
+PASS JIAYE_VISUAL capacity_pair_10
+PASS JIAYE_VISUAL capacity_pair_11
+PASS JIAYE_VISUAL capacity_pair_12
+PASS JIAYE_VISUAL capacity_pair_13
+PASS JIAYE_VISUAL capacity_pair_14
+PASS JIAYE_VISUAL capacity_before_two_slot_request
+PASS JIAYE_VISUAL two_node_admission_is_atomic_at31
+PASS JIAYE_VISUAL capacity_cleanup_preserves_borrowed_target
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)
+
+===== END =====

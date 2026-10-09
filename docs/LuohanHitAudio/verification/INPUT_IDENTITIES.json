@@ -1,0 +1,410 @@
+{
+  "baseCommit": "90ac12675a4b7889e44cf6054f3dce8b604c31f3",
+  "manifestDigests": [
+    {
+      "name": "BASELINE_INPUTS.json",
+      "bytes": 347556,
+      "sha256": "cbf00b516cfe6167122ad5904d7ad240deaa6e577b4c69864624428b4e0cf14f",
+      "entries": 1828,
+      "base": "843de3480d680d6bb43dc695ebf826ef19538777"
+    },
+    {
+      "name": "FINAL_INPUTS_BEFORE.json",
+      "bytes": 347556,
+      "sha256": "99d65b8cae8b04d62685634d305f800fd922772f5bfef14c6f7fa6a36f1bb501",
+      "entries": 1828,
+      "base": "843de3480d680d6bb43dc695ebf826ef19538777"
+    },
+    {
+      "name": "FINAL_INPUTS_AFTER.json",
+      "bytes": 347556,
+      "sha256": "99d65b8cae8b04d62685634d305f800fd922772f5bfef14c6f7fa6a36f1bb501",
+      "entries": 1828,
+      "base": "843de3480d680d6bb43dc695ebf826ef19538777"
+    },
+    {
+      "name": "MAIN90_INPUTS_BEFORE.json",
+      "bytes": 347895,
+      "sha256": "ad38f8e4e5750854f7b1b9f055d3556c9daed039892b570cd8273c4029fe1aa0",
+      "entries": 1830,
+      "base": "90ac12675a4b7889e44cf6054f3dce8b604c31f3"
+    },
+    {
+      "name": "MAIN90_INPUTS_AFTER.json",
+      "bytes": 347895,
+      "sha256": "ad38f8e4e5750854f7b1b9f055d3556c9daed039892b570cd8273c4029fe1aa0",
+      "entries": 1830,
+      "base": "90ac12675a4b7889e44cf6054f3dce8b604c31f3"
+    }
+  ],
+  "allSnapshotInputsStableDuringRuns": true,
+  "baselineToFinalChanges": [
+    {
+      "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+      "before": {
+        "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+        "bytes": 7336,
+        "sha256": "d0d1d4f9a286802af97c3b1e08c488115b8138c83887812c6e6325664d88a13c"
+      },
+      "after": {
+        "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+        "bytes": 9644,
+        "sha256": "3fb4d3a7a374c94ac9da3e925b1967768692a9d6112ab95a6a907f24f953b237"
+      }
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanHitAudioAcceptance.cs",
+      "before": {
+        "path": "client/SkillVisual/QA/LuohanHitAudioAcceptance.cs",
+        "bytes": 13378,
+        "sha256": "579e81d00d5454668618bee32f61db220bc0ae9149e19f3e4606146f88b4c0ac"
+      },
+      "after": {
+        "path": "client/SkillVisual/QA/LuohanHitAudioAcceptance.cs",
+        "bytes": 14930,
+        "sha256": "10973e5c493f1369f08ef28190fb76d8ae2a6dea5eecfdaad4e0e0bcc701d0ee"
+      }
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+      "before": {
+        "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+        "bytes": 21384,
+        "sha256": "cf943b29619241131b5174650e8100bb09d9c5991ab21e36e425d7dcb702ca3d"
+      },
+      "after": {
+        "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+        "bytes": 23656,
+        "sha256": "e2f6ba22441e02ea06245589b8b7e330e3f7f405d3e414abb495e27d1ea1e761"
+      }
+    },
+    {
+      "path": "client/World/SourcePathCorrection.cs",
+      "before": null,
+      "after": {
+        "path": "client/World/SourcePathCorrection.cs",
+        "bytes": 2831,
+        "sha256": "d37d63f949e25c6af14465ed762780369c2a2154694742d560879ad4a6daf8ce"
+      }
+    },
+    {
+      "path": "client/World/SourcePathStepper.cs",
+      "before": null,
+      "after": {
+        "path": "client/World/SourcePathStepper.cs",
+        "bytes": 5670,
+        "sha256": "185870dcdbae6c80968a63811852a59a1ae9330696bf4555fdcb07ed36257cb7"
+      }
+    }
+  ],
+  "assemblyBaseline": "5669f94c8cc26bf685074262d00b40bbeebebacc183e984f1e6016715cbe52d7",
+  "assemblyRejectedFirstFix": "7981a4666bf270594db1290828ec8a85b36dff6891f3fa334f9ba113a4f6cd62",
+  "assemblyFinal": "1b90db8f9740ed1dd172dca3a24c9d199dbc24d4d30a174baadcd5122ccb9f00",
+  "remotePreimages": {
+    "commit": "90ac12675a4b7889e44cf6054f3dce8b604c31f3",
+    "remoteBytesCompared": true,
+    "files": [
+      {
+        "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+        "bytes": 7336,
+        "sha256": "d0d1d4f9a286802af97c3b1e08c488115b8138c83887812c6e6325664d88a13c",
+        "gitBlob": "90978fb0a3bd6e949bdd885e64823000809c92f3"
+      },
+      {
+        "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+        "bytes": 21384,
+        "sha256": "cf943b29619241131b5174650e8100bb09d9c5991ab21e36e425d7dcb702ca3d",
+        "gitBlob": "39da4b12954c1d9457194758f2e17740730ecfe7"
+      },
+      {
+        "path": "tools/jiaye-visual/verify_source.py",
+        "bytes": 10309,
+        "sha256": "e991d3dcaf9d48114c5b99fd3d23ba4a9ef2a4041eb1b1cf116e485a179488f6",
+        "gitBlob": "b074c047aa72479307e1f5cc960f0788908424f0"
+      }
+    ]
+  },
+  "rebasedPublishedOverlays": {
+    "baseCommit": "90ac12675a4b7889e44cf6054f3dce8b604c31f3",
+    "parentTestedBase": "843de3480d680d6bb43dc695ebf826ef19538777",
+    "files": [
+      {
+        "path": "server-business/Online/Quest283Transactions/Admission.cs",
+        "bytes": 9093,
+        "sha256": "94f68225fb461fd62c061d6530d8d5a08939e19e48133aa3170584c86f7e0d73",
+        "gitBlob": "15f1b5c580898f505582c461bc108fbd1b810afe",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/OrdinaryStorageHost/Hunting.cs",
+        "bytes": 10178,
+        "sha256": "07c9a0fcd07b835587666cf19370da672896e0bd8d5074d0837a1202e8060deb",
+        "gitBlob": "bc558ab3b9a38b1f4aa31ffac9aabeaea3cf9aeb",
+        "beforeSha256": "a2fc2ef8c7ee70a7e1d4cc69f79c4baf0202233fee98d98d4ce10f1b0cbe22ae",
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/Quest283Transactions/EarnedCheckpoints.cs",
+        "bytes": 12077,
+        "sha256": "677bb0658ec9489f64774ec2c0eda86b2d349e4f9d0b085aa276f4f3d617a7f5",
+        "gitBlob": "5e012c8e361f3a1089f3f83f4224896c2a66e5e8",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/Quest283Transactions/Quest283Transactions.Tests.csproj",
+        "bytes": 1263,
+        "sha256": "f99fa8052a44205d29ee4cbecdf6fc574caf57c865de3c0d0c54a1e24530ec31",
+        "gitBlob": "b36277b99357682812aea5c68ea993f707c33853",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/Quest283Boundaries/Program.cs",
+        "bytes": 6939,
+        "sha256": "b84a67489a962785e83dadd7d118f3c5c422c7ff2034fc4d4f7c5f748a473655",
+        "gitBlob": "8f19f8c7513b59a653bfb75e105d019fe184202b",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/Quest283Boundaries/Quest283Boundaries.Tests.csproj",
+        "bytes": 507,
+        "sha256": "3f82947f8619480af4a2d85865f841716ce284d358ff783af5faff5982c73cbd",
+        "gitBlob": "202948424b7565d733528c3251cfa1aca12eea7f",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/README.md",
+        "bytes": 7218,
+        "sha256": "4bb4db6e580899bef9e8e6fc4b9ca06f10261f4d6518a51116ac714e26b3b1d6",
+        "gitBlob": "2097207413dc19257a1faa5a8472f7d21e1a4d70",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/SOURCE.json",
+        "bytes": 258,
+        "sha256": "fb574268b54115ca28b61212e03c7d15856deab83901709e98a0b2f7d825db11",
+        "gitBlob": "31e8f88c676a53567a631347e4f74614b01d643e",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/BUILD_5579.log",
+        "bytes": 8208,
+        "sha256": "c361a90fd5020888818f8f982ff868c1c7f49012951cb30aefe80938094a3cb2",
+        "gitBlob": "65533cea053daac7745acd5f6c79ae5bf1fb6cd1",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/EARNED_5579.log",
+        "bytes": 2181,
+        "sha256": "9388395452b1dce80ec91063dff9ea3839cdf8c0df359c56887bab54024216d2",
+        "gitBlob": "7c2861c3cc0e8a43a9934cf718d518496ab0a6f2",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/EARNED_REPORT_5579.json",
+        "bytes": 695,
+        "sha256": "f12d145c88cb7183e8bd3d89f8806cde4d73f4ff85bff226295499f45d181e4e",
+        "gitBlob": "8c27762f23459a708977ae3248b9b2ff2de94658",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/CHECKPOINTS_5579.json",
+        "bytes": 7915,
+        "sha256": "c51da1348f4951f5524ae6f18837507dc954dfbbdc1c2cdee0540db619ccda8d",
+        "gitBlob": "b3589152caa143e028d129cb474b4c062b62c106",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/BOUNDARIES_5579.json",
+        "bytes": 365,
+        "sha256": "2e519bf5f6e6f7c1a21db80971962cc07aa967e34702daf4e50d1f486b09cb01",
+        "gitBlob": "bfc0a10d50d04b3bee17856242a7b73174193ca5",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/BUILD_843.log",
+        "bytes": 7401,
+        "sha256": "d6bebee2b45279d7a863cf6c1257a32e62a880db7eedc1ae9c93b9dafde1798f",
+        "gitBlob": "63469c83be8587cd5d12b948d282b83682adf5cd",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/BOUNDARIES_843.log",
+        "bytes": 51,
+        "sha256": "f5cab9198b12a4b402482f3e9c8a1d684f207e8da18d586bfcad43fd3865716b",
+        "gitBlob": "577d2cd5a5f6c84025ecf01b447862239ec9b183",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/BOUNDARIES_843.json",
+        "bytes": 390,
+        "sha256": "ba0e292d702d890b3df845b560af2873a9ce7fe114227e09c5c2215d3fcd91ca",
+        "gitBlob": "c8d7c0666eb40445bddcdf0dac44c90e74ab868d",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/FIRST_ATTEMPT_EXPECTATION_FAILURE.log",
+        "bytes": 3915,
+        "sha256": "2041ac18ca4dab49fa7e6c1b1eb42f12fd10cdd73716e45499660accef3030c8",
+        "gitBlob": "22364dd235b5561756f4d10e6649a85032e681c3",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/INPUTS.json",
+        "bytes": 7256,
+        "sha256": "d292a42692efd9c199ab6edb0e986199cbc75eecb62dd47cf77646c7bfafeb1b",
+        "gitBlob": "08dfd0481d8670f8f5e8109b87e23cd91181525f",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/Quest283Transactions/verification/RESULT.json",
+        "bytes": 1508,
+        "sha256": "7ef795343f3a1fd8491029b267a6c65136984e48f15d7bd0d9c03b5f3db4c012",
+        "gitBlob": "687e1a13ab08ed41fc78afd8492bd17d61f8c972",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "client/World/SourcePathCorrection.cs",
+        "bytes": 2831,
+        "sha256": "d37d63f949e25c6af14465ed762780369c2a2154694742d560879ad4a6daf8ce",
+        "gitBlob": "3cda0c949b3a489cffb6a05d171d2d8e6f8da3bc",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "client/World/SourcePathStepper.cs",
+        "bytes": 5670,
+        "sha256": "185870dcdbae6c80968a63811852a59a1ae9330696bf4555fdcb07ed36257cb7",
+        "gitBlob": "e58dd2d9d93dd517d949edc233521178634f785b",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/SourcePathCorrection/BUILD.log",
+        "bytes": 446,
+        "sha256": "acb6c162dcc304bab1ba1797cb9d6f3439cf5314696b1932c7df1a8dc3fc7b40",
+        "gitBlob": "d16580388c7f20c7af3321e89a10174d462611cb",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/SourcePathCorrection/README.md",
+        "bytes": 2121,
+        "sha256": "80ad50d1ac5aba008906250f5ec948a6b362cc399d510f6e682635c8273e0ad3",
+        "gitBlob": "316defd3b5c19c1bf246d979fb5ccd98e63d4495",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/SourcePathCorrection/RUN.log",
+        "bytes": 264,
+        "sha256": "ebe5d9ea2c8b7da895f415b05b1eacc790be1bec979f21f21f974dea7b67d1d9",
+        "gitBlob": "de7764be483482f42e3647a93391cfbe8db48249",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "docs/SourcePathCorrection/SOURCE_EVIDENCE.json",
+        "bytes": 655,
+        "sha256": "a75fc4ca5bc90a7d24537f9ed63c003f1c230cb22e1cd33cca1be9caaad03b27",
+        "gitBlob": "03cfbb4352fb77eee4344e9244ed5e5a7dadbdc1",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/SourcePathCorrection/Program.cs",
+        "bytes": 3391,
+        "sha256": "ec658da6a339251dcdfde18a6af75dd6a55d223f56cc5d9929ba39bb06ed8164",
+        "gitBlob": "b7ea64336bc164f5d42285c192e04fb3be34b11a",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/SourcePathCorrection/Reference/OriginalSmoothMoveComponent.cs",
+        "bytes": 8750,
+        "sha256": "a32dd6b8e446b55643671bc2856aa06baf7d2a419f1cd5547e82644a239cd478",
+        "gitBlob": "6d2c9e8cf3e21c34d4e1e969f44d61397bc17616",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/SourcePathCorrection/Reference/UnityShim.cs",
+        "bytes": 1315,
+        "sha256": "6e5d01e9edd08e8b4754a01476e07e3b7fcc932a0f86da3c2c6ffad8f17d49b2",
+        "gitBlob": "f3c9c0f3702673aab861ae079933b41aa701ca8c",
+        "beforeSha256": null,
+        "remoteMatched": true
+      },
+      {
+        "path": "tests/SourcePathCorrection/SourcePathCorrection.Tests.csproj",
+        "bytes": 560,
+        "sha256": "6f887c1de09e401d21309a0808bc78c7564994f3af6f23ff69263f5923bae60c",
+        "gitBlob": "1841c9d4bd2a09c4e2ff045dba84fe6663ba684d",
+        "beforeSha256": null,
+        "remoteMatched": true
+      }
+    ]
+  },
+  "sourceSharedFileSuccessors": {
+    "originalFreezeUnchanged": true,
+    "publishedBase": "5579c35de3214b486d7ad7f64faa73b82f6991e5",
+    "files": [
+      {
+        "path": "client/SkillVisual/LuohanImpactPlacement.cs",
+        "beforeBytes": 7405,
+        "beforeSha256": "438a6fd6fd083a38c65afb74ca7b90a3b1fc2788b4cbfd682cb6ffaaafc61dc0",
+        "bytes": 7206,
+        "sha256": "57005f63f51aecf59f93d36b2223da258fb5cb93a44a236700c35a3fbee9e9ae",
+        "revision": "published-source-paths-49b7302",
+        "remoteGitBlob": "025884f114e39705ee2d1b2b9f6c8959f4718d64",
+        "introducedBy": "49b7302b13da7219015dea888f02f3baf046c408",
+        "verifiedAt": "5579c35de3214b486d7ad7f64faa73b82f6991e5"
+      },
+      {
+        "path": "client/SkillVisual/LuohanSourceData.cs",
+        "beforeBytes": 7235,
+        "beforeSha256": "045892ff40ec2bd5eeed0cbb944cf44b55c551668ff4bf041c0e9ff0a8119087",
+        "bytes": 9059,
+        "sha256": "b52faafc1088744a1a2531cdae9f09cff99ea91695995cb219c74cea99825b4d",
+        "revision": "published-source-paths-49b7302",
+        "remoteGitBlob": "8a623b22e64780d943b90c14cb125359037dcde9",
+        "introducedBy": "49b7302b13da7219015dea888f02f3baf046c408",
+        "verifiedAt": "5579c35de3214b486d7ad7f64faa73b82f6991e5"
+      },
+      {
+        "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+        "beforeBytes": 7336,
+        "beforeSha256": "d0d1d4f9a286802af97c3b1e08c488115b8138c83887812c6e6325664d88a13c",
+        "bytes": 9644,
+        "sha256": "3fb4d3a7a374c94ac9da3e925b1967768692a9d6112ab95a6a907f24f953b237",
+        "revision": "candidate-reviewed-luohan-hit-audio-v1"
+      },
+      {
+        "path": "client/SkillVisual/JiayeImpactPlacement.cs",
+        "bytes": 5314,
+        "sha256": "ba68de6e52565540933ec25c6b3ac09d7f7cf8f49994aa8ab3e290c0a8833749",
+        "remoteGitBlob": "e359a18e70d3784bd9b015651ec4c1218ca1414c",
+        "introducedBy": "49b7302b13da7219015dea888f02f3baf046c408",
+        "verifiedAt": "5579c35de3214b486d7ad7f64faa73b82f6991e5",
+        "revision": "published-source-paths-49b7302"
+      }
+    ]
+  }
+}

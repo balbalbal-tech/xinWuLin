@@ -10,11 +10,13 @@ public readonly record struct SkillVisualFence(uint CharacterId, long SelectionE
 /// The caller owns authority validation and supplies a monotonic local selection epoch.</summary>
 public partial class LuohanUnityVisuals : Node
 {
-    private sealed record Active(long Cast, ActorView Caster, ActorView? Target, Node Node);
+    private sealed record Active(long Cast, ActorView Caster, ActorView? Target, Node Node)
+    { public Action? OwnerExit { get; set; } }
     private readonly List<Active> _active = new();
     private readonly HashSet<(long Cast, long Event, uint Actor, string Phase)> _seen = new();
     private readonly HashSet<long> _cancelled = new();
     private LuohanSourceData? _data;
+    public int HitSoundCount { get; private set; }
     private SkillVisualFence _fence;
     private bool _enabled;
     private long _highestEpoch;
@@ -60,22 +62,44 @@ public partial class LuohanUnityVisuals : Node
     }
     public bool PlayImpact(SkillVisualFence fence, long castId, long eventId, ActorView caster, ActorView target)
     {
-        if (!Admit(fence, castId, eventId, target, "Hurt") || !Valid(caster)) return false;
+        // The mesh and its sound reserve capacity together; no half-admitted hit.
+        if (!Admit(fence, castId, eventId, target, "Hurt", 2) || !Valid(caster)) return false;
         LuohanMeshImpact? impact = null;
+        AudioStreamPlayer? sound = null;
         try
         {
             _data ??= LuohanSourceData.Load();
+            // Preserve the published path-based asset policy: source hashes belong
+            // to offline provenance tests, not runtime content gates.
+            var stream = AudioStreamOggVorbis.LoadFromBuffer(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),
+                "SkillVisual/Source/lhq.ogg", CancellationToken.None, 20_000))
+                ?? throw new InvalidDataException("luohan_original_hit_sound_decode");
             impact = new LuohanMeshImpact { AutomaticAdvance = false, Placement = ImpactPlacement }; AddChild(impact); impact.Initialize(_data, target, ApplyWorldOrderCompatibility);
+            // HealthComponent.OnNetDamage invokes the skill catalog for nonzero
+            // damage. This port's existing paired Hurt ingress owns that one play.
+            // Listener-local Master output is a bounded NEW mixer adaptation.
+            sound = new AudioStreamPlayer { Stream = stream, Bus = "Master" };
+            AddChild(sound);
+            var finishedSound = sound;
+            sound.Finished += () => finishedSound.QueueFree();
+            sound.Play();
             _active.Add(new Active(castId, caster, target, impact));
+            // Tree exit must retire audio even when an actor is re-added in the same frame.
+            Action ownerExit = () => CancelCast(castId);
+            _active.Add(new Active(castId, caster, target, sound) { OwnerExit = ownerExit });
+            caster.TreeExiting += ownerExit;
+            if (target != caster) target.TreeExiting += ownerExit;
+            HitSoundCount++;
             _seen.Add((castId, eventId, target.EntityId, "Hurt")); Diagnostic = "original_unity_hurt_playing"; return true;
         }
         catch (Exception error)
         {
             if (impact is not null && GodotObject.IsInstanceValid(impact)) impact.Stop();
+            if (sound is not null && GodotObject.IsInstanceValid(sound)) { sound.Stop(); sound.QueueFree(); }
             return Reject("source_effect_failed:" + error.Message);
         }
     }
-    private bool Admit(SkillVisualFence fence, long cast, long eventId, ActorView actor, string phase)
+    private bool Admit(SkillVisualFence fence, long cast, long eventId, ActorView actor, string phase, int requiredNodes = 1)
     {
         Diagnostic = ""; Prune();
         if (!_enabled || fence != _fence) return Reject("stale_context");
@@ -83,7 +107,7 @@ public partial class LuohanUnityVisuals : Node
         if (_cancelled.Contains(cast)) return Reject("cancelled_cast");
         if (_seen.Contains((cast, eventId, actor.EntityId, phase))) return Reject("duplicate_event");
         // Never evict receipts and let a late duplicate replay. A new selected context resets this bound.
-        if (_seen.Count >= MaximumEventsPerContext || _active.Count >= MaximumActiveVisuals) return Reject("visual_capacity");
+        if (_seen.Count >= MaximumEventsPerContext || _active.Count + requiredNodes > MaximumActiveVisuals) return Reject("visual_capacity");
         return true;
     }
     public override void _Ready() => ProcessPriority = 25;
@@ -105,7 +129,7 @@ public partial class LuohanUnityVisuals : Node
         if (castId <= 0) return;
         if (_cancelled.Count >= MaximumEventsPerContext) { Invalidate(); return; }
         _cancelled.Add(castId);
-        foreach (var item in _active.Where(a => a.Cast == castId).ToArray()) Stop(item.Node);
+        foreach (var item in _active.Where(a => a.Cast == castId).ToArray()) Stop(item);
         Prune();
     }
     public void Despawn(ActorView actor)
@@ -115,15 +139,29 @@ public partial class LuohanUnityVisuals : Node
     /// <summary>Logout, disconnect, menu replacement, profile change or actor generation retirement.
     /// Reactivation requires a strictly newer selection epoch; an old Changed cannot unlock it.</summary>
     public void Invalidate() { ClearActive(); _enabled = false; Diagnostic = "retired_context"; }
-    private void ClearActive() { foreach (var item in _active) Stop(item.Node); _active.Clear(); }
-    private static void Stop(Node node)
+    private void ClearActive() { foreach (var item in _active) Stop(item); _active.Clear(); }
+    private static void Unwatch(Active item)
     {
+        if (item.OwnerExit is not { } exit) return;
+        item.OwnerExit = null; // Stop and Prune can both retire the same record.
+        if (GodotObject.IsInstanceValid(item.Caster)) item.Caster.TreeExiting -= exit;
+        if (item.Target is { } target && target != item.Caster && GodotObject.IsInstanceValid(target)) target.TreeExiting -= exit;
+    }
+    private static void Stop(Active item)
+    {
+        Unwatch(item);
+        var node = item.Node;
         if (!GodotObject.IsInstanceValid(node)) return;
+        if (node is AudioStreamPlayer audio) { audio.Stop(); audio.QueueFree(); }
         if (node is LuohanMeshImpact impact) impact.Stop();
         if (node is LuohanSourceAnimation animation) animation.Stop();
     }
-    private void Prune() => _active.RemoveAll(a => !GodotObject.IsInstanceValid(a.Node) || a.Node.IsQueuedForDeletion()
-        || a.Node is LuohanMeshImpact { Finished: true } || a.Node is LuohanSourceAnimation { Finished: true });
+    private void Prune()
+    {
+        foreach (var item in _active.Where(a => !GodotObject.IsInstanceValid(a.Node) || a.Node.IsQueuedForDeletion()
+            || a.Node is LuohanMeshImpact { Finished: true } || a.Node is LuohanSourceAnimation { Finished: true }).ToArray())
+        { Unwatch(item); _active.Remove(item); }
+    }
     private static bool Valid(ActorView actor) => GodotObject.IsInstanceValid(actor) && actor.IsInsideTree() && !actor.IsQueuedForDeletion();
     private bool Reject(string reason) { Diagnostic = reason; return false; }
     public override void _ExitTree() { Invalidate(); _data = null; }

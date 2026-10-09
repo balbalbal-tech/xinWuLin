@@ -1,0 +1,290 @@
+===== baseline/build.log | SHA256 95183641a37e326fb723afa557d0840a033cdc720dfa73ef7e1df5241a219359 | 1513 bytes =====
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/shared/Jianxia2.Shared.csproj (in 150 ms).
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+  Restored /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj (in 7 sec).
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/shared/bin/Debug/net8.0/Jianxia2.Shared.dll
+  Jianxia2.Client -> /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll
+
+Build succeeded.
+
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/Jianxia2.Client.csproj : warning NU1900: Error occurred while getting package vulnerability data: Read-only file system : '/home/agent/.local/share/NuGet'
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:50.22
+
+===== END =====
+===== baseline/godot-startup-readonly-failure.log | SHA256 589d1d9a50f8bfea116b1f314b5de0f981eef6f5e880f2723ed193de42e1b269 | 1715 bytes =====
+ERROR: Could not create directory: '/home/agent/.local/share/godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:178)
+ERROR: Error attempting to create data dir: /home/agent/.local/share/godot/app_userdata/新武林 · Godot 联机版.
+   at: ensure_user_data_dir (core/os/os.cpp:437)
+ERROR: Could not create directory: 'user://logs'.
+   at: make_dir_recursive (core/io/dir_access.cpp:178)
+
+================================================================
+handle_crash: Program crashed with signal 11
+Engine version: Godot Engine v4.6.3.stable.mono.official (7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3)
+Dumping the backtrace. Please include this when reporting the bug on: https://github.com/godotengine/godot/issues
+[1] /lib/x86_64-linux-gnu/libc.so.6(+0x3fd70) [0x7f012c7dfd70] (??:0)
+[2] /workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x444e54f] (??:0)
+[3] /workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x4ca057a] (??:0)
+[4] /workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x431898] (??:0)
+[5] /lib/x86_64-linux-gnu/libc.so.6(+0x29ca8) [0x7f012c7c9ca8] (??:0)
+[6] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85) [0x7f012c7c9d65] (??:0)
+[7] /workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x48c05a] (??:0)
+-- END OF C++ BACKTRACE --
+================================================================
+
+===== END =====
+===== baseline/godot.log | SHA256 d7030b157190228e240acc0063ea8a2daa9088011777018d4603aa474c59e916 | 2895 bytes =====
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS LUOHAN_HIT_AUDIO actual_original_actors_and_production_adapter
+PASS LUOHAN_HIT_AUDIO hurt_without_matching_damage_silent
+PASS LUOHAN_HIT_AUDIO cast_and_chant_silent
+PASS LUOHAN_HIT_AUDIO damage_marker_waits_for_paired_hurt
+PASS LUOHAN_HIT_AUDIO paired_root_hurt_accepted
+ERROR: System.InvalidOperationException: paired_root_hurt_allocates_one_original_hit_sound
+   at Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.Check(Boolean value, String name) in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:line 14
+   at Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready() in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:line 47
+   at: void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (res://SkillVisual/QA/LuohanHitAudioAcceptance.cs:47)
+   C# backtrace (most recent call first):
+       [0] void Godot.GD.PushError(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:366)
+       [1] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance+<_Ready>d__4.MoveNext() (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanHitAudioAcceptance.cs:47)
+       [2] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [3] void Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance._Ready()
+       [4] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2646)
+       [5] bool Godot.Node3D.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node3D.cs:1127)
+       [6] bool Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.SkillVisual.QA.LuohanHitAudioAcceptance_ScriptMethods.generated.cs:60)
+       [7] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+
+===== END =====
+===== baseline-luohan/godot.log | SHA256 ad8509692b8aad1a9f5baec8559d83572d27fcff8dfa17a4f97fb53d40da1bc9 | 13089 bytes =====
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS LUOHAN_UNITY_VISUAL explicit_output_directory
+PASS LUOHAN_UNITY_VISUAL hermite_linear_value
+PASS LUOHAN_UNITY_VISUAL velocity_integral_is_angle
+PASS LUOHAN_UNITY_VISUAL weighted_curve_integral_matches_independent_quadrature
+PASS LUOHAN_UNITY_VISUAL accepted_original_avatar_six_file_hash_closure
+PASS LUOHAN_UNITY_VISUAL exact_original_clip_123_tracks_41_paths
+PASS LUOHAN_UNITY_VISUAL original_mesh_24_vertices_12_triangles
+PASS LUOHAN_UNITY_VISUAL source_mesh_preserves_three_dimensional_geometry
+PASS LUOHAN_UNITY_VISUAL original_negative_uvs_preserved
+PASS LUOHAN_UNITY_VISUAL continuous_source_emitter_capacity_zero_preserved
+PASS LUOHAN_UNITY_VISUAL original_burst_schedule
+PASS LUOHAN_UNITY_VISUAL actual_weighted_rotation_curve_integrated
+PASS LUOHAN_UNITY_VISUAL real_original_avatar_meshes_loaded
+PASS LUOHAN_UNITY_VISUAL original_clip_binds_real_imported_skeleton
+PASS LUOHAN_UNITY_VISUAL no_missing_tracks_or_attack_alias
+PASS LUOHAN_UNITY_VISUAL chant_starts_at_source_zero
+PASS LUOHAN_UNITY_VISUAL real_bone_receives_original_first_position
+PASS LUOHAN_UNITY_VISUAL real_bone_receives_original_reflected_quaternion
+PASS LUOHAN_UNITY_VISUAL raw_source_clip_advances
+PASS LUOHAN_UNITY_VISUAL real_bone_pose_changes_from_original_curves
+PASS LUOHAN_UNITY_VISUAL new_bounded_playback_endpoint_at_curve_extent
+PASS LUOHAN_UNITY_VISUAL repeated_source_clip_restarts
+PASS LUOHAN_UNITY_VISUAL zero_capacity_allocates_no_fake_particle
+PASS LUOHAN_UNITY_VISUAL exact_original_hit_zero_socket
+PASS LUOHAN_UNITY_VISUAL first_two_bursts_four_particles
+PASS LUOHAN_UNITY_VISUAL source_start_size_times_original_curve
+PASS LUOHAN_UNITY_VISUAL original_socket_reparent_keeps_effect_alive
+PASS LUOHAN_UNITY_VISUAL source_4_by_3_sheet_mid_life
+PASS LUOHAN_UNITY_VISUAL local_particle_size_ignores_ancestor_scale
+PASS LUOHAN_UNITY_VISUAL local_particle_position_follows_source_hierarchy_scale
+PASS LUOHAN_UNITY_VISUAL third_burst_at_point_two_retires_first_two
+PASS LUOHAN_UNITY_VISUAL fourth_burst_at_point_four
+PASS LUOHAN_UNITY_VISUAL source_particles_end_before_root_lifetime
+PASS LUOHAN_UNITY_VISUAL new_bounded_cleanup_at_source_timer_one_point_five
+PASS LUOHAN_UNITY_VISUAL new_context_activates
+PASS LUOHAN_UNITY_VISUAL validated_chant_hook
+PASS LUOHAN_UNITY_VISUAL duplicate_chant_rejected_without_restart
+PASS LUOHAN_UNITY_VISUAL separate_real_hit_hook
+PASS LUOHAN_UNITY_VISUAL duplicate_hit_allocates_once
+PASS LUOHAN_UNITY_VISUAL one_chant_one_original_effect
+PASS LUOHAN_UNITY_VISUAL cancel_retires_animation_and_meshes
+PASS LUOHAN_UNITY_VISUAL late_cancelled_hit_rejected
+PASS LUOHAN_UNITY_VISUAL next_cast_not_cancelled
+PASS LUOHAN_UNITY_VISUAL logout_or_disconnect_retires_and_fences
+PASS LUOHAN_UNITY_VISUAL old_changed_cannot_reactivate_context
+PASS LUOHAN_UNITY_VISUAL new_selection_epoch_allowed
+PASS LUOHAN_UNITY_VISUAL prior_selection_reply_rejected
+PASS LUOHAN_UNITY_VISUAL new_selection_chant
+PASS LUOHAN_UNITY_VISUAL death_preempts_raw_clip_without_idle_overwrite
+PASS LUOHAN_UNITY_VISUAL hit_before_target_despawn
+PASS LUOHAN_UNITY_VISUAL despawn_cancels_all_actor_visuals
+PASS LUOHAN_UNITY_VISUAL late_despawn_cast_hit_rejected
+PASS LUOHAN_UNITY_VISUAL chant_before_new_cosmetic_owner
+PASS LUOHAN_UNITY_VISUAL old_chant_cannot_clear_new_training_attack_ownership
+PASS LUOHAN_UNITY_VISUAL new_training_attack_survives_actual_actor_frame
+PASS LUOHAN_UNITY_VISUAL chant_before_invalidation_with_new_owner
+PASS LUOHAN_UNITY_VISUAL context_invalidation_cannot_clear_new_training_owner
+PASS LUOHAN_UNITY_VISUAL capacity_context_activates
+PASS LUOHAN_UNITY_VISUAL chant_before_ordinary_hurt
+PASS LUOHAN_UNITY_VISUAL ordinary_hurt_takes_over_skill_hold
+PASS LUOHAN_UNITY_VISUAL ordinary_hurt_timer_returns_to_idle_without_training_hold
+PASS LUOHAN_UNITY_VISUAL chant_before_death_recovery
+PASS LUOHAN_UNITY_VISUAL death_releases_skill_hold
+PASS LUOHAN_UNITY_VISUAL recovered_actor_runs_without_stale_skill_or_training_hold
+PASS LUOHAN_UNITY_VISUAL capacity_accept_0
+PASS LUOHAN_UNITY_VISUAL capacity_accept_1
+PASS LUOHAN_UNITY_VISUAL capacity_accept_2
+PASS LUOHAN_UNITY_VISUAL capacity_accept_3
+PASS LUOHAN_UNITY_VISUAL capacity_accept_4
+PASS LUOHAN_UNITY_VISUAL capacity_accept_5
+PASS LUOHAN_UNITY_VISUAL capacity_accept_6
+PASS LUOHAN_UNITY_VISUAL capacity_accept_7
+PASS LUOHAN_UNITY_VISUAL capacity_accept_8
+PASS LUOHAN_UNITY_VISUAL capacity_accept_9
+PASS LUOHAN_UNITY_VISUAL capacity_accept_10
+PASS LUOHAN_UNITY_VISUAL capacity_accept_11
+PASS LUOHAN_UNITY_VISUAL capacity_accept_12
+PASS LUOHAN_UNITY_VISUAL capacity_accept_13
+PASS LUOHAN_UNITY_VISUAL capacity_accept_14
+PASS LUOHAN_UNITY_VISUAL capacity_accept_15
+PASS LUOHAN_UNITY_VISUAL capacity_accept_16
+PASS LUOHAN_UNITY_VISUAL capacity_accept_17
+PASS LUOHAN_UNITY_VISUAL capacity_accept_18
+PASS LUOHAN_UNITY_VISUAL capacity_accept_19
+PASS LUOHAN_UNITY_VISUAL capacity_accept_20
+PASS LUOHAN_UNITY_VISUAL capacity_accept_21
+PASS LUOHAN_UNITY_VISUAL capacity_accept_22
+PASS LUOHAN_UNITY_VISUAL capacity_accept_23
+PASS LUOHAN_UNITY_VISUAL capacity_accept_24
+PASS LUOHAN_UNITY_VISUAL capacity_accept_25
+PASS LUOHAN_UNITY_VISUAL capacity_accept_26
+PASS LUOHAN_UNITY_VISUAL capacity_accept_27
+PASS LUOHAN_UNITY_VISUAL capacity_accept_28
+PASS LUOHAN_UNITY_VISUAL capacity_accept_29
+PASS LUOHAN_UNITY_VISUAL capacity_accept_30
+PASS LUOHAN_UNITY_VISUAL capacity_accept_31
+PASS LUOHAN_UNITY_VISUAL capacity_rejection_allocates_no_effect_or_receipt
+PASS LUOHAN_UNITY_VISUAL capacity_batch_cleanup
+PASS LUOHAN_UNITY_VISUAL removal_context_activates
+PASS LUOHAN_UNITY_VISUAL impact_before_unannounced_target_detach
+PASS LUOHAN_UNITY_VISUAL unannounced_target_removal_retires_effect
+PASS LUOHAN_UNITY_VISUAL target_reentry_does_not_resurrect_old_effect
+PASS LUOHAN_UNITY_VISUAL late_detached_target_event_cannot_restart_old_cast
+PASS LUOHAN_UNITY_VISUAL chant_before_unannounced_caster_detach
+PASS LUOHAN_UNITY_VISUAL unannounced_caster_removal_retires_chant
+PASS LUOHAN_UNITY_VISUAL caster_reentry_has_no_stale_chant_owner
+PASS LUOHAN_UNITY_VISUAL caster_reentry_has_no_finished_animation_nodes
+PASS LUOHAN_UNITY_VISUAL repeat_detach_chant_0
+PASS LUOHAN_UNITY_VISUAL repeat_detach_resources_return_to_baseline_0
+PASS LUOHAN_UNITY_VISUAL repeat_detach_chant_1
+PASS LUOHAN_UNITY_VISUAL repeat_detach_resources_return_to_baseline_1
+PASS LUOHAN_UNITY_VISUAL repeat_detach_chant_2
+PASS LUOHAN_UNITY_VISUAL repeat_detach_resources_return_to_baseline_2
+PASS LUOHAN_UNITY_VISUAL adapter_actual_original_monster_body_and_two_claws
+PASS LUOHAN_UNITY_VISUAL adapter_context_activated
+PASS LUOHAN_UNITY_VISUAL adapter_rejects_missing_actor_binding
+PASS LUOHAN_UNITY_VISUAL adapter_binds_exact_generations
+PASS LUOHAN_UNITY_VISUAL adapter_damage_without_live_cast_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_hurt_without_damage_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_death_without_damage_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_never_replays_source_chant_for_child177
+PASS LUOHAN_UNITY_VISUAL adapter_source_id_mismatch_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_false_native_equivalence_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_live_cast_plays_original_chant
+PASS LUOHAN_UNITY_VISUAL adapter_cast_receipt_has_no_hit_effect
+PASS LUOHAN_UNITY_VISUAL adapter_duplicate_cast_event_no_restart
+PASS LUOHAN_UNITY_VISUAL adapter_same_cast_new_event_no_restart
+PASS LUOHAN_UNITY_VISUAL adapter_later_hurt_still_needs_damage
+PASS LUOHAN_UNITY_VISUAL adapter_timer_never_invents_hit_or_hurt
+PASS LUOHAN_UNITY_VISUAL adapter_committed_damage_marker_accepted
+PASS LUOHAN_UNITY_VISUAL adapter_damage_is_not_second_hit_or_local_vfx
+PASS LUOHAN_UNITY_VISUAL adapter_duplicate_damage_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_stale_target_generation_hurt_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_distinct_hurt_plays_source_impact
+PASS LUOHAN_UNITY_VISUAL adapter_actual_hurt_clip_and_mesh_effect
+PASS LUOHAN_UNITY_VISUAL adapter_effect_uses_real_target_source_anchor
+PASS LUOHAN_UNITY_VISUAL source_offset_no_double_projection_transform
+PASS LUOHAN_UNITY_VISUAL adapter_duplicate_hurt_no_second_effect
+PASS LUOHAN_UNITY_VISUAL adapter_second_hurt_needs_new_damage
+PASS LUOHAN_UNITY_VISUAL adapter_primary_cast_never_gets_second_damage_pair
+PASS LUOHAN_UNITY_VISUAL adapter_distinct_confirmed_death
+PASS LUOHAN_UNITY_VISUAL adapter_original_death_not_rotated_proxy
+PASS LUOHAN_UNITY_VISUAL adapter_damage_after_death_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_new_cast_accepted
+PASS LUOHAN_UNITY_VISUAL adapter_cancel_blocks_late_damage
+PASS LUOHAN_UNITY_VISUAL adapter_generation_replacement_needs_retirement
+PASS LUOHAN_UNITY_VISUAL adapter_replacement_after_retirement
+PASS LUOHAN_UNITY_VISUAL adapter_old_generation_does_not_rebind
+PASS LUOHAN_UNITY_VISUAL adapter_invalidation_retires_old_selection_epoch
+PASS LUOHAN_UNITY_VISUAL adapter_new_epoch_can_activate
+PASS LUOHAN_UNITY_VISUAL adapter_prior_selection_receipt_rejected
+PASS LUOHAN_UNITY_VISUAL adapter_resume_actual_actor_bindings
+PASS LUOHAN_UNITY_VISUAL adapter_pending_snapshot_context_no_chant_replay
+PASS LUOHAN_UNITY_VISUAL adapter_future_real_pending_impact_is_not_swallowed
+PASS LUOHAN_UNITY_VISUAL adapter_resumed_hurt_exactly_once
+PASS LUOHAN_UNITY_VISUAL whole_adapter_new_fenced_context
+PASS LUOHAN_UNITY_VISUAL whole_adapter_main_first_pair
+PASS LUOHAN_UNITY_VISUAL whole_adapter_repeated_main_impact_id_rejected
+PASS LUOHAN_UNITY_VISUAL whole_adapter_second_main_pair_uses_original_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_two_main_impacts_one_source_chant
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_damage_without_dispatch_rejected
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child177_explicit_logical_label
+PASS LUOHAN_UNITY_VISUAL whole_adapter_duplicate_child_dispatch_rejected
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_never_restarts_main_chant
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_hurt_requires_own_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_shared_hurt_without_cloned_skill_effect
+PASS LUOHAN_UNITY_VISUAL whole_adapter_death_cannot_bind_earlier_main_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child_lethal_uses_original_monster_death
+PASS LUOHAN_UNITY_VISUAL whole_adapter_death_then_single_completion
+PASS LUOHAN_UNITY_VISUAL whole_adapter_terminal_blocks_duplicate_and_late_events
+PASS LUOHAN_UNITY_VISUAL whole_adapter_interrupted_then_completion
+PASS LUOHAN_UNITY_VISUAL whole_adapter_interruption_blocks_future_impact
+PASS LUOHAN_UNITY_VISUAL whole_adapter_main_miss_is_nonterminal
+PASS LUOHAN_UNITY_VISUAL whole_adapter_child178_explicit_logical_label
+PASS LUOHAN_UNITY_VISUAL whole_adapter_miss_then_child178_no_main_effect_clone
+PASS LUOHAN_UNITY_VISUAL whole_adapter_reopened_context
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seeds_pending_after_historical_main_and_dispatch
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seed_replays_no_chant_hurt_effect_or_logical_event
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seeded_history_cannot_replay
+PASS LUOHAN_UNITY_VISUAL whole_adapter_seed_preserves_future_child_and_terminal_events
+PASS LUOHAN_UNITY_VISUAL whole_adapter_future_child_reaction_without_historical_vfx
+PASS LUOHAN_UNITY_VISUAL placement_restored_explicit_new_fixed_translation
+PASS LUOHAN_UNITY_VISUAL placement_config_rejects_out_of_bounds_translation
+PASS LUOHAN_UNITY_VISUAL placement_direct_constructor_rejects_nonfinite_translation
+PASS LUOHAN_UNITY_VISUAL placement_raw_source_mode_cannot_sneak_in_offset
+PASS LUOHAN_UNITY_VISUAL placement_fixed_root_on_actual_original_target_socket
+PASS LUOHAN_UNITY_VISUAL placement_world_aligned_fixed_root_has_no_double_projection
+PASS LUOHAN_UNITY_VISUAL placement_supported_original_mesh_effect_advances
+PASS LUOHAN_UNITY_VISUAL placement_scale_change_retires_existing_effect
+PASS LUOHAN_UNITY_VISUAL placement_scaled_target_cannot_admit_new_fixed_effect
+PASS LUOHAN_UNITY_VISUAL placement_raw_source_remains_independently_available
+PASS LUOHAN_UNITY_VISUAL isolated_avatar_test_copies_exact_six_inputs
+PASS LUOHAN_UNITY_VISUAL actual_original_import_receives_avatar_proof
+PASS LUOHAN_UNITY_VISUAL gltf_metadata_fixture_available
+PASS LUOHAN_UNITY_VISUAL verified_cached_instance_remains_original_after_disk_change
+LUOHAN_UNITY_VISUAL_FAILED System.InvalidOperationException: same_path_same_length_modified_gltf_is_refused_by_actual_instance_proof
+   at Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance.<>c__DisplayClass5_0.<_Ready>g__Check|0(Boolean value, String name) in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:line 17
+   at Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance.VerifyLoadedAvatarProof(Func`4 create, Action`2 check, Func`1 frame, LuohanSourceData data, String output) in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:line 221
+   at Jianxia2.Client.SkillVisual.QA.LuohanUnityVisualAcceptance._Ready() in /workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs:line 169
+
+===== END =====
+===== original-gs36-verifier-failure.log | SHA256 036cb495b6f017a7240e6ffbecb5f6d8f8fca471dc93aaf461faabf7d1ceb7a1 | 697 bytes =====
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/base/tools/jiaye-visual/verify_source.py", line 163, in <module>
+    main()
+  File "/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/base/tools/jiaye-visual/verify_source.py", line 52, in main
+    check(len(raw) == entry["bytes"] and sha(raw) == entry["sha256"], "unchanged_gs35_presentation:" + entry["path"])
+  File "/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/base/tools/jiaye-visual/verify_source.py", line 29, in check
+    raise ValueError(name)
+ValueError: unchanged_gs35_presentation:client/SkillVisual/LuohanImpactPlacement.cs
+
+===== END =====
+===== strict-history-expected-failure.log | SHA256 32f6abcf9a4c065e71eda299668a716fc83c71936ca53fd2778930e89deb6847 | 583 bytes =====
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/tools/jiaye-visual/verify_source.py", line 212, in <module>
+    main()
+  File "/workspace/scratch/82170c2f696a/luohan-hit-audio-20261009/tree/tools/jiaye-visual/verify_source.py", line 87, in main
+    raise ValueError("historical_gs36_version_mismatch:" + entry["path"] + ": use the historical checkout or --gs35-baseline current")
+ValueError: historical_gs36_version_mismatch:client/SkillVisual/LuohanImpactPlacement.cs: use the historical checkout or --gs35-baseline current
+
+===== END =====

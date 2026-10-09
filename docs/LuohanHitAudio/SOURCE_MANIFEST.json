@@ -1,0 +1,109 @@
+{
+  "sourceFiles": [
+    {
+      "repository": "balbalbal-tech/jian2Code",
+      "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "AudioController.cs",
+      "gitBlob": "3c892ee1fb5a90b48844f87a1a2825547315e5a3",
+      "sha256": "2dd07b10384139f92a1c1f17948c4774f1ad9ee2ce98f01fe41c9eaec1c5c3f9",
+      "bytes": 53049,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AudioController.cs",
+      "publicCopyIncluded": false
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Resources/MuAudioController.prefab",
+      "gitBlob": "3051a53da4e2182e329ba4d63a4c17ef79dcaed8",
+      "sha256": "702ea802a5ca307534b770cdc02d885526fd112f05e654e348e821fda0826394",
+      "bytes": 418994,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/MuAudioController.prefab",
+      "publicCopyIncluded": false
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/OtherAssets/Audio/lhq.ogg",
+      "gitBlob": "181ddb5a34eadd25daea008e07883bc1beebba70",
+      "sha256": "d86dd01345623ba9a663ffc0d881574d04b0c683c7f9ee355311e39a02b1524a",
+      "bytes": 6582,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/OtherAssets/Audio/lhq.ogg",
+      "packagedPath": "client/SkillVisual/Source/lhq.ogg"
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/OtherAssets/Audio/lhq.ogg.meta",
+      "gitBlob": "d77f07612cae9e44571e00c2a2e3e60069351822",
+      "sha256": "051d1b4f772faef27954e75e91561d40cb0d38ca3e6a964674d0702f11bd78f1",
+      "bytes": 267,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/OtherAssets/Audio/lhq.ogg.meta",
+      "publicCopyIncluded": false
+    }
+  ],
+  "ogg": {
+    "bytes": 6582,
+    "channels": 2,
+    "sampleRate": 11000,
+    "pages": [
+      {
+        "offset": 0,
+        "granule": 0,
+        "length": 58
+      },
+      {
+        "offset": 58,
+        "granule": 0,
+        "length": 2717
+      },
+      {
+        "offset": 2775,
+        "granule": 3968,
+        "length": 3807
+      }
+    ],
+    "seconds": 0.36072727272727273
+  },
+  "originalGsExecuted": false,
+  "sourceExcerpt": {
+    "MuAudioController.prefab:8256-8287": [
+      "    - Name: lhq",
+      "      Loop: 0",
+      "      use3DForGaplessLoop: 1",
+      "      DestroyOnLoad: 1",
+      "      Volume: 1",
+      "      SubItemPickMode: 2",
+      "      MinTimeBetweenPlayCalls: 0.1",
+      "      MaxInstanceCount: 0",
+      "      Delay: 0",
+      "      overrideAudioSourceSettings: 0",
+      "      audioSource_MinDistance: 1",
+      "      audioSource_MaxDistance: 500",
+      "      subItems:",
+      "      - SubItemType: 0",
+      "        Probability: 1",
+      "        ItemModeAudioID:",
+      "        Clip: {fileID: 0}",
+      "        ClipAudioName:",
+      "        Volume: 1",
+      "        PitchShift: 0",
+      "        Pan2D: 0",
+      "        Delay: 0",
+      "        RandomPitch: 0",
+      "        RandomVolume: 0",
+      "        RandomDelay: 0",
+      "        ClipStopTime: 0",
+      "        ClipStartTime: 0",
+      "        FadeIn: 0",
+      "        FadeOut: 0",
+      "        RandomStartPosition: 0",
+      "        DopplerLevel: 0.1",
+      "        SpatialBlend: 1"
+    ]
+  },
+  "originalCodePin": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "gsStaticPin": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "rootOnlyIsNewPortBoundary": true,
+  "retainedHealthSource": "client/SkillVisual/OriginalCode/HealthComponent.cs.txt",
+  "retainedCastEvidence": "client/SkillVisual/Source/unity11069-cast-evidence.json"
+}

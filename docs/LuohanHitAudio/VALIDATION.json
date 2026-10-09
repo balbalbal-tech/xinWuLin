@@ -1,0 +1,117 @@
+{
+  "status": "candidate-tested-awaiting-independent-review",
+  "baseCommit": "90ac12675a4b7889e44cf6054f3dce8b604c31f3",
+  "scope": [
+    "GS35/Unity11069 original lhq hit sound",
+    "Idempotent owner-exit and audio lifecycle cleanup",
+    "Existing GS35 safe-path test contract repair for already-published49b",
+    "Default GS36 source verifier exact-version maintenance"
+  ],
+  "sourceOriginalClient": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sourceGsStatic": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalGsExecuted": false,
+  "gs39PackagePathsIncluded": 0,
+  "productionFiles": [
+    "client/SkillVisual/LuohanUnityVisuals.cs",
+    "client/SkillVisual/Source/lhq.ogg"
+  ],
+  "build": {
+    "command": "dotnet build client/Jianxia2.Client.csproj -m:1 -p:UseSharedCompilation=false -nodeReuse:false --verbosity minimal",
+    "gcHeapHardLimit": "0x80000000",
+    "analyzersDisabled": false,
+    "errors": 0,
+    "warnings": 2,
+    "warning": "NU1900 vulnerability-data cache read-only /home/agent/.local/share/NuGet; kept in raw logs",
+    "log": "verification/FINAL_BUILD.log"
+  },
+  "tests": {
+    "audioAssertions": 63,
+    "gs35Assertions": 467,
+    "gs36Assertions": 628,
+    "source35Checks": 33,
+    "source36Checks": 119,
+    "exactRevisionBoundaryChecks": 11,
+    "finalGodotErrors": 0
+  },
+  "commands": {
+    "combined": "bash scripts/check-luohan-hit-audio.sh \"$FRESH_OUTPUT\"",
+    "historical": "python3 tools/jiaye-visual/verify_source.py --receipt \"$REPORT\" --gs35-baseline gs36-release"
+  },
+  "shutdownObservation": {
+    "status": "intermittent-exit-warning-not-localized",
+    "originalPublishedDllBaselineAvailable": false,
+    "allObservedRuns": [
+      {
+        "log": "final/jiaye.log",
+        "sha256": "dc2f8482d112ddc5d368dbdf14d08c0deef2f553cf272367563d9b47bf153a5b",
+        "assembly": "first-fixed",
+        "verbose": false,
+        "exitCode": 0,
+        "assertions": 628,
+        "objectDbExitWarning": true,
+        "engineErrors": 0,
+        "importStrideWarnings": 0,
+        "leakedObjectDetails": []
+      },
+      {
+        "log": "jiaye-exit-before/godot.log",
+        "sha256": "8408f0092afeb764ad20db8e54f6b6b31c0e457eeabbdd53c385ebdbd4288970",
+        "assembly": "first-fixed",
+        "verbose": true,
+        "exitCode": 0,
+        "assertions": 628,
+        "objectDbExitWarning": false,
+        "engineErrors": 0,
+        "importStrideWarnings": 44,
+        "leakedObjectDetails": []
+      },
+      {
+        "log": "final-r2/jiaye.log",
+        "sha256": "dc2f8482d112ddc5d368dbdf14d08c0deef2f553cf272367563d9b47bf153a5b",
+        "assembly": "final-90ac",
+        "verbose": false,
+        "exitCode": 0,
+        "assertions": 628,
+        "objectDbExitWarning": true,
+        "engineErrors": 0,
+        "importStrideWarnings": 0,
+        "leakedObjectDetails": []
+      },
+      {
+        "log": "jiaye-exit-after-1/godot.log",
+        "sha256": "8408f0092afeb764ad20db8e54f6b6b31c0e457eeabbdd53c385ebdbd4288970",
+        "assembly": "final-90ac",
+        "verbose": true,
+        "exitCode": 0,
+        "assertions": 628,
+        "objectDbExitWarning": false,
+        "engineErrors": 0,
+        "importStrideWarnings": 44,
+        "leakedObjectDetails": []
+      },
+      {
+        "log": "jiaye-exit-after-2/godot.log",
+        "sha256": "8408f0092afeb764ad20db8e54f6b6b31c0e457eeabbdd53c385ebdbd4288970",
+        "assembly": "final-90ac",
+        "verbose": true,
+        "exitCode": 0,
+        "assertions": 628,
+        "objectDbExitWarning": false,
+        "engineErrors": 0,
+        "importStrideWarnings": 44,
+        "leakedObjectDetails": []
+      }
+    ],
+    "assessment": "Two normal-verbosity runs report ObjectDB exit warning; three verbose runs do not. No leaked-object type captured, no claim of pre-existing origin or repair. No GS36 production or teardown change made. Clean process exit without warnings is not established; no evidence here of a persistent gameplay leak.",
+    "stoppingCondition": "Completed fixed two post-fix verbose observations; retained every run instead of retrying until clean."
+  },
+  "unverified": [
+    "No real TCP/server gameplay test in this candidate",
+    "No audible quality or physical output device test (headless Dummy)",
+    "No raster, video or native Unity parity test",
+    "No mapping or hit sound borrowed for GS177/178 or unpublished GS39",
+    "Missing/undecodable Ogg handling reviewed in code, not fault-injected in engine",
+    "Intermittent GS36 ObjectDB exit warning remains unlocalized; no claim it was repaired"
+  ],
+  "evidenceDirectory": "verification"
+}

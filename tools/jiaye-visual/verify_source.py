@@ -17,9 +17,41 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+# Exact published loader and reviewed audio successors to the GS36 freeze. No paths are
+# omitted from the old freeze and unknown edits still fail. Keep --gs35-baseline
+# gs36-release for strict historical byte reproduction.
+GS35_SUCCESSORS = {'client/SkillVisual/LuohanImpactPlacement.cs': (7405,
+                                                 '438a6fd6fd083a38c65afb74ca7b90a3b1fc2788b4cbfd682cb6ffaaafc61dc0',
+                                                 7206,
+                                                 '57005f63f51aecf59f93d36b2223da258fb5cb93a44a236700c35a3fbee9e9ae',
+                                                 'published-source-paths-49b7302'),
+ 'client/SkillVisual/LuohanSourceData.cs': (7235,
+                                            '045892ff40ec2bd5eeed0cbb944cf44b55c551668ff4bf041c0e9ff0a8119087',
+                                            9059,
+                                            'b52faafc1088744a1a2531cdae9f09cff99ea91695995cb219c74cea99825b4d',
+                                            'published-source-paths-49b7302'),
+ 'client/SkillVisual/LuohanUnityVisuals.cs': (7336,
+                                              'd0d1d4f9a286802af97c3b1e08c488115b8138c83887812c6e6325664d88a13c',
+                                              9644,
+                                              '3fb4d3a7a374c94ac9da3e925b1967768692a9d6112ab95a6a907f24f953b237',
+                                              'candidate-reviewed-luohan-hit-audio-v1')}
+
+def gs35_baseline_revision(entry, raw, mode):
+    digest = sha(raw)
+    if len(raw) == entry["bytes"] and digest == entry["sha256"]:
+        return "gs36-release"
+    allowed = GS35_SUCCESSORS.get(entry["path"])
+    if (mode == "current" and allowed is not None
+            and (entry["bytes"], entry["sha256"], len(raw), digest) == allowed[:4]):
+        return allowed[4]
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--gs35-baseline", choices=("current", "gs36-release"), default="current",
+                        help="Current exact reviewed source revisions, or strict historical GS36 release bytes")
     args = parser.parse_args()
     checks = []
     inputs = {}
@@ -47,9 +79,18 @@ def main():
     for entry in manifest["presentationEvidence"]:
         check(sha(read(SOURCE / entry["path"])) == entry["sha256"], "presentation_evidence_hash:" + entry["path"])
     baseline = json.loads(read(SOURCE / "gs35-presentation-baseline.json"))
+    gs35_revisions = {}
     for entry in baseline["files"]:
         raw = read(Path(entry["path"]))
-        check(len(raw) == entry["bytes"] and sha(raw) == entry["sha256"], "unchanged_gs35_presentation:" + entry["path"])
+        revision = gs35_baseline_revision(entry, raw, args.gs35_baseline)
+        if revision is None and args.gs35_baseline == "gs36-release" and gs35_baseline_revision(entry, raw, "current"):
+            raise ValueError("historical_gs36_version_mismatch:" + entry["path"] + ": use the historical checkout or --gs35-baseline current")
+        check(revision is not None, "unrecognized_gs35_presentation_revision:" + entry["path"])
+        gs35_revisions[entry["path"]] = revision
+    if "candidate-reviewed-luohan-hit-audio-v1" in gs35_revisions.values():
+        audio = read(Path("client/SkillVisual/Source/lhq.ogg"))
+        check(len(audio) == 6582 and sha(audio) == "d86dd01345623ba9a663ffc0d881574d04b0c683c7f9ee355311e39a02b1524a",
+              "reviewed_luohan_successor_exact_original_audio")
 
     exporter = ROOT / "tools/jiaye-visual/export.py"
     code = read(exporter).decode()
@@ -119,7 +160,13 @@ def main():
     check(placement["Id"]=="new-gs36-rabbit-hit1-anchor-v1" and placement["RootTranslation"]==expected and particles[0]["Position"]==particles[2]["Position"],
           "new36_rabbit_offset_cancels_only_own_first_third_emitters")
     placement_code=read(Path("client/SkillVisual/JiayeImpactPlacement.cs")).decode()
-    check('RabbitConfigSha256="'+sha(placement_raw)+'"' in placement_code,"new36_rabbit_config_exact_pin")
+    # 49b7302 intentionally removed runtime digest gates in favor of safe path
+    # loading and structural parsing. Retain exact ORIGINAL config verification
+    # here and accept only the exact published loader successor, not arbitrary code.
+    check(sha(placement_raw) == "047d0fbdcabe80343d97cbd0f5b44606c5ea0a9e8503403a7ba54c31e953fe65", "original36_rabbit_config_exact_source")
+    historical_config_gate = 'RabbitConfigSha256="'+sha(placement_raw)+'"' in placement_code
+    published_path_loader = len(placement_code.encode()) == 5314 and sha(placement_code.encode()) == "ba68de6e52565540933ec25c6b3ac09d7f7cf8f49994aa8ab3e290c0a8833749"
+    check(historical_config_gate or args.gs35_baseline == "current" and published_path_loader, "new36_reviewed_config_loader_version")
 
     ogg = read(SOURCE / "jyt.ogg")
     check('HitSound="' + sha(ogg) + '"' in constants, "runtime_original_sound_hash_constant")
@@ -144,6 +191,8 @@ def main():
         "success": True,
         "scope": "Static original-source and deterministic extraction proof only. No engine, native raster, audio playback, live server, or original gameplay parity claim.",
         "checks": checks,
+        "gs35Presentation": {"requestedBaseline": args.gs35_baseline, "revisions": gs35_revisions,
+                             "historicalByteIdentical": all(v == "gs36-release" for v in gs35_revisions.values())},
         "inputs": dict(sorted(inputs.items())),
         "avatarBindings": bindings,
         "defenderSockets": sockets,

@@ -1,0 +1,787 @@
+{
+  "luohanAudio": {
+    "passed": true,
+    "count": 33,
+    "checks": [
+      "unchanged_original_asset:Assets/AssetUse/Effect/sfx_sl_skr3003_hit.prefab",
+      "unchanged_original_asset:Assets/Resources/skill_sl_3011_m1.anim",
+      "unchanged_original_asset:Assets/Mesh/pfq_yanwu_11.asset",
+      "unchanged_original_asset:Assets/Mesh/pfq_yanwu_11.asset.meta",
+      "unchanged_original_asset:Assets/Material/烟雾1_13.mat",
+      "unchanged_original_asset:Assets/Material/烟雾1_13.mat.meta",
+      "unchanged_original_asset:Assets/Texture2D/烟雾1_13.png",
+      "unchanged_original_asset:Assets/Texture2D/烟雾1_13.png.meta",
+      "unchanged_original_asset:Assets/Shader/UnlitTransparent.shader",
+      "unchanged_original_asset:Assets/Shader/UnlitTransparent.shader.meta",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Combat/Effect/EffectInstance.cs",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Combat/Effect/EffectInstance.cs.meta",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Resource/AddressableManager.cs",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Combat/HealthComponent.cs",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Combat/Effect/SpellExhibitionMgr.cs",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Character/AnimationClipManager.cs",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Resource/GoLifeTime.cs",
+      "unchanged_original_asset:Assets/Scripts/Assembly-CSharp/Character/AnimationComponent.cs",
+      "original_audio_byte_length",
+      "original_audio_sha256",
+      "pinned_original_git_blob",
+      "ogg_page_header_0",
+      "ogg_page_body_0",
+      "ogg_page_header_1",
+      "ogg_page_body_1",
+      "ogg_page_header_2",
+      "ogg_page_body_2",
+      "whole_three_page_ogg",
+      "original_stereo_rate_granule",
+      "retained_original11069_hit_catalog_no_cast_sound",
+      "original_health_code_hash",
+      "original_nonzero_per_combatlog_sound_seam",
+      "original_catalog_dispatch"
+    ],
+    "scope": "static original source/audio integrity only; no playback or native execution"
+  },
+  "jiaye": {
+    "success": true,
+    "scope": "Static original-source and deterministic extraction proof only. No engine, native raster, audio playback, live server, or original gameplay parity claim.",
+    "checks": [
+      "original_sha256:Assets/Resources/skill_sl_3010_m1.anim",
+      "original_git_blob:Assets/Resources/skill_sl_3010_m1.anim",
+      "original_sha256:Assets/AssetUse/Effect/sfx_sl_skr3010_hit.prefab",
+      "original_git_blob:Assets/AssetUse/Effect/sfx_sl_skr3010_hit.prefab",
+      "original_sha256:Assets/Mesh/pfq_yanwu_8.asset",
+      "original_git_blob:Assets/Mesh/pfq_yanwu_8.asset",
+      "original_sha256:Assets/Material/烟雾1_12.mat",
+      "original_git_blob:Assets/Material/烟雾1_12.mat",
+      "original_sha256:Assets/Material/烟雾1_12.mat.meta",
+      "original_git_blob:Assets/Material/烟雾1_12.mat.meta",
+      "original_sha256:Assets/Texture2D/烟雾1_12.png.meta",
+      "original_git_blob:Assets/Texture2D/烟雾1_12.png.meta",
+      "original_sha256:Assets/Texture2D/烟雾1_12.png",
+      "original_git_blob:Assets/Texture2D/烟雾1_12.png",
+      "original_sha256:Assets/OtherAssets/Audio/jyt.ogg",
+      "original_git_blob:Assets/OtherAssets/Audio/jyt.ogg",
+      "original_sha256:Assets/Mesh/pfq_yanwu_8.asset.meta",
+      "original_git_blob:Assets/Mesh/pfq_yanwu_8.asset.meta",
+      "original_sha256:Assets/Shader/UnlitTransparent.shader",
+      "original_git_blob:Assets/Shader/UnlitTransparent.shader",
+      "original_sha256:Assets/Shader/UnlitTransparent.shader.meta",
+      "original_git_blob:Assets/Shader/UnlitTransparent.shader.meta",
+      "runtime_sha256:HealthComponent.cs",
+      "runtime_git_blob:HealthComponent.cs",
+      "runtime_sha256:SfxMgr.cs",
+      "runtime_git_blob:SfxMgr.cs",
+      "runtime_sha256:GoLifeTime.cs",
+      "runtime_git_blob:GoLifeTime.cs",
+      "runtime_sha256:AddressableManager.cs",
+      "runtime_git_blob:AddressableManager.cs",
+      "presentation_evidence_hash:unity11070-cast-evidence.json",
+      "presentation_evidence_hash:icon30098-evidence.json",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/LuohanImpactPlacement.cs",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/LuohanMeshImpact.cs",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/LuohanSourceAnimation.cs",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/LuohanSourceData.cs",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/LuohanSourceHashes.cs",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/LuohanUnityVisuals.cs",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/Presentation/luohan-impact-placement-v1.json",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/Presentation/luohan-rabbit-impact-placement-v1.json",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/Source/luohan-unity.json",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/Source/provenance.json",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/Source/unity11069-cast-evidence.json",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/Source/yanwu1_13.png",
+      "unrecognized_gs35_presentation_revision:client/SkillVisual/UnitySourceCurve.cs",
+      "reviewed_luohan_successor_exact_original_audio",
+      "explicit_pure_export_prefix_boundary",
+      "in_memory_reextraction_byte_identical",
+      "runtime_hash_constants_match_source",
+      "derived_sha256:jiaye-unity.json",
+      "derived_sha256:yanwu1_12.png",
+      "texture_original_byte_identical",
+      "original_texture_512_square",
+      "cast_record_matches_complete_pinned_catalogue",
+      "cast_catalogue_hash",
+      "pinned_cast_catalogue_link",
+      "row11070_action_hit_socket_and_sound",
+      "row11070_icon30098",
+      "icon30098_original_atlas_join",
+      "icon_original_rectangle",
+      "icon_original_texture_hash",
+      "unique_full_avatar_path:Bip001",
+      "unique_full_avatar_path:Bip001/$wing",
+      "unique_full_avatar_path:Bip001/$youshou",
+      "unique_full_avatar_path:Bip001/$zuoshou",
+      "unique_full_avatar_path:Bip001/Bip001 Footsteps",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11",
+      "unique_full_avatar_path:Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub",
+      "defender_named_hit1:monster_10001",
+      "defender_hit1_local_transform:monster_10001",
+      "defender_named_hit1:monster_10025",
+      "defender_hit1_local_transform:monster_10025",
+      "full_avatar_path_and_track_coverage",
+      "distinct_transform_extent_and_serialized_stop",
+      "original_three_emitter_schedule",
+      "original_mesh_24_vertices_36_indices",
+      "new36_rabbit_offset_cancels_only_own_first_third_emitters",
+      "original36_rabbit_config_exact_source",
+      "new36_reviewed_config_loader_version",
+      "runtime_original_sound_hash_constant",
+      "original_ogg_container",
+      "ogg_page:0",
+      "ogg_page:58",
+      "ogg_page:2775",
+      "original_ogg_granule_duration"
+    ],
+    "gs35Presentation": {
+      "requestedBaseline": "current",
+      "revisions": {
+        "client/SkillVisual/LuohanImpactPlacement.cs": "published-source-paths-49b7302",
+        "client/SkillVisual/LuohanMeshImpact.cs": "gs36-release",
+        "client/SkillVisual/LuohanSourceAnimation.cs": "gs36-release",
+        "client/SkillVisual/LuohanSourceData.cs": "published-source-paths-49b7302",
+        "client/SkillVisual/LuohanSourceHashes.cs": "gs36-release",
+        "client/SkillVisual/LuohanUnityVisuals.cs": "candidate-reviewed-luohan-hit-audio-v1",
+        "client/SkillVisual/Presentation/luohan-impact-placement-v1.json": "gs36-release",
+        "client/SkillVisual/Presentation/luohan-rabbit-impact-placement-v1.json": "gs36-release",
+        "client/SkillVisual/Source/luohan-unity.json": "gs36-release",
+        "client/SkillVisual/Source/provenance.json": "gs36-release",
+        "client/SkillVisual/Source/unity11069-cast-evidence.json": "gs36-release",
+        "client/SkillVisual/Source/yanwu1_13.png": "gs36-release",
+        "client/SkillVisual/UnitySourceCurve.cs": "gs36-release"
+      },
+      "historicalByteIdentical": false
+    },
+    "inputs": {
+      "client/SkillVisual/JiayeImpactPlacement.cs": {
+        "bytes": 5314,
+        "sha256": "ba68de6e52565540933ec25c6b3ac09d7f7cf8f49994aa8ab3e290c0a8833749"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/AssetUse/Effect/sfx_sl_skr3010_hit.prefab.source": {
+        "bytes": 217884,
+        "sha256": "517300f3be9ffc3bd3a2c17134f6f6be112b32d298bbfe2439c8efcdabd28a81"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Material/烟雾1_12.mat.meta.source": {
+        "bytes": 227,
+        "sha256": "b51509286dd3c68dcf5b2fd6819a9c8707524976796f4e4b880124df0485ced3"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Material/烟雾1_12.mat.source": {
+        "bytes": 780,
+        "sha256": "744040f99c32bdbeed79db0d20d2f3cd9b65c94d69e14dcdd4929b2fa84ac99d"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Mesh/pfq_yanwu_8.asset.meta.source": {
+        "bytes": 227,
+        "sha256": "aae09f90f73df31ea8da33374b2f280c38c550448fc2665000b747b288d02929"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Mesh/pfq_yanwu_8.asset.source": {
+        "bytes": 5591,
+        "sha256": "fff8b248811fe9571547a41175a785e6cc1fb0117ab494b47887fec68c48df9e"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Resources/skill_sl_3010_m1.anim.source": {
+        "bytes": 406333,
+        "sha256": "e220a676c36a861dbf267ecf67095bfd1443a0b8e26ddf76ea9d07c40f85148e"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Shader/UnlitTransparent.shader.meta.source": {
+        "bytes": 202,
+        "sha256": "e131235bf8aba99e821f6ea576e8253208bf52639b741c648f695c9ace4876f8"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Shader/UnlitTransparent.shader.source": {
+        "bytes": 824,
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Texture2D/烟雾1_12.png.meta.source": {
+        "bytes": 2519,
+        "sha256": "75c96837a96d77a69c09aaff6f251dd150083052be11f0540aae69c1db312b70"
+      },
+      "client/SkillVisual/JiayeSource/Original/Assets/Texture2D/烟雾1_12.png.source": {
+        "bytes": 376027,
+        "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3"
+      },
+      "client/SkillVisual/JiayeSource/gs35-presentation-baseline.json": {
+        "bytes": 2510,
+        "sha256": "c0fc410c1e6d9a2d8e3728c33a22f7f149f1a83baa26a51277cb05cf55b511b8"
+      },
+      "client/SkillVisual/JiayeSource/icon30098-evidence.json": {
+        "bytes": 1885,
+        "sha256": "d2b554b89e11a7bc466688681d350474aa973ac1fbeedf98cf38269faa254e38"
+      },
+      "client/SkillVisual/JiayeSource/jiaye-unity.json": {
+        "bytes": 143256,
+        "sha256": "caf3de57888be93a2af61bf97bb339df7d485b470826668f6696bf908b280261"
+      },
+      "client/SkillVisual/JiayeSource/jyt.ogg": {
+        "bytes": 5840,
+        "sha256": "55f53f3f0398a35a3ffb8eac679479944c9ae14e7873f395d476c6ec9f9d1b8e"
+      },
+      "client/SkillVisual/JiayeSource/provenance.json": {
+        "bytes": 7981,
+        "sha256": "e0c604846726993dee839aebc00f70cad64ed5dd387cb698ba55b19064e53f9d"
+      },
+      "client/SkillVisual/JiayeSource/unity11070-cast-evidence.json": {
+        "bytes": 11791,
+        "sha256": "fadf2bbdc99c1c36b55fdd372343949d9003eac87410b0ee274e9816ac1c84f7"
+      },
+      "client/SkillVisual/JiayeSource/yanwu1_12.png": {
+        "bytes": 376027,
+        "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3"
+      },
+      "client/SkillVisual/JiayeSourceHashes.cs": {
+        "bytes": 465,
+        "sha256": "d078397626178c499d37287ab07ced66b9ad37093140a9c44acc40d4cc4d0509"
+      },
+      "client/SkillVisual/LuohanImpactPlacement.cs": {
+        "bytes": 7206,
+        "sha256": "57005f63f51aecf59f93d36b2223da258fb5cb93a44a236700c35a3fbee9e9ae"
+      },
+      "client/SkillVisual/LuohanMeshImpact.cs": {
+        "bytes": 8785,
+        "sha256": "82397f057a8db45ee95d4a5b979ac0ffbd8301eb36c9f81377ef71a2ddb54591"
+      },
+      "client/SkillVisual/LuohanSourceAnimation.cs": {
+        "bytes": 6936,
+        "sha256": "28743645d1b12624999aecc422dce3db352e90da842c740526a30b334491b627"
+      },
+      "client/SkillVisual/LuohanSourceData.cs": {
+        "bytes": 9059,
+        "sha256": "b52faafc1088744a1a2531cdae9f09cff99ea91695995cb219c74cea99825b4d"
+      },
+      "client/SkillVisual/LuohanSourceHashes.cs": {
+        "bytes": 354,
+        "sha256": "3d1dab5e34f7dde858f6e7082d8877f2a040511ca1b877bdada55ddbb3208a9e"
+      },
+      "client/SkillVisual/LuohanUnityVisuals.cs": {
+        "bytes": 9644,
+        "sha256": "3fb4d3a7a374c94ac9da3e925b1967768692a9d6112ab95a6a907f24f953b237"
+      },
+      "client/SkillVisual/OriginalCode/AddressableManager.cs.txt": {
+        "bytes": 8774,
+        "sha256": "593e12fe5424082b9a6c7f220d1206d1e9f9850b12d18d5a60ed00e623cb2358"
+      },
+      "client/SkillVisual/OriginalCode/GoLifeTime.cs.txt": {
+        "bytes": 1768,
+        "sha256": "0f9e4097481ed45c67dbaea744dc1a47d6232130a7e407506a6fa5b9bbed2c9b"
+      },
+      "client/SkillVisual/OriginalCode/HealthComponent.cs.txt": {
+        "bytes": 7940,
+        "sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947"
+      },
+      "client/SkillVisual/OriginalCode/SfxMgr.cs.txt": {
+        "bytes": 1494,
+        "sha256": "7ee4b2bbe803320a0006b40405444a89e8738fd11cee07a8488b5127c3c86eb3"
+      },
+      "client/SkillVisual/Presentation/jiaye-rabbit-impact-placement-v1.json": {
+        "bytes": 970,
+        "sha256": "047d0fbdcabe80343d97cbd0f5b44606c5ea0a9e8503403a7ba54c31e953fe65"
+      },
+      "client/SkillVisual/Presentation/luohan-impact-placement-v1.json": {
+        "bytes": 866,
+        "sha256": "58c2c67bd7fb1d9c6e2b310600ec523345bea857c93326a340d003dda37f3eed"
+      },
+      "client/SkillVisual/Presentation/luohan-rabbit-impact-placement-v1.json": {
+        "bytes": 1233,
+        "sha256": "00d86530951069cabb349e61b1ed44baf6e798975519f32d627591cab829b0d6"
+      },
+      "client/SkillVisual/Source/lhq.ogg": {
+        "bytes": 6582,
+        "sha256": "d86dd01345623ba9a663ffc0d881574d04b0c683c7f9ee355311e39a02b1524a"
+      },
+      "client/SkillVisual/Source/luohan-unity.json": {
+        "bytes": 122451,
+        "sha256": "b0ac4c3b1d793bbc29447684b48870eabf932cd7605e944017c0b1a397f6ccf0"
+      },
+      "client/SkillVisual/Source/provenance.json": {
+        "bytes": 6431,
+        "sha256": "df52747d10f922a3afbb4928bf383ba4267d45e20fe6ac44726e9d069002a502"
+      },
+      "client/SkillVisual/Source/unity11069-cast-evidence.json": {
+        "bytes": 1366,
+        "sha256": "ec8596a04a69047cd02d8b4e904b2f91818edef1546e33e47f18cfe82bf47406"
+      },
+      "client/SkillVisual/Source/yanwu1_13.png": {
+        "bytes": 376027,
+        "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3"
+      },
+      "client/SkillVisual/UnitySourceCurve.cs": {
+        "bytes": 4084,
+        "sha256": "6cfa8a60b47760c7a94ba21761e6a2026f875158f85aa833bbc19afc432e789b"
+      },
+      "client/assets/characters/monster_10001.gltf": {
+        "bytes": 250223,
+        "sha256": "a799441ed061f973b86a2d0f72f9cce736b118b49051ea40cb793e66c572cf9b"
+      },
+      "client/assets/characters/monster_10025.gltf": {
+        "bytes": 195959,
+        "sha256": "36a4fb4549ffee5ca39a829c7b0b1de9e350b861a91230113dbe9ee714eb9f13"
+      },
+      "client/assets/characters/player_unity_1011.gltf": {
+        "bytes": 736301,
+        "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa"
+      },
+      "client/assets/ui/source/UI_Skill_2d6a19a9b3.png": {
+        "bytes": 4137764,
+        "sha256": "2d6a19a9b3f1b89d90ab7de5e0afc18fb0ade7580db0b0b13d5dea9ad0eae947"
+      },
+      "client/assets/ui/source/runtime-skill-ui.json": {
+        "bytes": 2251927,
+        "sha256": "e486762fff513d7fc0bb34ff35b725c63c27b4b2d383719a2ccb84dfb5022a3f"
+      },
+      "server/data/unity_skills.json": {
+        "bytes": 4165000,
+        "sha256": "a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e"
+      },
+      "tools/jiaye-visual/export.py": {
+        "bytes": 8921,
+        "sha256": "fb5c901a0092c4726fc7e323aa202e7145c59e722d6693dc9ee30320237e228b"
+      }
+    },
+    "avatarBindings": [
+      {
+        "sourcePath": "Bip001",
+        "gltfNode": 2,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001"
+      },
+      {
+        "sourcePath": "Bip001/$wing",
+        "gltfNode": 11,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/$wing"
+      },
+      {
+        "sourcePath": "Bip001/$youshou",
+        "gltfNode": 12,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/$youshou"
+      },
+      {
+        "sourcePath": "Bip001/$zuoshou",
+        "gltfNode": 13,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/$zuoshou"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Footsteps",
+        "gltfNode": 14,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Footsteps"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis",
+        "gltfNode": 15,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine",
+        "gltfNode": 18,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh",
+        "gltfNode": 19,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf",
+        "gltfNode": 21,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot",
+        "gltfNode": 22,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0",
+        "gltfNode": 24,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub",
+        "gltfNode": 25,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh",
+        "gltfNode": 26,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf",
+        "gltfNode": 28,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot",
+        "gltfNode": 29,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0",
+        "gltfNode": 31,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub",
+        "gltfNode": 32,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1",
+        "gltfNode": 33,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck",
+        "gltfNode": 35,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head",
+        "gltfNode": 36,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub",
+        "gltfNode": 39,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle",
+        "gltfNode": 54,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm",
+        "gltfNode": 56,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm",
+        "gltfNode": 58,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand",
+        "gltfNode": 60,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0",
+        "gltfNode": 61,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01",
+        "gltfNode": 62,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub",
+        "gltfNode": 63,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1",
+        "gltfNode": 64,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11",
+        "gltfNode": 65,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+        "gltfNode": 66,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle",
+        "gltfNode": 71,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm",
+        "gltfNode": 73,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm",
+        "gltfNode": 75,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand",
+        "gltfNode": 77,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0",
+        "gltfNode": 78,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01",
+        "gltfNode": 79,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub",
+        "gltfNode": 80,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1",
+        "gltfNode": 81,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11",
+        "gltfNode": 82,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11"
+      },
+      {
+        "sourcePath": "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub",
+        "gltfNode": 83,
+        "gltfPath": "player_unity_1011/skeleton_m1/Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub"
+      }
+    ],
+    "defenderSockets": [
+      {
+        "model": "monster_10001",
+        "node": 55,
+        "path": "monster_10001/monster_10001/$hit/1",
+        "localPosition": [
+          0.0,
+          -0.065,
+          -0.0
+        ],
+        "sourceParent": {
+          "name": "$hit",
+          "translation": [
+            0.006,
+            0.702,
+            -0.0
+          ],
+          "rotation": [
+            -0.0,
+            -0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "children": [
+            54,
+            55,
+            56
+          ]
+        }
+      },
+      {
+        "model": "monster_10025",
+        "node": 39,
+        "path": "monster_10025/monster_10025/$hit/1",
+        "localPosition": [
+          0.0,
+          0.0394,
+          -0.0
+        ],
+        "sourceParent": {
+          "name": "$hit",
+          "translation": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "rotation": [
+            -0.0,
+            -0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "children": [
+            38,
+            39,
+            40
+          ]
+        }
+      }
+    ],
+    "icon": {
+      "texture": "res://assets/ui/source/UI_Skill_2d6a19a9b3.png",
+      "rect": [
+        710,
+        1202,
+        48,
+        48
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "logicalSize": [
+        48,
+        48
+      ],
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sourceAtlas": "Assets/Resources/UI_Skill.prefab",
+      "sourceTextureSha256": "2d6a19a9b3f1b89d90ab7de5e0afc18fb0ade7580db0b0b13d5dea9ad0eae947"
+    },
+    "hitSound": {
+      "source": "Audio/jyt.ogg",
+      "sampleRate": 11000,
+      "finalGranule": 3968,
+      "seconds": 0.36072727272727273
+    },
+    "placement": {
+      "policy": "jiaye-raw-source-hit1-v1",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "rootRotation": "HealthComponent resets actual defender $hit/1 and instantiated effect world rotation; source child transforms retained",
+      "originalChildren": [
+        {
+          "Id": "198568297425344267",
+          "Position": [
+            0,
+            0.30000004,
+            0.208
+          ],
+          "Rotation": [
+            -0.60303235,
+            0.59506285,
+            0.0072552245,
+            0.5312247
+          ],
+          "Scale": [
+            1.3733008,
+            1,
+            1
+          ],
+          "Delay": 0,
+          "Lifetime": 0.2
+        },
+        {
+          "Id": "198144017398049445",
+          "Position": [
+            0.133,
+            0.375,
+            0.276
+          ],
+          "Rotation": [
+            -0.60303235,
+            0.59506285,
+            0.0072552245,
+            0.5312247
+          ],
+          "Scale": [
+            1.3733008,
+            1,
+            1
+          ],
+          "Delay": 0.1,
+          "Lifetime": 0.2
+        },
+        {
+          "Id": "198156589148306709",
+          "Position": [
+            0,
+            0.30000004,
+            0.208
+          ],
+          "Rotation": [
+            -0.60303235,
+            0.59506285,
+            0.0072552245,
+            0.5312247
+          ],
+          "Scale": [
+            1.3733008,
+            1,
+            1
+          ],
+          "Delay": 0.25,
+          "Lifetime": 0.2
+        }
+      ]
+    },
+    "rabbitAdaptation": {
+      "policy": "new-gs36-rabbit-hit1-anchor-v1",
+      "config": "client/SkillVisual/Presentation/jiaye-rabbit-impact-placement-v1.json",
+      "sha256": "047d0fbdcabe80343d97cbd0f5b44606c5ea0a9e8503403a7ba54c31e953fe65",
+      "translation": [
+        0,
+        -0.30000004,
+        0.208
+      ],
+      "boundary": "Separately named NEW rabbit-only port adjustment after blocked raw-render evidence. Original scale, mesh, timing and relative emitters unchanged; no native Unity parity claim."
+    },
+    "pending": [
+      "Client compile",
+      "Native imported binding and visual lifecycle acceptance",
+      "Rendered practice and borrowed-rabbit placement",
+      "Actual teacher UI and GS35 render regression",
+      "Real-server GS36 client journey"
+    ]
+  },
+  "revisionBoundaryTests": {
+    "passed": true,
+    "count": 11,
+    "checks": [
+      "current_accepts_exact_old_source",
+      "historical_accepts_exact_old_source",
+      "current_accepts_exact_candidate_reviewed_successor",
+      "historical_rejects_successor",
+      "current_rejects_unknown_successor_bytes",
+      "no_other_path_exception",
+      "no_altered_baseline_exception",
+      "current_accepts_verified49b:client/SkillVisual/LuohanImpactPlacement.cs",
+      "current_rejects_altered49b:client/SkillVisual/LuohanImpactPlacement.cs",
+      "current_accepts_verified49b:client/SkillVisual/LuohanSourceData.cs",
+      "current_rejects_altered49b:client/SkillVisual/LuohanSourceData.cs"
+    ]
+  }
+}
