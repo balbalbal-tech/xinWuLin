@@ -75,8 +75,10 @@ internal sealed partial class BusinessStore:IDisposable
     internal Func<bool>? HasIncompleteSourceSlice{get;set;}
     internal Func<bool>? HasUnpublishedDurableSnapshot{get;set;}
     internal WantedMapEntryPersistence.Movement? PendingWantedMapEntry{get;set;}
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null)
+    private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null)
     {
+        _travelMaps=travelMaps;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
         if(!_permittedWorlds.IsSubsetOf(WantedLifecycleWorlds.All)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
         Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
@@ -176,6 +178,15 @@ internal sealed partial class BusinessStore:IDisposable
     private void ValidateHeldDomain(OnlineState state)
     {
         if(state.Gameplay.Actors.Values.Any(a=>!_permittedWorlds.Contains(a.Map)))throw new InvalidDataException("online_actor_world_profile_not_enabled");
+        foreach(var p in state.AdventurePlayers.Values.Where(p=>p.FactionTravel is not null))
+        {
+            if(_travelMaps?.ShaolinLoaded!=true||!_permittedWorlds.Contains(204))throw new InvalidDataException("travel_profile_required_for_existing_history");
+            if(!_travelMaps.BindingMatches(p)||!_travelMaps.Contains(p.Position))throw new InvalidDataException("travel_current_position_invalid");
+            foreach(var r in p.FactionTravel!.Receipts)
+                if(!_travelMaps.Contains(r.Data.BeforePosition)||!_travelMaps.Contains(r.Data.AfterPosition)||
+                    r.Data.Request.Action==FactionTravelContract.Depart&&!_travelMaps.CanContactGuide(r.Data.BeforePosition))
+                    throw new InvalidDataException("travel_history_geometry_invalid");
+        }
     }
     public void Dispose()=>_lease.Dispose();
 }

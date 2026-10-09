@@ -42,10 +42,10 @@ public partial class BusinessMain
         _ui?.CloseStarterStoryLocally(); _ui?.SetStarterStoryBusy(false);
         // Closing is deliberately untracked. Its reply can never acquire UI
         // ownership or retire the newer request opened immediately afterward.
-        if (notify && token.Length > 0 && _authenticated && _selected != 0 && _connection.Connected)
+        if (notify && token.Length > 0 && QuanzhouGameplayReady && _authenticated && _selected != 0 && _connection.Connected)
             _ = _connection.SendAsync(StarterStoryOp.Close, new StarterStoryCloseRequest { RequestId = Guid.NewGuid().ToString("N"), Session = token });
     }
-    private bool CanSendStarterStory(ushort opcode) => _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
+    private bool CanSendStarterStory(ushort opcode) => QuanzhouGameplayReady && _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is { Moving: false, Saved: true } movement &&
         movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingStarterStory is null && _pendingStarterTraining is null && _pendingNoviceHunting is null;
     private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request)
@@ -67,6 +67,8 @@ public partial class BusinessMain
     }
     private void OpenStarterNpc(string key)
     {
+        if (FactionTravelAssets.IsTravelNpc(key)) { OpenFactionTravelNpc(key); return; }
+        CancelFactionTravelNavigation();
         CloseActiveSkills();CloseCombatSkills();
         if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再与附近的人交谈"); return; }
         if (_adventureWorld?.Npcs.Any(n => n.Key == key && n.CanContact && n.InteractionImplemented) != true) { _ui.SetAdventureNotice("请先走到对方身旁"); return; }
@@ -74,6 +76,7 @@ public partial class BusinessMain
     }
     private void OpenStarterInventory()
     {
+        CancelFactionTravelNavigation();
         CloseActiveSkills();CloseCombatSkills();
         if (_starterStoryView == "inventory") { CloseStarterStory(); return; }
         if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再打开背包"); return; }
@@ -225,6 +228,7 @@ public partial class BusinessMain
         if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
         {
             if (key.Keycode == Key.Escape && _npcApproach is not null) { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }
+            if (key.Keycode == Key.Escape && _ui.FactionTravelOpen) { CloseFactionTravel(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.Escape && (_starterStoryView != "" || _ui.ModalOpen)) { CloseStarterStory(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.F6) { OpenTaskJournal(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode is Key.I or Key.F4 or Key.F3) { OpenStarterInventory(); GetViewport().SetInputAsHandled(); return true; }

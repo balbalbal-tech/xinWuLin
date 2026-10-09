@@ -9,6 +9,7 @@ public partial class BusinessMain
         _pendingOrdinaryGrowth is null && _pendingActiveSkill is null && _pendingCombatSkill is null;
     private void OpenTaskJournal()
     {
+        CancelFactionTravelNavigation();
         if (_starterStoryView == "journal") { CloseStarterStory(); return; }
         if (!TaskJournalReadAvailable || !CanSendStarterStory(StarterStoryOp.StateRequest))
         { _ui.SetAdventureNotice("请先停止行走并等待当前操作结束，再打开任务日志"); return; }

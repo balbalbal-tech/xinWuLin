@@ -162,6 +162,38 @@ public sealed class NpcLearningService : IDisposable
             return ()=>members.Add(actorId);
         }
     }
+    // Called only by a host-held whole transaction. Preparation allocates capacity;
+    // Validate is repeated before and after replacement; Publish changes only sets.
+    // Player/actor position publication remains the transaction owner's duty.
+    internal (Action Validate, Action Publish) PrepareAdventureTransferMembership(ActorToken token,int destinationMap)
+    {
+        lock(_gate)
+        {
+            GuardIdle();
+            if(_dirty||!_state.Actors.TryGetValue(token.Id,out var actor)||actor.Generation!=token.Generation||actor.Map==destinationMap||
+                _worlds?.IsActive(actor.Map)!=true||_worlds.IsActive(destinationMap)!=true||
+                !_worldMembers.TryGetValue(actor.Map,out var source)||!_worldMembers.TryGetValue(destinationMap,out var destination)||
+                !source.Contains(token.Id)||destination.Contains(token.Id)||_worldMembers.Values.Count(s=>s.Contains(token.Id))!=1)
+                throw new InvalidOperationException("travel_membership_unavailable");
+            int sourceMap=actor.Map;var actors=_state.Actors;
+            destination.EnsureCapacity(checked(destination.Count+1));
+            void ValidateTransfer()
+            {
+                lock(_gate)
+                {
+                    GuardIdle();
+                    if(_dirty||!ReferenceEquals(_state.Actors,actors)||!actors.TryGetValue(token.Id,out var held)||!ReferenceEquals(held,actor)||
+                        actor.Generation!=token.Generation||actor.Map!=sourceMap||_worlds.IsActive(sourceMap)!=true||_worlds.IsActive(destinationMap)!=true||
+                        !_worldMembers.TryGetValue(sourceMap,out var from)||!ReferenceEquals(from,source)||
+                        !_worldMembers.TryGetValue(destinationMap,out var to)||!ReferenceEquals(to,destination)||
+                        !source.Contains(token.Id)||destination.Contains(token.Id)||_worldMembers.Values.Count(s=>s.Contains(token.Id))!=1)
+                        throw new InvalidOperationException("travel_membership_stale");
+                }
+            }
+            void PublishTransfer(){source.Remove(token.Id);destination.Add(token.Id);}
+            return(ValidateTransfer,PublishTransfer);
+        }
+    }
     internal void ApplyPlayerGrowth(ActorToken token, long potentialGain, Action applyCombinedState)
     {
         lock(_gate)

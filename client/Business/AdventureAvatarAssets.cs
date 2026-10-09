@@ -34,6 +34,13 @@ internal static class AdventureAvatarAssets
         _ = Model(appearance,gender);
         if (appearance == 1011) { TrainingAssets.Verify(project,stop); return; }
         string root=Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
+        using (var manifest = System.Text.Json.JsonDocument.Parse(AssetFile.Read(root, "assets/characters/female-characters-manifest.json", stop, 64 * 1024)))
+        {
+            var models = manifest.RootElement.GetProperty("models");
+            if (models.ValueKind != System.Text.Json.JsonValueKind.Array || models.GetArrayLength() != 1 ||
+                models[0].GetProperty("scene").GetString() != FemaleModel)
+                throw new InvalidDataException("adventure_female_manifest_identity");
+        }
         foreach(var f in FemaleFiles)
         {
             stop.ThrowIfCancellationRequested();string path=Path.Combine(root,"assets","characters",f.Name);

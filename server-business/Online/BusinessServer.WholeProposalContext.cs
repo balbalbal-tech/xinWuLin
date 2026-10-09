@@ -21,7 +21,7 @@ public sealed partial class BusinessServer
         {
         if (_disposed || _stop.IsCancellationRequested) return null;
         if (!_selected.TryGetValue(id, out long peerId) || !_peers.TryGetValue(peerId, out var peer) ||
-            peer.Character != id || peer.Stop.IsCancellationRequested || !HasLiveIdentity(peer) ||
+            peer.Character != id || peer.TravelTerminal || peer.Stop.IsCancellationRequested || !HasLiveIdentity(peer) ||
             !_store.State.Gameplay.Actors.TryGetValue(id, out var actor)) return null;
         return new(id, actor.Generation, peer.Id, peer.WholeSelectionEpoch);
         }

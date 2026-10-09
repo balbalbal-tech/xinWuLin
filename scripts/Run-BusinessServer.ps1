@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory=$true)][string]$SaveDirectory,
     [string]$Python = 'python',
     [ValidateRange(1024,65535)][int]$Port = 9001,
-    [switch]$Resume
+    [switch]$Resume,
+    [switch]$EnableShaolinTravel
 )
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
@@ -29,6 +30,9 @@ $Resources = @(
 )
 foreach ($r in $Resources) { $null = Require-BusinessPath (Join-Path $Root $r) 'Container' }
 $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_quanzhou/navigation.json.gz')
+# Keep this resource available even when new departures are disabled: saved
+# away journeys still need their authoritative map and NEW return capability.
+$ShaolinNavigation = Require-BusinessPath (Join-Path $Root 'server-business/Online/FactionTravel/Resources/shaolin-navigation.json.gz')
 $Contract = Require-BusinessPath (Join-Path $Root 'server-business/Online/StarterTown/Resources/source-contract.json')
 if (-not [IO.Path]::IsPathRooted($SaveDirectory)) { throw 'Supply an absolute separate playtest SaveDirectory.' }
 $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
@@ -66,6 +70,7 @@ try {
     $HostArguments = @(
         $HostDll, '--business-data', (Join-Path $Root $Resources[0]), '--maps', $Maps,
         '--data-dir', $SaveDirectory, '--adventure-navigation', $Navigation,
+        '--shaolin-navigation', $ShaolinNavigation,
         '--starter-story-data', (Join-Path $Root $Resources[1]),
         '--city-tour-data', (Join-Path $Root $Resources[2]),
         '--starter-training-data', (Join-Path $Root $Resources[3]),
@@ -77,6 +82,8 @@ try {
         '--ordinary-crafting-data', (Join-Path $Root $Resources[8]),
         '--enable-starter-story', '--enable-ordinary-storage', '--enable-ordinary-combat', '--port', "$Port"
     )
+    if ($EnableShaolinTravel) { $HostArguments += '--enable-shaolin-travel' }
+    Write-Host "Shaolin departures enabled: $EnableShaolinTravel (return-to-departure is a NEW temporary rule)."
     Write-Host "Local playtest save: $SaveDirectory"
     Write-Host "Wait for business-ui listening 127.0.0.1:$Port before starting the client. Ctrl+C stops the server."
     & dotnet @HostArguments

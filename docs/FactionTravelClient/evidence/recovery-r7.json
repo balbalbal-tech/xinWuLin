@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "error": "",
+  "cases": [
+    "actual_source_map_load_bound_before_ready",
+    "normal_departure_blocked_without_transfer",
+    "new_physical_connection_and_movement_session",
+    "failed_map_cannot_write_gameplay",
+    "receipt_epoch_not_operation_id",
+    "explicit_recovery_ui",
+    "retired_connection_queue_cannot_restore_old_world",
+    "recovery_return_uses_new_physical_connection",
+    "recovery_return_exact_original_q16_and_fight",
+    "recovery_preserves_player_values",
+    "logout_drops_memory_only_ticket"
+  ],
+  "scope": "Actual production BusinessMain and server TCP. Headless actual Quanzhou loader and AuthResume; deliberately missing Shaolin asset. QA bypasses ONLY departure local resource preflight after asserting it blocks normal departure, to inject target load failure. No Shaolin Ready, rendered-visual or complete playable claim."
+}

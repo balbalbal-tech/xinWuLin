@@ -74,8 +74,7 @@ internal sealed class AdventureCreationService
                 p.CreatedUtc.Offset != TimeSpan.Zero || p.CreatedUtc < DateTimeOffset.UnixEpoch || p.Experience is < 0 or > 2000000000 || p.Sect is < 0 or > 255 || p.Route is < 0 or > 255 ||
                 p.MaxHp is < 1 or > 1000000 || p.Hp < 0 || p.Hp > p.MaxHp || actor.Level is < 1 or > 99 || actor.Potential is null ||
                 actor.Economy is not { Cash: not null, ForgetTask1941: not null, Skill3Recipes: not null } || actor.Travel is null ||
-                p.MovementProfileId != AdventureInitialPolicy.MovementId || p.MovementProfileRevision != AdventureInitialPolicy.MovementRevision ||
-                !AdventureInitialPolicy.PositionDomain(p.Position) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
+                !FactionTravel.FactionTravelPolicy.CurrentBindingValid(p) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
                 p.Tasks is null || !NoviceHunting.NovicePolicy.TaskDomainValid(p) ||
                 p.Tasks.Values.Any(value => value is < int.MinValue or > int.MaxValue))
                 throw new InvalidDataException("adventure_player_schema");
@@ -83,6 +82,7 @@ internal sealed class AdventureCreationService
                 state.WantedCombat?.Players.ContainsKey(id) == true || state.WantedWarrants.ContainsKey(id) || state.WantedRecoveries.ContainsKey(id) ||
                 state.WantedMapEntries.ContainsKey(id) || state.PlayerGrowth.ContainsKey(id)) throw new InvalidDataException("adventure_parallel_authority_forbidden");
             // Training rounds are independent diagnostic fixtures, not actual HP/EXP/task authority.
+            FactionTravel.FactionTravelPolicy.Validate(p, actor);
             CityTour.CityTourPolicy.ValidateAdoption(p);
             ValidateInventory(p.Inventory, actor.Level);
         }
@@ -100,7 +100,7 @@ internal sealed class AdventureCreationService
                 r.CreatedUtc != player.CreatedUtc || r.RequestSha256 != AdventureInitialPolicy.RequestDigest(r.Name, r.AppearanceId, r.Gender))
                 throw new InvalidDataException("adventure_creation_receipt_schema");
         }
-        if (SectionBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state)) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");
+        if (SectionBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state) + FactionTravel.FactionTravelPolicy.ReserveBytes(state)) > AdventureInitialPolicy.MaximumSectionBytes) throw new InvalidDataException("adventure_store_budget");
     }
     internal static int SectionBytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(new { state.AdventurePlayers, state.AdventureCreations }, BusinessStore.Json).Length;
     internal static void ValidateInventory(StoredAdventureInventory? inventory, int level)

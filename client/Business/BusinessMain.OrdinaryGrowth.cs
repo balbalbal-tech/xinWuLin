@@ -18,7 +18,7 @@ public partial class BusinessMain
     internal Action<OrdinaryGrowthReply>? OrdinaryGrowthObservedForQa { get; set; }
     private static bool IsOrdinaryGrowthRequest(ushort opcode) => opcode is OrdinaryGrowthOp.StateRequest or OrdinaryGrowthOp.Upgrade;
     private void InitializeOrdinaryGrowth() => _ui.OrdinaryGrowthUpgradeRequested += UpgradeOrdinaryGrowth;
-    private bool OrdinaryGrowthOwnerCurrent => _authenticated && !_leaving && _selected != 0 &&
+    private bool OrdinaryGrowthOwnerCurrent => QuanzhouGameplayReady && _authenticated && !_leaving && _selected != 0 &&
         _ordinaryGrowthCharacter == _selected && _ordinaryGrowthGeneration == _cachedBusinessState?.Generation &&
         _ordinaryGrowthConnection == _connectionGeneration && _ordinaryGrowthAuthentication == _authenticationGeneration;
     private bool OrdinaryGrowthPendingCurrent(OrdinaryGrowthPending pending) => OrdinaryGrowthOwnerCurrent && pending.Character == _selected &&

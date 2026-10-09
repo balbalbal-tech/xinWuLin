@@ -16,12 +16,13 @@ public partial class BusinessMain
             CancelNpcApproach();CloseStarterStory(false);_pending.Clear();_pendingAdventureMovement=null;
             _pendingOrdinaryGrowth=null;_pendingOrdinaryStorage=null;_pendingOrdinaryCrafting=null;_pendingActiveSkill=null;_pendingCombatSkill=null;_pendingStarterTraining=null;_pendingNoviceHunting=null;
             _selected=7;_authenticated=true;_inAdventure=true;_leaving=false;_adventureSequence=4;
-            _cachedBusinessState=new(){CharacterId=7,Generation=1,Revision=9,Level=1,Adventure=new(){CharacterId=7,CharacterGeneration=1,
+            _cachedBusinessState=new(){CharacterId=7,Generation=1,GsMap=100,Revision=9,Level=1,Adventure=new(){CharacterId=7,CharacterGeneration=1,
                 Revision=9,AppearanceId=1011,Gender="male",Hp=10,MaxHp=10,PolicyId=AdventureEnvelope.CreationPolicy,PolicyVersion=1,PolicySha256=new string('a',64)}};
             _ui.ShowAdventureWorld(_cachedBusinessState);
             _adventureMovement=new(){CharacterId=7,CharacterGeneration=1,Session=session,PositionRevision=8,LastSequence=4,Moving=false,Saved=true,
                 GsMap=100,ClientMap=10025,PolicyId=AdventureEnvelope.MovementPolicy,PolicyVersion=1,NavigationSha256=AdventureEnvelope.NavigationHash,Speed=4,
                 XQ16=1607L*65536,YQ16=2970L*65536,Position=new(125.55599975585938f,0,52.40060043334961f),Destination=new(125.55599975585938f,0,52.40060043334961f)};
+            _travelState=new FactionTravelState{CharacterId=7,Generation=1,PlayerRevision=9,ActorRevision=9,Enabled=false,Saved=true,Phase="disabled",GsMap=100,ClientMap=10025,ProfileId=AdventureEnvelope.MovementPolicy,ProfileRevision=1,ProfileSemanticSha256=FactionTravelContract.QuanzhouSemanticSha256,NavigationSha256=AdventureEnvelope.NavigationHash,MovementSession=session,MapEpoch="initial"};
             _adventureWorld=new(){Movement=_adventureMovement,Npcs=[new("yesou","野叟","",destination,0,contact,true)]};
         }
         void Intent()
@@ -90,6 +91,7 @@ public partial class BusinessMain
         Setup();Intent();StopAdventureMovement();var stop=await Read();Check(stop.Opcode==AdventureMovementOp.Stop&&_npcApproach is null,"explicit_stop_sends_existing_stop");
         Setup();ApproachStarterNpc("yesou");var oldMove=await Read();var oldId=_pendingAdventureMovement!.Id;
         CancelNpcApproach();var lateState=_adventureMovement! with{LastSequence=5,PositionRevision=9};
+        Check(lateState.GsMap==_cachedBusinessState!.GsMap&&AdventureEnvelope.StateValid(lateState),"late_reply_fixture_map_and_shape_valid");
         HandleAdventureMovementPacket(new(AdventureMovementOp.Reply,WireJson.Encode(new AdventureMovementReply{RequestId=oldId,RequestOpcode=AdventureMovementOp.Move,Accepted=true,State=lateState})));
         ProcessNpcApproach();Check(_pendingAdventureMovement is null&&_adventureMovement!.LastSequence==5&&_pendingStarterStory is null&&_npcApproach is null,"late_accepted_move_after_cancel_never_opens_npc");
         ApproachStarterNpc("yesou");var newerMove=await Read();var newerIntent=_npcApproach;var newerPending=_pendingAdventureMovement;

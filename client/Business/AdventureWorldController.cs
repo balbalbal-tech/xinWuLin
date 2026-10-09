@@ -47,10 +47,10 @@ public partial class BusinessMain
     }
     private void HandleAdventureWorld(Packet packet)
     {
-        if (!AdventureEnvelope.TryWorld(packet, out var world) || !_inAdventure || !_authenticated || _leaving || _selected == 0 ||
+        if (TravelGeometrySuppressed || !AdventureEnvelope.TryWorld(packet, out var world) || !_inAdventure || !_authenticated || _leaving || _selected == 0 ||
             _cachedBusinessState is not { } actor || _adventureMovement is not { } movement || world.CharacterId != _selected ||
             world.CharacterGeneration != actor.Generation || world.Movement is not { } ownMovement || ownMovement.CharacterId != _selected ||
-            ownMovement.CharacterGeneration != actor.Generation || ownMovement.Session != movement.Session || !AdventureEnvelope.SamePlayerIdentity(world.Self,actor.Adventure)) return;
+            ownMovement.CharacterGeneration != actor.Generation || !AdventureMapProfiles.Same(ownMovement, movement) || !AdventureMapProfiles.Matches(world, ownMovement) || ownMovement.Session != movement.Session || !AdventureEnvelope.SamePlayerIdentity(world.Self,actor.Adventure)) return;
         if (world.RequestId.Length == 0)
         { if (_adventureWorld is null || world.Sequence <= _adventureWorld.Sequence) return; }
         else if (world.RequestId != _pendingAdventureWorld || _pendingAdventureWorldEpoch != _adventureEpoch ||
@@ -68,7 +68,7 @@ public partial class BusinessMain
             _adventureMovement = ownMovement; _adventureSequence = Math.Max(_adventureSequence, ownMovement.LastSequence);
             _ui.UpdateAdventureWorld(actor, ownMovement);
             if (!movement.Saved && ownMovement.Saved) _ui.SetAdventureNotice("位置已重新确认保存");
-            if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, ownMovement, _authenticationGeneration);
+            if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, ownMovement, _authenticationGeneration, _travelState?.MapEpoch ?? "");
         }
         NpcApproachWorldObserved(world);
         _ui.UpdateAdventurePlayer(world.Self);

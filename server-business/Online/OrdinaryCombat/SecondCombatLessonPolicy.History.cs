@@ -36,7 +36,7 @@ internal static partial class SecondCombatLessonPolicy
         long revision=old.Revision;
         Require(LatestRecordedTime(old,owner)<=lesson.LearnedUnixMs,"prefix_clock_fence");
         Require(Hash(p.CityTour)==Hash(old.CityTour)&&Hash(p.StarterTraining)==Hash(old.StarterTraining)&&
-            p.MovementProfileId==old.MovementProfileId&&p.MovementProfileRevision==old.MovementProfileRevision&&
+            FactionTravel.FactionTravelPolicy.RetainsHistory(p,old,actor.Revision,lesson.LearnedUnixMs)&&
             p.Inventory.NextInstanceId>=old.Inventory.NextInstanceId,"player_source_prefix");
         var growth=old.OrdinaryGrowth?.Receipts;
         Require(growth is null||growth.All(x=>x.Timer.Completed),"prefix_growth_pending");

@@ -46,6 +46,7 @@ public sealed partial class BusinessServer
                         if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         BeforeLifecycleTick?.Invoke();
                         if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
+                        foreach(var travelPeer in _peers.Values.Where(p=>p.TravelTerminal&&Now-p.TravelTerminalSince>=30000).ToArray())travelPeer.Close();
                         SweepAdventurePaths();
                         if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_starterStory?.Faulted==true)throw new InvalidOperationException("starter_commit_contract_failed");

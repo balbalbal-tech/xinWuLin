@@ -31,6 +31,7 @@ public partial class BusinessMain
    _ui.ShowAdventureWorld(_cachedBusinessState);
    _adventureMovement=new(){CharacterId=7,CharacterGeneration=1,Session=token,PositionRevision=8,LastSequence=50,Moving=false,Saved=true,GsMap=100,ClientMap=10025,
     PolicyId=AdventureEnvelope.MovementPolicy,PolicyVersion=1,NavigationSha256=AdventureEnvelope.NavigationHash,Speed=4,XQ16=1607L*65536,YQ16=2970L*65536,Position=origin,Destination=origin};
+   _travelState=new FactionTravelState{CharacterId=7,Generation=1,PlayerRevision=9,ActorRevision=9,Enabled=false,Saved=true,Phase="disabled",GsMap=100,ClientMap=10025,ProfileId=AdventureEnvelope.MovementPolicy,ProfileRevision=1,ProfileSemanticSha256=FactionTravelContract.QuanzhouSemanticSha256,NavigationSha256=AdventureEnvelope.NavigationHash,MovementSession=token,MapEpoch="initial"};
    path=new(mesh,semantics,output.Add,()=>0,true);_pathClient=path;Check(path.Begin(_adventureMovement),"fixture_begin");var negotiation=(PathNegotiate)output[^1];
    Check(path.Receive(PathMovementCodec.Encode(new PathNegotiated{Version=1,RequestId=negotiation.RequestId,Binding=negotiation.Binding with{WorldEpoch=Guid.NewGuid().ToString("N")},Enabled=true,SelectedMode=PathMovementLimits.Mode,Code=""})),"fixture_negotiated");
    Check(path.Click(new(){X=origin.X+4,Z=origin.Z}),"fixture_click");command=(PathIntent)output[^1];target=new((float)command.Destination.X,0,(float)command.Destination.Z);

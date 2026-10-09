@@ -35,7 +35,7 @@ public partial class BusinessMain : Node
             new BusinessChooseRequest { Npc = _npc, Session = dialogue.Session, Revision = dialogue.Revision, Option = choice.Token });
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
-        InitializeAdventure();
+        InitializeAdventure(); InitializeFactionTravel();
         InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
         InitializeTraining();
         InitializeWanted();
@@ -63,12 +63,13 @@ public partial class BusinessMain : Node
     }
     private void CancelPendingAuthentication()
     {
-        if (_authPending) RetireConnection();
+        if (_authPending || _travelReconnectRunning || _travelIntent is { ReconnectAttempted: true })
+        { CancelFactionTravelRecovery(true); RetireConnection(); }
     }
     private async void Authenticate(string user, string password, bool register)
     {
         if (_authPending || _logoutPending || _authenticated) return;
-        RetireConnection(); _authPending = true;
+        CancelFactionTravelRecovery(true); RetireConnection(); _authPending = true;
         var connection = _connection; long generation = _connectionGeneration, authentication = _authenticationGeneration;
         _ui.ClearBusinessPassword();
         bool connected = await connection.ConnectAsync("127.0.0.1", _port);
@@ -89,6 +90,7 @@ public partial class BusinessMain : Node
     private void Send(ushort opcode, Versioned request)
     {
         if (!_connection.Connected) { ConnectionLost(); return; }
+        if (_inAdventure && !FactionTravelAllowsOpcode(opcode)) return;
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || _inWanted || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
         if (IsAdventureCreationOpcode(opcode) && !CanSendAdventureCreation(opcode)) return;
         if (IsAdventureMovementOpcode(opcode) && !CanSendAdventureMovement(opcode)) return;
@@ -156,7 +158,7 @@ public partial class BusinessMain : Node
     private void LeaveCharacter()
     {
         if (!_authenticated || _leaving || _selected == 0) return;
-        RetireAdventure();
+        CancelFactionTravelRecovery(); RetireAdventure();
         RetireWanted();
         RetireTraining(clearBusinessState: true);
         _pending.Clear(); _pendingDialogue = _pendingSelection = _pendingEvents = null;
@@ -167,6 +169,7 @@ public partial class BusinessMain : Node
     private void Logout()
     {
         if (_logoutPending) return;
+        CancelFactionTravelRecovery(true);
         if (!_authenticated) { ConnectionLost("已取消登录"); return; }
         RetireAdventure();
         RetireWanted();
@@ -178,31 +181,38 @@ public partial class BusinessMain : Node
         Send(Op.Logout, new EmptyRequest());
     }
     private void ConnectionLost(string message = "连接已断开。请重新登录；状态与保存结果需重新向服务器确认。")
-    { RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message); }
+    { if (TryFactionTravelConnectionLost()) return; CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message); }
 
     public override void _Process(double delta)
     {
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
-        ProcessPathMovement();
+        ProcessFactionTravel(); ProcessPathMovement();
         ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
         _adventure.SetNoviceHuntingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
     }
     private void Handle(Packet packet)
     {
+        if (HandleFactionTravelConnectionFailure(packet)) return;
+        if (HandleFactionTravel(packet)) return;
+        if (TravelGeometrySuppressed && packet.Opcode != Op.AuthResult)
+        {
+            if (packet.Opcode != Op.Result || !TryDecodeWantedLifecycleAction(packet, out var travelFailure) ||
+                _pendingTravel?.Request.RequestId != travelFailure.RequestId || _pendingTravel.Opcode != travelFailure.RequestOpcode) return;
+        }
         if (HandlePathMovement(packet)) return;
         switch (packet.Opcode)
         {
             case Op.AuthResult:
             {
                 var auth = packet.Json<AuthResult>();
-                if (!_authPending || !(_pending.TryGetValue(auth.RequestId, out var p) && p.Opcode is Op.AuthLogin or Op.AuthRegister && Match(auth.RequestId, p.Opcode, out _))) return;
+                if (!_authPending || !(_pending.TryGetValue(auth.RequestId, out var p) && p.Opcode is Op.AuthLogin or Op.AuthRegister or Op.AuthResume && Match(auth.RequestId, p.Opcode, out _))) return;
                 _pending.Remove(auth.RequestId); _authPending = false;
                 if (auth.RuntimeMode != "gs-business-lua55-online-v1") { ConnectionLost("服务器不是已选择的业务模式"); return; }
-                if (!auth.Success) { _ui.SetStatus(auth.Error, true); return; }
-                _authenticated = true; _ui.ShowCharacters(auth.Characters, auth.Username); AdventureAuthenticated(auth.Username); break;
+                if (!auth.Success) { if (_travelReconnectRunning) ConnectionLost("登录票据已失效，请正常登录后核对传送结果"); else _ui.SetStatus(auth.Error, true); return; }
+                _authenticated = true; if (FinishFactionTravelAuthentication(auth)) break; _ui.ShowCharacters(auth.Characters, auth.Username); AdventureAuthenticated(auth.Username); break;
             }
             case Op.CharacterListResult:
             {
@@ -213,7 +223,7 @@ public partial class BusinessMain : Node
                 _ui.ShowCharacters(list.Characters, "已认证账号"); if (!WantedEnvelopeProbeOnly || AdventureProbeEnabled) RequestAdventureCatalog(); break;
             }
             case Op.Result:
-                if (_pendingOrdinaryCombat is not null || _pendingOrdinaryStorage is not null || _pendingOrdinaryCrafting is not null || _pendingOrdinaryGrowth is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null || _pendingStarterStory is not null || _pendingAdventureCatalog is not null || _pendingAdventureCreate is not null || _pendingAdventureMovement is not null || _pendingAdventureWorld is not null)
+                if (_pendingOrdinaryCombat is not null || _pendingOrdinaryStorage is not null || _pendingOrdinaryCrafting is not null || _pendingOrdinaryGrowth is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null || _pendingStarterStory is not null || _pendingAdventureCatalog is not null || _pendingAdventureCreate is not null || _pendingAdventureMovement is not null || _pendingAdventureWorld is not null || _pendingTravel is not null)
                 {
                     if (TryDecodeWantedLifecycleAction(packet, out var adventureAction)) HandleAction(adventureAction);
                 }
@@ -334,6 +344,7 @@ public partial class BusinessMain : Node
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
         _pending.Remove(result.RequestId);
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
+        if (FactionTravelActionFailure(result)) return;
         AdventureActionFailure(result);
         OrdinaryCombatActionFailure(result); StarterStoryActionFailure(result); StarterTrainingActionFailure(result); NoviceHuntingActionFailure(result); CombatSkillActionFailure(result); ActiveSkillActionFailure(result); OrdinaryGrowthActionFailure(result); OrdinaryCraftingActionFailure(result); OrdinaryStorageActionFailure(result);
         TrainingActionFailure(result);
@@ -353,6 +364,7 @@ public partial class BusinessMain : Node
         {
             _pendingSelection = null; _ui.SetBusinessBusy(false);
             if (result.Success) { _selected = pending.Character; _eventCursor = 0; _pendingEvents = null; }
+            else if (_travelIntent is not null) { CancelFactionTravelRecovery(true); ConnectionLost("角色恢复失败，请正常登录后核对传送结果"); return; }
             else if (!WantedEnvelopeProbeOnly || AdventureProbeEnabled) RequestAdventureCatalog();
         }
         if (result.RequestId == _pendingEvents) _pendingEvents = null;
@@ -361,7 +373,7 @@ public partial class BusinessMain : Node
         if (result.RequestOpcode == Op.CharacterLeave && _leaving) { _leaving = false; _eventCursor = 0; _ui.ResetBusinessUi(); Send(Op.CharacterList, new EmptyRequest()); }
     }
     private void RequestEvents()
-    { if (_pendingEvents is null && _authenticated && _selected != 0) Send(BusinessOp.EventsRequest, new BusinessEventsRequest { After = _eventCursor }); }
+    { if (_pendingEvents is null && _authenticated && _selected != 0 && (_cachedBusinessState?.Adventure is null || QuanzhouGameplayReady)) Send(BusinessOp.EventsRequest, new BusinessEventsRequest { After = _eventCursor }); }
     private void PresentationChanged(string phase,string message)
     {
         if(!_authenticated||_selected==0||_ui.Page!="business")return;
@@ -373,7 +385,7 @@ public partial class BusinessMain : Node
         }
     }
     public override void _Input(InputEvent e)
-    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); }
+    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })
@@ -387,7 +399,7 @@ public partial class BusinessMain : Node
             }
             GetViewport().SetInputAsHandled(); return;
         }
-        if (OrdinaryCombatInput(e) || OrdinaryStorageInput(e) || OrdinaryCraftingInput(e) || ActiveSkillInput(e) || CombatSkillInput(e) || StarterStoryInput(e) || NoviceHuntingInput(e) || StarterTrainingInput(e) || AdventureInput(e)) return;
+        if (OrdinaryCombatInput(e) || OrdinaryStorageInput(e) || OrdinaryCraftingInput(e) || ActiveSkillInput(e) || CombatSkillInput(e) || StarterStoryInput(e) || NoviceHuntingInput(e) || StarterTrainingInput(e) || StaticTransferInput(e, AdventureGameplayReady) || AdventureInput(e)) return;
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _inWantedWarrant &&
             (_pendingWantedWarrant is not null || _wantedWarrantReply?.Dialogue is not null))
         { CloseWantedWarrantDialogue(); _stationClick.Cancel(); GetViewport().SetInputAsHandled(); return; }
@@ -399,5 +411,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
+    public override void _ExitTree() { CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
 }

@@ -22,7 +22,7 @@ public partial class BusinessMain
     private static bool IsNoviceHuntingOpcode(ushort op)=>op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup;
     private bool HasNoviceHuntingCapability=>_rabbitTrainingCapability is {} capability && capability.Connection==_connectionGeneration &&
         capability.Authentication==_authenticationGeneration && capability.Character==_selected && capability.Generation==_cachedBusinessState?.Generation;
-    private bool CanSendNoviceHunting(ushort op)=>_inAdventure && _authenticated && !_leaving && _selected!=0 && _ui.Page=="adventure" &&
+    private bool CanSendNoviceHunting(ushort op)=>QuanzhouGameplayReady&&_inAdventure && _authenticated && !_leaving && _selected!=0 && _ui.Page=="adventure" &&
         _cachedBusinessState?.CharacterId==_selected && _adventureMovement is {Moving:false,Saved:true} movement &&
         movement.CharacterGeneration==_cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingNoviceHunting is null &&
         _pendingStarterStory is null && HasNoviceHuntingCapability &&

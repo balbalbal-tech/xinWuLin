@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Client.Business.StaticTransfer;
 using Jianxia2.Client.World;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
@@ -12,7 +13,7 @@ internal partial class AdventureView : Node3D
     internal event Action<string, string>? Changed;
     internal Func<CancellationToken, Task>? BeforeBuild { get; set; }
     internal Func<CancellationToken, Task>? BeforePublish { get; set; }
-    private sealed record Binding(long Authentication, uint Character, int Generation, string Session, uint Appearance, string Gender);
+    private sealed record Binding(long Authentication, uint Character, int Generation, string Session, uint Appearance, string Gender, int GsMap, int ClientMap, string Policy, int PolicyVersion, string Navigation, string MapEpoch);
     private Binding? _binding;
     private AdventureMovementState? _latest;
     private AdventureWorldState? _world;
@@ -38,11 +39,26 @@ internal partial class AdventureView : Node3D
     internal ActorView? Player => _player;
     internal Vector2? PlayerScreenPoint => IsReady && _camera is not null && _player is not null ? _camera.UnprojectPosition(_player.GlobalPosition) : null;
     internal MapLoader? Map => _map;
+    internal long LoadEpoch => _epoch;
+    internal bool ReadyFor(AdventureMovementState state, long authentication, string? mapEpoch = null) => IsReady && WorldActorsReady && _binding is { } binding &&
+        binding.Authentication == authentication && binding.Character == state.CharacterId && binding.Generation == state.CharacterGeneration &&
+        binding.Session == state.Session && binding.GsMap == state.GsMap && binding.ClientMap == state.ClientMap &&
+        binding.Policy == state.PolicyId && binding.PolicyVersion == state.PolicyVersion && binding.Navigation == state.NavigationSha256 && (mapEpoch is null || binding.MapEpoch == mapEpoch);
+    // Geometry may be shown while waiting for the current World. Map Ready is a
+    // stronger barrier: every described NPC and the required travel actors must
+    // have been constructed by the real native loader under this view binding.
+    private bool WorldActorsReady => _latest is { } movement && _world is { } world &&
+        AdventureMapProfiles.Matches(world, movement) && world.Movement is { } observed && observed.Session == movement.Session &&
+        world.CharacterId == movement.CharacterId && world.CharacterGeneration == movement.CharacterGeneration &&
+        world.Npcs.All(n => _npcs.TryGetValue(n.Key, out var native) && native.NativePresentation && native.SourceMeshCount > 0 &&
+            native.ModelPath == "res://assets/characters/" + n.ModelResource + ".gltf") &&
+        (movement.GsMap == 100 ? _npcs.ContainsKey(FactionTravelAssets.GuideKey) :
+            movement.GsMap == 204 && _npcs.ContainsKey(FactionTravelAssets.ReturnKey) && _npcs.ContainsKey(FactionTravelAssets.XuanciKey));
 
-    internal void Apply(BusinessActorState actor, AdventureMovementState state, long authentication)
+    internal void Apply(BusinessActorState actor, AdventureMovementState state, long authentication, string mapEpoch = "")
     {
         if (_exiting) return;
-        var key = new Binding(authentication, actor.CharacterId, actor.Generation, state.Session, actor.Adventure!.AppearanceId, actor.Adventure.Gender);
+        var key = new Binding(authentication, actor.CharacterId, actor.Generation, state.Session, actor.Adventure!.AppearanceId, actor.Adventure.Gender, state.GsMap, state.ClientMap, state.PolicyId, state.PolicyVersion, state.NavigationSha256, mapEpoch);
         if (_binding == key)
         {
             _latest = state; if (_world is null || actor.Adventure!.Revision >= _world.Self.Revision) _self = actor.Adventure; ApplyPosition(); return;
@@ -52,7 +68,7 @@ internal partial class AdventureView : Node3D
         var cancellation = new CancellationTokenSource(); _loading = cancellation;
         Phase = "loading"; _activeLoads++;
         string project = ProjectSettings.GlobalizePath("res://");
-        try { Changed?.Invoke(Phase, "正在载入泉州…可按 Esc 返回角色列表"); }
+        try { Changed?.Invoke(Phase, "正在载入" + AdventureMapProfiles.Find(state.GsMap, state.ClientMap)?.Name + "…可按 Esc 返回角色列表"); }
         finally { _ = Load(key, epoch, actor.Name, project, cancellation); }
     }
     private bool Current(Binding key, long epoch) => !_exiting && _epoch == epoch && _binding == key;
@@ -63,13 +79,21 @@ internal partial class AdventureView : Node3D
         {
             var stop = cancellation.Token;
             await _serial.WaitAsync(stop); entered = true;
-            var assets = await Task.Run(() => { var map = StationAssets.Verify(project, stop); AdventureAvatarAssets.Verify(project,key.Appearance,key.Gender,stop); AdventureAvatarAssets.Verify(project,1011,"male",stop); AdventureAvatarAssets.Verify(project,10212,"female",stop); AdventureNpcAssets.Verify(project, stop); return map; }, stop);
+            var profile = AdventureMapProfiles.Find(key.GsMap, key.ClientMap) ?? throw new InvalidDataException("adventure_unknown_map");
+            if (!AdventureMapProfiles.Matches(key.GsMap, key.ClientMap, key.Policy, key.PolicyVersion, key.Navigation)) throw new InvalidDataException("adventure_profile_mismatch");
+            var mapAssets = await Task.Run(() => {
+                string path = FactionTravelAssets.VerifyMap(project, profile, stop);
+                AdventureAvatarAssets.Verify(project,key.Appearance,key.Gender,stop); AdventureAvatarAssets.Verify(project,1011,"male",stop); AdventureAvatarAssets.Verify(project,10212,"female",stop);
+                if (key.GsMap == 100) AdventureNpcAssets.Verify(project, stop);
+                FactionTravelAssets.VerifyNpcs(project, key.GsMap, stop);
+                return (Path: path, Transfers: StaticTransferAssets.Load(project, key.GsMap, key.ClientMap, stop));
+            }, stop);
             if (BeforeBuild is { } before) await before(stop);
             stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
             candidate = new Node3D { Name = "AdventureCandidate", Visible = false }; AddChild(candidate); CreatedScenes++;
             candidate.AddChild(new WorldEnvironment { Environment = new Godot.Environment { BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color("203c3c"), AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = Colors.White, AmbientLightEnergy = 1 } });
-            var map = new MapLoader(); candidate.AddChild(map); map.LoadMap(assets.MapPath);
-            if (map.MapId != 10025) throw new InvalidDataException("adventure_map_mismatch");
+            var map = new MapLoader(); candidate.AddChild(map); map.LoadMap(mapAssets.Path);
+            if (map.MapId != key.ClientMap) throw new InvalidDataException("adventure_map_mismatch");
             var player = new ActorView(); candidate.AddChild(player);
             player.Initialize(key.Character, name, AdventureAvatarAssets.Model(key.Appearance,key.Gender), Colors.White, nativePresentation: true);
             AdventureAvatarAssets.VerifyLoaded(player,key.Appearance,key.Gender);
@@ -80,8 +104,9 @@ internal partial class AdventureView : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
             _held = candidate; candidate = null; _map = map; _player = player; _camera = camera;
-            _held.Name = "AdventureQuanzhou"; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors(); SyncStarterTraining(); SyncNoviceHunting();
-            Changed?.Invoke(Phase, "泉州 · 点击地面寻路行走；Esc 返回角色列表");
+            MountStaticTransfers(mapAssets.Transfers, key.GsMap, key.ClientMap);
+            _held.Name = "AdventureMap" + key.ClientMap; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors(); SyncStarterTraining(); SyncNoviceHunting();
+            Changed?.Invoke(Phase, profile.Name + " · 点击地面寻路行走；Esc 返回角色列表");
         }
         catch (OperationCanceledException) { }
         catch (Exception error)
@@ -89,7 +114,7 @@ internal partial class AdventureView : Node3D
             if (Current(key, epoch))
             {
                 DropHeld(); Phase = "failed";
-                Changed?.Invoke(Phase, "泉州原场景加载失败。按 Esc 返回角色列表后重试");
+                Changed?.Invoke(Phase, (AdventureMapProfiles.Find(key.GsMap, key.ClientMap)?.Name ?? "当前地图") + "原场景加载失败。请重试或按 Esc 返回角色列表");
                 GD.Print("ADVENTURE_PRESENTATION_FAILED " + error.GetType().Name + " " + error.Message);
             }
         }
@@ -116,6 +141,7 @@ internal partial class AdventureView : Node3D
     }
     internal void ApplyWorld(AdventureWorldState world)
     {
+        if (_latest is not { } movement || !AdventureMapProfiles.Matches(world, movement) || world.Movement is not { } observed || observed.Session != movement.Session) return;
         _world = world; _self = world.Self;
         try { ApplyPosition(); SyncWorldActors(); }
         catch (Exception error)
@@ -153,7 +179,7 @@ internal partial class AdventureView : Node3D
             if (!_npcs.TryGetValue(state.Key, out var npc))
             {
                 npc = new ActorView(); _held.AddChild(npc);
-                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => StarterTownNpcAssets.IsTownModel(state.ModelResource) ? StarterTownNpcAssets.SourceSpawnId(state) : CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
+                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => FactionTravelAssets.SourceSpawnId(state) is > 0 and var travelId ? travelId : StarterTownNpcAssets.IsTownModel(state.ModelResource) ? StarterTownNpcAssets.SourceSpawnId(state) : CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
                 npc.Initialize(sourceId, state.Name, "res://assets/characters/" + state.ModelResource + ".gltf", Colors.LightGreen, nativePresentation: true);
                 if (state.ModelResource == "npc_10045") npc.SetSourceProps(null, new NativeModelState { ModelId = 3035, ResourceName = "wea_npc_10040_spear", ModelPath = "res://assets/characters/wea_npc_10040_spear.gltf" });
                 if (state.ModelResource == "npc_10093") npc.SetSourceProps(null, new NativeModelState { ModelId = 3069, ResourceName = "wea_npc_10093_spear", ModelPath = "res://assets/characters/wea_npc_10093_spear.gltf" });
@@ -191,6 +217,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        ClearStaticTransfers();
         _pathMovement?.Invalidate("view_retired");DetachPathMovement(); ClearPathAuthorityRecovery();_pathPresentationBinding=null;_pathResetCursor=null;_pathFatalPose=null;
         ClearActiveSkill();
         ClearStarterTraining(); ClearNoviceHunting();

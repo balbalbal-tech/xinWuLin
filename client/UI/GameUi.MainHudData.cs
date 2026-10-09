@@ -48,6 +48,14 @@ public partial class GameUi
         if (actor.CharacterId != _hudActor || actor.Generation != _hudGeneration) return;
         UpdateAdventureHudPortrait(actor);
         if (_hudSelfMarker is not { } marker || !GodotObject.IsInstanceValid(marker)) return;
+        if (movement.GsMap != 100 || movement.ClientMap != 10025)
+        {
+            marker.Visible = false;
+            if (_hudMinimapTexture is { } hidden && GodotObject.IsInstanceValid(hidden)) { hidden.Visible = false; if (hidden.GetParent() is Control map) map.Visible = false; }
+            if (_hudTaskName is { } title) title.Text = "少林";
+            if (_hudTaskDetail is { } detail) detail.Text = "后续任务尚未开放\n净圆：返回本次出发地（NEW）";
+            return;
+        }
         double u = (movement.Position.X - .25587499141693115) / (153.86099243164062 - .25587499141693115);
         double v = (movement.Position.Z - .7290459871292114) / (92.9281997680664 - .7290459871292114);
         marker.Visible = movement.ClientMap == 10025 && movement.CharacterId == _hudActor && movement.CharacterGeneration == _hudGeneration &&

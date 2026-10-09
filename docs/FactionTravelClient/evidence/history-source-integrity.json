@@ -1,0 +1,12 @@
+{
+  "scope": "Earlier fixture copies used hardlinks and were not immutable snapshots. R6 edits propagated into that copy. Original R5 logs/results were not changed. Only exact original SHA restoration is described as reconstructed.",
+  "r5ExactRestoredQaSha256": "a63d0edc19459657f9dc220c0ca5c48b99cce74903cf6538b0e0b698b1a75d14",
+  "r5RecordedQaSha256": "a63d0edc19459657f9dc220c0ca5c48b99cce74903cf6538b0e0b698b1a75d14",
+  "r5RestoredSourceCount": 360,
+  "r5RawPassed": false,
+  "r6RawPassed": false,
+  "r7FemaleRawPassed": true,
+  "r5InputsSha256": "0651a36e6a6f6f54a0d6d8b7fe330b3e20945055db2365901c22dd9422e2f90f",
+  "r6InputsSha256": "aff6d3a099a025a950877c59b628eeb36f852ca87b8714bdd1c3e68c7d5144f1",
+  "r7InputsSha256": "59042bbb3e332557e19089fd1430e271137d3050952753c17e9ea6c0cba1f4b0"
+}

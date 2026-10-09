@@ -1,0 +1,103 @@
+{
+  "passed": true,
+  "failure": "",
+  "cases": [
+    "rendered_mode_required",
+    "finite_requested_gender_scope",
+    "female_initial_ready_bound",
+    "female_appearance_retained",
+    "female_visible_original_ground_target",
+    "female_server_owned_movement",
+    "female_respects_actual_host_npc_capability",
+    "female-npc-before-click_actual_rendered_pixels",
+    "female-npc-before-click_capture_saved",
+    "female_source_npc_pointer_target",
+    "female_actual_pointer_press_owned",
+    "female-npc-menu_actual_rendered_pixels",
+    "female-npc-menu_capture_saved",
+    "female-282_three_original_static_objects",
+    "female-282_static_nearby_real_navigation",
+    "female-282_static_source_identity",
+    "female-282_truthful_unavailable_selection_notice",
+    "female-282_static_click_never_moves_or_transfers",
+    "female-282_static_selection_sends_no_wire_mutation",
+    "female-282-static-unavailable_actual_rendered_pixels",
+    "female-282-static-unavailable_capture_saved",
+    "female_original_guide_identity",
+    "female_guide_saved_contact",
+    "female-01-guide_actual_rendered_pixels",
+    "female-01-guide_capture_saved",
+    "female_fresh_physical_connection_and_session",
+    "female_gs_source_arrival_not_camp",
+    "female_finite_shaolin_world",
+    "female_source_static_objects_and_old_epoch_retired",
+    "female_real_arrival_ground",
+    "female_shaolin_never_negotiates_quanzhou_path",
+    "female_quanzhou_minimap_hidden",
+    "female_travel_preserves_player_values",
+    "female-02-shaolin-arrival_actual_rendered_pixels",
+    "female-02-shaolin-arrival_capture_saved",
+    "female_quest283_not_opened_by_travel",
+    "female-03-xuanci_actual_rendered_pixels",
+    "female-03-xuanci_capture_saved",
+    "female_return_rule_explicitly_new",
+    "female-04-jingyuan-return_actual_rendered_pixels",
+    "female-04-jingyuan-return_capture_saved",
+    "female_return_new_connection",
+    "female_single_return_operation_no_new_id_retry",
+    "female_exact_q16_and_fight_return",
+    "female_roundtrip_preserves_player_values",
+    "female_no_shaolin_npcs_leak_back",
+    "female_source_static_layer_rebuilt_once",
+    "female_return_never_reuses_old_path_epoch",
+    "female-05-returned_actual_rendered_pixels",
+    "female-05-returned_capture_saved",
+    "expired_resume_never_grants_passwordless_selection",
+    "expired_recovery_shaolin_stays_legacy",
+    "expiry_cold_load_preserves_departure_receipt",
+    "female_logout_clears_ephemeral_recovery"
+  ],
+  "captures": [
+    {
+      "name": "female-npc-before-click",
+      "pixelSha256": "394fd522c4cd27a51126db26fddd187dfa2c16d608da8e871f071938f31f5727",
+      "colors": 4558
+    },
+    {
+      "name": "female-npc-menu",
+      "pixelSha256": "f3b050cf2171e9cd3e4835f62b4561e28087302a805d705d999a41d287469a9d",
+      "colors": 4357
+    },
+    {
+      "name": "female-282-static-unavailable",
+      "pixelSha256": "6397766d6afb937aec48b9ffb21cd3dc37e8a09289a9e02d41f1b89ded9804a4",
+      "colors": 11291
+    },
+    {
+      "name": "female-01-guide",
+      "pixelSha256": "a45a7a7749fdc039c51340a363937049567257f8c4de56e414b55766eff8fab1",
+      "colors": 4370
+    },
+    {
+      "name": "female-02-shaolin-arrival",
+      "pixelSha256": "84173d52ae0f9be95c13d4685b8ab513b18bca107739afc93a12eb2741e36113",
+      "colors": 11505
+    },
+    {
+      "name": "female-03-xuanci",
+      "pixelSha256": "a5be26fe04abb3c9f6b57d39c3be0f93c7c184721581c98db50c6df12b83a814",
+      "colors": 6443
+    },
+    {
+      "name": "female-04-jingyuan-return",
+      "pixelSha256": "e365dfcb32345e500655515489204b450ae3289d924d8a548239c41b12c69662",
+      "colors": 8022
+    },
+    {
+      "name": "female-05-returned",
+      "pixelSha256": "1aa154c54ba698cada0a825537c683eed1bab74f7615518ac4f36d3703cf24ce",
+      "colors": 4593
+    }
+  ],
+  "scope": "Rendered real BusinessMain with separately launched production Host class in an isolated QA harness. Real FIFO replies are delayed/dropped only in named tests; a test clock expires one resume ticket. The isolated map tree contains one clearly identified user-provided test texture, not byte-proven original art. Random account credentials stay in memory; no existing user account or plaintext ticket captured"
+}

@@ -28,12 +28,12 @@ public partial class BusinessMain
     {
         if(!PathOwnsInput)return false;
         if(PathConnectionFaulted)return true;
-        if(destination.IsFinite&&_authenticated&&!_leaving&&_inAdventure&&_adventure.IsReady&&_adventureWorld?.Self.Hp>0)
+        if(AdventureGameplayReady&&destination.IsFinite&&_authenticated&&!_leaving&&_inAdventure&&_adventure.IsReady&&_adventureWorld?.Self.Hp>0)
             _pathClient?.Click(new(){X=destination.X,Z=destination.Z});
         return true;
     }
     private bool TryPathStop()
-    {if(!PathOwnsInput)return false;if(!PathConnectionFaulted)_pathClient?.Stop();return true;}
+    {if(!PathOwnsInput)return false;if(!PathConnectionFaulted&&AdventureGameplayReady)_pathClient?.Stop();return true;}
     private void SendPathMovement(PathWireMessage command)
     {
         if(!_connection.Connected){_pathClient?.Invalidate("connection_closed");return;}
@@ -76,7 +76,9 @@ public partial class BusinessMain
             return;
         }
         _pathFaultedConnection=null;
-        if(_pathUnavailable||!_inAdventure||!_authenticated||_leaving||!_adventure.IsReady)return;
+        if (_adventureMovement is { } mapState && (mapState.GsMap != 100 || mapState.ClientMap != 10025))
+        { if (_pathClient is not null) RetirePathMovement(); return; }
+        if(!AdventureGameplayReady||_pathUnavailable||!_inAdventure||!_authenticated||_leaving||!_adventure.IsReady)return;
         if(_adventureMovement is not {} state||_adventureWorld is not {} world||world.Self.Hp<=0)
         {_pathClient?.Invalidate("authority_unavailable");_adventure.DetachPathMovement();return;}
         if(_pathClient is {} current)

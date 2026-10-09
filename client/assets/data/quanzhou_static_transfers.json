@@ -1,0 +1,286 @@
+{
+  "formatVersion": 1,
+  "kind": "static-transfer-source-catalogue",
+  "scope": {
+    "sourceMapId": 25,
+    "sourceMapType": 1,
+    "clientMapId": 10025,
+    "gsMapId": 100,
+    "bindingOrigin": "new-presentation-binding"
+  },
+  "provenance": {
+    "declaredSchemaRepository": "balbalbal-tech/jian2Code",
+    "declaredSchemaCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "inputTables": [
+      {
+        "file": "staticobject_spawn.json",
+        "bytes": 101336,
+        "sha256": "941b89bb59fb237801dd1589933dd02b501bdb8c1e9fc27e99101252de361ae4"
+      },
+      {
+        "file": "sobj_prototype.json",
+        "bytes": 542731,
+        "sha256": "a04246c7542f563a1a9a6f1aff19163c76c3c89d8a6cca12a45f931ba7605244"
+      },
+      {
+        "file": "teleport_point.json",
+        "bytes": 137223,
+        "sha256": "8d93254e24ebe19dc3f7a05823f9fc82d1a7d7950c3c4ac7257299910856ea65"
+      }
+    ]
+  },
+  "presentation": {
+    "mode": "new-source-label-only",
+    "originalFx": "unresolved",
+    "originalTriggerMode": "unresolved",
+    "transferEnabled": false
+  },
+  "objects": [
+    {
+      "key": "static:25:1:281:1167",
+      "spawn": {
+        "spawnId": 281,
+        "flags": {
+          "isRespawn": false,
+          "isPlaceholder": false
+        },
+        "entry": 1167,
+        "map_id": 25,
+        "map_type": 1,
+        "x": 123.61000061035156,
+        "y": 0.0,
+        "z": 22.51569938659668,
+        "o": 180.0,
+        "triggerRadius": 0.0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "prototype": {
+        "sobjTypeId": 1167,
+        "sobjFlags": {
+          "isExclusiveTrigger": false,
+          "isRemoveAfterTriggerDone": false,
+          "isPlayerInteresting": true,
+          "isCreatureInteresting": false,
+          "isClientInvisible": false,
+          "isShowUIAlways": false,
+          "isShowMinimap": true,
+          "isActivity": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isCheckSpellLevel": false,
+          "isTransfer": true
+        },
+        "modelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "minRespawnTime": 0,
+        "maxRespawnTime": 0,
+        "teleportPointID": 221,
+        "teleportDelayTime": 0,
+        "lootSetID": 0,
+        "triggerSpellID": 0,
+        "triggerSpellLv": 1,
+        "triggerAnimTime": 0,
+        "triggerCostItems": null,
+        "sobjReqQuestDoings": null,
+        "sobjReqTrait": 0,
+        "interactiveBestDist": 0.0,
+        "triggerRadius": 2.0,
+        "delayEffective": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "playScriptIds": [
+          16
+        ],
+        "playScriptArgs": [
+          null
+        ],
+        "triggerScriptIds": null,
+        "triggerScriptArgs": null,
+        "triggerReqScriptIds": null,
+        "triggerReqScriptArgs": null,
+        "sobjRemark": "泉州-罗浮山"
+      },
+      "destination": {
+        "Id": 221,
+        "name": "泉州-罗浮山",
+        "map_id": 46,
+        "map_type": 1,
+        "x": 12.829999923706055,
+        "y": 0.0,
+        "z": 12.029999732971191,
+        "o": 0.0,
+        "r": 0.0,
+        "trait": 0
+      }
+    },
+    {
+      "key": "static:25:1:282:1166",
+      "spawn": {
+        "spawnId": 282,
+        "flags": {
+          "isRespawn": false,
+          "isPlaceholder": false
+        },
+        "entry": 1166,
+        "map_id": 25,
+        "map_type": 1,
+        "x": 117.9229965209961,
+        "y": 0.0,
+        "z": 77.54789733886719,
+        "o": 90.0,
+        "triggerRadius": 0.0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "prototype": {
+        "sobjTypeId": 1166,
+        "sobjFlags": {
+          "isExclusiveTrigger": false,
+          "isRemoveAfterTriggerDone": false,
+          "isPlayerInteresting": true,
+          "isCreatureInteresting": false,
+          "isClientInvisible": false,
+          "isShowUIAlways": false,
+          "isShowMinimap": true,
+          "isActivity": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isCheckSpellLevel": false,
+          "isTransfer": true
+        },
+        "modelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "minRespawnTime": 0,
+        "maxRespawnTime": 0,
+        "teleportPointID": 119,
+        "teleportDelayTime": 0,
+        "lootSetID": 0,
+        "triggerSpellID": 0,
+        "triggerSpellLv": 1,
+        "triggerAnimTime": 0,
+        "triggerCostItems": null,
+        "sobjReqQuestDoings": null,
+        "sobjReqTrait": 0,
+        "interactiveBestDist": 0.0,
+        "triggerRadius": 2.0,
+        "delayEffective": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "playScriptIds": [
+          16
+        ],
+        "playScriptArgs": [
+          null
+        ],
+        "triggerScriptIds": null,
+        "triggerScriptArgs": null,
+        "triggerReqScriptIds": null,
+        "triggerReqScriptArgs": null,
+        "sobjRemark": "泉州-泉州府北"
+      },
+      "destination": {
+        "Id": 119,
+        "name": "泉州-泉州府北",
+        "map_id": 9,
+        "map_type": 1,
+        "x": 16.059999465942383,
+        "y": 0.0,
+        "z": 10.289999961853027,
+        "o": 90.0,
+        "r": 0.0,
+        "trait": 0
+      }
+    },
+    {
+      "key": "static:25:1:283:1165",
+      "spawn": {
+        "spawnId": 283,
+        "flags": {
+          "isRespawn": false,
+          "isPlaceholder": false
+        },
+        "entry": 1165,
+        "map_id": 25,
+        "map_type": 1,
+        "x": 30.767099380493164,
+        "y": 0.0,
+        "z": 79.61900329589844,
+        "o": 90.0,
+        "triggerRadius": 0.0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "prototype": {
+        "sobjTypeId": 1165,
+        "sobjFlags": {
+          "isExclusiveTrigger": false,
+          "isRemoveAfterTriggerDone": false,
+          "isPlayerInteresting": true,
+          "isCreatureInteresting": false,
+          "isClientInvisible": false,
+          "isShowUIAlways": false,
+          "isShowMinimap": true,
+          "isActivity": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isCheckSpellLevel": false,
+          "isTransfer": true
+        },
+        "modelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "minRespawnTime": 0,
+        "maxRespawnTime": 0,
+        "teleportPointID": 115,
+        "teleportDelayTime": 0,
+        "lootSetID": 0,
+        "triggerSpellID": 0,
+        "triggerSpellLv": 1,
+        "triggerAnimTime": 0,
+        "triggerCostItems": null,
+        "sobjReqQuestDoings": null,
+        "sobjReqTrait": 0,
+        "interactiveBestDist": 0.0,
+        "triggerRadius": 2.0,
+        "delayEffective": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "playScriptIds": [
+          16
+        ],
+        "playScriptArgs": [
+          null
+        ],
+        "triggerScriptIds": null,
+        "triggerScriptArgs": null,
+        "triggerReqScriptIds": null,
+        "triggerReqScriptArgs": null,
+        "sobjRemark": "泉州-泉州府西"
+      },
+      "destination": {
+        "Id": 115,
+        "name": "泉州-泉州府西",
+        "map_id": 8,
+        "map_type": 1,
+        "x": 67.41000366210938,
+        "y": 0.0,
+        "z": 7.599999904632568,
+        "o": 270.0,
+        "r": 0.0,
+        "trait": 0
+      }
+    }
+  ]
+}

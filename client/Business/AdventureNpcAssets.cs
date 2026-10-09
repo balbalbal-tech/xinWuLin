@@ -35,9 +35,11 @@ internal static class AdventureNpcAssets
             _ = AssetFile.Read(root, Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/'), stop);
         }
     }
-    internal static bool NpcValid(AdventureVisibleNpc npc)
+    internal static bool NpcValid(AdventureVisibleNpc npc, int gsMap = 100)
     {
         if (!npc.Position.IsFinite || !float.IsFinite(npc.HeadingDegrees)) return false;
+        if (FactionTravelAssets.SourceSpawnId(npc) != 0) return FactionTravelAssets.NpcValid(npc, gsMap);
+        if (gsMap != 100) return false;
         if (StarterTownNpcAssets.IsTownModel(npc.ModelResource)) return StarterTownNpcAssets.NpcValid(npc);
         if (CityTourNpcAssets.IsCityModel(npc.ModelResource)) return CityTourNpcAssets.NpcValid(npc);
         // Complete finite identity, not just a model positioned at an allowed point.

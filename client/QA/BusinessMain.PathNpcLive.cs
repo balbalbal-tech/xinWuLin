@@ -20,7 +20,7 @@ public partial class BusinessMain
   CreateAdventureCharacter("交谈"+Guid.NewGuid().ToString("N")[..6],1011,"male");
   await Until(()=>_pendingAdventureCreate is null&&_adventureCreationIntent is null&&_ui.FindChild("EnterSelectedCharacter",true,false) is Button{Disabled:false},"created");
   ((Button)_ui.FindChild("EnterSelectedCharacter",true,false)).EmitSignal(Button.SignalName.Pressed);
-  await Until(()=>_inAdventure&&_adventure.IsReady&&_adventureWorld?.Npcs.Count==17&&_pendingStarterStory is null,"legacy_world_with_17_npcs",120);
+  await Until(()=>AdventureGameplayReady&&_inAdventure&&_adventure.IsReady&&_adventureWorld?.Npcs.Count==17&&_pendingStarterStory is null,"legacy_world_with_17_npcs",120);
   var destination=_adventureWorld!.Npcs.First(n=>n.Key=="weapons").Position;
   MoveAdventure(destination);await Until(()=>_pendingAdventureMovement is null&&_adventureMovement is{Moving:true},"legacy_move_before_path");
   StopAdventureMovement();await Until(()=>_pendingAdventureMovement is null&&_adventureMovement is{Saved:true,Moving:false},"legacy_stop_before_path");

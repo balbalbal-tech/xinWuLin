@@ -1,0 +1,48 @@
+{
+  "productionBaseCommit": "e9d3bf3e207444bb4996df03fa04011844ce6425",
+  "serverManifestSha256": "5b718b5fd33c690ed9669cf79ed73812ebf8576b8d6f56416957ebdd377a182c",
+  "sharedProtocolSha256": "1393b2f4033d4efaabc6a1ab482491161f7d7f64cbbc58b3736f1c187ad5cf94",
+  "productionCsFiles": 33,
+  "productionBytesIdenticalBetweenMaleR5AndFemaleR7": true,
+  "fullClient": {
+    "warnings": 0,
+    "errors": 0,
+    "run": "final04-boundaries-r7"
+  },
+  "checks": {
+    "travelGate": 67,
+    "nativeSourceReady": 8,
+    "nativeMissingGuideManifest": 7,
+    "portableTravel": 115,
+    "staticPortable": 45,
+    "maleFemaleNativeLocomotion": 115,
+    "npcPathBoundary": 159,
+    "legacyNpcFixture": 57,
+    "realMainResync": 17,
+    "realMainFatalColdAndHostRestart": 51,
+    "realMainNpcMenus": 64,
+    "finalRealMissingTextureRecovery": 11,
+    "completedMaleGuiPrefix": 78,
+    "femaleGuiFull": 54
+  },
+  "supportBuildProjects": 7,
+  "supportBuildWarnings": 0,
+  "supportBuildErrors": 0,
+  "guiEnvironment": "Actual cloud Godot 4.6.3 Mono OpenGL window and local TCP Host; isolated user-provided one-texture tree; not user Windows; input mechanisms listed separately",
+  "rawCombinedR5Passed": false,
+  "femaleOnlyR7Passed": true,
+  "headlessIsNotVisualEvidence": true,
+  "windowsPowerShellExecuted": false,
+  "originalPngPixelsProvenEquivalent": false,
+  "defaultShaolinDeparturesEnabled": false,
+  "quest283Enabled": false,
+  "staticPortalTransferEnabled": false,
+  "sdkReleased": true,
+  "guiInputMechanisms": {
+    "groundNpcStaticPointer": "GetViewport().PushInput mouse press/release in the rendered Godot window through normal Main _Input/_UnhandledInput; includes scene picking, excludes OS mouse delivery",
+    "enabledMenuButtons": "Button.EmitSignal(Pressed) on enabled controls through normal handlers and real protocol; excludes OS mouse button hit-testing",
+    "f4f6": "Actual cloud desktop OS keyboard input; both key calls complete before delayed reply release; owner and exact State request-ID same-socket FIFO barrier",
+    "osMouseEndToEndVerified": false,
+    "actualRenderTcpNativeReadyCommitColdReloadVerified": true
+  }
+}

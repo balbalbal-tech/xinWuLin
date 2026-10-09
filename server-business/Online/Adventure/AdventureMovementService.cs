@@ -9,7 +9,7 @@ namespace Jianxia2.BusinessHost.Adventure;
 internal sealed class AdventureMovementService
 {
     private readonly OnlineState _state;
-    private readonly AdventureNavigation _navigation;
+    private readonly FactionTravel.AdventureMapCatalog _navigation;
     private readonly Action _save;
     private readonly Func<uint, string?> _admission;
     private readonly TimeProvider _time;
@@ -43,10 +43,10 @@ internal sealed class AdventureMovementService
     }
 
     internal AdventureMovementService(OnlineState state, AdventureNavigation navigation, Action save,
-        Func<uint, string?> admission, TimeProvider? time = null)
+        Func<uint, string?> admission, TimeProvider? time = null, FactionTravel.AdventureMapCatalog? maps = null)
     {
         _state = state ?? throw new ArgumentNullException(nameof(state));
-        _navigation = navigation ?? throw new ArgumentNullException(nameof(navigation));
+        _navigation = maps ?? new(navigation ?? throw new ArgumentNullException(nameof(navigation)), null);
         _save = save ?? throw new ArgumentNullException(nameof(save));
         _admission = admission ?? throw new ArgumentNullException(nameof(admission));
         _time = time ?? TimeProvider.System;
@@ -67,7 +67,7 @@ internal sealed class AdventureMovementService
             session = new(ownerToken, player.CharacterGeneration, _time.GetTimestamp())
             {
                 ExpectedRevision = player.Revision, ExpectedPosition = player.Position,
-                Destination = AdventureNavigation.Project(player.Position)
+                Destination = FactionTravel.AdventureMapCatalog.Project(player.Position)
             };
             _sessions[characterId] = session;
         }
@@ -236,14 +236,14 @@ internal sealed class AdventureMovementService
             {
                 var step = _navigation.TryAdvance(position, session.Waypoints.Peek(), budget);
                 if (step.Code.Length != 0) { code = step.Code; stopped = true; break; }
-                double used = AdventureNavigation.Distance(AdventureNavigation.Project(position), AdventureNavigation.Project(step.Position));
+                double used = AdventureNavigation.Distance(FactionTravel.AdventureMapCatalog.Project(position), FactionTravel.AdventureMapCatalog.Project(step.Position));
                 position = step.Position; budget = Math.Max(0, budget - used);
                 if (step.Reached) session.Waypoints.Dequeue();
                 else if (!step.Changed) break;
             }
             if (position != player.Position)
             {
-                int reserved = OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(player);
+                int reserved = OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(player) + FactionTravel.FactionTravelPolicy.ReservedRevisions(player);
                 if (player.Revision >= AdventureInitialPolicy.MaximumRevision-reserved || actor.Revision >= long.MaxValue-reserved)
                 { Halt(session, player, "movement_revision_exhausted"); changed.Add(id); continue; }
                 // Single same-map authority commit, never a NewWorld/arrival receipt.
@@ -305,8 +305,7 @@ internal sealed class AdventureMovementService
             !_state.Gameplay.Actors.TryGetValue(id, out var existing)) return false;
         if (held.CharacterId != id || held.CharacterGeneration != existing.Generation || held.Revision < 1 ||
             held.Revision > AdventureInitialPolicy.MaximumRevision || existing.Revision < 1 ||
-            held.MovementProfileId != AdventureNavigation.PolicyId ||
-            held.MovementProfileRevision != AdventureNavigation.PolicyVersion || !_navigation.Contains(held.Position) ||
+            !_navigation.BindingMatches(held) || !_navigation.Contains(held.Position) ||
             existing.Map != held.Position.Map || existing.X != held.Position.ScriptX || existing.Y != held.Position.ScriptY)
         { code = "movement_authority_invalid"; return false; }
         player = held; actor = existing; code = ""; return true;
@@ -324,7 +323,7 @@ internal sealed class AdventureMovementService
     {
         if (!TryContext(id, owner, out player, out actor, out session, out code)) return false;
         if (request.Version != 1 || request.CharacterId != id || request.CharacterGeneration != player.CharacterGeneration ||
-            request.PolicyId != AdventureNavigation.PolicyId || request.PolicyVersion != AdventureNavigation.PolicyVersion ||
+            request.PolicyId != player.MovementProfileId || request.PolicyVersion != player.MovementProfileRevision ||
             request.Session != session.Token)
         { code = "movement_context_mismatch"; return false; }
         if (request.Sequence <= session.LastSequence || request.Sequence <= 0 || request.Sequence == long.MaxValue)
@@ -334,21 +333,22 @@ internal sealed class AdventureMovementService
     private void Halt(Session session, StoredAdventurePlayer player, string code, bool retireRoute = true)
     {
         if (retireRoute) session.RouteGeneration = checked(session.RouteGeneration + 1);
-        session.Waypoints.Clear(); session.Destination = AdventureNavigation.Project(player.Position);
+        session.Waypoints.Clear(); session.Destination = FactionTravel.AdventureMapCatalog.Project(player.Position);
         session.ExpectedRevision = player.Revision; session.ExpectedPosition = player.Position;
         session.LastTick = _time.GetTimestamp(); session.PendingMoveSeconds = 0; session.Code = code;
     }
     private AdventureMovementState Snapshot(uint id, StoredAdventurePlayer player, Session session)
     {
-        Vec3 position = AdventureNavigation.Project(player.Position);
+        Vec3 position = FactionTravel.AdventureMapCatalog.Project(player.Position);
         bool moving = session.Waypoints.Count > 0 && !_dirty && player.Hp > 0 &&
             session.ExpectedRevision == player.Revision && session.ExpectedPosition == player.Position;
+        var descriptor = _navigation.Descriptor(player.Position.Map);
         return new()
         {
             CharacterId = id, CharacterGeneration = player.CharacterGeneration, PositionRevision = player.Revision,
-            Session = session.Token, LastSequence = session.LastSequence, PolicyId = AdventureNavigation.PolicyId,
-            PolicyVersion = AdventureNavigation.PolicyVersion, NavigationSha256 = AdventureNavigation.NavigationSha256,
-            GsMap = player.Position.Map, ClientMap = AdventureNavigation.ClientMap, XQ16 = player.Position.XQ16,
+            Session = session.Token, LastSequence = session.LastSequence, PolicyId = descriptor.PolicyId,
+            PolicyVersion = descriptor.PolicyRevision, NavigationSha256 = descriptor.NavigationSha256,
+            GsMap = player.Position.Map, ClientMap = descriptor.ClientMap, XQ16 = player.Position.XQ16,
             YQ16 = player.Position.YQ16, Position = position, Destination = moving ? session.Destination : position,
             Moving = moving, Saved = !_dirty, Speed = AdventureNavigation.Speed,
             Code = _dirty ? "movement_save_failed" : session.Code

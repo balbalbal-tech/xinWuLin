@@ -22,7 +22,8 @@ public partial class BusinessMain
     }
     private void RetireAdventureMovement()
     {
-        RetirePathMovement();
+        CancelStaticTransferSelection();
+        RetireFactionTravel(); RetirePathMovement();
         CancelNpcApproach();
         RetireOrdinaryCombat(); RetireStarterStory(); RetireStarterTraining(); RetireNoviceHunting(); RetireCombatSkills(); CloseActiveSkills(); RetireOrdinaryGrowth();
         _adventureEpoch++; _inAdventure = false; RetireAdventureWorld();
@@ -33,7 +34,7 @@ public partial class BusinessMain
     }
     private bool CanSendAdventureMovement(ushort opcode) => !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && AdventureEnvelope.PlayerValid(_cachedBusinessState.Adventure) && _pendingAdventureMovement is null &&
-        (opcode == AdventureMovementOp.StateRequest || _inAdventure && _adventureMovement is { } movement &&
+        (opcode == AdventureMovementOp.StateRequest || AdventureGameplayReady && _inAdventure && _adventureMovement is { } movement &&
             movement.CharacterGeneration == _cachedBusinessState.Generation && (opcode == AdventureMovementOp.Stop || movement.Saved));
     private void TrackAdventureMovementRequest(string id, ushort opcode)
     {
@@ -46,6 +47,7 @@ public partial class BusinessMain
     internal Action<AdventureMoveRequest>? AdventureMoveRequestedForQa { get; set; }
     private void MoveAdventure(Vec3 destination)
     {
+        CancelFactionTravelNavigation();
         CancelNpcApproach();
         if (TryPathMove(destination)) return;
         if (!destination.IsFinite || !CanSendAdventureMovement(AdventureMovementOp.Move) || _adventureMovement is not { } state) return;
@@ -61,6 +63,7 @@ public partial class BusinessMain
     }
     private void StopAdventureMovement()
     {
+        CancelFactionTravelNavigation();
         CancelNpcApproach();
         if (TryPathStop()) return;
         if (!_inAdventure || _adventureMovement is null) return;
@@ -75,7 +78,7 @@ public partial class BusinessMain
     }
     private void HandleAdventureMovementPacket(Packet packet)
     {
-        if (!AdventureEnvelope.TryMovement(packet, out var reply) || !_authenticated || _leaving || _selected == 0 ||
+        if (TravelGeometrySuppressed || !AdventureEnvelope.TryMovement(packet, out var reply) || !_authenticated || _leaving || _selected == 0 ||
             _cachedBusinessState is not { } actor || actor.CharacterId != _selected || !AdventureEnvelope.PlayerValid(actor.Adventure)) return;
         bool changed = packet.Opcode == AdventureMovementOp.Changed;
         if (changed)
@@ -92,8 +95,8 @@ public partial class BusinessMain
         }
         if (reply.State is { } state)
         {
-            if (state.CharacterId != _selected || state.CharacterGeneration != actor.Generation) return;
-            if (_adventureMovement is { } prior && (state.Session != prior.Session || state.PositionRevision < prior.PositionRevision ||
+            if (state.CharacterId != _selected || state.CharacterGeneration != actor.Generation || state.GsMap != actor.GsMap) return;
+            if (_adventureMovement is { } prior && (!AdventureMapProfiles.Same(state, prior) || state.Session != prior.Session || state.PositionRevision < prior.PositionRevision ||
                 state.LastSequence < prior.LastSequence || state.PositionRevision == prior.PositionRevision && state.Position != prior.Position)) return;
         }
         else if (reply.Accepted || changed) return;
@@ -109,12 +112,12 @@ public partial class BusinessMain
             RetireWanted(); RetireTraining(); _station.Clear(false); _stationClick.Cancel();
             OrdinaryGrowthActorObserved(actor);
             _inAdventure = true; _ui.ShowAdventureWorld(actor); RequestAdventureWorld();
-            RequestStarterStoryState(); RequestOrdinaryGrowthState(); RequestOrdinaryCombatState();
+            RequestFactionTravelState();
         }
         _ui.UpdateAdventureWorld(actor, reply.State);
         StarterStoryMovementObserved();
         StarterTrainingMovementObserved(); NoviceHuntingMovementObserved(); OrdinaryCombatMovementObserved();
-        if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, reply.State, _authenticationGeneration);
+        if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, reply.State, _authenticationGeneration, _travelState?.MapEpoch ?? "");
         if (!reply.Accepted) { CancelNpcApproach(); _ui.SetAdventureNotice("行走请求未完成：" + reply.Code); }
         else if (reply.State.Code.Length > 0) _ui.SetAdventureNotice("行走已停止：" + reply.State.Code);
         if (_adventureStopQueued && _pendingAdventureMovement is null) StopAdventureMovement();
@@ -130,7 +133,9 @@ public partial class BusinessMain
     {
         if (!_inAdventure || !_authenticated || _selected == 0 || _ui.Page != "adventure") return;
         _ui.SetAdventureNotice(message);
-        if (phase != "ready") { _adventureClick.Cancel(); if (phase == "failed" && _adventureMovement?.Moving == true) StopAdventureMovement(); }
+        if (phase == "ready") MaybeReadyFactionTravel();
+        if (phase == "failed" && _travelState is { Phase: "loading" } travel) ShowFactionTravelLoadFailure(travel);
+        if (phase != "ready") { CancelStaticTransferSelection(); _adventureClick.Cancel(); if (phase == "failed" && _adventureMovement?.Moving == true) StopAdventureMovement(); }
     }
     private bool AdventureInput(InputEvent e)
     {
@@ -140,7 +145,7 @@ public partial class BusinessMain
         if (e is InputEventKey { Pressed: true, Keycode: Key.Space } && !_ui.TextFocused)
         { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }
         if (e is not InputEventMouseButton mouse || mouse.ButtonIndex != MouseButton.Left) return false;
-        if (!_adventure.IsReady || _ui.ModalOpen || _ui.TextFocused || SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position))
+        if (!AdventureGameplayReady || !_adventure.IsReady || _ui.ModalOpen || _ui.TextFocused || SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position))
         { _adventureClick.Cancel(); return false; }
         if (mouse.Pressed) { _adventureClick.Begin(mouse, GetViewport().GetScreenTransform()); return true; }
         if (_adventureClick.TryRelease(mouse) && _adventure.TryDestination(mouse.Position, out var destination))

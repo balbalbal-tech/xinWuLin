@@ -1,5 +1,6 @@
 using Godot;
 using Jianxia2.Shared;
+using Jianxia2.Client.Business;
 namespace Jianxia2.Client.UI;
 
 public partial class GameUi
@@ -25,7 +26,7 @@ public partial class GameUi
         foreach (string name in new[] { "$myHpSlider/fg", "$myMpSlider/fg", "$myJlSlider/fg", "$expSlider/Foreground" }) _adventureHud.SetFill(name, 0);
         HideAdventureUnboundGraphics(_adventureHud);
         _adventureHud.SetText("$playerName", actor.Name); _adventureHud.SetText("$HeroLevel", actor.Level.ToString());
-        _adventureHud.SetText("$timeLabel", "泉州");
+        _adventureHud.SetText("$timeLabel", actor.GsMap == 204 ? "少林" : "泉州");
         if(actor.Adventure is { } self) UpdateAdventurePlayer(self);
         void Bind(string name, Action action, string qa, string hint)
         {
@@ -36,16 +37,19 @@ public partial class GameUi
         Bind("$Setting1", () => Logout?.Invoke(), "AdventureLogout", "退出登录");
         Bind("$moveBtn", () => AdventureStopRequested?.Invoke(), "AdventureStop", "停止行走 · 空格");
         _status = new Label { Name = "AdventureStatus", Visible = false }; _page.AddChild(_status);
-        SetAdventureNotice("正在载入泉州…可按 Esc 返回角色列表");
+        SetAdventureNotice("正在载入" + (actor.GsMap == 204 ? "少林" : "泉州") + "…可按 Esc 返回角色列表");
         BindStarterStoryHud(_adventureHud); BindCombatSkillsHud(); BindActiveSkillsHud(); BindOrdinaryGrowthHud(); BindOrdinaryCraftingHud(); BindOrdinaryCombatHud();
         ArrangeAdventureHud(actor);
+        if (actor.GsMap == 204)
+            foreach (var (name, button) in _adventureHud.Buttons())
+                if (name is not ("$menuBtn" or "$Setting" or "$Setting1" or "$moveBtn")) { button.Disabled = true; button.TooltipText = "少林当前仅开放行走与净圆NEW返程"; }
     }
     public void UpdateAdventureWorld(BusinessActorState actor, AdventureMovementState movement)
     {
         if (Page != "adventure" || WantedEnvelopeProbeOnly) return;
         _adventureHud?.SetText("$playerName", actor.Name); _adventureHud?.SetText("$HeroLevel", OrdinaryGrowthDisplayedLevel(actor).ToString());
         UpdateAdventureHudLocation(actor, movement);
-        _adventureHud?.SetText("$timeLabel", $"泉州\n世界坐标 {Math.Round(movement.Position.X)}/{Math.Round(movement.Position.Z)}");
+        _adventureHud?.SetText("$timeLabel", $"{AdventureMapProfiles.Find(movement.GsMap, movement.ClientMap)?.Name}\n世界坐标 {Math.Round(movement.Position.X)}/{Math.Round(movement.Position.Z)}");
         if (_adventureHud?.Object("$timeLabel") is { } location)
             location.TooltipText = $"GS服务器坐标 ({movement.XQ16 / 65536d:F2}, {movement.YQ16 / 65536d:F2})\n原场景世界 X/Z ({movement.Position.X:F2}, {movement.Position.Z:F2})\n" + (movement.Saved ? "已保存" : "尚未确认保存");
     }

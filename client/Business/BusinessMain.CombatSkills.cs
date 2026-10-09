@@ -29,12 +29,13 @@ public partial class BusinessMain
         _pendingCombatSkill=null;_ui?.CloseCombatSkills();
     }
     private void RetireCombatSkills(){CloseCombatSkills();_combatSkillState=null;}
-    private bool CanSendCombatSkill(ushort op)=>_inAdventure && _authenticated && !_leaving && _selected!=0 && _ui.Page=="adventure" &&
+    private bool CanSendCombatSkill(ushort op)=>QuanzhouGameplayReady&&_inAdventure && _authenticated && !_leaving && _selected!=0 && _ui.Page=="adventure" &&
         _cachedBusinessState?.CharacterId==_selected && _adventureMovement is {Moving:false,Saved:true} m && m.CharacterGeneration==_cachedBusinessState.Generation &&
         _pendingAdventureMovement is null && _pendingCombatSkill is null && _combatSkillOpen &&
         (op==CombatSkillOp.StateRequest || _combatSkillState is {Enabled:true,IsolatedQaProfile:true,Saved:true});
     private void OpenCombatSkills()
     {
+        CancelFactionTravelNavigation();
         if(_combatSkillOpen){CloseCombatSkills();return;}
         CloseActiveSkills();CloseStarterStory();_combatSkillOpen=true;
         if(!CanSendCombatSkill(CombatSkillOp.StateRequest)){CloseCombatSkills();_ui.SetAdventureNotice("请先停止行走，再打开隔离技能验证入口");return;}

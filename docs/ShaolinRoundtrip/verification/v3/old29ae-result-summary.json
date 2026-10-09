@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": 17,
+  "labels": [
+    "registered",
+    "created",
+    "main_active",
+    "path_and_legacy_authority_are_moving",
+    "control_connected",
+    "control_d61e0156265241f3b4c5299b9e40ad28",
+    "control_pose_expire_lease",
+    "actual_post_reset_world_write_paused",
+    "real_server_lease_reset_enters_fresh_authority",
+    "ordinary_resync_does_not_require_new_socket",
+    "recovery_keeps_presented_pose_no_stale_snapshot_jump",
+    "fresh_saved_world_and_new_epoch_release_hold",
+    "all_recovery_frames_single_owner_and_same_frame_camera",
+    "same_socket_normal_recovery_is_live",
+    "new_user_route_moves_after_recovery",
+    "normal_stop_after_recovery",
+    "normal_logout_after_resync"
+  ],
+  "violations": 0,
+  "ownerViolations": 0,
+  "cameraViolations": 0,
+  "heldFrames": 25
+}

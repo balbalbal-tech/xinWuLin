@@ -1,0 +1,40 @@
+PASS earned282-level1-actual-tcp-roundtrip-cold
+PASS feature-off-old-map-contract
+OBSERVE 204 ready=False CharacterListResult received=True
+OBSERVE 204 ready=False invalid AuthResume AuthResult received=True
+OBSERVE 204 ready=False invalid AuthLogin AuthResult received=True
+OBSERVE 204 ready=True CharacterListResult received=True
+OBSERVE 204 ready=True invalid AuthResume AuthResult received=True
+OBSERVE 204 ready=True invalid AuthLogin AuthResult received=True
+PASS v3-204-basic-session-replies
+OBSERVE defaultoff trusted204 events=1908 training=1923 wanted=1954 list=1013
+PASS v3-defaultoff-old-trusted-wanted204
+OBSERVE depart same integer but changed Q16 at equal revisions: staticRejected=True, coldRejected=True
+OBSERVE depart equal actor revision blocks Q16 despite higher player revision: staticRejected=True, coldRejected=True
+OBSERVE return same integer but changed Q16 at equal revisions: staticRejected=True, coldRejected=True
+OBSERVE return equal actor revision blocks Q16 despite higher player revision: staticRejected=True, coldRejected=True
+OBSERVE return equal actor revision fight mismatch: staticRejected=True, coldRejected=True
+OBSERVE adjacent equal-revision Q16 mismatch despite rehash: staticRejected=True, coldRejected=True
+PASS v3-equal-revision-cold-position-relations
+PASS v3-membership-and-live-fence-boundaries
+BOUNDARY section denied: bytes=2682569, protected=2682569, adventureSection=2095837, code=invalid_request
+BOUNDARY section returned: bytes=2660509, protected=2660509, adventureSection=2079509
+BOUNDARY global denied: bytes=8376945, protected=8376945, adventureSection=1965957, code=history_capacity
+BOUNDARY global returned: bytes=8367441, protected=8367441, adventureSection=1949629
+PASS v3-byte-and-revision-boundaries
+PASS actual-new-female-character-roundtrip
+PASS ready-menu-owner-replay-negative-boundaries
+PASS queued-old-frame-and-cache-travel-terminal
+PASS bounded-real-32-roundtrips-reserve-final-return
+PASS real-gs35-gs36-retained-prefix-roundtrip
+PASS departure-before-replace-rollback
+PASS departure-after-replace-cold-required
+PASS value-equal-clone-before-replace-rejected
+PASS value-equal-clone-after-replace-cold-required
+PASS return-before-replace-rollback
+PASS return-after-replace-cold-required
+PASS return-value-equal-clone-before-replace
+PASS return-value-equal-clone-after-replace
+PASS earned-level9-actual-tcp-roundtrip-cold
+PASS earned-level10-actual-tcp-roundtrip-cold
+PASS FactionTravelHost 799 checks

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": 173,
+  "scenarios": [
+    "earned282-level1-actual-tcp-roundtrip-cold",
+    "feature-off-old-map-contract",
+    "real-gs35-gs36-retained-prefix-roundtrip",
+    "departure-before-replace-rollback",
+    "departure-after-replace-cold-required",
+    "value-equal-clone-before-replace-rejected",
+    "value-equal-clone-after-replace-cold-required",
+    "earned-level9-actual-tcp-roundtrip-cold",
+    "earned-level10-actual-tcp-roundtrip-cold"
+  ],
+  "inputs": "private actual TCP-earned282 L1/L9/L10; existing actor/task/growth histories retained; source35/36 learned via actual NPC transport",
+  "movement": "real wire Move; production movement Tick under host gate with monotonic test clock, real navigation and saves; no coordinate setter",
+  "mapRule": "original guide GS204/(1501,3328)/FightState1; published NEW coordinate profile; NEW return to exact departure Q16/fight state",
+  "originalGsExecuted": false,
+  "quest283Registered": false,
+  "guiTested": false
+}

@@ -17,7 +17,7 @@ public partial class BusinessMain
         _ui.OrdinaryCraftingStartRequested += () => SendOrdinaryCrafting(OrdinaryCraftingOp.Start);
         _ui.OrdinaryCraftingCancelRequested += () => SendOrdinaryCrafting(OrdinaryCraftingOp.Cancel);
     }
-    private bool CraftingOwner => OrdinaryGrowthOwnerCurrent && _inAdventure && _ui.Page == "adventure";
+    private bool CraftingOwner => QuanzhouGameplayReady && OrdinaryGrowthOwnerCurrent && _inAdventure && _ui.Page == "adventure";
     private bool CraftingCurrent(CraftingPending p) => CraftingOwner && p.Connection == _connectionGeneration && p.Authentication == _authenticationGeneration && p.Character == _selected && p.Generation == _cachedBusinessState?.Generation;
     private bool CraftingFresh => _craftingConfirmed && _ordinaryCraftingState is {} s && s.CharacterId == _selected && s.Generation == _cachedBusinessState?.Generation && s.ActorRevision >= _ordinaryGrowthActorRevision && s.PlayerRevision >= _ordinaryGrowthPlayerRevision;
     private void RetireOrdinaryCrafting()

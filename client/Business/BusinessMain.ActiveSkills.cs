@@ -29,7 +29,7 @@ public partial class BusinessMain
         if(_ordinaryActiveSkill||!_activeSkillOpen||e is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})return false;
         CloseActiveSkills();GetViewport().SetInputAsHandled();return true;
     }
-    private bool CanSendActiveSkill(ushort op)=>_activeSkillOpen&&_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&
+    private bool CanSendActiveSkill(ushort op)=>QuanzhouGameplayReady&&_activeSkillOpen&&_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&
         _cachedBusinessState?.CharacterId==_selected&&_adventureMovement is{Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState.Generation&&
         _pendingAdventureMovement is null&&_pendingActiveSkill is null&&_adventure.IsReady&&
         (op==ActiveSkillOp.StateRequest?(!_ordinaryActiveSkill||HasOrdinaryCombatOwnership):
@@ -37,6 +37,7 @@ public partial class BusinessMain
             (_ordinaryActiveSkill?OrdinaryActiveSkillCurrent(s)&&_ordinaryTargetSelected&&s.Gas>=1&&!_ui.ModalOpen&&_pendingNoviceHunting is null&&_pendingStarterStory is null:s.IsolatedQaProfile));
     private void OpenActiveSkills()
     {
+        CancelFactionTravelNavigation();
         if(_ordinaryCombatState?.Enabled==true){OpenOrdinarySkills();return;}
         if(_activeSkillOpen){CloseActiveSkills();return;}
         CloseCombatSkills();CloseStarterStory();_activeSkillOpen=true;

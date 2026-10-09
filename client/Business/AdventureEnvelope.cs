@@ -114,14 +114,13 @@ internal static class AdventureEnvelope
             if (!TryMovement(new(AdventureMovementOp.Reply, System.Text.Encoding.UTF8.GetBytes(movementEnvelope.ToJsonString())), out var movement) || movement.State is null) return false;
             var parsed = packet.Json<AdventureWorldState>();
             if (parsed.Version != 1 || parsed.RequestId is null || parsed.CharacterId == 0 || parsed.CharacterGeneration <= 0 || parsed.Sequence < 1 ||
-                parsed.PolicyId != MovementPolicy || parsed.PolicyVersion != 1 || parsed.NavigationSha256 != NavigationHash || parsed.GsMap != 100 || parsed.ClientMap != 10025 ||
-                parsed.MapName is null || !PlayerValid(parsed.Self) || parsed.Self.CharacterId != parsed.CharacterId || parsed.Self.CharacterGeneration != parsed.CharacterGeneration ||
-                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > OrdinaryStorageNpcIdentity.MaximumVisibleNpcs ||
-                parsed.Npcs.Count >= 16 && !parsed.Npcs.Any(n => n is not null && OrdinaryStorageNpcIdentity.IsNorthDisplay(n)) ||
-                parsed.Npcs.Count == OrdinaryStorageNpcIdentity.MaximumVisibleNpcs && !parsed.Npcs.Any(n => n is not null && OrdinaryStorageNpcIdentity.IsEastDisplay(n)) ||
+                !AdventureMapProfiles.Matches(parsed.GsMap, parsed.ClientMap, parsed.PolicyId, parsed.PolicyVersion, parsed.NavigationSha256) ||
+                !AdventureMapProfiles.Matches(parsed, movement.State) || parsed.CharacterId != movement.State.CharacterId || parsed.CharacterGeneration != movement.State.CharacterGeneration ||
+                parsed.MapName != AdventureMapProfiles.Find(parsed.GsMap, parsed.ClientMap)?.Name || !PlayerValid(parsed.Self) || parsed.Self.CharacterId != parsed.CharacterId || parsed.Self.CharacterGeneration != parsed.CharacterGeneration ||
+                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || !NpcsWithinMapBudget(parsed.GsMap, parsed.Npcs) ||
                 parsed.Players.Any(p => p is null || p.CharacterId == 0 || p.CharacterGeneration <= 0 || p.Name is null || !AppearanceValid(p.AppearanceId,p.Gender) || p.Level < 1 || p.MaxHp <= 0 || p.Hp < 0 || p.Hp > p.MaxHp || p.PositionRevision < 1 || !p.Position.IsFinite || !p.Destination.IsFinite) ||
                 parsed.Players.Select(p => p.CharacterId).Distinct().Count() != parsed.Players.Count ||
-                parsed.Npcs.Any(n => n is null || n.Key == (parsed.Self.Gender == "female" ? "mens-clothing" : "womens-clothing") || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
+                parsed.Npcs.Any(n => n is null || n.Key == (parsed.Self.Gender == "female" ? "mens-clothing" : "womens-clothing") || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n, parsed.GsMap)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
             world = parsed; return true;
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
@@ -132,15 +131,18 @@ internal static class AdventureEnvelope
     {
         if (state.CharacterId == 0 || state.CharacterGeneration <= 0 || state.PositionRevision < 1 || state.PositionRevision > 1_000_000_000 ||
             state.Session is not { Length: 32 } || !state.Session.All(char.IsAsciiHexDigit) || state.LastSequence < 0 || state.LastSequence == long.MaxValue ||
-            state.PolicyId != MovementPolicy || state.PolicyVersion != 1 || state.NavigationSha256 != NavigationHash ||
-            state.GsMap != 100 || state.ClientMap != 10025 || state.Code is null || !state.Position.IsFinite || !state.Destination.IsFinite ||
+            !AdventureMapProfiles.Matches(state.GsMap, state.ClientMap, state.PolicyId, state.PolicyVersion, state.NavigationSha256) || state.Code is null || !state.Position.IsFinite || !state.Destination.IsFinite ||
             state.XQ16 is < 65536 or > 6553600000 || state.YQ16 is < 65536 or > 6553600000 ||
             state.Speed != 4 || state.Moving && !state.Saved) return false;
-        // This explicit NEW projection is validated, never advertised as an
-        // original GS transform. Server fixed-point coordinates remain authority.
-        double x = 125.55599975585938 + .32 * (state.XQ16 / 65536d - 1607);
-        double z = 52.40060043334961 - .16 * (state.YQ16 / 65536d - 2970);
-        return Math.Abs(state.Position.X - x) < .0001 && Math.Abs(state.Position.Z - z) < .0001 && state.Position.Y == 0 &&
-            state.Destination.Y == 0 && (state.Moving || state.Destination == state.Position);
+        return AdventureMapProfiles.ProjectedPosition(state);
+    }
+    private static bool NpcsWithinMapBudget(int gsMap, IReadOnlyList<AdventureVisibleNpc> npcs)
+    {
+        if (gsMap == 204) return npcs.Count <= 2;
+        if (gsMap != 100) return false;
+        int ordinary = npcs.Count(n => n is not null && n.Key != FactionTravelAssets.GuideKey);
+        return npcs.Count <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs + 1 && ordinary <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs &&
+            (ordinary < 16 || npcs.Any(n => n is not null && OrdinaryStorageNpcIdentity.IsNorthDisplay(n))) &&
+            (ordinary < OrdinaryStorageNpcIdentity.MaximumVisibleNpcs || npcs.Any(n => n is not null && OrdinaryStorageNpcIdentity.IsEastDisplay(n)));
     }
 }

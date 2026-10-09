@@ -46,6 +46,7 @@ public sealed partial class BusinessServer
     }
     private string? AdventureMovementAdmission(uint id)
     {
+        if(!TravelAllowsMovement(id))return "map_loading";
         if(Jianxia2.BusinessHost.OrdinaryGrowth.OrdinaryGrowthService.TimerRevisionReserved(_store.State,id))return "ordinary_growth_timer_revision_reserved";
         if(_activeSkills?.HasPending(id)==true&&!_activeSkills.WholeMode(id))return "active_cast_pending";
         if(_npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation)))return "interaction_active";
@@ -107,18 +108,17 @@ public sealed partial class BusinessServer
             if(!_store.State.AdventurePlayers.TryGetValue(visibleId,out var p)||p.Position.Map!=self.Position.Map)continue;
             var actor=_store.State.Gameplay.Actors[visibleId];var owned=_store.State.Characters[visibleId];
             var movement=_adventureMovement.State(visibleId,_selected[visibleId]);
-            var position=AdventureNavigation.Project(p.Position);
+            var position=FactionTravel.AdventureMapCatalog.Project(p.Position);
             players.Add(new(visibleId,p.CharacterGeneration,owned.Name,p.AppearanceId,p.Gender,actor.Level,p.Hp,p.MaxHp,p.Revision,
                 position,movement?.Destination??position,movement?.Moving==true));
         }
+        var descriptor=_adventureMaps!.Descriptor(self.Position.Map);
         var response=new AdventureWorldState{RequestId=requestId,CharacterId=id,CharacterGeneration=self.CharacterGeneration,
-            Sequence=checked(++_adventureWorldSequence),PolicyId=AdventureNavigation.PolicyId,PolicyVersion=AdventureNavigation.PolicyVersion,
-            NavigationSha256=AdventureNavigation.NavigationSha256,GsMap=self.Position.Map,ClientMap=AdventureNavigation.ClientMap,MapName="泉州",
+            Sequence=checked(++_adventureWorldSequence),PolicyId=descriptor.PolicyId,PolicyVersion=descriptor.PolicyRevision,
+            NavigationSha256=descriptor.NavigationSha256,GsMap=self.Position.Map,ClientMap=descriptor.ClientMap,MapName=descriptor.Name,
             Saved=AllBusinessSaved,Self=AdventureSummary(id)!,Movement=_adventureMovement.State(id,peer.Id),Players=players,
             // Only the explicitly enabled, source-pinned starter NPC callbacks are available.
-            Npcs=(_starterStory?.NpcBindingsFor(self.Gender)??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
-                _starterStory?.CanContact(self.Position,n.Key)??_adventureNavigation.CanContact(self.Position,n.Key),
-                _starterStoryEnabled&&_starterStory?.CanOpenNpc(n.Key)==true)).ToArray()};
+            Npcs=AdventureMapNpcs(self)};
         if(WireJson.Encode(response).Length>FrameCodec.MaxPayload)throw new InvalidDataException("adventure_world_wire_budget");
         Send(peer,AdventureOp.World,response);
     }

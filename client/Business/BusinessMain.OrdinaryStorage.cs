@@ -20,7 +20,7 @@ public partial class BusinessMain
         _ui.OrdinaryStorageCloseRequested+=RetireOrdinaryStorage;
     }
     private bool StorageForeignBusy=>_pendingStarterStory is not null||_pendingStarterTraining is not null||_pendingNoviceHunting is not null||_pendingOrdinaryGrowth is not null||_pendingOrdinaryCrafting is not null||_ordinaryCraftingState?.Pending is not null;
-    private bool StorageOwner=>OrdinaryGrowthOwnerCurrent&&_inAdventure&&_ui.Page=="adventure";
+    private bool StorageOwner=>QuanzhouGameplayReady&&OrdinaryGrowthOwnerCurrent&&_inAdventure&&_ui.Page=="adventure";
     private bool StorageContactFor(string key)=>OrdinaryStorageNpcIdentity.IsKeeperKey(key)&&
         _adventureMovement is {Moving:false,Saved:true}&&_pendingAdventureMovement is null&&
         _adventureWorld?.Npcs.Any(n=>n.Key==key&&n.CanContact&&n.InteractionImplemented)==true;

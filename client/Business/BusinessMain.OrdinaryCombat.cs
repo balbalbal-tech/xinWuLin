@@ -33,7 +33,7 @@ public partial class BusinessMain
         _ui.OrdinaryCombatSkillCastRequested+=CastActiveSkill;
         _ui.OrdinaryCombatSkillLessonRequested+=OpenOrdinaryCombatLesson;
     }
-    private bool CanSendOrdinaryCombat(ushort op)=>OrdinaryCombatOwner&&_pendingOrdinaryCombat is null&&_pendingAdventureMovement is null&&
+    private bool CanSendOrdinaryCombat(ushort op)=>QuanzhouGameplayReady&&OrdinaryCombatOwner&&_pendingOrdinaryCombat is null&&_pendingAdventureMovement is null&&
         _adventureMovement is {Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState!.Generation&&
         (op!=OrdinaryCombatOp.Learn||_ordinaryCombatFresh&&_ordinaryCombatState is {Enabled:true,Saved:true,CanLearn:true} s&&
             _ordinaryLessonMenu is {} menu&&CurrentStarterMenuMatches(menu)&&s.MovementSession==m.Session&&s.PositionRevision==m.PositionRevision&&

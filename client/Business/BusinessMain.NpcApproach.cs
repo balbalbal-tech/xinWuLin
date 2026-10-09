@@ -17,7 +17,7 @@ public partial class BusinessMain
         _pendingNoviceHunting is not null || _pendingOrdinaryGrowth is not null || _pendingOrdinaryStorage is not null ||
         _pendingOrdinaryCrafting is not null || _ordinaryCraftingState?.Pending is not null ||
         _pendingOrdinaryCombat is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null;
-    private bool NpcApproachMutationBusy =>
+    private bool NpcApproachMutationBusy => _pendingTravel is { Opcode: FactionTravelOp.Commit } ||
         _pendingStarterStory is { Opcode: not (StarterStoryOp.StateRequest or StarterStoryOp.Open) } ||
         _pendingStarterTraining is { Opcode: not StarterTrainingOp.StateRequest } ||
         _pendingNoviceHunting is { Opcode: not NoviceHuntingOp.StateRequest } ||
@@ -33,7 +33,7 @@ public partial class BusinessMain
     private void ApproachStarterNpc(string key)
     {
         if (_npcApproach is { } previous && previous.Key != key) CancelNpcApproach();
-        if (!_inAdventure || !_authenticated || _leaving || _ui.Page != "adventure" || _ui.ModalOpen ||
+        if (!AdventureGameplayReady || !_inAdventure || !_authenticated || _leaving || _ui.Page != "adventure" || _ui.ModalOpen ||
             PathConnectionFaulted || PathOwnsInput && _pathClient?.Phase != PathClientPhase.Active || NpcApproachMutationBusy || _pendingStarterStory is not null || _pendingAdventureMovement is not null ||
             _adventureMovement is not { Saved: true } movement || _cachedBusinessState is not { } actor ||
             actor.CharacterId != _selected || actor.Generation != movement.CharacterGeneration) return;
@@ -60,7 +60,7 @@ public partial class BusinessMain
     private void ProcessNpcApproach()
     {
         if (_npcApproach is not { } intent) return;
-        if (!_inAdventure || !_authenticated || _leaving || _ui.Page != "adventure" || _ui.ModalOpen ||
+        if (!AdventureGameplayReady || !_inAdventure || !_authenticated || _leaving || _ui.Page != "adventure" || _ui.ModalOpen ||
             intent.Character != _selected || intent.Generation != _cachedBusinessState?.Generation ||
             intent.Epoch != _adventureEpoch || intent.Connection != _connectionGeneration ||
             intent.Authentication != _authenticationGeneration || _adventureMovement is not { } movement ||

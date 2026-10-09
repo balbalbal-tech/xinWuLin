@@ -84,7 +84,7 @@ public sealed partial class BusinessServer
         _tickets.TryGetValue(peer.TokenHash ?? "", out var ticket) && ticket.Account == peer.Account && ticket.Expires > Now;
 
     private IReadOnlySet<uint> AuthenticatedWorldOwners() => _selected
-        .Where(pair => _peers.TryGetValue(pair.Value, out var peer) && peer.Character == pair.Key && HasLiveIdentity(peer))
+        .Where(pair => _peers.TryGetValue(pair.Value, out var peer) && peer.Character == pair.Key && !peer.TravelTerminal && HasLiveIdentity(peer))
         .Select(pair => pair.Key).ToHashSet();
 
     private void PublishCombatChanged(uint actorId)
