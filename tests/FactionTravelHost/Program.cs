@@ -12,9 +12,11 @@ internal sealed partial class TravelSuite(string root,string maps,string checkpo
     private readonly string temporary=Path.Combine(Path.GetTempPath(),"faction-travel-"+Guid.NewGuid().ToString("N"));
     private AuthRequest auth=new();private int checks;private uint id;private byte[] input=[];private long now;
     private readonly List<string> scenarios=[];
+    private readonly List<string> inputLabels=[];
+    private bool quest283Registered;
     private void Check(bool value,string name){checks++;if(!value)throw new InvalidOperationException("FAIL "+name);}
     private async Task Scenario(string name,Func<Task> action){await action();scenarios.Add(name);Console.WriteLine("PASS "+name);}
-    private HostFixture New(string label,byte[]? bytes=null,long? time=null,bool enabled=true)=>new(root,maps,Path.Combine(temporary,label),bytes??input,auth,id,time??now,enabled);
+    private HostFixture New(string label,byte[]? bytes=null,long? time=null,bool enabled=true,bool quest283Enabled=false)=>new(root,maps,Path.Combine(temporary,label),bytes??input,auth,id,time??now,enabled,quest283Enabled:quest283Enabled);
     private static string Preserved(OnlineState s,uint id)
     {
         var p=s.AdventurePlayers[id];var a=s.Gameplay.Actors[id];
@@ -62,12 +64,15 @@ internal sealed partial class TravelSuite(string root,string maps,string checkpo
                 using var meta=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(checkpoints,label+"-manifest.json")));
                 Check(Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant()==meta.RootElement.GetProperty("sha256").GetString(),"genuine earned input digest "+label);
                 id=meta.RootElement.GetProperty("characterId").GetUInt32();now=meta.RootElement.GetProperty("unixMs").GetInt64();
+                inputLabels.Add(label);
                 string? focused=Environment.GetEnvironmentVariable("TRAVEL_V3_CASE");
+                quest283Registered=focused=="xuanming-presence";
                 if(focused is not null)
                 {
                     if(focused=="controls")await Scenario("v3-204-basic-session-replies",SessionReplies);
                     else if(focused=="trusted")await Scenario("v3-defaultoff-old-trusted-wanted204",Trusted204);
                     else if(focused=="cold-position")await Scenario("v3-equal-revision-cold-position-relations",ColdRelations);
+                    else if(focused=="xuanming-presence")await Scenario("xuanming-presence-roundtrip",()=>Happy(label,quest283Enabled:true));
                     else if(focused=="post-publication-expiry")await Scenario("v4-post-publication-expiry-retires-old-peer",PostPublicationExpiry);
                     else throw new ArgumentException("unknown focused case");
                     break;
@@ -98,18 +103,19 @@ internal sealed partial class TravelSuite(string root,string maps,string checkpo
                 }
             }
             File.WriteAllText(report,JsonSerializer.Serialize(new{passed=true,checks,scenarios,
-                inputs="private actual TCP-earned282 L1/L9/L10; existing actor/task/growth histories retained; source35/36 learned via actual NPC transport",
+                inputs=new{checkpointLabels=inputLabels.ToArray(),provenance="private actual TCP-earned inputs verified against their manifests; source35/36 learning only if listed in scenarios"},
+                focusedCase=Environment.GetEnvironmentVariable("TRAVEL_V3_CASE"),
                 movement="real wire Move; production movement Tick under host gate with monotonic test clock, real navigation and saves; no coordinate setter",
                 mapRule="original guide GS204/(1501,3328)/FightState1; published NEW coordinate profile; NEW return to exact departure Q16/fight state",
-                originalGsExecuted=false,quest283Registered=false,guiTested=false},new JsonSerializerOptions{WriteIndented=true}));
+                originalGsExecuted=false,quest283Registered,guiTested=false},new JsonSerializerOptions{WriteIndented=true}));
             Console.WriteLine("PASS FactionTravelHost "+checks+" checks");
         }
         finally{Directory.Delete(temporary,true);}
     }
-    private async Task Happy(string label,byte[]? source=null,long? time=null)
+    private async Task Happy(string label,byte[]? source=null,long? time=null,bool quest283Enabled=false)
     {
         byte[] returned;long finalTime;string preserved;
-        await using(var f=New(label,source,time))
+        await using(var f=New(label,source,time,quest283Enabled:quest283Enabled))
         {
             await f.Host.StartAsync();await using var old=await f.Login();
             var initial=await State(old);Check(initial.GsMap==100&&initial.ClientMap==10025&&!initial.Away,"initial exact source map");
@@ -124,11 +130,12 @@ internal sealed partial class TravelSuite(string root,string maps,string checkpo
             var terminal=(await old.Call(BusinessOp.StateRequest,new EmptyRequest())).Json<ActionResult>();Check(!terminal.Success&&terminal.Error=="reconnect_required","old peer has no current actor read");
             await using var away=await Resume(f,depart.OperationId);
             var loading=await State(away);Check(loading.RecoveryReturnAllowed&&loading.Away&&loading.Phase=="loading","fresh away selection supports explicit load-failure return");
-            await Ready(away);await f.WalkNpc(away,FactionTravelContract.XuanCi);
+            await Ready(away);await CheckXuanmingWorld(away,"arrival_far");await f.WalkNpc(away,FactionTravelContract.XuanCi);
             var world=(await away.Call(AdventureOp.WorldRequest,new EmptyRequest())).Json<AdventureWorldState>();
-            Check(world.Npcs.Count==2&&world.Npcs.Single(n=>n.Key==FactionTravelContract.XuanCi).InteractionImplemented==false,"real Xuanci contact visible but283 closed");
+            Check(world.Npcs.Count==3&&world.Npcs.Single(n=>n.Key==FactionTravelContract.XuanCi).InteractionImplemented==quest283Enabled,"real Xuanci contact has exact283 enabled flag");
             Check(world.Npcs.Single(n=>n.Key==FactionTravelContract.XuanCi).CanContact,"actual nav arrival touches Xuanci");
             Check(!(await away.Call(ActiveSkillOp.StateRequest,new EmptyRequest())).Json<ActionResult>().Success,"Shaolin capability does not publish Quanzhou targets");
+            await CheckXuanmingNearAndDenied(f,away,quest283Enabled);
             await f.WalkNpc(away,FactionTravelContract.JingYuan);var back=await Open(away,FactionTravelContract.JingYuan);
             var returnedReply=(await away.Call(FactionTravelOp.Commit,back)).Json<FactionTravelReply>();Check(returnedReply.Accepted,"actual JingYuan NEW return commits:"+returnedReply.Code);
             await using var home=await Resume(f,back.OperationId);await Ready(home);

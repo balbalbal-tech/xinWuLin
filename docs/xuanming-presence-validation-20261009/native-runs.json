@@ -1,0 +1,76 @@
+{
+  "runs": [
+    {
+      "case": "baseline",
+      "runId": "68a8ac701e114d398458b7f30a26e534",
+      "processId": 242,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-baseline.log",
+      "logSha256": "02e11e29cbc3e4db5c7cc29a07c349609855d72e75b21da81ded6d3d5d9996b5"
+    },
+    {
+      "case": "missing-gltf",
+      "runId": "6cc7ef22f7b440d0b89e61745c4ddc1d",
+      "processId": 264,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-missing-gltf.log",
+      "logSha256": "570ab980d5ebcfef54aca623c01a7067bf1ca1024825b6ef92b7c162bbceac43"
+    },
+    {
+      "case": "restored-gltf",
+      "runId": "6870199e92fe47b09986438faeacfe2f",
+      "processId": 286,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-restored-gltf.log",
+      "logSha256": "ac12a54a35166d333ad1813098e2f11e3528722ea559e605fb2906471b4a1b92"
+    },
+    {
+      "case": "missing-bin",
+      "runId": "43fe899512db49fa95d324be7bcc47ca",
+      "processId": 308,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-missing-bin.log",
+      "logSha256": "dffd099ed02ae5567603becca0e6cb24b86ddb86b7eb473782e3ef4e03a4d342"
+    },
+    {
+      "case": "restored-bin",
+      "runId": "9270c15de5264a75b762e7978bcad70d",
+      "processId": 330,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-restored-bin.log",
+      "logSha256": "2c8471c51bb080a0e8eae8b300346c68d08f4bf6d6d5eb878373412a389e68fc"
+    },
+    {
+      "case": "missing-png",
+      "runId": "1b2ba4bbab1046bf8bb25be7288e3698",
+      "processId": 352,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-missing-png.log",
+      "logSha256": "a68038dbff7f95587a9b589ef11dbe31c3f632602f52a2ab2f9e5539d418f737"
+    },
+    {
+      "case": "restored-png",
+      "runId": "f11de534ad0144bf94aec8771b89f39b",
+      "processId": 374,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-restored-png.log",
+      "logSha256": "a613d12325cdfed77cb329943c91e05c7e189b15e3c80ed940763f4b6c375b3a"
+    },
+    {
+      "case": "missing-manifest",
+      "runId": "6f35e39621364058b1174176eee9c8eb",
+      "processId": 396,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-missing-manifest.log",
+      "logSha256": "240164e381733948d87773cc2932969de20d2ad44afcc2fdf4e0e43c6f63c989"
+    },
+    {
+      "case": "restored-manifest",
+      "runId": "7db43e47e2824e79bdc67309eb01c6d5",
+      "processId": 418,
+      "exitCode": 0,
+      "log": "docs/xuanming-presence-validation-20261009/logs/client04-presence-restored-manifest.log",
+      "logSha256": "0d2879fdb8376b7f2c1683b7dcd77a0210b92e0918d3305d2fe5026b3391daf5"
+    }
+  ]
+}

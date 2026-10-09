@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS XUANMING_PRESENCE fresh_process_run_identity
+PASS XUANMING_PRESENCE known_missing_dependency
+PASS XUANMING_PRESENCE actual_asset_reader_names_missing_dependency
+ADVENTURE_PRESENTATION_FAILED InvalidDataException asset_read_failed:assets/characters/npc_10052.gltf:Could not find file '<RUNTIME_TREE>/client/assets/characters/npc_10052.gltf'.
+PASS XUANMING_PRESENCE missing_xuanming_resource_denies_ready:npc_10052.gltf
+PASS XUANMING_PRESENCE retired_view_never_ready
+XUANMING_PRESENCE_NATIVE_PASS checks=5 missingAsset=npc_10052.gltf missingManifest=False native=true host=false syntheticWorld=true runId=6cc7ef22f7b440d0b89e61745c4ddc1d processId=264

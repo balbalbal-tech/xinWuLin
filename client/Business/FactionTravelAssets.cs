@@ -7,18 +7,21 @@ namespace Jianxia2.Client.Business;
 
 internal static class FactionTravelAssets
 {
-    internal const string GuideKey = "sect-guide", ReturnKey = "jing-yuan", XuanciKey = "xuan-ci";
+    internal const string GuideKey = "sect-guide", ReturnKey = "jing-yuan", XuanciKey = "xuan-ci", XuanmingKey = "xuan-ming";
     private static readonly Regex Texture = new("^res://assets/maps/textures/[A-Za-z0-9_-]+\\.png$", RegexOptions.CultureInvariant);
     private static readonly Regex ModelTexture = new("^textures/[0-9a-f]{16}\\.png$", RegexOptions.CultureInvariant);
     internal static bool IsTravelNpc(string key) => key is GuideKey or ReturnKey;
     internal static uint SourceSpawnId(AdventureVisibleNpc npc) => npc.Key switch
-    { GuideKey => 22611, ReturnKey => 15286, XuanciKey => 15280, _ => 0 };
+    { GuideKey => 22611, ReturnKey => 15286, XuanciKey => 15280, XuanmingKey => 15285, _ => 0 };
     internal static bool NpcValid(AdventureVisibleNpc npc, int gsMap) =>
         npc.HeadingDegrees == 180 && ((gsMap, npc.Key, npc.Name, npc.ModelResource) switch
         {
             (100, GuideKey, "门派接引人", "npc_10041") => npc.Position == new Vec3(77.80000305175781f, 0, 53.099998474121094f),
             (204, ReturnKey, "净圆", "npc_10048") => npc.Position == new Vec3(73.77429962158203f, 0, 52.20989990234375f),
             (204, XuanciKey, "玄慈", "npc_10018") => npc.Position == new Vec3(102.88800048828125f, 0, 70.89469909667969f),
+            // Original client spawn 15285; display only until a separately authorized interaction is implemented.
+            (204, XuanmingKey, "玄明", "npc_10052") => !npc.CanContact && !npc.InteractionImplemented &&
+                npc.Position == new Vec3(84.71839904785156f, 0, 75.4999008178711f),
             _ => false
         });
     internal static string VerifyMap(string project, AdventureMapProfile profile, CancellationToken stop)
@@ -50,7 +53,7 @@ internal static class FactionTravelAssets
     }
     internal static void VerifyNpcs(string project, int gsMap, CancellationToken stop)
     {
-        string[] models = gsMap switch { 100 => ["npc_10041"], 204 => ["npc_10018", "npc_10048"], _ => throw new InvalidDataException("travel_unknown_map") };
+        string[] models = gsMap switch { 100 => ["npc_10041"], 204 => ["npc_10018", "npc_10048", "npc_10052"], _ => throw new InvalidDataException("travel_unknown_map") };
         foreach (string model in models) VerifyModel(project, model, stop);
     }
     private static void VerifyModel(string project, string model, CancellationToken stop)

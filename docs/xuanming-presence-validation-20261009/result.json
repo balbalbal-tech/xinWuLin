@@ -1,0 +1,250 @@
+{
+  "schema": "xuanming-presence-release-evidence-v1",
+  "preparedAtUtc": "2026-10-09T23:14:56.525921+00:00",
+  "status": "locally prepared candidate; not published",
+  "baseCommit": "9ac616e0a2b37b460eff3d8774ed387db5bd15c6",
+  "baseTree": "7cc4539d5187e7ff0b464d8c6cfb7532202d9201",
+  "basePublisherReceiptSha256": "66ce73a86c31559e2ee691a6a35a4dd017558e44ac304f9ff7756b408acd360a",
+  "productionFiles": 4,
+  "qaSources": 15,
+  "exactNativeVerifier": 1,
+  "scope": "Presence only. Xuanming CanContact=false and InteractionImplemented=false. Actual NPC model/Ready checks; no293 ability/reward expansion.",
+  "portable": {
+    "FactionTravelClient": 118,
+    "Quest283Client": 239,
+    "XuanmingPresenceClient": 34
+  },
+  "native": [
+    {
+      "probe": "quest283-controller",
+      "scene": "Quest283GateProbe",
+      "processId": 120,
+      "exitCode": 0,
+      "checks": 565,
+      "managedHeapBytes": 1610612736,
+      "renderedGui": false
+    },
+    {
+      "probe": "skill-feedback",
+      "scene": "OrdinaryCombatFeedbackProbe",
+      "processId": 146,
+      "exitCode": 0,
+      "checks": 141,
+      "managedHeapBytes": 1610612736,
+      "renderedGui": false
+    },
+    {
+      "probe": "npc-facing",
+      "scene": "NpcFacingProbe",
+      "processId": 172,
+      "exitCode": 0,
+      "checks": 142,
+      "managedHeapBytes": 1610612736,
+      "renderedGui": false
+    },
+    {
+      "probe": "npc-audio-component",
+      "scene": "NpcInteractionAudioComponentProbe",
+      "processId": 197,
+      "exitCode": 0,
+      "checks": 40,
+      "managedHeapBytes": 1610612736,
+      "renderedGui": false
+    },
+    {
+      "probe": "npc-audio-controller",
+      "scene": "NpcInteractionAudioProbe",
+      "processId": 217,
+      "exitCode": 0,
+      "checks": 84,
+      "managedHeapBytes": 1610612736,
+      "renderedGui": false
+    }
+  ],
+  "threeNpcReady": {
+    "processes": 9,
+    "checks": 82,
+    "syntheticWorld": true,
+    "actualModels": true,
+    "actualHost": false,
+    "renderedGui": false
+  },
+  "host": [
+    {
+      "suite": "FactionTravelHost",
+      "checks": 883,
+      "scenarios": [
+        "earned282-level1-actual-tcp-roundtrip-cold",
+        "feature-off-old-map-contract",
+        "v3-204-basic-session-replies",
+        "v3-defaultoff-old-trusted-wanted204",
+        "v3-equal-revision-cold-position-relations",
+        "v3-membership-and-live-fence-boundaries",
+        "v3-byte-and-revision-boundaries",
+        "v4-post-publication-expiry-retires-old-peer",
+        "actual-new-female-character-roundtrip",
+        "ready-menu-owner-replay-negative-boundaries",
+        "queued-old-frame-and-cache-travel-terminal",
+        "bounded-real-32-roundtrips-reserve-final-return",
+        "real-gs35-gs36-retained-prefix-roundtrip",
+        "departure-before-replace-rollback",
+        "departure-after-replace-cold-required",
+        "value-equal-clone-before-replace-rejected",
+        "value-equal-clone-after-replace-cold-required",
+        "return-before-replace-rollback",
+        "return-after-replace-cold-required",
+        "return-value-equal-clone-before-replace",
+        "return-value-equal-clone-after-replace",
+        "earned-level9-actual-tcp-roundtrip-cold",
+        "earned-level10-actual-tcp-roundtrip-cold"
+      ],
+      "hostDllSha256": "6330ecc92891fed4d8f0fd83134910c5a821f43e238e1d783b0c7c4286dda550"
+    },
+    {
+      "suite": "Quest283HostRegistration",
+      "checks": 799,
+      "scenarios": [
+        "actual-learning-and-quest-order-A-F-35-36",
+        "actual-learning-and-quest-order-A-35-F-36",
+        "actual-learning-and-quest-order-A-35-36-F",
+        "actual-learning-and-quest-order-35-A-F-36",
+        "actual-learning-and-quest-order-35-A-36-F",
+        "actual-learning-and-quest-order-35-36-A-F",
+        "earned-level9-actual-shaolin-atomic-return",
+        "earned-level10-actual-shaolin-atomic-return",
+        "old-real-null-intent-byte-compatible",
+        "canonical-intent-version-and-body-binding",
+        "default-off-original-story-shape",
+        "live-Ready-menu-revision-cache-and-operation-boundaries",
+        "committed-wire-receipt-cold-observation-and-replay",
+        "registered-Host-before-after-replace-fault",
+        "post-publication-owner-queued-retirement",
+        "registered-finish-preserves-real-return-budget",
+        "real-request-cache-and-selection-identity",
+        "client-cannot-supply-server-intent-binding",
+        "disabled-historical-owner-no-unsolicited2454",
+        "registered-live-menu-owner-before-after-replace",
+        "new-and-cached-other-menu-retire-quest",
+        "real-wrong-map-remote-and-moving-contact",
+        "actual204-denied-dialogue-attempt-retires-menu",
+        "queued-publication-expires-at-final-write",
+        "queued-publication-third-socket-ticket-revocation"
+      ],
+      "hostDllSha256": "6330ecc92891fed4d8f0fd83134910c5a821f43e238e1d783b0c7c4286dda550"
+    },
+    {
+      "suite": "Quest283TravelCompatibility",
+      "checks": 721,
+      "scenarios": [
+        "actual-learning-and-quest-order-A-F-35-36",
+        "actual-learning-and-quest-order-A-35-F-36",
+        "actual-learning-and-quest-order-A-35-36-F",
+        "actual-learning-and-quest-order-35-A-F-36",
+        "actual-learning-and-quest-order-35-A-36-F",
+        "actual-learning-and-quest-order-35-36-A-F",
+        "earned-level9-actual-shaolin-atomic-return",
+        "earned-level10-actual-shaolin-atomic-return",
+        "real-basic-quest-chronology",
+        "cold-lesson-quest-history-negatives",
+        "quest-finish-reserves-return-capacity",
+        "ordinary-skill-publication-identity-fences",
+        "actual-owner-expiry-and-runtime-Ready-fences",
+        "real-live-rabbit-exp-before-and-after283-cold",
+        "actual-first-skill-promotion-after-complete283"
+      ],
+      "hostDllSha256": "6330ecc92891fed4d8f0fd83134910c5a821f43e238e1d783b0c7c4286dda550"
+    }
+  ],
+  "builds": [
+    {
+      "phase": "client-04",
+      "name": "FactionTravelClient-build.log",
+      "sha256": "42e7aaeb27ceac9276b506e0eb57f1f1dc9895e19953843ad5a8230ac0220777",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    },
+    {
+      "phase": "client-04",
+      "name": "Quest283Client-build.log",
+      "sha256": "b0ec06bd0191605bb74a58ea2c8cd58d94ee49c0eb4737c6f33f45cab320dd01",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    },
+    {
+      "phase": "client-04",
+      "name": "XuanmingPresenceClient-build.log",
+      "sha256": "0a968c1a91ddd426800eabc1f2b8f3b6a8c4711ed9b2340c4418bdadbd5553b9",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    },
+    {
+      "phase": "client-04",
+      "name": "client-build.log",
+      "sha256": "402a9562fcdc7c381cfe8fe871ed9b94dd136cdd0ccd7dd5e8b3c8ac0bd6c11e",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    },
+    {
+      "phase": "host-02",
+      "name": "FactionTravelHost-build.log",
+      "sha256": "9267f7b0b8076df0a3d7927a700edac62ec1b9c91d54df869a657893eb1dcaf3",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    },
+    {
+      "phase": "host-02",
+      "name": "Quest283HostRegistration-build.log",
+      "sha256": "1514dfe296b3aea023da5923966da60d55bab6ce0be30a86b5829c3e200d06db",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    },
+    {
+      "phase": "host-02",
+      "name": "Quest283TravelCompatibility-build.log",
+      "sha256": "8ea3ebea1ed6f4ee87677499b2bec8d71f96cd0b1f33a9b9c52c138e3e975cb9",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    },
+    {
+      "phase": "host-02",
+      "name": "portable-build.log",
+      "sha256": "ff609de7abbda25130b243f1fdec75f989d9e9594d7d5c05a2f77101c3112163",
+      "zeroWarnings": true,
+      "zeroErrors": true
+    }
+  ],
+  "budgets": {
+    "ownedSessionSampledStopBytes": 3221225472,
+    "diskFloorBytes": 1073741824,
+    "cgroupHardLimitClaim": false,
+    "regressionAndPortableManagedHeapBytes": 268435456,
+    "headlessGodotManagedHeapBytes": 1610612736,
+    "buildManagedHeapBytes": 134217728,
+    "cscManagedHeapBytes": 2147483648,
+    "priorRenderedGuiHostManagedHeapBytes": 1073741824,
+    "priorRenderedGuiGodotManagedHeapBytes": 1610612736
+  },
+  "finalPeaks": {
+    "client04": 2473799680,
+    "host02": 353140736
+  },
+  "finalAllProcessesTerminated": true,
+  "newSdkRunForReleasePreparation": false,
+  "newRenderedGui": false,
+  "priorGui": {
+    "unchangedPresenceResourceReadyAssociationOnly": true,
+    "wholeCurrentClientGuiRerun": false,
+    "continuousGuiPassed": false,
+    "separateColdReturnChecks": 31,
+    "existingNpcInteractions": "Jingyuan return menu; Xuanci genuine282-only predecessor denied by original283 acceptance gate; Xuanming has no interaction capability.",
+    "visualLimit": "Xuanming close view overlaps player and tooltip covers chest. Scene presentation, not a clear unobstructed complete appearance."
+  },
+  "limitations": [
+    "Source release is not feature enablement or deployment.",
+    "Actual final gates consume externally retained genuine histories; private save/auth bodies are excluded. Newly generated random histories need their own validation.",
+    "Entire976 stage includes7 historical excluded source files, absent from all50 finalPDB observations; exact used compiled625 source boundary is recorded.",
+    "User-supplied mapPNG bytes excluded; equivalence to missing original image is unverified.",
+    "No new renderedGUI or Windows/PowerShell execution in release preparation.",
+    "Publisher must independently review exact allowlist and freshly verify base before authorized CAS."
+  ]
+}

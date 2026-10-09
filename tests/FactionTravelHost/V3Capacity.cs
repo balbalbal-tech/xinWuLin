@@ -99,6 +99,12 @@ internal sealed partial class TravelSuite
             Check(FactionTravelPolicy.ReserveBytes(state)==FactionTravelPolicy.ReturnReserveBytes,"away byte reservation included");
             var returned=ApplyBoundary(state,FactionTravelContract.Return);Check(returned.Result.Accepted&&returned.State.AdventurePlayers[id].Position.Map==100,"actual "+section+" reserved return fits");
             Console.WriteLine($"BOUNDARY {section} returned: bytes={OnlineSnapshotCapacity.Bytes(returned.State)}, protected={OnlineSnapshotCapacity.ProtectedBytes(returned.State)}, adventureSection={AdventureCreationService.SectionBytes(returned.State)}");
+            // QA only: the Debug async state machine retains these multi-MiB
+            // fully asserted snapshots across later cases. Drop them after all
+            // assertions; keep the fixed256MiB runtime heap and every scenario.
+            state = null!; denied = default; departed = default; returned = default;
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
         }
         foreach(bool actor in new[]{false,true})
         {

@@ -65,7 +65,7 @@ internal sealed class HostFixture : IAsyncDisposable
     internal string Token="";
     internal string Live => JsonSerializer.Serialize(Host.Store.State,BusinessStore.Json);
     internal byte[] Disk => System.IO.File.ReadAllBytes(File);
-    internal HostFixture(string root,string maps,string save,byte[] input,AuthRequest auth,uint id,long now,bool enabled=true,bool navigation=true,bool lifecycle=false)
+    internal HostFixture(string root,string maps,string save,byte[] input,AuthRequest auth,uint id,long now,bool enabled=true,bool navigation=true,bool lifecycle=false,bool quest283Enabled=false)
     {
         Save=save;File=Path.Combine(save,"business-world.json");Id=id;Auth=auth;Clock=new(now);
         Directory.CreateDirectory(save);if(!OperatingSystem.IsWindows())System.IO.File.SetUnixFileMode(save,UnixFileMode.UserRead|UnixFileMode.UserWrite|UnixFileMode.UserExecute);
@@ -78,7 +78,7 @@ internal sealed class HostFixture : IAsyncDisposable
             StarterTownTeacherGuardPolicy:"new-local-teacher-anti-enthrallment0-v1",NoviceHuntingRoot:R("NoviceHunting"),OrdinaryCraftingRoot:R("OrdinaryCrafting"),
             OrdinaryGrowthRoot:Path.Combine(root,"server-business/ModernLua/data/player-growth"),OrdinaryGrowthExperienceRoot:Path.Combine(root,"server-business/Online/WantedCombat/ExperienceSources"),
             ActiveSkillQaEnabled:true,OrdinaryCombatEnabled:true,OrdinaryStorageEnabled:true,
-            FactionTravelEnabled:enabled,ShaolinNavigationPath:navigation?Path.Combine(R("FactionTravel"),"shaolin-navigation.json.gz"):null),Clock);
+            Quest283Enabled:quest283Enabled,FactionTravelEnabled:enabled,ShaolinNavigationPath:navigation?Path.Combine(R("FactionTravel"),"shaolin-navigation.json.gz"):null),Clock);
     }
     internal async Task<Wire> Login(bool select=true)
     {

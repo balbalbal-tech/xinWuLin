@@ -1,0 +1,198 @@
+{
+  "schema": "xuanming-release-test-source-v1",
+  "files": [
+    {
+      "path": "client/Business/AdventureEnvelope.cs",
+      "role": "production",
+      "sha256": "86914f4e3f6287976c335ce059a021174100e5a19888fad461c0f6729b917770",
+      "bytes": 13750,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "client/Business/FactionTravelAssets.cs",
+      "role": "production",
+      "sha256": "49d1fc9a840479452b768b79a69523a6b3adf563a229092f15082669e9f2e70e",
+      "bytes": 5329,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "client/QA/BusinessMain.XuanmingLiveProbe.cs",
+      "role": "qa",
+      "sha256": "f7aff22cb14743f826e2c80292ca587ed69f1d60a1d6cd2c9144a05bbd4ceecb",
+      "bytes": 19855,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final current-client compilation; executed native presence scene only"
+    },
+    {
+      "path": "client/QA/XuanmingLiveProbe.cs",
+      "role": "qa",
+      "sha256": "1f99b2966001e7630b6e8e008a94f7a9571acdd3433ac4a0ed62b2ebb0fb2310",
+      "bytes": 486,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final current-client compilation; executed native presence scene only"
+    },
+    {
+      "path": "client/QA/XuanmingLiveProbe.tscn",
+      "role": "qa",
+      "sha256": "2e4cac7037dccada96a9815c015747e616742fbbadb2f9c5c6d17eac24c797c4",
+      "bytes": 176,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": false,
+      "scope": "final current-client compilation; executed native presence scene only"
+    },
+    {
+      "path": "client/QA/XuanmingPresenceProbe.cs",
+      "role": "qa",
+      "sha256": "2273cdc9efdf45a36368bfbfd93ecbf29fdcd71c049b5cc4b4d336468f1abe7b",
+      "bytes": 6651,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final current-client compilation; executed native presence scene only"
+    },
+    {
+      "path": "client/QA/XuanmingPresenceProbe.tscn",
+      "role": "qa",
+      "sha256": "bcee3d526ba06168c60ae5861ebe70c0dedf967795ea3a9310a13f2cd397db40",
+      "bytes": 184,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": false,
+      "scope": "final current-client compilation; executed native presence scene only"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.FactionTravel.cs",
+      "role": "production",
+      "sha256": "e486552c3e7439a0ca6f0cc00a53d0ce56cb0d546a8107e6e194b1d25cfce7b2",
+      "bytes": 15772,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "server-business/Online/FactionTravel/XuanmingPresence.cs",
+      "role": "production",
+      "sha256": "b114f8b120832b8ba316e60bd4eb1d06ac39ffa17760953902569c36e7864017",
+      "bytes": 1313,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "tests/FactionTravelHost/Harness.cs",
+      "role": "qa",
+      "sha256": "eab316e95765b2c3658eb4da982ed893e88588b4980e7fa658daf761d86fe2b0",
+      "bytes": 7964,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "tests/FactionTravelHost/Program.cs",
+      "role": "qa",
+      "sha256": "92fd8f37378d30a80b2ba258aac3ea7c4171432fa93a80de7e54093bbd60167e",
+      "bytes": 21127,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "tests/FactionTravelHost/V3Capacity.cs",
+      "role": "qa",
+      "sha256": "50a392307217ec2aa8e098b894694a907b64d8eee5c7d55f82e663077f94663e",
+      "bytes": 10341,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "tests/FactionTravelHost/XuanmingPresenceChecks.cs",
+      "role": "qa",
+      "sha256": "d4cb21238ccbb9db3f9f8d16f4a3708595b10d1983f105e0534a9e0c9a09e6b7",
+      "bytes": 4370,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "tests/XuanmingColdPrep/Program.cs",
+      "role": "qa",
+      "sha256": "b827a32845584596627298e8385567c612fc6e1e5c591414d9675bd2956e9b40",
+      "bytes": 5079,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": false,
+      "scope": "prior real GUI/cold-prep companion; included in stage but not rebuilt/executed by final client04/Host02"
+    },
+    {
+      "path": "tests/XuanmingColdPrep/XuanmingColdPrep.csproj",
+      "role": "qa",
+      "sha256": "d960a2b7eae524a3d9c0ee41bd3ab00e8a267414a332436569ffe1fc60652bc1",
+      "bytes": 497,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": false,
+      "scope": "prior real GUI/cold-prep companion; included in stage but not rebuilt/executed by final client04/Host02"
+    },
+    {
+      "path": "tests/XuanmingGuiHost/Program.cs",
+      "role": "qa",
+      "sha256": "58faebae6b030f656ffcf2cb3328a52c7130f8c71bcc94332240ae6349865c9a",
+      "bytes": 5395,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": false,
+      "scope": "prior real GUI/cold-prep companion; included in stage but not rebuilt/executed by final client04/Host02"
+    },
+    {
+      "path": "tests/XuanmingGuiHost/XuanmingGuiHost.csproj",
+      "role": "qa",
+      "sha256": "3dda6a15935bdf8bcca3d52f21ec2d1f9660ca6984ececf7135ae6d61bb310cf",
+      "bytes": 435,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": false,
+      "scope": "prior real GUI/cold-prep companion; included in stage but not rebuilt/executed by final client04/Host02"
+    },
+    {
+      "path": "tests/XuanmingPresenceClient/Program.cs",
+      "role": "qa",
+      "sha256": "c4a614d939aefc315b9aa64389d090ecfbc92fec1d86a9557a7e55b63e6d12d7",
+      "bytes": 6869,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": true,
+      "scope": "final portable/Host regression"
+    },
+    {
+      "path": "tests/XuanmingPresenceClient/XuanmingPresenceClient.Tests.csproj",
+      "role": "qa",
+      "sha256": "6774485c77129122c88dbf602ff950c4728f83bbb3d02d96dd71434413c302c6",
+      "bytes": 1218,
+      "origin": "final-composition/client-04+host-02 staged input",
+      "inFinalPdb": false,
+      "scope": "Project file actually built in final client04 and Host02; XuanmingPresenceClient executed34 checks in client04 and repeated34 in Host02. Project metadata is not a PortablePDB source document; absence from PDB does not mean not built.",
+      "actualFinalExecution": {
+        "client04BuildLogSha256": "0a968c1a91ddd426800eabc1f2b8f3b6a8c4711ed9b2340c4418bdadbd5553b9",
+        "client04Checks": 34,
+        "client04LogSha256": "105ea4a16ccc4fc6ff3ca0faa4d56181958eaa6c995becb42dc241c7f6e93286",
+        "host02RepeatedPortableChecks": 34,
+        "host02RepeatedChecksCountedAsSeparateSuite": false
+      }
+    },
+    {
+      "path": "tests/XuanmingPresenceValidation/verify_native_matrix.py",
+      "role": "qa-verifier",
+      "sha256": "83f463dfa98c72d2468c2d6494b1f1aee3ee5320e6bad02a2da29acba1c509a7",
+      "bytes": 4137,
+      "origin": "exact verifier imported by final client04 native runner",
+      "inFinalPdb": false,
+      "scope": "Python log identity/hash verifier, not a SDK test"
+    }
+  ],
+  "priorCapacityQa": {
+    "path": "tests/FactionTravelHost/V3Capacity.cs",
+    "beforeSha256": "697d7594caa5bc1352e1b8c3680069f11eb16848bc086833cf92e212d47010a2",
+    "afterSha256": "50a392307217ec2aa8e098b894694a907b64d8eee5c7d55f82e663077f94663e",
+    "change": "Release large clone references and collect only after all original section/global assertions. All original Check calls, boundary data and scenarios retained; 256MiB regression heap unchanged."
+  }
+}

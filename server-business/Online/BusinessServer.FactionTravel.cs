@@ -187,7 +187,8 @@ public sealed partial class BusinessServer
     {
         if(p.Position.Map==204)return AdventureMapCatalog.ShaolinNpcs.Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
             n.Key==FactionTravelContract.JingYuan?_adventureMaps!.CanContactJingYuan(p.Position):_adventureMaps!.CanContactXuanci(p.Position),
-            n.Key==FactionTravelContract.JingYuan||n.Key==FactionTravelContract.XuanCi&&_quest283Enabled)).ToArray();
+            n.Key==FactionTravelContract.JingYuan||n.Key==FactionTravelContract.XuanCi&&_quest283Enabled))
+            .Append(XuanmingPresence.Visible).ToArray();
         var npcs=(_starterStory?.NpcBindingsFor(p.Gender)??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
             _starterStory?.CanContact(p.Position,n.Key)??_adventureNavigation!.CanContact(p.Position,n.Key),_starterStoryEnabled&&_starterStory?.CanOpenNpc(n.Key)==true));
         if(_factionTravelEnabled)

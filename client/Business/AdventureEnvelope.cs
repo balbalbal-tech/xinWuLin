@@ -138,7 +138,7 @@ internal static class AdventureEnvelope
     }
     private static bool NpcsWithinMapBudget(int gsMap, IReadOnlyList<AdventureVisibleNpc> npcs)
     {
-        if (gsMap == 204) return npcs.Count <= 2;
+        if (gsMap == 204) return npcs.Count <= 3;
         if (gsMap != 100) return false;
         int ordinary = npcs.Count(n => n is not null && n.Key != FactionTravelAssets.GuideKey);
         return npcs.Count <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs + 1 && ordinary <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs &&

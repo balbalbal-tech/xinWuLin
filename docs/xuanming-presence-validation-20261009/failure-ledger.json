@@ -1,0 +1,84 @@
+{
+  "finalPhases": [
+    {
+      "phase": "client-01",
+      "status": "failed",
+      "exitCode": 1,
+      "peakObservedOwnedRss": 2244857856,
+      "resultSha256": "ac262681ebbcfcc9458bc6a2e8f9ac3b51a0503d39d5e74beb2aeabd6f86f323"
+    },
+    {
+      "phase": "client-02",
+      "status": "failed",
+      "exitCode": 1,
+      "peakObservedOwnedRss": 1765752832,
+      "resultSha256": "ccae8c169d21440e768db172c6abd565ad7dae08384964ea23c72ddb0aca41e7"
+    },
+    {
+      "phase": "client-03",
+      "status": "phase-clean",
+      "exitCode": 0,
+      "peakObservedOwnedRss": 2492407808,
+      "resultSha256": "25f0333cbe3d903797dc25aa7d50cfc2340b0613d897209c1b3b33cd5a45233c"
+    },
+    {
+      "phase": "client-04",
+      "status": "phase-clean",
+      "exitCode": 0,
+      "peakObservedOwnedRss": 2473799680,
+      "resultSha256": "b97fe06808341841e7cec047e9845951838b7b13c1d1553e674030c8767d6698"
+    },
+    {
+      "phase": "host-01",
+      "status": "failed",
+      "exitCode": 1,
+      "peakObservedOwnedRss": 544813056,
+      "resultSha256": "c1d1b5c453ef036c61226748260de69b34d552a317fb176f7fa84455d98e63d1"
+    },
+    {
+      "phase": "host-02",
+      "status": "phase-clean",
+      "exitCode": 0,
+      "peakObservedOwnedRss": 353140736,
+      "resultSha256": "046a10ef6e068064bff9a21a1eb79d02ce84f56363714af1f299a23f306632db"
+    }
+  ],
+  "retainedFailuresAndIntermediate": [
+    {
+      "phase": "materialization",
+      "result": "failed before SDK",
+      "reason": "Historical helper expected optional bytes field. Execution-only adapter used original stat size; source freeze retained."
+    },
+    {
+      "phase": "client-01",
+      "result": "failed",
+      "reason": "Bounded240s native probe timeout; original project.godot absent from stage. No invented OOM cause."
+    },
+    {
+      "phase": "client-02",
+      "result": "failed",
+      "reason": "Missing originalSkillVisual runtime data; original bytes restored. Failure/leak output retained in original evidence."
+    },
+    {
+      "phase": "client-03",
+      "result": "passed intermediate, not final",
+      "reason": "Two original Ogg inputs added after complete closure audit; client04 reran the final client gates."
+    },
+    {
+      "phase": "host-01",
+      "result": "failed",
+      "reason": "Missing originalHost taskid_status/lifecycle support. Restored58 original files750253B; Host02 reran all three suites."
+    },
+    {
+      "phase": "prior full GUI gui03",
+      "result": "failed whole continuous run",
+      "reason": "3GiB sampled owned RSS exceeded during third-map load; prior real3NPC sub-evidence and separate31-check cold return retained. No continuous full GUI success."
+    },
+    {
+      "phase": "prior first capacity regression",
+      "result": "failed OOM retained",
+      "reason": "256MiB managed regression heap remained unchanged; QA now releases large clone references only after all original assertions."
+    }
+  ],
+  "originalEvidenceIndexSha256": "864c0dfe404518dda7a77bd2a0e02ef567652850579f88c491be6004c69498e4"
+}

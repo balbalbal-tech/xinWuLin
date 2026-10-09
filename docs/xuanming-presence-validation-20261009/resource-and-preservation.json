@@ -1,0 +1,262 @@
+{
+  "originalAssetFilesUnchanged": 2032,
+  "originalAssetInputManifestSha256": "15e0d406a01d47c795751a242c7d4bf6aedf40d3ed938429bc97b87cc31ab6b0",
+  "nativeModelFiles": [
+    {
+      "path": "client/assets/characters/npc_10018.gltf",
+      "sha256": "c08c7d55495f25451f42657087d2580e8758c76b402b46c628bbf8100de06c35",
+      "bytes": 64567,
+      "baseGitBlob": "fa7dea55f496106c40315490f73f98a4bdc598c1"
+    },
+    {
+      "path": "client/assets/characters/npc_10018.bin",
+      "sha256": "a7c04eb35f95720fb1038c91df5cd64a88ed1a9d2e7fc66335dc65032ae2c4d2",
+      "bytes": 128696,
+      "baseGitBlob": "48a3e15716fd22352a93644b0eee9c30fbb4217c"
+    },
+    {
+      "path": "client/assets/characters/textures/5be5095e32e919e3.png",
+      "sha256": "5be5095e32e919e3e03d6b6f118d09f8a754fd9aec901a4091c9407345fdaf5f",
+      "bytes": 23147,
+      "baseGitBlob": "7ead37b35b7f04a887d5989d405bf62a5582060a"
+    },
+    {
+      "path": "client/assets/characters/npc_10048.gltf",
+      "sha256": "d3172132b89b7f963ce636d5ff996da74e0fbbaa615b4cabdf5b45e457636d1b",
+      "bytes": 42140,
+      "baseGitBlob": "998226e7e124cabff6da5930dcfcbbdf4c64a509"
+    },
+    {
+      "path": "client/assets/characters/npc_10048.bin",
+      "sha256": "95f9a705762e369b1831a71bd161277ee6c628017a3d3342e0c27bdd4b717bab",
+      "bytes": 95440,
+      "baseGitBlob": "b0e876aefa90bf80d22221429db0b9cf81ea5123"
+    },
+    {
+      "path": "client/assets/characters/textures/9ce0b1cb1219b544.png",
+      "sha256": "9ce0b1cb1219b54434264ffc2f1b75ee060cbe2526883fb4fc88448dbc620dbb",
+      "bytes": 21008,
+      "baseGitBlob": "ebbd0f6ec4409c699631f6f27f98a11655ab96ed"
+    },
+    {
+      "path": "client/assets/characters/npc_10052.gltf",
+      "sha256": "9cb8103e3797a2115f958828bb29f8cfaeda707d07edf170d9bef5e8d8304c5f",
+      "bytes": 40839,
+      "baseGitBlob": "e111edc146becc51fdbd7684483057c081c4c50f"
+    },
+    {
+      "path": "client/assets/characters/npc_10052.bin",
+      "sha256": "cc23fd576bc519f8622af44fa744f3f004896ac82add14ca4dda1aea2667a35f",
+      "bytes": 86360,
+      "baseGitBlob": "0a9787f925f6668e9e537c53abbfc9ea9ab94f1a"
+    },
+    {
+      "path": "client/assets/characters/textures/bed17843a58ed6a5.png",
+      "sha256": "bed17843a58ed6a58b12198f960108e3ed02f3d98c70847dc72b50b9b11d78a6",
+      "bytes": 18527,
+      "baseGitBlob": "0fcc162190e866d3e6aea8e22de8fbfbb6847ceb"
+    }
+  ],
+  "protectedSources": [
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "group": "main530-skill-feedback",
+      "baseGitBlob": "6a6c406ee0bd22819a1dbdd7cfe2a9c09151265d",
+      "testedSha256": "a055f5331bc7bacbfcee683250269d14ce85811c03cc4a205308ea145c40d327",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "group": "main530-skill-feedback",
+      "baseGitBlob": "13ed2f64289d992e5c58f294a24a38cc67d10c2e",
+      "testedSha256": "461d1c60b075c65d397a6009b107851747eb58ecb25e418a15c0578298dfd2d3",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombatFeedback.cs",
+      "group": "main530-skill-feedback",
+      "baseGitBlob": "d6a1735671357f77181b8eabd23363c5707f4e5e",
+      "testedSha256": "50c0ac8762d5a4f4f1c63c94d421f23c5e956121059aefea0b7e62aa04ac25ee",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryCombat.cs",
+      "group": "main530-skill-feedback",
+      "baseGitBlob": "ee79d05a0f7d008448a5b2ab9f664b2fba8f487c",
+      "testedSha256": "c2f363b7c5193ce91623a2cf23a0077d0293f737de2e27e40f19fe044c659dd6",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/AdventureView.NpcFacing.cs",
+      "group": "audio3ef-production",
+      "baseGitBlob": "71755fd89d8103da7ee336a0c0025f39e14622d9",
+      "testedSha256": "1a4e039283d0f9ab5bcf44b6308b93f9fd916447ed933a5d5f3d01ff929a6880",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/AdventureView.NpcInteractionAudio.cs",
+      "group": "audio3ef-production",
+      "baseGitBlob": "e106c40f055a4c973bec564029e324ec27444019",
+      "testedSha256": "8407f30c63c1eb0d22e0c110eac06ccd2596593f8fe21b34fc8e1f80b04a3725",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "group": "audio3ef-production",
+      "baseGitBlob": "5424edaa6dd99a75a016000e5c0e0ed6f50568b8",
+      "testedSha256": "23f1a6f9b220b11d6f5ce7c8f13f40ec1fd720e5172b7958ff3d8c74d129fab2",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/World/ActorView.NpcFacing.cs",
+      "group": "audio3ef-production",
+      "baseGitBlob": "f4ae17a920f5a94edb51a591cb3bc84a3cb0b6fd",
+      "testedSha256": "a1b10c83cc6173b2b1d29db1bd59950dc3f3c7d1af47b41845397318fd2a43d7",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/World/GameAudio.NpcInteraction.cs",
+      "group": "audio3ef-production",
+      "baseGitBlob": "f0b64d197b97056792b821b70ba59ab8d6cda57e",
+      "testedSha256": "c08505c0b6ca6c308ab60e2117914f513d46420442b9f1002514d20d86401544",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/World/GameAudio.cs",
+      "group": "audio3ef-production",
+      "baseGitBlob": "f7c812c4836cc9defd06ade017a7bea0b5b4ca69",
+      "testedSha256": "7a9d77f2972d244f758bd608794d75c757462e0f33a829cb5bde2a6e37f36dc2",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/AdventureMovementController.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "9fe5dec94a60ed74ea067326df9ab4d3ae00da3e",
+      "testedSha256": "f32c86658c6fcd05f409a9fd39920326d70c46a33bf66165e59b0dba7e83129c",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/AdventureWorldController.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "d64fd717f20a291537dea502138b624c2da89e77",
+      "testedSha256": "056e923994e6ed866b8ef56abc938ed258f8a73fe3f72b28ac089d3bc1fcbf8b",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.NpcApproach.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "a7fb14c69bbc4e6bc2b3ca7ad2aec308f35c3da7",
+      "testedSha256": "3a264c04a8f071274321c880ae12eb9e703eb31f83764918be9a86ce8e9de3ad",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.Quest283.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "07acbbb705f4c6c78f7aa622f4f3c20d78efd596",
+      "testedSha256": "0285cf3268bcd4530cd8ccfad83f5bfe19473595a75a41a78176108276e703de",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.Quest283CommitBarrier.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "cb5518849235a7628ffe2dc0bc7527099e6289cb",
+      "testedSha256": "86dd8f5e7188067a29b139e51c0d8ed27db71c0294555ef15b01c5c194cfda3e",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.Quest283NpcFacing.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "62a54a671101e6088898966ad5a5b7d6cc6d522a",
+      "testedSha256": "9c4b13a305b5cdbef6277e125286b97befdbe0ad5e1c5dc50107f0907f8aca98",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.Quest283Synchronization.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "4b5f18553e76550c46e991137d3e16ae54b133b8",
+      "testedSha256": "f6cb851e07b8c3ddd2dd516cb1d0ff9fbc5d6084b2b1631df25bd4827d4b764d",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "357cc2dd3f41e1e5af343137563661e7e6d7abaf",
+      "testedSha256": "fa5bef169373b651ba75164421ae72327b3a4177201950d8966bc9d839285d5d",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.TaskJournal.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "6f7bfb31ba6d17c0f965c64c0360fcad420ccb39",
+      "testedSha256": "2e23472c131a9ceab62867558653b7d0578e2be5e0acd690c273eb98e14c3fd0",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "d6fb8fe00beaadf90b5b56e29fd41c2a7b691b91",
+      "testedSha256": "47d8339d5deeb9941a451f18bf2afa9af741fb65c6e8388365675d2b8dcfb299",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/FactionTravelAssets.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "75d83fd36b41da00d986594afe6683baed14130b",
+      "testedSha256": "49d1fc9a840479452b768b79a69523a6b3adf563a229092f15082669e9f2e70e",
+      "xuanmingHunk": true
+    },
+    {
+      "path": "client/Business/Quest283Envelope.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "89d8d65961c3a3203f1c9a226ac9869f83daa674",
+      "testedSha256": "7b2ab3c1401d543a93a4126f11d2802294eba1d3b75988cd3b67736657ee30b9",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/Business/StarterStoryEnvelope.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "52a2bed102a2b27669a43477b07b535ae7c480cb",
+      "testedSha256": "285a95c3b53cc5026ed2f5a4812c463d468a7d1fbd9da5c785139f851b60fc9f",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/UI/GameUi.Quest283.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "db2ccda545604e0b6033e44cafb880f250d14d60",
+      "testedSha256": "3d5799410a76d5aca5cd054037ecb34db5bf37a5a1bf7dc1ce7c13c6d30b1eb2",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/UI/GameUi.StarterStory.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "4bac8a2fb60916fadc563a9f741c0a9ac0478455",
+      "testedSha256": "6540c9719c1a15d532ddaf518799cab1050f009c12436508968ca1e518fee8ce",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "client/UI/GameUi.TaskJournal.cs",
+      "group": "approved283-production",
+      "baseGitBlob": "5ce9f3a29efdc8d162c9db4c79104c0cc2176f90",
+      "testedSha256": "d9642ec0177d8e38eea42bcb934626aeba123c99f94cb66578f72d125d5d4abd",
+      "xuanmingHunk": false
+    },
+    {
+      "path": "scripts/Run-BusinessServer.ps1",
+      "group": "approved283-production",
+      "baseGitBlob": "28fda4c313238d3a4efec0cd8d0f6809ff554fdf",
+      "testedSha256": "1ae5cfd29f3f8f66cb9889ee52e74f186b635c3984d5bd958613501a88357a8a",
+      "xuanmingHunk": false
+    }
+  ],
+  "productionReadyUnchangedSha256": "23f1a6f9b220b11d6f5ce7c8f13f40ec1fd720e5172b7958ff3d8c74d129fab2",
+  "clientRuntimeClosureFiles": 11,
+  "hostOriginalRuntimeSupportRestored": 58,
+  "hostOriginalRuntimeSupportBytes": 750253,
+  "resourceDataIdentity": "All source/support inputs other than4 production+15QA+7 historical stage-only sources match actual9ac Git blobs. Resource support was restored without editing source; no native C compilation.",
+  "runtimeOnlyMapTexture": {
+    "includedInPayload": false,
+    "sha256": "130e0e51cc3e02fd556d2a55a5e1d891bf72bd5ebf29df1d11aa230594ce7c79",
+    "originalPixelEquivalenceVerified": false
+  },
+  "assetsOrPngBytesIncluded": false
+}
