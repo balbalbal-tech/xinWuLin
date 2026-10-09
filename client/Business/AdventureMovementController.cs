@@ -22,6 +22,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureMovement()
     {
+        RetirePathMovement();
         CancelNpcApproach();
         RetireOrdinaryCombat(); RetireStarterStory(); RetireStarterTraining(); RetireNoviceHunting(); RetireCombatSkills(); CloseActiveSkills(); RetireOrdinaryGrowth();
         _adventureEpoch++; _inAdventure = false; RetireAdventureWorld();
@@ -30,7 +31,7 @@ public partial class BusinessMain
         _adventureStopQueued = false;
         _adventureClick.Cancel(); _adventure?.Clear(false); _ui?.ResetAdventureWorld();
     }
-    private bool CanSendAdventureMovement(ushort opcode) => _authenticated && !_leaving && _selected != 0 &&
+    private bool CanSendAdventureMovement(ushort opcode) => !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && AdventureEnvelope.PlayerValid(_cachedBusinessState.Adventure) && _pendingAdventureMovement is null &&
         (opcode == AdventureMovementOp.StateRequest || _inAdventure && _adventureMovement is { } movement &&
             movement.CharacterGeneration == _cachedBusinessState.Generation && (opcode == AdventureMovementOp.Stop || movement.Saved));
@@ -46,6 +47,7 @@ public partial class BusinessMain
     private void MoveAdventure(Vec3 destination)
     {
         CancelNpcApproach();
+        if (TryPathMove(destination)) return;
         if (!destination.IsFinite || !CanSendAdventureMovement(AdventureMovementOp.Move) || _adventureMovement is not { } state) return;
         if (_adventureSequence >= long.MaxValue - 1) return;
         var request = new AdventureMoveRequest
@@ -60,6 +62,7 @@ public partial class BusinessMain
     private void StopAdventureMovement()
     {
         CancelNpcApproach();
+        if (TryPathStop()) return;
         if (!_inAdventure || _adventureMovement is null) return;
         if (_pendingAdventureMovement is not null) { _adventureStopQueued = true; return; }
         if (!CanSendAdventureMovement(AdventureMovementOp.Stop) || _adventureSequence >= long.MaxValue - 1) return;

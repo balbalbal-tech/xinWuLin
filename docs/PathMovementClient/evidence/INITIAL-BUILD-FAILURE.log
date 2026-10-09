@@ -1,0 +1,21 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/shared/Jianxia2.Shared.csproj (in 151 ms).
+  Restored /workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj (in 185 ms).
+  Jianxia2.Shared -> /workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/shared/bin/Debug/net8.0/Jianxia2.Shared.dll
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/QA/PathMovementTcpProbe.cs(45,51): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/QA/PathMovementTcpProbe.cs(46,26): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/QA/PathMovementTcpProbe.cs(79,52): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Business/BusinessMain.PathMovement.cs(85,46): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Business/BusinessMain.PathMovement.cs(86,29): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+
+Build FAILED.
+
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/QA/PathMovementTcpProbe.cs(45,51): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/QA/PathMovementTcpProbe.cs(46,26): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/QA/PathMovementTcpProbe.cs(79,52): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Business/BusinessMain.PathMovement.cs(85,46): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Business/BusinessMain.PathMovement.cs(86,29): error CS0104: 'NavigationMesh' is an ambiguous reference between 'Godot.NavigationMesh' and 'Jianxia2.Shared.NavigationMesh' [/workspace/scratch/82170c2f696a/path-client-candidate-20261009/build-tree/client/Jianxia2.Client.csproj]
+    0 Warning(s)
+    5 Error(s)
+
+Time Elapsed 00:01:34.54

@@ -3,8 +3,8 @@ using Jianxia2.Client.World;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
-// A finite original-art view. Only server snapshots can move the avatar; input
-// coordinates are destination intents and never mutate its authoritative state.
+// Original-art view. Snapshots own authority; an explicitly attached, negotiated
+// QA path session may own presentation. Input never writes authoritative state.
 internal partial class AdventureView : Node3D
 {
     // Actors update at priority 0; follow their same-frame rendered transform.
@@ -108,6 +108,7 @@ internal partial class AdventureView : Node3D
     private void ApplyPosition(bool snap = false)
     {
         if (_latest is not { } state || _player is null || _map is null || _camera is null) return;
+        if (HoldPathResetPosition(state)) return;
         _player.ConfigureSnapshotMotion((float)state.Speed);
         _player.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, _self?.Hp <= 0, snap);
         if (snap) { Vector3 focus=ActiveSkillCameraFocus(_player.Position);
@@ -190,6 +191,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        _pathMovement?.Invalidate("view_retired");DetachPathMovement(); _pathResetCursor=null;_pathFatalPose=null;
         ClearActiveSkill();
         ClearStarterTraining(); ClearNoviceHunting();
         _player = null; _map = null; _camera = null; _others.Clear(); _npcs.Clear();

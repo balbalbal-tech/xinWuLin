@@ -65,6 +65,35 @@ public sealed class GameConnection : IDisposable
         catch(Exception e) when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
         {if(!cancel.IsCancellationRequested){Notices.Enqueue("发送失败，连接已关闭");Disconnect(false);}}
     }
+    private readonly object _pathOrder=new();
+    private Task _pathTail=Task.CompletedTask;
+    // Preserve concrete shape and explicit FIFO among path commands/heartbeats.
+    // SemaphoreSlim alone does not promise waiter order. Capture the connection
+    // before queuing so a delayed old command can never enter a new connection.
+    public Task SendPathAsync(PathWireMessage message)
+    {
+        var packet=PathMovementCodec.Encode(message);
+        var client=_client;var cancel=_cancel;int generation=_generation;
+        if(client is null||cancel is null||cancel.IsCancellationRequested)return Task.CompletedTask;
+        lock(_pathOrder)return _pathTail=SendPathAfterAsync(_pathTail.IsCompletedSuccessfully?Task.CompletedTask:_pathTail,client,cancel,generation,packet);
+    }
+    private async Task SendPathAfterAsync(Task prior,TcpClient client,CancellationTokenSource cancel,int generation,Packet packet)
+    {
+        await prior;
+        if(generation!=_generation||cancel.IsCancellationRequested)return;
+        try
+        {
+            await _sendLock.WaitAsync(cancel.Token);
+            try
+            {
+                if(generation==_generation&&!cancel.IsCancellationRequested)
+                    await FrameCodec.WriteAsync(client.GetStream(),packet.Opcode,packet.Payload,cancel.Token);
+            }
+            finally{_sendLock.Release();}
+        }
+        catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
+        {if(generation==_generation&&!cancel.IsCancellationRequested){Notices.Enqueue("路径发送失败，连接已关闭");Disconnect(false);}}
+    }
     public void Disconnect(bool notify=true)
     {
         Interlocked.Increment(ref _generation);

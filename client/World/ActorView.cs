@@ -27,8 +27,15 @@ public partial class ActorView : Node3D
     private Transform3D _originalModelTransform;
     private bool _moving,_initializedPosition;
     private BufferedActorMotion? _snapshotMotion;
+    private Func<double,long,PredictedActorPose>? _predictedMotion;
+    internal readonly record struct PredictedActorPose(Vector3 Position,Vector3 Direction,bool Moving);
+    internal void ConfigurePredictedMotion(Func<double,long,PredictedActorPose> step)
+    { _predictedMotion=step;_snapshotMotion=null;_playing=""; }
+    internal void ClearPredictedMotion()
+    { if(_predictedMotion is null)return;_predictedMotion=null;_snapshotMotion=null;_playing=""; }
+    private bool UsesSourceLocomotion=>_snapshotMotion is not null||_predictedMotion is not null;
     internal void ConfigureSnapshotMotion(float speed)
-    {if(_snapshotMotion is null){_snapshotMotion=new(speed);_playing="";}else _snapshotMotion.SetSpeed(speed);}
+    {if(_predictedMotion is not null)return;if(_snapshotMotion is null){_snapshotMotion=new(speed);_playing="";}else _snapshotMotion.SetSpeed(speed);}
     private readonly Dictionary<ulong,List<Material>> _sourceMaterials = new();
     private readonly Dictionary<ulong,MeshInstance3D> _sourceMeshes = new();
     private readonly Dictionary<string,Node3D> _sockets=new();
@@ -68,6 +75,12 @@ public partial class ActorView : Node3D
     {if(node is AnimationPlayer a)return a;foreach(var child in node.GetChildren()){var found=FindAnimation(child);if(found is not null)return found;}return null;}
     public void UpdateState(Vector3 point,bool moving,bool dead,bool snap=false)
     {
+        if(_predictedMotion is not null)
+        {
+            DesiredPosition=point;
+            if(dead!=Dead){Dead=dead;_actionTime=dead?999:0;Play(dead?"death":"idle");}
+            return; // Authority snapshots cannot also advance predicted presentation.
+        }
         var delta=point-DesiredPosition;
         if(_snapshotMotion is null&&_initializedPosition&&!snap&&delta.LengthSquared()>.00002f){_desiredHeading=Mathf.Atan2(-delta.X,-delta.Z);}
         DesiredPosition=point;_moving=moving;
@@ -79,7 +92,7 @@ public partial class ActorView : Node3D
     {
         string key=definition+"|"+modelPath;
         if(_weaponDefinition==key)return;
-        if(_snapshotMotion is not null)_playing="";
+        if(UsesSourceLocomotion)_playing="";
         if(_weaponAttachment is not null){RemoveSourceNode(_weaponAttachment);_weaponAttachment=null;}
         if(string.IsNullOrEmpty(definition)||_model is null){_weaponDefinition=key;return;}
         var hand=ResolveSourceSocket("$youshou");if(hand is null)throw new InvalidDataException("Original right-hand socket missing");
@@ -212,7 +225,14 @@ public partial class ActorView : Node3D
     public void FacePoint(Vector3 p){var d=p-Position;if(d.LengthSquared()>.001f)_desiredHeading=Mathf.Atan2(-d.X,-d.Z);}
     public override void _Process(double delta)
     {
-        if(_snapshotMotion is not null)
+        if(_predictedMotion is not null)
+        {
+            var pose=_predictedMotion(delta,checked((long)Engine.GetProcessFrames()));
+            Position=pose.Position;_initializedPosition=true;_moving=pose.Moving&&!Dead;
+            if(pose.Direction.LengthSquared()>1e-10f)
+                _heading=_desiredHeading=Mathf.Atan2(-pose.Direction.X,-pose.Direction.Z);
+        }
+        else if(_snapshotMotion is not null)
         {
             var before=Position;var point=_snapshotMotion.Step(delta);Position=new(point.X,point.Y,point.Z);
             var tangent=Position-before;tangent.Y=0;
@@ -236,7 +256,7 @@ public partial class ActorView : Node3D
         // Verified basic_actions body1/2, weapon0: Normal_Stand(0)=k_stand2,
         // Run(3)=k_walk. Preserve independent equipped/training/combat aliases.
         // Default playback 1x remains NEW: original field9/proto.speedWalk are absent.
-        string lookup=_snapshotMotion is not null&&_weaponAttachment is null
+        string lookup=UsesSourceLocomotion&&_weaponAttachment is null
             ? name switch {"idle"=>"locomotion_idle","run"=>"locomotion_run",_=>name}:name;
         var actual=_anim.GetAnimationList().FirstOrDefault(x=>x==lookup||x.EndsWith("/"+lookup,StringComparison.Ordinal));
         if(actual is null)return;_anim.Play(actual,.12);_playing=name;
