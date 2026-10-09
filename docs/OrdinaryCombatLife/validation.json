@@ -1,0 +1,117 @@
+{
+  "status": "candidate-validated-not-published",
+  "baseCommit": "d922f310b4164b2a8e97ba84bfe9db4936822ae1",
+  "productionModified": [
+    "client/Business/BusinessMain.OrdinaryCombat.cs",
+    "client/Business/BusinessMain.ActiveSkills.cs"
+  ],
+  "productionAdded": [
+    "client/Business/OrdinaryCombatLifeFence.cs",
+    "client/Business/BusinessMain.OrdinaryCombatLife.cs"
+  ],
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "green": {
+    "pureFence": 20,
+    "realTcpMainCompact": 41,
+    "realTcpMainNative": 69,
+    "inputFilesRehashed": 469,
+    "inputsSha256": "094e25a1487b348b6a447967741961c6dd81925203ffc308567b7312710f3034"
+  },
+  "red": {
+    "baselineCsFilesMatched": 360,
+    "newProductionFilesAbsent": true,
+    "sameQaBytes": true,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "compactExit": 1,
+    "nativeExit": 1,
+    "expectedFailure": "dead_owner_cannot_reopen_ordinary_state_read"
+  },
+  "originalClientCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "serverChanged": false,
+  "protocolChanged": false,
+  "originalResourcesChanged": false,
+  "gs39Included": false,
+  "fixtureCorrections": [
+    {
+      "run": "green-r1",
+      "issue": "Existing compact probe UI omits its page tree; ordinary-state observer traversed null page. Added explicitly test-only empty compact UI page; native uses unchanged source UI."
+    },
+    {
+      "run": "green-r2",
+      "issue": "Synthetic Changed/Reply clones retained the State RequestId and were correctly rejected. Set RequestId empty for fixture packet contracts; production logic unchanged."
+    }
+  ],
+  "scopes": {
+    "realTcp": true,
+    "realMainIngress": true,
+    "syntheticAuthority": true,
+    "gameServer": false,
+    "nativeOriginalModelsAndClips": true,
+    "visualScreenshots": false,
+    "osMouse": false,
+    "userWindows": false,
+    "oldGsExecuted": false
+  },
+  "limitations": [
+    "No new server death or revival mechanic is implemented.",
+    "Canonical death fixture uses matching player and movement revisions; same-position death and same-revision conflicting HP are explicitly defensive contract cases.",
+    "Only ordinary combat operation/presentation ownership is fenced; world actor pose ordering is unchanged.",
+    "The native run uses the actual source map/models and adapters headlessly; no screenshot or full visual acceptance is claimed."
+  ],
+  "evidence": [
+    {
+      "path": "evidence/fixture-r1-main.log",
+      "sha256": "b3e550a39354de9a7f5bc716eb03a905369ab0ba6ff8a27210f14e88b697d1ae",
+      "bytes": 1543
+    },
+    {
+      "path": "evidence/fixture-r2-main.log",
+      "sha256": "c63a49df1b5bb29d783c7330bc1a1de1a737ab6e3940557b54fc0a472b690dc5",
+      "bytes": 1769
+    },
+    {
+      "path": "evidence/green-build.log",
+      "sha256": "20f4032c9c8e9be01ae236fc36a25739e4dba5860b571e0fe9f00d3e218c3d22",
+      "bytes": 442
+    },
+    {
+      "path": "evidence/green-inputs.json",
+      "sha256": "094e25a1487b348b6a447967741961c6dd81925203ffc308567b7312710f3034",
+      "bytes": 71721
+    },
+    {
+      "path": "evidence/green-main.log",
+      "sha256": "d2f0967157bed80d51fffd6c6132ce4f613c0dfcbfa4f292f3bb8f46b49427b0",
+      "bytes": 2611
+    },
+    {
+      "path": "evidence/green-native.log",
+      "sha256": "6d20f9a1faae1a733fef09997a1535bf20ccdd475033463e2243d247e64132cc",
+      "bytes": 4988
+    },
+    {
+      "path": "evidence/pure-fence.log",
+      "sha256": "82c34ba74badbaceadf5f8ea5432162fe47a86c10bdcf231f40d44fb80b48096",
+      "bytes": 1283
+    },
+    {
+      "path": "evidence/red-build.log",
+      "sha256": "a1abeb7fa83db08b7179ac57e57259fcb429717d82931000584139e27e43f674",
+      "bytes": 669
+    },
+    {
+      "path": "evidence/red-main.log",
+      "sha256": "6099ce99acd46a81c7bc22420e273f9ec94191b022130a56415b119bf8207d06",
+      "bytes": 1131
+    },
+    {
+      "path": "evidence/red-native.log",
+      "sha256": "fd3cdfb96c970a731d414579af0af69db5732639fcfbbd530be3121264ffe426",
+      "bytes": 1465
+    }
+  ]
+}

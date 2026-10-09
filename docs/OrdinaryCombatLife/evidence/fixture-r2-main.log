@@ -1,0 +1,21 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS COMBAT_LIFE_MAIN isolated_real_tcp_connected
+PASS COMBAT_LIFE_MAIN live_baseline_ingress_admitted
+PASS COMBAT_LIFE_MAIN live_owner_can_read_before_death
+PASS COMBAT_LIFE_MAIN canonical_death_world_accepted
+PASS COMBAT_LIFE_MAIN death_retires_active_pending_and_owner
+PASS COMBAT_LIFE_MAIN dead_owner_cannot_reopen_ordinary_state_read
+PASS COMBAT_LIFE_MAIN death_retires_epoch_selection_and_gesture
+PASS COMBAT_LIFE_MAIN late_state_changed_error_and_periodic_ensure_cannot_reopen
+PASS COMBAT_LIFE_MAIN same_revision_alive_world_does_not_revive
+PASS COMBAT_LIFE_MAIN newer_positive_world_releases_death_fence
+PASS COMBAT_LIFE_MAIN revival_requires_fresh_owner_and_new_selection
+PASS COMBAT_LIFE_MAIN live_baseline_ingress_admitted
+PASS COMBAT_LIFE_MAIN same_position_death_also_retires_pending
+PASS COMBAT_LIFE_MAIN same_position_late_alive_projection_cannot_restore
+PASS COMBAT_LIFE_MAIN live_baseline_ingress_admitted
+COMBAT_LIFE_MAIN_FAILED System.InvalidOperationException: validated_skill_owner_death_retires_context
+   at Jianxia2.Client.Business.BusinessMain.<>c__DisplayClass832_0.<RunOrdinaryCombatLifeProbe>g__Check|0(Boolean ok, String name) in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/QA/BusinessMain.OrdinaryCombatLifeProbe.cs:line 17
+   at Jianxia2.Client.Business.BusinessMain.RunOrdinaryCombatLifeProbe(Boolean native) in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/QA/BusinessMain.OrdinaryCombatLifeProbe.cs:line 166
+   at Jianxia2.Client.QA.OrdinaryCombatLifeProbe._Ready() in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/QA/OrdinaryCombatLifeProbe.cs:line 12

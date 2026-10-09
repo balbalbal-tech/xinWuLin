@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS COMBAT_LIFE_MAIN isolated_real_tcp_connected
+COMBAT_LIFE_MAIN_FAILED System.NullReferenceException: Object reference not set to an instance of an object.
+   at Jianxia2.Client.UI.SourcePrefabView.Descendants(Control root)+MoveNext() in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/UI/SourcePrefabView.cs:line 177
+   at System.Linq.Enumerable.ConcatIterator`1.MoveNext()
+   at System.Linq.Enumerable.OfTypeIterator[TResult](IEnumerable source)+MoveNext()
+   at System.Linq.Enumerable.WhereEnumerableIterator`1.MoveNext()
+   at Jianxia2.Client.UI.GameUi.ObserveOrdinaryCombat(OrdinaryCombatState state) in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/UI/GameUi.OrdinaryCombat.cs:line 66
+   at Jianxia2.Client.Business.BusinessMain.<>c__DisplayClass832_0.<<RunOrdinaryCombatLifeProbe>g__Setup|7>d.MoveNext() in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/QA/BusinessMain.OrdinaryCombatLifeProbe.cs:line 78
+--- End of stack trace from previous location ---
+   at Jianxia2.Client.Business.BusinessMain.RunOrdinaryCombatLifeProbe(Boolean native) in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/QA/BusinessMain.OrdinaryCombatLifeProbe.cs:line 121
+   at Jianxia2.Client.QA.OrdinaryCombatLifeProbe._Ready() in /workspace/scratch/82170c2f696a/ordinary-combat-continuity-20261009/tree/client/QA/OrdinaryCombatLifeProbe.cs:line 12

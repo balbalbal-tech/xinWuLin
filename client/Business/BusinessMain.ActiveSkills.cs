@@ -31,7 +31,7 @@ public partial class BusinessMain
     }
     private bool CanSendActiveSkill(ushort op)=>QuanzhouGameplayReady&&_activeSkillOpen&&_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&
         _cachedBusinessState?.CharacterId==_selected&&_adventureMovement is{Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState.Generation&&
-        _pendingAdventureMovement is null&&_pendingActiveSkill is null&&_adventure.IsReady&&
+        _pendingAdventureMovement is null&&_pendingActiveSkill is null&&_adventure.IsReady&&(!_ordinaryActiveSkill||!OrdinaryCombatDeathBlocked)&&
         (op==ActiveSkillOp.StateRequest?(!_ordinaryActiveSkill||HasOrdinaryCombatOwnership):
             _activeSkillState is{Enabled:true,Saved:true,Hp:>0} s&&CurrentActiveSkillTarget(s) is {Lifecycle:"alive"}&&s.PendingCastId.Length==0&&_adventure.ActiveSkillReady&&_activeSkillCooldown.Ready&&
             (_ordinaryActiveSkill?OrdinaryActiveSkillCurrent(s)&&_ordinaryTargetSelected&&s.Gas>=1&&!_ui.ModalOpen&&_pendingNoviceHunting is null&&_pendingStarterStory is null:s.IsolatedQaProfile));
@@ -77,6 +77,7 @@ public partial class BusinessMain
         if(state is not null&&(_ordinaryActiveSkill?!OrdinaryActiveSkillCurrent(state,ordinaryOwnAdvance||ordinaryStageAdvance):state.Enabled&&!state.IsolatedQaProfile))return;
         if(state is not null&&!ActiveSkillEnvelope.AgreesWithHunting(state,_rabbitTrainingState))return;
         if(state is not null&&!ActiveSkillEnvelope.Follows(state,_activeSkillState,_selected,actor.Generation))return;
+        if(_ordinaryActiveSkill&&state is not null&&!_ordinaryCombatLife.AllowsSnapshot(OrdinaryCombatLifeOwner,state.PlayerRevision))return;
         if(reply?.Accepted==true)
         {
             if(state is null||ActiveSkillEnvelope.TargetFor(state,pending!.RabbitTarget) is not{} t||state.NextCastSequence<=pending!.Sequence||t.EntityId!=pending.Target||t.Generation!=pending.TargetGeneration||t.RabbitTarget!=pending.RabbitTarget||!reply.WasReplay&&state.Revision<=pending.Revision)return;
@@ -85,6 +86,7 @@ public partial class BusinessMain
         if(state is not null&&!_activeSkillCooldown.Observe(state))return;
         if(!changed){_pending.Remove(pending!.Id);_pendingActiveSkill=null;}
         if(state is null){RefreshActiveSkillUi("服务器拒绝："+reply?.Code);return;}
+        if(_ordinaryActiveSkill&&ObserveOrdinaryCombatSkillLife(state)){ActiveSkillObservedForQa?.Invoke(state);return;}
         bool baseline=_activeSkillState is null;
         var fresh=state.Events.Where(e=>e.EventId>_activeSkillCursor).ToArray();
         bool gap=!baseline&&state.LastEventId>_activeSkillCursor&&(fresh.Length==0||fresh[0].EventId!=_activeSkillCursor+1||fresh[^1].EventId!=state.LastEventId||fresh.Zip(fresh.Skip(1),(a,b)=>b.EventId==a.EventId+1).Any(x=>!x));
