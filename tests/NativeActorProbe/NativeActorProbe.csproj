@@ -9,4 +9,5 @@
     <Compile Include="$(ProductionRoot)/client/UI/SourceFonts.cs" Link="SourceFonts.cs" />
     <ProjectReference Include="$(ProductionRoot)/shared/Jianxia2.Shared.csproj" />
   </ItemGroup>
+  <ItemGroup><Compile Include="../../client/World/AssetFile.cs" Link="AssetFile.cs" /></ItemGroup>
 </Project>

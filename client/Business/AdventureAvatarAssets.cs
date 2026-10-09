@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+
 using Godot;
 using Jianxia2.Client.World;
 namespace Jianxia2.Client.Business;
@@ -37,10 +37,7 @@ internal static class AdventureAvatarAssets
         foreach(var f in FemaleFiles)
         {
             stop.ThrowIfCancellationRequested();string path=Path.Combine(root,"assets","characters",f.Name);
-            for(string? at=path;at is not null && at.Length>=root.Length;at=Path.GetDirectoryName(at))
-                if((File.GetAttributes(at)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("adventure_avatar_symlink");
-            using var input=new FileStream(path,FileMode.Open,System.IO.FileAccess.Read,FileShare.Read);
-            if(input.Length!=f.Bytes||Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant()!=f.Hash)throw new InvalidDataException("adventure_avatar_hash");
+            _ = AssetFile.Read(root, Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/'), stop);
         }
     }
 }

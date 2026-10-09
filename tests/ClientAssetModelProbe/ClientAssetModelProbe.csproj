@@ -1,0 +1,4 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup><Compile Include="../../client/World/AssetFile.cs" Link="AssetFile.cs" /><Compile Include="../../client/World/SourceModelLoader.cs" Link="SourceModelLoader.cs" /></ItemGroup>
+</Project>

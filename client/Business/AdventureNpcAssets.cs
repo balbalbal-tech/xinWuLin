@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+using Jianxia2.Client.World;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
@@ -32,11 +32,7 @@ internal static class AdventureNpcAssets
         foreach (var file in Files)
         {
             stop.ThrowIfCancellationRequested(); string path = Path.Combine(root, file.Path);
-            for (string? at = path; at is not null && at.Length >= root.Length; at = Path.GetDirectoryName(at))
-                if ((File.GetAttributes(at) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("adventure_npc_symlink_refused");
-            using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            if (input.Length != file.Bytes || Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant() != file.Hash)
-                throw new InvalidDataException("adventure_npc_hash_mismatch");
+            _ = AssetFile.Read(root, Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/'), stop);
         }
     }
     internal static bool NpcValid(AdventureVisibleNpc npc)

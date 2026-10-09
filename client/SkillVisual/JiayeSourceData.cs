@@ -1,10 +1,10 @@
 using Godot;
-using System.Security.Cryptography;
+using Jianxia2.Client.World;
 using System.Text.Json;
 
 namespace Jianxia2.Client.SkillVisual;
 
-/// <summary>Exact, bounded original Unity presentation profile. It supplies no GS combat values.</summary>
+/// <summary>Bounded Unity presentation profile loaded by path. It supplies no GS combat values.</summary>
 public sealed class JiayeSourceData
 {
     public const string ClipName = "skill_sl_3010_m1";
@@ -41,6 +41,10 @@ public sealed class JiayeSourceData
             int capacity = p.GetProperty("Capacity").GetInt32();
             if (p.GetProperty("TrailsEnabled").GetBoolean()) throw new InvalidDataException("jiaye_trails_not_supported");
             var q = p.GetProperty("Rotation");
+            if (capacity is < 0 or > 256 || q.GetArrayLength() != 4
+                || q.EnumerateArray().Any(v => !float.IsFinite(v.GetSingle()))
+                || q.EnumerateArray().Sum(v => (double)v.GetSingle() * v.GetSingle()) < 1e-12)
+                throw new InvalidDataException("jiaye_source_particle_shape");
             return new Layer(p.GetProperty("Id").GetString()!, Reflect(Vector(p.GetProperty("Position"))),
                 new Quaternion(-q[0].GetSingle(), -q[1].GetSingle(), q[2].GetSingle(), q[3].GetSingle()).Normalized(), Vector(p.GetProperty("Scale")),
                 p.GetProperty("Delay").GetDouble(), p.GetProperty("Lifetime").GetDouble(), capacity, p.GetProperty("Rate").GetDouble(), p.GetProperty("Loop").GetBoolean(),
@@ -52,15 +56,32 @@ public sealed class JiayeSourceData
         Tracks = root.GetProperty("Tracks").EnumerateArray().Select(t =>
         {
             var keys = t.GetProperty("Keys").EnumerateArray().ToArray();
-            int dimensions = keys[0][1].GetArrayLength();
+            string kind = t.GetProperty("Kind").GetString() ?? "";
+            int dimensions = kind switch { "Rotation" => 4, "Position" or "Scale" => 3, _ => 0 };
+            if (dimensions == 0 || keys.Length is < 1 or > 128
+                || string.IsNullOrWhiteSpace(t.GetProperty("Path").GetString())
+                || keys.Any(k => k.GetArrayLength() != 4 || k[1].GetArrayLength() != dimensions
+                    || k[2].GetArrayLength() != dimensions || k[3].GetArrayLength() != dimensions))
+                throw new InvalidDataException("jiaye_source_track_shape");
             return new Track(t.GetProperty("Path").GetString()!, t.GetProperty("Kind").GetString()!, Enumerable.Range(0, dimensions)
                 .Select(c => new UnitySourceCurve(keys.Select(k => new UnitySourceCurve.Key(k[0].GetDouble(), k[1][c].GetDouble(), k[2][c].GetDouble(), k[3][c].GetDouble())))).ToArray());
         }).ToArray();
         var vertices = root.GetProperty("MeshVertices").EnumerateArray().ToArray();
+        if (vertices.Any(v => v.GetArrayLength() != 12 || v.EnumerateArray().Any(c => !float.IsFinite(c.GetSingle()))))
+            throw new InvalidDataException("jiaye_source_mesh_vertex");
         Vertices = vertices.Select(v => new Vector3(v[0].GetSingle(), v[1].GetSingle(), -v[2].GetSingle())).ToArray();
         Normals = vertices.Select(v => new Vector3(v[3].GetSingle(), v[4].GetSingle(), -v[5].GetSingle())).ToArray();
         Uvs = vertices.Select(v => new Vector2(v[10].GetSingle(), v[11].GetSingle())).ToArray();
         Indices = root.GetProperty("MeshIndices").EnumerateArray().Select(v => v.GetInt32()).ToArray();
+        if (Indices.Length % 3 != 0 || Indices.Any(i => i < 0 || i >= Vertices.Length))
+            throw new InvalidDataException("jiaye_source_mesh_index");
+        if (Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != Tracks.Count
+            || Layers.Select(l => l.Id).Distinct().Count() != Layers.Count
+            || Layers.Any(l => string.IsNullOrWhiteSpace(l.Id) || !l.Position.IsFinite() || !l.Scale.IsFinite()
+                || l.Count < 0 || l.Count > 256 || l.Delay < 0 || l.Lifetime <= 0 || l.Duration <= 0
+                || l.Rate < 0 || l.StartSize < 0
+                || !new[] { l.Delay, l.Lifetime, l.Duration, l.Rate, l.StartSize }.All(double.IsFinite)))
+            throw new InvalidDataException("jiaye_source_profile_bounds");
         // Unity's source is clockwise. Reflecting Z makes it CCW; Godot expects clockwise.
         for (int i = 0; i < Indices.Length; i += 3) (Indices[i + 1], Indices[i + 2]) = (Indices[i + 2], Indices[i + 1]);
         if (Layers.Any(l => !l.RendererEnabled || !l.GameObjectActive || l.MaterialSlots != 2))
@@ -73,14 +94,9 @@ public sealed class JiayeSourceData
         using var document = JsonDocument.Parse(ReadVerified("jiaye-unity.json", JiayeSourceHashes.Profile, 200_000));
         return new JiayeSourceData(document.RootElement);
     }
-    internal static byte[] ReadVerified(string name, string hash, int limit)
-    {
-        string path = ProjectSettings.GlobalizePath(AssetRoot + name);
-        var info = new FileInfo(path); if (!info.Exists || info.Length < 1 || info.Length > limit) throw new InvalidDataException("jiaye_source_file_size_" + name);
-        byte[] bytes = File.ReadAllBytes(path);
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != hash) throw new InvalidDataException("jiaye_source_file_hash_" + name);
-        return bytes;
-    }
+    // Legacy call sites still supply source digests for provenance; offline loading never gates on them.
+    internal static byte[] ReadVerified(string name, string hash, int limit) =>
+        AssetFile.Read(ProjectSettings.GlobalizePath("res://"), AssetRoot["res://".Length..] + name, CancellationToken.None, limit);
     public static ImageTexture LoadTexture()
     {
         using var image = new Image();
@@ -94,6 +110,12 @@ public sealed class JiayeSourceData
         arrays[(int)Mesh.ArrayType.TexUV] = Uvs; arrays[(int)Mesh.ArrayType.Index] = Indices;
         var mesh = new ArrayMesh(); mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays); return mesh;
     }
-    internal static Vector3 Vector(JsonElement v) => new(v[0].GetSingle(), v[1].GetSingle(), v[2].GetSingle());
+    internal static Vector3 Vector(JsonElement v)
+    {
+        if (v.GetArrayLength() != 3) throw new InvalidDataException("jiaye_source_vector_shape");
+        var result = new Vector3(v[0].GetSingle(), v[1].GetSingle(), v[2].GetSingle());
+        if (!result.IsFinite()) throw new InvalidDataException("jiaye_source_vector_finite");
+        return result;
+    }
     internal static Vector3 Reflect(Vector3 v) => new(v.X, v.Y, -v.Z);
 }

@@ -1,7 +1,6 @@
 using Godot;
 using Jianxia2.Client.Business;
 using Jianxia2.Client.World;
-using System.Security.Cryptography;
 using System.Text.Json;
 namespace Jianxia2.Client.SkillVisual;
 
@@ -12,15 +11,13 @@ public sealed record JiayeImpactPlacement(string Id,Vector3 Offset)
 {
     public const string RawId="jiaye-raw-source-hit1-v1";
     public const string RabbitId="new-gs36-rabbit-hit1-anchor-v1";
-    public const string RabbitConfigSha256="047d0fbdcabe80343d97cbd0f5b44606c5ea0a9e8503403a7ba54c31e953fe65";
     private static readonly Vector3 RabbitOffset=new(0,-.30000004f,.208f);
     private static readonly Vector3 ProjectionUp=new(0,.5f,-.8660254f);
     public static readonly JiayeImpactPlacement Raw=new(RawId,Vector3.Zero);
     public static JiayeImpactPlacement ForRabbit()
     {
-        byte[] bytes=File.ReadAllBytes(ProjectSettings.GlobalizePath("res://SkillVisual/Presentation/jiaye-rabbit-impact-placement-v1.json"));
-        if(bytes.Length>4096||Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()!=RabbitConfigSha256)
-            throw new InvalidDataException("jiaye_rabbit_placement_config_hash");
+        byte[] bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),
+            "SkillVisual/Presentation/jiaye-rabbit-impact-placement-v1.json",CancellationToken.None,4096);
         return ParseRabbitConfiguration(System.Text.Encoding.UTF8.GetString(bytes));
     }
     internal static JiayeImpactPlacement ParseRabbitConfiguration(string text)

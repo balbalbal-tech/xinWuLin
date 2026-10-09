@@ -13,14 +13,20 @@ public static class SourceFonts
     {
         if(Cache.TryGetValue(sourcePath,out var cached))return cached;
         if(!sourcePath.StartsWith("res://assets/",StringComparison.Ordinal)||!(sourcePath.EndsWith(".ttf",StringComparison.OrdinalIgnoreCase)||sourcePath.EndsWith(".otf",StringComparison.OrdinalIgnoreCase)))throw new InvalidDataException("Unsupported source font path: "+sourcePath);
-        byte[] bytes=Godot.FileAccess.GetFileAsBytes(sourcePath);if(bytes.Length==0)throw new InvalidDataException("Missing original font bytes: "+sourcePath);
-        var font=new FontFile{Data=bytes,AllowSystemFallback=false,ResourceName=System.IO.Path.GetFileName(sourcePath)};font.SetMeta("source_font_path",sourcePath);Cache[sourcePath]=font;
+        if(sourcePath[6..].Contains('\\')||sourcePath[6..].Contains(':')||sourcePath[6..].Split('/').Any(part=>part is "" or "." or ".."))throw new InvalidDataException("Unsafe font path: "+sourcePath);
+        // Godot virtual IO also supports resources packed in a PCK.
+        using var input=Godot.FileAccess.Open(sourcePath,Godot.FileAccess.ModeFlags.Read);
+        if(input is null)throw new InvalidDataException("Missing font file: "+sourcePath);
+        ulong length=input.GetLength();if(length==0||length>16*1024*1024)throw new InvalidDataException("Font size limit: "+sourcePath);
+        byte[] bytes=input.GetBuffer((long)length);if((ulong)bytes.Length!=length)throw new InvalidDataException("Incomplete font read: "+sourcePath);
+        Jianxia2.Client.World.AssetFile.Validate(sourcePath,bytes);
+        var font=new FontFile{Data=bytes,AllowSystemFallback=false,ResourceName=System.IO.Path.GetFileName(sourcePath)};font.SetMeta("source_font_path",sourcePath);
         string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();font.SetMeta("source_font_sha256",hash);
-        if(sourcePath==CjkFallbackPath&&hash!=CjkSourceSha256)throw new InvalidDataException("Changed original CJK fallback font");
         // An explicit migration adapter: original UTM metrics remain primary,
         // missing characters use the pinned project's original SimHei bytes.
         // The same SimHei under another path must never fall back to itself.
-        if(hash!=CjkSourceSha256)font.Fallbacks=new Godot.Collections.Array<Font>{Load(CjkFallbackPath)};
+        if(sourcePath!=CjkFallbackPath&&sourcePath!="res://assets/fonts/simhei.ttf")font.Fallbacks=new Godot.Collections.Array<Font>{Load(CjkFallbackPath)};
+        Cache[sourcePath]=font;
         return font;
     }
 }

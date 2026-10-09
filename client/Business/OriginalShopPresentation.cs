@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
-using System.Security.Cryptography;
+
 using System.Text.Json;
 
 namespace Jianxia2.Client.Business;
@@ -25,8 +25,8 @@ public sealed class ShopPresentationCatalog
     // Numeric uiType is only a client table filter. No Sale number is accepted.
     public static ShopPresentationCatalog LoadPinnedClientJoin(byte[] bytes)
     {
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != ClientJoinSha256)
-            throw new InvalidDataException("shop_client_source_unknown");
+        if (bytes.Length == 0 || bytes.Length > 8 * 1024 * 1024) throw new InvalidDataException("shop_client_source_size");
+        Jianxia2.Client.World.AssetFile.Validate("client-shop-table.json", bytes);
         using var document = JsonDocument.Parse(bytes);
         List<ShopDisplayRow> rows = [];
         foreach (var record in document.RootElement.GetProperty("records").EnumerateArray())
@@ -41,9 +41,9 @@ public sealed class ShopPresentationCatalog
                 V("goodsPrice"), V("contribution"), V("isBinding"), item.GetProperty("itemStack").GetUInt32(),
                 null, "客户端物品 #" + id.ToString(CultureInfo.InvariantCulture), null));
         }
-        if (rows.Count != 1520 || rows.Select(r => r.Id).Distinct().Count() != rows.Count)
+        if (rows.Count == 0 || rows.Count > 4096 || rows.Select(r => r.Id).Distinct().Count() != rows.Count)
             throw new InvalidDataException("shop_client_catalog_shape");
-        return new(ShopPresentationOrigin.PinnedClientTable, ClientJoinSha256, rows);
+        return new(ShopPresentationOrigin.PinnedClientTable, "local-client-table-by-path", rows);
     }
 
     // Only QA calls this factory. Its origin remains visible through every

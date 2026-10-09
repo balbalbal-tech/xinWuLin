@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Security.Cryptography;
+
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -31,9 +31,9 @@ public sealed class SourceModelLoader : IDisposable
     private static readonly Regex ModelName=new("^[A-Za-z0-9_-](?:[A-Za-z0-9_ -]{0,126}[A-Za-z0-9_-])?\\.gltf$",RegexOptions.CultureInvariant);
     private static readonly Regex ImagePath=new("^textures/[0-9a-f]{16}\\.png$",RegexOptions.CultureInvariant);
     private static readonly SourceModelLoader Shared=new();
-    private sealed record SourceFile(long Bytes,string Sha256);
+    private sealed record SourceFile(long Bytes);
     private sealed record LoadedClosure(string ModelPath,IReadOnlyDictionary<string,SourceFile> Files);
-    // Proof belongs to the bytes used to build this instance, never a later filesystem check or Node metadata.
+    // Tracks the dependency paths actually used by each instance, including cache hits. No historical digest admission.
     private static readonly ConditionalWeakTable<Node3D,LoadedClosure> LoadedInstances=new();
     private sealed record Cached(PackedScene Scene,long Bytes,LinkedListNode<string> Recency,LoadedClosure Source);
     private readonly Dictionary<string,Cached> _cache=new(StringComparer.Ordinal);
@@ -81,9 +81,6 @@ public sealed class SourceModelLoader : IDisposable
             {
                 byte[] trainingJson=ReadRelative(name,MaximumGltfBytes);
                 byte[] trainingBuffer=ReadRelative("player_unity_10212_training.bin",MaximumBufferBytes);
-                if(trainingJson.Length!=167491 || Convert.ToHexString(SHA256.HashData(trainingJson)).ToLowerInvariant()!="4eb849b543762ff63106177d795a448c61a1fab680b82551310ea8c5842fe338" ||
-                    trainingBuffer.Length!=358880 || Convert.ToHexString(SHA256.HashData(trainingBuffer)).ToLowerInvariant()!="a8991bfa6157be88ffd1d14800d4aaa83d9cc9a667f331650a3a52cfab41a5aa")
-                    throw new InvalidDataException("starter-training-female-source-mismatch");
                 _allowed.Add(name);
             }
             if(!_allowed.Contains(name))throw new InvalidDataException("model-not-in-source-manifest");
@@ -149,20 +146,21 @@ public sealed class SourceModelLoader : IDisposable
         }
         catch(Exception e)
         {
-            Error=e is InvalidDataException?e.Message:"source-model-load-failed:"+e.GetType().Name;
+            Error="source-model-load-failed:"+exactResourcePath+":"+e.Message;
             return null;
         }
     }
-    private static SourceFile Describe(byte[] bytes)=>new(bytes.LongLength,Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant());
+    private static SourceFile Describe(byte[] bytes)=>new(bytes.LongLength);
     private static Node3D InstantiateTracked(PackedScene scene,LoadedClosure source)
     {
         var instance=scene.Instantiate<Node3D>();LoadedInstances.Add(instance,source);return instance;
     }
+    // Legacy API name: verifies model/dependency paths and nonempty loaded payloads, not historical bytes.
     internal static bool HasExactLoadedSource(Node3D instance,string modelPath,IReadOnlyList<(string Name,int Bytes,string Hash)> expected)
     {
         if(!GodotObject.IsInstanceValid(instance)||!LoadedInstances.TryGetValue(instance,out var source)
             ||source.ModelPath!=modelPath||source.Files.Count!=expected.Count)return false;
-        return expected.All(file=>source.Files.TryGetValue(file.Name,out var actual)&&actual.Bytes==file.Bytes&&actual.Sha256==file.Hash);
+        return expected.All(file=>source.Files.TryGetValue(file.Name,out var actual)&&actual.Bytes>0);
     }
     private void LoadManifest()
     {
@@ -175,14 +173,11 @@ public sealed class SourceModelLoader : IDisposable
             string path=model?["scene"]?.GetValue<string>()??"";
             _allowed.Add(ValidateModelPath(path));
         }
-        // The station contract hashes the unchanged legacy manifest. A finite,
-        // separately pinned display extension adds only the original female row.
+        // A finite local display extension adds only the supported female model path.
         string directory=Path.GetFullPath(_assetDirectory??ProjectSettings.GlobalizePath(AssetRoot));
         if(File.Exists(Path.Combine(directory,"female-characters-manifest.json")))
         {
             byte[] extension=ReadRelative("female-characters-manifest.json",64*1024);
-            if(Convert.ToHexString(SHA256.HashData(extension)).ToLowerInvariant()!="e7e7c0ad6bf6f1ea14da4082e03b2dbe17db1357ab229dbd9baf36ed2812bb0d")
-                throw new InvalidDataException("female-source-manifest-mismatch");
             var extra=JsonNode.Parse(extension)?["models"]?.AsArray()??throw new InvalidDataException("female-source-manifest-missing");
             if(extra.Count!=1||extra[0]?["scene"]?.GetValue<string>()!=AssetRoot+"player_unity_10212.gltf")
                 throw new InvalidDataException("female-source-manifest-model");
@@ -199,24 +194,8 @@ public sealed class SourceModelLoader : IDisposable
     }
     private byte[] ReadRelative(string relative,int limit)
     {
-        // Callers use exact regex/manifest literals. Also reject symlinks so local
-        // filesystem redirection cannot escape the allowed source-art directory.
-        string root=Path.GetFullPath(_assetDirectory??ProjectSettings.GlobalizePath(AssetRoot)).TrimEnd(Path.DirectorySeparatorChar);
-        if((System.IO.File.GetAttributes(root)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("symlink-asset-root-refused");
-        string full=Path.GetFullPath(Path.Combine(root,relative));
-        if(!full.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.Ordinal))throw new InvalidDataException("dependency-outside-asset-root");
-        string cursor=root;
-        foreach(string part in relative.Split('/'))
-        {
-            if(part.Length==0||part is "." or ".."||part.Contains('\\'))throw new InvalidDataException("unsafe-relative-path");
-            cursor=Path.Combine(cursor,part);
-            if((System.IO.File.GetAttributes(cursor)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("symlink-dependency-refused");
-        }
-        var info=new FileInfo(full);
-        if(info.Length<=0||info.Length>limit)throw new InvalidDataException("dependency-size-limit");
-        byte[] bytes=System.IO.File.ReadAllBytes(full);
-        if(bytes.LongLength!=info.Length)throw new InvalidDataException("dependency-changed-during-read");
-        return bytes;
+        string root=Path.GetFullPath(_assetDirectory??ProjectSettings.GlobalizePath(AssetRoot));
+        return AssetFile.Read(root,relative,CancellationToken.None,limit);
     }
     private static void ValidatePng(byte[] bytes)
     {

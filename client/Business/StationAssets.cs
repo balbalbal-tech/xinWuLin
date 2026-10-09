@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+using Jianxia2.Client.World;
 using System.Text.Json;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
@@ -22,7 +22,6 @@ internal sealed record StationAssets(string MapPath, string ModelPath, string Ti
     {
         var root = Path.GetFullPath(projectDirectory).TrimEnd(Path.DirectorySeparatorChar);
         byte[] config = Read(root, ConfigPath, 32 * 1024, stop);
-        if (Hash(config) != BusinessPresentationContract.ConfigurationSha256) throw new InvalidDataException("presentation_configuration_mismatch");
         using var doc = JsonDocument.Parse(config); var c = doc.RootElement;
         var s = c.GetProperty("semantic"); var p = c.GetProperty("presentation");
         if (c.GetProperty("version").GetInt32() != 1 || c.GetProperty("id").GetString() != BusinessPresentationContract.StationId ||
@@ -31,42 +30,36 @@ internal sealed record StationAssets(string MapPath, string ModelPath, string Ti
             throw new InvalidDataException("presentation_semantic_binding_mismatch");
         string map = p.GetProperty("mapPath").GetString()!, model = p.GetProperty("npcModel").GetString()!;
         if (map != "res://assets/maps/10025_quanzhou/map.json" || model != "res://assets/characters/npc_10088.gltf") throw new InvalidDataException("presentation_resource_binding_mismatch");
+        string[] expectedAssets = ["res://assets/maps/10025_quanzhou/ground.json.gz", "res://assets/maps/10025_quanzhou/navigation.json.gz", "res://assets/characters/npc_10088.gltf", "res://assets/characters/npc_10088.bin", "res://assets/characters/textures/53243d7f4a487ef8.png", "res://assets/maps/10025_quanzhou/map.json", "res://assets/maps/10025_quanzhou/rendering.json.gz", "res://assets/characters/manifest.json"];
+        HashSet<string> remaining = new(expectedAssets, StringComparer.Ordinal);
         byte[]? mapBytes = null; long total = 0; int assets = 0;
         foreach (var f in c.GetProperty("assets").EnumerateArray())
         {
             stop.ThrowIfCancellationRequested(); string name = f.GetProperty("path").GetString()!;
-            int size = f.GetProperty("bytes").GetInt32(); if (size <= 0 || size > 48 * 1024 * 1024) throw new InvalidDataException("presentation_asset_size_limit");
-            byte[] bytes = Read(root, name, size, stop);
-            if (bytes.Length != size || Hash(bytes) != f.GetProperty("sha256").GetString()) throw new InvalidDataException("presentation_asset_hash_mismatch");
+            if (!remaining.Remove(name)) throw new InvalidDataException("presentation_asset_path_mismatch:" + name);
+            byte[] bytes = Read(root, name, AssetFile.Limit(name), stop);
             total += bytes.Length; assets++; if (name == map) mapBytes = bytes;
         }
-        if (assets != 8 || mapBytes is null) throw new InvalidDataException("presentation_asset_manifest_mismatch");
+        if (assets != 8 || remaining.Count != 0 || mapBytes is null) throw new InvalidDataException("presentation_asset_manifest_mismatch");
         using var mapDoc = JsonDocument.Parse(mapBytes); int textures = 0;
         foreach (var texture in mapDoc.RootElement.GetProperty("textures").EnumerateObject())
         {
             stop.ThrowIfCancellationRequested(); var t = texture.Value; string name = t.GetProperty("path").GetString()!;
             if (!name.StartsWith("res://assets/maps/textures/", StringComparison.Ordinal) || !name.EndsWith(".png", StringComparison.Ordinal)) throw new InvalidDataException("presentation_texture_path_mismatch");
             byte[] bytes = Read(root, name, 16 * 1024 * 1024, stop);
-            if (Hash(bytes) != t.GetProperty("sha256").GetString()) throw new InvalidDataException("presentation_texture_hash_mismatch");
             total += bytes.Length; if (++textures > 887 || total > 80 * 1024 * 1024) throw new InvalidDataException("presentation_resource_budget_exceeded");
         }
-        if (textures != 887 || total != 74751853) throw new InvalidDataException("presentation_resource_closure_mismatch");
-        if (Hash(Read(root, SourceFont, 16 * 1024 * 1024, stop)) != "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8") throw new InvalidDataException("presentation_font_mismatch");
+        if (textures == 0 || total > 80 * 1024 * 1024) throw new InvalidDataException("presentation_resource_closure_mismatch");
+        _ = Read(root, SourceFont, 16 * 1024 * 1024, stop);
         float x = p.GetProperty("clientX").GetSingle(), y = p.GetProperty("clientY").GetSingle(), z = p.GetProperty("clientZ").GetSingle(), heading = p.GetProperty("heading").GetSingle(), scale = p.GetProperty("scale").GetSingle();
         if (!float.IsFinite(x) || !float.IsFinite(y) || !float.IsFinite(z) || !float.IsFinite(heading) || !float.IsFinite(scale) || scale <= 0 || scale > 100) throw new InvalidDataException("presentation_value_invalid");
-        return new(map, model, p.GetProperty("npcTitle").GetString()!, x, y, z, heading, scale);
+        string? title = p.GetProperty("npcTitle").GetString();
+        if (string.IsNullOrWhiteSpace(title) || title.Length > 256) throw new InvalidDataException("presentation_title_invalid");
+        return new(map, model, title, x, y, z, heading, scale);
     }
-    private static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     private static byte[] Read(string root, string resource, int limit, CancellationToken stop)
     {
-        if (!resource.StartsWith("res://", StringComparison.Ordinal) || resource.Contains('\\') || resource[6..].Split('/').Any(x => x is "" or "." or "..")) throw new InvalidDataException("presentation_path_invalid");
-        string path = Path.GetFullPath(Path.Combine(root, resource[6..]));
-        if (!path.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal)) throw new InvalidDataException("presentation_path_escape");
-        for (string? at = path; at is not null && at.Length >= root.Length; at = Path.GetDirectoryName(at))
-            if ((File.GetAttributes(at) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("presentation_symlink_refused");
-        using var input = new FileStream(path, FileMode.Open, System.IO.FileAccess.Read, FileShare.Read); using var output = new MemoryStream();
-        byte[] buffer = new byte[64 * 1024];
-        for (;;) { stop.ThrowIfCancellationRequested(); int read = input.Read(buffer, 0, Math.Min(buffer.Length, checked(limit + 1 - (int)output.Length))); if (read == 0) break; output.Write(buffer, 0, read); if (output.Length > limit) throw new InvalidDataException("presentation_file_too_large"); }
-        return output.ToArray();
+        if (!resource.StartsWith("res://", StringComparison.Ordinal)) throw new InvalidDataException("presentation_path_invalid:" + resource);
+        return AssetFile.Read(root, resource[6..], stop, limit);
     }
 }

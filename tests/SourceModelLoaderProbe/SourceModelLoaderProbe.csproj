@@ -1,4 +1,5 @@
 <Project Sdk="Godot.NET.Sdk/4.6.3">
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><NuGetAudit>false</NuGetAudit><DefaultItemExcludes>$(DefaultItemExcludes);.runs/**</DefaultItemExcludes><ProductionModelLoaderSource Condition="'$(ProductionModelLoaderSource)' == ''">$(MSBuildThisFileDirectory)../../client/World/SourceModelLoader.cs</ProductionModelLoaderSource></PropertyGroup>
   <ItemGroup><Compile Include="$(ProductionModelLoaderSource)" Link="SourceModelLoader.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../../client/World/AssetFile.cs" Link="AssetFile.cs" /></ItemGroup>
 </Project>

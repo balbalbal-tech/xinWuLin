@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+using Jianxia2.Client.World;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
@@ -28,11 +28,7 @@ internal static class StarterTownNpcAssets
         foreach (var f in Files)
         {
             stop.ThrowIfCancellationRequested(); string path = Path.Combine(fullRoot, f.Path);
-            for (string? at = path; at is not null && at.Length >= fullRoot.Length; at = Path.GetDirectoryName(at))
-                if ((File.GetAttributes(at) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("town_npc_symlink_refused");
-            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            if (stream.Length != f.Bytes || Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant() != f.Sha256)
-                throw new InvalidDataException("town_npc_resource_hash");
+            _ = AssetFile.Read(fullRoot, f.Path, stop);
         }
     }
     internal static IReadOnlyList<(string Name, int Bytes, string Hash)> Closure(string model)

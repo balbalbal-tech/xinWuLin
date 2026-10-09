@@ -11,7 +11,6 @@ public sealed record LuohanImpactPlacement(string Id, Vector3 Offset)
     public const string RawId = "raw-source-v1";
     public const string FixedId = "new-monster10001-body-anchor-v1";
     public const string RabbitId = "new-monster10025-hit-anchor-v1";
-    public const string RabbitConfigSha256 = "00d86530951069cabb349e61b1ed44baf6e798975519f32d627591cab829b0d6";
     public const string Setting = "jianxia/presentation/luohan_impact_mode";
     public static readonly LuohanImpactPlacement Raw = new(RawId, Vector3.Zero);
     private static readonly Vector3 ExpectedParentDelta = new(0, .328f, -.56811266f);
@@ -22,9 +21,8 @@ public sealed record LuohanImpactPlacement(string Id, Vector3 Offset)
     // A separately named NEW port adaptation, never the monster10001 body correction.
     public static LuohanImpactPlacement ForRabbit()
     {
-        byte[] bytes = File.ReadAllBytes(ProjectSettings.GlobalizePath("res://SkillVisual/Presentation/luohan-rabbit-impact-placement-v1.json"));
-        if (Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant() != RabbitConfigSha256)
-            throw new InvalidDataException("luohan_rabbit_placement_config_hash");
+        byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"),
+            "SkillVisual/Presentation/luohan-rabbit-impact-placement-v1.json", CancellationToken.None, 4096);
         return ParseRabbitConfiguration(System.Text.Encoding.UTF8.GetString(bytes));
     }
 
@@ -49,7 +47,8 @@ public sealed record LuohanImpactPlacement(string Id, Vector3 Offset)
         string mode = ProjectSettings.GetSetting(Setting, RawId).AsString();
         if (mode == RawId) return Raw;
         if (mode != FixedId) throw new InvalidDataException("luohan_placement_unknown_mode");
-        return ParseConfiguration(File.ReadAllText(ProjectSettings.GlobalizePath("res://SkillVisual/Presentation/luohan-impact-placement-v1.json")));
+        return ParseConfiguration(System.Text.Encoding.UTF8.GetString(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),
+            "SkillVisual/Presentation/luohan-impact-placement-v1.json", CancellationToken.None, 4096)));
     }
 
     internal static LuohanImpactPlacement ParseConfiguration(string text)

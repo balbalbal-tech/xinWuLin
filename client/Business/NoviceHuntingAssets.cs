@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+using Jianxia2.Client.World;
 namespace Jianxia2.Client.Business;
 
 // Original Unity display: entry3719 -> model4099 -> monster_10025. NEW GS scalar-to-display binding.
@@ -25,10 +25,7 @@ internal static class NoviceHuntingAssets
         foreach(var f in Files)
         {
             stop.ThrowIfCancellationRequested();string path=Path.Combine(root,"assets/characters",f.Name);
-            for(string? at=path;at is not null && at.Length>=root.Length;at=Path.GetDirectoryName(at))
-                if((File.GetAttributes(at)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("starter_training_asset_symlink");
-            using var input=File.OpenRead(path);
-            if(input.Length!=f.Bytes || Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant()!=f.Hash)throw new InvalidDataException("starter_training_asset_hash");
+            _ = AssetFile.Read(root, Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/'), stop);
         }
     }
 }

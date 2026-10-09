@@ -1,6 +1,6 @@
 using Godot;
 using Jianxia2.Client.World;
-using System.Security.Cryptography;
+
 
 namespace Jianxia2.Client.SkillVisual;
 
@@ -21,9 +21,7 @@ public static class ActiveSkillMonsterAssets
         string root = ProjectSettings.GlobalizePath("res://assets/characters");
         foreach (var file in Files)
         {
-            using var input = File.OpenRead(Path.Combine(root,file.Name));
-            if (input.Length != file.Bytes || Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant() != file.Hash)
-                throw new InvalidDataException("active_skill_original_monster_source_hash_" + file.Name);
+            _ = AssetFile.Read(root, file.Name, CancellationToken.None);
         }
     }
     public static void VerifyLoaded(ActorView actor)

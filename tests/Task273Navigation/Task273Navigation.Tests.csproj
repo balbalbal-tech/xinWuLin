@@ -15,4 +15,5 @@
     <Compile Include="$(BaselineRoot)/client/Business/CityTourNpcAssets.cs" Link="CityTourNpcAssets.cs" />
     <Compile Include="$(BaselineRoot)/client/Business/StarterTownNpcAssets.cs" Link="StarterTownNpcAssets.cs" />
   </ItemGroup>
+  <ItemGroup><Compile Include="../../client/World/AssetFile.cs" Link="AssetFile.cs" /></ItemGroup>
 </Project>

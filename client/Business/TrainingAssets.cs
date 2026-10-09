@@ -1,4 +1,4 @@
-using System.Security.Cryptography;
+
 using Jianxia2.Client.World;
 namespace Jianxia2.Client.Business;
 
@@ -26,12 +26,7 @@ internal static class TrainingAssets
         {
             stop.ThrowIfCancellationRequested();
             string path = Path.Combine(root, "assets", "characters", file.Name);
-            for (string? at = path; at is not null && at.Length >= root.Length; at = Path.GetDirectoryName(at))
-                if ((File.GetAttributes(at) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("training_symlink_refused");
-            using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            if (input.Length != file.Bytes) throw new InvalidDataException("training_asset_length_mismatch");
-            string hash = Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant();
-            if (hash != file.Hash) throw new InvalidDataException("training_asset_hash_mismatch");
+            _ = AssetFile.Read(root, Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/'), stop);
         }
     }
 }
