@@ -1,0 +1,2173 @@
+{
+  "passed": true,
+  "checks": 64,
+  "labels": [
+    "registered",
+    "created",
+    "legacy_world_with_17_npcs",
+    "legacy_move_before_path",
+    "legacy_stop_before_path",
+    "service_sequence_advanced_independently",
+    "opt_in_qa_negotiated",
+    "npc_entry_ready",
+    "normal_npc_click_sent_path_not_legacy",
+    "path_click_retains_auto_talk_intent",
+    "same_pending_target_deduplicated",
+    "new_target_before_arrival_owns_new_input",
+    "stop_cancels_before_ack_or_world",
+    "stop_confirmed",
+    "late_stop_ack_world_never_opens_old_target",
+    "unavailable_npc_respected_wang-ye-wei",
+    "unavailable_npc_respected_xia-jie",
+    "unavailable_npc_respected_li-feng-shou",
+    "ready_yesou",
+    "auto_menu_yesou",
+    "saved_one_shot_arrival_yesou",
+    "ready_martial-teacher",
+    "auto_menu_martial-teacher",
+    "saved_one_shot_arrival_martial-teacher",
+    "ready_storage",
+    "auto_menu_storage",
+    "saved_one_shot_arrival_storage",
+    "ready_weapons",
+    "auto_menu_weapons",
+    "saved_one_shot_arrival_weapons",
+    "ready_baixiaosheng",
+    "auto_menu_baixiaosheng",
+    "saved_one_shot_arrival_baixiaosheng",
+    "ready_medicine",
+    "auto_menu_medicine",
+    "saved_one_shot_arrival_medicine",
+    "ready_general-store",
+    "auto_menu_general-store",
+    "saved_one_shot_arrival_general-store",
+    "ready_accessories",
+    "auto_menu_accessories",
+    "saved_one_shot_arrival_accessories",
+    "ready_storage-north",
+    "auto_menu_storage-north",
+    "saved_one_shot_arrival_storage-north",
+    "ready_city-guard",
+    "auto_menu_city-guard",
+    "saved_one_shot_arrival_city-guard",
+    "ready_escort",
+    "auto_menu_escort",
+    "saved_one_shot_arrival_escort",
+    "ready_storage-east",
+    "auto_menu_storage-east",
+    "saved_one_shot_arrival_storage-east",
+    "ready_restaurant",
+    "auto_menu_restaurant",
+    "saved_one_shot_arrival_restaurant",
+    "ready_mens-clothing",
+    "auto_menu_mens-clothing",
+    "saved_one_shot_arrival_mens-clothing",
+    "all_17_advertised_capabilities_respected",
+    "no_automatic_quest_transaction",
+    "actual_service_sequence_never_assumed_equal_to_input",
+    "normal_logout"
+  ],
+  "visits": [
+    {
+      "npc": "yesou",
+      "pathInput": 4,
+      "serviceSequence": 6,
+      "revision": 6,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": true,
+          "CanFinish": false,
+          "AcceptCode": "",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_task_not_accepted"
+        }
+      ]
+    },
+    {
+      "npc": "martial-teacher",
+      "pathInput": 5,
+      "serviceSequence": 7,
+      "revision": 25,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "storage",
+      "pathInput": 6,
+      "serviceSequence": 8,
+      "revision": 106,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "weapons",
+      "pathInput": 7,
+      "serviceSequence": 9,
+      "revision": 151,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "baixiaosheng",
+      "pathInput": 8,
+      "serviceSequence": 10,
+      "revision": 207,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "medicine",
+      "pathInput": 9,
+      "serviceSequence": 11,
+      "revision": 310,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "general-store",
+      "pathInput": 10,
+      "serviceSequence": 12,
+      "revision": 355,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "accessories",
+      "pathInput": 11,
+      "serviceSequence": 13,
+      "revision": 427,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "storage-north",
+      "pathInput": 12,
+      "serviceSequence": 14,
+      "revision": 453,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "city-guard",
+      "pathInput": 13,
+      "serviceSequence": 15,
+      "revision": 463,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "escort",
+      "pathInput": 14,
+      "serviceSequence": 16,
+      "revision": 603,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "storage-east",
+      "pathInput": 15,
+      "serviceSequence": 17,
+      "revision": 668,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "restaurant",
+      "pathInput": 16,
+      "serviceSequence": 18,
+      "revision": 756,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    },
+    {
+      "npc": "mens-clothing",
+      "pathInput": 17,
+      "serviceSequence": 19,
+      "revision": 870,
+      "level": 1,
+      "offers": [
+        {
+          "TaskId": 261,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 262,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 263,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 264,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_task_not_accepted"
+        },
+        {
+          "TaskId": 266,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_prerequisite",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 268,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 269,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 270,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 271,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 272,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 273,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 274,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 275,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 276,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 277,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 278,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 279,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 280,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 281,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        },
+        {
+          "TaskId": 282,
+          "CanAccept": false,
+          "CanFinish": false,
+          "AcceptCode": "starter_wrong_npc",
+          "FinishCode": "starter_wrong_npc"
+        }
+      ]
+    }
+  ],
+  "unavailable": [
+    {
+      "npc": "wang-ye-wei",
+      "reason": "InteractionImplemented=false from actual Host"
+    },
+    {
+      "npc": "xia-jie",
+      "reason": "InteractionImplemented=false from actual Host"
+    },
+    {
+      "npc": "li-feng-shou",
+      "reason": "InteractionImplemented=false from actual Host"
+    }
+  ],
+  "scope": "real BusinessMain receive loop/controller input, actual enabled-source Host path, all advertised available NPC menus and explicit unavailable capabilities; no direct incoming injection, no automatic quest or travel transaction, headless"
+}

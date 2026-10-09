@@ -1,0 +1,59 @@
+{
+  "generation": 3,
+  "replaceFaults": 2,
+  "shutdownRefusals": 2,
+  "events": [
+    {
+      "kind": "request",
+      "opcode": 2600,
+      "id": "eb48f5711a6e4da1bec4f16bd85475e0",
+      "generation": 1
+    },
+    {
+      "kind": "request",
+      "opcode": 2609,
+      "id": "3ac7537844db4ed28ca4d06186a3c107",
+      "generation": 1
+    },
+    {
+      "kind": "fault",
+      "phase": "before-heartbeat",
+      "generation": 1
+    },
+    {
+      "kind": "request",
+      "opcode": 2609,
+      "id": "22789d733d654675bcb8f17fefd19139",
+      "generation": 1
+    },
+    {
+      "kind": "request",
+      "opcode": 2600,
+      "id": "ff3dba3e6ac44787b92dca818e0ebc9f",
+      "generation": 2
+    },
+    {
+      "kind": "request",
+      "opcode": 2609,
+      "id": "5880f2021f874a9481a17303f076eb8a",
+      "generation": 2
+    },
+    {
+      "kind": "request",
+      "opcode": 2602,
+      "id": "78b8bfff61854091a2260179fe389b5b",
+      "generation": 2
+    },
+    {
+      "kind": "fault",
+      "phase": "inside-intent",
+      "generation": 2
+    },
+    {
+      "kind": "request",
+      "opcode": 2600,
+      "id": "63eab619899e430f99c1af6e5d13eb77",
+      "generation": 3
+    }
+  ]
+}

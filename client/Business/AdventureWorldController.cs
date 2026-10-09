@@ -35,6 +35,7 @@ public partial class BusinessMain
         if (opcode != AdventureOp.WorldRequest) return;
         _pendingAdventureWorld = id; _pendingAdventureWorldEpoch = _adventureEpoch;
         _pendingAdventureWorldGeneration = _cachedBusinessState!.Generation; _pendingAdventureWorldSession = _adventureMovement!.Session;
+        NpcApproachWorldRequested(id);
     }
     private void RequestAdventureWorld()
     { if (CanSendAdventureWorld()) Send(AdventureOp.WorldRequest, new EmptyRequest()); }
@@ -69,6 +70,7 @@ public partial class BusinessMain
             if (!movement.Saved && ownMovement.Saved) _ui.SetAdventureNotice("位置已重新确认保存");
             if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, ownMovement, _authenticationGeneration);
         }
+        NpcApproachWorldObserved(world);
         _ui.UpdateAdventurePlayer(world.Self);
         StarterStoryMovementObserved();
         StarterTrainingMovementObserved(); NoviceHuntingMovementObserved(); OrdinaryCombatMovementObserved();
@@ -77,6 +79,7 @@ public partial class BusinessMain
     private void AdventureWorldActionFailure(ActionResult result)
     {
         if (result.RequestId != _pendingAdventureWorld || result.RequestOpcode != AdventureOp.WorldRequest || _pendingAdventureWorldEpoch != _adventureEpoch) return;
+        NpcApproachWorldFailed(result.RequestId);
         _pendingAdventureWorld = null; _ui.SetAdventureNotice("世界状态未取得：" + result.Error);
     }
 }

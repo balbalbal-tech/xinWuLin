@@ -1,4 +1,6 @@
+using Godot;
 using Jianxia2.Shared;
+using Jianxia2.Client.World;
 namespace Jianxia2.Client.Business;
 
 public partial class BusinessMain
@@ -8,7 +10,9 @@ public partial class BusinessMain
     // and semantic NPC bindings remain the existing NEW replacement policies.
     private NpcApproachIntent? _npcApproach;
     private sealed record NpcApproachIntent(string Key, uint Character, int Generation,
-        long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination);
+        long Epoch, long Connection, long Authentication, string Session, int GsMap, int ClientMap, long Sequence, Vec3 Destination, NpcPathOwnership? Path = null);
+    private sealed record NpcPathOwnership(PathMovementClientSession Owner,PathBinding Binding,long Input,
+        long WorldSequence,long BaselineServiceSequence,string ConfirmationRequest="",string RouteId="",long ServiceSequence=0,ulong ConfirmationSent=0,long RouteGeneration=0);
     private bool NpcApproachForeignBusy => _pendingStarterStory is not null || _pendingStarterTraining is not null ||
         _pendingNoviceHunting is not null || _pendingOrdinaryGrowth is not null || _pendingOrdinaryStorage is not null ||
         _pendingOrdinaryCrafting is not null || _ordinaryCraftingState?.Pending is not null ||
@@ -30,17 +34,27 @@ public partial class BusinessMain
     {
         if (_npcApproach is { } previous && previous.Key != key) CancelNpcApproach();
         if (!_inAdventure || !_authenticated || _leaving || _ui.Page != "adventure" || _ui.ModalOpen ||
-            NpcApproachMutationBusy || _pendingStarterStory is not null || _pendingAdventureMovement is not null ||
+            PathConnectionFaulted || PathOwnsInput && _pathClient?.Phase != PathClientPhase.Active || NpcApproachMutationBusy || _pendingStarterStory is not null || _pendingAdventureMovement is not null ||
             _adventureMovement is not { Saved: true } movement || _cachedBusinessState is not { } actor ||
             actor.CharacterId != _selected || actor.Generation != movement.CharacterGeneration) return;
         var npc = _adventureWorld?.Npcs.SingleOrDefault(n => n.Key == key && n.InteractionImplemented);
         if (npc is null) return;
-        if (npc.CanContact && !movement.Moving) { CancelNpcApproach(); OpenStarterNpc(key); return; }
+        if (_npcApproach is{Path:{} pendingPath} same && same.Key==key && NpcPathOwnerCurrent(pendingPath) &&
+            pendingPath.Owner.AcceptedInput?.InputSequence!=pendingPath.Input && pendingPath.Owner.LastRejectedInputSequence!=pendingPath.Input)return;
+        if (npc.CanContact && !movement.Moving && (!PathOwnsInput || _pathClient is{} idlePath &&
+            (idlePath.LastInputSequence==0 || idlePath.AuthorityInputSequence==idlePath.LastInputSequence && idlePath.Authority is{Saved:true,Moving:false}))) { CancelNpcApproach(); OpenStarterNpc(key); return; }
         if (!CanSendAdventureMovement(AdventureMovementOp.Move)) return;
+        var pathOwner=PathOwnsInput?_pathClient:null;long beforeInput=pathOwner?.LastInputSequence??0;
         MoveAdventure(npc.Position);
-        if (_pendingAdventureMovement is not { Opcode: AdventureMovementOp.Move }) return;
+        NpcPathOwnership? route=null;
+        if(pathOwner is not null)
+        {
+            if(!ReferenceEquals(pathOwner,_pathClient)||pathOwner.Phase!=PathClientPhase.Active||pathOwner.Binding is not{} binding||pathOwner.LastInputSequence!=beforeInput+1)return;
+            route=new(pathOwner,binding,pathOwner.LastInputSequence,_adventureWorld!.Sequence,movement.LastSequence);
+        }
+        else if (_pendingAdventureMovement is not { Opcode: AdventureMovementOp.Move }) return;
         _npcApproach = new(key, _selected, actor.Generation, _adventureEpoch, _connectionGeneration,
-            _authenticationGeneration, movement.Session, movement.GsMap, movement.ClientMap, _adventureSequence, npc.Position);
+            _authenticationGeneration, movement.Session, movement.GsMap, movement.ClientMap, route is null?_adventureSequence:movement.LastSequence, npc.Position,route);
         _ui.SetAdventureNotice("正在走向" + npc.Name + "，到达后交谈 · 空格取消");
     }
     private void ProcessNpcApproach()
@@ -50,9 +64,30 @@ public partial class BusinessMain
             intent.Character != _selected || intent.Generation != _cachedBusinessState?.Generation ||
             intent.Epoch != _adventureEpoch || intent.Connection != _connectionGeneration ||
             intent.Authentication != _authenticationGeneration || _adventureMovement is not { } movement ||
-            intent.Session != movement.Session || intent.GsMap != movement.GsMap || intent.ClientMap != movement.ClientMap || movement.LastSequence > intent.Sequence || NpcApproachMutationBusy)
+            intent.Session != movement.Session || intent.GsMap != movement.GsMap || intent.ClientMap != movement.ClientMap || intent.Path is null && movement.LastSequence > intent.Sequence || NpcApproachMutationBusy ||
+            _cachedBusinessState?.Adventure?.Hp<=0 || _adventureWorld?.Self is{} self && self.CharacterId==_selected && self.Hp<=0)
         { CancelNpcApproach(); return; }
-        if (_pendingAdventureMovement is not null || movement.LastSequence < intent.Sequence) return;
+        long serviceSequence=intent.Sequence;
+        if(intent.Path is{} path)
+        {
+            if(!NpcPathOwnerCurrent(path)||path.Owner.LastRejectedInputSequence==path.Input){CancelNpcApproach();return;}
+            if(path.Owner.AcceptedInput is not{} accepted||accepted.InputSequence!=path.Input)return;
+            if(path.ServiceSequence==0)
+            {
+                if(path.ConfirmationRequest.Length>0&&unchecked(Time.GetTicksMsec()-path.ConfirmationSent)>=5000)
+                {CancelNpcApproach();_ui.SetAdventureNotice("自动交谈确认超时，请重新选择目标");return;}
+                // Do not borrow an older pending World request. Only a fresh
+                // GUID minted after this accepted input can confirm its service.
+                if(_pendingAdventureWorld is null&&(path.ConfirmationSent==0||unchecked(Time.GetTicksMsec()-path.ConfirmationSent)>=500))RequestAdventureWorld();
+                return;
+            }
+            if(accepted.RouteId!=path.RouteId||accepted.RouteGeneration!=path.RouteGeneration||movement.LastSequence>path.ServiceSequence){CancelNpcApproach();return;}
+            serviceSequence=path.ServiceSequence;
+            if(path.Owner.AuthorityInputSequence!=path.Input||path.Owner.Authority is not{Saved:true,Moving:false} cursor||
+                cursor.PositionRevision!=movement.PositionRevision||cursor.XQ16!=movement.XQ16||cursor.YQ16!=movement.YQ16||
+                (float)cursor.Position.X!=movement.Position.X||(float)cursor.Position.Z!=movement.Position.Z)return;
+        }
+        if (_pendingAdventureMovement is not null || movement.LastSequence < serviceSequence) return;
         if (movement.Code.Length > 0)
         { CancelNpcApproach(); return; }
         // Background read-only growth/world synchronization is common during walking.
@@ -63,7 +98,7 @@ public partial class BusinessMain
         if (_adventureWorld?.Movement is not { } worldMovement || worldMovement.Session != intent.Session ||
             worldMovement.CharacterId != intent.Character || worldMovement.CharacterGeneration != intent.Generation ||
             worldMovement.GsMap != intent.GsMap || worldMovement.ClientMap != intent.ClientMap ||
-            worldMovement.PositionRevision != movement.PositionRevision || worldMovement.LastSequence != intent.Sequence ||
+            worldMovement.PositionRevision != movement.PositionRevision || worldMovement.LastSequence != serviceSequence ||
             worldMovement.Position != movement.Position || worldMovement.Moving || !worldMovement.Saved) return;
         var npc = _adventureWorld.Npcs.SingleOrDefault(n => n.Key == intent.Key && n.InteractionImplemented);
         CancelNpcApproach();
@@ -74,4 +109,35 @@ public partial class BusinessMain
         _ui.SetAdventureNotice("已走到" + npc.Name + "身旁");
         OpenStarterNpc(intent.Key);
     }
+    private bool NpcPathOwnerCurrent(NpcPathOwnership path)=>ReferenceEquals(path.Owner,_pathClient)&&
+        path.Owner.Phase==PathClientPhase.Active&&path.Owner.Binding==path.Binding&&path.Owner.LastInputSequence==path.Input;
+    private void NpcApproachWorldRequested(string id)
+    {
+        if(_npcApproach is not{Path:{} path} intent||path.ServiceSequence!=0||path.ConfirmationRequest.Length!=0||!NpcPathOwnerCurrent(path)||
+            path.Owner.AcceptedInput is not{} accepted||accepted.InputSequence!=path.Input||path.Owner.LastRejectedInputSequence==path.Input)return;
+        _npcApproach=intent with{Path=path with{ConfirmationRequest=id,RouteId=accepted.RouteId,RouteGeneration=accepted.RouteGeneration,ConfirmationSent=Time.GetTicksMsec()}};
+    }
+    private void NpcApproachWorldObserved(AdventureWorldState world)
+    {
+        if(_npcApproach is not{Path:{} path} intent||path.ServiceSequence!=0||world.RequestId.Length==0||world.RequestId!=path.ConfirmationRequest)return;
+        if(!NpcPathOwnerCurrent(path)||path.Owner.AcceptedInput is not{} accepted||accepted.InputSequence!=path.Input||accepted.RouteId!=path.RouteId||accepted.RouteGeneration!=path.RouteGeneration||
+            path.Owner.LastRejectedInputSequence==path.Input){CancelNpcApproach();return;}
+        // This GUID was issued after the accepted input was actually consumed.
+        // Strict World decoding/ownership ran first. Neither FIFO position nor
+        // an unsolicited/old World alone can associate a service sequence.
+        _npcApproach=intent with{Path=path with{ConfirmationRequest=""}};
+        if(world.Sequence<=path.WorldSequence||!world.Saved||world.Movement is not{Saved:true} state||state.CharacterId!=intent.Character||
+            state.CharacterGeneration!=intent.Generation||state.Session!=intent.Session||state.GsMap!=intent.GsMap||state.ClientMap!=intent.ClientMap||
+            state.PositionRevision<accepted.PositionRevision||state.LastSequence<=path.BaselineServiceSequence)return;
+        if(state.Code.Length>0){CancelNpcApproach();return;}
+        bool endpoint=state.Destination.X==(float)accepted.Destination.X&&state.Destination.Z==(float)accepted.Destination.Z;
+        if(!endpoint){CancelNpcApproach();return;}
+        if(!state.Moving&&(path.Owner.AuthorityInputSequence!=path.Input||path.Owner.Authority is not{Saved:true,Moving:false} cursor||
+            cursor.PositionRevision!=state.PositionRevision||cursor.XQ16!=state.XQ16||cursor.YQ16!=state.YQ16))return;
+        _npcApproach=intent with{Path=path with{ConfirmationRequest="",ServiceSequence=state.LastSequence}};
+    }
+
+    private void NpcApproachWorldFailed(string id)
+    {if(_npcApproach is{Path:{} path}&&path.ConfirmationRequest==id)CancelNpcApproach();}
+
 }

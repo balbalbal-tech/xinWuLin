@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "base_commit": "29ae16fc4dfe3f273ab0358a4a9c85e299a81fe1",
+  "production_files": 3,
+  "production_default_enabled": false,
+  "full_client_warnings": 0,
+  "full_client_errors": 0,
+  "actual_main_tcp_checks": 64,
+  "visible_npcs": 17,
+  "available_menus_opened": 14,
+  "explicit_unavailable_npcs": [
+    {
+      "npc": "wang-ye-wei",
+      "reason": "InteractionImplemented=false from actual Host"
+    },
+    {
+      "npc": "xia-jie",
+      "reason": "InteractionImplemented=false from actual Host"
+    },
+    {
+      "npc": "li-feng-shou",
+      "reason": "InteractionImplemented=false from actual Host"
+    }
+  ],
+  "controller_injected_boundary_checks": 159,
+  "legacy_npc_checks": 56,
+  "portable_checks": 9186,
+  "path_engine_tcp_and_injected_checks": 92,
+  "legacy_moving_frames": 432,
+  "legacy_zero_displacement": 0,
+  "legacy_wrong_idle": 0,
+  "main_resync_checks": 17,
+  "main_resync_held_frames": 25,
+  "main_resync_pose_violations": 0,
+  "main_resync_owner_violations": 0,
+  "main_resync_camera_violations": 0,
+  "main_fatal_checks": 51,
+  "main_fatal_frames": 446,
+  "main_fatal_mismatches": 0,
+  "source_inputs_sha256": "5ac9dd8110b100a71d1efd8ca87d5f365faf1321f4a597e2e7d4930a039ebaf4",
+  "listeners_closed": true,
+  "script_groups_exited": true,
+  "scope": "Headless real Godot Main/TCP and ordinary controller calls on exact published 29ae server/client baseline plus this slice. Explicit injected adversarial boundaries are separate. No pointer UI, rendered visual, quest mutation, static transfer or unpublished travel compatibility claim.",
+  "red_scope": "Real Main on 29ae production code; raw failure/build/trace preserved. The red DLL was subsequently replaced by the green build; no archived red binary hash is claimed.",
+  "client_dll_sha256": "408376f63f53edb1c7f096da884b2e8691b9386183811f90e1e39bbfb3870e24",
+  "host_dll_sha256": "84800915516c036ab1571c3b41d84c93093db1863045b20f6263c28245210dbd",
+  "npc_test_host_dll_sha256": "b7711b3de78f1b601771ac043fc284f3ad3c097f9398b2038c73fc4001c42752",
+  "resync_test_host_dll_sha256": "7f694f13eb7941f432e01f32f05407e710894eaf13f60d43fa6e3980dd01ae9e",
+  "cold_test_host_dll_sha256": "02facdf91b8b4877f00679f0a17667be318ddbc7c075c98a36be26e66a541f84",
+  "raw_evidence": [
+    {
+      "path": "BASE-PREIMAGES.json",
+      "sha256": "e10e1efd86591e26524f088b653e533be110bcc05c95f3210453a142a8d5c724"
+    },
+    {
+      "path": "BOUNDARY.log",
+      "sha256": "e755ae10ae00e54b2157d7f1fe8839f541a75eb2619b0fea614112cafb75f95e"
+    },
+    {
+      "path": "BUILD-CLIENT.log",
+      "sha256": "87f1b292068e6de2f9ca1ad06fa8e3869c66aaac35465e1f1670988c69f39e99"
+    },
+    {
+      "path": "BUILD-COLD-HOST.log",
+      "sha256": "48a3e872cd6bf9b5ce4d36b8c4853ce18bd282ef53b136e4491f666cedf419ff"
+    },
+    {
+      "path": "BUILD-NPC-HOST.log",
+      "sha256": "b9290ca5195bc9e44dc771534562f8c7637a250c90358ec67bd1e2150c06431b"
+    },
+    {
+      "path": "BUILD-PORTABLE.log",
+      "sha256": "a457e687ebca94f447bd29905d21399546ce276c12ec2e238bf0df671207a69e"
+    },
+    {
+      "path": "BUILD-RED-CLIENT.log",
+      "sha256": "fdd9f59fe0a712d7a7cc6e8096658bdef63a5f09edc2a4678f27439816bb865b"
+    },
+    {
+      "path": "BUILD-RESYNC-HOST.log",
+      "sha256": "b7df7838fd55462bba3359f8379fb7a21de2c2993b41e31000e50bcfb758536c"
+    },
+    {
+      "path": "CLOSED-LISTENERS.json",
+      "sha256": "c8b4b590bffb588e7759587260084ab2d4263d141a280010b40550db87918228"
+    },
+    {
+      "path": "COLD-HOST.json",
+      "sha256": "65bc4940d28581324429cbff926ded8bec75021f41a849156a087d3a32ad91b9"
+    },
+    {
+      "path": "COLD-STOPPED.json",
+      "sha256": "3609a98dfb6d9b252dc51daa35cda2414a04d3374db9f3ac9f7aeb36d3324ece"
+    },
+    {
+      "path": "COLD.json",
+      "sha256": "2cb8e557ab7331439b9cb6e4262a615679d5975397fedd89f4dd63d128dc9bec"
+    },
+    {
+      "path": "COLD.log",
+      "sha256": "5665cd88fe3701bbc1a20be0574ad64797bcc948d070178e30f3dfbd548b84f8"
+    },
+    {
+      "path": "FIRST-FIXTURE-COUNT.log",
+      "sha256": "950d447f0674d103bbccab40a2ee135b737558d70c7e05cdd1120043a937be85"
+    },
+    {
+      "path": "FIRST-FIXTURE-FAILURE.txt",
+      "sha256": "4fc79a205900775683d78e2374bcee70e1619ce7984dc95fd631a860608b4255"
+    },
+    {
+      "path": "INPUTS.json",
+      "sha256": "5ac9dd8110b100a71d1efd8ca87d5f365faf1321f4a597e2e7d4930a039ebaf4"
+    },
+    {
+      "path": "LEGACY-MOVEMENT.log",
+      "sha256": "47b416ad819dbe00d3afdfefc5954f25d7fe8e3ecf30b3bcddeac758c1a9d2fe"
+    },
+    {
+      "path": "LEGACY-NPC.log",
+      "sha256": "ea6997a8c99f9eb9852ad1a1d82afad644c9ea00324723e60db75ddec84a6e8e"
+    },
+    {
+      "path": "MAIN-TRACE.json",
+      "sha256": "ee30fe78821105c96677f96508754492e5457dca4afceb932b618b4cecc8aa89"
+    },
+    {
+      "path": "MAIN.json",
+      "sha256": "cdff2fa11849b1114ae6d423be5f13756f9af72b29c98eb6b10f9846b44c3126"
+    },
+    {
+      "path": "MAIN.log",
+      "sha256": "36df2a8887175dc079d9fc2cb3f61855bc6e55cfc62d787cb004d2981087ffad"
+    },
+    {
+      "path": "PATH.json",
+      "sha256": "17322867c1c7c1269d915a2ad94c78a739a4844efcc6974018a3a302078d8c67"
+    },
+    {
+      "path": "PATH.log",
+      "sha256": "ac8ec14525689074646625543c5e5b6557ff68862de8b52cae36dddbd290c647"
+    },
+    {
+      "path": "PORTABLE.log",
+      "sha256": "be62a8837ef2df6dc601f0e2de15b24471368219ada35ec87d2dd59645f48407"
+    },
+    {
+      "path": "RED-FAILURE.txt",
+      "sha256": "2cec51ead9453efcab92437f6eceda2a957241c2bccde285462da02f118b173f"
+    },
+    {
+      "path": "RED-MAIN.log",
+      "sha256": "f916cf7d90f3469242410e9564cdaa6fb1509a44186da356d5a444a2c38e4590"
+    },
+    {
+      "path": "RED-TRACE.json",
+      "sha256": "6430bb98e5c9ef8f29e7521fee5b12987156b5b47d51830461c5d719125c9cef"
+    },
+    {
+      "path": "RESYNC-TRACE.json",
+      "sha256": "f86f1d619e95ff2531e028004d022d16880111faa2e84e99de65bd9462b3512f"
+    },
+    {
+      "path": "RESYNC.json",
+      "sha256": "a1f73b025ea84e546969ca9e1f2ba2cd54671fc1d67d83240c1bfa5a8d2ea1dd"
+    },
+    {
+      "path": "RESYNC.log",
+      "sha256": "ad45ee08169686ee815b43b65adfe00c10130afe592c0e21612fae8867a88d07"
+    }
+  ]
+}

@@ -5,6 +5,11 @@ namespace Jianxia2.Client.World;
 public enum PathClientPhase { Disabled, Negotiating, Active, NeedsAuthority }
 public enum PathClientRecovery { None, Legacy, FreshAuthority, ConnectionRequired }
 
+// Read-only receipt for controller action ownership. It carries no mutable route
+// array and deliberately does not invent a legacy movement service sequence.
+public sealed record PathInputAcceptance(long InputSequence,string RouteId,long RouteGeneration,
+    PathPoint Destination,long PositionRevision);
+
 /// <summary>
 /// NEW transport/presentation owner. No timer, task, renderer or store is hidden
 /// here: the main-thread owner supplies monotonic time and a bounded transport.
@@ -37,6 +42,9 @@ public sealed class PathMovementClientSession
     // Immutable saved idle snapshot actually used to create this prediction
     // origin. A newer World cannot vouch for an older Begin's origin.
     public AdventureMovementState? ActivationAuthority {get;private set;}
+    public PathInputAcceptance? AcceptedInput {get;private set;}
+    public long AuthorityInputSequence {get;private set;}
+    public long LastRejectedInputSequence {get;private set;}
     public PathAuthorityCursor? Authority {get;private set;}
     public PathAuthorityCursor? ResetCursor {get;private set;}
     public PathBinding? Binding=>_fence?.Binding;
@@ -56,7 +64,7 @@ public sealed class PathMovementClientSession
                 GsMap=state.GsMap,ClientMap=state.ClientMap,Coordinates=PathMovementLimits.Coordinates,NavigationSemantics=_semantics}};
         PathMovementCodec.Validate(request);
         _fence=new(request);_adapter=new(_mesh,_fence,new(state.Position.X,0,state.Position.Z),state.Speed);_negotiation=request;
-        ActivationAuthority=state;Authority=null;ResetCursor=null;_heartbeats.Clear();_commands.Clear();_acknowledgedInput=0;PredictionFrozen=false;Reason="";Recovery=PathClientRecovery.None;_lease=5000;
+        ActivationAuthority=state;AcceptedInput=null;AuthorityInputSequence=LastRejectedInputSequence=0;Authority=null;ResetCursor=null;_heartbeats.Clear();_commands.Clear();_acknowledgedInput=0;PredictionFrozen=false;Reason="";Recovery=PathClientRecovery.None;_lease=5000;
         _began=_lastAlive=_lastAuthority=_lastHeartbeat=Now();Phase=PathClientPhase.Negotiating;
         Send(request);return Phase==PathClientPhase.Negotiating;
     }
@@ -75,9 +83,13 @@ public sealed class PathMovementClientSession
         if(Phase!=PathClientPhase.Active||_adapter is null||_fence is null)return false;
         if(message is PathHeartbeatAck ack&&!_heartbeats.Contains(ack.RequestId))return false;
         if(!_adapter.Apply(message))return false;
+        if(message is PathAccepted acceptedInput)
+            AcceptedInput=new(acceptedInput.InputSequence,acceptedInput.RouteId,acceptedInput.RouteGeneration,acceptedInput.Destination,acceptedInput.Cursor.PositionRevision);
+        if(message is PathRejected rejectedInput)
+        {LastRejectedInputSequence=Math.Max(LastRejectedInputSequence,rejectedInput.InputSequence);if(AcceptedInput?.InputSequence==rejectedInput.InputSequence)AcceptedInput=null;}
         long now=Now();_lastAlive=now;
         PathAuthorityCursor? cursor=message switch{PathServerMessage server=>server.Cursor,PathRejected rejected=>rejected.Cursor,PathReset reset=>reset.Cursor,_=>null};
-        if(cursor is not null){Authority=cursor;_lastAuthority=now;PredictionFrozen=false;}
+        if(cursor is not null){AuthorityInputSequence=message is PathServerMessage owned?owned.InputSequence:message is PathRejected denied?denied.InputSequence:0;Authority=cursor;_lastAuthority=now;PredictionFrozen=false;}
         if(message is PathReset pathReset){ResetCursor=pathReset.Cursor;Authority=pathReset.Cursor;}
         if(message is PathServerMessage s)_acknowledgedInput=Math.Max(_acknowledgedInput,s.InputSequence);
         if(message is PathRejected r)_acknowledgedInput=Math.Max(_acknowledgedInput,r.InputSequence);
@@ -144,14 +156,14 @@ public sealed class PathMovementClientSession
     }
     public void Invalidate(string reason,PathClientRecovery recovery=PathClientRecovery.FreshAuthority)
     {
-        _adapter?.Invalidate();Phase=_allowed?PathClientPhase.NeedsAuthority:PathClientPhase.Disabled;PredictionFrozen=true;Reason=reason;
+        AcceptedInput=null;_adapter?.Invalidate();Phase=_allowed?PathClientPhase.NeedsAuthority:PathClientPhase.Disabled;PredictionFrozen=true;Reason=reason;
         Recovery=Recovery==PathClientRecovery.ConnectionRequired?Recovery:_allowed?recovery:PathClientRecovery.None;
         if(Recovery==PathClientRecovery.ConnectionRequired){Authority=null;ResetCursor=null;}
     }
     private void Send(PathWireMessage message)
     {
-        if(message is PathStop){_commands.Clear();}
-        if(message is PathIntent intent)_commands[intent.RequestId]=(PathMovementOp.Intent,intent.InputSequence);
+        if(message is PathStop){AcceptedInput=null;_commands.Clear();}
+        if(message is PathIntent intent){AcceptedInput=null;_commands[intent.RequestId]=(PathMovementOp.Intent,intent.InputSequence);}
         if(message is PathStop stop)_commands[stop.RequestId]=(PathMovementOp.Stop,stop.InputSequence);
         try{_send(message);}catch{Invalidate("send_failed");throw;}
     }
