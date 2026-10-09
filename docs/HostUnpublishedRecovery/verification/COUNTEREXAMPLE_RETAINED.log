@@ -1,0 +1,9 @@
+Unhandled exception. System.InvalidOperationException: FAIL retained retry false-continue latches at same tick boundary
+   at RecoverySuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Program.cs:line 15
+   at RecoverySuite.RetainedRetryBoundary(Byte[] first, Int64 learnedAt) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/RetainedRetry.cs:line 52
+   at RecoverySuite.RetainedRetryBoundary(Byte[] first, Int64 learnedAt) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/RetainedRetry.cs:line 56
+   at RecoverySuite.Lessons() in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Lessons.cs:line 62
+   at RecoverySuite.Scenario(String label, Func`1 action) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Program.cs:line 17
+   at RecoverySuite.Run() in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Program.cs:line 33
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Program.cs:line 8
+   at Program.<Main>(String[] args)

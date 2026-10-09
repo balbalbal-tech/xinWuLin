@@ -13,6 +13,7 @@ public sealed partial class BusinessServer
     private Task? _lifecycleTick;
     internal WantedLifecycleService? WantedLifecycle=>_wantedLifecycle;
     internal Action? BeforeLifecycleTick{get;set;}
+    internal Action? AfterLifecycleTickBoundaryForTest{get;set;}
     internal async Task WaitForBackgroundExit()
     {
         Task[] tasks;lock(_gate){if(!_started)throw new InvalidOperationException("not_started");tasks=new[]{_accept,_lifecycleTick}.OfType<Task>().ToArray();}
@@ -42,50 +43,75 @@ public sealed partial class BusinessServer
                     if(_disposed)break;
                     try
                     {
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         BeforeLifecycleTick?.Invoke();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         SweepAdventurePaths();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_starterStory?.Faulted==true)throw new InvalidOperationException("starter_commit_contract_failed");
                         if(_ordinaryCrafting?.Faulted==true)throw new InvalidOperationException("craft_commit_contract_failed");
                         if(_ordinaryGrowth?.Faulted==true)throw new InvalidOperationException("ordinary_growth_commit_contract_failed");
                         PruneOrdinaryGrowthRetries();
                         if(!RetryHostWholeProposals())continue;
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         PublishActiveSkillMutations();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_activeSkills is not null&&!_activeSkills.Checkpoint())continue;
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_combatSkills?.Faulted==true)throw new InvalidOperationException("combat_incomplete_source_slice");
                         if(_combatSkills is not null&&!_combatSkills.Checkpoint())continue;
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         // Let the owning movement tick retain its dirty actor set
                         // until recovery is published; a separate pre-checkpoint
                         // would silently consume the Saved=false→true notification.
                         TickAdventure(AuthenticatedWorldOwners());
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         PublishAdventurePaths();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_adventureMovement is not null&&!_adventureMovement.IsSaved)continue;
                         if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!RetryLegacySourceCheckpoints())continue;
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint())continue;
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint())continue;
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_playerGrowth is not null&&!_playerGrowth.Checkpoint())continue;
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         TickOrdinaryCrafting();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_ordinaryCrafting?.Faulted==true)throw new InvalidOperationException("craft_commit_contract_failed");
                         TickOrdinaryGrowth();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_ordinaryGrowth?.Faulted==true)throw new InvalidOperationException("ordinary_growth_commit_contract_failed");
                         if(_ordinaryGrowth is not null&&!_ordinaryGrowth.IsSaved)continue;
                         var recovered=_wantedRecovery?.ResumePending()??[];
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         foreach(uint actor in recovered)PublishRecoveryChanged(actor);
                         foreach(uint actor in _playerGrowth?.ResumePending()??[])PublishGrowthResumeChanged(actor);
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!AllBusinessSaved)continue;
                         // Earlier committed death precedes saved arrivals and
                         // later deadlines, including the first poll after restart.
                         var changed=(_wantedLifecycle?.DispatchPendingDeaths()??[]).ToHashSet();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         changed.UnionWith(ReplayWantedMapEntries());
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         changed.UnionWith(_wantedLifecycle?.TickDue()??[]);
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         var onlineOwners=AuthenticatedWorldOwners();
                         TickActiveSkills();
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_activeSkills is not null&&!_activeSkills.IsSaved)continue;
                         TickCombatSkills(onlineOwners);
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_combatSkills is not null&&!_combatSkills.IsSaved)continue;
                         foreach(uint actor in _playerGrowth?.Tick(onlineOwners)??[])PublishGrowthChanged(actor);
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_playerGrowth is not null&&!AllBusinessSaved)continue;
                         var combatChanged=_wantedWorld?.Tick(onlineOwners).ToHashSet() ?? [];
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         var deaths=_wantedLifecycle?.DispatchPendingDeaths()??[];
+                        if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         changed.UnionWith(deaths);combatChanged.UnionWith(deaths);combatChanged.UnionWith(changed);
                         foreach(uint actor in changed)PublishLifecycleChanged(actor);
                         foreach(uint actor in combatChanged)PublishCombatChanged(actor);
@@ -93,6 +119,14 @@ public sealed partial class BusinessServer
                         PublishOrdinaryGrowthRetryRecovery();
                     }
                     catch(Exception ex){fault=ExceptionDispatchInfo.Capture(ex);}
+                    finally
+                    {
+                        // Also covers every early continue and source exception.
+                        // A retained whole retry can fault and return false before
+                        // the explicit post-operation check is reached.
+                        ObserveUnpublishedRecovery();
+                        AfterLifecycleTickBoundaryForTest?.Invoke();
+                    }
                 }
                 // Keep exception unwinding and cancellation callbacks outside the mutex.
                 fault?.Throw();
@@ -144,6 +178,7 @@ public sealed partial class BusinessServer
         lock(_gate)
         {
             ObjectDisposedException.ThrowIf(_disposed,this);
+            if(ObserveUnpublishedRecovery())return new(false,false,"business_cold_reload_required",null,null);
             if(!_store.State.Gameplay.Actors.TryGetValue(actorId,out var actor)||!_store.State.Characters.ContainsKey(actorId))
                 throw new InvalidOperationException("unknown_or_unowned_actor");
             if(_store.State.AdventurePlayers.ContainsKey(actorId))return new(false,AllBusinessSaved,"adventure_position_authority_required",null,null);

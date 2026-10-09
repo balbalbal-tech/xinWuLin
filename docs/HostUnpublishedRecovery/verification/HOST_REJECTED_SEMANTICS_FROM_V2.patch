@@ -1,0 +1,55 @@
+--- a/server-business/Online/BusinessServer.cs
++++ b/server-business/Online/BusinessServer.cs
+@@ -508,15 +508,8 @@
+         internal readonly long Id=id;internal readonly TcpClient Client=client;internal readonly NetworkStream Stream=client.GetStream();internal readonly CancellationTokenSource Stop=new();
+         private readonly TaskCompletionSource _close=new(TaskCreationOptions.RunContinuationsAsynchronously);
+         private readonly Channel<OutboundFrame> _out=Channel.CreateBounded<OutboundFrame>(64);private int _queuedBytes,_cachedBytes,_recoveryMode;
+-        private readonly object _sendGate=new();
+         internal bool RecoveryResponseSent;
+-        internal void EnterRecoveryMode()
+-        {
+-            // Serializes the fatal latch with the exact start of each socket write.
+-            // The writer never takes the host gate and never awaits under this gate.
+-            lock(_sendGate)Volatile.Write(ref _recoveryMode,1);
+-            ClearReplies();Capture?.Clear();
+-        }
++        internal void EnterRecoveryMode(){Volatile.Write(ref _recoveryMode,1);ClearReplies();Capture?.Clear();}
+         internal string? Account,TokenHash;internal uint? Character;internal long Window,AuthWindow;internal int Count,AuthAttempts;internal List<byte[]>? Capture;internal readonly Dictionary<string,Cached> Replies=[];
+         // Dictionary enumeration is not FIFO after removals: a new entry can reuse
+         // the oldest entry's storage slot and be evicted by the next request. Long
+@@ -552,16 +545,7 @@
+                     await beforeWrite(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
+                     if(Volatile.Read(ref _recoveryMode)!=0&&!frame.RecoverySafe)continue;
+                     await afterCheck(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
+-                    ValueTask write;
+-                    lock(_sendGate)
+-                    {
+-                        // The optimistic check above is NOT the send authority.
+-                        // Starting the write and entering recovery share this gate;
+-                        // once started, bytes are in flight and cannot be recalled.
+-                        if(_recoveryMode!=0&&!frame.RecoverySafe)continue;
+-                        write=Stream.WriteAsync(frame.Bytes,ct);
+-                    }
+-                    await write;
++                    await Stream.WriteAsync(frame.Bytes,ct);
+                 }
+                 finally{Interlocked.Add(ref _queuedBytes,-frame.Bytes.Length);}
+             }
+--- a/server-business/Online/BusinessServer.Lifecycle.cs
++++ b/server-business/Online/BusinessServer.Lifecycle.cs
+@@ -119,14 +119,7 @@
+                         PublishOrdinaryGrowthRetryRecovery();
+                     }
+                     catch(Exception ex){fault=ExceptionDispatchInfo.Capture(ex);}
+-                    finally
+-                    {
+-                        // Also covers every early continue and source exception.
+-                        // A retained whole retry can fault and return false before
+-                        // the explicit post-operation check is reached.
+-                        ObserveUnpublishedRecovery();
+-                        AfterLifecycleTickBoundaryForTest?.Invoke();
+-                    }
++                    finally{AfterLifecycleTickBoundaryForTest?.Invoke();}
+                 }
+                 // Keep exception unwinding and cancellation callbacks outside the mutex.
+                 fault?.Throw();

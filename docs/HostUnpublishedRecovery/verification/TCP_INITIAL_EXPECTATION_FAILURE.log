@@ -1,0 +1,12 @@
+PASS whole-after-replace-reads-cache-mutations-safe-exit-cold
+PASS second-after-replace-reads-cache-mutations-safe-exit-cold
+PASS queued-pre-fault-state-frame-suppressed
+Unhandled exception. System.InvalidOperationException: FAIL same paid intent retries once
+   at RecoverySuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/host-unpublished-gate-20261009/tree/tests/HostUnpublishedRecovery/Program.cs:line 15
+   at RecoverySuite.OrdinaryDirty() in /workspace/scratch/82170c2f696a/host-unpublished-gate-20261009/tree/tests/HostUnpublishedRecovery/Program.cs:line 121
+   at RecoverySuite.OrdinaryDirty() in /workspace/scratch/82170c2f696a/host-unpublished-gate-20261009/tree/tests/HostUnpublishedRecovery/Program.cs:line 125
+   at RecoverySuite.OrdinaryDirty() in /workspace/scratch/82170c2f696a/host-unpublished-gate-20261009/tree/tests/HostUnpublishedRecovery/Program.cs:line 125
+   at RecoverySuite.Scenario(String label, Func`1 action) in /workspace/scratch/82170c2f696a/host-unpublished-gate-20261009/tree/tests/HostUnpublishedRecovery/Program.cs:line 17
+   at RecoverySuite.Run() in /workspace/scratch/82170c2f696a/host-unpublished-gate-20261009/tree/tests/HostUnpublishedRecovery/Program.cs:line 34
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/host-unpublished-gate-20261009/tree/tests/HostUnpublishedRecovery/Program.cs:line 8
+   at Program.<Main>(String[] args)

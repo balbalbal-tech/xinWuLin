@@ -1,0 +1,10 @@
+Unhandled exception. System.InvalidOperationException: Sequence contains no matching element
+   at System.Linq.ThrowHelper.ThrowNoMatchException()
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source, Func`2 predicate)
+   at RecoverySuite.RetainedRetryBoundary(Byte[] first, Int64 learnedAt) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/RetainedRetry.cs:line 13
+   at RecoverySuite.RetainedRetryBoundary(Byte[] first, Int64 learnedAt) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/RetainedRetry.cs:line 46
+   at RecoverySuite.Lessons() in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Lessons.cs:line 62
+   at RecoverySuite.Scenario(String label, Func`1 action) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Program.cs:line 17
+   at RecoverySuite.Run() in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Program.cs:line 33
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/review-quest283-counterexamples-v2-20261009/host-old-semantics/tests/HostUnpublishedRecovery/Program.cs:line 8
+   at Program.<Main>(String[] args)
