@@ -172,11 +172,12 @@ internal sealed partial class StarterTownSuite
     }
     private async Task StorageCapacity(TrainingHostFixture f,TrainingHostWire c,uint id,long originalLoaf)
     {
-        // Positive capacity arrangement is 24 actual recipe1 scheduler completions,
+        // Positive capacity arrangement is one genuinely issued seed item plus 23
+        // actual recipe1 scheduler completions,
         // never a fabricated item template, imported completed quest, or balance grant.
         var loaves=new List<long>{originalLoaf};for(int i=1;i<24;i++)loaves.Add(await CraftActualLoaf(f,c,id,testPending:i==1));
         var state=await StorageOpen(c);foreach(long item in loaves)state=await Transfer(f,c,StorageIntent(state,item,true));
-        Check(state.Stored.Count==24&&state.Stored.Select(x=>x.InstanceId).Distinct().Count()==24,"all24 storage slots backed by distinct actual craft receipts");
+        Check(state.Stored.Count==24&&state.Stored.Select(x=>x.InstanceId).Distinct().Count()==24,"all24 storage slots backed by distinct actual issuer receipts");
         long sourceReward=state.Depositable.First().InstanceId;
         await Reject(f,c,OrdinaryStorageOp.Transfer,StorageIntent(state,sourceReward,true),"storage_full");
         var p=f.Host.Store.State.AdventurePlayers[id];var bag=p.Inventory.BagSlots.ToList();
@@ -220,8 +221,8 @@ internal sealed partial class StarterTownSuite
         Check(state.Stored.Count==0&&loaves.All(item=>p.Inventory.BagSlots.Contains(item)),"all24 genuine stored items drained with no512receipt lockout");
         await Reject(f,c,OrdinaryStorageOp.Transfer,StorageIntent(state,originalLoaf,true),"storage_history_capacity");
         Check(p.OrdinaryStorage!.Receipts.Count==512,"no eviction or513th receipt");
-        File.WriteAllText(Path.Combine(report,"storage-capacity-boundary.json"),JsonSerializer.Serialize(new{passed=true,initiallyOccupied=24,attemptedCycleLimit=244,rejectedDepositAttempt=blockedAttempt,finalReceiptCount=512,finallyStored=state.Stored.Count,all24Returned=true,positiveArrangement="actual distinct completed crafting receipts",fullBagArrangement="reversible rejection-only slot fault"},new JsonSerializerOptions{WriteIndented=true}));
-        Console.WriteLine("PASS full24 genuine craft-backed box, negative-only full bag, and actual512 receipt bound");
+        File.WriteAllText(Path.Combine(report,"storage-capacity-boundary.json"),JsonSerializer.Serialize(new{passed=true,initiallyOccupied=24,attemptedCycleLimit=244,rejectedDepositAttempt=blockedAttempt,finalReceiptCount=512,finallyStored=state.Stored.Count,all24Returned=true,positiveArrangement=p.HeadgearUse?.GrantedInstanceId==originalLoaf?"one exact issued fixed headgear plus23 actual completed crafting receipts":"24 actual completed crafting receipts",fullBagArrangement="reversible rejection-only slot fault"},new JsonSerializerOptions{WriteIndented=true}));
+        Console.WriteLine("PASS full24 genuine issuer-backed box, negative-only full bag, and actual512 receipt bound");
     }
     private Task StorageTampering(TrainingHostFixture f,uint id)
     {

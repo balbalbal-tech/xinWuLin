@@ -7,6 +7,7 @@ internal sealed partial class StarterTownSuite
 {
     private const string FixtureExportEnvironment = "JX2_HEADGEAR_EARNED_FIXTURE_DIR";
     private string? fixtureExport;
+    private bool ContinueAfterFixtureExport=>fixtureExport is not null&&Environment.GetEnvironmentVariable("JX2_HEADGEAR_EARNED_FIXTURE_CONTINUE_TESTS")=="1";
     private const UnixFileMode PrivateDirectoryMode = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
     private const UnixFileMode PrivateFileMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
 

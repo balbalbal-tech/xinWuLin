@@ -251,7 +251,7 @@ public partial class GameUi
         }
         if(item.Genre==0&&item.Detail==103)tip.SetText("$itemDes","NEW固定基础，暂不装备\n等级8 负重5 耐久25\n源外防12 内防4，均未生效");
         if (!StarterCanEquip(item))
-        { tip.SetText("$itemFlagInfo", item.Genre == 0 ? "装备暂未开放" : "使用暂未开放"); return; }
+        { tip.SetText("$itemFlagInfo", item.Genre==0&&item.Detail==103 ? "NEW可存仓 · 暂不装备" : item.Genre == 0 ? "装备暂未开放" : "使用暂未开放"); return; }
         var action = tip.CloneSubtree(template, grid); bool equip = item.EquipmentSlot == 0; TextIn(action, "$name", equip ? "装备" : "卸下");
         var button = FirstButton(action) ?? throw new InvalidDataException("starter_source_item_button"); button.Name = "StarterEquipItem_" + item.InstanceId;
         button.Pressed += () => { if (_starterBusy || !ReferenceEquals(context, _starterInventoryContext)) return; StarterStoryEquipmentRequested?.Invoke(context, item, equip); tip.QueueFree(); _sourceItemTip = null; };

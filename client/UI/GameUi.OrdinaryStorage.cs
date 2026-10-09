@@ -144,6 +144,9 @@ public partial class GameUi
     {
         (1,1,1,"fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812")=>"UI_Item:food_001a0",
         (2,1,2,"3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3")=>"UI_Item:coll_002a0",
+        // Display-only reuse of already verified icons; admission is server owned.
+        (0,103,2,"d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439")=>"UI_Item:man1_cap_002a0",
+        (0,103,38,"d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439")=>"UI_Item:fm1_cap_002a0",
         _=>null
     };
     private void OrdinaryStorageModalClosing()

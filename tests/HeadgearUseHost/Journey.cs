@@ -21,12 +21,12 @@ internal sealed partial class StarterTownSuite
             else if (fixtureExport is not null)
                 foreach (string gender in new[] { "male", "female" }) await Journey(gender, gender == "male");
             else await Task.WhenAll(Journey("male",true),Journey("female",false));
-            if(fixtureExport is not null){WriteFixtureExportReport();return;}
+            if(fixtureExport is not null&&!ContinueAfterFixtureExport){WriteFixtureExportReport();return;}
             File.WriteAllText(Path.Combine(report,"report.json"),JsonSerializer.Serialize(new {passed=true,reconstruction=true,assertions,movements,movementTicks,committedHits,committedDeaths,
                 authority="Fresh real TCP registration/create/select and actual ordinary261–282,10rabbit deaths,5tail pickup+consumption, recipe1 craft-to282; actual281 bag consumed once to NEW fixed-base cap, storage-before-use and cold replay per gender; no imported state or completed-task grants",capacityArrangement="same occupied input cell reused; full-bag positive and exact overweight guard not reached by genuine current item domain",globalGameClaim=false,
                 sourceCommit="5988037fa7f800370581c30c23d3b12a37655a9c",through278Experience=1110,earnedThrough282Experience=2930,maleAfterManualLevel10Experience=358,malePotential=28,femaleUseAtLevel1=args.Length!=4||args[3]=="female",through282Copper=900,task3359=20,
                 unknownActions=new[]{7001,7002,7003},unknownPolicy="starter274-unresolved-actions-v1",teamPolicy="new-ordinary-owned-solo-team-v1",
-                teacherGuardPolicy="new-local-teacher-anti-enthrallment0-v1",originalGsExecuted=false,originalStoryLuaExecuted=false,pinnedGrowthLuaExecuted=true,skill20Granted=false,godotExecuted=false,genders=args.Length==4?new[]{args[3]}:new[]{"male","female"},legacyMigrationGender="female",storagePolicy="new-ordinary-storage279-24-singleton-v1",storageTransfers,coldStorageReplays,storageCapacity=24,storageHistoryLimit=512,storageTests=false,headgearTests=true},new JsonSerializerOptions{WriteIndented=true}));
+                teacherGuardPolicy="new-local-teacher-anti-enthrallment0-v1",originalGsExecuted=false,originalStoryLuaExecuted=false,pinnedGrowthLuaExecuted=true,skill20Granted=false,godotExecuted=false,genders=args.Length==4?new[]{args[3]}:new[]{"male","female"},legacyMigrationGender="female",storagePolicy="new-ordinary-storage279-24-singleton-v1",storageTransfers,coldStorageReplays,storageCapacity=24,storageHistoryLimit=512,storageTests=true,headgearTests=true,headgearStorageTests=true},new JsonSerializerOptions{WriteIndented=true}));
             Console.WriteLine($"PASS NEW fixed-base HeadgearUseHost {assertions} assertions; {movements} movements; {committedDeaths} actual273 deaths");
         }
         finally{Directory.Delete(temporary,true);}
@@ -137,7 +137,7 @@ internal sealed partial class StarterTownSuite
             if(fixtureExport is not null){await WalkNpc(f,c,"storage");await VerifyFixtureReady(f,c);}
             clock=f.Clock.GetTimestamp();
         }
-        if(fixtureExport is not null){ExportEarnedFixture(gender,save,credentials,character,clock);return;}
+        if(fixtureExport is not null){ExportEarnedFixture(gender,save,credentials,character,clock);if(!ContinueAfterFixtureExport)return;}
         await HeadgearJourney(gender,save,credentials,character,clock);
         Console.WriteLine("PASS "+gender+" fresh ordinary261–282 and real earned headgear use with cold restart");
     }

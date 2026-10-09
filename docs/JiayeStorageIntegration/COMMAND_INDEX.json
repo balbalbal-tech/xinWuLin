@@ -1,0 +1,185 @@
+{
+  "schema": "merged-command-label-index-v1",
+  "basis": "Mapping of actually executed commands from the retained serial invocations; path arguments normalized. Per-run snapshots/receipts were captured at execution time.",
+  "commands": {
+    "focused-tcp-r1": [
+      "dotnet",
+      "tests/JiayeStorageIntegration/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "<repository>",
+      "<verified-maps>",
+      "<fresh-report>"
+    ],
+    "gs36-tcp-r1": [
+      "dotnet",
+      "tests/JiayeSecondLesson/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "<repository>",
+      "<verified-maps>",
+      "<fresh-report>"
+    ],
+    "gs36-tcp-r2": [
+      "dotnet",
+      "tests/JiayeSecondLesson/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "<repository>",
+      "<verified-maps>",
+      "<fresh-report>"
+    ],
+    "legacy-wire-r1": [
+      "dotnet",
+      "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.dll",
+      "<fresh-result.json>"
+    ],
+    "storage-tcp-r1": [
+      "dotnet",
+      "tests/HeadgearUseHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "<repository>",
+      "<verified-maps>",
+      "<fresh-report>"
+    ],
+    "client-import-r1": [
+      "godot-mono",
+      "--headless",
+      "--editor",
+      "--path",
+      "client",
+      "--import",
+      "--quit"
+    ],
+    "male-native-r1": [
+      "python3",
+      "tests/HeadgearStorageClient/run_live.py",
+      "<fresh-output>",
+      "<caller-tools.json>",
+      "<private-earned-male-fixture>",
+      "--lease-granted"
+    ],
+    "female-native-r1": [
+      "python3",
+      "tests/HeadgearStorageClient/run_live.py",
+      "<fresh-output>",
+      "<caller-tools.json>",
+      "<private-storage-only-female-fixture>",
+      "--lease-granted"
+    ],
+    "female-full-flag-init-r1": [
+      "python3",
+      "tests/HeadgearStorageClient/initialize_combat_world.py",
+      "<fresh-proof-output>",
+      "<caller-tools.json>",
+      "<private-earned-female-fixture>",
+      "<fresh-private-initialized-fixture>",
+      "--lease-granted"
+    ],
+    "female-native-r2": [
+      "python3",
+      "tests/HeadgearStorageClient/run_live.py",
+      "<fresh-output>",
+      "<caller-tools.json>",
+      "<private-initialized-female-fixture>",
+      "--lease-granted"
+    ],
+    "gs36-native-r1": [
+      "python3",
+      "tools/jiaye-visual/run_live.py",
+      "<fresh-output>",
+      "<caller-tools.json>",
+      "<private-earned-old35-fixture>",
+      "--lease-granted"
+    ],
+    "gs36-visual-r1": [
+      "godot-mono",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "client",
+      "res://SkillVisual/QA/JiayeUnityVisualAcceptance.tscn"
+    ],
+    "old35-ui-r1": [
+      "godot-mono",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "client",
+      "res://QA/OrdinaryCombatUiChecks.tscn"
+    ],
+    "storage-controller-r1": [
+      "godot-mono",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "client",
+      "res://QA/OrdinaryStorageBoundaryProbe.tscn"
+    ],
+    "storage-layout-r1": [
+      "godot-mono",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "client",
+      "res://QA/OrdinaryStorageLayoutProbe.tscn"
+    ],
+    "focused-build-r1": [
+      "dotnet",
+      "build",
+      "tests/JiayeStorageIntegration/JiayeStorageIntegration.Tests.csproj",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-nodeReuse:false",
+      "--nologo"
+    ],
+    "focused-build-r2": [
+      "dotnet",
+      "build",
+      "tests/JiayeStorageIntegration/JiayeStorageIntegration.Tests.csproj",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-nodeReuse:false",
+      "--nologo"
+    ],
+    "gs36-build-r1": [
+      "dotnet",
+      "build",
+      "tests/JiayeSecondLesson/JiayeSecondLesson.Tests.csproj",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-nodeReuse:false",
+      "--nologo"
+    ],
+    "legacy-wire-build-r1": [
+      "dotnet",
+      "build",
+      "tests/JiayeLegacyWire/JiayeLegacyWire.Tests.csproj",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-nodeReuse:false",
+      "--nologo"
+    ],
+    "storage-build-r1": [
+      "dotnet",
+      "build",
+      "tests/HeadgearUseHost/OrdinaryStorageHost.Tests.csproj",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-nodeReuse:false",
+      "--nologo"
+    ],
+    "client-build-r1": [
+      "dotnet",
+      "build",
+      "client/Jianxia2.Client.csproj",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-nodeReuse:false",
+      "--nologo"
+    ]
+  },
+  "environmentContract": {
+    "nativeAndMaps": "Caller-verified rebuilt native library and original maps hash, as captured by each execution.",
+    "privateExports": [
+      "JIAYE_PRIVATE_FIXTURE_DIR and JX2_MERGED_STORAGE_FIXTURE_DIR for focused merged suite",
+      "JX2_HEADGEAR_EARNED_FIXTURE_DIR with JX2_HEADGEAR_EARNED_FIXTURE_CONTINUE_TESTS=1 for serial both-gender storage suite"
+    ],
+    "native": "Existing authorized native display and exclusive execution lease; no new virtual display. Native wrappers passed JIAYE_VISUAL_QA_OUTPUT/JIAYE_VISUAL_RENDER, ORDINARY_COMBAT_UI_OUTPUT and ORDINARY_STORAGE_LAYOUT_OUTPUT to fresh output directories."
+  }
+}

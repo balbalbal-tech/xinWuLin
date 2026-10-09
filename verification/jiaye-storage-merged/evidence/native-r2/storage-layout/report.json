@@ -1,0 +1,81 @@
+{
+  "Passed": true,
+  "Scope": "Component-only synthetic state; not live progression",
+  "Checks": [
+    "source_title_stays_in_original200x60_titlebar",
+    "all_241_original_nodes_retained",
+    "original_three_panel_geometry_unchanged",
+    "original_35_warehouse_cells_retained",
+    "original_5_by_7_92pixel_spacing",
+    "11_unavailable_cells_visibly_labeled",
+    "main_and_middle_canonical_items_accessible",
+    "unsupported_owned_stack_visible_and_disabled",
+    "stored_item_is_withdrawable",
+    "unknown_icon_name_draws_above_original_slot",
+    "same_snapshot_action_context",
+    "same_snapshot_action_context",
+    "first_and_middle_page_bind_actual_ids",
+    "retired_page_callback_cannot_transfer_new_page_item",
+    "last_page_exposes_slot63_without_extra_slots",
+    "same_snapshot_action_context",
+    "last_page_keeps_canonical_slot63_identity",
+    "same_snapshot_action_context",
+    "withdraw_action_bound_to_server_id",
+    "pending_disables_repeat_and_page_changes",
+    "stale_snapshot_disables_transfer",
+    "source_previous_arrow_restores_middle_page",
+    "retired_state_callback_cannot_transfer_replaced_item",
+    "held_pointer_cannot_change_identity_after_refresh",
+    "unsupported_original_control_disabled_$inBtn",
+    "unsupported_original_control_disabled_$outBtn",
+    "unsupported_original_control_disabled_$repairBtn",
+    "unsupported_original_control_disabled_$lockBtn",
+    "unsupported_original_control_disabled_$changePWBtn",
+    "unsupported_password_and_currency_forms_closed",
+    "no_fake_currency_balances",
+    "temporary24_policy_visible",
+    "visible_target_OrdinaryStorageDepositSlot_0",
+    "visible_target_OrdinaryStorageSecondarySlot_0",
+    "visible_target_OrdinaryStorageWithdrawSlot_0",
+    "visible_target_OrdinaryStorageBagNext"
+  ],
+  "Controls": [
+    {
+      "Name": "OrdinaryStorageDepositSlot_0",
+      "Bounds": [
+        999.1717,
+        252.0387,
+        67.4325,
+        67.4325
+      ]
+    },
+    {
+      "Name": "OrdinaryStorageSecondarySlot_0",
+      "Bounds": [
+        607.6725,
+        247.38113,
+        67.4325,
+        67.4325
+      ]
+    },
+    {
+      "Name": "OrdinaryStorageWithdrawSlot_0",
+      "Bounds": [
+        102.17175,
+        179.56201,
+        67.4325,
+        67.4325
+      ]
+    },
+    {
+      "Name": "OrdinaryStorageBagNext",
+      "Bounds": [
+        931.8,
+        684.2419,
+        52.5,
+        52.5
+      ]
+    }
+  ],
+  "Display": "headless"
+}

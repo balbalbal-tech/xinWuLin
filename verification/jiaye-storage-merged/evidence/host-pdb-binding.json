@@ -1,0 +1,1021 @@
+{
+  "success": true,
+  "scope": "Current source bytes checked against compiler-embedded portable-PDB checksums, with PE CodeView and deterministic PDB SHA256 checksum linkage. Only the20-byte PDB content-ID field is zeroed for the deterministic checksum. This is not an execution-time pre/post snapshot.",
+  "dll": {
+    "path": "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+    "sha256": "dc3dfd4e7f3e5cc9f278810723786758dc0725c89ed48574d52f9e2615dd9d74"
+  },
+  "pdb": {
+    "path": "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.pdb",
+    "sha256": "df4c79cde3ad2575d8448c2bea94ffcba29d901feb4b7644a7411623883d84b6",
+    "codeViewLinked": true,
+    "peDeterministicChecksumVerified": true,
+    "deterministicChecksum": "0686c01f2fc4b2473c4b8f1b00a57c4ed25d63d94c260f7314b0041116532669"
+  },
+  "physicalProjectDocuments": 143,
+  "documents": [
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillArithmetic.cs",
+      "bytes": 3909,
+      "pdbChecksum": "dbb66b5fbaf38d78b7316e3d27affb0fe263e537066adeecfebc2392c10d86a6",
+      "currentChecksum": "dbb66b5fbaf38d78b7316e3d27affb0fe263e537066adeecfebc2392c10d86a6",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillModels.cs",
+      "bytes": 3999,
+      "pdbChecksum": "82ad712eedcd1dda87205c311382aa8a03075c0581deac2a735cf0bdc01b1eb7",
+      "currentChecksum": "82ad712eedcd1dda87205c311382aa8a03075c0581deac2a735cf0bdc01b1eb7",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+      "bytes": 16115,
+      "pdbChecksum": "702e9cde9eeee1fb98f7adb5c5e14db425a908595c483710cd591c85536e004c",
+      "currentChecksum": "702e9cde9eeee1fb98f7adb5c5e14db425a908595c483710cd591c85536e004c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanValidation.cs",
+      "bytes": 19925,
+      "pdbChecksum": "68a90a5a8fad1630146adfe6138bcb37613e15bc83ef92b22aa3d37d00ace188",
+      "currentChecksum": "68a90a5a8fad1630146adfe6138bcb37613e15bc83ef92b22aa3d37d00ace188",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
+      "bytes": 21505,
+      "pdbChecksum": "f786308e0dcda8c8c62551941a4de983a31673808efff86dcf0c52621cd51eeb",
+      "currentChecksum": "f786308e0dcda8c8c62551941a4de983a31673808efff86dcf0c52621cd51eeb",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.MixedWhole.cs",
+      "bytes": 6097,
+      "pdbChecksum": "93e580251824646f35a1222e1da1f2fabcfe5453af3a25f038407603b662fd6e",
+      "currentChecksum": "93e580251824646f35a1222e1da1f2fabcfe5453af3a25f038407603b662fd6e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.OrdinaryTraining.cs",
+      "bytes": 5082,
+      "pdbChecksum": "f99a6eed7fa98a29726f61319c78b064028995aff4164173ec7f9a528838317c",
+      "currentChecksum": "f99a6eed7fa98a29726f61319c78b064028995aff4164173ec7f9a528838317c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+      "bytes": 13205,
+      "pdbChecksum": "f700a8602399bf241de635b2205566dcd79b9609e8936bd6b7f68379987350eb",
+      "currentChecksum": "f700a8602399bf241de635b2205566dcd79b9609e8936bd6b7f68379987350eb",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.RabbitBasic.cs",
+      "bytes": 3329,
+      "pdbChecksum": "1418c8c9b3ef5617699027781b610dc3ecbeaacd6e72284dec0e85a5e0e57451",
+      "currentChecksum": "1418c8c9b3ef5617699027781b610dc3ecbeaacd6e72284dec0e85a5e0e57451",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.RabbitTargets.cs",
+      "bytes": 5278,
+      "pdbChecksum": "300e0ffc886ae763b74371b8148741063d1cf4f3368ac8c2c62de35bf5d1ad59",
+      "currentChecksum": "300e0ffc886ae763b74371b8148741063d1cf4f3368ac8c2c62de35bf5d1ad59",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.SecondLessonValidation.cs",
+      "bytes": 1650,
+      "pdbChecksum": "5ab6575fb90e65100c0e7b539d63ba4de58943bcbef5ad6a786ed0e1f29d7f1a",
+      "currentChecksum": "5ab6575fb90e65100c0e7b539d63ba4de58943bcbef5ad6a786ed0e1f29d7f1a",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.WholeLifecycle.cs",
+      "bytes": 14603,
+      "pdbChecksum": "9ec7784e422ea0a896180ef6bfaadd71397b7f6dff9cdb5ec0c12118f218a656",
+      "currentChecksum": "9ec7784e422ea0a896180ef6bfaadd71397b7f6dff9cdb5ec0c12118f218a656",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.WholeProposal.cs",
+      "bytes": 12388,
+      "pdbChecksum": "7c10518a93f25ff7fdddf55652ab3e6e9ea76ef884dbf3e3c73eeca19c81d66c",
+      "currentChecksum": "7c10518a93f25ff7fdddf55652ab3e6e9ea76ef884dbf3e3c73eeca19c81d66c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSource.cs",
+      "bytes": 2837,
+      "pdbChecksum": "431bdf06b831ba3c5dc9275b1c37e803ca01b345e899efd69776eadb07118a69",
+      "currentChecksum": "431bdf06b831ba3c5dc9275b1c37e803ca01b345e899efd69776eadb07118a69",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSubSelection.cs",
+      "bytes": 2072,
+      "pdbChecksum": "398af54e87ebd777f5210615df78a97da2ea4e486fdadc3ebbb80726f9a14539",
+      "currentChecksum": "398af54e87ebd777f5210615df78a97da2ea4e486fdadc3ebbb80726f9a14539",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanWholeModels.cs",
+      "bytes": 5554,
+      "pdbChecksum": "5d04d3acb5361893808e9d9bfacc60985cce4b7b2afdcc82ded6a6812e90742a",
+      "currentChecksum": "5d04d3acb5361893808e9d9bfacc60985cce4b7b2afdcc82ded6a6812e90742a",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/PlayableSkillRegistry.cs",
+      "bytes": 2817,
+      "pdbChecksum": "0e58694b38abb7cfd8fe04d9bfbbbd70b5a73a517a26fbe1bc6d08e999101161",
+      "currentChecksum": "0e58694b38abb7cfd8fe04d9bfbbbd70b5a73a517a26fbe1bc6d08e999101161",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureCreationService.cs",
+      "bytes": 11692,
+      "pdbChecksum": "97401e3ff8accb8f19852e621b02cbad2fa945f9cb07dd7f8b058007dd4a0e5c",
+      "currentChecksum": "97401e3ff8accb8f19852e621b02cbad2fa945f9cb07dd7f8b058007dd4a0e5c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "bytes": 5784,
+      "pdbChecksum": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639",
+      "currentChecksum": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureMovementService.cs",
+      "bytes": 20048,
+      "pdbChecksum": "fecb536e467b4567581d028907a4b077d5d3687e890265cbfa6ad308b42b2c83",
+      "currentChecksum": "fecb536e467b4567581d028907a4b077d5d3687e890265cbfa6ad308b42b2c83",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureNavigation.cs",
+      "bytes": 9935,
+      "pdbChecksum": "d4ba46617630a2d04eaf38f723c1ff75058c811a52cb26fdc0aff3959d369590",
+      "currentChecksum": "d4ba46617630a2d04eaf38f723c1ff75058c811a52cb26fdc0aff3959d369590",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventurePlayerState.cs",
+      "bytes": 6511,
+      "pdbChecksum": "67df9b0ff2437dfaf7019612c003e44f3fe7d459bf031455b4334e902b2f409a",
+      "currentChecksum": "67df9b0ff2437dfaf7019612c003e44f3fe7d459bf031455b4334e902b2f409a",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "bytes": 14587,
+      "pdbChecksum": "5f920a53130910d01906553eb16d201cce68d6c049b82e509adc3fdf1f051abb",
+      "currentChecksum": "5f920a53130910d01906553eb16d201cce68d6c049b82e509adc3fdf1f051abb",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.ActiveSkills.cs",
+      "bytes": 4983,
+      "pdbChecksum": "6e70b018165c5f343c364eea3b787dad13ab668e0553c06f2e91df554e502e76",
+      "currentChecksum": "6e70b018165c5f343c364eea3b787dad13ab668e0553c06f2e91df554e502e76",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "bytes": 10155,
+      "pdbChecksum": "f5e91cf1743820a64872b5df03c8673ce82f8dec9a71a723b268352a478836ed",
+      "currentChecksum": "f5e91cf1743820a64872b5df03c8673ce82f8dec9a71a723b268352a478836ed",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Combat.cs",
+      "bytes": 6037,
+      "pdbChecksum": "4f94e1651b582c0d1940ca4df2b65b5b1a489ee00e5b3509364a693ed4382783",
+      "currentChecksum": "4f94e1651b582c0d1940ca4df2b65b5b1a489ee00e5b3509364a693ed4382783",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatSkills.cs",
+      "bytes": 3629,
+      "pdbChecksum": "3fa4e66e59c3f9cf764bd1f35030c04d6f9046cbd0c9d5288869c2b81b912109",
+      "currentChecksum": "3fa4e66e59c3f9cf764bd1f35030c04d6f9046cbd0c9d5288869c2b81b912109",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 50714,
+      "pdbChecksum": "92398d23511074f99c66aa8e80d1822c75e0b736dc0aa42c0a7908e55407a41b",
+      "currentChecksum": "92398d23511074f99c66aa8e80d1822c75e0b736dc0aa42c0a7908e55407a41b",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Growth.cs",
+      "bytes": 5277,
+      "pdbChecksum": "f67bb0b9bd1839690e56a3a8d2fdcb71181f619960a154c995a266664463b510",
+      "currentChecksum": "f67bb0b9bd1839690e56a3a8d2fdcb71181f619960a154c995a266664463b510",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "bytes": 11192,
+      "pdbChecksum": "75a255ca13100a237f0d497b4c7990587b3540b27300b9de16b8fea63efad2c0",
+      "currentChecksum": "75a255ca13100a237f0d497b4c7990587b3540b27300b9de16b8fea63efad2c0",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.LiveRabbitCombat.cs",
+      "bytes": 7278,
+      "pdbChecksum": "97ac54fda6a2b6b7e407c1cdde6b5113a5008a61ea0e65dfec03d322bbab7e5a",
+      "currentChecksum": "97ac54fda6a2b6b7e407c1cdde6b5113a5008a61ea0e65dfec03d322bbab7e5a",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.NoviceHunting.cs",
+      "bytes": 12022,
+      "pdbChecksum": "9c74c6be80441b17c823e4cf9080e3fffa6c2834bbab5678476bc05b9b1651f2",
+      "currentChecksum": "9c74c6be80441b17c823e4cf9080e3fffa6c2834bbab5678476bc05b9b1651f2",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryCombat.cs",
+      "bytes": 15448,
+      "pdbChecksum": "76dcf3b726599c441b2e66d4afae908cd1071e212b803ba619613c85a4248b3d",
+      "currentChecksum": "76dcf3b726599c441b2e66d4afae908cd1071e212b803ba619613c85a4248b3d",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryCrafting.cs",
+      "bytes": 5778,
+      "pdbChecksum": "54a1d04c873371ed7903f56063fd96ba01d032629880b2e6b095771dc6a8d569",
+      "currentChecksum": "54a1d04c873371ed7903f56063fd96ba01d032629880b2e6b095771dc6a8d569",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryGrowth.cs",
+      "bytes": 9300,
+      "pdbChecksum": "868f848237b1fbfe5ccfc1f3344a570c0bb3ef0e820e3d42f639273a95061056",
+      "currentChecksum": "868f848237b1fbfe5ccfc1f3344a570c0bb3ef0e820e3d42f639273a95061056",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryStorage.cs",
+      "bytes": 2054,
+      "pdbChecksum": "c0afae4440800843d24118ccd5eb97994106c299acddf18df5f2773e54a4838e",
+      "currentChecksum": "c0afae4440800843d24118ccd5eb97994106c299acddf18df5f2773e54a4838e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Recovery.cs",
+      "bytes": 2547,
+      "pdbChecksum": "d0666b00017221c1a71c16fe03ad4423bb77811edb6faef442755ff0918e784d",
+      "currentChecksum": "d0666b00017221c1a71c16fe03ad4423bb77811edb6faef442755ff0918e784d",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SecondCombatLesson.cs",
+      "bytes": 6580,
+      "pdbChecksum": "79f111555194d77b6bcb2c1effcc8ad02f7c08b4dbc062c4369941579af26d85",
+      "currentChecksum": "79f111555194d77b6bcb2c1effcc8ad02f7c08b4dbc062c4369941579af26d85",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.StarterStory.cs",
+      "bytes": 22140,
+      "pdbChecksum": "8e3a4cca4c3bd1abff1b263aee012a1a9a10094225342f3c7dd2478ef9a48fc3",
+      "currentChecksum": "8e3a4cca4c3bd1abff1b263aee012a1a9a10094225342f3c7dd2478ef9a48fc3",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.StarterTraining.cs",
+      "bytes": 8362,
+      "pdbChecksum": "142085a7042d46fb2dd15e4d73dc983f2c5b43d3cbbc1b3fba000cb554f737d0",
+      "currentChecksum": "142085a7042d46fb2dd15e4d73dc983f2c5b43d3cbbc1b3fba000cb554f737d0",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Warrant.cs",
+      "bytes": 4023,
+      "pdbChecksum": "f21f78f2cf2a7ff3eae859c424a31194a759677fe39845b970e4683d1364dd20",
+      "currentChecksum": "f21f78f2cf2a7ff3eae859c424a31194a759677fe39845b970e4683d1364dd20",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.WholeProposalContext.cs",
+      "bytes": 1614,
+      "pdbChecksum": "c83d9edba6ad113a3559f7fe02c22be2e6e1e13a90a497951ce17c2238b840cf",
+      "currentChecksum": "c83d9edba6ad113a3559f7fe02c22be2e6e1e13a90a497951ce17c2238b840cf",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Adventure.cs",
+      "bytes": 3943,
+      "pdbChecksum": "2c7509bb8537fcc049649a5b954c7b22e6a31d070986936f931b363b2d5c53c7",
+      "currentChecksum": "2c7509bb8537fcc049649a5b954c7b22e6a31d070986936f931b363b2d5c53c7",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Combat.cs",
+      "bytes": 764,
+      "pdbChecksum": "49e10ad0cf44dd83f2daa9a5add9a66e26aac14c0b47b51d07e197fe13c50d2b",
+      "currentChecksum": "49e10ad0cf44dd83f2daa9a5add9a66e26aac14c0b47b51d07e197fe13c50d2b",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.cs",
+      "bytes": 15127,
+      "pdbChecksum": "dece7c833cd25bcfe38ea0c2a73cc61b35ccafdaa05a0c6cf743add391b7b57e",
+      "currentChecksum": "dece7c833cd25bcfe38ea0c2a73cc61b35ccafdaa05a0c6cf743add391b7b57e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Experience.cs",
+      "bytes": 733,
+      "pdbChecksum": "0a655c64b49559496d64d61adddf9200d6f85da63b9d547f8340f97e834e285e",
+      "currentChecksum": "0a655c64b49559496d64d61adddf9200d6f85da63b9d547f8340f97e834e285e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.PlayerGrowth.cs",
+      "bytes": 590,
+      "pdbChecksum": "fd466b145bad9b5ca8d528ab893b468be5cf0d5f20b8762749b2afbaf3563f1f",
+      "currentChecksum": "fd466b145bad9b5ca8d528ab893b468be5cf0d5f20b8762749b2afbaf3563f1f",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.SecondCombatLesson.cs",
+      "bytes": 1503,
+      "pdbChecksum": "a3b6b9a2a17b4b6961cc1280d4dddc4e6913b303c33251ea99d3b8643c1d2dbf",
+      "currentChecksum": "a3b6b9a2a17b4b6961cc1280d4dddc4e6913b303c33251ea99d3b8643c1d2dbf",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.StarterStory.cs",
+      "bytes": 761,
+      "pdbChecksum": "63a15810e33b2ff75fe7337e4efc29043fcbf2895a4276bbf22e0c9081343d59",
+      "currentChecksum": "63a15810e33b2ff75fe7337e4efc29043fcbf2895a4276bbf22e0c9081343d59",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Warrant.cs",
+      "bytes": 3036,
+      "pdbChecksum": "88af0b6ef2c15ceb959f8beb799c5397ab41bf197d45f885e076bd1b3a8d6013",
+      "currentChecksum": "88af0b6ef2c15ceb959f8beb799c5397ab41bf197d45f885e076bd1b3a8d6013",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessStore.WholeProposal.cs",
+      "bytes": 2556,
+      "pdbChecksum": "2a9f79bb9917f5c974c5321771c15e6a330559121edee8a7877ba849b61fa95b",
+      "currentChecksum": "2a9f79bb9917f5c974c5321771c15e6a330559121edee8a7877ba849b61fa95b",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CityTour/CityTourCatalog.cs",
+      "bytes": 10263,
+      "pdbChecksum": "c248858e433ff4252e0d5c2ecd39be361937b65c7f87bed7cb940cf98e0953f9",
+      "currentChecksum": "c248858e433ff4252e0d5c2ecd39be361937b65c7f87bed7cb940cf98e0953f9",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CityTour/CityTourContacts.cs",
+      "bytes": 3598,
+      "pdbChecksum": "2d532bffa62b3e6bd3233fb719e29725ef20cbd3bedf17b46795e061af71bfb5",
+      "currentChecksum": "2d532bffa62b3e6bd3233fb719e29725ef20cbd3bedf17b46795e061af71bfb5",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CityTour/CityTourPolicy.cs",
+      "bytes": 10827,
+      "pdbChecksum": "771a856278da8addd0cbdfbf2bca2340d4863ab77e9fd35fd0eae6bedf0a6252",
+      "currentChecksum": "771a856278da8addd0cbdfbf2bca2340d4863ab77e9fd35fd0eae6bedf0a6252",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CityTour/FemaleStoryCatalog.cs",
+      "bytes": 4008,
+      "pdbChecksum": "1598039a73bd58f0dd77ed979323ee64ad3cf14111f48d02e311e59e215e6d1b",
+      "currentChecksum": "1598039a73bd58f0dd77ed979323ee64ad3cf14111f48d02e311e59e215e6d1b",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatKnownJson.cs",
+      "bytes": 2832,
+      "pdbChecksum": "1131e8ab81900d7a38d81fb6d0a8a0d95f5c6566bebc7c8f7913393947d674c1",
+      "currentChecksum": "1131e8ab81900d7a38d81fb6d0a8a0d95f5c6566bebc7c8f7913393947d674c1",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSharedFrames.cs",
+      "bytes": 1571,
+      "pdbChecksum": "598f11acec995f6650ff49d5dd6c502602e24c5732215247f6f04c2f337b03cc",
+      "currentChecksum": "598f11acec995f6650ff49d5dd6c502602e24c5732215247f6f04c2f337b03cc",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillModels.cs",
+      "bytes": 2671,
+      "pdbChecksum": "62780cff5d2b20d1ed9e89a12b1830359f1f52329d3a009be686bc1376149441",
+      "currentChecksum": "62780cff5d2b20d1ed9e89a12b1830359f1f52329d3a009be686bc1376149441",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillProfiles.cs",
+      "bytes": 5140,
+      "pdbChecksum": "d09ca88574eb3df21643d5a64e60cd33d05caca3402f6c4d44ba4d1b42523998",
+      "currentChecksum": "d09ca88574eb3df21643d5a64e60cd33d05caca3402f6c4d44ba4d1b42523998",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillService.cs",
+      "bytes": 17738,
+      "pdbChecksum": "1782a20c91b6dc0ab42699fabc03487ca0bd8f2f669a7ef3aec1c01cc6aef1cc",
+      "currentChecksum": "1782a20c91b6dc0ab42699fabc03487ca0bd8f2f669a7ef3aec1c01cc6aef1cc",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillService.Persistence.cs",
+      "bytes": 5754,
+      "pdbChecksum": "1c9405d79d5b9d6172b06b7deb86473c3f17436a7cedad69ffff04dbe48f83d9",
+      "currentChecksum": "1c9405d79d5b9d6172b06b7deb86473c3f17436a7cedad69ffff04dbe48f83d9",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatTeacher1228.cs",
+      "bytes": 2747,
+      "pdbChecksum": "5321d323b4a457143cc80d9af51f1f5339398c0db7985ddb91c159d42d4f60fc",
+      "currentChecksum": "5321d323b4a457143cc80d9af51f1f5339398c0db7985ddb91c159d42d4f60fc",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Headgear/HeadgearPolicy.cs",
+      "bytes": 10246,
+      "pdbChecksum": "d63a8eb19684ac6f272d195753588bd9cccc3b610b8a770de9ce647e09e0fb2a",
+      "currentChecksum": "d63a8eb19684ac6f272d195753588bd9cccc3b610b8a770de9ce647e09e0fb2a",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/MonsterConfiguration/WantedKillerCatalog.cs",
+      "bytes": 7850,
+      "pdbChecksum": "1cb27aea7078d58869fb0b3816d2e6a65a65a8d20ec93995bca2ff955ab326fe",
+      "currentChecksum": "1cb27aea7078d58869fb0b3816d2e6a65a65a8d20ec93995bca2ff955ab326fe",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/LiveRabbitPolicy.cs",
+      "bytes": 44143,
+      "pdbChecksum": "32859de7a4e14464b7bd0d6e18980629b9e408c5a68e66aae43c93b9ae9cc10e",
+      "currentChecksum": "32859de7a4e14464b7bd0d6e18980629b9e408c5a68e66aae43c93b9ae9cc10e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/NoviceCatalog.cs",
+      "bytes": 2375,
+      "pdbChecksum": "90af0280c0c046ef7581dafde0d1932cdcc0053c0a5c0d439d58462085faf7df",
+      "currentChecksum": "90af0280c0c046ef7581dafde0d1932cdcc0053c0a5c0d439d58462085faf7df",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/NoviceContacts.cs",
+      "bytes": 2028,
+      "pdbChecksum": "f3c28ae1b42828ed5f9e61423521f9da7624ca6e13e7cf7b789ea6a457246a90",
+      "currentChecksum": "f3c28ae1b42828ed5f9e61423521f9da7624ca6e13e7cf7b789ea6a457246a90",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/NovicePolicy.cs",
+      "bytes": 10567,
+      "pdbChecksum": "76708c1dc5a9c6c63e4398abaf54301299fd1fdd1a56f98b26bb1cd62d26aba0",
+      "currentChecksum": "76708c1dc5a9c6c63e4398abaf54301299fd1fdd1a56f98b26bb1cd62d26aba0",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/RabbitCombatPolicy.cs",
+      "bytes": 37014,
+      "pdbChecksum": "69133628b83d6189e6235889de02fbc2596cf20fe7ecb1e0ab752c6c1a90ebbf",
+      "currentChecksum": "69133628b83d6189e6235889de02fbc2596cf20fe7ecb1e0ab752c6c1a90ebbf",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OnlineSnapshotCapacity.cs",
+      "bytes": 7708,
+      "pdbChecksum": "be07700165003263c4b5281115b7ec7b8d7a1c72cbfc1a41e2381ccc977f8c3c",
+      "currentChecksum": "be07700165003263c4b5281115b7ec7b8d7a1c72cbfc1a41e2381ccc977f8c3c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryCombat/OrdinaryCombatModels.cs",
+      "bytes": 1571,
+      "pdbChecksum": "8a8d86e761cb1b758ca888377faf8f497e4d90b4290ece6f6013131148290297",
+      "currentChecksum": "8a8d86e761cb1b758ca888377faf8f497e4d90b4290ece6f6013131148290297",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryCombat/OrdinaryCombatTrainingPolicy.cs",
+      "bytes": 5301,
+      "pdbChecksum": "5480ad05b70a7124c5a22948b8935e3189ccb6519f13df7078fef81d0353840d",
+      "currentChecksum": "5480ad05b70a7124c5a22948b8935e3189ccb6519f13df7078fef81d0353840d",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryCombat/SecondCombatLessonPolicy.cs",
+      "bytes": 9478,
+      "pdbChecksum": "9a4b27ddd385a52dcf2be2469579da54a89eab254d90e739f257fb40612195f5",
+      "currentChecksum": "9a4b27ddd385a52dcf2be2469579da54a89eab254d90e739f257fb40612195f5",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryCombat/SecondCombatLessonPolicy.History.cs",
+      "bytes": 12594,
+      "pdbChecksum": "1a5637342bd1b0dbc4016b97f6a0e74ec5cd48920502bac80b3def7e7f0e028e",
+      "currentChecksum": "1a5637342bd1b0dbc4016b97f6a0e74ec5cd48920502bac80b3def7e7f0e028e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingCatalog.cs",
+      "bytes": 2420,
+      "pdbChecksum": "ec15e5bdba629f733573f85dbc15269588b3589dcb4c32d70c2bdc9bafa8b2fb",
+      "currentChecksum": "ec15e5bdba629f733573f85dbc15269588b3589dcb4c32d70c2bdc9bafa8b2fb",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingModels.cs",
+      "bytes": 3253,
+      "pdbChecksum": "9b66228c041e8610abb098c117d4d6a160747ca78d1cd4cbfd24a1e70911fc5d",
+      "currentChecksum": "9b66228c041e8610abb098c117d4d6a160747ca78d1cd4cbfd24a1e70911fc5d",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingService.cs",
+      "bytes": 20393,
+      "pdbChecksum": "cc9f8cc7bec66b6a63b5a7d34cc9b9cb0b1bdfa62b46ee36288a8a6a57b279ea",
+      "currentChecksum": "cc9f8cc7bec66b6a63b5a7d34cc9b9cb0b1bdfa62b46ee36288a8a6a57b279ea",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryGrowth/OrdinaryGrowthLua.cs",
+      "bytes": 4395,
+      "pdbChecksum": "b75c100dc124c478e5c5767cec49bba769674ae7b7d513722b2328128ec19668",
+      "currentChecksum": "b75c100dc124c478e5c5767cec49bba769674ae7b7d513722b2328128ec19668",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryGrowth/OrdinaryGrowthModels.cs",
+      "bytes": 3006,
+      "pdbChecksum": "47b9932fb5171e71ccf8146cf613d8236507f9a58872b25933cfca03e80716db",
+      "currentChecksum": "47b9932fb5171e71ccf8146cf613d8236507f9a58872b25933cfca03e80716db",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryGrowth/OrdinaryGrowthService.cs",
+      "bytes": 19767,
+      "pdbChecksum": "4cf1b6c86ba4e90a96cfb43f4789c777e8d7540462f7e7dc572a8bdc5e2d7034",
+      "currentChecksum": "4cf1b6c86ba4e90a96cfb43f4789c777e8d7540462f7e7dc572a8bdc5e2d7034",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryProgression/OrdinaryProgressionModels.cs",
+      "bytes": 5488,
+      "pdbChecksum": "9bb62b1565c88e4ddb9d3a64eb5267a5b62e4606b82a99ac25e36214ef6137e2",
+      "currentChecksum": "9bb62b1565c88e4ddb9d3a64eb5267a5b62e4606b82a99ac25e36214ef6137e2",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryProgression/OrdinaryProgressionService.cs",
+      "bytes": 9381,
+      "pdbChecksum": "d8aac18568d320142515c1e082b452d3eff04c36847976ca053c111cd24b682c",
+      "currentChecksum": "d8aac18568d320142515c1e082b452d3eff04c36847976ca053c111cd24b682c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs",
+      "bytes": 7446,
+      "pdbChecksum": "4892f2e00950c9f2e8058187a7e3e22283c5042b4c5faba0c3694d1ccd0a12d4",
+      "currentChecksum": "4892f2e00950c9f2e8058187a7e3e22283c5042b4c5faba0c3694d1ccd0a12d4",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/OrdinaryStorage/OrdinaryStorageService.cs",
+      "bytes": 9550,
+      "pdbChecksum": "18933a92984bf7566334e5df98d9b558f3bf9e6d5bfb2b5a69cf4a3954880d6f",
+      "currentChecksum": "18933a92984bf7566334e5df98d9b558f3bf9e6d5bfb2b5a69cf4a3954880d6f",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthModels.cs",
+      "bytes": 8605,
+      "pdbChecksum": "a1dbac4fcf2e65b9eb0ff5d4e33c41a8f9e38b815edc2ae7162659798b442bf9",
+      "currentChecksum": "a1dbac4fcf2e65b9eb0ff5d4e33c41a8f9e38b815edc2ae7162659798b442bf9",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthService.cs",
+      "bytes": 16967,
+      "pdbChecksum": "2be6bdf9a92f7923935256ef6abdd150a8a71a2e1e4b39c6602426a3474b53d4",
+      "currentChecksum": "2be6bdf9a92f7923935256ef6abdd150a8a71a2e1e4b39c6602426a3474b53d4",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthService.Persistence.cs",
+      "bytes": 12959,
+      "pdbChecksum": "09ed3e0796532ff2cf7a2bb6f05aff0598c6091410b1a3bf904b0ef6058f5869",
+      "currentChecksum": "09ed3e0796532ff2cf7a2bb6f05aff0598c6091410b1a3bf904b0ef6058f5869",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthService.Source.cs",
+      "bytes": 6217,
+      "pdbChecksum": "170b77e16693f1cb39584da2e0acef5d9c5091b03a51b824c44a036e4d5542ae",
+      "currentChecksum": "170b77e16693f1cb39584da2e0acef5d9c5091b03a51b824c44a036e4d5542ae",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Program.cs",
+      "bytes": 72,
+      "pdbChecksum": "45f000bad0f5d6ca5ff69eb057240079e2921f9601734472858f595882d480ba",
+      "currentChecksum": "45f000bad0f5d6ca5ff69eb057240079e2921f9601734472858f595882d480ba",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Rewards/KillerDeathRewards.cs",
+      "bytes": 5346,
+      "pdbChecksum": "09bb9847cc9ddac977ca110d726a28daf702b00c773bef7e58612c1a236286ef",
+      "currentChecksum": "09bb9847cc9ddac977ca110d726a28daf702b00c773bef7e58612c1a236286ef",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "bytes": 10321,
+      "pdbChecksum": "530b97495e42c3bd4b9577634fec2b8554a8e7c91e2c10c67abd6b14bb21a9e0",
+      "currentChecksum": "530b97495e42c3bd4b9577634fec2b8554a8e7c91e2c10c67abd6b14bb21a9e0",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryModels.cs",
+      "bytes": 3435,
+      "pdbChecksum": "932814eb7e5a57d7a3709c1fb51956049528ded10aa5a267613feb7704014bf7",
+      "currentChecksum": "932814eb7e5a57d7a3709c1fb51956049528ded10aa5a267613feb7704014bf7",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.CityTour.cs",
+      "bytes": 3914,
+      "pdbChecksum": "187a11267e2fb394606bd6fdd49f99efbe9bd010af95ac7e8eb6d9435dbc5c24",
+      "currentChecksum": "187a11267e2fb394606bd6fdd49f99efbe9bd010af95ac7e8eb6d9435dbc5c24",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "bytes": 26369,
+      "pdbChecksum": "6ed0ee7e258ccec64fafacc48b9c942ef8cbebf2a3f35e3a90aeae9921c5f4c7",
+      "currentChecksum": "6ed0ee7e258ccec64fafacc48b9c942ef8cbebf2a3f35e3a90aeae9921c5f4c7",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Headgear.cs",
+      "bytes": 3321,
+      "pdbChecksum": "e21b5f541b639362a32dee38d8ea360ee1cdb7ef18daf0314bceeffe063ac3d1",
+      "currentChecksum": "e21b5f541b639362a32dee38d8ea360ee1cdb7ef18daf0314bceeffe063ac3d1",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Journal.cs",
+      "bytes": 2674,
+      "pdbChecksum": "72521c0ab2831385456e69f7ef1aa75138720b9b9c7f025f57adc070c638dd0f",
+      "currentChecksum": "72521c0ab2831385456e69f7ef1aa75138720b9b9c7f025f57adc070c638dd0f",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Novice.cs",
+      "bytes": 6480,
+      "pdbChecksum": "a5b6cb9c1da4322958d13ffe6dce9b836fd9255a9070c818f30690e05912d03c",
+      "currentChecksum": "a5b6cb9c1da4322958d13ffe6dce9b836fd9255a9070c818f30690e05912d03c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Town.cs",
+      "bytes": 6234,
+      "pdbChecksum": "e1a4ac5e063e4521c6c54afbf1eded7686f45789b8297a96692a3ab037a37c89",
+      "currentChecksum": "e1a4ac5e063e4521c6c54afbf1eded7686f45789b8297a96692a3ab037a37c89",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Training.cs",
+      "bytes": 7522,
+      "pdbChecksum": "c455a086a6c5bc5010a2d703762e7c4e9f539ab823f59d80b0013a3d613ec11f",
+      "currentChecksum": "c455a086a6c5bc5010a2d703762e7c4e9f539ab823f59d80b0013a3d613ec11f",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "bytes": 9068,
+      "pdbChecksum": "270af1fd98c88c89cc768aed455f8865b0b0ba37f0281f820aaf6a694a0528e8",
+      "currentChecksum": "270af1fd98c88c89cc768aed455f8865b0b0ba37f0281f820aaf6a694a0528e8",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterTown/StarterTownCatalog.cs",
+      "bytes": 6768,
+      "pdbChecksum": "b95ab2e612bfc3f799afa6c550fe161c25fd4eb00c40d5c4fd6df5a18a2d0a54",
+      "currentChecksum": "b95ab2e612bfc3f799afa6c550fe161c25fd4eb00c40d5c4fd6df5a18a2d0a54",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterTown/StarterTownContacts.cs",
+      "bytes": 2870,
+      "pdbChecksum": "4c5acf29536bb80633c9fef1f312d13b4fcac6d4be2be25f2c0070c3a548f2dd",
+      "currentChecksum": "4c5acf29536bb80633c9fef1f312d13b4fcac6d4be2be25f2c0070c3a548f2dd",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterTown/StarterTownPolicy.cs",
+      "bytes": 11889,
+      "pdbChecksum": "0126a249f1ecdc7bad2231e7c4779ded4c4379f0c12eb31b983a96dcb6c72b6b",
+      "currentChecksum": "0126a249f1ecdc7bad2231e7c4779ded4c4379f0c12eb31b983a96dcb6c72b6b",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterTown/StarterTownState.cs",
+      "bytes": 3049,
+      "pdbChecksum": "fc5d6ac5db8f2bc447bd6a7e914230ccefd6b83bf47d916c8681a8181498a9c7",
+      "currentChecksum": "fc5d6ac5db8f2bc447bd6a7e914230ccefd6b83bf47d916c8681a8181498a9c7",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterTraining/StarterTrainingCatalog.cs",
+      "bytes": 5413,
+      "pdbChecksum": "103fcbf1e4efdac7a92349dbf953ad1e6c52f064a9d2ad3c97dfb2a8098ecc92",
+      "currentChecksum": "103fcbf1e4efdac7a92349dbf953ad1e6c52f064a9d2ad3c97dfb2a8098ecc92",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterTraining/StarterTrainingPolicy.cs",
+      "bytes": 7512,
+      "pdbChecksum": "62bcc302e57fe7cbf8c68073b2cc81adcbda0402b8910ebd2833dcee069b8b9f",
+      "currentChecksum": "62bcc302e57fe7cbf8c68073b2cc81adcbda0402b8910ebd2833dcee069b8b9f",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/StarterTraining/StarterTrainingState.cs",
+      "bytes": 2908,
+      "pdbChecksum": "f48a9c4e3f5a0a82c50671e21310cc67b31696b0c5736532587546d7a08b6879",
+      "currentChecksum": "f48a9c4e3f5a0a82c50671e21310cc67b31696b0c5736532587546d7a08b6879",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "bytes": 12920,
+      "pdbChecksum": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "currentChecksum": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/Training/TrainingService.cs",
+      "bytes": 11388,
+      "pdbChecksum": "46750e4fea767ede6cbe11775dbd77f52a513747850abb25bec3734523d6c299",
+      "currentChecksum": "46750e4fea767ede6cbe11775dbd77f52a513747850abb25bec3734523d6c299",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedCombat/CombatProfiles.cs",
+      "bytes": 15164,
+      "pdbChecksum": "3fb719d13f00721198f38fcc35bb3af35020db547ed54e41ee3a9b4e29aab53e",
+      "currentChecksum": "3fb719d13f00721198f38fcc35bb3af35020db547ed54e41ee3a9b4e29aab53e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedCombat/Experience/ExperienceAuthority.cs",
+      "bytes": 7418,
+      "pdbChecksum": "175adcdfeb4459262c51d57bc17db62a31920983a1fa642537f7c9c63838b414",
+      "currentChecksum": "175adcdfeb4459262c51d57bc17db62a31920983a1fa642537f7c9c63838b414",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedCombat/Experience/OrdinaryExperienceCatalog.cs",
+      "bytes": 4979,
+      "pdbChecksum": "fa9c08ba6b7272aa836a649bbb6cd73053aaa8601c072d0b0795c3ebde079198",
+      "currentChecksum": "fa9c08ba6b7272aa836a649bbb6cd73053aaa8601c072d0b0795c3ebde079198",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedCombat/Experience/OrdinaryExperienceProjection.cs",
+      "bytes": 3823,
+      "pdbChecksum": "414acb1f7df834097053a8eae69424680f1fe23033eeed55820c95a277de9207",
+      "currentChecksum": "414acb1f7df834097053a8eae69424680f1fe23033eeed55820c95a277de9207",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedCombat/StoredWantedCombat.cs",
+      "bytes": 6541,
+      "pdbChecksum": "c424443ca1df698b3a208ea4cab59e05993567996957b2ab05df74180ee65ddd",
+      "currentChecksum": "c424443ca1df698b3a208ea4cab59e05993567996957b2ab05df74180ee65ddd",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedCombat/WantedDeathSource.cs",
+      "bytes": 12299,
+      "pdbChecksum": "7c1f8152611ec23d51a0b6d4c03ba72895862d7a12004925c80f7e43a32ca068",
+      "currentChecksum": "7c1f8152611ec23d51a0b6d4c03ba72895862d7a12004925c80f7e43a32ca068",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedCombat/WantedWorldService.cs",
+      "bytes": 55977,
+      "pdbChecksum": "19360d3c24ade3dffb01795d916da586418ac9fd4af2b626f1c8c88252a57b52",
+      "currentChecksum": "19360d3c24ade3dffb01795d916da586418ac9fd4af2b626f1c8c88252a57b52",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedAssignment.cs",
+      "bytes": 3688,
+      "pdbChecksum": "6eb5fe67ea0edc333ec00f7e7f764ee06c8d50df79bac3e6d19abb467a012ca9",
+      "currentChecksum": "6eb5fe67ea0edc333ec00f7e7f764ee06c8d50df79bac3e6d19abb467a012ca9",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedLifecycle.cs",
+      "bytes": 6499,
+      "pdbChecksum": "cd115dd39e4546259c8cd2a3e53ce84bf742402d3d8f816adea5db1b008b48e2",
+      "currentChecksum": "cd115dd39e4546259c8cd2a3e53ce84bf742402d3d8f816adea5db1b008b48e2",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedTurnIn.cs",
+      "bytes": 3754,
+      "pdbChecksum": "553bedc13ca65007a8854013425d2eaefe4315a9a49106c1511de95f81be3f9c",
+      "currentChecksum": "553bedc13ca65007a8854013425d2eaefe4315a9a49106c1511de95f81be3f9c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedWarrant.cs",
+      "bytes": 3705,
+      "pdbChecksum": "a9a49839eadd14bcacd696ca038843d1d8bd0d8616a17b81c7a420ffc27eed64",
+      "currentChecksum": "a9a49839eadd14bcacd696ca038843d1d8bd0d8616a17b81c7a420ffc27eed64",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInInventory.cs",
+      "bytes": 10681,
+      "pdbChecksum": "8d5d46011db5008012e8885ceeba276a562800f354064270ed314c6aa18ed40c",
+      "currentChecksum": "8d5d46011db5008012e8885ceeba276a562800f354064270ed314c6aa18ed40c",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInItemCatalog.cs",
+      "bytes": 5432,
+      "pdbChecksum": "45cbae5e0b20e77408266191e138c2c0cf31350e1855595daef07c9bce451cec",
+      "currentChecksum": "45cbae5e0b20e77408266191e138c2c0cf31350e1855595daef07c9bce451cec",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedDialogueService.cs",
+      "bytes": 27073,
+      "pdbChecksum": "0e8f5127d864bd11e0ad46ed88b867ea94c2561fe34bbacc6eea1388f723f8e3",
+      "currentChecksum": "0e8f5127d864bd11e0ad46ed88b867ea94c2561fe34bbacc6eea1388f723f8e3",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleService.cs",
+      "bytes": 62157,
+      "pdbChecksum": "0ec494720f4682cc4f8cc48901a1c60572681699178e9bd22a3b64c7f0e12376",
+      "currentChecksum": "0ec494720f4682cc4f8cc48901a1c60572681699178e9bd22a3b64c7f0e12376",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleService.World.cs",
+      "bytes": 28755,
+      "pdbChecksum": "62f6e268659c3ae8c0b292e319ee8bbb2a30d0de973e1a7cad0067f4ec3e6080",
+      "currentChecksum": "62f6e268659c3ae8c0b292e319ee8bbb2a30d0de973e1a7cad0067f4ec3e6080",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleSource.cs",
+      "bytes": 14687,
+      "pdbChecksum": "b8306c4985f4f6cb120f09ebe90a3876899851cfc93af22b9b4fb2056c654375",
+      "currentChecksum": "b8306c4985f4f6cb120f09ebe90a3876899851cfc93af22b9b4fb2056c654375",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleWorlds.cs",
+      "bytes": 1016,
+      "pdbChecksum": "d7976de58aca744380269179ef1974783bb5c98b6e22a315af2a4afec1acf718",
+      "currentChecksum": "d7976de58aca744380269179ef1974783bb5c98b6e22a315af2a4afec1acf718",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedMapEntryPersistence.cs",
+      "bytes": 6700,
+      "pdbChecksum": "62e6b9a6a8a357e9734a518c3ef979aaa1f95717915b141c9fd679d937e1ce44",
+      "currentChecksum": "62e6b9a6a8a357e9734a518c3ef979aaa1f95717915b141c9fd679d937e1ce44",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedQuestContext.cs",
+      "bytes": 2189,
+      "pdbChecksum": "bc7af42b0412d53a83e050ff570737cf19045a1117f787f4d5062a53199df0fa",
+      "currentChecksum": "bc7af42b0412d53a83e050ff570737cf19045a1117f787f4d5062a53199df0fa",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedQuestSource.cs",
+      "bytes": 7789,
+      "pdbChecksum": "b4166f0ce9e584615cae3ae35f5fb0be0cb241cc7433259486ba0d31ba9468ea",
+      "currentChecksum": "b4166f0ce9e584615cae3ae35f5fb0be0cb241cc7433259486ba0d31ba9468ea",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedTaskAccess.cs",
+      "bytes": 4763,
+      "pdbChecksum": "fc092a2bd3332fa662c7db76936a9ed7a2e2c6a22e52ba0afa5e4dd5041385ac",
+      "currentChecksum": "fc092a2bd3332fa662c7db76936a9ed7a2e2c6a22e52ba0afa5e4dd5041385ac",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedTurnInService.cs",
+      "bytes": 29628,
+      "pdbChecksum": "e67d17a719ed672601e0c732f5709a9d7688fe158fd3fc29880c2d67a1f2e281",
+      "currentChecksum": "e67d17a719ed672601e0c732f5709a9d7688fe158fd3fc29880c2d67a1f2e281",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedTurnInSource.cs",
+      "bytes": 6725,
+      "pdbChecksum": "36e5832edf8ee7e7281d79b1a87b7a627049ad3e8dacd3137a3b1a61739d36d9",
+      "currentChecksum": "36e5832edf8ee7e7281d79b1a87b7a627049ad3e8dacd3137a3b1a61739d36d9",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedWarrantService.cs",
+      "bytes": 29001,
+      "pdbChecksum": "33aa996e42c9a569749e7f87c61e0a31ec33fe6a10ec65fca6b7d5b13709d930",
+      "currentChecksum": "33aa996e42c9a569749e7f87c61e0a31ec33fe6a10ec65fca6b7d5b13709d930",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedWarrantService.Persistence.cs",
+      "bytes": 6537,
+      "pdbChecksum": "14e9ce2020409920dff77aa04aea6e05b988c56855cd16de897cefa3679acb97",
+      "currentChecksum": "14e9ce2020409920dff77aa04aea6e05b988c56855cd16de897cefa3679acb97",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedWarrantSource.cs",
+      "bytes": 9781,
+      "pdbChecksum": "f76e0a624cd97b91a690fb0405531bb1373c969fb305ae1e107ce9af16c17bc1",
+      "currentChecksum": "f76e0a624cd97b91a690fb0405531bb1373c969fb305ae1e107ce9af16c17bc1",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/StoredWantedRecovery.cs",
+      "bytes": 1947,
+      "pdbChecksum": "7b957808686a8bdafb001661556e5cd421e204b890e69e494283426e663bbe1d",
+      "currentChecksum": "7b957808686a8bdafb001661556e5cd421e204b890e69e494283426e663bbe1d",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/WantedRecoveryPolicy.cs",
+      "bytes": 750,
+      "pdbChecksum": "fd2484dcad695acad77d1eb1133bdf0668eef14bfccaf08b110bdd1828f1ba57",
+      "currentChecksum": "fd2484dcad695acad77d1eb1133bdf0668eef14bfccaf08b110bdd1828f1ba57",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/WantedRecoveryService.cs",
+      "bytes": 14265,
+      "pdbChecksum": "93b04fbef64a82b8a14c4c7e5f95cd5d4a06323e37c6493e56e9b8ca24d87d19",
+      "currentChecksum": "93b04fbef64a82b8a14c4c7e5f95cd5d4a06323e37c6493e56e9b8ca24d87d19",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/WantedRecoveryService.Persistence.cs",
+      "bytes": 6201,
+      "pdbChecksum": "aeb61dd7ad7a190e926a08a1845fa487b5eaf853fd3c2d0aad4a671d4c8d4fe6",
+      "currentChecksum": "aeb61dd7ad7a190e926a08a1845fa487b5eaf853fd3c2d0aad4a671d4c8d4fe6",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/obj/Debug/net8.0/Jianxia2.BusinessHost.GlobalUsings.g.cs",
+      "bytes": 287,
+      "pdbChecksum": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "currentChecksum": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "pdbChecksum": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "currentChecksum": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "matches": true
+    },
+    {
+      "path": "server-business/Online/obj/Debug/net8.0/Jianxia2.BusinessHost.AssemblyInfo.cs",
+      "bytes": 1068,
+      "pdbChecksum": "431b94e72b10c9368936c2a33252972ec0046700cb0c410c2bb6094efeb55431",
+      "currentChecksum": "431b94e72b10c9368936c2a33252972ec0046700cb0c410c2bb6094efeb55431",
+      "matches": true
+    }
+  ],
+  "unmaterializedGeneratedDocuments": [],
+  "mismatches": []
+}

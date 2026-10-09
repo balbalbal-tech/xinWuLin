@@ -1,0 +1,89 @@
+{
+  "schema": "jiaye-storage-merged-validation-v1",
+  "passed": true,
+  "published": false,
+  "validationUtc": "2026-10-08T21:33:30.354115+00:00",
+  "productionFiles": [
+    "server-business/Online/Headgear/HeadgearPolicy.cs",
+    "server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs",
+    "client/UI/GameUi.OrdinaryStorage.cs",
+    "client/UI/GameUi.StarterStory.cs"
+  ],
+  "binaries": {
+    "hostSha256": "dc3dfd4e7f3e5cc9f278810723786758dc0725c89ed48574d52f9e2615dd9d74",
+    "clientSha256": "82739058bf0fc3f1dca6d5b6fe6817372260404d9af65e2e16b549e07b907a4b",
+    "sharedSha256": "d63a18731f01cf70fbf0091718f4d7d2b41df02a13587ee37ff3f9be042d3eab"
+  },
+  "counts": {
+    "mergedCrossDomainTcp": 4895,
+    "priorGs36TcpFreshRun": 3769,
+    "frozenLegacyWire": 11,
+    "fixedCapStorageTcpBothGenders": 10959,
+    "nativeStorageMale": 120,
+    "nativeStorageFemaleFullFlag": 120,
+    "nativeGs36Live": 113,
+    "gs36VisualComponent": 693,
+    "old35Ui": 18,
+    "storageController": 41,
+    "storageLayout": 37
+  },
+  "compilerProof": {
+    "hostPhysicalDocuments": 143,
+    "clientPhysicalDocuments": 281,
+    "mismatches": 0,
+    "peCodeViewAndDeterministicPdbChecksumVerified": true
+  },
+  "nativeClosure": {
+    "inputs": 4980,
+    "sha256": "4d3bbcabde8745ada32ca37c340b6492ade1aa2c1fb6d4347cc8f9fbdca5bfc8",
+    "beforeAfterEqual": true,
+    "newOomKills": 0
+  },
+  "proof": {
+    "positiveStateInjection": false,
+    "rngReset": false,
+    "bothMaleLessonBeforeAndAfterPromotion": true,
+    "real273279281": true,
+    "capStoredBeforeSecondLesson": true,
+    "independentlyValidRehashedStorageForkRejected": true,
+    "sameSessionRevisionHandoffAndActualPostStorageCast": true,
+    "storagePreReplaceRollbackBothDirections": true,
+    "coldUseDepositWithdrawReplay": true,
+    "maleNativeInputActuallyOwns35And36": true,
+    "femaleNativeWorldInitializedOnlyByNormalHost": true,
+    "femaleOwnershipRemainsUnsupported": true
+  },
+  "preparation": {
+    "sourceOnlyReceipt": "verification/jiaye-storage-merged/SOURCE_ONLY_MERGE_RECEIPT.json",
+    "sourceOnlyReceiptHistoricalNotCurrentStatus": true,
+    "godotGeneratedMetadataAdditions": 13,
+    "noGameplayCodeChangedByImport": true
+  },
+  "preservedFailures": [
+    {
+      "label": "focused-build-r1",
+      "kind": "default CLI home read-only; corrected to pre-existing toolchain configuration"
+    },
+    {
+      "label": "gs36-tcp-r1",
+      "kind": "interrupted without terminal receipt; incomplete, not counted; same missing stage completed as r2"
+    },
+    {
+      "label": "female-native-r1",
+      "kind": "newly enabled global combat-world initialization compared against storage-only baseline; configuration mismatch after63 Use UI checks, not counted as storage pass; normal initialized/cold-verified fixture passes r2"
+    }
+  ],
+  "boundaries": [
+    "Male1011 only for GS35/36. Female storage and unchanged male-only lesson refusals are verified.",
+    "Cap remains unequipped, fixed-base NEW item; source arguments6–11 remain uninterpreted.",
+    "No original GS executable, native acquisition equivalence, arbitrary old-save migration, Windows run or full-game parity claim.",
+    "Dummy audio; no audible playback claim.",
+    "Raw saves, authentication, actual tool/map/native configuration and media are excluded from portable evidence."
+  ],
+  "publication": {
+    "remotePreimagesPending": true,
+    "baselineNotCommitted": true,
+    "gitWritesPerformed": false,
+    "attributesEdited": false
+  }
+}

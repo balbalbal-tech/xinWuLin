@@ -50,7 +50,8 @@ internal sealed partial class StarterTownSuite
             File.WriteAllText(Path.Combine(report,"report.json"),JsonSerializer.Serialize(new {
                 passed=true,assertions,movements,movementTicks,committedHits,committedDeaths,scenarios,
                 transport="real authenticated loopback TCP, production frame codec and production client envelopes",
-                provenance="genuine male1011 creation, movement and source261–279; genuine martial-teacher GS35 lesson; byte-for-byte earned branch checkpoints",
+                provenance="genuine male1011 creation, movement and source261–282; genuine martial-teacher GS35 lesson; actual281 fixed-cap storage on same promoted live combat owner; byte-for-byte earned branch checkpoints",
+                liveRabbitHeadgearStorageCoexistence=true,coexistenceReport="headgear-storage-live-rabbit-coexistence.json",
                 policy=RabbitCombatPolicy.Policy,sourceArithmetic="source35/177/178 and retained RNG, NEW finite ordinary lesson inputs and clock",
                 capacityArrangement="Bag has64slots; finite100stamina at2per completed craft yields at most50 craft products. Full64 uses a validated temporary synthetic inert inventory only for capacity rejection, not earned acquisition. Duplicate-slot malformed probe is separate.",
                 faults="BeforeReplace and AfterWholeTransitionReplace throw at real filesystem atomic-write seams; not process-kill or power-loss tests",
@@ -65,6 +66,7 @@ internal sealed partial class StarterTownSuite
     {
         string save=Path.Combine(temporary,"ordinary");var auth=TrainingHostFixture.Credentials();uint id;long clock;
         EarnedCheckpoint? rootReady=null,childReady=null;int finalGas;long finalEvents;string finalInventory;
+        StoredLiveRabbitCap capProof;WithdrawnLiveRabbitCap withdrawnCap;
         await using(var f=new TrainingHostFixture(root,maps,save))
         {
             await f.Host.StartAsync();await using var c=await f.Register(auth);
@@ -111,6 +113,7 @@ internal sealed partial class StarterTownSuite
                 var cast=(await c.Call(ActiveSkillOp.Cast,intent)).Json<ActiveSkillReply>();
                 Check(cast.Accepted&&cast.Saved&&cast.State!.Gas==active.Gas-1&&cast.Events.Single().Kind=="Cast","accepted root debits one gas without damage");
                 Check(f.Host.Store.State.AdventurePlayers[id].NoviceHunting!.Version==2,"typed first cast promotes v1 atomically");
+                await LiveCapPendingCombatGate(f,c,id);
                 var replay=(await c.Call(ActiveSkillOp.Cast,intent)).Json<ActiveSkillReply>();
                 Check(replay.Accepted&&replay.WasReplay&&replay.State!.Gas==active.Gas-1,"duplicate root intent single debit");
                 await Reject(f,c,ActiveSkillOp.Cast,intent with {RequestId=Guid.NewGuid().ToString("N"),TargetId=rabbit==1?2:1},"active_cast_sequence_conflict");
@@ -170,6 +173,7 @@ internal sealed partial class StarterTownSuite
             Check(story.Accepted&&story.State!.Experience==1430&&story.State.Items.All(x=>x.Name!="兔尾"),"existing279 consumes five earned tails and rewards300 once");
             await Reject(f,c,StarterStoryOp.Finish,Intent(story,279),"starter_task_completed");
             await GrowthAndCraft(f,c,id);await TamperCopies(f,id);
+            capProof=await StoreLiveRabbitCap(f,c,id);
             finalGas=p.CombatResources!.Gas;finalEvents=(await Combat(c)).LastEventId;finalInventory=JsonSerializer.Serialize(p.Inventory,BusinessStore.Json);clock=f.Clock.GetTimestamp();
             BusinessStore.Validate(f.Host.Store.State);
         }
@@ -179,7 +183,9 @@ internal sealed partial class StarterTownSuite
             var active=await Combat(c);var hunt=await Hunting(c);var p=f.Host.Store.State.AdventurePlayers[id];
             Check(active.Gas==finalGas&&active.LastEventId==finalEvents&&active.PendingCastId==""&&hunt.QuestCompleted&&hunt.Targets.All(x=>x.Hp==0),"cold reopen retains gas events all ten deaths and279 completion");
             Check(JsonSerializer.Serialize(p.Inventory,BusinessStore.Json)==finalInventory,"cold canonical actual inventory unchanged");BusinessStore.Validate(f.Host.Store.State);
+            withdrawnCap=await WithdrawLiveRabbitCap(f,c,id,capProof);clock=f.Clock.GetTimestamp();
         }
+        await ReopenWithdrawnLiveRabbitCap(save,auth,id,clock,capProof,withdrawnCap);
         scenarios.Add("genuine male1011 source261–279 plus GS35, source49/child1 and source49/basic1, v1 prefix, ten deaths/five tails, practice interleaving, growth/craft and cold reopen");
         await LifecycleBranches(rootReady!);await SaveFaultBranches(rootReady!,childReady!);await CrossOwner(rootReady!);await LifecyclePreseal(rootReady!);await TwoStagedOwners(rootReady!);await RetainedImpactPreseal(rootReady!);await BasicFailureContract(rootReady!);await CanonicalIdentityFailures(rootReady!);await IdentityBeforeApply(rootReady!);preservedCheckpoint=rootReady;
     }

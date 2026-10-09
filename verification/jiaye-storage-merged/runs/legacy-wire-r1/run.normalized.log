@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "assertions": 11,
+  "vectors": [
+    {
+      "label": "v1-original35-open",
+      "sha256": "ec27c6202784bc0eccc8c9f1338235975edba016053d7e0d1b67571a43302a0c",
+      "bytes": 119
+    },
+    {
+      "label": "v1-original35-learn",
+      "sha256": "2762593b3ab05f74ba8800557ace6089062f9800566f70a6d1473f3e0688467c",
+      "bytes": 258
+    },
+    {
+      "label": "v1-35-practice-request",
+      "sha256": "3803bd63154a86c3c6f67f4d48d63e8b2ab5fdc1546747bf88321b7f392560a3",
+      "bytes": 253
+    },
+    {
+      "label": "v1-35-practice-event",
+      "sha256": "88adaf3428d5e76ed90b1a697d72dcb0db5d3ea43d5ef405da3b3bb3729b7744",
+      "bytes": 490
+    },
+    {
+      "label": "v2-35-rabbit-request",
+      "sha256": "00a7cbf114ce5e4eb883a17aebcba5d01826a417e74d7980ae5afe9db6a90700",
+      "bytes": 465
+    },
+    {
+      "label": "v2-35-rabbit-event",
+      "sha256": "bee4599430558755064cffd374d34b60a600f70d90ba70ef80bb5bd0f35306f0",
+      "bytes": 721
+    },
+    {
+      "label": "old35-active-state-null-addition-omission",
+      "sha256": "c7c1f018ee15d1d3f7cb7f0c35c2384c16383483ca1ffaa0898f549c771c06de",
+      "bytes": 502
+    },
+    {
+      "label": "old-lesson-state-null-addition-omission",
+      "sha256": "7e7bc2e33f8ea992f963a4efa813b7a5bcf0d49dc79401a2db03a4fad0306f17",
+      "bytes": 377
+    }
+  ],
+  "proof": "Exact frozen live-rabbit protocol files compiled under assembly alias; old request/event/state bytes are compared, not inferred."
+}

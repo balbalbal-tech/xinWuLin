@@ -1,0 +1,12 @@
+{
+  "godot": "<caller-supplied absolute Godot Mono executable>",
+  "dotnet": "<caller-supplied absolute dotnet executable>",
+  "native": "<caller-supplied absolute rebuilt Lua bridge file>",
+  "nativeSha256": "<SHA256 of supplied native bridge>",
+  "maps": "<caller-supplied absolute verified maps_s.pak>",
+  "environment": {
+    "DOTNET_ROOT": "<caller-supplied .NET installation directory>",
+    "LD_LIBRARY_PATH": "<caller-supplied native bridge directory>",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1"
+  }
+}

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+
+  <ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../client/Business/NoviceHuntingEnvelope.cs" Link="NoviceHuntingEnvelope.cs" />
+    <Compile Include="../../client/Business/OrdinaryCombatEnvelope.cs" Link="OrdinaryCombatEnvelope.cs" />
+    <Compile Include="../../client/Business/ActiveSkillEventReceipts.cs" Link="ActiveSkillEventReceipts.cs" />
+    <Compile Include="../../client/Business/ActiveSkillEnvelope.cs" Link="ActiveSkillEnvelope.cs" />
+    <Compile Include="../OrdinaryCombatClientWire/VisualContractConstants.cs" Link="VisualContractConstants.cs" />
+    <Compile Include="../../client/Business/StarterStoryEnvelope.cs" Link="StarterStoryEnvelope.cs" />
+    <Compile Include="../../client/Business/AdventureEnvelope.cs" Link="AdventureEnvelope.cs" />
+    <Compile Include="../../client/Business/AdventureNpcAssets.cs" Link="AdventureNpcAssets.cs" />
+    <Compile Include="../../client/Business/CityTourNpcAssets.cs" Link="CityTourNpcAssets.cs" />
+    <Compile Include="../../client/Business/StarterTownNpcAssets.cs" Link="StarterTownNpcAssets.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../LiveRabbitHost/Program.cs" Link="Program.cs" />
+    <Compile Include="../LiveRabbitHost/Harness.cs" Link="Harness.cs" />
+    <Compile Include="../LiveRabbitHost/OrdinaryChain.cs" Link="OrdinaryChain.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../JiayeSecondLesson/Branches.cs" Link="Branches.cs" />
+    <Compile Include="../JiayeSecondLesson/HistoryBranches.cs" Link="HistoryBranches.cs" />
+    <Compile Include="../JiayeSecondLesson/SourceAndTamper.cs" Link="SourceAndTamper.cs" />
+    <Compile Include="../JiayeSecondLesson/Through279.cs" Link="Through279.cs" />
+  </ItemGroup>
+</Project>

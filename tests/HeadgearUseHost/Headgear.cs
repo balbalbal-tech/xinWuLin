@@ -58,7 +58,7 @@ internal sealed partial class StarterTownSuite
             Check(replay.Accepted&&replay.WasReplay&&replay.Effects.Count==0&&before==f.StateJson(),"durable operation replay does not consume or reward again");
             await Reject(f,c,StarterStoryOp.UseHeadgear,intent with{RequestId=Guid.NewGuid().ToString("N"),InstanceId=next},"headgear_operation_conflict");
             await Reject(f,c,StarterStoryOp.UseHeadgear,intent with{RequestId=Guid.NewGuid().ToString("N"),OperationId=Guid.NewGuid().ToString("N")},"headgear_already_used");
-            storage=await StorageOpen(c);await Reject(f,c,OrdinaryStorageOp.Transfer,StorageIntent(storage,next,true),"storage_item_unsupported");
+            storage=await StorageOpen(c);Check(storage.Depositable.Any(i=>i.InstanceId==next),"exact already-issued NEW fixed cap admitted by original storage projection");
             HeadgearTampering(f,id);
             long postUseLoaf=await CraftActualLoaf(f,c,id); // Future genuine issuance must remain admissible after the new domain.
             HeadgearConservation(f,id,gender);
@@ -78,6 +78,7 @@ internal sealed partial class StarterTownSuite
             Check(replay.Accepted&&replay.WasReplay&&before==f.StateJson(),"cold reconnect replay reauthorizes new owner without repeat grant");
             Check(JsonSerializer.Serialize(f.Host.Store.State.AdventurePlayers[id].Inventory,BusinessStore.Json)==inventory&&replay.State!.Items.Any(i=>i.InstanceId==capId),"cold production projection and sole inventory preserved");
         }
+        await HeadgearStorageJourney(gender,save,credentials,id,clock,intent,capId);
         File.WriteAllText(Path.Combine(report,"headgear-"+gender+".json"),JsonSerializer.Serialize(new{passed=true,gender,appearance=gender=="male"?1011:10212,particular=gender=="male"?2:38,policy=HeadgearPolicy.Id,actualTask281Bag=true,bagSeeded=false,coldReplay=true,sourceBodyBridge=false,equipment=false,visualRestoration=false},new JsonSerializerOptions{WriteIndented=true}));
     }
     private void HeadgearTampering(TrainingHostFixture f,uint id)

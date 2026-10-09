@@ -1,0 +1,537 @@
+{
+  "schema": "merged-per-stage-execution-index-v1",
+  "stages": [
+    {
+      "label": "client-build-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/client-build-r1/inputs-before.json",
+          "sha256": "a779e9ffec9b14f404f48a084bd4639f0314fef883e2f8963aa4bfd61876fd25"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/client-build-r1/inputs-after.json",
+          "sha256": "443227f422e6f8db19a8a06fd5bd1e117f83ab795c50345fec2e531b5091ffc8"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/client-build-r1/execution.json",
+          "sha256": "16f1465ae0d06a32b636dee441f1ace1075a78f79fe3848e702d65dd2a9c7b66"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/client-build-r1/run.normalized.log",
+        "originalSha256": "ebc4805bd12542d28b166343891849963196ac17562657e1ee3e312443b31e6c",
+        "normalizedSha256": "68860ac3c96f071d4492ea788abfd59f9886e7588b8d45a222934c39722c42b7",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "client-import-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/client-import-r1/inputs-before.json",
+          "sha256": "93f26182e488ac063b83803926e23847049b91a3298a8a231ec83c297b4e8026"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/client-import-r1/inputs-after.json",
+          "sha256": "562e48ede6481c4ec5c2358496c6fff4f97abdab062056a71e3c96cdc2c6079a"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/client-import-r1/execution.json",
+          "sha256": "dca91f0238d8ec928ff87d9f50596f9886d464311a6bee747e7cada882a8499a"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/client-import-r1/run.normalized.log",
+        "originalSha256": "5b46e4c022bd2ba886f1f37bc73ba1c4c2784415f31961ab74ea28af4a7963fd",
+        "normalizedSha256": "5b46e4c022bd2ba886f1f37bc73ba1c4c2784415f31961ab74ea28af4a7963fd",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "female-full-flag-init-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-full-flag-init-r1/inputs-before.json",
+          "sha256": "6a651fb46a2b9050b697aafd16e9f4376649dfe3beb40444cab74842ba368123"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-full-flag-init-r1/inputs-after.json",
+          "sha256": "02346663b8d7560e08d466a119db484a70ae3b17a1397d1e9d51c629555b78fc"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-full-flag-init-r1/execution.json",
+          "sha256": "43dcd82ff9c3228537464889cd31ad12859e604ada79ad660b9872a9650de007"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/female-full-flag-init-r1/run.normalized.log",
+        "originalSha256": "abd20f40dc867937acc34636100a881a6719d2e8014edb9dd4115925c69db8ec",
+        "normalizedSha256": "abd20f40dc867937acc34636100a881a6719d2e8014edb9dd4115925c69db8ec",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "female-native-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-native-r1/inputs-before.json",
+          "sha256": "fbe572dfcddc495229951f2f6d5579be7daa7d480a1bcf7cbc2a07acd4ee5795"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-native-r1/inputs-after.json",
+          "sha256": "2e96632ea51c28dd2c29bcd53748c248f3af23722cd6e8cb1a20e53b69262101"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-native-r1/execution.json",
+          "sha256": "d1711bb2d6a67990ea482f0a919029a2c03d549ed1caafb70ea06476790fad1f"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/female-native-r1/run.normalized.log",
+        "originalSha256": "5a2a251b4eaa48b20877c43b83c0b1309d4d4b6265288a954ac57dd36c3a4fb3",
+        "normalizedSha256": "09bdbb7dda210ac29cc05dd5e59eb66235e5633d2895bd970a8a94b7cb8fe84d",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "failed_preserved"
+    },
+    {
+      "label": "female-native-r2",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-native-r2/inputs-before.json",
+          "sha256": "e57df49a2fe266cb95de4e21f3e420b35fa839ad85590d9d98967361f7b5eb51"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-native-r2/inputs-after.json",
+          "sha256": "ca37024a6000d4f5f4f9b399878042cdc056c48d85f6b31028629fe93b7f1fa0"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/female-native-r2/execution.json",
+          "sha256": "13485c89a486f8044b0f7281f76fa31f5dad46c3a1d36fa0ca15f859fe83e7e0"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/female-native-r2/run.normalized.log",
+        "originalSha256": "2fd894ebaaf4e39485605a798ac5343d32a78ff20d6bd00c8451fd5bc3e33c29",
+        "normalizedSha256": "2fd894ebaaf4e39485605a798ac5343d32a78ff20d6bd00c8451fd5bc3e33c29",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "focused-build-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-build-r1/inputs-before.json",
+          "sha256": "82c71e6199adcd7da17030d96ce441689d06e9b1314e7c30a9c2e0c4f077f00a"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-build-r1/inputs-after.json",
+          "sha256": "f227801f08603c064396e767680fd83655aa7c2e2e8f8fdbf3a25e0c8caada31"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-build-r1/execution.json",
+          "sha256": "e101f97320bb832ffc17582edd2793cf4a9f5ee437858274a0e13e7d7959ef08"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/focused-build-r1/run.normalized.log",
+        "originalSha256": "97e5029616f73fab08cc4e7e40186c6abd9c5192ecc9b21d854026e82a630e79",
+        "normalizedSha256": "c7004b3cf2cc13ba9c62737a9d1e657ad866a34d9d23e609b75b49cb360d26f9",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "failed_preserved"
+    },
+    {
+      "label": "focused-build-r2",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-build-r2/inputs-before.json",
+          "sha256": "a18d8cab1f6483f683bc00cc0ce2e88f74c73bc080302aaae0fb5d124abf9353"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-build-r2/inputs-after.json",
+          "sha256": "40d43e45e647fe9b6f1cbde2c3b8f61fc64705363d4fa2bc002e7c9281cc96c0"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-build-r2/execution.json",
+          "sha256": "c0b479cd34343c47c7b7d390b9fcf8610a5a15ddc2ce0306b3f4b15f2c944bd0"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/focused-build-r2/run.normalized.log",
+        "originalSha256": "0467e628da687ca9f51b69e3dc216e7ec24162a2ec3dca84d46b8e9e34389a82",
+        "normalizedSha256": "42c5256eb7b41eec2b8286d42297c6829918147e427f8dcd73dc870c77120f0a",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "focused-tcp-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-tcp-r1/inputs-before.json",
+          "sha256": "5ec1fc8a0dbe4b1c2f57df13dc4c1cce9eb36767fc9c40d0b2925b32bdf9cb8d"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-tcp-r1/inputs-after.json",
+          "sha256": "073520d63e457f1f5f9f4d2c32bc55e0dc4e6801d19a8d48c11121865c33824b"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/focused-tcp-r1/execution.json",
+          "sha256": "5e76d9e39ca0dd75768682c0727906222f88171c36a09fa874ea67c551e350c9"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/focused-tcp-r1/run.normalized.log",
+        "originalSha256": "dfd9b17f45f656f4997ff953ceaf3713ddb05dc288f92168d7418e56e503c0d3",
+        "normalizedSha256": "dfd9b17f45f656f4997ff953ceaf3713ddb05dc288f92168d7418e56e503c0d3",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "gs36-build-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-build-r1/inputs-before.json",
+          "sha256": "19c113811514dfa2393fd69cff06c89fc05d83aff9bffe5d4c78a589a4b635b0"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-build-r1/inputs-after.json",
+          "sha256": "dc6ba5a1e2ab2d9654a07f2222c8b9eb75dab9b7a32336723bc25405a17da5f1"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-build-r1/execution.json",
+          "sha256": "a01b8f4db7ef845bef569835cecf33faa16a0b80bfaa98e3e5c5880f0082c000"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/gs36-build-r1/run.normalized.log",
+        "originalSha256": "60257a3fa2d95efa4654e3a52922b016cefd4a51b8a0fafd5e4c7df70b15d530",
+        "normalizedSha256": "328d478b7357d7d0b427b85fef4f20551bc8f9391d3b06406b3c3c9a81f52a8d",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "gs36-native-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-native-r1/inputs-before.json",
+          "sha256": "03865214fbde9625af821b58292a446430df8cf8a99a7cdbc467d67af2fe1966"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-native-r1/inputs-after.json",
+          "sha256": "36bab905e9277e428410dc299ecd577e5b308fe498068d24201096e33c11c0c8"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-native-r1/execution.json",
+          "sha256": "2c465ff04e6e6079c641be5ae9ddf362a1dbc46218a5738d41d1102d0a580d6d"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/gs36-native-r1/run.normalized.log",
+        "originalSha256": "4a89fa88afc15bb14c9a0344a8c1b279b71de3f7e282b19f325edd0fa7136906",
+        "normalizedSha256": "4a89fa88afc15bb14c9a0344a8c1b279b71de3f7e282b19f325edd0fa7136906",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "gs36-tcp-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-tcp-r1/inputs-before.json",
+          "sha256": "d01170200517f2dbe4b74e5864120b1b3f5122c102a3b8ad6dad4408ce653655"
+        },
+        "interruption.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-tcp-r1/interruption.json",
+          "sha256": "256aba5e7dd6715d70c82a8be67e426b1f1d2ebfc2fb6bef3ecb1186fb81b17c"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/gs36-tcp-r1/run.normalized.log",
+        "originalSha256": "a346ce2bf15cc977b32ec85cc2c4b623f54af33892dff63e40937009ed294544",
+        "normalizedSha256": "a346ce2bf15cc977b32ec85cc2c4b623f54af33892dff63e40937009ed294544",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "incomplete_interrupted"
+    },
+    {
+      "label": "gs36-tcp-r2",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-tcp-r2/inputs-before.json",
+          "sha256": "28031a777d49a2b9ff87f5ca8f2d2444c89cc7e7af52f774b1d0683baa8a1fc3"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-tcp-r2/inputs-after.json",
+          "sha256": "1e302780dcc7c7fe4b00eed1d889a3dd6b37f6489ca32ae8c11e079a4c62521d"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-tcp-r2/execution.json",
+          "sha256": "b7e2dcd8173ca7108877d35f257b6d7762049df2436e06dcb7e6e66719f7eeb3"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/gs36-tcp-r2/run.normalized.log",
+        "originalSha256": "9284bd39e33c202ded6600921258da336995b09a4c677310b35274658df7586d",
+        "normalizedSha256": "9284bd39e33c202ded6600921258da336995b09a4c677310b35274658df7586d",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "gs36-visual-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-visual-r1/inputs-before.json",
+          "sha256": "e9bc0f2c368a567d2ab3530569abc5021fdbb86f6f5754f1f2a19245625aa999"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-visual-r1/inputs-after.json",
+          "sha256": "bed697b193122fe74c9a7a9a79d9d3ec0466e888211c0c30a050b314032df466"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/gs36-visual-r1/execution.json",
+          "sha256": "a369b9c5df84e7e704b72fe045d270bad775c72f79f8bc82b8d1010426ce0a9e"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/gs36-visual-r1/run.normalized.log",
+        "originalSha256": "4612daf225196839f3b11e52318fec93e0bbf8f71edbac38f9803dd2810fb007",
+        "normalizedSha256": "4612daf225196839f3b11e52318fec93e0bbf8f71edbac38f9803dd2810fb007",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "legacy-wire-build-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/legacy-wire-build-r1/inputs-before.json",
+          "sha256": "c124b1484e5294fc43d932a74e757d31d226f3c28420bba34efc9210830e46b6"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/legacy-wire-build-r1/inputs-after.json",
+          "sha256": "ad29a078ec84bbdffec2f002f6214eb2e84aa0d8c20a146b5c2f51b3256850dd"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/legacy-wire-build-r1/execution.json",
+          "sha256": "c081100a84787ede2e80e512111311e595492318e70508f030001088835af13e"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/legacy-wire-build-r1/run.normalized.log",
+        "originalSha256": "5da5ff67623a980327e5880dc00707ab89a82e858d8d3275597260b141684e1c",
+        "normalizedSha256": "473e92be732105d96b02811513b4f65b9c31e0cbdac9bf7933921e9263e2f4fa",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "legacy-wire-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/legacy-wire-r1/inputs-before.json",
+          "sha256": "6848cebb836833f5bcc313f8d4bacee606c3418200e5ba30fe4762a376627a00"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/legacy-wire-r1/inputs-after.json",
+          "sha256": "5ea9a622750fef5497e69ff7f9e0f4bfb893d726ad391085a3199337d7814774"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/legacy-wire-r1/execution.json",
+          "sha256": "a701bcd227770985ae214fe8f130d439469ed56f4342fe04d75e2b665ce4c06a"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/legacy-wire-r1/run.normalized.log",
+        "originalSha256": "4bbddbcee564f4b9b3710363f4c472aa81439905c49550afecf85ad3a3cca2c5",
+        "normalizedSha256": "4bbddbcee564f4b9b3710363f4c472aa81439905c49550afecf85ad3a3cca2c5",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "male-native-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/male-native-r1/inputs-before.json",
+          "sha256": "d6fa50855d0bdb1f31f5e82dd77b41e3533e019a2836faffca82c90a82da1308"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/male-native-r1/inputs-after.json",
+          "sha256": "bb78fff9404ca2a57df87cb67b3f5c113f25e32c86ef0c4d3ae66bef66b5d316"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/male-native-r1/execution.json",
+          "sha256": "209ea1cf689e281a942e9d12bb94c94846b0fb8398598bff79df28c3671e254a"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/male-native-r1/run.normalized.log",
+        "originalSha256": "2fd894ebaaf4e39485605a798ac5343d32a78ff20d6bd00c8451fd5bc3e33c29",
+        "normalizedSha256": "2fd894ebaaf4e39485605a798ac5343d32a78ff20d6bd00c8451fd5bc3e33c29",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "old35-ui-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/old35-ui-r1/inputs-before.json",
+          "sha256": "ccd568ca9773db15e1ba6edea56e84ae5ec0824485a10e0acf076473a5b72885"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/old35-ui-r1/inputs-after.json",
+          "sha256": "371a49d4f41a9ccc94eeb8c0d0f9c487f7e9f432fa7a5bda295aca2341166507"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/old35-ui-r1/execution.json",
+          "sha256": "e7294ec739a375431c36cfd7e4cd1c8ce82f551135133a844d87d0abc262e371"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/old35-ui-r1/run.normalized.log",
+        "originalSha256": "bbc725c8fd3f7bf1b6c5213a4d77b691ad660948112ca714a2fcdbedb75e4d3d",
+        "normalizedSha256": "bbc725c8fd3f7bf1b6c5213a4d77b691ad660948112ca714a2fcdbedb75e4d3d",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "storage-build-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-build-r1/inputs-before.json",
+          "sha256": "abbcdb559bfa187b9900303939f804c5e7ded5344cbe11ea19c8bd7c89f8b26d"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-build-r1/inputs-after.json",
+          "sha256": "9b629a71952889d1b2f96b7ea10ede3a9eb73297ba1636f2ac4a72996db67791"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-build-r1/execution.json",
+          "sha256": "145dac04d643fa480ad1e0dd5c067a8873a2f91d55884ca9dfeeee7d8ad5f0ad"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/storage-build-r1/run.normalized.log",
+        "originalSha256": "42e32b00e59f9e2d198fac02c8994bb04a0aa38ec2a24bbd8cb7d5a9963a15ba",
+        "normalizedSha256": "77f5b52c4045f6ec28aef6a130986f31fbb2824c7de9f9715594dcaf5afef9d5",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "storage-controller-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-controller-r1/inputs-before.json",
+          "sha256": "bcc5ed93844cbc556f7a0115e1a8b2e7f20711f6eaccf03aa2e7e4edcbf22f89"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-controller-r1/inputs-after.json",
+          "sha256": "aff570d5ab37053beb3274e22d6e61ceeed06688cb88bb0a7aae789d7000eabd"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-controller-r1/execution.json",
+          "sha256": "b2d034cfc8a9f96fda4b29a3ad477de140a13b3ee25f4bc48271ae44c40f8ba7"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/storage-controller-r1/run.normalized.log",
+        "originalSha256": "76010cc99a7597698149aafc61a2dd764c08e0a19bd08d6b98fd4c973a183dac",
+        "normalizedSha256": "76010cc99a7597698149aafc61a2dd764c08e0a19bd08d6b98fd4c973a183dac",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "storage-layout-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-layout-r1/inputs-before.json",
+          "sha256": "4b70f775279e95cfc959dd46354e18340b98dda98cb431afc1a0f369b6a269a0"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-layout-r1/inputs-after.json",
+          "sha256": "56d160d0c511e4247d55df32d66f81cb589cd4015ad7673600d6fb5b83478817"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-layout-r1/execution.json",
+          "sha256": "6e4b0888ba58e366f71874d7726b2ca0789afb8bcbcc5019b1cba7cb8e522e5b"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/storage-layout-r1/run.normalized.log",
+        "originalSha256": "d8c602e431e3ba5c51a60db11f696dfffe1816c2f135ea8855cf242b2a862196",
+        "normalizedSha256": "d8c602e431e3ba5c51a60db11f696dfffe1816c2f135ea8855cf242b2a862196",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    },
+    {
+      "label": "storage-tcp-r1",
+      "source": "execution-time retained runner output",
+      "files": {
+        "inputs-before.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-tcp-r1/inputs-before.json",
+          "sha256": "74f2111a838968c04350d1df94945eaa6f8e4f7bc215bc087fe04b20fe11ef83"
+        },
+        "inputs-after.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-tcp-r1/inputs-after.json",
+          "sha256": "26a6133b6ef8ca4589ca6418c6358f4af1822168e07fb76ff1a35be9edfed890"
+        },
+        "execution.json": {
+          "path": "verification/jiaye-storage-merged/runs/storage-tcp-r1/execution.json",
+          "sha256": "fe9a3a68eb8d346879f83ea605355bd2c92811376e055e909efdffd2e4cb1afb"
+        }
+      },
+      "log": {
+        "path": "verification/jiaye-storage-merged/runs/storage-tcp-r1/run.normalized.log",
+        "originalSha256": "e18cff5a8e66366da5a58e6cf59510c73c92d4ec469c512301cad284e9e81e91",
+        "normalizedSha256": "e18cff5a8e66366da5a58e6cf59510c73c92d4ec469c512301cad284e9e81e91",
+        "normalization": "Only local project/tool/input/private runtime path prefixes normalized; original retained locally."
+      },
+      "status": "passed"
+    }
+  ],
+  "preparationChanges": [
+    "client-build-r1 produced new compiled outputs",
+    "client-import-r1 generated13 UID/import metadata records"
+  ],
+  "excludedClaimStages": [
+    "focused-build-r1",
+    "gs36-tcp-r1",
+    "female-native-r1"
+  ],
+  "actualCommandIndex": "docs/JiayeStorageIntegration/COMMAND_INDEX.json",
+  "nativeModeResolution": "Female r1 configuration mismatch is preserved; real normal host initialization/cold refusal validation provides the female r2 baseline. Male r1 remains the original successful both-skill run."
+}

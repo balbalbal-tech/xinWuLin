@@ -56,13 +56,14 @@ internal static class HeadgearPolicy
                 p.NoviceHunting?.Completions.TryGetValue(281,out var gift)!=true||gift is null||gift.GrantedItem!=r.Consumed.InstanceId||gift.Revision>r.ExpectedPlayerRevision||
                 r.Consumed.InstanceId<1||r.GrantedInstanceId<=r.Consumed.InstanceId||r.GrantedInstanceId>=p.Inventory.NextInstanceId||
                 p.Inventory.Items.ContainsKey(r.Consumed.InstanceId)||!p.Inventory.Items.TryGetValue(r.GrantedInstanceId,out var cap)||!IsCap(cap,choice)||
-                !p.Inventory.BagSlots.Contains(cap.InstanceId)||p.Inventory.Equipment.Values.Contains(cap.InstanceId)||
+                p.Inventory.BagSlots.Count(id=>id==cap.InstanceId)+(p.Inventory.StorageSlots?.Count(id=>id==cap.InstanceId)??0)!=1||p.Inventory.Equipment.Values.Contains(cap.InstanceId)||
                 r.SourceAddItemArguments is null||!r.SourceAddItemArguments.SequenceEqual(SourceVector(choice))||
                 r.Variant!="new-fixed-base-no-random-modifiers-v1"||r.BaseDurability!=25||r.BaseOuterDefense!=12||r.BaseInnerDefense!=4)
                 throw new InvalidDataException("headgear_receipt_invalid");
             if(p.Inventory.Items.Values.Count(i=>i.SourceCatalogSha256==CapSha256||i.Genre==0&&i.Detail==103)!=1)throw new InvalidDataException("headgear_extra_cap");
             // A stored bag must have returned before consumption. No transfer can
-            // be resurrected at/after use, and newly issued cap remains bag-only.
+            // be resurrected at/after use. NEW fixed-cap storage uses the existing
+            // canonical locations and ledger; it grants no equip/binding semantics.
             if(p.OrdinaryStorage is{} box)
                 foreach(var transfer in box.Receipts.Where(x=>x.InstanceId==r.Consumed.InstanceId))
                     if(transfer.ExpectedPlayerRevision>=r.ExpectedPlayerRevision)throw new InvalidDataException("headgear_storage_order");
