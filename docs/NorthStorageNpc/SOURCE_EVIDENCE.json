@@ -1,0 +1,49 @@
+{
+  "displayName": "物品保管人（北）",
+  "spawnId": 24852,
+  "entryId": 2319,
+  "modelId": 4122,
+  "resource": "npc_10076",
+  "position": [
+    98.1864013671875,
+    0,
+    69.3291015625
+  ],
+  "heading": 180,
+  "gsMap": 100,
+  "gsLocator": [
+    1518,
+    2869
+  ],
+  "displaySource": {
+    "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/server/data/unity_npcs.json",
+    "bytes": 283415,
+    "gitBlob": "6596c830c0046d7ecbd22cc47f6a33db263fec19",
+    "sha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+    "scope": "worlddb-derived display fields only; no GS rules"
+  },
+  "prefab": {
+    "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/NPC/npc_10076.prefab",
+    "sha256": "aeb3e2f49d45a67c8bed4c98af3464b6711861b3db085d30931626e8cd943047"
+  },
+  "gs": {
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "northUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/江南区/泉州/npc/物品保管人北.lua",
+    "sameNorthWestBlob": "29eaa606084eae7996e505e07d4979618165c917",
+    "globalScriptBlob": "cc15b29d87de27a7c54bd319f30709e82a712d01"
+  },
+  "modelFiles": [
+    {
+      "path": "client/assets/characters/npc_10076.gltf",
+      "sha256": "59db66e3f1b96d794633006efa751eac350d23b186347d51231fe86a44cecc19"
+    },
+    {
+      "path": "client/assets/characters/npc_10076.bin",
+      "sha256": "e4080e589f2ff08488c7bcb1f0f997d44d1d7c8a5ddca4de642c0bf0b071e6ec"
+    },
+    {
+      "path": "client/assets/characters/textures/6440fd582250b7ea.png",
+      "sha256": "6440fd582250b7ea961ef22ef9ea8fb9f76931e49f6607e142899d72f54c8282"
+    }
+  ]
+}

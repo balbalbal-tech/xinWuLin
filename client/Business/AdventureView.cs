@@ -152,7 +152,7 @@ internal partial class AdventureView : Node3D
             if (!_npcs.TryGetValue(state.Key, out var npc))
             {
                 npc = new ActorView(); _held.AddChild(npc);
-                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => StarterTownNpcAssets.IsTownModel(state.ModelResource) ? StarterTownNpcAssets.SourceSpawnId(state.ModelResource) : CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
+                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => StarterTownNpcAssets.IsTownModel(state.ModelResource) ? StarterTownNpcAssets.SourceSpawnId(state) : CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
                 npc.Initialize(sourceId, state.Name, "res://assets/characters/" + state.ModelResource + ".gltf", Colors.LightGreen, nativePresentation: true);
                 if (state.ModelResource == "npc_10045") npc.SetSourceProps(null, new NativeModelState { ModelId = 3035, ResourceName = "wea_npc_10040_spear", ModelPath = "res://assets/characters/wea_npc_10040_spear.gltf" });
                 if (state.ModelResource == "npc_10093") npc.SetSourceProps(null, new NativeModelState { ModelId = 3069, ResourceName = "wea_npc_10093_spear", ModelPath = "res://assets/characters/wea_npc_10093_spear.gltf" });

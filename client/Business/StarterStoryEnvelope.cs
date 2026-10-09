@@ -96,7 +96,7 @@ internal static class StarterStoryEnvelope
         ("yesou", "野叟", 24849, 1116) or ("weapons", "武器店老板", 24834, 1438) or
         ("mens-clothing", "男装店老板", 24831, 1441) or ("womens-clothing", "女装店老板", 24878, 1442) or ("accessories", "饰品店老板", 24855, 1443) or
         ("medicine", "药店老板", 24884, 1439) or ("general-store", "杂货店老板", 24879, 1440) or
-        ("city-guard", "城门卫兵", 24854, 1484) or ("martial-teacher", "武师", 24843, 1152) or ("restaurant", "酒楼老板", 24869, 1466) or ("escort", "镖师", 24873, 1462) or ("storage", "物品保管人", 24881, 2318) or ("baixiaosheng","百晓生",24870,1467);
+        ("city-guard", "城门卫兵", 24854, 1484) or ("martial-teacher", "武师", 24843, 1152) or ("restaurant", "酒楼老板", 24869, 1466) or ("escort", "镖师", 24873, 1462) or ("storage", "物品保管人", 24881, 2318) or (OrdinaryStorageNpcIdentity.NorthKey, OrdinaryStorageNpcIdentity.NorthName, OrdinaryStorageNpcIdentity.NorthSpawnId, OrdinaryStorageNpcIdentity.NorthEntryId) or ("baixiaosheng","百晓生",24870,1467);
     private static bool SameOwner(StarterStoryState state, uint id, int generation, long revision) => state.CharacterId == id && state.Generation == generation && state.Revision == revision;
     internal static bool MatchesPlayerBranch(StarterStoryState state, AdventurePlayerSummary? player) =>
         AdventureEnvelope.PlayerValid(player) && player!.CharacterId == state.CharacterId && player.CharacterGeneration == state.Generation &&

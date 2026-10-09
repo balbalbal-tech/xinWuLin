@@ -68,7 +68,19 @@ internal sealed partial class StarterTownSuite
             await f.Host.StartAsync();await using var c=await f.Login(credentials);await TrainingHostFixture.Select(c,id);
             Check(f.Host.Store.State.AdventurePlayers[id].NoviceHunting!.Completions.Keys.Order().SequenceEqual(new[]{279,280,281,282}),"storage input has genuine completed279 and282 receipt chains");
             await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"storage_keeper_out_of_range");
-            loaf=await CraftActualLoaf(f,c,id);await WalkNpc(f,c,"storage");var state=await StorageOpen(c);
+            await NorthWorldContract(f,c,gender,true);
+            loaf=await CraftActualLoaf(f,c,id);await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);
+            var north=await Open(c,OrdinaryStorageNpcIdentity.NorthKey);
+            CheckNorthMenu(north);
+            var state=await StorageOpen(c);
+            var crossing=StorageIntent(state,loaf,true);
+            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.WestKey);
+            await Reject(f,c,OrdinaryStorageOp.Transfer,crossing,"storage_session_stale");
+            var westState=await StorageOpen(c);Check(westState.Stored.Count==state.Stored.Count,"north and west share the same24-slot contents");
+            var westIntent=StorageIntent(westState,loaf,true);
+            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);
+            await Reject(f,c,OrdinaryStorageOp.Transfer,westIntent,"storage_session_stale");
+            state=await StorageOpen(c);
             var p=f.Host.Store.State.AdventurePlayers[id];Check(state.Stored.Count==0&&state.Depositable.Any(x=>x.InstanceId==loaf),"earned-only inventory begins with empty box and eligible real crafted loaf");
             bool legacy=p.OrdinaryStorage is null;Check(legacy==(gender=="female"),"female reaches storage through genuinely disabled legacy279; male through atomic new279");
             if(legacy)Check(p.Inventory.StorageSlots is null,"read-only open does not rewrite legacy storage entitlement");
@@ -87,6 +99,7 @@ internal sealed partial class StarterTownSuite
             await RejectUnknownStorageFields(f,c,OrdinaryStorageOp.Transfer,StorageIntent(state,loaf,true));
             var stale=StorageIntent(state,loaf,true);state=await StorageOpen(c);await Reject(f,c,OrdinaryStorageOp.Transfer,stale,"storage_session_stale");
             if(detailed)await StorageOwnerBoundaries(f,c,credentials,id,state,loaf);
+            await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);
             state=await StorageOpen(c);
             foreach(long reward in state.Depositable.Where(x=>x.InstanceId!=loaf).Select(x=>x.InstanceId).ToArray())
             {

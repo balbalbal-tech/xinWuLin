@@ -41,6 +41,14 @@ internal sealed partial class StarterTownSuite
             if(gender=="female")creation=creation with{Gender="female",AppearanceId=AdventureInitialPolicy.FemaleAppearanceId,PolicyId=AdventureInitialPolicy.FemaleId,PolicyVersion=AdventureInitialPolicy.FemaleVersion};
             var created=await TrainingHostFixture.Create(c,creation);Check(created.Accepted,"fresh normal character");character=created.CharacterId;await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"character_required","storage_owner_required");await TrainingHostFixture.Select(c,character);
             await Reject(f,c,StarterStoryOp.TeamCreate,new StarterTownTeamRequest{ExpectedRevision=1,OperationId="1:"+Guid.NewGuid().ToString("N")},"starter_town_adoption_required");
+            await NorthWorldContract(f,c,gender,gender!="female");
+            if(gender!="female")
+            {
+                await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);
+                var north=await Open(c,OrdinaryStorageNpcIdentity.NorthKey);
+                CheckNorthMenu(north);
+                await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"storage_locked");
+            }
             await WalkNpc(f,c,"storage");await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),gender=="female"?"storage_not_enabled":"storage_locked");
             var story=await OrdinaryChain(f,c,gender);story=await Story(c,StarterStoryOp.Accept,Intent(story,273));Check(story.Accepted,"genuine accept273");
             foreach(int target in new[]{1,2,3})
@@ -97,6 +105,13 @@ internal sealed partial class StarterTownSuite
             story=await Open(c,"yesou");if(detailed){await TeamRotation(f,c,story);story=await Open(c,"yesou");await SaveFailure(f,c,StarterStoryOp.Finish,Intent(story,277));}
             story=await Open(c,"yesou");story=await Story(c,StarterStoryOp.Finish,Intent(story,277));Check(story.Accepted&&story.State is {Experience:950,Cash:800},"277160EXP no cash");
             story=await Story(c,StarterStoryOp.Accept,Intent(story,278));Check(story.Accepted&&story.State!.StarterTown!.MainTaskNew16B==1&&story.Effects.TakeLast(2).Select(e=>e.SourceId).SequenceEqual(new[]{241,967}),"278241 then967");
+            if(gender!="female")
+            {
+                await WalkNpc(f,c,OrdinaryStorageNpcIdentity.NorthKey);var north=await Open(c,OrdinaryStorageNpcIdentity.NorthKey);
+                CheckNorthMenu(north);
+                await Reject(f,c,StarterStoryOp.Finish,Intent(north,278),"starter_wrong_npc");
+                await Reject(f,c,OrdinaryStorageOp.Open,new EmptyRequest(),"storage_locked");
+            }
             await WalkNpc(f,c,"storage");story=await Open(c,"storage");CheckSourceMenu(story,actorName);story=await Story(c,StarterStoryOp.Finish,Intent(story,278));
             Check(story.Accepted&&story.State is {Experience:1110,Cash:850,Task3359:16,Task3378:0,Level:1}&&story.State.Tasks.Where(t=>t.TaskId<=278).All(t=>t.Completed),"genuine ordinary278 exact balances and completion");
             Check(story.State!.Tasks.Count==20&&f.Host.Store.State.Gameplay.Actors[character].Skills.Count==0,"no279 orSkill20 grants");

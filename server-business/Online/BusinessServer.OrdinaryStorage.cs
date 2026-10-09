@@ -11,7 +11,7 @@ public sealed partial class BusinessServer
     {
         string? denied=CraftAdmission(new(c.CharacterId,c.Generation,c.Account,c.OwnerToken),true);
         if(denied is not null)return denied;
-        if(_starterStory?.CanContact(_store.State.AdventurePlayers[c.CharacterId].Position,"storage")!=true)return "storage_keeper_out_of_range";
+        if(_starterStory?.CanContactStorage(_store.State.AdventurePlayers[c.CharacterId].Position)!=true)return "storage_keeper_out_of_range";
         return null;
     }
     private void HandleOrdinaryStorage(Peer peer,Packet packet,string requestId)

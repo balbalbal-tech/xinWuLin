@@ -116,7 +116,8 @@ internal static class AdventureEnvelope
             if (parsed.Version != 1 || parsed.RequestId is null || parsed.CharacterId == 0 || parsed.CharacterGeneration <= 0 || parsed.Sequence < 1 ||
                 parsed.PolicyId != MovementPolicy || parsed.PolicyVersion != 1 || parsed.NavigationSha256 != NavigationHash || parsed.GsMap != 100 || parsed.ClientMap != 10025 ||
                 parsed.MapName is null || !PlayerValid(parsed.Self) || parsed.Self.CharacterId != parsed.CharacterId || parsed.Self.CharacterGeneration != parsed.CharacterGeneration ||
-                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > 15 ||
+                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > OrdinaryStorageNpcIdentity.MaximumVisibleNpcs ||
+                parsed.Npcs.Count == OrdinaryStorageNpcIdentity.MaximumVisibleNpcs && !parsed.Npcs.Any(n => n is not null && OrdinaryStorageNpcIdentity.IsNorthDisplay(n)) ||
                 parsed.Players.Any(p => p is null || p.CharacterId == 0 || p.CharacterGeneration <= 0 || p.Name is null || !AppearanceValid(p.AppearanceId,p.Gender) || p.Level < 1 || p.MaxHp <= 0 || p.Hp < 0 || p.Hp > p.MaxHp || p.PositionRevision < 1 || !p.Position.IsFinite || !p.Destination.IsFinite) ||
                 parsed.Players.Select(p => p.CharacterId).Distinct().Count() != parsed.Players.Count ||
                 parsed.Npcs.Any(n => n is null || n.Key == (parsed.Self.Gender == "female" ? "mens-clothing" : "womens-clothing") || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;

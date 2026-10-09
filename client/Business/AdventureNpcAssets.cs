@@ -40,16 +40,18 @@ internal static class AdventureNpcAssets
         if (!npc.Position.IsFinite || !float.IsFinite(npc.HeadingDegrees)) return false;
         if (StarterTownNpcAssets.IsTownModel(npc.ModelResource)) return StarterTownNpcAssets.NpcValid(npc);
         if (CityTourNpcAssets.IsCityModel(npc.ModelResource)) return CityTourNpcAssets.NpcValid(npc);
+        // Complete finite identity, not just a model positioned at an allowed point.
+        // The server AdventureNavigation.Npcs keys/names bind these display actors.
         var expected = npc.ModelResource switch
         {
-            "npc_10069" => new Vec3(54.6072998046875f, 0.0f, 47.74769973754883f),
-            "npc_10124" => new Vec3(38.144798278808594f, 0.0f, 59.57590103149414f),
-            "npc_10045" => new Vec3(74.41600036621094f, 0.0f, 79.4822998046875f),
-            "npc_10075" => new Vec3(113.73699951171875f, 0.0f, 52.42610168457031f),
-            "npc_10088" => new Vec3(125.55599975585938f, 0.0f, 52.40060043334961f),
-            _ => new Vec3(float.NaN, 0, 0)
+            "npc_10069" => ("weapons", "武器店老板", new Vec3(54.6072998046875f, 0.0f, 47.74769973754883f)),
+            "npc_10124" => ("xia-jie", "夏杰", new Vec3(38.144798278808594f, 0.0f, 59.57590103149414f)),
+            "npc_10045" => ("yesou", "野叟", new Vec3(74.41600036621094f, 0.0f, 79.4822998046875f)),
+            "npc_10075" => ("wang-ye-wei", "王业伟", new Vec3(113.73699951171875f, 0.0f, 52.42610168457031f)),
+            "npc_10088" => ("li-feng-shou", "李丰收", new Vec3(125.55599975585938f, 0.0f, 52.40060043334961f)),
+            _ => ("", "", new Vec3(float.NaN, 0, 0))
         };
         float heading = npc.ModelResource is "npc_10045" or "npc_10088" ? 270 : 180;
-        return npc.Position == expected && npc.HeadingDegrees == heading;
+        return npc.Key == expected.Item1 && npc.Name == expected.Item2 && npc.Position == expected.Item3 && npc.HeadingDegrees == heading;
     }
 }

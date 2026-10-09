@@ -7,7 +7,7 @@ public partial class BusinessMain
     private StoragePending? _pendingOrdinaryStorage;
     private bool _storageOpen,_storageConfirmed,_storageUnavailable;
     private long _storageEpoch;
-    private string _storageNotice="",_storageMovementSession="";
+    private string _storageNotice="",_storageMovementSession="",_storageNpcKey="";
     private AdventureMovementState? _storagePosition;
     private ulong _storageNextRefresh;
     private sealed record StoragePending(string Id,ushort Opcode,long Epoch,long Connection,long Authentication,uint Character,int Generation,Versioned Request,ulong Sent);
@@ -21,8 +21,11 @@ public partial class BusinessMain
     }
     private bool StorageForeignBusy=>_pendingStarterStory is not null||_pendingStarterTraining is not null||_pendingNoviceHunting is not null||_pendingOrdinaryGrowth is not null||_pendingOrdinaryCrafting is not null||_ordinaryCraftingState?.Pending is not null;
     private bool StorageOwner=>OrdinaryGrowthOwnerCurrent&&_inAdventure&&_ui.Page=="adventure";
-    private bool StorageContact=>_adventureMovement is {Moving:false,Saved:true}&&_pendingAdventureMovement is null&&
-        _adventureWorld?.Npcs.Any(n=>n.Key=="storage"&&n.CanContact&&n.InteractionImplemented)==true;
+    private bool StorageContactFor(string key)=>OrdinaryStorageNpcIdentity.IsKeeperKey(key)&&
+        _adventureMovement is {Moving:false,Saved:true}&&_pendingAdventureMovement is null&&
+        _adventureWorld?.Npcs.Any(n=>n.Key==key&&n.CanContact&&n.InteractionImplemented)==true;
+    private bool StorageContact=>_storageNpcKey.Length>0?StorageContactFor(_storageNpcKey):
+        StorageContactFor(OrdinaryStorageNpcIdentity.WestKey)||StorageContactFor(OrdinaryStorageNpcIdentity.NorthKey);
     private bool StoragePositionCurrent=>_adventureMovement is {Moving:false,Saved:true} m&&m.Session==_storageMovementSession&&_storagePosition is {} p&&m.GsMap==p.GsMap&&m.ClientMap==p.ClientMap&&m.XQ16==p.XQ16&&m.YQ16==p.YQ16&&m.Position==p.Position;
     private bool StorageCurrent(StoragePending p)=>StorageOwner&&_storageOpen&&p.Epoch==_storageEpoch&&p.Connection==_connectionGeneration&&
         p.Authentication==_authenticationGeneration&&p.Character==_selected&&p.Generation==_cachedBusinessState?.Generation&&StoragePositionCurrent;
@@ -33,14 +36,14 @@ public partial class BusinessMain
         _storageOpen=false;_storageEpoch++;
         if(_pendingOrdinaryStorage is {} p)_pending.Remove(p.Id);
         _pendingOrdinaryStorage=null;_ordinaryStorageState=null;_storageConfirmed=false;_storageUnavailable=false;
-        _storageNotice=_storageMovementSession="";_storageNextRefresh=0;_storagePosition=null;_ui?.ResetOrdinaryStorage();
+        _storageNotice=_storageMovementSession=_storageNpcKey="";_storageNextRefresh=0;_storagePosition=null;_ui?.ResetOrdinaryStorage();
     }
     private void OpenOrdinaryStorage(StarterStoryMenu menu)
     {
-        if(!StorageOwner||!StorageContact||menu.NpcKey!="storage"||!CurrentStarterMenuMatches(menu)||
+        if(!StorageOwner||!StorageContactFor(menu.NpcKey)||!CurrentStarterMenuMatches(menu)||_starterStoryReply?.Menu?.NpcKey!=menu.NpcKey||
             menu.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()||_pendingStarterStory is not null||_pendingOrdinaryStorage is not null)return;
         CloseStarterStory();CloseCombatSkills();CloseActiveSkills();RetireOrdinaryStorage();
-        _storageOpen=true;_storageMovementSession=_adventureMovement!.Session;_storagePosition=_adventureMovement;
+        _storageOpen=true;_storageNpcKey=menu.NpcKey;_storageMovementSession=_adventureMovement!.Session;_storagePosition=_adventureMovement;
         _ui.OpenOrdinaryStorage();SendOrdinaryStorageOpen();RefreshOrdinaryStorage();
     }
     private void SendOrdinaryStorageOpen()

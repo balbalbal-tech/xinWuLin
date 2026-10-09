@@ -102,7 +102,7 @@ public sealed partial class BusinessServer
             // Only the explicitly enabled, source-pinned starter NPC callbacks are available.
             Npcs=(_starterStory?.NpcBindingsFor(self.Gender)??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
                 _starterStory?.CanContact(self.Position,n.Key)??_adventureNavigation.CanContact(self.Position,n.Key),
-                _starterStoryEnabled&&_starterStory?.OffersNpc(n.Key)==true)).ToArray()};
+                _starterStoryEnabled&&_starterStory?.CanOpenNpc(n.Key)==true)).ToArray()};
         if(WireJson.Encode(response).Length>FrameCodec.MaxPayload)throw new InvalidDataException("adventure_world_wire_budget");
         Send(peer,AdventureOp.World,response);
     }

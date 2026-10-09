@@ -85,7 +85,7 @@ public sealed partial class BusinessServer
             // A new open invalidates the previous conversation even if it fails.
             _starterMenus.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id);
             var view = _starterStory!.View(caller!);
-            var npc = _starterStory!.NpcBindingsFor(_store.State.AdventurePlayers[caller!.CharacterId].Gender).SingleOrDefault(n => n.Key == open.NpcKey && _starterStory.OffersNpc(n.Key));
+            var npc = _starterStory!.NpcBindingsFor(_store.State.AdventurePlayers[caller!.CharacterId].Gender).SingleOrDefault(n => n.Key == open.NpcKey && _starterStory.CanOpenNpc(n.Key));
             code = view is null ? "starter_actor_unavailable" : open.ExpectedRevision != view.Revision ? "starter_revision_stale" :
                 npc is null ? "starter_npc_unsupported" : !_starterStory!.CanContact(_store.State.AdventurePlayers[caller!.CharacterId].Position, npc.Key)
                 ? "starter_npc_contact_required" : null;

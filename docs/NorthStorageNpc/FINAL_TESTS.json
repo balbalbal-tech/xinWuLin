@@ -1,0 +1,42 @@
+{
+  "baseCommit": "701b7f9f0847e859480b3f9d7034c1c442682c5a",
+  "status": "ready for parent publication decision; not published",
+  "sourceFiles": 19,
+  "productionFiles": 12,
+  "testFiles": 7,
+  "clientBuild": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "newMainAddedCompileInput": "client/QA/RunLoopProbe.cs"
+  },
+  "controller": {
+    "passed": true,
+    "checks": 46,
+    "headless": true,
+    "characterModelsLoaded": false,
+    "notARenderedClickAcceptance": true
+  },
+  "tcp": {
+    "reused": true,
+    "executedBase": "fd2a02579fb8f0f057d4d23986ad1883bddb005d",
+    "assertions": 11681,
+    "movements": 89,
+    "unchangedTcpInputFiles": 373,
+    "oldSourceHashesUnchanged": 432,
+    "independentReuseReviewPassed": true,
+    "reason": "No source, project, resource or native runtime input used by OrdinaryStorageHost changed; new RunLoopProbe and player animation assets are not test inputs"
+  },
+  "preservation": {
+    "newMain19FilesByteAndGitBlobIdentical": true,
+    "north19BeforeImagesUnchanged": true,
+    "pathIntersection": []
+  },
+  "independentReview": "Original strict identity blocker closed;701 input/reuse proof and claims independently rechecked; no production must-fix",
+  "remainingPublicationGate": "parent decision and current remote preimage/CAS checks",
+  "renderedNorthClickAcceptance": false,
+  "legacyCombatRabbitRuntimeRerun": false,
+  "oldGsExecuted": false,
+  "gs39Introduced": false,
+  "published": false
+}
