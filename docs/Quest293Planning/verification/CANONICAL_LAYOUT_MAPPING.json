@@ -1,0 +1,14 @@
+{
+  "prior342Report": "verification/suite-01.json",
+  "prior342ReportSha256": "1bef2f6c93a408f7373d27cc553b49b6d34af8cbea469c9d575764be8bc9c83e",
+  "prior342Project": "tests/Quest293Planning.Tests.csproj",
+  "prior342ProjectSha256": "d3000a2e175834750e746e527b3c0c13cda72e9de2f786600f2703115256e6e9",
+  "canonicalProject": "tests/Quest293Planning/Quest293Planning.Tests.csproj",
+  "canonicalProjectSha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315",
+  "projectOnlyDifference": "ProjectReference ../tree/server-business/Online/Jianxia2.BusinessHost.csproj → ../../server-business/Online/Jianxia2.BusinessHost.csproj",
+  "testProgramByteIdentical": true,
+  "testProgramSha256": "e5001be5396c1bf1fedbc9b7dfd4ebdee402b1f7f32eb6c9486f91adee002988",
+  "productionByteIdentical": true,
+  "canonicalLayoutExecuted": false,
+  "requiredGate": "build canonical tree/tests/Quest293Planning/Quest293Planning.Tests.csproj, run same342 with originalRoot+earned282+latestAway+maps+freshReport; not just compile"
+}

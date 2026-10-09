@@ -1,0 +1,67 @@
+{
+  "status": "PASS_CANONICAL_BUILD_AND_FULL_SAME_342",
+  "runCompletedUtc": "2026-10-09T16:51:02Z",
+  "priorFrozen21ManifestSha256": "4bb87cf662906de00c273790fcaa50270f58a75cd1f3740dd47824f137cbd919",
+  "prior21FilesUnchanged": true,
+  "canonicalProgramAndProjectActuallyExecuted": true,
+  "checks": 342,
+  "buildExitCode": 0,
+  "testExitCode": 0,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "canonicalReportSha256": "1bef2f6c93a408f7373d27cc553b49b6d34af8cbea469c9d575764be8bc9c83e",
+  "canonicalReportByteIdenticalToPrior342": true,
+  "buildLogSha256": "3d453eb4340b31c903935f3aa41552564185ea6411fe4712883c45b3c6140c12",
+  "testLogSha256": "dc164f0f2a3bc97dad2b565955e34163720832830fada43cd715956f80a79438",
+  "testAssemblySha256": "05b3b48bae151dd9edb8e6113b90318e80b887f33a64203d570210f5f57f7198",
+  "businessAssemblySha256": "a8156fd2521db5e7eda83ca0620acaa19b0c949c46d4d309d14c31b9bac35051",
+  "sourceFiles": [
+    {
+      "path": "tests/Quest293Planning/Program.cs",
+      "bytes": 29985,
+      "sha256": "e5001be5396c1bf1fedbc9b7dfd4ebdee402b1f7f32eb6c9486f91adee002988"
+    },
+    {
+      "path": "tests/Quest293Planning/Quest293Planning.Tests.csproj",
+      "bytes": 517,
+      "sha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315"
+    },
+    {
+      "path": "server-business/Online/Quest293Planning/Quest293SourceCatalog.cs",
+      "bytes": 7730,
+      "sha256": "f549e556a654d0bddccba9314e05e1ba82aee5c74913b39721bf643b97cd9606"
+    },
+    {
+      "path": "server-business/Online/Quest293Planning/Quest293FlowPlan.cs",
+      "bytes": 11942,
+      "sha256": "2bedfe6cd7dd324472427a26501967eb677836522bd7580d6260cd67756c6014"
+    }
+  ],
+  "dependencyManifestSha256": "0271a1caa4a03d64c6d4e855b45a766ea0c2e9f65fd6e2da3ac181ce51988dc1",
+  "dependencyInputCountRecheckedAfterRun": 423,
+  "awayInputs": [
+    {
+      "label": "after-F-A-F-35-36",
+      "sha256": "d0dfafb95e536068c6c81adfb4bcaddc90d990b96e8ac825ce215e25e0a564c7",
+      "bytes": 77683,
+      "producer": "final283v2 actual721 Host group"
+    },
+    {
+      "label": "after-F-35-36-A-F",
+      "sha256": "de2bf5160d220443955184294c5d28d16a15a45019ce74cc83ded89f6a016063",
+      "bytes": 169265,
+      "producer": "final283v2 actual721 Host group"
+    }
+  ],
+  "earned282InputHashesFile": "PRIVATE_INPUT_HASHES.json",
+  "actualFlow": "real completed283 Away204 cold-read, readonly293 projection with unchanged full live/disk, cold revalidation, original counters restored after disclosed boundary arrangements, actual FactionTravel return to100",
+  "syntheticFlow": "only revision counters arranged on real-history copies for extremes; no earned balances/maps/quests/receipts manufactured; never persisted",
+  "productionRegistration": false,
+  "quest293Persistence": false,
+  "actualXuanmingContact": false,
+  "oldGsExecuted": false,
+  "processesTerminal": true,
+  "privateTemporaryCopiesRemoved": true,
+  "SDKReleased": true,
+  "commandContract": "dotnet build tree/tests/Quest293Planning/Quest293Planning.Tests.csproj -c Release -m:1 /p:UseSharedCompilation=false; then its Release DLL with ORIGINAL_SOURCE_ROOT PRIVATE_EARNED282_CHECKPOINTS PRIVATE_AWAY204_CHECKPOINTS MAPS_S_PAK FRESH_REPORT"
+}
