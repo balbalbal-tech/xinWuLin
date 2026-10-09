@@ -1,0 +1,53 @@
+PASS actual-learning-and-quest-order-A-F-35-36
+PASS actual-learning-and-quest-order-A-35-F-36
+PASS actual-learning-and-quest-order-A-35-36-F
+PASS actual-learning-and-quest-order-35-A-F-36
+PASS actual-learning-and-quest-order-35-A-36-F
+PASS actual-learning-and-quest-order-35-36-A-F
+PASS earned-level9-actual-shaolin-atomic-return
+PASS earned-level10-actual-shaolin-atomic-return
+BASIC_STAGE backward-quest-clock=live_rabbit_stage_time unchanged=True
+BASIC_ORDER genuine-accept-then-basic-True static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_ORDER later-basic-time-inversion-True static=quest283_skill_basic_revision_time_order cold=quest283_skill_basic_revision_time_order unchanged=True expect=REJECT
+BASIC_ORDER same-ms-distinct-steps-True static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_ORDER basic-dual-revision-inversion-actor static=quest283_skill_basic_revision_time_order cold=quest283_skill_basic_revision_time_order unchanged=True expect=REJECT
+BASIC_ORDER basic-dual-revision-inversion-player static=quest283_skill_basic_revision_time_order cold=quest283_skill_basic_revision_time_order unchanged=True expect=REJECT
+BASIC_ORDER genuine-accept-then-basic-False static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_ORDER later-basic-time-inversion-False static=quest283_skill_legacy_basic_revision_time_order cold=quest283_skill_legacy_basic_revision_time_order unchanged=True expect=REJECT
+BASIC_ORDER same-ms-distinct-steps-False static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_EXPECTATION staging-rejects-clock-before-quest-without-mutation=True
+BASIC_EXPECTATION genuine-accept-then-basic-True=True
+BASIC_EXPECTATION later-basic-time-inversion-True=True
+BASIC_EXPECTATION same-ms-distinct-steps-True=True
+BASIC_EXPECTATION basic-dual-revision-inversion-actor=True
+BASIC_EXPECTATION basic-dual-revision-inversion-player=True
+BASIC_EXPECTATION genuine-accept-then-basic-False=True
+BASIC_EXPECTATION later-basic-time-inversion-False=True
+BASIC_EXPECTATION same-ms-distinct-steps-False=True
+PASS real-basic-quest-chronology
+REJECT rehashed-unearned-exp-jump-35-A-F-36/A:quest283_skill_prefix_experience_before/quest283_skill_prefix_experience_before
+REJECT rehashed-unearned-exp-jump-35-36-A-F/A:quest283_skill_prefix_experience_before/quest283_skill_prefix_experience_before
+REJECT mixed-revision:quest283_skill_revision_time_order/quest283_skill_revision_time_order
+REJECT occupied-learning-step:quest283_skill_revision_time_order/quest283_skill_revision_time_order
+REJECT time-inversion:quest283_skill_revision_time_order/quest283_skill_revision_time_order
+REJECT skill-owner:luohan_owner/luohan_owner
+REJECT skill-domain:quest283_schema/quest283_schema
+REJECT learning-faction:quest283_skill_learning_faction_order/quest283_skill_learning_faction_order
+REJECT growth-evidence:quest283_growth_history/quest283_growth_history
+REJECT finish-before-actual-departure-clock:quest283_skill_travel_revision_time_order/quest283_skill_travel_revision_time_order
+REJECT rehashed-old-quest-prefix-accept:quest283_skill_acceptance_prefix/quest283_skill_acceptance_prefix
+REJECT rehashed-old-quest-prefix-finish:quest283_skill_completion_prefix/quest283_skill_completion_prefix
+PASS cold-lesson-quest-history-negatives
+BOUNDARY section bytes=2663257 protected=2679641 section=2080704 code=quest283_admission_failed
+BOUNDARY global bytes=8372160 protected=8388544 section=1949696 code=quest283_snapshot_capacity
+PASS quest-finish-reserves-return-capacity
+PASS ordinary-skill-publication-identity-fences
+PASS actual-owner-expiry-and-runtime-Ready-fences
+PASS real-live-rabbit-exp-before-and-after283-cold
+REJECT post283-live-promotion-prefix-owner:rabbit_v2_owner_identity_map/rabbit_v2_owner_identity_map
+REJECT post283-live-promotion-prefix-quest:ordinary_progression_schema/ordinary_progression_schema
+REJECT post283-live-promotion-source-receipt:live_rabbit_canonical_rabbit/live_rabbit_canonical_rabbit
+REJECT post283-live-promotion-owner-generation:quest283_receipt_schema/quest283_receipt_schema
+PASS actual-first-skill-promotion-after-complete283
+PASS Quest283TravelCompatibility 721 checks
+PRIVATE_AWAY_EXPORT /tmp/quest283-compat-shared-a68b2f1aa62249eca90387e8b76fd9ec

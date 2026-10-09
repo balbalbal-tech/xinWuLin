@@ -16,7 +16,7 @@ internal static partial class SecondCombatLessonPolicy
             .Concat((p.StarterTraining?.Hits??[]).Select(x=>x.UnixMs))
             .Concat((p.NoviceHunting?.Hits??[]).Select(x=>x.UnixMs))
             .Concat((p.NoviceHunting?.Combat?.Receipts??[]).Select(x=>x.UnixMs))
-            .Concat(new[]{p.OrdinaryProgression?.AcceptedUnixMs??0});
+            .Concat(new[]{p.OrdinaryProgression?.AcceptedUnixMs??0,Quest283Transactions.Quest283SkillCompatibility.LatestQuestTime(p)});
         return times.Max();
     }
     private static void Prefix<T>(IReadOnlyList<T> current,IReadOnlyList<T> before,string code)
@@ -33,6 +33,8 @@ internal static partial class SecondCombatLessonPolicy
     private static void ValidatePlayerHistory(StoredAdventurePlayer p,StoredAdventurePlayer old,LearningActor actor,
         StoredActiveSkillOwner owner,StoredOrdinaryCombatLesson lesson)
     {
+        Quest283Transactions.Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,old,actor.Revision,lesson.LearnedUnixMs);
+        Quest283Transactions.Quest283SkillCompatibility.RequireExperienceFromPrefix(p,old);
         long revision=old.Revision;
         Require(LatestRecordedTime(old,owner)<=lesson.LearnedUnixMs,"prefix_clock_fence");
         Require(Hash(p.CityTour)==Hash(old.CityTour)&&Hash(p.StarterTraining)==Hash(old.StarterTraining)&&

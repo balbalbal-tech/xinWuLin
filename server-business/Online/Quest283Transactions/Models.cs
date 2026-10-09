@@ -57,7 +57,7 @@ internal static class Quest283Policy
                 a.Potential != (p.OrdinaryGrowth?.Receipts.Sum(r => r.PotentialGain) ?? 0) ||
                 state.Characters[id].ProvenanceKind != AdventureInitialPolicy.ProvenanceKind ||
                 p.NoviceHunting?.Completions.ContainsKey(282) != true || p.Tasks[3359] != 21 ||
-                state.CombatSkills.ContainsKey(id) || state.ActiveSkills.ContainsKey(id))
+                !Quest283SkillCompatibility.OwnerSupported(state,id))
                 throw new InvalidDataException("quest283_schema");
             CheckReceipt(q.Acceptance, "accept", "", p, a.Revision);
             if (accepted.Request.ExpectedPlayerRevision < p.NoviceHunting.Completions[282].Revision)
@@ -89,6 +89,7 @@ internal static class Quest283Policy
                 if (r.ExpectedActorRevision < accepted.ActorRevision || r.ExpectedPlayerRevision < accepted.PlayerRevision || r.AcceptedUnixMs < accepted.UnixMs)
                     throw new InvalidDataException("quest283_future_growth_fence");
             ValidateExperienceTail(p, accepted, completed);
+            Quest283SkillCompatibility.ValidateLessonOrder(state,p);
         }
     }
     private static void CheckReceipt(StoredQuest283Receipt receipt, string action, string parent,

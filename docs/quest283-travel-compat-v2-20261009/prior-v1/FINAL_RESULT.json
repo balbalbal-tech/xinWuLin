@@ -1,0 +1,46 @@
+{
+  "status": "author-full-pass-unpublished-awaiting-independent-review",
+  "baseCommit": "d922f310b4164b2a8e97ba84bfe9db4936822ae1",
+  "questHostRegistered": false,
+  "travelDefaultEnabled": false,
+  "productionFiles": 7,
+  "tests": {
+    "compatibility": {
+      "report": "full-03.json",
+      "checks": 697,
+      "sha256": "b6bc238a18c39e817ecd346ffcd9ea3e15397d39679944fea1b2f5b4d9f2fc6e"
+    },
+    "atomic": {
+      "report": "final-atomic.json",
+      "checks": 564,
+      "sha256": "8cb4f8d2639a0b5e1348f91bd3f557fd9bf56a900c233acbbc05a44964742bb7"
+    },
+    "travel": {
+      "report": "final-travel.json",
+      "checks": 833,
+      "sha256": "5b546310ca393ae83302ff80f472be06c8d6dc9151843a86cf15bd20f7b85397"
+    },
+    "hostGate": {
+      "report": "final-gate.json",
+      "checks": 188,
+      "sha256": "ead439f4ed99b632a81429a963250c356df81a0959b49533483a311595866cf8"
+    }
+  },
+  "finalBuilds": "0 warnings / 0 errors",
+  "allHeavyProcessesExited": true,
+  "sourceInputsSha256": "cbe5740e8a9062757d4dc0298d8424b8e95ed3547885e162c2d6b463af8285bd",
+  "oldFailuresRetained": [
+    "initial fixture client-link dependencies",
+    "full-build-01 missing test using",
+    "full-01 test cold-world domain accidentally omitted default worlds; corrected and specific cold/static codes required equal",
+    "full-02 incorrect expectation that safe Ping must be rejected; corrected to actor-free Pong plus new State request rejection",
+    "live-red-01/02 actual LiveRabbit canonical EXP rejects283 award before narrow fix"
+  ],
+  "limits": [
+    "Internal283 transaction under actual Host test gate, no registered283 wire or frontend",
+    "Capacity filler/maximum revisions and identity hooks are explicitly synthetic boundaries",
+    "No oldGS/Lua4 binary run; original client not executed",
+    "No GUI test or new original map conversion claim",
+    "No save/auth/token/body in publication"
+  ]
+}

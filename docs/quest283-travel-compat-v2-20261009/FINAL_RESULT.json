@@ -1,0 +1,40 @@
+{
+  "status": "author-full-pass-unpublished-awaiting-independent-review",
+  "baseCommit": "d922f310b4164b2a8e97ba84bfe9db4936822ae1",
+  "priorFreezeSha256": "2fe897e4257bbe19085f07e1a2d08a3628eb9c95529bbba98b097900e4c71a59",
+  "questHostRegistered": false,
+  "travelDefaultEnabled": false,
+  "productionFiles": 7,
+  "deltaFromOld71": 2,
+  "tests": {
+    "compatibility": {
+      "report": "full-01.json",
+      "checks": 721,
+      "sha256": "89120200c781a16803e569446f53218a2d1901454bf1727396daeaecc07fca9d"
+    },
+    "atomic": {
+      "report": "final-atomic.json",
+      "checks": 564,
+      "sha256": "8cb4f8d2639a0b5e1348f91bd3f557fd9bf56a900c233acbbc05a44964742bb7"
+    },
+    "travel": {
+      "report": "final-travel.json",
+      "checks": 833,
+      "sha256": "5b546310ca393ae83302ff80f472be06c8d6dc9151843a86cf15bd20f7b85397"
+    },
+    "hostGate": {
+      "report": "final-gate.json",
+      "checks": 188,
+      "sha256": "ead439f4ed99b632a81429a963250c356df81a0959b49533483a311595866cf8"
+    }
+  },
+  "allHeavyProcessesExited": true,
+  "sourceInputsSha256": "8689f5c8f66a68d8de605832ca63b6ba9af1aed0b64b331fbf699b27134af837",
+  "red": "same tests on exact old71 production; both static/cold chronology mutants accepted; aggregate assertion failed after every route ran",
+  "limits": [
+    "internal quest under actual Host QA owner/contact gate; no283 opcode registration",
+    "revision/byte boundaries and reference hooks explicitly synthetic",
+    "legacy RabbitHit has player revision only; no missing actor evidence fabricated",
+    "no oldGS binaries; no GUI claim; no save/auth/resume bodies published"
+  ]
+}

@@ -1,0 +1,19 @@
+PASS actual-learning-and-quest-order-A-F-35-36
+PASS actual-learning-and-quest-order-A-35-F-36
+PASS actual-learning-and-quest-order-A-35-36-F
+PASS actual-learning-and-quest-order-35-A-F-36
+PASS actual-learning-and-quest-order-35-A-36-F
+PASS actual-learning-and-quest-order-35-36-A-F
+PASS earned-level9-actual-shaolin-atomic-return
+PASS earned-level10-actual-shaolin-atomic-return
+VALIDATION live_rabbit_canonical_experience
+Unhandled exception. System.InvalidOperationException: FAIL real LiveRabbit500EXP cold replay permits finish: quest283_admission_failed
+   at CompatSuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Program.cs:line 17
+   at CompatSuite.LiveRabbit() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Extras.cs:line 45
+   at CompatSuite.LiveRabbit() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Extras.cs:line 50
+   at CompatSuite.LiveRabbit() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Extras.cs:line 51
+   at CompatSuite.Case(String label, Func`1 work) in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Program.cs:line 18
+   at CompatSuite.<ExtraCases>d__21.MoveNext() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Extras.cs:line 14
+   at CompatSuite.Run() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Program.cs:line 39
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Program.cs:line 12
+   at Program.<Main>(String[] args)

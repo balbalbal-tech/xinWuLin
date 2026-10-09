@@ -13,7 +13,7 @@ internal sealed record Quest283Result(bool Accepted, bool Saved, string Code, bo
 
 // Internal infrastructure only. NOT instantiated by BusinessServer; no opcode.
 // The future host owns one synchronous serialization gate through this call.
-// authorize: CURRENT authenticated selected owner, alive/not fighting/stopped,
+// authorize: CURRENT authenticated selected owner, alive/stopped/no pending combat,
 // no conflicting interaction. contact: server-owned 野叟/玄慈 contact for action.
 // otherSaved: ALL OTHER source services, excluding this store's own whole hold.
 // None of those callbacks may mutate canonical state or call external services.
@@ -61,10 +61,13 @@ internal sealed class Quest283Transaction(
             var heldResources = heldPlayer.CombatResources; var heldStorage = heldPlayer.OrdinaryStorage;
             var heldHeadgear = heldPlayer.HeadgearUse; var heldCity = heldPlayer.CityTour;
             var heldTraining = heldPlayer.StarterTraining; var heldTown = heldPlayer.StarterTown;
+            var heldJournal = heldPlayer.FactionTravel; var heldJournalReceipts = heldJournal?.Receipts;
+            var heldSkillIdentity = new Quest283SkillIdentity(heldState,caller.CharacterId);
             var heldBag = heldInventory.BagSlots; var heldEquipment = heldInventory.Equipment;
             var heldItems = heldInventory.Items; var heldStorageSlots = heldInventory.StorageSlots;
             void RequireHeldIdentity()
             {
+                heldSkillIdentity.RequireUnchanged(store.State,caller.CharacterId);
                 if (!ReferenceEquals(store.State, heldState) || !ReferenceEquals(heldState.Gameplay, heldGameplay) ||
                     !ReferenceEquals(heldState.AdventurePlayers, heldPlayers) || !ReferenceEquals(heldGameplay.Actors, heldActors) ||
                     !ReferenceEquals(heldState.Characters, heldCharacters) || !ReferenceEquals(heldState.Accounts, heldAccounts) ||
@@ -74,7 +77,8 @@ internal sealed class Quest283Transaction(
                     !heldAccounts.TryGetValue(caller.Account, out var currentAccount) || !ReferenceEquals(currentAccount, heldAccount) ||
                     !ReferenceEquals(heldPlayer.Inventory, heldInventory) || !ReferenceEquals(heldActor.Economy, heldEconomy) ||
                     !ReferenceEquals(heldActor.Skills, heldSkills) || !ReferenceEquals(heldActor.Travel, heldTravel) ||
-                    !ReferenceEquals(heldPlayer.Tasks, heldTasks) || !ReferenceEquals(heldPlayer.OrdinaryGrowth, heldGrowth) ||
+                    !ReferenceEquals(heldPlayer.Tasks, heldTasks) || !ReferenceEquals(heldPlayer.FactionTravel, heldJournal) ||
+                    !ReferenceEquals(heldJournal?.Receipts, heldJournalReceipts) || !ReferenceEquals(heldPlayer.OrdinaryGrowth, heldGrowth) ||
                     !ReferenceEquals(heldGrowth?.Receipts, heldGrowthReceipts) || !ReferenceEquals(heldPlayer.NoviceHunting, heldHunting) ||
                     !ReferenceEquals(heldPlayer.OrdinaryCrafting, heldCrafting) || !ReferenceEquals(heldPlayer.OrdinaryProgression, heldProgression) ||
                     !ReferenceEquals(heldPlayer.Quest283, heldQuest) || !ReferenceEquals(heldPlayer.CombatResources, heldResources) ||
@@ -107,7 +111,7 @@ internal sealed class Quest283Transaction(
             }
             else
             {
-                string code = FinishEligibility(heldPlayer, heldActor, request, now);
+                string code = FinishEligibility(store.State, heldPlayer, heldActor, request, now);
                 if (code.Length > 0) return Reject(code);
             }
             string before = prepared?.BeforeSha256 ?? Quest283Admission.Fingerprint(store.State);
@@ -186,13 +190,16 @@ internal sealed class Quest283Transaction(
             executing = false;
         }
     }
-    private static string FinishEligibility(StoredAdventurePlayer p, LearningActor a, Quest283Request request, long now)
+    private static string FinishEligibility(OnlineState state, StoredAdventurePlayer p, LearningActor a, Quest283Request request, long now)
     {
         if (p.Quest283 is null) return "quest283_acceptance_required";
         if (p.Quest283.Completion is not null) return "quest283_already_completed";
         if (p.Revision != request.ExpectedPlayerRevision || a.Revision != request.ExpectedActorRevision) return "quest283_revision_stale";
-        if (p.Revision >= AdventureInitialPolicy.MaximumRevision || a.Revision == long.MaxValue) return "quest283_revision_exhausted";
-        if (p.Hp <= 0 || a.Travel is not { FightState: 0 } || p.Sect != 0 || p.Route != 0 || p.OrdinaryProgression is not null) return "quest283_actor_unavailable";
+        int reserve = FactionTravel.FactionTravelPolicy.ReservedRevisions(p);
+        if (p.Revision >= AdventureInitialPolicy.MaximumRevision-reserve || a.Revision >= long.MaxValue-reserve) return "quest283_revision_exhausted";
+        if (p.Hp <= 0 || !Quest283SkillCompatibility.FinishMapFightSupported(p,a) || p.Sect != 0 || p.Route != 0 || p.OrdinaryProgression is not null) return "quest283_actor_unavailable";
+        if (!Quest283SkillCompatibility.PersistedIdle(state,p.CharacterId)) return "quest283_skill_pending";
+        if (now < Quest283SkillCompatibility.LatestCompatibleTime(state,p.CharacterId)) return "quest283_clock_unsupported";
         if (p.OrdinaryGrowth?.Receipts.Any(r => !r.Timer.Completed) == true) return "quest283_growth_timer_pending";
         if (OrdinaryCraftingPolicy.Pending(p) is not null) return "quest283_craft_pending";
         if (now < p.Quest283.Acceptance.Data.UnixMs || now > DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() ||

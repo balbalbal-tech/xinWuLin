@@ -1,0 +1,30 @@
+PASS actual-learning-and-quest-order-A-F-35-36
+PASS actual-learning-and-quest-order-A-35-F-36
+PASS actual-learning-and-quest-order-A-35-36-F
+PASS actual-learning-and-quest-order-35-A-F-36
+PASS actual-learning-and-quest-order-35-A-36-F
+PASS actual-learning-and-quest-order-35-36-A-F
+PASS earned-level9-actual-shaolin-atomic-return
+PASS earned-level10-actual-shaolin-atomic-return
+REJECT rehashed-unearned-exp-jump-35-A-F-36/A:quest283_skill_prefix_experience_before/online_world_profile_domain
+REJECT rehashed-unearned-exp-jump-35-36-A-F/A:quest283_skill_prefix_experience_before/online_world_profile_domain
+REJECT mixed-revision:quest283_skill_revision_time_order/online_world_profile_domain
+REJECT occupied-learning-step:quest283_skill_revision_time_order/online_world_profile_domain
+REJECT time-inversion:quest283_skill_revision_time_order/online_world_profile_domain
+REJECT skill-owner:luohan_owner/online_world_profile_domain
+REJECT skill-domain:quest283_schema/online_world_profile_domain
+REJECT learning-faction:quest283_skill_learning_faction_order/online_world_profile_domain
+REJECT growth-evidence:quest283_growth_history/online_world_profile_domain
+REJECT finish-before-actual-departure-clock:quest283_skill_travel_revision_time_order/online_world_profile_domain
+REJECT rehashed-old-quest-prefix-accept:quest283_skill_acceptance_prefix/online_world_profile_domain
+REJECT rehashed-old-quest-prefix-finish:quest283_completion_partial/online_world_profile_domain
+PASS cold-lesson-quest-history-negatives
+Unhandled exception. System.IO.InvalidDataException: online_world_profile_domain
+   at Jianxia2.BusinessHost.BusinessStore..ctor(String directory, IReadOnlySet`1 permittedWorlds, AdventureMapCatalog travelMaps) in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/server-business/Online/BusinessStore.cs:line 83
+   at CompatSuite.<>c__DisplayClass48_0.<ReturnCapacity>g__Finish|0(OnlineState state) in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/ReturnCapacity.cs:line 85
+   at CompatSuite.ReturnCapacity() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/ReturnCapacity.cs:line 107
+   at CompatSuite.Case(String label, Func`1 work) in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Program.cs:line 20
+   at CompatSuite.<ExtraCases>d__33.MoveNext() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Extras.cs:line 11
+   at CompatSuite.Run() in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Program.cs:line 41
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-travel-compat-20261009/tree/tests/Quest283TravelCompatibility/Program.cs:line 12
+   at Program.<Main>(String[] args)

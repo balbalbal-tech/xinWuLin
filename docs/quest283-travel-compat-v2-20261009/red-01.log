@@ -1,0 +1,25 @@
+BASIC_STAGE backward-quest-clock=ACCEPTED unchanged=False
+BASIC_ORDER genuine-accept-then-basic-True static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_ORDER later-basic-time-inversion-True static=ACCEPTED cold=ACCEPTED unchanged=True expect=REJECT
+BASIC_ORDER same-ms-distinct-steps-True static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_ORDER basic-dual-revision-inversion-actor static=ACCEPTED cold=ACCEPTED unchanged=True expect=REJECT
+BASIC_ORDER basic-dual-revision-inversion-player static=ACCEPTED cold=ACCEPTED unchanged=True expect=REJECT
+BASIC_ORDER genuine-accept-then-basic-False static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_ORDER later-basic-time-inversion-False static=ACCEPTED cold=ACCEPTED unchanged=True expect=REJECT
+BASIC_ORDER same-ms-distinct-steps-False static=ACCEPTED cold=ACCEPTED unchanged=True expect=ACCEPT
+BASIC_EXPECTATION staging-rejects-clock-before-quest-without-mutation=False
+BASIC_EXPECTATION genuine-accept-then-basic-True=True
+BASIC_EXPECTATION later-basic-time-inversion-True=False
+BASIC_EXPECTATION same-ms-distinct-steps-True=True
+BASIC_EXPECTATION basic-dual-revision-inversion-actor=False
+BASIC_EXPECTATION basic-dual-revision-inversion-player=False
+BASIC_EXPECTATION genuine-accept-then-basic-False=True
+BASIC_EXPECTATION later-basic-time-inversion-False=False
+BASIC_EXPECTATION same-ms-distinct-steps-False=True
+Unhandled exception. System.InvalidOperationException: FAIL basic chronology independent static and cold routes: staging-rejects-clock-before-quest-without-mutation,later-basic-time-inversion-True,basic-dual-revision-inversion-actor,basic-dual-revision-inversion-player,later-basic-time-inversion-False
+   at CompatSuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/quest283-travel-compat-v2-20261009/red-tree/tests/Quest283TravelCompatibility/Program.cs:line 19
+   at CompatSuite.BasicOrderCases() in /workspace/scratch/82170c2f696a/quest283-travel-compat-v2-20261009/red-tree/tests/Quest283TravelCompatibility/BasicOrderCases.cs:line 77
+   at CompatSuite.Case(String label, Func`1 work) in /workspace/scratch/82170c2f696a/quest283-travel-compat-v2-20261009/red-tree/tests/Quest283TravelCompatibility/Program.cs:line 20
+   at CompatSuite.Run() in /workspace/scratch/82170c2f696a/quest283-travel-compat-v2-20261009/red-tree/tests/Quest283TravelCompatibility/Program.cs:line 38
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-travel-compat-v2-20261009/red-tree/tests/Quest283TravelCompatibility/Program.cs:line 12
+   at Program.<Main>(String[] args)

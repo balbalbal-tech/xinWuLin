@@ -7,6 +7,7 @@ using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.OrdinaryCombat;
 using Jianxia2.BusinessHost.OrdinaryGrowth;
 using Jianxia2.BusinessHost.StarterStory;
+using Jianxia2.BusinessHost.Quest283Transactions;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 
@@ -151,7 +152,8 @@ internal static class LiveRabbitPolicy
             AdventureNavigation.Distance(AdventureNavigation.Project(p.Position), AdventureNavigation.Project(NoviceContacts.RabbitPosition(localId))) <= 1.5, "stage_target");
         Require(now >= p.CreatedUtc.ToUnixTimeMilliseconds() && now <= TimeProvider.System.GetUtcNow().ToUnixTimeMilliseconds() &&
             now <= DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() - NovicePolicy.CooldownMs &&
-            now >= (p.NoviceHunting!.Combat!.Receipts.LastOrDefault()?.UnixMs ?? p.NoviceHunting.Hits.LastOrDefault()?.UnixMs ?? 0), "stage_time");
+            now >= (p.NoviceHunting!.Combat!.Receipts.LastOrDefault()?.UnixMs ?? p.NoviceHunting.Hits.LastOrDefault()?.UnixMs ?? 0) &&
+            now >= Quest283SkillCompatibility.LatestQuestTime(p), "stage_time");
         Require(p.NoviceHunting.Combat.Receipts.Count < RabbitCombatPolicy.MaximumReceipts, "stage_capacity");
     }
 
@@ -368,6 +370,8 @@ internal static class LiveRabbitPolicy
                     g.Cost == OrdinaryGrowthPolicy.Costs[g.TargetLevel], "experience_growth");
                 changes.Add((checked(g.ExpectedPlayerRevision + 1), null, null, g.Cost));
             }
+        foreach (var q in Quest283SkillCompatibility.Receipts(p).Where(q => q.PlayerRevision > c.PrefixPlayer.Revision))
+            changes.Add((q.PlayerRevision, q.ExperienceBefore, q.ExperienceAfter, 0));
         Require(changes.Select(x => x.Revision).Distinct().Count() == changes.Count, "experience_collision");
         long exp = c.PrefixPlayer.Experience;
         foreach (var x in changes.OrderBy(x => x.Revision))
@@ -412,6 +416,7 @@ internal static class LiveRabbitPolicy
         StarterStoryService.Validate(historical);
         OrdinaryStorage.OrdinaryStoragePolicy.Validate(historical);
         Headgear.HeadgearPolicy.Validate(historical);
+        Quest283Policy.Validate(historical);
         ActiveSkillService.ValidateCapturedWholeOwner(historical, id);
     }
 
@@ -443,6 +448,8 @@ internal static class LiveRabbitPolicy
         Require(first is not null && first.Intent.RabbitTarget is not null && first.Intent.PositionRevision + 1 == c.PromotionRevision &&
             first.Intent.ExpectedRevision + 1 == c.Promotion.ActiveRevision + 1 && first.RabbitAdmissionActorRevision == c.Promotion.ActorRevision + 1,
             "promotion_admission");
+        Require(Quest283SkillCompatibility.LatestQuestTime(c.PrefixPlayer) <= first.AcceptedMs, "quest_prefix_time");
+        Quest283SkillCompatibility.RequireRetainedQuestPrefix(p,c.PrefixPlayer,c.PrefixActor.Revision,first.AcceptedMs);
         var knownPlayerChanges = p.NoviceHunting!.Acceptances.Values.Concat(p.NoviceHunting.Completions.Values.Select(q => q.Revision))
             .Concat(p.NoviceHunting.Rabbits.Where(r => r.PickupRevision > 0).Select(r => r.PickupRevision))
             .Concat((p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedPlayerRevision + 1)))
@@ -462,6 +469,8 @@ internal static class LiveRabbitPolicy
             .Concat(new[] { p.HeadgearUse is { } headgear ? checked(headgear.ExpectedActorRevision + 1) : 0,
                 p.OrdinaryProgression is { } profile ? checked(profile.ExpectedActorRevision + 1) : 0,
                 s.SecondLesson is{} second?checked(second.Receipt.ExpectedActorRevision+1):0 });
+        knownPlayerChanges = knownPlayerChanges.Concat(Quest283SkillCompatibility.Receipts(p).Select(q => q.PlayerRevision));
+        knownActorChanges = knownActorChanges.Concat(Quest283SkillCompatibility.Receipts(p).Select(q => q.ActorRevision));
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
         if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));

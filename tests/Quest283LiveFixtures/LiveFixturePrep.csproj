@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <CandidateRoot Condition="'$(CandidateRoot)' == ''">$(MSBuildThisFileDirectory)../..</CandidateRoot>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(CandidateRoot)/server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(CandidateRoot)/client/Business/NoviceHuntingEnvelope.cs" Link="Client/NoviceHuntingEnvelope.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/OrdinaryCombatEnvelope.cs" Link="Client/OrdinaryCombatEnvelope.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/ActiveSkillEventReceipts.cs" Link="Client/ActiveSkillEventReceipts.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/ActiveSkillEnvelope.cs" Link="Client/ActiveSkillEnvelope.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/StarterStoryEnvelope.cs" Link="Client/StarterStoryEnvelope.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/AdventureEnvelope.cs" Link="Client/AdventureEnvelope.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/AdventureNpcAssets.cs" Link="Client/AdventureNpcAssets.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/CityTourNpcAssets.cs" Link="Client/CityTourNpcAssets.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/StarterTownNpcAssets.cs" Link="Client/StarterTownNpcAssets.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/FactionTravelAssets.cs" Link="Client/FactionTravelAssets.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/AdventureMapProfiles.cs" Link="Client/AdventureMapProfiles.cs" />
+    <Compile Include="$(CandidateRoot)/client/Business/StationAssets.cs" Link="Client/StationAssets.cs" />
+    <Compile Include="$(CandidateRoot)/client/World/AssetFile.cs" Link="Client/AssetFile.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,58 @@
+{
+  "schema": "quest283-live-earned-fixtures-v1",
+  "passed": true,
+  "assertions": 2260,
+  "movements": 33,
+  "movementTicks": 1943,
+  "committedHits": 9,
+  "committedDeaths": 3,
+  "checkpoints": [
+    {
+      "label": "earned282-level1",
+      "level": 1,
+      "experience": 2920,
+      "growthReceipts": 0,
+      "aliveRabbits": 5,
+      "skillDeathReceipts": 1,
+      "gas": 9,
+      "coldBusinessStoreVerified": true,
+      "coldAuthenticatedHostVerified": true,
+      "ready283": true
+    },
+    {
+      "label": "earned-level9",
+      "level": 9,
+      "experience": 1313,
+      "growthReceipts": 8,
+      "aliveRabbits": 5,
+      "skillDeathReceipts": 1,
+      "gas": 9,
+      "coldBusinessStoreVerified": true,
+      "coldAuthenticatedHostVerified": true,
+      "ready283": true
+    },
+    {
+      "label": "earned-level10",
+      "level": 10,
+      "experience": 348,
+      "growthReceipts": 9,
+      "aliveRabbits": 5,
+      "skillDeathReceipts": 1,
+      "gas": 9,
+      "coldBusinessStoreVerified": true,
+      "coldAuthenticatedHostVerified": true,
+      "ready283": true
+    }
+  ],
+  "sdkOrHostRunBySourceAuthor": false,
+  "fixtureAuthority": "Fresh authenticated TCP creation, ordinary261-282, actual273 training, public martial-teacher35/36 lessons, real source skill rabbit death, five actual tail pickups and recipe1 craft/consumption, manual growth. Exact committed save bytes only.",
+  "targetSelection": "Read-only inspection of the server-precommitted tail deck chooses the five tail carriers. This is a white-box fixture preparation strategy, not player-visible loot knowledge. No card/seed/HP/death/receipt/resource edits.",
+  "limits": [
+    "No283 transaction performed by this generator",
+    "No source/client/production package changes",
+    "No synthetic resources or restored rabbits",
+    "Finite gas; fails instead of refilling",
+    "No Godot run",
+    "No claim of original GS or original story Lua execution"
+  ]
+}

@@ -100,11 +100,12 @@ internal static class Quest283Admission
                 return Reject("quest283_revision_exhausted");
             if (!AdventureInitialPolicy.ProfileValid(p) || p.Gender != "male" || p.Sect != 0 || p.Route != 0 ||
                 p.OrdinaryProgression is not null || p.MaxHp != AdventureInitialPolicy.InitialHp ||
-                !OrdinaryProgressionPolicy.GrowthProfileValid(p) || state.CombatSkills.ContainsKey(characterId) ||
-                state.ActiveSkills.ContainsKey(characterId))
+                !OrdinaryProgressionPolicy.GrowthProfileValid(p) || !Quest283SkillCompatibility.OwnerSupported(state,characterId))
                 return Reject("quest283_profile_unsupported");
-            if (p.Hp <= 0 || a.Travel is not { FightState: 0 } || a.Level is < 1 or > 12)
+            if (p.Hp <= 0 || p.Position.Map != 100 || a.Map != 100 || a.Travel is not { FightState: 0 } || a.Level is < 1 or > 12)
                 return Reject("quest283_actor_unavailable");
+            if (!Quest283SkillCompatibility.PersistedIdle(state,characterId)) return Reject("quest283_skill_pending");
+            if (now < Quest283SkillCompatibility.LatestCompatibleTime(state,characterId)) return Reject("quest283_clock_unsupported");
             if (p.OrdinaryGrowth is null && (a.Level != 1 || a.Potential != 0))
                 return Reject("quest283_growth_history_required");
             var receipts = p.OrdinaryGrowth?.Receipts;
