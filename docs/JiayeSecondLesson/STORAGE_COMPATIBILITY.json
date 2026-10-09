@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "laterAllowlistFileCount": 147,
+  "laterAllowlistSha256": "2de201f4e4f278eaa62c529a62ec979e4abdf9c9f273e4b0a3992480e68b8b78",
+  "productionPaths": [
+    "server-business/Online/Headgear/HeadgearPolicy.cs",
+    "server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs",
+    "client/UI/GameUi.OrdinaryStorage.cs",
+    "client/UI/GameUi.StarterStory.cs"
+  ],
+  "allModifiedPreimagesChecked": [
+    {
+      "path": "client/UI/GameUi.OrdinaryStorage.cs",
+      "gs36BeforeSha256": "6f6887ee902a7ab6c2fd7d6909750a6a22abda9fcf30430a056da6a4ab6d0156",
+      "futureStorageAfterSha256": "70a8cd1d850b41d815f714ad2d2dedc702d655fe120545edacd93cfa4bc20a66"
+    },
+    {
+      "path": "client/UI/GameUi.StarterStory.cs",
+      "gs36BeforeSha256": "47a4d12f0357c317a508db09c34808eb5aafdb500d50c669135d4022b6f887e6",
+      "futureStorageAfterSha256": "a7fb217a665e6be81d9d4fd4a15fa95dc2652e7dd0ffd5ec9dd635510bc8b184"
+    },
+    {
+      "path": "server-business/Online/Headgear/HeadgearPolicy.cs",
+      "gs36BeforeSha256": "d7e96049d4b606e1e8e8a62519d47bfd30614600845f4cff39f84e71d8474921",
+      "futureStorageAfterSha256": "d63a8eb19684ac6f272d195753588bd9cccc3b610b8a770de9ce647e09e0fb2a"
+    },
+    {
+      "path": "server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs",
+      "gs36BeforeSha256": "d2294fb8d6a4fc808a6fbf7d674c0839c3d4f463d97dc674fb9c95c9f7e087e6",
+      "futureStorageAfterSha256": "4892f2e00950c9f2e8058187a7e3e22283c5042b4c5faba0c3694d1ccd0a12d4"
+    },
+    {
+      "path": "tests/HeadgearUseHost/FixtureExport.cs",
+      "gs36BeforeSha256": "650024ae15f13569f9f543587fada7e105f3eef27493838c14595bd55fb980ae",
+      "futureStorageAfterSha256": "a1610a65a127b5770a056547682c517c46ce770e9f35652731bf8d43aa8c2fa8"
+    },
+    {
+      "path": "tests/HeadgearUseHost/Headgear.cs",
+      "gs36BeforeSha256": "30270c55435df70dca381346f760c26272e5d6438bc6bea47c505bb406ca1d52",
+      "futureStorageAfterSha256": "3b0472d11303ca43145e08a4643be506d0b7c1442eb766b0dd741d494cf18d3e"
+    },
+    {
+      "path": "tests/HeadgearUseHost/Journey.cs",
+      "gs36BeforeSha256": "77c9f7c0c8318880220d766e889fb1b208864379ee8642d059bc2a8723059e7e",
+      "futureStorageAfterSha256": "34f22219f0e4db92ebdee87347917ef06a4b72592cfc48e81707dd00403b17cb"
+    },
+    {
+      "path": "tests/HeadgearUseHost/Storage.cs",
+      "gs36BeforeSha256": "8477c18882cb46d78287a30327333e296443288c3b5e3d0d1f28f5db7a7b8c39",
+      "futureStorageAfterSha256": "a20f002018c9fa3abac3df3546b2be1c9108c72e1556430e3180ffa32af1b201"
+    },
+    {
+      "path": "tests/LiveRabbitHost/Journey.cs",
+      "gs36BeforeSha256": "44d4e008cf2092a3b8bff93e0dbe345a4666ebdeb5e7642efa073378d6e31176",
+      "futureStorageAfterSha256": "bda7bdc1823baa35ce36aae10964e5e10d4ab640253d5a4cc91f763eee4cfa2b"
+    }
+  ],
+  "laterOverlayApplied": false,
+  "oldStandaloneStorageApplied": false
+}

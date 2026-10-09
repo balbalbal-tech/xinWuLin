@@ -59,6 +59,8 @@ internal sealed class StoredActiveCast
 internal sealed class StoredActiveSkillOwner
 {
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public OrdinaryCombat.StoredSecondCombatLesson? SecondLesson {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
     public OrdinaryCombat.StoredOrdinaryCombatLesson? OrdinaryTraining {get;set;}
     public StoredLuohanWhole? Whole {get;set;}
     [JsonRequired] public uint CharacterId{get;set;}

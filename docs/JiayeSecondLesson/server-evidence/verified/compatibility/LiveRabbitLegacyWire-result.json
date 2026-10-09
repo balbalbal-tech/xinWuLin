@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "assertions": 7,
+  "vectors": [
+    {
+      "label": "qa-v1-request",
+      "sha256": "d4bdde1e8775324820566084f883a90d3a700b66b14c735d0ed71cfa05847821",
+      "bytes": 177
+    },
+    {
+      "label": "ordinary-v1-request",
+      "sha256": "3803bd63154a86c3c6f67f4d48d63e8b2ab5fdc1546747bf88321b7f392560a3",
+      "bytes": 253
+    },
+    {
+      "label": "v1-event",
+      "sha256": "88adaf3428d5e76ed90b1a697d72dcb0db5d3ea43d5ef405da3b3bb3729b7744",
+      "bytes": 490
+    }
+  ],
+  "proof": "Frozen original protocol source compiled under an assembly alias; no absent-field inference."
+}

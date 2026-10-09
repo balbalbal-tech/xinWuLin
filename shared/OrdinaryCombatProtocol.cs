@@ -14,6 +14,8 @@ public static class OrdinaryCombatOp
 }
 public record OrdinaryCombatOpenRequest:Versioned
 {
+    // Omitted means the original GS35 lesson. Only explicit36 selects the NEW second lesson.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? LessonSkillId{get;init;}
     [JsonRequired] public int Generation{get;init;}
     [JsonRequired] public string MovementSession{get;init;}="";
     [JsonRequired] public long PositionRevision{get;init;}
@@ -26,6 +28,7 @@ public sealed record OrdinaryCombatLearnRequest:OrdinaryCombatOpenRequest
 }
 public sealed record OrdinaryCombatState:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public int? OfferedSkillId{get;init;}
     public uint CharacterId{get;init;}
     public int Generation{get;init;}
     public long ActorRevision{get;init;}

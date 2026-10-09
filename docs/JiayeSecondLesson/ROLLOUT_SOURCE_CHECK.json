@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "scope": "Documentation-only source review of the frozen pre-GS36 live-rabbit server; no gameplay change, build or old-binary execution.",
+  "checkedUtc": "2026-10-08T20:29:40.555982+00:00",
+  "oldBinaryExecuted": false,
+  "compatibilityConclusionKind": "source-based limit",
+  "baselineLabel": "Frozen pre-GS36 live-rabbit source",
+  "baselineInputsManifest": {
+    "label": "LiveRabbitCombat INPUTS.json",
+    "sha256": "10372e910294f24cc0de79bd9528042874d84633814769e61dc7384f3183011f"
+  },
+  "sources": [
+    {
+      "baselineRelativePath": "server-business/Online/BusinessStore.cs",
+      "bytes": 15022,
+      "sha256": "e1322bfec245c724e1f524fa617ad92d006f63d7dfb3ebafc9fc8625999e5385",
+      "gitBlobSha1": "e7f745113b7ceaa730211f1a832b686c809c740e"
+    },
+    {
+      "baselineRelativePath": "server-business/Online/ActiveSkills/ActiveSkillModels.cs",
+      "bytes": 3859,
+      "sha256": "5d1b91816c0711bfa14141249dfffc4317a6475252a5f728e841bf6a52c023eb",
+      "gitBlobSha1": "fee1fe4b6670cb242d8f35ce30e9595311811051"
+    },
+    {
+      "baselineRelativePath": "server-business/Online/ActiveSkills/ActiveSkillService.OrdinaryTraining.cs",
+      "bytes": 5104,
+      "sha256": "8e11fa9174ddc88f2fcfaf00e73cceb72fdc025e6509ba9ff92cc20e27392a7d",
+      "gitBlobSha1": "48dea6426ff93ae83ce5084e77dcf52646be37c9"
+    }
+  ],
+  "findings": [
+    {
+      "source": "server-business/Online/BusinessStore.cs",
+      "location": "BusinessStore.Json and constructor",
+      "fact": "The loader uses JsonUnmappedMemberHandling.Disallow, deserializes the complete bounded business-world save, then validates the state."
+    },
+    {
+      "source": "server-business/Online/ActiveSkills/ActiveSkillModels.cs",
+      "location": "StoredActiveSkillOwner",
+      "fact": "The pre-GS36 owner model has no SecondLesson member."
+    },
+    {
+      "source": "server-business/Online/ActiveSkills/ActiveSkillService.OrdinaryTraining.cs",
+      "location": "OrdinaryProfileCode and ValidateOrdinaryOwnerHeader",
+      "fact": "Ordinary ownership requires exactly one learned entry:35 base/effective L1."
+    }
+  ],
+  "rolloutBoundary": "The new server reads supported35-only saves under its strict existing validators. Learning36 adds ownership and receipt/capture fields. Use a matching client/server release pair, stop the server before backing up the complete independent save directory, and keep the pre-lesson backup untouched.",
+  "rollbackBoundary": "Stop client/server and restore the entire pre-lesson backup before returning to the older matching release pair. Do not manually remove fields, skills, receipts or resource history. Progress after the backup is not present in the restored copy."
+}

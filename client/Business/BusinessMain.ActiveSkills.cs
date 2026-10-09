@@ -8,9 +8,10 @@ public partial class BusinessMain
     private ActiveSkillPending? _pendingActiveSkill;
     private long _activeSkillEpoch,_activeSkillCursor;
     private bool _activeSkillOpen;
+    private int _activeRequestedSkill=35;
     private readonly ActiveSkillCooldown _activeSkillCooldown=new(()=>checked((long)Time.GetTicksMsec()));
     private readonly ActiveSkillEventReceipts _activeSkillReceipts=new();
-    private sealed record ActiveSkillPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long Revision,long Sequence,long Target,int TargetGeneration,OwnedRabbitTargetRef? RabbitTarget=null);
+    private sealed record ActiveSkillPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long Revision,long Sequence,long Target,int TargetGeneration,int SkillId,OwnedRabbitTargetRef? RabbitTarget=null);
     internal Action<ActiveSkillState>? ActiveSkillObservedForQa {get;set;}
     internal Action<ActiveSkillEvent>? ActiveSkillEventObservedForQa {get;set;}
     private static bool IsActiveSkillRequest(ushort op)=>op is ActiveSkillOp.StateRequest or ActiveSkillOp.Cast;
@@ -42,15 +43,17 @@ public partial class BusinessMain
         if(!CanSendActiveSkill(ActiveSkillOp.StateRequest)){CloseActiveSkills();_ui.SetAdventureNotice("请先停止行走并等待原场景载入，再打开罗汉拳验证");return;}
         _ui.ShowActiveSkills(null,"正在读取真实服务器状态…",true,false);Send(ActiveSkillOp.StateRequest,new EmptyRequest());
     }
-    private void CastActiveSkill()
+    private void CastActiveSkill()=>CastActiveSkill(35);
+    private void CastActiveSkill(int skillId)
     {
-        if(!CanSendActiveSkill(ActiveSkillOp.Cast)||_activeSkillState is not{} s||CurrentActiveSkillTarget(s) is not{} t)return;
-        Send(ActiveSkillOp.Cast,new ActiveSkillCastRequest{RabbitTarget=t.RabbitTarget,MovementSession=_ordinaryActiveSkill?s.MovementSession:null,PositionRevision=_ordinaryActiveSkill?s.PositionRevision:0,CastSequence=s.NextCastSequence,ExpectedRevision=s.Revision,CasterGeneration=s.Generation,TargetId=t.EntityId,TargetGeneration=t.Generation,TargetRevision=t.Revision,SkillId=35,SkillLevel=s.SkillLevel});
+        if(!CanSendActiveSkill(ActiveSkillOp.Cast)||_activeSkillState is not{} s||!ActiveSkillEnvelope.Owns(s,skillId)||CurrentActiveSkillTarget(s) is not{} t)return;
+        _activeRequestedSkill=skillId;
+        Send(ActiveSkillOp.Cast,new ActiveSkillCastRequest{RabbitTarget=t.RabbitTarget,MovementSession=_ordinaryActiveSkill?s.MovementSession:null,PositionRevision=_ordinaryActiveSkill?s.PositionRevision:0,CastSequence=s.NextCastSequence,ExpectedRevision=s.Revision,CasterGeneration=s.Generation,TargetId=t.EntityId,TargetGeneration=t.Generation,TargetRevision=t.Revision,SkillId=skillId,SkillLevel=skillId==36?1:s.SkillLevel});
     }
     private void TrackActiveSkillRequest(string id,ushort opcode)
     {
         if(!IsActiveSkillRequest(opcode))return;
-        _pendingActiveSkill=new(id,opcode,_activeSkillEpoch,_selected,_cachedBusinessState!.Generation,_adventureMovement!.Session,_adventureMovement.PositionRevision,_activeSkillState?.Revision??0,_activeSkillState?.NextCastSequence??0,_activeSkillState is {} s?CurrentActiveSkillTarget(s)?.EntityId??0:0,_activeSkillState is {} g?CurrentActiveSkillTarget(g)?.Generation??0:0,_ordinaryRabbitSelection);
+        _pendingActiveSkill=new(id,opcode,_activeSkillEpoch,_selected,_cachedBusinessState!.Generation,_adventureMovement!.Session,_adventureMovement.PositionRevision,_activeSkillState?.Revision??0,_activeSkillState?.NextCastSequence??0,_activeSkillState is {} s?CurrentActiveSkillTarget(s)?.EntityId??0:0,_activeSkillState is {} g?CurrentActiveSkillTarget(g)?.Generation??0:0,_activeRequestedSkill,_ordinaryRabbitSelection);
         if(_ordinaryActiveSkill)RefreshOrdinaryCombatCast("等待服务器确认…");
         else _ui.ShowActiveSkills(_activeSkillState,"等待服务器确认…",true,_adventure.ActiveSkillReady);
     }
@@ -76,7 +79,7 @@ public partial class BusinessMain
         if(reply?.Accepted==true)
         {
             if(state is null||ActiveSkillEnvelope.TargetFor(state,pending!.RabbitTarget) is not{} t||state.NextCastSequence<=pending!.Sequence||t.EntityId!=pending.Target||t.Generation!=pending.TargetGeneration||t.RabbitTarget!=pending.RabbitTarget||!reply.WasReplay&&state.Revision<=pending.Revision)return;
-            if(!reply.WasReplay&&(reply.Events.Count!=1||reply.Events[0].Kind!="Cast"||reply.Events[0].CastId!=$"35-{_selected}-{actor.Generation}-{pending.Sequence}"||!state.Events.Contains(reply.Events[0])))return;
+            if(!reply.WasReplay&&(reply.Events.Count!=1||reply.Events[0].Kind!="Cast"||reply.Events[0].RootSkillId!=pending.SkillId||reply.Events[0].CastId!=$"{pending.SkillId}-{_selected}-{actor.Generation}-{pending.Sequence}"||!state.Events.Contains(reply.Events[0])))return;
         }
         if(state is not null&&!_activeSkillCooldown.Observe(state))return;
         if(!changed){_pending.Remove(pending!.Id);_pendingActiveSkill=null;}
@@ -120,7 +123,7 @@ public partial class BusinessMain
                     {
                         ActiveSkillEventObservedForQa?.Invoke(e);
                         if(_ordinaryActiveSkill&&e.Kind is "Damage" or "Miss" or "Interrupted" or "Death")
-                            _ui.SetAdventureNotice(e.Kind switch{"Damage"=>$"罗汉拳命中 · 伤害 {e.Damage} · 目标气血 {e.HpAfter}","Miss"=>"罗汉拳未命中 · 服务端确认","Interrupted"=>"施放已中断 · 服务端确认",_=>e.RabbitTarget is not null?"小白兔已击倒 · 点击倒地小白兔查看拾取":"练习目标已击倒 · 无掉落"});
+                            _ui.SetAdventureNotice(e.Kind switch{"Damage"=>$"{ActiveSkillEnvelope.SkillName(e.RootSkillId)}命中 · 伤害 {e.Damage} · 目标气血 {e.HpAfter}","Miss"=>$"{ActiveSkillEnvelope.SkillName(e.RootSkillId)}未命中 · 服务端确认","Interrupted"=>"施放已中断 · 服务端确认",_=>e.RabbitTarget is not null?"小白兔已击倒 · 点击倒地小白兔查看拾取":"练习目标已击倒 · 无掉落"});
                     }
                 }
                 _activeSkillCursor=e.EventId;
@@ -160,12 +163,12 @@ public partial class BusinessMain
     }
     private static string ActiveSkillNotice(string code)=>code switch
     {
-        "active_new_target_range_policy" or "active_target_out_of_range"=>"请点击地面走近练习目标，再施放罗汉拳",
+        "active_new_target_range_policy" or "active_target_out_of_range"=>"请点击地面走近练习目标，再施放武功",
         "active_gas_insufficient"=>"练习怒气不足，无法继续施放",
-        "active_cooldown"=>"罗汉拳正在冷却，请稍候再点",
+        "active_cooldown"=>"武功共用冷却中，请稍候再点",
         "active_target_dead"=>"练习目标已击倒，不能继续攻击",
         "active_cast_pending"=>"正在施放，请等待服务器确认",
-        "active_movement_active" or "ordinary_combat_movement_active"=>"请先停止行走，再施放罗汉拳",
+        "active_movement_active" or "ordinary_combat_movement_active"=>"请先停止行走，再施放武功",
         _=>"服务器拒绝："+code
     };
     private bool ActiveSkillActionMatches(ActionResult result)=>_pendingActiveSkill is{} p&&p.Id==result.RequestId&&p.Opcode==result.RequestOpcode&&ActiveSkillOwnerCurrent(p);

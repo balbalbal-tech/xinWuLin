@@ -1,0 +1,2704 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "rootTree": "7857f58738cf8ab9cc1715514162e8eb5d423481",
+  "trees": {
+    "": {
+      "sha": "7857f58738cf8ab9cc1715514162e8eb5d423481",
+      "tree": [
+        {
+          "path": "SO2GameSvrD",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc"
+        },
+        {
+          "path": "_GAMESVR_LOG_",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "efe5f0385b79eda018f6c3636c610b5414fb3163"
+        },
+        {
+          "path": "_cred.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3959b6641adfb20190ae42770bfa2d688aeba992"
+        },
+        {
+          "path": "_git_state.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6cdfb14db38a236ee3feb327187347abb30f3e6c"
+        },
+        {
+          "path": "_init_log.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e1a00811d023fae65018cfd9c1ef1c7d4ed2d203"
+        },
+        {
+          "path": "_repo_info.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9fc6697fd7b27e9ac3a435e65a7d140a22cc9a5"
+        },
+        {
+          "path": "_size_report.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e7dac7a4a5e20bf160a2064dc2415b913ebf8b66"
+        },
+        {
+          "path": "bstart",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b464cee45057c36215b2ea72a49c76ac797239e9"
+        },
+        {
+          "path": "data",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9021f19311c88a55917566179e8ff615162c5079"
+        },
+        {
+          "path": "gdb.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8e60d6545b80561046cd81a21c3ca714a0e5c351"
+        },
+        {
+          "path": "gdb_gs.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "57631546603e5df60adcd59c413cf60b6c39975c"
+        },
+        {
+          "path": "gs.err",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "763003e5a6766f23296cafef8d6c6e7edd61f7f3"
+        },
+        {
+          "path": "license",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7e698e9f15ecf1a48952d63be22172ed85dce5c6"
+        },
+        {
+          "path": "logs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "91d9bb9e35a3a0d8dbbd9d00b81523d8a2c602b5"
+        },
+        {
+          "path": "maps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1a55c01c09cf39966bd863d89cfa95caf68df003"
+        },
+        {
+          "path": "nstart",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "313119ef705b7de88a5997dfb95c6e198f47913a"
+        },
+        {
+          "path": "patch.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f1c2a8eb3bdba825bc3b7afb96aa4c9da6bf2b8"
+        },
+        {
+          "path": "profile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "76e52e076068c147a2a227e0d5bea1468572a6e9"
+        },
+        {
+          "path": "resort",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49afccef74315c681f563fe73bd297f2585cb725"
+        },
+        {
+          "path": "run.sh",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eec5aa91115b9fb022beeaff70d574f1f06cea98"
+        },
+        {
+          "path": "script",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5319ec7381b0392c9d400caf8fd8d064961db646"
+        },
+        {
+          "path": "server_package.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "20fc8de0b302164bf2761324cf6e0f92e3d65319"
+        },
+        {
+          "path": "servercfg.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8507773f55d0ee9de33b3a6931e5787b150df3e"
+        },
+        {
+          "path": "settings",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e812d8b278d1877bd6653133e1e1a97da4bcfc7d"
+        },
+        {
+          "path": "start",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a743bab00f636d9599535ec2c977b805cc3bd14"
+        },
+        {
+          "path": "startgs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9e44ffc935b6eacfb29dac9d2f401b0a0d716aa9"
+        },
+        {
+          "path": "verify_up2date",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "54510e3d954e0154bec248683a9c847f7e4d4692"
+        },
+        {
+          "path": "verify_up2date_list.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43ac317a702500171b7a5a0aa485caec0cf75512"
+        },
+        {
+          "path": "verify_up2date_ver.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a822d4c641db882a1c4690699af56373adf4bb0"
+        },
+        {
+          "path": "version.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7761c48509532be02fd8bb7fd17df60d11a67867"
+        }
+      ]
+    },
+    "script": {
+      "sha": "5319ec7381b0392c9d400caf8fd8d064961db646",
+      "tree": [
+        {
+          "path": "NPC",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "89cf61361c94a0e0c0f4c0608778e7e6b543e4f5"
+        },
+        {
+          "path": "SCRIPT_RULE(IMPORTANT).txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af47ebb98589c782bccd161166a47c0858edf09a"
+        },
+        {
+          "path": "addenda_attribute",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a6c3757f5c79691f4311bafbb5e0c1aa9557e343"
+        },
+        {
+          "path": "auto9yin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7b7c290b75b0d821bfb38e97ebe3ca5e7f0b33e3"
+        },
+        {
+          "path": "battles",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6caaf5a2ddafbe6c64e8e9fe630b6ee0a7aab3d9"
+        },
+        {
+          "path": "biwudahui",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "98477fcae42c1819feb2bf38bd67bc2492a830cd"
+        },
+        {
+          "path": "caiji",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4876ce4f44c3d0c53c53c72bd5b37c866e9b2f8f"
+        },
+        {
+          "path": "class",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f970eda351a0324198110b68a8ed3f87f3732787"
+        },
+        {
+          "path": "cuxiao",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "37c8fc0bb35089f11440a01ec3faaf3df751bb72"
+        },
+        {
+          "path": "debug",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2093afaae95bc621187ea19a8fcf8c6aaeff3fb5"
+        },
+        {
+          "path": "equip_feed",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "10bdd1b3961a0d4e712033054ca5618c703c6f26"
+        },
+        {
+          "path": "equip_shop",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c27befe6c8d23c4342982e1824e9d5ec05895131"
+        },
+        {
+          "path": "exchg_server",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ac0cc27a22f1ebad40aa168378f2ab48ef5fa237"
+        },
+        {
+          "path": "faction",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "436fdfa5b6bbc2577fda1b35e196ca0e933f1cb5"
+        },
+        {
+          "path": "function",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e381067e239694830d96b85fa53fc13d3f83784a"
+        },
+        {
+          "path": "gem",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "230539eda6982b5e6b22d39f46d2e0f5aae09e71"
+        },
+        {
+          "path": "global",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "23776f268c93dcfea6385c68680b8800c2e4084e"
+        },
+        {
+          "path": "gmgaojipin.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e684b133cbdad9cbdc5e676a8bbc94b35678f05d"
+        },
+        {
+          "path": "gmscript.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b615aeabb78b348e0708da0eb4be2b07d2314f6d"
+        },
+        {
+          "path": "gongcheng",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e77485814b38aed1b385bb0fdaf65df4a01afcba"
+        },
+        {
+          "path": "gongyeshijia.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e1a41d1e59d01cc4d78e07e17221aec561f88d9b"
+        },
+        {
+          "path": "isolate",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4dcd97b381d93d77cc7e5728f09965983043412f"
+        },
+        {
+          "path": "item",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8dc8f7c750ba37c70fd5d1605ba68361b82b72e1"
+        },
+        {
+          "path": "ks2vng",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8aa5be8456a72c6f8e794c10f94558353fde0979"
+        },
+        {
+          "path": "ksgvn",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a34fa0bf24f94fb67e9ed6bd3fa7ae6d8ae3ac78"
+        },
+        {
+          "path": "lib",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8c0d3c8f3011d48bf094a5d6f044814f5406d950"
+        },
+        {
+          "path": "lifeskill",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "47bf76600ef65c0a3ff306a3b23014ea0e8969a4"
+        },
+        {
+          "path": "mail",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "aa150441e67632994bdc458844c55f99eb7f9054"
+        },
+        {
+          "path": "master_prentice",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c47b948eab8913adac6ab90f5e10f40c070e5469"
+        },
+        {
+          "path": "meridian",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e7dad978b74232e09a49c1b5371895fa1c2dadfc"
+        },
+        {
+          "path": "misc",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6ec1c89f74257e67ddcafcdc29da8846218e7d0f"
+        },
+        {
+          "path": "missions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "25cc8605a2a1c1b433a16d766df30e1a91d204df"
+        },
+        {
+          "path": "newbattles",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d442616db55c6661a49eb023ac0322aecfcabfc0"
+        },
+        {
+          "path": "online",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0ba804a619962b317913edd1c0c313bac630bc7d"
+        },
+        {
+          "path": "online_activites",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5d3b1a1da36c1ea9bec2957b45e8910a486076c8"
+        },
+        {
+          "path": "paycoin_head.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3b315b5a47db6eeeb790006e6bebc8864de14cfc"
+        },
+        {
+          "path": "pet",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d76cb903092d74197448a7f4c84f19a87554687b"
+        },
+        {
+          "path": "picquestion",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6edfdb24f92bd706873ed2c34956798029b05cdf"
+        },
+        {
+          "path": "pop",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2f20f50901fd1f183733245021c9e7a2c84061dc"
+        },
+        {
+          "path": "qixi07",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9e25e6d83709eb6b53247ac443b238e6ea6e038e"
+        },
+        {
+          "path": "server_allaward.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d2efa4432b4b227cab9c58aeaeeff048a137daa"
+        },
+        {
+          "path": "shinynight_head.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "41bed51b8344967c9d3d68c8c13f92aaaf2907fd"
+        },
+        {
+          "path": "skill",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "10e0d68339596b70f1887624101b37afe960a50f"
+        },
+        {
+          "path": "system_switch_config.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "860467f047e1d1417d237bb230b218ddc4008504"
+        },
+        {
+          "path": "task",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7f48a148ba64a14a27540bc0ba0b8a4bf9f4fcf1"
+        },
+        {
+          "path": "task_access_code_def.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9f7565bf45a7781a63fcd6c42646d169e21fa9d"
+        },
+        {
+          "path": "tishencaiji",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b1d0f4ffee85f12dfe4cefd4006401fc05dbbbec"
+        },
+        {
+          "path": "tmp_task_id_def.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "07e1b71e273baa9a964bee81f72fe77dd32073dd"
+        },
+        {
+          "path": "tong",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "392d7f97713608570fa1c9dca16adba97f0dd860"
+        },
+        {
+          "path": "vng",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "43de7efe095c07d5664fe505cae7422b9ff16a7f"
+        },
+        {
+          "path": "weapon_upgrade",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "47402dfc3a9f11e275b3001a8a3ac6c6277c1f75"
+        },
+        {
+          "path": "weaponeffect",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0a78ec8c7f3896b0093f5e9a0e750ad356a24026"
+        },
+        {
+          "path": "yaopin_npc_head.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e96a7321cbbd96a47c2e0cf51517edc136174f4c"
+        },
+        {
+          "path": "三国势力",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3eca0224027a916d1484e88ed74ddd50a8591964"
+        },
+        {
+          "path": "世界地图",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a6de4bb7e0a0b2e254e4cef66ceb030d35cc353d"
+        },
+        {
+          "path": "中原一区",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "967476342740d25febda0d6394cbbca983fa276c"
+        },
+        {
+          "path": "中原二区",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b8e6a9e173531880ad1a77f295031bef21a3107e"
+        },
+        {
+          "path": "公告",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1590d67ce957f8b0e88470b5245ef00b36386f45"
+        },
+        {
+          "path": "北区",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5a802f8d9c931fc089709731926c08c715c1601b"
+        },
+        {
+          "path": "太虚幻境",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a03b857aad12b51a5b971e6fe3c13fc4c4e7c9b5"
+        },
+        {
+          "path": "新藏剑山庄",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c5df9448ef033fea43c233ecb526f471bbc019bc"
+        },
+        {
+          "path": "无尽之塔",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0dff127aede9a8f5a4d27c6869ac304ad4ec61a9"
+        },
+        {
+          "path": "江南区",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "412a9141f6e8ccc809c7327716bd121be44c642a"
+        },
+        {
+          "path": "燕云剑戈",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b6436ca20ac19c5e6fc44fb2851c752131831a9c"
+        },
+        {
+          "path": "结婚",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f75d317c7bd7ece71cafd48aa2c86cdf0db8ac33"
+        },
+        {
+          "path": "藏剑山庄",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bb0b97b818596019f4c0514507e7db5c1fa0dde9"
+        },
+        {
+          "path": "西北区",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "818fbcf4b27864652219a7e2901f5ae25eeb54eb"
+        },
+        {
+          "path": "西南区",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0cf6ee41521fa786d070969fccb1e26108b13153"
+        }
+      ]
+    },
+    "settings": {
+      "sha": "e812d8b278d1877bd6653133e1e1a97da4bcfc7d",
+      "tree": [
+        {
+          "path": "2007VIP.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "AntiEnthrallment.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "466fa6a327891b4ffec2009c41963522d7e41f2f"
+        },
+        {
+          "path": "StateChess",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9e1f1f17db517b490a50dc7d09293e3d8068c7ba"
+        },
+        {
+          "path": "StringTable.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ffd0f036573cb6561005b301d4463553f74d9b2b"
+        },
+        {
+          "path": "abluemoon_anticheaf.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "508baeddbd7c3f3527b43aed4645dd5294f00d25"
+        },
+        {
+          "path": "abluemoon_antivirus.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bfdd8a5f4b78dd18c1bfe59e8f297df00c32dab5"
+        },
+        {
+          "path": "abluemoon_item_sect.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2b9b1386154ea9843d5ffc471e5effcd8fb0ef80"
+        },
+        {
+          "path": "abluemoon_npcpos_sect.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "55fb479d5fd08176229239a2615c6c96dee6309e"
+        },
+        {
+          "path": "abluemoon_poem_sect.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3956ca512d597e4e61be01f5ec55751133dcd23e"
+        },
+        {
+          "path": "abluemoon_question.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e6b45a37c8ae7a17bf719a13457ff02017210dc9"
+        },
+        {
+          "path": "abluemoon_word_sect.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c26c8f9fd3c32a234dda54b765724b126e3b0d5"
+        },
+        {
+          "path": "activity_interface",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "648519553a40261d95df588a283f56a9c684c70e"
+        },
+        {
+          "path": "anti_enthrallment.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a10955804a832fe75fe55c0294dded1cafdc686"
+        },
+        {
+          "path": "antibot_config.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cf343464fc55136aaff8ab2f7a9bd26aa9746fb4"
+        },
+        {
+          "path": "antiplugin_config.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7f2873f1e5021f1677bd06d15208d732201252b0"
+        },
+        {
+          "path": "battles",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1926531fa81d8e5faec838d910083c1532e430e6"
+        },
+        {
+          "path": "beidaoyonghubiao.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d3f5a12faa99758192ecc4ed3fc22c9249232e86"
+        },
+        {
+          "path": "buysell.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "85b2506460c292c902d32d165505a51929683ff5"
+        },
+        {
+          "path": "camp",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b1a3e9b73b1f073b50424c45f8e139bbf8679366"
+        },
+        {
+          "path": "cap.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cb41d6ffa3c3531fa242ca83b47e39353217ddcf"
+        },
+        {
+          "path": "cape.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c65b3bf537042cd5e8b2d98f84d4e35b1a0bd89"
+        },
+        {
+          "path": "chatctrl.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "87dc20a7f0f038855efedb8a98229f008f044946"
+        },
+        {
+          "path": "cixiu.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aff9863aa84b8066c8d6fb9694ce0c5093c02d41"
+        },
+        {
+          "path": "cloth.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1efd6befc58b4f7865ed5d1dbffb5e2e185cd0e8"
+        },
+        {
+          "path": "coin.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f3858c90e333b71a550c9f5fa4b09c7d0f1393a5"
+        },
+        {
+          "path": "common_enhance_embroidery.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3e625a58b10f1be3fe27b79bcb2106278b9c5092"
+        },
+        {
+          "path": "common_enhance_unbind.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "55b22129962ecbd5e87767efc9a4be96bf627bcb"
+        },
+        {
+          "path": "composeprice.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "848095552e68b26408945fd03e2aab9fde862e7e"
+        },
+        {
+          "path": "composerate.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b7e3739fbd7b5fcb20a87d782c87682c8290e756"
+        },
+        {
+          "path": "datacfg",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5499f61a5c45476e1b4acf2ffdc250dec38558d5"
+        },
+        {
+          "path": "droprate",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "764b6febf39b24d0145bb227484667711a54338b"
+        },
+        {
+          "path": "energy_system.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "99957e961f8c68048376bb98594ea7354eda2052"
+        },
+        {
+          "path": "fair.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4536122be06bcb8e6468f1295e99f11e00e9a17f"
+        },
+        {
+          "path": "game_setting.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dbd0d418066234a05354f4d296fe9555cb8939c5"
+        },
+        {
+          "path": "game_settingduogs1.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a471c0d2a69c60fedd7926351e8c95aed39da271"
+        },
+        {
+          "path": "goods.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "52225e042720641e14dd40de241a2caab50650fd"
+        },
+        {
+          "path": "gs_version.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d9b03aed45357518d592406725b69eb4e5b2227"
+        },
+        {
+          "path": "gtask",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "aba42ef66fe13da23c4570f206bccc307c507cd0"
+        },
+        {
+          "path": "huodong_exp.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e1b4a7be1986606babc948115474d57bd8d1cece"
+        },
+        {
+          "path": "inside_pos.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e8138dfb3df5333510d0d9c056b75574ebf3bdcf"
+        },
+        {
+          "path": "item",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d47ebcc8853bf0b856f362726ae411cbf6095553"
+        },
+        {
+          "path": "map_links.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8062e774532d862d94ebe2b4f69c0fb04d6f9ac1"
+        },
+        {
+          "path": "map_list.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fef0257847470ba1cb6e20aabe7a321e2b6c1f30"
+        },
+        {
+          "path": "map_search.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a804ac95072e11a3dafa92eb1ba6d3fda0526f47"
+        },
+        {
+          "path": "map_traffic.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b2196ff808d8b5874f6b348b667050e71a98265"
+        },
+        {
+          "path": "missions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "38b76f0034726752af69796166c35cbf252e42fc"
+        },
+        {
+          "path": "music_list.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "169cf8e8f1eb0f1a1240ce76ced5a4b393dfef5e"
+        },
+        {
+          "path": "new_question.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "25708f55ddbad12c56bb01e8ecec69413a88a6d4"
+        },
+        {
+          "path": "newbattles",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "727c924ec82a90f910fed2bdae2c97956bf2e390"
+        },
+        {
+          "path": "npc",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "176580f9b42ce3ca109780b04d7259894b4e8aa0"
+        },
+        {
+          "path": "npc_search.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17049117a036d1fd7d686cd187606fb9cffac2dd"
+        },
+        {
+          "path": "npc_wuxing.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1624f6e396927a8d3145e8684deab6519d59d479"
+        },
+        {
+          "path": "npcres",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "457e5f2f7ca67c5ea25c1aedd9b4748e0d1c8d8f"
+        },
+        {
+          "path": "npcs.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5e5d855977571fe3d577b615a24ab88ab1d15c57"
+        },
+        {
+          "path": "object.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e670f421f8a7e9e5a15c8745a1963bb30bcd6acc"
+        },
+        {
+          "path": "object_effect.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "80da92353f1e2ad762b67cc5a6192903930a2b45"
+        },
+        {
+          "path": "official",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "03e224bb738f2d7fc14faaab37cfc02e2689d11a"
+        },
+        {
+          "path": "online",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "18668f3fb9c5ac03a1cbaa7b9768518603150153"
+        },
+        {
+          "path": "openlimited.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d279cabfc286e7d1316648be0f810c5b0756e163"
+        },
+        {
+          "path": "player",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3d8684ab1d38753c5f75282b259e28fe7d483602"
+        },
+        {
+          "path": "player_reborn.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ee54f238df73f345685c83f6db06a36e39922d0"
+        },
+        {
+          "path": "pop",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4ef27fcc0e89a922d2165ee3a43e480804385612"
+        },
+        {
+          "path": "queuing_cfg.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ac4c577c5e19dcc6ddd6837faf8d51949804de6"
+        },
+        {
+          "path": "reload_script_list.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "763de11fe782b597eac5f3f313a331fbbfb0cce3"
+        },
+        {
+          "path": "script_init.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0850b8135836d26a8ae7d8907ce295dc7d352851"
+        },
+        {
+          "path": "skill",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1418a56126c36e55af3f4bf9be8dda8a8b2073b5"
+        },
+        {
+          "path": "static_script",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d810f6bab18cad5c5bb33f9865808defc18d18e1"
+        },
+        {
+          "path": "system_notice.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "97b395aca9b1c9f5b76fd0c56cdbb061de0f40c9"
+        },
+        {
+          "path": "systemtimetask.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9910e3a06f32ffe789c3a569f66594d481355da6"
+        },
+        {
+          "path": "task",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f37d53b08bb475952f2baf4fdafdf721e0d56c63"
+        },
+        {
+          "path": "timer_task.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2eeedda29ca1d2be443beab0383c444b59dae5a8"
+        },
+        {
+          "path": "tongsetting",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "53772f9cfbe888e13c1efd4c60f08c1652a48eb5"
+        },
+        {
+          "path": "trigger",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fd4201fa08177668dc0463655966f9a214c50f3f"
+        },
+        {
+          "path": "uplevel.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5bfe179827e1549ff43eb6aa71668dfb56fab64d"
+        },
+        {
+          "path": "vip_card.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ef8151369f0a7c505a9eec0aeff2be8cfdf46af"
+        },
+        {
+          "path": "weaponeffect",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a7b30d18c19661629da7fd7f9fb4a12c03dfdc50"
+        },
+        {
+          "path": "xx_config.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1b732fe27f3febfd19621116fbdcd190c7f61bcd"
+        },
+        {
+          "path": "太虚幻境",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9984395444a62e1529a9b6081a62f52392e6af13"
+        },
+        {
+          "path": "藏剑山庄",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a92eabead6c5a00e0095483a27499c152283061d"
+        }
+      ]
+    },
+    "script/skill": {
+      "sha": "10e0d68339596b70f1887624101b37afe960a50f",
+      "tree": [
+        {
+          "path": "Vn_NpcSkill",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6899b1bb0ab15b6de9fdd169dd4cc6491a5e64a8"
+        },
+        {
+          "path": "W魏爷技能",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "176ba38cf90d4304d82ae0197b4b7febe2dd8f73"
+        },
+        {
+          "path": "X侠客令",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "afdf71c4427b468f8c4d4f369efcbec2c1d6c16f"
+        },
+        {
+          "path": "Y杨晶BOSS",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a1c8f67a66e8c0fb5d253ec5fe175e5500fe6b32"
+        },
+        {
+          "path": "b帮会技能",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c7efa25eb60e22094cd42f9d87c8659e0ca129ba"
+        },
+        {
+          "path": "example.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5078376309fa5fe70ae8404cb9690925ddc57764"
+        },
+        {
+          "path": "npc技能",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a3619171eb32b55c4f183d54c6254cb3ddd499f7"
+        },
+        {
+          "path": "skillfunctions.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2df0ce373692db6a3e2b807351070e50c304bce7"
+        },
+        {
+          "path": "丐帮净衣",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e9374eb639879dd14820091380fbcaad69df692"
+        },
+        {
+          "path": "丐帮污衣",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dbdc4f1a6b7ca35410a7f1b7590438340a7ab79a"
+        },
+        {
+          "path": "五毒蛊师",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "22bde7262159251755444be97c3195ff4016f81e"
+        },
+        {
+          "path": "五毒邪侠",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4d6c57e4899166973757c9f61f18116b3971eb91"
+        },
+        {
+          "path": "其他",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2f7af65425fc9ffd3e823e07fc9bb7f5ea079a18"
+        },
+        {
+          "path": "其它",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "efd7d6efbf2bfe46328698967ca33cdb0c8ce006"
+        },
+        {
+          "path": "决战九州",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4a47423be27a6640b2660c26ba856d3d5b92672e"
+        },
+        {
+          "path": "唐门",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3bae7cb2d00e9c3fb1a3e961c5ec1e1873f9d1a5"
+        },
+        {
+          "path": "唐门任侠",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "533471fb90573628f358c8360b102ab49594c6ed"
+        },
+        {
+          "path": "外传新增",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "48c251540af192e4edffbfd28c5685accd54df1d"
+        },
+        {
+          "path": "太守技能",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "38ebf20b4a6792cceb488dee58a37c6775fbf644"
+        },
+        {
+          "path": "夫妻技能",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a6e3b104f0aa5c0a8335c70540738e7ed61e32a4"
+        },
+        {
+          "path": "宠物技能",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d078497b495f05cede5ecb041a29103424a19105"
+        },
+        {
+          "path": "少林俗家",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f80a504dfdc3b31a4f5b86351e1d0dd547bdd19b"
+        },
+        {
+          "path": "少林武僧",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9cacf2111f301afbf19e77e9e2bb054443c79c18"
+        },
+        {
+          "path": "少林禅僧",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "20e778abd17a7f867c5bbf0d296f37108d019248"
+        },
+        {
+          "path": "山河幻境",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "18b28c35911e21b17ded007c02ba92bc7ba26bd1"
+        },
+        {
+          "path": "峨嵋俗家",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a6958ab4343f9587db4cad3652fe40f4a178d373"
+        },
+        {
+          "path": "峨嵋出家",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9732b9745f2220c194298bfcee97606f75565737"
+        },
+        {
+          "path": "帮会BOSS",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "97d39a39bbf2dd223c8401eb797a20ec2efa08bd"
+        },
+        {
+          "path": "昆仑剑尊",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1fd097c919b32b1a2026fa18f00de27cfc0b0041"
+        },
+        {
+          "path": "昆仑天师",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "975a3e778648e07ccf8c6b21b2d45c91e3501ffe"
+        },
+        {
+          "path": "明教圣战",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "67b06ca3ea2cd541f5738d3664c462c25586983c"
+        },
+        {
+          "path": "明教血人",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4adc7860e08c9bc4e613ddba7ee1f7be47318597"
+        },
+        {
+          "path": "明教阵兵",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "462988b1b9c5a3002b204f652cfbb77fe9ba08a7"
+        },
+        {
+          "path": "普通攻击",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2d82eb4f286147acdd48c4495fbf20688ba5816c"
+        },
+        {
+          "path": "杨门弓骑",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5bb6cbf2c181abac51e2c1b47e3304b683acfca5"
+        },
+        {
+          "path": "杨门枪骑",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d28f2205ad2048f0d5562d8a8e9496bb19ab0596"
+        },
+        {
+          "path": "武当俗家",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "514b3fa5317b96673c61faafbb3b5264ceb8ae5d"
+        },
+        {
+          "path": "武当道家",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c2e2215990238e925ab5e0f1b34b2b674152c81c"
+        },
+        {
+          "path": "秘籍武功",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "15b03b89dc15a012edc7cc236e24fd7b0eefed5f"
+        },
+        {
+          "path": "翠烟灵女",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dc7e0af0f36ebbc6d0194983df668dcc6db0ccab"
+        },
+        {
+          "path": "翠烟舞仙",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bd56c3d118a57a748bc54d1be9487c098d60ee98"
+        },
+        {
+          "path": "装备技能",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f813c76317e46428774869932d3f7af26f882b1"
+        },
+        {
+          "path": "西山宝库",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e94a42276ec2578b7b0d9dd90485bb9f03ba742"
+        },
+        {
+          "path": "野外PK",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6d9317c2088c43e238482275f1ede4b0b1bb9c22"
+        }
+      ]
+    },
+    "script/global": {
+      "sha": "23776f268c93dcfea6385c68680b8800c2e4084e",
+      "tree": [
+        {
+          "path": "ChannelPermission.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3402faffd2c3d2f88c72424faf0acebcfeabcd0a"
+        },
+        {
+          "path": "action_bar_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ba06aa0209f48d24abcc2b4dfeeca96d7b193f1"
+        },
+        {
+          "path": "attr_point_addon.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "047ec2d9a8846aad5ff6add0ac1c03ed072bb1db"
+        },
+        {
+          "path": "auto_move.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3c089fb4f0e0c11bb77cc127a0b07d03d6c8c3f7"
+        },
+        {
+          "path": "autoexec.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26e3f989b54f5ad4ca2ca7d38303f9180d98a5a7"
+        },
+        {
+          "path": "battlefield_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4ac6fdf2c162aa4a0c507c2fc596b20a4c9e236d"
+        },
+        {
+          "path": "c2s_execute_func.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "64591b6af10a45e16e039fed342c2bb9b312fccf"
+        },
+        {
+          "path": "charm_rank_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9849303c2dfffef66fa44cd6d6e42cbadadb0518"
+        },
+        {
+          "path": "collection.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "79f5d4dd4d434d326f20b6e8699a5e3f1364f66e"
+        },
+        {
+          "path": "common_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a715f9d6c860efdc8f52a6af356137d82add811c"
+        },
+        {
+          "path": "count_down_revive.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a778378b7f9b2550d68390f6dc194dd5973d9fe4"
+        },
+        {
+          "path": "drop.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8cf3193e24ad162feb78b57f1200a0f5f603a02f"
+        },
+        {
+          "path": "events.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "38c79ee591a9d59a2e72d6a65119e199027bdcbd"
+        },
+        {
+          "path": "extpointfunc.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18b9fc27d2554b46cd5e149ca0b692eaa6bac9be"
+        },
+        {
+          "path": "fake_gather.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bfbeeaa64934dc01bb61eb370dac461370f604f6"
+        },
+        {
+          "path": "gest_convention_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1477fd90a941dbd299b605369b06b58db719edf1"
+        },
+        {
+          "path": "get_offline_point.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f1d1d194acb87801866c35fa98dd3e286d0a6189"
+        },
+        {
+          "path": "globalcallback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "89a030c78b4b361efeb0ea27e13fc0a2b40ace10"
+        },
+        {
+          "path": "gm",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5aeff387f13e4f3235bc406276acc3608ac2740e"
+        },
+        {
+          "path": "hefu_head.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2893b335b7bfa716285045e37bcd0f31fa994138"
+        },
+        {
+          "path": "ib_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8c73a1f0ba90b18e8edc8219e825c7cf625ee32"
+        },
+        {
+          "path": "interactive_action.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de8e9284c4a3a9ede3d1e01fd490d0ae0ac06713"
+        },
+        {
+          "path": "jiandingfu",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cdb33b08427c13420ade6d0b3b585c682955545d"
+        },
+        {
+          "path": "latent_area.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86593344bfe6b73ad82695ab83f05fb24434872a"
+        },
+        {
+          "path": "latent_area2.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86593344bfe6b73ad82695ab83f05fb24434872a"
+        },
+        {
+          "path": "latent_area3.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86593344bfe6b73ad82695ab83f05fb24434872a"
+        },
+        {
+          "path": "latent_area4.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86593344bfe6b73ad82695ab83f05fb24434872a"
+        },
+        {
+          "path": "latent_area5.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86593344bfe6b73ad82695ab83f05fb24434872a"
+        },
+        {
+          "path": "latent_area6.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86593344bfe6b73ad82695ab83f05fb24434872a"
+        },
+        {
+          "path": "main.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06616b48f5278b1451112622307e034e0b865952"
+        },
+        {
+          "path": "maphelp.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6bb9cfcc7262cf43430c6ce9436c9dcbeb0773b7"
+        },
+        {
+          "path": "mate.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e4a340d80497adb7b3ebe883d40f9dcb31965d5a"
+        },
+        {
+          "path": "mate_head.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4d7150b16be25f96140c681700168373681b95d0"
+        },
+        {
+          "path": "newbie_gift.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "89616fadf2eae0c5f8ee0f420c94920460b962fa"
+        },
+        {
+          "path": "newplayerhelp.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7aaf19500323f417baff1f4590b968299f31ae21"
+        },
+        {
+          "path": "npcdeath_trigger.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a55073e7ba35dfcb7f4f2d16f83aca2b845bdfc7"
+        },
+        {
+          "path": "offlinelive.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eddd60dbf1566bc456e5567d002ee0304f1ae032"
+        },
+        {
+          "path": "offlinelive_action.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "727f9fd9c8f713f7e6cbdc21f2ea2f1e16a542bd"
+        },
+        {
+          "path": "on_server_shutdown.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3df9d558fde0a43bf93e01b82bda94e136a3923b"
+        },
+        {
+          "path": "pk_value_add_chk.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "53493a02c81b2ff9b1bc421c34b49a865076ce3e"
+        },
+        {
+          "path": "player_death_punish.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29968af346d28a684c64ef2884c2403cb0ff9778"
+        },
+        {
+          "path": "player_level_up.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2af7147dd2bd61f193923cc1f525b8bb2e26f76f"
+        },
+        {
+          "path": "player_login_specail.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "099370668dae30a0ae7fa68a11d6facc69506133"
+        },
+        {
+          "path": "playerloginin.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cc4214d6c746588652b578076abc72bde0f8215d"
+        },
+        {
+          "path": "playerlogout.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ffa95a1537f087c29488bbae9dbf30fd43346c0"
+        },
+        {
+          "path": "playertitle.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5ca788390e8c20a0675ccace2576351709f5f2e5"
+        },
+        {
+          "path": "postoffice_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5e431398398f1b5718aee28e0c333fc58f3376b1"
+        },
+        {
+          "path": "qingzhu_switch.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "56bc24b1657341d0fedf1f3dbeea6148ec3134c0"
+        },
+        {
+          "path": "random_task_ex.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7d07cb31885e7ce32e60921d6ca708ed6b5cc25f"
+        },
+        {
+          "path": "skill_app.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06889107c1e697db6ef4be47185395b1414b9657"
+        },
+        {
+          "path": "skill_process_callback_s.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f9895e54308220a8c041714827d358f0167fcb0a"
+        },
+        {
+          "path": "state_chess.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f4fab6c36c9653dd3145a8ada12baaac578b6232"
+        },
+        {
+          "path": "suit_active.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c82a5f7c4b0d335a280fa5a996bfa278147f4967"
+        },
+        {
+          "path": "verify_equip.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bdd4bc1820263605e4b270af3a3e8b5c8e76045b"
+        },
+        {
+          "path": "weapon_effect_check.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "373736ba6c1a3ccb6e691a44bfc142f4c99b0bd6"
+        },
+        {
+          "path": "xvx_callback.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee029c43a35638aab110d8c2adb5315156ddc973"
+        },
+        {
+          "path": "储物箱.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "36fd1c84d95f35c2a367ce9f998ef184b4eea2cb"
+        },
+        {
+          "path": "技能树操作.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f29dd8887093ed360db3112f39abd7e5b8ec1c94"
+        },
+        {
+          "path": "武师技能学习.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        {
+          "path": "路人_公冶世家.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e1a41d1e59d01cc4d78e07e17221aec561f88d9b"
+        },
+        {
+          "path": "路人_新服活动大使.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "826ce70e5d0ce8cbc5f0ff5798bb3f6207004c0a"
+        },
+        {
+          "path": "路人_武林盟长老.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c31c8ab90822d17dc9d5acf81848545887449ff7"
+        },
+        {
+          "path": "路人_物品保管人.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cc15b29d87de27a7c54bd319f30709e82a712d01"
+        },
+        {
+          "path": "路人_签到活动大使.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "60a3a9bc28a09e4e87993c1ea06fcbe14b5320e7"
+        },
+        {
+          "path": "路人_车夫.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d0838a203d6436551861c1e0c6d76f9af83b24ac"
+        },
+        {
+          "path": "路人_降龙尊者.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a3d5deb57ec3dd7fc064a0cbb06075bfec478708"
+        }
+      ]
+    },
+    "script/task": {
+      "sha": "7f48a148ba64a14a27540bc0ba0b8a4bf9f4fcf1",
+      "tree": [
+        {
+          "path": "2011tasktemp",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "67f32e0c5664fdea7d6ef9dbbfe0252899dfcc3b"
+        },
+        {
+          "path": "bagua",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5e1941fcbf20904366de89e3a960935b531a24d5"
+        },
+        {
+          "path": "boss",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c6a330bb8c2d9b30a9bb9be1d46606540fb52d09"
+        },
+        {
+          "path": "collection",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "07486f2eb2ec7cd4000999e41c10219dede84fee"
+        },
+        {
+          "path": "faction",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c4bd4f9667efd200124ed6525bc4254d959351db"
+        },
+        {
+          "path": "faction_back_room",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1d788a29bd9dec2372f3de7298f4c0b9b9fa325a"
+        },
+        {
+          "path": "faction_boss",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fbaf390cc875c13e03022bd3260de00d2e61b1a1"
+        },
+        {
+          "path": "faction_task",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6c22da0bf499c03f325081c136ac9d66a16727fe"
+        },
+        {
+          "path": "function",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1d4bf17dc5a57d79865a429b8e3c458c9f3a7a89"
+        },
+        {
+          "path": "global_task",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0ef0f3cc8ad2c3df29dd7c5132dbee421a29c456"
+        },
+        {
+          "path": "happiness_bag",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9faf8cfcef03c0d48f8576316177a502a2813b68"
+        },
+        {
+          "path": "huofengtask",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "27ff042614c3b8927986cca8818788c974e16c90"
+        },
+        {
+          "path": "item",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "df68a35ee13e7464128d1f934708df4ab60ea28a"
+        },
+        {
+          "path": "killer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "efc0edf6eb9d0584d773fcd6dc35ca32ef2f525b"
+        },
+        {
+          "path": "killer_hall",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "87b478d092f8874a40a6386731eb0c783e3e9803"
+        },
+        {
+          "path": "lifeskill",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9cb977bc8e52e5db6a2743b970498574cd8bb4be"
+        },
+        {
+          "path": "lingshi_task.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "84bec1ddbd3644c518ceb666f3e9404b2e782a49"
+        },
+        {
+          "path": "marriage",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a2c4095749947bbbbf6744aa2c1339db06cd19e0"
+        },
+        {
+          "path": "npc",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a98f4280e162f2d1404c34d6ee27111db974e727"
+        },
+        {
+          "path": "official",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6da7ae5a343fca5b92838486e701ee1781f12b93"
+        },
+        {
+          "path": "plant_tuoguan",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fdf21630630581825770977daecca557f20ee652"
+        },
+        {
+          "path": "practice",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5dddfb8ad6dd33038d9c850aa2fc883412cc1d42"
+        },
+        {
+          "path": "prison",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8c18f30105d204d3d7ece406c2a82015546dff9a"
+        },
+        {
+          "path": "question",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "24f5ab7c029547f1a03c9b8e1bc806415ba874b6"
+        },
+        {
+          "path": "random",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "66cdbd5ef13d4c105710669978eea3ce6d509737"
+        },
+        {
+          "path": "richangrenwu",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b7bdfe4af74a5d730193ec0b09ac82d307416caf"
+        },
+        {
+          "path": "shimenguanka",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "58da9dbc66e5414cca6d29eb0acf0ae15e481008"
+        },
+        {
+          "path": "system",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "942250dd7de19c201344d1ab3ae6a0046b93f90c"
+        },
+        {
+          "path": "taixu_jwl_up",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a37c3a737087aeda1b693e6d022bf92101c5d943"
+        },
+        {
+          "path": "tasklink",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "21a3c119c716fbc995728a1174edd1bc0ea147e7"
+        },
+        {
+          "path": "teach",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "97ebd000002bf45d48947074aa04a18d54b9c25f"
+        },
+        {
+          "path": "weekend",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ef71aa7620c3ef2667a0cd3046cf0dbf3a180df1"
+        },
+        {
+          "path": "world",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5a52223593ba9cda320398fc974f80ced07babd1"
+        },
+        {
+          "path": "藏剑山庄",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ca7243a1b6a9f41f349fe686ef94c64311b417c1"
+        }
+      ]
+    },
+    "settings/skill": {
+      "sha": "1418a56126c36e55af3f4bf9be8dda8a8b2073b5",
+      "tree": [
+        {
+          "path": "compose",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ea8cccd0932796f603834c66aabe09418498efa8"
+        },
+        {
+          "path": "condition_state_config.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a52faaf73df074383c981b5a34360aab8848c045"
+        },
+        {
+          "path": "corpse_revival.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "81fa1b4784d39b491213bea3c47a21a3a383cda2"
+        },
+        {
+          "path": "gather",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "78b65b56a5cabafc3db0715408a9796ad830ba1c"
+        },
+        {
+          "path": "gather_map.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "23e86fae1dc8d0dccb66d402efcc0be363bcb852"
+        },
+        {
+          "path": "gather_tool.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "044459fe79711440521ee56abf41dbe380a9769a"
+        },
+        {
+          "path": "magic_attenuation.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "faceac7ae6f7f35213e7c1edc3748ee0b5cb9ee4"
+        },
+        {
+          "path": "missle_res.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d79be4f6b14c2f03dd425cccf84de7df5d780d7e"
+        },
+        {
+          "path": "missles.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d25c89285a1a86bfbe222ca75333d10b6f28d59d"
+        },
+        {
+          "path": "skill_activation.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f12f10afa9a4b7ce33ade93136216b41dd969422"
+        },
+        {
+          "path": "skill_adjust.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7bcf0f8e340fe4d61ef45ebfdbf21aa517b1f610"
+        },
+        {
+          "path": "skill_filter_effect.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "83cb4a4665f168a0553bdeaf9c90c8ac6cd01c5d"
+        },
+        {
+          "path": "skill_filter_immunity.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3d78e471d2b20bb1efa18a72b32e8d826ced2af0"
+        },
+        {
+          "path": "skill_mutex.ini",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8177452fc02c62eae236d09651d10861a7eb377c"
+        },
+        {
+          "path": "skill_randomer.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4c9e7ecc953d02617fb4912d23d6a63f0c1e5b59"
+        },
+        {
+          "path": "skill_res.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e475dd83d0aba1d274b19311e7dc0452466cf50c"
+        },
+        {
+          "path": "skill_state_titles.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c88edeaab3654d481c584efb8d44a06a875d4bf6"
+        },
+        {
+          "path": "skill_theive_white_list.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "55716cb1b8f63470cf2f4771c231c9441ec1f7a6"
+        },
+        {
+          "path": "skill_views.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a1cea7b7ea2d0cc0daa4554d35ccbaf8afbb5cb"
+        },
+        {
+          "path": "skill_words.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3b4660db49caa532fd8befc9d97d05a96df37306"
+        },
+        {
+          "path": "skills.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+        },
+        {
+          "path": "skills_compose.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f010f5d92b716d1efec98235939e7c3d055702c1"
+        },
+        {
+          "path": "skills_compose_exp.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "72fbaaa20d6e952f5c1f4d04a48ac5658794db0d"
+        },
+        {
+          "path": "skills_compose_type.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "18e3934fc3bb00899b98e5a51a5bfa88df616d45"
+        },
+        {
+          "path": "skills_compose_type1.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dc269724c0e01794f6e171a9cd31abfc2525b58e"
+        },
+        {
+          "path": "skills_gather.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de50c940d1eadd015edcc704caea5094406458f7"
+        },
+        {
+          "path": "skills_gather_exp.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "97142c0b96644d6061db15ad873c5587f1ad4c8f"
+        },
+        {
+          "path": "skills_life.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8be12f0201e54544e7b08876b98a1394660809eb"
+        },
+        {
+          "path": "skills_zhifu_compose_exp.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06015b8ccf205253082daa26009b372e3b42952b"
+        },
+        {
+          "path": "special_state_config.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1bff7edb3840ddcf34dcf51302fbfb8a4d5893c4"
+        },
+        {
+          "path": "state_template.txt",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "86635b312d228c5fe64b885038a72237bbc94331"
+        }
+      ]
+    },
+    "script/中原一区": {
+      "sha": "967476342740d25febda0d6394cbbca983fa276c",
+      "tree": [
+        {
+          "path": "丐帮",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7f0e27e8ffd7d387c44905c0d29f0da81e9d0f1b"
+        },
+        {
+          "path": "二龙山",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "738562c1460dd43047c5674a866ffd1a3bfa7ca2"
+        },
+        {
+          "path": "天波杨府",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "afe331b445e85be6006e43c7a0eab8c4539979c8"
+        },
+        {
+          "path": "少林",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bb2c24ec21fb2b0b71814e1018c8d0b3dbd651ec"
+        },
+        {
+          "path": "少林密室一层",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2fad800fee26ebf7d689cd011207654e33b25934"
+        },
+        {
+          "path": "少林密室二层",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1439d1f7bc50cc5fc7e31621a17eddbf6709e856"
+        },
+        {
+          "path": "杏花村",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "422c2f20c9a78716c2d953b665ff28226665a88f"
+        },
+        {
+          "path": "梁山泊",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7013ba51b2547a67a6e7160120ba4d413828bb51"
+        },
+        {
+          "path": "汴京",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9e647406bd344d45338a8cfc614a32d3b4d806a3"
+        },
+        {
+          "path": "汴京府东",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e452b2cc10d4e99d3eb1648b1f921566abf02881"
+        },
+        {
+          "path": "汴京府南",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fb124fff7f0ab22fa74a5962deea8a08eb3e6d36"
+        },
+        {
+          "path": "汴京府西",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0067f89ebff80b93a3b51e362a6f3cc8c5903e25"
+        },
+        {
+          "path": "灵宝山",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "41a06eca923989becdd32bb36d6ea0ddaec4b7e2"
+        },
+        {
+          "path": "祥云洞",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bf539d0fc3ce6e7964d56864765489d963ee9fad"
+        },
+        {
+          "path": "野猪林",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "55082e1fefbb98f4c0cd3442dbd9fdab514a7a4b"
+        },
+        {
+          "path": "阳中洞一层",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "88ea252e6e65b15c540b5b814e35a0003ed4564c"
+        },
+        {
+          "path": "阳中洞三层",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "89035d8760e3059c789403202425e08ffb5737c3"
+        },
+        {
+          "path": "阳中洞二层",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4dfcaecb9300d54f5e3785a7d171320f88003349"
+        },
+        {
+          "path": "黑风洞",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a56c5e6b32c5006842f655bee2bb803815af8f26"
+        }
+      ]
+    },
+    "script/task/faction": {
+      "sha": "c4bd4f9667efd200124ed6525bc4254d959351db",
+      "tree": [
+        {
+          "path": "faction_equipment.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd4c77f121a70bfcf86f5657fdff25e22ebc7dd4"
+        },
+        {
+          "path": "faction_head.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "41aaa67efcbdd2a1e4daff4051a553be533edc31"
+        },
+        {
+          "path": "faction_main_em.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "48fa66c4854396e86420a10f0f6d28327d095f2b"
+        },
+        {
+          "path": "faction_main_gb.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "35b78da6e5c380c52dab00bab1e69c54e30c32e2"
+        },
+        {
+          "path": "faction_main_sl.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "184e99a4ba891bc9b458300484d2c1cc767ef2ba"
+        },
+        {
+          "path": "faction_main_tm.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e2292c1d3c3b0f84981ec6697fcece175f5a3552"
+        },
+        {
+          "path": "faction_main_wd.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "13dd0af8687543c9c695f154ee1e086c2096bcf2"
+        },
+        {
+          "path": "faction_main_wp.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4962431a0d999ace480b5b242b826b418fb86f5e"
+        },
+        {
+          "path": "faction_main_ym.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40bda16e03800eb2d80a8c93c6918e1c88018597"
+        }
+      ]
+    },
+    "script/中原一区/少林": {
+      "sha": "bb2c24ec21fb2b0b71814e1018c8d0b3dbd651ec",
+      "tree": [
+        {
+          "path": "addnpcandtrap.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "358f41dedcbbffc0ae9331dba15e09ca3b05d171"
+        },
+        {
+          "path": "npc",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "956639b5de83eb5c18d5e874ec9482daf0cede00"
+        },
+        {
+          "path": "trap",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b9ce75c973e231e0e2150c9687b933fc76481f43"
+        }
+      ]
+    },
+    "script/skill/少林武僧": {
+      "sha": "9cacf2111f301afbf19e77e9e2bb054443c79c18",
+      "tree": [
+        {
+          "path": "--少林罗汉功.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "503af847ec0bbdb1b735c5948c7229d69f6773f6"
+        },
+        {
+          "path": "-少林罗汉功.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "503af847ec0bbdb1b735c5948c7229d69f6773f6"
+        },
+        {
+          "path": "七宝普通攻击.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7d2d5ab467e111b0bd49042bf9c7cfa6e08e7ca"
+        },
+        {
+          "path": "七宝神照心法(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c5e6118a1dac19e94b4c92a03e5e784d3286cffc"
+        },
+        {
+          "path": "七宝神照心法.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "45f4aee165aca406e810a7610b73e5d850b8a7e6"
+        },
+        {
+          "path": "大须弥掌(招1).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c1f0d16311f76ccd25bdadbc09d67bb098538e53"
+        },
+        {
+          "path": "大须弥掌(招2).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fb3b8b5bd5419bc3e00e395742b2648045d33c00"
+        },
+        {
+          "path": "大须弥掌.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e704f776a6055a9051dee0aea5fdba6390b9457f"
+        },
+        {
+          "path": "如来神掌(子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "54f886e90f48080d82d4c7e44616b7692707c9e8"
+        },
+        {
+          "path": "如来神掌.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9fbc74ad80a9767c87fd43d39cc8d0006440829f"
+        },
+        {
+          "path": "少林罗汉功.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "16f119c39fb81690deb1b1dfd5cc8115a0bdd3fd"
+        },
+        {
+          "path": "少林龙爪手.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "954c8899b1ed7bcba851ad96a14fc8d4ddbd1f08"
+        },
+        {
+          "path": "慧眼咒(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6203263540d9a55a26fea65c28d8ebb50b0d2a44"
+        },
+        {
+          "path": "慧眼咒.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "745a581766c7d93121ac1d1986f3ecca794c7a01"
+        },
+        {
+          "path": "文殊出云腿(子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ad3ed79ca1490a3014257062d54c3512fb9280e"
+        },
+        {
+          "path": "文殊出云腿(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8425b2d41303bb55d4126482db38808821dea18"
+        },
+        {
+          "path": "文殊出云腿.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ec51f078563d9cd891a73d6aea9d664ee093d5bd"
+        },
+        {
+          "path": "无影脚(子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c460bef6e6f8d0583d4abbb2fd8092010cdd1b4c"
+        },
+        {
+          "path": "无影脚(子子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee5f4b86daf2b0733aeb3d5729a12c153b8299eb"
+        },
+        {
+          "path": "无影脚(招1).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7560f8652f7698259ae8f82ef92db292e8bff905"
+        },
+        {
+          "path": "无影脚(招2).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26b691f102954ad9a330bbd70d5c21e22ea5615e"
+        },
+        {
+          "path": "无影脚.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7543e22c84e0bfffdc02dc86effe5abb3c07f76a"
+        },
+        {
+          "path": "梅花(子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7b3fce788a8e41f9b328d450ebf81838a3bc6f2e"
+        },
+        {
+          "path": "梅花.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9efd99a9ace7eb3bfcdad0b31fb624af142cd5f4"
+        },
+        {
+          "path": "游龙飞步(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f827f836f4bb19fb4638dafcb4dfbb48a67a2b4"
+        },
+        {
+          "path": "游龙飞步(招子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c594bcb64a231de80f26659d9ab7db495542fdd6"
+        },
+        {
+          "path": "游龙飞步.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "be5d35cbf7e02bd7e6136819c397c2a0b805169c"
+        },
+        {
+          "path": "罗汉拳(子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7110747eeff492ee95bee1f97f88152a2911b892"
+        },
+        {
+          "path": "罗汉拳(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49393adf726a7234863749ed19af367a9f80894c"
+        },
+        {
+          "path": "罗汉拳.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "89b36bfea8d85595879d0c98f68e0df9b5d726eb"
+        },
+        {
+          "path": "罗汉阵.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6bba6b4f2f572d236a01a0a770197cd82a24dfcf"
+        },
+        {
+          "path": "迦叶腿(子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "31cc7b05607b610c139a671d2b67be5e63ddf830"
+        },
+        {
+          "path": "迦叶腿(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d04c20860d1049becac87eebf4b12928616de3df"
+        },
+        {
+          "path": "迦叶腿.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985"
+        },
+        {
+          "path": "金刚怒目(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "52618eb1c4c1c5538760619504e4c5093ab61371"
+        },
+        {
+          "path": "金刚怒目.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3de63fc728c588d4e76babe040c4e15072494ef4"
+        },
+        {
+          "path": "韦陀拳(子).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4a1f3a6e561399be4d6bc809a8d7ba828d280e0"
+        },
+        {
+          "path": "韦陀拳(招).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "95a0974ed63e0c77ec1612161c4f554b1facea06"
+        },
+        {
+          "path": "韦陀拳.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a706247aa2d584b31d90fbe707f547d3db6c283d"
+        },
+        {
+          "path": "龙爪攻击(招1).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e3fb22dd3b0ce08d1c68b43663b85684dc3759d2"
+        },
+        {
+          "path": "龙爪攻击(招2).lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "226e1dfa1daaa49e603715fe841251d92cb859db"
+        },
+        {
+          "path": "龙爪攻击.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "36085d019b26462333fd8fba156ebcb7736f0a16"
+        }
+      ]
+    },
+    "script/中原一区/少林/npc": {
+      "sha": "956639b5de83eb5c18d5e874ec9482daf0cede00",
+      "tree": [
+        {
+          "path": "中原储物柜.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29eaa606084eae7996e505e07d4979618165c917"
+        },
+        {
+          "path": "伙工头.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "566080700980e86dd2e7f802c6fa055b3f4a48f3"
+        },
+        {
+          "path": "客僧.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e3a1a5d8ae1dda0b466cc242cc2a346cdcc62953"
+        },
+        {
+          "path": "少林方丈.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26cbffc85921341f7530d7e2f870eab88bc56de3"
+        },
+        {
+          "path": "拜山香客.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4a9e9da1cef53a084032e3790bef802c27461f68"
+        },
+        {
+          "path": "无名僧.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0934f3b46b642b76d0dfaa068be4a1e80ee47804"
+        },
+        {
+          "path": "玄悲.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9a09782941564a2774d0448d032c5325c00bd2ae"
+        },
+        {
+          "path": "玄明.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7651ab27d20e299d17c8c5a5fa69d9c1507c4ea8"
+        },
+        {
+          "path": "玄晦.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "31f2294916b7575ab8b7eaa5188decc50c8b99ff"
+        },
+        {
+          "path": "玄灭尊者.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e816718de99dd12b19914d82c49c672ec3b86e47"
+        },
+        {
+          "path": "玄苦.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04"
+        },
+        {
+          "path": "知客僧.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "185adab234f001da636b2e62c07a32bfdc2e077b"
+        },
+        {
+          "path": "祖闻达.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c1b48a43dd07e0f503b25d0539d6349d4995a45"
+        },
+        {
+          "path": "面壁僧.lua",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d26a116e6d8c9e0d188f4f1266f422dc04f0bca4"
+        }
+      ]
+    }
+  },
+  "originalFixtureCount": 11,
+  "allRawBytesVerified": true,
+  "originalGsExecuted": false
+}

@@ -63,7 +63,7 @@ public partial class BusinessMain
             ("storage",()=>_pendingOrdinaryStorage=new("s",OrdinaryStorageOp.Transfer,0,0,0,7,1,new EmptyRequest(),0)),
             ("crafting",()=>_pendingOrdinaryCrafting=new("c",OrdinaryCraftingOp.Start,0,0,7,1,new EmptyRequest(),0)),
             ("combat_skill",()=>_pendingCombatSkill=new("k",CombatSkillOp.LearnOrUpgrade,0,7,1,0)),
-            ("active_skill",()=>_pendingActiveSkill=new("a",ActiveSkillOp.Cast,0,7,1,session,0,0,0,0,0)),
+            ("active_skill",()=>_pendingActiveSkill=new("a",ActiveSkillOp.Cast,0,7,1,session,0,0,0,0,0,35)),
             
             ("training",()=>_pendingStarterTraining=new("t",StarterTrainingOp.Attack,0,7,1,session,0,0,0,0,"")),
             ("hunting",()=>_pendingNoviceHunting=new("h",NoviceHuntingOp.Attack,0,7,1,session,0,0,0,0,""))})

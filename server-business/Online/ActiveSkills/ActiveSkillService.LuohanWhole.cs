@@ -61,21 +61,23 @@ internal sealed partial class ActiveSkillService
         string rabbitCode=RabbitCastCode(state,id,request);if(rabbitCode.Length>0)return Reply(id,false,rabbitCode);
         int targetHp=rabbit?p.NoviceHunting!.Rabbits.Single(r=>r.Id==request.RabbitTarget!.LocalId).Hp:t.Hp;
         var targetPosition=rabbit?NoviceContacts.RabbitPosition(request.RabbitTarget!.LocalId):t.Position;
-        if(request.SkillId!=35||request.SkillLevel!=s.Learned[35].EffectiveLevel)return Reply(id,false,"active_whole_skill_level_conflict");
+        if(!PlayableSkillRegistry.Owned(s,request.SkillId,request.SkillLevel))return Reply(id,false,"active_whole_skill_level_conflict");
         if(request.CastSequence!=s.LastCastSequence+1)return Reply(id,false,"active_cast_sequence_gap");
         if(s.LastCastSequence>=32)return Reply(id,false,"active_round_cast_capacity");
         if(request.ExpectedRevision!=s.Revision||request.CasterGeneration!=s.Generation)return Reply(id,false,"active_revision_conflict");
         if(!rabbit&&(request.TargetId!=t.Id||request.TargetGeneration!=t.Generation||request.TargetRevision!=t.Revision))return Reply(id,false,"active_target_fence_conflict");
         if(!rabbit&&(!w.TargetPresent||t.Lifecycle!="alive"||t.Hp<=0))return Reply(id,false,"active_target_dead");
         if(s.PendingCastId.Length>0)return Reply(id,false,"active_cast_pending");
+        if(s.SecondLesson is{} second&&now<second.Receipt.LearnedUnixMs)return Reply(id,false,"active_clock_regressed");
         if(now<s.CooldownUntilMs)return Reply(id,false,"active_cooldown");
         if((rabbit||p.NoviceHunting?.Combat is not null)&&w.Casts.SelectMany(c=>c.Events).Any(e=>e.ServerTimeMs>now))return Reply(id,false,"active_clock_regressed");
-        if(!WholeInRange(p.Position,targetPosition,144))return Reply(id,false,"active_new_target_range_policy");
+        if(!WholeInRange(p.Position,targetPosition,PlayableSkillRegistry.Row(request.SkillId,request.SkillLevel).UseRange))return Reply(id,false,"active_new_target_range_policy");
         if(s.Revision>AdventureInitialPolicy.MaximumRevision-96||t.Revision>AdventureInitialPolicy.MaximumRevision-96||
             p.Revision>AdventureInitialPolicy.MaximumRevision-8||a.Revision>AdventureInitialPolicy.MaximumRevision-8||state.ActiveSkillWorld!.Revision>1_000_000_000-96)
             return Reply(id,false,"active_revision_capacity");
         if(now<0||now>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()-120000)return Reply(id,false,"active_time_capacity");
-        _ = checked(now+q.Clock.CooldownMs);_ = checked(now+q.Clock.ChildTwoMainMs+q.Clock.FetterMs);
+        var clock=PlayableSkillRegistry.Clock(request.SkillId,q);
+        _ = checked(now+clock.CooldownMs);_ = checked(now+clock.ChildTwoMainMs+clock.FetterMs);
         int gas=p.CombatResources!.Gas,cost=ActiveSkillArithmetic.GasCost(1,q.GasReduction,q.GasPercent,gas);
         if(cost>gas)return Reply(id,false,"active_gas_insufficient");
         int newReserve=PendingWholeReserve(request.SkillLevel<5?2:3);
@@ -84,12 +86,12 @@ internal sealed partial class ActiveSkillService
             return Reply(id,false,"active_snapshot_capacity");
         // All arithmetic/time admission checks precede mutation. Neither RNG draws
         // nor a source child call repeats the root-only resource debit.
-        var source=LuohanSource.Row(35,request.SkillLevel);_ = LuohanSource.Resolve(source,rabbit?RabbitCombatPolicy.Profile:q,targetHp,w.ProbabilitySeed);
-        long childDue=checked(now+(source.MissileCount==1?q.Clock.ChildOneMainMs:q.Clock.ChildTwoMainMs));
-        var cast=new StoredLuohanCast{CastId=$"35-{id}-{s.Generation}-{request.CastSequence}",Intent=request with{RequestId=""},IntentSha256=fingerprint,
+        var source=PlayableSkillRegistry.Row(request.SkillId,request.SkillLevel);_ = LuohanSource.Resolve(source,rabbit?RabbitCombatPolicy.Profile:q,targetHp,w.ProbabilitySeed);
+        long childDue=checked(now+(source.MissileCount==1?clock.ChildOneMainMs:clock.ChildTwoMainMs));
+        var cast=new StoredLuohanCast{CastId=$"{request.SkillId}-{id}-{s.Generation}-{request.CastSequence}",Intent=request with{RequestId=""},IntentSha256=fingerprint,
             AcceptedMs=now,CasterPosition=p.Position,GasBefore=gas,GasAfter=gas-cost,GasCost=cost};
-        for(int n=0;n<source.MissileCount;n++)cast.Slots.Add(new(){Slot=n+1,DueMs=checked(now+q.Clock.FirstImpactMs+n*q.Clock.MainSpacingMs),RequestedSkill=35,StageSkill=35,DispatchLevel=request.SkillLevel,Source=source});
-        cast.Slots.Add(new(){Slot=3,DueMs=childDue,RequestedSkill=177});
+        for(int n=0;n<source.MissileCount;n++)cast.Slots.Add(new(){Slot=n+1,DueMs=checked(now+clock.FirstImpactMs+n*clock.MainSpacingMs),RequestedSkill=request.SkillId,StageSkill=request.SkillId,DispatchLevel=request.SkillLevel,Source=source});
+        cast.Slots.Add(new(){Slot=3,DueMs=childDue,RequestedSkill=PlayableSkillRegistry.Child(request.SkillId)});
         StoredNoviceHunting? promoted=null;
         if(rabbit&&p.NoviceHunting!.Combat is null)
         {
@@ -100,7 +102,7 @@ internal sealed partial class ActiveSkillService
         }
         if(rabbit){if(promoted is not null)p.NoviceHunting=promoted;cast.RabbitAdmissionActorRevision=checked(a.Revision+1);}
         p.CombatResources.Gas=cast.GasAfter;p.Revision++;a.Revision++;s.Revision++;
-        s.LastCastSequence=request.CastSequence;s.PendingCastId=cast.CastId;s.CooldownUntilMs=checked(now+q.Clock.CooldownMs);w.Casts.Add(cast);
+        s.LastCastSequence=request.CastSequence;s.PendingCastId=cast.CastId;s.CooldownUntilMs=checked(now+clock.CooldownMs);w.Casts.Add(cast);
         EmitWhole(state,s,cast,null,"Cast","casting",0,targetHp,targetHp,now);state.ActiveSkillWorld!.Revision++;
         if(wholeProposalContexts.ContainsKey(id))wholeUnsavedAdmission=(id,PreparedWholeTransition.Fingerprint(state));
         Commit();return Reply(id,true,IsSaved?"":"active_save_pending",cast.Events.ToArray());
@@ -114,8 +116,8 @@ internal sealed partial class ActiveSkillService
     }
     private static ActiveSkillEvent EmitWhole(OnlineState state,StoredActiveSkillOwner s,StoredLuohanCast c,StoredLuohanSlot? slot,string kind,string lifecycle,int damage,int before,int after,long now,string reason="")
     {
-        var t=CastTarget(state,s,c);int stage=slot?.StageSkill??35;
-        var e=new ActiveSkillEvent(++s.LastEventId,c.CastId,kind,35,stage,slot?.DispatchLevel??c.Intent.SkillLevel,stage==35?11069:0,
+        var t=CastTarget(state,s,c);int root=c.Intent.SkillId,stage=slot?.StageSkill??root;
+        var e=new ActiveSkillEvent(++s.LastEventId,c.CastId,kind,root,stage,slot?.DispatchLevel??c.Intent.SkillLevel,PlayableSkillRegistry.Presentation(root,stage),
             s.CharacterId,s.Generation,t.Id,t.Generation,s.Revision,lifecycle,now,damage,before,after,c.GasBefore,c.GasAfter,t.FetterCount,t.StateFlags,t.FetterDeadlineMs,s.Policy)
             {ImpactId=slot is null?"":$"{c.CastId}:{slot.Slot}",StageSlot=slot?.Slot??0,TerminalReason=reason,RabbitTarget=c.Intent.RabbitTarget,PlayerRevision=t.IsRabbit?t.PlayerRevision:0};
         s.Events.Add(e);while(s.Events.Count>128)s.Events.RemoveAt(0);c.Events.Add(e);return e;
@@ -205,19 +207,19 @@ internal sealed partial class ActiveSkillService
         {
             if(cast.Status!="pending")break;
             if(!changed){s.Revision++;t.Revision++;changed=true;}
-            if(slot.RequestedSkill==35&&!WholeInRange(p.Position,t.Position,144))
+            if(slot.RequestedSkill==cast.Intent.SkillId&&!WholeInRange(p.Position,t.Position,PlayableSkillRegistry.Row(cast.Intent.SkillId,cast.Intent.SkillLevel).UseRange))
             {CompleteWhole(state,s,cast,now,"target_changed",true);break;}
             slot.ResolvedMs=now;
-            if(slot.RequestedSkill==177)
+            if(PlayableSkillRegistry.IsChild(slot.RequestedSkill))
             {
                 // Current level supplied by the owner at actual dispatch; no
                 // alleged permanent original level snapshot is introduced.
-                slot.DispatchLevel=s.Learned[35].EffectiveLevel;
-                slot.Sub=LuohanSubSelection.Resolve(LuohanSource.Row(177,slot.DispatchLevel),w.Profile,w.ByteSeed);
-                w.ByteSeed=slot.Sub.SeedAfter;slot.StageSkill=slot.Sub.SelectedSkill;slot.Source=LuohanSource.Row(slot.StageSkill,slot.DispatchLevel);
+                slot.DispatchLevel=s.Learned[cast.Intent.SkillId].EffectiveLevel;
+                slot.Sub=LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(cast.Intent.SkillId),slot.DispatchLevel),w.Profile,w.ByteSeed);
+                w.ByteSeed=slot.Sub.SeedAfter;slot.StageSkill=slot.Sub.SelectedSkill;slot.Source=PlayableSkillRegistry.Row(slot.StageSkill,slot.DispatchLevel);
                 EmitWhole(state,s,cast,slot,"StageDispatched","alive",0,t.Hp,t.Hp,now);
             }
-            if(!WholeInRange(p.Position,t.Position,slot.Source!.UseRange)||slot.StageSkill==177&&!w.Profile.Admit177||slot.StageSkill==178&&!w.Profile.Admit178)
+            if(!WholeInRange(p.Position,t.Position,slot.Source!.UseRange)||!PlayableSkillRegistry.ChildAdmitted(slot.StageSkill,w.Profile))
             {
                 slot.Status="rejected";EmitWhole(state,s,cast,slot,"StageRejected","alive",0,t.Hp,t.Hp,now,"child_target_rejected");
                 // Selected178 rejection is terminal: never fall back to177.

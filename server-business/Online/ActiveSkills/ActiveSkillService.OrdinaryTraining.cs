@@ -19,7 +19,7 @@ internal sealed partial class ActiveSkillService
         if(a.Travel is not {FightState:0})return "ordinary_combat_actor_unavailable";
         if(p.OrdinaryGrowth is null&&(a.Level!=1||a.Potential!=0))return "ordinary_combat_growth_history_unknown";
         if(!OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources))return "ordinary_combat_resources_invalid";
-        if(s.Learned is not{Count:1}||s.Learned.GetValueOrDefault(35) is not{Id:35,BaseLevel:1,EffectiveLevel:1})return "ordinary_combat_skill_not_owned";
+        if(!SecondCombatLessonPolicy.OwnershipValid(s))return "ordinary_combat_skill_not_owned";
         if(!OrdinaryCombatTrainingPolicy.IsEquipmentSupported(p.Inventory))return "ordinary_combat_equipment_unsupported";
         return "";
     }
@@ -36,7 +36,7 @@ internal sealed partial class ActiveSkillService
             AdventureInitialPolicy.ProfileValid(p)&&p.Gender=="male"&&p.AppearanceId==AdventureInitialPolicy.AppearanceId&&
             OrdinaryProgression.OrdinaryProgressionPolicy.GrowthProfileValid(p)&&(p.OrdinaryGrowth is not null||a.Level==1&&a.Potential==0)&&
             OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources)&&s.InitialGas==OrdinaryCombatTrainingPolicy.MaxGas&&
-            OrdinaryGrowth.OrdinaryGrowthPolicy.RequestValid(r.RequestId)&&AdventureInitialPolicy.HashValid(r.RequestSha256)&&r.Intent is not null&&r.Intent.RequestId==""&&r.Intent.Version==1&&
+            OrdinaryGrowth.OrdinaryGrowthPolicy.RequestValid(r.RequestId)&&AdventureInitialPolicy.HashValid(r.RequestSha256)&&r.Intent is not null&&r.Intent.RequestId==""&&r.Intent.Version==1&&r.Intent.LessonSkillId is null&&
             r.RequestSha256==AdventureInitialPolicy.Digest(JsonSerializer.Serialize(r.Intent,BusinessStore.Json))&&
             r.Intent.Generation==r.Generation&&r.Intent.ExpectedActorRevision==r.ExpectedActorRevision&&r.Intent.ExpectedPlayerRevision==r.ExpectedPlayerRevision&&
             r.Intent.PositionRevision==r.ExpectedPlayerRevision&&r.Intent.LearningToken is{Length:Jianxia2.Shared.OrdinaryCombatContract.TokenHexLength}&&r.Intent.LearningToken.All(char.IsAsciiHexDigit)&&
@@ -49,7 +49,8 @@ internal sealed partial class ActiveSkillService
             r.ExperienceAtLearning is >=0 and <=2000000000&&r.PotentialAtLearning>=0&&r.CashAtLearning>=0&&
             AdventureInitialPolicy.PositionDomain(r.LearnedPosition)&&
             AdventureNavigation.Distance(AdventureNavigation.Project(r.LearnedPosition),CityTourContacts.Npcs.Single(n=>n.Key=="martial-teacher").Position)<=AdventureNavigation.InteractionRadius&&s.Target.Position==StarterTrainingPolicy.Position(3)&&
-            s.Learned is{Count:1}&&s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:1,EffectiveLevel:1},"ordinary_lesson_receipt");
+            SecondCombatLessonPolicy.OwnershipValid(s),"ordinary_lesson_receipt");
+        SecondCombatLessonPolicy.Validate(state,id,s);
         // Normal runtime never rewrites the player's admission identity/sect,
         // progression receipts or five attributes to match a mature QA profile.
     }

@@ -118,7 +118,7 @@ internal sealed partial class BusinessStore:IDisposable
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
     private void Write(OnlineState state, string? wholeBeforeSha256 = null, Action? validateWholeContext = null)
     {
-        if (WholeTransitionUnpublished || wholeTransitionPending && wholeBeforeSha256 is null)
+        if (SecondLessonUnpublished || WholeTransitionUnpublished || wholeTransitionPending && wholeBeforeSha256 is null)
             throw new InvalidOperationException("whole_proposal_unpublished_snapshot_write_forbidden");
         if(HasUnpublishedDurableSnapshot?.Invoke()==true)throw new InvalidOperationException("ordinary_growth_unpublished_snapshot_write_forbidden");
         if(HasIncompleteSourceSlice?.Invoke()==true)throw new InvalidOperationException("combat_incomplete_slice_checkpoint_forbidden");
@@ -133,6 +133,7 @@ internal sealed partial class BusinessStore:IDisposable
                     throw new InvalidOperationException("whole_proposal_stale_before_replace");
                 validateWholeContext?.Invoke();
                 if(wholeBeforeSha256 is not null)WholeTransitionReplacementAttempted=true;
+                if(secondLessonWriting)secondLessonReplacementAttempted=true;
                 File.Move(temp,_file,true);}finally{if(File.Exists(temp))File.Delete(temp);}
         }
         catch{WantedMapEntryPersistence.Restore(state,resolved);throw;}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "assertions": 4567,
+  "cases": 224,
+  "scenarios": [
+    "196 full-state legacy cancellation differential cases: all7 levels, all7 lifecycle reasons, saved root/no root, retained failed impact/no failure; real file IO failures and exact retry",
+    "cumulative movement/death/despawn/logout supersession uses canonical before-state, deterministic priority, no lost facts, one completion",
+    "pre/post replace injected exceptions, full same-process store reopen, terminal latch, explicit cold QA cancellation; no process-kill/power-loss claim",
+    "explicit host session changes before replacement and after replacement with byte-identical saved state; stale failure can cancel, durable uncertainty latches",
+    "accepted-unsaved root plus staged logout, synchronous reentry, duplicate callbacks, full32-cast exhaustion with reserved terminal and target lifecycle capacity",
+    "adversarial valid constructor forgery, unrelated dirty admission adoption, pre/post replace notice-drain reentry all rejected without disk/live divergence or duplicate notices",
+    "post-replace canonical fingerprint mismatch latches; cast/checkpoint/tick/lifecycle/QA reentry stays inert during no-pending-cast expiry transaction",
+    "all cancellation flag combinations, no-op lifecycle has no notice, backward event time, sealed replacement retry, replacement cancels even legacy cancel-disabled profiles and other-module dirty gates",
+    "pre-context legacy/cold pending roots cannot be rebound; root admission fingerprint is sealed before save callbacks",
+    "cumulative flag precedence cannot erase prior cancellation; mixed opt-in/legacy owners cannot mutate a held transaction; failed-checkpoint recovery notices reconcile once",
+    "real authenticated TCP host capture: account-only refusal, selection, same-peer reselection, different-peer replacement, logout"
+  ],
+  "productionSchedulerActivated": false,
+  "rabbitTargets": false,
+  "rewards": false,
+  "processKillTested": false,
+  "powerLossTested": false,
+  "originalGsExecuted": false
+}

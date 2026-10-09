@@ -1,0 +1,261 @@
+{
+  "scope": "Exact36 client production/source-resource changes; original tested gameplay bytes retained. This comparison is not a new runtime pass.",
+  "baseline": "proposed queued-live110 tree23488dcb60f8e0c4e25344abcb96655cf67f5036, not yet committed",
+  "candidate": "frozen GS36 source bytes",
+  "clientSha256": "40aa030647fa69464f88f6d524d83617654c2a12f9a7676833ec6c66826a4d76",
+  "count": 36,
+  "files": [
+    {
+      "path": "client/Business/ActiveSkillEnvelope.cs",
+      "kind": "changed",
+      "sha256": "4409c1071c319e019052fd41f2cf04dfb7a0e3bf01d6ce7d16835f0bd6c787c6",
+      "bytes": 20909,
+      "baselineSha256": "376fd62b622cfd62b0a82a114a15dbab82139af6eafe201cfc6941d79f7aeb5c"
+    },
+    {
+      "path": "client/Business/ActiveSkillEventReceipts.cs",
+      "kind": "changed",
+      "sha256": "8f5ed54f88ad93c2126015beda17d329027bcdb5b0aa366e34acc1ed0434819b",
+      "bytes": 5992,
+      "baselineSha256": "0f8a0db0fcdc916d86f24e3fce87c22cd3cc7d65bef2ff97010d28aac344f8de"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "kind": "changed",
+      "sha256": "59de0b08aabbc37cf359334303348551b1ca3bced18bd6b3d6d88527d7e5a2ab",
+      "bytes": 15160,
+      "baselineSha256": "a2fc1c3cd473845df84d0da04a35b695e083c861c0fd716a26783f1536149764"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "kind": "changed",
+      "sha256": "867611799d0702ad55f8ac7a4a95a68c5e3f0ba8e540945ef210d4aad143d7a7",
+      "bytes": 21949,
+      "baselineSha256": "8f20f2ca7b5bc6216d2e50db879989f57bfb697003f79b2ed15c82057f066e1e"
+    },
+    {
+      "path": "client/Business/OrdinaryCombatEnvelope.cs",
+      "kind": "changed",
+      "sha256": "b0dc1d6ee9d593777478568948d9fcefc5ab6eadc8eb83b26572f202b8f5ad30",
+      "bytes": 5789,
+      "baselineSha256": "8a4458de4b2dd5a6f2880f09bff9d688990bbe56c96f231f509481ecfc75d5ff"
+    },
+    {
+      "path": "client/SkillVisual/ActiveSkillVisualAdapter.cs",
+      "kind": "changed",
+      "sha256": "08c5c2a7fd0c9874a232751faadb18426e40e6cf03538d31c6b6d672997a647c",
+      "bytes": 18543,
+      "baselineSha256": "e6767dcbed757f23f78ae43a4fc222fdf3afb8af13138738a1b9bde01e3765ba"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.ActiveSkill.cs",
+      "kind": "changed",
+      "sha256": "a6d797525151c484736c78bde8b6c553678acdb45a3ec91f3ef073db7227fcb2",
+      "bytes": 1753,
+      "baselineSha256": "398515bfc1be6b28779e097c62066d73246690e2233ad91a9b6576e17cc6dc27"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.SkillVisual.cs",
+      "kind": "changed",
+      "sha256": "d36637cd73eadf265e530a19de40c1b00febde58d34f9abc8ac540078602e0cc",
+      "bytes": 2954,
+      "baselineSha256": "aa2e91875e4c60f65266599092c4297b167c18a025a5d15b954e3570b7fc5bb1"
+    },
+    {
+      "path": "client/SkillVisual/JiayeImpactPlacement.cs",
+      "kind": "added",
+      "sha256": "0b51b3e33414188e39942d702a123f7998cea3ebf2ea84fc33a71a1087d41d2a",
+      "bytes": 5616,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeMeshImpact.cs",
+      "kind": "added",
+      "sha256": "be75c1fc6c1710a1db625c60cb101542cf2b798cd61e6a25aeaee0c00a8ef70d",
+      "bytes": 9321,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/AssetUse/Effect/sfx_sl_skr3010_hit.prefab.source",
+      "kind": "added",
+      "sha256": "517300f3be9ffc3bd3a2c17134f6f6be112b32d298bbfe2439c8efcdabd28a81",
+      "bytes": 217884,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Material/烟雾1_12.mat.meta.source",
+      "kind": "added",
+      "sha256": "b51509286dd3c68dcf5b2fd6819a9c8707524976796f4e4b880124df0485ced3",
+      "bytes": 227,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Material/烟雾1_12.mat.source",
+      "kind": "added",
+      "sha256": "744040f99c32bdbeed79db0d20d2f3cd9b65c94d69e14dcdd4929b2fa84ac99d",
+      "bytes": 780,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Mesh/pfq_yanwu_8.asset.meta.source",
+      "kind": "added",
+      "sha256": "aae09f90f73df31ea8da33374b2f280c38c550448fc2665000b747b288d02929",
+      "bytes": 227,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Mesh/pfq_yanwu_8.asset.source",
+      "kind": "added",
+      "sha256": "fff8b248811fe9571547a41175a785e6cc1fb0117ab494b47887fec68c48df9e",
+      "bytes": 5591,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Resources/skill_sl_3010_m1.anim.source",
+      "kind": "added",
+      "sha256": "e220a676c36a861dbf267ecf67095bfd1443a0b8e26ddf76ea9d07c40f85148e",
+      "bytes": 406333,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Shader/UnlitTransparent.shader.meta.source",
+      "kind": "added",
+      "sha256": "e131235bf8aba99e821f6ea576e8253208bf52639b741c648f695c9ace4876f8",
+      "bytes": 202,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Shader/UnlitTransparent.shader.source",
+      "kind": "added",
+      "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+      "bytes": 824,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Texture2D/烟雾1_12.png.meta.source",
+      "kind": "added",
+      "sha256": "75c96837a96d77a69c09aaff6f251dd150083052be11f0540aae69c1db312b70",
+      "bytes": 2519,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Texture2D/烟雾1_12.png.source",
+      "kind": "added",
+      "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+      "bytes": 376027,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/gs35-presentation-baseline.json",
+      "kind": "added",
+      "sha256": "c0fc410c1e6d9a2d8e3728c33a22f7f149f1a83baa26a51277cb05cf55b511b8",
+      "bytes": 2510,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/icon30098-evidence.json",
+      "kind": "added",
+      "sha256": "d2b554b89e11a7bc466688681d350474aa973ac1fbeedf98cf38269faa254e38",
+      "bytes": 1885,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/jiaye-unity.json",
+      "kind": "added",
+      "sha256": "caf3de57888be93a2af61bf97bb339df7d485b470826668f6696bf908b280261",
+      "bytes": 143256,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/jyt.ogg",
+      "kind": "added",
+      "sha256": "55f53f3f0398a35a3ffb8eac679479944c9ae14e7873f395d476c6ec9f9d1b8e",
+      "bytes": 5840,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/provenance.json",
+      "kind": "added",
+      "sha256": "e0c604846726993dee839aebc00f70cad64ed5dd387cb698ba55b19064e53f9d",
+      "bytes": 7981,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/static-source-verification.json",
+      "kind": "added",
+      "sha256": "9ac79a8aa980f51ba4cab304324547f7a49fc714904858c7de1ddd2171a96efc",
+      "bytes": 33551,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/unity11070-cast-evidence.json",
+      "kind": "added",
+      "sha256": "fadf2bbdc99c1c36b55fdd372343949d9003eac87410b0ee274e9816ac1c84f7",
+      "bytes": 11791,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/yanwu1_12.png",
+      "kind": "added",
+      "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+      "bytes": 376027,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSourceAnimation.cs",
+      "kind": "added",
+      "sha256": "372e5d99804de21f0c966f31690c6a92adec93c42fcfe200b93dbe6abbf95c2a",
+      "bytes": 6917,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSourceData.cs",
+      "kind": "added",
+      "sha256": "211ffcb02377e04143695f0623b294585d4e8bff835a0c32945979b769e78604",
+      "bytes": 7220,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeSourceHashes.cs",
+      "kind": "added",
+      "sha256": "d078397626178c499d37287ab07ced66b9ad37093140a9c44acc40d4cc4d0509",
+      "bytes": 465,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/JiayeUnityVisuals.cs",
+      "kind": "added",
+      "sha256": "ca30882b356ba22118577432c3f27f050992f326570cd13ed29cfb019e38c3e6",
+      "bytes": 8661,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/SkillVisual/Presentation/jiaye-rabbit-impact-placement-v1.json",
+      "kind": "added",
+      "sha256": "047d0fbdcabe80343d97cbd0f5b44606c5ea0a9e8503403a7ba54c31e953fe65",
+      "bytes": 970,
+      "baselineSha256": null
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryCombat.cs",
+      "kind": "changed",
+      "sha256": "35a8edfe6c93846dfb8e9bf5b37d745e854d657ae6b3989f0939cc8c25d4b05c",
+      "bytes": 16463,
+      "baselineSha256": "540939ca48d2285f2d7cc3fa68f680b1f4986bbb8a8e695dfa459d05390bf7e9"
+    },
+    {
+      "path": "client/UI/GameUi.StarterStory.cs",
+      "kind": "changed",
+      "sha256": "47a4d12f0357c317a508db09c34808eb5aafdb500d50c669135d4022b6f887e6",
+      "bytes": 23212,
+      "baselineSha256": "fa7ea605a09ccc8ecc49bd92f39f1e26a1f02be50ce70a5f353219b58542323b"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "kind": "changed",
+      "sha256": "720d46307096145c99c3603a0621874d483c09e361731008b12f530ab7e8e851",
+      "bytes": 23843,
+      "baselineSha256": "c0998596e466a3599a1f1ef6e0385a0e38399e3ae4eaf267354916038b8bedc5"
+    }
+  ]
+}

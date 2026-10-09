@@ -8,6 +8,7 @@ public partial class BusinessMain
     private OrdinaryCombatState? _ordinaryCombatState;
     private OrdinaryCombatPending? _pendingOrdinaryCombat;
     private StarterStoryMenu? _ordinaryLessonMenu;
+    private int? _ordinaryLessonSkillId;
     private bool _ordinaryCombatFresh,_ordinaryCombatNeedsRefresh;
     private bool _ordinaryActiveSkill,_ordinaryTargetSelected,_ordinaryTargetPressed;
     private OwnedRabbitTargetRef? _ordinaryRabbitSelection,_ordinaryPressedRabbit;
@@ -16,7 +17,7 @@ public partial class BusinessMain
     private long _ordinaryCombatEpoch;
     private ulong _ordinaryCombatNextRead;
     private readonly SourceClickGesture _ordinaryTargetClick=new();
-    private sealed record OrdinaryCombatPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long ActorRevision,long PlayerRevision,ulong Sent);
+    private sealed record OrdinaryCombatPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long ActorRevision,long PlayerRevision,ulong Sent,int? LessonSkillId);
     internal Action<OrdinaryCombatState>? OrdinaryCombatObservedForQa{get;set;}
     private static bool IsOrdinaryCombatRequest(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn;
     private bool OrdinaryCombatOwner=>_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&_cachedBusinessState?.CharacterId==_selected;
@@ -29,18 +30,20 @@ public partial class BusinessMain
         _ui.OrdinaryCombatLessonRequested+=OpenOrdinaryCombatLesson;
         _ui.OrdinaryCombatLearnRequested+=LearnOrdinaryCombat;
         _ui.OrdinaryCombatCastRequested+=CastActiveSkill;
+        _ui.OrdinaryCombatSkillCastRequested+=CastActiveSkill;
+        _ui.OrdinaryCombatSkillLessonRequested+=OpenOrdinaryCombatLesson;
     }
     private bool CanSendOrdinaryCombat(ushort op)=>OrdinaryCombatOwner&&_pendingOrdinaryCombat is null&&_pendingAdventureMovement is null&&
         _adventureMovement is {Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState!.Generation&&
         (op!=OrdinaryCombatOp.Learn||_ordinaryCombatFresh&&_ordinaryCombatState is {Enabled:true,Saved:true,CanLearn:true} s&&
             _ordinaryLessonMenu is {} menu&&CurrentStarterMenuMatches(menu)&&s.MovementSession==m.Session&&s.PositionRevision==m.PositionRevision&&
-            s.ContactExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&OrdinaryCombatEnvelope.Token(s.LearningToken));
+            s.OfferedSkillId==_ordinaryLessonSkillId&&s.ContactExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()&&OrdinaryCombatEnvelope.Token(s.LearningToken));
     private void TrackOrdinaryCombatRequest(string id,ushort opcode)
     {
         if(!IsOrdinaryCombatRequest(opcode))return;
         var m=_adventureMovement!;
         _pendingOrdinaryCombat=new(id,opcode,_ordinaryCombatEpoch,_selected,_cachedBusinessState!.Generation,m.Session,m.PositionRevision,
-            _ordinaryCombatState?.ActorRevision??0,_ordinaryCombatState?.PlayerRevision??0,Time.GetTicksMsec());
+            _ordinaryCombatState?.ActorRevision??0,_ordinaryCombatState?.PlayerRevision??0,Time.GetTicksMsec(),_ordinaryLessonSkillId);
         if(opcode is OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn)RefreshOrdinaryCombatLesson("等待服务器确认…");
     }
     private bool OrdinaryCombatPendingCurrent(OrdinaryCombatPending p)=>OrdinaryCombatOwner&&p.Epoch==_ordinaryCombatEpoch&&p.Character==_selected&&p.Generation==_cachedBusinessState?.Generation&&
@@ -53,7 +56,7 @@ public partial class BusinessMain
     {
         _ordinaryCombatEpoch++;
         if(_pendingOrdinaryCombat is {} p)_pending.Remove(p.Id);
-        _pendingOrdinaryCombat=null;_ordinaryLessonMenu=null;_ordinaryCombatFresh=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;CancelOrdinaryTargetGesture();
+        _pendingOrdinaryCombat=null;_ordinaryLessonMenu=null;_ordinaryLessonSkillId=null;_ordinaryCombatFresh=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;CancelOrdinaryTargetGesture();
         if(_ordinaryActiveSkill)CloseActiveSkills();
         if(_ordinaryCombatState?.Enabled==true)_ordinaryCombatNeedsRefresh=true;
         _ui?.ObserveOrdinaryCombat(null);
@@ -80,24 +83,26 @@ public partial class BusinessMain
         _ui.ShowOrdinarySkills();_ui.ObserveOrdinaryCombat(_ordinaryCombatFresh?_ordinaryCombatState:null);
         _ordinaryCombatNextRead=0;RequestOrdinaryCombatState();
     }
-    private void OpenOrdinaryCombatLesson(StarterStoryMenu menu)
+    private void OpenOrdinaryCombatLesson(StarterStoryMenu menu)=>OpenOrdinaryCombatLesson(menu,35);
+    private void OpenOrdinaryCombatLesson(StarterStoryMenu menu,int skillId)
     {
+        if(skillId is not(35 or 36))return;
         if(menu.NpcKey!="martial-teacher"||!CurrentStarterMenuMatches(menu)||!CanSendOrdinaryCombat(OrdinaryCombatOp.Open)||
             menu.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())return;
-        _ordinaryLessonMenu=menu;
+        _ordinaryLessonMenu=menu;_ordinaryLessonSkillId=skillId==36?36:null;
         var m=_adventureMovement!;
-        Send(OrdinaryCombatOp.Open,new OrdinaryCombatOpenRequest{Generation=_cachedBusinessState!.Generation,MovementSession=m.Session,PositionRevision=m.PositionRevision});
+        Send(OrdinaryCombatOp.Open,new OrdinaryCombatOpenRequest{LessonSkillId=_ordinaryLessonSkillId,Generation=_cachedBusinessState!.Generation,MovementSession=m.Session,PositionRevision=m.PositionRevision});
     }
     private void LearnOrdinaryCombat()
     {
         if(!CanSendOrdinaryCombat(OrdinaryCombatOp.Learn)||_ordinaryCombatState is not {} s)return;
-        Send(OrdinaryCombatOp.Learn,new OrdinaryCombatLearnRequest{Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,
+        Send(OrdinaryCombatOp.Learn,new OrdinaryCombatLearnRequest{LessonSkillId=_ordinaryLessonSkillId,Generation=s.Generation,MovementSession=s.MovementSession,PositionRevision=s.PositionRevision,
             LearningToken=s.LearningToken,ExpectedActorRevision=s.ActorRevision,ExpectedPlayerRevision=s.PlayerRevision});
     }
     private void RefreshOrdinaryCombatLesson(string notice)
     {
         if(_ordinaryLessonMenu is {} menu&&CurrentStarterMenuMatches(menu))
-            _ui.ShowOrdinaryCombatLesson(menu,_ordinaryCombatFresh?_ordinaryCombatState:null,_pendingOrdinaryCombat is not null,notice);
+            _ui.ShowOrdinaryCombatLesson(menu,_ordinaryCombatFresh?_ordinaryCombatState:null,_pendingOrdinaryCombat is not null,notice,_ordinaryLessonSkillId??35);
     }
     private void HandleOrdinaryCombatPacket(Packet packet)
     {
@@ -115,13 +120,18 @@ public partial class BusinessMain
             state.ActorRevision==pending.ActorRevision+1&&state.PlayerRevision==pending.PlayerRevision+1&&state.PositionRevision==state.PlayerRevision;
         if(state is not null&&!OrdinaryCombatEnvelope.Follows(state,_ordinaryCombatState,_selected,actor.Generation,movement.Session,ownLearnAdvance?state.PositionRevision:movement.PositionRevision))return;
         if(reply is {Accepted:true,WasReplay:false,RequestOpcode:OrdinaryCombatOp.Learn}&&
-            (state is null||state.Learned is not {Count:1}||state.ActorRevision<=pending!.ActorRevision||state.PlayerRevision<=pending.PlayerRevision))return;
+            (state is null||!OrdinaryCombatEnvelope.Learned(state,pending!.LessonSkillId??35)||state.Learned.Count!=(pending.LessonSkillId==36?2:1)||state.ActorRevision<=pending!.ActorRevision||state.PlayerRevision<=pending.PlayerRevision))return;
         if(!changed){_pending.Remove(pending!.Id);_pendingOrdinaryCombat=null;}
         _ordinaryCombatFresh=state?.Saved==true;
-        if(state is not null){_ordinaryCombatState=state;OrdinaryCombatObservedForQa?.Invoke(state);}
+        if(state is not null)
+        {
+            if(_activeSkillState is {} before&&state.Combat is {} after&&before.LearnedSkills is null&&after.LearnedSkills is not null)
+            {_activeSkillState=null;_activeSkillCursor=0;_activeSkillReceipts.Clear();}
+            _ordinaryCombatState=state;OrdinaryCombatObservedForQa?.Invoke(state);
+        }
         _ui.ObserveOrdinaryCombat(state);
         string notice=reply is {Accepted:false}?OrdinaryCombatNotice(reply.Code):state is {Saved:false}?"状态尚未保存，暂不可学习或施放":
-            OrdinaryCombatEnvelope.Owned(state)?"罗汉拳1级已学习并保存。点击地面走近练习目标，选中后点击原技能栏施放。":OrdinaryCombatNotice(state?.Code??"");
+            OrdinaryCombatEnvelope.Owned(state)?$"{(OrdinaryCombatEnvelope.Learned(state,36)?"罗汉拳、迦叶腿":"罗汉拳")}1级已学习并保存。点击地面走近目标，选中后点击原技能栏施放。":OrdinaryCombatNotice(state?.Code??"");
         RefreshOrdinaryCombatLesson(notice);
         if(state is {Enabled:true,Saved:false}){_ordinaryCombatNeedsRefresh=true;_ordinaryCombatNextRead=Time.GetTicksMsec()+1000;}
         EnsureOrdinaryActiveSkill();
@@ -236,7 +246,7 @@ public partial class BusinessMain
             {
                 _ordinaryRabbitSelection=pressed;_ordinaryTargetSelected=true;_activeSkillReceipts.Clear();
                 _adventure.SyncActiveSkillSnapshot(current,true);RefreshOrdinaryCombatCast();
-                _ui.SetAdventureNotice(pressed is null?"已选中练习目标 · 点击原技能栏罗汉拳施放":"已选中小白兔 · 点击原技能栏罗汉拳施放；再次单独点击小白兔普通攻击");
+                _ui.SetAdventureNotice(pressed is null?"已选中练习目标 · 点击原技能栏武功施放":"已选中小白兔 · 点击原技能栏武功施放；再次单独点击小白兔普通攻击");
             }
         }
         GetViewport().SetInputAsHandled();return true;
@@ -251,6 +261,7 @@ public partial class BusinessMain
     {
         "ordinary_combat_male1_only" or "ordinary_combat_body_unavailable"=>"当前仅男性体型1的原动作已接通；其他体型尚未开放",
         "ordinary_combat_prerequisite" or "ordinary_combat_training_required" or "ordinary_combat_complete273_first"=>"请先完成武师的基础训练任务",
+        "ordinary_combat_first_lesson_required" or "ordinary_combat_second_prerequisite"=>"请先完成基础训练并学习罗汉拳1级",
         "ordinary_combat_not_enabled"=>"普通罗汉拳教学尚未开放",
         "ordinary_combat_out_of_range" or "ordinary_combat_teacher_out_of_range"=>"请点击地面走近武师，再交谈学习",
         "" or "ok"=>"NEW本地教学：免费学习罗汉拳1级，不加入门派",

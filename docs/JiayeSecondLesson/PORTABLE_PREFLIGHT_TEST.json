@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": 15,
+  "cases": [
+    "synthetic_valid_contract",
+    "missing_key",
+    "unexpected_key",
+    "secret_environment",
+    "relative_executable",
+    "invalid_hash",
+    "stale_native",
+    "wrong_maps_pin",
+    "bad_environment_type",
+    "missing_native_lookup",
+    "missing_tool",
+    "rendered_missing_x11",
+    "rendered_missing_ffmpeg",
+    "synthetic_render_contract",
+    "wrong_actual_map_bytes"
+  ],
+  "syntheticContractTests": true,
+  "originalMapContentMockedForPositiveCases": true,
+  "programsLaunched": false,
+  "networkUsed": false,
+  "gameplayRerun": false
+}

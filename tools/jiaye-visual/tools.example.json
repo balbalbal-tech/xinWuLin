@@ -1,0 +1,13 @@
+{
+  "godot": "<caller-verified-absolute-Godot-mono-executable>",
+  "dotnet": "<caller-verified-absolute-dotnet-executable>",
+  "native": "<caller-verified-absolute-libbusiness_lua.so>",
+  "nativeSha256": "<caller-verified-native-sha256>",
+  "maps": "<caller-verified-absolute-original-maps_s.pak>",
+  "mapsSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "environment": {
+    "DOTNET_ROOT": "<caller-dotnet-directory>",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "LD_LIBRARY_PATH": "<caller-native-library-directory>"
+  }
+}

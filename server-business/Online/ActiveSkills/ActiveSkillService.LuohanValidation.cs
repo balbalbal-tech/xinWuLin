@@ -38,8 +38,8 @@ internal sealed partial class ActiveSkillService
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;bool mixed=p.NoviceHunting?.Combat is not null;
         if(mixed)LiveRabbitPolicy.ValidateOwner(state,id);
         RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
-            s.Revision<=3+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
-            (ordinary?s.Learned is{Count:1}:s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
+            s.Revision<=(s.SecondLesson is null?3:4)+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
+            (ordinary?OrdinaryCombat.SecondCombatLessonPolicy.OwnershipValid(s):s.SecondLesson is null&&s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
             s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:>=1 and <=7,EffectiveLevel:>=1 and <=7}&&
             p.CombatResources is{MaxGas:10}&&p.CombatResources.Policy==s.Policy&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&
             s.Casts is{Count:0}&&w.Casts is not null&&w.Casts.Count==s.LastCastSequence&&s.Events is not null&&s.Events.Count<=128,"owner_schema");
@@ -62,37 +62,38 @@ internal sealed partial class ActiveSkillService
             long targetId=rabbit?i!.RabbitTarget!.LocalId:t!.Id;
             int targetGeneration=rabbit?1:t!.Generation,targetMax=rabbit?50:q.TargetMaxHp;
             hp=rabbit?LiveRabbitPolicy.HpAtRevision(p,(int)targetId,i!.PositionRevision):practiceHp;
-            RequireWhole(i is not null&&i.CastSequence==++sequence&&i.SkillId==35&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==1)&&
+            RequireWhole(i is not null&&i.CastSequence==++sequence&&(i.SkillId==35||i.SkillId==36&&PlayableSkillRegistry.Owned(s,36,i.SkillLevel))&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==1)&&
                 i.CasterGeneration==s.Generation&&i.TargetId==targetId&&i.TargetGeneration==targetGeneration&&i.Version==1&&i.RequestId==""&&
                 i.ExpectedRevision>0&&i.TargetRevision>0&&(!ordinary||i.MovementSession is{Length:OrdinaryCombatContract.MovementSessionHexLength}&&i.MovementSession.All(char.IsAsciiHexDigit)&&
-                i.PositionRevision>s.OrdinaryTraining!.ExpectedPlayerRevision&&i.PositionRevision<p.Revision)&&cast.CastId==$"35-{id}-{s.Generation}-{sequence}"&&cast.IntentSha256==Fingerprint(i)&&
+                i.PositionRevision>s.OrdinaryTraining!.ExpectedPlayerRevision&&i.PositionRevision<p.Revision)&&cast.CastId==$"{i.SkillId}-{id}-{s.Generation}-{sequence}"&&cast.IntentSha256==Fingerprint(i)&&
                 cast.AcceptedMs>=0&&cast.AcceptedMs>=lastAccepted+q.Clock.CooldownMs&&AdventureInitialPolicy.PositionDomain(cast.CasterPosition)&&
                 cast.GasBefore==gas&&cast.GasCost==ActiveSkillArithmetic.GasCost(1,q.GasReduction,q.GasPercent,gas)&&cast.GasAfter==gas-cast.GasCost&&cast.GasAfter>=0&&
                 cast.Status is "pending" or "completed"&&cast.Slots is not null&&cast.Events is{Count:>=1 and <=32},"cast");
-            lastAccepted=cast.AcceptedMs;gas=cast.GasAfter;var root=LuohanSource.Row(35,i!.SkillLevel);
+            lastAccepted=cast.AcceptedMs;gas=cast.GasAfter;var root=PlayableSkillRegistry.Row(i!.SkillId,i.SkillLevel);var clock=PlayableSkillRegistry.Clock(i.SkillId,q);
+            RequireWhole(i.SkillId==35||s.SecondLesson is{} lesson&&i.CastSequence>lesson.PrefixOwner.LastCastSequence&&i.PositionRevision>lesson.Receipt.ExpectedPlayerRevision,"lesson_skill_fence");
             RequireWhole(cast.Slots!.Count==root.MissileCount+1&&cast.Events[0].Kind=="Cast"&&cast.Events[0].StageSlot==0&&
                 cast.Events[0].ServerTimeMs==cast.AcceptedMs&&cast.Events[0].HpBefore==hp&&cast.Events[0].HpAfter==hp,"root_admission");
             int n=0;bool foundPending=false;
             foreach(var slot in cast.Slots)
             {
                 n++;bool child=n==cast.Slots.Count;int number=child?3:n;
-                RequireWhole(slot.Slot==number&&slot.RequestedSkill==(child?177:35)&&slot.DueMs==cast.AcceptedMs+(child?(root.MissileCount==1?q.Clock.ChildOneMainMs:q.Clock.ChildTwoMainMs):q.Clock.FirstImpactMs+(n-1)*q.Clock.MainSpacingMs)&&
+                RequireWhole(slot.Slot==number&&slot.RequestedSkill==(child?PlayableSkillRegistry.Child(i.SkillId):i.SkillId)&&slot.DueMs==cast.AcceptedMs+(child?(root.MissileCount==1?clock.ChildOneMainMs:clock.ChildTwoMainMs):clock.FirstImpactMs+(n-1)*clock.MainSpacingMs)&&
                     slot.Status is "pending" or "cancelled" or "resolved" or "rejected","slot");
                 var events=cast.Events.Where(e=>e.StageSlot==slot.Slot&&e.Kind!="FetterExpired").ToArray();List<string> kinds=[];
                 if(slot.Status is "pending" or "cancelled")
                 {
                     if(slot.Status=="pending")foundPending=true;
                     RequireWhole(slot.ResolvedMs==0&&slot.Sub is null&&slot.Impact is null&&events.Length==0&&
-                        (child?slot.StageSkill==0&&slot.DispatchLevel==0&&slot.Source is null:slot.StageSkill==35&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root),"unresolved_slot");
+                        (child?slot.StageSkill==0&&slot.DispatchLevel==0&&slot.Source is null:slot.StageSkill==i.SkillId&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root),"unresolved_slot");
                     continue;
                 }
-                RequireWhole(!foundPending&&slot.ResolvedMs>=slot.DueMs&&slot.DispatchLevel is >=1 and <=7&&(!ordinary||slot.DispatchLevel==1)&&slot.Source==LuohanSource.Row(slot.StageSkill,slot.DispatchLevel),"slot_dispatch");
+                RequireWhole(!foundPending&&slot.ResolvedMs>=slot.DueMs&&slot.DispatchLevel is >=1 and <=7&&(!ordinary||slot.DispatchLevel==1)&&PlayableSkillRegistry.StageValid(i.SkillId,slot.StageSkill)&&slot.Source==PlayableSkillRegistry.Row(slot.StageSkill,slot.DispatchLevel),"slot_dispatch");
                 if(child)
                 {
-                    var sub=LuohanSubSelection.Resolve(LuohanSource.Row(177,slot.DispatchLevel),q,bytes);
+                    var sub=LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(i.SkillId),slot.DispatchLevel),q,bytes);
                     RequireWhole(slot.Sub==sub&&slot.StageSkill==sub.SelectedSkill,"sub_draw");bytes=sub.SeedAfter;kinds.Add("StageDispatched");
                 }
-                else RequireWhole(slot.StageSkill==35&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root&&slot.Sub is null,"main_source");
+                else RequireWhole(slot.StageSkill==i.SkillId&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root&&slot.Sub is null,"main_source");
                 if(slot.Status=="rejected")
                 {RequireWhole(slot.Impact is null&&cast.TerminalReason=="child_target_rejected","rejected_slot");kinds.Add("StageRejected");}
                 else
@@ -116,19 +117,19 @@ internal sealed partial class ActiveSkillService
                 bool interrupt=cast.TerminalReason is "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "external_target_death" or "explicit_interrupt";
                 RequireWhole(cast.TerminalReason is "resolved" or "target_dead" or "child_target_rejected"||interrupt,"terminal_reason");
                 RequireWhole(!foundPending&&cast.CompletedMs>=cast.AcceptedMs&&terminal.Select(e=>e.Kind).SequenceEqual(interrupt?new[]{"Interrupted","Completed"}:new[]{"Completed"})&&
-                    terminal.All(e=>e.StageSlot==0&&e.StageSkillId==35&&e.SkillLevel==i.SkillLevel&&e.HpBefore==(cast.TerminalReason=="external_target_death"?0:hp)&&e.HpAfter==e.HpBefore&&e.TerminalReason==cast.TerminalReason&&e.ServerTimeMs==cast.CompletedMs),"exactly_once_completion");
+                    terminal.All(e=>e.StageSlot==0&&e.StageSkillId==i.SkillId&&e.SkillLevel==i.SkillLevel&&e.HpBefore==(cast.TerminalReason=="external_target_death"?0:hp)&&e.HpAfter==e.HpBefore&&e.TerminalReason==cast.TerminalReason&&e.ServerTimeMs==cast.CompletedMs),"exactly_once_completion");
             }
             long prev=0,time=cast.AcceptedMs;
             foreach(var e in cast.Events)
             {
                 RequireWhole(e.EventId>prev&&e.ServerTimeMs>=time&&e.EventId<=s.LastEventId&&e.CastId==cast.CastId&&e.CasterId==id&&e.CasterGeneration==s.Generation&&
                     e.TargetId==targetId&&e.TargetGeneration==targetGeneration&&e.RabbitTarget==i.RabbitTarget&&
-                    (rabbit?e.PlayerRevision>0&&e.PlayerRevision<=p.Revision:e.PlayerRevision==0)&&e.RootSkillId==35&&e.SkillLevel is >=1 and <=7&&e.StageSkillId is 35 or 177 or 178&&
-                    e.SourcePresentationId==(e.StageSkillId==35?11069:0)&&e.CompatibilityPolicy==s.Policy&&e.Revision>=1&&e.Revision<=s.Revision&&
+                    (rabbit?e.PlayerRevision>0&&e.PlayerRevision<=p.Revision:e.PlayerRevision==0)&&e.RootSkillId==i.SkillId&&e.SkillLevel is >=1 and <=7&&PlayableSkillRegistry.StageValid(i.SkillId,e.StageSkillId)&&
+                    e.SourcePresentationId==PlayableSkillRegistry.Presentation(i.SkillId,e.StageSkillId)&&e.CompatibilityPolicy==s.Policy&&e.Revision>=1&&e.Revision<=s.Revision&&
                     e.GasBefore==cast.GasBefore&&e.GasAfter==cast.GasAfter&&e.HpBefore>=0&&e.HpBefore<=targetMax&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&
                     e.ImpactId==(e.StageSlot==0?"":$"{cast.CastId}:{e.StageSlot}")&&e.StateFlags is 0 or 2&&e.FetterCount is >=0 and <=96,"event");
                 RequireWhole(e.Kind switch{
-                    "Cast"=>e.StageSlot==0&&e.StageSkillId==35&&e.SkillLevel==i.SkillLevel&&e.Lifecycle=="casting"&&e.Damage==0&&e.HpBefore==e.HpAfter,
+                    "Cast"=>e.StageSlot==0&&e.StageSkillId==i.SkillId&&e.SkillLevel==i.SkillLevel&&e.Lifecycle=="casting"&&e.Damage==0&&e.HpBefore==e.HpAfter,
                     "Damage" or "Hurt"=>e.StageSlot>0&&e.Damage>0&&e.HpAfter==e.HpBefore-e.Damage&&e.Lifecycle==(e.HpAfter==0?"hp-zero":"alive"),
                     "Death"=>e.StageSlot>0&&e.Damage==0&&e.HpBefore==0&&e.HpAfter==0&&e.Lifecycle=="dead",
                     "Completed"=>e.Lifecycle=="completed"&&e.Damage==0&&e.HpBefore==e.HpAfter,

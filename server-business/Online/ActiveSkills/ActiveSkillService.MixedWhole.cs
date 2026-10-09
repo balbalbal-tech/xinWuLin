@@ -41,7 +41,7 @@ internal sealed partial class ActiveSkillService
         }
         var due=pending.Slots.FirstOrDefault(s=>s.Status=="pending"&&s.DueMs<=now);
         if(due is null)return false;
-        if(due.RequestedSkill==35&&!WholeInRange(p.Position,t.Position,144))
+        if(due.RequestedSkill==pending.Intent.SkillId&&!WholeInRange(p.Position,t.Position,PlayableSkillRegistry.Row(pending.Intent.SkillId,pending.Intent.SkillLevel).UseRange))
         {owner.Revision++;CompleteWhole(state,owner,pending,now,"target_changed",true);return true;}
         int before=t.Hp;LuohanImpactTrace result;
         if(t.IsRabbit)
@@ -50,19 +50,19 @@ internal sealed partial class ActiveSkillService
             // composer owns HP/death/EXP, receipt, RNG, slot and +1 revisions.
             var receipt=LiveRabbitPolicy.StageSkillDamage(state,id,pending,due,now);
             result=receipt.Source!.Impact;
-            if(due.RequestedSkill==177)EmitWhole(state,owner,pending,due,"StageDispatched","alive",0,before,before,now);
+            if(PlayableSkillRegistry.IsChild(due.RequestedSkill))EmitWhole(state,owner,pending,due,"StageDispatched","alive",0,before,before,now);
         }
         else
         {
             owner.Revision++;t.Revision++;due.ResolvedMs=now;
-            if(due.RequestedSkill==177)
+            if(PlayableSkillRegistry.IsChild(due.RequestedSkill))
             {
-                due.DispatchLevel=owner.Learned[35].EffectiveLevel;
-                due.Sub=LuohanSubSelection.Resolve(LuohanSource.Row(177,due.DispatchLevel),whole.Profile,whole.ByteSeed);
-                whole.ByteSeed=due.Sub.SeedAfter;due.StageSkill=due.Sub.SelectedSkill;due.Source=LuohanSource.Row(due.StageSkill,due.DispatchLevel);
+                due.DispatchLevel=owner.Learned[pending.Intent.SkillId].EffectiveLevel;
+                due.Sub=LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(pending.Intent.SkillId),due.DispatchLevel),whole.Profile,whole.ByteSeed);
+                whole.ByteSeed=due.Sub.SeedAfter;due.StageSkill=due.Sub.SelectedSkill;due.Source=PlayableSkillRegistry.Row(due.StageSkill,due.DispatchLevel);
                 EmitWhole(state,owner,pending,due,"StageDispatched","alive",0,before,before,now);
             }
-            if(!WholeInRange(p.Position,t.Position,due.Source!.UseRange)||due.StageSkill==177&&!whole.Profile.Admit177||due.StageSkill==178&&!whole.Profile.Admit178)
+            if(!WholeInRange(p.Position,t.Position,due.Source!.UseRange)||!PlayableSkillRegistry.ChildAdmitted(due.StageSkill,whole.Profile))
             {
                 due.Status="rejected";EmitWhole(state,owner,pending,due,"StageRejected","alive",0,before,before,now,"child_target_rejected");
                 CompleteWhole(state,owner,pending,now,"child_target_rejected",false);return true;

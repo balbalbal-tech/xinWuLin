@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "name": "ActiveSkillCooldown",
+  "phase": "after-execution",
+  "startedUtc": "2026-10-08T20:07:17.963240+00:00",
+  "assembly": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+  "canonicalHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "testHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "native": {
+    "alias": "caller-verified-reconstructed-native-library",
+    "historicalBeforeAfterHashEqualityVerified": true,
+    "hashAndInstanceValuesPublished": false
+  },
+  "before": [
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Admission1228.dll",
+      "sha256": "04136f5dc8ee13c8e5bc1cb834cd92f1e1628f57d2e745454840c16c392862a7",
+      "bytes": 40448
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.ActorInitialization.dll",
+      "sha256": "ffb3c96f88bdf511fcfdea3f15601aaf50aad2472db119b60f321475f3f38fa3",
+      "bytes": 13824
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.ActorSubobjects.dll",
+      "sha256": "9eedea3448fe051190ce8232106d467731bd2b0e439723f98e2500deb87d3aee",
+      "bytes": 12800
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.AttributeConstruction.dll",
+      "sha256": "1cfe82612859d8f1c8671e4237c5361b3ae01bf78c7f016523d7b259ad56f538",
+      "bytes": 15360
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.AttributeFreshReset.dll",
+      "sha256": "54a33dc2c7f0c7b410dda72e3713123a208b8ce76b26e408b56af3f20324f6ae",
+      "bytes": 13824
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.CharacterConstruction.dll",
+      "sha256": "10319fd87ed9b287a07a358fac097514e472b05d43f8faf1393802042e2d3e3d",
+      "bytes": 10240
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "sha256": "df2568272abed3082242eb6e65b947aa8d200fb9e4c5b762f9ac3bae6a810d13",
+      "bytes": 8704
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.Lifecycle.dll",
+      "sha256": "d84085ff7e2f4f59fbcd92bf894c25fd81a6b805ca264ccdb2be014174420b42",
+      "bytes": 36864
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.PassiveRegeneration1228.dll",
+      "sha256": "056fd98e88382089a2d973fc31acbcc4760a0c0bbc203e999b50af7176e3fdbd",
+      "bytes": 44032
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.deps.json",
+      "sha256": "136494c08f19cc1fe339b5a5b40a8c466cfd9c7ad6b635f1cffd89fe92dfdbe7",
+      "bytes": 5740
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "c0e1783fe2dacae4811e36096621cd05c6e7e472fec5bffec0a6d8fc4d177959",
+      "bytes": 49152
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.deps.json",
+      "sha256": "3dbdfd6a597a0585267d71813a65984f355d0c08cd93ffb075e379907ff229ae",
+      "bytes": 5317
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+      "bytes": 1523712
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessScripts.dll",
+      "sha256": "f2c2f19edf500ba64d354f19bd1e0f794212d985c166160e736c49f1006cacaa",
+      "bytes": 163328
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Recovered.GsPak.dll",
+      "sha256": "eee0e9c93451ff1bcefab7e812a10537cda63d6cc228202945845a41bf471911",
+      "bytes": 17408
+    }
+  ],
+  "sourceBindingCount": 820,
+  "finishedUtc": "2026-10-08T20:07:20.286908+00:00",
+  "exitCode": 0,
+  "after": [
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Admission1228.dll",
+      "sha256": "04136f5dc8ee13c8e5bc1cb834cd92f1e1628f57d2e745454840c16c392862a7",
+      "bytes": 40448
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.ActorInitialization.dll",
+      "sha256": "ffb3c96f88bdf511fcfdea3f15601aaf50aad2472db119b60f321475f3f38fa3",
+      "bytes": 13824
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.ActorSubobjects.dll",
+      "sha256": "9eedea3448fe051190ce8232106d467731bd2b0e439723f98e2500deb87d3aee",
+      "bytes": 12800
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.AttributeConstruction.dll",
+      "sha256": "1cfe82612859d8f1c8671e4237c5361b3ae01bf78c7f016523d7b259ad56f538",
+      "bytes": 15360
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.AttributeFreshReset.dll",
+      "sha256": "54a33dc2c7f0c7b410dda72e3713123a208b8ce76b26e408b56af3f20324f6ae",
+      "bytes": 13824
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.CharacterConstruction.dll",
+      "sha256": "10319fd87ed9b287a07a358fac097514e472b05d43f8faf1393802042e2d3e3d",
+      "bytes": 10240
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "sha256": "df2568272abed3082242eb6e65b947aa8d200fb9e4c5b762f9ac3bae6a810d13",
+      "bytes": 8704
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.Lifecycle.dll",
+      "sha256": "d84085ff7e2f4f59fbcd92bf894c25fd81a6b805ca264ccdb2be014174420b42",
+      "bytes": 36864
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/GsFoundation.PassiveRegeneration1228.dll",
+      "sha256": "056fd98e88382089a2d973fc31acbcc4760a0c0bbc203e999b50af7176e3fdbd",
+      "bytes": 44032
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.deps.json",
+      "sha256": "136494c08f19cc1fe339b5a5b40a8c466cfd9c7ad6b635f1cffd89fe92dfdbe7",
+      "bytes": 5740
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "sha256": "c0e1783fe2dacae4811e36096621cd05c6e7e472fec5bffec0a6d8fc4d177959",
+      "bytes": 49152
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.deps.json",
+      "sha256": "3dbdfd6a597a0585267d71813a65984f355d0c08cd93ffb075e379907ff229ae",
+      "bytes": 5317
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+      "bytes": 1523712
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessHost.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.BusinessScripts.dll",
+      "sha256": "f2c2f19edf500ba64d354f19bd1e0f794212d985c166160e736c49f1006cacaa",
+      "bytes": 163328
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/ActiveSkillCooldown/bin/Debug/net8.0/Recovered.GsPak.dll",
+      "sha256": "eee0e9c93451ff1bcefab7e812a10537cda63d6cc228202945845a41bf471911",
+      "bytes": 17408
+    }
+  ],
+  "unchangedDuringRun": true,
+  "result": {
+    "name": "report.json",
+    "sha256": "57b04f7fa684d2e5cd16b1acde6522d79dd7a4dd50c974979d98604d8cbf5608",
+    "bytes": 1969
+  },
+  "projection": "Public alias projection of historical execution. No test rerun during packet preparation. Source-generated managed assembly hashes retained; external native instance omitted."
+}

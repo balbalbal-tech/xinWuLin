@@ -1,0 +1,937 @@
+{
+  "schema": "gs36-flat-public-files-v1",
+  "selfExcluded": "docs/JiayeSecondLesson/FILES.json",
+  "scope": "Exact source/resource/test/docs allowlist only; no attributes, binaries, generated metadata, private config/fixture, logs or media.",
+  "files": [
+    {
+      "path": "client/Business/ActiveSkillEnvelope.cs",
+      "bytes": 20909,
+      "sha256": "4409c1071c319e019052fd41f2cf04dfb7a0e3bf01d6ce7d16835f0bd6c787c6",
+      "gitBlobSha1": "0a6ff6400f859a0cb5748fc8da2053c8806ce440"
+    },
+    {
+      "path": "client/Business/ActiveSkillEventReceipts.cs",
+      "bytes": 5992,
+      "sha256": "8f5ed54f88ad93c2126015beda17d329027bcdb5b0aa366e34acc1ed0434819b",
+      "gitBlobSha1": "25d2d2abf06fb40d3dbe8b7a2094f593bc089bdf"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "bytes": 15160,
+      "sha256": "59de0b08aabbc37cf359334303348551b1ca3bced18bd6b3d6d88527d7e5a2ab",
+      "gitBlobSha1": "f68fc566231fb12ad2aa49892685b0b51e89fa18"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "bytes": 21949,
+      "sha256": "867611799d0702ad55f8ac7a4a95a68c5e3f0ba8e540945ef210d4aad143d7a7",
+      "gitBlobSha1": "80a343270d0dd2b4291146f24dcf07781d55b37c"
+    },
+    {
+      "path": "client/Business/OrdinaryCombatEnvelope.cs",
+      "bytes": 5789,
+      "sha256": "b0dc1d6ee9d593777478568948d9fcefc5ab6eadc8eb83b26572f202b8f5ad30",
+      "gitBlobSha1": "f9958bf652b8785344e5492421ce3034de575db6"
+    },
+    {
+      "path": "client/QA/BusinessMain.JiayeSecondLessonLive.cs",
+      "bytes": 25713,
+      "sha256": "26d86dd0ad511f230fa7989fbe401505cf37a7332af6e9264c6b468f9a0192b1",
+      "gitBlobSha1": "c2b3c6dcbf99177d95e0fc535cbf62a4bd5c100e"
+    },
+    {
+      "path": "client/QA/BusinessMain.NpcApproachAcceptance.cs",
+      "bytes": 13249,
+      "sha256": "3f90004deff41267c1f2642d8c67f0f6ccb1c9685d49582f5e2a13b13d57e736",
+      "gitBlobSha1": "f62f9076c7581ae828ae22402dd5e178b25e8802"
+    },
+    {
+      "path": "client/QA/JiayeSecondLessonLiveAcceptance.cs",
+      "bytes": 510,
+      "sha256": "e63228e2c65bdb7425fc41d42bf00d18d3588d46414baaee0d273d7428956a6f",
+      "gitBlobSha1": "bdfed6bd1f504bff35ac6502dfe7b84d36650e35"
+    },
+    {
+      "path": "client/QA/JiayeSecondLessonLiveAcceptance.tscn",
+      "bytes": 204,
+      "sha256": "3479dbf04d37c18d4ce52f58ce46c09bb921ef3d121dc77e446abedd9cd72702",
+      "gitBlobSha1": "de4686ba2f8981a05287130b1d22008daedca095"
+    },
+    {
+      "path": "client/SkillVisual/ActiveSkillVisualAdapter.cs",
+      "bytes": 18543,
+      "sha256": "08c5c2a7fd0c9874a232751faadb18426e40e6cf03538d31c6b6d672997a647c",
+      "gitBlobSha1": "3258482b4dc6f9077c52c41a8d6683461cf2e233"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.ActiveSkill.cs",
+      "bytes": 1753,
+      "sha256": "a6d797525151c484736c78bde8b6c553678acdb45a3ec91f3ef073db7227fcb2",
+      "gitBlobSha1": "e9c1841785949ffe0e0a5faa79a901e2c97e5fbd"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.SkillVisual.cs",
+      "bytes": 2954,
+      "sha256": "d36637cd73eadf265e530a19de40c1b00febde58d34f9abc8ac540078602e0cc",
+      "gitBlobSha1": "efa28bcf0fc46d591e8d23816a678ef470335b1d"
+    },
+    {
+      "path": "client/SkillVisual/JiayeImpactPlacement.cs",
+      "bytes": 5616,
+      "sha256": "0b51b3e33414188e39942d702a123f7998cea3ebf2ea84fc33a71a1087d41d2a",
+      "gitBlobSha1": "9ea7e64cda3cb5faa78361aaaa5a9f14a4ee4a85"
+    },
+    {
+      "path": "client/SkillVisual/JiayeMeshImpact.cs",
+      "bytes": 9321,
+      "sha256": "be75c1fc6c1710a1db625c60cb101542cf2b798cd61e6a25aeaee0c00a8ef70d",
+      "gitBlobSha1": "7b5a9a49041f4e76ee02260741f98ca2261578f8"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/AssetUse/Effect/sfx_sl_skr3010_hit.prefab.source",
+      "bytes": 217884,
+      "sha256": "517300f3be9ffc3bd3a2c17134f6f6be112b32d298bbfe2439c8efcdabd28a81",
+      "gitBlobSha1": "71dd74a7cfbc8b9d5d242976a85701e77399d50d"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Material/烟雾1_12.mat.meta.source",
+      "bytes": 227,
+      "sha256": "b51509286dd3c68dcf5b2fd6819a9c8707524976796f4e4b880124df0485ced3",
+      "gitBlobSha1": "1c707d86b542806b4626819a874e7561a7d1f7d6"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Material/烟雾1_12.mat.source",
+      "bytes": 780,
+      "sha256": "744040f99c32bdbeed79db0d20d2f3cd9b65c94d69e14dcdd4929b2fa84ac99d",
+      "gitBlobSha1": "77238176a73dde3320c1b8e512c1978bd0a9058e"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Mesh/pfq_yanwu_8.asset.meta.source",
+      "bytes": 227,
+      "sha256": "aae09f90f73df31ea8da33374b2f280c38c550448fc2665000b747b288d02929",
+      "gitBlobSha1": "095a46bb124a2c68593b280a88ff6d66d4df6275"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Mesh/pfq_yanwu_8.asset.source",
+      "bytes": 5591,
+      "sha256": "fff8b248811fe9571547a41175a785e6cc1fb0117ab494b47887fec68c48df9e",
+      "gitBlobSha1": "4297aaf3bdeadd76e033229629d0c73831e6f615"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Resources/skill_sl_3010_m1.anim.source",
+      "bytes": 406333,
+      "sha256": "e220a676c36a861dbf267ecf67095bfd1443a0b8e26ddf76ea9d07c40f85148e",
+      "gitBlobSha1": "d679d243d8c07cd3202a776041b5f1b53c5839ce"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Shader/UnlitTransparent.shader.meta.source",
+      "bytes": 202,
+      "sha256": "e131235bf8aba99e821f6ea576e8253208bf52639b741c648f695c9ace4876f8",
+      "gitBlobSha1": "cbe0ff5482f95748f1f0c9abeb968cc3e28dd627"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Shader/UnlitTransparent.shader.source",
+      "bytes": 824,
+      "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+      "gitBlobSha1": "9e010fc06967e2a399f2496d11df9a272ccca200"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Texture2D/烟雾1_12.png.meta.source",
+      "bytes": 2519,
+      "sha256": "75c96837a96d77a69c09aaff6f251dd150083052be11f0540aae69c1db312b70",
+      "gitBlobSha1": "b91bbf967434d7adf03154b919e8c468a9a4300d"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/Original/Assets/Texture2D/烟雾1_12.png.source",
+      "bytes": 376027,
+      "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+      "gitBlobSha1": "ecd3b5f5426adb956e21508d6f5de3e7c95ad53a"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/gs35-presentation-baseline.json",
+      "bytes": 2510,
+      "sha256": "c0fc410c1e6d9a2d8e3728c33a22f7f149f1a83baa26a51277cb05cf55b511b8",
+      "gitBlobSha1": "6d463339190552c90b4137fb20129603d558bf69"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/icon30098-evidence.json",
+      "bytes": 1885,
+      "sha256": "d2b554b89e11a7bc466688681d350474aa973ac1fbeedf98cf38269faa254e38",
+      "gitBlobSha1": "5f8eaf6d400d13e57f49770fe1dba00a5fa626a0"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/jiaye-unity.json",
+      "bytes": 143256,
+      "sha256": "caf3de57888be93a2af61bf97bb339df7d485b470826668f6696bf908b280261",
+      "gitBlobSha1": "73301147d69c0434a7b048f54351b1f565bade8a"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/jyt.ogg",
+      "bytes": 5840,
+      "sha256": "55f53f3f0398a35a3ffb8eac679479944c9ae14e7873f395d476c6ec9f9d1b8e",
+      "gitBlobSha1": "0e3b6be5dbd2d389d31ff39e803badd12b41ca54"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/provenance.json",
+      "bytes": 7981,
+      "sha256": "e0c604846726993dee839aebc00f70cad64ed5dd387cb698ba55b19064e53f9d",
+      "gitBlobSha1": "922800b8349530de894eb6eeb87a203a37c8ee2f"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/static-source-verification.json",
+      "bytes": 33551,
+      "sha256": "9ac79a8aa980f51ba4cab304324547f7a49fc714904858c7de1ddd2171a96efc",
+      "gitBlobSha1": "36c1c356578d1ceed71b896fad29fbcbe600c5f7"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/unity11070-cast-evidence.json",
+      "bytes": 11791,
+      "sha256": "fadf2bbdc99c1c36b55fdd372343949d9003eac87410b0ee274e9816ac1c84f7",
+      "gitBlobSha1": "685493083bef032c962abf6afb26701de776cc77"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSource/yanwu1_12.png",
+      "bytes": 376027,
+      "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+      "gitBlobSha1": "ecd3b5f5426adb956e21508d6f5de3e7c95ad53a"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSourceAnimation.cs",
+      "bytes": 6917,
+      "sha256": "372e5d99804de21f0c966f31690c6a92adec93c42fcfe200b93dbe6abbf95c2a",
+      "gitBlobSha1": "4d53bffcc10ea11b2e6ef9c817d52478d6686eb6"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSourceData.cs",
+      "bytes": 7220,
+      "sha256": "211ffcb02377e04143695f0623b294585d4e8bff835a0c32945979b769e78604",
+      "gitBlobSha1": "0a6b88f0ff9cde828bf9962b941ca986188c2254"
+    },
+    {
+      "path": "client/SkillVisual/JiayeSourceHashes.cs",
+      "bytes": 465,
+      "sha256": "d078397626178c499d37287ab07ced66b9ad37093140a9c44acc40d4cc4d0509",
+      "gitBlobSha1": "9e0a5777f51bd7c9770a74deb6d84213d2f76874"
+    },
+    {
+      "path": "client/SkillVisual/JiayeUnityVisuals.cs",
+      "bytes": 8661,
+      "sha256": "ca30882b356ba22118577432c3f27f050992f326570cd13ed29cfb019e38c3e6",
+      "gitBlobSha1": "446597d3bc2c31c2346b46dc006735bafaa478d1"
+    },
+    {
+      "path": "client/SkillVisual/Presentation/jiaye-rabbit-impact-placement-v1.json",
+      "bytes": 970,
+      "sha256": "047d0fbdcabe80343d97cbd0f5b44606c5ea0a9e8503403a7ba54c31e953fe65",
+      "gitBlobSha1": "dff3453ab19dd160a5049f981f7563ccb41ac007"
+    },
+    {
+      "path": "client/SkillVisual/QA/JiayeUnityVisualAcceptance.Rabbit.cs",
+      "bytes": 7342,
+      "sha256": "0b67cec8f387aebb562315424f4601036121449292c9bb2bf6635cb694f51507",
+      "gitBlobSha1": "a3551c2f23dc5c4542ed17ed285f44e1a8132b01"
+    },
+    {
+      "path": "client/SkillVisual/QA/JiayeUnityVisualAcceptance.cs",
+      "bytes": 13021,
+      "sha256": "d95bc75c76519e07fcde5683b7e107c6c9aef754a3ddb85e31e01fd3cd0ffb84",
+      "gitBlobSha1": "c04392d1784a32c050d1e82f5548c23b7b45525b"
+    },
+    {
+      "path": "client/SkillVisual/QA/JiayeUnityVisualAcceptance.tscn",
+      "bytes": 210,
+      "sha256": "6f0a25d5d0fc92ed25d812d2f374230c6db5249aac3cd44af99dd2d705de8b4f",
+      "gitBlobSha1": "5400f733d1c3e95fac8808f7e2dde3796793d2dc"
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryCombat.cs",
+      "bytes": 16463,
+      "sha256": "35a8edfe6c93846dfb8e9bf5b37d745e854d657ae6b3989f0939cc8c25d4b05c",
+      "gitBlobSha1": "eff6ec18facce84013ba1bace5fa304ddd8b09af"
+    },
+    {
+      "path": "client/UI/GameUi.StarterStory.cs",
+      "bytes": 23212,
+      "sha256": "47a4d12f0357c317a508db09c34808eb5aafdb500d50c669135d4022b6f887e6",
+      "gitBlobSha1": "69657da3e58de0cea40923bc665d68a365c7b27b"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "bytes": 23843,
+      "sha256": "720d46307096145c99c3603a0621874d483c09e361731008b12f530ab7e8e851",
+      "gitBlobSha1": "e0be82a236188bf240f8a0c49354eed62f62fa2a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/CLIENT_PDB_SOURCE_BINDING.json",
+      "bytes": 82740,
+      "sha256": "94bd03577db3db474d5c962bef3a91bdd25c639a72bb6ff2461686c90528262a",
+      "gitBlobSha1": "3f663487ca0324058fd4b2b57ad33d25293a0934"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/CLIENT_PRESENTATION.md",
+      "bytes": 10888,
+      "sha256": "66cd759abf107ca2b676ab2db0e4d8a35e9cf9f1a3c0c8622a01a17d6bfcbbfb",
+      "gitBlobSha1": "1ea0a369730fb7de7ce5eaa0165bcecaeb4f44db"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/CLIENT_PRODUCTION_DELTA.json",
+      "bytes": 9889,
+      "sha256": "92a292c2f5bf26cb7ebb73ddc795fc5c55cbaaea2793bf04488bd3aac91bf9a8",
+      "gitBlobSha1": "d0b48bbf7675dd31a79741b4b22a93abc6fafb7b"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/CLIENT_PUBLIC_EXECUTION_BINDING.json",
+      "bytes": 463109,
+      "sha256": "88cad6ef704fcf39c30674e812c7c7182d77d89343c29f6023a66598b98fefb6",
+      "gitBlobSha1": "babe90c56b14088a634a0f5a20392bd1f9c9c72e"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/CLIENT_VALIDATION.json",
+      "bytes": 6350,
+      "sha256": "d22a80120c54d3d0f28d6b0c136adaa342364adc669354718aa9ea8a1a186ff4",
+      "gitBlobSha1": "d2b2f69d785684b59a6ce2075e9134d20919dfc9"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/INPUTS.json",
+      "bytes": 451439,
+      "sha256": "2ae65f8687bcee1f4c82e603e0467919c5bfe918b4bc857eb793f70774faf266",
+      "gitBlobSha1": "bafd68c92d69744f3f1aa5af0c6aa434af6f53d8"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/ORIGINAL_BYTE_RESTORATIONS.json",
+      "bytes": 8239,
+      "sha256": "cec47ac3c763993f3c157e46ba7ae23ec2aa52a625bac8953ff3c612f8c6aa7a",
+      "gitBlobSha1": "abf81b1a5c476b756076742b80e3faf991e3da19"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/ORIGINAL_GS_TREE_PROOF.json",
+      "bytes": 76480,
+      "sha256": "7c66c647ff6c34954be61d0ba3526356b964a2b74f13fee7bfc1e07241467af0",
+      "gitBlobSha1": "0e47535c180bbb5ad45f2e37c57fbad5cdb17348"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/ORIGINAL_SOURCES.json",
+      "bytes": 16778,
+      "sha256": "f7f4edf3df1588f03319dc0110eb2201146232b37fdd156e8ff896ab62e279e3",
+      "gitBlobSha1": "806f21cb90a39789dcd9b3f40d9573d9c431f214"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/PORTABLE_PREFLIGHT_TEST.json",
+      "bytes": 606,
+      "sha256": "f2d288404a2b8a2ff68eb9256b4a3933c88c8cb623e316efa220dc8b6bd6cea8",
+      "gitBlobSha1": "5aa21f22fc51fda685849a95c862aec142526df6"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/PORTABLE_REPRODUCTION.md",
+      "bytes": 7061,
+      "sha256": "9d1c1616303b9369c6e7a0dfe8e76bc8a9c7add90edc3b1a1695b751738feee4",
+      "gitBlobSha1": "a99d199b50b9c5df8f67da79b269eaecd2d77551"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/PUBLIC_PREPARATION.json",
+      "bytes": 1413,
+      "sha256": "30f0919113d1b6b82ea42baf557dfae7d9819ce3e5ebd8fe9377ad6b3528687d",
+      "gitBlobSha1": "bd7dc891a766023df5fca51c39184128d97936d7"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/README.md",
+      "bytes": 10459,
+      "sha256": "b6b327b5635e46f15fda9994034b0dae0bcc57242e39eccf355792fc6026f35f",
+      "gitBlobSha1": "cbd2ee3fbdab54b1c92c1baa5706461d2ed826c3"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/ROLLOUT_SOURCE_CHECK.json",
+      "bytes": 2714,
+      "sha256": "33e21697ce46e42759b7f9bbeb3da33a44b996a8f1ffd89d33d0964ce79d3659",
+      "gitBlobSha1": "4877928c5a3a52f16b841435401ff7bc7191f620"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/SERVER_VALIDATION.json",
+      "bytes": 14359,
+      "sha256": "fb2a755d2a0f1d8f5c17351c16a7b0206baa95dc80b4284d46748d258e3a7fd9",
+      "gitBlobSha1": "d7d7e6c3095352784913923aeeaa7ec8d4673dfe"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/SOURCE_MANIFEST.json",
+      "bytes": 3808,
+      "sha256": "84fbfa01b5cae3b4d3519692b323823f8dfb09510c06f57258988bc6849097f3",
+      "gitBlobSha1": "bf8d7332ce25d851bf1ad97da7f148b268210380"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/STORAGE_COMPATIBILITY.json",
+      "bytes": 2877,
+      "sha256": "5d413eb1965cc775fd07a7ef99b48f725ec78dc9a783d861f67625ece644dcdc",
+      "gitBlobSha1": "066e443643108cbd8e6a78bd9e8180b6571e2541"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/PER_RUN_EXECUTION_INDEX.json",
+      "bytes": 6477,
+      "sha256": "8748c4c7b391c86cbb97ba4d5c25b1541afbf730b106908c477c115eef23d254",
+      "gitBlobSha1": "af9dbb1e38997232c51d5547d8e80baaed6fca2a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/lifecycle-regression-probes.json",
+      "bytes": 391,
+      "sha256": "a81092b239955026d102fd1df659aca312fde85de07f961ceebfdfa3cd682c72",
+      "gitBlobSha1": "99f10151cecddc3dc29a6c6b144553e50cfba509"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/runner-assembly-selection-failure.json",
+      "bytes": 550,
+      "sha256": "8366b52daf0c07f6d3b9d4a7630818ab94aea7f5caa58ec8ab330fc6be398c82",
+      "gitBlobSha1": "ec52d73aa430a3fb3b2a8393f6eb58f47606fba1"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/source-bindings.json",
+      "bytes": 157320,
+      "sha256": "2a32c2792aafb1aa6181d7910c50da78f705517199ea2d4ecc2ec04fc821ce3b",
+      "gitBlobSha1": "1a7286a07a881aaecd9a955bfe7721efcd82013d"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/ActiveSkillCooldown-execution.json",
+      "bytes": 8668,
+      "sha256": "b8c6fe902a2e35109ca0d0e8d3cfa187c53033a9d245a7d46001314a8f823823",
+      "gitBlobSha1": "b380d2d91453ed64201d0126b40f44687541f434"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/ActiveSkillCooldown-result.json",
+      "bytes": 1969,
+      "sha256": "57b04f7fa684d2e5cd16b1acde6522d79dd7a4dd50c974979d98604d8cbf5608",
+      "gitBlobSha1": "142940893d6df25ea1d2fabf25991c784c244eff"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitClientWire-execution.json",
+      "bytes": 2740,
+      "sha256": "ee3d75acd00f850c98aff82bcf9bbf58a664c619e6c7f7343bf796442f100ebf",
+      "gitBlobSha1": "8440dd7ba90a14a225424b25763ed364fa03be0e"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitClientWire-result.json",
+      "bytes": 10736,
+      "sha256": "8872276642530f3ed3e4a05070d7b9bf459f2c78b4161f50b6847b31eca10c60",
+      "gitBlobSha1": "c6ab73ba0bd0ce6c56dfe96a407153ea6eaa6cde"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitHost-execution.json",
+      "bytes": 8480,
+      "sha256": "ac2cad4bc961fbc476a4f89d5378adabe84910dba0191a1e0996b4d037e47384",
+      "gitBlobSha1": "149b9493f4645c19cab458ab56eb712d2e2503b5"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitHost-result.json",
+      "bytes": 4665,
+      "sha256": "4bd6d3a90f98f4ad934339dbe9a44398a6e90c2d67c58cf31e869d46293d9e05",
+      "gitBlobSha1": "b3b40e049e91fae1b71d6d41cfcdad04c24f4e5d"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitLegacyWire-execution.json",
+      "bytes": 3164,
+      "sha256": "4ea4cc723c5a21c60a039b3494e0a810fc772341b82a564aff6ca95212933124",
+      "gitBlobSha1": "112e09f106a203f6dec7d2b2a3d9474f24605d03"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitLegacyWire-result.json",
+      "bytes": 610,
+      "sha256": "2d789ebfcc3f03a95fe9568047ef97dab4b7832cd40ae49ff641dfae7e2de9d2",
+      "gitBlobSha1": "a51536149b5855d83d865bb708bbad67d31449e3"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatClientWire-execution.json",
+      "bytes": 2809,
+      "sha256": "1426704cd9a236ad81181ebf5157de0d5d56e208f5d198ebb24f8f1730c144ae",
+      "gitBlobSha1": "6f826ec7784567bfdfd8177b39e4dd449cd5fd6a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatClientWire-result.json",
+      "bytes": 3997,
+      "sha256": "78a21ae762fd8468ee13b8a9466c89e5e8d2f4b32a9786f9374a5a05b75cbbd7",
+      "gitBlobSha1": "556a93bc64aa95be9dbde5ebd69949ba39629dd1"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatHost-execution.json",
+      "bytes": 8631,
+      "sha256": "66656eee1f1f3dd1699cb7b10c40b2de741c1724e582a288c6d724719b20ed2f",
+      "gitBlobSha1": "596e7d64172c2384f762fdb95c64be686464a531"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatHost-result.json",
+      "bytes": 508,
+      "sha256": "0ebc58ef2601ddf376fe141cc2b02b8a818cc961406453ff4105c8c02c65e31e",
+      "gitBlobSha1": "d2acb9e56bb528e877165d5a7b31ad3208cc6334"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/AtomicWholeTransition-execution.json",
+      "bytes": 8759,
+      "sha256": "9db17b0b107e088082b163f90964be4fceb632ff5dba20d6b45e89405f18ca29",
+      "gitBlobSha1": "581c23913dd5b7c05d4d68cc7d813efd7d6b9382"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/AtomicWholeTransition-result.json",
+      "bytes": 1665,
+      "sha256": "3fb71bea658b9213b0aa66d1d193ec3b8d4764b2298217426ff32a63a12e8a97",
+      "gitBlobSha1": "6103f6a0c0200c19d7577c8829aeb8617b16ad96"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/LuohanWholeHost-execution.json",
+      "bytes": 8518,
+      "sha256": "5194f8a5ea23a43da88b95444f355194e6cbaf9f2ed889951c8960f812ff0020",
+      "gitBlobSha1": "4d065bf6e9a65dd4a482f181446a5959eb15d28a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/LuohanWholeHost-result.json",
+      "bytes": 1077,
+      "sha256": "4a0405fe17120a9a4148e2ae88028afe081da3384d95b2d59e86b1a189750372",
+      "gitBlobSha1": "c117183b5a3d8c303d6266d870058daa1f2a333a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/OrdinaryCombatPolicy-execution.json",
+      "bytes": 8719,
+      "sha256": "4cd6978bd261aecd4930cba4e630792767f07a3ddab421d3c08bcde9e0b57f76",
+      "gitBlobSha1": "98906adf5fdfa6674729ec14df816a8f514a102e"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/OrdinaryCombatPolicy-result.json",
+      "bytes": 649,
+      "sha256": "b9d6bc7a8581ee59baed07e05e785bc4eb2552b6dea2f5ee67118392b1e2cecb",
+      "gitBlobSha1": "ad313352be699188bf3d1242d6f6be02db401e7b"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/RabbitDamagePolicy-execution.json",
+      "bytes": 8642,
+      "sha256": "fde5e024d95d6d2c9dec4f63bb1a8902aaac28d1d1954874c088c86fce2682b5",
+      "gitBlobSha1": "0f9489329d4a0906169b039849f399ef1db3594f"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/RabbitDamagePolicy-result.json",
+      "bytes": 1845,
+      "sha256": "904914ab515f4027d1479d4bc9e739d3d29d60151e004295464650475182a4ad",
+      "gitBlobSha1": "678439798a853921e71b4b036baaf85476aa6b62"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-dirty-execution.json",
+      "bytes": 9119,
+      "sha256": "8b9e30220c58b67914ec0c3b74573b5cc2a5d38855fe5fcbaf4c002c158a386c",
+      "gitBlobSha1": "21290a1efce425b493e2a92c7c240a9fdae5cb24"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-dirty-result.json",
+      "bytes": 47,
+      "sha256": "da8b83d93229aa2a8a49e3b9e4be4969ba55298affd80608294b2b1dd1444fb9",
+      "gitBlobSha1": "c475ca9327a2b39dbbd5fbc62b53e3779213761b"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-issuer-execution.json",
+      "bytes": 9121,
+      "sha256": "afa5199fbf220fcc6f99bd12a86e1e2ae18853a523756089e048f09ff6c9d711",
+      "gitBlobSha1": "7cc144b9c4c47362c214846f6a51d0ff9ea67a19"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-issuer-result.json",
+      "bytes": 48,
+      "sha256": "903b5bda005f25a90805bf4f7d74f48750cf12a6d79b24ae512d05f2447a3511",
+      "gitBlobSha1": "49bb386c0096e89588ae0b0fd045a2cf8f9a796d"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-notice-execution.json",
+      "bytes": 9121,
+      "sha256": "029ab08bd3892184db152783d38496d66ce9593ec7e705dbe548b5c3a9d07a69",
+      "gitBlobSha1": "6333992eb122321e8b95fd7cc17c80d12b411f08"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-notice-result.json",
+      "bytes": 48,
+      "sha256": "3bf968495f4ed627d1b240451d323ed9e2145e240f1798af158a9e6622fac0c6",
+      "gitBlobSha1": "1ee5993f3bdc81d571399ba1145ac6f4612ddb49"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-postreplace-execution.json",
+      "bytes": 9131,
+      "sha256": "77e31ee97039d0b0869b82c054aab54c977f0bbb6a07a129d72884d2259138e7",
+      "gitBlobSha1": "fc65d8da1a0f8a8a30be4be996360e0c58882b67"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-postreplace-result.json",
+      "bytes": 53,
+      "sha256": "516b5c8874a3317d60e79c5abf87d2873f515396597620011b2f014da2a7f505",
+      "gitBlobSha1": "fc44588abacb4f2fc898a426c88f374e2ab6e089"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleTransition-execution.json",
+      "bytes": 8876,
+      "sha256": "ec43b49369361e8766200e022999a80ab9441654d80f682a7100a1e5b9969e2a",
+      "gitBlobSha1": "e1cc49c1391aa0ca4f119e7fd4f506a2d4928290"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleTransition-result.json",
+      "bytes": 2062,
+      "sha256": "4960bb59de1262ace272d1e9c7ddf84bb09e2acc3095b468d7db1b72e1ee5548",
+      "gitBlobSha1": "be95979b2575a136fe83a2046c32b73c2eaebc09"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeLegacyWire-execution.json",
+      "bytes": 3043,
+      "sha256": "0e88ea7632ada01857b712bc7f7c33b45d7f9c0ac807383da476bebaeb5f5f5b",
+      "gitBlobSha1": "48b1cd39ff14f93b788adec1bb0588fcfc7b1c6a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeLegacyWire-result.json",
+      "bytes": 1479,
+      "sha256": "042f10fe6084454d82f5074bccc9baddaf09a7c76244d9c9091ca43e8e1914f0",
+      "gitBlobSha1": "30016053036d5feb703cbedeca76b07019c40d6a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeSecondLesson-execution.json",
+      "bytes": 8594,
+      "sha256": "920a7a0ae40bab6b67bdb111e74477e4f72c0a398ac18cca895d1f9be3978b32",
+      "gitBlobSha1": "fa17693b79b762d52ea70e8338f172eca9d25f1a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeSecondLesson-result.json",
+      "bytes": 1897,
+      "sha256": "45383e300884f41d38f59b989cf2274fe0e9bafa5c74443e1e4929af88ea931a",
+      "gitBlobSha1": "c9a203584535fdfeadb5ba78d39c074225548608"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/verify_release.py",
+      "bytes": 6881,
+      "sha256": "0e20755b032e1768f72e2d09d46b265fb61cdc8f9110db3f110651df0d581d3e",
+      "gitBlobSha1": "83f8a34c0f33814467c76c9400ca3b0633d470c9"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/script/global/技能树操作.lua",
+      "bytes": 3661,
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "gitBlobSha1": "f29dd8887093ed360db3112f39abd7e5b8ec1c94"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/script/skill/skillfunctions.lua",
+      "bytes": 7016,
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "gitBlobSha1": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/script/skill/少林武僧/罗汉拳(子).lua",
+      "bytes": 1343,
+      "sha256": "3246497cb994822365ec6268956c9d7584f5085f778fa80d029c30be75fc652e",
+      "gitBlobSha1": "7110747eeff492ee95bee1f97f88152a2911b892"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/script/skill/少林武僧/罗汉拳(招).lua",
+      "bytes": 1026,
+      "sha256": "950318e396f5f1b0f7d77db7859cecfebeecf1d534c2422f191869e26d55e881",
+      "gitBlobSha1": "49393adf726a7234863749ed19af367a9f80894c"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/script/skill/少林武僧/罗汉拳.lua",
+      "bytes": 1319,
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+      "gitBlobSha1": "89b36bfea8d85595879d0c98f68e0df9b5d726eb"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/script/task/faction/faction_head.lua",
+      "bytes": 39510,
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "gitBlobSha1": "41aaa67efcbdd2a1e4daff4051a553be533edc31"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/script/中原一区/少林/npc/玄苦.lua",
+      "bytes": 2247,
+      "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3",
+      "gitBlobSha1": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/settings/skill/missle_res.txt",
+      "bytes": 29479,
+      "sha256": "2b42010b2f69b7073bf993592d2ef79b0f4204ab4cabe93741f2a77b15529f73",
+      "gitBlobSha1": "d79be4f6b14c2f03dd425cccf84de7df5d780d7e"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/settings/skill/missles.txt",
+      "bytes": 23463,
+      "sha256": "1f0b77e29fbed3d69d36134eb90c0b4f8439f5de9f08f60a27b502702ecb2870",
+      "gitBlobSha1": "d25c89285a1a86bfbe222ca75333d10b6f28d59d"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/settings/skill/skill_res.txt",
+      "bytes": 615264,
+      "sha256": "f4ee62139d4f46fb3b0ebc05dd0289de72f89387a0df1d911854e8f206b1a8a7",
+      "gitBlobSha1": "e475dd83d0aba1d274b19311e7dc0452466cf50c"
+    },
+    {
+      "path": "docs/active-skill/gs35-source/original/settings/skill/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "gitBlobSha1": "965d2b04a914b5aa486dfa7ddb920beb4487b56d"
+    },
+    {
+      "path": "scripts/check-jiaye-second-lesson.sh",
+      "bytes": 1305,
+      "sha256": "6a1a89013c104bb7d8e499c147cf444f1f77777fdd805228a466a2591a1f7e45",
+      "gitBlobSha1": "d31ebafddcea07afc31a42f42d196d40053d0c9f"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillModels.cs",
+      "bytes": 3999,
+      "sha256": "82ad712eedcd1dda87205c311382aa8a03075c0581deac2a735cf0bdc01b1eb7",
+      "gitBlobSha1": "61bba344db0f1f45c4c33038c516eed98f820656"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanValidation.cs",
+      "bytes": 19925,
+      "sha256": "68a90a5a8fad1630146adfe6138bcb37613e15bc83ef92b22aa3d37d00ace188",
+      "gitBlobSha1": "aed03a9a539c6af798d741cff67f402eb8dc7263"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
+      "bytes": 21505,
+      "sha256": "f786308e0dcda8c8c62551941a4de983a31673808efff86dcf0c52621cd51eeb",
+      "gitBlobSha1": "c063770d1ed430f0289cde0fbd108491193fd1d6"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.MixedWhole.cs",
+      "bytes": 6097,
+      "sha256": "93e580251824646f35a1222e1da1f2fabcfe5453af3a25f038407603b662fd6e",
+      "gitBlobSha1": "5d3df4060cdb49c433990d26cd7e034954380edc"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.OrdinaryTraining.cs",
+      "bytes": 5082,
+      "sha256": "f99a6eed7fa98a29726f61319c78b064028995aff4164173ec7f9a528838317c",
+      "gitBlobSha1": "5c5c0d6477b9e9b3386554640b6a17fb0e987e9c"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+      "bytes": 13205,
+      "sha256": "f700a8602399bf241de635b2205566dcd79b9609e8936bd6b7f68379987350eb",
+      "gitBlobSha1": "6ee885b8a9a8d51a0df1241b05b0f07d313886c6"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.SecondLessonValidation.cs",
+      "bytes": 1650,
+      "sha256": "5ab6575fb90e65100c0e7b539d63ba4de58943bcbef5ad6a786ed0e1f29d7f1a",
+      "gitBlobSha1": "9528968f6610e0e503933721e2b8cae699856146"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+      "bytes": 16115,
+      "sha256": "702e9cde9eeee1fb98f7adb5c5e14db425a908595c483710cd591c85536e004c",
+      "gitBlobSha1": "5111b148eb05dce0416b0b7cb5cccc8d67c2caa6"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeSources/迦叶腿(子).lua",
+      "bytes": 1342,
+      "sha256": "0ac4c0d025916f7f2f2ff2458e3559c8772400286e2fc536e31f3b784a6675fc",
+      "gitBlobSha1": "31cc7b05607b610c139a671d2b67be5e63ddf830"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeSources/迦叶腿(招).lua",
+      "bytes": 1026,
+      "sha256": "cec9a27980e1f15170f96e584683348c4d1a553627d97caa3bb7959e52a57480",
+      "gitBlobSha1": "d04c20860d1049becac87eebf4b12928616de3df"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeSources/迦叶腿.lua",
+      "bytes": 1317,
+      "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8",
+      "gitBlobSha1": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSubSelection.cs",
+      "bytes": 2072,
+      "sha256": "398af54e87ebd777f5210615df78a97da2ea4e486fdadc3ebbb80726f9a14539",
+      "gitBlobSha1": "978b08c4b7bcce4df1c62a545494dd490c7e1d64"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/PlayableSkillRegistry.cs",
+      "bytes": 2817,
+      "sha256": "0e58694b38abb7cfd8fe04d9bfbbbd70b5a73a517a26fbe1bc6d08e999101161",
+      "gitBlobSha1": "a7f377271fd36a9a525042423390ae92e83bf60a"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryCombat.cs",
+      "bytes": 15448,
+      "sha256": "76dcf3b726599c441b2e66d4afae908cd1071e212b803ba619613c85a4248b3d",
+      "gitBlobSha1": "80594274e521b76f1bb2b8492570eb66c9375296"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.SecondCombatLesson.cs",
+      "bytes": 6580,
+      "sha256": "79f111555194d77b6bcb2c1effcc8ad02f7c08b4dbc062c4369941579af26d85",
+      "gitBlobSha1": "37cea3718fafd5caf40480a379bb01ed553e2177"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.SecondCombatLesson.cs",
+      "bytes": 1503,
+      "sha256": "a3b6b9a2a17b4b6961cc1280d4dddc4e6913b303c33251ea99d3b8643c1d2dbf",
+      "gitBlobSha1": "15ed764a5599db2b518a32191e91956386bcd53e"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.cs",
+      "bytes": 15127,
+      "sha256": "dece7c833cd25bcfe38ea0c2a73cc61b35ccafdaa05a0c6cf743add391b7b57e",
+      "gitBlobSha1": "95927b30ac01eef41812e24f64276710c112cf60"
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/LiveRabbitPolicy.cs",
+      "bytes": 44143,
+      "sha256": "32859de7a4e14464b7bd0d6e18980629b9e408c5a68e66aae43c93b9ae9cc10e",
+      "gitBlobSha1": "4983df6d465db528fc22d95f0adfea671eb24af3"
+    },
+    {
+      "path": "server-business/Online/NoviceHunting/RabbitCombatPolicy.cs",
+      "bytes": 37014,
+      "sha256": "69133628b83d6189e6235889de02fbc2596cf20fe7ecb1e0ab752c6c1a90ebbf",
+      "gitBlobSha1": "10aae143e789677c79186951d1c1012cee9a3875"
+    },
+    {
+      "path": "server-business/Online/OrdinaryCombat/SecondCombatLessonPolicy.History.cs",
+      "bytes": 12594,
+      "sha256": "1a5637342bd1b0dbc4016b97f6a0e74ec5cd48920502bac80b3def7e7f0e028e",
+      "gitBlobSha1": "6a2755500ddc22f54816ea9be7db67b69434e08e"
+    },
+    {
+      "path": "server-business/Online/OrdinaryCombat/SecondCombatLessonPolicy.cs",
+      "bytes": 9478,
+      "sha256": "9a4b27ddd385a52dcf2be2469579da54a89eab254d90e739f257fb40612195f5",
+      "gitBlobSha1": "c6fe7d63cb386190395f33f3b4b9a1b0850546d4"
+    },
+    {
+      "path": "shared/ActiveSkillProtocol.cs",
+      "bytes": 4776,
+      "sha256": "1f8e6cca994b017b205ab680c27f4802e0680fad399d52a7bf454f5a3dc95a38",
+      "gitBlobSha1": "3322244c28fea2bb59f741434aca2589caafe37b"
+    },
+    {
+      "path": "shared/OrdinaryCombatProtocol.cs",
+      "bytes": 2591,
+      "sha256": "1a882cd304968e71c5c9caa56110ac8db273f284e7c94014866db8db2ce38c04",
+      "gitBlobSha1": "a7b2f23338c44b2fd79dab9e18aa8e5669186ab6"
+    },
+    {
+      "path": "tests/JiayeLegacyWire/Frozen/ActiveSkillProtocol.cs",
+      "bytes": 4577,
+      "sha256": "9ca7358d2c9a9ab49b9dda1ec8d95815a15c2d21c4cb46f2b01171e30fabc521",
+      "gitBlobSha1": "52c10cf51b62014c545afdb03ff72f8f2b5b8328"
+    },
+    {
+      "path": "tests/JiayeLegacyWire/Frozen/Frozen.csproj",
+      "bytes": 280,
+      "sha256": "46c87cb82069cb75fe0707f16a1b91ea78d6592f7729cb2ee6eb99810b0499b4",
+      "gitBlobSha1": "370be3406a4a69b0823b6a36f086ca922d9fe35b"
+    },
+    {
+      "path": "tests/JiayeLegacyWire/Frozen/OrdinaryCombatProtocol.cs",
+      "bytes": 2294,
+      "sha256": "dc7dd030125f28d7b42fb54439421150119f7d188996908cf567ee871ad9ba33",
+      "gitBlobSha1": "36abda4a637aa9ca137f830f78e31a82cd5c26f6"
+    },
+    {
+      "path": "tests/JiayeLegacyWire/Frozen/ProtocolPrimitives.cs",
+      "bytes": 740,
+      "sha256": "135ff30fe94dcf70cb803da821c9b3fc8664b61de673a0b30be6288ee9aaa7a5",
+      "gitBlobSha1": "00bdc1eb0c3b299b6d101fbf1a93b5f0ccf84117"
+    },
+    {
+      "path": "tests/JiayeLegacyWire/JiayeLegacyWire.Tests.csproj",
+      "bytes": 450,
+      "sha256": "850bbcffe1207bf2782556cfe492177bd05fdb1eaa9ae090baee77ebbac5be15",
+      "gitBlobSha1": "3b5b84b7fad843ed45d462e826c1cbbe5ed0667f"
+    },
+    {
+      "path": "tests/JiayeLegacyWire/Program.cs",
+      "bytes": 3128,
+      "sha256": "2c85edfee4fbb26e4c8099b6c97b870f20e49ca0b8f14934f0e987c53b8795b1",
+      "gitBlobSha1": "8800b32ac0713ab7dcd4dd58baeb4feb701d121f"
+    },
+    {
+      "path": "tests/JiayeLegacyWire/frozen-source-sha256.json",
+      "bytes": 293,
+      "sha256": "431609273a8fe9312457128e2a5e381585cee0531f7a939262ff72086bf59261",
+      "gitBlobSha1": "decb49e59b8529e00125ca8a9f94c1a921fb881c"
+    },
+    {
+      "path": "tests/JiayeSecondLesson/Branches.cs",
+      "bytes": 15233,
+      "sha256": "e7c976878dcf64acf0597992e73a352235104213cef3fad83e247a70a996f265",
+      "gitBlobSha1": "ce0d67f871b37e871d9240236fff7657357d7773"
+    },
+    {
+      "path": "tests/JiayeSecondLesson/HistoryBranches.cs",
+      "bytes": 6914,
+      "sha256": "f1a159a8d90564a8f7f5930f96201da676afb16ac3fb6c9d6a10b24427e42dcc",
+      "gitBlobSha1": "1aa317ab893d28289257e2cc59cb229b54cf71ed"
+    },
+    {
+      "path": "tests/JiayeSecondLesson/JiayeSecondLesson.Tests.csproj",
+      "bytes": 1845,
+      "sha256": "83bbcadafdc7f1d2aec2f96606a44c47a82831f65d38bae4bf1717f159c217e0",
+      "gitBlobSha1": "f5a8a7ecb51ac0403d0575fd165ff21975d87572"
+    },
+    {
+      "path": "tests/JiayeSecondLesson/Journey.cs",
+      "bytes": 18439,
+      "sha256": "c45bdb2dd9eb0ee2230f00d77e89b3718f8aa74fdb3554ac017b4a2fbe027dac",
+      "gitBlobSha1": "fdf28626efcc83686bf0881d146e2ec7aac39e95"
+    },
+    {
+      "path": "tests/JiayeSecondLesson/SourceAndTamper.cs",
+      "bytes": 8701,
+      "sha256": "328bd4bc004c171757c037147d3dc67b15ed41dba0ba5bebcf50c96f9154e3d3",
+      "gitBlobSha1": "cec925415a517e1ace853dde53a5cc7d38f7e448"
+    },
+    {
+      "path": "tests/JiayeSecondLesson/Through279.cs",
+      "bytes": 1763,
+      "sha256": "8595504984825655ece8e16b5eb9e8ac1ee1673b42ef373798535f0de11f0d85",
+      "gitBlobSha1": "53837b600f321a970d1ffc081d238be7f09c2f5b"
+    },
+    {
+      "path": "tools/jiaye-visual/check_tools.py",
+      "bytes": 4054,
+      "sha256": "94be6a76102c023f223856033795960eb23ca1140a0b025bb360a47b88208cd8",
+      "gitBlobSha1": "694223f94d4ee5cb3d15f38debcdf515abc8165d"
+    },
+    {
+      "path": "tools/jiaye-visual/check_tools_tests.py",
+      "bytes": 2904,
+      "sha256": "b57d8c15db58399f4b48ae9b1fc7cf964ef93e6443d619c66e2e8fb983edcd17",
+      "gitBlobSha1": "1d69b387acd43bff995638d02b0c242c22f8b36f"
+    },
+    {
+      "path": "tools/jiaye-visual/export.py",
+      "bytes": 8921,
+      "sha256": "fb5c901a0092c4726fc7e323aa202e7145c59e722d6693dc9ee30320237e228b",
+      "gitBlobSha1": "1c97be0a15bcccd743a2542c29277738a72ae2a4"
+    },
+    {
+      "path": "tools/jiaye-visual/run_live.py",
+      "bytes": 18761,
+      "sha256": "3206e353dae81dd736f027f751e40a7788d451aa868d1625e5dcb3307c35b466",
+      "gitBlobSha1": "098d7f4a5e7d91cfb10517d70a972585e8b43be2"
+    },
+    {
+      "path": "tools/jiaye-visual/snapshot_inputs.py",
+      "bytes": 3330,
+      "sha256": "14a6c3a8b9573a60543a958b240e16463fbc31b44db98a4fec2fbe1383ddaaed",
+      "gitBlobSha1": "0624834f3689b90c22876d1dafb2309a7a801827"
+    },
+    {
+      "path": "tools/jiaye-visual/tools.example.json",
+      "bytes": 555,
+      "sha256": "0d91969ed7881d51630e7377c660762cd206e262e321968b06511d5b17a8fbd2",
+      "gitBlobSha1": "378e40e5d821179c8c643a4e74665f15c331662a"
+    },
+    {
+      "path": "tools/jiaye-visual/verify_pdb_sources.py",
+      "bytes": 6930,
+      "sha256": "2e77e46293a0512b0f0894a334f156d1cc0cb43163790bd34961f1546830dd15",
+      "gitBlobSha1": "eacc304a5bb781dd0f455446d14f5db08316004d"
+    },
+    {
+      "path": "tools/jiaye-visual/verify_source.py",
+      "bytes": 10309,
+      "sha256": "e991d3dcaf9d48114c5b99fd3d23ba4a9ef2a4041eb1b1cf116e485a179488f6",
+      "gitBlobSha1": "b074c047aa72479307e1f5cc960f0788908424f0"
+    }
+  ]
+}

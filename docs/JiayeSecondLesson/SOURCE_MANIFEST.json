@@ -1,0 +1,76 @@
+{
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scripts": [
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeSources/迦叶腿.lua",
+      "gitBlobSha1": "7406c95dd6008b27b2c7a9a60ccd74b4e500a985",
+      "sha256": "45cd2fad54005dcc185f2167e7c7bd8ffc5864b4015695dce89ae4d930ed51a8",
+      "bytes": 1317,
+      "encoding": "GB18030",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E8%BF%A6%E5%8F%B6%E8%85%BF.lua"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeSources/迦叶腿(子).lua",
+      "gitBlobSha1": "31cc7b05607b610c139a671d2b67be5e63ddf830",
+      "sha256": "0ac4c0d025916f7f2f2ff2458e3559c8772400286e2fc536e31f3b784a6675fc",
+      "bytes": 1342,
+      "encoding": "GB18030",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E8%BF%A6%E5%8F%B6%E8%85%BF(%E5%AD%90).lua"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/JiayeSources/迦叶腿(招).lua",
+      "gitBlobSha1": "d04c20860d1049becac87eebf4b12928616de3df",
+      "sha256": "cec9a27980e1f15170f96e584683348c4d1a553627d97caa3bb7959e52a57480",
+      "bytes": 1026,
+      "encoding": "GB18030",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E8%BF%A6%E5%8F%B6%E8%85%BF(%E6%8B%9B).lua"
+    }
+  ],
+  "skillsTable": {
+    "path": "docs/active-skill/gs35-source/original/settings/skill/skills.txt",
+    "gitBlobSha1": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+    "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt"
+  },
+  "clientPresentation": {
+    "status": "Source pins and original/NEW boundaries only; current execution status is in CLIENT_VALIDATION.json",
+    "originalAssetCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "originalRuntimeCodeCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "catalogueCommit": "bab31f21e19f84fff887ca24a2725df02c8ebb85",
+    "documentation": "docs/JiayeSecondLesson/CLIENT_PRESENTATION.md",
+    "evidence": [
+      {
+        "path": "client/SkillVisual/JiayeSource/provenance.json",
+        "sha256": "e0c604846726993dee839aebc00f70cad64ed5dd387cb698ba55b19064e53f9d",
+        "bytes": 7981
+      },
+      {
+        "path": "client/SkillVisual/JiayeSource/unity11070-cast-evidence.json",
+        "sha256": "fadf2bbdc99c1c36b55fdd372343949d9003eac87410b0ee274e9816ac1c84f7",
+        "bytes": 11791
+      },
+      {
+        "path": "client/SkillVisual/JiayeSource/icon30098-evidence.json",
+        "sha256": "d2b554b89e11a7bc466688681d350474aa973ac1fbeedf98cf38269faa254e38",
+        "bytes": 1885
+      },
+      {
+        "path": "client/SkillVisual/JiayeSource/static-source-verification.json",
+        "sha256": "9ac79a8aa980f51ba4cab304324547f7a49fc714904858c7de1ddd2171a96efc",
+        "bytes": 33551
+      },
+      {
+        "path": "client/SkillVisual/JiayeSource/gs35-presentation-baseline.json",
+        "sha256": "c0fc410c1e6d9a2d8e3728c33a22f7f149f1a83baa26a51277cb05cf55b511b8",
+        "bytes": 2510
+      }
+    ],
+    "newRabbitPlacement": {
+      "path": "client/SkillVisual/Presentation/jiaye-rabbit-impact-placement-v1.json",
+      "sha256": "047d0fbdcabe80343d97cbd0f5b44606c5ea0a9e8503403a7ba54c31e953fe65",
+      "bytes": 970,
+      "boundary": "NEW rabbit-only translation derived from GS36 own first/third source emitters; raw practice and source scale unchanged."
+    },
+    "currentVerification": "docs/JiayeSecondLesson/CLIENT_VALIDATION.json"
+  }
+}

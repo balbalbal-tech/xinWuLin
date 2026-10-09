@@ -12,17 +12,22 @@ internal static class ActiveSkillEnvelope
     private static bool EventsShape(JsonElement x)=>x.ValueKind==JsonValueKind.Array&&x.GetArrayLength()<=128&&x.EnumerateArray().All(EventShape);
     internal static bool StateShape(JsonElement s)
     {
-        if(!OptionalObject(s,["rabbitTargets"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
+        if(!OptionalObject(s,["rabbitTargets","learnedSkills"],"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
+        if(s.TryGetProperty("learnedSkills",out var learned)&&!LearnedShape(learned))return false;
         var t=s.GetProperty("target");return (t.ValueKind==JsonValueKind.Null||TargetShape(t))&&(!s.TryGetProperty("rabbitTargets",out var rabbits)||rabbits.ValueKind==JsonValueKind.Array&&rabbits.GetArrayLength()<=10&&rabbits.EnumerateArray().All(TargetShape));
     }
     // Backwards-compatible optional extensions are still exact-shape checked.
-    private static bool OptionalObject(JsonElement value,string[] optional,params string[] required)
+    internal static bool OptionalObject(JsonElement value,string[] optional,params string[] required)
     {
         if(value.ValueKind!=JsonValueKind.Object)return false;
         var missing=required.ToHashSet(StringComparer.Ordinal);var allowed=missing.Concat(optional).ToHashSet(StringComparer.Ordinal);
         foreach(var field in value.EnumerateObject()){if(!allowed.Remove(field.Name))return false;missing.Remove(field.Name);}
         return missing.Count==0;
     }
+    internal static bool LearnedShape(JsonElement skills)=>skills.ValueKind==JsonValueKind.Array&&skills.GetArrayLength()==2&&skills.EnumerateArray().All(x=>AdventureEnvelope.Object(x,"id","baseLevel","effectiveLevel"));
+    internal static bool BothSkills(IReadOnlyList<CombatLearnedSkill>? skills)=>skills is {Count:2}&&skills[0] is {Id:35,BaseLevel:1,EffectiveLevel:1}&&skills[1] is {Id:36,BaseLevel:1,EffectiveLevel:1};
+    internal static bool Owns(ActiveSkillState state,int skill)=>skill==35&&state.Enabled||skill==36&&Ordinary(state)&&BothSkills(state.LearnedSkills);
+    internal static string SkillName(int skill)=>skill==36?"迦叶腿":"罗汉拳";
     private static bool RabbitShape(JsonElement r)=>r.ValueKind==JsonValueKind.Null||AdventureEnvelope.Object(r,"policyId","kind","characterId","characterGeneration","admission279Revision","localId","targetGeneration","gsMap","clientMap");
     private static bool TargetShape(JsonElement t)=>OptionalObject(t,["rabbitTarget"],"entityId","generation","revision","modelResource","hp","maxHp","lifecycle","position","fetterCount","stateFlags","fetterDeadlineMs")&&Vector(t.GetProperty("position"))&&(!t.TryGetProperty("rabbitTarget",out var r)||RabbitShape(r));
     internal const string RabbitPolicy="new-owned-gs35-novice-rabbit-v1";
@@ -39,17 +44,20 @@ internal static class ActiveSkillEnvelope
     private static bool Metadata(ActiveSkillEvent e)
     {
         if(!Text(e.ImpactId,160)||!Text(e.TerminalReason,128))return false;
+        int root=e.RootSkillId,presentation=root==36?11070:11069;
+        bool child=root==36?e.StageSkillId is 179 or 180:e.StageSkillId is 177 or 178;
+        if(root==36&&(e.CompatibilityPolicy!=ActiveSkillVisualAdapter.OrdinaryContract||e.SkillLevel!=1))return false;
         if(!Whole(e.CompatibilityPolicy))return e.CompatibilityPolicy==ActiveSkillVisualAdapter.Contract&&e.StageSkillId==35&&e.SkillLevel==1&&e.SourcePresentationId==11069&&e.ImpactId==""&&e.StageSlot==0&&e.TerminalReason=="";
         if(e.SkillLevel is <1 or >7||e.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&e.SkillLevel!=1)return false;
         if(e.Kind is "Cast" or "Completed" or "Interrupted")
-            return e.StageSkillId==35&&e.SourcePresentationId==11069&&e.StageSlot==0&&e.ImpactId==""&&(e.Kind=="Cast"?e.TerminalReason=="":e.TerminalReason is "resolved" or "target_dead" or "child_target_rejected" or "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "external_target_death" or "explicit_interrupt");
-        if(e.StageSkillId==35 ? e.SourcePresentationId!=11069||e.StageSlot is <0 or >2 : e.StageSkillId is not(177 or 178)||e.SourcePresentationId!=0||e.StageSlot!=3)return false;
+            return e.StageSkillId==root&&e.SourcePresentationId==presentation&&e.StageSlot==0&&e.ImpactId==""&&(e.Kind=="Cast"?e.TerminalReason=="":e.TerminalReason is "resolved" or "target_dead" or "child_target_rejected" or "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "external_target_death" or "explicit_interrupt");
+        if(e.StageSkillId==root ? e.SourcePresentationId!=presentation||e.StageSlot<0||e.StageSlot>(root==36?1:2) : !child||e.SourcePresentationId!=0||e.StageSlot!=3)return false;
         if(e.Kind is "StageDispatched" or "StageRejected")
-            return (e.StageSkillId is 177 or 178)&&(e.Kind=="StageRejected"?e.TerminalReason=="child_target_rejected":e.TerminalReason=="")&&e.ImpactId==$"{e.CastId}:3";
+            return child&&(e.Kind=="StageRejected"?e.TerminalReason=="child_target_rejected":e.TerminalReason=="")&&e.ImpactId==$"{e.CastId}:3";
         if(e.TerminalReason!="")return false;
         return e.StageSlot>0&&e.ImpactId==$"{e.CastId}:{e.StageSlot}";
     }
-    internal static bool Valid(ActiveSkillEvent e)=>e is not null&&e.EventId>0&&Text(e.CastId,128)&&e.CastId.Length>0&&e.RootSkillId==35&&Metadata(e)&&
+    internal static bool Valid(ActiveSkillEvent e)=>e is not null&&e.EventId>0&&Text(e.CastId,128)&&e.CastId.Length>0&&e.RootSkillId is 35 or 36&&Metadata(e)&&
         (e.RabbitTarget is null?e.PlayerRevision==0:ValidRabbitReference(e.RabbitTarget)&&e.PlayerRevision>0&&e.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&e.SkillLevel==1&&e.RabbitTarget.CharacterId==e.CasterId&&e.RabbitTarget.CharacterGeneration==e.CasterGeneration&&e.RabbitTarget.LocalId==e.TargetId&&e.RabbitTarget.TargetGeneration==e.TargetGeneration)&&
         e.CasterId>0&&e.CasterGeneration>0&&e.TargetId is >0 and <=uint.MaxValue&&e.TargetGeneration>0&&e.Revision>0&&e.ServerTimeMs>=0&&
         e.Damage>=0&&e.HpBefore>=0&&e.HpBefore<=(e.RabbitTarget is not null?50:Whole(e.CompatibilityPolicy)?10000:120)&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&e.GasBefore is >=0 and <=10&&e.GasAfter>=0&&e.GasAfter<=e.GasBefore&&
@@ -69,6 +77,7 @@ internal static class ActiveSkillEnvelope
         if(s.Version!=1||!Text(s.MovementSession,64)||s.PositionRevision<0||!Text(s.RequestId,128)||s.CharacterId==0||s.Generation<=0||s.Revision<0||s.PlayerRevision<0||!Text(s.Code)||!Text(s.Provenance,2048)||!Text(s.CompatibilityPolicy)||
             s.Hp<0||s.MaxHp<s.Hp||s.Gas is <0||s.MaxGas is <0||s.Gas>s.MaxGas||!s.CasterPosition.IsFinite||s.NextCastSequence<0||s.CooldownUntilMs<0||s.ServerTimeMs<0||
             !Text(s.PendingCastId,128)||s.PendingImpactAtMs<0||s.LastEventId<0||s.Events is null||s.Events.Count>128||s.RabbitTargets is null||s.RabbitTargets.Count is not(0 or 10))return false;
+        if(s.LearnedSkills is not null&&(!BothSkills(s.LearnedSkills)||!Ordinary(s)))return false;
         if(!s.Enabled)return !s.IsolatedQaProfile&&s.Target is null&&s.CompatibilityPolicy==""&&s.Events.Count==0&&s.LastEventId==0&&s.PendingCastId==""&&s.PendingImpactAtMs==0&&s.RabbitTargets.Count==0;
         if(s.IsolatedQaProfile&&s.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract)return false;
         if(s.NextCastSequence<=0||(!s.IsolatedQaProfile&&!Ordinary(s))||s.Revision<=0||s.PlayerRevision<=0||s.MaxHp<=0||s.Gas is null or >10||s.MaxGas!=10||s.SkillId!=35||(Whole(s.CompatibilityPolicy)?s.SkillLevel is <1 or >7:s.SkillLevel!=1||s.CompatibilityPolicy!=ActiveSkillVisualAdapter.Contract)||s.Target is not{} t)return false;
@@ -81,7 +90,7 @@ internal static class ActiveSkillEnvelope
         {
             if(e is null)return false;
             var eventTarget=TargetFor(s,e.RabbitTarget);
-            if(eventTarget is null||!Valid(e)||e.CompatibilityPolicy!=s.CompatibilityPolicy||(!Whole(s.CompatibilityPolicy)&&e.SkillLevel!=s.SkillLevel)||e.HpBefore>eventTarget.MaxHp||e.PlayerRevision>s.PlayerRevision||e.EventId<=previous||e.EventId>s.LastEventId||e.Revision>s.Revision||e.CasterId!=s.CharacterId||e.CasterGeneration!=s.Generation||!SameTarget(e,eventTarget))return false;
+            if(eventTarget is null||!Valid(e)||!Owns(s,e.RootSkillId)||e.CompatibilityPolicy!=s.CompatibilityPolicy||(!Whole(s.CompatibilityPolicy)&&e.SkillLevel!=s.SkillLevel)||e.HpBefore>eventTarget.MaxHp||e.PlayerRevision>s.PlayerRevision||e.EventId<=previous||e.EventId>s.LastEventId||e.Revision>s.Revision||e.CasterId!=s.CharacterId||e.CasterGeneration!=s.Generation||!SameTarget(e,eventTarget))return false;
             previous=e.EventId;
         }
         if((s.PendingCastId.Length==0)!=(s.PendingImpactAtMs==0))return false;
@@ -90,7 +99,7 @@ internal static class ActiveSkillEnvelope
             var pending=s.Events.Where(e=>e.CastId==s.PendingCastId).ToArray();
             var starts=pending.Where(e=>e.Kind=="Cast").ToArray();
             var pendingTarget=starts.Length==1?TargetFor(s,starts[0].RabbitTarget):null;
-            if(pendingTarget is null||pendingTarget.Lifecycle!="alive"||s.NextCastSequence<=1||s.PendingCastId!=$"35-{s.CharacterId}-{s.Generation}-{s.NextCastSequence-1}"||starts.Length!=1||
+            if(pendingTarget is null||pendingTarget.Lifecycle!="alive"||s.NextCastSequence<=1||starts.Length!=1||s.PendingCastId!=$"{starts[0].RootSkillId}-{s.CharacterId}-{s.Generation}-{s.NextCastSequence-1}"||
                 starts[0].GasAfter!=s.Gas||s.PendingImpactAtMs<=starts[0].ServerTimeMs)return false;
             if(Whole(s.CompatibilityPolicy))
             {
@@ -127,6 +136,8 @@ internal static class ActiveSkillEnvelope
     {
         if(!Valid(current)||current.CharacterId!=character||current.Generation!=generation)return false;
         if(previous is null)return true;
+        if(previous.LearnedSkills is not null&&!BothSkills(current.LearnedSkills))return false;
+        if(previous.LearnedSkills is null&&current.LearnedSkills is not null&&(current.Revision<=previous.Revision||current.PlayerRevision<=previous.PlayerRevision||current.PositionRevision<=previous.PositionRevision))return false;
         if(current.IsolatedQaProfile!=previous.IsolatedQaProfile||current.MovementSession!=previous.MovementSession||current.PositionRevision<previous.PositionRevision)return false;
         if(current.Revision<previous.Revision||current.PlayerRevision<previous.PlayerRevision||current.LastEventId<previous.LastEventId||current.ServerTimeMs<previous.ServerTimeMs||current.CooldownUntilMs<previous.CooldownUntilMs)return false;
         if(current.Target is{} t&&previous.Target is{} old&&(t.EntityId!=old.EntityId||t.Generation!=old.Generation||t.Revision<old.Revision||t.Hp>old.Hp))return false;

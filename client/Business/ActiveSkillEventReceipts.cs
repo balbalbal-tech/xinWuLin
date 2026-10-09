@@ -35,7 +35,7 @@ internal sealed class ActiveSkillEventReceipts
             _casts.Add(e.CastId,e);_lastEvent[e.CastId]=e.EventId;return true;
         }
         if(!_casts.TryGetValue(e.CastId,out var cast)||e.EventId<=_lastEvent[e.CastId]||e.TargetId!=cast.TargetId||e.TargetGeneration!=cast.TargetGeneration||
-            e.RabbitTarget!=cast.RabbitTarget||e.PlayerRevision<cast.PlayerRevision||e.CasterId!=cast.CasterId||e.CasterGeneration!=cast.CasterGeneration||e.CompatibilityPolicy!=cast.CompatibilityPolicy||!whole&&e.SkillLevel!=cast.SkillLevel)return false;
+            e.RootSkillId!=cast.RootSkillId||e.RabbitTarget!=cast.RabbitTarget||e.PlayerRevision<cast.PlayerRevision||e.CasterId!=cast.CasterId||e.CasterGeneration!=cast.CasterGeneration||e.CompatibilityPolicy!=cast.CompatibilityPolicy||!whole&&e.SkillLevel!=cast.SkillLevel)return false;
         if(e.Kind=="FetterExpired")
         {
             if(e.HpBefore!=hp||e.HpAfter!=hp)return false;
@@ -44,7 +44,7 @@ internal sealed class ActiveSkillEventReceipts
         if(whole&&(e.Kind is "Completed" or "Interrupted")&&e.SkillLevel!=cast.SkillLevel)return false;
         if(_completed.Contains(e.CastId)||(_stopped.Contains(e.CastId)||_dead.Contains(e.CastId))&&e.Kind!="Completed")return false;
         bool awaiting=_latestDamage.TryGetValue(e.CastId,out var latest)&&!_hurt.Contains(latest);
-        bool child=e.StageSkillId is 177 or 178;
+        bool child=e.StageSkillId!=cast.RootSkillId;
         if(whole&&(e.Kind is "Damage" or "Hurt" or "Death" or "Miss"))
         {
             if(child&&_children.GetValueOrDefault(e.CastId)!=(e.StageSkillId,e.SkillLevel)||!child&&(_children.ContainsKey(e.CastId)||e.SkillLevel!=cast.SkillLevel))return false;

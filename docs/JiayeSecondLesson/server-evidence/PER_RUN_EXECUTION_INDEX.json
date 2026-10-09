@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "hostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "sourceBindingCount": 820,
+  "runs": [
+    {
+      "name": "LuohanWholeHost",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/LuohanWholeHost-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/LuohanWholeHost-result.json",
+      "assertions": 643,
+      "passed": true
+    },
+    {
+      "name": "AtomicWholeTransition",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/AtomicWholeTransition-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/AtomicWholeTransition-result.json",
+      "assertions": 5675,
+      "passed": true
+    },
+    {
+      "name": "WholeLifecycleTransition",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleTransition-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleTransition-result.json",
+      "assertions": 4567,
+      "passed": true
+    },
+    {
+      "name": "RabbitDamagePolicy",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/RabbitDamagePolicy-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/RabbitDamagePolicy-result.json",
+      "assertions": 337,
+      "passed": true
+    },
+    {
+      "name": "OrdinaryCombatPolicy",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/OrdinaryCombatPolicy-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/OrdinaryCombatPolicy-result.json",
+      "assertions": 229,
+      "passed": true
+    },
+    {
+      "name": "WholeLifecycleRegressionProbes-dirty",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-dirty-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-dirty-result.json",
+      "assertions": 2,
+      "passed": true
+    },
+    {
+      "name": "WholeLifecycleRegressionProbes-issuer",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-issuer-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-issuer-result.json",
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "name": "WholeLifecycleRegressionProbes-notice",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-notice-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-notice-result.json",
+      "assertions": 4,
+      "passed": true
+    },
+    {
+      "name": "WholeLifecycleRegressionProbes-postreplace",
+      "phase": "focused",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-postreplace-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-postreplace-result.json",
+      "assertions": 3,
+      "passed": true
+    },
+    {
+      "name": "OrdinaryCombatHost",
+      "phase": "compatibility",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatHost-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatHost-result.json",
+      "assertions": 1062,
+      "passed": true
+    },
+    {
+      "name": "LiveRabbitHost",
+      "phase": "compatibility",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitHost-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitHost-result.json",
+      "assertions": 4095,
+      "passed": true
+    },
+    {
+      "name": "OrdinaryCombatClientWire",
+      "phase": "compatibility",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatClientWire-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatClientWire-result.json",
+      "assertions": 112,
+      "passed": true
+    },
+    {
+      "name": "LiveRabbitClientWire",
+      "phase": "compatibility",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitClientWire-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitClientWire-result.json",
+      "assertions": 100,
+      "passed": true
+    },
+    {
+      "name": "LiveRabbitLegacyWire",
+      "phase": "compatibility",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitLegacyWire-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitLegacyWire-result.json",
+      "assertions": 7,
+      "passed": true
+    },
+    {
+      "name": "ActiveSkillCooldown",
+      "phase": "compatibility",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/ActiveSkillCooldown-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/ActiveSkillCooldown-result.json",
+      "assertions": 38,
+      "passed": true
+    },
+    {
+      "name": "JiayeLegacyWire",
+      "phase": "jiaye",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeLegacyWire-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeLegacyWire-result.json",
+      "assertions": 11,
+      "passed": true
+    },
+    {
+      "name": "JiayeSecondLesson",
+      "phase": "jiaye",
+      "execution": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeSecondLesson-execution.json",
+      "result": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeSecondLesson-result.json",
+      "assertions": 3705,
+      "passed": true
+    }
+  ],
+  "projection": "Historical17-run execution index. Native-instance identities are private aliases. Referenced normalized public executions have new public hashes; exact generated result bytes retained."
+}

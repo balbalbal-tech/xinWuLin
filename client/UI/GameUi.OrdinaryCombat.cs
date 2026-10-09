@@ -7,8 +7,13 @@ public partial class GameUi
 {
     public event Action? OrdinarySkillsOpenRequested,OrdinaryCombatLearnRequested,OrdinaryCombatCastRequested;
     public event Action<StarterStoryMenu>? OrdinaryCombatLessonRequested;
+    public event Action<StarterStoryMenu,int>? OrdinaryCombatSkillLessonRequested;
+    public event Action<int>? OrdinaryCombatSkillCastRequested;
     private SourcePrefabView? _ordinarySkillBar,_ordinarySkillPanel;
-    private Control? _ordinarySkillSlot;
+    private Control? _ordinarySkillSlot,_ordinaryJiayeSlot;
+    private readonly List<Button> _ordinaryJiayeButtons=[];
+    private readonly List<Control> _ordinaryExtraSkillRows=[];
+    private int _ordinaryDetailSkill=35;
     private readonly List<Button> _ordinarySkillButtons=[];
     private OrdinaryCombatState? _ordinaryCombatUi;
     private bool _ordinarySkillOwned,_ordinarySkillCanCast;
@@ -22,7 +27,7 @@ public partial class GameUi
         _ordinarySkillBar=SourcePrefabView.Create(_page,"LegacyMainWindow");
         // The UGUI MainWindow has no authored skill slots. Retain this exact
         // original NGUI slot and ancestor transforms, never a second HUD.
-        _ordinarySkillBar.RetainOnlySubtree("BaseSkill1");
+        _ordinarySkillBar.RetainOnlySubtrees("BaseSkill1","BaseSkill2");
         _ordinarySkillSlot=_ordinarySkillBar.Object("BaseSkill1")!;
         _ordinarySkillSlot.Name="OrdinaryCombatSourceSlot";
         foreach(var (_,button) in _ordinarySkillBar.Buttons())button.Disabled=true;
@@ -36,11 +41,24 @@ public partial class GameUi
             _ordinarySkillButtons.Add(button);
         }
         _ordinarySkillSlot.Visible=false;
+        _ordinaryJiayeSlot=_ordinarySkillBar.Object("BaseSkill2")!;
+        _ordinaryJiayeSlot.Name="OrdinaryCombatSourceSlot36";
+        foreach(string name in new[]{"SpellJoyStick","$OnClicksfx","$SpellCD","BackGround"})VisibleIn(_ordinaryJiayeSlot,name,false);
+        SpriteIn(_ordinaryJiayeSlot,"$Icon",SourceIcons.Get("UI_Skill:jia_ye_tui"));
+        _ordinaryJiayeButtons.Clear();
+        foreach(var button in Tree(_ordinaryJiayeSlot).OfType<Button>())
+        {
+            button.Name="OrdinaryCombatCast36_"+_ordinaryJiayeButtons.Count;
+            button.MouseFilter=MouseFilterEnum.Stop;button.Pressed+=()=>{if(OrdinaryCombatCastEnabled&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36))OrdinaryCombatSkillCastRequested?.Invoke(36);};
+            _ordinaryJiayeButtons.Add(button);
+        }
+        _ordinaryJiayeSlot.Visible=false;
     }
     public void ObserveOrdinaryCombat(OrdinaryCombatState? state)
     {
         _ordinaryCombatUi=state;_ordinarySkillOwned=OrdinaryCombatEnvelope.Owned(state);
         if(_ordinarySkillSlot is {} slot&&GodotObject.IsInstanceValid(slot))slot.Visible=_ordinarySkillOwned;
+        if(_ordinaryJiayeSlot is {} jiaye&&GodotObject.IsInstanceValid(jiaye))jiaye.Visible=OrdinaryCombatEnvelope.Learned(state,36);
         // Existing isolated verification controls remain available on old hosts.
         // An explicit ordinary service snapshot removes them from ordinary play.
         if(state?.Enabled==true)
@@ -70,6 +88,8 @@ public partial class GameUi
         TextIn(page,"$info",_ordinarySkillOwned?"武功 · 本地教学":empty);
         if(SourcePrefabView.ChildNamed(page,"$skillGrid?") is {} grid&&p.GridTemplate(grid) is {} row)
         {
+            foreach(var extra in _ordinaryExtraSkillRows){if(GodotObject.IsInstanceValid(extra)){extra.GetParent()?.RemoveChild(extra);extra.QueueFree();}}
+            _ordinaryExtraSkillRows.Clear();
             row.Visible=_ordinarySkillOwned;
             if(_ordinarySkillOwned)
             {
@@ -78,11 +98,32 @@ public partial class GameUi
                 if(FirstButton(row)is {} b)
                 {
                     b.Name="OrdinaryCombatOwned35";b.Disabled=false;b.TooltipText="服务器已学习 GS35 · 原客户端11069 · 原图标30089\nNEW学习与技能栏适配；177/178仅逻辑阶段，子特效待恢复";
-                    if(!b.HasMeta("ordinary_bound")){b.SetMeta("ordinary_bound",true);b.Pressed+=()=>{VisibleIn(page,"$Tips",true);};}
+                    if(!b.HasMeta("ordinary_bound")){b.SetMeta("ordinary_bound",true);b.Pressed+=()=>{_ordinaryDetailSkill=35;RenderOrdinarySkillDetail(p,page);};}
                 }
             }
         }
+        if(OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&SourcePrefabView.ChildNamed(page,"$skillGrid?") is {} extraGrid&&p.GridTemplate(extraGrid) is {} template)
+        {
+            var secondRow=p.CloneSubtree(template,extraGrid);_ordinaryExtraSkillRows.Add(secondRow);
+            // Original UIGrid's source cell extent owns placement of the second row.
+            var cell=p.GridCell(extraGrid);secondRow.Position=template.Position+new Vector2(0,cell.Y);
+            TextIn(secondRow,"$skillName","迦叶腿 · 1级");TextIn(secondRow,"$skillInfo","NEW第二课 · 已保存\n点击查看，原技能栏施放");
+            SpriteIn(secondRow,"$skillIcon",SourceIcons.Get("UI_Skill:jia_ye_tui"));
+            if(FirstButton(secondRow) is {} button){button.Name="OrdinaryCombatOwned36";button.Disabled=false;button.Pressed+=()=>{_ordinaryDetailSkill=36;RenderOrdinarySkillDetail(p,page);};button.TooltipText="GS36 · 原客户端11070 · 原图标30098\nNEW免费第二课；179/180仅逻辑阶段";}
+        }
+        if(_ordinaryDetailSkill==36&&!OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36))_ordinaryDetailSkill=35;
+        RenderOrdinarySkillDetail(p,page);
+    }
+    private void RenderOrdinarySkillDetail(SourcePrefabView p,Control page)
+    {
         VisibleIn(page,"$Tips",_ordinarySkillOwned);
+        if(_ordinaryDetailSkill==36)
+        {
+            TextIn(page,"$SpellName","迦叶腿");TextIn(page,"$SpellUseLevel","1级 · 已学习");
+            TextIn(page,"$SpellDesc","NEW免费第二课\n选中目标后，点击迦叶腿图标。");
+            TextIn(page,"$SpellDetail","男性体型1 · 原腿法动作\n36主段：原受击效果与音效\n179/180：仅逻辑阶段\n与罗汉拳共用怒气和冷却\n每次消耗1，学习不补充怒气");
+            ReflowOrdinarySkillDetails(p,page);return;
+        }
         TextIn(page,"$SpellName","罗汉拳");TextIn(page,"$SpellUseLevel","1级 · 已学习");
         TextIn(page,"$SpellDesc","NEW本地教学\n选中目标后，点击技能栏施放。");
         TextIn(page,"$SpellDetail","男性体型1 · 原动作\n35主段：原动作与受击效果\n177/178：仅逻辑阶段\n子技能特效尚未绑定\nNEW练习怒气：每次消耗1\n练习怒气不会自动补充");
@@ -134,23 +175,37 @@ public partial class GameUi
         {cd.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;cd.QueueRedraw();}
         foreach(var button in _ordinarySkillButtons){button.Disabled=!canCast;button.TooltipText=slot.TooltipText;}
         if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon") is {} icon)icon.Modulate=canCast?Colors.White:new Color(.45f,.45f,.45f,1);
+        if(_ordinaryJiayeSlot is {} jiaye&&GodotObject.IsInstanceValid(jiaye))
+        {
+            bool owned=OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36);
+            bool available=owned&&canCast&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
+            jiaye.Visible=owned;jiaye.TooltipText=OrdinaryCombatText.Replace("罗汉拳1级","迦叶腿1级")+"\nNEW第二课 · 与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";
+            TextIn(jiaye,"$level","1");TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");VisibleIn(jiaye,"$SpellCD",remaining>0);
+            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;mask.QueueRedraw();}
+            foreach(var button in _ordinaryJiayeButtons){button.Disabled=!available;button.TooltipText=jiaye.TooltipText;}
+            if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$Icon") is {} picture)picture.Modulate=available?Colors.White:new Color(.45f,.45f,.45f,1);
+        }
     }
-    public void ShowOrdinaryCombatLesson(StarterStoryMenu menu,OrdinaryCombatState? state,bool busy,string notice)
+    public void ShowOrdinaryCombatLesson(StarterStoryMenu menu,OrdinaryCombatState? state,bool busy,string notice,int lessonSkillId=35)
     {
         if(Page!="adventure")return;
         _starterMenu=menu;_starterBusy=busy;
         string text="罗汉拳基础练习（NEW本地教学）\n完成基础训练后可免费学习1级，仅当前男性体型1。此教学不加入门派，也不替代原少林学习路线。\n"+notice;
+        if(lessonSkillId==36)text="迦叶腿第二课（NEW免费本地教学）\n需完成基础训练并已学罗汉拳1级，仅当前男性体型1。学习不补充怒气。本课不替代原少林等级、经验和银两条件。\n"+notice;
         var options=new List<(string Text,string Name,Action Action,bool Available)>();
-        if(OrdinaryCombatEnvelope.Owned(state))options.Add(("查看已学武功","OrdinaryCombatViewOwned",()=>OrdinarySkillsOpenRequested?.Invoke(),true));
-        else options.Add(("学习罗汉拳1级（免费）","OrdinaryCombatLearn",()=>OrdinaryCombatLearnRequested?.Invoke(),!busy&&state is {CanLearn:true,Saved:true}));
+        if(OrdinaryCombatEnvelope.Learned(state,lessonSkillId))options.Add(("查看已学武功","OrdinaryCombatViewOwned",()=>OrdinarySkillsOpenRequested?.Invoke(),true));
+        else options.Add((lessonSkillId==36?"学习迦叶腿1级（免费）":"学习罗汉拳1级（免费）",lessonSkillId==36?"OrdinaryCombatLearn36":"OrdinaryCombatLearn",()=>OrdinaryCombatLearnRequested?.Invoke(),!busy&&state is {CanLearn:true,Saved:true}&&state.OfferedSkillId==(lessonSkillId==36?36:null)));
         options.Add(("离开","OrdinaryCombatLessonClose",CloseModal,true));
         RenderStarterDialogue(menu,text,options);
     }
     public void ResetOrdinaryCombatUi()
     {
         if(_ordinarySkillSlot is {} slot&&GodotObject.IsInstanceValid(slot))slot.Visible=false;
+        if(_ordinaryJiayeSlot is {} jiaye&&GodotObject.IsInstanceValid(jiaye))jiaye.Visible=false;
+        foreach(var button in _ordinaryJiayeButtons.Where(GodotObject.IsInstanceValid))button.Disabled=true;
+        _ordinaryJiayeButtons.Clear();_ordinaryExtraSkillRows.Clear();_ordinaryDetailSkill=35;
         foreach(var button in _ordinarySkillButtons.Where(GodotObject.IsInstanceValid))button.Disabled=true;
         _ordinaryCombatUi=null;_ordinarySkillOwned=_ordinarySkillCanCast=false;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;_ordinarySkillButtons.Clear();
-        _ordinarySkillBar=null;_ordinarySkillSlot=null;_ordinarySkillPanel=null;OrdinaryCombatText="";
+        _ordinarySkillBar=null;_ordinarySkillSlot=_ordinaryJiayeSlot=null;_ordinarySkillPanel=null;OrdinaryCombatText="";
     }
 }

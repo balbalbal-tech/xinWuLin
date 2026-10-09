@@ -1,0 +1,10 @@
+{
+  "Id": "new-gs36-rabbit-hit1-anchor-v1",
+  "Effect": "sfx_sl_skr3010_hit",
+  "Model": "res://assets/characters/monster_10025.gltf",
+  "Socket": "$hit/1",
+  "CoordinateSpace": "world-aligned-effect-root-local-unit-scale",
+  "RootTranslation": [0, -0.30000004, 0.208],
+  "Derivation": "NEW rabbit-only renderer adaptation: negate GS36 first and third original emitters' reflected local position (0,0.30000004,-0.208). Their mesh origins then coincide with the actual original monster10025 $hit/1. The second emitter retains its authored relative difference (0.133,0.07499996,-0.068). No GS35 offset, source scale change or per-burst recentering is used.",
+  "Limitations": "A Godot port presentation adjustment, not native Unity parity. Restricted to exact loaded monster10025, named $hit/1, unchanged ancestor identity, unit orthonormal transforms and the existing60-degree projection. Unsupported transforms retire the effect. Practice retains raw GS36 placement."
+}

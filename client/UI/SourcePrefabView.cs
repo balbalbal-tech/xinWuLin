@@ -178,13 +178,14 @@ public partial class SourcePrefabView : Control
     public static Control? ChildNamed(Control root,string name)=>Descendants(root).FirstOrDefault(c=>c.HasMeta("unity_name")&&c.GetMeta("unity_name").AsString()==name);
     public static T? ChildComponent<T>(Control root,string name)where T:Control=>ChildNamed(root,name)?.GetChildren().OfType<T>().FirstOrDefault();
     public JsonElement SerializedNode(Control node)=>_data[node.GetMeta("unity_file_id").AsString()];
-    public void RetainOnlySubtree(string name)
+    public void RetainOnlySubtree(string name)=>RetainOnlySubtrees(name);
+    public void RetainOnlySubtrees(params string[] names)
     {
-        var root=Object(name)??throw new InvalidDataException("source_subtree_missing:"+name);
-        var retained=Descendants(root).Append(root).ToHashSet();
-        for(Node? n=root.GetParent();n is Control c;n=n.GetParent())retained.Add(c);
+        var roots=names.Select(name=>Object(name)??throw new InvalidDataException("source_subtree_missing:"+name)).ToArray();
+        var retained=roots.SelectMany(root=>Descendants(root).Append(root)).ToHashSet();
+        foreach(var root in roots)for(Node? n=root.GetParent();n is Control c;n=n.GetParent())retained.Add(c);
         foreach(var obj in _objects.Values)if(!retained.Contains(obj))obj.Visible=false;
-        for(Node? n=root;n is Control c&&n!=this;n=n.GetParent())c.Visible=true;
+        foreach(var root in roots)for(Node? n=root;n is Control c&&n!=this;n=n.GetParent())c.Visible=true;
     }
     public void ShowRoot(){foreach(var c in _objects.Values)if(c.GetParent()==_canvas)c.Visible=true;}
     public void SetVisible(string name,bool visible){if(Object(name)is {} c)c.Visible=visible;}

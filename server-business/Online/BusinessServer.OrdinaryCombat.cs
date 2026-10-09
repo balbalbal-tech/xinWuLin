@@ -12,7 +12,7 @@ public sealed partial class BusinessServer
     private readonly bool _ordinaryCombatEnabled;
     private bool _ordinaryCombatFaulted;
     private sealed record CombatLessonContact(uint CharacterId,int Generation,long Owner,string MovementSession,long PositionRevision,
-        long ActorRevision,long PlayerRevision,string Token,long Expires,long Started);
+        long ActorRevision,long PlayerRevision,string Token,long Expires,long Started,int SkillId=35);
     private readonly Dictionary<long,CombatLessonContact> _combatLessonContacts=[];
     private static bool OrdinaryCombatOpcode(ushort op)=>op is OrdinaryCombatOp.StateRequest or OrdinaryCombatOp.Open or OrdinaryCombatOp.Learn;
     private bool OrdinaryCombatOwner(Peer peer,out uint id)
@@ -61,11 +61,12 @@ public sealed partial class BusinessServer
         var contact=_combatLessonContacts.GetValueOrDefault(peer.Id);
         bool valid=contact is not null&&contact.CharacterId==id&&contact.Generation==a.Generation&&contact.Expires>Now&&_time.GetElapsedTime(contact.Started,_time.GetTimestamp()).TotalSeconds is >=0 and <60&&
             contact.MovementSession==move?.Session&&contact.PositionRevision==move?.PositionRevision&&contact.ActorRevision==a.Revision&&contact.PlayerRevision==p.Revision;
-        string code=owned?"ordinary_combat_already_learned":OrdinaryCombatAdmission(peer,true);
+        bool second=owned&&learned!.SecondLesson is null;bool selectedSecond=second&&valid&&contact!.SkillId==36;
+        string code=owned&&!selectedSecond?"ordinary_combat_already_learned":OrdinaryCombatAdmission(peer,true);
         return new(){CharacterId=id,Generation=a.Generation,ActorRevision=a.Revision,PlayerRevision=p.Revision,Enabled=_ordinaryCombatEnabled,Saved=AllBusinessSaved,
-            CanLearn=!owned&&valid&&code.Length==0,Code=code,PolicyId=OrdinaryCombatTrainingPolicy.Id,CombatNamespace=OrdinaryCombatTrainingPolicy.Namespace,
-            Provenance=OrdinaryCombatTrainingPolicy.Provenance,MovementSession=move?.Session??"",PositionRevision=move?.PositionRevision??0,
-            LearningToken=valid&&!owned?contact!.Token:"",ContactExpiresUnixMs=valid?contact!.Expires:0,
+            CanLearn=(!owned||selectedSecond)&&valid&&code.Length==0,OfferedSkillId=second?36:null,Code=code,PolicyId=OrdinaryCombatTrainingPolicy.Id,CombatNamespace=OrdinaryCombatTrainingPolicy.Namespace,
+            Provenance=OrdinaryCombatTrainingPolicy.Provenance+(learned?.SecondLesson is null?"":" "+SecondCombatLessonPolicy.Provenance),MovementSession=move?.Session??"",PositionRevision=move?.PositionRevision??0,
+            LearningToken=valid&&(!owned||selectedSecond)?contact!.Token:"",ContactExpiresUnixMs=valid?contact!.Expires:0,
             Learned=owned?learned!.Learned.Values.OrderBy(x=>x.Id).ToArray():[],Combat=owned?ActiveSkillView(peer,id):null};
     }
     private void HandleOrdinaryCombat(Peer peer,Packet packet,string requestId)
@@ -75,13 +76,14 @@ public sealed partial class BusinessServer
         bool accepted=false,replay=false;string code;
         if(packet.Opcode==OrdinaryCombatOp.Open)
         {
-            var r=Read<OrdinaryCombatOpenRequest>(packet);code=OrdinaryCombatAdmission(peer,true);
+            var r=Read<OrdinaryCombatOpenRequest>(packet);code=r.LessonSkillId is not(null or 36)?"ordinary_combat_lesson_unsupported":OrdinaryCombatAdmission(peer,true);
             if(code.Length==0&&OrdinaryCombatOwner(peer,out uint id))
             {
                 var p=_store.State.AdventurePlayers[id];var a=_store.State.Gameplay.Actors[id];var m=_adventureMovement!.State(id,peer.Id)!;
                 if(r.Generation!=a.Generation||r.MovementSession!=m.Session||r.PositionRevision!=m.PositionRevision)code="ordinary_combat_contact_fence_stale";
-                else if(_store.State.ActiveSkills.ContainsKey(id))code="ordinary_combat_already_learned";
-                else{_combatLessonContacts[peer.Id]=new(id,a.Generation,peer.Id,m.Session,m.PositionRevision,a.Revision,p.Revision,Convert.ToHexString(RandomNumberGenerator.GetBytes(OrdinaryCombatContract.LearningTokenBytes)).ToLowerInvariant(),checked(Now+60000),_time.GetTimestamp());accepted=true;}
+                else if(r.LessonSkillId==36&&(!_store.State.ActiveSkills.TryGetValue(id,out var first)||first.OrdinaryTraining is null||!SecondCombatLessonPolicy.OwnershipValid(first)))code="ordinary_combat_first_lesson_required";
+                else if(r.LessonSkillId==36&&_store.State.ActiveSkills[id].SecondLesson is not null||r.LessonSkillId is null&&_store.State.ActiveSkills.ContainsKey(id))code="ordinary_combat_already_learned";
+                else{_combatLessonContacts[peer.Id]=new(id,a.Generation,peer.Id,m.Session,m.PositionRevision,a.Revision,p.Revision,Convert.ToHexString(RandomNumberGenerator.GetBytes(OrdinaryCombatContract.LearningTokenBytes)).ToLowerInvariant(),checked(Now+60000),_time.GetTimestamp(),r.LessonSkillId??35);accepted=true;}
             }
         }
         else
@@ -95,6 +97,8 @@ public sealed partial class BusinessServer
     }
     private (bool Accepted,bool Replay,string Code) LearnOrdinaryCombat(Peer peer,OrdinaryCombatLearnRequest r)
     {
+        if(r.LessonSkillId==36)return LearnSecondCombatLesson(peer,r);
+        if(r.LessonSkillId is not null)return(false,false,"ordinary_combat_lesson_unsupported");
         if(!OrdinaryCombatOwner(peer,out uint id))return(false,false,"ordinary_combat_owner_required");
         var p=_store.State.AdventurePlayers[id];var a=_store.State.Gameplay.Actors[id];
         string hash=AdventureInitialPolicy.Digest(JsonSerializer.Serialize(r with{RequestId=""},BusinessStore.Json));
@@ -109,7 +113,7 @@ public sealed partial class BusinessServer
         if(r.Generation!=a.Generation||r.ExpectedActorRevision!=a.Revision||r.ExpectedPlayerRevision!=p.Revision)return(false,false,"ordinary_combat_revision_stale");
         var contact=_combatLessonContacts.GetValueOrDefault(peer.Id);var m=_adventureMovement!.State(id,peer.Id)!;
         if(contact is null||contact.CharacterId!=id||contact.Generation!=a.Generation||contact.Owner!=peer.Id||contact.Expires<=Now||_time.GetElapsedTime(contact.Started,_time.GetTimestamp()).TotalSeconds is <0 or >=60||
-            contact.Token!=r.LearningToken||contact.MovementSession!=r.MovementSession||r.MovementSession!=m.Session||
+            contact.SkillId!=35||contact.Token!=r.LearningToken||contact.MovementSession!=r.MovementSession||r.MovementSession!=m.Session||
             contact.PositionRevision!=r.PositionRevision||r.PositionRevision!=m.PositionRevision||contact.ActorRevision!=a.Revision||contact.PlayerRevision!=p.Revision)
             return(false,false,"ordinary_combat_contact_expired");
         if(p.CombatResources is not null)return(false,false,"ordinary_combat_resource_owner_conflict");

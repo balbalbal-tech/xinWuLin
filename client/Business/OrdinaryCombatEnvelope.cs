@@ -9,35 +9,38 @@ internal static class OrdinaryCombatEnvelope
     internal const string Namespace=OrdinaryCombatContract.Namespace;
     private static bool Text(string? s,int length)=>s is not null&&s.Length<=length;
     internal static bool Token(string? s)=>s is {Length:OrdinaryCombatContract.TokenHexLength}&&s.All(Uri.IsHexDigit);
+    internal static bool Learned(OrdinaryCombatState? s,int skill)=>Owned(s)&&s!.Learned.Any(x=>x.Id==skill);
     internal static bool Owned(OrdinaryCombatState? s)=>s is {Enabled:true,Saved:true,PolicyId:Policy,CombatNamespace:Namespace}&&
-        s.Learned is {Count:1}&&s.Learned[0] is {Id:35,BaseLevel:1,EffectiveLevel:1};
+        s.Learned is {Count:>=1 and <=2}&&s.Learned[0] is {Id:35,BaseLevel:1,EffectiveLevel:1}&&(s.Learned.Count==1||ActiveSkillEnvelope.BothSkills(s.Learned));
     internal static bool Valid(OrdinaryCombatState s)
     {
         if(s.Version!=1||s.CharacterId==0||s.Generation<=0||s.ActorRevision<0||s.PlayerRevision<0||s.PositionRevision<0||
             !Text(s.RequestId,128)||!Text(s.Code,256)||!Text(s.Provenance,4096)||!Text(s.PolicyId,128)||!Text(s.CombatNamespace,128)||
             s.ContactKey!="martial-teacher"||!Text(s.MovementSession,64)||!Text(s.LearningToken,64)||s.ContactExpiresUnixMs<0||
-            s.Learned is null||s.Learned.Count>1||s.Learned.Any(x=>x is not {Id:35,BaseLevel:1,EffectiveLevel:1}))return false;
-        if(!s.Enabled)return !s.CanLearn&&s.Learned.Count==0&&s.Combat is null&&s.LearningToken.Length==0;
+            s.Learned is null||s.Learned.Count>2||s.Learned.Count==1&&s.Learned[0] is not {Id:35,BaseLevel:1,EffectiveLevel:1}||s.Learned.Count==2&&!ActiveSkillEnvelope.BothSkills(s.Learned)||s.OfferedSkillId is not(null or 36)||s.OfferedSkillId==36&&s.Learned.Count!=1)return false;
+        if(!s.Enabled)return !s.CanLearn&&s.Learned.Count==0&&s.Combat is null&&s.LearningToken.Length==0&&s.OfferedSkillId is null;
         if(s.PolicyId!=Policy||s.CombatNamespace!=Namespace||s.MovementSession.Length!=OrdinaryCombatContract.MovementSessionHexLength||!s.MovementSession.All(Uri.IsHexDigit))return false;
         if((s.LearningToken.Length==0)!=(s.ContactExpiresUnixMs==0)||s.LearningToken.Length>0&&!Token(s.LearningToken))return false;
-        if(s.CanLearn&&(!s.Saved||s.Learned.Count!=0||!Token(s.LearningToken)))return false;
+        if(s.CanLearn&&(!s.Saved||(s.OfferedSkillId==36?s.Learned.Count!=1:s.Learned.Count!=0)||!Token(s.LearningToken)))return false;
         if(s.Combat is {} c&&(!ActiveSkillEnvelope.Valid(c)||!ActiveSkillEnvelope.Ordinary(c)||c.RequestId!=""||c.CharacterId!=s.CharacterId||
-            c.Generation!=s.Generation||c.MovementSession!=s.MovementSession||c.PositionRevision!=s.PositionRevision||s.Learned.Count!=1))return false;
+            c.Generation!=s.Generation||c.MovementSession!=s.MovementSession||c.PositionRevision!=s.PositionRevision||s.Learned.Count==0||(s.Learned.Count==2?!ActiveSkillEnvelope.BothSkills(c.LearnedSkills):c.LearnedSkills is not null)))return false;
         return s.Learned.Count==0?s.Combat is null:s.Combat is not null;
     }
     internal static bool Follows(OrdinaryCombatState s,OrdinaryCombatState? old,uint character,int generation,string movement,long position)
     {
         if(!Valid(s)||s.CharacterId!=character||s.Generation!=generation||s.Enabled&&(s.MovementSession!=movement||s.PositionRevision!=position))return false;
         if(old is null)return true;
+        if(old.Learned.Any(x=>!s.Learned.Contains(x))||s.Learned.Count>old.Learned.Count&&(s.ActorRevision<=old.ActorRevision||s.PlayerRevision<=old.PlayerRevision))return false;
         if(s.ActorRevision<old.ActorRevision||s.PlayerRevision<old.PlayerRevision)return false;
         if(s.ActorRevision==old.ActorRevision&&s.PlayerRevision==old.PlayerRevision&&!s.Learned.SequenceEqual(old.Learned))return false;
         return true;
     }
     private static bool Shape(JsonElement s)
     {
-        if(!AdventureEnvelope.Object(s,"version","requestId","characterId","generation","actorRevision","playerRevision","enabled","saved","canLearn","code","policyId","combatNamespace","provenance","contactKey","learningToken","contactExpiresUnixMs","movementSession","positionRevision","learned","combat"))return false;
+        if(!ActiveSkillEnvelope.OptionalObject(s,["offeredSkillId"],"version","requestId","characterId","generation","actorRevision","playerRevision","enabled","saved","canLearn","code","policyId","combatNamespace","provenance","contactKey","learningToken","contactExpiresUnixMs","movementSession","positionRevision","learned","combat"))return false;
+        if(s.TryGetProperty("offeredSkillId",out var offered)&&(!offered.TryGetInt32(out int id)||id!=36))return false;
         var learned=s.GetProperty("learned");var combat=s.GetProperty("combat");
-        return learned.ValueKind==JsonValueKind.Array&&learned.GetArrayLength()<=1&&learned.EnumerateArray().All(x=>AdventureEnvelope.Object(x,"id","baseLevel","effectiveLevel"))&&
+        return learned.ValueKind==JsonValueKind.Array&&learned.GetArrayLength()<=2&&learned.EnumerateArray().All(x=>AdventureEnvelope.Object(x,"id","baseLevel","effectiveLevel"))&&
             (combat.ValueKind==JsonValueKind.Null||ActiveSkillEnvelope.StateShape(combat));
     }
     internal static bool TryRead(Packet p,out OrdinaryCombatState? state,out OrdinaryCombatReply? reply)

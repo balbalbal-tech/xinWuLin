@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "name": "JiayeLegacyWire",
+  "phase": "after-execution",
+  "startedUtc": "2026-10-08T20:07:21.804905+00:00",
+  "assembly": "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.dll",
+  "canonicalHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "testHostSha256": null,
+  "native": {
+    "alias": "caller-verified-reconstructed-native-library",
+    "historicalBeforeAfterHashEqualityVerified": true,
+    "hashAndInstanceValuesPublished": false
+  },
+  "before": [
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/FrozenPreJiayeWire.dll",
+      "sha256": "c78ba1f01ed3519bece8f25064d9945120d69d0fae34578df869b038aebe4ce1",
+      "bytes": 53760
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.deps.json",
+      "sha256": "b97952e86b1a4da1b465d210bfb58a9b3976ec59cedba8c74ea10a093dd328ff",
+      "bytes": 1561
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.dll",
+      "sha256": "7a62df0a040996da5a99dce03694e3a7fdf07e434c076c4d89c92d7ede3a9d2b",
+      "bytes": 12800
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    }
+  ],
+  "sourceBindingCount": 820,
+  "finishedUtc": "2026-10-08T20:07:21.994668+00:00",
+  "exitCode": 0,
+  "after": [
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/FrozenPreJiayeWire.dll",
+      "sha256": "c78ba1f01ed3519bece8f25064d9945120d69d0fae34578df869b038aebe4ce1",
+      "bytes": 53760
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.deps.json",
+      "sha256": "b97952e86b1a4da1b465d210bfb58a9b3976ec59cedba8c74ea10a093dd328ff",
+      "bytes": 1561
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.dll",
+      "sha256": "7a62df0a040996da5a99dce03694e3a7fdf07e434c076c4d89c92d7ede3a9d2b",
+      "bytes": 12800
+    },
+    {
+      "path": "tests/JiayeLegacyWire/bin/Debug/net8.0/JiayeLegacyWire.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    }
+  ],
+  "unchangedDuringRun": true,
+  "result": {
+    "name": "JiayeLegacyWire.json",
+    "sha256": "042f10fe6084454d82f5074bccc9baddaf09a7c76244d9c9091ca43e8e1914f0",
+    "bytes": 1479
+  },
+  "projection": "Public alias projection of historical execution. No test rerun during packet preparation. Source-generated managed assembly hashes retained; external native instance omitted."
+}

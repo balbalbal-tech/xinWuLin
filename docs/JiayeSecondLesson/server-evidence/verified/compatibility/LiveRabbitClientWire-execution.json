@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "LiveRabbitClientWire",
+  "phase": "after-execution",
+  "startedUtc": "2026-10-08T20:07:08.035680+00:00",
+  "assembly": "tests/LiveRabbitClientWire/bin/Debug/net8.0/LiveRabbitClientWire.Tests.dll",
+  "canonicalHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "testHostSha256": null,
+  "native": {
+    "alias": "caller-verified-reconstructed-native-library",
+    "historicalBeforeAfterHashEqualityVerified": true,
+    "hashAndInstanceValuesPublished": false
+  },
+  "before": [
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/LiveRabbitClientWire.Tests.deps.json",
+      "sha256": "f711b07934f609cbca88df3837e3f7a703e721b9b2ae9c5421286786773ad2c6",
+      "bytes": 829
+    },
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/LiveRabbitClientWire.Tests.dll",
+      "sha256": "49b9ff64629259088c64afd974730ac692d6d64027deffdc30e74f0d3225abc5",
+      "bytes": 108032
+    },
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/LiveRabbitClientWire.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    }
+  ],
+  "sourceBindingCount": 820,
+  "finishedUtc": "2026-10-08T20:07:08.290702+00:00",
+  "exitCode": 0,
+  "after": [
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/LiveRabbitClientWire.Tests.deps.json",
+      "sha256": "f711b07934f609cbca88df3837e3f7a703e721b9b2ae9c5421286786773ad2c6",
+      "bytes": 829
+    },
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/LiveRabbitClientWire.Tests.dll",
+      "sha256": "49b9ff64629259088c64afd974730ac692d6d64027deffdc30e74f0d3225abc5",
+      "bytes": 108032
+    },
+    {
+      "path": "tests/LiveRabbitClientWire/bin/Debug/net8.0/LiveRabbitClientWire.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    }
+  ],
+  "unchangedDuringRun": true,
+  "result": {
+    "name": "LiveRabbitClientWire.json",
+    "sha256": "8872276642530f3ed3e4a05070d7b9bf459f2c78b4161f50b6847b31eca10c60",
+    "bytes": 10736
+  },
+  "projection": "Public alias projection of historical execution. No test rerun during packet preparation. Source-generated managed assembly hashes retained; external native instance omitted."
+}

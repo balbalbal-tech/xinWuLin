@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "status": "final bound server, focused and unchanged legacy compatibility matrix passed",
+  "hostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "serverAssemblyBindingCount": 13,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "current": {
+    "legacyWire": 11,
+    "secondLessonTcp": 3705,
+    "old35WholeHost": 643,
+    "atomicWholeTransition": 5675,
+    "wholeLifecycleTransition": 4567,
+    "rabbitDamagePolicy": 337,
+    "ordinaryCombatPolicy": 229,
+    "lifecycleRegressionProbes": 12,
+    "ordinaryCombatHost": 1062,
+    "liveRabbitHost": 4095,
+    "ordinaryCombatClientWire": 112,
+    "liveRabbitClientWire": 100,
+    "liveRabbitLegacyWire": 7,
+    "activeSkillCooldown": 38
+  },
+  "priorSuccessfulSupersededRuns": [
+    {
+      "run": "r1",
+      "secondLessonTcpAssertions": 3652
+    },
+    {
+      "run": "r2",
+      "secondLessonTcpAssertions": 3653
+    },
+    {
+      "run": "r3",
+      "secondLessonTcpAssertions": 3705
+    }
+  ],
+  "failedStages": [
+    {
+      "kind": "evidence-runner pre-execution assembly-selection assumption",
+      "testsExecuted": 0,
+      "productionCodeChanged": false,
+      "resolved": true,
+      "evidence": "docs/JiayeSecondLesson/server-evidence/runner-assembly-selection-failure.json"
+    }
+  ],
+  "scope": "New local GS36L1 training, not native acquisition. Genuine TCP fixtures and synthetic lower-level regressions are separately labelled by their reports. No original GS binary or stopped parser executed.",
+  "executionBindingQualification": "Every final result has explicit before/after executable, copied-host and dependency snapshots. A native-library hash is captured before each run and freshly recomputed after it; unchangedDuringRun requires equality with that captured hash and the canonical host, rather than storing a duplicated native hash. The frozen820-input source/resource/driver manifest is checked before project execution and after each subprocess; a failed source check prevents after-execution finalization. All17 runs exited0 with unchanged inputs. Prior r1/r2/r3 results remain separately retained and superseded.",
+  "boundRuns": 17,
+  "schema": "gs36-public-server-validation-v1",
+  "historicalRuntimeEvidence": true,
+  "newRuntimeExecutionDuringPreparation": false,
+  "sourceBindingCount": 820,
+  "portableExactSourceInputCount": 819,
+  "privateInputsPublished": false,
+  "externalInputs": [
+    {
+      "alias": "verified-original-maps-package",
+      "kind": "original source resource",
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+    },
+    {
+      "alias": "caller-verified-reconstructed-native-library",
+      "kind": "external toolchain instance",
+      "hashAndLocationPublished": false
+    }
+  ],
+  "highStackCrossEnd": {
+    "passed": true,
+    "envelopeCases": 68,
+    "producerHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+    "consumerClientSha256": "40aa030647fa69464f88f6d524d83617654c2a12f9a7676833ec6c66826a4d76",
+    "identityNormalized": true,
+    "literalRawWire": false,
+    "ordinaryAcquisition": false,
+    "fixtureIncluded": false,
+    "fixtureIdentityPublished": false
+  },
+  "rolloutDocumentation": "ROLLOUT_SOURCE_CHECK.json",
+  "evidence": [
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/PER_RUN_EXECUTION_INDEX.json",
+      "bytes": 6477,
+      "sha256": "8748c4c7b391c86cbb97ba4d5c25b1541afbf730b106908c477c115eef23d254",
+      "gitBlobSha1": "af9dbb1e38997232c51d5547d8e80baaed6fca2a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/lifecycle-regression-probes.json",
+      "bytes": 391,
+      "sha256": "a81092b239955026d102fd1df659aca312fde85de07f961ceebfdfa3cd682c72",
+      "gitBlobSha1": "99f10151cecddc3dc29a6c6b144553e50cfba509"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/runner-assembly-selection-failure.json",
+      "bytes": 550,
+      "sha256": "8366b52daf0c07f6d3b9d4a7630818ab94aea7f5caa58ec8ab330fc6be398c82",
+      "gitBlobSha1": "ec52d73aa430a3fb3b2a8393f6eb58f47606fba1"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/source-bindings.json",
+      "bytes": 157320,
+      "sha256": "2a32c2792aafb1aa6181d7910c50da78f705517199ea2d4ecc2ec04fc821ce3b",
+      "gitBlobSha1": "1a7286a07a881aaecd9a955bfe7721efcd82013d"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/ActiveSkillCooldown-execution.json",
+      "bytes": 8668,
+      "sha256": "b8c6fe902a2e35109ca0d0e8d3cfa187c53033a9d245a7d46001314a8f823823",
+      "gitBlobSha1": "b380d2d91453ed64201d0126b40f44687541f434"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/ActiveSkillCooldown-result.json",
+      "bytes": 1969,
+      "sha256": "57b04f7fa684d2e5cd16b1acde6522d79dd7a4dd50c974979d98604d8cbf5608",
+      "gitBlobSha1": "142940893d6df25ea1d2fabf25991c784c244eff"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitClientWire-execution.json",
+      "bytes": 2740,
+      "sha256": "ee3d75acd00f850c98aff82bcf9bbf58a664c619e6c7f7343bf796442f100ebf",
+      "gitBlobSha1": "8440dd7ba90a14a225424b25763ed364fa03be0e"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitClientWire-result.json",
+      "bytes": 10736,
+      "sha256": "8872276642530f3ed3e4a05070d7b9bf459f2c78b4161f50b6847b31eca10c60",
+      "gitBlobSha1": "c6ab73ba0bd0ce6c56dfe96a407153ea6eaa6cde"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitHost-execution.json",
+      "bytes": 8480,
+      "sha256": "ac2cad4bc961fbc476a4f89d5378adabe84910dba0191a1e0996b4d037e47384",
+      "gitBlobSha1": "149b9493f4645c19cab458ab56eb712d2e2503b5"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitHost-result.json",
+      "bytes": 4665,
+      "sha256": "4bd6d3a90f98f4ad934339dbe9a44398a6e90c2d67c58cf31e869d46293d9e05",
+      "gitBlobSha1": "b3b40e049e91fae1b71d6d41cfcdad04c24f4e5d"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitLegacyWire-execution.json",
+      "bytes": 3164,
+      "sha256": "4ea4cc723c5a21c60a039b3494e0a810fc772341b82a564aff6ca95212933124",
+      "gitBlobSha1": "112e09f106a203f6dec7d2b2a3d9474f24605d03"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/LiveRabbitLegacyWire-result.json",
+      "bytes": 610,
+      "sha256": "2d789ebfcc3f03a95fe9568047ef97dab4b7832cd40ae49ff641dfae7e2de9d2",
+      "gitBlobSha1": "a51536149b5855d83d865bb708bbad67d31449e3"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatClientWire-execution.json",
+      "bytes": 2809,
+      "sha256": "1426704cd9a236ad81181ebf5157de0d5d56e208f5d198ebb24f8f1730c144ae",
+      "gitBlobSha1": "6f826ec7784567bfdfd8177b39e4dd449cd5fd6a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatClientWire-result.json",
+      "bytes": 3997,
+      "sha256": "78a21ae762fd8468ee13b8a9466c89e5e8d2f4b32a9786f9374a5a05b75cbbd7",
+      "gitBlobSha1": "556a93bc64aa95be9dbde5ebd69949ba39629dd1"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatHost-execution.json",
+      "bytes": 8631,
+      "sha256": "66656eee1f1f3dd1699cb7b10c40b2de741c1724e582a288c6d724719b20ed2f",
+      "gitBlobSha1": "596e7d64172c2384f762fdb95c64be686464a531"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/compatibility/OrdinaryCombatHost-result.json",
+      "bytes": 508,
+      "sha256": "0ebc58ef2601ddf376fe141cc2b02b8a818cc961406453ff4105c8c02c65e31e",
+      "gitBlobSha1": "d2acb9e56bb528e877165d5a7b31ad3208cc6334"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/AtomicWholeTransition-execution.json",
+      "bytes": 8759,
+      "sha256": "9db17b0b107e088082b163f90964be4fceb632ff5dba20d6b45e89405f18ca29",
+      "gitBlobSha1": "581c23913dd5b7c05d4d68cc7d813efd7d6b9382"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/AtomicWholeTransition-result.json",
+      "bytes": 1665,
+      "sha256": "3fb71bea658b9213b0aa66d1d193ec3b8d4764b2298217426ff32a63a12e8a97",
+      "gitBlobSha1": "6103f6a0c0200c19d7577c8829aeb8617b16ad96"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/LuohanWholeHost-execution.json",
+      "bytes": 8518,
+      "sha256": "5194f8a5ea23a43da88b95444f355194e6cbaf9f2ed889951c8960f812ff0020",
+      "gitBlobSha1": "4d065bf6e9a65dd4a482f181446a5959eb15d28a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/LuohanWholeHost-result.json",
+      "bytes": 1077,
+      "sha256": "4a0405fe17120a9a4148e2ae88028afe081da3384d95b2d59e86b1a189750372",
+      "gitBlobSha1": "c117183b5a3d8c303d6266d870058daa1f2a333a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/OrdinaryCombatPolicy-execution.json",
+      "bytes": 8719,
+      "sha256": "4cd6978bd261aecd4930cba4e630792767f07a3ddab421d3c08bcde9e0b57f76",
+      "gitBlobSha1": "98906adf5fdfa6674729ec14df816a8f514a102e"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/OrdinaryCombatPolicy-result.json",
+      "bytes": 649,
+      "sha256": "b9d6bc7a8581ee59baed07e05e785bc4eb2552b6dea2f5ee67118392b1e2cecb",
+      "gitBlobSha1": "ad313352be699188bf3d1242d6f6be02db401e7b"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/RabbitDamagePolicy-execution.json",
+      "bytes": 8642,
+      "sha256": "fde5e024d95d6d2c9dec4f63bb1a8902aaac28d1d1954874c088c86fce2682b5",
+      "gitBlobSha1": "0f9489329d4a0906169b039849f399ef1db3594f"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/RabbitDamagePolicy-result.json",
+      "bytes": 1845,
+      "sha256": "904914ab515f4027d1479d4bc9e739d3d29d60151e004295464650475182a4ad",
+      "gitBlobSha1": "678439798a853921e71b4b036baaf85476aa6b62"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-dirty-execution.json",
+      "bytes": 9119,
+      "sha256": "8b9e30220c58b67914ec0c3b74573b5cc2a5d38855fe5fcbaf4c002c158a386c",
+      "gitBlobSha1": "21290a1efce425b493e2a92c7c240a9fdae5cb24"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-dirty-result.json",
+      "bytes": 47,
+      "sha256": "da8b83d93229aa2a8a49e3b9e4be4969ba55298affd80608294b2b1dd1444fb9",
+      "gitBlobSha1": "c475ca9327a2b39dbbd5fbc62b53e3779213761b"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-issuer-execution.json",
+      "bytes": 9121,
+      "sha256": "afa5199fbf220fcc6f99bd12a86e1e2ae18853a523756089e048f09ff6c9d711",
+      "gitBlobSha1": "7cc144b9c4c47362c214846f6a51d0ff9ea67a19"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-issuer-result.json",
+      "bytes": 48,
+      "sha256": "903b5bda005f25a90805bf4f7d74f48750cf12a6d79b24ae512d05f2447a3511",
+      "gitBlobSha1": "49bb386c0096e89588ae0b0fd045a2cf8f9a796d"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-notice-execution.json",
+      "bytes": 9121,
+      "sha256": "029ab08bd3892184db152783d38496d66ce9593ec7e705dbe548b5c3a9d07a69",
+      "gitBlobSha1": "6333992eb122321e8b95fd7cc17c80d12b411f08"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-notice-result.json",
+      "bytes": 48,
+      "sha256": "3bf968495f4ed627d1b240451d323ed9e2145e240f1798af158a9e6622fac0c6",
+      "gitBlobSha1": "1ee5993f3bdc81d571399ba1145ac6f4612ddb49"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-postreplace-execution.json",
+      "bytes": 9131,
+      "sha256": "77e31ee97039d0b0869b82c054aab54c977f0bbb6a07a129d72884d2259138e7",
+      "gitBlobSha1": "fc65d8da1a0f8a8a30be4be996360e0c58882b67"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleRegressionProbes-postreplace-result.json",
+      "bytes": 53,
+      "sha256": "516b5c8874a3317d60e79c5abf87d2873f515396597620011b2f014da2a7f505",
+      "gitBlobSha1": "fc44588abacb4f2fc898a426c88f374e2ab6e089"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleTransition-execution.json",
+      "bytes": 8876,
+      "sha256": "ec43b49369361e8766200e022999a80ab9441654d80f682a7100a1e5b9969e2a",
+      "gitBlobSha1": "e1cc49c1391aa0ca4f119e7fd4f506a2d4928290"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/focused/WholeLifecycleTransition-result.json",
+      "bytes": 2062,
+      "sha256": "4960bb59de1262ace272d1e9c7ddf84bb09e2acc3095b468d7db1b72e1ee5548",
+      "gitBlobSha1": "be95979b2575a136fe83a2046c32b73c2eaebc09"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeLegacyWire-execution.json",
+      "bytes": 3043,
+      "sha256": "0e88ea7632ada01857b712bc7f7c33b45d7f9c0ac807383da476bebaeb5f5f5b",
+      "gitBlobSha1": "48b1cd39ff14f93b788adec1bb0588fcfc7b1c6a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeLegacyWire-result.json",
+      "bytes": 1479,
+      "sha256": "042f10fe6084454d82f5074bccc9baddaf09a7c76244d9c9091ca43e8e1914f0",
+      "gitBlobSha1": "30016053036d5feb703cbedeca76b07019c40d6a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeSecondLesson-execution.json",
+      "bytes": 8594,
+      "sha256": "920a7a0ae40bab6b67bdb111e74477e4f72c0a398ac18cca895d1f9be3978b32",
+      "gitBlobSha1": "fa17693b79b762d52ea70e8338f172eca9d25f1a"
+    },
+    {
+      "path": "docs/JiayeSecondLesson/server-evidence/verified/jiaye/JiayeSecondLesson-result.json",
+      "bytes": 1897,
+      "sha256": "45383e300884f41d38f59b989cf2274fe0e9bafa5c74443e1e4929af88ea931a",
+      "gitBlobSha1": "c9a203584535fdfeadb5ba78d39c074225548608"
+    }
+  ]
+}

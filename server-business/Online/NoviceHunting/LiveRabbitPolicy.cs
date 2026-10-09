@@ -174,22 +174,22 @@ internal static class LiveRabbitPolicy
         Require(s.Whole!.Casts.Any(c => ReferenceEquals(c, cast)) && cast.Slots.Any(x => ReferenceEquals(x, slot)) &&
             cast.Status == "pending" && slot.Status == "pending" && s.PendingCastId == cast.CastId &&
             cast.Intent.RabbitTarget == Reference(p, localId) && cast.Intent.TargetId == localId && cast.Intent.TargetGeneration == 1 &&
-            cast.Intent.SkillId == 35 && cast.Intent.SkillLevel == 1 && cast.Intent.CasterGeneration == p.CharacterGeneration &&
+            PlayableSkillRegistry.Owned(s,cast.Intent.SkillId,1) && cast.Intent.SkillLevel == 1 && cast.Intent.CasterGeneration == p.CharacterGeneration &&
             cast.CasterPosition == p.Position && cast.Intent.CastSequence == s.LastCastSequence &&
-            cast.CastId == $"35-{id}-{p.CharacterGeneration}-{cast.Intent.CastSequence}" &&
+            cast.CastId == $"{cast.Intent.SkillId}-{id}-{p.CharacterGeneration}-{cast.Intent.CastSequence}" &&
             cast.Intent.PositionRevision + 1 <= p.Revision && cast.Intent.ExpectedRevision + 1 <= s.Revision &&
             cast.RabbitAdmissionActorRevision > p.NoviceHunting!.Combat!.Promotion.ActorRevision && cast.RabbitAdmissionActorRevision <= a.Revision,
             "skill_canonical_membership");
-        Require(slot.Slot is 1 or 3 && slot.RequestedSkill == (slot.Slot == 1 ? 35 : 177) &&
-            slot.DueMs == checked(cast.AcceptedMs + (slot.Slot == 1 ? RabbitCombatPolicy.Profile.Clock.FirstImpactMs : RabbitCombatPolicy.Profile.Clock.ChildOneMainMs)) &&
+        Require(slot.Slot is 1 or 3 && slot.RequestedSkill == (slot.Slot == 1 ? cast.Intent.SkillId : PlayableSkillRegistry.Child(cast.Intent.SkillId)) &&
+            slot.DueMs == checked(cast.AcceptedMs + (slot.Slot == 1 ? PlayableSkillRegistry.Clock(cast.Intent.SkillId,RabbitCombatPolicy.Profile).FirstImpactMs : PlayableSkillRegistry.Clock(cast.Intent.SkillId,RabbitCombatPolicy.Profile).ChildOneMainMs)) &&
             now >= slot.DueMs, "skill_due");
         var prior = p.NoviceHunting!.Combat!.Receipts.Where(r => r.Source?.Cast.CastId == cast.CastId).ToArray();
         Require(slot.Slot == 1 ? prior.Length == 0 : prior.Length == 1 && prior[0].Source!.Slot == 1 &&
             cast.Slots.Single(x => x.Slot == 1).Status == "resolved", "skill_stage_order");
         var auth = new RabbitCastAuthorization(ReceiptReference(p, a, localId), cast.CastId, cast.Intent.CastSequence,
             cast.AcceptedMs, checked(cast.Intent.PositionRevision + 1), cast.RabbitAdmissionActorRevision, checked(cast.Intent.ExpectedRevision + 1));
-        var sub = slot.Slot == 3 ? LuohanSubSelection.Resolve(LuohanSource.Row(177, 1), RabbitCombatPolicy.Profile, s.Whole.ByteSeed) : null;
-        var row = LuohanSource.Row(sub?.SelectedSkill ?? 35, 1);
+        var sub = slot.Slot == 3 ? LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(cast.Intent.SkillId), 1), RabbitCombatPolicy.Profile, s.Whole.ByteSeed) : null;
+        var row = PlayableSkillRegistry.Row(sub?.SelectedSkill ?? cast.Intent.SkillId, 1);
         var impact = LuohanSource.Resolve(row, RabbitCombatPolicy.Profile, p.NoviceHunting.Rabbits.Single(r => r.Id == localId).Hp, s.Whole.ProbabilitySeed);
         var source = new RabbitSourceReceipt(auth, slot.Slot, slot.DueMs, row, sub, impact);
         var receipt = ApplyDamage(p, a, s, localId, now, impact.Damage?.Damage ?? 0, source);
@@ -206,7 +206,7 @@ internal static class LiveRabbitPolicy
         Require(damage >= 0 && damage <= r.Hp && r.Hp > 0 && r.DeathRevision == 0 && facet.Revision < AdventureInitialPolicy.MaximumRevision, "damage_domain");
         int after = checked(r.Hp - damage); long revision = checked(p.Revision + 1);
         long exp = after == 0 ? Math.Min(StarterStoryPolicy.ExperienceCap, checked(p.Experience + 2)) : p.Experience;
-        var receipt = new RabbitDamageReceipt(2, PolicyId, source is null ? RabbitCombatPolicy.Basic : RabbitCombatPolicy.Skill,
+        var receipt = new RabbitDamageReceipt(2, PolicyId, source is null ? RabbitCombatPolicy.Basic : PlayableSkillRegistry.RootOfStage(source.Row.SkillId)==35?RabbitCombatPolicy.Skill:RabbitCombatPolicy.JiayeSkill,
             Guid.NewGuid().ToString("N"), ReceiptReference(p, a, localId),
             new(p.Revision, revision, a.Revision, checked(a.Revision + 1), s.Revision, checked(s.Revision + (source is null ? 0 : 1))),
             now, r.Hp, after, damage, n.NextAttackUnixMs, source is null ? checked(now + NovicePolicy.CooldownMs) : n.NextAttackUnixMs,
@@ -271,7 +271,7 @@ internal static class LiveRabbitPolicy
     {
         var c = ValidatePrefix(p); var n = p.NoviceHunting!; var old = c.PrefixPlayer; var frozen = old.NoviceHunting!;
         Require(c.Receipts.Count(x => x.Kind == RabbitCombatPolicy.Basic) <= c.Promotion.BasicBudget &&
-            c.Receipts.Count(x => x.Kind == RabbitCombatPolicy.Skill) <= RabbitCombatPolicy.MaximumSkillImpacts, "receipt_capacity");
+            c.Receipts.Count(x => x.Kind is RabbitCombatPolicy.Skill or RabbitCombatPolicy.JiayeSkill) <= RabbitCombatPolicy.MaximumSkillImpacts, "receipt_capacity");
         var hp = frozen.Rabbits.ToDictionary(r => r.Id, r => r.Hp);
         var deaths = frozen.Rabbits.ToDictionary(r => r.Id, r => (r.DeathRevision, r.ExperienceBefore, r.ExperienceAfter));
         long clock = frozen.NextAttackUnixMs, revision = old.Revision, actorRevision = c.PrefixActor.Revision,
@@ -298,15 +298,15 @@ internal static class LiveRabbitPolicy
             }
             else
             {
-                var source = r.Source;
-                Require(r.Kind == RabbitCombatPolicy.Skill && source is not null && source.Cast is not null && source.Cast.Target == target &&
+                var source = r.Source;int rootSkill=r.Kind==RabbitCombatPolicy.JiayeSkill?36:35;var sourceClock=PlayableSkillRegistry.Clock(rootSkill,RabbitCombatPolicy.Profile);
+                Require(r.Kind is RabbitCombatPolicy.Skill or RabbitCombatPolicy.JiayeSkill && source is not null && source.Cast is not null && source.Cast.Target == target &&
                     source.Cast.Sequence > c.Promotion.FirstCastSequence && source.Cast.Sequence <= RabbitCombatPolicy.MaximumCasts &&
-                    source.Cast.CastId == $"35-{p.CharacterId}-{p.CharacterGeneration}-{source.Cast.Sequence}" &&
+                    source.Cast.CastId == $"{rootSkill}-{p.CharacterId}-{p.CharacterGeneration}-{source.Cast.Sequence}" &&
                     source.Cast.AdmissionPlayerRevision >= c.PromotionRevision && source.Cast.AdmissionPlayerRevision <= v.PlayerBefore &&
                     source.Cast.AdmissionActorRevision > c.Promotion.ActorRevision && source.Cast.AdmissionActorRevision <= v.ActorBefore &&
                     source.Cast.AdmissionActiveRevision > c.Promotion.ActiveRevision && source.Cast.AdmissionActiveRevision <= v.ActiveBefore &&
                     source.Cast.AcceptedMs >= old.CreatedUtc.ToUnixTimeMilliseconds() && source.Cast.AcceptedMs >= (frozen.Hits.LastOrDefault()?.UnixMs ?? 0) &&
-                    source.Slot is 1 or 3 && source.DueMs == checked(source.Cast.AcceptedMs + (source.Slot == 1 ? RabbitCombatPolicy.Profile.Clock.FirstImpactMs : RabbitCombatPolicy.Profile.Clock.ChildOneMainMs)) &&
+                    source.Slot is 1 or 3 && source.DueMs == checked(source.Cast.AcceptedMs + (source.Slot == 1 ? sourceClock.FirstImpactMs : sourceClock.ChildOneMainMs)) &&
                     r.UnixMs >= source.DueMs && v.ActiveAfter == checked(v.ActiveBefore + 1) && r.NextBasicAfter == clock && source.Impact is not null,
                     "skill_receipt");
                 if (source.Slot == 1)
@@ -314,9 +314,9 @@ internal static class LiveRabbitPolicy
                 else
                 {
                     Require(roots.TryGetValue(source.Cast.CastId, out var root) && root.Cast == source.Cast && children.Add(source.Cast.CastId) && source.Selection is not null, "skill_child");
-                    Require(source.Selection == LuohanSubSelection.Resolve(LuohanSource.Row(177, 1), RabbitCombatPolicy.Profile, source.Selection.SeedBefore), "skill_selection");
+                    Require(source.Selection == LuohanSubSelection.Resolve(PlayableSkillRegistry.Row(PlayableSkillRegistry.Child(rootSkill), 1), RabbitCombatPolicy.Profile, source.Selection.SeedBefore), "skill_selection");
                 }
-                var row = LuohanSource.Row(source.Selection?.SelectedSkill ?? 35, 1);
+                var row = PlayableSkillRegistry.Row(source.Selection?.SelectedSkill ?? rootSkill, 1);
                 var impact = LuohanSource.Resolve(row, RabbitCombatPolicy.Profile, hp[target.LocalId], source.Impact.SeedBefore);
                 Require(source.Row == row && source.Impact == impact, "skill_source_replay");
                 damage = impact.Damage?.Damage ?? 0;
@@ -428,7 +428,7 @@ internal static class LiveRabbitPolicy
             a.Revision >= c.Promotion.ActorRevision + 1 && s.Revision >= c.Promotion.ActiveRevision + 1 &&
             s.OrdinaryTraining is not null && Hash(s.OrdinaryTraining) == c.Promotion.LessonSha256 && w is not null &&
             OrdinaryCombatTrainingPolicy.IsProfileValid(w.Profile) && s.Policy == prefix.Policy && s.Provenance == prefix.Provenance &&
-            Hash(s.Learned) == Hash(prefix.Learned) && s.InitialGas == prefix.InitialGas &&
+            SecondCombatLessonPolicy.LearnedExtension(s,prefix) && s.InitialGas == prefix.InitialGas &&
             w.InitialProbabilitySeed == prefix.Whole!.InitialProbabilitySeed && w.InitialByteSeed == prefix.Whole.InitialByteSeed &&
             w.Casts.Count >= prefix.Whole.Casts.Count, "owner_prefix");
         for (int i = 0; i < prefix.Whole.Casts.Count; i++)
@@ -452,16 +452,19 @@ internal static class LiveRabbitPolicy
             .Concat((p.OrdinaryStorage?.Receipts ?? []).Select(r => checked(r.ExpectedPlayerRevision + 1)))
             .Concat(new[] { p.HeadgearUse is { } hat ? checked(hat.ExpectedPlayerRevision + 1) : 0,
                 p.OrdinaryProgression is { } progression ? checked(progression.ExpectedPlayerRevision + 1) : 0,
-                p.OrdinaryStorage?.AdoptionRevision ?? 0 });
+                p.OrdinaryStorage?.AdoptionRevision ?? 0,
+                s.SecondLesson is{} lesson?checked(lesson.Receipt.ExpectedPlayerRevision+1):0 });
         var knownActorChanges = (p.OrdinaryGrowth?.Receipts ?? []).Select(g => checked(g.ExpectedActorRevision + 1))
             .Concat((p.OrdinaryGrowth?.Receipts ?? []).Where(g => g.Timer.Completed).Select(g => g.Timer.CompletedActorRevision))
             .Concat((p.OrdinaryCrafting?.Receipts ?? []).Select(r => checked(r.ExpectedActorRevision + 1)))
             .Concat((p.OrdinaryCrafting?.Receipts ?? []).Where(r => r.Status != "pending").Select(r => r.TerminalActorRevision))
             .Concat((p.OrdinaryStorage?.Receipts ?? []).Select(r => checked(r.ExpectedActorRevision + 1)))
             .Concat(new[] { p.HeadgearUse is { } headgear ? checked(headgear.ExpectedActorRevision + 1) : 0,
-                p.OrdinaryProgression is { } profile ? checked(profile.ExpectedActorRevision + 1) : 0 });
+                p.OrdinaryProgression is { } profile ? checked(profile.ExpectedActorRevision + 1) : 0,
+                s.SecondLesson is{} second?checked(second.Receipt.ExpectedActorRevision+1):0 });
         var usedPlayer = knownPlayerChanges.Where(r => r >= c.PromotionRevision).ToHashSet();
         var usedActor = knownActorChanges.Where(r => r > c.Promotion.ActorRevision).ToHashSet(); var usedActive = new HashSet<long>();
+        if(s.SecondLesson is{} added&&added.PrefixOwner.Revision>=c.Promotion.ActiveRevision)usedActive.Add(checked(added.PrefixOwner.Revision+1));
         var previousCast = prefix.Whole.Casts.LastOrDefault();
         foreach (var cast in w.Casts.Skip(prefix.Whole.Casts.Count))
         {
@@ -509,7 +512,7 @@ internal static class LiveRabbitPolicy
                 cast.Intent.CastSequence == source.Cast.Sequence && cast.AcceptedMs == source.Cast.AcceptedMs &&
                 cast.Intent.PositionRevision + 1 == source.Cast.AdmissionPlayerRevision && cast.Intent.ExpectedRevision + 1 == source.Cast.AdmissionActiveRevision &&
                 cast.RabbitAdmissionActorRevision == source.Cast.AdmissionActorRevision && slot.Status == "resolved" &&
-                slot.RequestedSkill == (source.Slot == 1 ? 35 : 177) && slot.DueMs == source.DueMs && slot.ResolvedMs == receipt.UnixMs &&
+                slot.RequestedSkill == (source.Slot == 1 ? cast.Intent.SkillId : PlayableSkillRegistry.Child(cast.Intent.SkillId)) && slot.DueMs == source.DueMs && slot.ResolvedMs == receipt.UnixMs &&
                 slot.StageSkill == source.Row.SkillId && slot.DispatchLevel == 1 && slot.Source == source.Row && slot.Sub == source.Selection && slot.Impact == source.Impact &&
                 cast.Events.Any(e => e.StageSlot == source.Slot && e.Kind is "Damage" or "Miss") &&
                 cast.Events.Where(e => e.StageSlot == source.Slot && e.Kind != "FetterExpired").All(e => e.Revision == v.ActiveAfter &&

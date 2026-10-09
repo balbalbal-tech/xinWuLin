@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "stage": "runner assembly selection after successful unchanged build",
+  "executedTests": 0,
+  "classification": "evidence harness assumption",
+  "cause": "Executable project-reference runtime configuration was copied beside the test runtime configuration; more than one runtimeconfig exists.",
+  "fix": "Resolve the test assembly from its project AssemblyName rather than assume a single runtimeconfig file.",
+  "productionCodeChanged": false,
+  "hostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502"
+}

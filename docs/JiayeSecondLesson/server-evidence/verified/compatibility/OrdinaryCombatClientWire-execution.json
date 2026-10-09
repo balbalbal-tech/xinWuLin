@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "name": "OrdinaryCombatClientWire",
+  "phase": "after-execution",
+  "startedUtc": "2026-10-08T20:07:04.903265+00:00",
+  "assembly": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/OrdinaryCombatClientWire.Tests.dll",
+  "canonicalHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "testHostSha256": null,
+  "native": {
+    "alias": "caller-verified-reconstructed-native-library",
+    "historicalBeforeAfterHashEqualityVerified": true,
+    "hashAndInstanceValuesPublished": false
+  },
+  "before": [
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/OrdinaryCombatClientWire.Tests.deps.json",
+      "sha256": "f3ac9716ce2c690ba10e40e5e7e08824c972a0fa8c7cc329b9226bed031cbfe8",
+      "bytes": 841
+    },
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/OrdinaryCombatClientWire.Tests.dll",
+      "sha256": "f8278136fe45615d8ad3c17b28837845b0934f189271eb9388c5a4e501199a94",
+      "bytes": 88576
+    },
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/OrdinaryCombatClientWire.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    }
+  ],
+  "sourceBindingCount": 820,
+  "finishedUtc": "2026-10-08T20:07:05.087285+00:00",
+  "exitCode": 0,
+  "after": [
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "sha256": "84e98c8817607adb1aa8e69df0cbef57f85496cf78c4486f81b7233d627157ef",
+      "bytes": 601600
+    },
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/OrdinaryCombatClientWire.Tests.deps.json",
+      "sha256": "f3ac9716ce2c690ba10e40e5e7e08824c972a0fa8c7cc329b9226bed031cbfe8",
+      "bytes": 841
+    },
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/OrdinaryCombatClientWire.Tests.dll",
+      "sha256": "f8278136fe45615d8ad3c17b28837845b0934f189271eb9388c5a4e501199a94",
+      "bytes": 88576
+    },
+    {
+      "path": "tests/OrdinaryCombatClientWire/bin/Debug/net8.0/OrdinaryCombatClientWire.Tests.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    }
+  ],
+  "unchangedDuringRun": true,
+  "result": {
+    "name": "OrdinaryCombatClientWire.json",
+    "sha256": "78a21ae762fd8468ee13b8a9466c89e5e8d2f4b32a9786f9374a5a05b75cbbd7",
+    "bytes": 3997
+  },
+  "projection": "Public alias projection of historical execution. No test rerun during packet preparation. Source-generated managed assembly hashes retained; external native instance omitted."
+}

@@ -1,0 +1,190 @@
+{
+  "status": "passed_client_scope_and_source_bound_compatibility",
+  "overallReleaseComplete": false,
+  "finalClientSha256": "40aa030647fa69464f88f6d524d83617654c2a12f9a7676833ec6c66826a4d76",
+  "finalHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "visualPolicy": {
+    "practice": "jiaye-raw-source-hit1-v1",
+    "rabbit": "new-gs36-rabbit-hit1-anchor-v1",
+    "rootTranslation": [
+      0,
+      -0.30000004,
+      0.208
+    ],
+    "firstThirdEmitterScreenDeltaFromActualRabbitHit1": [
+      0,
+      0
+    ],
+    "sourceScaleMeshRelativeChildrenUnchanged": true,
+    "nativeUnityParityClaimed": false
+  },
+  "limits": [
+    "Male1011 only",
+    "NEW free local lesson does not implement original sect/level/EXP/silver learning gates",
+    "179/180 remain logical stages without cloned root VFX/action/sound",
+    "Dummy audio verifies original resource/runtime playback binding only",
+    "No complete original-gameplay or native-Unity parity claim"
+  ],
+  "schema": "gs36-public-client-validation-v1",
+  "historicalRuntimeEvidence": true,
+  "newRuntimeExecutionDuringPreparation": false,
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "reports": [
+    {
+      "name": "deterministic_source",
+      "passed": true,
+      "checks": 117,
+      "scope": "Original source extraction, pins and separately named NEW rabbit adaptation"
+    },
+    {
+      "name": "native_gs36_corrected",
+      "passed": true,
+      "checks": 693,
+      "scope": "Actual renderer, raw practice and guarded corrected rabbit; original r4 shutdown warning retained below"
+    },
+    {
+      "name": "genuine_learning_and_combat",
+      "passed": true,
+      "checks": 113,
+      "scope": "Genuine273+35+279 fixture; production controller, original UI mouse gestures, casts and reconnect"
+    },
+    {
+      "name": "genuine_runner_and_durable_audit",
+      "passed": true,
+      "checks": 113,
+      "scope": "Three casts, gas9 to6, two canonical rabbit deaths, EXP1112 to1116; no other audited state changes"
+    },
+    {
+      "name": "native_gs36_verbose_repeat",
+      "passed": true,
+      "checks": 693,
+      "scope": "Same final client; ObjectDB warning not reproduced"
+    },
+    {
+      "name": "native_legacy35",
+      "passed": true,
+      "checks": 630,
+      "scope": "Same final client original35 rendered regression"
+    },
+    {
+      "name": "legacy35_core_envelopes",
+      "passed": true,
+      "checks": 67,
+      "scope": "67 retained core cases; optional normalized real-host high-stack fixture was not set for this run"
+    },
+    {
+      "name": "native_legacy35_rabbit_placement",
+      "passed": true,
+      "checks": 346,
+      "scope": "Unchanged legacy35 rabbit visual placement"
+    },
+    {
+      "name": "legacy35_original_ui",
+      "passed": true,
+      "checks": 18,
+      "scope": "Same final client"
+    },
+    {
+      "name": "shared_renderer_world_isolation",
+      "passed": true,
+      "checks": 8,
+      "scope": "Same final client"
+    },
+    {
+      "name": "npc_approach",
+      "passed": true,
+      "checks": 56,
+      "scope": "Same final client"
+    }
+  ],
+  "retainedEarlierEvidence": [
+    {
+      "run": "validation/jiaye-client-r1",
+      "status": "failed_compile_two_integration_errors_later_fixed"
+    },
+    {
+      "run": "validation/jiaye-live-native-r1",
+      "status": "failed_strict_raster_capture_PNG_stall_fixed_by_deferred_encoding"
+    },
+    {
+      "run": "validation/jiaye-live-native-r2",
+      "status": "111_logic_checks_passed_raw_rabbit_contact_visually_rejected_not_deliverable"
+    },
+    {
+      "run": "validation/jiaye-visual-native-r3",
+      "status": "failed_retirement_diagnostic_assertion_safe_tree_exit_was_already_retiring_effect_reason_added"
+    }
+  ],
+  "nativeWarning": {
+    "status": "unreproduced_not_claimed_fixed",
+    "observed": "One ObjectDB cleanup warning at synthetic corrected focused r4 shutdown",
+    "repeatNotReproducedCount": 3,
+    "genuineJourneyObjectDbWarning": false
+  },
+  "sourceBindings": {
+    "compilerPdb": "CLIENT_PDB_SOURCE_BINDING.json",
+    "historicalPhysicalDocuments": 279,
+    "publicAuthoredPhysicalDocuments": 276,
+    "generatedPhysicalDocumentsOmitted": 3,
+    "unmaterializedGeneratedDocuments": 658,
+    "historicalBoundBeforeAfterInputCount": 5063,
+    "allInputsIdentical": true,
+    "privateToolchainCacheFixtureInputsNotPublished": true,
+    "initialRegressionSourcePrePostCaptured": false,
+    "boundRepeatSourcePrePostCaptured": true,
+    "currentCaptureNotRetrospectiveEvidence": true,
+    "publicExecutionTimeProjection": "CLIENT_PUBLIC_EXECUTION_BINDING.json"
+  },
+  "boundFinalRepeat": {
+    "passed": true,
+    "inputCount": 5063,
+    "allInputsIdentical": true,
+    "clientDllBefore": "40aa030647fa69464f88f6d524d83617654c2a12f9a7676833ec6c66826a4d76",
+    "clientDllAfter": "40aa030647fa69464f88f6d524d83617654c2a12f9a7676833ec6c66826a4d76",
+    "stageExits": [
+      "jiaye-verbose:0",
+      "luohan-rendered:0",
+      "rabbit35-rendered:0",
+      "ordinary35-ui:0",
+      "render-world-isolation:0",
+      "npc-approach:0"
+    ],
+    "cases": {
+      "gs36Native": 693,
+      "legacy35Native": 630,
+      "legacy35Envelopes": 68,
+      "legacy35RabbitPlacement": 346,
+      "legacy35OriginalUi": 18,
+      "sharedRendererWorldIsolation": 8,
+      "npcApproach": 56
+    },
+    "fixtureBoundary": "Actual authenticated real-host whole-cast QA values with normalized identity projections; not literal raw wire or ordinary acquisition.",
+    "fixtureIncluded": false,
+    "privateFixtureHashPublished": false
+  },
+  "genuineDurableAudit": {
+    "casts": 3,
+    "gasBefore": 9,
+    "gasAfter": 6,
+    "canonicalRabbitDeaths": 2,
+    "expBefore": 1112,
+    "expAfter": 1116,
+    "otherAuditedStateUnchanged": true
+  },
+  "delivery": {
+    "mediaIncluded": false,
+    "audioAudibleOutputVerified": false,
+    "frames": 557,
+    "dimensions": [
+      1180,
+      738
+    ],
+    "durationSeconds": 18.566667,
+    "framePtsExactlyPreserved": true,
+    "libraryIdentityIncluded": false
+  },
+  "preparationQualification": "Public documents/alias projections and non-launching tools preflight were prepared after historical acceptance. No fresh game build, import or runtime pass is claimed. Failed and interrupted/capture-stall attempts remain historical failures, never promoted to pass."
+}

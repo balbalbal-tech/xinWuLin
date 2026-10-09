@@ -60,9 +60,10 @@ internal sealed partial class ActiveSkillService
         var t=s?.Target;var pending=s?.Casts.SingleOrDefault(c=>c.CastId==s.PendingCastId);
         return new(){CharacterId=id,Generation=a.Generation,Revision=s?.Revision??0,PlayerRevision=p?.Revision??0,
             Enabled=s is not null,IsolatedQaProfile=s is not null&&s.OrdinaryTraining is null,Saved=IsSaved,Code=ProfileCode(id),
-            CompatibilityPolicy=s?.Policy??"",Provenance=s?.Provenance??"",
+            CompatibilityPolicy=s?.Policy??"",Provenance=s?.SecondLesson is null?s?.Provenance??"":s.Provenance+" "+OrdinaryCombat.SecondCombatLessonPolicy.Provenance,
             Hp=p?.Hp??0,MaxHp=p?.MaxHp??0,Gas=p?.CombatResources?.Gas,MaxGas=p?.CombatResources?.MaxGas,
             SkillId=s is null?0:35,SkillLevel=s?.Learned.GetValueOrDefault(35)?.EffectiveLevel??0,
+            LearnedSkills=s?.SecondLesson is null?null:s.Learned.Values.OrderBy(x=>x.Id).ToArray(),
             CasterPosition=p is null?new():AdventureNavigation.Project(p.Position),NextCastSequence=(s?.LastCastSequence??0)+1,
             CooldownUntilMs=s?.CooldownUntilMs??0,ServerTimeMs=Now,PendingCastId=s?.PendingCastId??"",PendingImpactAtMs=s?.Whole is not null?WholeNextDue(s):pending?.ImpactAtMs??0,
             RabbitTargets=RabbitTargetSnapshots(state,id),LastEventId=s?.LastEventId??0,Target=t is null?null:new(t.Id,t.Generation,t.Revision,t.ModelResource,t.Hp,t.MaxHp,t.Lifecycle,

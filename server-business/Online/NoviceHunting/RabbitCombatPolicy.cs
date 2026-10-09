@@ -67,7 +67,7 @@ internal static class RabbitCombatPolicy
 {
     internal const string Scope = "new-owned-gs35-novice-rabbit-v1";
     internal const string Policy = "new-novice279-canonical-damage-v2";
-    internal const string Basic = "basic-capped-v2", Skill = "gs35-impact";
+    internal const string Basic = "basic-capped-v2", Skill = "gs35-impact", JiayeSkill = "gs36-impact";
     internal const int MaximumCasts = 32, MaximumBasicHits = 50, MaximumSkillImpacts = MaximumCasts * 2;
     internal const int MaximumReceipts = MaximumBasicHits + MaximumSkillImpacts;
     internal const int MaxHp = 50, GsMap = 100, ClientMap = 10025;
@@ -96,7 +96,7 @@ internal static class RabbitCombatPolicy
             owner.Policy == OrdinaryCombatTrainingPolicy.Id && owner.Whole is { } whole && OrdinaryCombatTrainingPolicy.IsProfileValid(whole.Profile) &&
             whole.Casts is not null && whole.Casts.Count <= MaximumCasts && whole.Casts.All(c => c is not null && c.Slots is not null) &&
             whole.Casts.Select(c => c.CastId).Distinct().Count() == whole.Casts.Count &&
-            owner.Learned is { Count: 1 } && owner.Learned.GetValueOrDefault(35) is { Id: 35, BaseLevel: 1, EffectiveLevel: 1 } &&
+            SecondCombatLessonPolicy.OwnershipValid(owner) &&
             OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources), "lesson_owner");
         Require(p.NoviceHunting is { } n && n.CharacterId == p.CharacterId && n.Generation == p.CharacterGeneration &&
             n.Version == 1 && n.PolicyId == NovicePolicy.Id && n.SourceCatalogSha256 == NoviceCatalog.Sha256 &&

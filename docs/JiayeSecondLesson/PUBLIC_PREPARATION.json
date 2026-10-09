@@ -1,0 +1,30 @@
+{
+  "schema": "gs36-public-preparation-v1",
+  "published": false,
+  "readyForAudit": true,
+  "baselineStatus": "proposed_not_committed",
+  "mainLastVerifiedCommit": "c9b89765c0d4ea976a8782b7940c8306008955f6",
+  "proposedLiveBaselineTree": "23488dcb60f8e0c4e25344abcb96655cf67f5036",
+  "proposedLiveAllowlistSha256": "f5d5ccc5b083049eaef39b057a41d8c7279cd95b7008fdaed8ffcb1a2f4d5c1f",
+  "liveFiles": 110,
+  "publicationOrder": [
+    "approved live110",
+    "this approved GS36 delta",
+    "approved final mergedstorage147"
+  ],
+  "laterStorageAllowlistSha256": "2de201f4e4f278eaa62c529a62ec979e4abdf9c9f273e4b0a3992480e68b8b78",
+  "gitWritesPerformed": false,
+  "attributesEditedOrIncluded": false,
+  "publicationBlockedPendingExactApproval": true,
+  "historicalHostSha256": "98453b28097ce014564a3c53763b031e7279fb044dc67a66c0891b19eec68502",
+  "historicalClientSha256": "40aa030647fa69464f88f6d524d83617654c2a12f9a7676833ec6c66826a4d76",
+  "publicPostAcceptanceHelpers": [
+    "tools/jiaye-visual/check_tools.py",
+    "tools/jiaye-visual/tools.example.json"
+  ],
+  "queuedPortableLiveHelpersRetained": [
+    "tests/LiveRabbitClientWire/NATIVE_HARNESS.md",
+    "tests/LiveRabbitClientWire/run_native.py"
+  ],
+  "scope": "No implementation change, runtime launch, native parity, Windows parity or new build result. Proposed paths must be rechecked against the actual approved parent before eventual publication."
+}
