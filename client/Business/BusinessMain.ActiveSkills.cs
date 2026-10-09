@@ -23,6 +23,7 @@ public partial class BusinessMain
         if(_pendingActiveSkill is{} p)_pending.Remove(p.Id);
         _pendingActiveSkill=null;_activeSkillState=null;_activeSkillCursor=0;_activeSkillReceipts.Clear();_activeSkillCooldown.Clear();
         _adventure?.ClearActiveSkill();_ui?.CloseActiveSkills();
+        _ui?.UpdateOrdinaryCombatCast(null,0,false,false,"等待服务器战斗状态重新同步");
     }
     private bool ActiveSkillInput(InputEvent e)
     {

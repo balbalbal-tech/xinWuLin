@@ -16,7 +16,7 @@ public partial class GameUi
     private int _ordinaryDetailSkill=35;
     private readonly List<Button> _ordinarySkillButtons=[];
     private OrdinaryCombatState? _ordinaryCombatUi;
-    private bool _ordinarySkillOwned,_ordinarySkillCanCast;
+    private bool _ordinarySkillOwned,_ordinarySkillCanCast,_ordinaryJiayeCanCast;
     private long _ordinaryCooldownSequence,_ordinaryCooldownDuration;
     public bool OrdinarySkillsOpen=>_section=="ordinary-skills"&&(WantedEnvelopeProbeOnly||_modal.Visible);
     internal bool OrdinaryCombatCastEnabled=>_ordinarySkillOwned&&_ordinarySkillCanCast;
@@ -37,7 +37,8 @@ public partial class GameUi
         foreach(var button in Tree(_ordinarySkillSlot).OfType<Button>())
         {
             button.Name="OrdinaryCombatCast"+_ordinarySkillButtons.Count;
-            button.MouseFilter=MouseFilterEnum.Stop;button.Pressed+=()=>{if(OrdinaryCombatCastEnabled)OrdinaryCombatCastRequested?.Invoke();};
+            var boundSlot=_ordinarySkillSlot;
+            button.MouseFilter=MouseFilterEnum.Stop;button.Pressed+=()=>{if(ReferenceEquals(_ordinarySkillSlot,boundSlot)&&!button.Disabled&&boundSlot.IsVisibleInTree()&&OrdinaryCombatCastEnabled)OrdinaryCombatCastRequested?.Invoke();};
             _ordinarySkillButtons.Add(button);
         }
         _ordinarySkillSlot.Visible=false;
@@ -49,7 +50,8 @@ public partial class GameUi
         foreach(var button in Tree(_ordinaryJiayeSlot).OfType<Button>())
         {
             button.Name="OrdinaryCombatCast36_"+_ordinaryJiayeButtons.Count;
-            button.MouseFilter=MouseFilterEnum.Stop;button.Pressed+=()=>{if(OrdinaryCombatCastEnabled&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36))OrdinaryCombatSkillCastRequested?.Invoke(36);};
+            var boundSlot=_ordinaryJiayeSlot;
+            button.MouseFilter=MouseFilterEnum.Stop;button.Pressed+=()=>{if(ReferenceEquals(_ordinaryJiayeSlot,boundSlot)&&!button.Disabled&&boundSlot.IsVisibleInTree()&&_ordinaryJiayeCanCast)OrdinaryCombatSkillCastRequested?.Invoke(36);};
             _ordinaryJiayeButtons.Add(button);
         }
         _ordinaryJiayeSlot.Visible=false;
@@ -57,6 +59,7 @@ public partial class GameUi
     public void ObserveOrdinaryCombat(OrdinaryCombatState? state)
     {
         _ordinaryCombatUi=state;_ordinarySkillOwned=OrdinaryCombatEnvelope.Owned(state);
+        if(!_ordinarySkillOwned)UpdateOrdinaryCombatCast(null,0,false,false,"等待战斗状态同步");
         if(_ordinarySkillSlot is {} slot&&GodotObject.IsInstanceValid(slot))slot.Visible=_ordinarySkillOwned;
         if(_ordinaryJiayeSlot is {} jiaye&&GodotObject.IsInstanceValid(jiaye))jiaye.Visible=OrdinaryCombatEnvelope.Learned(state,36);
         // Existing isolated verification controls remain available on old hosts.
@@ -157,10 +160,16 @@ public partial class GameUi
         }
     }
     public void UpdateOrdinaryCombatCast(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,ActiveSkillTarget? selectedTarget=null)
+        =>UpdateOrdinaryCombatCastFeedback(state,remaining,selected,canCast,notice,notice,selectedTarget??state?.Target);
+    // This production controller entry preserves its exact selected target;
+    // a retired rabbit cannot silently display the unrelated training target.
+    public void UpdateOrdinaryCombatCastFeedback(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,string jiayeNotice,ActiveSkillTarget? target)
     {
-        _ordinarySkillCanCast=canCast;
-        var target=selectedTarget??state?.Target;
-        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳1级 · 练习怒气 {state.Gas}/{state.MaxGas} · {(target?.RabbitTarget is not null?"小白兔":"练习目标")} {target?.Hp}/{target?.MaxHp}")+"\n"+notice;
+        _ordinarySkillCanCast=canCast&&selected&&_ordinarySkillOwned&&state is not null&&ActiveSkillEnvelope.Owns(state,35);
+        _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
+        if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}
+        string targetText=target is null?"当前目标不可用":$"{(target.RabbitTarget is not null?"小白兔":"练习目标")} {target.Hp}/{target.MaxHp}";
+        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳1级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+notice;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
         slot.Visible=_ordinarySkillOwned;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标\n177/178子特效未恢复";
         TextIn(slot,"$level","1");TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");
@@ -173,13 +182,14 @@ public partial class GameUi
         }
         if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$SpellCD") is {} cd)
         {cd.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;cd.QueueRedraw();}
-        foreach(var button in _ordinarySkillButtons){button.Disabled=!canCast;button.TooltipText=slot.TooltipText;}
-        if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon") is {} icon)icon.Modulate=canCast?Colors.White:new Color(.45f,.45f,.45f,1);
+        foreach(var button in _ordinarySkillButtons){button.Disabled=!_ordinarySkillCanCast;button.TooltipText=slot.TooltipText;}
+        if(SourcePrefabView.ChildComponent<SourcePrefabImage>(slot,"$Icon") is {} icon)icon.Modulate=_ordinarySkillCanCast?Colors.White:new Color(.45f,.45f,.45f,1);
         if(_ordinaryJiayeSlot is {} jiaye&&GodotObject.IsInstanceValid(jiaye))
         {
             bool owned=OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36);
-            bool available=owned&&canCast&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
-            jiaye.Visible=owned;jiaye.TooltipText=OrdinaryCombatText.Replace("罗汉拳1级","迦叶腿1级")+"\nNEW第二课 · 与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";
+            bool available=_ordinaryJiayeCanCast;
+            string detail=(state is null?"等待战斗状态同步":$"迦叶腿1级 · 练习怒气 {state.Gas}/{state.MaxGas} · {targetText}")+"\n"+jiayeNotice;
+            jiaye.Visible=owned;jiaye.TooltipText=detail+"\nNEW第二课 · 与罗汉拳共用怒气、施放状态及冷却\n179/180仅逻辑阶段";
             TextIn(jiaye,"$level","1");TextIn(jiaye,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");VisibleIn(jiaye,"$SpellCD",remaining>0);
             if(SourcePrefabView.ChildComponent<SourcePrefabImage>(jiaye,"$SpellCD") is {} mask){mask.Fill=_ordinaryCooldownDuration>0?(float)Math.Clamp(remaining/(double)_ordinaryCooldownDuration,0,1):0;mask.QueueRedraw();}
             foreach(var button in _ordinaryJiayeButtons){button.Disabled=!available;button.TooltipText=jiaye.TooltipText;}
@@ -205,7 +215,7 @@ public partial class GameUi
         foreach(var button in _ordinaryJiayeButtons.Where(GodotObject.IsInstanceValid))button.Disabled=true;
         _ordinaryJiayeButtons.Clear();_ordinaryExtraSkillRows.Clear();_ordinaryDetailSkill=35;
         foreach(var button in _ordinarySkillButtons.Where(GodotObject.IsInstanceValid))button.Disabled=true;
-        _ordinaryCombatUi=null;_ordinarySkillOwned=_ordinarySkillCanCast=false;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;_ordinarySkillButtons.Clear();
+        _ordinaryCombatUi=null;_ordinarySkillOwned=_ordinarySkillCanCast=_ordinaryJiayeCanCast=false;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;_ordinarySkillButtons.Clear();
         _ordinarySkillBar=null;_ordinarySkillSlot=_ordinaryJiayeSlot=null;_ordinarySkillPanel=null;OrdinaryCombatText="";
     }
 }

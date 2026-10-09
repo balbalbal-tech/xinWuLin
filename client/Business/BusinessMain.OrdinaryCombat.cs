@@ -179,13 +179,15 @@ public partial class BusinessMain
     {
         var s=_activeSkillState;
         var target=s is null?null:CurrentActiveSkillTarget(s);
-        bool rabbit=_ordinaryRabbitSelection is not null;
         if(target?.Lifecycle!="alive"||s?.Hp<=0)_ordinaryTargetSelected=false;
         _adventure.SetOrdinaryActiveSkillSelection(_ordinaryTargetSelected);
-        if(notice.Length==0)notice=s is null?"正在同步服务器状态":!s.Saved?"等待保存确认":s.Hp<=0?"角色已倒地":target?.Lifecycle=="dead"?(rabbit?"小白兔已击倒 · 点击倒地小白兔查看拾取":"目标已击倒 · 无练习掉落"):
-            target?.Lifecycle=="despawned"?"目标已离场":s.PendingCastId.Length>0?"服务器已接受施放":!_ordinaryTargetSelected?(s.RabbitTargets.Count>0?"点击练习目标或小白兔选中":"请点击练习目标选中"):
-            !_adventure.ActiveSkillReady?"原动作未就绪："+_adventure.ActiveSkillDiagnostic:s.Gas<=0?"练习怒气不足":rabbit?"已选中小白兔 · 技能栏施放；再次单独点击小白兔普通攻击":"已选中练习目标";
-        _ui.UpdateOrdinaryCombatCast(s,_activeSkillCooldown.RemainingMs,_ordinaryTargetSelected,CanSendActiveSkill(ActiveSkillOp.Cast),notice,target);
+        long remaining=_activeSkillCooldown.RemainingMs;
+        bool canCast=CanSendActiveSkill(ActiveSkillOp.Cast);
+        string feedback=OrdinaryCombatCastFeedback(35,s,target,remaining,canCast);
+        string jiayeFeedback=OrdinaryCombatCastFeedback(36,s,target,remaining,canCast);
+        if(notice.Length>0&&notice!=feedback)feedback+="\n"+notice;
+        if(notice.Length>0&&notice!=jiayeFeedback)jiayeFeedback+="\n"+notice;
+        _ui.UpdateOrdinaryCombatCastFeedback(s,remaining,_ordinaryTargetSelected,canCast,feedback,jiayeFeedback,target);
     }
     private void CancelOrdinaryTargetGesture()
     {_ordinaryTargetPressed=false;_ordinaryPressedRabbit=null;_ordinaryPressedWasSelected=false;_ordinaryTargetClick.Cancel();}
