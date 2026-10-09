@@ -1,0 +1,80 @@
+{
+  "status": "R5 exact executed sources bound post-run to compiler Portable PDB Document SHA256; not a pre-build snapshot",
+  "historicalProposal": "PROPOSED_DIAGNOSTIC.json remains unchanged and is not an R5 input manifest",
+  "changeExplanation": "The driver was extended before the R5 build with an explicit missing-source branch that allocates neither NPC source nor player; its proposed SHA was not regenerated. Actual built driver ba67f9d150c89853ee4837e76da2203a8e46b11cc8cfba57c362554a25a3ce53 replaces proposal e9f1e83612ed47c66de7103456405bc4c9288dcc4e08ee00772bfead9bce9538. No production source changed.",
+  "assembly": {
+    "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/diagnostics/tree/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+    "sha256": "23e531a8ea82eb52429f3bd43ce5f8438b110ad52941315a35d4b53e7db2176e"
+  },
+  "pdb": {
+    "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/diagnostics/tree/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+    "sha256": "014433b63d321f46ed26a8103aaab19d802820e0721e3b337b44602d24136d74"
+  },
+  "compilerSourceProof": "COMPILED_SOURCE_VERIFIED.json",
+  "sceneProof": "Exact runtime snapshot matches historical proposed scene; scenes are not compiled PDB documents",
+  "normalMissingSourceAndBinaryIdentical": true,
+  "files": [
+    {
+      "path": "client/QA/NpcAudioRetirementDiagnostic.cs",
+      "sha256": "ba67f9d150c89853ee4837e76da2203a8e46b11cc8cfba57c362554a25a3ce53",
+      "snapshot": "r5-executed-source/client/QA/NpcAudioRetirementDiagnostic.cs"
+    },
+    {
+      "path": "client/QA/GameAudio.RetirementDiagnostic.cs",
+      "sha256": "dc3fdbbec587e44df0941ad517b854f7231fde86c8f76d4a21261e451fb03600",
+      "snapshot": "r5-executed-source/client/QA/GameAudio.RetirementDiagnostic.cs"
+    },
+    {
+      "path": "client/World/GameAudio.cs",
+      "sha256": "7a9d77f2972d244f758bd608794d75c757462e0f33a829cb5bde2a6e37f36dc2",
+      "snapshot": "r5-executed-source/client/World/GameAudio.cs"
+    },
+    {
+      "path": "client/World/GameAudio.NpcInteraction.cs",
+      "sha256": "c08505c0b6ca6c308ab60e2117914f513d46420442b9f1002514d20d86401544",
+      "snapshot": "r5-executed-source/client/World/GameAudio.NpcInteraction.cs"
+    },
+    {
+      "path": "client/Business/AdventureView.NpcInteractionAudio.cs",
+      "sha256": "8407f30c63c1eb0d22e0c110eac06ccd2596593f8fe21b34fc8e1f80b04a3725",
+      "snapshot": "r5-executed-source/client/Business/AdventureView.NpcInteractionAudio.cs"
+    },
+    {
+      "path": "client/Business/AdventureView.NpcFacing.cs",
+      "sha256": "1a4e039283d0f9ab5bcf44b6308b93f9fd916447ed933a5d5f3d01ff929a6880",
+      "snapshot": "r5-executed-source/client/Business/AdventureView.NpcFacing.cs"
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "sha256": "23f1a6f9b220b11d6f5ce7c8f13f40ec1fd720e5172b7958ff3d8c74d129fab2",
+      "snapshot": "r5-executed-source/client/Business/AdventureView.cs"
+    },
+    {
+      "path": "client/World/ActorView.NpcFacing.cs",
+      "sha256": "a1b10c83cc6173b2b1d29db1bd59950dc3f3c7d1af47b41845397318fd2a43d7",
+      "snapshot": "r5-executed-source/client/World/ActorView.NpcFacing.cs"
+    },
+    {
+      "path": "client/QA/NpcAudioRetirementDiagnostic.tscn",
+      "sha256": "29a61fa1d4f8a76a7bbec589e94d53d93d26db1f562124b65e68ea261306becc",
+      "snapshot": "r5-executed-source/client/QA/NpcAudioRetirementDiagnostic.tscn"
+    }
+  ],
+  "runs": [
+    {
+      "mode": "normal",
+      "reportSha256": "30a95b3690f841bd24575c23cee1e87a8babbdfbb20a26cd2520d46b6944a9ba",
+      "logSha256": "70eedc6cf672c8d7b6388a58eb3b60846c95526e662640f26e5e107c571443dc"
+    },
+    {
+      "mode": "missing",
+      "reportSha256": "930a6bc206b32c50f8b2daf3ad6c744d8de0d1292963b75a44c5a27c27715d11",
+      "logSha256": "b685453f264fbedfabd53037bb0178d2d321fc30eac912948716c9c1965ed754"
+    },
+    {
+      "mode": "normal-qa-gc",
+      "reportSha256": "dd4669de989321645e24f85fbf8ec8ef2b17c90691fd43bf06eefa01e9f5862f",
+      "logSha256": "852633bc7ba26b1da0ded8fff05d6014133b2fb57f1207644d386f52a87a7894"
+    }
+  ]
+}

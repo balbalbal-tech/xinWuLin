@@ -217,6 +217,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        _npcAudio?.StopNpcInteraction();
         ClearStaticTransfers();
         _pathMovement?.Invalidate("view_retired");DetachPathMovement(); ClearPathAuthorityRecovery();_pathPresentationBinding=null;_pathResetCursor=null;_pathFatalPose=null;
         ClearActiveSkill();

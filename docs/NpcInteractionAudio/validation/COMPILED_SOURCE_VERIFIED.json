@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "method": "exact source SHA256 cross-check against Portable PDB Document table emitted by the R6 build and pre-build INPUTS",
+  "assembly": {
+    "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+    "sha256": "e4900a9ed99e19c89c8d597b819ac15b936105e33cd9ea2dea463607910c385c"
+  },
+  "pdb": {
+    "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+    "sha256": "0e223d5eaf8165ba6af0dee48767cc429ff32757309df75f4cfe781f137b8675"
+  },
+  "sourceFiles": [
+    {
+      "path": "client/Business/AdventureView.NpcFacing.cs",
+      "sha256": "1a4e039283d0f9ab5bcf44b6308b93f9fd916447ed933a5d5f3d01ff929a6880",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/Business/AdventureView.NpcFacing.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "1a4e039283d0f9ab5bcf44b6308b93f9fd916447ed933a5d5f3d01ff929a6880"
+      }
+    },
+    {
+      "path": "client/Business/AdventureView.NpcInteractionAudio.cs",
+      "sha256": "8407f30c63c1eb0d22e0c110eac06ccd2596593f8fe21b34fc8e1f80b04a3725",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/Business/AdventureView.NpcInteractionAudio.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "8407f30c63c1eb0d22e0c110eac06ccd2596593f8fe21b34fc8e1f80b04a3725"
+      }
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "sha256": "23f1a6f9b220b11d6f5ce7c8f13f40ec1fd720e5172b7958ff3d8c74d129fab2",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/Business/AdventureView.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "23f1a6f9b220b11d6f5ce7c8f13f40ec1fd720e5172b7958ff3d8c74d129fab2"
+      }
+    },
+    {
+      "path": "client/QA/AdventureView.NpcInteractionAudioProbe.cs",
+      "sha256": "95f8191fb93b963dfca931f6c280cd501fd84cdd4ff5bd9656b981c79f95516b",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/QA/AdventureView.NpcInteractionAudioProbe.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "95f8191fb93b963dfca931f6c280cd501fd84cdd4ff5bd9656b981c79f95516b"
+      }
+    },
+    {
+      "path": "client/QA/BusinessMain.NpcInteractionAudioAcceptance.cs",
+      "sha256": "0b949c97b784b773260cacce7dcb47fa0f296ea8a2b8d64c057c5232a9f69eec",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/QA/BusinessMain.NpcInteractionAudioAcceptance.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "0b949c97b784b773260cacce7dcb47fa0f296ea8a2b8d64c057c5232a9f69eec"
+      }
+    },
+    {
+      "path": "client/QA/BusinessMain.NpcInteractionAudioLifeAcceptance.cs",
+      "sha256": "f284e15059b3bbee0b67a89195280f2c407d71601bb0d209ee1e6e33213f8f8d",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/QA/BusinessMain.NpcInteractionAudioLifeAcceptance.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "f284e15059b3bbee0b67a89195280f2c407d71601bb0d209ee1e6e33213f8f8d"
+      }
+    },
+    {
+      "path": "client/QA/BusinessMain.NpcInteractionAudioMissingSourceAcceptance.cs",
+      "sha256": "52f6894432dd060ceffe92f4d5b1d5ec73d62896b83e0b0a4ee08ecf5ae889f8",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/QA/BusinessMain.NpcInteractionAudioMissingSourceAcceptance.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "52f6894432dd060ceffe92f4d5b1d5ec73d62896b83e0b0a4ee08ecf5ae889f8"
+      }
+    },
+    {
+      "path": "client/QA/GameAudio.AudioOwnershipQa.cs",
+      "sha256": "90afed82699da446ab0eec5776a460c70d32c3bbeea74bd3b998bde224545b17",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/QA/GameAudio.AudioOwnershipQa.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "90afed82699da446ab0eec5776a460c70d32c3bbeea74bd3b998bde224545b17"
+      }
+    },
+    {
+      "path": "client/QA/NpcInteractionAudioComponentProbe.cs",
+      "sha256": "fe8233ddba77b0ff5daf18b76c2abfdc4e20c9eb1187459211ef8c8e65df17ee",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/QA/NpcInteractionAudioComponentProbe.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "fe8233ddba77b0ff5daf18b76c2abfdc4e20c9eb1187459211ef8c8e65df17ee"
+      }
+    },
+    {
+      "path": "client/QA/NpcInteractionAudioProbe.cs",
+      "sha256": "26c9f8e02a78fb5b845e74de623f8922e9327750c5bdb0978c634774bff821e4",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/QA/NpcInteractionAudioProbe.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "26c9f8e02a78fb5b845e74de623f8922e9327750c5bdb0978c634774bff821e4"
+      }
+    },
+    {
+      "path": "client/World/ActorView.NpcFacing.cs",
+      "sha256": "a1b10c83cc6173b2b1d29db1bd59950dc3f3c7d1af47b41845397318fd2a43d7",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/World/ActorView.NpcFacing.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "a1b10c83cc6173b2b1d29db1bd59950dc3f3c7d1af47b41845397318fd2a43d7"
+      }
+    },
+    {
+      "path": "client/World/GameAudio.NpcInteraction.cs",
+      "sha256": "c08505c0b6ca6c308ab60e2117914f513d46420442b9f1002514d20d86401544",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/World/GameAudio.NpcInteraction.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "c08505c0b6ca6c308ab60e2117914f513d46420442b9f1002514d20d86401544"
+      }
+    },
+    {
+      "path": "client/World/GameAudio.cs",
+      "sha256": "7a9d77f2972d244f758bd608794d75c757462e0f33a829cb5bde2a6e37f36dc2",
+      "portablePdbDocument": {
+        "path": "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client/World/GameAudio.cs",
+        "algorithmGuidBytes": "0fd02988b8111342878b770e8597ac16",
+        "hash": "7a9d77f2972d244f758bd608794d75c757462e0f33a829cb5bde2a6e37f36dc2"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "path": "client/QA/NpcInteractionAudioComponentProbe.tscn",
+      "kind": "qa",
+      "beforeSha256": null,
+      "afterSha256": "ea78d3c553013d652063a86fd0390dead562ce129ae4aa8ac6c6327ce4fd58e5",
+      "bytes": 208
+    },
+    {
+      "path": "client/QA/NpcInteractionAudioProbe.tscn",
+      "kind": "qa",
+      "beforeSha256": null,
+      "afterSha256": "1dc4d25fe832f8f35a4990f3cc9867fd2db123b2fb4023b2199ebf22dc0f44d9",
+      "bytes": 190
+    }
+  ]
+}

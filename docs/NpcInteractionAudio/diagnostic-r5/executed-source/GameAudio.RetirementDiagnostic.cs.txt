@@ -1,0 +1,42 @@
+using Godot;
+using System.Runtime.CompilerServices;
+namespace Jianxia2.Client.World;
+
+internal sealed record AudioObjectWitness(string Role,ulong Id,WeakReference<GodotObject> Wrapper);
+internal sealed record AudioObjectState(string Role,ulong Id,bool NativeAlive,bool ManagedAlive,long ManagedNativePointer);
+internal sealed record AudioOwnershipState(bool CacheEmpty,bool CallbackEmpty,bool PlayerOwnerEmpty,bool TargetOwnerEmpty,bool PlayerPresent,bool Playing,bool PlayerStreamEmpty);
+
+public partial class GameAudio
+{
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    internal AudioObjectWitness[] ObserveAudioObjectsForQa(string role,bool legacy=false)
+    {
+        var result=new List<AudioObjectWitness>();
+        void Add(string suffix,GodotObject? value)
+        {
+            if(value is not null&&GodotObject.IsInstanceValid(value))result.Add(new(role+"/"+suffix,value.GetInstanceId(),new WeakReference<GodotObject>(value)));
+        }
+        Add("owner",this);var player=legacy?_effect:_npcEffect;var cache=legacy?_effectSource:_npcSource;
+        Add("player",player);Add("cache",cache);
+        if(player is not null&&GodotObject.IsInstanceValid(player))Add("getter",player.Stream);
+        return result.ToArray();
+    }
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    internal AudioOwnershipState ObserveNpcOwnershipForQa()
+    {
+        bool present=_npcEffect is not null&&GodotObject.IsInstanceValid(_npcEffect);
+        return new(_npcSource is null,_npcCurrent is null,_npcPlayerOwner is null,_npcTargetOwner is null,present,
+            present&&_npcEffect!.Playing,!present||_npcEffect!.Stream is null);
+    }
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    internal static AudioObjectState[] ObserveWitnessesForQa(IEnumerable<AudioObjectWitness> witnesses)
+    {
+        var result=new List<AudioObjectState>();
+        foreach(var witness in witnesses)
+        {
+            bool alive=witness.Wrapper.TryGetTarget(out var wrapper);
+            result.Add(new(witness.Role,witness.Id,GodotObject.IsInstanceIdValid(witness.Id),alive,alive?wrapper!.NativeInstance.ToInt64():0));
+        }
+        return result.ToArray();
+    }
+}

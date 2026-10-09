@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "mode": "npc_fault_only_source_format_invalid",
+  "count": 11,
+  "checks": [
+    "effects_only_ready_does_not_start_music_ambient_or_combat",
+    "stale_context_does_not_load_or_play",
+    "muted_dispatch_has_no_player",
+    "unavailable_source_rejects_audio_only",
+    "unavailable_source_no_fallback_or_phantom_play",
+    "unavailable_source_exact_diagnostic",
+    "fault_mode_allocated_zero_npc_sources_and_players",
+    "fault_stop_audio_clears_ownership",
+    "fault_exit_clears_ownership",
+    "all_observed_owned_native_nodes_freed_after_queue_free",
+    "fault_mode_decoded_zero_sources_not_a_release_test"
+  ],
+  "decodedSources": 0,
+  "releasedSources": 0,
+  "controlledQaGcCalls": 0,
+  "ownership": [
+    {
+      "stage": "fault_stop_audio_clears_ownership",
+      "state": {
+        "CacheEmpty": true,
+        "CallbackEmpty": true,
+        "PlayerOwnerEmpty": true,
+        "TargetOwnerEmpty": true,
+        "PlayerPresent": false,
+        "Playing": false,
+        "PlayerStreamEmpty": true
+      }
+    },
+    {
+      "stage": "fault_exit_clears_ownership",
+      "state": {
+        "CacheEmpty": true,
+        "CallbackEmpty": true,
+        "PlayerOwnerEmpty": true,
+        "TargetOwnerEmpty": true,
+        "PlayerPresent": false,
+        "Playing": false,
+        "PlayerStreamEmpty": true
+      }
+    }
+  ],
+  "nodeStates": [
+    {
+      "Role": "initial/owner",
+      "Id": 26289898938,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "actor",
+      "Id": 26424116667,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "target",
+      "Id": 26440893880,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "fault/owner",
+      "Id": 26289898938,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    }
+  ],
+  "beforeCollection": [
+    {
+      "Role": "initial/owner",
+      "Id": 26289898938,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "actor",
+      "Id": 26424116667,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "target",
+      "Id": 26440893880,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "fault/owner",
+      "Id": 26289898938,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    }
+  ],
+  "afterCollection": [
+    {
+      "Role": "initial/owner",
+      "Id": 26289898938,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "actor",
+      "Id": 26424116667,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "target",
+      "Id": 26440893880,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    },
+    {
+      "Role": "fault/owner",
+      "Id": 26289898938,
+      "NativeAlive": false,
+      "ManagedAlive": true,
+      "ManagedNativePointer": 0
+    }
+  ],
+  "natural": [
+    {
+      "time": "2026-10-09T17:48:03.9784215Z",
+      "objects": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Application ownership release plus one explicitly controlled QA finalizer phase for this observed source batch; not natural immediate destruction or a global leak proof. Dummy output does not establish audible quality."
+}

@@ -10,8 +10,11 @@ public partial class GameAudio : Node
     public MapAmbientAudio Ambient=>_ambient;
     private AudioStreamOggVorbis? _musicSource,_effectSource;
     public bool Muted {get;private set;}
+    // The adventure scene owns only NPC click audio; legacy Main keeps its existing music.
+    public bool EffectsOnly { get; init; }
     public override void _Ready()
     {
+        if (EffectsOnly) return;
         _ambient=new MapAmbientAudio{Name="SourceEnvironment"};AddChild(_ambient);
         _music=new AudioStreamPlayer{Name="SourceMusic",VolumeDb=-23};AddChild(_music);
         _effect=new AudioStreamPlayer{Name="SourceCombatSound",VolumeDb=-13};AddChild(_effect);
@@ -38,11 +41,23 @@ public partial class GameAudio : Node
     }
     public void StopAudio()
     {
+        StopNpcInteraction();
+        _npcSource?.Dispose(); _npcSource=null;
         StopAmbient();
         if(_music is not null&&GodotObject.IsInstanceValid(_music)){_music.Stop();_music.Stream=null;}
         if(_effect is not null&&GodotObject.IsInstanceValid(_effect)){_effect.Stop();_effect.Stream=null;}
         _musicSource?.Dispose();_effectSource?.Dispose();_musicSource=null;_effectSource=null;
     }
     public override void _ExitTree()=>StopAudio();
-    public void ToggleMute(){Muted=!Muted;_music.StreamPaused=Muted;_ambient.SetMuted(Muted);if(Muted)_effect.Stop();}
+    public void ToggleMute()
+    {
+        Muted=!Muted;
+        if (_music is not null && GodotObject.IsInstanceValid(_music)) _music.StreamPaused=Muted;
+        if (_ambient is not null && GodotObject.IsInstanceValid(_ambient)) _ambient.SetMuted(Muted);
+        if (Muted)
+        {
+            if (_effect is not null && GodotObject.IsInstanceValid(_effect)) _effect.Stop();
+            StopNpcInteraction();
+        }
+    }
 }

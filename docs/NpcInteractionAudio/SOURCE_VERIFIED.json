@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "count": 41,
+  "checks": [
+    "exact_git_blob_CreatureController.cs",
+    "exact_git_blob_AudioController.cs.txt",
+    "exact_git_blob_MuAudioController.prefab",
+    "exact_git_blob_sound_i022.ogg",
+    "exact_git_blob_sound_i022.ogg.meta",
+    "exact_git_blob_UnityEngine.AddressableAssets.cs.txt",
+    "function_and_sound_precede_base_facing",
+    "npc_audio_branch_is_independent_of_caninteractive",
+    "catalog_Loop_ 0",
+    "catalog_Volume_ 1",
+    "catalog_MinTimeBetweenPlayCalls_ 0.1",
+    "catalog_Clip_ {fileID_ 0}",
+    "catalog_ClipAudioName_",
+    "catalog_PitchShift_ 0",
+    "catalog_RandomPitch_ 0",
+    "catalog_RandomVolume_ 0",
+    "catalog_RandomDelay_ 0",
+    "empty_clip_name_uses_exact_catalog_key",
+    "source_named_clip_load_chain",
+    "source_default_gain_pitch_delay",
+    "source_play_path_has_no_name_throttle_read",
+    "restored_addressables_stub_is_not_original_catalog_proof",
+    "source_guid_bundle_witness",
+    "complete_audio_tree_exact_unique_name_and_mode",
+    "no_resources_key_asset_in_restored_stub_location",
+    "ogg_capture_0",
+    "ogg_page_size_0",
+    "ogg_crc_0",
+    "ogg_capture_58",
+    "ogg_page_size_58",
+    "ogg_crc_58",
+    "ogg_capture_4160",
+    "ogg_page_size_4160",
+    "ogg_crc_4160",
+    "vorbis_mono_22050hz_768_samples",
+    "candidate_uses_exact_original_bytes",
+    "no_runtime_content_hash_gate",
+    "default_legacy_music_start_retained",
+    "skill_audio_unmodified_SkillVisual/LuohanUnityVisuals.cs",
+    "skill_audio_unmodified_SkillVisual/JiayeUnityVisuals.cs",
+    "skill_audio_unmodified_SkillVisual/ActiveSkillVisualAdapter.cs"
+  ],
+  "files": [
+    {
+      "path": "CreatureController.cs",
+      "bytes": 12510,
+      "gitBlob": "69ecdd898da7ca27065cd2ab31b180933487e3d6",
+      "sha256": "fc29892b4f7dafacfe6e2f0a59ea9b0eea014c4d482eac5aec732b5c26c95caa"
+    },
+    {
+      "path": "AudioController.cs.txt",
+      "bytes": 53049,
+      "gitBlob": "3c892ee1fb5a90b48844f87a1a2825547315e5a3",
+      "sha256": "2dd07b10384139f92a1c1f17948c4774f1ad9ee2ce98f01fe41c9eaec1c5c3f9"
+    },
+    {
+      "path": "MuAudioController.prefab",
+      "bytes": 418994,
+      "gitBlob": "3051a53da4e2182e329ba4d63a4c17ef79dcaed8",
+      "sha256": "702ea802a5ca307534b770cdc02d885526fd112f05e654e348e821fda0826394"
+    },
+    {
+      "path": "sound_i022.ogg",
+      "bytes": 4664,
+      "gitBlob": "c9f5def75d8550d2ce82af3010ffb5d0c832f74d",
+      "sha256": "853f3bfae84d75547fb45b00b33bda9649a69a59d69ea8f5304679b255170bc2"
+    },
+    {
+      "path": "sound_i022.ogg.meta",
+      "bytes": 267,
+      "gitBlob": "b1b96c6887cecb68cda2b0f4720b4d1fd55f536e",
+      "sha256": "6bcc32c72d35f29749a8066cb562e3eb395ac5862770081a2796dcd667fd424f"
+    },
+    {
+      "path": "UnityEngine.AddressableAssets.cs.txt",
+      "bytes": 5226,
+      "gitBlob": "587502239f9d077311ca1fb7415a6be3edc729c6",
+      "sha256": "194584f07d3614a2995f6cee19be8706556f9611151d3b9735608b6648252208"
+    }
+  ],
+  "ogg": {
+    "pages": [
+      {
+        "offset": 0,
+        "bytes": 58,
+        "granule": 0
+      },
+      {
+        "offset": 58,
+        "bytes": 4102,
+        "granule": 0
+      },
+      {
+        "offset": 4160,
+        "bytes": 504,
+        "granule": 768
+      }
+    ],
+    "channels": 1,
+    "sampleRate": 22050,
+    "samples": 768,
+    "durationSeconds": 0.034829931972789115
+  },
+  "mapping": "Exact source key and uniquely named original asset; Godot direct-path adapter. Original packed Addressables catalog execution is unverified.",
+  "originalRuntimeExecuted": false,
+  "dotnetExecuted": false,
+  "godotExecuted": false
+}

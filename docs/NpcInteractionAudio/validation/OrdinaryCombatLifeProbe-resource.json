@@ -1,0 +1,19 @@
+{
+  "exitCode": 0,
+  "reason": "completed",
+  "seconds": 2.1073740370047744,
+  "maximumResidentSetKiB": 189184,
+  "sampledResidentSetKiB": 189960,
+  "residentSetLimitKiB": 3145728,
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--max-fps",
+    "60",
+    "--path",
+    "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+    "res://QA/OrdinaryCombatLifeProbe.tscn"
+  ]
+}

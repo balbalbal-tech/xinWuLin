@@ -7,6 +7,7 @@ public partial class ActorView
     // changes it once; the callback only retires that ownership, never rotates.
     private Func<bool>? _npcFacingOwner;
     private bool DirectionLocked => Dead || _trainingPlayback || SourceSkillHoldsAnimation || _actionTime > 0;
+    internal bool CanAdmitNpcInteraction => !DirectionLocked;
     private bool MovementMayFace
     {
         get

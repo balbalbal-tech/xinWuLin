@@ -1,0 +1,154 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.AddressableAssets.ResourceLocators;
+
+namespace UnityEngine.AddressableAssets
+{
+	public enum MergeMode
+	{
+		None = 0,
+		UseFirst = 1,
+		Union = 2,
+		UnionRemoveDuplicates = 3,
+		Merge = 4
+	}
+
+	public static class Addressables
+	{
+		public static AsyncOperationHandle<T> LoadAssetAsync<T>(object key)
+		{
+			AsyncOperationHandle<T> asyncOperationHandle = new AsyncOperationHandle<T>();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			string text = key as string ?? ((key != null) ? key.ToString() : "");
+			try
+			{
+				asyncOperationHandle.Result = (T)(object)Resources.Load(text, typeof(T));
+			}
+			catch (Exception)
+			{
+				asyncOperationHandle.Result = default(T);
+			}
+			return asyncOperationHandle;
+		}
+
+		public static AsyncOperationHandle<SceneInstance> LoadSceneAsync(object key, LoadSceneMode mode, bool activateOnLoad, int priority)
+		{
+			AsyncOperationHandle<SceneInstance> asyncOperationHandle = new AsyncOperationHandle<SceneInstance>();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			SceneInstance sceneInstance = default(SceneInstance);
+			sceneInstance.Scene = SceneManager.GetActiveScene();
+			asyncOperationHandle.Result = sceneInstance;
+			return asyncOperationHandle;
+		}
+
+		public static AsyncOperationHandle UnloadSceneAsync(AsyncOperationHandle<SceneInstance> handle, bool autoCompleteHandle)
+		{
+			AsyncOperationHandle asyncOperationHandle = new AsyncOperationHandle();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			return asyncOperationHandle;
+		}
+
+		public static void Release<T>(AsyncOperationHandle<T> handle)
+		{
+		}
+
+		public static void Release(AsyncOperationHandle handle)
+		{
+		}
+
+		public static void Release<T>(T obj) where T : UnityEngine.Object
+		{
+		}
+
+		public static AsyncOperationHandle<IList<T>> LoadAssetsAsync<T>(IEnumerable keys, Action<T> callback, MergeMode mode)
+		{
+			AsyncOperationHandle<IList<T>> asyncOperationHandle = new AsyncOperationHandle<IList<T>>();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			List<T> list = new List<T>();
+			foreach (object key in keys)
+			{
+				string text = key as string ?? ((key != null) ? key.ToString() : "");
+				T item = (T)(object)Resources.Load(text, typeof(T));
+				list.Add(item);
+				if (callback != null && item != null)
+				{
+					callback(item);
+				}
+			}
+			asyncOperationHandle.Result = list;
+			return asyncOperationHandle;
+		}
+
+		public static AsyncOperationHandle InitializeAsync()
+		{
+			AsyncOperationHandle asyncOperationHandle = new AsyncOperationHandle();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			return asyncOperationHandle;
+		}
+
+		public static void ClearResourceLocators()
+		{
+		}
+
+		public static AsyncOperationHandle<List<string>> CheckForCatalogUpdates(bool autoReleaseHandle)
+		{
+			AsyncOperationHandle<List<string>> asyncOperationHandle = new AsyncOperationHandle<List<string>>();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			asyncOperationHandle.Result = new List<string>();
+			return asyncOperationHandle;
+		}
+
+		public static AsyncOperationHandle<List<IResourceLocator>> UpdateCatalogs(IEnumerable<string> catalogs, bool autoReleaseHandle)
+		{
+			AsyncOperationHandle<List<IResourceLocator>> asyncOperationHandle = new AsyncOperationHandle<List<IResourceLocator>>();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			asyncOperationHandle.Result = new List<IResourceLocator>();
+			return asyncOperationHandle;
+		}
+
+		public static AsyncOperationHandle<long> GetDownloadSizeAsync(IEnumerable keys)
+		{
+			AsyncOperationHandle<long> asyncOperationHandle = new AsyncOperationHandle<long>();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			asyncOperationHandle.Result = 0L;
+			return asyncOperationHandle;
+		}
+
+		public static AsyncOperationHandle DownloadDependenciesAsync(IEnumerable keys, MergeMode mode, bool autoReleaseHandle)
+		{
+			AsyncOperationHandle asyncOperationHandle = new AsyncOperationHandle();
+			asyncOperationHandle.IsDone = true;
+			asyncOperationHandle.Status = AsyncOperationStatus.Succeeded;
+			asyncOperationHandle.PercentComplete = 1f;
+			return asyncOperationHandle;
+		}
+	}
+
+	namespace ResourceLocators
+	{
+		public interface IResourceLocator
+		{
+			IEnumerable<object> Keys { get; }
+		}
+	}
+}

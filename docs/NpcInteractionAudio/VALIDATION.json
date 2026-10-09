@@ -1,0 +1,3785 @@
+{
+  "passed": true,
+  "dateUtc": "2026-10-09",
+  "candidate": "NPC i022 interaction sound",
+  "sourceTests": 41,
+  "sourceAndQaFiles": 15,
+  "productionFiles": 6,
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "build.log"
+  },
+  "pureLifeBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "pure-life-build.log"
+  },
+  "checksByLog": {
+    "AvatarLocomotionProbe.log": 115,
+    "FactionTravelGateProbe.log": 67,
+    "NpcApproachProbe.log": 57,
+    "NpcDeadlineProbe.log": 32,
+    "NpcFacingProbe.log": 142,
+    "NpcPathOwnershipProbe.log": 159,
+    "OrdinaryCombatLifeProbe.log": 41,
+    "component.log": 40,
+    "malformed-component.log": 11,
+    "missing-component.log": 11,
+    "missing-native.log": 9,
+    "native-life.log": 69,
+    "native.log": 84,
+    "oversize-component.log": 11,
+    "pure-life.log": 20
+  },
+  "resources": [
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 0.7031045949988766,
+      "maximumResidentSetKiB": 250268,
+      "sampledResidentSetKiB": 250480,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/AvatarLocomotionProbe.tscn"
+      ],
+      "record": "AvatarLocomotionProbe-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 0.702697379005258,
+      "maximumResidentSetKiB": 182836,
+      "sampledResidentSetKiB": 182856,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/FactionTravelGateProbe.tscn"
+      ],
+      "record": "FactionTravelGateProbe-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 1.0079442339992966,
+      "maximumResidentSetKiB": 185416,
+      "sampledResidentSetKiB": 186484,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/NpcApproachProbe.tscn"
+      ],
+      "record": "NpcApproachProbe-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 0.9036088600041694,
+      "maximumResidentSetKiB": 184508,
+      "sampledResidentSetKiB": 185424,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/NpcDeadlineProbe.tscn"
+      ],
+      "record": "NpcDeadlineProbe-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 9.334945157002949,
+      "maximumResidentSetKiB": 2245952,
+      "sampledResidentSetKiB": 2221432,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/NpcFacingProbe.tscn"
+      ],
+      "record": "NpcFacingProbe-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 0.9034547030023532,
+      "maximumResidentSetKiB": 190876,
+      "sampledResidentSetKiB": 191516,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/NpcPathOwnershipProbe.tscn"
+      ],
+      "record": "NpcPathOwnershipProbe-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 2.1073740370047744,
+      "maximumResidentSetKiB": 189184,
+      "sampledResidentSetKiB": 189960,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/OrdinaryCombatLifeProbe.tscn"
+      ],
+      "record": "OrdinaryCombatLifeProbe-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 3.0115160349960206,
+      "maximumResidentSetKiB": 166316,
+      "sampledResidentSetKiB": 166868,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/NpcInteractionAudioComponentProbe.tscn"
+      ],
+      "record": "component-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 0.5021861839995836,
+      "maximumResidentSetKiB": 168844,
+      "sampledResidentSetKiB": 168784,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/logs/final-r6/malformed-runtime/client",
+        "res://QA/NpcInteractionAudioComponentProbe.tscn"
+      ],
+      "record": "malformed-component-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 0.5021639690021402,
+      "maximumResidentSetKiB": 168048,
+      "sampledResidentSetKiB": 167940,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/logs/final-r6/missing-runtime/client",
+        "res://QA/NpcInteractionAudioComponentProbe.tscn"
+      ],
+      "record": "missing-component-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 5.924734351996449,
+      "maximumResidentSetKiB": 1685568,
+      "sampledResidentSetKiB": 1686208,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/logs/final-r6/missing-runtime/client",
+        "res://QA/NpcInteractionAudioProbe.tscn"
+      ],
+      "record": "missing-native-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 17.362142690995825,
+      "maximumResidentSetKiB": 3118748,
+      "sampledResidentSetKiB": 3107200,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/OrdinaryCombatLifeProbe.tscn"
+      ],
+      "record": "native-life-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 8.128980692999903,
+      "maximumResidentSetKiB": 2133248,
+      "sampledResidentSetKiB": 2114236,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+        "res://QA/NpcInteractionAudioProbe.tscn"
+      ],
+      "record": "native-resource.json"
+    },
+    {
+      "exitCode": 0,
+      "reason": "completed",
+      "seconds": 0.5020613689994207,
+      "maximumResidentSetKiB": 168680,
+      "sampledResidentSetKiB": 168632,
+      "residentSetLimitKiB": 3145728,
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+        "--headless",
+        "--audio-driver",
+        "Dummy",
+        "--max-fps",
+        "60",
+        "--path",
+        "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/logs/final-r6/oversize-runtime/client",
+        "res://QA/NpcInteractionAudioComponentProbe.tscn"
+      ],
+      "record": "oversize-component-resource.json"
+    }
+  ],
+  "audioComponents": [
+    {
+      "passed": true,
+      "mode": "npc_fault_only_source_format_invalid",
+      "count": 11,
+      "checks": [
+        "effects_only_ready_does_not_start_music_ambient_or_combat",
+        "stale_context_does_not_load_or_play",
+        "muted_dispatch_has_no_player",
+        "unavailable_source_rejects_audio_only",
+        "unavailable_source_no_fallback_or_phantom_play",
+        "unavailable_source_exact_diagnostic",
+        "fault_mode_allocated_zero_npc_sources_and_players",
+        "fault_stop_audio_clears_ownership",
+        "fault_exit_clears_ownership",
+        "all_observed_owned_native_nodes_freed_after_queue_free",
+        "fault_mode_decoded_zero_sources_not_a_release_test"
+      ],
+      "decodedSources": 0,
+      "releasedSources": 0,
+      "controlledQaGcCalls": 0,
+      "ownership": [
+        {
+          "stage": "fault_stop_audio_clears_ownership",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": false,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "fault_exit_clears_ownership",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": false,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        }
+      ],
+      "nodeStates": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "beforeCollection": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "afterCollection": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "natural": [
+        {
+          "time": "2026-10-09T17:48:03.9784215Z",
+          "objects": [
+            {
+              "Role": "initial/owner",
+              "Id": 26289898938,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26424116667,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26440893880,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "fault/owner",
+              "Id": 26289898938,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        }
+      ],
+      "scope": "Application ownership release plus one explicitly controlled QA finalizer phase for this observed source batch; not natural immediate destruction or a global leak proof. Dummy output does not establish audible quality.",
+      "record": "malformed-component/component-report.json"
+    },
+    {
+      "passed": true,
+      "mode": "npc_fault_only_source_size_invalid",
+      "count": 11,
+      "checks": [
+        "effects_only_ready_does_not_start_music_ambient_or_combat",
+        "stale_context_does_not_load_or_play",
+        "muted_dispatch_has_no_player",
+        "unavailable_source_rejects_audio_only",
+        "unavailable_source_no_fallback_or_phantom_play",
+        "unavailable_source_exact_diagnostic",
+        "fault_mode_allocated_zero_npc_sources_and_players",
+        "fault_stop_audio_clears_ownership",
+        "fault_exit_clears_ownership",
+        "all_observed_owned_native_nodes_freed_after_queue_free",
+        "fault_mode_decoded_zero_sources_not_a_release_test"
+      ],
+      "decodedSources": 0,
+      "releasedSources": 0,
+      "controlledQaGcCalls": 0,
+      "ownership": [
+        {
+          "stage": "fault_stop_audio_clears_ownership",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": false,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "fault_exit_clears_ownership",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": false,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        }
+      ],
+      "nodeStates": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "beforeCollection": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "afterCollection": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "natural": [
+        {
+          "time": "2026-10-09T17:48:04.4959079Z",
+          "objects": [
+            {
+              "Role": "initial/owner",
+              "Id": 26289898938,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26424116667,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26440893880,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "fault/owner",
+              "Id": 26289898938,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        }
+      ],
+      "scope": "Application ownership release plus one explicitly controlled QA finalizer phase for this observed source batch; not natural immediate destruction or a global leak proof. Dummy output does not establish audible quality.",
+      "record": "oversize-component/component-report.json"
+    },
+    {
+      "passed": true,
+      "mode": "npc_fault_only_source_missing",
+      "count": 11,
+      "checks": [
+        "effects_only_ready_does_not_start_music_ambient_or_combat",
+        "stale_context_does_not_load_or_play",
+        "muted_dispatch_has_no_player",
+        "unavailable_source_rejects_audio_only",
+        "unavailable_source_no_fallback_or_phantom_play",
+        "unavailable_source_exact_diagnostic",
+        "fault_mode_allocated_zero_npc_sources_and_players",
+        "fault_stop_audio_clears_ownership",
+        "fault_exit_clears_ownership",
+        "all_observed_owned_native_nodes_freed_after_queue_free",
+        "fault_mode_decoded_zero_sources_not_a_release_test"
+      ],
+      "decodedSources": 0,
+      "releasedSources": 0,
+      "controlledQaGcCalls": 0,
+      "ownership": [
+        {
+          "stage": "fault_stop_audio_clears_ownership",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": false,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "fault_exit_clears_ownership",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": false,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        }
+      ],
+      "nodeStates": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "beforeCollection": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "afterCollection": [
+        {
+          "Role": "initial/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26424116667,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26440893880,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "fault/owner",
+          "Id": 26289898938,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "natural": [
+        {
+          "time": "2026-10-09T17:47:57.4737805Z",
+          "objects": [
+            {
+              "Role": "initial/owner",
+              "Id": 26289898938,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26424116667,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26440893880,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "fault/owner",
+              "Id": 26289898938,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        }
+      ],
+      "scope": "Application ownership release plus one explicitly controlled QA finalizer phase for this observed source batch; not natural immediate destruction or a global leak proof. Dummy output does not establish audible quality.",
+      "record": "missing-component/component-report.json"
+    },
+    {
+      "passed": true,
+      "mode": "normal_with_legacy",
+      "count": 40,
+      "checks": [
+        "legacy_default_creates_unchanged_music_ambient_combat_channels",
+        "legacy_channel_gains_unchanged",
+        "legacy_original_combat_audio_still_plays",
+        "legacy_toggle_mute_still_stops_effect",
+        "legacy_stop_audio_releases_own_source_wrapper_and_stream",
+        "effects_only_ready_does_not_start_music_ambient_or_combat",
+        "stale_context_does_not_load_or_play",
+        "muted_dispatch_has_no_player",
+        "exact_original_ogg_decodes_and_plays",
+        "one_real_player_and_one_play",
+        "original_mono22050hz_768_granule_duration",
+        "existing_effect_gain_and_master_settings",
+        "next_distinct_dispatch_plays_without_name_throttle",
+        "rapid_events_do_not_accumulate_players",
+        "retired_context_stops_voice_and_releases_callback_owners",
+        "explicit_stop_clears_stream_and_owners",
+        "cleanup_does_not_replay",
+        "new_valid_click_after_retirement",
+        "same_frame_target_exit_reentry_stops_immediately",
+        "target_reentry_does_not_replay_old_click",
+        "new_click_after_target_reentry",
+        "same_frame_player_exit_reentry_stops_immediately",
+        "mute_cleanup_fixture",
+        "mute_clears_stream_and_owners",
+        "mute_stops_and_blocks_future_clicks",
+        "natural_completion_fixture",
+        "finished_clears_stream_and_owners",
+        "natural_completion_keeps_one_reusable_player",
+        "stop_audio_fixture",
+        "stop_audio_clears_cached_source_idempotently",
+        "first_held_source_wrappers_are_disposed_or_collected",
+        "source_can_reload_after_stop",
+        "audio_tree_exit_clears_source_and_owners_synchronously",
+        "reloaded_held_source_wrappers_are_disposed_or_collected",
+        "tree_exit_preserves_live_owner_for_reentry",
+        "audio_reentry_does_not_duplicate_player",
+        "owner_outside_tree_is_silent",
+        "all_observed_owned_native_nodes_freed_after_queue_free",
+        "normal_mode_observed_three_unique_decoded_sources",
+        "controlled_qa_finalizer_phase_has_no_observed_source_residue"
+      ],
+      "decodedSources": 3,
+      "releasedSources": 3,
+      "controlledQaGcCalls": 1,
+      "ownership": [
+        {
+          "stage": "legacy_stop_audio",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          },
+          "disposed": [
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "stage": "retired_context_stops_voice_and_releases_callback_owners",
+          "state": {
+            "CacheEmpty": false,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "explicit_stop_clears_stream_and_owners",
+          "state": {
+            "CacheEmpty": false,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "same_frame_target_exit_reentry_stops_immediately",
+          "state": {
+            "CacheEmpty": false,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "same_frame_player_exit_reentry_stops_immediately",
+          "state": {
+            "CacheEmpty": false,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "mute_clears_stream_and_owners",
+          "state": {
+            "CacheEmpty": false,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "finished_clears_stream_and_owners",
+          "state": {
+            "CacheEmpty": false,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "stop_audio_clears_cached_source_idempotently",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "first_disposed_wrappers",
+          "states": [
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "stage": "audio_tree_exit_clears_source_and_owners_synchronously",
+          "state": {
+            "CacheEmpty": true,
+            "CallbackEmpty": true,
+            "PlayerOwnerEmpty": true,
+            "TargetOwnerEmpty": true,
+            "PlayerPresent": true,
+            "Playing": false,
+            "PlayerStreamEmpty": true
+          }
+        },
+        {
+          "stage": "reloaded_disposed_wrappers",
+          "states": [
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        }
+      ],
+      "nodeStates": [
+        {
+          "Role": "legacy/owner",
+          "Id": 26256344506,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/player",
+          "Id": 26558334398,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/music_player",
+          "Id": 26524779960,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/ambient",
+          "Id": 26390562235,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "initial/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26742883781,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26759660998,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/player",
+          "Id": 26860324295,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/player",
+          "Id": 26860324295,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "beforeCollection": [
+        {
+          "Role": "legacy/owner",
+          "Id": 26256344506,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/player",
+          "Id": 26558334398,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/cache",
+          "Id": 9223372063496996288,
+          "NativeAlive": true,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/music_player",
+          "Id": 26524779960,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/ambient",
+          "Id": 26390562235,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/getter",
+          "Id": 9223372063496996288,
+          "NativeAlive": true,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "initial/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26742883781,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26759660998,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/player",
+          "Id": 26860324295,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/cache",
+          "Id": 9223372063664768456,
+          "NativeAlive": true,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/getter",
+          "Id": 9223372063664768456,
+          "NativeAlive": true,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/player",
+          "Id": 26860324295,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/cache",
+          "Id": 9223372064067421650,
+          "NativeAlive": true,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/getter",
+          "Id": 9223372064067421650,
+          "NativeAlive": true,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "afterCollection": [
+        {
+          "Role": "legacy/owner",
+          "Id": 26256344506,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/player",
+          "Id": 26558334398,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/cache",
+          "Id": 9223372063496996288,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/music_player",
+          "Id": 26524779960,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/ambient",
+          "Id": 26390562235,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "legacy/getter",
+          "Id": 9223372063496996288,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "initial/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "actor",
+          "Id": 26742883781,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "target",
+          "Id": 26759660998,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/player",
+          "Id": 26860324295,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/cache",
+          "Id": 9223372063664768456,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "first/getter",
+          "Id": 9223372063664768456,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/owner",
+          "Id": 26726106564,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/player",
+          "Id": 26860324295,
+          "NativeAlive": false,
+          "ManagedAlive": true,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/cache",
+          "Id": 9223372064067421650,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        },
+        {
+          "Role": "reloaded/getter",
+          "Id": 9223372064067421650,
+          "NativeAlive": false,
+          "ManagedAlive": false,
+          "ManagedNativePointer": 0
+        }
+      ],
+      "natural": [
+        {
+          "time": "2026-10-09T17:47:11.0773127Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.1564069Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.2563343Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.3564316Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.472739Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.5894759Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.7068029Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.8228022Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:11.9394169Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.0563449Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.1729694Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.2895391Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.4060992Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.522872Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.6395689Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.7562924Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.8727543Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:12.9894221Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        },
+        {
+          "time": "2026-10-09T17:47:13.1062597Z",
+          "objects": [
+            {
+              "Role": "legacy/owner",
+              "Id": 26256344506,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/player",
+              "Id": 26558334398,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/cache",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/music_player",
+              "Id": 26524779960,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/ambient",
+              "Id": 26390562235,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "legacy/getter",
+              "Id": 9223372063496996288,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "initial/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "actor",
+              "Id": 26742883781,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "target",
+              "Id": 26759660998,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/cache",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "first/getter",
+              "Id": 9223372063664768456,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/owner",
+              "Id": 26726106564,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/player",
+              "Id": 26860324295,
+              "NativeAlive": false,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/cache",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            },
+            {
+              "Role": "reloaded/getter",
+              "Id": 9223372064067421650,
+              "NativeAlive": true,
+              "ManagedAlive": true,
+              "ManagedNativePointer": 0
+            }
+          ]
+        }
+      ],
+      "scope": "Application ownership release plus one explicitly controlled QA finalizer phase for this observed source batch; not natural immediate destruction or a global leak proof. Dummy output does not establish audible quality.",
+      "record": "component/component-report.json"
+    }
+  ],
+  "lifecycleContract": "Application ownership release plus one separately counted QA finalizer phase for the observed three-source batch; natural states recorded without immediate collection assertion; all observed owned native Nodes must be freed; fault modes allocate zero sources/players",
+  "productionGcOrUnreference": false,
+  "malformedSourceScope": "early format and oversize rejection only, not deep corrupt-Ogg decoder coverage",
+  "sourceManifestPath": "validation/CANDIDATE_FILES.json",
+  "sourceManifestSha256": "083914ac0554852c4f508cd9536546d212d15405366efef9b675206617230f54",
+  "fullBuildInputsPath": "validation/INPUTS.json",
+  "fullBuildInputsSha256": "8265aa69f2ecd96b3cb3d5d647e46a93226dc13a069bb2441519ca1d651d1006",
+  "allFinalSourceIdentitiesUnchanged": true,
+  "engineErrors": 0,
+  "objectDbWarnings": 0,
+  "sdkProcessesTerminal": true,
+  "originalGsUnityExecuted": false,
+  "audibleDeviceQualityVerified": false,
+  "liveHostQuestTransactionVerified": false,
+  "independentReview": "pending",
+  "priorRuns": [
+    {
+      "run": "first-build",
+      "result": "0 errors, 1 unused QA function warning; removed before final-r1"
+    },
+    {
+      "run": "final-r1",
+      "result": "functional tests passed, not clean: orphan QA detached Node and audio shutdown warnings"
+    },
+    {
+      "run": "verbose-component",
+      "result": "engine startup aborted because diagnostic command omitted writable XDG/HOME settings; not a code execution result"
+    },
+    {
+      "run": "final-r2",
+      "result": "functional tests passed, not clean: detached Node fixed; Ogg resources still retained at premature shutdown"
+    },
+    {
+      "run": "final-r3",
+      "result": "normal component released3/3 sources and all relevant native/regression checks passed; stopped by overly broad fault-fixture assertion covering an unrelated legacy jian source; no NPC sound source existed in that fault mode"
+    },
+    {
+      "run": "final-r4",
+      "result": "normal component failed the natural2s source-ID retirement gate; no later full groups ran; no ObjectDB warning; preserved as failure"
+    },
+    {
+      "run": "diagnostic-r5",
+      "result": "normal, missing, and separate controlled QA GC runs exited0 without warnings; not acceptance; source ownership cleared and native Nodes freed, while natural source-ID retention varied. One QA finalizer phase removed all observed source IDs. Exact executed sources bound to DLL/PDB via compiler Document SHA256; old proposal retained as historical"
+    },
+    {
+      "run": "final-r6",
+      "result": "final full run uses reviewed ownership plus separately controlled QA finalizer contract; does not claim natural immediate disposal or global leak freedom"
+    }
+  ]
+}

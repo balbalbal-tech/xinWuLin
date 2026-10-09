@@ -23,6 +23,10 @@ internal partial class AdventureView
             NpcFacingViewCurrent(state, authentication, mapEpoch) && controllerCurrent() &&
             _npcs.TryGetValue(key, out var shown) && ReferenceEquals(shown, target) &&
             _world?.Npcs.Any(n => n.Key == key && n.Position == npc.Position && n.CanContact && n.InteractionImplemented) == true;
+        // The source calls sound_i022 after dispatch and before base.OnClick faces
+        // the target. One fresh admitted dispatch owns this presentation event.
+        // Audio failure and a zero planar heading never block one another.
+        if (player.CanAdmitNpcInteraction && Current()) PlayDispatchedNpcAudio(Current, player, target);
         return player.TryFaceNpcInteraction(target.Position, Current);
     }
 }

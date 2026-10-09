@@ -1,0 +1,82 @@
+using Godot;
+using Jianxia2.Client.World;
+using System.Text.Json;
+using System.Runtime.CompilerServices;
+namespace Jianxia2.Client.QA;
+
+public partial class NpcAudioRetirementDiagnostic : Node
+{
+    private sealed record Fixture(AudioObjectWitness[] Witnesses,AudioOwnershipState AfterStop,AudioOwnershipState AfterExit);
+    // No resource, player or owner object escapes this completed synchronous
+    // method. The async driver only retains IDs, weak references and value states.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private Fixture Exercise(bool unavailable)
+    {
+        var witnesses=new List<AudioObjectWitness>();
+        if(!unavailable)
+        {
+        var legacy=new GameAudio();AddChild(legacy);legacy.Combat();
+        witnesses.AddRange(legacy.ObserveAudioObjectsForQa("legacy",legacy:true));
+        legacy.ToggleMute();legacy.ToggleMute();legacy.StopAudio();legacy.StopAudio();legacy.QueueFree();
+        }
+        var audio=new GameAudio{EffectsOnly=true};AddChild(audio);
+        var player=new Node();var target=new Node();AddChild(player);AddChild(target);
+        witnesses.Add(new("actor",player.GetInstanceId(),new WeakReference<GodotObject>(player)));
+        witnesses.Add(new("target",target.GetInstanceId(),new WeakReference<GodotObject>(target)));
+        if(unavailable)
+        {
+            if(audio.PlayNpcInteraction(()=>true,player,target)||audio.NpcInteractionDiagnostic!="source_missing")throw new InvalidOperationException("diagnostic_missing_asset");
+            witnesses.AddRange(audio.ObserveAudioObjectsForQa("missing"));
+            audio.StopAudio();var empty=audio.ObserveNpcOwnershipForQa();
+            RemoveChild(audio);var retired=audio.ObserveNpcOwnershipForQa();AddChild(audio);
+            audio.QueueFree();player.QueueFree();target.QueueFree();
+            return new(witnesses.ToArray(),empty,retired);
+        }
+        if(!audio.PlayNpcInteraction(()=>true,player,target))throw new InvalidOperationException("diagnostic_first_play");
+        witnesses.AddRange(audio.ObserveAudioObjectsForQa("first"));
+        audio.StopNpcInteraction();audio.StopAudio();audio.StopAudio();var stopped=audio.ObserveNpcOwnershipForQa();
+        if(!audio.PlayNpcInteraction(()=>true,player,target))throw new InvalidOperationException("diagnostic_reload_play");
+        witnesses.AddRange(audio.ObserveAudioObjectsForQa("reloaded"));
+        RemoveChild(audio);var exited=audio.ObserveNpcOwnershipForQa();AddChild(audio);
+        audio.QueueFree();player.QueueFree();target.QueueFree();
+        return new(witnesses.ToArray(),stopped,exited);
+    }
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CollectOnlyForDiagnosis()
+    {
+        // Explicit diagnostic A/B only, never a game/runtime cleanup strategy.
+        GC.Collect(GC.MaxGeneration,GCCollectionMode.Forced,blocking:true,compacting:true);
+        GC.WaitForPendingFinalizers();
+    }
+    public override async void _Ready()
+    {
+        string output=OS.GetEnvironment("NPC_AUDIO_OUTPUT");Directory.CreateDirectory(output);
+        try
+        {
+            bool unavailable=OS.GetEnvironment("NPC_AUDIO_DIAGNOSTIC_MISSING")=="1";
+            var fixture=Exercise(unavailable);
+            await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+            var snapshots=new List<object>();var until=DateTime.UtcNow.AddSeconds(2);
+            do
+            {
+                snapshots.Add(new{stage="natural",time=DateTime.UtcNow,objects=GameAudio.ObserveWitnessesForQa(fixture.Witnesses)});
+                await ToSignal(GetTree().CreateTimer(.1),SceneTreeTimer.SignalName.Timeout);
+            }while(DateTime.UtcNow<until);
+            var before=GameAudio.ObserveWitnessesForQa(fixture.Witnesses);
+            bool gc=OS.GetEnvironment("NPC_AUDIO_DIAGNOSTIC_GC")=="1";
+            if(gc)
+            {
+                CollectOnlyForDiagnosis();
+                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                await ToSignal(GetTree().CreateTimer(.2),SceneTreeTimer.SignalName.Timeout);
+            }
+            var after=GameAudio.ObserveWitnessesForQa(fixture.Witnesses);
+            var report=new{diagnosticCaptured=true,mode=unavailable?"missing":"normal",controlledQaGcCalls=gc?1:0,fixture.AfterStop,fixture.AfterExit,before,after,snapshots,
+                note="Capturing this diagnostic is not a functional or clean-exit acceptance pass. No production GC, Unreference or foreign Dispose is performed."};
+            File.WriteAllText(Path.Combine(output,"retirement-diagnostic.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));
+            foreach(var state in after)GD.Print("NPC_AUDIO_DIAGNOSTIC "+JsonSerializer.Serialize(state));
+            GetTree().Quit(0);
+        }
+        catch(Exception error){GD.PrintErr("NPC_AUDIO_DIAGNOSTIC_FAILED "+error);GetTree().Quit(1);}
+    }
+}

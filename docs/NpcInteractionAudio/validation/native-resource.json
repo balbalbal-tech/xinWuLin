@@ -1,0 +1,19 @@
+{
+  "exitCode": 0,
+  "reason": "completed",
+  "seconds": 8.128980692999903,
+  "maximumResidentSetKiB": 2133248,
+  "sampledResidentSetKiB": 2114236,
+  "residentSetLimitKiB": 3145728,
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261009/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--max-fps",
+    "60",
+    "--path",
+    "/workspace/scratch/82170c2f696a/npc-interaction-audio-candidate-20261009/tree/client",
+    "res://QA/NpcInteractionAudioProbe.tscn"
+  ]
+}
