@@ -1,0 +1,30 @@
+PASS male normal creation, actual equipment and full261-272 movement/contact
+PASS Quest283 actual BusinessStore checkpoint earned282-level1 ready=True actualGrowthReceipts=0
+PASS Quest283 actual BusinessStore checkpoint pending-level2 ready=False actualGrowthReceipts=1
+PASS Quest283 actual BusinessStore checkpoint earned-level2 ready=True actualGrowthReceipts=1
+PASS Quest283 actual BusinessStore checkpoint pending-level3 ready=False actualGrowthReceipts=2
+PASS Quest283 actual BusinessStore checkpoint earned-level3 ready=True actualGrowthReceipts=2
+PASS Quest283 actual BusinessStore checkpoint pending-level4 ready=False actualGrowthReceipts=3
+PASS Quest283 actual BusinessStore checkpoint earned-level4 ready=True actualGrowthReceipts=3
+PASS Quest283 actual BusinessStore checkpoint pending-level5 ready=False actualGrowthReceipts=4
+PASS Quest283 actual BusinessStore checkpoint earned-level5 ready=True actualGrowthReceipts=4
+PASS Quest283 actual BusinessStore checkpoint pending-level6 ready=False actualGrowthReceipts=5
+PASS Quest283 actual BusinessStore checkpoint earned-level6 ready=True actualGrowthReceipts=5
+PASS Quest283 actual BusinessStore checkpoint pending-level7 ready=False actualGrowthReceipts=6
+PASS Quest283 actual BusinessStore checkpoint earned-level7 ready=True actualGrowthReceipts=6
+PASS Quest283 actual BusinessStore checkpoint pending-level8 ready=False actualGrowthReceipts=7
+PASS Quest283 actual BusinessStore checkpoint earned-level8 ready=True actualGrowthReceipts=7
+PASS Quest283 actual BusinessStore checkpoint pending-level9 ready=False actualGrowthReceipts=8
+Unhandled exception. System.InvalidOperationException: ordinary_storage_assertion:quest283:request rejection quest283_state_invalid actual=quest283_growth_history_required
+   at StarterTownSuite.Check(Boolean condition, String label) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/OrdinaryStorageHost/Program.cs:line 20
+   at StarterTownSuite.QCheck(Boolean yes, String label) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/Quest283Transactions/EarnedCheckpoints.cs:line 17
+   at StarterTownSuite.<Negatives>g__Rejected|4_0(Quest283Request req, Int64 at, String code, <>c__DisplayClass4_0&) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/Quest283Transactions/EarnedCheckpoints.cs:line 105
+   at StarterTownSuite.Negatives(BusinessStore store, UInt32 id, Quest283Request request, Int64 now, PreparedQuest283Prerequisites ready) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/Quest283Transactions/EarnedCheckpoints.cs:line 133
+   at StarterTownSuite.ObserveQuest283Checkpoint(TrainingHostFixture fixture, UInt32 characterId, String label) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/Quest283Transactions/EarnedCheckpoints.cs:line 66
+   at StarterTownSuite.HuntAndQuest(TrainingHostFixture f, TrainingHostWire c, UInt32 id, String gender) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/OrdinaryStorageHost/Hunting.cs:line 78
+   at StarterTownSuite.Journey(String gender, Boolean detailed) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/OrdinaryStorageHost/Journey.cs:line 141
+   at StarterTownSuite.Journey(String gender, Boolean detailed) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/OrdinaryStorageHost/Journey.cs:line 143
+   at StarterTownSuite.Journey(String gender, Boolean detailed) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/OrdinaryStorageHost/Journey.cs:line 144
+   at StarterTownSuite.Run() in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/OrdinaryStorageHost/Journey.cs:line 20
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/quest283-online-20261009/tree/tests/OrdinaryStorageHost/Program.cs:line 9
+   at Program.<Main>(String[] args)

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+
+  <ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../client/Business/StarterStoryEnvelope.cs" Link="StarterStoryEnvelope.cs" />
+    <Compile Include="../../client/Business/AdventureEnvelope.cs" Link="AdventureEnvelope.cs" />
+    <Compile Include="../../client/Business/AdventureNpcAssets.cs" Link="AdventureNpcAssets.cs" />
+    <Compile Include="../../client/Business/CityTourNpcAssets.cs" Link="CityTourNpcAssets.cs" />
+    <Compile Include="../../client/Business/StarterTownNpcAssets.cs" Link="StarterTownNpcAssets.cs" />
+  </ItemGroup>
+  <ItemGroup><Compile Include="../../client/World/AssetFile.cs" Link="AssetFile.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../OrdinaryStorageHost/*.cs" Link="EarnedChain/%(Filename)%(Extension)" /></ItemGroup>
+</Project>

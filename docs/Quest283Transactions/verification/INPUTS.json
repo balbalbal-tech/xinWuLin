@@ -1,0 +1,139 @@
+{
+  "fullTcpBase": "5579c35de3214b486d7ad7f64faa73b82f6991e5",
+  "latestColdLoadBase": "843de3480d680d6bb43dc695ebf826ef19538777",
+  "initialFinalInputs": {
+    "server-business/Online/Quest283Transactions/Admission.cs": "94f68225fb461fd62c061d6530d8d5a08939e19e48133aa3170584c86f7e0d73",
+    "tests/OrdinaryStorageHost/Hunting.cs": "07c9a0fcd07b835587666cf19370da672896e0bd8d5074d0837a1202e8060deb",
+    "tests/Quest283Transactions/EarnedCheckpoints.cs": "677bb0658ec9489f64774ec2c0eda86b2d349e4f9d0b085aa276f4f3d617a7f5",
+    "tests/Quest283Transactions/Quest283Transactions.Tests.csproj": "f99fa8052a44205d29ee4cbecdf6fc574caf57c865de3c0d0c54a1e24530ec31",
+    "tests/Quest283Boundaries/Program.cs": "e7a07a93843250a2a90469f461abf402bb26392e921a3e95f4c5b6194f1e0f55",
+    "tests/Quest283Boundaries/Quest283Boundaries.Tests.csproj": "3f82947f8619480af4a2d85865f841716ce284d358ff783af5faff5982c73cbd",
+    "docs/Quest283Transactions/README.md": "82e20d7ee3f2b2be3dd5d9da3d162111e77d5c57feee4bcfb0419b751f79946b"
+  },
+  "latestCompiledInputs": {
+    "server-business/Online/Quest283Transactions/Admission.cs": "94f68225fb461fd62c061d6530d8d5a08939e19e48133aa3170584c86f7e0d73",
+    "tests/OrdinaryStorageHost/Hunting.cs": "07c9a0fcd07b835587666cf19370da672896e0bd8d5074d0837a1202e8060deb",
+    "tests/Quest283Transactions/EarnedCheckpoints.cs": "677bb0658ec9489f64774ec2c0eda86b2d349e4f9d0b085aa276f4f3d617a7f5",
+    "tests/Quest283Transactions/Quest283Transactions.Tests.csproj": "f99fa8052a44205d29ee4cbecdf6fc574caf57c865de3c0d0c54a1e24530ec31",
+    "tests/Quest283Boundaries/Program.cs": "b84a67489a962785e83dadd7d118f3c5c422c7ff2034fc4d4f7c5f748a473655",
+    "tests/Quest283Boundaries/Quest283Boundaries.Tests.csproj": "3f82947f8619480af4a2d85865f841716ce284d358ff783af5faff5982c73cbd"
+  },
+  "latestOverlayVerification": {
+    "baseCommit": "843de3480d680d6bb43dc695ebf826ef19538777",
+    "overlayBase": "5579c35de3214b486d7ad7f64faa73b82f6991e5",
+    "files": [
+      {
+        "path": "shared/OrdinaryStorageNpcIdentity.cs",
+        "beforeSha256": "b46f589450e6a864d293498c3138373c336ed2893df2887b5308e53935817e83",
+        "afterSha256": "ef578c1b44456dc618e87ab8d937575d380fcf083381244cf46a4389f9200e2b"
+      },
+      {
+        "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+        "beforeSha256": "226651384eda6d3ecc7f8c43285167eef8bbd5fc86a5c51d35274b69b5987981",
+        "afterSha256": "fd3f53b372215a6f7b257b8c505cc2e8832d7c89b991baaa6b5c1d37bb994424"
+      },
+      {
+        "path": "client/Business/AdventureEnvelope.cs",
+        "beforeSha256": "f4bb76e84c73ec887a1db7945ef314cf163a843670098ec961743d6b07d170ac",
+        "afterSha256": "bfce92915aba231c5f6edb218780a4af6ca0685bfb120aa6a1d5be15045c59ea"
+      },
+      {
+        "path": "client/Business/StarterTownNpcAssets.cs",
+        "beforeSha256": "3191a579f0e420026dd1dcafdd5ec3ebcfc6e43a4a1b9c24ee0b7f5c54d41fa9",
+        "afterSha256": "e67ac563ec8fd8f5ce3e5e796930eea041cd16ee157cfae9be0e272b7c45bbb9"
+      },
+      {
+        "path": "client/Business/StarterStoryEnvelope.cs",
+        "beforeSha256": "38f88a062331836fc3f1062f10227643737362dc174f86dfa1de287c5b40ff6c",
+        "afterSha256": "d3f15d83a2977b988de7b555ef4a83266e824af2340848f096ef2b03165236f9"
+      },
+      {
+        "path": "client/Business/BusinessMain.OrdinaryStorage.cs",
+        "beforeSha256": "457fc6497062e5e9604e4ae0332b3cfe29b4327bb6b1523a753c286a52cadbf6",
+        "afterSha256": "785dc106533f533122ad1fdb920d222a2f4adb1a4ec017f4dbd7bdb554e22bc6"
+      },
+      {
+        "path": "tests/OrdinaryStorageHost/NorthStorage.cs",
+        "beforeSha256": "e60ef5f665e6ee44b78e595f1b5769891ee27b23ec04f5d93bd2a9a2cc18298e",
+        "afterSha256": "f5cde7f778644e733f01ad72102271ad64a4b7004fe84b0bc82adc88c57b8b39"
+      },
+      {
+        "path": "tests/OrdinaryStorageHost/Journey.cs",
+        "beforeSha256": "0e3e20ef157d80f9c35fc32fbbbab341dd2d2de85259a6046839af329f9bfb79",
+        "afterSha256": "8b5b3dec51d39e45bdb30ab5edbd84e8c6fab8502eef8517557d832ef570ec33"
+      },
+      {
+        "path": "tests/OrdinaryStorageHost/Storage.cs",
+        "beforeSha256": "21d43defe6170526a909d9ed5bebae15a6722fa204e741c2b9d2c47b77355f54",
+        "afterSha256": "499241b32d0760843e5d64d455daeb0a72ec2cfaf5f49087c84eca12a8645bdd"
+      },
+      {
+        "path": "tests/OrdinaryStorageHost/Harness.cs",
+        "beforeSha256": "a0073b5da1ae3438d77327908b5f3d28e9065e340843d7e08bf66770d8a245ec",
+        "afterSha256": "85459fb24777f21ef3d8e640940732aed4f165b8386b5da44ee0d2a365eacfeb"
+      },
+      {
+        "path": "tests/LiveRabbitHost/Harness.cs",
+        "beforeSha256": "288fb51f4dbb044d3dee7defbc3d4b17a86a1e19874ea9fd9da26c4bc7008080",
+        "afterSha256": "d90b757a6e5f92ecac22b4f81b17a1c5e18139b4cb68aac6198fa25ab6a0cb67"
+      },
+      {
+        "path": "tests/OrdinaryCombatHost/Harness.cs",
+        "beforeSha256": "eb857bed8f18a27187b2273ed193afdbb5740db2167372054fe764afe02e97bf",
+        "afterSha256": "14d5bbe03584fdd5df4935fba11a3da9e2637a53fee1c5eba46bb7e26246f299"
+      },
+      {
+        "path": "client/QA/OrdinaryStorageControllerAcceptance.cs",
+        "beforeSha256": "a9b572d6a08eafb26aa088406306d010a5f28ae60fc041c26adf6b68df758f2e",
+        "afterSha256": "0264ab587640a43cc9d89603ef2a4185c95d642f8acd96b849a21733f2793f68"
+      },
+      {
+        "path": "tests/OrdinaryStorageHost/EastStorage.cs",
+        "beforeSha256": null,
+        "afterSha256": "8e8ee78c70de1822249805a968f4a9f0bd3229030077077a3a56b6c31826df56"
+      },
+      {
+        "path": "docs/EastStorageNpc/BUILD_CLIENT.log",
+        "beforeSha256": null,
+        "afterSha256": "1c4af339b5a649a029e6d063344c89ab30283cc0e30249f1d89a347b75a044f9"
+      },
+      {
+        "path": "docs/EastStorageNpc/CONTROLLER.log",
+        "beforeSha256": null,
+        "afterSha256": "394731078a640daccb612c743badcaa1a434b7731d4ca6cc2eb351bfc20b2717"
+      },
+      {
+        "path": "docs/EastStorageNpc/README.md",
+        "beforeSha256": null,
+        "afterSha256": "1e7484ca7116ed8576ee1e95bd2aa257069e103500504c4c0829a5369c7c8a25"
+      },
+      {
+        "path": "docs/EastStorageNpc/SOURCE_EVIDENCE.json",
+        "beforeSha256": null,
+        "afterSha256": "505a11349e7f4f40fdd6a277f35551c1362b8bd5e2f77c1d6ee7670ae5893e65"
+      },
+      {
+        "path": "docs/EastStorageNpc/TCP_REPORT.json",
+        "beforeSha256": null,
+        "afterSha256": "8a033a3820dc11d200265dee85252eeb05c50f215547921b1640e4fa255a45cf"
+      },
+      {
+        "path": "docs/EastStorageNpc/TEST_INPUTS.json",
+        "beforeSha256": null,
+        "afterSha256": "52ab25ccae9dab77c872e75c78f0fa1ddda5f540d3d19814cfe3be3209164793"
+      },
+      {
+        "path": "docs/EastStorageNpc/TEST_RESULTS.json",
+        "beforeSha256": null,
+        "afterSha256": "7c77026d25b42ff9c20730734de73cc5718d4aeb1fd7c2c969989a9f032e8416"
+      }
+    ],
+    "fullComboTested": false
+  },
+  "detached327DesignOnly": {
+    "Models.cs": "1dab17e1c2fd935813f626724ba9b2bf14fa8f2ae496f221f439cad72097b747",
+    "Transaction.cs": "60d8f6ed50e63646c2cee4f99041c6447c5b80ffc5c6082f36dda6f8c0d11df4",
+    "tests/Program.cs": "2e2a2a11342cd2087b30802c3960a6339eae00a48c894205da57e90ce728f9f9"
+  },
+  "syntheticSnapshotImported": false
+}

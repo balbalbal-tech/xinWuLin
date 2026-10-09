@@ -1,0 +1,48 @@
+{
+  "status": "PASS_READ_ONLY_REAL_BUSINESSSTORE_PREREQUISITES",
+  "baseCommit": "843de3480d680d6bb43dc695ebf826ef19538777",
+  "fullTcp": {
+    "base": "5579c35de3214b486d7ad7f64faa73b82f6991e5",
+    "exitCode": 0,
+    "assertions": 3720,
+    "quest283AssertionsIncluded": 239,
+    "checkpoints": 19,
+    "movements": 41,
+    "movementTicks": 2353,
+    "freshRegistrationCreation": true,
+    "earned282AndActualCraftConsumption": true,
+    "manualUpgrades": 9,
+    "coldLoginVerified": true
+  },
+  "latestInterfaceVerification": {
+    "base": "843de3480d680d6bb43dc695ebf826ef19538777",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "checks": 68,
+    "exactRealCheckpointsColdLoaded": 19,
+    "full843NpcTcpRerun": false
+  },
+  "firstAttempt": {
+    "exitCode": 134,
+    "reason": "test expected state_invalid when missing higher-level growth was correctly rejected by new prerequisite as growth_history_required",
+    "productionRelaxed": false,
+    "retainedFailureLog": true
+  },
+  "originalFilesVerified": 11,
+  "productionAdmission": false,
+  "quest283Writes": false,
+  "stat969Awarded": false,
+  "experienceAwarded": false,
+  "sectChanged": false,
+  "liveXuanci10007Tested": false,
+  "originalGsExecuted": false,
+  "saveSchemaChanged": false,
+  "privateAccountSaveAuthFilesPublished": false,
+  "limits": [
+    "L11/12 not earned/tested",
+    "No283 live owner/session/contact",
+    "No accept/finish transaction in this slice",
+    "No10007/\u7384\u6148/warp",
+    "No843 full NPC TCP rerun"
+  ]
+}

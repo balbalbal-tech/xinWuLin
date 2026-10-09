@@ -4,6 +4,8 @@ using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.Shared;
 internal sealed partial class StarterTownSuite
 {
+    // Optional source-linked suite hook; erased from the ordinary storage executable.
+    partial void ObserveQuest283Checkpoint(TrainingHostFixture fixture, uint characterId, string label);
     private static async Task<NoviceHuntingState> Hunting(TrainingHostWire c)=>(await c.Call(NoviceHuntingOp.StateRequest,new EmptyRequest())).Json<NoviceHuntingReply>().State??throw new InvalidOperationException("hunting_state");
     private static NoviceHuntingAttackRequest RabbitIntent(NoviceHuntingState s,int id)=>new(){RequestId=Guid.NewGuid().ToString("N"),Session=s.Session,ExpectedRevision=s.Revision,TargetId=id,TargetGeneration=1};
     private async Task HuntAndQuest(TrainingHostFixture f,TrainingHostWire c,uint id,string gender)
@@ -60,6 +62,7 @@ internal sealed partial class StarterTownSuite
         damaged.AdventurePlayers[id].OrdinaryCrafting=null;bool forgedRejected=false;
         try{BusinessStore.Validate(damaged);}catch(InvalidDataException){forgedRejected=true;}
         Check(forgedRejected,"consumed-only loaf without crafting receipt rejected cold");
+        ObserveQuest283Checkpoint(f,id,"earned282-level1");
         string actualInventory=JsonSerializer.Serialize(p.Inventory,BusinessStore.Json);int hp=p.Hp;long copper=f.Host.Store.State.Gameplay.Actors[id].Economy!.Cash!.Value;
         for(int level=1;level<10;level++)
         {
@@ -68,9 +71,11 @@ internal sealed partial class StarterTownSuite
             var request=new OrdinaryGrowthRequest{RequestId=Guid.NewGuid().ToString("N"),Generation=growth.Generation,ExpectedActorRevision=growth.ActorRevision,ExpectedPlayerRevision=growth.PlayerRevision};
             var upgraded=(await c.Call(OrdinaryGrowthOp.Upgrade,request)).Json<OrdinaryGrowthReply>();
             Check(upgraded.Accepted&&upgraded.Saved&&upgraded.State!.Level==level+1&&upgraded.State.Experience==growth.Experience-growth.NextCost,"manual exact source cost purchase");
+            ObserveQuest283Checkpoint(f,id,"pending-level"+(level+1));
             f.Clock.Advance(TimeSpan.FromMilliseconds(1000));
             for(int wait=0;wait<100;wait++){await Task.Delay(20);growth=(await c.Call(OrdinaryGrowthOp.StateRequest,new EmptyRequest())).Json<OrdinaryGrowthReply>().State!;if(!growth.PendingTimer)break;}
             Check(!growth.PendingTimer,"source2024 timer finishes once");
+            ObserveQuest283Checkpoint(f,id,"earned-level"+(level+1));
             var replay=(await c.Call(OrdinaryGrowthOp.Upgrade,request)).Json<OrdinaryGrowthReply>();Check(replay.Accepted&&replay.WasReplay,"historical manual upgrade lost-reply retry");
         }
         var finalActor=f.Host.Store.State.Gameplay.Actors[id];
