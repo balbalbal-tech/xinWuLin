@@ -66,7 +66,7 @@ public sealed class PathMovementClientSession
         {
             if(Now()-_began>=NegotiationMilliseconds){Invalidate("negotiation_timeout",PathClientRecovery.FreshAuthority);return false;}
             if(_negotiation is null||reply.RequestId!=_negotiation.RequestId||(reply.Binding with{WorldEpoch=""})!=_negotiation.Binding)return false;
-            if(!_fence!.ApplyNegotiation(reply)){Invalidate(reply.Code.Length>0?reply.Code:"negotiation_rejected",reply.Code=="path_authority_unpublished"?PathClientRecovery.ConnectionRequired:NegotiatedOnce?PathClientRecovery.FreshAuthority:PathClientRecovery.Legacy);return true;}
+            if(!_fence!.ApplyNegotiation(reply)){Invalidate(reply.Code.Length>0?reply.Code:"negotiation_rejected",IsAuthorityFatal(reply.Code)?PathClientRecovery.ConnectionRequired:NegotiatedOnce?PathClientRecovery.FreshAuthority:PathClientRecovery.Legacy);return true;}
             _lastAlive=_lastAuthority=_lastHeartbeat=Now();NegotiatedOnce=true;Phase=PathClientPhase.Active;return true;
         }
         if(Phase!=PathClientPhase.Active||_adapter is null||_fence is null)return false;
@@ -82,23 +82,29 @@ public sealed class PathMovementClientSession
         if(message is PathHeartbeatAck heartbeat){_heartbeats.Remove(heartbeat.RequestId);_lease=heartbeat.LeaseMilliseconds;}
         if(!_fence.Enabled||message is PathReset||cursor is {Saved:false})
             Invalidate(message is PathReset resetMessage?resetMessage.Code:"authority_reset_required",
-                message is PathReset{Code:"path_authority_unpublished"}?PathClientRecovery.ConnectionRequired:
+                message is PathReset fatalReset&&IsAuthorityFatal(fatalReset.Code)?PathClientRecovery.ConnectionRequired:
                 message is PathReset{Code:"path_legacy_handoff",Cursor:{Saved:true}}?PathClientRecovery.Legacy:PathClientRecovery.FreshAuthority);
         return true;
     }
+    // Explicit durable-publication barriers only. Ordinary business rejections
+    // retain their existing recovery path; an unknown error is never fatal.
+    private static bool IsAuthorityFatal(string code)=>code is "path_authority_unpublished" or "business_cold_reload_required";
     public bool ReceiveFailure(ActionResult failure)
     {
         if(failure.Success)return false;
         if(Phase==PathClientPhase.Negotiating&&failure.RequestOpcode==PathMovementOp.Negotiate&&failure.RequestId==_negotiation?.RequestId)
         {
             bool explicitlyUnavailable=failure.Error=="operation_unavailable_in_business_profile";
-            Invalidate(failure.Error,failure.Error=="path_authority_unpublished"?PathClientRecovery.ConnectionRequired:
+            Invalidate(failure.Error,IsAuthorityFatal(failure.Error)?PathClientRecovery.ConnectionRequired:
                 explicitlyUnavailable&&!NegotiatedOnce?PathClientRecovery.Legacy:PathClientRecovery.FreshAuthority);return true;
         }
+        if(Phase==PathClientPhase.Active&&failure.RequestOpcode==PathMovementOp.Heartbeat&&
+            _heartbeats.Contains(failure.RequestId)&&IsAuthorityFatal(failure.Error))
+        {Invalidate(failure.Error,PathClientRecovery.ConnectionRequired);return true;}
         if(Phase!=PathClientPhase.Active||!_commands.TryGetValue(failure.RequestId,out var command)||command.Opcode!=failure.RequestOpcode)return false;
         // Generic failures have no authority cursor. Do not invent a position or
         // resume an older route; require a fresh authoritative world instead.
-        Invalidate(failure.Error,failure.Error=="path_authority_unpublished"?PathClientRecovery.ConnectionRequired:PathClientRecovery.FreshAuthority);return true;
+        Invalidate(failure.Error,IsAuthorityFatal(failure.Error)?PathClientRecovery.ConnectionRequired:PathClientRecovery.FreshAuthority);return true;
     }
     public bool Click(PathPoint destination)
     {

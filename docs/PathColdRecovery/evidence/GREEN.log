@@ -1,0 +1,80 @@
+COMPLETE negotiate recovery=ConnectionRequired
+COMPLETE intent recovery=ConnectionRequired
+COMPLETE heartbeat recovery=ConnectionRequired
+COMPLETE heartbeat-after-ack recovery=ConnectionRequired
+COMPLETE queued-before-write recovery=ConnectionRequired
+COMPLETE queued-after-check recovery=ConnectionRequired
+COMPLETE within-command recovery=ConnectionRequired
+{
+  "passed": true,
+  "checks": 185,
+  "failures": [],
+  "scenarios": [
+    {
+      "name": "negotiate",
+      "recovery": "ConnectionRequired",
+      "reason": "business_cold_reload_required",
+      "consumedFatal": true,
+      "sentBefore": 1,
+      "sentAfter": 1,
+      "coldReconnect": true
+    },
+    {
+      "name": "intent",
+      "recovery": "ConnectionRequired",
+      "reason": "business_cold_reload_required",
+      "consumedFatal": true,
+      "sentBefore": 2,
+      "sentAfter": 2,
+      "coldReconnect": true
+    },
+    {
+      "name": "heartbeat",
+      "recovery": "ConnectionRequired",
+      "reason": "business_cold_reload_required",
+      "consumedFatal": true,
+      "sentBefore": 1,
+      "sentAfter": 2,
+      "coldReconnect": true
+    },
+    {
+      "name": "heartbeat-after-ack",
+      "recovery": "ConnectionRequired",
+      "reason": "business_cold_reload_required",
+      "consumedFatal": true,
+      "sentBefore": 2,
+      "sentAfter": 3,
+      "coldReconnect": true
+    },
+    {
+      "name": "queued-before-write",
+      "recovery": "ConnectionRequired",
+      "reason": "business_cold_reload_required",
+      "consumedFatal": true,
+      "sentBefore": 2,
+      "sentAfter": 3,
+      "coldReconnect": true
+    },
+    {
+      "name": "queued-after-check",
+      "recovery": "ConnectionRequired",
+      "reason": "business_cold_reload_required",
+      "consumedFatal": true,
+      "sentBefore": 2,
+      "sentAfter": 3,
+      "coldReconnect": true
+    },
+    {
+      "name": "within-command",
+      "recovery": "ConnectionRequired",
+      "reason": "business_cold_reload_required",
+      "consumedFatal": true,
+      "sentBefore": 2,
+      "sentAfter": 2,
+      "coldReconnect": true
+    }
+  ],
+  "transport": "actual production GameConnection \u002B combined Host gate v2/Atomic v2 \u002B new ordinary character",
+  "injection": "actual durable replacement with identical valid snapshot, then explicit publication failure; no earned reward fabricated",
+  "scope": "path explicitly enabled only in test fixture; real cold Host reconnect; no production default or registered quest283 activation"
+}

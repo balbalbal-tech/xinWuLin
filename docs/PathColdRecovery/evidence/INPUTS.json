@@ -1,0 +1,209 @@
+{
+  "predecessor_candidate_manifest_sha256": "bcb195b93bee50261a04a74ca837e0648858408bbee9318fbd78d12c08d2c6c6",
+  "hud_inputs_sha256": "2efba2ff8f9f73982951234f043a96eda6a1721b417fd3bd13c76ce38e2391fe",
+  "server_source_index_sha256": "6505afb53784421c7dc77348edc43300c6279f1f3f9b7d067410a2421e1e5459",
+  "verified_server_files": 365,
+  "session_before_sha256": "b966effccc3f002da36b725179beb57bc9a5eb01d113b27478f7f5073a0c3db5",
+  "session_after_sha256": "cfa7e5933a6545ce47331afa7524d546b243a83278c5a1cb1299073dd7bf3ccd",
+  "files": [
+    {
+      "path": "client/Business/AdventureMovementController.cs",
+      "sha256": "7844c818fc225fffd17d85b6118b42097ff292953a8a4888864b181df37e5b73"
+    },
+    {
+      "path": "client/Business/AdventureView.PathMovement.cs",
+      "sha256": "3f77ad1cbc15349de058160914bc2949cbade9cdf071b5f7d9b307a8ea63e986"
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "sha256": "289b6e45f192ab032727ffd2d672c3b32b85501809be8374617e2c05cd53c690"
+    },
+    {
+      "path": "client/Business/BusinessMain.PathMovement.cs",
+      "sha256": "dfc4e98c991bf18ae2800e14fa024b006cfc271145447a49b7bfcbaed36c9629"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "sha256": "814067b5e883b6a669898050f94ec7e4c9ffb3fda2f5ffcc7661e77ef8693d86"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "sha256": "d247f41f1eae4626ca83a8dbc988d46df24011c42a1082b5eb8694bc99aa7f79"
+    },
+    {
+      "path": "client/QA/PathMovementTcpProbe.cs",
+      "sha256": "6ad27ca8b9c3af734057712c8b07c71b60ba738caf0f0619af4ce364230bf699"
+    },
+    {
+      "path": "client/QA/PathMovementTcpProbe.tscn",
+      "sha256": "c39f42e03fe836b9a21291dd9f7ec939172b804bab04cfd4a031b2e6f12a9378"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "sha256": "5823fc6411e035d166ac2e22534e723fc459e7e90053ba15132f174d3cdc256a"
+    },
+    {
+      "path": "client/World/PredictedPathAdapter.cs",
+      "sha256": "f7785bcc8f720bc65f9cab857387806dfdc075a118de4c53ed3004915aba52c7"
+    },
+    {
+      "path": "docs/PathMovementClient/README.md",
+      "sha256": "59293abc43eadcce0b07c97ee005af32902221b1e5389234fe02dd10ff267fd5"
+    },
+    {
+      "path": "docs/PathMovementClient/SOURCE_EVIDENCE.json",
+      "sha256": "a75fc4ca5bc90a7d24537f9ed63c003f1c230cb22e1cd33cca1be9caaad03b27"
+    },
+    {
+      "path": "docs/PathMovementClient/VALIDATION.md",
+      "sha256": "417ca0c4b3f9c114c3c5f3f879de9000a288db919d92b86452349c81756d2dec"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/BUILD-CLIENT.log",
+      "sha256": "87d3a785379c3cddeaaf7491ae716cdcd73863498de00d82608667a34ce3a019"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/BUILD-INPUTS.json",
+      "sha256": "c849e7486347bfc4b8455d087376e8025fbc139488a90a334942cc1a5bd6e916"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/FINAL-SOURCE-VERIFY.json",
+      "sha256": "a638dde1e248dd110888217e041ad852501272cab975b3f601e98e5ef96d7a43"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/GODOT-PATH-frames.json",
+      "sha256": "c2f37ca9582cdc8ffe2cb6f202e7388ac01fbcc9d2b65f71f25dfce96a5b372e"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/GODOT-PATH.log",
+      "sha256": "8358855b0314ebde31006d05900cb0931958a6a31e6d0514a0a695c08bb8ac98"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/INITIAL-BUILD-FAILURE.log",
+      "sha256": "163788d7fb05bceb88ca31b153539bf7db5274bff3f37fc8f3524dc229cc695a"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/LEGACY-SNAPSHOT-frames.json",
+      "sha256": "9532df19309c123870443e8435dd171627a28a7b5feeb9d07d8b2117ef83962a"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/LEGACY-SNAPSHOT.log",
+      "sha256": "47b416ad819dbe00d3afdfefc5954f25d7fe8e3ecf30b3bcddeac758c1a9d2fe"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/MATH-RUN.log",
+      "sha256": "ebe5d9ea2c8b7da895f415b05b1eacc790be1bec979f21f21f974dea7b67d1d9"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/PORTABLE-BUILD.log",
+      "sha256": "5a1b708cf87cdce4b5d1dfcec454fb2c6b83b018504785a0af1d560a3e7a9fde"
+    },
+    {
+      "path": "docs/PathMovementClient/evidence/PORTABLE-RUN.log",
+      "sha256": "be62a8837ef2df6dc601f0e2de15b24471368219ada35ec87d2dd59645f48407"
+    },
+    {
+      "path": "tests/PathMovementClient/PathMovementClient.Tests.csproj",
+      "sha256": "56d650a16d8a570040af27afa8e9c491a63e62482f9bf6a5439486f295b18ac1"
+    },
+    {
+      "path": "tests/PathMovementClient/Program.cs",
+      "sha256": "013b1a00a4b29cbb42ed6623ac980c0d19b03671eb0e1b6e52a3ab978a920959"
+    },
+    {
+      "path": "client/UI/GameUi.Adventure.cs",
+      "sha256": "1c613800168a90d6e38784cc5e3c6cad60f416d3e772d6e29a4321c1bab572ba"
+    },
+    {
+      "path": "client/UI/GameUi.MainHud.cs",
+      "sha256": "97210b02ef141e417e1eafb7292193245ea27ab453269aaa44d60279975d418d"
+    },
+    {
+      "path": "client/UI/GameUi.MainHudData.cs",
+      "sha256": "c7e8abc82b425667bd91b42f0a04490fe98e4374f1522e2f03bf9861df66b6b4"
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryGrowth.cs",
+      "sha256": "cec91e68dc859cd29d658521f70c1cb1abcee8fcef7c32383192794a774eaa58"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "sha256": "72aba16379e59f6e66dea00ac6085b867c72b713d57e9782996221396d03838d"
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "sha256": "e5f81407a8560b6efc420ddc19633db4d06a9ecf58f694d46de3ee8eadb3f72d"
+    },
+    {
+      "path": "client/QA/MainHudLayoutProbe.cs",
+      "sha256": "3144e68fa2fbc3afeb55be74bd50df3d7ef173f7a84218d772af4c0da8cb857d"
+    },
+    {
+      "path": "client/QA/MainHudLayoutProbe.tscn",
+      "sha256": "d84580414ffac2fe5ad2a3268c8bc0ba19a66db6f365d5093a596824c049865f"
+    },
+    {
+      "path": "client/QA/OriginalPlayerUiProbe.cs",
+      "sha256": "cdb9c0aee795ff7314260e44083e3d7e27cc82052a99c5ae43847c0be0676c8a"
+    },
+    {
+      "path": "client/assets/ui/source/minimap/25.png",
+      "sha256": "8450c9d8badc586abca5cf5994d91f98ba957c8e9d71ca8228b30894003e477e"
+    },
+    {
+      "path": "docs/MainHudLayout/BUILD.log",
+      "sha256": "02fc013ffe9a7fe6988abd9d86eea87b09daa2d0b855ae466009b21274139be9"
+    },
+    {
+      "path": "docs/MainHudLayout/GLES.log",
+      "sha256": "8c84f524760ae67de2a691a4b14ddb6ba14277284f3e70398215aadfdbb20f9a"
+    },
+    {
+      "path": "docs/MainHudLayout/README.md",
+      "sha256": "da59c3206a1046d935af6b2a12f449d44c8fdd390e087eec1f4d28fe6dfa273f"
+    },
+    {
+      "path": "docs/MainHudLayout/RESOURCE_BINDINGS.json",
+      "sha256": "05ecd3cecc90e320a869949113968e2d5ce0e57970a9d08120d34eebf1e9961e"
+    },
+    {
+      "path": "docs/MainHudLayout/SOURCE_CROP_EQUIVALENCE.txt",
+      "sha256": "6bfa67ef30c49989b2d032b08fc89c340208d48a37c9b41b2bef1b6e59e88750"
+    },
+    {
+      "path": "docs/MainHudLayout/TASK_JOURNAL.log",
+      "sha256": "66c4720752a6208b98eee2d1d271f552e961beed0c188992275e45f2596d191d"
+    },
+    {
+      "path": "docs/MainHudLayout/VALIDATION.md",
+      "sha256": "d671ba3406638a6c5d81fa0b870bdf659fa4322cdad1d4b16fb3768f9f68dacf"
+    },
+    {
+      "path": "client/World/PathMovementClientSession.cs",
+      "sha256": "cfa7e5933a6545ce47331afa7524d546b243a83278c5a1cb1299073dd7bf3ccd"
+    },
+    {
+      "path": "tests/PathColdRecovery/PathColdRecovery.Tests.csproj",
+      "sha256": "0ede87ffa0a1d739cee87d5f0027ae334fafab5b72c6ad8a66c1255ae9a308e1"
+    },
+    {
+      "path": "tests/PathColdRecovery/Program.cs",
+      "sha256": "c4a21291f566d93ed751af2e8811240341cac0f5d0f1c91b78d66648abbed806"
+    },
+    {
+      "path": "tests/PathColdRecovery/CorrelationGuards.cs",
+      "sha256": "2cd728aef6c3dbcb0992310f12043221e5f11c53f18d90348c60b4980afaf5e4"
+    }
+  ],
+  "preparation_note": "Initial full-index verification stopped on missing Host/Atomic test fixtures in previously pruned tree. Copied only these non-client-build fixtures from exact verified server input before running those projects; client sources and build dependencies unchanged.",
+  "filled_test_fixtures": [
+    "tests/HostUnpublishedRecovery/Harness.cs",
+    "tests/HostUnpublishedRecovery/HostUnpublishedRecovery.Tests.csproj",
+    "tests/HostUnpublishedRecovery/Lessons.cs",
+    "tests/HostUnpublishedRecovery/Program.cs",
+    "tests/HostUnpublishedRecovery/RetainedRetry.cs",
+    "tests/Quest283Atomic/IdentityFences.cs",
+    "tests/Quest283Atomic/Program.cs",
+    "tests/Quest283Atomic/Quest283Atomic.Tests.csproj"
+  ]
+}

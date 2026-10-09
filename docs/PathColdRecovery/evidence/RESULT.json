@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "verified_client_hud_candidate_files": 47,
+  "verified_server_source_files": 365,
+  "original_27_frozen_files_unchanged": true,
+  "published_base": "449d0fea7514b53de08d8546026c188625fe3614",
+  "requires_path_integration_manifest_sha256": "bcb195b93bee50261a04a74ca837e0648858408bbee9318fbd78d12c08d2c6c6",
+  "production_changes": [
+    "client/World/PathMovementClientSession.cs"
+  ],
+  "session_before_sha256": "b966effccc3f002da36b725179beb57bc9a5eb01d113b27478f7f5073a0c3db5",
+  "session_after_sha256": "cfa7e5933a6545ce47331afa7524d546b243a83278c5a1cb1299073dd7bf3ccd",
+  "client_dll_sha256": "3420580984405d451138692a4af5aee57f7d8ddfa6ccdb3913d1120731cad790",
+  "host_dll_sha256": "83b53a4b958b7e7d94dbdc44b50b2fe0fe667edc384dee3c3ecadf577c8dbdc9",
+  "full_client_warnings": 0,
+  "full_client_errors": 0,
+  "portable_red_checks": 185,
+  "portable_red_failures": 19,
+  "portable_green_checks": 185,
+  "portable_green_failures": 0,
+  "client_regression_checks": 9186,
+  "godot_tcp_checks": 68,
+  "legacy_moving_frames": 432,
+  "legacy_zero_displacement": 0,
+  "legacy_incorrect_idle": 0,
+  "group_exited": true,
+  "listener_closed": true,
+  "default_enabled": false,
+  "scope": "NEW cold-recovery integration; 7 actual TCP/replace-fault/cold-restart scenarios plus correlation guards. Existing Godot probe covers actual normal transport and labeled injected controller lifecycle. No full UI cold logout/relogin or rendered visual acceptance."
+}
