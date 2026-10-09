@@ -1,0 +1,2756 @@
+{
+  "results": [
+    {
+      "disk": false,
+      "callbacks": 80,
+      "advances": 80,
+      "gateSchedule": 0,
+      "gateCheckpoint": 0,
+      "saves": 80,
+      "totalDistance": 31.983389695497777,
+      "averageSpeed": 3.997923711937222,
+      "saveMs": 0.02109999999999997,
+      "renderIdleFramesAfterWarmup": 0,
+      "renderFramesAfterWarmup": 419,
+      "renderIdleFraction": 0,
+      "scope": "actual production service DLL, real PeriodicTimer, optional whole-state fsync/replace; replay actual samples in production helper; not full BusinessServer/TCP"
+    },
+    {
+      "disk": true,
+      "callbacks": 80,
+      "advances": 79,
+      "gateSchedule": 1,
+      "gateCheckpoint": 0,
+      "saves": 79,
+      "totalDistance": 31.583492876750796,
+      "averageSpeed": 3.9479366095938495,
+      "saveMs": 262.31280000000004,
+      "renderIdleFramesAfterWarmup": 0,
+      "renderFramesAfterWarmup": 419,
+      "renderIdleFraction": 0,
+      "scope": "actual production service DLL, real PeriodicTimer, optional whole-state fsync/replace; replay actual samples in production helper; not full BusinessServer/TCP"
+    }
+  ],
+  "traces": [
+    {
+      "disk": false,
+      "index": 0,
+      "time": 0.1033521,
+      "publishTime": 0.1087617,
+      "callbackMs": 103.3521,
+      "scheduleElapsedMs": 127.6366,
+      "checkpointElapsedMs": null,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 75.525734,
+        "Y": 0,
+        "Z": 78.46011
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 1,
+      "time": 0.1993885,
+      "publishTime": 0.1995411,
+      "callbackMs": 96.0364,
+      "scheduleElapsedMs": 122.2196,
+      "checkpointElapsedMs": 92.2801,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 75.735466,
+        "Y": 0,
+        "Z": 78.11963
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 2,
+      "time": 0.2995895,
+      "publishTime": 0.2997025,
+      "callbackMs": 100.201,
+      "scheduleElapsedMs": 122.4202,
+      "checkpointElapsedMs": 100.1012,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 75.9452,
+        "Y": 0,
+        "Z": 77.779144
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 3,
+      "time": 0.4001629,
+      "publishTime": 0.4002509,
+      "callbackMs": 100.5733,
+      "scheduleElapsedMs": 122.9945,
+      "checkpointElapsedMs": 100.4777,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 76.15493,
+        "Y": 0,
+        "Z": 77.43865
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 4,
+      "time": 0.5003933,
+      "publishTime": 0.5005141,
+      "callbackMs": 100.2304,
+      "scheduleElapsedMs": 123.2245,
+      "checkpointElapsedMs": 100.1596,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 76.36466,
+        "Y": 0,
+        "Z": 77.09817
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 5,
+      "time": 0.6006096,
+      "publishTime": 0.6007575,
+      "callbackMs": 100.2162,
+      "scheduleElapsedMs": 123.441,
+      "checkpointElapsedMs": 100.112,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 76.574394,
+        "Y": 0,
+        "Z": 76.757675
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 6,
+      "time": 0.6991547,
+      "publishTime": 0.6992908,
+      "callbackMs": 98.5451,
+      "scheduleElapsedMs": 121.9861,
+      "checkpointElapsedMs": 98.4144,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 76.78413,
+        "Y": 0,
+        "Z": 76.41719
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 7,
+      "time": 0.7993812,
+      "publishTime": 0.799525,
+      "callbackMs": 100.2265,
+      "scheduleElapsedMs": 122.2132,
+      "checkpointElapsedMs": 100.1091,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 76.99386,
+        "Y": 0,
+        "Z": 76.0767
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 8,
+      "time": 0.8997283,
+      "publishTime": 0.8998867,
+      "callbackMs": 100.347,
+      "scheduleElapsedMs": 122.5595,
+      "checkpointElapsedMs": 100.2295,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 77.20359,
+        "Y": 0,
+        "Z": 75.73621
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 9,
+      "time": 0.9998384,
+      "publishTime": 1.0000705,
+      "callbackMs": 100.11,
+      "scheduleElapsedMs": 122.6697,
+      "checkpointElapsedMs": 99.9754,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 77.41332,
+        "Y": 0,
+        "Z": 75.39572
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 10,
+      "time": 1.0982547,
+      "publishTime": 1.0988021,
+      "callbackMs": 98.4162,
+      "scheduleElapsedMs": 121.0868,
+      "checkpointElapsedMs": 98.219,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 77.623055,
+        "Y": 0,
+        "Z": 75.05524
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 11,
+      "time": 1.1985096,
+      "publishTime": 1.1986585,
+      "callbackMs": 100.2549,
+      "scheduleElapsedMs": 121.3426,
+      "checkpointElapsedMs": 99.7414,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 77.83279,
+        "Y": 0,
+        "Z": 74.71475
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 12,
+      "time": 1.2987834,
+      "publishTime": 1.2988955,
+      "callbackMs": 100.2737,
+      "scheduleElapsedMs": 121.6151,
+      "checkpointElapsedMs": 100.1547,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 78.04252,
+        "Y": 0,
+        "Z": 74.37426
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 13,
+      "time": 1.4014741,
+      "publishTime": 1.4016581,
+      "callbackMs": 102.6906,
+      "scheduleElapsedMs": 124.3057,
+      "checkpointElapsedMs": 102.6029,
+      "gate": "advance",
+      "step": 0.399900626855991,
+      "position": {
+        "X": 78.25226,
+        "Y": 0,
+        "Z": 74.033775
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 14,
+      "time": 1.4977722,
+      "publishTime": 1.4978816,
+      "callbackMs": 96.298,
+      "scheduleElapsedMs": 120.6042,
+      "checkpointElapsedMs": 96.1443,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 78.46199,
+        "Y": 0,
+        "Z": 73.69328
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 15,
+      "time": 1.5980409,
+      "publishTime": 1.5982068,
+      "callbackMs": 100.2687,
+      "scheduleElapsedMs": 120.8724,
+      "checkpointElapsedMs": 100.1827,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 78.67172,
+        "Y": 0,
+        "Z": 73.3528
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 16,
+      "time": 1.7011643,
+      "publishTime": 1.7012953,
+      "callbackMs": 103.1234,
+      "scheduleElapsedMs": 123.9957,
+      "checkpointElapsedMs": 102.9833,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 78.881454,
+        "Y": 0,
+        "Z": 73.01231
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 17,
+      "time": 1.801413,
+      "publishTime": 1.80152,
+      "callbackMs": 100.2486,
+      "scheduleElapsedMs": 124.2447,
+      "checkpointElapsedMs": 100.1638,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 79.09119,
+        "Y": 0,
+        "Z": 72.671814
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 18,
+      "time": 1.9017046,
+      "publishTime": 1.9019476,
+      "callbackMs": 100.2915,
+      "scheduleElapsedMs": 124.5365,
+      "checkpointElapsedMs": 100.2085,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 79.30092,
+        "Y": 0,
+        "Z": 72.33133
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 19,
+      "time": 1.997964,
+      "publishTime": 1.9981449,
+      "callbackMs": 96.2594,
+      "scheduleElapsedMs": 120.7959,
+      "checkpointElapsedMs": 96.0617,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 79.51065,
+        "Y": 0,
+        "Z": 71.99084
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 20,
+      "time": 2.1005591,
+      "publishTime": 2.1007374,
+      "callbackMs": 102.595,
+      "scheduleElapsedMs": 123.3945,
+      "checkpointElapsedMs": 102.4462,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 79.72038,
+        "Y": 0,
+        "Z": 71.65035
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 21,
+      "time": 2.2008574,
+      "publishTime": 2.2011435,
+      "callbackMs": 100.2983,
+      "scheduleElapsedMs": 123.6893,
+      "checkpointElapsedMs": 100.1509,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 79.930115,
+        "Y": 0,
+        "Z": 71.30986
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 22,
+      "time": 2.3016297,
+      "publishTime": 2.3018174,
+      "callbackMs": 100.7723,
+      "scheduleElapsedMs": 124.4613,
+      "checkpointElapsedMs": 100.5999,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 80.13985,
+        "Y": 0,
+        "Z": 70.969376
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 23,
+      "time": 2.400186,
+      "publishTime": 2.4002694,
+      "callbackMs": 98.5562,
+      "scheduleElapsedMs": 123.0177,
+      "checkpointElapsedMs": 98.403,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 80.34958,
+        "Y": 0,
+        "Z": 70.62888
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 24,
+      "time": 2.5004365,
+      "publishTime": 2.5005177,
+      "callbackMs": 100.2505,
+      "scheduleElapsedMs": 123.2681,
+      "checkpointElapsedMs": 100.1846,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 80.55931,
+        "Y": 0,
+        "Z": 70.28839
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 25,
+      "time": 2.6007459,
+      "publishTime": 2.6009878,
+      "callbackMs": 100.3093,
+      "scheduleElapsedMs": 123.5774,
+      "checkpointElapsedMs": 100.2447,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 80.76904,
+        "Y": 0,
+        "Z": 69.94791
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 26,
+      "time": 2.6992392,
+      "publishTime": 2.6993201,
+      "callbackMs": 98.4932,
+      "scheduleElapsedMs": 122.0706,
+      "checkpointElapsedMs": 98.2694,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 80.978775,
+        "Y": 0,
+        "Z": 69.607414
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 27,
+      "time": 2.7994844,
+      "publishTime": 2.7999344,
+      "callbackMs": 100.2452,
+      "scheduleElapsedMs": 122.3158,
+      "checkpointElapsedMs": 100.1808,
+      "gate": "advance",
+      "step": 0.3985520752819839,
+      "position": {
+        "X": 81.33598,
+        "Y": 0,
+        "Z": 69.43065
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 28,
+      "time": 2.8999703,
+      "publishTime": 2.9001285,
+      "callbackMs": 100.4858,
+      "scheduleElapsedMs": 122.8019,
+      "checkpointElapsedMs": 100.0602,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 81.69647,
+        "Y": 0,
+        "Z": 69.25753
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 29,
+      "time": 3.0002899,
+      "publishTime": 3.0006357,
+      "callbackMs": 100.3196,
+      "scheduleElapsedMs": 123.122,
+      "checkpointElapsedMs": 100.185,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 82.05695,
+        "Y": 0,
+        "Z": 69.084404
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 30,
+      "time": 3.0989213,
+      "publishTime": 3.099151,
+      "callbackMs": 98.6313,
+      "scheduleElapsedMs": 121.7534,
+      "checkpointElapsedMs": 98.5006,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 82.41744,
+        "Y": 0,
+        "Z": 68.911285
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 31,
+      "time": 3.1993071,
+      "publishTime": 3.1994778,
+      "callbackMs": 100.3857,
+      "scheduleElapsedMs": 122.1389,
+      "checkpointElapsedMs": 100.1848,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 82.77792,
+        "Y": 0,
+        "Z": 68.73816
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 32,
+      "time": 3.2956194,
+      "publishTime": 3.295777,
+      "callbackMs": 96.3123,
+      "scheduleElapsedMs": 118.4513,
+      "checkpointElapsedMs": 96.1657,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 83.138405,
+        "Y": 0,
+        "Z": 68.56503
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 33,
+      "time": 3.3985082,
+      "publishTime": 3.3988318,
+      "callbackMs": 102.8887,
+      "scheduleElapsedMs": 121.3412,
+      "checkpointElapsedMs": 102.7543,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 83.49889,
+        "Y": 0,
+        "Z": 68.39191
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 34,
+      "time": 3.498642,
+      "publishTime": 3.498777,
+      "callbackMs": 100.1338,
+      "scheduleElapsedMs": 121.4729,
+      "checkpointElapsedMs": 99.9752,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 83.859375,
+        "Y": 0,
+        "Z": 68.21878
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 35,
+      "time": 3.598877,
+      "publishTime": 3.5990248,
+      "callbackMs": 100.235,
+      "scheduleElapsedMs": 121.7077,
+      "checkpointElapsedMs": 100.1184,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 84.21986,
+        "Y": 0,
+        "Z": 68.045654
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 36,
+      "time": 3.7015003,
+      "publishTime": 3.7018066,
+      "callbackMs": 102.6232,
+      "scheduleElapsedMs": 124.3313,
+      "checkpointElapsedMs": 102.5164,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 84.58034,
+        "Y": 0,
+        "Z": 67.87253
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 37,
+      "time": 3.80179,
+      "publishTime": 3.8018883,
+      "callbackMs": 100.2897,
+      "scheduleElapsedMs": 124.6207,
+      "checkpointElapsedMs": 100.0572,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 84.94083,
+        "Y": 0,
+        "Z": 67.69941
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 38,
+      "time": 3.8980422,
+      "publishTime": 3.8981308,
+      "callbackMs": 96.2522,
+      "scheduleElapsedMs": 120.873,
+      "checkpointElapsedMs": 96.1681,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 85.301315,
+        "Y": 0,
+        "Z": 67.52628
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 39,
+      "time": 3.998384,
+      "publishTime": 3.9985494,
+      "callbackMs": 100.3418,
+      "scheduleElapsedMs": 121.2148,
+      "checkpointElapsedMs": 100.2685,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 85.661804,
+        "Y": 0,
+        "Z": 67.353165
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 40,
+      "time": 4.1013361,
+      "publishTime": 4.1014769,
+      "callbackMs": 102.952,
+      "scheduleElapsedMs": 124.167,
+      "checkpointElapsedMs": 102.8253,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 86.022285,
+        "Y": 0,
+        "Z": 67.18004
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 41,
+      "time": 4.201582,
+      "publishTime": 4.2017179,
+      "callbackMs": 100.2459,
+      "scheduleElapsedMs": 124.4131,
+      "checkpointElapsedMs": 100.1237,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 86.382774,
+        "Y": 0,
+        "Z": 67.00692
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 42,
+      "time": 4.3019677,
+      "publishTime": 4.3021299,
+      "callbackMs": 100.3857,
+      "scheduleElapsedMs": 124.7986,
+      "checkpointElapsedMs": 100.2713,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 86.743256,
+        "Y": 0,
+        "Z": 66.83379
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 43,
+      "time": 4.3963903,
+      "publishTime": 4.3965314,
+      "callbackMs": 94.4225,
+      "scheduleElapsedMs": 119.2211,
+      "checkpointElapsedMs": 94.2789,
+      "gate": "advance",
+      "step": 0.3998959702960838,
+      "position": {
+        "X": 87.10374,
+        "Y": 0,
+        "Z": 66.660675
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 44,
+      "time": 4.5007315,
+      "publishTime": 4.5008781,
+      "callbackMs": 104.3412,
+      "scheduleElapsedMs": 123.5622,
+      "checkpointElapsedMs": 104.2181,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 87.464226,
+        "Y": 0,
+        "Z": 66.48755
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 45,
+      "time": 4.6010383,
+      "publishTime": 4.6011975,
+      "callbackMs": 100.3068,
+      "scheduleElapsedMs": 123.8692,
+      "checkpointElapsedMs": 100.1793,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 87.82471,
+        "Y": 0,
+        "Z": 66.31442
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 46,
+      "time": 4.701349,
+      "publishTime": 4.7014931,
+      "callbackMs": 100.3106,
+      "scheduleElapsedMs": 124.1967,
+      "checkpointElapsedMs": 100.1863,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 88.18519,
+        "Y": 0,
+        "Z": 66.1413
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 47,
+      "time": 4.7997783,
+      "publishTime": 4.7998662,
+      "callbackMs": 98.4292,
+      "scheduleElapsedMs": 122.6091,
+      "checkpointElapsedMs": 98.2974,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 88.54567,
+        "Y": 0,
+        "Z": 65.96817
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 48,
+      "time": 4.8963556,
+      "publishTime": 4.8964506,
+      "callbackMs": 96.5772,
+      "scheduleElapsedMs": 119.1865,
+      "checkpointElapsedMs": 96.5027,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 88.90616,
+        "Y": 0,
+        "Z": 65.79505
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 49,
+      "time": 5.0006753,
+      "publishTime": 5.0007523,
+      "callbackMs": 104.3197,
+      "scheduleElapsedMs": 123.506,
+      "checkpointElapsedMs": 104.2374,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 89.26665,
+        "Y": 0,
+        "Z": 65.621925
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 50,
+      "time": 5.099336,
+      "publishTime": 5.0994389,
+      "callbackMs": 98.6607,
+      "scheduleElapsedMs": 122.167,
+      "checkpointElapsedMs": 98.5969,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 89.62714,
+        "Y": 0,
+        "Z": 65.44881
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 51,
+      "time": 5.1996074,
+      "publishTime": 5.1997229,
+      "callbackMs": 100.2714,
+      "scheduleElapsedMs": 122.4384,
+      "checkpointElapsedMs": 100.1834,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 89.98762,
+        "Y": 0,
+        "Z": 65.27568
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 52,
+      "time": 5.2997783,
+      "publishTime": 5.2998964,
+      "callbackMs": 100.1709,
+      "scheduleElapsedMs": 122.609,
+      "checkpointElapsedMs": 100.0697,
+      "gate": "advance",
+      "step": 0.39260284650833394,
+      "position": {
+        "X": 90.357,
+        "Y": 0,
+        "Z": 65.14267
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 53,
+      "time": 5.3981326,
+      "publishTime": 5.3982542,
+      "callbackMs": 98.3542,
+      "scheduleElapsedMs": 120.9638,
+      "checkpointElapsedMs": 98.2519,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 90.75688,
+        "Y": 0,
+        "Z": 65.14714
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 54,
+      "time": 5.4984189,
+      "publishTime": 5.4985145,
+      "callbackMs": 100.2863,
+      "scheduleElapsedMs": 121.2496,
+      "checkpointElapsedMs": 100.2144,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 91.15675,
+        "Y": 0,
+        "Z": 65.15161
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 55,
+      "time": 5.5986939,
+      "publishTime": 5.598795,
+      "callbackMs": 100.2749,
+      "scheduleElapsedMs": 121.5246,
+      "checkpointElapsedMs": 100.1947,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 91.55663,
+        "Y": 0,
+        "Z": 65.15608
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 56,
+      "time": 5.6949492,
+      "publishTime": 5.6951283,
+      "callbackMs": 96.2553,
+      "scheduleElapsedMs": 117.7805,
+      "checkpointElapsedMs": 96.1699,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 91.956505,
+        "Y": 0,
+        "Z": 65.16055
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 57,
+      "time": 5.799643,
+      "publishTime": 5.7997667,
+      "callbackMs": 104.6937,
+      "scheduleElapsedMs": 122.4741,
+      "checkpointElapsedMs": 104.5304,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 92.356384,
+        "Y": 0,
+        "Z": 65.16502
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 58,
+      "time": 5.8958711,
+      "publishTime": 5.8959824,
+      "callbackMs": 96.2281,
+      "scheduleElapsedMs": 118.7021,
+      "checkpointElapsedMs": 96.1378,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 92.756256,
+        "Y": 0,
+        "Z": 65.169495
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 59,
+      "time": 5.9961313,
+      "publishTime": 5.9962412,
+      "callbackMs": 100.2601,
+      "scheduleElapsedMs": 118.962,
+      "checkpointElapsedMs": 100.1643,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 93.15613,
+        "Y": 0,
+        "Z": 65.173965
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 60,
+      "time": 6.0988706,
+      "publishTime": 6.0989739,
+      "callbackMs": 102.7393,
+      "scheduleElapsedMs": 121.7016,
+      "checkpointElapsedMs": 102.6447,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 93.55601,
+        "Y": 0,
+        "Z": 65.17844
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 61,
+      "time": 6.1991268,
+      "publishTime": 6.1992671,
+      "callbackMs": 100.2562,
+      "scheduleElapsedMs": 121.9578,
+      "checkpointElapsedMs": 100.1684,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 93.95588,
+        "Y": 0,
+        "Z": 65.18291
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 62,
+      "time": 6.2994995,
+      "publishTime": 6.2996167,
+      "callbackMs": 100.3726,
+      "scheduleElapsedMs": 122.3309,
+      "checkpointElapsedMs": 100.2493,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 94.35576,
+        "Y": 0,
+        "Z": 65.18738
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 63,
+      "time": 6.398003,
+      "publishTime": 6.3981905,
+      "callbackMs": 98.5034,
+      "scheduleElapsedMs": 120.836,
+      "checkpointElapsedMs": 98.4058,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 94.75563,
+        "Y": 0,
+        "Z": 65.19185
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 64,
+      "time": 6.4982445,
+      "publishTime": 6.4983582,
+      "callbackMs": 100.2415,
+      "scheduleElapsedMs": 121.0749,
+      "checkpointElapsedMs": 100.0842,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 95.15551,
+        "Y": 0,
+        "Z": 65.19632
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 65,
+      "time": 6.5985705,
+      "publishTime": 6.5987202,
+      "callbackMs": 100.3259,
+      "scheduleElapsedMs": 121.401,
+      "checkpointElapsedMs": 100.2478,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 95.55538,
+        "Y": 0,
+        "Z": 65.20079
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 66,
+      "time": 6.6987867,
+      "publishTime": 6.698897,
+      "callbackMs": 100.2161,
+      "scheduleElapsedMs": 121.6171,
+      "checkpointElapsedMs": 100.0829,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 95.95526,
+        "Y": 0,
+        "Z": 65.20526
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 67,
+      "time": 6.7953691,
+      "publishTime": 6.7954951,
+      "callbackMs": 96.5824,
+      "scheduleElapsedMs": 118.1995,
+      "checkpointElapsedMs": 96.5042,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 96.35513,
+        "Y": 0,
+        "Z": 65.20973
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 68,
+      "time": 6.8955926,
+      "publishTime": 6.8956714,
+      "callbackMs": 100.2235,
+      "scheduleElapsedMs": 118.4232,
+      "checkpointElapsedMs": 100.1071,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 96.755005,
+        "Y": 0,
+        "Z": 65.2142
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 69,
+      "time": 6.9958161,
+      "publishTime": 6.9959015,
+      "callbackMs": 100.2234,
+      "scheduleElapsedMs": 118.6463,
+      "checkpointElapsedMs": 100.155,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 97.154884,
+        "Y": 0,
+        "Z": 65.21867
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 70,
+      "time": 7.0984621,
+      "publishTime": 7.0985346,
+      "callbackMs": 102.6459,
+      "scheduleElapsedMs": 121.2925,
+      "checkpointElapsedMs": 102.5712,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 97.554756,
+        "Y": 0,
+        "Z": 65.223145
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 71,
+      "time": 7.1988592,
+      "publishTime": 7.1989774,
+      "callbackMs": 100.3971,
+      "scheduleElapsedMs": 121.6895,
+      "checkpointElapsedMs": 100.3344,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 97.954636,
+        "Y": 0,
+        "Z": 65.227615
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 72,
+      "time": 7.295116,
+      "publishTime": 7.2952411,
+      "callbackMs": 96.2567,
+      "scheduleElapsedMs": 117.9466,
+      "checkpointElapsedMs": 96.1491,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 98.35451,
+        "Y": 0,
+        "Z": 65.232086
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 73,
+      "time": 7.3996122,
+      "publishTime": 7.3996878,
+      "callbackMs": 104.4961,
+      "scheduleElapsedMs": 122.4425,
+      "checkpointElapsedMs": 104.3827,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 98.75439,
+        "Y": 0,
+        "Z": 65.23656
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 74,
+      "time": 7.4999227,
+      "publishTime": 7.5000377,
+      "callbackMs": 100.3105,
+      "scheduleElapsedMs": 122.7533,
+      "checkpointElapsedMs": 100.248,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 99.15426,
+        "Y": 0,
+        "Z": 65.24103
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 75,
+      "time": 7.596235,
+      "publishTime": 7.5963351,
+      "callbackMs": 96.3122,
+      "scheduleElapsedMs": 119.0654,
+      "checkpointElapsedMs": 96.237,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 99.55414,
+        "Y": 0,
+        "Z": 65.2455
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 76,
+      "time": 7.7006232,
+      "publishTime": 7.7007331,
+      "callbackMs": 104.3882,
+      "scheduleElapsedMs": 123.4538,
+      "checkpointElapsedMs": 104.3009,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 99.95401,
+        "Y": 0,
+        "Z": 65.24997
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 77,
+      "time": 7.7951163,
+      "publishTime": 7.7952325,
+      "callbackMs": 94.493,
+      "scheduleElapsedMs": 117.9466,
+      "checkpointElapsedMs": 94.3958,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 100.35388,
+        "Y": 0,
+        "Z": 65.25444
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 78,
+      "time": 7.8953646,
+      "publishTime": 7.8954587,
+      "callbackMs": 100.2482,
+      "scheduleElapsedMs": 118.1951,
+      "checkpointElapsedMs": 100.1448,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 100.75376,
+        "Y": 0,
+        "Z": 65.25891
+      },
+      "moving": true
+    },
+    {
+      "disk": false,
+      "index": 79,
+      "time": 7.9956529,
+      "publishTime": 7.9957392,
+      "callbackMs": 100.2883,
+      "scheduleElapsedMs": 118.4836,
+      "checkpointElapsedMs": 100.2246,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 101.15363,
+        "Y": 0,
+        "Z": 65.26338
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 0,
+      "time": 0.1005975,
+      "publishTime": 0.3066316,
+      "callbackMs": 100.5975,
+      "scheduleElapsedMs": 108.2299,
+      "checkpointElapsedMs": null,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 75.525734,
+        "Y": 0,
+        "Z": 78.46011
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 1,
+      "time": 0.3066381,
+      "publishTime": 0.3073542,
+      "callbackMs": 206.0405,
+      "scheduleElapsedMs": 214.2696,
+      "checkpointElapsedMs": 205.9719,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 75.735466,
+        "Y": 0,
+        "Z": 78.11963
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 2,
+      "time": 0.4016138,
+      "publishTime": 0.4018342,
+      "callbackMs": 94.9757,
+      "scheduleElapsedMs": 94.977,
+      "checkpointElapsedMs": 94.9362,
+      "gate": "schedule",
+      "step": 0,
+      "position": {
+        "X": 75.735466,
+        "Y": 0,
+        "Z": 78.11963
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 3,
+      "time": 0.4961101,
+      "publishTime": 0.4969791,
+      "callbackMs": 94.4962,
+      "scheduleElapsedMs": 189.4727,
+      "checkpointElapsedMs": 189.4319,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 75.9452,
+        "Y": 0,
+        "Z": 77.779144
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 4,
+      "time": 0.6003795,
+      "publishTime": 0.6014235,
+      "callbackMs": 104.2694,
+      "scheduleElapsedMs": 193.7419,
+      "checkpointElapsedMs": 104.1819,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 76.15493,
+        "Y": 0,
+        "Z": 77.43865
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 5,
+      "time": 0.7006145,
+      "publishTime": 0.7016024,
+      "callbackMs": 100.2349,
+      "scheduleElapsedMs": 193.977,
+      "checkpointElapsedMs": 100.1714,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 76.36466,
+        "Y": 0,
+        "Z": 77.09817
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 6,
+      "time": 0.7990808,
+      "publishTime": 0.8001939,
+      "callbackMs": 98.4663,
+      "scheduleElapsedMs": 192.4437,
+      "checkpointElapsedMs": 98.3811,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 76.574394,
+        "Y": 0,
+        "Z": 76.757675
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 7,
+      "time": 0.8993023,
+      "publishTime": 0.9001819,
+      "callbackMs": 100.2215,
+      "scheduleElapsedMs": 192.6651,
+      "checkpointElapsedMs": 100.1539,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 76.78413,
+        "Y": 0,
+        "Z": 76.41719
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 8,
+      "time": 0.9996502,
+      "publishTime": 1.0005632,
+      "callbackMs": 100.3478,
+      "scheduleElapsedMs": 193.0127,
+      "checkpointElapsedMs": 100.2446,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 76.99386,
+        "Y": 0,
+        "Z": 76.0767
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 9,
+      "time": 1.0998923,
+      "publishTime": 1.1009147,
+      "callbackMs": 100.242,
+      "scheduleElapsedMs": 193.255,
+      "checkpointElapsedMs": 100.1621,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 77.20359,
+        "Y": 0,
+        "Z": 75.73621
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 10,
+      "time": 1.2004122,
+      "publishTime": 1.2012286,
+      "callbackMs": 100.5198,
+      "scheduleElapsedMs": 193.7754,
+      "checkpointElapsedMs": 100.4212,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 77.41332,
+        "Y": 0,
+        "Z": 75.39572
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 11,
+      "time": 1.3007329,
+      "publishTime": 1.3015989,
+      "callbackMs": 100.3207,
+      "scheduleElapsedMs": 194.0958,
+      "checkpointElapsedMs": 100.2196,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 77.623055,
+        "Y": 0,
+        "Z": 75.05524
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 12,
+      "time": 1.4010174,
+      "publishTime": 1.4018859,
+      "callbackMs": 100.2845,
+      "scheduleElapsedMs": 194.3805,
+      "checkpointElapsedMs": 100.1867,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 77.83279,
+        "Y": 0,
+        "Z": 74.71475
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 13,
+      "time": 1.4995866,
+      "publishTime": 1.5003891,
+      "callbackMs": 98.5691,
+      "scheduleElapsedMs": 192.9492,
+      "checkpointElapsedMs": 98.4424,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 78.04252,
+        "Y": 0,
+        "Z": 74.37426
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 14,
+      "time": 1.599791,
+      "publishTime": 1.6005776,
+      "callbackMs": 100.2044,
+      "scheduleElapsedMs": 193.1537,
+      "checkpointElapsedMs": 100.1403,
+      "gate": "advance",
+      "step": 0.399900626855991,
+      "position": {
+        "X": 78.25226,
+        "Y": 0,
+        "Z": 74.033775
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 15,
+      "time": 1.7000417,
+      "publishTime": 1.7024923,
+      "callbackMs": 100.2507,
+      "scheduleElapsedMs": 193.4044,
+      "checkpointElapsedMs": 100.1467,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 78.46199,
+        "Y": 0,
+        "Z": 73.69328
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 16,
+      "time": 1.8006032,
+      "publishTime": 1.8013502,
+      "callbackMs": 100.5614,
+      "scheduleElapsedMs": 193.9658,
+      "checkpointElapsedMs": 100.4332,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 78.67172,
+        "Y": 0,
+        "Z": 73.3528
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 17,
+      "time": 1.8968732,
+      "publishTime": 1.899231,
+      "callbackMs": 96.2699,
+      "scheduleElapsedMs": 190.2366,
+      "checkpointElapsedMs": 96.174,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 78.881454,
+        "Y": 0,
+        "Z": 73.01231
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 18,
+      "time": 2.001242,
+      "publishTime": 2.0020154,
+      "callbackMs": 104.3688,
+      "scheduleElapsedMs": 194.6047,
+      "checkpointElapsedMs": 104.2703,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 79.09119,
+        "Y": 0,
+        "Z": 72.671814
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 19,
+      "time": 2.1015106,
+      "publishTime": 2.1024229,
+      "callbackMs": 100.2685,
+      "scheduleElapsedMs": 194.8734,
+      "checkpointElapsedMs": 100.1866,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 79.30092,
+        "Y": 0,
+        "Z": 72.33133
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 20,
+      "time": 2.2002674,
+      "publishTime": 2.2011722,
+      "callbackMs": 98.7568,
+      "scheduleElapsedMs": 193.6303,
+      "checkpointElapsedMs": 98.6415,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 79.51065,
+        "Y": 0,
+        "Z": 71.99084
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 21,
+      "time": 2.2965819,
+      "publishTime": 2.2974322,
+      "callbackMs": 96.3144,
+      "scheduleElapsedMs": 189.9449,
+      "checkpointElapsedMs": 96.212,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 79.72038,
+        "Y": 0,
+        "Z": 71.65035
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 22,
+      "time": 2.3968185,
+      "publishTime": 2.3975744,
+      "callbackMs": 100.2365,
+      "scheduleElapsedMs": 190.1813,
+      "checkpointElapsedMs": 100.1073,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 79.930115,
+        "Y": 0,
+        "Z": 71.30986
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 23,
+      "time": 2.4995536,
+      "publishTime": 2.5003247,
+      "callbackMs": 102.735,
+      "scheduleElapsedMs": 192.9164,
+      "checkpointElapsedMs": 102.6071,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 80.13985,
+        "Y": 0,
+        "Z": 70.969376
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 24,
+      "time": 2.5997503,
+      "publishTime": 2.6004368,
+      "callbackMs": 100.1966,
+      "scheduleElapsedMs": 193.113,
+      "checkpointElapsedMs": 100.0864,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 80.34958,
+        "Y": 0,
+        "Z": 70.62888
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 25,
+      "time": 2.6999757,
+      "publishTime": 2.7006419,
+      "callbackMs": 100.2253,
+      "scheduleElapsedMs": 193.3387,
+      "checkpointElapsedMs": 100.1331,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 80.55931,
+        "Y": 0,
+        "Z": 70.28839
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 26,
+      "time": 2.8007783,
+      "publishTime": 2.8015175,
+      "callbackMs": 100.8026,
+      "scheduleElapsedMs": 194.1411,
+      "checkpointElapsedMs": 100.746,
+      "gate": "advance",
+      "step": 0.39989662544763976,
+      "position": {
+        "X": 80.76904,
+        "Y": 0,
+        "Z": 69.94791
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 27,
+      "time": 2.9010246,
+      "publishTime": 2.9016618,
+      "callbackMs": 100.2462,
+      "scheduleElapsedMs": 194.3872,
+      "checkpointElapsedMs": 100.1844,
+      "gate": "advance",
+      "step": 0.3999031213751651,
+      "position": {
+        "X": 80.978775,
+        "Y": 0,
+        "Z": 69.607414
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 28,
+      "time": 2.9972826,
+      "publishTime": 2.9980934,
+      "callbackMs": 96.258,
+      "scheduleElapsedMs": 190.6456,
+      "checkpointElapsedMs": 96.1875,
+      "gate": "advance",
+      "step": 0.3985520752819839,
+      "position": {
+        "X": 81.33598,
+        "Y": 0,
+        "Z": 69.43065
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 29,
+      "time": 3.1016249,
+      "publishTime": 3.102444,
+      "callbackMs": 104.3422,
+      "scheduleElapsedMs": 194.9877,
+      "checkpointElapsedMs": 104.2364,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 81.69647,
+        "Y": 0,
+        "Z": 69.25753
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 30,
+      "time": 3.1960433,
+      "publishTime": 3.1967939,
+      "callbackMs": 94.4183,
+      "scheduleElapsedMs": 189.4066,
+      "checkpointElapsedMs": 94.3418,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 82.05695,
+        "Y": 0,
+        "Z": 69.084404
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 31,
+      "time": 3.3003735,
+      "publishTime": 3.3011383,
+      "callbackMs": 104.3302,
+      "scheduleElapsedMs": 193.7364,
+      "checkpointElapsedMs": 104.1898,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 82.41744,
+        "Y": 0,
+        "Z": 68.911285
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 32,
+      "time": 3.400596,
+      "publishTime": 3.4012907,
+      "callbackMs": 100.2225,
+      "scheduleElapsedMs": 193.9592,
+      "checkpointElapsedMs": 100.1097,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 82.77792,
+        "Y": 0,
+        "Z": 68.73816
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 33,
+      "time": 3.4990308,
+      "publishTime": 3.4998025,
+      "callbackMs": 98.4347,
+      "scheduleElapsedMs": 192.3934,
+      "checkpointElapsedMs": 98.3243,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 83.138405,
+        "Y": 0,
+        "Z": 68.56503
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 34,
+      "time": 3.5992348,
+      "publishTime": 3.6000094,
+      "callbackMs": 100.204,
+      "scheduleElapsedMs": 192.5976,
+      "checkpointElapsedMs": 100.0739,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 83.49889,
+        "Y": 0,
+        "Z": 68.39191
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 35,
+      "time": 3.6994762,
+      "publishTime": 3.7000454,
+      "callbackMs": 100.2413,
+      "scheduleElapsedMs": 192.8388,
+      "checkpointElapsedMs": 100.1452,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 83.859375,
+        "Y": 0,
+        "Z": 68.21878
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 36,
+      "time": 3.7996952,
+      "publishTime": 3.8003098,
+      "callbackMs": 100.219,
+      "scheduleElapsedMs": 193.0581,
+      "checkpointElapsedMs": 100.1102,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 84.21986,
+        "Y": 0,
+        "Z": 68.045654
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 37,
+      "time": 3.900208,
+      "publishTime": 3.9007872,
+      "callbackMs": 100.5127,
+      "scheduleElapsedMs": 193.5709,
+      "checkpointElapsedMs": 100.3938,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 84.58034,
+        "Y": 0,
+        "Z": 67.87253
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 38,
+      "time": 4.0004743,
+      "publishTime": 4.001109,
+      "callbackMs": 100.2663,
+      "scheduleElapsedMs": 193.837,
+      "checkpointElapsedMs": 100.1776,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 84.94083,
+        "Y": 0,
+        "Z": 67.69941
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 39,
+      "time": 4.1006749,
+      "publishTime": 4.101256,
+      "callbackMs": 100.2006,
+      "scheduleElapsedMs": 194.0377,
+      "checkpointElapsedMs": 100.1045,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 85.301315,
+        "Y": 0,
+        "Z": 67.52628
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 40,
+      "time": 4.1992353,
+      "publishTime": 4.1998915,
+      "callbackMs": 98.5604,
+      "scheduleElapsedMs": 192.5981,
+      "checkpointElapsedMs": 98.4746,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 85.661804,
+        "Y": 0,
+        "Z": 67.353165
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 41,
+      "time": 4.2995419,
+      "publishTime": 4.3003376,
+      "callbackMs": 100.3066,
+      "scheduleElapsedMs": 192.9048,
+      "checkpointElapsedMs": 100.2175,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 86.022285,
+        "Y": 0,
+        "Z": 67.18004
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 42,
+      "time": 4.399883,
+      "publishTime": 4.4005917,
+      "callbackMs": 100.341,
+      "scheduleElapsedMs": 193.2459,
+      "checkpointElapsedMs": 100.2041,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 86.382774,
+        "Y": 0,
+        "Z": 67.00692
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 43,
+      "time": 4.500448,
+      "publishTime": 4.5011865,
+      "callbackMs": 100.565,
+      "scheduleElapsedMs": 193.8109,
+      "checkpointElapsedMs": 100.4578,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 86.743256,
+        "Y": 0,
+        "Z": 66.83379
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 44,
+      "time": 4.6007555,
+      "publishTime": 4.601488,
+      "callbackMs": 100.3074,
+      "scheduleElapsedMs": 194.1185,
+      "checkpointElapsedMs": 100.1726,
+      "gate": "advance",
+      "step": 0.3998959702960838,
+      "position": {
+        "X": 87.10374,
+        "Y": 0,
+        "Z": 66.660675
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 45,
+      "time": 4.7010005,
+      "publishTime": 4.7017804,
+      "callbackMs": 100.245,
+      "scheduleElapsedMs": 194.3632,
+      "checkpointElapsedMs": 100.0793,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 87.464226,
+        "Y": 0,
+        "Z": 66.48755
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 46,
+      "time": 4.8013593,
+      "publishTime": 4.801991,
+      "callbackMs": 100.3587,
+      "scheduleElapsedMs": 194.7222,
+      "checkpointElapsedMs": 100.266,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 87.82471,
+        "Y": 0,
+        "Z": 66.31442
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 47,
+      "time": 4.8998039,
+      "publishTime": 4.900803,
+      "callbackMs": 98.4446,
+      "scheduleElapsedMs": 193.1671,
+      "checkpointElapsedMs": 98.3306,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 88.18519,
+        "Y": 0,
+        "Z": 66.1413
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 48,
+      "time": 4.9962279,
+      "publishTime": 4.9968123,
+      "callbackMs": 96.4239,
+      "scheduleElapsedMs": 189.5907,
+      "checkpointElapsedMs": 95.9929,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 88.54567,
+        "Y": 0,
+        "Z": 65.96817
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 49,
+      "time": 5.1005648,
+      "publishTime": 5.1011388,
+      "callbackMs": 104.3369,
+      "scheduleElapsedMs": 193.9276,
+      "checkpointElapsedMs": 104.2503,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 88.90616,
+        "Y": 0,
+        "Z": 65.79505
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 50,
+      "time": 5.2011151,
+      "publishTime": 5.2017363,
+      "callbackMs": 100.5502,
+      "scheduleElapsedMs": 194.478,
+      "checkpointElapsedMs": 100.4891,
+      "gate": "advance",
+      "step": 0.3999061505691932,
+      "position": {
+        "X": 89.26665,
+        "Y": 0,
+        "Z": 65.621925
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 51,
+      "time": 5.3013658,
+      "publishTime": 5.3019101,
+      "callbackMs": 100.2507,
+      "scheduleElapsedMs": 194.7288,
+      "checkpointElapsedMs": 100.1897,
+      "gate": "advance",
+      "step": 0.39990284773278995,
+      "position": {
+        "X": 89.62714,
+        "Y": 0,
+        "Z": 65.44881
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 52,
+      "time": 5.4016364,
+      "publishTime": 5.4023002,
+      "callbackMs": 100.2705,
+      "scheduleElapsedMs": 194.9996,
+      "checkpointElapsedMs": 100.2025,
+      "gate": "advance",
+      "step": 0.399899273189289,
+      "position": {
+        "X": 89.98762,
+        "Y": 0,
+        "Z": 65.27568
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 53,
+      "time": 5.4961261,
+      "publishTime": 5.4967515,
+      "callbackMs": 94.4897,
+      "scheduleElapsedMs": 189.4889,
+      "checkpointElapsedMs": 94.3694,
+      "gate": "advance",
+      "step": 0.39260284650833394,
+      "position": {
+        "X": 90.357,
+        "Y": 0,
+        "Z": 65.14267
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 54,
+      "time": 5.6004233,
+      "publishTime": 5.6009879,
+      "callbackMs": 104.2971,
+      "scheduleElapsedMs": 193.7862,
+      "checkpointElapsedMs": 104.1724,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 90.75688,
+        "Y": 0,
+        "Z": 65.14714
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 55,
+      "time": 5.7006722,
+      "publishTime": 5.7013353,
+      "callbackMs": 100.2489,
+      "scheduleElapsedMs": 194.0352,
+      "checkpointElapsedMs": 100.1813,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 91.15675,
+        "Y": 0,
+        "Z": 65.15161
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 56,
+      "time": 5.7969098,
+      "publishTime": 5.7975085,
+      "callbackMs": 96.2376,
+      "scheduleElapsedMs": 190.2729,
+      "checkpointElapsedMs": 96.1591,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 91.55663,
+        "Y": 0,
+        "Z": 65.15608
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 57,
+      "time": 5.899541,
+      "publishTime": 5.9001814,
+      "callbackMs": 102.6311,
+      "scheduleElapsedMs": 192.9041,
+      "checkpointElapsedMs": 102.5648,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 91.956505,
+        "Y": 0,
+        "Z": 65.16055
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 58,
+      "time": 5.9973217,
+      "publishTime": 5.9979843,
+      "callbackMs": 97.7806,
+      "scheduleElapsedMs": 190.6844,
+      "checkpointElapsedMs": 97.657,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 92.356384,
+        "Y": 0,
+        "Z": 65.16502
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 59,
+      "time": 6.1016373,
+      "publishTime": 6.1024,
+      "callbackMs": 104.3156,
+      "scheduleElapsedMs": 195.0002,
+      "checkpointElapsedMs": 104.2489,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 92.756256,
+        "Y": 0,
+        "Z": 65.169495
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 60,
+      "time": 6.200189,
+      "publishTime": 6.2008587,
+      "callbackMs": 98.5516,
+      "scheduleElapsedMs": 193.5521,
+      "checkpointElapsedMs": 98.4699,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 93.15613,
+        "Y": 0,
+        "Z": 65.173965
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 61,
+      "time": 6.2964388,
+      "publishTime": 6.2969832,
+      "callbackMs": 96.2498,
+      "scheduleElapsedMs": 189.8014,
+      "checkpointElapsedMs": 96.171,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 93.55601,
+        "Y": 0,
+        "Z": 65.17844
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 62,
+      "time": 6.3966775,
+      "publishTime": 6.3973712,
+      "callbackMs": 100.2387,
+      "scheduleElapsedMs": 190.0406,
+      "checkpointElapsedMs": 100.1724,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 93.95588,
+        "Y": 0,
+        "Z": 65.18291
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 63,
+      "time": 6.4992955,
+      "publishTime": 6.5000356,
+      "callbackMs": 102.618,
+      "scheduleElapsedMs": 192.6586,
+      "checkpointElapsedMs": 102.4866,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 94.35576,
+        "Y": 0,
+        "Z": 65.18738
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 64,
+      "time": 6.5995232,
+      "publishTime": 6.6065761,
+      "callbackMs": 100.2276,
+      "scheduleElapsedMs": 192.8866,
+      "checkpointElapsedMs": 100.0868,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 94.75563,
+        "Y": 0,
+        "Z": 65.19185
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 65,
+      "time": 6.6997741,
+      "publishTime": 6.7003432,
+      "callbackMs": 100.2509,
+      "scheduleElapsedMs": 193.1368,
+      "checkpointElapsedMs": 100.1326,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 95.15551,
+        "Y": 0,
+        "Z": 65.19632
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 66,
+      "time": 6.7959909,
+      "publishTime": 6.7965687,
+      "callbackMs": 96.2167,
+      "scheduleElapsedMs": 189.354,
+      "checkpointElapsedMs": 96.1367,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 95.55538,
+        "Y": 0,
+        "Z": 65.20079
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 67,
+      "time": 6.9007359,
+      "publishTime": 6.9013891,
+      "callbackMs": 104.7449,
+      "scheduleElapsedMs": 194.0984,
+      "checkpointElapsedMs": 104.599,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 95.95526,
+        "Y": 0,
+        "Z": 65.20526
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 68,
+      "time": 6.9969641,
+      "publishTime": 6.9975229,
+      "callbackMs": 96.2282,
+      "scheduleElapsedMs": 190.3268,
+      "checkpointElapsedMs": 96.1501,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 96.35513,
+        "Y": 0,
+        "Z": 65.20973
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 69,
+      "time": 7.0972467,
+      "publishTime": 7.0977391,
+      "callbackMs": 100.2825,
+      "scheduleElapsedMs": 190.6099,
+      "checkpointElapsedMs": 100.16,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 96.755005,
+        "Y": 0,
+        "Z": 65.2142
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 70,
+      "time": 7.1998799,
+      "publishTime": 7.2004128,
+      "callbackMs": 102.6331,
+      "scheduleElapsedMs": 193.2429,
+      "checkpointElapsedMs": 102.5593,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 97.154884,
+        "Y": 0,
+        "Z": 65.21867
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 71,
+      "time": 7.3001505,
+      "publishTime": 7.3006726,
+      "callbackMs": 100.2706,
+      "scheduleElapsedMs": 193.5135,
+      "checkpointElapsedMs": 100.2108,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 97.554756,
+        "Y": 0,
+        "Z": 65.223145
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 72,
+      "time": 7.3966637,
+      "publishTime": 7.3972587,
+      "callbackMs": 96.5132,
+      "scheduleElapsedMs": 190.0266,
+      "checkpointElapsedMs": 96.4449,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 97.954636,
+        "Y": 0,
+        "Z": 65.227615
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 73,
+      "time": 7.5007183,
+      "publishTime": 7.5013793,
+      "callbackMs": 104.0545,
+      "scheduleElapsedMs": 194.0812,
+      "checkpointElapsedMs": 103.9925,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 98.35451,
+        "Y": 0,
+        "Z": 65.232086
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 74,
+      "time": 7.5991833,
+      "publishTime": 7.5997552,
+      "callbackMs": 98.465,
+      "scheduleElapsedMs": 192.5463,
+      "checkpointElapsedMs": 98.3312,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 98.75439,
+        "Y": 0,
+        "Z": 65.23656
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 75,
+      "time": 7.699455,
+      "publishTime": 7.7003991,
+      "callbackMs": 100.2717,
+      "scheduleElapsedMs": 192.8177,
+      "checkpointElapsedMs": 100.2026,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 99.15426,
+        "Y": 0,
+        "Z": 65.24103
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 76,
+      "time": 7.7996899,
+      "publishTime": 7.8005288,
+      "callbackMs": 100.2348,
+      "scheduleElapsedMs": 193.0528,
+      "checkpointElapsedMs": 100.1585,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 99.55414,
+        "Y": 0,
+        "Z": 65.2455
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 77,
+      "time": 7.9004806,
+      "publishTime": 7.9009889,
+      "callbackMs": 100.7907,
+      "scheduleElapsedMs": 193.8433,
+      "checkpointElapsedMs": 100.6529,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 99.95401,
+        "Y": 0,
+        "Z": 65.24997
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 78,
+      "time": 7.9967037,
+      "publishTime": 7.997433,
+      "callbackMs": 96.2231,
+      "scheduleElapsedMs": 190.0665,
+      "checkpointElapsedMs": 96.1419,
+      "gate": "advance",
+      "step": 0.39989681874698285,
+      "position": {
+        "X": 100.35388,
+        "Y": 0,
+        "Z": 65.25444
+      },
+      "moving": true
+    },
+    {
+      "disk": true,
+      "index": 79,
+      "time": 8.0969581,
+      "publishTime": 8.0975201,
+      "callbackMs": 100.2544,
+      "scheduleElapsedMs": 190.3211,
+      "checkpointElapsedMs": 100.0742,
+      "gate": "advance",
+      "step": 0.3999044476647047,
+      "position": {
+        "X": 100.75376,
+        "Y": 0,
+        "Z": 65.25891
+      },
+      "moving": true
+    }
+  ]
+}

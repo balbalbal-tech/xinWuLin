@@ -50,7 +50,7 @@ public partial class ActorView : Node3D
         if(_model is not null)
         {
             _facing.AddChild(_model);_originalModelTransform=_model.Transform;_anim=FindAnimation(_model);
-            if(_anim is not null)foreach(var animName in _anim.GetAnimationList())if(animName=="idle"||animName=="locomotion_idle"||animName=="run"||animName=="ride_idle"||animName=="ride_run"||animName.EndsWith("/idle")||animName.EndsWith("/run"))_anim.GetAnimation(animName).LoopMode=Animation.LoopModeEnum.Linear;
+            if(_anim is not null)foreach(var animName in _anim.GetAnimationList())if(animName=="idle"||animName=="locomotion_idle"||animName=="locomotion_run"||animName=="run"||animName=="ride_idle"||animName=="ride_run"||animName.EndsWith("/idle")||animName.EndsWith("/run"))_anim.GetAnimation(animName).LoopMode=Animation.LoopModeEnum.Linear;
         }
         else throw new InvalidDataException("Original model load failed: "+path+" "+(sourceLoader?.Error??SourceModelLoader.LastError));
         if (_model is not null) RegisterSourceModel(_model);
@@ -216,7 +216,7 @@ public partial class ActorView : Node3D
         {
             var before=Position;var point=_snapshotMotion.Step(delta);Position=new(point.X,point.Y,point.Z);
             var tangent=Position-before;tangent.Y=0;
-            _moving=_snapshotMotion.IsMoving&&!Dead;
+            _moving=_snapshotMotion.WantsLocomotion&&!Dead;
             if(tangent.LengthSquared()>1e-10f)
             {
                 // The reflected original forward axis is -Z. Follow the actual
@@ -233,9 +233,11 @@ public partial class ActorView : Node3D
     {
         if(_mounted&&_mountAnim is not null){string horse=_moving?"run":"idle";if(_mountAnim.CurrentAnimation!=horse)_mountAnim.Play(horse,.1);if(name=="idle"||name=="run")name="ride_"+name;}
         if(_anim is null||_playing==name)return;
-        // NEW unarmed town pose only. Keep the existing source idle for equipped
-        // actors, training and combat; no missing table mapping is inferred.
-        string lookup=name=="idle"&&_snapshotMotion is not null&&_weaponAttachment is null?"locomotion_idle":name;
+        // Verified basic_actions body1/2, weapon0: Normal_Stand(0)=k_stand2,
+        // Run(3)=k_walk. Preserve independent equipped/training/combat aliases.
+        // Default playback 1x remains NEW: original field9/proto.speedWalk are absent.
+        string lookup=_snapshotMotion is not null&&_weaponAttachment is null
+            ? name switch {"idle"=>"locomotion_idle","run"=>"locomotion_run",_=>name}:name;
         var actual=_anim.GetAnimationList().FirstOrDefault(x=>x==lookup||x.EndsWith("/"+lookup,StringComparison.Ordinal));
         if(actual is null)return;_anim.Play(actual,.12);_playing=name;
     }

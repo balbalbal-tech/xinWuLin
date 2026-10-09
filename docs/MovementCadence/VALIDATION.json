@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "sourceSha256": "885a85be03938cb962be0d4c5ebe3c3fabf0011ada0cd0167bd48910fdec3747",
+  "sourceScope": "reconstructed server movement service only; no original GS executable",
+  "candidateCompilation": "candidate service source compiled directly with original production host DLL dependencies under existing friend assembly name; full-host rebuild belongs to integration worker",
+  "newSchedulerChecks": 826,
+  "originalMovementScenarios": 11,
+  "originalMovementAssertions": 1686,
+  "before": [
+    {
+      "disk": false,
+      "callbacks": 80,
+      "advances": 58,
+      "gateSchedule": 22,
+      "gateCheckpoint": 0,
+      "saves": 58,
+      "totalDistance": 23.185591022804694,
+      "averageSpeed": 2.8981988778505867,
+      "saveMs": 0.014699999999999989,
+      "renderIdleFramesAfterWarmup": 120,
+      "renderFramesAfterWarmup": 419,
+      "renderIdleFraction": 0.2863961813842482,
+      "scope": "actual production service DLL, real PeriodicTimer, optional whole-state fsync/replace; replay actual samples in production helper; not full BusinessServer/TCP"
+    },
+    {
+      "disk": true,
+      "callbacks": 80,
+      "advances": 60,
+      "gateSchedule": 18,
+      "gateCheckpoint": 2,
+      "saves": 60,
+      "totalDistance": 23.985384660298656,
+      "averageSpeed": 2.998173082537332,
+      "saveMs": 223.2620999999999,
+      "renderIdleFramesAfterWarmup": 102,
+      "renderFramesAfterWarmup": 419,
+      "renderIdleFraction": 0.24343675417661098,
+      "scope": "actual production service DLL, real PeriodicTimer, optional whole-state fsync/replace; replay actual samples in production helper; not full BusinessServer/TCP"
+    }
+  ],
+  "after": [
+    {
+      "disk": false,
+      "callbacks": 80,
+      "advances": 80,
+      "gateSchedule": 0,
+      "gateCheckpoint": 0,
+      "saves": 80,
+      "totalDistance": 31.983389695497777,
+      "averageSpeed": 3.997923711937222,
+      "saveMs": 0.02109999999999997,
+      "renderIdleFramesAfterWarmup": 0,
+      "renderFramesAfterWarmup": 419,
+      "renderIdleFraction": 0,
+      "scope": "actual production service DLL, real PeriodicTimer, optional whole-state fsync/replace; replay actual samples in production helper; not full BusinessServer/TCP"
+    },
+    {
+      "disk": true,
+      "callbacks": 80,
+      "advances": 79,
+      "gateSchedule": 1,
+      "gateCheckpoint": 0,
+      "saves": 79,
+      "totalDistance": 31.583492876750796,
+      "averageSpeed": 3.9479366095938495,
+      "saveMs": 262.31280000000004,
+      "renderIdleFramesAfterWarmup": 0,
+      "renderFramesAfterWarmup": 419,
+      "renderIdleFraction": 0,
+      "scope": "actual production service DLL, real PeriodicTimer, optional whole-state fsync/replace; replay actual samples in production helper; not full BusinessServer/TCP"
+    }
+  ],
+  "limitations": [
+    "Standalone realtime harness uses real PeriodicTimer and real whole-state persistence, not complete Host/TCP/Godot; integration validation is separate.",
+    "The inherited scope string in raw AFTER trace says production service DLL, but candidate service type was linked from the recorded new source.",
+    "The baseline and after runs are sequential; exact gate count varies with scheduler phase.",
+    "Disk after run retained one startup rejection after long-save re-anchor; no post-warm-up replay starvation in this sample.",
+    "No run-clip replacement, animation-rate adjustment, or original-GS scheduler recovery claimed."
+  ]
+}

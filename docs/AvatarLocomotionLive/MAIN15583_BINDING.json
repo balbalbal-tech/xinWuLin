@@ -1,0 +1,35 @@
+{
+  "baseCommit": "15583fb1611989aff34c1790b58735630527249b",
+  "noGs39Required": true,
+  "testedBinaries": [
+    {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "bec065e1a96520b92ac5c543f11e03873515a6f12fd4850af90551fccdb81fd7"
+    },
+    {
+      "path": "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "3d9c23a140c6f41500294ba640ddfd98fbe3d9b50cde63dc90dcbf60e046e996"
+    }
+  ],
+  "allProductionBytesIdenticalToPriorFrozenOverlay": true,
+  "buildClientWarnings": "2x NU1900 cache read-only; no source/compiler errors",
+  "tcp": {
+    "main15583-tcp": {
+      "frames": 432,
+      "zeroFrames": 0,
+      "idleFrames": 0,
+      "settled": true,
+      "packetPositionGapMean": 0.09999079154929577,
+      "packetPositionGapMax": 0.1163069000000001,
+      "packetPositionGapsOver150ms": 0,
+      "renderSpeedMean": 3.9998684716212214,
+      "renderSpeedStd": 0.002531290684187119,
+      "renderSpeedMin": 3.9483444000000003,
+      "renderSpeedMax": 4.00037304,
+      "cameraMaxXZLag": 0.0,
+      "sourceClips": [
+        "locomotion_run"
+      ]
+    }
+  }
+}

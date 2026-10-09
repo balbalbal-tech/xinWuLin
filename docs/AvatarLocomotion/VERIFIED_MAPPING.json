@@ -1,0 +1,157 @@
+{
+  "scope": "Client visual state-to-animation evidence only. No GS/NPC/quest authority.",
+  "sourceRepository": "balbalbal-tech/xinWuLin",
+  "sourceRef": "bab31f21e19f84fff887ca24a2725df02c8ebb85",
+  "sourcePath": "server/data/unity_roles.json",
+  "sourceGitBlob": "7fd63214f6eb31804c8e4bb051815bae513f3197",
+  "sourceBytes": 1286064,
+  "sourceSha256": "66a9e2789762039a8880b47afb049220214576959c8492ebdb0a0b2af5d89168",
+  "provenance": {
+    "sourceRepository": "balbalbal-tech/jianxia2",
+    "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "scriptSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "schemaCatalogue": "docs/runtime-data/worlddb-catalogue.json"
+  },
+  "bodyTypeEnum": {
+    "None": 0,
+    "Man_1": 1,
+    "Woman_1": 2,
+    "Man_2": 3,
+    "Woman_2": 4,
+    "Max": 5
+  },
+  "stateEnum": {
+    "Normal_Stand": 0,
+    "Battle_Stand": 1,
+    "Walk": 2,
+    "Run": 3,
+    "Battle_Stand2": 13
+  },
+  "stateEnumSource": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Scripts/Assembly-CSharp/Character/STATE_ID.cs",
+  "stateEnumGitBlob": "d48bfd7ac175ae911a947e7e10f6b1b5636a2538",
+  "roleBodyTypes": [
+    {
+      "appearanceId": 1011,
+      "bodyType": 1
+    },
+    {
+      "appearanceId": 10212,
+      "bodyType": 2
+    }
+  ],
+  "allActionRows": 896,
+  "unarmedRows": [
+    {
+      "index": 10000,
+      "bodyType": 1,
+      "weaponTyps": 0,
+      "actionType": 0,
+      "name": "k_stand2_m1",
+      "onMountName": "ks_stand_m1"
+    },
+    {
+      "index": 10001,
+      "bodyType": 1,
+      "weaponTyps": 0,
+      "actionType": 1,
+      "name": "k_stand3_m1",
+      "onMountName": "ks_stand_m1"
+    },
+    {
+      "index": 10002,
+      "bodyType": 1,
+      "weaponTyps": 0,
+      "actionType": 2,
+      "name": "z_move_m1",
+      "onMountName": "ks_walk_m1"
+    },
+    {
+      "index": 10003,
+      "bodyType": 1,
+      "weaponTyps": 0,
+      "actionType": 3,
+      "name": "k_walk_m1",
+      "onMountName": "ks_walk_m1"
+    },
+    {
+      "index": 10013,
+      "bodyType": 1,
+      "weaponTyps": 0,
+      "actionType": 13,
+      "name": "k_stand1_m1",
+      "onMountName": null
+    },
+    {
+      "index": 20000,
+      "bodyType": 2,
+      "weaponTyps": 0,
+      "actionType": 0,
+      "name": "k_stand2_w1",
+      "onMountName": "ks_stand_w1"
+    },
+    {
+      "index": 20001,
+      "bodyType": 2,
+      "weaponTyps": 0,
+      "actionType": 1,
+      "name": "k_stand3_w1",
+      "onMountName": "ks_stand_w1"
+    },
+    {
+      "index": 20002,
+      "bodyType": 2,
+      "weaponTyps": 0,
+      "actionType": 2,
+      "name": "z_move_w1",
+      "onMountName": "ks_walk_w1"
+    },
+    {
+      "index": 20003,
+      "bodyType": 2,
+      "weaponTyps": 0,
+      "actionType": 3,
+      "name": "k_walk_w1",
+      "onMountName": "ks_walk_w1"
+    },
+    {
+      "index": 20013,
+      "bodyType": 2,
+      "weaponTyps": 0,
+      "actionType": 13,
+      "name": "k_stand1_w1",
+      "onMountName": null
+    }
+  ],
+  "catalogue": {
+    "name": "auto_basic_actions",
+    "status": "schema_validated",
+    "rowBoundariesValidated": true,
+    "sourceClass": "basic_actions",
+    "source": "Assets/Scripts/Assembly-CSharp/Data/basic_actions.cs",
+    "sourceSha256": "6224521b82017fd76b9cf9650fc7613567c9454e334c3d0aec6a07a49cdde6c3",
+    "driver": "Sort",
+    "keyField": "index",
+    "offset": 3109055,
+    "storedBytes": 5149,
+    "storedSha256": "00b3e25638b14a09bdbc7f04b1c406897d38014a5b9dc1bd67a195607cb0a117",
+    "compression": "deflate",
+    "decodedBytes": 26798,
+    "decodedSha256": "12389280e334b2f5b8eded002c8ea58ccba84181fc650a7e166049311dbf1d8b",
+    "declaredRows": 896,
+    "decodedRows": 896,
+    "duplicateKeys": 0,
+    "unreadBytes": 0
+  },
+  "originalStateEnumSource": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/STATE_ID.cs",
+  "originalStateEnumGitBlob": "4a1ca4409017fb18f0f1a1cda1fee1bbc0e0f1d1",
+  "originalLookupSource": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AnimationComponent.cs#L337-L420",
+  "originalSpeed": {
+    "formula": "default 1 + Unit.GetF32Value(9u) - Unit.GetProto().speedWalk",
+    "condition": "player Run state and not skill animation",
+    "source": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AnimationComponent.cs#L504-L510",
+    "field9": "UNIT_FLOAT_MOVE_SPEED; Unit.GetMoveSpeed returns GetF32Value(9u)",
+    "prototypeBinding": "Unit.ReadFromCreatePacket reads prototype ID from packet then tblCharPrototype.GetEntry; appearanceId alone does not establish prototype speedWalk",
+    "reconstructionLimit": "Original field9 and selected prototype speedWalk are not carried by current reconstruction. No recovered numerical playback multiplier is claimed."
+  }
+}

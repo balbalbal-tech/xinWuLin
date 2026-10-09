@@ -16,7 +16,12 @@ internal sealed class AdventureMovementService
     private readonly Dictionary<uint, Session> _sessions = [];
     private bool _dirty;
     private readonly HashSet<uint> _dirtyActors = [];
-    private long _lastScheduledTick;
+    private long _lastScheduledTick, _lastAdmittedTick;
+    // NEW bounded scheduling policy: fixed phase with 1ms admission tolerance.
+    // Tolerance never grants movement time; only actual monotonic elapsed does.
+    private const double ScheduleToleranceSeconds = .001;
+    private const double MaximumMoveCreditSeconds = .2;
+    private bool _checkpointFailed;
     private long? _lastCheckpointAttempt;
     internal bool IsSaved => !_dirty;
     internal string LastPersistenceError { get; private set; } = "";
@@ -27,6 +32,7 @@ internal sealed class AdventureMovementService
         internal string Token = Guid.NewGuid().ToString("N");
         internal long LastSequence;
         internal long LastTick = now, RateStarted = now;
+        internal double PendingMoveSeconds;
         internal int RateCount;
         internal long ExpectedRevision;
         internal AdventurePosition ExpectedPosition;
@@ -43,7 +49,7 @@ internal sealed class AdventureMovementService
         _save = save ?? throw new ArgumentNullException(nameof(save));
         _admission = admission ?? throw new ArgumentNullException(nameof(admission));
         _time = time ?? TimeProvider.System;
-        _lastScheduledTick = _time.GetTimestamp();
+        _lastScheduledTick = _lastAdmittedTick = _time.GetTimestamp();
     }
 
     // Called only after the server establishes actual authenticated selected ownership.
@@ -134,12 +140,11 @@ internal sealed class AdventureMovementService
         if (!_navigation.TryPlan(player.Position, request.TargetX, request.TargetZ, out var plan, out code))
             return Reply(selectedCharacter, ownerToken, request, AdventureMovementOp.Move, false, code);
         // Admission never changes canonical position; only Tick() can advance it.
-        bool wasMoving = session.Waypoints.Count > 0 && session.ExpectedRevision == player.Revision &&
-            session.ExpectedPosition == player.Position;
         session.LastSequence = request.Sequence;
         session.ExpectedRevision = player.Revision; session.ExpectedPosition = player.Position;
         session.Waypoints = new(plan!.Waypoints); session.Destination = plan.Destination;
-        if (!wasMoving) session.LastTick = now;
+        // A newly accepted destination retires the previous elapsed budget.
+        session.LastTick = now; session.PendingMoveSeconds = 0;
         session.Code = "";
         return Reply(selectedCharacter, ownerToken, request, AdventureMovementOp.Move, true, "");
     }
@@ -153,26 +158,31 @@ internal sealed class AdventureMovementService
         return Reply(selectedCharacter, ownerToken, request, AdventureMovementOp.Stop, true, session.Code);
     }
 
-    // Maximum catch-up is exactly one 100ms step. Client timestamps never enter the
-    // budget. Repeated calls without monotonic elapsed time cannot mint movement.
+    // NEW fixed-phase scheduler. At most one 100ms step per admitted call, with
+    // at most 200ms real elapsed credit. No client timestamps or tolerance create
+    // movement time. Long stalls re-anchor; repeated same-clock calls never catch up.
     internal IReadOnlyList<uint> Tick(IReadOnlySet<uint> authenticatedSelectedCharacters)
     {
         ArgumentNullException.ThrowIfNull(authenticatedSelectedCharacters);
         var changed = new HashSet<uint>();
         long now = _time.GetTimestamp();
         double scheduledElapsed = _time.GetElapsedTime(_lastScheduledTick, now).TotalSeconds;
-        if (scheduledElapsed < 0)
+        if (now < _lastAdmittedTick)
         {
-            _lastScheduledTick = now;
+            _lastScheduledTick = _lastAdmittedTick = now;
             foreach (var pair in _sessions)
                 if (_state.AdventurePlayers.TryGetValue(pair.Key, out var held))
                 { Halt(pair.Value, held, "movement_clock_invalid"); changed.Add(pair.Key); }
             return changed.Order().ToArray();
         }
-        if (scheduledElapsed + 1e-9 < AdventureNavigation.TickSeconds) return Array.Empty<uint>();
-        if (_lastCheckpointAttempt is long recent && _time.GetElapsedTime(recent, now).TotalSeconds < AdventureNavigation.TickSeconds - 1e-9)
+        if (now <= _lastAdmittedTick || scheduledElapsed + ScheduleToleranceSeconds < AdventureNavigation.TickSeconds)
             return Array.Empty<uint>();
-        _lastScheduledTick = now;
+        // Advance the existing phase, not the callback arrival time. A late tick
+        // cannot shift every following deadline and make a 99.9ms callback vanish.
+        long period = checked((long)Math.Round(AdventureNavigation.TickSeconds * _time.TimestampFrequency));
+        _lastScheduledTick = scheduledElapsed >= MaximumMoveCreditSeconds
+            ? now : checked(_lastScheduledTick + period);
+        _lastAdmittedTick = now;
         if (_dirty)
         {
             uint[] actors = _dirtyActors.ToArray();
@@ -186,7 +196,7 @@ internal sealed class AdventureMovementService
             if (!TryPlayer(id, out var player, out var actor, out string code) ||
                 session.Generation != player.CharacterGeneration)
             { _sessions.Remove(id); changed.Add(id); continue; }
-            if (session.Waypoints.Count == 0) { session.LastTick = now; continue; }
+            if (session.Waypoints.Count == 0) { session.LastTick = now; session.PendingMoveSeconds = 0; continue; }
             string? denied = CanMove(id, player);
             if (denied is not null) { Halt(session, player, denied); changed.Add(id); continue; }
             if (session.ExpectedRevision != player.Revision || session.ExpectedPosition != player.Position)
@@ -195,7 +205,10 @@ internal sealed class AdventureMovementService
             session.LastTick = now;
             if (!double.IsFinite(elapsed) || elapsed < 0)
             { Halt(session, player, "movement_clock_invalid"); changed.Add(id); continue; }
-            double budget = Math.Min(elapsed, AdventureNavigation.TickSeconds) * AdventureNavigation.Speed;
+            session.PendingMoveSeconds = Math.Min(MaximumMoveCreditSeconds, session.PendingMoveSeconds + elapsed);
+            double consumedSeconds = Math.Min(session.PendingMoveSeconds, AdventureNavigation.TickSeconds);
+            session.PendingMoveSeconds -= consumedSeconds;
+            double budget = consumedSeconds * AdventureNavigation.Speed;
             AdventurePosition position = player.Position;
             bool stopped = false;
             int transitions = 0;
@@ -226,7 +239,7 @@ internal sealed class AdventureMovementService
             { Halt(session, player, ""); changed.Add(id); }
         }
         // The complete movement batch shares ONE whole-state save, regardless of
-        // actor count. At most 10 scheduled batches per second and 32 concurrently
+        // actor count. Nominal 10Hz fixed-phase batches (1ms tolerance), 32 concurrently
         // moving actors: no players-times-ticks snapshot-write amplification.
         if (_dirty && !Checkpoint())
         {
@@ -241,7 +254,10 @@ internal sealed class AdventureMovementService
     {
         if (!_dirty) return true;
         long now = _time.GetTimestamp();
-        if (_lastCheckpointAttempt is long prior && _time.GetElapsedTime(prior, now).TotalSeconds < AdventureNavigation.TickSeconds - 1e-9)
+        // Healthy commits belong to the movement phase above. Only retries of
+        // failed persistence are throttled by the previous I/O attempt timestamp.
+        if (_checkpointFailed && _lastCheckpointAttempt is long prior &&
+            _time.GetElapsedTime(prior, now).TotalSeconds < AdventureNavigation.TickSeconds - 1e-9)
             return false;
         _lastCheckpointAttempt = now;
         try
@@ -249,11 +265,11 @@ internal sealed class AdventureMovementService
             _save();
             foreach(uint id in _dirtyActors)
                 if(_sessions.TryGetValue(id,out var session)&&session.Code=="movement_save_failed")session.Code="";
-            _dirty = false; _dirtyActors.Clear(); LastPersistenceError = ""; return true;
+            _dirty = false; _dirtyActors.Clear(); _checkpointFailed = false; LastPersistenceError = ""; return true;
         }
         catch (Exception error)
         {
-            LastPersistenceError = error.GetType().Name; return false;
+            _checkpointFailed = true; LastPersistenceError = error.GetType().Name; return false;
         }
     }
     private string? CanMove(uint id, StoredAdventurePlayer player)
@@ -299,7 +315,7 @@ internal sealed class AdventureMovementService
     {
         session.Waypoints.Clear(); session.Destination = AdventureNavigation.Project(player.Position);
         session.ExpectedRevision = player.Revision; session.ExpectedPosition = player.Position;
-        session.LastTick = _time.GetTimestamp(); session.Code = code;
+        session.LastTick = _time.GetTimestamp(); session.PendingMoveSeconds = 0; session.Code = code;
     }
     private AdventureMovementState Snapshot(uint id, StoredAdventurePlayer player, Session session)
     {

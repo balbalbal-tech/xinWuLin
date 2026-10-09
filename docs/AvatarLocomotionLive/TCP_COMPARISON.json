@@ -1,0 +1,53 @@
+{
+  "baseline-tcp-r2": {
+    "frames": 432,
+    "zeroFrames": 90,
+    "idleFrames": 90,
+    "settled": true,
+    "packetPositionGapMean": 0.12498654464285716,
+    "packetPositionGapMax": 0.20077670000000047,
+    "packetPositionGapsOver150ms": 14,
+    "renderSpeedMean": 3.1650348178650964,
+    "renderSpeedStd": 1.623712222388602,
+    "renderSpeedMin": 0.0,
+    "renderSpeedMax": 4.0004742,
+    "cameraMaxXZLag": 0.0,
+    "sourceClips": [
+      "not_recorded"
+    ]
+  },
+  "after-tcp-r1": {
+    "frames": 432,
+    "zeroFrames": 0,
+    "idleFrames": 0,
+    "settled": true,
+    "packetPositionGapMean": 0.09999188591549298,
+    "packetPositionGapMax": 0.10140159999999998,
+    "packetPositionGapsOver150ms": 0,
+    "renderSpeedMean": 3.999913302361111,
+    "renderSpeedStd": 0.0014145144713224144,
+    "renderSpeedMin": 3.975504,
+    "renderSpeedMax": 4.00037304,
+    "cameraMaxXZLag": 0.0,
+    "sourceClips": [
+      "locomotion_run"
+    ]
+  },
+  "after-tcp-r2": {
+    "frames": 432,
+    "zeroFrames": 0,
+    "idleFrames": 0,
+    "settled": true,
+    "packetPositionGapMean": 0.09999534225352114,
+    "packetPositionGapMax": 0.10140460000000018,
+    "packetPositionGapsOver150ms": 0,
+    "renderSpeedMean": 3.9999306918046735,
+    "renderSpeedStd": 0.0011971192693338145,
+    "renderSpeedMin": 3.9764556,
+    "renderSpeedMax": 4.00037304,
+    "cameraMaxXZLag": 0.0,
+    "sourceClips": [
+      "locomotion_run"
+    ]
+  }
+}
