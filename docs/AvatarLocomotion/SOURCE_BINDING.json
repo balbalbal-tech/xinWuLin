@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "alias": "idle",
+      "source": "s_stand1_m1.anim",
+      "channels": 123,
+      "maxNumericDifference": 0.0
+    },
+    {
+      "alias": "run",
+      "source": "s_move_m1.anim",
+      "channels": 123,
+      "maxNumericDifference": 0.0
+    }
+  ]
+}

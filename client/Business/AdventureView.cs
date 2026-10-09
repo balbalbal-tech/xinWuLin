@@ -7,6 +7,8 @@ namespace Jianxia2.Client.Business;
 // coordinates are destination intents and never mutate its authoritative state.
 internal partial class AdventureView : Node3D
 {
+    // Actors update at priority 0; follow their same-frame rendered transform.
+    public AdventureView(){ProcessPriority=100;}
     internal event Action<string, string>? Changed;
     internal Func<CancellationToken, Task>? BeforeBuild { get; set; }
     internal Func<CancellationToken, Task>? BeforePublish { get; set; }
@@ -106,8 +108,8 @@ internal partial class AdventureView : Node3D
     private void ApplyPosition(bool snap = false)
     {
         if (_latest is not { } state || _player is null || _map is null || _camera is null) return;
+        _player.ConfigureSnapshotMotion((float)state.Speed);
         _player.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, _self?.Hp <= 0, snap);
-        if (state.Moving) _player.FacePoint(_map.RenderActorPosition(state.Destination));
         if (snap) { Vector3 focus=ActiveSkillCameraFocus(_player.Position);
             _camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z); }
     }
@@ -139,8 +141,9 @@ internal partial class AdventureView : Node3D
                 AdventureAvatarAssets.VerifyLoaded(actor,state.AppearanceId,state.Gender);
                 AddName(actor, state.Name, Colors.White); shown = (state.CharacterGeneration, actor); _others.Add(state.CharacterId, shown);
             }
+            // Remote summaries share the current server movement policy (4); no local speed override.
+            shown.Actor.ConfigureSnapshotMotion((float)(_latest?.Speed??4));
             shown.Actor.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, state.Hp <= 0);
-            if (state.Moving) shown.Actor.FacePoint(_map.RenderActorPosition(state.Destination));
         }
         var npcKeys = world.Npcs.Select(n => n.Key).ToHashSet(StringComparer.Ordinal);
         foreach (string key in _npcs.Keys.Where(k => !npcKeys.Contains(k)).ToArray()) { ReleaseScene(_npcs[key]); _npcs.Remove(key); }

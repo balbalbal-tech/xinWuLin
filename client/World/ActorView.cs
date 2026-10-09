@@ -26,6 +26,9 @@ public partial class ActorView : Node3D
     private bool _mounted;
     private Transform3D _originalModelTransform;
     private bool _moving,_initializedPosition;
+    private BufferedActorMotion? _snapshotMotion;
+    internal void ConfigureSnapshotMotion(float speed)
+    {if(_snapshotMotion is null){_snapshotMotion=new(speed);_playing="";}else _snapshotMotion.SetSpeed(speed);}
     private readonly Dictionary<ulong,List<Material>> _sourceMaterials = new();
     private readonly Dictionary<ulong,MeshInstance3D> _sourceMeshes = new();
     private readonly Dictionary<string,Node3D> _sockets=new();
@@ -47,7 +50,7 @@ public partial class ActorView : Node3D
         if(_model is not null)
         {
             _facing.AddChild(_model);_originalModelTransform=_model.Transform;_anim=FindAnimation(_model);
-            if(_anim is not null)foreach(var animName in _anim.GetAnimationList())if(animName=="idle"||animName=="run"||animName=="ride_idle"||animName=="ride_run"||animName.EndsWith("/idle")||animName.EndsWith("/run"))_anim.GetAnimation(animName).LoopMode=Animation.LoopModeEnum.Linear;
+            if(_anim is not null)foreach(var animName in _anim.GetAnimationList())if(animName=="idle"||animName=="locomotion_idle"||animName=="run"||animName=="ride_idle"||animName=="ride_run"||animName.EndsWith("/idle")||animName.EndsWith("/run"))_anim.GetAnimation(animName).LoopMode=Animation.LoopModeEnum.Linear;
         }
         else throw new InvalidDataException("Original model load failed: "+path+" "+(sourceLoader?.Error??SourceModelLoader.LastError));
         if (_model is not null) RegisterSourceModel(_model);
@@ -66,8 +69,9 @@ public partial class ActorView : Node3D
     public void UpdateState(Vector3 point,bool moving,bool dead,bool snap=false)
     {
         var delta=point-DesiredPosition;
-        if(_initializedPosition&&delta.LengthSquared()>.00002f){_desiredHeading=Mathf.Atan2(-delta.X,-delta.Z);}
+        if(_snapshotMotion is null&&_initializedPosition&&!snap&&delta.LengthSquared()>.00002f){_desiredHeading=Mathf.Atan2(-delta.X,-delta.Z);}
         DesiredPosition=point;_moving=moving;
+        _snapshotMotion?.Push(new(point.X,point.Y,point.Z),moving,snap||dead);
         if(!_initializedPosition||snap||Position.DistanceSquaredTo(point)>100)Position=point;_initializedPosition=true;
         if(dead!=Dead){Dead=dead;_actionTime=dead?999:0;Play(dead?"death":"idle");}
     }
@@ -75,6 +79,7 @@ public partial class ActorView : Node3D
     {
         string key=definition+"|"+modelPath;
         if(_weaponDefinition==key)return;
+        if(_snapshotMotion is not null)_playing="";
         if(_weaponAttachment is not null){RemoveSourceNode(_weaponAttachment);_weaponAttachment=null;}
         if(string.IsNullOrEmpty(definition)||_model is null){_weaponDefinition=key;return;}
         var hand=ResolveSourceSocket("$youshou");if(hand is null)throw new InvalidDataException("Original right-hand socket missing");
@@ -207,7 +212,19 @@ public partial class ActorView : Node3D
     public void FacePoint(Vector3 p){var d=p-Position;if(d.LengthSquared()>.001f)_desiredHeading=Mathf.Atan2(-d.X,-d.Z);}
     public override void _Process(double delta)
     {
-        Position=Position.Lerp(DesiredPosition,Mathf.Min(1,(float)delta*14));
+        if(_snapshotMotion is not null)
+        {
+            var before=Position;var point=_snapshotMotion.Step(delta);Position=new(point.X,point.Y,point.Z);
+            var tangent=Position-before;tangent.Y=0;
+            _moving=_snapshotMotion.IsMoving&&!Dead;
+            if(tangent.LengthSquared()>1e-10f)
+            {
+                // The reflected original forward axis is -Z. Follow the actual
+                // rendered segment, never the unreceived final destination.
+                _heading=_desiredHeading=Mathf.Atan2(-tangent.X,-tangent.Z);
+            }
+        }
+        else Position=Position.Lerp(DesiredPosition,Mathf.Min(1,(float)delta*14));
         _heading=Mathf.LerpAngle(_heading,_desiredHeading,Mathf.Min(1,(float)delta*12));if(_facing is not null)_facing.Rotation=new Vector3(0,_heading,0);
         if(_trainingPlayback||SourceSkillHoldsAnimation)return;
         if(_actionTime>0){_actionTime-=delta;return;}if(!Dead)Play(_moving?"run":"idle");
@@ -216,7 +233,10 @@ public partial class ActorView : Node3D
     {
         if(_mounted&&_mountAnim is not null){string horse=_moving?"run":"idle";if(_mountAnim.CurrentAnimation!=horse)_mountAnim.Play(horse,.1);if(name=="idle"||name=="run")name="ride_"+name;}
         if(_anim is null||_playing==name)return;
-        var actual=_anim.GetAnimationList().FirstOrDefault(x=>x==name||x.EndsWith("/"+name,StringComparison.Ordinal));
+        // NEW unarmed town pose only. Keep the existing source idle for equipped
+        // actors, training and combat; no missing table mapping is inferred.
+        string lookup=name=="idle"&&_snapshotMotion is not null&&_weaponAttachment is null?"locomotion_idle":name;
+        var actual=_anim.GetAnimationList().FirstOrDefault(x=>x==lookup||x.EndsWith("/"+lookup,StringComparison.Ordinal));
         if(actual is null)return;_anim.Play(actual,.12);_playing=name;
     }
 }
