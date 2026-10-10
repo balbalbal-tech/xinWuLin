@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+    <Compile Include="../../client/Business/CombatTestItemGate.cs" Link="Production/CombatTestItemGate.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="InventoryBoundaryChecks.cs" />
+    <None Include="../../server-business/Online/CombatTestItems/Resources/catalog.json" Link="catalog.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
