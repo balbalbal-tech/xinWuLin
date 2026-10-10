@@ -1,0 +1,43 @@
+{
+  "scope": "Pure CombatTestVisualReceipts, real Shared and published CombatTestMonsterProjection; no Godot adapter/View integration",
+  "result": "PASS",
+  "checkedAtUtc": "2026-10-10T16:10:19.549641+00:00",
+  "repository": "balbalbal-tech/xinWuLin",
+  "dependencyBaseCommit": "7c38c9aef0efc8ac4395dca3f8c1883654cafe84",
+  "freshExecution": true,
+  "historicalPassReused": false,
+  "cleanBuildWarnings": 0,
+  "cleanBuildErrors": 0,
+  "checksPassed": 68,
+  "pdbIdentityChecksIncluded": 15,
+  "receiptBehaviorChecksIncluded": 53,
+  "testProject": "tests/CombatTestVisualReceipts/CombatTestVisualReceipts.Tests.csproj",
+  "entryPoint": "--repository-root <repository-root>",
+  "producerIdentity": {
+    "runtimeMvid": "a19af980-2a8c-49f7-8422-e549c0f8d87a",
+    "diskMvid": "a19af980-2a8c-49f7-8422-e549c0f8d87a",
+    "assemblySha256": "a6219164b8ce1eb47d986b85358f1afb3fbb188bd94ff6981d3e9473d6ccbbf4",
+    "pdbSha256": "1fef76e9d06b1d720b6b67ac6c2a88fdf89e90b4032490a8512495e98dc4ad45",
+    "documents": {
+      "client/Business/CombatTestMonsterProjection.cs": "b08c94e5efbc3501deeb0d90bbd96a71ad70c229b3261bed35f474be351eea97",
+      "client/SkillVisual/CombatTestVisualReceipts.cs": "810ce2e19a4adb09b5a4097aacdd08505660f394dd78fd28cc0d74661e0af394",
+      "tests/CombatTestVisualReceipts/Program.cs": "1128aa84c21106329b9796f313041e02a0739a4d06e02ae653f7a9f8212385a0",
+      "tests/CombatTestVisualReceipts/CompiledSourceIdentity.cs": "b498088d569e5d5a63f9a3044edbaa38e2eb858a5f6ecae911fd0bb9f206035a"
+    }
+  },
+  "producerResultSha256": "59d39c56cbf4434acacac3920d513c29e8a41c865b2fe0f94626ce89039ad15c",
+  "buildStdoutSha256": "a9317ceb38882ef003d30223e68067c8927aa71d2aa982e98e4490dc4cfeaf9d",
+  "testStdoutSha256": "194c80b5ad6ba13e824edd1786c30363322c5123609c497dbd06e42161f1a279",
+  "limitations": [
+    "Only the pure receipt project was compiled and run; this is not a full client build.",
+    "Godot adapter and AdventureView partial are excluded and were not compiled in this test.",
+    "No animation, impact effect, audio, screenshot, Godot scene, Host, network integration, or end-to-end gameplay acceptance is asserted.",
+    "The code is a presentation receipt seam and is not wired into current main gameplay by this package.",
+    "No source or test code was changed while packaging these exact tested bytes."
+  ],
+  "dependenciesUnchanged": [
+    "shared/Jianxia2.Shared.csproj and current real shared/*.cs",
+    "client/Business/CombatTestMonsterProjection.cs"
+  ],
+  "clientAuthority": "Every reply passed here must already satisfy controller envelope/authentication/request/session/map/view/current-owner checks; data alone grants no authority."
+}
