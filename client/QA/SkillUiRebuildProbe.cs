@@ -52,6 +52,7 @@ public partial class SkillUiRebuildProbe : Node
             await Click(FindButton("OrdinarySkillsOpen"));Check(_ui.CombatTestSkillsOpen,"original_skill_button_opens_retained_skill_form");
             Check(_ui.SkillUiProbePanel.SourcePath=="Assets/Resources/SkillForm.prefab","original_skill_prefab_identity");
             Check(_ui.SkillUiProbeRowCount==24,"bounded_24_row_widget_pool");
+            Check(VerifiedVisualDetail("unadapted").Contains("当前技能原动作/特效尚未绑定"),"unadapted_skill_detail_does_not_claim_original_visuals");
             var seen=new HashSet<int>();
             for(int page=0;page<52;page++)
             {
@@ -69,8 +70,15 @@ public partial class SkillUiRebuildProbe : Node
             await Click(FindButton("CombatTestSkillFilterAll"));await Click(FindButton("CombatTestSkillFilterSupported"));
             Check(_ui.SkillUiProbeBook.Filtered.Count==2,"proxy_filter_does_not_claim_all_1245_executable");
             await Click(FindButton("CombatTestLearnedSkill35"));Check(_ui.SkillUiProbeChoice.Visible,"source_choice_opens_from_learned_row");
+            string coverage35=VerifiedVisualDetail("gs35");
+            Check(coverage35.Contains("仅男1011")&&coverage35.Contains("35/36对白兔10025接原动作/受击特效"),"gs35_detail_names_exact_male_and_rabbit_visual_scope");
+            Check(coverage35.Contains("其余四怪仅35动作实测，10001未验")&&!coverage35.Contains("当前技能原动作/特效尚未绑定"),"gs35_detail_preserves_other_model_and_unverified_target_limits");
             Check(Walk(_ui).OfType<Button>().Count(b=>b.Name.ToString().StartsWith("CombatTestSkillLevel")&&b.IsVisibleInTree())==3,"all_three_learned_levels_projected");
             await Click(FindButton("CombatTestChoiceClose"));Check(_ui.CombatTestSkillsOpen&&!_ui.SkillUiProbeChoice.Visible,"choice_close_keeps_parent_skill_window");
+            await Click(FindButton("CombatTestLearnedSkill36"));
+            string coverage36=VerifiedVisualDetail("gs36");
+            Check(coverage36.Contains("仅男1011")&&coverage36.Contains("35/36对白兔10025接原动作/受击特效")&&coverage36.Contains("其余四怪仅35动作实测，10001未验"),"gs36_detail_states_exact_verified_visual_scope");
+            await Click(FindButton("CombatTestChoiceClose"));
             var manyLevels=skills.Select(s=>s.SkillId==35?s with {Level=255,MaximumLevel=255,MaximumExecutableLevel=255}:s).ToArray();
             Check(_ui.ObserveCombatTestSkills(state with {Revision=2,Skills=manyLevels}),"255_level_boundary_snapshot");
             await Click(FindButton("CombatTestLearnedSkill35"));_ui.SkillUiProbeLevelScroll.SetOffset(_ui.SkillUiProbeLevelScroll.Maximum);await Frames();
@@ -130,6 +138,14 @@ public partial class SkillUiRebuildProbe : Node
             if(_output.Length>0)File.WriteAllText(Path.Combine(_output,"RESULT.json"),JsonSerializer.Serialize(new{status="FAIL",checks=_checks.Count,assertions=_checks,error=e.ToString()}));
             GD.PushError(e.ToString());GetTree().Quit(1);
         }
+    }
+    private string VerifiedVisualDetail(string prefix)
+    {
+        var detail=_ui.SkillUiProbePanel.At<Label>("SkillForm/$Center/$jiBenPage?/$Tips/$infoTable/$SpellDetail")
+            ??throw new InvalidOperationException("original_basic_skill_detail_missing");
+        Check(GodotObject.IsInstanceValid(detail)&&!detail.IsQueuedForDeletion()&&detail.IsVisibleInTree(),prefix+"_original_basic_skill_detail_is_visible");
+        Check(detail.GetParent().GetMeta("unity_file_id").AsString()=="1125240104111538",prefix+"_original_basic_skill_detail_source_identity");
+        return detail.Text;
     }
     private object[] VerifyActualPdb(string assemblyPath)
     {

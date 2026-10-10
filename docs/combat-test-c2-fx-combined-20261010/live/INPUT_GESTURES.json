@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "totalRows": 53,
+  "itemRows": [
+    {
+      "sequence": 1,
+      "role": "bag-item",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 373,
+      "downElapsedMs": 19,
+      "returned": true,
+      "elapsedMs": 279,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 2,
+      "role": "item-action",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 377,
+      "downElapsedMs": 379,
+      "returned": true,
+      "elapsedMs": 463,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 3,
+      "role": "bag-item",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 450,
+      "downElapsedMs": 21,
+      "returned": true,
+      "elapsedMs": 269,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 4,
+      "role": "item-action",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 316,
+      "downElapsedMs": 417,
+      "returned": true,
+      "elapsedMs": 478,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 5,
+      "role": "bag-item",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 452,
+      "downElapsedMs": 32,
+      "returned": true,
+      "elapsedMs": 282,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 6,
+      "role": "item-action",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 336,
+      "downElapsedMs": 403,
+      "returned": true,
+      "elapsedMs": 1483,
+      "deadlineMs": 8000
+    }
+  ],
+  "hudRows": [
+    {
+      "skillId": 35,
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 425,
+      "downElapsedMs": 12,
+      "returned": true,
+      "elapsedMs": 127,
+      "deadlineMs": 8000
+    },
+    {
+      "skillId": 36,
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 448,
+      "downElapsedMs": 17,
+      "returned": true,
+      "elapsedMs": 163,
+      "deadlineMs": 8000
+    },
+    {
+      "skillId": 78,
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 365,
+      "downElapsedMs": 73,
+      "returned": true,
+      "elapsedMs": 260,
+      "deadlineMs": 8000
+    }
+  ],
+  "actualSinglePhysicalDownEach": true,
+  "preDownReacquisitionOnlyKnownUnsent": true,
+  "postDownIntentReplay": false,
+  "elapsedMsIncludesPostDownWork": true,
+  "preDownDeadlineField": "downElapsedMs",
+  "privateRawSha256": "840a86f82de8d1240da89331ac892989e04d51dc0a0f86a906c4fe4bcf3ddb9d"
+}

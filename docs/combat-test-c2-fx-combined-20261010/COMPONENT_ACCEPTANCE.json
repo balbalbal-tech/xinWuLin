@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "scope": "New single combined Client producer reran all component, inventory, original visual and original skill UI fixtures. Headless synthetic authority and real original controls/native models; no Host in this component run.",
+  "dateUtc": "2026-10-10",
+  "sourceBindingsSha256": "65f012094231c9cb090185a0aa461770b6391395e6da35afdf22994206a3af8c",
+  "buildBindingSha256": "6486461afc9f5bd179792f47ab39bfac8686b7aa8aa8f420f6209596f7b914a2",
+  "resultSha256": "13942f333cd58d85db9491a4015c617ab2dbed1ddb363c56d0ceeed58a72d1a3",
+  "baseAtTestPreparation": "32e6dc38a8dd2267a4fc7c662d12a1f9d45d147f",
+  "publicationComparisonCommit": "d01d203ae48e5b34753f9c65d8c6a7b9f33c349a",
+  "fullClientCompilerSeconds": 296.43,
+  "warnings": 0,
+  "errors": 0,
+  "compiledHandwrittenSourceCount": 476,
+  "pePdbPairs": 4,
+  "clientDllSha256": "bf6c4660b78f3e4e16e7bf41b4b017c375a11adf0e1a1ab53437899de8b1eb41",
+  "clientPdbSha256": "fe55904c5693bece7d6bbbf4d2fdd973396019ebcc700b0160d484e5c15c32ad",
+  "runtimeMvid": "37a51ab7-834e-40a1-97cf-758f133d5920",
+  "diskMvid": "37a51ab7-834e-40a1-97cf-758f133d5920",
+  "loadKind": "godot-byte-loaded-mvid-verified",
+  "stages": [
+    {
+      "stage": "client-build",
+      "checks": 0,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "envelope-build",
+      "checks": 0,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "world-build",
+      "checks": 0,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "envelope-test",
+      "checks": 104,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "world-test",
+      "checks": 104,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "items-boundary-headless",
+      "checks": 273,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "visual-headless",
+      "checks": 59,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "lifecycle-headless",
+      "checks": 32,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "npc-approach-headless",
+      "checks": 171,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "npc-path-headless",
+      "checks": 159,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "npc-headless",
+      "checks": 30,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "monsters-headless",
+      "checks": 57,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "recovery-headless",
+      "checks": 23,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "skill-bridge-headless",
+      "checks": 96,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    },
+    {
+      "stage": "skill-ui-headless",
+      "checks": 1879,
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnostics": 0
+    }
+  ],
+  "totalRuntimeAssertions": 2987,
+  "oldPassInherited": false,
+  "allStagesNaturalExit": true,
+  "kernelECHILD": true,
+  "matchingLiveProcesses": 0,
+  "actualHostRunByThisRunner": false,
+  "actualPixels": false,
+  "newFxLiveScene": "COMPILED_NOT_EXECUTED_IN_THIS_COMPONENT_RUN"
+}

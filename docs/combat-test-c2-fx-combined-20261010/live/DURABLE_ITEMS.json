@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "report": {
+    "actual_read_bytes_sha256": {
+      "client_result": "97d475329b2fa5b8704d50c19855a63e176632290429f7b375988932d6db4e46",
+      "fences": "58558ef15dec1689f4ff8a2de19c10511a8e872b700f7b133ba056996dc879a2",
+      "save": "d555e8f200055ed94eea9aafccf739c734c97251f9c71d27aa419e87b5b6ff34"
+    },
+    "bag_instances": 44,
+    "client_result_pass_operations_and_owner_bound": true,
+    "cold_reconnect": false,
+    "complete_combat_ledger_validation": "not_run",
+    "equipped_instances": 5,
+    "free_bag_cells": 20,
+    "grants_issues_inventory_conserved": true,
+    "host_business_store_validation": "not_run",
+    "intent_digest_recomputed": false,
+    "item_generation": 1,
+    "item_instances": 49,
+    "lifecycle_provenance": "caller_attestation_only",
+    "ordered_cast_skills": [
+      35,
+      36,
+      78
+    ],
+    "potion_totals_by_public_particular": {
+      "42": 990,
+      "45": 989,
+      "48": 990
+    },
+    "private_fence_actions": 14,
+    "receipt_revisions_equal_expected_plus_one": true,
+    "returned_town": true,
+    "same_owner_receipts": 14,
+    "scope": "narrow_c2_fx_fourteen_action_read_only_durable_save_audit",
+    "stamina_unchanged_save_evidence": "not_available_in_use_ledger",
+    "status": "PASS",
+    "total_consumed": 1,
+    "unique_use_potion_bound": true,
+    "use_hp_unchanged": true,
+    "use_mana_after": 70,
+    "use_mana_before": 68,
+    "use_max_mana": 70,
+    "used_stack_after": 98,
+    "used_stack_before": 99,
+    "white_rabbit_generations": [
+      1,
+      2
+    ]
+  },
+  "callerLifecycleEvidence": "same-attempt actual Live PASS, both exit zero, complete stop, kernel ECHILD",
+  "liveStageResultSha256": "5400ec7f4333eac0e9a4b1e2e8fc2cf6341f12d1b0d3c0ca84e6840c0c0f3348",
+  "actualReadBytesSha256": {
+    "save": "d555e8f200055ed94eea9aafccf739c734c97251f9c71d27aa419e87b5b6ff34",
+    "fences": "58558ef15dec1689f4ff8a2de19c10511a8e872b700f7b133ba056996dc879a2",
+    "client_result": "97d475329b2fa5b8704d50c19855a63e176632290429f7b375988932d6db4e46"
+  },
+  "sameLiveRawBytesAndStableStoppedSaveVerified": true,
+  "actualLiveInputGesturesSha256": "840a86f82de8d1240da89331ac892989e04d51dc0a0f86a906c4fe4bcf3ddb9d",
+  "actualLiveFxObservationsSha256": "15d7c2942b631522df26625d6aa721d671e39011a4102b356a6e250b8fbc20f7",
+  "coldReconnectTested": false,
+  "privateIdentityFieldsPublished": false
+}
