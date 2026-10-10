@@ -33,7 +33,7 @@ public partial class BusinessMain
         _ui.OrdinaryCombatSkillCastRequested+=CastActiveSkill;
         _ui.OrdinaryCombatSkillLessonRequested+=OpenOrdinaryCombatLesson;
     }
-    private bool CanSendOrdinaryCombat(ushort op)=>OrdinarySkillRecoveryAllowsCombat(op)&&QuanzhouGameplayReady&&OrdinaryCombatOwner&&!OrdinaryCombatDeathBlocked&&_pendingOrdinaryCombat is null&&_pendingAdventureMovement is null&&
+    private bool CanSendOrdinaryCombat(ushort op)=>!_combatTestMode&&OrdinarySkillRecoveryAllowsCombat(op)&&QuanzhouGameplayReady&&OrdinaryCombatOwner&&!OrdinaryCombatDeathBlocked&&_pendingOrdinaryCombat is null&&_pendingAdventureMovement is null&&
         _adventureMovement is {Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState!.Generation&&
         (op!=OrdinaryCombatOp.Learn||_ordinaryCombatFresh&&_ordinaryCombatState is {Enabled:true,Saved:true,CanLearn:true} s&&
             _ordinaryLessonMenu is {} menu&&CurrentStarterMenuMatches(menu)&&s.MovementSession==m.Session&&s.PositionRevision==m.PositionRevision&&
@@ -86,6 +86,7 @@ public partial class BusinessMain
     }
     private void OpenOrdinarySkills()
     {
+        if (_combatTestMode) { CancelCombatTestNpc(); bool handled=false; OpenCombatTestSkills(ref handled); if (!handled) _ui.SetAdventureNotice("测试技能界面正在同步"); return; }
         CancelOrdinaryTargetGesture();
         if(!OrdinaryCombatOwner)return;
         if(_ui.OrdinarySkillsOpen){_ui.CloseModal();return;}

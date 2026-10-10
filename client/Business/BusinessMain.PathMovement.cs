@@ -27,7 +27,7 @@ public partial class BusinessMain
     private bool TryPathMove(Vec3 destination)
     {
         if(!PathOwnsInput)return false;
-        if(PathConnectionFaulted)return true;
+        if(PathConnectionFaulted||CombatTestMutationPending)return true;
         if(AdventureGameplayReady&&destination.IsFinite&&_authenticated&&!_leaving&&_inAdventure&&_adventure.IsReady&&_adventureWorld?.Self.Hp>0)
             _pathClient?.Click(new(){X=destination.X,Z=destination.Z});
         return true;

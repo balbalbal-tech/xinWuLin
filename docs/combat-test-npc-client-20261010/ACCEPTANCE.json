@@ -1,0 +1,91 @@
+{
+  "dateUtc": "2026-10-10",
+  "status": "PASS_BOUNDED_NPC_CLIENT_CHECKPOINT",
+  "newExecution": true,
+  "historicalPassReused": false,
+  "productionFiles": 16,
+  "compiler": {
+    "fullClient": "PASS",
+    "warnings": 0,
+    "errors": 0,
+    "handwrittenPdbDocuments": 432
+  },
+  "checks": {
+    "envelopeSyntheticWire": 104,
+    "originalNpcControlsSyntheticIngressRealOutboundLoopback": 30
+  },
+  "runtimeProducer": {
+    "Sha256": "58f95c9776d4f22f46cbbbec6ff356e627aac6d8a1cad5368fa68af1d045e91b",
+    "Mvid": "9ec867b0-9943-4138-85c2-4ce3a8d36bef",
+    "DiskMvid": "9ec867b0-9943-4138-85c2-4ce3a8d36bef",
+    "LoadKind": "godot-byte-loaded-mvid-verified"
+  },
+  "scope": {
+    "realOriginalNpcPrefab": true,
+    "syntheticOwnerAndInboundWire": true,
+    "realOutboundLoopbackTcp": true,
+    "realAuthenticatedHost": false,
+    "nativeTownReady": false,
+    "namePixels": false,
+    "map105ClientTravel": false,
+    "skillHud": false,
+    "backpackActions": false,
+    "originalSkillEffects": false
+  },
+  "fifthMenuOption": "Displayed but disabled until the separate map105 client integration is validated.",
+  "processRelease": {
+    "released": true,
+    "kernelNoChildren": true,
+    "matchingLiveIdentityCount": 0,
+    "releasedUtc": "2026-10-10T16:08:46.625230+00:00"
+  },
+  "proofSha256": {
+    "RESULT.json": "f2f581a5bebab18aac5fc008602aa6b28e625f190a40e3a8f3bdb2e1ed501360",
+    "BUILD_BINDING.json": "298459ee0ff267ca902206b71e90c3564a3921f184ee372cd1467b8e88ae9d05",
+    "Jianxia2.Client-PDB_BINDING.json": "de115a0006382e9497724fcd050a646a59fdc480e2ad77dc511d68b323c2b739",
+    "Jianxia2.Shared-PDB_BINDING.json": "b8527cb38ccfc17c0ead8812ae3da1d463519c8e4fb5c20e7634b20304b4b932",
+    "CombatTestEnvelope-PDB_BINDING.json": "7d8a9ff0d927d20913f19a6775bfc22fac95ea04d9de2421f82f056710fcc450",
+    "npc-headless/RESULT.json": "8af1acd3e08e2e26c727ce08f6051827d90014d5a27041b2351c611c98e08868",
+    "client-build.log": "d78338240b2c12838426a8c289265b3070c0345ecb57e0c8e47a4891ef864445",
+    "envelope-test.log": "3ad630ba6d79e17c5fe6e3968d79293fc4dc1f03fe929fec4f9cccfa4c394db1",
+    "npc-headless.log": "9387ea38ae92801fe50031d0473c1d82ebeccd2f7f3034321e2c7e882cf7795e"
+  },
+  "knownPriorAttempt": "Previous checkpoint failed compilation on a QA-only init accessor assignment. This run moved that assignment into the fixture constructor; no production source was changed for the retry.",
+  "assertions": [
+    "real_loopback_connection_for_synthetic_protocol_fixture",
+    "fresh_snapshot_covers_all_admitted_watermarks",
+    "new_movement_watermark_retires_old_snapshot",
+    "stale_last_gate_sends_no_command",
+    "new_actor_watermark_retires_old_snapshot",
+    "production_dispatch_binds_exact_query",
+    "unmatched_rpc_cannot_retire_pending",
+    "wrong_owner_cannot_retire_pending",
+    "wrong_generation_cannot_retire_pending",
+    "wrong_skill_page_cannot_retire_or_apply_query",
+    "wrong_map_negative_control_is_otherwise_well_shaped",
+    "wrong_map_cannot_retire_or_apply_query",
+    "old_auth_generation_cannot_apply",
+    "old_movement_session_cannot_apply",
+    "unsaved_read_suspends_without_disconnect",
+    "later_saved_read_restores_canonical_snapshot",
+    "late_open_after_modal_navigation_updates_state_without_reopening",
+    "cancelled_open_keeps_read_owner_until_terminal",
+    "late_open_after_new_world_intent_does_not_reopen",
+    "matched_open_builds_original_npc_panel",
+    "original_npc_prefab_identity",
+    "five_independent_original_option_widgets",
+    "unfinished_105_client_binding_keeps_fifth_option_disabled",
+    "same_owner_poll_does_not_rebuild_private_atlas",
+    "all_original_alias_signals_produce_one_pending_intent",
+    "command_carries_canonical_cas_and_single_nonce",
+    "closing_menu_cannot_retire_pending_command",
+    "saved_command_is_applied_after_menu_closed_without_popup",
+    "saved_terminal_resolution_delivered_once_to_additional_hook",
+    "old_widget_callback_cannot_own_new_modal"
+  ],
+  "providedRendererDependency": {
+    "path": "client/UI/SourcePrefabView.cs",
+    "sha256": "b46d5186b72fc27be0ba56fd47451b925c72d72b22ac0700779142c5c7521638",
+    "evidence": "Same bytes compiled and used by this checkpoint; no separate historical renderer result is inherited."
+  }
+}

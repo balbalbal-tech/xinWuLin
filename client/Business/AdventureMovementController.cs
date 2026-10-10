@@ -22,6 +22,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureMovement()
     {
+        RetireCombatTest();
         CancelStaticTransferSelection();
         RetireQuest283(); RetireFactionTravel(); RetirePathMovement();
         CancelNpcApproach();
@@ -32,7 +33,7 @@ public partial class BusinessMain
         _adventureStopQueued = false;
         _adventureClick.Cancel(); _adventure?.Clear(false); _ui?.ResetAdventureWorld();
     }
-    private bool CanSendAdventureMovement(ushort opcode) => !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
+    private bool CanSendAdventureMovement(ushort opcode) => !CombatTestMutationPending && !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && AdventureEnvelope.PlayerValid(_cachedBusinessState.Adventure) && _pendingAdventureMovement is null &&
         (opcode == AdventureMovementOp.StateRequest || _pendingQuest283 is not { Opcode: Quest283Op.Commit } && AdventureGameplayReady && _inAdventure && _adventureMovement is { } movement &&
             movement.CharacterGeneration == _cachedBusinessState.Generation && (opcode == AdventureMovementOp.Stop || movement.Saved));
@@ -47,6 +48,7 @@ public partial class BusinessMain
     internal Action<AdventureMoveRequest>? AdventureMoveRequestedForQa { get; set; }
     private void MoveAdventure(Vec3 destination)
     {
+        CancelCombatTestNpc();
         CancelFactionTravelNavigation();
         CancelNpcApproach();
         if (TryPathMove(destination)) return;
@@ -63,6 +65,7 @@ public partial class BusinessMain
     }
     private void StopAdventureMovement()
     {
+        CancelCombatTestNpc();
         CancelFactionTravelNavigation();
         CancelNpcApproach();
         if (TryPathStop()) return;

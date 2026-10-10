@@ -60,6 +60,7 @@ public partial class BusinessMain
         if (world.RequestId.Length > 0) { _pending.Remove(world.RequestId); _pendingAdventureWorld = null; }
         world = Quest283WorldObserved(OrdinaryGrowthWorldObserved(world));
         _adventureWorld = world;
+        ObserveCombatTestWorld(world);
         // World polling can establish a recovered persistence state even if no
         // position tick occurred. Keep command ownership and busy untouched.
         if (ownMovement.PositionRevision >= movement.PositionRevision && ownMovement.LastSequence >= movement.LastSequence &&

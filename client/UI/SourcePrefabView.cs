@@ -14,14 +14,37 @@ public partial class SourcePrefabView : Control
     private readonly Dictionary<string,List<Control>> _names=[];
     private readonly Dictionary<string,JsonElement> _data=[],_byTransform=[];
     private readonly Dictionary<string,Texture2D> _textures=[];
+    // Opt-in only for independent panels that never export graphics/resources.
+    // Default views retain their existing cross-view HUD ownership behavior.
+    private bool _exclusiveTextureLifetime,_ownedTexturesReleased;
+    private readonly HashSet<ImageTexture> _ownedFallbackTextures=[];
+    private readonly HashSet<AtlasTexture> _ownedAtlasTextures=[];
+    private readonly HashSet<SourcePrefabImage> _ownedTextureGraphics=[];
     private readonly Dictionary<int,ButtonGroup> _toggleGroups=[];
     internal readonly List<SourceDepthButton> HitButtons=[];
     public string SourcePath {get;private set;}="";
     public int SourceNodeCount=>_objects.Count;
-    public static SourcePrefabView Create(Node parent,string form)
-    {var view=new SourcePrefabView{Name="Unity"+form};parent.AddChild(view);Ui.Fill(view);view.Load(form);return view;}
+    public static SourcePrefabView Create(Node parent,string form,bool exclusiveTextureLifetime=false)
+    {var view=new SourcePrefabView{Name="Unity"+form,_exclusiveTextureLifetime=exclusiveTextureLifetime};parent.AddChild(view);Ui.Fill(view);view.Load(form);return view;}
     public override void _Ready(){MouseFilter=MouseFilterEnum.Ignore;Resized+=ResizeCanvas;}
-    public override void _ExitTree(){foreach(var button in HitButtons)if(GodotObject.IsInstanceValid(button))button.SourceView=null;HitButtons.Clear();_document?.Dispose();_document=null;}
+    public override void _ExitTree(){foreach(var button in HitButtons)if(GodotObject.IsInstanceValid(button))button.SourceView=null;HitButtons.Clear();_document?.Dispose();_document=null;ReleaseExclusiveTextureReferences();}
+    public override void _Notification(int what)
+    {if(what==NotificationPredelete)ReleaseExclusiveTextureReferences();}
+    private void ReleaseExclusiveTextureReferences()
+    {
+        if(!_exclusiveTextureLifetime||_ownedTexturesReleased)return;
+        _ownedTexturesReleased=true;
+        foreach(var graphic in _ownedTextureGraphics)
+            if(GodotObject.IsInstanceValid(graphic)&&
+                (graphic.Texture is AtlasTexture atlas&&_ownedAtlasTextures.Contains(atlas)||
+                 graphic.Texture is ImageTexture fallback&&_ownedFallbackTextures.Contains(fallback)))graphic.Texture=null;
+        // AtlasTexture has a native Ref to its base. Break only the wrappers
+        // created by this exclusive view (including clones), then release them.
+        // GD.Load bases are shared and are never added to the fallback set.
+        foreach(var atlas in _ownedAtlasTextures)if(GodotObject.IsInstanceValid(atlas)){atlas.Atlas=null;atlas.Dispose();}
+        foreach(var texture in _ownedFallbackTextures)if(GodotObject.IsInstanceValid(texture))texture.Dispose();
+        _ownedTextureGraphics.Clear();_ownedAtlasTextures.Clear();_ownedFallbackTextures.Clear();_textures.Clear();
+    }
     private static float F(JsonElement e,string k,float d=0)=>e.ValueKind==JsonValueKind.Object&&e.TryGetProperty(k,out var v)&&v.ValueKind==JsonValueKind.Number?v.GetSingle():d;
     private static int I(JsonElement e,string k,int d=0)=>(int)F(e,k,d);
     private static string S(JsonElement e,string k,string d="")=>e.ValueKind==JsonValueKind.Object&&e.TryGetProperty(k,out var v)?v.ValueKind==JsonValueKind.String?v.GetString()??d:v.ToString():d;
@@ -87,7 +110,7 @@ public partial class SourcePrefabView : Control
     private Texture2D? Texture(string path)
     {
         if(path=="")return null;if(_textures.TryGetValue(path,out var t))return t;
-        if(ResourceLoader.Exists(path))t=GD.Load<Texture2D>(path);else if(Godot.FileAccess.FileExists(path)){using var image=Image.LoadFromFile(ProjectSettings.GlobalizePath(path));t=image==null?null:ImageTexture.CreateFromImage(image);}
+        if(ResourceLoader.Exists(path))t=GD.Load<Texture2D>(path);else if(Godot.FileAccess.FileExists(path)){using var image=Image.LoadFromFile(ProjectSettings.GlobalizePath(path));t=image==null?null:ImageTexture.CreateFromImage(image);if(_exclusiveTextureLifetime&&t is ImageTexture owned)_ownedFallbackTextures.Add(owned);}
         if(t!=null)_textures[path]=t;return t;
     }
     private void AddVisual(Control parent,JsonElement e)
@@ -97,8 +120,10 @@ public partial class SourcePrefabView : Control
         {
             var image=new SourcePrefabImage{Name="Graphic",Tint=ColorOf(J(e,"color")),ImageType=I(e,"imageType"),Fill=F(e,"fill",1),FillMethod=I(e,"fillMethod"),FillOrigin=I(e,"fillOrigin"),PreserveAspect=B(e,"preserveAspect"),DrawWhiteWithoutSprite=kind=="image"&&!_legacy,Flip=I(e,"flip")};var sprite=J(e,"sprite");
             if(sprite.ValueKind==JsonValueKind.Object)
-            {var r=sprite.GetProperty("rect");image.Texture=new AtlasTexture{Atlas=Texture(S(sprite,"texture")),Region=new Rect2(r[0].GetSingle(),r[1].GetSingle(),r[2].GetSingle(),r[3].GetSingle()),FilterClip=true};var b=sprite.GetProperty("border");image.Borders=new Vector4(b[0].GetSingle(),b[1].GetSingle(),b[2].GetSingle(),b[3].GetSingle());}
-            else image.Texture=Texture(S(e,"texture"));visual=image;
+            {var r=sprite.GetProperty("rect");var ownedAtlas=new AtlasTexture{Atlas=Texture(S(sprite,"texture")),Region=new Rect2(r[0].GetSingle(),r[1].GetSingle(),r[2].GetSingle(),r[3].GetSingle()),FilterClip=true};image.Texture=ownedAtlas;if(_exclusiveTextureLifetime)_ownedAtlasTextures.Add(ownedAtlas);var b=sprite.GetProperty("border");image.Borders=new Vector4(b[0].GetSingle(),b[1].GetSingle(),b[2].GetSingle(),b[3].GetSingle());}
+            else image.Texture=Texture(S(e,"texture"));
+            if(_exclusiveTextureLifetime)_ownedTextureGraphics.Add(image);
+            visual=image;
         }
         else if(kind=="text")
         {
@@ -127,7 +152,7 @@ public partial class SourcePrefabView : Control
         }
     }
     private static void EmptyStyle(Button button)
-    {foreach(string state in new[]{"normal","hover","pressed","disabled","focus","hover_pressed"})button.AddThemeStyleboxOverride(state,new StyleBoxEmpty());}
+    {foreach(string state in new[]{"normal","hover","pressed","disabled","focus","hover_pressed"}){using var style=new StyleBoxEmpty();button.AddThemeStyleboxOverride(state,style);}}
     private void AddInteraction(Control parent,JsonElement e)
     {
         string kind=S(e,"kind");
@@ -153,7 +178,7 @@ public partial class SourcePrefabView : Control
         else if(kind=="input")
         {
             var input=new LineEdit{Name="Input",PlaceholderText=S(e,"placeholder"),Secret=B(e,"secret"),MaxLength=I(e,"maxLength",128),ExpandToTextLength=false};
-            foreach(string state in new[]{"normal","focus","read_only"})input.AddThemeStyleboxOverride(state,new StyleBoxEmpty());input.AddThemeFontSizeOverride("font_size",I(e,"fontSize",30));input.AddThemeColorOverride("font_color",Colors.White);input.AddThemeColorOverride("font_placeholder_color",new Color(1,1,1,.4f));if(S(e,"font") is string font&&font!="")input.AddThemeFontOverride("font",SourceFonts.Load(font));parent.AddChild(input);
+            foreach(string state in new[]{"normal","focus","read_only"}){using var style=new StyleBoxEmpty();input.AddThemeStyleboxOverride(state,style);}input.AddThemeFontSizeOverride("font_size",I(e,"fontSize",30));input.AddThemeColorOverride("font_color",Colors.White);input.AddThemeColorOverride("font_placeholder_color",new Color(1,1,1,.4f));if(S(e,"font") is string font&&font!="")input.AddThemeFontOverride("font",SourceFonts.Load(font));parent.AddChild(input);
             if(_legacy)
             {
                 ApplyLegacyWidget(input,e);
@@ -218,7 +243,7 @@ public partial class SourcePrefabImage : Control
     {
         if(Texture==null){if(DrawWhiteWithoutSprite)DrawRect(new Rect2(Vector2.Zero,Size),Tint);return;}var rect=new Rect2(Vector2.Zero,Size);var source=new Rect2(Vector2.Zero,Texture.GetSize());
         if(PreserveAspect&&source.Size.X>0&&source.Size.Y>0){float s=Mathf.Min(Size.X/source.Size.X,Size.Y/source.Size.Y);rect=new Rect2((Size-source.Size*s)/2,source.Size*s);}
-        if(ImageType==1){DrawStyleBox(new StyleBoxTexture{Texture=Texture,ModulateColor=Tint,TextureMarginLeft=Borders.X,TextureMarginTop=Borders.Y,TextureMarginRight=Borders.Z,TextureMarginBottom=Borders.W},rect);return;}
+        if(ImageType==1){using var style=new StyleBoxTexture{Texture=Texture,ModulateColor=Tint,TextureMarginLeft=Borders.X,TextureMarginTop=Borders.Y,TextureMarginRight=Borders.Z,TextureMarginBottom=Borders.W};DrawStyleBox(style,rect);return;}
         if(ImageType==3){float f=Mathf.Clamp(Fill,0,1);if(FillMethod==1){float h=rect.Size.Y*f;float sh=source.Size.Y*f;bool top=FillOrigin==1;rect.Position+=new Vector2(0,top?0:rect.Size.Y-h);source.Position+=new Vector2(0,top?0:source.Size.Y-sh);rect.Size=new Vector2(rect.Size.X,h);source.Size=new Vector2(source.Size.X,sh);}else{float w=rect.Size.X*f;float sw=source.Size.X*f;rect.Position+=new Vector2(FillOrigin==1?rect.Size.X-w:0,0);source.Position+=new Vector2(FillOrigin==1?source.Size.X-sw:0,0);rect.Size=new Vector2(w,rect.Size.Y);source.Size=new Vector2(sw,source.Size.Y);}DrawTextureRectRegion(Texture,rect,source,Tint);return;}
         if(Flip is 1 or 3){rect.Position+=new Vector2(rect.Size.X,0);rect.Size=new Vector2(-rect.Size.X,rect.Size.Y);}if(Flip is 2 or 3){rect.Position+=new Vector2(0,rect.Size.Y);rect.Size=new Vector2(rect.Size.X,-rect.Size.Y);}DrawTextureRect(Texture,rect,ImageType==2,Tint);
     }

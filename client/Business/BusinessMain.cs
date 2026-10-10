@@ -36,7 +36,7 @@ public partial class BusinessMain : Node
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeAdventure(); InitializeFactionTravel(); InitializeQuest283();
-        InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
+        InitializeCombatTest(); InitializeStarterStory(); InitializeOrdinaryCombat(); InitializeCombatSkills(); InitializeActiveSkills(); InitializeOrdinaryGrowth(); InitializeOrdinaryCrafting(); InitializeOrdinaryStorage();
         InitializeTraining();
         InitializeWanted();
         InitializeWantedTurnIn();
@@ -90,6 +90,7 @@ public partial class BusinessMain : Node
     private void Send(ushort opcode, Versioned request)
     {
         if (!_connection.Connected) { ConnectionLost(); return; }
+        if (IsCombatTestRequest(opcode)) return; // Dedicated immutable request owner.
         if (_inAdventure && !FactionTravelAllowsOpcode(opcode)) return;
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || _inWanted || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
         if (IsAdventureCreationOpcode(opcode) && !CanSendAdventureCreation(opcode)) return;
@@ -189,7 +190,7 @@ public partial class BusinessMain : Node
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
-        ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283();
+        ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283(); ProcessCombatTest();
         ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
         _adventure.SetNoviceHuntingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
@@ -227,7 +228,7 @@ public partial class BusinessMain : Node
                 _ui.ShowCharacters(list.Characters, "已认证账号"); if (!WantedEnvelopeProbeOnly || AdventureProbeEnabled) RequestAdventureCatalog(); break;
             }
             case Op.Result:
-                if (_pendingQuest283 is not null || _pendingOrdinaryCombat is not null || _pendingOrdinaryStorage is not null || _pendingOrdinaryCrafting is not null || _pendingOrdinaryGrowth is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null || _pendingStarterStory is not null || _pendingAdventureCatalog is not null || _pendingAdventureCreate is not null || _pendingAdventureMovement is not null || _pendingAdventureWorld is not null || _pendingTravel is not null)
+                if (_pendingCombatTest is not null || _pendingQuest283 is not null || _pendingOrdinaryCombat is not null || _pendingOrdinaryStorage is not null || _pendingOrdinaryCrafting is not null || _pendingOrdinaryGrowth is not null || _pendingStarterTraining is not null || _pendingNoviceHunting is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null || _pendingStarterStory is not null || _pendingAdventureCatalog is not null || _pendingAdventureCreate is not null || _pendingAdventureMovement is not null || _pendingAdventureWorld is not null || _pendingTravel is not null)
                 {
                     if (TryDecodeWantedLifecycleAction(packet, out var adventureAction)) HandleAction(adventureAction);
                 }
@@ -259,6 +260,7 @@ public partial class BusinessMain : Node
                 break;
             case AdventureOp.CreationCatalog: HandleAdventureCatalog(packet); break;
             case AdventureOp.CreateResult: HandleAdventureCreateResult(packet); break;
+            case CombatTestOp.Reply: HandleCombatTestPacket(packet); break;
             case AdventureOp.World: HandleAdventureWorld(packet); break;
             case OrdinaryCombatOp.State:
             case OrdinaryCombatOp.Reply:
@@ -329,6 +331,7 @@ public partial class BusinessMain : Node
     }
     private void HandleAction(ActionResult result)
     {
+        if (IsCombatTestRequest(result.RequestOpcode) && !CombatTestActionMatches(result)) return;
         if (IsOrdinaryStorageRequest(result.RequestOpcode) && !OrdinaryStorageActionMatches(result)) return;
         if (IsOrdinaryCraftingRequest(result.RequestOpcode) && !OrdinaryCraftingActionMatches(result)) return;
         if (IsOrdinaryGrowthRequest(result.RequestOpcode) && !OrdinaryGrowthActionMatches(result)) return;
@@ -349,6 +352,7 @@ public partial class BusinessMain : Node
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
         _pending.Remove(result.RequestId);
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
+        if (CombatTestActionFailure(result)) return;
         if (FactionTravelActionFailure(result)) return;
         if (Quest283ActionFailure(result)) return;
         AdventureActionFailure(result);
@@ -405,7 +409,7 @@ public partial class BusinessMain : Node
             }
             GetViewport().SetInputAsHandled(); return;
         }
-        if (OrdinaryCombatInput(e) || OrdinaryStorageInput(e) || OrdinaryCraftingInput(e) || ActiveSkillInput(e) || CombatSkillInput(e) || StarterStoryInput(e) || NoviceHuntingInput(e) || StarterTrainingInput(e) || StaticTransferInput(e, AdventureGameplayReady) || AdventureInput(e)) return;
+        if (CombatTestInput(e) || OrdinaryCombatInput(e) || OrdinaryStorageInput(e) || OrdinaryCraftingInput(e) || ActiveSkillInput(e) || CombatSkillInput(e) || StarterStoryInput(e) || NoviceHuntingInput(e) || StarterTrainingInput(e) || StaticTransferInput(e, AdventureGameplayReady) || AdventureInput(e)) return;
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _inWantedWarrant &&
             (_pendingWantedWarrant is not null || _wantedWarrantReply?.Dialogue is not null))
         { CloseWantedWarrantDialogue(); _stationClick.Cancel(); GetViewport().SetInputAsHandled(); return; }

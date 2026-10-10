@@ -49,6 +49,7 @@ public partial class BusinessMain
     private void CastActiveSkill()=>CastActiveSkill(35);
     private void CastActiveSkill(int skillId)
     {
+        if (_combatTestMode) return; // Retired ordinary HUD listeners cannot issue a test-world cast.
         if(!CanSendActiveSkill(ActiveSkillOp.Cast)||_activeSkillState is not{} s||!ActiveSkillEnvelope.Owns(s,skillId)||CurrentActiveSkillTarget(s) is not{} t)return;
         _activeRequestedSkill=skillId;
         Send(ActiveSkillOp.Cast,new ActiveSkillCastRequest{RabbitTarget=t.RabbitTarget,MovementSession=_ordinaryActiveSkill?s.MovementSession:null,PositionRevision=_ordinaryActiveSkill?s.PositionRevision:0,CastSequence=s.NextCastSequence,ExpectedRevision=s.Revision,CasterGeneration=s.Generation,TargetId=t.EntityId,TargetGeneration=t.Generation,TargetRevision=t.Revision,SkillId=skillId,SkillLevel=skillId==36?1:s.SkillLevel});

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+<ItemGroup>
+<ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+<Compile Include="../../client/Business/CombatTestEnvelope.cs" Link="Production/CombatTestEnvelope.cs" />
+<Compile Include="../../client/Business/CombatTestWorldContract.cs" Link="Production/CombatTestWorldContract.cs" />
+<Compile Include="../../client/Business/AdventureEnvelope.cs" Link="Production/AdventureEnvelope.cs" />
+<Compile Include="../../client/Business/AdventureNpcAssets.cs" Link="Production/AdventureNpcAssets.cs" />
+<Compile Include="../../client/Business/AdventureMapProfiles.cs" Link="Production/AdventureMapProfiles.cs" />
+<Compile Include="../../client/Business/CityTourNpcAssets.cs" Link="Production/CityTourNpcAssets.cs" />
+<Compile Include="../../client/Business/StarterTownNpcAssets.cs" Link="Production/StarterTownNpcAssets.cs" />
+<Compile Include="../../client/Business/FactionTravelAssets.cs" Link="Production/FactionTravelAssets.cs" />
+<Compile Include="../../client/Business/StationAssets.cs" Link="Production/StationAssets.cs" />
+<Compile Include="../../client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
+</ItemGroup>
+</Project>

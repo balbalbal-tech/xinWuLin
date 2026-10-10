@@ -52,7 +52,7 @@ internal partial class AdventureView : Node3D
         world.CharacterId == movement.CharacterId && world.CharacterGeneration == movement.CharacterGeneration &&
         world.Npcs.All(n => _npcs.TryGetValue(n.Key, out var native) && native.NativePresentation && native.SourceMeshCount > 0 &&
             native.ModelPath == "res://assets/characters/" + n.ModelResource + ".gltf") &&
-        (movement.GsMap == 100 ? _npcs.ContainsKey(FactionTravelAssets.GuideKey) :
+        (movement.GsMap == 100 ? _npcs.ContainsKey(CombatTestWorldContract.RequiredTownNpc(world.CombatTestPolicy)) :
             movement.GsMap == 204 && _npcs.ContainsKey(FactionTravelAssets.ReturnKey) && _npcs.ContainsKey(FactionTravelAssets.XuanciKey));
 
     internal void Apply(BusinessActorState actor, AdventureMovementState state, long authentication, string mapEpoch = "")
@@ -129,7 +129,7 @@ internal partial class AdventureView : Node3D
     }
     private static void AddName(ActorView actor, string name, Color color) => actor.AddChild(new Label3D
     { Text = name, Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font), FontSize = 36, PixelSize = .007f,
-        Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true, Modulate = color, OutlineSize = 8, Position = new(0, .08f, -1.12f) });
+        Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true, RenderPriority = CombatTestWorldContract.NameRenderPriority, OutlineRenderPriority = CombatTestWorldContract.NameOutlineRenderPriority, Modulate = color, OutlineSize = 8, Position = new(0, .08f, -1.12f) });
     private void ApplyPosition(bool snap = false)
     {
         if (_latest is not { } state || _player is null || _map is null || _camera is null) return;
@@ -179,7 +179,7 @@ internal partial class AdventureView : Node3D
             if (!_npcs.TryGetValue(state.Key, out var npc))
             {
                 npc = new ActorView(); _held.AddChild(npc);
-                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => FactionTravelAssets.SourceSpawnId(state) is > 0 and var travelId ? travelId : StarterTownNpcAssets.IsTownModel(state.ModelResource) ? StarterTownNpcAssets.SourceSpawnId(state) : CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
+                uint sourceId = state.Key == CombatTestContract.NpcKey ? CombatTestWorldContract.DisplaySourceId : state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => FactionTravelAssets.SourceSpawnId(state) is > 0 and var travelId ? travelId : StarterTownNpcAssets.IsTownModel(state.ModelResource) ? StarterTownNpcAssets.SourceSpawnId(state) : CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
                 npc.Initialize(sourceId, state.Name, "res://assets/characters/" + state.ModelResource + ".gltf", Colors.LightGreen, nativePresentation: true);
                 if (state.ModelResource == "npc_10045") npc.SetSourceProps(null, new NativeModelState { ModelId = 3035, ResourceName = "wea_npc_10040_spear", ModelPath = "res://assets/characters/wea_npc_10040_spear.gltf" });
                 if (state.ModelResource == "npc_10093") npc.SetSourceProps(null, new NativeModelState { ModelId = 3069, ResourceName = "wea_npc_10093_spear", ModelPath = "res://assets/characters/wea_npc_10093_spear.gltf" });

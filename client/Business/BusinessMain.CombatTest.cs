@@ -1,0 +1,220 @@
+using Godot;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+// NEW reconstruction. Every command keeps one immutable nonce and exact owner.
+// Server CAS, persistence, contact and travel authority remain unchanged.
+public partial class BusinessMain
+{
+    private CombatTestState? _combatTestState;
+    private string? _pendingCombatTest;
+    private CombatTestPending? _combatTestRequest;
+    private string _combatTestStateSession="";
+    private bool _combatTestMode,_combatTestSaved,_combatTestNpcWanted,_combatTestIntentResolved;
+    private long _combatTestNpcNavigation;
+    private ulong _combatTestNextRead;
+    private sealed record CombatTestPending(string Id,ushort Opcode,Versioned Request,long Connection,long Authentication,
+        uint Character,int Generation,string Session,int Map,long Navigation,ulong Sent);
+    private static bool IsCombatTestRequest(ushort opcode)=>opcode is CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command;
+    private bool CombatTestMutationPending=>_combatTestRequest?.Opcode==CombatTestOp.Command;
+    private bool CombatTestOwner=>_combatTestMode&&_authenticated&&!_leaving&&_selected!=0&&_inAdventure&&!PathConnectionFaulted&&
+        _cachedBusinessState is{Adventure:{} player} actor&&actor.CharacterId==_selected&&player.CharacterId==_selected&&player.CharacterGeneration==actor.Generation&&
+        _adventureMovement is{} movement&&movement.CharacterId==_selected&&movement.CharacterGeneration==actor.Generation&&movement.GsMap==actor.GsMap;
+    private bool CombatTestPendingCurrent(CombatTestPending p)=>CombatTestOwner&&p.Connection==_connectionGeneration&&p.Authentication==_authenticationGeneration&&
+        p.Character==_selected&&p.Generation==_cachedBusinessState!.Generation&&p.Session==_adventureMovement!.Session&&p.Map==_adventureMovement.GsMap;
+    partial void InitializeCombatTestAdditionalUi();
+    partial void ObserveCombatTestAdditionalState(CombatTestState state,bool saved,bool intentResolved);
+    partial void RetireCombatTestAdditionalUi();
+    partial void ProcessCombatTestAdditionalUi();
+    partial void OpenCombatTestSkills(ref bool handled);
+    partial void CombatTestAdditionalInput(InputEvent input,ref bool handled);
+    private void InitializeCombatTest()
+    {
+        _ui.CombatTestNpcActionRequested+=CombatTestNpcAction;
+        _ui.CombatTestNpcCloseRequested+=CancelCombatTestNpc;
+        InitializeCombatTestAdditionalUi();
+    }
+    private void RetireCombatTest()
+    {
+        if(_pendingCombatTest is{} id)_pending.Remove(id);
+        _pendingCombatTest=null;_combatTestRequest=null;_combatTestState=null;_combatTestStateSession="";
+        _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=0;
+        _ui?.ResetCombatTestNpcMenu();RetireCombatTestAdditionalUi();
+    }
+    // Called only after the full World decoder and current owner/session/map/
+    // sequence/revision controller gates accept this World.
+    private void ObserveCombatTestWorld(AdventureWorldState world)
+    {
+        bool enabled=CombatTestWorldContract.Enabled(world.CombatTestPolicy);
+        if(!enabled){if(_combatTestMode)RetireCombatTest();return;}
+        if(!_combatTestMode){_combatTestMode=true;_combatTestNextRead=0;InvalidateOrdinaryCombat();RetireOrdinaryGrowth();}
+    }
+    private void CancelCombatTestNpc()
+    {
+        _combatTestNpcWanted=false;
+        _ui.ResetCombatTestNpcMenu();
+    }
+    private void CancelCombatTestRead()
+    {
+        if(_combatTestRequest is{Opcode:CombatTestOp.StateRequest or CombatTestOp.Open} pending)
+        {_pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;}
+    }
+    private bool CombatTestContactCurrent=>CombatTestOwner&&_adventureMovement is{Saved:true,Moving:false} movement&&
+        _adventureWorld is{Saved:true,Movement:{} worldMove} world&&world.CharacterId==_selected&&world.CharacterGeneration==movement.CharacterGeneration&&
+        worldMove.Session==movement.Session&&worldMove.PositionRevision==movement.PositionRevision&&worldMove.LastSequence==movement.LastSequence&&
+        world.Npcs.Any(n=>n.Key==CombatTestContract.NpcKey&&n.CanContact&&n.InteractionImplemented);
+    private bool CombatTestForeignMutation=>NpcApproachMutationBusy||_pendingAdventureMovement is not null||_pendingTravel is{Opcode:FactionTravelOp.Commit}||
+        _pathClient is{} path&&PathOwnsInput&&(path.Phase!=PathClientPhase.Active||path.LastInputSequence!=path.AuthorityInputSequence);
+    private void OpenCombatTestNpc()
+    {
+        if(!CombatTestContactCurrent||!AdventureGameplayReady||CombatTestForeignMutation||CombatTestMutationPending)return;
+        CancelCombatTestRead();if(_pendingCombatTest is not null)return;
+        CancelFactionTravelNavigation();CloseStarterStory();CloseActiveSkills();CloseCombatSkills();
+        _ui.CloseModal();_combatTestNpcWanted=true;_combatTestNpcNavigation=_ui.CombatTestNavigationRevision;
+        DispatchCombatTest(CombatTestOp.Open,new CombatTestOpenRequest{MovementSession=_adventureMovement!.Session});
+        if(_combatTestRequest?.Opcode==CombatTestOp.Open)FaceDispatchedNpc(CombatTestContract.NpcKey);
+    }
+    private void RequestCombatTestState(int page=0)
+    {
+        // Read-only state remains available before native Ready, so a failed
+        // resource load can still expose the server's field-return operation.
+        if(!CombatTestOwner||_pendingCombatTest is not null||page<0||page>86)return;
+        DispatchCombatTest(CombatTestOp.StateRequest,new CombatTestStateRequest{SkillPage=page});
+    }
+    private void DispatchCombatTest(ushort opcode,Versioned request)
+    {
+        if(!CombatTestOwner||_pendingCombatTest is not null||_pending.Count>=32||!_connection.Connected)return;
+        request=request with{RequestId=Guid.NewGuid().ToString("N")};var movement=_adventureMovement!;
+        _combatTestRequest=new(request.RequestId,opcode,request,_connectionGeneration,_authenticationGeneration,_selected,
+            movement.CharacterGeneration,movement.Session,movement.GsMap,_ui.CombatTestNavigationRevision,Time.GetTicksMsec());
+        _pendingCombatTest=request.RequestId;
+        _pending.Add(request.RequestId,new(opcode,_connectionGeneration,_authenticationGeneration,_selected));
+        _ui.SetCombatTestNpcBusy(true);
+        _=_connection.SendAsync(opcode,request);
+    }
+    private void CombatTestNpcAction(CombatTestState shown,string action)
+    {
+        if(!ReferenceEquals(shown,_combatTestState)||!_combatTestNpcWanted||!_ui.CombatTestNpcOpen||
+            _ui.CombatTestNavigationRevision!=_combatTestNpcNavigation||!CombatTestEnvelope.TownActions.Contains(action,StringComparer.Ordinal)||
+            shown.Menu.SingleOrDefault(x=>x.Action==action) is not{Enabled:true}||!CombatTestContactCurrent)return;
+        if(action=="travel-out"&&AdventureMapProfiles.Find(105,10008) is null){_ui.SetAdventureNotice("野外地图客户端接线尚未就绪");return;}
+        SendCombatTestAction(new CombatTestActionRequest{Action=action,TargetMap=action=="travel-out"?105:0});
+    }
+    private bool SendCombatTestAction(CombatTestActionRequest intent)
+    {
+        bool returning=intent.Action=="travel-return";
+        if(!CombatTestSnapshotCurrent(out _)||_pendingCombatTest is not null||CombatTestForeignMutation||
+            _adventureMovement is not{Moving:false,Saved:true} movement||!returning&&!AdventureGameplayReady||
+            !returning&&_combatTestState!.Hp<=0)return false;
+        var state=_combatTestState!;
+        if(CombatTestEnvelope.TownActions.Contains(intent.Action,StringComparer.Ordinal)&&
+            (!CombatTestContactCurrent||state.MenuToken.Length==0||state.MenuExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()||
+             state.Menu.SingleOrDefault(m=>m.Action==intent.Action) is not{Enabled:true}))return false;
+        var request=intent with{OperationId=Guid.NewGuid().ToString("N"),Generation=state.Generation,ExpectedActorRevision=state.ActorRevision,
+            ExpectedPlayerRevision=state.PlayerRevision,ExpectedTestRevision=state.Revision,MovementSession=movement.Session,
+            MenuToken=CombatTestEnvelope.TownActions.Contains(intent.Action,StringComparer.Ordinal)?state.MenuToken:""};
+        DispatchCombatTest(CombatTestOp.Command,request);return _combatTestRequest?.Request==request||_combatTestRequest?.Request is CombatTestActionRequest sent&&sent.OperationId==request.OperationId;
+    }
+    private void HandleCombatTestPacket(Packet packet)
+    {
+        if(!CombatTestEnvelope.TryReply(packet,out var reply)||_combatTestRequest is not{} pending||!CombatTestPendingCurrent(pending)||
+            pending.Id!=reply.RequestId||pending.Opcode!=reply.RequestOpcode||!Match(reply.RequestId,reply.RequestOpcode,out var owner)||owner.Character!=_selected)return;
+        var state=reply.State;
+        if(state is not null&&(state.CharacterId!=pending.Character||state.Generation!=pending.Generation))return;
+        if(state is not null&&state.SkillPage!=(pending.Request is CombatTestStateRequest pageRequest?pageRequest.SkillPage:0))return;
+        if(state is not null&&state.Map!=pending.Map&&(!reply.Accepted||!reply.Saved||
+            pending.Request is not CombatTestActionRequest{Action:"travel-out" or "travel-return"} travel||state.Map!=travel.TargetMap))return;
+        if(reply.Code is "business_cold_reload_required" or "combat_test_recovery_required"||reply.Accepted&&(state is null||pending.Opcode==CombatTestOp.Command&&!reply.Saved))
+        {ConnectionLost("测试操作结果需要重新登录核对存档，当前会话已停止");return;}
+        if(reply.Accepted&&!reply.WasReplay&&pending.Request is CombatTestActionRequest command&&state is{} saved&&
+            (saved.ActorRevision<=command.ExpectedActorRevision||saved.PlayerRevision<=command.ExpectedPlayerRevision||saved.Revision<=command.ExpectedTestRevision))return;
+        if(state is not null&&_combatTestState is{} previous&&(state.Revision<previous.Revision||state.ActorRevision<previous.ActorRevision||state.PlayerRevision<previous.PlayerRevision))return;
+        _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_ui.SetCombatTestNpcBusy(false);
+        if(pending.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
+        _combatTestNextRead=Time.GetTicksMsec()+500;
+        if(state is not null&&state.Map!=pending.Map)
+        {
+            if(!reply.Accepted||!reply.Saved||pending.Request is not CombatTestActionRequest{Action:"travel-out" or "travel-return"})return;
+            // Server committed the map. Discard old geometry and request the new
+            // canonical actor/movement/World/Ready sequence; never assign a map.
+            RetireAdventureMovement();Send(BusinessOp.StateRequest,new EmptyRequest());return;
+        }
+        if(state is not null)
+        {
+            _combatTestState=state;_combatTestStateSession=pending.Session;_combatTestSaved=reply.Saved;
+            ObserveCombatTestAdditionalState(state,reply.Saved,_combatTestIntentResolved);
+            if(reply.Saved)_combatTestIntentResolved=false;
+        }
+        else _combatTestSaved=false;
+        if(_combatTestNpcWanted&&_ui.CombatTestNavigationRevision==_combatTestNpcNavigation&&state is{Map:100}&&
+            reply.Saved&&CombatTestContactCurrent&&state.MenuToken.Length>0&&state.MenuExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+        {
+            _ui.ShowCombatTestNpcMenu(state,_cachedBusinessState!.Name,false,reply.Accepted?"":"操作未完成："+reply.Code,AdventureMapProfiles.Find(105,10008) is not null);
+            _combatTestNpcNavigation=_ui.CombatTestNavigationRevision;
+        }
+        if(!reply.Accepted)_ui.SetAdventureNotice("测试操作未完成："+reply.Code,true);
+        else if(pending.Opcode==CombatTestOp.Command)_ui.SetAdventureNotice("测试操作已确认 · 已保存");
+    }
+    private bool CombatTestActionMatches(ActionResult result)=>_combatTestRequest is{} p&&CombatTestPendingCurrent(p)&&p.Id==result.RequestId&&p.Opcode==result.RequestOpcode;
+    private bool CombatTestActionFailure(ActionResult result)
+    {
+        if(!IsCombatTestRequest(result.RequestOpcode)||!CombatTestActionMatches(result))return false;
+        if(result.Success||result.Error is "business_cold_reload_required" or "combat_test_recovery_required")
+        {ConnectionLost("测试操作结果需要重新登录核对存档");return true;}
+        if(_combatTestRequest!.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
+        _pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;_combatTestNextRead=0;
+        _ui.SetCombatTestNpcBusy(true);_ui.SetAdventureNotice("测试操作未完成："+result.Error,true);return true;
+    }
+    private void ProcessCombatTest()
+    {
+        if(!CombatTestOwner)return;
+        if(_combatTestNpcWanted&&_ui.CombatTestNavigationRevision!=_combatTestNpcNavigation){_combatTestNpcWanted=false;_ui.ResetCombatTestNpcMenu();}
+        if(_combatTestRequest is{} pending&&Time.GetTicksMsec()-pending.Sent>=5000)
+        {
+            if(pending.Opcode==CombatTestOp.Command){ConnectionLost("未收到测试操作确认，请重新登录核对服务器存档");return;}
+            _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;
+            if(pending.Opcode==CombatTestOp.Open)CancelCombatTestNpc();
+        }
+        ProcessCombatTestAdditionalUi();
+        if(_pendingCombatTest is null&&Time.GetTicksMsec()>=_combatTestNextRead)RequestCombatTestState();
+        if(_ui.CombatTestNpcOpen)_ui.SetCombatTestNpcBusy(_pendingCombatTest is not null||!CombatTestSnapshotCurrent(out _));
+    }
+    private bool CombatTestInput(InputEvent input)
+    {
+        if(!CombatTestOwner)return false;
+        if(input is InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape}&&(_combatTestNpcWanted||_ui.CombatTestNpcOpen))
+        {CancelCombatTestNpc();GetViewport().SetInputAsHandled();return true;}
+        bool handled=false;CombatTestAdditionalInput(input,ref handled);
+        if(handled){_combatTestNpcWanted=false;GetViewport().SetInputAsHandled();return true;}
+        return false;
+    }
+    // A saved test view can predate a completed movement tick. Cover every
+    // already admitted canonical watermark before issuing any new mutation.
+    // A command reply may legitimately lead the next actor/world/movement packet.
+    private bool CombatTestSnapshotCurrent(out string reason)
+    {
+        reason="测试状态正在同步，请稍候";
+        if(!CombatTestOwner||!_combatTestSaved||_combatTestState is not{Enabled:true} s||
+            _cachedBusinessState is not{Adventure:{} player} actor||_adventureMovement is not{} movement||
+            s.CharacterId!=_selected||s.Generation!=actor.Generation||s.Map!=actor.GsMap||
+            movement.CharacterId!=_selected||movement.CharacterGeneration!=actor.Generation||movement.GsMap!=s.Map||
+            player.CharacterId!=_selected||player.CharacterGeneration!=actor.Generation||
+            string.IsNullOrEmpty(movement.Session)||_combatTestStateSession!=movement.Session||
+            actor.Revision<1||player.Revision<1||movement.PositionRevision<1)return false;
+        long playerWatermark=Math.Max(player.Revision,movement.PositionRevision);
+        // The resource-failure return route may have no World yet. If present,
+        // only the currently admitted same-owner/map/session World is usable.
+        if(_adventureWorld is{} world)
+        {
+            if(world.CharacterId!=_selected||world.CharacterGeneration!=actor.Generation||world.GsMap!=s.Map||
+                world.Self is not{} worldPlayer||worldPlayer.CharacterId!=_selected||worldPlayer.CharacterGeneration!=actor.Generation||worldPlayer.Revision<1||
+                world.Movement is not{} worldMovement||worldMovement.CharacterId!=_selected||worldMovement.CharacterGeneration!=actor.Generation||
+                worldMovement.GsMap!=s.Map||worldMovement.Session!=movement.Session||worldMovement.PositionRevision<1)return false;
+            playerWatermark=Math.Max(playerWatermark,Math.Max(worldPlayer.Revision,worldMovement.PositionRevision));
+        }
+        if(s.ActorRevision<actor.Revision||s.PlayerRevision<playerWatermark)return false;
+        reason="";return true;
+    }
+
+}

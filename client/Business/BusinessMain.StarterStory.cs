@@ -46,7 +46,7 @@ public partial class BusinessMain
         if (notify && token.Length > 0 && QuanzhouGameplayReady && _authenticated && _selected != 0 && _connection.Connected)
             _ = _connection.SendAsync(StarterStoryOp.Close, new StarterStoryCloseRequest { RequestId = Guid.NewGuid().ToString("N"), Session = token });
     }
-    private bool CanSendStarterStory(ushort opcode) => QuanzhouGameplayReady && _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
+    private bool CanSendStarterStory(ushort opcode) => !_combatTestMode && QuanzhouGameplayReady && _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is { Moving: false, Saved: true } movement &&
         movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingQuest283 is null && _pendingStarterStory is null && _pendingStarterTraining is null && _pendingNoviceHunting is null;
     private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request)
@@ -68,6 +68,8 @@ public partial class BusinessMain
     }
     private void OpenStarterNpc(string key)
     {
+        if (key == CombatTestContract.NpcKey) { OpenCombatTestNpc(); return; }
+        CancelCombatTestNpc();
         if (key == Quest283Contract.XuanCi) { OpenQuest283Npc(key); return; }
         if (FactionTravelAssets.IsTravelNpc(key)) { OpenFactionTravelNpc(key); return; }
         CancelFactionTravelNavigation(); CloseQuest283();

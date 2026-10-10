@@ -13,11 +13,12 @@ public partial class GameUi
     private static void SpriteIn(Control root,string name,Texture2D? texture){if(SourcePrefabView.ChildComponent<SourcePrefabImage>(root,name)is {} image){image.Texture=texture;image.QueueRedraw();}}
     private static Button? FirstButton(Control root){var button=root.GetChildren().OfType<Button>().FirstOrDefault()??Tree(root).OfType<Button>().FirstOrDefault();if(button!=null)button.MouseFilter=MouseFilterEnum.Stop;return button;}
     private static Label? FirstLabel(Control root)=>Tree(root).OfType<Label>().FirstOrDefault();
-    private SourcePrefabView OpenRetainedPanel(string form,string section)
+    private SourcePrefabView OpenRetainedPanel(string form,string section,bool exclusiveTextureLifetime=false)
     {
-        CloseModal();_section=section;_modal.Visible=true;_sourcePanel=SourcePrefabView.Create(_modal,form);_sourcePanel.ShowRoot();_sourcePanel.MouseFilter=MouseFilterEnum.Stop;_sourcePanelSignature=ViewSignature();
-        foreach(var (name,button)in _sourcePanel.Buttons())if(name is "$closeBtn" or "$CloseBtn" or "$backBtn")
-        {button.MouseFilter=MouseFilterEnum.Stop;button.Pressed+=CloseModal;}
+        CloseModal();_section=section;_modal.Visible=true;_sourcePanel=SourcePrefabView.Create(_modal,form,exclusiveTextureLifetime);_sourcePanel.ShowRoot();_sourcePanel.MouseFilter=MouseFilterEnum.Stop;_sourcePanelSignature=ViewSignature();
+        var panel=_sourcePanel;
+        foreach(var (name,button)in panel.Buttons())if(name is "$closeBtn" or "$CloseBtn" or "$backBtn")
+        {button.MouseFilter=MouseFilterEnum.Stop;button.Pressed+=()=>{if(ReferenceEquals(_sourcePanel,panel)&&GodotObject.IsInstanceValid(panel)&&GodotObject.IsInstanceValid(button)&&!button.HasMeta("combat_test_choice_close"))CloseModal();};}
         return _sourcePanel;
     }
     private void OpenSourceInventory()
