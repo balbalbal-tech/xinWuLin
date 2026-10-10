@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "dateUtc": "2026-10-10",
+  "kind": "fresh pure .NET production World decoder checks",
+  "baseCommit": "b847be4e6cbb72fa1005329b3f5b856ee4501aa6",
+  "success": true,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "assertions": 91,
+  "helperAssertions": 58,
+  "fullDecoderSyntheticWireAssertions": 33,
+  "handwrittenSourceDocuments": 51,
+  "pePdbSourceChecksumsMatched": true,
+  "assemblies": [
+    {
+      "fileName": "CombatTestWorldContract.dll",
+      "sha256": "1488bef89e550a2eb3454307c0f8cc8354bd1cf7354d75e5ccb491237512b7ac",
+      "pdbSha256": "b1e66fa18ac3d627ff8d1df8ae14fc8602b932e7665573a866762c011c3fe905",
+      "projectDocumentsIncludingGenerated": 13
+    },
+    {
+      "fileName": "Jianxia2.Shared.dll",
+      "sha256": "bb613b928f3e605d3c6c4525831a3cd1b42c958165005334666212e9abe52253",
+      "pdbSha256": "a2d6c86f9da980f14cefd2f0e5ac0acf973ab25b737e322683907dfd808b01da",
+      "projectDocumentsIncludingGenerated": 44
+    }
+  ],
+  "notValidated": [
+    "Full Godot client build",
+    "Live server Worlds and current-connection authority",
+    "NPC actions",
+    "Native resource loading and Ready",
+    "Rendered NPC name pixels",
+    "Map transfer or combat execution"
+  ],
+  "historicalPassReused": false
+}

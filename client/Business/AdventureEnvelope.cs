@@ -102,7 +102,7 @@ internal static class AdventureEnvelope
         try
         {
             using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
-            if (!Object(root, "version", "requestId", "characterId", "characterGeneration", "sequence", "policyId", "policyVersion", "navigationSha256", "gsMap", "clientMap", "mapName", "saved", "self", "movement", "players", "npcs") || !PlayerShape(root.GetProperty("self"))) return false;
+            if (!CombatTestWorldContract.TryWorldShape(root, out bool combatTest) || !PlayerShape(root.GetProperty("self"))) return false;
             if (root.GetProperty("players").ValueKind != JsonValueKind.Array || root.GetProperty("npcs").ValueKind != JsonValueKind.Array) return false;
             foreach (var p in root.GetProperty("players").EnumerateArray())
                 if (!Object(p, "characterId", "characterGeneration", "name", "appearanceId", "gender", "level", "hp", "maxHp", "positionRevision", "position", "destination", "moving") || !Vector(p.GetProperty("position")) || !Vector(p.GetProperty("destination"))) return false;
@@ -117,10 +117,10 @@ internal static class AdventureEnvelope
                 !AdventureMapProfiles.Matches(parsed.GsMap, parsed.ClientMap, parsed.PolicyId, parsed.PolicyVersion, parsed.NavigationSha256) ||
                 !AdventureMapProfiles.Matches(parsed, movement.State) || parsed.CharacterId != movement.State.CharacterId || parsed.CharacterGeneration != movement.State.CharacterGeneration ||
                 parsed.MapName != AdventureMapProfiles.Find(parsed.GsMap, parsed.ClientMap)?.Name || !PlayerValid(parsed.Self) || parsed.Self.CharacterId != parsed.CharacterId || parsed.Self.CharacterGeneration != parsed.CharacterGeneration ||
-                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || !NpcsWithinMapBudget(parsed.GsMap, parsed.Npcs) ||
+                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || !NpcsWithinMapBudget(parsed.GsMap, parsed.Npcs, combatTest) ||
                 parsed.Players.Any(p => p is null || p.CharacterId == 0 || p.CharacterGeneration <= 0 || p.Name is null || !AppearanceValid(p.AppearanceId,p.Gender) || p.Level < 1 || p.MaxHp <= 0 || p.Hp < 0 || p.Hp > p.MaxHp || p.PositionRevision < 1 || !p.Position.IsFinite || !p.Destination.IsFinite) ||
                 parsed.Players.Select(p => p.CharacterId).Distinct().Count() != parsed.Players.Count ||
-                parsed.Npcs.Any(n => n is null || n.Key == (parsed.Self.Gender == "female" ? "mens-clothing" : "womens-clothing") || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n, parsed.GsMap)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
+                parsed.Npcs.Any(n => n is null || n.Key == (parsed.Self.Gender == "female" ? "mens-clothing" : "womens-clothing") || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n, parsed.GsMap, combatTest)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
             world = parsed; return true;
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }
@@ -136,12 +136,14 @@ internal static class AdventureEnvelope
             state.Speed != 4 || state.Moving && !state.Saved) return false;
         return AdventureMapProfiles.ProjectedPosition(state);
     }
-    private static bool NpcsWithinMapBudget(int gsMap, IReadOnlyList<AdventureVisibleNpc> npcs)
+    private static bool NpcsWithinMapBudget(int gsMap, IReadOnlyList<AdventureVisibleNpc> npcs, bool combatTest)
     {
         if (gsMap == 204) return npcs.Count <= 3;
         if (gsMap != 100) return false;
-        int ordinary = npcs.Count(n => n is not null && n.Key != FactionTravelAssets.GuideKey);
-        return npcs.Count <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs + 1 && ordinary <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs &&
+        int tests = npcs.Count(n => n is not null && n.Key == CombatTestContract.NpcKey);
+        if (tests > 1 || tests != 0 && !combatTest) return false;
+        int ordinary = npcs.Count(n => n is not null && n.Key != FactionTravelAssets.GuideKey && n.Key != CombatTestContract.NpcKey);
+        return npcs.Count <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs + 1 + tests && ordinary <= OrdinaryStorageNpcIdentity.MaximumVisibleNpcs &&
             (ordinary < 16 || npcs.Any(n => n is not null && OrdinaryStorageNpcIdentity.IsNorthDisplay(n))) &&
             (ordinary < OrdinaryStorageNpcIdentity.MaximumVisibleNpcs || npcs.Any(n => n is not null && OrdinaryStorageNpcIdentity.IsEastDisplay(n)));
     }

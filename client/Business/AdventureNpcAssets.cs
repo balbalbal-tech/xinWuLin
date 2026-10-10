@@ -35,8 +35,9 @@ internal static class AdventureNpcAssets
             _ = AssetFile.Read(root, Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/'), stop);
         }
     }
-    internal static bool NpcValid(AdventureVisibleNpc npc, int gsMap = 100)
+    internal static bool NpcValid(AdventureVisibleNpc npc, int gsMap = 100, bool combatTest = false)
     {
+        if (npc.Key == CombatTestContract.NpcKey) return CombatTestWorldContract.IsTestNpc(npc, gsMap, combatTest);
         if (!npc.Position.IsFinite || !float.IsFinite(npc.HeadingDegrees)) return false;
         if (FactionTravelAssets.SourceSpawnId(npc) != 0) return FactionTravelAssets.NpcValid(npc, gsMap);
         if (gsMap != 100) return false;
