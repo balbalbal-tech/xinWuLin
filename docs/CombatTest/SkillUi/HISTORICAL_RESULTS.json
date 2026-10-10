@@ -1,0 +1,31 @@
+{
+  "scope": "Retained earlier failures, not overwritten by later success",
+  "runs": [
+    {
+      "revision": "R2",
+      "build": "PASS, zero warnings/errors",
+      "ui": "FAIL after1794 checks; ambiguous QA name lookup of two original close controls",
+      "releaseProofSha256": "eb3e9cf3b1d00f6241a778c6022a864edcb74a37d183a97f667fa5212b310c25"
+    },
+    {
+      "revision": "R5 run-001",
+      "build": "Externally interrupted before terminal result",
+      "ui": "NOT_RUN",
+      "checks": 0,
+      "proofSha256": "d2d9849c8b8a696e706d5fa912313426fc4b5d94608e38249b055fcabd947cbb"
+    },
+    {
+      "revision": "R5 run-002",
+      "build": "300 second wall-clock guard timeout, exit143",
+      "ui": "NOT_RUN",
+      "checks": 0,
+      "releaseProofSha256": "93726bb2788c6230d00cfa72ce8d5b5bd61ce6a6c038689a7db29a4f948a7664"
+    },
+    {
+      "revision": "R6",
+      "build": "PASS, zero warnings/errors",
+      "ui": "FAIL after1806 checks; generated alias name misidentified actual pointer receiver",
+      "releaseProofSha256": "df17d27d71a2aa413024d3f85859f2a40e3f6b8a7da72b76db780b5f9825d0f1"
+    }
+  ]
+}

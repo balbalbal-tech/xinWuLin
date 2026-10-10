@@ -1,0 +1,695 @@
+{
+  "scope": "Actual headless pointer delivery and scalar event order, no network/Host inference",
+  "events": [
+    {
+      "sequence": 1,
+      "eventName": "collider-before",
+      "slot": 1,
+      "role": "icon",
+      "name": "CombatTestCastSlot1",
+      "path": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/iconBg/iconMask/$Icon/CombatTestCastSlot1",
+      "sourceOwnerId": "1323043809134354",
+      "instanceId": 126684765261,
+      "localRect": {
+        "x": -50,
+        "y": -50,
+        "width": 100,
+        "height": 100
+      },
+      "zIndex": 703,
+      "pointInside": false,
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "sequence": 2,
+      "eventName": "collider-before",
+      "slot": 1,
+      "role": "root",
+      "name": "CombatTestCastSlot1Alias2",
+      "path": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/CombatTestCastSlot1Alias2",
+      "sourceOwnerId": "1568766027493991",
+      "instanceId": 126533770308,
+      "localRect": {
+        "x": -54.999996,
+        "y": -55.000275,
+        "width": 110,
+        "height": 110.00061
+      },
+      "zIndex": 30,
+      "pointInside": true,
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "sequence": 3,
+      "eventName": "before-pointer",
+      "ticks": 27080,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 0,
+      "pending": false,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 4,
+      "eventName": "gui-down",
+      "ticks": 27144,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": "CombatTestCastSlot1Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/CombatTestCastSlot1Alias2",
+      "receiverRole": "root",
+      "receiverId": 126533770308,
+      "sourceOwnerId": "1568766027493991",
+      "casts": 0,
+      "pending": false,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 5,
+      "eventName": "button-down",
+      "ticks": 27145,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": "CombatTestCastSlot1Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/CombatTestCastSlot1Alias2",
+      "receiverRole": "root",
+      "receiverId": 126533770308,
+      "sourceOwnerId": "1568766027493991",
+      "casts": 0,
+      "pending": false,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 6,
+      "eventName": "after-down-sync",
+      "ticks": 27147,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 0,
+      "pending": false,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 7,
+      "eventName": "gui-up",
+      "ticks": 27148,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": "CombatTestCastSlot1Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/CombatTestCastSlot1Alias2",
+      "receiverRole": "root",
+      "receiverId": 126533770308,
+      "sourceOwnerId": "1568766027493991",
+      "casts": 0,
+      "pending": false,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 8,
+      "eventName": "button-up",
+      "ticks": 27149,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": "CombatTestCastSlot1Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/CombatTestCastSlot1Alias2",
+      "receiverRole": "root",
+      "receiverId": 126533770308,
+      "sourceOwnerId": "1568766027493991",
+      "casts": 0,
+      "pending": true,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 9,
+      "eventName": "cast-intent",
+      "ticks": 27157,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 1,
+      "pending": true,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 10,
+      "eventName": "pressed",
+      "ticks": 27158,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": "CombatTestCastSlot1Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/CombatTestCastSlot1Alias2",
+      "receiverRole": "root",
+      "receiverId": 126533770308,
+      "sourceOwnerId": "1568766027493991",
+      "casts": 1,
+      "pending": true,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 11,
+      "eventName": "after-up-sync",
+      "ticks": 27158,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 1,
+      "pending": true,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 12,
+      "eventName": "after-release-frame",
+      "ticks": 27160,
+      "slot": 1,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot1Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 1,
+      "pending": true,
+      "point": {
+        "x": 582,
+        "y": 814.64984
+      }
+    },
+    {
+      "sequence": 13,
+      "eventName": "collider-before",
+      "slot": 9,
+      "role": "icon",
+      "name": "CombatTestCastSlot9",
+      "path": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/BaseSkillT4/iconBg/iconMask/$Icon/CombatTestCastSlot9",
+      "sourceOwnerId": "1761026118469719",
+      "instanceId": 129100684509,
+      "localRect": {
+        "x": -23,
+        "y": -23,
+        "width": 46,
+        "height": 46
+      },
+      "zIndex": 703,
+      "pointInside": false,
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "sequence": 14,
+      "eventName": "collider-before",
+      "slot": 9,
+      "role": "root",
+      "name": "CombatTestCastSlot9Alias2",
+      "path": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/BaseSkillT4/CombatTestCastSlot9Alias2",
+      "sourceOwnerId": "1327562323043412",
+      "instanceId": 128949689556,
+      "localRect": {
+        "x": -50.78175,
+        "y": -52.18643,
+        "width": 102.26658,
+        "height": 102.96799
+      },
+      "zIndex": 30,
+      "pointInside": true,
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "sequence": 15,
+      "eventName": "before-pointer",
+      "ticks": 27182,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 1,
+      "pending": false,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 16,
+      "eventName": "gui-down",
+      "ticks": 27183,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": "CombatTestCastSlot9Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/BaseSkillT4/CombatTestCastSlot9Alias2",
+      "receiverRole": "root",
+      "receiverId": 128949689556,
+      "sourceOwnerId": "1327562323043412",
+      "casts": 1,
+      "pending": false,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 17,
+      "eventName": "button-down",
+      "ticks": 27183,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": "CombatTestCastSlot9Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/BaseSkillT4/CombatTestCastSlot9Alias2",
+      "receiverRole": "root",
+      "receiverId": 128949689556,
+      "sourceOwnerId": "1327562323043412",
+      "casts": 1,
+      "pending": false,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 18,
+      "eventName": "after-down-sync",
+      "ticks": 27183,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 1,
+      "pending": false,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 19,
+      "eventName": "gui-up",
+      "ticks": 27187,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": "CombatTestCastSlot9Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/BaseSkillT4/CombatTestCastSlot9Alias2",
+      "receiverRole": "root",
+      "receiverId": 128949689556,
+      "sourceOwnerId": "1327562323043412",
+      "casts": 1,
+      "pending": false,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 20,
+      "eventName": "button-up",
+      "ticks": 27191,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": "CombatTestCastSlot9Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/BaseSkillT4/CombatTestCastSlot9Alias2",
+      "receiverRole": "root",
+      "receiverId": 128949689556,
+      "sourceOwnerId": "1327562323043412",
+      "casts": 1,
+      "pending": true,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 21,
+      "eventName": "cast-intent",
+      "ticks": 27192,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 2,
+      "pending": true,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 22,
+      "eventName": "pressed",
+      "ticks": 27192,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": "CombatTestCastSlot9Alias2",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/BaseSkillT4/CombatTestCastSlot9Alias2",
+      "receiverRole": "root",
+      "receiverId": 128949689556,
+      "sourceOwnerId": "1327562323043412",
+      "casts": 2,
+      "pending": true,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 23,
+      "eventName": "after-up-sync",
+      "ticks": 27192,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 2,
+      "pending": true,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 24,
+      "eventName": "after-release-frame",
+      "ticks": 27194,
+      "slot": 9,
+      "requestedRoot": true,
+      "requestedName": "CombatTestCastSlot9Alias2",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 2,
+      "pending": true,
+      "point": {
+        "x": 718.23865,
+        "y": 518.2297
+      }
+    },
+    {
+      "sequence": 25,
+      "eventName": "collider-before",
+      "slot": 1,
+      "role": "icon",
+      "name": "CombatTestCastSlot1",
+      "path": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/iconBg/iconMask/$Icon/CombatTestCastSlot1",
+      "sourceOwnerId": "1323043809134354",
+      "instanceId": 126684765261,
+      "localRect": {
+        "x": -50,
+        "y": -50,
+        "width": 100,
+        "height": 100
+      },
+      "zIndex": 703,
+      "pointInside": true,
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "sequence": 26,
+      "eventName": "collider-before",
+      "slot": 1,
+      "role": "root",
+      "name": "CombatTestCastSlot1Alias2",
+      "path": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/CombatTestCastSlot1Alias2",
+      "sourceOwnerId": "1568766027493991",
+      "instanceId": 126533770308,
+      "localRect": {
+        "x": -54.999996,
+        "y": -55.000275,
+        "width": 110,
+        "height": 110.00061
+      },
+      "zIndex": 30,
+      "pointInside": true,
+      "disabled": false,
+      "visible": true
+    },
+    {
+      "sequence": 27,
+      "eventName": "before-pointer",
+      "ticks": 27235,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 2,
+      "pending": false,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 28,
+      "eventName": "gui-down",
+      "ticks": 27236,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": "CombatTestCastSlot1",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/iconBg/iconMask/$Icon/CombatTestCastSlot1",
+      "receiverRole": "icon",
+      "receiverId": 126684765261,
+      "sourceOwnerId": "1323043809134354",
+      "casts": 2,
+      "pending": false,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 29,
+      "eventName": "button-down",
+      "ticks": 27237,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": "CombatTestCastSlot1",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/iconBg/iconMask/$Icon/CombatTestCastSlot1",
+      "receiverRole": "icon",
+      "receiverId": 126684765261,
+      "sourceOwnerId": "1323043809134354",
+      "casts": 2,
+      "pending": false,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 30,
+      "eventName": "after-down-sync",
+      "ticks": 27237,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 2,
+      "pending": false,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 31,
+      "eventName": "gui-up",
+      "ticks": 27238,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": "CombatTestCastSlot1",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/iconBg/iconMask/$Icon/CombatTestCastSlot1",
+      "receiverRole": "icon",
+      "receiverId": 126684765261,
+      "sourceOwnerId": "1323043809134354",
+      "casts": 2,
+      "pending": false,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 32,
+      "eventName": "button-up",
+      "ticks": 27238,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": "CombatTestCastSlot1",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/iconBg/iconMask/$Icon/CombatTestCastSlot1",
+      "receiverRole": "icon",
+      "receiverId": 126684765261,
+      "sourceOwnerId": "1323043809134354",
+      "casts": 2,
+      "pending": true,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 33,
+      "eventName": "cast-intent",
+      "ticks": 27241,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 3,
+      "pending": true,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 34,
+      "eventName": "pressed",
+      "ticks": 27242,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": "CombatTestCastSlot1",
+      "receiverPath": "/root/SkillUiRebuildProbe/@CanvasLayer@2/@Control@3/@Control@4/UnityLegacyMainWindow/SourceCanvas/MainWindow/CombatTestAuthoredSkillGroup/OrdinaryCombatSourceSlot/iconBg/iconMask/$Icon/CombatTestCastSlot1",
+      "receiverRole": "icon",
+      "receiverId": 126684765261,
+      "sourceOwnerId": "1323043809134354",
+      "casts": 3,
+      "pending": true,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 35,
+      "eventName": "after-up-sync",
+      "ticks": 27242,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 3,
+      "pending": true,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    },
+    {
+      "sequence": 36,
+      "eventName": "after-release-frame",
+      "ticks": 27244,
+      "slot": 1,
+      "requestedRoot": false,
+      "requestedName": "CombatTestCastSlot1",
+      "receiverName": null,
+      "receiverPath": null,
+      "receiverRole": "none",
+      "receiverId": null,
+      "sourceOwnerId": null,
+      "casts": 3,
+      "pending": true,
+      "point": {
+        "x": 581.475,
+        "y": 854.3995
+      }
+    }
+  ]
+}

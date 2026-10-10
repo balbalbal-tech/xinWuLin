@@ -1,0 +1,58 @@
+{
+  "scope": "Required actual dependencies, not bundled replacements",
+  "files": [
+    {
+      "path": "client/UI/GameUi.SourcePanels.cs",
+      "testedSha256": "6b7872a7c8e1b4716c6f6c941f93a400af374d5ae0f83759dc69d33bcd116cbe",
+      "bytes": 7460
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "testedSha256": "b46d5186b72fc27be0ba56fd47451b925c72d72b22ac0700779142c5c7521638",
+      "bytes": 25991
+    },
+    {
+      "path": "client/UI/GameUi.Views.cs",
+      "testedSha256": "2c1986614f526d89ecc030bddef78756cdbbd104a3ea219dc31090ee7444f0a2",
+      "bytes": 14634
+    },
+    {
+      "path": "client/UI/SourceIcons.cs",
+      "testedSha256": "b0fa7f268f6abfa2bb6f8a6921d70d7e4e348702ef6e3dd5c3c6168ab23ae002",
+      "bytes": 10717
+    },
+    {
+      "path": "client/Business/CombatTestSkillBook.cs",
+      "testedSha256": "c7d36c796d46d12d35399deea2b4757eb9481e021cc8881969d6565756d017c0",
+      "bytes": 8604
+    },
+    {
+      "path": "client/Business/CombatTestSkillPageBuffer.cs",
+      "testedSha256": "d85636c71b67de20325e6ac8498197a1a459aada671ee77ff888a46fdecf320c",
+      "bytes": 3627
+    },
+    {
+      "path": "client/QA/CombatTestRuntimeProducer.cs",
+      "testedSha256": "815b1f6ff71a334533ae3f8affef5bfb9b0b1bbed9cdc3cf9adf7eacb275f1d8",
+      "bytes": 2089,
+      "includedInThisChange": false
+    }
+  ],
+  "npcBatch": {
+    "sourcePanelsIdentical": true,
+    "sourcePrefabViewIdentical": true,
+    "runtimeProducerHelperIdentical": true,
+    "gameUiViewsDiffers": true,
+    "npcBatchViewsSha256": "2bba0bd87eebbcc077b2cdd04c691726cd8adfbc5b263baf5f92dcf691a5fed5",
+    "instruction": "Retain NPC batch Views retirement changes; do not replace it with the older tested UI fixture dependency. Combined Client needs new producer verification.",
+    "viewsDiff": "Only CloseModal begins with CombatTestNavigationRevision++. All remaining bytes of this file and SourcePanels signatures/choice-close fence match the tested source.",
+    "staticInteractionAssessment": "Skill book/rows/choice/HUD use independent epochs and panel references; they do not read CombatTestNavigationRevision. The increment invalidates NPC navigation intents. Combined runtime verification still requires a new producer."
+  },
+  "skillBridgeExcluded": {
+    "path": "client/Business/BusinessMain.CombatTestSkills.cs",
+    "recoveredSha256": "4d6364c4b20a455f49b97b52c7d6a42568e072c449b285593285afb0c21cb30c",
+    "compiledInThisRun": false,
+    "publishedByThisBatch": false
+  },
+  "availableInCommit": "9fb4c46deee7b85c486ca63893f5712e303b9254"
+}

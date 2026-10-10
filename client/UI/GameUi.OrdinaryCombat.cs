@@ -58,6 +58,7 @@ public partial class GameUi
     }
     public void ObserveOrdinaryCombat(OrdinaryCombatState? state)
     {
+        if (CombatTestSkillHudOwnsSlots) return;
         _ordinaryCombatUi=state;_ordinarySkillOwned=OrdinaryCombatEnvelope.Owned(state);
         if(!_ordinarySkillOwned)UpdateOrdinaryCombatCast(null,0,false,false,"等待战斗状态同步");
         if(_ordinarySkillSlot is {} slot&&GodotObject.IsInstanceValid(slot))slot.Visible=_ordinarySkillOwned;
@@ -165,6 +166,7 @@ public partial class GameUi
     // a retired rabbit cannot silently display the unrelated training target.
     public void UpdateOrdinaryCombatCastFeedback(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,string jiayeNotice,ActiveSkillTarget? target)
     {
+        if (CombatTestSkillHudOwnsSlots) return;
         _ordinarySkillCanCast=canCast&&selected&&_ordinarySkillOwned&&state is not null&&ActiveSkillEnvelope.Owns(state,35);
         _ordinaryJiayeCanCast=canCast&&selected&&OrdinaryCombatEnvelope.Learned(_ordinaryCombatUi,36)&&state is not null&&ActiveSkillEnvelope.Owns(state,36);
         if(state is null){remaining=0;_ordinaryCooldownSequence=_ordinaryCooldownDuration=0;}

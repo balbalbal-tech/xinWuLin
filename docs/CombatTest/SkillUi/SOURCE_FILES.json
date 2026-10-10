@@ -1,0 +1,61 @@
+{
+  "scope": "Three changed production files, four changed QA files and one already-published exact QA helper",
+  "files": [
+    {
+      "path": "client/UI/GameUi.CombatTestSkills.cs",
+      "bytes": 19060,
+      "sha256": "bcecfcaf3cf400a9027e1b3ab5abdcfb64f665fc4785380da5bb1d954efbcbba",
+      "kind": "production",
+      "includedInThisChange": true
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestSkillHud.cs",
+      "bytes": 10489,
+      "sha256": "bab21d26464d6737552fcac8482dbeb313bcd1d5967659afed30f5ba43f02755",
+      "kind": "production",
+      "includedInThisChange": true
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryCombat.cs",
+      "bytes": 17842,
+      "sha256": "50bd43ed08b854958dd94e46dd62785461a6f0c3a7372ed623b9eeed83147a2e",
+      "kind": "production",
+      "includedInThisChange": true
+    },
+    {
+      "path": "client/QA/CombatTestRuntimeProducer.cs",
+      "bytes": 2089,
+      "sha256": "815b1f6ff71a334533ae3f8affef5bfb9b0b1bbed9cdc3cf9adf7eacb275f1d8",
+      "kind": "qa",
+      "includedInThisChange": false
+    },
+    {
+      "path": "client/QA/GameUi.SkillUiRebuildProbe.cs",
+      "bytes": 2651,
+      "sha256": "366d58f22493808f1b5cf93a0e79add113549a5f79eed091c390aa9436072648",
+      "kind": "qa",
+      "includedInThisChange": true
+    },
+    {
+      "path": "client/QA/SkillUiFixture.cs",
+      "bytes": 167,
+      "sha256": "cf7957cb98ebe607a5bfb9b44a62b3d5ebe798ee75d7f07be4a827185bda49bc",
+      "kind": "qa",
+      "includedInThisChange": true
+    },
+    {
+      "path": "client/QA/SkillUiRebuildProbe.cs",
+      "bytes": 21227,
+      "sha256": "77d6c56963643b8a38a8b0d3eb2af13ca1ab3b52053e27962bcc778bfa12d30a",
+      "kind": "qa",
+      "includedInThisChange": true
+    },
+    {
+      "path": "client/QA/SkillUiRebuildProbe.tscn",
+      "bytes": 180,
+      "sha256": "488cedb4cb5d2b25f090bd7b1bad4e396bec50f797ba42bac7f53d7817697662",
+      "kind": "qa",
+      "includedInThisChange": true
+    }
+  ]
+}
