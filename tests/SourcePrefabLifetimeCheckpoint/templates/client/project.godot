@@ -1,0 +1,13 @@
+; NEW isolated renderer verification, not the complete client.
+config_version=5
+[application]
+config/name="Renderer isolated verification"
+run/main_scene="res://QA/CombatTestStyleLifetimeProbe.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[dotnet]
+project/assembly_name="Jianxia2.Client"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

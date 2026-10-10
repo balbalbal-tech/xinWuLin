@@ -1,0 +1,101 @@
+{
+  "status": "PUBLIC_CRLF_CANONICAL_LAYOUT_BUILT_AND_HEADLESS_TESTED",
+  "dateUtc": "2026-10-10",
+  "currentCombination": {
+    "sourcePrefabViewSha256": "b46d5186b72fc27be0ba56fd47451b925c72d72b22ac0700779142c5c7521638",
+    "sourceIconsSha256": "b0fa7f268f6abfa2bb6f8a6921d70d7e4e348702ef6e3dd5c3c6168ab23ae002",
+    "runtimeAcceptedWithinHeadlessScope": true,
+    "dependencyCommit": "9fb4c46deee7b85c486ca63893f5712e303b9254",
+    "productionChangesInThisPackage": false
+  },
+  "actualExecution": {
+    "newExecution": true,
+    "historicalPassReused": false,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "steps": [
+      {
+        "step": "build",
+        "status": "PASS",
+        "exitCode": 0,
+        "checks": 0,
+        "peakOwnedRssBytes": 368160768,
+        "seconds": 8.47914700399997,
+        "stdoutSha256": "6bc305c0ea1b0ce41d50e3643f631c2eb5f92522a45e8b546f69aa94b6885f23"
+      },
+      {
+        "step": "style-headless",
+        "status": "PASS",
+        "exitCode": 0,
+        "checks": 29,
+        "peakOwnedRssBytes": 252137472,
+        "seconds": 3.5805906660007167,
+        "stdoutSha256": "50a23ce56627cc1dcb37e2aeddc3d0823d2f8fc6d7d90a57b0ce3d163ec8db33"
+      },
+      {
+        "step": "exclusive-headless",
+        "status": "PASS",
+        "exitCode": 0,
+        "checks": 141,
+        "peakOwnedRssBytes": 554360832,
+        "seconds": 29.519489647000228,
+        "stdoutSha256": "5a8d448fc595e5dd40356de0af94f39e87b2d07ca7ca06f570473be4b42575b2"
+      }
+    ],
+    "sourceBindingsSha256": "408f318aaeedc17c196a7600bc29e63ee5794af8fa99f10cd198265e8d52bad4",
+    "resultAndReleaseSha256": "7cd3f4d62ccbde6fe02179f69bcfe7728916dbdb40d94eb3469f3c5c8386c080",
+    "releasedUtc": "2026-10-10T16:24:52.252911+00:00",
+    "allOwnedProcessesReleased": true,
+    "kernelNoChildren": true
+  },
+  "producer": {
+    "dllSha256": "4bdfa69eb0e3d9f21e51c1f7f474f1fee7b92a7d8d9f2151361c457a932bf722",
+    "pdbSha256": "c50df7f5ead2b9c11bca6a26b5f9c9c25c447490beb0071e42a528cdce1c8277",
+    "runtimeMvid": "fcf82e28-a560-4805-8a63-616c6aa0fd50",
+    "diskMvid": "fcf82e28-a560-4805-8a63-616c6aa0fd50",
+    "pePdbGuid": "0529352c-052d-4cc8-989a-ccf7c18ffb2f",
+    "pePdbStamp": 3397371156,
+    "bothCompiledProductionDocumentsSha256Verified": true
+  },
+  "lifetime": {
+    "originalTextureCount": 10,
+    "warmups": 2,
+    "measuredCycles": 8,
+    "retainedGrowth": 3264632,
+    "nativeGrowthLimit": 16777216,
+    "closedNativeObjects": [
+      1552,
+      1555,
+      1549,
+      1552,
+      1549,
+      1549,
+      1549,
+      1549
+    ],
+    "borrowedOriginalStillAlive": true,
+    "originalResourceBytesVerified": true,
+    "noDisposedPeerRehydration": true,
+    "forcedGC": false
+  },
+  "preparationRegression": {
+    "casesPassed": 4,
+    "exactLfAndCanonicalCrLfAccepted": true,
+    "checkoutUnchanged": true,
+    "sourceContentMutationRejected": true,
+    "pngNewlineMutationRejected": true,
+    "processOwnershipPythonChecksPassed": 18
+  },
+  "gles": {
+    "status": "ENVIRONMENT_BLOCKED_BEFORE_QA",
+    "checks": 0,
+    "reason": "AF_UNIX socket creation returned EPERM before the Godot graphics stage."
+  },
+  "claims": {
+    "fullClientAcceptance": false,
+    "renderedPixelsAcceptance": false,
+    "liveHostAcceptance": false,
+    "historicalPassInherited": false
+  },
+  "evidenceFileIsPreparationOrCompileInput": false
+}

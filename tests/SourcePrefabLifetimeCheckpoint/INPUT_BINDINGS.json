@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "scope": "Exact isolated renderer and current SourceIcons combination; public layout requires fresh build and both headless phases.",
+  "packageFiles": [
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "bytes": 25991,
+      "sha256": "b46d5186b72fc27be0ba56fd47451b925c72d72b22ac0700779142c5c7521638",
+      "gitBlobSha1": "5b42bfeb91e7a189d5bdab11a3ce2398b964eef2",
+      "text": true,
+      "stagePath": "client/UI/SourcePrefabView.cs"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/README.md",
+      "bytes": 6446,
+      "sha256": "d28a0e9aaa03f6293877bea1131162adffa92a78c319b7be8a7479aead823d2e",
+      "gitBlobSha1": "268bcb81189d009f47122c5293b411b8b5e824a4",
+      "text": true
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/prepare_checkpoint.py",
+      "bytes": 5879,
+      "sha256": "dd4a705cd0e5d3ed161b95e46840a5d3207f94bc314894aeea34b781ec6dd1df",
+      "gitBlobSha1": "30155918a446c698ed1c51c86ff63c1a42bfdbc1",
+      "text": true
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/process_ownership.py",
+      "bytes": 3614,
+      "sha256": "d8b1cd96bc2cd5c2f2620502bf03c6e98fae933952b859156432a214b4ffc4fc",
+      "gitBlobSha1": "fea6f3b83c503396b35035710246a7243b809e57",
+      "text": true,
+      "stageRoot": "work",
+      "stagePath": "process_ownership.py"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/run_checkpoint.py",
+      "bytes": 9329,
+      "sha256": "6a3366903b1778799202d169f43c05022f9acbe0abf5b476fa74ea19cadd1920",
+      "gitBlobSha1": "851df226291323eab83661ae9087aa9a36e76f81",
+      "text": true,
+      "stageRoot": "work",
+      "stagePath": "run_checkpoint.py"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/Jianxia2.Client.csproj",
+      "bytes": 327,
+      "sha256": "b9045d71f84cb6b1040a301ad70109842ca62da9860975f2958b0653e44aa233",
+      "gitBlobSha1": "4b1cead5eb24957de4097697572eba300f4f97a7",
+      "text": true,
+      "stagePath": "client/Jianxia2.Client.csproj"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/CombatTestRuntimeProducer.cs",
+      "bytes": 2089,
+      "sha256": "815b1f6ff71a334533ae3f8affef5bfb9b0b1bbed9cdc3cf9adf7eacb275f1d8",
+      "gitBlobSha1": "2168ebae853355582d8fd0aaccd8e33c6814ba18",
+      "text": true,
+      "stagePath": "client/QA/CombatTestRuntimeProducer.cs"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/CombatTestStyleLifetimeProbe.cs",
+      "bytes": 8898,
+      "sha256": "e1c3e82f2dbe856fe9a18ea1acd6abf5b5c42d4c921771ac8541d3d08009776a",
+      "gitBlobSha1": "2b876a3f144dd0654440da79b5e31c2711050ecd",
+      "text": true,
+      "stagePath": "client/QA/CombatTestStyleLifetimeProbe.cs"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/CombatTestStyleLifetimeProbe.tscn",
+      "bytes": 198,
+      "sha256": "af0e86a5dbfb67ed57f791590b02d4dd774c0c276ebd53f4e656d3fe3281c4ba",
+      "gitBlobSha1": "dc6f1759aacb3d0f433ce5dd02ff54faf987e0f1",
+      "text": true,
+      "stagePath": "client/QA/CombatTestStyleLifetimeProbe.tscn"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/NativeObjectIdProbe.cs",
+      "bytes": 1059,
+      "sha256": "e47dce1143ca8f981fe2e4ca15fa2559776cdb9816b47962c402365567857c97",
+      "gitBlobSha1": "f9babde4289e73f0d05b9f8727a3385832158e5c",
+      "text": true,
+      "stagePath": "client/QA/NativeObjectIdProbe.cs"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/NativeObjectIdProbe.gd",
+      "bytes": 711,
+      "sha256": "1d0dc89be8438482e5be2df6b52737fdbeb6d2e8ebfb1ba3a93477daa895ff94",
+      "gitBlobSha1": "c18ad02e4c414861673f5a4dfdeafeaa34b2d47b",
+      "text": true,
+      "stagePath": "client/QA/NativeObjectIdProbe.gd"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/RendererAssets.json",
+      "bytes": 3249,
+      "sha256": "f10db96fc20a55691807c061fc1bf90a93ecc50d8a2531bdf09c20085ede93db",
+      "gitBlobSha1": "2f459761206e0154d226a8451b74100a63ded964",
+      "text": true,
+      "stagePath": "client/QA/RendererAssets.json"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/RendererPortablePdbEvidence.cs",
+      "bytes": 3831,
+      "sha256": "919ec82dce1d89eccb7df0a626364d79e9f02ab6249090a21078db7a0648da45",
+      "gitBlobSha1": "f0b51b2f7e4bcf8b837e55b39cc4bb198be5b3de",
+      "text": true,
+      "stagePath": "client/QA/RendererPortablePdbEvidence.cs"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/SourcePrefabExclusiveLifetimeProbe.cs",
+      "bytes": 13452,
+      "sha256": "af994ff4b274114f48e2aa4af9082d5301d3f9b237e491c7b56d0516a6d5f25d",
+      "gitBlobSha1": "a47737e7b7e15a689e5f3cfddb0170075ed687b7",
+      "text": true,
+      "stagePath": "client/QA/SourcePrefabExclusiveLifetimeProbe.cs"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/QA/SourcePrefabExclusiveLifetimeProbe.tscn",
+      "bytes": 210,
+      "sha256": "91ad2d2b796099a1b1d1a1f48fdfd0c16626ec53779ba8d36ad4d1f1239753ff",
+      "gitBlobSha1": "292ead89a117212ff22acb6fd6edb7ef6a10d276",
+      "text": true,
+      "stagePath": "client/QA/SourcePrefabExclusiveLifetimeProbe.tscn"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/templates/client/project.godot",
+      "bytes": 436,
+      "sha256": "77283cbb6c43eef02d73799321b08616938b0c024dbc4882b6b885bea3c3eef0",
+      "gitBlobSha1": "84dacbae820af52c81a69540641c8bc5571129ef",
+      "text": true,
+      "stagePath": "client/project.godot"
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/test_prepare.py",
+      "bytes": 5291,
+      "sha256": "162248e9209b510fc9ae298cbed0531b9321a42506fb2e26f0fc8370a3f997fd",
+      "gitBlobSha1": "f3ff87ad29a54ab2a7739de4c5c41f478c39bcc8",
+      "text": true
+    },
+    {
+      "path": "tests/SourcePrefabLifetimeCheckpoint/test_process_ownership.py",
+      "bytes": 3955,
+      "sha256": "359d10843965f2b2e069992183e594a5304e0c8c30c8d22d2987e389f9dbba5b",
+      "gitBlobSha1": "5f1e4e699044f3b81e41c086bd56c26ae0fd166c",
+      "text": true,
+      "stageRoot": "work",
+      "stagePath": "test_process_ownership.py"
+    }
+  ],
+  "repositoryDependencies": [
+    {
+      "path": "client/UI/SourcePrefabView.Layout.cs",
+      "bytes": 10089,
+      "sha256": "cf712dad226976c2e46990bb21a05280d93aaa3e070a102b7cf2f852b9cf5ceb",
+      "gitBlobSha1": "d83f4e5f7a354e9f5a240417e652f7890b2291f4",
+      "text": true,
+      "stagePath": "client/UI/SourcePrefabView.Layout.cs",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/UI/Ui.cs",
+      "bytes": 7370,
+      "sha256": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05",
+      "gitBlobSha1": "3f8aea031721c85f9cdb727eab2deaadceeed18b",
+      "text": true,
+      "stagePath": "client/UI/Ui.cs",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/UI/SourceFonts.cs",
+      "bytes": 2543,
+      "sha256": "a477f5efc4b84acb906aab4e889fe9a1249e3ed274ff03dee7a86d08a2adef94",
+      "gitBlobSha1": "366d274c1d212fce16b2a359ad97ca8d702f6cf3",
+      "text": true,
+      "stagePath": "client/UI/SourceFonts.cs",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/World/AssetFile.cs",
+      "bytes": 5294,
+      "sha256": "63f7ba43be206dbd700728e993880e105a303e9b704936375f06e8136270b857",
+      "gitBlobSha1": "db580476efa730455a75da001b89d7b632aaf7b5",
+      "text": true,
+      "stagePath": "client/World/AssetFile.cs",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/UI/SourceIcons.cs",
+      "bytes": 10717,
+      "sha256": "b0fa7f268f6abfa2bb6f8a6921d70d7e4e348702ef6e3dd5c3c6168ab23ae002",
+      "gitBlobSha1": "069bda319492a8b46df6c8e59d1307c4edacddf9",
+      "text": true,
+      "stagePath": "client/UI/SourceIcons.cs",
+      "existingRepositoryContent": true
+    }
+  ],
+  "originalAssets": [
+    {
+      "path": "client/assets/ui/source/LegacySkillForm.json",
+      "bytes": 8994121,
+      "sha256": "2c76c79703cc8ada3c1c0b1c378180627c06e691c3a30692b9cc674c83a3a43f",
+      "gitBlobSha1": "6f9efec34f4e9a14c369bb561ca370e4aaa02934",
+      "text": true,
+      "stagePath": "client/assets/ui/source/LegacySkillForm.json",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_Arrow_a0dc51910d.png",
+      "bytes": 87325,
+      "sha256": "a0dc51910de015be82fc244d915fccf8ba2a36a2ad7d0a7ace99d59bffffcb61",
+      "gitBlobSha1": "21c7e57c6dbcf483517b41eef8ff7a0979468d4e",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_Arrow_a0dc51910d.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_1_389440ff29.png",
+      "bytes": 209472,
+      "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89",
+      "gitBlobSha1": "faa2ba10f4de1cd5122676633e7d3aeff6a6c714",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_BG_1_389440ff29.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_2_75b384c0e0.png",
+      "bytes": 1605098,
+      "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e",
+      "gitBlobSha1": "57e75fb7d933ca0088869e916221fbd05a03d5ac",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_BG_2_75b384c0e0.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "bytes": 2741649,
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec",
+      "gitBlobSha1": "ab9e173a7d5b898b86e373e6e1fb0b98f00e07f8",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_Button_f88be553bf.png",
+      "bytes": 427602,
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e",
+      "gitBlobSha1": "04364f62927807b2fc49a61f6bb00d537df924aa",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_Button_f88be553bf.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_CardBook_5177e895ee.png",
+      "bytes": 960688,
+      "sha256": "5177e895ee9134f6d4597e9678404c0bf3d0e7e4ab5fd0143ada4c04a2d0aa08",
+      "gitBlobSha1": "69835221231e70d09cf5eecefb4b39c316608fc2",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_CardBook_5177e895ee.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+      "bytes": 140580,
+      "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4",
+      "gitBlobSha1": "0ab8be9bdcd5b1f46d6efa036a214e76b43634ab",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+      "bytes": 2308429,
+      "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa",
+      "gitBlobSha1": "f54bd6888bccea7d97e6c0ad06a0d4adf03b897e",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "bytes": 4680734,
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "gitBlobSha1": "41fece9eec41ebadbb81f03b1bef2afcb27d3838",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UI_Skill_2d6a19a9b3.png",
+      "bytes": 4137764,
+      "sha256": "2d6a19a9b3f1b89d90ab7de5e0afc18fb0ade7580db0b0b13d5dea9ad0eae947",
+      "gitBlobSha1": "9b54d391f7cb05bd70e3dd41d4a7c494baa00eb9",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UI_Skill_2d6a19a9b3.png",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_66_04d2424978.ttf",
+      "bytes": 166836,
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8",
+      "gitBlobSha1": "17e8ea57b11bd91e9f06ac86254de6f128c922ce",
+      "text": false,
+      "stagePath": "client/assets/ui/source/UTM CAFETA_66_04d2424978.ttf",
+      "existingRepositoryContent": true
+    },
+    {
+      "path": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "bytes": 9753388,
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "gitBlobSha1": "5bd4687e7212775e23bea569f08fdd1cd7395dc3",
+      "text": false,
+      "stagePath": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "existingRepositoryContent": true
+    }
+  ],
+  "toolchain": {
+    "dotnetExecutableSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+    "godotExecutableSha256": "cabf9ac16c55f8ca662da62e1f5908d3c35f765e312be62f104097bd8f78b987",
+    "dotnetSdkVersion": "8.0.425",
+    "godotVersion": "4.6.3-stable-mono",
+    "tools": [
+      {
+        "root": "dotnet",
+        "path": "sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "bytes": 122880,
+        "sha256": "fc7ffc9a9c6a9b124644fd79011d00c3be95b736f7c857fc610005c19f5d7005"
+      },
+      {
+        "root": "dotnet",
+        "path": "sdk/8.0.425/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+        "bytes": 18601984,
+        "sha256": "9dc7d90b980fcbc74e559c8ec786be6f3b694d06c64ffcbfe9362bd4242ca0a9"
+      },
+      {
+        "root": "dotnet",
+        "path": "sdk/8.0.425/Roslyn/bincore/Microsoft.CodeAnalysis.dll",
+        "bytes": 8257536,
+        "sha256": "332f42cac13bc94a24fe8580f7e2b61fb68e08e58acc7216bc25c6d3b6eb386e"
+      },
+      {
+        "root": "godot",
+        "path": "GodotSharp/Tools/nupkgs/Godot.NET.Sdk.4.6.3.nupkg",
+        "bytes": 6592,
+        "sha256": "57362ebda40f862dd133aed462b5ca4ff3b1a55489ce696294fed84c97f21359"
+      },
+      {
+        "root": "godot",
+        "path": "GodotSharp/Tools/nupkgs/GodotSharpEditor.4.6.3.nupkg",
+        "bytes": 168605,
+        "sha256": "7afdb602b6e763d6b7e03703d622fa715baaab76f0bb1305b0fd505d65ab2266"
+      },
+      {
+        "root": "godot",
+        "path": "GodotSharp/Tools/nupkgs/GodotSharp.4.6.3.nupkg",
+        "bytes": 3112430,
+        "sha256": "3c6b52bfcf16bdde4de901f2cb962985e53604ec57147e452eddafec2b6264f6"
+      },
+      {
+        "root": "godot",
+        "path": "GodotSharp/Tools/nupkgs/Godot.SourceGenerators.4.6.3.nupkg",
+        "bytes": 45658,
+        "sha256": "491c0b9f12582b5044af9034a3bff7e6d9d3fa7f9902f9ad50e55c0483bf5d3d"
+      },
+      {
+        "root": "godot",
+        "path": "GodotSharp/Api/Debug/GodotSharp.dll",
+        "bytes": 6193152,
+        "sha256": "4f4b7bbfd71c7c28623121034931af723c3ca67ea599cf963d672f088b18b0ff"
+      },
+      {
+        "root": "godot",
+        "path": "GodotSharp/Api/Debug/GodotPlugins.dll",
+        "bytes": 12288,
+        "sha256": "aafc84e9ed7251ff2ec7a1579f714cfc2d4cce59b86718b7542bfa697c34610b"
+      }
+    ]
+  },
+  "sourceIconsDependency": {
+    "repositoryPath": "client/UI/SourceIcons.cs",
+    "sha256": "b0fa7f268f6abfa2bb6f8a6921d70d7e4e348702ef6e3dd5c3c6168ab23ae002",
+    "gitBlobSha1": "069bda319492a8b46df6c8e59d1307c4edacddf9",
+    "role": "Existing current repository dependency, not a proposed production change.",
+    "historical71fdProducerAcceptedForThisCombination": false
+  },
+  "evidenceExcludedFromPreparationAndCompileInputs": "tests/SourcePrefabLifetimeCheckpoint/evidence/HEADLESS_ACCEPTANCE.json"
+}
