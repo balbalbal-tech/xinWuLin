@@ -14,8 +14,12 @@ internal static class AdventureMapProfiles
     internal static readonly AdventureMapProfile Shaolin = new(204, 10007, "少林",
         "new-shaolin-gs204-unity10007-v1", 1, "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be",
         "res://assets/maps/10007_shaolin/map.json", 102.88800048828125, 70.89469909667969, 1599, 3182);
+    internal const string CombatTestSemanticSha256 = "9131220bbc73d7eb0543fe0e68cc95d6378eca6e0f225a3970aed4979f7d7b3e";
+    internal static readonly AdventureMapProfile CombatTest = new(105, 10008, "泉州府西·战斗测试",
+        "new-combat-test-gs105-unity10008-v1", 1, "554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47",
+        "res://assets/maps/10008_quanzhoufuxi/combat-test-map.json", 43.047934, 50.666993, 1000, 1000);
     internal static AdventureMapProfile? Find(int gsMap, int clientMap) => (gsMap, clientMap) switch
-    { (100, 10025) => Quanzhou, (204, 10007) => Shaolin, _ => null };
+    { (100, 10025) => Quanzhou, (204, 10007) => Shaolin, (105, 10008) => CombatTest, _ => null };
     internal static bool Matches(int gsMap, int clientMap, string policy, int version, string navigation) =>
         Find(gsMap, clientMap) is { } profile && profile.Policy == policy && profile.Version == version && profile.NavigationHash == navigation;
     internal static bool Same(AdventureMovementState a, AdventureMovementState b) => a.GsMap == b.GsMap && a.ClientMap == b.ClientMap &&

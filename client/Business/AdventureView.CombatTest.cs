@@ -1,0 +1,218 @@
+using Godot;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+// NEW snapshot presentation. No transport, authority, combat formula, spawn plan,
+// event synthesis, attack animation, or effect implementation is owned here.
+internal partial class AdventureView
+{
+    private readonly CombatTestMonsterProjection _combatProjection = new();
+    private CombatTestViewBinding? _combatViewBinding;
+    private Node3D? _combatRoot;
+    private readonly Dictionary<long, (int Generation, ActorView Actor, Label3D Label)> _combatActors = [];
+    internal string CombatTestDiagnostic { get; private set; } = "inactive";
+    internal CombatTestTargetRef? SelectedCombatTestTarget => CombatTestActorsReady ? _combatProjection.Selected : null;
+
+    private CombatTestViewBinding? CurrentCombatViewBinding()
+    {
+        if (_exiting || _binding is not { } b) return null;
+        var value = new CombatTestViewBinding(b.Authentication, _epoch, b.Character, b.Generation,
+            b.Session, b.MapEpoch, b.GsMap, b.ClientMap);
+        return CombatTestMonsterProjection.ValidBinding(value) ? value : null;
+    }
+    internal bool CombatTestActorsReady => IsReady && _combatRoot is { } &&
+        GodotObject.IsInstanceValid(_combatRoot) && !_combatRoot.IsQueuedForDeletion() && _combatRoot.Visible &&
+        _combatProjection.Frame is { } frame && frame.Binding == CurrentCombatViewBinding() &&
+        _combatActors.Count == frame.Monsters.Count && frame.Monsters.All(m =>
+            _combatActors.TryGetValue(m.EntityId, out var shown) && shown.Generation == m.Generation &&
+            GodotObject.IsInstanceValid(shown.Actor) && !shown.Actor.IsQueuedForDeletion() &&
+            shown.Actor.NativePresentation && shown.Actor.SourceMeshCount > 0 && shown.Actor.ModelPath == m.ModelPath &&
+            shown.Actor.Dead == !m.Alive);
+
+    // All five context arguments are captured with the admitted request. In
+    // particular, viewEpoch is never filled from today's view on a late reply.
+    internal bool ApplyCombatTest(CombatTestState state, AdventureMovementState movement,
+        long authentication, string mapEpoch, long viewEpoch)
+    {
+        var current = CurrentCombatViewBinding();
+        if (current is null || viewEpoch != _epoch || _binding is not { } b ||
+            authentication != b.Authentication || mapEpoch != b.MapEpoch ||
+            movement.CharacterId != b.Character || movement.CharacterGeneration != b.Generation ||
+            movement.Session != b.Session || movement.GsMap != b.GsMap || movement.ClientMap != b.ClientMap ||
+            movement.PolicyId != b.Policy || movement.PolicyVersion != b.PolicyVersion || movement.NavigationSha256 != b.Navigation)
+            return false;
+        // Bind from the already admitted LOCAL view, not any identity in state.
+        // Loading geometry may cache a matching immutable frame until publication.
+        BindCurrentCombatScene(current);
+        if (!_combatProjection.TryApply(current, state)) { CombatTestDiagnostic = _combatProjection.Diagnostic; return false; }
+        SyncCombatTestActors();
+        return _combatProjection.Frame is { } frame && frame.Binding == current && CombatTestDiagnostic != "original_monster_assets_failed";
+    }
+    private void BindCurrentCombatScene(CombatTestViewBinding current)
+    {
+        if (_combatViewBinding == current) return;
+        ClearCombatTestActors();
+        if (!_combatProjection.Bind(current)) throw new InvalidDataException(_combatProjection.Diagnostic);
+        _combatViewBinding = current; CombatTestDiagnostic = "awaiting_server_snapshot";
+    }
+    internal void ClearCombatTestActors()
+    {
+        _combatProjection.Retire(); _combatViewBinding = null;
+        ReleaseCombatNativeActors(); CombatTestDiagnostic = "inactive";
+    }
+    private void ReleaseCombatNativeActors()
+    {
+        if (_combatRoot is not null) ReleaseScene(_combatRoot);
+        _combatRoot = null; _combatActors.Clear();
+    }
+    internal void SyncCombatTestActors()
+    {
+        var current = CurrentCombatViewBinding();
+        if (current is null) { ClearCombatTestActors(); return; }
+        BindCurrentCombatScene(current);
+        if (!IsReady || _held is null || _map is null || _combatProjection.Frame is not { } frame) return;
+        if (frame.Binding != current) return;
+        Node3D? candidate = null;
+        try
+        {
+            bool rebuild = _combatRoot is null || !GodotObject.IsInstanceValid(_combatRoot) || _combatRoot.IsQueuedForDeletion() ||
+                _combatActors.Count != frame.Monsters.Count || frame.Monsters.Any(m =>
+                    !_combatActors.TryGetValue(m.EntityId, out var shown) || shown.Generation != m.Generation ||
+                    !GodotObject.IsInstanceValid(shown.Actor) || shown.Actor.IsQueuedForDeletion() || shown.Actor.ModelPath != m.ModelPath);
+            if (rebuild)
+            {
+                // Read the real complete closure before creating any visible actor.
+                var closures = VerifyCombatModelClosuresAt(frame, ProjectSettings.GlobalizePath("res://"));
+                candidate = new Node3D { Name = "CombatTestMonsterCandidate", Visible = false }; _held.AddChild(candidate);
+                var actors = new Dictionary<long, (int Generation, ActorView Actor, Label3D Label)>();
+                foreach (var monster in frame.Monsters)
+                {
+                    var actor = new ActorView(); candidate.AddChild(actor);
+                    actor.Initialize(checked((uint)monster.EntityId), monster.Name, monster.ModelPath, Colors.White, nativePresentation: true);
+                    var closure = closures[monster.ModelResource];
+                    bool Found(Node node) => node is Node3D model && SourceModelLoader.HasExactLoadedSource(model, monster.ModelPath, closure) || node.GetChildren().Any(Found);
+                    if (!Found(actor) || actor.SourceMeshCount < 1) throw new InvalidDataException("combat_monster_native_closure_missing");
+                    actor.TrainingClipLength("idle"); actor.TrainingClipLength("death");
+                    var label = new Label3D { Name = "ServerMonsterName", Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
+                        FontSize = 32, PixelSize = .007f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
+                        RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 8, Position = new(0, .08f, -1.12f) };
+                    actor.AddChild(label); actors.Add(monster.EntityId, (monster.Generation, actor, label));
+                }
+                // Protect publication even if a scene callback retired this view.
+                if (CurrentCombatViewBinding() != current || !ReferenceEquals(_combatProjection.Frame, frame)) return;
+                ReleaseCombatNativeActors(); _combatRoot = candidate; candidate = null;
+                foreach (var pair in actors) _combatActors.Add(pair.Key, pair.Value);
+            }
+            foreach (var monster in frame.Monsters)
+            {
+                var shown = _combatActors[monster.EntityId];
+                // Snapshot-only reconciliation uses the terminal original death
+                // pose, rather than replaying an old kill on reconnect/poll.
+                shown.Actor.UpdateState(_map.RenderActorPosition(monster.Position), false, shown.Actor.Dead, snap: true);
+                if (shown.Actor.Dead == monster.Alive) shown.Actor.ReconcileActiveSkillLife(!monster.Alive);
+                // No SetSourceHeading/FacePoint: the current wire has no heading.
+                SetCombatMonsterLabel(monster, shown.Label);
+            }
+            _combatRoot!.Name = "ServerCombatTestMonsters"; _combatRoot.Visible = true; CombatTestDiagnostic = "ready";
+        }
+        catch (Exception error)
+        {
+            if (CurrentCombatViewBinding() == current)
+            {
+                ReleaseCombatNativeActors(); CombatTestDiagnostic = "original_monster_assets_failed";
+                Phase = "failed"; if (_held is not null) _held.Visible = false;
+                Changed?.Invoke(Phase, "原怪物资源加载失败。可重试、使用测试恢复返城，或按 Esc 返回角色列表");
+                GD.PrintErr("COMBAT_TEST_MONSTER_PRESENTATION_FAILED " + error.GetType().Name + " " + error.Message);
+            }
+        }
+        finally { if (candidate is not null) ReleaseScene(candidate); }
+    }
+    private void SetCombatMonsterLabel(CombatTestMonsterPresentation monster, Label3D label)
+    {
+        bool selected = _combatProjection.Selected?.EntityId == monster.EntityId && monster.Alive;
+        label.Text = $"{monster.Name} · {monster.Level}级\n气血 {monster.Hp}/{monster.MaxHp}" +
+            (monster.Alive ? selected ? " · 已选中" : "" : " · 已击倒");
+        label.Modulate = !monster.Alive ? Colors.LightGray : selected ? Colors.Gold : Colors.LightGreen;
+    }
+    internal bool SelectCombatTestTarget(CombatTestTargetRef? target)
+    {
+        if (!CombatTestActorsReady || CurrentCombatViewBinding() is not { } current || !_combatProjection.Select(current, target)) return false;
+        foreach (var monster in _combatProjection.Frame!.Monsters) SetCombatMonsterLabel(monster, _combatActors[monster.EntityId].Label);
+        return true;
+    }
+    // NEW screen-space mesh-bounds hit testing. This is not Unity's original
+    // physics collider selection, source sfx_ty1003 ring, or second-click attack.
+    internal bool TryHitCombatTest(Vector2 screen, out CombatTestTargetRef target)
+    {
+        target = null!;
+        if (!CombatTestActorsReady || !screen.IsFinite() || _camera is null) return false;
+        float closest = float.PositiveInfinity;
+        foreach (var monster in _combatProjection.Frame!.Monsters)
+        {
+            if (!monster.Alive || !TryCombatScreenBounds(_combatActors[monster.EntityId].Actor, out var bounds) || !bounds.Grow(6).HasPoint(screen)) continue;
+            float distance = bounds.GetCenter().DistanceSquaredTo(screen);
+            if (distance >= closest) continue;
+            var observed = _combatProjection.Target(monster.EntityId); if (observed is null) continue;
+            closest = distance; target = observed;
+        }
+        return target is not null;
+    }
+    internal Vector2? CombatTestTargetScreenPoint(long entityId) => CombatTestActorsReady && _combatActors.TryGetValue(entityId, out var shown) &&
+        TryCombatScreenBounds(shown.Actor, out var bounds) ? bounds.GetCenter() : null;
+    private bool TryCombatScreenBounds(ActorView actor, out Rect2 bounds)
+    {
+        bounds = default; if (_camera is null) return false;
+        var camera = _camera; Vector2 minimum = new(float.PositiveInfinity, float.PositiveInfinity), maximum = new(float.NegativeInfinity, float.NegativeInfinity); bool found = false;
+        void Visit(Node node)
+        {
+            if (node is MeshInstance3D mesh && mesh.IsVisibleInTree())
+            {
+                var box = mesh.GetAabb();
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 world = mesh.GlobalTransform * box.GetEndpoint(i); if (camera.IsPositionBehind(world)) continue;
+                    Vector2 point = camera.UnprojectPosition(world); if (!point.IsFinite()) continue;
+                    minimum = minimum.Min(point); maximum = maximum.Max(point); found = true;
+                }
+            }
+            foreach (Node child in node.GetChildren()) Visit(child);
+        }
+        Visit(actor); if (!found) return false;
+        bounds = new Rect2(minimum, maximum - minimum); return bounds.Size.X > 0 && bounds.Size.Y > 0;
+    }
+    private static Dictionary<string, IReadOnlyList<(string Name, int Bytes, string Hash)>> VerifyCombatModelClosuresAt(CombatTestMonsterFrame frame, string project)
+    {
+        _ = AssetFile.Read(project, TrainingAssets.Font[6..], CancellationToken.None);
+        using var manifest = JsonDocument.Parse(AssetFile.Read(project, "assets/characters/manifest.json", CancellationToken.None, 16 * 1024 * 1024));
+        var allowed = manifest.RootElement.GetProperty("models").EnumerateArray().Select(m => m.GetProperty("scene").GetString()).ToHashSet(StringComparer.Ordinal);
+        var result = new Dictionary<string, IReadOnlyList<(string Name, int Bytes, string Hash)>>(StringComparer.Ordinal);
+        foreach (var monster in frame.Monsters)
+        {
+            if (!allowed.Contains(monster.ModelPath)) throw new InvalidDataException("combat_monster_original_manifest_entry_missing");
+            string relative = "assets/characters/", name = monster.ModelResource;
+            byte[] gltf = AssetFile.Read(project, relative + name + ".gltf", CancellationToken.None);
+            byte[] binary = AssetFile.Read(project, relative + name + ".bin", CancellationToken.None);
+            using var document = JsonDocument.Parse(gltf); var root = document.RootElement;
+            var buffers = root.GetProperty("buffers");
+            if (buffers.GetArrayLength() != 1 || buffers[0].GetProperty("uri").GetString() != name + ".bin" ||
+                buffers[0].GetProperty("byteLength").GetInt32() != binary.Length) throw new InvalidDataException("combat_monster_original_buffer_missing");
+            var clips = root.GetProperty("animations").EnumerateArray().Select(a => a.GetProperty("name").GetString()).ToHashSet();
+            if (!clips.Contains("idle") || !clips.Contains("death")) throw new InvalidDataException("combat_monster_original_life_clip_missing");
+            // The legacy HasExactLoadedSource API checks loaded path closure, not
+            // historical hashes. Original bytes are separately pinned in QA.
+            var files = new List<(string Name, int Bytes, string Hash)> { (name + ".gltf", gltf.Length, ""), (name + ".bin", binary.Length, "") };
+            foreach (var image in root.GetProperty("images").EnumerateArray())
+            {
+                string uri = image.GetProperty("uri").GetString() ?? "";
+                if (!Regex.IsMatch(uri, "^textures/[0-9a-f]{16}\\.png$", RegexOptions.CultureInvariant)) throw new InvalidDataException("combat_monster_original_texture_path");
+                if (files.Any(f => f.Name == uri)) continue;
+                files.Add((uri, AssetFile.Read(project, relative + uri, CancellationToken.None).Length, ""));
+            }
+            result.Add(name, files.AsReadOnly());
+        }
+        return result;
+    }
+}

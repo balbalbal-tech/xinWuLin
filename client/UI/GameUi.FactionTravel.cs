@@ -35,7 +35,7 @@ public partial class GameUi
             "少林场景未能载入。可以重试，或按本次已保存的旅程返回出发地（NEW临时恢复规则）。" :
             "地图未能载入。请修复资源后重试，或返回角色列表。", options);
     }
-    private void RenderFactionTravel(string npc, string actor, string text, IReadOnlyList<(string Text, string Name, Action Action)> options)
+    private void RenderFactionTravel(string npc, string actor, string text, IReadOnlyList<(string Text, string Name, Action Action)> options,bool exclusiveTextureLifetime=false)
     {
         if (Page != "adventure") return;
         long epoch = ++_factionTravelUiEpoch; FactionTravelText = text;
@@ -43,7 +43,7 @@ public partial class GameUi
         _factionTravelRendering = true;
         try
         {
-            var panel = OpenRetainedPanel("LegacyNpcMainWindow", "faction-travel"); panel.Bind("$bgBtn", () => { });
+            var panel = OpenRetainedPanel("LegacyNpcMainWindow", "faction-travel",exclusiveTextureLifetime:exclusiveTextureLifetime); panel.Bind("$bgBtn", () => { });
             var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("travel_source_grid");
             var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("travel_source_option"); template.Visible = false;
             var rich = panel.SetRichText("$connectLbl", GsText(text), npc, actor);

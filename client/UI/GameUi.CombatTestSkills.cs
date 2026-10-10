@@ -176,7 +176,7 @@ public partial class GameUi
         TextIn(page,"$SpellDesc",CombatTestExecutionText(skill)+"\n武器要求："+skill.WeaponRequirement);
         TextIn(page,"$SpellDetail",$"门派{skill.Faction} · 路线{skill.Route}\n"+
             (skill.Supported ? "NEW单次物理代理；未接原连招、飞弹、持续效果。\n" : "不可施放："+skill.UnavailableCode+"\n")+
-            $"原表现覆盖：{skill.VisualCoverage}\n"+(CombatTestKnownIcon(skill) is null ? "原图标映射未确认，当前只显示真实技能名。\n" : "")+
+            $"服务器资料标记：{skill.VisualCoverage}\n当前重建客户端攻击/特效尚未绑定。\n"+(CombatTestKnownIcon(skill) is null ? "原图标映射未确认，当前只显示真实技能名。\n" : "")+
             "点已学等级，再点原九槽绑定。绑定仅本次会话；回城/重选需重绑。");
         ReflowOrdinarySkillDetails(panel,page);
     }

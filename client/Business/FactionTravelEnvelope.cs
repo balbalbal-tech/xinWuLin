@@ -46,7 +46,7 @@ internal static class FactionTravelEnvelope
         if (s.CharacterId == 0 || s.Generation < 1 || s.PlayerRevision is < 1 or > 1_000_000_000 || s.ActorRevision < 1 ||
             s.Policy != FactionTravelContract.Policy || s.Code is null || s.Phase is not ("disabled" or "loading" or "ready" or "reconnect") ||
             s.Enabled == (s.Phase == "disabled") || !AdventureMapProfiles.Matches(s.GsMap, s.ClientMap, s.ProfileId, s.ProfileRevision, s.NavigationSha256) ||
-            s.ProfileSemanticSha256 != (s.GsMap == 100 ? FactionTravelContract.QuanzhouSemanticSha256 : FactionTravelContract.ShaolinSemanticSha256) ||
+            s.ProfileSemanticSha256 != (s.GsMap == 100 ? FactionTravelContract.QuanzhouSemanticSha256 : s.GsMap == 105 ? AdventureMapProfiles.CombatTestSemanticSha256 : FactionTravelContract.ShaolinSemanticSha256) ||
             !Hex(s.MovementSession, 32) || s.MapEpoch != (s.LastReceiptSha256 == "" ? "initial" : s.LastReceiptSha256) ||
             s.MapLoadToken != "" && !Hex(s.MapLoadToken, 64) || s.Phase == "loading" && !Hex(s.MapLoadToken, 64) ||
             s.JourneyId != "" && !Hex(s.JourneyId, 32) || s.LastOperationId != "" && !Hex(s.LastOperationId, 32) ||

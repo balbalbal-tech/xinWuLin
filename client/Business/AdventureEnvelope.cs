@@ -138,6 +138,7 @@ internal static class AdventureEnvelope
     }
     private static bool NpcsWithinMapBudget(int gsMap, IReadOnlyList<AdventureVisibleNpc> npcs, bool combatTest)
     {
+        if (gsMap == 105) return combatTest && npcs.Count == 0;
         if (gsMap == 204) return npcs.Count <= 3;
         if (gsMap != 100) return false;
         int tests = npcs.Count(n => n is not null && n.Key == CombatTestContract.NpcKey);

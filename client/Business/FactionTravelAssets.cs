@@ -26,6 +26,7 @@ internal static class FactionTravelAssets
         });
     internal static string VerifyMap(string project, AdventureMapProfile profile, CancellationToken stop)
     {
+        if (profile == AdventureMapProfiles.CombatTest) return CombatTestMapAssets.VerifyMap(project, stop);
         if (profile == AdventureMapProfiles.Quanzhou) return StationAssets.Verify(project, stop).MapPath;
         if (profile != AdventureMapProfiles.Shaolin) throw new InvalidDataException("travel_unknown_map");
         string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
@@ -53,6 +54,7 @@ internal static class FactionTravelAssets
     }
     internal static void VerifyNpcs(string project, int gsMap, CancellationToken stop)
     {
+        if (gsMap == 105) return; // No ordinary NPCs; server CombatTest snapshot owns monsters.
         string[] models = gsMap switch { 100 => ["npc_10041"], 204 => ["npc_10018", "npc_10048", "npc_10052"], _ => throw new InvalidDataException("travel_unknown_map") };
         foreach (string model in models) VerifyModel(project, model, stop);
     }

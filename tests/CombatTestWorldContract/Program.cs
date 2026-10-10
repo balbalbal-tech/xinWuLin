@@ -91,3 +91,31 @@ Check(!DecodeJson(wrongShape),"full_decoder_extra_world_field_rejected");
 Check(Decode(testWorld with{Npcs=[]},out _),"shape_can_describe_missing_npc_native_ready_must_separately_reject");
 Check(Decode(valid with{Movement=movement with{Session=new string('9',32)}},out _),"decoder_session_shape_is_not_current_session_authority");
 Console.WriteLine("COMBAT_TEST_WORLD_DECODER_PASS "+checks);
+
+// NEW C finite GS105 profile and full World/Travel decoder boundaries. These
+// synthetic DTOs do not establish a current network owner or native Ready.
+var fieldProfile=AdventureMapProfiles.CombatTest;
+var fieldPosition=new Vec3((float)fieldProfile.AnchorX,0,(float)fieldProfile.AnchorZ);
+var fieldMovement=movement with{GsMap=105,ClientMap=10008,PolicyId=fieldProfile.Policy,PolicyVersion=fieldProfile.Version,
+ NavigationSha256=fieldProfile.NavigationHash,XQ16=1000L*65536,YQ16=1000L*65536,Position=fieldPosition,Destination=fieldPosition};
+var fieldWorld=testWorld with{GsMap=105,ClientMap=10008,PolicyId=fieldProfile.Policy,PolicyVersion=fieldProfile.Version,
+ NavigationSha256=fieldProfile.NavigationHash,MapName=fieldProfile.Name,Movement=fieldMovement,Npcs=[]};
+Check(Decode(fieldWorld,out var decodedField)&&decodedField.Npcs.Count==0,"field_exact_policy_and_finite_profile_accept_zero_ordinary_npcs");
+Check(!Decode(fieldWorld with{CombatTestPolicy=null},out _),"ordinary_world_cannot_use_test_field_profile");
+Check(!Decode(fieldWorld with{CombatTestPolicy="unknown"},out _),"unknown_policy_cannot_use_field_profile");
+Check(!Decode(fieldWorld with{Npcs=[npc]},out _),"town_test_npc_not_allowed_in_field");
+Check(!Decode(fieldWorld with{Npcs=[yesou]},out _),"ordinary_npc_not_allowed_in_field");
+Check(!Decode(fieldWorld with{ClientMap=10025},out _),"field_client_map_binding_rejected");
+Check(!Decode(fieldWorld with{Movement=fieldMovement with{XQ16=1001L*65536}},out _),"field_projection_mismatch_rejected");
+Check(AdventureMapProfiles.Find(105,10008)==fieldProfile&&AdventureMapProfiles.Find(105,10025) is null,"finite_field_profile_does_not_alias_town");
+string fieldEpoch=new('c',64);
+var fieldTravel=new FactionTravelState{CharacterId=7,Generation=2,ActorRevision=2,PlayerRevision=3,Saved=true,Enabled=true,Phase="loading",GsMap=105,ClientMap=10008,
+ MovementSession=fieldMovement.Session,MapEpoch=fieldEpoch,LastReceiptSha256=fieldEpoch,MapLoadToken=new string('d',64),
+ ProfileId=fieldProfile.Policy,ProfileRevision=fieldProfile.Version,NavigationSha256=fieldProfile.NavigationHash,
+ ProfileSemanticSha256=AdventureMapProfiles.CombatTestSemanticSha256};
+Check(FactionTravelEnvelope.StateValid(fieldTravel),"field_loading_semantic_and_receipt_shape");
+Check(FactionTravelEnvelope.StateValid(fieldTravel with{Phase="ready"}),"field_ready_semantic_shape_is_not_native_ready_authority");
+Check(!FactionTravelEnvelope.StateValid(fieldTravel with{ProfileSemanticSha256=FactionTravelContract.QuanzhouSemanticSha256}),"field_rejects_town_semantic_hash");
+Check(!FactionTravelEnvelope.StateValid(fieldTravel with{LastReceiptSha256=new string('e',64)}),"field_map_epoch_must_equal_current_receipt_hash");
+Check(!FactionTravelEnvelope.StateValid(fieldTravel with{Away=true}),"field_does_not_impersonate_ordinary_shaolin_away_journal");
+Console.WriteLine("COMBAT_TEST_C_WORLD_DECODER_PASS "+checks);

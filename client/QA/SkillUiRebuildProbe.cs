@@ -143,7 +143,15 @@ public partial class SkillUiRebuildProbe : Node
         foreach(string name in new[]{"GameUi.CombatTestSkills.cs","GameUi.CombatTestSkillHud.cs","GameUi.OrdinaryCombat.cs"})
         {
             string path=ProjectSettings.GlobalizePath("res://UI/"+name);
-            var d=reader.Documents.Select(h=>reader.GetDocument(h)).Single(d=>reader.GetString(d.Name)==path);
+            // A verified binary may run from an identical copied resource tree.
+            // Keep one exact project-relative document identity and compare its
+            // compiler-embedded digest against the current source bytes below.
+            string relative="client/UI/"+name;
+            var d=reader.Documents.Select(h=>reader.GetDocument(h)).Single(d=>
+            {
+                string compiled=reader.GetString(d.Name).Replace('\\','/');
+                return compiled==relative||compiled.EndsWith("/"+relative,StringComparison.Ordinal);
+            });
             Check(reader.GetGuid(d.HashAlgorithm)==new Guid("8829d00f-11b8-4213-878b-770e8597ac16"),"pdb_sha256_"+name);
             byte[] digest=SHA256.HashData(File.ReadAllBytes(path));Check(digest.SequenceEqual(reader.GetBlobBytes(d.Hash)),"pdb_direct_production_source_"+name);
             result.Add(new{path="client/UI/"+name,sha256=Convert.ToHexString(digest).ToLowerInvariant()});

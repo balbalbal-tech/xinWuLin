@@ -395,7 +395,7 @@ public partial class BusinessMain : Node
         }
     }
     public override void _Input(InputEvent e)
-    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
+    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })

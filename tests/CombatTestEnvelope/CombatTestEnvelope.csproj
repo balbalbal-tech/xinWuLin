@@ -9,8 +9,10 @@
 <Compile Include="../../client/Business/AdventureMapProfiles.cs" Link="Production/AdventureMapProfiles.cs" />
 <Compile Include="../../client/Business/CityTourNpcAssets.cs" Link="Production/CityTourNpcAssets.cs" />
 <Compile Include="../../client/Business/StarterTownNpcAssets.cs" Link="Production/StarterTownNpcAssets.cs" />
+<Compile Include="../../client/Business/CombatTestMapAssets.cs" Link="Production/CombatTestMapAssets.cs" />
 <Compile Include="../../client/Business/FactionTravelAssets.cs" Link="Production/FactionTravelAssets.cs" />
 <Compile Include="../../client/Business/StationAssets.cs" Link="Production/StationAssets.cs" />
-<Compile Include="../../client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
+<Compile Include="../../client/World/SourceGroundSampler.cs" Link="Production/SourceGroundSampler.cs" />
+    <Compile Include="../../client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
 </ItemGroup>
 </Project>

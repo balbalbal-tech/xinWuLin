@@ -53,6 +53,7 @@ internal partial class AdventureView : Node3D
         world.Npcs.All(n => _npcs.TryGetValue(n.Key, out var native) && native.NativePresentation && native.SourceMeshCount > 0 &&
             native.ModelPath == "res://assets/characters/" + n.ModelResource + ".gltf") &&
         (movement.GsMap == 100 ? _npcs.ContainsKey(CombatTestWorldContract.RequiredTownNpc(world.CombatTestPolicy)) :
+            movement.GsMap == 105 ? CombatTestWorldContract.Enabled(world.CombatTestPolicy) && world.Npcs.Count == 0 && CombatTestActorsReady :
             movement.GsMap == 204 && _npcs.ContainsKey(FactionTravelAssets.ReturnKey) && _npcs.ContainsKey(FactionTravelAssets.XuanciKey));
 
     internal void Apply(BusinessActorState actor, AdventureMovementState state, long authentication, string mapEpoch = "")
@@ -105,7 +106,7 @@ internal partial class AdventureView : Node3D
             stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
             _held = candidate; candidate = null; _map = map; _player = player; _camera = camera;
             MountStaticTransfers(mapAssets.Transfers, key.GsMap, key.ClientMap);
-            _held.Name = "AdventureMap" + key.ClientMap; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors(); SyncStarterTraining(); SyncNoviceHunting();
+            _held.Name = "AdventureMap" + key.ClientMap; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors(); SyncStarterTraining(); SyncNoviceHunting(); SyncCombatTestActors();
             Changed?.Invoke(Phase, profile.Name + " · 点击地面寻路行走；Esc 返回角色列表");
         }
         catch (OperationCanceledException) { }
@@ -143,7 +144,7 @@ internal partial class AdventureView : Node3D
     {
         if (_latest is not { } movement || !AdventureMapProfiles.Matches(world, movement) || world.Movement is not { } observed || observed.Session != movement.Session) return;
         _world = world; _self = world.Self;
-        try { ApplyPosition(); SyncWorldActors(); }
+        try { ApplyPosition(); SyncWorldActors(); SyncCombatTestActors(); }
         catch (Exception error)
         {
             DropHeld(); Phase = "failed";
@@ -217,6 +218,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        ClearCombatTestActors();
         _npcAudio?.StopNpcInteraction();
         ClearStaticTransfers();
         _pathMovement?.Invalidate("view_retired");DetachPathMovement(); ClearPathAuthorityRecovery();_pathPresentationBinding=null;_pathResetCursor=null;_pathFatalPose=null;

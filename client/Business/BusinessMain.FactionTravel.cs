@@ -234,6 +234,7 @@ public partial class BusinessMain
         {
             _travelGameplayStarted = true;
             if (state.GsMap == 100) { RequestStarterStoryState(); RequestOrdinaryGrowthState(); RequestOrdinaryCombatState(); RequestEvents(); }
+            else if(state.GsMap==105) _ui.SetAdventureNotice("泉州府西测试场 · 怪物、伤害与资源均由服务器确认；可随时请求返回泉州");
             else _ui.SetAdventureNotice("少林 · 可自由行走；净圆提供返回本次出发地（NEW临时规则）。后续任务尚未开放");
         }
     }
@@ -290,8 +291,12 @@ public partial class BusinessMain
     }
     private static bool IsFactionTravelColdFailure(string code) => code is "cold_reload_required" or "business_cold_reload_required";
     private static bool IsFactionTravelOwnerLost(string code) => code is "not_selected" or "session_expired_or_revoked" or "authentication_required";
-    private void ShowFactionTravelLoadFailure(FactionTravelState state) => _ui.ShowFactionTravelLoadFailure(state.RecoveryReturnAllowed,
-        $"{_connectionGeneration}:{_authenticationGeneration}:{state.CharacterId}:{state.Generation}:{state.MovementSession}:{state.MapEpoch}:{_adventure.LoadEpoch}");
+    private void ShowFactionTravelLoadFailure(FactionTravelState state)
+    {
+        string binding=$"{_connectionGeneration}:{_authenticationGeneration}:{state.CharacterId}:{state.Generation}:{state.MovementSession}:{state.MapEpoch}:{_adventure.LoadEpoch}";
+        if(state.GsMap==105&&CombatTestMapScopeCurrent)_ui.ShowCombatTestMapFailure(binding);
+        else _ui.ShowFactionTravelLoadFailure(state.RecoveryReturnAllowed,binding);
+    }
     private bool HandleFactionTravelConnectionFailure(Packet packet)
     {
         // Recovery-only Host replies are connection-level ActionResults, including

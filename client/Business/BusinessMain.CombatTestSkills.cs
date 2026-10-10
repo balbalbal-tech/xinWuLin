@@ -1,0 +1,98 @@
+using Godot;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+public partial class BusinessMain
+{
+    private readonly CombatTestSkillPageBuffer _combatTestSkillPages = new();
+    private readonly Dictionary<int, CombatTestSkillView> _combatTestLearnedById = [];
+    private long _combatTestSkillGateSequence, _combatTestSkillClockAt, _combatTestSkillServerTime;
+    private string _combatTestSkillAcceptedSession = "";
+    private string _combatTestSkillClockEpoch = "", _combatTestSkillAppliedHash = "", _combatTestSkillAppliedCatalog = "", _combatTestSkillAppliedOwner = "";
+    private long _combatTestSkillAppliedRevision = -1;
+    private bool _combatTestSkillSaved, _combatTestSkillIntentResolved;
+    private void InitializeCombatTestSkillUi()
+    {
+        _ui.CombatTestSkillCastRequested += (skill, level) =>
+        {
+            string? before = _pendingCombatTest;
+            CastCombatTestSkill(skill, level);
+            // A controller-side recheck may reject a just-clicked local intent
+            // without sending a packet. It must not strand the UI's one-shot latch.
+            if (_pendingCombatTest is null || _pendingCombatTest == before) _combatTestSkillIntentResolved = true;
+        };
+    }
+    private void ResetCombatTestSkillUi()
+    {
+        _combatTestSkillPages.Clear(); _combatTestLearnedById.Clear(); _combatTestSkillGateSequence = _combatTestSkillClockAt = _combatTestSkillServerTime = 0;
+        _combatTestSkillClockEpoch = _combatTestSkillAppliedHash = _combatTestSkillAppliedCatalog = _combatTestSkillAppliedOwner = ""; _combatTestSkillAppliedRevision = -1;
+        _combatTestSkillSaved = _combatTestSkillIntentResolved = false; _combatTestSkillAcceptedSession = ""; if(CombatTestUiAlive)_ui.ResetCombatTestSkills();
+    }
+    private CombatTestSkillView? FindCombatTestLearnedSkill(int id) => _combatTestSkillSaved && _combatTestSkillAcceptedSession == _adventureMovement?.Session && _combatTestSkillPages.Complete is not null
+        ? _combatTestLearnedById.GetValueOrDefault(id) : null;
+    private void ObserveCombatTestSkillState(CombatTestState state, bool saved, bool intentResolved)
+    {
+        if (!state.Enabled) { ResetCombatTestSkillUi(); return; }
+        string session = _adventureMovement?.Session ?? "";
+        _combatTestSkillSaved = saved; _combatTestSkillIntentResolved |= intentResolved;
+        if (state.Combat is {} combat && (_combatTestSkillClockEpoch != combat.Epoch || combat.ServerTimeMs > _combatTestSkillServerTime))
+        { _combatTestSkillClockEpoch = combat.Epoch; _combatTestSkillServerTime = combat.ServerTimeMs; _combatTestSkillClockAt = checked((long)Time.GetTicksMsec()); }
+        var page = new CombatTestSkillPage(state.CharacterId, state.Generation, session, state.SkillCatalogSha256, state.LearnedSkillsSha256,
+            state.SkillPage, state.SkillPageCount, state.LearnedSkillCount, state.Skills.Select(ToCombatTestSkillView).ToArray());
+        if (!_combatTestSkillPages.Observe(page))
+        { _combatTestSkillSaved = false; _ui.SuspendCombatTestSkills(); _ui.SetAdventureNotice("测试技能分页校验失败，等待服务器重新同步。", true); return; }
+        _combatTestSkillAcceptedSession = session;
+        if (!saved || _combatTestSkillPages.Complete is null)
+        {
+            _ui.SuspendCombatTestSkills();
+            if (saved) _ui.SetAdventureNotice($"正在同步服务器已学技能：{_combatTestSkillPages.ReceivedPages}/{_combatTestSkillPages.ExpectedPages}页。未完整同步前不会开放施放。");
+            return;
+        }
+        ApplyCombatTestSkillBook(state, session);
+    }
+    private static CombatTestSkillView ToCombatTestSkillView(Jianxia2.Shared.CombatTestSkillSnapshot skill) => new(skill.SkillId, skill.Name,
+        skill.Faction, skill.Route, skill.Level, skill.MaxLevel, skill.Executable && skill.ExecutionKind == "test-proxy-single-impact", skill.Executable && skill.ExecutionKind != "test-proxy-single-impact" ? "execution_contract_unknown:" + skill.ExecutionKind : skill.UnavailableCode,
+        CombatTestWeaponRequirement(skill.WeaponRequirement), skill.SourceClientSkillId ?? 0, skill.Type == 3,
+        Math.Max(1, skill.Level), skill.WeaponRequirement, skill.ExecutionKind, skill.VisualCoverage);
+    private static string CombatTestWeaponRequirement(int mask)
+    {
+        if (mask == -1) return "不限（原GS -1；测试规则）";
+        if (mask == 0) return "原GS掩码0，当前测试执行器拒绝";
+        var types = Enumerable.Range(0, 16).Where(t => (mask & (1 << t)) != 0).Select(t => t == 15 ? "空手" : "类别" + t);
+        return string.Join(" / ", types) + $"（GS {mask}；NEW按类别位检查）";
+    }
+    private void ApplyCombatTestSkillBook(CombatTestState state, string session)
+    {
+        if (_combatTestSkillPages.Complete is not {} skills) return;
+        string owner = $"{state.CharacterId}:{state.Generation}:{session}";
+        if (_combatTestSkillAppliedOwner == owner && _combatTestSkillAppliedHash == state.LearnedSkillsSha256 && _combatTestSkillAppliedCatalog == state.SkillCatalogSha256 && _combatTestSkillAppliedRevision == state.Revision) return;
+        var snapshot = new CombatTestSkillBookSnapshot(state.CharacterId, state.Generation, state.Revision, session, _combatTestSkillSaved, 0, skills);
+        if (_ui.ObserveCombatTestSkills(snapshot))
+        {
+            _combatTestLearnedById.Clear(); foreach (var skill in skills) _combatTestLearnedById.Add(skill.SkillId, skill);
+            _combatTestSkillAppliedOwner = owner; _combatTestSkillAppliedHash = state.LearnedSkillsSha256; _combatTestSkillAppliedCatalog = state.SkillCatalogSha256; _combatTestSkillAppliedRevision = state.Revision;
+        }
+        else { _combatTestSkillSaved = false; _ui.SuspendCombatTestSkills(); }
+    }
+    private void ProcessCombatTestSkillUi()
+    {
+        if (_combatTestState is not { Enabled: true } state || !_combatTestSkillSaved || !_inAdventure || !_authenticated || _leaving || _combatTestSkillAcceptedSession != _adventureMovement?.Session)
+        { if (_ui.CombatTestSkillsAvailable) _ui.SuspendCombatTestSkills(); return; }
+        if (_combatTestSkillPages.Complete is null)
+        {
+            if (_pendingCombatTest is null && _combatTestSkillPages.NextMissingPage is >= 0 and var next) RequestCombatTestState(next);
+            return;
+        }
+        ApplyCombatTestSkillBook(state, _adventureMovement?.Session ?? "");
+        long elapsed = Math.Max(0, checked((long)Time.GetTicksMsec()) - _combatTestSkillClockAt);
+        long remaining = state.Combat is {} combat ? Math.Max(0, combat.CooldownUntilMs - combat.ServerTimeMs - elapsed) : 0;
+        var gates = _ui.CombatTestSkillBindings.OfType<CombatTestSkillBinding>().Select(b => b.SkillId).Distinct().Where(_combatTestLearnedById.ContainsKey).Select(id => _combatTestLearnedById[id]).Select(skill =>
+        {
+            bool canCast = CanCastCombatTestSkill(skill.SkillId, skill.MaximumExecutableLevel, out string reason);
+            if (string.IsNullOrWhiteSpace(reason)) reason = canCast ? "点击施放，仍由服务器验证" : "等待当前战斗状态同步";
+            return new CombatTestSkillGate(skill.SkillId, canCast, reason, remaining, Math.Max(remaining, state.CombatCooldownMs));
+        }).ToArray();
+        if (_ui.UpdateCombatTestSkillGates(state.Revision, ++_combatTestSkillGateSequence, gates, _combatTestSkillIntentResolved)) _combatTestSkillIntentResolved = false;
+        _ui.RefreshCombatTestSkillsHud();
+    }
+}

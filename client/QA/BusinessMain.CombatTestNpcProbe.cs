@@ -14,8 +14,8 @@ public partial class BusinessMain
     private void ProbeCheck(bool ok,string label){if(!ok)throw new InvalidOperationException(label);_combatProbeChecks.Add(label);GD.Print("CHECK "+label);}
     private async Task ProbeFrames(int n){for(int i=0;i<n;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);}
     private static CombatTestState ProbeState()=>new(){CharacterId=7,Generation=2,ActorRevision=3,PlayerRevision=4,Revision=0,Enabled=true,Level=1,Hp=100,MaxHp=100,
-        Map=100,SkillPageCount=1,SkillCatalogSha256=new string('a',64),LearnedSkillsSha256=new string('b',64),ItemCatalogSha256=new string('c',64),
-        InventoryFreeCells=60,InventoryMaximumWeight=1000,MenuToken=new string('d',32),MenuExpiresUnixMs=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()+30000,
+        Map=100,SkillPageCount=1,SkillCatalogSha256=new string('a',64),LearnedSkillsSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Array.Empty<byte>())).ToLowerInvariant(),ItemCatalogSha256=new string('c',64),
+        InventoryFreeCells=64,InventoryMaximumWeight=1000,MenuToken=new string('d',32),MenuExpiresUnixMs=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()+30000,
         Menu=CombatTestEnvelope.TownActions.Select(x=>new CombatTestMenuOption(x,x,true)).ToArray()};
     private void ProbeOwner()
     {
@@ -33,8 +33,8 @@ public partial class BusinessMain
         // Disabled travel is a synthetic control fixture. This does not claim
         // native Ready, real server selection or a tested scene resource load.
         _travelState=new(){CharacterId=7,Generation=2,Saved=true,Enabled=false,Phase="disabled",GsMap=100,ClientMap=10025,MovementSession=_adventureMovement.Session,
-            ProfileId=profile.Policy,ProfileRevision=profile.Version,NavigationSha256=profile.NavigationHash};
-        _combatTestState=ProbeState();_combatTestStateSession=_adventureMovement.Session;_combatTestSaved=true;
+            ProfileId=profile.Policy,ProfileRevision=profile.Version,NavigationSha256=profile.NavigationHash,ActorRevision=3,PlayerRevision=4,ProfileSemanticSha256=FactionTravelContract.QuanzhouSemanticSha256};
+        _combatTestState=ProbeState();_combatTestStateSession=_adventureMovement.Session;_combatTestStateMapEpoch=_travelState.MapEpoch;_combatTestStateViewEpoch=_adventure.LoadEpoch;_combatTestSaved=true;
     }
     private async Task<Packet> ProbeRead()
     {
@@ -90,7 +90,7 @@ public partial class BusinessMain
             ProbeCheck(_ui.CombatTestNpcOpen,"matched_open_builds_original_npc_panel");
             var panel=_ui.CombatTestNpcProbePanel;ProbeCheck(panel?.SourcePath=="Assets/Resources/NpcMainWindow.prefab","original_npc_prefab_identity");
             ProbeCheck(CombatTestEnvelope.TownActions.All(a=>_ui.CombatTestNpcProbeButtons(a).Length>0),"five_independent_original_option_widgets");
-            ProbeCheck(_ui.CombatTestNpcProbeButtons("travel-out").All(b=>b.Disabled),"unfinished_105_client_binding_keeps_fifth_option_disabled");
+            ProbeCheck(_ui.CombatTestNpcProbeButtons("travel-out").All(b=>!b.Disabled),"finite_105_client_profile_enables_explicit_fifth_option");
             _ui.ShowCombatTestNpcMenu(_combatTestState!,"NEW合成协议验收");ProbeCheck(ReferenceEquals(panel,_ui.CombatTestNpcProbePanel),"same_owner_poll_does_not_rebuild_private_atlas");
             int intents=0;_ui.CombatTestNpcActionRequested+=(_,_)=>intents++;
             var aliases=_ui.CombatTestNpcProbeButtons("level-60");foreach(var button in aliases)button.EmitSignal(Button.SignalName.Pressed);

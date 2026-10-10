@@ -8,7 +8,8 @@ public partial class GameUi
     public event Action<CombatTestState,string>? CombatTestNpcActionRequested;
     public event Action? CombatTestNpcCloseRequested;
     public long CombatTestNavigationRevision { get; private set; }
-    public bool CombatTestNpcOpen=>Page=="adventure"&&_modal.Visible&&_section=="combat-test-npc";
+    public bool CombatTestNpcOpen=>Page=="adventure"&&_section=="combat-test-npc"&&
+        _modal is{} modal&&GodotObject.IsInstanceValid(modal)&&!modal.IsQueuedForDeletion()&&ModalOpen;
     private CombatTestState? _combatTestNpcState;
     private SourcePrefabView? _combatTestNpcPanel;
     private readonly Dictionary<string,List<Button>> _combatTestNpcButtons=[];

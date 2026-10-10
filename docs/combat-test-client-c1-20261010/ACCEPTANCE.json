@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "dateUtc": "2026-10-10",
+  "status": "PASS_SCOPED_CHECKPOINT",
+  "baseCommit": "7e99e0501ec4a1f0312f58891394b9c61fd271e5",
+  "sourceFiles": "All 39 published source/project/scene bytes exactly match the executed checkpoint. Documentation is newly prepared. Existing Shared/server and previously published pure ItemGate remain unchanged.",
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "clientCompilerWallSeconds": 247.63,
+    "compiledHandwrittenSourceCount": 459,
+    "clientDllSha256": "bbffb0a4d5f3681029119407189e0fc5509e3dd865cf53141b2f4f7027343ef0",
+    "clientPdbSha256": "cd66721f8914dbd75ac450d182ba2c210f9d316a0427f210dc0c77b632672b7d",
+    "runtimeMvid": "1e5d7572-3155-43fc-9011-bec927568f4f",
+    "diskMvid": "1e5d7572-3155-43fc-9011-bec927568f4f",
+    "runtimeLoadKind": "godot-byte-loaded-mvid-verified"
+  },
+  "checksTotal": 2637,
+  "stages": [
+    {
+      "name": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0
+    },
+    {
+      "name": "envelope-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0
+    },
+    {
+      "name": "world-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0
+    },
+    {
+      "name": "envelope-test",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 104
+    },
+    {
+      "name": "world-test",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 104
+    },
+    {
+      "name": "lifecycle-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 32
+    },
+    {
+      "name": "npc-approach-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 171,
+      "groupChecks": {
+        "NPC_RING": 109,
+        "NPC_APPROACH": 62
+      }
+    },
+    {
+      "name": "npc-path-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 159,
+      "groupChecks": {
+        "NPC_PATH_BOUNDARY": 159
+      }
+    },
+    {
+      "name": "npc-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 30
+    },
+    {
+      "name": "monsters-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 57
+    },
+    {
+      "name": "recovery-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 23
+    },
+    {
+      "name": "skill-bridge-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 96
+    },
+    {
+      "name": "skill-ui-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 1861
+    }
+  ],
+  "verifiedScope": [
+    "Strict World/reply decoders with ordinary-mode positive and negative controls",
+    "Freshness and single-owner pending gates over actual outbound loopback frames with synthetic inbound server replies",
+    "Native NPC-modal and GameUi null/queued/freed lifecycle; controller caches still retire",
+    "Unmodified NPC ring, approach and path ownership regressions",
+    "Original NPC menu controls and delayed/replayed owner boundaries",
+    "Original map105 and five original models, synthetic authoritative snapshots, selection/generation retirement",
+    "Server-confirmed travel transition handling and dead/loading return admission using synthetic replies",
+    "Complete 26-page/1245-skill bridge and original skill panel/HUD model and pointer controls"
+  ],
+  "notVerified": [
+    "Authenticated production BusinessMain-to-Host full gameplay loop",
+    "Full Quanzhou map100 native Ready or actual head-label pixels",
+    "C2 original backpack equipment and potion controls",
+    "C2 original35/36 attack or impact adapters",
+    "Windows execution"
+  ],
+  "historicalFailuresRetained": [
+    "First combined compilation exceeded 600-second bound",
+    "Missing original character catalog caused first native model fixture failure",
+    "Recovery QA compared pre-serialization reference instead of admitted decoded state",
+    "Negative skill-gate notice exposed missing original prompt font",
+    "Relocated runtime invalidated a QA assumption that PDB absolute source path equals runtime directory",
+    "Original NPC approach exposed real uninitialized modal regression; fixed and original checks rerun"
+  ],
+  "integrity": {
+    "exactPdbSourceClosure": true,
+    "sameProducerForAllStages": true,
+    "fullInputHashesBeforeAndAfter": true,
+    "backgroundHashJoinedBeforePass": true,
+    "resourceGuardTriggered": false,
+    "kernelNoOwnedChildrenAtEnd": true,
+    "matchingLiveIdentitiesAtEnd": 0,
+    "forcedGC": false
+  },
+  "retainedEvidenceSha256": {
+    "result": "fd69fe6d2089102e233cb4342de8a09545960f3f87d685b1f9984e0341ae7e4d",
+    "buildBinding": "3ae64f9d833eb2154ef5f591860224e219c607fe2a45a2a374d3e0d0feb6d786",
+    "sourceBinding": "f60996415e8c68afff6b63a69e7254fbc6de05b3c4f3259aad59974ac02a0e7a"
+  }
+}
