@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "stages": [
+    {
+      "name": "host-metadata-before",
+      "status": "PASS",
+      "secondsIncludingCleanupAndIntegrity": 1.8685468780004157,
+      "activeSecondsBeforeCleanup": 1.1295275459997356,
+      "hardLimitSeconds": 180,
+      "peakOwnedRssBytes": 23863296,
+      "maxSamplingIntervalSeconds": 0.3625416549984948
+    },
+    {
+      "name": "client-metadata-before",
+      "status": "PASS",
+      "secondsIncludingCleanupAndIntegrity": 1.463892534000479,
+      "activeSecondsBeforeCleanup": 0.7628485869990982,
+      "hardLimitSeconds": 180,
+      "peakOwnedRssBytes": 41283584,
+      "maxSamplingIntervalSeconds": 0.3604606879998755
+    },
+    {
+      "name": "native-live",
+      "status": "PASS",
+      "secondsIncludingCleanupAndIntegrity": 73.99866760500117,
+      "activeSecondsBeforeCleanup": 73.24425444799999,
+      "hardLimitSeconds": 480,
+      "peakOwnedRssBytes": 2366685184,
+      "maxSamplingIntervalSeconds": 5.200070912000228
+    },
+    {
+      "name": "client-metadata-after",
+      "status": "PASS",
+      "secondsIncludingCleanupAndIntegrity": 1.668463973001053,
+      "activeSecondsBeforeCleanup": 0.8583355890004896,
+      "hardLimitSeconds": 180,
+      "peakOwnedRssBytes": 41283584,
+      "maxSamplingIntervalSeconds": 0.3894747770009417
+    },
+    {
+      "name": "host-metadata-after",
+      "status": "PASS",
+      "secondsIncludingCleanupAndIntegrity": 2.029757766998955,
+      "activeSecondsBeforeCleanup": 1.1706136069988133,
+      "hardLimitSeconds": 180,
+      "peakOwnedRssBytes": 22425600,
+      "maxSamplingIntervalSeconds": 0.3722022050005762
+    }
+  ],
+  "totalDurationSeconds": 205.19062262099942,
+  "liveStageActiveSeconds": 73.24425444799999,
+  "hostReadyObservedSecondsFromSpawn": 1.4454702990005899,
+  "hostExitObservedSecondsFromSpawn": 72.79537157099912,
+  "clientExitObservedSecondsFromHostSpawn": 73.18883118300073,
+  "bothExitedObservedSecondsAfterFirstStopFile": 0.6752722760011238,
+  "originalHostInternalStopDeadlineSeconds": 480,
+  "originalHostInternalDeadlineExactOrUpperBoundObserved": false,
+  "originalHostReadyPlus480IsOnlyReference": true,
+  "guards": {
+    "startMemMiB": 4096,
+    "startDiskMiB": 2048,
+    "runMemMiB": 2048,
+    "runDiskMiB": 1024,
+    "ownedRssMiB": 3072,
+    "cpuCount": 1,
+    "betweenStageSeconds": 30,
+    "metadataStageSeconds": 180,
+    "liveStageSeconds": 480,
+    "hostReadySeconds": 30,
+    "hostShutdownSeconds": 15,
+    "integrityIntervalSeconds": 10,
+    "resourceSamplingTargetSeconds": 0.25
+  },
+  "sourceBindingsFileCount": 3194,
+  "boundInputBytes": 510198012,
+  "allBoundInputsPrePeriodicPostMatched": true,
+  "samplingIsHardRealtime": false,
+  "noNewNumericalMovementOrVisualThresholdInvented": true
+}
