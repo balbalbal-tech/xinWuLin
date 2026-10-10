@@ -1,0 +1,66 @@
+{
+  "status": "NEW-independent-source-icons-checkpoint-PASS",
+  "revision": 2,
+  "sourceSha256": "b0fa7f268f6abfa2bb6f8a6921d70d7e4e348702ef6e3dd5c3c6168ab23ae002",
+  "qaSha256": "f7de2d08c3845104164e3bb336d7e136ac6df6680a22171d635f15f795eef8cd",
+  "runtimeAssemblySha256": "c545defdbfb2363d1fe4b78eaa6ed765f25db9c20d172dc48954759ae8974f0d",
+  "runtimePdbSha256": "e938907952d69cb7036e642f185830b85fb6db1704045f304d485e1e075f1c57",
+  "runtimeMvid": "ec83bcc7-d6d8-4ddc-a35f-0028bdc70355",
+  "diskMvid": "ec83bcc7-d6d8-4ddc-a35f-0028bdc70355",
+  "actualPdbDocuments": {
+    "UI/SourceIcons.cs": "b0fa7f268f6abfa2bb6f8a6921d70d7e4e348702ef6e3dd5c3c6168ab23ae002",
+    "QA/SourceIconsCheckpointProbe.cs": "f7de2d08c3845104164e3bb336d7e136ac6df6680a22171d635f15f795eef8cd"
+  },
+  "build": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "headless": {
+    "passed": true,
+    "exitCode": 0,
+    "checks": 3556,
+    "peakOwnedRssBytes": 403804160,
+    "sixNativeBaseObjects": 6,
+    "decodedUniquePixelBytes": 100663296,
+    "paddedIcons": 44,
+    "allSixImportedBranchesFalse": true,
+    "beforeNativeBytes": 21751714,
+    "afterNativeBytes": 122773694,
+    "deltaNativeBytes": 101021980
+  },
+  "claimLimits": {
+    "fullClient": false,
+    "liveHost": false,
+    "renderedScreenPixels": false,
+    "exactLegacyR15SourceRecovery": false,
+    "historicalPassInherited": false,
+    "loaderApiCallsMeasured": false,
+    "oldVersusNewRssABMeasured": false,
+    "repositoryPackagingRun": false
+  },
+  "originalAssets": {
+    "res://assets/ui/source/runtime-item-icons.json": "0863d0023ce6377bc00537c64c61265a92c310eea044510430b294f36b0a93bf",
+    "res://assets/ui/source/runtime-skill-ui.json": "e486762fff513d7fc0bb34ff35b725c63c27b4b2d383719a2ccb84dfb5022a3f",
+    "res://assets/ui/source/UI_Item_1_48766e6738.png": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+    "res://assets/ui/source/UI_Item_2_d95c5f0aa4.png": "d95c5f0aa4a71fc4df3cd3abc8bff90cc5e81e2fcc871443086c1d85b3e1872b",
+    "res://assets/ui/source/UI_Item_3_b3c11bbe84.png": "b3c11bbe8483735944a54cd3020569d38ed65d28e845d715ad237978dcc594f7",
+    "res://assets/ui/source/UI_Item_4_cf87ba3a63.png": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+    "res://assets/ui/source/UI_Item_d6c2b728b1.png": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+    "res://assets/ui/source/UI_Skill_2d6a19a9b3.png": "2d6a19a9b3f1b89d90ab7de5e0afc18fb0ade7580db0b0b13d5dea9ad0eae947",
+    "res://assets/ui/source_icons.png": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa"
+  },
+  "firstAttempt": {
+    "status": "preserved-failure",
+    "buildPassed": true,
+    "nullableWarningCount": 1,
+    "headlessExitCode": -6,
+    "headlessChecks": 0,
+    "causeObserved": "Default Godot user-data/log creation and Fontconfig cache directories were not writable before fixture startup. Revision 2 isolates writable HOME and XDG directories without changing system permissions or assets."
+  },
+  "toolchain": {
+    "dotnet": "8.0.425",
+    "godot": "4.6.3-stable-mono",
+    "platform": "Linux x86_64"
+  }
+}

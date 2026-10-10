@@ -1,0 +1,17 @@
+; NEW isolated recovery checkpoint. No legacy test result is inherited.
+config_version=5
+
+[application]
+config/name="SourceIcons NEW checkpoint"
+run/main_scene="res://QA/SourceIconsCheckpointProbe.tscn"
+
+[display]
+window/size/viewport_width=320
+window/size/viewport_height=180
+
+[dotnet]
+project/assembly_name="SourceIconsCheckpoint"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+
