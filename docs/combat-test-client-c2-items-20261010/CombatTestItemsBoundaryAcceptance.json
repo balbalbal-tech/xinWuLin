@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "title": "C2 inventory boundary acceptance",
+  "observedDateUtc": "2026-10-10",
+  "status": "PASS",
+  "scope": {
+    "syntheticOwner": true,
+    "syntheticWire": true,
+    "realTcpOutboundObserved": true,
+    "originalRetainedControlsObserved": true,
+    "realOriginalFiveModelsReady": true,
+    "realHost": false,
+    "authenticatedWorldReady": false,
+    "renderedPixelsReviewed": false
+  },
+  "runtime": {
+    "assertions": 273,
+    "cases": [
+      "case_01",
+      "case_02",
+      "case_03",
+      "case_04",
+      "case_05",
+      "case_06",
+      "case_07",
+      "case_08",
+      "case_09",
+      "case_10",
+      "case_11",
+      "case_12"
+    ],
+    "exitCode": 0,
+    "hardLogDiagnostics": 0,
+    "nativeCleanupComplete": true,
+    "finalOwnedChildren": 0,
+    "finalOrphanNodes": 0,
+    "activeAdventureLoads": 0,
+    "activeStationLoads": 0,
+    "nativeScenesCreated": 1,
+    "nativeScenesReleased": 1
+  },
+  "wireSummary": {
+    "completeFrames": 19,
+    "itemCommands": 13,
+    "compatibleSkillCommands": 1,
+    "explicitCombatTestReads": 4,
+    "quest283Reads": 1,
+    "postTimeoutObservedOpcodes": [
+      2450
+    ],
+    "postTimeoutMutationCount": 0,
+    "rawPayloadsIncluded": false
+  },
+  "independentEvidenceReview": {
+    "checks": 85,
+    "includedInRuntimeAssertionCount": false
+  },
+  "historicalFailure": {
+    "runtimeAssertions": 248,
+    "completedCases": 11,
+    "exitCode": -11,
+    "originalPacketCaptured": false,
+    "originalPacketOpcodeProven": false,
+    "nativeCrashRootCauseProven": false,
+    "originalFailurePreserved": true
+  },
+  "entry": {
+    "project": "client/Jianxia2.Client.csproj",
+    "scene": "res://QA/CombatTestItemsBoundaryProbe.tscn",
+    "catalog": "server-business/Online/CombatTestItems/Resources/catalog.json",
+    "catalogSha256": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+    "requiredEnvironment": [
+      "COMBAT_TEST_ITEMS_BOUNDARY_OUTPUT",
+      "COMBAT_TEST_ITEMS_CATALOG"
+    ],
+    "renderedEnvironment": "COMBAT_TEST_ITEMS_RENDERED unset or 0",
+    "dotnetSdk": "8.0.425",
+    "godot": "4.6.3 Mono"
+  },
+  "exactSourceInputs": [
+    {
+      "path": "client/QA/BusinessMain.CombatTestItemsBoundaryProbe.cs",
+      "sha256": "10cc5b06aebb042831fed7ab0def03ed19dd4aab415ac65341cda179b130718c"
+    },
+    {
+      "path": "client/QA/CombatTestItemsBoundaryProbe.cs",
+      "sha256": "922c8edc1f59c7d2aeaae8eaf217afad1b2696503e4f236a77d487032ec592e3"
+    },
+    {
+      "path": "client/QA/CombatTestItemsBoundaryProbe.tscn",
+      "sha256": "33901830108c0c494c7f6bbefe26f8c87891481b9ce012389296e19757abd6d8"
+    },
+    {
+      "path": "client/QA/GameUi.CombatTestItemsBoundaryProbe.cs",
+      "sha256": "fae5df7ec1b2ed43a6e0476428d8a7cedc334a0bb6ebad0f71c0d2f9fb7bc1bd"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestItems.cs",
+      "sha256": "2c1976d4d408161a1cbf707f29d6efa795cceaa80709d8bb6c9560e331dff032"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkillHooks.cs",
+      "sha256": "aa6f00fa929691a9f2e82a38f09e756583c013cc983c0e02e8cc8d28ee94c4ef"
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "sha256": "b3c7e6d3c2314cc02fb88a2d278979d472d4758a7ba2d5abfa32df3b9b255dd9"
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestItems.cs",
+      "sha256": "bc86cb2744555d1e74e70a82bf262323bce7cc1839628debe662b5508be913df"
+    }
+  ],
+  "separateAcceptance": {
+    "realHost": "Passed separately: 278 actual checks plus normal-stop durable JSON readback; see CombatTestItemsLiveAcceptance.json.",
+    "coldReconnectTested": false,
+    "hostColdOpenValidationTested": false,
+    "renderedPixels": "Not reviewed."
+  }
+}

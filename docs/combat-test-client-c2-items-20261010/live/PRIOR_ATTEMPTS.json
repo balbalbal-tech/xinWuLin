@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "attempts": [
+    {
+      "status": "ACTUAL_FAILED_FIRST_ATTEMPT_PRESERVED",
+      "resultAndReleaseSha256": "a20c75b9280cb6b685c4ecc5b1935d67343ec95bab75656c49dc670c62b7257c",
+      "checksPassedBeforeFailure": 74,
+      "operationActions": [
+        "level-60",
+        "learn-all-skills",
+        "grant-equipment",
+        "grant-potions",
+        "travel-out"
+      ],
+      "equipCastOrUsePotionSent": false,
+      "durableSaveAudit": "NOT_RUN_REQUIRES_SUCCESSFUL_NORMAL_STOP",
+      "coldReconnectTested": false,
+      "actualPixels": false,
+      "hostExitCode": 143,
+      "clientExitCode": 1,
+      "naturalReleaseBeforeCleanup": false,
+      "releasedUtc": "2026-10-10T19:52:18.857749+00:00",
+      "released": true,
+      "kernelNoChildren": true,
+      "automaticRestartOrIntentReplay": false,
+      "explanation": "QA selected a hidden lock button by an ambiguous alias; the original visible bag control was not found. Later QA revisions resolve the live direct button within the actual item binding.",
+      "metadataAfter": "NOT_RUN after failed Live; final input integrity still matched",
+      "supersededByNewQaButOriginalFailurePreserved": true
+    },
+    {
+      "status": "ACTUAL_SECOND_ATTEMPT_FAILURE_PRESERVED",
+      "resultAndReleaseSha256": "9337df9ff4770110420673c76d77ea90a211211344b95bee9cc96a071ec01290",
+      "checksPassedBeforeFailure": 81,
+      "operationActions": [
+        "level-60",
+        "learn-all-skills",
+        "grant-equipment",
+        "grant-potions",
+        "travel-out"
+      ],
+      "equipCastOrUsePotionSent": false,
+      "durableSaveAudit": "NOT_RUN",
+      "coldReconnectTested": false,
+      "actualPixels": false,
+      "hostExitCode": 143,
+      "clientExitCode": 143,
+      "naturalReleaseBeforeCleanup": false,
+      "releasedUtc": "2026-10-10T20:11:35.514589+00:00",
+      "released": true,
+      "kernelNoChildren": true,
+      "automaticRestartOrIntentReplay": false,
+      "explanation": "The original final readonly-window gate rejected before physical Down. A measured176ms hover-to-final interval exhausted the173ms window; synchronous QA diagnostics were present, but the precise CPU/IO/scheduling share was not proven.",
+      "metadataAfter": "NOT_RUN after failed Live; final input integrity still matched",
+      "supersededByNewQaButOriginalFailurePreserved": true
+    }
+  ],
+  "theseChecksAreNotAddedTo278": true,
+  "rawSavesLogsAndIdentifiersIncluded": false
+}

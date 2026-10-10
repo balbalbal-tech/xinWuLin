@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "dateUtc": "2026-10-10",
+  "scope": "New compiled C2 inventory controller and original-control boundary fixtures, with all existing C1 component regressions rerun. Synthetic incoming authority; no Host launched in this run.",
+  "baseProductionCommit": "36afc86aabf24d750adaaa84e98f37a585cd7362",
+  "sourceBindingsSha256": "2171fdfea787247b7f678a8e88c43829df8166333fa30a5c9ee8d870ccb9a58a",
+  "buildBindingSha256": "d6221b919c619ced22672b4ba78ecfdaa2907641cb1348db44a5e23752dd60e2",
+  "resultSha256": "00b3f4900c6f8ce419c05f65b6564e1046315e50f1a0e9051dd0c0b61db0c14b",
+  "compiler": {
+    "clientBuildSeconds": 250.13,
+    "warnings": 0,
+    "errors": 0,
+    "uniqueHandwrittenSourceCount": 470
+  },
+  "runtimeClient": {
+    "sha256": "386bceeea4801a348e6674620cda06df8dfd87a88ea2c0b19842a3dfa631f0f6",
+    "mvid": "628d9dc8-0add-4373-b166-365ab46ded40",
+    "diskMvid": "628d9dc8-0add-4373-b166-365ab46ded40",
+    "loadKind": "godot-byte-loaded-mvid-verified"
+  },
+  "artifacts": [
+    {
+      "assembly": "Jianxia2.Client.dll",
+      "dllSha256": "386bceeea4801a348e6674620cda06df8dfd87a88ea2c0b19842a3dfa631f0f6",
+      "pdbSha256": "4aa5515644aac887ef5a15a1875b838f08a48f0892a7c89657bac9f69e04039c",
+      "pePdbLinked": true,
+      "deterministicChecksumVerified": true,
+      "physicalProjectDocuments": 430
+    },
+    {
+      "assembly": "Jianxia2.Shared.dll",
+      "dllSha256": "9d25d5ae4acb317c48ba26590bf322c619aba073b5e9f51630a6226b1a16877d",
+      "pdbSha256": "211935cba1a8859e726004b659bdf86e8a5df6339bf007c9b1d0eb82ff8a4f51",
+      "pePdbLinked": true,
+      "deterministicChecksumVerified": true,
+      "physicalProjectDocuments": 44
+    },
+    {
+      "assembly": "CombatTestEnvelope.dll",
+      "dllSha256": "1a2fd86a7de543c5d05703909ac51ed7a1a5d330c4c6ad7b89353529f0c92bf1",
+      "pdbSha256": "faccbea55af59fc0a7ec4fd28230a990564c75dfb4bbfcd38fff85e670836c99",
+      "pePdbLinked": true,
+      "deterministicChecksumVerified": true,
+      "physicalProjectDocuments": 16
+    },
+    {
+      "assembly": "CombatTestWorldContract.dll",
+      "dllSha256": "4d3b57621b005017417eec983a872d7d2061809f8f599a53dd81226d82bfc770",
+      "pdbSha256": "424dd9bff7693b8e112d8fce9588d2a8630fe02b032f4827d7fca98def2beb3c",
+      "pePdbLinked": true,
+      "deterministicChecksumVerified": true,
+      "physicalProjectDocuments": 16
+    }
+  ],
+  "stages": [
+    {
+      "step": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 252.33359369699974
+    },
+    {
+      "step": "envelope-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 15.127029794999544
+    },
+    {
+      "step": "world-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 14.671982728999865
+    },
+    {
+      "step": "envelope-test",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 104,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 1.1849614130005648
+    },
+    {
+      "step": "world-test",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 104,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 1.1128645079988928
+    },
+    {
+      "step": "items-boundary-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 273,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 108.3599593780018
+    },
+    {
+      "step": "lifecycle-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 32,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 1.9504755090019898
+    },
+    {
+      "step": "npc-approach-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 171,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 2.350719141999434
+    },
+    {
+      "step": "npc-path-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 159,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 3.0403315019975707
+    },
+    {
+      "step": "npc-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 30,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 2.7186547009987407
+    },
+    {
+      "step": "monsters-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 57,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 11.831000273003156
+    },
+    {
+      "step": "recovery-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 23,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 7.370358152998961
+    },
+    {
+      "step": "skill-bridge-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 96,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 16.261293783001747
+    },
+    {
+      "step": "skill-ui-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 1861,
+      "hardLogDiagnosticCount": 0,
+      "seconds": 24.526232451000396
+    }
+  ],
+  "totalRuntimeAssertions": 2910,
+  "inventoryRuntimeAssertions": 273,
+  "rerunC1RuntimeAssertions": 2637,
+  "allProcessesExited": true,
+  "resourceGuardTriggered": false,
+  "headless": true,
+  "pixelReview": false,
+  "liveHostExecuted": false,
+  "c2LiveScene": "COMPILED_NOT_EXECUTED_IN_THIS_RUN",
+  "historicalFailure": {
+    "priorBoundaryRuntimeAssertions": 248,
+    "priorCompletedCases": 11,
+    "priorFailedAssertion": "C2_timeout_has_no_automatic_same_or_new_nonce_retry",
+    "priorExitCode": -11,
+    "priorFrameOpcodeKnown": false,
+    "historicalNativeExitRootCauseProven": false,
+    "priorResultSha256": "128232c870ca9b7079f9cb245233c6e6b64b4c9030ce460001e3a94f8b18aa3d",
+    "retained": true
+  },
+  "notes": [
+    "The independently reported 85 evidence checks are not included in the 2910 runtime assertions.",
+    "No old C1 or R3 PASS was inherited for this producer.",
+    "Equipment mapping and item appearance limitations are documented in README.md.",
+    "This R4 component run did not execute the Host. A separate final R6 Live report records 278 checks and stopped-save inspection; no cold reconnect was performed."
+  ],
+  "producerLabel": "C2_R4_COMPONENT"
+}

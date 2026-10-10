@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "report": {
+    "actual_read_bytes_sha256": {
+      "client_result": "cd2c7db6f9103db68bffd0e746be00d85336dd2050d84c9515a0cc1a49d4fe20",
+      "fences": "6692146bf005bac89c7513fb0604cb49e5276ef88414b738eeb034fb1ec4189f",
+      "save": "50b1b23e9fd9093b78ad44d94101672fd0abdc86257689f0d64bfd345f395300"
+    },
+    "bag_instances": 44,
+    "client_result_pass_operations_and_owner_bound": true,
+    "cold_reconnect": false,
+    "equipped_instances": 5,
+    "free_bag_cells": 20,
+    "grants_issues_inventory_conserved": true,
+    "host_business_store_validation": "not_run",
+    "intent_digest_recomputed": false,
+    "item_generation": 1,
+    "item_instances": 49,
+    "lifecycle_provenance": "caller_attestation_only",
+    "potion_totals_by_public_particular": {
+      "42": 990,
+      "45": 989,
+      "48": 990
+    },
+    "private_fence_actions": 10,
+    "receipt_revisions_equal_expected_plus_one": true,
+    "returned_town": true,
+    "same_owner_receipts": 10,
+    "scope": "narrow_read_only_json_durable_save_audit",
+    "stamina_unchanged_save_evidence": "not_available_in_use_ledger",
+    "status": "PASS",
+    "total_consumed": 1,
+    "unique_use_potion_bound": true,
+    "use_hp_unchanged": true,
+    "use_mana_after": 70,
+    "use_mana_before": 69,
+    "use_max_mana": 70,
+    "used_stack_after": 98,
+    "used_stack_before": 99
+  },
+  "callerLifecycleEvidence": "same-attempt actual Live PASS, both exit zero, complete stop, kernel ECHILD",
+  "liveStageResultSha256": "f653061cb873fecccc74d5c2b31287b516c70bc7f66e27c8bb987d07a5b2e8e2",
+  "actualReadBytesSha256": {
+    "save": "50b1b23e9fd9093b78ad44d94101672fd0abdc86257689f0d64bfd345f395300",
+    "fences": "6692146bf005bac89c7513fb0604cb49e5276ef88414b738eeb034fb1ec4189f",
+    "client_result": "cd2c7db6f9103db68bffd0e746be00d85336dd2050d84c9515a0cc1a49d4fe20"
+  },
+  "sameLiveRawBytesAndStableStoppedSaveVerified": true,
+  "actualLiveInputGesturesSha256": "4eeaf58f7a55be1354a5513513bc6b162311d46d077fd3ea73bdb60257341952",
+  "coldReconnectTested": false,
+  "privateIdentityFieldsPublished": false
+}

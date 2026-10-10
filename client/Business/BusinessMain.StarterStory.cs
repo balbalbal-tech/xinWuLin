@@ -80,6 +80,7 @@ public partial class BusinessMain
     }
     private void OpenStarterInventory()
     {
+        if(CombatTestOwner){OpenCombatTestItems();return;}
         CancelFactionTravelNavigation(); CloseQuest283();
         CloseActiveSkills();CloseCombatSkills();
         if (_starterStoryView == "inventory") { CloseStarterStory(); return; }

@@ -1,0 +1,151 @@
+using Godot;
+using Jianxia2.Shared;
+using Jianxia2.Client.Business;
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    public event Action<CombatTestState,CombatTestItemSnapshot,string>? CombatTestItemActionRequested;
+    private CombatTestState? _combatItemsState;
+    private SourcePrefabView? _combatItemsPanel;
+    private readonly List<Button> _combatItemsButtons=[];
+    private readonly List<Button> _combatItemsTipButtons=[];
+    private CombatTestItemSnapshot? _combatItemsTipItem;
+    private long _combatItemsEpoch;
+    private int _combatItemsPage;
+    private bool _combatItemsBusy;
+    public bool CombatTestItemsOpen=>GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()&&Page=="adventure"&&_section=="combat-test-items"&&
+        _modal is{} modal&&GodotObject.IsInstanceValid(modal)&&!modal.IsQueuedForDeletion()&&ModalOpen&&
+        _combatItemsPanel is{} panel&&GodotObject.IsInstanceValid(panel)&&!panel.IsQueuedForDeletion()&&ReferenceEquals(panel,_sourcePanel);
+    public void ResetCombatTestItems()
+    {
+        bool close=CombatTestItemsOpen;
+        _combatItemsEpoch++;_combatItemsState=null;_combatItemsPanel=null;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;_combatItemsBusy=false;
+        if(close)CloseModal();
+    }
+    public void ShowCombatTestItems(CombatTestState state)
+    {
+        if(Page!="adventure"||!CombatTestItemGate.ValidInventory(state))return;
+        if(_combatItemsState?.CharacterId!=state.CharacterId||_combatItemsState?.Generation!=state.Generation)_combatItemsPage=0;
+        _combatItemsState=state;RenderCombatTestItems();
+    }
+    public void ObserveCombatTestItems(CombatTestState state)
+    {
+        if(!CombatTestItemsOpen||_combatItemsState is not{} old)return;
+        if(state.CharacterId!=old.CharacterId||state.Generation!=old.Generation){ResetCombatTestItems();return;}
+        if(!CombatTestItemGate.ValidInventory(state)||state.Revision<old.Revision||state.ActorRevision<old.ActorRevision||state.PlayerRevision<old.PlayerRevision)
+        {SetCombatTestItemsBusy(true);return;}
+        bool changed=!old.Items.SequenceEqual(state.Items)||old.InventoryFreeCells!=state.InventoryFreeCells||old.InventoryWeight!=state.InventoryWeight;
+        _combatItemsState=state;
+        if(changed)RenderCombatTestItems();
+    }
+    public void SetCombatTestItemsBusy(bool busy)
+    {
+        _combatItemsBusy=busy;
+        foreach(var button in _combatItemsButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.Disabled=busy;
+        bool allowed=!busy&&CombatTestItemsOpen&&_sourceItemTip is{} tip&&GodotObject.IsInstanceValid(tip)&&!tip.IsQueuedForDeletion()&&
+            _combatItemsState is{} state&&_combatItemsTipItem is{} item&&state.Items.Contains(item)&&
+            CombatTestItemGate.TryIntent(state,item.InstanceId,item.Generation,CombatTestItemGate.Action(item),DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out _,out _);
+        foreach(var button in _combatItemsTipButtons)if(GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion())button.Disabled=!allowed;
+    }
+    private bool CombatItemUiCurrent(SourcePrefabView panel,long epoch)=>CombatTestItemsOpen&&ReferenceEquals(panel,_combatItemsPanel)&&epoch==_combatItemsEpoch;
+    private static IEnumerable<Button> CombatItemButtons(Control root)=>Tree(root).OfType<Button>();
+    private void RenderCombatTestItems()
+    {
+        if(_combatItemsState is not{} state)return;
+        long epoch=++_combatItemsEpoch;_combatItemsButtons.Clear();_combatItemsTipButtons.Clear();_combatItemsTipItem=null;
+        var panel=OpenRetainedPanel("LegacyRoleBagForm","combat-test-items",exclusiveTextureLifetime:true);_combatItemsPanel=panel;
+        foreach(var (_,button) in panel.Buttons()){button.Disabled=true;button.TooltipText="此原入口未接测试服务";}
+        foreach(string name in new[]{"$CloseBtn","$closeBtn"})foreach(var close in panel.Objects(name))foreach(var button in CombatItemButtons(close))
+        {button.Disabled=false;button.Name="CombatTestBagClose";button.TooltipText="关闭测试背包";}
+        foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$RoleModel","$sfx","$moneyPageObj?","$moneyPageTgt","$ManuallevelupBtn"})panel.SetVisible(name,false);
+        foreach(string name in new[]{"$dollarTxt","$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt","$NeedExpLabel","$PresentExpLabel"})panel.SetText(name,"—");
+        foreach(var grid in panel.Objects("$bagGrid?"))
+        {
+            var template=panel.GridTemplate(grid)??throw new InvalidDataException("combat_test_original_bag_template_missing");template.Visible=false;
+            bool secondary=grid.GetParent()?.GetParent()==panel.Object("$SubBagForm?");int offset=secondary?30+_combatItemsPage*30:0,count=Math.Min(30,64-offset);
+            var cell=panel.GridCell(grid);
+            for(int index=0;index<count;index++)
+            {
+                var slot=panel.CloneSubtree(template,grid);slot.Position=new(index%5*cell.X,index/5*cell.Y);
+                var item=state.Items.SingleOrDefault(i=>i.BagCell==offset+index);
+                foreach(string name in new[]{"$lock","$don","$careerLimitObj","$attLimitObj","$bindObj","$flag","select","$quality","$icon"})VisibleIn(slot,name,false);
+                VisibleIn(slot,"$itemObj",item is not null);TextIn(slot,"$num",item?.Quantity.ToString()??"");VisibleIn(slot,"$num",item?.Quantity>1);
+                foreach(var button in CombatItemButtons(slot))button.Disabled=item is null;
+                if(item is not null)BindCombatTestItem(panel,slot,item,epoch,"CombatTestBagItem_");
+            }
+        }
+        panel.SetText("$pageLbl",(_combatItemsPage+1).ToString());
+        void Page(int value){if(!CombatItemUiCurrent(panel,epoch)||_combatItemsBusy)return;_combatItemsPage=value;RenderCombatTestItems();}
+        var next=panel.Bind("$pageNext",()=>Page(1),"CombatTestBagNext");if(next is not null)next.Disabled=_combatItemsPage>=1;
+        var previous=panel.Bind("$pagePervious",()=>Page(0),"CombatTestBagPrevious");if(previous is not null)previous.Disabled=_combatItemsPage<=0;
+        // NEW GS test slots are explicitly projected onto the original controls.
+        // Slot3 shoes uses the authored trousers control; no original Unity item
+        // identity/model/icon is asserted for any of these GS items.
+        if(panel.Object("$EquipGrid?") is{} equipment)foreach(var slot in equipment.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_name")))
+        {
+            int id=slot.GetMeta("unity_name").AsString() switch{"kuijia"=>1,"wuqi"=>2,"kuzi"=>3,"toukui"=>4,"jiezi"=>5,_=>0};
+            VisibleIn(slot,"$icon",false);VisibleIn(slot,"$bgCover",false);
+            foreach(var button in CombatItemButtons(slot))button.Disabled=true;
+            if(id>0&&state.Items.SingleOrDefault(i=>i.EquipmentSlot==id) is{} item)BindCombatTestItem(panel,slot,item,epoch,"CombatTestEquippedItem_");
+        }
+        SetCombatTestItemsBusy(_combatItemsBusy);
+    }
+    private void BindCombatTestItem(SourcePrefabView panel,Control slot,CombatTestItemSnapshot item,long epoch,string prefix)
+    {
+        int alias=0;
+        foreach(var button in CombatItemButtons(slot))
+        {
+            button.Name=prefix+item.InstanceId+(alias++==0?"":"_Icon");button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;
+            button.TooltipText=$"{item.Name}\nGS {item.Genre}/{item.Detail}/{item.Particular} · 实例 {item.InstanceId}/{item.Generation}"+
+                (item.EquipmentSlot==3?"\nNEW 测试鞋位复用原裤位控件":"");
+            button.Pressed+=()=>{if(!_combatItemsBusy&&CombatItemUiCurrent(panel,epoch))OpenCombatTestItem(panel,item,epoch);};
+            _combatItemsButtons.Add(button);
+        }
+        // Legacy slot parents intentionally have zero size. Bind to the actual
+        // direct authored collider rectangle without moving or resizing it.
+        var authored=slot.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Size.X>0&&b.Size.Y>0)
+            ??throw new InvalidDataException("combat_test_original_item_rectangle_missing");
+        var label=new Label{Name="CombatTestOwnedItemName",Text=item.Name,MouseFilter=MouseFilterEnum.Ignore,
+            HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,AutowrapMode=TextServer.AutowrapMode.Arbitrary,
+            ClipText=true,MaxLinesVisible=3,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,ZAsRelative=false,
+            ZIndex=Math.Min(4000,Tree(slot).OfType<CanvasItem>().Select(c=>c.ZIndex).DefaultIfEmpty(0).Max()+1)};
+        label.AddThemeFontSizeOverride("font_size",18);label.AddThemeColorOverride("font_color",Ui.Gold);label.AddThemeColorOverride("font_outline_color",Colors.Black);label.AddThemeConstantOverride("outline_size",3);
+        slot.AddChild(label);label.Position=authored.Position;label.Size=authored.Size;
+    }
+    private void OpenCombatTestItem(SourcePrefabView panel,CombatTestItemSnapshot item,long epoch)
+    {
+        if(_combatItemsState is not{} state||!state.Items.Contains(item))return;
+        if(_sourceItemTip is{} old&&GodotObject.IsInstanceValid(old))old.QueueFree();
+        _combatItemsTipButtons.Clear();_combatItemsTipItem=item;
+        var tip=SourcePrefabView.Create(_modal,"LegacyItemTips",exclusiveTextureLifetime:true);_sourceItemTip=tip;
+        tip.ShowRoot();tip.SetLegacyLayerOffset(1500);tip.MouseFilter=MouseFilterEnum.Stop;
+        tip.SetText("$itemName",item.Name);tip.SetText("$itemClass",item.Genre==0?"测试装备":"测试药品");
+        tip.SetText("$itemDurable","—");tip.SetText("$itemCount_Bag",item.BagCell>=0?item.Quantity.ToString():"0");tip.SetText("$itemCount_Bank","—");tip.SetText("$itemStack",item.Quantity.ToString());
+        tip.SetText("$itemFlagInfo",item.EquipmentSlot>0?$"NEW 服务器装备槽 {item.EquipmentSlot}":"服务器背包");
+        tip.SetText("$itemDes",$"GS {item.Genre}/{item.Detail}/{item.Particular}\n需要等级 {item.RequiredLevel} · 负重 {item.Weight}\n"+
+            (item.Genre==1?$"恢复最大气血 {item.HpRestorePercent}% / 内力 {item.ManaRestorePercent}%\nNEW 测试药，服务器判定冷却与消耗":"NEW 测试装备；原 Unity 图标和外观映射未确认"));
+        foreach(string name in new[]{"$gold","$sliver","$coin"})tip.SetText(name,"—");
+        foreach(string name in new[]{"$itemIcon","$miJiAttr","$LinshiEquipInfo"})tip.SetVisible(name,false);
+        var grid=tip.Object("$btnGrid?")??throw new InvalidDataException("combat_test_original_item_actions_missing");
+        var template=tip.GridTemplate(grid)??grid.GetChildren().OfType<Control>().First(c=>c.HasMeta("unity_name"));template.Visible=false;
+        string action=CombatTestItemGate.Action(item);if(action.Length==0)return;
+        var row=tip.CloneSubtree(template,grid);TextIn(row,"$name",action=="equip"?"装备":action=="unequip"?"卸下":"使用");
+        bool allowed=CombatTestItemGate.TryIntent(state,item.InstanceId,item.Generation,action,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out _,out var reason);
+        foreach(var button in CombatItemButtons(row))
+        {
+            button.Name="CombatTestItemAction_"+item.InstanceId;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;
+            button.Disabled=_combatItemsBusy||!allowed;button.TooltipText=reason;
+            button.Pressed+=()=>
+            {
+                if(_combatItemsBusy||!CombatItemUiCurrent(panel,epoch)||!ReferenceEquals(tip,_sourceItemTip)||_combatItemsState is not{} current||
+                    !current.Items.Contains(item)||!CombatTestItemGate.TryIntent(current,item.InstanceId,item.Generation,action,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out _,out _))return;
+                SetCombatTestItemsBusy(true);tip.QueueFree();_sourceItemTip=null;_combatItemsTipButtons.Clear();_combatItemsTipItem=null;
+                CombatTestItemActionRequested?.Invoke(current,item,action);
+            };
+            _combatItemsTipButtons.Add(button);
+            // Busy refresh also retains the current server/item availability;
+            // the signal independently rechecks it immediately before dispatch.
+        }
+    }
+}

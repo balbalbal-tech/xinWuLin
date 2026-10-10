@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "totalRows": 35,
+  "itemRows": [
+    {
+      "sequence": 1,
+      "role": "bag-item",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 232,
+      "downElapsedMs": 62,
+      "returned": true,
+      "elapsedMs": 678,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 2,
+      "role": "item-action",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 208,
+      "downElapsedMs": 258,
+      "returned": true,
+      "elapsedMs": 412,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 3,
+      "role": "bag-item",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 373,
+      "downElapsedMs": 34,
+      "returned": true,
+      "elapsedMs": 651,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 4,
+      "role": "item-action",
+      "attempts": 2,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 235,
+      "downElapsedMs": 804,
+      "returned": true,
+      "elapsedMs": 2079,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 5,
+      "role": "bag-item",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 440,
+      "downElapsedMs": 15,
+      "returned": true,
+      "elapsedMs": 247,
+      "deadlineMs": 8000
+    },
+    {
+      "sequence": 6,
+      "role": "item-action",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downWindowMs": 350,
+      "downElapsedMs": 447,
+      "returned": true,
+      "elapsedMs": 546,
+      "deadlineMs": 8000
+    }
+  ],
+  "actualSinglePhysicalDownEach": true,
+  "preDownReacquisitionOnlyKnownUnsent": true,
+  "postDownIntentReplay": false,
+  "elapsedMsIncludesPostDownWork": true,
+  "preDownDeadlineField": "downElapsedMs",
+  "privateRawSha256": "4eeaf58f7a55be1354a5513513bc6b162311d46d077fd3ea73bdb60257341952"
+}

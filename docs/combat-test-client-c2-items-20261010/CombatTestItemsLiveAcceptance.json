@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "title": "C2 actual inventory and potion acceptance",
+  "dateUtc": "2026-10-10",
+  "status": "PASS",
+  "actualClientAssertions": 278,
+  "independentReadOnlyEvidenceChecks": 43,
+  "countsAreNotAdded": true,
+  "realHost": true,
+  "syntheticWire": false,
+  "oneContinuousClient": true,
+  "commands": [
+    "level-60",
+    "learn-all-skills",
+    "grant-equipment",
+    "grant-potions",
+    "travel-out",
+    "equip",
+    "equip",
+    "cast-skill",
+    "use-potion",
+    "travel-return"
+  ],
+  "skillProxy": {
+    "gsId": 78,
+    "level": 1,
+    "requiredWeapon": "sword",
+    "actualDamage": 50,
+    "missed": false,
+    "originalEffectClaimed": false
+  },
+  "itemGestures": {
+    "rows": 3,
+    "actions": 3,
+    "physicalDowns": 6,
+    "eachPhysicalDownCount": 1,
+    "maximumFirstDownElapsedMs": 804,
+    "minimumFirstDownElapsedMs": 15,
+    "acquisitionDeadlineMs": 8000,
+    "oneKnownUnsentReacquisitionObserved": true,
+    "unknownMutationRetried": false
+  },
+  "potion": {
+    "uses": 1,
+    "generation": 1,
+    "stackBefore": 99,
+    "stackAfter": 98,
+    "totalsByParticular": {
+      "42": 990,
+      "45": 989,
+      "48": 990
+    },
+    "ledgerManaBefore": 69,
+    "ledgerManaAfter": 70,
+    "ledgerHpUnchanged": true,
+    "clientSavedStaminaUnchanged": true,
+    "staminaPrePostFieldsInUseLedger": false,
+    "issuedConsumedCurrentConserved": true
+  },
+  "inventory": {
+    "instances": 49,
+    "bagInstances": 44,
+    "equippedInstances": 5,
+    "freeCells": 20
+  },
+  "lifecycle": {
+    "clientExitCode": 0,
+    "hostExitCode": 0,
+    "naturalReleaseBeforeForcedCleanup": true,
+    "finalKernelECHILD": true,
+    "matchingLiveIdentities": 0,
+    "hardDiagnostics": 0,
+    "sixStagesPassed": true,
+    "clientSharedMetadataPairsBeforeAfter": 2,
+    "hostMetadataPairsBeforeAfter": 14,
+    "sourceInputsStable": true,
+    "exactThreeReadBuffersBound": true,
+    "gestureBytesStable": true
+  },
+  "historicalFailedRuns": [
+    {
+      "checks": 74,
+      "reason": "QA exact-name lookup selected hidden alias",
+      "itemMutationSent": false
+    },
+    {
+      "checks": 81,
+      "reason": "QA pre-down acquisition window expired",
+      "itemMutationSent": false
+    }
+  ],
+  "entry": {
+    "scene": "res://QA/CombatTestC2LiveProbe.tscn",
+    "clientOutputEnvironment": "COMBAT_TEST_C2_LIVE_OUTPUT",
+    "hostOutputEnvironment": "COMBAT_TEST_LIVE_HOST_OUTPUT",
+    "portArgument": "-- --business-port PORT",
+    "jointLimitSeconds": 480,
+    "dotnetSdk": "8.0.425",
+    "godot": "4.6.3 Mono"
+  },
+  "producer": {
+    "clientDllSha256": "b98a22f1e09a85efb64549c5d9d331596be69a749c5463c6bc53444ac2e34d04",
+    "qaSources": [
+      {
+        "path": "client/QA/BusinessMain.CombatTestC2LiveProbe.cs",
+        "sha256": "c99a0f9d5735184f3024f415ab1c8cfe31c6af21937974003b8c1f153a643b77"
+      },
+      {
+        "path": "client/QA/CombatTestC2LiveProbe.cs",
+        "sha256": "8b80914eaa54e5c4aa7948ec799ef32ff4cf2bff6735c111bc00f161d6cce962"
+      },
+      {
+        "path": "client/QA/CombatTestC2LiveProbe.tscn",
+        "sha256": "aa271f4971949118746c5a8a6576b2d591c88f3858813c3a9037a7931ec69d5f"
+      },
+      {
+        "path": "client/QA/GameUi.CombatTestC2LiveProbe.cs",
+        "sha256": "a8b06df638a5fa44b66031cb65a0bd7867ac71860ec4229e1a2f193fcc8bda70"
+      }
+    ]
+  },
+  "limits": {
+    "coldReconnectTested": false,
+    "hostColdOpenValidationTested": false,
+    "renderedPixelsReviewed": false,
+    "privateRawExecutionDataIncluded": false
+  }
+}
