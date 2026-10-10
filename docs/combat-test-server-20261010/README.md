@@ -24,7 +24,7 @@
 
 需要 .NET 8 SDK，原项目 `maps_s.pak` 与平台匹配的原有 Lua 桥接库。它们由现有部署流程提供，不包含旧 GS 可执行程序，也不是本次提交的新二进制。测试验证过的 maps_s.pak SHA256 是 `97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585`；Linux 桥接库验证值见 `ASSET_DEPENDENCIES.json`。使用原项目对应平台的构建/库加载说明；不同平台库不会与 Linux 文件有相同 hash。
 
-Windows 用户注意：基线 `scripts/Run-BusinessServer.ps1` 只提供 `EnableShaolinTravel`、`EnableQuest283` 等既有选项，没有 `EnableCombatTest`，也不会转发 `--enable-combat-test`。本交付没有修改该 PowerShell 启动脚本。以下测试模式使用 `dotnet` 直接启动 Host DLL；Windows 仍须先按原项目说明验证并配置平台匹配的 `business_lua.dll`。不要把测试开关传给旧脚本，或复用旧脚本的普通存档目录。专用 Windows 启动入口及其端到端验证待单独补充；当前测试结果来自 Linux 环境，不声称 Windows 启动流程已经实测。
+Windows 用户可用 `scripts/Run-BusinessServer.ps1 -EnableCombatTest` 显式启用，并传入一个不存在的新 `-SaveDirectory`；测试恢复必须同时传 `-Resume -EnableCombatTest`。脚本用模式标记阻止普通/测试存档混用，旧 v1 标记仅兼容普通恢复，不迁移或修改角色存档。完整命令、NPC 检查表和当前客户端边界见 [Windows 战斗测试启动](../windows-combat-test-launcher-20261010/README.md)。最新客户端已接入第五项野外传送，并完成 [C1 Linux 无头联机验收](../CombatTestC1Live/README.md)；原文描述的是本服务端交付时的边界。后续 [C2 独立验收](../combat-test-client-c2-items-20261010/live/README.md) 已通过 278 项真实检查及换装/服药停机读盘，补足旧 C1 未测的背包范围；FX 与 C2 合成版本仍在另行验收。上述 Linux 结果仍未证明 Windows 端的背包装备/用药、实际画面、音效或完整原版战斗机制。以下仍保留直接启动 Host 的说明。Windows 须使用平台匹配的 `business_lua.dll`，不复用普通存档；不要把 Linux 服务端测试结果当作 Windows 端到端实测。
 
 在仓库根执行（将 `<maps_s.pak>` 和 `<new-empty-save-dir>` 替换为自己的路径）：
 

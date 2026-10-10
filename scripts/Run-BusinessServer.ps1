@@ -6,12 +6,42 @@ param(
     [ValidateRange(1024,65535)][int]$Port = 9001,
     [switch]$Resume,
     [switch]$EnableShaolinTravel,
-    [switch]$EnableQuest283
+    [switch]$EnableQuest283,
+    [switch]$EnableCombatTest
 )
 if ($EnableQuest283 -and -not $EnableShaolinTravel) { throw 'EnableQuest283 requires EnableShaolinTravel.' }
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
 $Root = Split-Path $PSScriptRoot -Parent
+# The marker records launch mode only; the authoritative server validates its
+# own save. Never import, rewrite, or relabel a world to change modes.
+if (-not [IO.Path]::IsPathRooted($SaveDirectory)) { throw 'Supply an absolute separate playtest SaveDirectory.' }
+$SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
+$Marker = Join-Path $SaveDirectory 'windows-business-playtest.json'
+$PlaytestMode = if ($EnableCombatTest) { 'combat-test' } else { 'ordinary' }
+$CreatingSave = -not (Test-Path -LiteralPath $SaveDirectory)
+if (-not $CreatingSave) {
+    if (-not $Resume) { throw 'SaveDirectory already exists. Use a new folder, or -Resume for a folder created by this script.' }
+    $null = Require-BusinessPath $SaveDirectory 'Container'
+    $null = Require-BusinessPath $Marker
+    [string]$markerJson = Get-Content -LiteralPath $Marker -Raw
+    # ConvertFrom-Json unwraps a one-element array; require an object root first.
+    if (-not $markerJson.TrimStart().StartsWith('{')) { throw 'Unrecognized playtest save marker: expected a JSON object.' }
+    $savedMarker = $markerJson | ConvertFrom-Json
+    $schemaProperty = $savedMarker.PSObject.Properties['schema']
+    $modeProperty = $savedMarker.PSObject.Properties['mode']
+    if ($null -eq $schemaProperty -or $schemaProperty.Value -isnot [string]) { throw 'Unrecognized playtest save marker.' }
+    if ($schemaProperty.Value -eq 'windows-business-playtest-v1') {
+        # Older launchers had no test switch. Preserve ordinary resume only.
+        if ($EnableCombatTest -or $null -ne $modeProperty) {
+            throw 'A legacy ordinary save cannot be resumed in combat-test mode. Choose a new SaveDirectory; do not edit the marker or world.'
+        }
+    } elseif ($schemaProperty.Value -eq 'windows-business-playtest-v2') {
+        if ($null -eq $modeProperty -or $modeProperty.Value -isnot [string] -or $modeProperty.Value -ne $PlaytestMode) {
+            throw 'Save mode mismatch. Ordinary and combat-test saves are separate. A combat-test resume also requires -EnableCombatTest; do not edit the marker or world.'
+        }
+    } else { throw 'Unrecognized playtest save marker.' }
+} elseif ($Resume) { throw 'Cannot resume a missing playtest save.' }
 $Maps = Require-BusinessPath $Maps
 $NativeLibrary = Require-BusinessPath $NativeLibrary
 if ([IO.Path]::GetFileName($NativeLibrary) -ne 'business_lua.dll') { throw 'Expected business_lua.dll.' }
@@ -36,15 +66,15 @@ $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_qu
 # away journeys still need their authoritative map and NEW return capability.
 $ShaolinNavigation = Require-BusinessPath (Join-Path $Root 'server-business/Online/FactionTravel/Resources/shaolin-navigation.json.gz')
 $Contract = Require-BusinessPath (Join-Path $Root 'server-business/Online/StarterTown/Resources/source-contract.json')
-if (-not [IO.Path]::IsPathRooted($SaveDirectory)) { throw 'Supply an absolute separate playtest SaveDirectory.' }
-$SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
-$Marker = Join-Path $SaveDirectory 'windows-business-playtest.json'
-if (Test-Path -LiteralPath $SaveDirectory) {
-    if (-not $Resume) { throw 'SaveDirectory already exists. Use a new folder, or -Resume for a folder created by this script.' }
-    $null = Require-BusinessPath $Marker
-    $savedMarker = Get-Content -LiteralPath $Marker -Raw | ConvertFrom-Json
-    if ($savedMarker.schema -ne 'windows-business-playtest-v1') { throw 'Unrecognized playtest save marker.' }
-} elseif ($Resume) { throw 'Cannot resume a missing playtest save.' }
+if ($EnableCombatTest) {
+    $CombatTestMapData = Require-BusinessPath (Join-Path $Root 'server-business/Online/CombatTestMap/Resources') 'Container'
+    $CombatTestItemData = Require-BusinessPath (Join-Path $Root 'server-business/Online/CombatTestItems/Resources') 'Container'
+    foreach ($file in @('npcs.original.txt', 'quanzhou-west.ini.raw', 'quanzhou-west-Npc_S.dat', 'quanzhou-west-navigation.json.gz')) {
+        $null = Require-BusinessPath (Join-Path $CombatTestMapData $file)
+    }
+    $null = Require-BusinessPath (Join-Path $CombatTestItemData 'catalog.json')
+    # Host still checks source bytes, item tables, rules and saved history.
+}
 # Diagnose a busy local port without terminating another process.
 $Check = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port)
 try { $Check.Start() } finally { $Check.Stop() }
@@ -63,9 +93,10 @@ try {
             throw 'A different business_lua.dll exists beside BusinessHost. Review it manually; this script will not replace it.'
         }
     } else { Copy-Item -LiteralPath $NativeLibrary -Destination $AdjacentNative -ErrorAction Stop }
-    if (-not (Test-Path -LiteralPath $SaveDirectory)) {
+    if ($CreatingSave) {
+        if (Test-Path -LiteralPath $SaveDirectory) { throw 'SaveDirectory appeared during startup. Choose a new folder; no save was opened.' }
         $null = New-Item -ItemType Directory -Path $SaveDirectory
-        @{ schema='windows-business-playtest-v1'; createdUtc=[DateTime]::UtcNow.ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $Marker -Encoding UTF8
+        @{ schema='windows-business-playtest-v2'; mode=$PlaytestMode; createdUtc=[DateTime]::UtcNow.ToString('o') } | ConvertTo-Json | Set-Content -LiteralPath $Marker -Encoding UTF8
     }
     $env:PATH = (Split-Path $NativeLibrary -Parent) + ';' + $OldPath
     $env:STARTER_TOWN_SOURCE_CONTRACT = $Contract
@@ -84,10 +115,20 @@ try {
         '--ordinary-crafting-data', (Join-Path $Root $Resources[8]),
         '--enable-starter-story', '--enable-ordinary-storage', '--enable-ordinary-combat', '--port', "$Port"
     )
+    if ($EnableCombatTest) {
+        $HostArguments += @('--enable-combat-test', '--combat-test-map-data', $CombatTestMapData, '--combat-test-item-data', $CombatTestItemData)
+    }
     if ($EnableShaolinTravel) { $HostArguments += '--enable-shaolin-travel' }
     if ($EnableQuest283) { $HostArguments += '--enable-quest283' }
     Write-Host "Quest 283 enabled: $EnableQuest283 (requires Shaolin travel; disabled by default)."
     Write-Host "Shaolin departures enabled: $EnableShaolinTravel (return-to-departure is a NEW temporary rule)."
+    Write-Host "Combat test enabled: $EnableCombatTest (explicit opt-in; separate saves only)."
+    Write-Host "Playtest mode: $PlaytestMode"
+    if ($EnableCombatTest) {
+        Write-Host 'Combat-test NPC: combat-test-npc, Quanzhou (76, 0, 79), model npc_10094.'
+        Write-Host 'Choose NPC options separately to grant level 60, learned skills, equipment and potions.'
+        Write-Host 'Field travel/combat availability also depends on the client build. See docs/windows-combat-test-launcher-20261010/README.md.'
+    }
     Write-Host "Local playtest save: $SaveDirectory"
     Write-Host "Wait for business-ui listening 127.0.0.1:$Port before starting the client. Ctrl+C stops the server."
     & dotnet @HostArguments
