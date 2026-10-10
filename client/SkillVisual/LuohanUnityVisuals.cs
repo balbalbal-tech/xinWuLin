@@ -132,6 +132,13 @@ public partial class LuohanUnityVisuals : Node
         foreach (var item in _active.Where(a => a.Cast == castId).ToArray()) Stop(item);
         Prune();
     }
+    // NEW test-result seam: a server PlayerDeath receipt retires only this
+    // cast's original caster sampler; its already-confirmed impact may finish.
+    internal void RetireChant(long castId)
+    {
+        foreach (var item in _active.Where(a => a.Cast == castId && a.Node is LuohanSourceAnimation).ToArray()) Stop(item);
+        Prune();
+    }
     public void Despawn(ActorView actor)
     {
         foreach (var item in _active.Where(a => a.Caster == actor || a.Target == actor).ToArray()) CancelCast(item.Cast);

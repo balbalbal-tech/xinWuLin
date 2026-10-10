@@ -125,6 +125,12 @@ public partial class JiayeUnityVisuals : Node
         foreach (var item in _active.Where(a => a.Cast == castId).ToArray()) Stop(item.Node);
         Prune();
     }
+    // Same exact-cast retirement as Luohan; never changes canonical life state.
+    internal void RetireChant(long castId)
+    {
+        foreach (var item in _active.Where(a => a.Cast == castId && a.Node is JiayeSourceAnimation).ToArray()) Stop(item.Node);
+        Prune();
+    }
     public void Despawn(ActorView actor)
     {
         foreach (var item in _active.Where(a => a.Caster == actor || a.Target == actor).ToArray()) CancelCast(item.Cast);

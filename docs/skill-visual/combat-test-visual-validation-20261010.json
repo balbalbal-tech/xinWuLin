@@ -1,0 +1,328 @@
+{
+  "status": "PASSED_59_SYNTHETIC_HEADLESS_CHECKS",
+  "executedUtc": "2026-10-10T19:23:09.841167+00:00",
+  "baseCommit": "36afc86aabf24d750adaaa84e98f37a585cd7362",
+  "warnings": 0,
+  "errors": 0,
+  "buildExitCode": 0,
+  "nativeExitCode": 0,
+  "checks": 59,
+  "assertions": [
+    "skill35_retirement_module_activated",
+    "skill35_next_cast_acquires_original_sampler",
+    "skill35_old_cast_retirement_does_not_stop_next_cast",
+    "skill35_retire_after_authority_death_never_restores_idle",
+    "skill35_active_sampler_before_native_exit",
+    "skill35_retirement_after_native_free_is_safe",
+    "skill36_retirement_module_activated",
+    "skill36_next_cast_acquires_original_sampler",
+    "skill36_old_cast_retirement_does_not_stop_next_cast",
+    "skill36_retire_after_authority_death_never_restores_idle",
+    "skill36_active_sampler_before_native_exit",
+    "skill36_retirement_after_native_free_is_safe",
+    "initial_baseline_canonical_applied",
+    "initial_historical_read_does_not_play_cast",
+    "historical_hurt_does_not_replay_target_reaction",
+    "actual_male1011_native_meshes",
+    "actual_white_rabbit_native_model",
+    "skill35_wrong_view_reply_rejected",
+    "skill35_current_saved_canonical_applied",
+    "skill35_original_modules_played",
+    "skill35_one_chant_impact_sound",
+    "skill35_stale_target_generation_no_playback",
+    "skill35_original_cast_and_hurt_clips",
+    "skill35_original_123_bound_tracks",
+    "skill35_actual_source_pose_advances",
+    "skill35_real_mesh_effect_at_hit0",
+    "skill35_canonical_hp_not_delayed",
+    "skill35_poll_and_replay_do_not_restart",
+    "skill35_sampler_stops_at_existing_adapter_endpoint",
+    "skill35_impact_stops_at_original_1_5_seconds",
+    "skill35_source_lifetimes_release_nodes",
+    "skill35_original_audio_finished_signal_observed",
+    "skill36_wrong_view_reply_rejected",
+    "skill36_current_saved_canonical_applied",
+    "skill36_original_modules_played",
+    "skill36_one_chant_impact_sound",
+    "skill36_stale_target_generation_no_playback",
+    "skill36_original_cast_and_hurt_clips",
+    "skill36_original_123_bound_tracks",
+    "skill36_actual_source_pose_advances",
+    "skill36_real_mesh_effect_at_hit1",
+    "skill36_canonical_hp_not_delayed",
+    "skill36_poll_and_replay_do_not_restart",
+    "skill36_sampler_stops_at_existing_adapter_endpoint",
+    "skill36_impact_stops_at_original_1_5_seconds",
+    "skill36_source_lifetimes_release_nodes",
+    "skill36_original_audio_finished_signal_observed",
+    "target105002_cast_only_no_fake_impact",
+    "target105003_cast_only_no_fake_impact",
+    "target105004_cast_only_no_fake_impact",
+    "target105005_cast_only_no_fake_impact",
+    "same_receipt_hurt_then_original_death",
+    "canonical_snapshot_does_not_seek_over_new_death_transition",
+    "scene_exit_frees_cast_owner_and_visual_adapter",
+    "player_death_receipt_retires_exact_cast_sampler",
+    "receipt_does_not_assign_player_life_and_keeps_confirmed_target_impact",
+    "actual_world_update_owns_player_death_without_sampler_overwrite",
+    "retirement_cancels_live_impact_and_audio_owner",
+    "late_old_scene_receipt_never_recreates_visuals"
+  ],
+  "clockObservations": [
+    {
+      "skill": 35,
+      "phase": "after_explicit_visual_advance",
+      "originalBudget": 0.41072728037834166,
+      "wallElapsed": 0.000543,
+      "active": 1,
+      "soundFinished": 0,
+      "explicitVisualAdvance": 2,
+      "processFrames": 11,
+      "timeScale": 1,
+      "audioDriver": "Dummy",
+      "mixRate": 44100,
+      "outputLatency": 0,
+      "sinceLastMix": 0.022692,
+      "untilNextMix": 0.07016781859410431,
+      "sounds": [
+        {
+          "valid": true,
+          "queued": false,
+          "playing": true,
+          "paused": false,
+          "position": 0.011636363342404366,
+          "length": 0.3607272803783417
+        }
+      ],
+      "nodes": [
+        "CombatTestVisualAdapter",
+        "LuohanUnityVisuals",
+        "AudioStreamPlayer",
+        "JiayeUnityVisuals"
+      ]
+    },
+    {
+      "skill": 35,
+      "phase": "original_scene_timer_returned",
+      "originalBudget": 0.41072728037834166,
+      "wallElapsed": 0.28143,
+      "active": 1,
+      "soundFinished": 0,
+      "explicitVisualAdvance": 2,
+      "processFrames": 52,
+      "timeScale": 1,
+      "audioDriver": "Dummy",
+      "mixRate": 44100,
+      "outputLatency": 0,
+      "sinceLastMix": 0.021598,
+      "untilNextMix": 0.07128081859410432,
+      "sounds": [
+        {
+          "valid": true,
+          "queued": false,
+          "playing": true,
+          "paused": false,
+          "position": 0.27927273511886597,
+          "length": 0.3607272803783417
+        }
+      ],
+      "nodes": [
+        "CombatTestVisualAdapter",
+        "LuohanUnityVisuals",
+        "AudioStreamPlayer",
+        "JiayeUnityVisuals"
+      ]
+    },
+    {
+      "skill": 35,
+      "phase": "same_wall_budget_reached",
+      "originalBudget": 0.41072728037834166,
+      "wallElapsed": 0.419609,
+      "active": 0,
+      "soundFinished": 1,
+      "explicitVisualAdvance": 2,
+      "processFrames": 72,
+      "timeScale": 1,
+      "audioDriver": "Dummy",
+      "mixRate": 44100,
+      "outputLatency": 0,
+      "sinceLastMix": 0.067544,
+      "untilNextMix": 0.025335818594104303,
+      "sounds": [
+        {
+          "valid": false,
+          "queued": false,
+          "playing": false,
+          "paused": false,
+          "position": 0,
+          "length": 0
+        }
+      ],
+      "nodes": [
+        "CombatTestVisualAdapter",
+        "LuohanUnityVisuals",
+        "JiayeUnityVisuals"
+      ]
+    },
+    {
+      "skill": 36,
+      "phase": "after_explicit_visual_advance",
+      "originalBudget": 0.41072728037834166,
+      "wallElapsed": 0,
+      "active": 1,
+      "soundFinished": 0,
+      "explicitVisualAdvance": 2,
+      "processFrames": 72,
+      "timeScale": 1,
+      "audioDriver": "Dummy",
+      "mixRate": 44100,
+      "outputLatency": 0,
+      "sinceLastMix": 0.065294,
+      "untilNextMix": 0.027585818594104305,
+      "sounds": [
+        {
+          "valid": true,
+          "queued": false,
+          "playing": true,
+          "paused": false,
+          "position": 0.011636363342404366,
+          "length": 0.3607272803783417
+        }
+      ],
+      "nodes": [
+        "CombatTestVisualAdapter",
+        "LuohanUnityVisuals",
+        "JiayeUnityVisuals",
+        "AudioStreamPlayer"
+      ]
+    },
+    {
+      "skill": 36,
+      "phase": "original_scene_timer_returned",
+      "originalBudget": 0.41072728037834166,
+      "wallElapsed": 0.319273,
+      "active": 0,
+      "soundFinished": 1,
+      "explicitVisualAdvance": 2,
+      "processFrames": 120,
+      "timeScale": 1,
+      "audioDriver": "Dummy",
+      "mixRate": 44100,
+      "outputLatency": 0,
+      "sinceLastMix": 0.011832,
+      "untilNextMix": 0.08104781859410431,
+      "sounds": [
+        {
+          "valid": false,
+          "queued": false,
+          "playing": false,
+          "paused": false,
+          "position": 0,
+          "length": 0
+        }
+      ],
+      "nodes": [
+        "CombatTestVisualAdapter",
+        "LuohanUnityVisuals",
+        "JiayeUnityVisuals"
+      ]
+    },
+    {
+      "skill": 36,
+      "phase": "same_wall_budget_reached",
+      "originalBudget": 0.41072728037834166,
+      "wallElapsed": 0.415686,
+      "active": 0,
+      "soundFinished": 1,
+      "explicitVisualAdvance": 2,
+      "processFrames": 134,
+      "timeScale": 1,
+      "audioDriver": "Dummy",
+      "mixRate": 44100,
+      "outputLatency": 0,
+      "sinceLastMix": 0.015169,
+      "untilNextMix": 0.07771081859410431,
+      "sounds": [
+        {
+          "valid": false,
+          "queued": false,
+          "playing": false,
+          "paused": false,
+          "position": 0,
+          "length": 0
+        }
+      ],
+      "nodes": [
+        "CombatTestVisualAdapter",
+        "LuohanUnityVisuals",
+        "JiayeUnityVisuals"
+      ]
+    }
+  ],
+  "producer": {
+    "Sha256": "0ae7324fdee689f2b760eec50e4a6391428be9eec993a0567f108c568a5be171",
+    "Mvid": "1525b083-f7b6-4f96-ae85-2f7c87e4e2b4",
+    "DiskMvid": "1525b083-f7b6-4f96-ae85-2f7c87e4e2b4",
+    "LoadKind": "godot-byte-loaded-mvid-verified"
+  },
+  "compiledHandwrittenSourceCount": 464,
+  "assemblies": [
+    {
+      "dll": {
+        "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+        "sha256": "0ae7324fdee689f2b760eec50e4a6391428be9eec993a0567f108c568a5be171"
+      },
+      "pdb": {
+        "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+        "sha256": "ba5453e2617a9da4179e7593a4a81262e8d5ef3574c67a1c17c62c1a05247416",
+        "codeViewLinked": true,
+        "peDeterministicChecksumVerified": true,
+        "deterministicChecksum": "00ddf8ff0f960870449b0c2d27fb0d9957b5da37cc8ef7270afc9e5b91c0cb73"
+      }
+    },
+    {
+      "dll": {
+        "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+        "sha256": "f7fd99388c57c83db29638af14622393532fa609c164aa16904458f38a7d9b57"
+      },
+      "pdb": {
+        "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+        "sha256": "16ef0084edc35bcc236f14c72c6314f61cfc8c5a77f4ad397fbd1a43cb6b4a6a",
+        "codeViewLinked": true,
+        "peDeterministicChecksumVerified": true,
+        "deterministicChecksum": "259ac89e9d947c5bebe71b14b27b1cc02bd1c5269b50d0eb294c5e862338dd08"
+      }
+    }
+  ],
+  "beforeAfterPePdbSourcesIdentical": true,
+  "scope": "synthetic-saved-receipts-real-original-models-production-view-adapter",
+  "realHost": false,
+  "originalMapGeometry": false,
+  "renderedPixels": false,
+  "audioAudibility": false,
+  "release": {
+    "released": true,
+    "kernelNoChildren": true,
+    "liveIdentityCount": 0
+  },
+  "verificationArtifacts": {
+    "sourceBindingsSha256": "d651cc6dd7da905a19a7a70b6b9084036c062d0d375250b0a4ba9e792652e7c2",
+    "resultSha256": "f5cf007847a9470aaf342ceaf0c77b2ba4a73ae37bd6bc7756b583bc0a1e09cd",
+    "nativeResultSha256": "e17980fef01b5be105cbf1574a15400643586fa9e893e965cee1ff57e9c6e691",
+    "buildBindingSha256": "29a6d70e3d54fedd94ecb3a5404f6e6178d0899b29f0ad22331f58d4b35f90b3"
+  },
+  "predecessorFailuresPreserved": [
+    {
+      "stage": "R2 build-plus-runtime",
+      "build": "PASS",
+      "nativeStarted": false,
+      "failure": "Two-clock-read inter-stage wait produced a negative sleep interval."
+    },
+    {
+      "stage": "R3 runtime-only",
+      "passedBeforeFailure": 28,
+      "failure": "skill35_source_lifetimes_release_nodes aggregate assertion failed; residual type not recorded."
+    }
+  ],
+  "resolution": "R4 changed one QA source only. It retained the original audio length + 0.05-second budget and aggregate zero-residual assertion, observed the scene timer against the monotonic wall clock, and verified natural Finished. No production lifetime, source resource, hit or HP rule changed."
+}

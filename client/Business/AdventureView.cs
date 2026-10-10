@@ -218,6 +218,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        ClearCombatTestVisual();
         ClearCombatTestActors();
         _npcAudio?.StopNpcInteraction();
         ClearStaticTransfers();
