@@ -1,5 +1,6 @@
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.CombatTestMap;
 
 namespace Jianxia2.BusinessHost.FactionTravel;
 
@@ -7,12 +8,16 @@ namespace Jianxia2.BusinessHost.FactionTravel;
 internal sealed record AdventureMapDescriptor(int GsMap, int ClientMap, string Name, string PolicyId,
     int PolicyRevision, string SemanticSha256, string NavigationSha256);
 
-internal sealed class AdventureMapCatalog(AdventureNavigation quanzhou, ShaolinTravelProfile? shaolin)
+internal sealed class AdventureMapCatalog(AdventureNavigation quanzhou, ShaolinTravelProfile? shaolin, CombatTestMapProfile? combatTest = null)
 {
     internal static readonly AdventureMapDescriptor Quanzhou = new(100, 10025, "泉州", AdventureNavigation.PolicyId,
         AdventureNavigation.PolicyVersion, FactionTravelContract.QuanzhouSemanticSha256, AdventureNavigation.NavigationSha256);
     internal static readonly AdventureMapDescriptor Shaolin = new(204, 10007, "少林", ShaolinTravelProfile.Id,
         ShaolinTravelProfile.Revision, ShaolinTravelProfile.SemanticSha256, ShaolinTravelProfile.NavigationBinarySha256);
+    // The host supplies this profile only for an explicitly initialized isolated test world.
+    internal static readonly AdventureMapDescriptor CombatTest = new(105, 10008, "泉州府西·战斗测试", CombatTestMapProfile.Id,
+        CombatTestMapProfile.Revision, CombatTestMapProfile.SemanticSha256, CombatTestMapProfile.NavigationBinarySha256);
+    internal bool CombatTestLoaded => combatTest is not null;
     internal bool ShaolinLoaded => shaolin is not null;
     internal AdventureNavigation QuanzhouNavigation => quanzhou;
     internal ShaolinTravelProfile ShaolinNavigation => shaolin ?? throw new InvalidOperationException("travel_shaolin_navigation_required");
@@ -31,33 +36,38 @@ internal sealed class AdventureMapCatalog(AdventureNavigation quanzhou, ShaolinT
     {
         100 => Quanzhou,
         204 when shaolin is not null => Shaolin,
+        105 when combatTest is not null => CombatTest,
         _ => throw new InvalidOperationException("travel_map_profile_unavailable")
     };
     internal bool BindingMatches(StoredAdventurePlayer p) => p.Position.Map switch
     {
         100 => p.MovementProfileId == Quanzhou.PolicyId && p.MovementProfileRevision == Quanzhou.PolicyRevision,
         204 => shaolin is not null && p.MovementProfileId == Shaolin.PolicyId && p.MovementProfileRevision == Shaolin.PolicyRevision,
+        105 => combatTest is not null && p.MovementProfileId == CombatTest.PolicyId && p.MovementProfileRevision == CombatTest.PolicyRevision,
         _ => false
     };
     internal static Vec3 Project(AdventurePosition p) => p.Map switch
     {
         100 => AdventureNavigation.Project(p),
         204 => ShaolinTravelProfile.Project(p),
+        105 => CombatTestMapProfile.Project(p),
         _ => throw new ArgumentOutOfRangeException(nameof(p), "travel_map_profile_unavailable")
     };
-    internal bool Contains(AdventurePosition p) => p.Map == 100 ? quanzhou.Contains(p) : p.Map == 204 && shaolin?.Contains(p) == true;
+    internal bool Contains(AdventurePosition p) => p.Map switch { 100 => quanzhou.Contains(p), 204 => shaolin?.Contains(p) == true, 105 => combatTest?.Contains(p) == true, _ => false };
     internal bool ContainsSegment(AdventurePosition from, AdventurePosition to) => from.Map == to.Map &&
-        (from.Map == 100 ? quanzhou.ContainsSegment(from, to) : from.Map == 204 && shaolin?.ContainsSegment(from, to) == true);
+        (from.Map switch { 100 => quanzhou.ContainsSegment(from, to), 204 => shaolin?.ContainsSegment(from, to) == true, 105 => combatTest?.ContainsSegment(from, to) == true, _ => false });
     internal bool TryQuantize(int map, double x, double z, out AdventurePosition p)
     {
         p = default;
         return map == 100 ? AdventureNavigation.TryQuantize(x, z, out p) :
-            map == 204 && shaolin is not null && ShaolinTravelProfile.TryQuantize(x, z, out p);
+            map == 204 && shaolin is not null ? ShaolinTravelProfile.TryQuantize(x, z, out p) :
+            map == 105 && combatTest is not null && CombatTestMapProfile.TryQuantize(x, z, out p);
     }
     internal bool TryPlan(AdventurePosition from, double x, double z, out AdventureNavigationPlan? plan, out string code)
     {
         if (from.Map == 100) return quanzhou.TryPlan(from, x, z, out plan, out code);
         if (from.Map == 204 && shaolin is not null) return shaolin.TryPlan(from, x, z, out plan, out code);
+        if (from.Map == 105 && combatTest is not null) return combatTest.TryPlan(from, x, z, out plan, out code);
         plan = null; code = "travel_map_profile_unavailable"; return false;
     }
     internal AdventureNavigationStep TryAdvance(AdventurePosition from, Vec3 waypoint, double budget)

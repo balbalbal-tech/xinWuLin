@@ -1,0 +1,87 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+namespace Jianxia2.BusinessHost.CombatTestItems;
+
+internal sealed record CombatTestItemDefinition(string File, int Line, int Genre, int Detail, int Particular,
+    string Name, int Weight, int RequiredLevel, int MaximumStack, int EquipmentSlot, string SourceSha256,
+    int PhysicalMin, int PhysicalMax, int MagicMin, int MagicMax, int OuterDefense, int InnerDefense,
+    int HpPercent, int ManaPercent, int SourceCooldownFrames, int SourceEffectId,
+    string SourceSex, string SourceBody, string SourceFaction, string SourceRoute)
+{
+    internal string Key => $"{Genre}/{Detail}/{Particular}";
+    internal bool IsPotion => Genre == 1;
+    internal bool IsWeapon => Genre == 0 && Detail is >= 0 and <= 14;
+}
+
+// Reads the original GBK configurations. Compiled pins only constrain the closed
+// allowed test subset; they never replace source parsing for live issuance.
+internal sealed class CombatTestItemCatalog
+{
+    internal const string ResourceRelativePath = "CombatTestItems/Resources";
+    internal IReadOnlyList<CombatTestItemDefinition> Items { get; }
+    internal CombatTestItemCatalog(string root)
+    {
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        var gbk = Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
+        var manifestBytes = ReadVerified(Path.Combine(root, "catalog.json"), CombatTestItemPins.CatalogSha256, 128 * 1024);
+        using var manifest = JsonDocument.Parse(manifestBytes);
+        var m = manifest.RootElement;
+        if (m.GetProperty("version").GetInt32() != 1 || m.GetProperty("sourceCommit").GetString() != "5988037fa7f800370581c30c23d3b12a37655a9c" || m.GetProperty("originalExecuted").GetBoolean())
+            throw new InvalidDataException("combat_test_item_source_manifest");
+        Dictionary<string, string[]> files = [];
+        foreach (var f in m.GetProperty("files").EnumerateArray())
+        {
+            string relative = f.GetProperty("path").GetString()!;
+            if (!relative.StartsWith("original/settings/item/", StringComparison.Ordinal) || relative.Contains("..", StringComparison.Ordinal) || relative.Contains('\\'))
+                throw new InvalidDataException("combat_test_item_source_path");
+            byte[] raw = ReadVerified(Path.Combine(root, relative), f.GetProperty("sha256").GetString()!, 1024 * 1024);
+            if (raw.Length != f.GetProperty("bytes").GetInt32()) throw new InvalidDataException("combat_test_item_source_length");
+            using var sha1 = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
+            sha1.AppendData(Encoding.ASCII.GetBytes($"blob {raw.Length.ToString(CultureInfo.InvariantCulture)}\0")); sha1.AppendData(raw);
+            if (Convert.ToHexString(sha1.GetHashAndReset()).ToLowerInvariant() != f.GetProperty("gitBlob").GetString())
+                throw new InvalidDataException("combat_test_item_source_blob");
+            files.Add(Path.GetFileName(relative), gbk.GetString(raw).Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n'));
+        }
+        List<CombatTestItemDefinition> parsed = [];
+        foreach (var pin in CombatTestItemPins.Items)
+        {
+            var contract = m.GetProperty("items").EnumerateArray().Single(x => x.GetProperty("genre").GetInt32() == pin.Genre && x.GetProperty("detail").GetInt32() == pin.Detail && x.GetProperty("particular").GetInt32() == pin.Particular);
+            var c = files[pin.File][pin.Line - 1].Split('\t');
+            if (!c.SequenceEqual(contract.GetProperty("sourceCells").EnumerateArray().Select(x => x.GetString()!)))
+                throw new InvalidDataException("combat_test_item_source_row");
+            int N(int i) => int.Parse(c[i], NumberStyles.Integer, CultureInfo.InvariantCulture);
+            static (int Min,int Max) Pair(string value) { if (value.Length == 0) return (0,0); var p = value.Split(';'); if(p.Length != 2) throw new InvalidDataException("combat_test_item_source_pair"); return (int.Parse(p[0],CultureInfo.InvariantCulture),int.Parse(p[1],CultureInfo.InvariantCulture)); }
+            int g = N(1), d = N(2), p = N(3); bool weapon = g == 0 && d < 15;
+            var physical = weapon ? Pair(c[9]) : (Min:0,Max:0); var magic = weapon ? Pair(c[10]) : (Min:0,Max:0); var defense = g == 0 && !weapon ? Pair(c[8]) : (Min:0,Max:0);
+            int hp = 0, mana = 0;
+            if (g == 1)
+            {
+                // Columns3/4 are the alternate PK pair, not additional doses.
+                for (int i = 7; i <= 9; i += 2)
+                    if(c[i] == "imme_life_percent_add") hp = N(i+1);
+                    else if(c[i] == "imme_mana_percent_add") mana = N(i+1);
+                    else if(c[i].Length != 0) throw new InvalidDataException("combat_test_potion_effect_unsupported");
+                if(c[11] != c[7] || c[12] != c[8] || c[13] != c[9] || c[14] != c[10] || c[15].Length != 0)
+                    throw new InvalidDataException("combat_test_potion_alternate_or_tick_unsupported");
+            }
+            var item = new CombatTestItemDefinition(pin.File,pin.Line,g,d,p,c[0],N(4),g==0?N(14):1,g==0?1:N(6),pin.EquipmentSlot,pin.SourceSha256,
+                physical.Min,physical.Max,magic.Min,magic.Max,defense.Min,defense.Max,hp,mana,g==1?N(27):0,g==1?N(28):0,
+                g==0?c[15]:"",g==0?c[16]:"",g==0?c[17]:"",g==0?c[27]:"");
+            if(item != pin) throw new InvalidDataException("combat_test_item_source_pin");
+            parsed.Add(item);
+        }
+        if(files.Count != 6 || parsed.Count != 22 || m.GetProperty("items").GetArrayLength() != 22 || !parsed.Where(x=>x.IsWeapon).Select(x=>x.Detail).SequenceEqual(Enumerable.Range(0,15)))
+            throw new InvalidDataException("combat_test_item_source_closure");
+        Items = parsed.AsReadOnly();
+    }
+    private static byte[] ReadVerified(string path,string expected,int max)
+    {
+        using var s = new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+        if(s.Length is < 1 || s.Length > max) throw new InvalidDataException("combat_test_item_source_budget");
+        var b = new byte[checked((int)s.Length)];s.ReadExactly(b);
+        if(s.ReadByte()!=-1 || Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant()!=expected) throw new InvalidDataException("combat_test_item_source_hash");
+        return b;
+    }
+}

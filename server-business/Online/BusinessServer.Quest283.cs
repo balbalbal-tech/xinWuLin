@@ -40,7 +40,7 @@ public sealed partial class BusinessServer
         // Auth expiry is checked before the terminal dispatcher. A correlated
         // actor-free refusal remains deliverable on this retired peer, while
         // the global recovery gate still supersedes it inside Enqueue.
-        if(peer.TravelTerminal)peer.Enqueue(FrameCodec.EncodeJson(Quest283Op.Reply,reply),travelSafe:true);
+        if(peer.TravelTerminal)peer.Enqueue(FrameCodec.EncodeJson(Quest283Op.Reply,reply),travelSafe:true,actorFree:true);
         else Send(peer,Quest283Op.Reply,reply);
         return true;
     }
@@ -220,7 +220,7 @@ public sealed partial class BusinessServer
         {
             pending.Clear();RetireCommittedQuest283Peer(peer);
             peer.Enqueue(FrameCodec.EncodeJson(Quest283Op.Reply,new Quest283Reply{RequestId=requestId,RequestOpcode=opcode,
-                Accepted=false,Saved=AllBusinessSaved,Code="not_selected",OperationId=operation}),travelSafe:true);
+                Accepted=false,Saved=AllBusinessSaved,Code="not_selected",OperationId=operation}),travelSafe:true,actorFree:true);
             PublishAdventureWorlds();return;
         }
         // Bind this exact selected identity and revocable ticket at the existing

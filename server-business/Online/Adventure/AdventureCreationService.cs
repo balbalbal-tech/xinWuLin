@@ -74,7 +74,9 @@ internal sealed class AdventureCreationService
                 p.CreatedUtc.Offset != TimeSpan.Zero || p.CreatedUtc < DateTimeOffset.UnixEpoch || p.Experience is < 0 or > 2000000000 || p.Sect is < 0 or > 255 || p.Route is < 0 or > 255 ||
                 p.MaxHp is < 1 or > 1000000 || p.Hp < 0 || p.Hp > p.MaxHp || actor.Level is < 1 or > 99 || actor.Potential is null ||
                 actor.Economy is not { Cash: not null, ForgetTask1941: not null, Skill3Recipes: not null } || actor.Travel is null ||
-                !FactionTravel.FactionTravelPolicy.CurrentBindingValid(p) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
+                !(state.CombatTestWorld?.Players.ContainsKey(id) == true
+                    ? CombatTestMap.CombatTestPositionBinding.Valid(state, id)
+                    : FactionTravel.FactionTravelPolicy.CurrentBindingValid(p)) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
                 p.Tasks is null || !NoviceHunting.NovicePolicy.TaskDomainValid(p) ||
                 p.Tasks.Values.Any(value => value is < int.MinValue or > int.MaxValue))
                 throw new InvalidDataException("adventure_player_schema");
@@ -82,9 +84,21 @@ internal sealed class AdventureCreationService
                 state.WantedCombat?.Players.ContainsKey(id) == true || state.WantedWarrants.ContainsKey(id) || state.WantedRecoveries.ContainsKey(id) ||
                 state.WantedMapEntries.ContainsKey(id) || state.PlayerGrowth.ContainsKey(id)) throw new InvalidDataException("adventure_parallel_authority_forbidden");
             // Training rounds are independent diagnostic fixtures, not actual HP/EXP/task authority.
-            FactionTravel.FactionTravelPolicy.Validate(p, actor);
-            CityTour.CityTourPolicy.ValidateAdoption(p);
-            ValidateInventory(p.Inventory, actor.Level);
+            if (state.CombatTestWorld?.Players.ContainsKey(id) == true)
+            {
+                if (!CombatTestMap.CombatTestPositionBinding.Valid(state, id)) throw new InvalidDataException("combat_test_position_binding");
+            }
+            else FactionTravel.FactionTravelPolicy.Validate(p, actor);
+            if (state.CombatTestWorld?.Players.TryGetValue(id, out var testPlayer) == true)
+            {
+                if (CombatTest.CombatTestService.FreshProfileCode(state, id).Length != 0) throw new InvalidDataException("combat_test_mixed_ordinary_history");
+                CombatTestItems.CombatTestItemPolicy.ValidatePlayer(p, testPlayer, actor.Level);
+            }
+            else
+            {
+                CityTour.CityTourPolicy.ValidateAdoption(p);
+                ValidateInventory(p.Inventory, actor.Level);
+            }
         }
         if (state.Characters.Values.Any(c => c.ProvenanceKind == AdventureInitialPolicy.ProvenanceKind && !state.AdventurePlayers.ContainsKey(c.Id)))
             throw new InvalidDataException("adventure_origin_without_player");

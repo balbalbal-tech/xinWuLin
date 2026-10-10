@@ -43,6 +43,9 @@ public sealed record AdventureVisibleNpc(string Key,string Name,string ModelReso
     bool CanContact,bool InteractionImplemented);
 public sealed record AdventureWorldState : Versioned
 {
+    // Explicit server-owned isolated test contract; ordinary worlds leave this empty.
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? CombatTestPolicy {get;init;}
     public uint CharacterId{get;init;} public int CharacterGeneration{get;init;} public long Sequence{get;init;}
     public string PolicyId{get;init;}=""; public int PolicyVersion{get;init;} public string NavigationSha256{get;init;}="";
     public int GsMap{get;init;} public int ClientMap{get;init;} public string MapName{get;init;}="";

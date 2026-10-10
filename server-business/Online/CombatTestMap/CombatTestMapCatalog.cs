@@ -1,0 +1,128 @@
+using System.Buffers.Binary;
+using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Shared;
+
+namespace Jianxia2.BusinessHost.CombatTestMap;
+
+internal sealed record CombatTestSourcePoint(int RawX, int RawY);
+internal sealed record CombatTestMonsterDefinition(int SortIndex, string Template, string Name, int SourceLine,
+    int TemplateLevel, int SortMinimumLevel, int SortMaximumLevel, int SourcePopulationLimit, int MaxHp,
+    int PhysicalBonusMin, int PhysicalBonusMax, int InnerBonusMin, int InnerBonusMax,
+    int PhysicalDefense, int PhysicalDefensePercent, int InnerDefense, int InnerDefensePercent,
+    int Hit, int Dodge, int SourceRespawnFrames, int SourceAiType, int SourceSkillId, int SourceSkillLevel,
+    string ResourceType, string SourceScript, IReadOnlyList<CombatTestSourcePoint> SourceSpawnPoints);
+internal sealed record CombatTestMonsterSpawn(int Id, int Generation, CombatTestMonsterDefinition Definition,
+    int SourcePointIndex, CombatTestSourcePoint SourcePoint, AdventurePosition Position, Vec3 PresentationPosition);
+
+// Source bytes, not a copied worlddb or client fixture, initialize every monster.
+// NEW bounded deployment uses all five source sorts, one each, with complete original visuals.
+// Original population limits and raw points remain separate provenance. Effective combat
+// formulas, loot and respawn are deliberately owned by the separate test runtime.
+internal sealed class CombatTestMapCatalog
+{
+    internal const string DeploymentId = "new-combat-test-gs105-five-original-models-v2";
+    internal const string SourceCommit = "5988037fa7f800370581c30c23d3b12a37655a9c";
+    internal const string ResourceRelativePath = "CombatTestMap/Resources";
+    internal const string SourceNpcSha256 = "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47";
+    private static readonly Encoding Gbk = MakeEncoding();
+    internal CombatTestMapProfile Navigation { get; }
+    internal IReadOnlyList<CombatTestMonsterDefinition> Definitions { get; }
+    private readonly ReadOnlyCollection<CombatTestMonsterSpawn> spawns;
+    private CombatTestMapCatalog(CombatTestMapProfile navigation, CombatTestMonsterDefinition[] definitions, CombatTestMonsterSpawn[] spawns)
+    { Navigation = navigation; Definitions = Array.AsReadOnly(definitions); this.spawns = Array.AsReadOnly(spawns); }
+    internal IReadOnlyList<CombatTestMonsterSpawn> GetSpawnPlan() => spawns;
+    private static Encoding MakeEncoding()
+    { Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); return Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback); }
+    internal static byte[] ReadVerified(string path, int length, string sha256)
+    {
+        using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        if (input.Length != length) throw new InvalidDataException("combat_test_source_length");
+        var bytes = new byte[length]; input.ReadExactly(bytes);
+        if (input.ReadByte() != -1 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != sha256)
+            throw new InvalidDataException("combat_test_source_hash");
+        return bytes;
+    }
+    internal static CombatTestMapCatalog Load(string resourceRoot)
+    {
+        var table = ReadVerified(Path.Combine(resourceRoot, "npcs.original.txt"), 699994, SourceNpcSha256);
+        var ini = ReadVerified(Path.Combine(resourceRoot, "quanzhou-west.ini.raw"), 477, "5197be6a82b57ba11551c2e0ef4e6bb2a72ec806ce7ff00a6297c973c01dcb4f");
+        var spawn = ReadVerified(Path.Combine(resourceRoot, "quanzhou-west-Npc_S.dat"), 1709, "b0ac086554b0730bc5025d8f5a0090e3010bb5f18960b7e1bed401538e48e4bf");
+        var navigation = CombatTestMapProfile.Load(Path.Combine(resourceRoot, "quanzhou-west-navigation.json.gz"));
+        var definitions = Parse(table, ini, spawn);
+        // NEW test points are native polygon interiors connected to arrival.
+        // The source points remain separately available and are never projected.
+        (double X, double Z)[] locations = [(42.62777964274088,48.60555648803711),(44.812500953674316,51.82083797454834),
+            (46.37500190734863,53.3083381652832),(39.50000152587891,53.09000473022461),(40.2958345413208,47.154168128967285)];
+        var result = new List<CombatTestMonsterSpawn>();
+        foreach (var d in definitions)
+        {
+            var at = locations[d.SortIndex];
+            if (!CombatTestMapProfile.TryQuantize(at.X, at.Z, out var position) || !navigation.Contains(position) ||
+                !navigation.TryPlan(CombatTestMapProfile.Arrival, at.X, at.Z, out _, out _))
+                throw new InvalidDataException("combat_test_spawn_not_reachable");
+            result.Add(new(checked(105001 + d.SortIndex), 1, d, 0, d.SourceSpawnPoints[0], position, CombatTestMapProfile.Project(position)));
+        }
+        return new(navigation, definitions, result.ToArray());
+    }
+    internal static CombatTestMonsterDefinition[] Parse(byte[] tableBytes, byte[] iniBytes, byte[] spawnBytes)
+    {
+        if (tableBytes.Length > 1_000_000 || iniBytes.Length > 4096 || spawnBytes.Length > 100_000) throw new InvalidDataException("combat_test_parse_budget");
+        var table = Gbk.GetString(tableBytes).Split(new[] { "\r\n" }, StringSplitOptions.None).Select(x => x.Split('\t')).ToArray();
+        if (table.Length < 335 || table[0].Length < 44 || table[0][0] != "模板名字" || table[0][4] != "生命" || table[0][15] != "物理攻击加成")
+            throw new InvalidDataException("combat_test_npc_columns");
+        var sections = new Dictionary<string, Dictionary<string, string>>(StringComparer.Ordinal); Dictionary<string, string>? current = null;
+        foreach (string raw in Gbk.GetString(iniBytes).Split(new[] { "\r\n" }, StringSplitOptions.None))
+        {
+            string line = raw.Trim(); if (line.Length == 0 || line.StartsWith(';')) continue;
+            if (line.StartsWith('[') && line.EndsWith(']')) { current = new(StringComparer.Ordinal); if (!sections.TryAdd(line[1..^1], current)) throw new InvalidDataException("combat_test_duplicate_section"); continue; }
+            int split = line.IndexOf('=');
+            if (current is null || split <= 0 || !current.TryAdd(line[..split], line[(split+1)..])) throw new InvalidDataException("combat_test_ini_line");
+        }
+        int Integer(string s, int min = 0, int max = 1_000_000)
+        { if (!int.TryParse(s, NumberStyles.None, CultureInfo.InvariantCulture, out int n) || n < min || n > max) throw new InvalidDataException("combat_test_integer"); return n; }
+        if (!sections.TryGetValue("Main", out var main) || main.GetValueOrDefault("NpcSorts") != "5" || sections.Count != 6)
+            throw new InvalidDataException("combat_test_sort_count");
+        if (spawnBytes.Length < 12 || BinaryPrimitives.ReadUInt32LittleEndian(spawnBytes) != 5 ||
+            BinaryPrimitives.ReadUInt64LittleEndian(spawnBytes.AsSpan(4)) != 0) throw new InvalidDataException("combat_test_spawn_header");
+        int cursor = 12; var definitions = new List<CombatTestMonsterDefinition>(); var names = new HashSet<string>(StringComparer.Ordinal);
+        for (int sort = 0; sort < 5; sort++)
+        {
+            if (cursor > spawnBytes.Length - 72) throw new InvalidDataException("combat_test_spawn_truncated");
+            string NameAt(int start) { int end = Array.IndexOf(spawnBytes, (byte)0, start, 32); if (end <= start || spawnBytes.AsSpan(end, start + 32 - end).ContainsAnyExcept((byte)0)) throw new InvalidDataException("combat_test_spawn_name"); return Gbk.GetString(spawnBytes, start, end-start); }
+            string template = NameAt(cursor), name = NameAt(cursor+32);
+            int points = BinaryPrimitives.ReadUInt16LittleEndian(spawnBytes.AsSpan(cursor+68)), scriptBytes = BinaryPrimitives.ReadUInt16LittleEndian(spawnBytes.AsSpan(cursor+70));
+            if (BinaryPrimitives.ReadUInt16LittleEndian(spawnBytes.AsSpan(cursor+64)) != 0 || BinaryPrimitives.ReadUInt16LittleEndian(spawnBytes.AsSpan(cursor+66)) != 3 ||
+                points is < 1 or > 256 || scriptBytes is < 2 or > 127 || cursor + 72L + scriptBytes + points * 8L > spawnBytes.Length)
+                throw new InvalidDataException("combat_test_spawn_record");
+            cursor += 72;
+            if (spawnBytes[cursor+scriptBytes-1] != 0 || spawnBytes.AsSpan(cursor,scriptBytes-1).Contains((byte)0)) throw new InvalidDataException("combat_test_spawn_script");
+            string script = Gbk.GetString(spawnBytes,cursor,scriptBytes-1); cursor += scriptBytes;
+            var positions = new List<CombatTestSourcePoint>();
+            for (int p = 0; p < points; p++,cursor+=8)
+            {
+                int x=BinaryPrimitives.ReadInt32LittleEndian(spawnBytes.AsSpan(cursor)),y=BinaryPrimitives.ReadInt32LittleEndian(spawnBytes.AsSpan(cursor+4));
+                if (x < 85*512 || x >= 102*512 || y < 87*1024 || y >= 102*1024 || positions.Contains(new(x,y))) throw new InvalidDataException("combat_test_source_point");
+                positions.Add(new(x,y));
+            }
+            if (!sections.TryGetValue("NpcSort" + sort.ToString(CultureInfo.InvariantCulture), out var config) || config.GetValueOrDefault("Name") != name || !names.Add(name))
+                throw new InvalidDataException("combat_test_sort_join");
+            var levels = config.GetValueOrDefault("Level", "").Split(','); if (levels.Length != 2) throw new InvalidDataException("combat_test_sort_levels");
+            int minLevel = Integer(levels[0],1,200), maxLevel = Integer(levels[1],minLevel,200), population = Integer(config.GetValueOrDefault("Number", ""),1,10000);
+            var matches = table.Select((cells,index)=>(cells,index)).Where(x=>x.cells[0]==template).ToArray();
+            if (matches.Length != 1 || matches[0].cells.Length < 44) throw new InvalidDataException("combat_test_template_not_unique");
+            var row = matches[0].cells;
+            if (row[1] != "0") throw new InvalidDataException("combat_test_template_not_combat");
+            (int Min,int Max) Range(int column) { var fields=row[column].Split(';'); if(fields.Length!=2) throw new InvalidDataException("combat_test_bonus_range"); int min=Integer(fields[0]);return(min,Integer(fields[1],min)); }
+            var physical = Range(15); var inner = Range(16);
+            definitions.Add(new(sort,template,name,matches[0].index+1,Integer(row[39],1,200),minLevel,maxLevel,population,Integer(row[4],1),
+                physical.Min,physical.Max,inner.Min,inner.Max,Integer(row[18]),Integer(row[19],0,100),Integer(row[20]),Integer(row[21],0,100),
+                Integer(row[12]),Integer(row[14]),Integer(row[9],1),Integer(row[23]),Integer(row[25],1),Integer(row[26],1),row[10],script,positions.AsReadOnly()));
+        }
+        if (cursor != spawnBytes.Length) throw new InvalidDataException("combat_test_spawn_trailing");
+        return definitions.ToArray();
+    }
+}

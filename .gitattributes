@@ -725,3 +725,28 @@
 "/tests/Task273Navigation/Task273Navigation.Tests.csproj" -text
 "/docs/NpcInteractionAudio/source/AudioController.cs.txt" -text
 "/docs/NpcInteractionAudio/source/CreatureController.cs.txt" -text
+
+# Combat test server: exact-path source and original resource byte preservation.
+"/server-business/Online/CombatTestItems/Resources/catalog.json" -text
+"/server-business/Online/CombatTestItems/Resources/original/settings/item/cap.txt" -text
+"/server-business/Online/CombatTestItems/Resources/original/settings/item/cloth.txt" -text
+"/server-business/Online/CombatTestItems/Resources/original/settings/item/ring.txt" -text
+"/server-business/Online/CombatTestItems/Resources/original/settings/item/shoe.txt" -text
+"/server-business/Online/CombatTestItems/Resources/original/settings/item/usable.txt" -text
+"/server-business/Online/CombatTestItems/Resources/original/settings/item/weapon.txt" -text
+"/server-business/Online/CombatTestMap/Resources/npcs.original.txt" -text
+"/server-business/Online/CombatTestMap/Resources/quanzhou-west-Npc_S.dat" -text
+"/server-business/Online/CombatTestMap/Resources/quanzhou-west-navigation.json.gz" -text
+"/server-business/Online/CombatTestMap/Resources/quanzhou-west.ini.raw" -text
+
+# Exact resource hashes used by the portable combat-test fixture.
+"/client/assets/maps/10008_quanzhoufuxi/combat-test-map.json" -text
+"/server-business/ModernLua/data/npc-learning/autoexec.source.base64" -text
+"/server-business/ModernLua/data/npc-learning/functions.source.base64" -text
+"/server-business/ModernLua/data/npc-learning/gather-skills.source.base64" -text
+"/server-business/ModernLua/data/npc-learning/learning.module.base64" -text
+"/server-business/ModernLua/data/npc-learning/learning.source.base64" -text
+"/server-business/ModernLua/data/npc-learning/old-system.source.base64" -text
+"/server-business/ModernLua/data/npc-learning/sources.json" -text
+"/server-business/ModernLua/data/npc-learning/switch.source.base64" -text
+"/server-business/Online/Adventure/Resources/quanzhou-navigation-provenance.json" -text

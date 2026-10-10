@@ -16,7 +16,12 @@ internal sealed partial class StarterStoryService
         foreach (var (id, player) in state.AdventurePlayers)
         {
             if (!state.Gameplay.Actors.TryGetValue(id, out var actor)) throw new InvalidDataException("starter_actor_missing");
-            ValidatePlayer(player, actor);
+            if (state.CombatTestWorld?.Players.TryGetValue(id, out var test) == true)
+            {
+                if (CombatTest.CombatTestService.FreshProfileCode(state, id).Length != 0) throw new InvalidDataException("combat_test_mixed_ordinary_history");
+                CombatTestItems.CombatTestItemPolicy.ValidatePlayer(player, test, actor.Level);
+            }
+            else ValidatePlayer(player, actor);
         }
     }
     private static void ValidatePlayer(StoredAdventurePlayer p, LearningActor actor)

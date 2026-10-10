@@ -1,0 +1,78 @@
+{
+  "sourceCodeUnchanged": true,
+  "projectAdaptation": "Two project files replace location-specific references with ../../server-business/Online/Jianxia2.BusinessHost.csproj; the 12 tested C# files are copied byte-for-byte.",
+  "files": [
+    {
+      "path": "tests/CombatTestHost/AdventureMapProfiles.cs",
+      "testedSource": "host-tcp-r4/AdventureMapProfiles.cs",
+      "sha256": "4533f25b2e6d82aab732ad4c0e82fb091405299e93dc7b3885d8393471cd479a",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestHost/AssetFile.cs",
+      "testedSource": "host-tcp-r4/AssetFile.cs",
+      "sha256": "63f7ba43be206dbd700728e993880e105a303e9b704936375f06e8136270b857",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestHost/CombatTestMapAssets.cs",
+      "testedSource": "host-tcp-r4/CombatTestMapAssets.cs",
+      "sha256": "8d600e203b5376937ba97cdcc62de631b15c9c80789bd88b89ee341b4e28c089",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestHost/LiveHost.cs",
+      "testedSource": "host-tcp-r4/LiveHost.cs",
+      "sha256": "de3db1a0c863ac7485afd6e7f1fabfae86499cee3c75e0c4b1960d935fabcc20",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestHost/MapAssertions.cs",
+      "testedSource": "host-tcp-r4/MapAssertions.cs",
+      "sha256": "4aed48a121c250b079a29ce365d2accd3ef22e539376d272358357bad8374539",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestHost/Program.cs",
+      "testedSource": "host-tcp-r4/Program.cs",
+      "sha256": "9c1588e95ce76edd68354b1446f2f858658f01f6211176f019b50d0e4c355fc7",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestHost/SourceGroundSampler.cs",
+      "testedSource": "host-tcp-r4/SourceGroundSampler.cs",
+      "sha256": "be4247f7c41c80ebc0a8240db7bdffd084a498d575818864e150675c3134f01f",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestHost/Wire.cs",
+      "testedSource": "host-tcp-r4/Wire.cs",
+      "sha256": "18819e345e99dada02118e57cb0be125440e4937c0e319f27cd639174ce211e5",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestNpc/Program.cs",
+      "testedSource": "npc-quick-and-capacity/Program.cs",
+      "sha256": "4d63bd9dd4b9adf220e98e2b86689e2969e408714b91aa515fa65998eb65d754",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestNpc/QaCapacity.cs",
+      "testedSource": "npc-quick-and-capacity/QaCapacity.cs",
+      "sha256": "547f93e9bc11bef40276444545b2bb859894fac20dc9c0702225a71d2ce018fd",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestNpc/QaCases.cs",
+      "testedSource": "npc-quick-and-capacity/QaCases.cs",
+      "sha256": "3e97be11e84396cec31361c98386913339d719ad6644f50d5afc7fb06eaeca0e",
+      "byteIdentical": true
+    },
+    {
+      "path": "tests/CombatTestNpc/QaEnvironment.cs",
+      "testedSource": "npc-quick-and-capacity/QaEnvironment.cs",
+      "sha256": "8edcb0d469882ff2f5b1134248065ca3bb0dfbce5e52261e8a610b51d6a5eb00",
+      "byteIdentical": true
+    }
+  ]
+}

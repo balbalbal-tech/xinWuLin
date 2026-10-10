@@ -46,6 +46,12 @@ internal static class HeadgearPolicy
     {
         foreach(var p in state.AdventurePlayers.Values)
         {
+            if (state.CombatTestWorld?.Players.TryGetValue(p.CharacterId, out var test) == true)
+            {
+                if (CombatTest.CombatTestService.FreshProfileCode(state, p.CharacterId).Length != 0) throw new InvalidDataException("combat_test_mixed_ordinary_history");
+                CombatTestItems.CombatTestItemPolicy.ValidatePlayer(p, test, state.Gameplay.Actors[p.CharacterId].Level);
+                continue;
+            }
             var r=p.HeadgearUse;
             if(r is null){if(p.Inventory.Items.Values.Any(i=>i.SourceCatalogSha256==CapSha256||i.Genre==0&&i.Detail==103))throw new InvalidDataException("headgear_receipt_missing");continue;}
             var a=state.Gameplay.Actors[p.CharacterId];int choice=Choice(p);

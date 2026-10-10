@@ -244,7 +244,10 @@ internal sealed class AdventureMovementService
             if (position != player.Position)
             {
                 int reserved = OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(player) + FactionTravel.FactionTravelPolicy.ReservedRevisions(player);
-                if (player.Revision >= AdventureInitialPolicy.MaximumRevision-reserved || actor.Revision >= long.MaxValue-reserved)
+                bool combatTestOwner=_state.CombatTestWorld?.Players.ContainsKey(id)==true;
+                long playerLimit=combatTestOwner?AdventureInitialPolicy.MaximumRevision-2:AdventureInitialPolicy.MaximumRevision-reserved;
+                long actorLimit=combatTestOwner?AdventureInitialPolicy.MaximumRevision-2:long.MaxValue-reserved;
+                if (player.Revision >= playerLimit || actor.Revision >= actorLimit)
                 { Halt(session, player, "movement_revision_exhausted"); changed.Add(id); continue; }
                 // Single same-map authority commit, never a NewWorld/arrival receipt.
                 // No source callback runs between these writes and the whole-state save.

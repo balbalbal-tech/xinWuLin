@@ -18,12 +18,12 @@ public sealed partial class BusinessServer
     private readonly Dictionary<long,TravelSelection> _travelSelections=[];
     private static bool TravelOpcode(ushort op)=>op is FactionTravelOp.StateRequest or FactionTravelOp.Open or FactionTravelOp.Commit or FactionTravelOp.Ready;
     private static string TravelToken()=>Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
-    private bool TravelEnabledFor(Adventure.StoredAdventurePlayer p)=>_factionTravelEnabled||FactionTravelPolicy.Away(p);
+    private bool TravelEnabledFor(Adventure.StoredAdventurePlayer p)=>_combatTest?.Enabled==true||_factionTravelEnabled||FactionTravelPolicy.Away(p);
     private void BindTravelSelection(Peer peer,uint id)
     {
         if(!_store.State.AdventurePlayers.TryGetValue(id,out var p)||_adventureMovement?.State(id,peer.Id) is not{} movement)return;
         bool enabled=TravelEnabledFor(p);
-        _travelSelections[peer.Id]=new(p.CharacterGeneration,movement.Session,FactionTravelPolicy.Last(p)?.Sha256??"initial",enabled?TravelToken():"",p.Position,enabled);
+        _travelSelections[peer.Id]=new(p.CharacterGeneration,movement.Session,(_combatTest?.Enabled==true?CombatTestTravelEpoch(p):FactionTravelPolicy.Last(p)?.Sha256??"initial"),enabled?TravelToken():"",p.Position,enabled);
     }
     private FactionTravelState TravelState(Peer peer,uint id,string code="",string query="")
     {
@@ -35,9 +35,9 @@ public sealed partial class BusinessServer
         return new(){CharacterId=id,Generation=p.CharacterGeneration,PlayerRevision=p.Revision,ActorRevision=a.Revision,
             Enabled=selection.Enabled,Saved=AllBusinessSaved,Phase=peer.TravelTerminal?"reconnect":!selection.Enabled?"disabled":selection.Ready?"ready":"loading",Code=code,
             GsMap=d.GsMap,ClientMap=d.ClientMap,ProfileId=d.PolicyId,ProfileRevision=d.PolicyRevision,ProfileSemanticSha256=d.SemanticSha256,
-            NavigationSha256=d.NavigationSha256,MapEpoch=last?.Sha256??"initial",MovementSession=_adventureMovement!.State(id,peer.Id)!.Session,
+            NavigationSha256=d.NavigationSha256,MapEpoch=_combatTest?.Enabled==true?CombatTestTravelEpoch(p):last?.Sha256??"initial",MovementSession=_adventureMovement!.State(id,peer.Id)!.Session,
             MapLoadToken=selection.Token,Away=FactionTravelPolicy.Away(p),RecoveryReturnAllowed=recovery,
-            JourneyId=last?.Data.JourneyId??"",LastOperationId=last?.Data.Request.OperationId??"",LastReceiptSha256=last?.Sha256??"",
+            JourneyId=last?.Data.JourneyId??"",LastOperationId=last?.Data.Request.OperationId??"",LastReceiptSha256=_combatTest?.Enabled==true?(CombatTestTravelEpoch(p)=="initial"?"":CombatTestTravelEpoch(p)):last?.Sha256??"",
             QueriedOperationId=query,QueriedOperationCommitted=receipt is not null,QueriedOperationAction=receipt?.Data.Request.Action??"",
             QueriedReceiptSha256=receipt?.Sha256??"",Menu=AllBusinessSaved&&selection.Menu is{} menu&&menu.ExpiresUnixMs>=Now?menu:null};
     }
@@ -103,7 +103,7 @@ public sealed partial class BusinessServer
                     if(committed)
                     {
                         DetachTravelPeer(peer);
-                        peer.Enqueue(FrameCodec.EncodeJson(FactionTravelOp.Reply,ownerDenied),travelSafe:true);
+                        peer.Enqueue(FrameCodec.EncodeJson(FactionTravelOp.Reply,ownerDenied),travelSafe:true,actorFree:true);
                         PublishAdventureWorlds();
                     }
                     else Send(peer,FactionTravelOp.Reply,ownerDenied);
@@ -173,7 +173,7 @@ public sealed partial class BusinessServer
     private bool TravelAllowsBusiness(Peer peer,uint id,ushort op)
     {
         if(!_travelSelections.TryGetValue(peer.Id,out var selection)||!selection.Enabled)return true;
-        if(TravelOpcode(op)||Quest283Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
+        if(CombatTestOpcode(op)||TravelOpcode(op)||Quest283Opcode(op)||op is AdventureMovementOp.StateRequest or AdventureOp.WorldRequest or BusinessOp.StateRequest)return true;
         if(!selection.Ready)return false;
         if(_store.State.AdventurePlayers[id].Position.Map==100)return true;
         return op is AdventureMovementOp.Move or AdventureMovementOp.Stop; // finite Shaolin capability
@@ -185,6 +185,7 @@ public sealed partial class BusinessServer
     }
     private IReadOnlyList<AdventureVisibleNpc> AdventureMapNpcs(StoredAdventurePlayer p)
     {
+        if(p.Position.Map==105)return [];
         if(p.Position.Map==204)return AdventureMapCatalog.ShaolinNpcs.Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
             n.Key==FactionTravelContract.JingYuan?_adventureMaps!.CanContactJingYuan(p.Position):_adventureMaps!.CanContactXuanci(p.Position),
             n.Key==FactionTravelContract.JingYuan||n.Key==FactionTravelContract.XuanCi&&_quest283Enabled))
@@ -193,6 +194,7 @@ public sealed partial class BusinessServer
             _starterStory?.CanContact(p.Position,n.Key)??_adventureNavigation!.CanContact(p.Position,n.Key),_starterStoryEnabled&&_starterStory?.CanOpenNpc(n.Key)==true));
         if(_factionTravelEnabled)
         {var guide=AdventureMapCatalog.Guide;npcs=npcs.Append(new(guide.Key,guide.Name,guide.ModelResource,guide.Position,guide.Heading,_adventureMaps!.CanContactGuide(p.Position),true));}
+        if(_combatTest?.Enabled==true)npcs=npcs.Append(CombatTestVisibleNpc(p));
         return npcs.ToArray();
     }
 

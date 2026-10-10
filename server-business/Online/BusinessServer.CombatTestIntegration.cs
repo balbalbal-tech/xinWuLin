@@ -1,0 +1,81 @@
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.CombatTest;
+using Jianxia2.BusinessHost.CombatTestMap;
+using Jianxia2.BusinessHost.CombatTestItems;
+using Jianxia2.Shared;
+namespace Jianxia2.BusinessHost;
+public sealed partial class BusinessServer
+{
+    private CombatTestMapCatalog? _combatTestMap;
+    private CombatTestCombatService? _combatTestCombat;
+    private CombatTestItemPolicy? _combatTestItems;
+    private bool _combatTestReturning;
+    private void InitializeCombatTest(BusinessServerOptions options)
+    {
+        if(!options.CombatTestEnabled)
+        {
+            if(_store.State.CombatTestWorld is not null)throw new InvalidDataException("combat_test_explicit_enable_required_for_loaded_save");
+            return;
+        }
+        if(_adventureMaps is null||_adventureMovement is null||_combatTestMap is null)throw new InvalidDataException("combat_test_navigation_required");
+        var rules=CombatTestCombatRules.Load(options.CombatTestRulesPath);
+        _combatTestCombat=new(_combatTestMap,rules);
+        _combatTestItems=new(options.CombatTestItemRoot??Path.Combine(AppContext.BaseDirectory,CombatTestItemCatalog.ResourceRelativePath));
+        _combatTest=new(_store,true,CombatTestAuthority,CombatTestContact,TravelSourcesSaved,_time);
+        _store.ValidateCombatTestExtra=state=>
+        {
+            if(state.CombatTestWorld is null)return;
+            foreach(uint id in state.CombatTestWorld.Players.Keys)
+            {
+                var p=state.AdventurePlayers[id];
+                if(!_adventureMaps.BindingMatches(p)||!_adventureMaps.Contains(p.Position)||
+                    state.CombatTestWorld.Players[id].Combat is{} combat&&!_adventureMaps.Contains(combat.ReturnPosition))
+                    throw new InvalidDataException("combat_test_history_geometry_invalid");
+                _combatTestCombat.Validate(state,id);
+            }
+        };
+        _store.ValidateCombatTestExtra(_store.State);
+        _combatTest.ApplyExtraCommand=(state,id,q,now)=>CombatTestItemPolicy.Handles(q.Action)?
+            _combatTestItems.Apply(state,id,q.Action,q.ItemInstanceId,q.ItemGeneration,q.EquipmentSlot,q.OperationId,now):
+            _combatTestCombat.Apply(state,id,q,now);
+        _combatTest.PrepareExtraPublication=(next,id,q)=>
+        {
+            if(next.AdventurePlayers[id].Position.Map==_store.State.AdventurePlayers[id].Position.Map)return (()=>{},()=>{});
+            return _npc.PrepareAdventureTransferMembership(new(id,next.Gameplay.Actors[id].Generation),next.AdventurePlayers[id].Position.Map);
+        };
+        _combatTest.DecorateSkill=(state,id,view)=>
+        {
+            var source=CombatTestCatalog.Definitions.Single(s=>s.SkillId==view.SkillId);
+            bool supported=CombatTestCombatService.Executable(source);
+            return view with{Executable=supported,UnavailableCode=CombatTestCombatService.UnsupportedCode(source),CooldownMs=supported?rules.CooldownMs:null,
+                ExecutionKind=supported?"test-proxy-single-impact":"unsupported",VisualCoverage=supported&&view.SkillId is 35 or 36&&state.AdventurePlayers[id].AppearanceId==AdventureInitialPolicy.AppearanceId&&state.AdventurePlayers[id].Gender=="male"?"original-main-stage-only":"unbound",
+                SourceClientSkillId=view.SkillId==35?11069:view.SkillId==36?11070:null};
+        };
+        _combatTest.DecorateState=(state,id,view)=>view with
+        {
+            Combat=_combatTestCombat.Snapshot(state,id,Now),Items=CombatTestItemPolicy.View(state,id,Now),
+            EquippedWeaponType=CombatTestItemPolicy.EquippedStats(state.AdventurePlayers[id]).WeaponType,
+            ItemCatalogSha256=CombatTestItemPolicy.CatalogSha256,CombatManaCost=rules.ManaCost,CombatStaminaCost=rules.StaminaCost,CombatCooldownMs=rules.CooldownMs,
+            Menu=view.Map==105?[new("travel-return",view.Hp<=0?"复活回泉州（测试）":"返回泉州",true),new("reset-monsters","重置测试怪物",view.Hp>0)]:view.Menu
+        };
+    }
+    private void CombatTestCommitted(Peer peer,uint id,int oldMap,long oldRevision)
+    {
+        var p=_store.State.AdventurePlayers[id];
+        if(p.Position.Map!=oldMap)
+        {
+            _adventurePath?.Forget(id,peer.Id);_adventureMovement!.Unbind(id,peer.Id);_adventureMovement.Bind(id,peer.Id);
+            InvalidateStarterSessions(peer);_ordinaryStorage?.Invalidate(peer.Id);_combatLessonContacts.Remove(peer.Id);
+            BindTravelSelection(peer,id);peer.TravelMap=p.Position.Map==105?105:0;
+        }
+        else _adventureMovement!.ObserveStoppedRevision(id,peer.Id,p.CharacterGeneration,oldRevision,p.Revision,p.Position);
+    }
+    private string CombatTestTravelEpoch(StoredAdventurePlayer p)=>_store.State.CombatTestWorld?.Players.GetValueOrDefault(p.CharacterId)?.Combat is{} combat?
+        AdventureInitialPolicy.Digest("combat-test-map-epoch:"+combat.Epoch):"initial";
+    private bool CombatTestIsolated(Peer p)=>_store.State.CombatTestWorld is not null&&p.Character is uint id&&_store.State.AdventurePlayers.ContainsKey(id);
+    private static bool CombatTestIsolationAllows(ushort op)=>CombatTestOpcode(op)||op is
+        Op.Ping or Op.Logout or Op.CharacterLeave or Op.CharacterList or Op.CharacterSelect or Op.AuthLogin or Op.AuthResume or
+        AdventureMovementOp.StateRequest or AdventureMovementOp.Move or AdventureMovementOp.Stop or
+        PathMovementOp.Negotiate or PathMovementOp.Heartbeat or PathMovementOp.Intent or PathMovementOp.Stop or
+        AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest or FactionTravelOp.StateRequest or FactionTravelOp.Ready;
+}

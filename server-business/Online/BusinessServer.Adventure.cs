@@ -113,7 +113,7 @@ public sealed partial class BusinessServer
                 position,movement?.Destination??position,movement?.Moving==true));
         }
         var descriptor=_adventureMaps!.Descriptor(self.Position.Map);
-        var response=new AdventureWorldState{RequestId=requestId,CharacterId=id,CharacterGeneration=self.CharacterGeneration,
+        var response=new AdventureWorldState{CombatTestPolicy=_combatTest?.Enabled==true&&_store.State.CombatTestWorld is not null?CombatTestContract.Policy:null,RequestId=requestId,CharacterId=id,CharacterGeneration=self.CharacterGeneration,
             Sequence=checked(++_adventureWorldSequence),PolicyId=descriptor.PolicyId,PolicyVersion=descriptor.PolicyRevision,
             NavigationSha256=descriptor.NavigationSha256,GsMap=self.Position.Map,ClientMap=descriptor.ClientMap,MapName=descriptor.Name,
             Saved=AllBusinessSaved,Self=AdventureSummary(id)!,Movement=_adventureMovement.State(id,peer.Id),Players=players,
