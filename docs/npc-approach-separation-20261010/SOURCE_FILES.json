@@ -1,0 +1,138 @@
+{
+  "schema": "npc-approach-separation-source-files-v1",
+  "baselineCommit": "d371ea30ceda355f3df0e2b3b840bcfff9a7e791",
+  "baseTree": "b000a7f82e386ad0bf4ba1cc103d86a2a23cab7b",
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.NpcApproach.cs",
+      "kind": "production",
+      "action": "modify",
+      "mode": "100644",
+      "bytes": 12488,
+      "sha256": "71dc16e081a848765c14859ae84fbd9af2df245cc30fefc861079d015970ddee",
+      "gitBlob": "98b07d9afca71b28ea8ecc784b9c57b1316ae010",
+      "baseGitBlob": "a7fb14c69bbc4e6bc2b3ca7ad2aec308f35c3da7",
+      "beforeSha256": "3a264c04a8f071274321c880ae12eb9e703eb31f83764918be9a86ce8e9de3ad",
+      "clientPdbDocumentMatched": true
+    },
+    {
+      "path": "client/QA/BusinessMain.NpcApproachAcceptance.cs",
+      "kind": "qa",
+      "action": "modify",
+      "mode": "100644",
+      "bytes": 16056,
+      "sha256": "9b966ba608629628322d6c244fe87304bc41ffc22415f519a9aa0991a9b0b801",
+      "gitBlob": "3568e57d5a0a6b5a039b808a0f305b164f95a5e3",
+      "baseGitBlob": "87022659f09c136971f26734e5059d64493da9a8",
+      "beforeSha256": "5810a35aa76facd2445c48315e1b65566009c8353c6dbbf60cff10628c02fd3e",
+      "clientPdbDocumentMatched": true
+    },
+    {
+      "path": "client/QA/BusinessMain.PathNpcLive.cs",
+      "kind": "qa",
+      "action": "modify",
+      "mode": "100644",
+      "bytes": 8334,
+      "sha256": "49eb125ae64376e1acf7d041d3de3eb43318cfc48957b77d8052b013cefb2075",
+      "gitBlob": "9c89a838c26b8134995cde5132bc64493cfc6e3b",
+      "baseGitBlob": "5cbcae4af1f33520226857963fc1845ab76c289f",
+      "beforeSha256": "b8118fc2cb21c6793b02e2f8d58988a2b729e1f28ad683b7821fbdeac18a3c99",
+      "clientPdbDocumentMatched": true
+    },
+    {
+      "path": "client/QA/NpcApproachNavigationFixture.cs",
+      "kind": "qa",
+      "action": "add",
+      "mode": "100644",
+      "bytes": 1098,
+      "sha256": "3fb1eda48f03b1cc744f9f478854245c24f7e760d2fe914df3fc1e6fcf4c8ed6",
+      "gitBlob": "add5826a4407251eb6b20f9736ab9cbb2ce3035a",
+      "baseGitBlob": null,
+      "beforeSha256": null,
+      "clientPdbDocumentMatched": true
+    },
+    {
+      "path": "client/QA/NpcApproachProbe.cs",
+      "kind": "qa",
+      "action": "modify",
+      "mode": "100644",
+      "bytes": 523,
+      "sha256": "2152614a29a62c5969e2ba823230983678c8b1a5e44d1a7469d211e8586defda",
+      "gitBlob": "203eba5fd4e2a6c01f67ff492d35922e660b6d0d",
+      "baseGitBlob": "bdce4472e878f54c8599717a672a5d8d9e9dfdc1",
+      "beforeSha256": "822e8d2927916298589ec2c4f13a2bc6daaaa2c2d3391553357e7bdd1446b69e",
+      "clientPdbDocumentMatched": true
+    },
+    {
+      "path": "client/QA/SourceNpcApproachPlannerAcceptance.cs",
+      "kind": "qa",
+      "action": "add",
+      "mode": "100644",
+      "bytes": 3908,
+      "sha256": "93e018b6671db42e3a39af07de3212b16e44c06c4e5f027bfa37dd42c3a9a567",
+      "gitBlob": "d88f377c53b33489d7c3e9345c19a5d7a54b42d9",
+      "baseGitBlob": null,
+      "beforeSha256": null,
+      "clientPdbDocumentMatched": true
+    },
+    {
+      "path": "client/World/MapLoader.NpcApproach.cs",
+      "kind": "production",
+      "action": "add",
+      "mode": "100644",
+      "bytes": 334,
+      "sha256": "f3dceaeb5d383510e263aeb687de00d12cd5364a54e67d70fbe5a104e1a4370c",
+      "gitBlob": "b52e0a51af051e9de014df11d8ebb62647028a04",
+      "baseGitBlob": null,
+      "beforeSha256": null,
+      "clientPdbDocumentMatched": true
+    },
+    {
+      "path": "client/World/SourceNpcApproachPlanner.cs",
+      "kind": "production",
+      "action": "add",
+      "mode": "100644",
+      "bytes": 3412,
+      "sha256": "98fc4cb96e03d9df1fefc7306a9da99ee10f57b47cf341aa826fb2ace78fdb8a",
+      "gitBlob": "f303acf0bb51de231aaa8ecab77c0028144cbee9",
+      "baseGitBlob": null,
+      "beforeSha256": null,
+      "clientPdbDocumentMatched": true
+    }
+  ],
+  "productionFiles": 3,
+  "qaFiles": 5,
+  "sourceBytes": 46153,
+  "existingD371PendingRecoveryProductionPreserved": [
+    {
+      "path": "client/Business/AdventureWorldController.cs",
+      "sha256": "41e9666458413dd88445cdb8d90c443d811621c27141149bc9a9f15d55dd48a5",
+      "gitBlob": "e08d59dd9e244eba9160f81eddac7be6ce68870e"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "sha256": "11081a7c936cee9b46e6d16592e627dad0d3584b0ca0a9f84a69e631461f8034",
+      "gitBlob": "7cc8c87b2fcddc2cf78540217252120dd0bd55fc"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "sha256": "f9ac3a23361276ad1b986e9b978cedab3543207db7a21cdc7189eab92dd040bd",
+      "gitBlob": "bcdfd039a6ae90663ba819834455a546227fcee6"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombatFeedback.cs",
+      "sha256": "a550dbc974f16fd6c46918d222737d8ba2fe865a3a72e55b4ad55c7ea33c693c",
+      "gitBlob": "06a291fff1659dbc607f7255c4f7615e4705f06b"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinarySkillRecovery.cs",
+      "sha256": "6ef1231e005c56fe2bc3bedd08dce3a797636c39b408805885617b1af5e122d3",
+      "gitBlob": "3b9d1cfa2e3a2c79cdddc74424470102d4b546d9"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "sha256": "4fcc25388a11e8bdd3a08a2dc38d61f1c05eef9ff0d76896dede99501eeb60dd",
+      "gitBlob": "53063559803c1f2952397b030cd89070e3e22db0"
+    }
+  ]
+}

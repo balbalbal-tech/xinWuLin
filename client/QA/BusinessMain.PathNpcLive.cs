@@ -25,6 +25,16 @@ public partial class BusinessMain
   MoveAdventure(destination);await Until(()=>_pendingAdventureMovement is null&&_adventureMovement is{Moving:true},"legacy_move_before_path");
   StopAdventureMovement();await Until(()=>_pendingAdventureMovement is null&&_adventureMovement is{Saved:true,Moving:false},"legacy_stop_before_path");
   long legacyBaseline=_adventureMovement!.LastSequence;Check(legacyBaseline>=2,"service_sequence_advanced_independently");
+  await Until(()=>_pendingStarterStory is null&&!NpcApproachMutationBusy&&!_ui.ModalOpen,"legacy_contact_entry_ready");
+  ApproachStarterNpc("city-guard");
+  await Until(()=>_starterStoryReply?.Menu?.NpcKey=="city-guard"&&_pendingStarterStory is null,"legacy_guard_menu_after_ring_arrival",90);
+  var legacyGuard=_adventureWorld!.Npcs.Single(n=>n.Key=="city-guard");float legacyDistance=Vec3.Distance(_adventureMovement.Position,legacyGuard.Position);
+  Check(!PathOwnsInput&&_adventureMovement is{Saved:true,Moving:false}&&legacyGuard.CanContact&&legacyDistance>.94f&&legacyDistance<.96f,"legacy_guard_server_contact_and_separate_feet");
+  CloseStarterStory();
+  // Leave the guard's contact radius using the ordinary server-owned movement
+  // route so the following path cancellation/reselection checks stay distant.
+  MoveAdventure(new(125.55599975585938f,0,52.40060043334961f));
+  await Until(()=>_pendingAdventureMovement is null&&_adventureMovement is{Saved:true,Moving:false},"legacy_walk_back_before_path",90);
   PathMovementEnabledForQa=true;await Until(()=>_pathClient?.Phase==PathClientPhase.Active,"opt_in_qa_negotiated");
   await Until(()=>_pendingStarterStory is null&&!NpcApproachMutationBusy&&!_ui.ModalOpen,"npc_entry_ready");
   int opensBefore=Sent(StarterStoryOp.Open);long beforeInput=_pathClient!.LastInputSequence;
@@ -49,17 +59,28 @@ public partial class BusinessMain
   {
    var npc=_adventureWorld.Npcs.Where(n=>targets.Contains(n.Key)).OrderBy(n=>Vec3.Distance(n.Position,_adventureMovement!.Position)).First();
    await Until(()=>_pendingStarterStory is null&&!NpcApproachMutationBusy&&!_ui.ModalOpen,"ready_"+npc.Key);
+   long inputBefore=_pathClient.LastInputSequence;
    ApproachStarterNpc(npc.Key);
    await Until(()=>_starterStoryReply?.Menu?.NpcKey==npc.Key&&_pendingStarterStory is null,"auto_menu_"+npc.Key,90);
    Check(_npcApproach is null&&_adventureMovement is{Saved:true,Moving:false},"saved_one_shot_arrival_"+npc.Key);
-   visits.Add(new{npc=npc.Key,pathInput=_pathClient.LastInputSequence,serviceSequence=_adventureMovement!.LastSequence,revision=_adventureMovement.PositionRevision,level=_cachedBusinessState!.Level,offers=_starterStoryReply!.Menu!.Tasks.Select(t=>new{t.TaskId,t.CanAccept,t.CanFinish,t.AcceptCode,t.FinishCode}).ToArray()});
+   float separation=Vec3.Distance(_adventureMovement!.Position,npc.Position);
+   var freshNpc=_adventureWorld!.Npcs.Single(n=>n.Key==npc.Key);
+   Check(freshNpc.CanContact&&separation<=1.00001f,"server_contact_authorizes_"+npc.Key);
+   if(_pathClient.LastInputSequence>inputBefore)
+      Check(separation>.94f&&separation<.96f,"walk_stops_on_ring_not_same_feet_"+npc.Key);
+   long nearbyInput=_pathClient.LastInputSequence;CloseStarterStory();
+   await Until(()=>_pendingStarterStory is null&&!_ui.ModalOpen,"close_before_nearby_"+npc.Key);
+   ApproachStarterNpc(npc.Key);
+   await Until(()=>_starterStoryReply?.Menu?.NpcKey==npc.Key&&_pendingStarterStory is null,"nearby_menu_without_move_"+npc.Key);
+   Check(_pathClient.LastInputSequence==nearbyInput,"legal_nearby_contact_sends_no_move_"+npc.Key);
+   visits.Add(new{npc=npc.Key,separation,playerPosition=_adventureMovement.Position,npcPosition=npc.Position,pathInput=_pathClient.LastInputSequence,serviceSequence=_adventureMovement!.LastSequence,revision=_adventureMovement.PositionRevision,level=_cachedBusinessState!.Level,offers=_starterStoryReply!.Menu!.Tasks.Select(t=>new{t.TaskId,t.CanAccept,t.CanFinish,t.AcceptCode,t.FinishCode}).ToArray()});
    CloseStarterStory();targets.Remove(npc.Key);
   }
   Check(visits.Count==expectedMenus&&visits.Count+unavailable.Length==17,"all_17_advertised_capabilities_respected");
   Check(Sent(StarterStoryOp.Accept)==0&&Sent(StarterStoryOp.Finish)==0,"no_automatic_quest_transaction");
   Check(_adventureMovement!.LastSequence>_pathClient.LastInputSequence,"actual_service_sequence_never_assumed_equal_to_input");
   Logout();await Until(()=>!_authenticated&&!_logoutPending,"normal_logout");
-  File.WriteAllText(Path.Combine(output,"result.json"),JsonSerializer.Serialize(new{passed=true,checks=checks.Count,labels=checks,visits,unavailable,scope="real BusinessMain receive loop/controller input, actual enabled-source Host path, all advertised available NPC menus and explicit unavailable capabilities; no direct incoming injection, no automatic quest or travel transaction, headless"},new JsonSerializerOptions{WriteIndented=true}));
+  File.WriteAllText(Path.Combine(output,"result.json"),JsonSerializer.Serialize(new{passed=true,checks=checks.Count,labels=checks,legacyGuardSeparation=legacyDistance,visits,unavailable,scope="real BusinessMain receive loop/controller input, actual enabled-source Host path, all advertised available NPC menus and explicit unavailable capabilities; no direct incoming injection, no automatic quest or travel transaction, headless"},new JsonSerializerOptions{WriteIndented=true}));
   File.WriteAllText(Path.Combine(output,"stop"),"complete");GD.Print("PATH_NPC_PASS checks="+checks.Count);
  }
 }

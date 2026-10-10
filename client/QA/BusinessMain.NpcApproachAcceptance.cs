@@ -9,7 +9,12 @@ public partial class BusinessMain
     {
         int checks=0;
         void Check(bool ok,string name){if(!ok)throw new InvalidOperationException(name);checks++;GD.Print("PASS NPC_APPROACH "+name);}
-        var destination=new Vec3(12,0,14);
+        // Explicit controller fixture, with a real NavigationMesh query. Actual
+        // source-nav/Host coverage is a separate live probe.
+        using var navigationDoc=System.Text.Json.JsonDocument.Parse("""{"kind":"unity-native-navmesh-v16","vertices":[120,45,140,45,140,65,120,65],"polygons":[{"vertices":[0,1,2,3]}],"portals":[]} """);
+        var approachMap=_adventure.BindNpcApproachNavigationForQa(Jianxia2.Shared.NavigationMesh.FromJson(navigationDoc.RootElement),10025);
+        var destination=new Vec3(129.55599975585938f,0,52.40060043334961f);
+        var endpoint=destination with{X=destination.X-.95f};
         string session=new string('b',32);
         void Setup(bool contact=false)
         {
@@ -32,7 +37,7 @@ public partial class BusinessMain
         }
         void Arrival(bool contact=true)
         {
-            _adventureMovement=_adventureMovement! with{Moving=false,Saved=true,Position=destination,Destination=destination,PositionRevision=9};
+            _adventureMovement=_adventureMovement! with{Moving=false,Saved=true,Position=endpoint,Destination=endpoint,PositionRevision=9};
             _adventureWorld=_adventureWorld! with{Movement=_adventureMovement,Npcs=[new("yesou","野叟","",destination,0,contact,true)]};
         }
         foreach(var pair in new (string,Action)[]{
@@ -52,6 +57,8 @@ public partial class BusinessMain
         Setup();Intent();Arrival();_adventureWorld=_adventureWorld! with{Movement=_adventureMovement! with{PositionRevision=8}};
         ProcessNpcApproach();Check(_npcApproach is not null&&_pendingStarterStory is null,"stale_contact_poll_waits");
         Setup();Intent();Arrival(false);ProcessNpcApproach();Check(_npcApproach is null&&_pendingStarterStory is null,"no_contact_does_not_open");
+        Setup();Intent();Arrival();_adventureWorld=_adventureWorld! with{Npcs=[new("yesou","野叟","",destination with{X=destination.X+.1f},0,true,true)]};
+        ProcessNpcApproach();Check(_npcApproach is null&&_pendingStarterStory is null,"npc_moved_since_click_rejects_old_destination");
         Setup();Intent();Arrival();_adventureWorld=_adventureWorld! with{Npcs=[]};ProcessNpcApproach();Check(_npcApproach is null&&_pendingStarterStory is null,"removed_npc_does_not_open");
         Setup();Intent();_pendingAdventureMovement=new("oldmove",AdventureMovementOp.Move,_adventureEpoch,7,1,session);ApproachStarterNpc("weapons");
         Check(_npcApproach is null,"different_npc_click_retires_old_target_before_move_reply");
@@ -77,9 +84,18 @@ public partial class BusinessMain
         using var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var accept=listener.AcceptTcpClientAsync();
         Check(await _connection.ConnectAsync("127.0.0.1",((IPEndPoint)listener.LocalEndpoint).Port),"real_tcp_connected");using var peer=await accept;
         async Task<Packet> Read(){using var limit=new CancellationTokenSource(TimeSpan.FromSeconds(5));return await FrameCodec.ReadAsync(peer.GetStream(),limit.Token)??throw new Exception("tcp_closed");}
+        Setup();_adventure.ReleaseNpcApproachNavigationForQa(approachMap);ApproachStarterNpc("yesou");
+        Check(_npcApproach is null&&_pendingAdventureMovement is null&&peer.Available==0,"missing_map_never_moves_to_npc_center");
+        approachMap=_adventure.BindNpcApproachNavigationForQa(Jianxia2.Shared.NavigationMesh.FromJson(navigationDoc.RootElement),999);
+        ApproachStarterNpc("yesou");Check(_npcApproach is null&&_pendingAdventureMovement is null&&peer.Available==0,"old_map_never_plans_current_npc");
+        _adventure.ReleaseNpcApproachNavigationForQa(approachMap);
+        approachMap=_adventure.BindNpcApproachNavigationForQa(Jianxia2.Shared.NavigationMesh.FromJson(navigationDoc.RootElement),10025);
+        Setup();_adventureMovement=_adventureMovement! with{Position=destination,Destination=destination};
+        ApproachStarterNpc("yesou");Check(_npcApproach is null&&_pendingAdventureMovement is null&&peer.Available==0,"same_feet_stale_false_contact_fails_safely");
         Setup();ApproachStarterNpc("unsupported");Check(_npcApproach is null&&_pendingAdventureMovement is null,"unknown_npc_no_move");
-        ApproachStarterNpc("yesou");var move=await Read();Check(move.Opcode==AdventureMovementOp.Move&&move.Json<AdventureMoveRequest>().TargetX==destination.X,"distant_click_sends_only_existing_move");
+        ApproachStarterNpc("yesou");var move=await Read();Check(move.Opcode==AdventureMovementOp.Move&&Math.Abs(move.Json<AdventureMoveRequest>().TargetX-endpoint.X)<.0001f&&Math.Abs(move.Json<AdventureMoveRequest>().TargetZ-endpoint.Z)<.0001f,"distant_click_sends_existing_move_to_contact_ring");
         Check(_npcApproach is not null&&_pendingStarterStory is null,"travel_intent_owns_no_dialogue");
+        Check(_npcApproach!.Destination==destination&&_npcApproach.Destination!=endpoint,"intent_keeps_npc_identity_position_not_route_endpoint");
         var owner=_npcApproach;ApproachStarterNpc("yesou");Check(ReferenceEquals(owner,_npcApproach),"repeated_click_during_pending_move_no_duplicate");
         _pending.Clear();_pendingAdventureMovement=null;_adventureMovement=_adventureMovement! with{LastSequence=5};Arrival();
         ProcessNpcApproach();var state=await Read();Check(state.Opcode==StarterStoryOp.StateRequest&&_npcApproach is null,"saved_contact_arrival_fetches_fresh_state_once");
@@ -87,7 +103,7 @@ public partial class BusinessMain
         await Task.Delay(100);Check(peer.Available==0,"arrival_never_auto_accepts_or_finishes");
         Setup();Intent();_pendingStarterStory=new("busy",StarterStoryOp.Finish,_starterStoryEpoch,7,1,session,8,9,"","yesou",Time.GetTicksMsec());
         ProcessNpcApproach();Check(_npcApproach is null,"pending_mutation_cancels_approach");
-        Setup(true);ApproachStarterNpc("yesou");var nearby=await Read();Check(nearby.Opcode==StarterStoryOp.StateRequest&&_npcApproach is null,"nearby_npc_opens_without_move");
+        Setup(true);_adventureMovement=_adventureMovement! with{Position=destination,Destination=destination};ApproachStarterNpc("yesou");var nearby=await Read();Check(nearby.Opcode==StarterStoryOp.StateRequest&&_npcApproach is null,"nearby_npc_opens_without_move");
         Setup();Intent();StopAdventureMovement();var stop=await Read();Check(stop.Opcode==AdventureMovementOp.Stop&&_npcApproach is null,"explicit_stop_sends_existing_stop");
         Setup();ApproachStarterNpc("yesou");var oldMove=await Read();var oldId=_pendingAdventureMovement!.Id;
         CancelNpcApproach();var lateState=_adventureMovement! with{LastSequence=5,PositionRevision=9};
@@ -135,6 +151,6 @@ public partial class BusinessMain
         Check(ReferenceEquals(mutation, _pendingOrdinaryCrafting) && _pendingStarterStory is null && _npcApproach is null,
             "combined_journal_cannot_replace_craft_mutation_or_resume_npc");
         _pendingOrdinaryCrafting = null;
-        Setup();_connection.Disconnect(false);GD.Print("NPC_APPROACH_PASS checks="+checks);
+        Setup();_adventure.ReleaseNpcApproachNavigationForQa(approachMap);_connection.Disconnect(false);GD.Print("NPC_APPROACH_PASS checks="+checks);
     }
 }

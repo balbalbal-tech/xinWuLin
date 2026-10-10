@@ -45,7 +45,11 @@ public partial class BusinessMain
             (idlePath.LastInputSequence==0 || idlePath.AuthorityInputSequence==idlePath.LastInputSequence && idlePath.Authority is{Saved:true,Moving:false}))) { CancelNpcApproach(); OpenStarterNpc(key); return; }
         if (!CanSendAdventureMovement(AdventureMovementOp.Move)) return;
         var pathOwner=PathOwnsInput?_pathClient:null;long beforeInput=pathOwner?.LastInputSequence??0;
-        MoveAdventure(npc.Position);
+        // Original AutoPath keeps the NPC prototype's interaction distance.
+        // The server still owns route acceptance, saved arrival and contact.
+        if (_adventure.Map is not { } map || map.MapId!=movement.ClientMap || !map.TryNpcApproachDestination(movement.Position,npc.Position,out var approachPoint))
+        { CancelNpcApproach(); _ui.SetAdventureNotice("附近没有可通行的交谈位置，请换个方向靠近"); return; }
+        MoveAdventure(approachPoint);
         NpcPathOwnership? route=null;
         if(pathOwner is not null)
         {

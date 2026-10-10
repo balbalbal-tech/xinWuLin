@@ -1,0 +1,92 @@
+{
+  "schema": "npc-approach-separation-test-provenance-v1",
+  "baselineCommit": "d371ea30ceda355f3df0e2b3b840bcfff9a7e791",
+  "scope": "NPC approach stop-distance change; not a renderer, combat, or full-game release",
+  "candidateSourceManifestSha256": "e4136cca912559c4d017c68005293d9dcbd709e142b7183e5940a00186a81635",
+  "allEightSourcesMatchedActualClientProducer": true,
+  "clientBuild": {
+    "passed": true,
+    "sourceBindingsSha256": "d8326f57a0a6a86a71a65df134315f84d76ecfbee580d93801bf5146cf3a660e",
+    "resultSha256": "b3bd59bf7a8d8746e79669412a1c3b9c6608d0916ca70a3607065982b848ba00",
+    "pdbBindingSha256": "4fc2c40f3d1afce23a292738f491628b9c7d8c54b8e011b7f10c81b6c34f6f8d",
+    "handwrittenDocumentsMatched": 418,
+    "additionalNonReleaseQaSource": "client/QA/SourceCharacterOcclusionProbe.cs",
+    "additionalQaIncludedInRelease": false
+  },
+  "controllers": {
+    "passed": true,
+    "checks": 330,
+    "components": {
+      "planner": 109,
+      "npcApproach": 62,
+      "pathOwnership": 159
+    },
+    "planner109IsAlreadyIncluded": true,
+    "resultSha256": "cdcca248430616b67a846f2ddb96325dcfaf2d9e9ad5b5113704386c9378a975",
+    "npcProbeLogSha256": "27bf9a1904a29cac183d48dca2ecfa0e8f97061f398253fc9e70de0df9010c27",
+    "pathOwnershipLogSha256": "e755ae10ae00e54b2157d7f1fe8839f541a75eb2619b0fea614112cafb75f95e",
+    "actualPixels": false
+  },
+  "liveHost": {
+    "passed": true,
+    "checks": 138,
+    "advertisedNpcs": 17,
+    "openedAvailableMenus": 14,
+    "unavailableCapabilitiesRespected": 3,
+    "minimumStopDistance": 0.94999754,
+    "maximumStopDistance": 0.9500047,
+    "legacyGuardStopDistance": 0.94999915,
+    "visitedNpcKeys": [
+      "escort",
+      "storage-east",
+      "accessories",
+      "city-guard",
+      "storage-north",
+      "general-store",
+      "medicine",
+      "storage",
+      "weapons",
+      "baixiaosheng",
+      "restaurant",
+      "mens-clothing",
+      "martial-teacher",
+      "yesou"
+    ],
+    "unavailableNpcKeys": [
+      "wang-ye-wei",
+      "xia-jie",
+      "li-feng-shou"
+    ],
+    "resultSha256": "0f63040daebf8336eb71e018387b860716ff95437e7536f8575a2b6131960c18",
+    "terminalReceiptSha256": "8e7c09c544916a0674e9fe673629dfb1b96a04a233ef0c0ac7c58794607f6a0c",
+    "hostBuildBindingSha256": "d99a08bcb18b052660f19dd1f881523bd0a914db75af381c2815b186fe1e3291",
+    "hostPdbBindingSha256": "82c1a62ec2f2ec22afe4cfef9a3c6e1b7ffd2a2280e0b84113c79f169a554f6e",
+    "hostSourceBindingsSha256": "00b2cb455272e5307e30ce63a8f109cd7ec146e319dc19202c129fdf8b25e625",
+    "hostCodeBaseline": "d371ea30ceda355f3df0e2b3b840bcfff9a7e791",
+    "hostNewSourceChanges": false,
+    "actualLoopbackTcp": true,
+    "headless": true,
+    "automaticQuestTransaction": false,
+    "automaticPurchaseOrTravel": false
+  },
+  "rendering": {
+    "overallPassed": false,
+    "retainedFailedResultSha256": "7d98b0606a854898d875cd2fe47a91d667194b38048b642e8527401ff8821116",
+    "failure": "A far-north diagnostic view had zero actual projected overlap, so its QA precondition aborted before same-feet/planned-contact captures.",
+    "qaV4StatusAtFreeze": "PREPARED_NOT_VALIDATED_FOR_THIS_RELEASE",
+    "qaV4Included": false,
+    "thisReleaseChangesRendering": false
+  },
+  "scopeLimits": [
+    "No Windows, rendered all-green or general graphics repair claim.",
+    "The build/test producer also contained one separate diagnostic QA file that is excluded from this release. All eight released sources match its PDB-linked bytes.",
+    "Controller checks and real Host live checks are distinct scopes; historical standalone planner 109 is not counted again.",
+    "No private account/save, credentials, raw process logs, runtime binaries, or internal review bodies are included."
+  ],
+  "producerFinalDeliverySha256": "d142e263abf40b0e3853a73a4bbd91044b0ddf0d6dbb651c4fbdb8b684522fb9",
+  "postRunRecheck": {
+    "receiptSha256": "55e7fede2d0766fcc1169e5c5d768cc5a21a46abd13fc00c2daf91db99f4bbda",
+    "actualHostAndClientBinaryProducersUnchanged": true,
+    "savedPositionMatchesAuthoritativeArrival": true
+  }
+}
