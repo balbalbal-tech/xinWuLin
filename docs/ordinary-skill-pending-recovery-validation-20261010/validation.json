@@ -1,0 +1,1476 @@
+{
+  "schema": "ordinary-skill-pending-validation-v1",
+  "baseCommit": "bfac1cadd918171d0f1b0af1efce795ee1d70ae6",
+  "baseTree": "333d23d29c3d696a051ebe139cd637213792f92f",
+  "status": "39 distinct runtime scopes pass across two Client producers; two original r2 failures remain recorded",
+  "passingAssertions": 4615,
+  "groups": {
+    "newFourteenCasesAcrossR2AndR3": 1263,
+    "oldPending283RegressionsR2": 2737,
+    "facingR2": 142,
+    "portableR2": 391,
+    "nativeResourceMatrixR2": 82
+  },
+  "producers": [
+    {
+      "id": "r2-client",
+      "receiptSha256": "8d3e099374e04c9f3a43c5c49690f65370a977974cc6fc7862bd42bae557448a",
+      "sourceBindingsSha256": "8eead059356f17ad1c4f6f189372d9c3ad1bdec28cd25cee330426150366c914",
+      "frozenInputsSha256": "5a937dafb788bb5f3b77e8df666b36526286f40a575f75e82830028041b7aec8",
+      "pdbProofSha256": "f10c4d98d50080d3d04f37e67b63499c9965cb34ced111dab2889e5adc29bd23",
+      "buildLogSha256": "d798cd056bffa6433946bfcbd2b71743f1b73d466abf3c35b76b1bf2ac0d852f",
+      "pdbSourceDocumentCount": 413,
+      "buildExitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "outputs": [
+        {
+          "filename": "GodotSharp.dll",
+          "bytes": 5769216,
+          "sha256": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba"
+        },
+        {
+          "filename": "GodotSharpEditor.dll",
+          "bytes": 287744,
+          "sha256": "77c61b007a70309cada2180c90ecc93c5ca559760be3c7e381b2e1f2f34cd4e9"
+        },
+        {
+          "filename": "Jianxia2.Client.deps.json",
+          "bytes": 2342,
+          "sha256": "2a6012ffa52b7bdf7b8c99398b70bb999b1ebe0e6821f25b5ad4c98f018a420b"
+        },
+        {
+          "filename": "Jianxia2.Client.dll",
+          "bytes": 5751296,
+          "sha256": "f01e8704bc4fe1d36be2b06796e5766811d575274108eb2e00894a4b4eb14a91"
+        },
+        {
+          "filename": "Jianxia2.Client.pdb",
+          "bytes": 1771084,
+          "sha256": "9444a24d059bf29e3141638d75032caac15720d8e10b903bdb11bca61f6f29c0"
+        },
+        {
+          "filename": "Jianxia2.Client.runtimeconfig.json",
+          "bytes": 291,
+          "sha256": "af5e257f47de7578f664c432eb6ff3b04c2683121bb147ea0e56ee9eaef1b742"
+        },
+        {
+          "filename": "Jianxia2.Shared.dll",
+          "bytes": 692736,
+          "sha256": "513df03245c702eb341941ebb6038322db16e1014613588fc6917580802b42c0"
+        },
+        {
+          "filename": "Jianxia2.Shared.pdb",
+          "bytes": 142932,
+          "sha256": "387694f793bd21fca2bb6126ead21e902ac1f28a4c84a56cafe1756cc75622af"
+        }
+      ]
+    },
+    {
+      "id": "r2-portable-travel",
+      "receiptSha256": "0354df0dff4349eb1fe4dca491a327963fd7dc583a8c51b5b455635e69024107",
+      "sourceBindingsSha256": "8eead059356f17ad1c4f6f189372d9c3ad1bdec28cd25cee330426150366c914",
+      "frozenInputsSha256": "5a937dafb788bb5f3b77e8df666b36526286f40a575f75e82830028041b7aec8",
+      "pdbProofSha256": "f3835fdc34507dc8549736b486e02de18c9e4a51a18bba51efb16cd64a3fdfae",
+      "buildLogSha256": "11ecef940f3846ac47b59ea3ad3feef42a999c54a0bfa635808308f05242cf28",
+      "pdbSourceDocumentCount": 48,
+      "buildExitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "outputs": [
+        {
+          "filename": "FactionTravelClient.Tests",
+          "bytes": 72568,
+          "sha256": "a8314231cf2461c9036b095f426f3e603eeac79468a16fa2e6c745d630a25a73"
+        },
+        {
+          "filename": "FactionTravelClient.Tests.deps.json",
+          "bytes": 826,
+          "sha256": "5e44f1b8ffede30c503da849a1314ddd9256882585525d58e0f025ad59d2cade"
+        },
+        {
+          "filename": "FactionTravelClient.Tests.dll",
+          "bytes": 80896,
+          "sha256": "2f6faf87fbd72ed1841460bb5f83cee1999d7612102e5954cdc3ec6d65d4a0c5"
+        },
+        {
+          "filename": "FactionTravelClient.Tests.pdb",
+          "bytes": 23620,
+          "sha256": "92e289a3de96ea0d817f7c348b4f3dff0f2e99c033ade193614a5ec74af7f663"
+        },
+        {
+          "filename": "FactionTravelClient.Tests.runtimeconfig.json",
+          "bytes": 257,
+          "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+        },
+        {
+          "filename": "Jianxia2.Shared.dll",
+          "bytes": 692736,
+          "sha256": "513df03245c702eb341941ebb6038322db16e1014613588fc6917580802b42c0"
+        },
+        {
+          "filename": "Jianxia2.Shared.pdb",
+          "bytes": 142932,
+          "sha256": "387694f793bd21fca2bb6126ead21e902ac1f28a4c84a56cafe1756cc75622af"
+        }
+      ]
+    },
+    {
+      "id": "r2-portable-quest",
+      "receiptSha256": "7db58fdc03f3c6bcc883b9bf68b6106af816f23382177da34869e36a2270c4ab",
+      "sourceBindingsSha256": "8eead059356f17ad1c4f6f189372d9c3ad1bdec28cd25cee330426150366c914",
+      "frozenInputsSha256": "5a937dafb788bb5f3b77e8df666b36526286f40a575f75e82830028041b7aec8",
+      "pdbProofSha256": "fb4ee1412d4512c95bd04283696a99762a3d2a753f6f169c95aa55da343b41d2",
+      "buildLogSha256": "c0c0130d2b9dfa972065f7c1e15b1640cb426193e2296c8129bfb8570920c12e",
+      "pdbSourceDocumentCount": 50,
+      "buildExitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "outputs": [
+        {
+          "filename": "Jianxia2.Shared.dll",
+          "bytes": 692736,
+          "sha256": "513df03245c702eb341941ebb6038322db16e1014613588fc6917580802b42c0"
+        },
+        {
+          "filename": "Jianxia2.Shared.pdb",
+          "bytes": 142932,
+          "sha256": "387694f793bd21fca2bb6126ead21e902ac1f28a4c84a56cafe1756cc75622af"
+        },
+        {
+          "filename": "Quest283Client.Tests",
+          "bytes": 72568,
+          "sha256": "5833f66cda48c428fc253981044a9513ffe8058a929a6d4fbe311671bde88986"
+        },
+        {
+          "filename": "Quest283Client.Tests.deps.json",
+          "bytes": 811,
+          "sha256": "0becaf42b2e7e9a1bf97f692faed4e14710f18e6e4303dfcfb8ccf4479825564"
+        },
+        {
+          "filename": "Quest283Client.Tests.dll",
+          "bytes": 122880,
+          "sha256": "1fad500ff7552ae495976407297ea1cc6d5581359f1e73161373846f1dfe6538"
+        },
+        {
+          "filename": "Quest283Client.Tests.pdb",
+          "bytes": 30004,
+          "sha256": "70e89572125f8412e510b699ca8b0707dad075405afb366ab58819009679ec2f"
+        },
+        {
+          "filename": "Quest283Client.Tests.runtimeconfig.json",
+          "bytes": 257,
+          "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+        }
+      ]
+    },
+    {
+      "id": "r2-portable-xuanming",
+      "receiptSha256": "ca6f8bb5a5830e10a26f11df4e6ee5d793ce7b2c8aa296fe0a5dc2b752c1ee51",
+      "sourceBindingsSha256": "8eead059356f17ad1c4f6f189372d9c3ad1bdec28cd25cee330426150366c914",
+      "frozenInputsSha256": "5a937dafb788bb5f3b77e8df666b36526286f40a575f75e82830028041b7aec8",
+      "pdbProofSha256": "2426724de660dc18a5876d6e5625ddb32914bdf3be97ad8875f7f52a8e2d9e39",
+      "buildLogSha256": "20bed13a16504dbebf15af1e66a5b1601b7018c58ac60b21517907ddddf96b09",
+      "pdbSourceDocumentCount": 48,
+      "buildExitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "outputs": [
+        {
+          "filename": "Jianxia2.Shared.dll",
+          "bytes": 692736,
+          "sha256": "513df03245c702eb341941ebb6038322db16e1014613588fc6917580802b42c0"
+        },
+        {
+          "filename": "Jianxia2.Shared.pdb",
+          "bytes": 142932,
+          "sha256": "387694f793bd21fca2bb6126ead21e902ac1f28a4c84a56cafe1756cc75622af"
+        },
+        {
+          "filename": "XuanmingPresenceClient.Tests",
+          "bytes": 72568,
+          "sha256": "329bd3c26bf8ddae493d49996f39afb3ff7c0acc255be4130fbb68ec7aa47cd4"
+        },
+        {
+          "filename": "XuanmingPresenceClient.Tests.deps.json",
+          "bytes": 835,
+          "sha256": "0f897f5983a77b4764ecf9c4c4143387e5db5a2fd35c8f5f2e291161105b6427"
+        },
+        {
+          "filename": "XuanmingPresenceClient.Tests.dll",
+          "bytes": 73728,
+          "sha256": "fcc876ce2f222f5b08f61b0eb3efef6b119b69d2535bf0dab6e9e020d0d09957"
+        },
+        {
+          "filename": "XuanmingPresenceClient.Tests.pdb",
+          "bytes": 22576,
+          "sha256": "2c85c655e3dff126c302ccb4cb922f701e5f27cb6eab937a3baa8766d9bbefc2"
+        },
+        {
+          "filename": "XuanmingPresenceClient.Tests.runtimeconfig.json",
+          "bytes": 257,
+          "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+        }
+      ]
+    },
+    {
+      "id": "r3-client",
+      "receiptSha256": "52c4ba0b07f9bbaf6143d9a042b29defbe51d5b949edc659ea9e4dc276bf6f02",
+      "sourceBindingsSha256": "44e7845bd0ebdd82ac5df2d2990eca1bec92381c23a6b3eafa6747356a08ee59",
+      "frozenInputsSha256": "8e93013bbc908ed1853740a2798685e4e6fac72fe43b850960f8ed5464aa2f50",
+      "pdbProofSha256": "824f1173c5d05b327ede99972b1cbfe8c45b2f0bd53ebf5cdd4900b81bf3d264",
+      "buildLogSha256": "a8e3be7b5367116e2d67e753d5508cc6bab76bfd3ea68757148bd17acca3d05e",
+      "pdbSourceDocumentCount": 413,
+      "buildExitCode": 0,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "outputs": [
+        {
+          "filename": "GodotSharp.dll",
+          "bytes": 5769216,
+          "sha256": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba"
+        },
+        {
+          "filename": "GodotSharpEditor.dll",
+          "bytes": 287744,
+          "sha256": "77c61b007a70309cada2180c90ecc93c5ca559760be3c7e381b2e1f2f34cd4e9"
+        },
+        {
+          "filename": "Jianxia2.Client.deps.json",
+          "bytes": 2342,
+          "sha256": "2a6012ffa52b7bdf7b8c99398b70bb999b1ebe0e6821f25b5ad4c98f018a420b"
+        },
+        {
+          "filename": "Jianxia2.Client.dll",
+          "bytes": 5757952,
+          "sha256": "dde122ec65039cc8e6e4917845c0db22e7d3986e5e0c3932b05e0864d11b4c50"
+        },
+        {
+          "filename": "Jianxia2.Client.pdb",
+          "bytes": 1771416,
+          "sha256": "5547ee5e70a9cad7facca1345d12c7d73fce45ca9119b566ebeaba4daa7c6b3c"
+        },
+        {
+          "filename": "Jianxia2.Client.runtimeconfig.json",
+          "bytes": 291,
+          "sha256": "af5e257f47de7578f664c432eb6ff3b04c2683121bb147ea0e56ee9eaef1b742"
+        },
+        {
+          "filename": "Jianxia2.Shared.dll",
+          "bytes": 692736,
+          "sha256": "a37bc48832b18f1dc11a47b57ba7ef402f327b9f5aa702218ac85d82bae68a65"
+        },
+        {
+          "filename": "Jianxia2.Shared.pdb",
+          "bytes": 142944,
+          "sha256": "9c3d447711dcc985da595b6c8ab374679c6b4567da752273b9d0fc127a306f88"
+        }
+      ]
+    }
+  ],
+  "passingScopes": [
+    {
+      "stage": "new-cast-busy",
+      "producerId": "r2-client",
+      "assertions": 103,
+      "exitCode": 0,
+      "logSha256": "a9d0710b0922ecb3bb9be3a5929bb61206bb2bff1c4bce92a786df0eac560823",
+      "resultSha256": "72419a07e3504fa9254d68533bde76b3864c55068046509f9d5370421e74c967",
+      "counts": {
+        "new-cast-busy": 103
+      }
+    },
+    {
+      "stage": "new-retire-state",
+      "producerId": "r2-client",
+      "assertions": 80,
+      "exitCode": 0,
+      "logSha256": "8f552f831f392fb8f515bb7551401a5abf913d8e1a762252a09647f6e880fbe4",
+      "resultSha256": "e78b54259bd596743c47d548d5e1320214dcf111a37480acce8249ec4dd8d962",
+      "counts": {
+        "new-retire-state": 80
+      }
+    },
+    {
+      "stage": "matrix-baseline",
+      "producerId": "r2-client",
+      "assertions": 12,
+      "exitCode": 0,
+      "logSha256": "7ffa2f838e976490cf4b14e41a5914df4fd109ae69a884c8619fecb7eaa2d476",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-baseline": 12
+      }
+    },
+    {
+      "stage": "matrix-missing-gltf",
+      "producerId": "r2-client",
+      "assertions": 5,
+      "exitCode": 0,
+      "logSha256": "8b2754d2b11551c84175d7e24130981e29646c2b3c07659f73398e51caeb58ef",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-missing-gltf": 5
+      }
+    },
+    {
+      "stage": "matrix-restored-gltf",
+      "producerId": "r2-client",
+      "assertions": 12,
+      "exitCode": 0,
+      "logSha256": "f881da4343f1c8d6fedaa1a8f345ae26f0b22f641983f8cd7080d6a279a57cc0",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-restored-gltf": 12
+      }
+    },
+    {
+      "stage": "matrix-missing-bin",
+      "producerId": "r2-client",
+      "assertions": 5,
+      "exitCode": 0,
+      "logSha256": "b65ed1fdb7195b1323c88fbfa4bd59e17de38659439d16068f5d409d1ed26c3d",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-missing-bin": 5
+      }
+    },
+    {
+      "stage": "matrix-restored-bin",
+      "producerId": "r2-client",
+      "assertions": 12,
+      "exitCode": 0,
+      "logSha256": "fe75bcd7e38c0496a8a84ae67bd1274d5975ed96db38a91b4eb59d0740256ca9",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-restored-bin": 12
+      }
+    },
+    {
+      "stage": "matrix-missing-png",
+      "producerId": "r2-client",
+      "assertions": 5,
+      "exitCode": 0,
+      "logSha256": "602a1ea3efa64da730c2bf922fc27d4e13c863e922de3f5cd9d1868424bc947e",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-missing-png": 5
+      }
+    },
+    {
+      "stage": "matrix-restored-png",
+      "producerId": "r2-client",
+      "assertions": 12,
+      "exitCode": 0,
+      "logSha256": "bff70b38e0b6944644f31788db2edf8e0e9b7ea79a34f831f3d493cb7af65056",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-restored-png": 12
+      }
+    },
+    {
+      "stage": "matrix-missing-manifest",
+      "producerId": "r2-client",
+      "assertions": 7,
+      "exitCode": 0,
+      "logSha256": "e2f91e7a704bd1add8d34376a885ab7855fa3682b5dadcfa55d375feceeec668",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-missing-manifest": 7
+      }
+    },
+    {
+      "stage": "matrix-restored-manifest",
+      "producerId": "r2-client",
+      "assertions": 12,
+      "exitCode": 0,
+      "logSha256": "884b0332b7ac55891b777c518a0de8f2e3bcce78ca9c3976e69bb50a98583ab6",
+      "resultSha256": "976597b0b4bdf90d91a1ae060b964d023e4bdaad23f0f54c34a291dffa890412",
+      "counts": {
+        "matrix-restored-manifest": 12
+      }
+    },
+    {
+      "stage": "new-retire-world",
+      "producerId": "r2-client",
+      "assertions": 87,
+      "exitCode": 0,
+      "logSha256": "0d18afc3d4fbf2ac9870237e75b00debb6d1c639b77a18b886eec3db7cb416b1",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-retire-world": 87
+      }
+    },
+    {
+      "stage": "new-retire-ordinary",
+      "producerId": "r2-client",
+      "assertions": 90,
+      "exitCode": 0,
+      "logSha256": "99dc134b4112d018404a9e13f84bf789581b93768905215a74821989d6ec101c",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-retire-ordinary": 90
+      }
+    },
+    {
+      "stage": "new-retire-active",
+      "producerId": "r2-client",
+      "assertions": 94,
+      "exitCode": 0,
+      "logSha256": "5f928c801e41804b86d0ab46cd018d68be852894f3a76dd46942c639f20e27e8",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-retire-active": 94
+      }
+    },
+    {
+      "stage": "new-foreign-world",
+      "producerId": "r2-client",
+      "assertions": 68,
+      "exitCode": 0,
+      "logSha256": "c49c419ef249ba5a9332d620069e8ec87b96d382b0dedada7c3db29508dab6f4",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-foreign-world": 68
+      }
+    },
+    {
+      "stage": "new-depart",
+      "producerId": "r2-client",
+      "assertions": 172,
+      "exitCode": 0,
+      "logSha256": "380e9745d391c1b5a1d422c577e20f78a3570e8524a71c984f6ffa7b65ac8af5",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-depart": 172
+      }
+    },
+    {
+      "stage": "new-return",
+      "producerId": "r2-client",
+      "assertions": 135,
+      "exitCode": 0,
+      "logSha256": "ab8adfd589418fc1c993cc8d5b1a81203c50ee8887fc07704941bb401107b129",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-return": 135
+      }
+    },
+    {
+      "stage": "new-death",
+      "producerId": "r2-client",
+      "assertions": 61,
+      "exitCode": 0,
+      "logSha256": "64c3edbba9389c0d13023fac986b280104ad2ce0555db89bbc8847bc8dc3e36d",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-death": 61
+      }
+    },
+    {
+      "stage": "new-fatal",
+      "producerId": "r2-client",
+      "assertions": 40,
+      "exitCode": 0,
+      "logSha256": "37ff96fb2779ca40d9e6255beab52a42259ea93bc0fadb47dadbb56d81e84383",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-fatal": 40
+      }
+    },
+    {
+      "stage": "new-path-fatal",
+      "producerId": "r2-client",
+      "assertions": 40,
+      "exitCode": 0,
+      "logSha256": "face8ad0a3fb1649289273c0f32dffed00408187168e353b78c7c5b78637d70c",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-path-fatal": 40
+      }
+    },
+    {
+      "stage": "new-preflight-missing",
+      "producerId": "r2-client",
+      "assertions": 77,
+      "exitCode": 0,
+      "logSha256": "46104add35336d955445909e11d46387425252b583b22ed637b53476aff2b713",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "counts": {
+        "new-preflight-missing": 77
+      }
+    },
+    {
+      "stage": "quest-gates",
+      "producerId": "r2-client",
+      "assertions": 565,
+      "exitCode": 0,
+      "logSha256": "8100f1594c65c1e3769933aace46e7b659fb096986bcb2959caa744b699fd6dc",
+      "resultSha256": "717641456fc944036be6c881696d212304604f097a6112797103825be80fd668",
+      "counts": {
+        "quest-gates": 565
+      }
+    },
+    {
+      "stage": "quest-ui",
+      "producerId": "r2-client",
+      "assertions": 20,
+      "exitCode": 0,
+      "logSha256": "8ee4de82a7ff362ee27b99815abd4bf2ebc7f36aff66cb1bcd46448d7c7ecd26",
+      "resultSha256": "717641456fc944036be6c881696d212304604f097a6112797103825be80fd668",
+      "counts": {
+        "quest-ui": 20
+      }
+    },
+    {
+      "stage": "travel-gates",
+      "producerId": "r2-client",
+      "assertions": 67,
+      "exitCode": 0,
+      "logSha256": "57f9d93538939b5fb8ce21777b31c32131d2b0baee0a24e3c9bd19aad0e9778d",
+      "resultSha256": "717641456fc944036be6c881696d212304604f097a6112797103825be80fd668",
+      "counts": {
+        "travel-gates": 67
+      }
+    },
+    {
+      "stage": "facing",
+      "producerId": "r2-client",
+      "assertions": 142,
+      "exitCode": 0,
+      "logSha256": "09f77bdbea3f8128ac16c35ea6c86503dc8684d4c4878b92118b2ebdc46c7852",
+      "resultSha256": "717641456fc944036be6c881696d212304604f097a6112797103825be80fd668",
+      "counts": {
+        "facing": 142
+      }
+    },
+    {
+      "stage": "audio-component",
+      "producerId": "r2-client",
+      "assertions": 40,
+      "exitCode": 0,
+      "logSha256": "c3738bef9303d6231d2713559107b3d847b3a980aacc837a2782e96b617383e3",
+      "resultSha256": "717641456fc944036be6c881696d212304604f097a6112797103825be80fd668",
+      "counts": {
+        "audio-component": 40
+      }
+    },
+    {
+      "stage": "audio-native",
+      "producerId": "r2-client",
+      "assertions": 84,
+      "exitCode": 0,
+      "logSha256": "9efe57c70026c691b097f355cd422b50335730620fec3af43d9a15fe957143aa",
+      "resultSha256": "717641456fc944036be6c881696d212304604f097a6112797103825be80fd668",
+      "counts": {
+        "audio-native": 84
+      }
+    },
+    {
+      "stage": "interaction",
+      "producerId": "r2-client",
+      "assertions": 658,
+      "exitCode": 0,
+      "logSha256": "7e8bef0b1d25e269d6d7138c65758620c8bca22378cf18a084b4027b359a607f",
+      "resultSha256": "2ef41ef8eae3bb35f55f5445a0702e53487b48cb5fc160fb3d71030deae78fdd",
+      "counts": {
+        "interaction": 658
+      }
+    },
+    {
+      "stage": "pending",
+      "producerId": "r2-client",
+      "assertions": 500,
+      "exitCode": 0,
+      "logSha256": "aadcd78804e1490f3a2a61a886db7e7e5060d6481c49f47706c1c786bad2b87e",
+      "resultSha256": "2ef41ef8eae3bb35f55f5445a0702e53487b48cb5fc160fb3d71030deae78fdd",
+      "counts": {
+        "pending": 500
+      }
+    },
+    {
+      "stage": "feedback",
+      "producerId": "r2-client",
+      "assertions": 141,
+      "exitCode": 0,
+      "logSha256": "02364496f5719859121dfda3924510c2a77cf6dee0466dff267816dfe040544b",
+      "resultSha256": "2ef41ef8eae3bb35f55f5445a0702e53487b48cb5fc160fb3d71030deae78fdd",
+      "counts": {
+        "feedback": 141
+      }
+    },
+    {
+      "stage": "ordinary-ui",
+      "producerId": "r2-client",
+      "assertions": 18,
+      "exitCode": 0,
+      "logSha256": "c900a74ddd6c6b58983fcf462a4041dc9b04887fa3529c32d288d29810160f78",
+      "resultSha256": "2ef41ef8eae3bb35f55f5445a0702e53487b48cb5fc160fb3d71030deae78fdd",
+      "counts": {
+        "ordinary-ui": 18
+      }
+    },
+    {
+      "stage": "life-compact",
+      "producerId": "r2-client",
+      "assertions": 41,
+      "exitCode": 0,
+      "logSha256": "d2f0967157bed80d51fffd6c6132ce4f613c0dfcbfa4f292f3bb8f46b49427b0",
+      "resultSha256": "2ef41ef8eae3bb35f55f5445a0702e53487b48cb5fc160fb3d71030deae78fdd",
+      "counts": {
+        "life-compact": 41
+      }
+    },
+    {
+      "stage": "life-native",
+      "producerId": "r2-client",
+      "assertions": 69,
+      "exitCode": 0,
+      "logSha256": "6d20f9a1faae1a733fef09997a1535bf20ccdd475033463e2243d247e64132cc",
+      "resultSha256": "2ef41ef8eae3bb35f55f5445a0702e53487b48cb5fc160fb3d71030deae78fdd",
+      "counts": {
+        "life-native": 69
+      }
+    },
+    {
+      "stage": "skill-envelope-visual",
+      "producerId": "r2-client",
+      "assertions": 534,
+      "exitCode": 0,
+      "logSha256": "15750f9061a08ad6510e76fbdf74efe8631af9cda70e860fbf6e769fe0c33637",
+      "resultSha256": "2ef41ef8eae3bb35f55f5445a0702e53487b48cb5fc160fb3d71030deae78fdd",
+      "counts": {
+        "envelope-pure-report.json": 67,
+        "luohan-unity-visual-report.json": 467
+      }
+    },
+    {
+      "stage": "portable-travel",
+      "producerId": "r2-portable-travel",
+      "assertions": 118,
+      "exitCode": 0,
+      "logSha256": "799d404fcb0c4af95c8f10a8ca9a1ea917e9c5e063f3cc1f6cb67208b47283e8",
+      "resultSha256": "1eb11e68ef0ae7d74fc8f123b707409cbdf4f284318e74c26ccecfc8b308fc04",
+      "counts": {
+        "portable-travel": 118
+      }
+    },
+    {
+      "stage": "portable-quest",
+      "producerId": "r2-portable-quest",
+      "assertions": 239,
+      "exitCode": 0,
+      "logSha256": "47cb9464b92e9500ddac1ab85dcb82049ed7963e7d0f2fc5d0cb823aa44d2122",
+      "resultSha256": "1eb11e68ef0ae7d74fc8f123b707409cbdf4f284318e74c26ccecfc8b308fc04",
+      "counts": {
+        "portable-quest": 239
+      }
+    },
+    {
+      "stage": "portable-xuanming",
+      "producerId": "r2-portable-xuanming",
+      "assertions": 34,
+      "exitCode": 0,
+      "logSha256": "105ea4a16ccc4fc6ff3ca0faa4d56181958eaa6c995becb42dc241c7f6e93286",
+      "resultSha256": "1eb11e68ef0ae7d74fc8f123b707409cbdf4f284318e74c26ccecfc8b308fc04",
+      "counts": {
+        "portable-xuanming": 34
+      }
+    },
+    {
+      "stage": "new-held-world-first",
+      "producerId": "r3-client",
+      "assertions": 108,
+      "exitCode": 0,
+      "logSha256": "0e2c3cb4afd5767520d4e62989f7863ad7571925766046b35f31cc40a6cedd87",
+      "resultSha256": "71e107518f58c902b988f985099d7ee450b4482b19956ca60beed73e6a8f8702",
+      "counts": {
+        "new-held-world-first": 108
+      }
+    },
+    {
+      "stage": "new-held-actor-first",
+      "producerId": "r3-client",
+      "assertions": 108,
+      "exitCode": 0,
+      "logSha256": "bba63b1ada5dacaaa8d32db6126183d6501add4b33686d0ed4ecc3051ff64661",
+      "resultSha256": "71e107518f58c902b988f985099d7ee450b4482b19956ca60beed73e6a8f8702",
+      "counts": {
+        "new-held-actor-first": 108
+      }
+    }
+  ],
+  "retainedFailures": [
+    {
+      "stage": "new-held-world-first",
+      "producerId": "r2-client",
+      "exitCode": 1,
+      "excludedPartialPassAssertions": 77,
+      "failedAssertion": "exact_business_and_world_release_one_finish_success",
+      "line": 373,
+      "rawLogSha256": "44fb8a9783eea250be7b670f373b7fcfca6d7a47b85e4941b2e1e4b76db431fa",
+      "resultSha256": "5185403960840467dced7d7a281ab71d466e4ae5401ba76d52fef26cded78635",
+      "disposition": "Original failure retained. r3 observes the component conditions; no unlogged r2 inner state is inferred."
+    },
+    {
+      "stage": "new-held-actor-first",
+      "producerId": "r2-client",
+      "exitCode": 1,
+      "excludedPartialPassAssertions": 77,
+      "failedAssertion": "exact_business_and_world_release_one_finish_success",
+      "line": 373,
+      "rawLogSha256": "6d50f3209292ce2347e7037b437602579c225c4a9d25da0f26f30eb7eec95c6c",
+      "resultSha256": "2ac2e483bcc116c7a4a27e7df38d3357223e520fc04904c03f3eb272f028c5a9",
+      "disposition": "Original failure retained. r3 observes the component conditions; no unlogged r2 inner state is inferred."
+    }
+  ],
+  "r3Diagnostics": [
+    {
+      "stage": "new-held-world-first",
+      "producerId": "r3-client",
+      "rawLogSha256": "0e2c3cb4afd5767520d4e62989f7863ad7571925766046b35f31cc40a6cedd87",
+      "observed": {
+        "mode": "held-world-first",
+        "CommitRequestId": "6881ddb2709146a2a83dba4a1664ae15",
+        "PendingNull": false,
+        "PendingOpcode": 2450,
+        "PendingRequestId": "b6d0582221e44f238628f8cf19fbb812",
+        "OriginalPendingRetained": false,
+        "OriginalGenericPending": false,
+        "HeldFlightPresent": false,
+        "Phase": "completed",
+        "UiSuccesses": 1,
+        "CommitConsumptions": 1,
+        "Flow": [
+          {
+            "Kind": "sent",
+            "Tick": 6093,
+            "Opcode": 2450,
+            "RequestId": "2ebdb0eeae1e476aac68f0b62032b352",
+            "OperationId": "",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6103,
+            "Opcode": 2450,
+            "RequestId": "2ebdb0eeae1e476aac68f0b62032b352",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "consumed",
+            "Tick": 6103,
+            "Opcode": 2450,
+            "RequestId": "2ebdb0eeae1e476aac68f0b62032b352",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "sent",
+            "Tick": 6104,
+            "Opcode": 2451,
+            "RequestId": "c6afcc63ec3f45c08e93b470df8bbf68",
+            "OperationId": "",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6128,
+            "Opcode": 2451,
+            "RequestId": "c6afcc63ec3f45c08e93b470df8bbf68",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "consumed",
+            "Tick": 6128,
+            "Opcode": 2451,
+            "RequestId": "c6afcc63ec3f45c08e93b470df8bbf68",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "sent",
+            "Tick": 6241,
+            "Opcode": 2452,
+            "RequestId": "6881ddb2709146a2a83dba4a1664ae15",
+            "OperationId": "34a90720eb114153b5e971785163f6e4",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6255,
+            "Opcode": 2452,
+            "RequestId": "6881ddb2709146a2a83dba4a1664ae15",
+            "OperationId": "34a90720eb114153b5e971785163f6e4",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "held_commit_for_exact_authority",
+            "Tick": 6257,
+            "Opcode": 2452,
+            "RequestId": "6881ddb2709146a2a83dba4a1664ae15",
+            "OperationId": "34a90720eb114153b5e971785163f6e4",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6266,
+            "Opcode": 2452,
+            "RequestId": "6881ddb2709146a2a83dba4a1664ae15",
+            "OperationId": "34a90720eb114153b5e971785163f6e4",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "duplicate_held_commit",
+            "Tick": 6266,
+            "Opcode": 2452,
+            "RequestId": "6881ddb2709146a2a83dba4a1664ae15",
+            "OperationId": "34a90720eb114153b5e971785163f6e4",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "consumed",
+            "Tick": 6378,
+            "Opcode": 2452,
+            "RequestId": "6881ddb2709146a2a83dba4a1664ae15",
+            "OperationId": "34a90720eb114153b5e971785163f6e4",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 11,
+            "LocalPlayer": 11,
+            "LocalPosition": 11,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "ui_success",
+            "Tick": 6390,
+            "Opcode": 2452,
+            "RequestId": "6881ddb2709146a2a83dba4a1664ae15",
+            "OperationId": "34a90720eb114153b5e971785163f6e4",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 11,
+            "LocalPlayer": 11,
+            "LocalPosition": 11,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 4
+          },
+          {
+            "Kind": "sent",
+            "Tick": 6391,
+            "Opcode": 2450,
+            "RequestId": "b6d0582221e44f238628f8cf19fbb812",
+            "OperationId": "",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 11,
+            "ExpectedPlayer": 11,
+            "ExpectedPosition": 11,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 11,
+            "LocalPlayer": 11,
+            "LocalPosition": 11,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 4
+          }
+        ]
+      }
+    },
+    {
+      "stage": "new-held-actor-first",
+      "producerId": "r3-client",
+      "rawLogSha256": "bba63b1ada5dacaaa8d32db6126183d6501add4b33686d0ed4ecc3051ff64661",
+      "observed": {
+        "mode": "held-actor-first",
+        "CommitRequestId": "03f898f9929347e2b422670483a61942",
+        "PendingNull": false,
+        "PendingOpcode": 2450,
+        "PendingRequestId": "c533384add3945c38ba4e2fec6e59a1a",
+        "OriginalPendingRetained": false,
+        "OriginalGenericPending": false,
+        "HeldFlightPresent": false,
+        "Phase": "completed",
+        "UiSuccesses": 1,
+        "CommitConsumptions": 1,
+        "Flow": [
+          {
+            "Kind": "sent",
+            "Tick": 6045,
+            "Opcode": 2450,
+            "RequestId": "9230b2a261a24fdba4c1a15b626ff52d",
+            "OperationId": "",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6055,
+            "Opcode": 2450,
+            "RequestId": "9230b2a261a24fdba4c1a15b626ff52d",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "consumed",
+            "Tick": 6055,
+            "Opcode": 2450,
+            "RequestId": "9230b2a261a24fdba4c1a15b626ff52d",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "sent",
+            "Tick": 6056,
+            "Opcode": 2451,
+            "RequestId": "e232a45722f74554a858bbb7d3e0a1fe",
+            "OperationId": "",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6085,
+            "Opcode": 2451,
+            "RequestId": "e232a45722f74554a858bbb7d3e0a1fe",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "consumed",
+            "Tick": 6085,
+            "Opcode": 2451,
+            "RequestId": "e232a45722f74554a858bbb7d3e0a1fe",
+            "OperationId": "",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "accepted",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 10,
+            "ReplyPlayer": 10,
+            "ReplyPosition": 10,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "sent",
+            "Tick": 6199,
+            "Opcode": 2452,
+            "RequestId": "03f898f9929347e2b422670483a61942",
+            "OperationId": "f9a3858af68446e4845539d53c93c4e9",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6213,
+            "Opcode": 2452,
+            "RequestId": "03f898f9929347e2b422670483a61942",
+            "OperationId": "f9a3858af68446e4845539d53c93c4e9",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "held_commit_for_exact_authority",
+            "Tick": 6214,
+            "Opcode": 2452,
+            "RequestId": "03f898f9929347e2b422670483a61942",
+            "OperationId": "f9a3858af68446e4845539d53c93c4e9",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "received",
+            "Tick": 6224,
+            "Opcode": 2452,
+            "RequestId": "03f898f9929347e2b422670483a61942",
+            "OperationId": "f9a3858af68446e4845539d53c93c4e9",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "duplicate_held_commit",
+            "Tick": 6224,
+            "Opcode": 2452,
+            "RequestId": "03f898f9929347e2b422670483a61942",
+            "OperationId": "f9a3858af68446e4845539d53c93c4e9",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 10,
+            "LocalPlayer": 10,
+            "LocalPosition": 10,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "consumed",
+            "Tick": 6349,
+            "Opcode": 2452,
+            "RequestId": "03f898f9929347e2b422670483a61942",
+            "OperationId": "f9a3858af68446e4845539d53c93c4e9",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 11,
+            "LocalPlayer": 11,
+            "LocalPosition": 11,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 3
+          },
+          {
+            "Kind": "ui_success",
+            "Tick": 6361,
+            "Opcode": 2452,
+            "RequestId": "03f898f9929347e2b422670483a61942",
+            "OperationId": "f9a3858af68446e4845539d53c93c4e9",
+            "Accepted": true,
+            "Saved": true,
+            "Phase": "completed",
+            "Code": "",
+            "ExpectedActor": 10,
+            "ExpectedPlayer": 10,
+            "ExpectedPosition": 10,
+            "ReplyActor": 11,
+            "ReplyPlayer": 11,
+            "ReplyPosition": 11,
+            "LocalActor": 11,
+            "LocalPlayer": 11,
+            "LocalPosition": 11,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 4
+          },
+          {
+            "Kind": "sent",
+            "Tick": 6361,
+            "Opcode": 2450,
+            "RequestId": "c533384add3945c38ba4e2fec6e59a1a",
+            "OperationId": "",
+            "Accepted": null,
+            "Saved": null,
+            "Phase": "",
+            "Code": "",
+            "ExpectedActor": 11,
+            "ExpectedPlayer": 11,
+            "ExpectedPosition": 11,
+            "ReplyActor": null,
+            "ReplyPlayer": null,
+            "ReplyPosition": null,
+            "LocalActor": 11,
+            "LocalPlayer": 11,
+            "LocalPosition": 11,
+            "DeadlineExpired": false,
+            "Connection": 1,
+            "Authentication": 1,
+            "Epoch": 4
+          }
+        ]
+      }
+    }
+  ],
+  "r2OriginalResultSha256": "3747f9ed9217dfa52871934ff9c70ddfc602881880748d9abafb7a8d6a357d61",
+  "r3OriginalResultSha256": "8303f4e486cbc50261c82f03f68aec22b94f195cd9ac6935f71bd28925e4deef",
+  "twoProducerOriginalIndexSha256": "e084dfaa6e5a6a165989dff0a430363d1f416e9078c4d289e2d47a82caa6592a",
+  "r2ExecutionIndexSha256": "e57ec483c39916e6b0fb78f3b4244111107ef6e0638e04d2740bfb9a45f8f4d5",
+  "r3ExecutionIndexSha256": "c32ae0c23c4edbedbd50c6d3857ff436dd57dc2edc154fd27914f0239a5754b0",
+  "sourceBridge": {
+    "samePaths": 3299,
+    "identicalFiles": 3298,
+    "onlyDifference": "client/QA/BusinessMain.OrdinarySkillXuanmingProbe.cs",
+    "r2Sha256": "062cf6aeac3fc19ba8ae87f208bdbb8a6f352a7ffb0409487c85688fee72f5a7",
+    "r3Sha256": "ba8c76effa8fde030b51d9424dc97c77e879c61a3800864abe848ce02538c4ea",
+    "productionDifferences": 0,
+    "resourcesDifferences": 0
+  },
+  "resources": {
+    "limitBytes": 3221225472,
+    "diskFloorBytes": 1073741824,
+    "r2SampledOwnedPeakBytes": 2908860416,
+    "r3SampledOwnedPeakBytes": 2271911936,
+    "r2MinimumSampledDiskFreeBytes": 1231626240,
+    "r3MinimumSampledDiskFreeBytes": 1190211584,
+    "allOwnedProcessesTerminated": true,
+    "scope": "Owned-process sampling; not global peak or performance evidence."
+  },
+  "limitations": [
+    "Not a single-client-producer all-green result: r2 retains two failed attempts; r3 changes only their QA helper and reruns those two cases.",
+    "No production, protocol, native NPC gate, ordinary deadline, or authoritative reward rule was changed for the diagnostic.",
+    "The ordinary deadline clock is controlled; no real wall-clock timeout proof or physical old-reader race.",
+    "Synthetic authority with actual loopback framing/full Process/native source assets is not a real Host transaction, rendered GUI or audible device claim.",
+    "Sampled RSS/disk guards are operational checks, not a performance improvement claim.",
+    "Linux headless only; no Windows run. Path-fatal uses a seeded physical-latch regression, not real Path-fault acquisition.",
+    "Legacy normal teaching State/Open/Learn timeout behavior is outside this change.",
+    "The new fourteen cases use full Process, production Native Apply and real startup reads. Old 658/500 suites retain their documented narrow synthetic/direct-entry fixtures.",
+    "The r3 candidate includes the final QA helper; the other twelve new cases and old suites were run on r2, not rerun on r3."
+  ]
+}

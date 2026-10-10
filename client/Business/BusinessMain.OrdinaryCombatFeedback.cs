@@ -9,6 +9,7 @@ public partial class BusinessMain
     {
         if(OrdinaryCombatDeathBlocked||state is {Hp:<=0})return "角色已倒地，等待服务器确认恢复";
         if(!_connection.Connected||!_authenticated)return "连接未就绪，等待服务器重新同步";
+        if(_ordinarySkillRecovery is {} recovery&&OrdinarySkillRecoveryCurrent(recovery))return OrdinarySkillRecoveryNotice;
         if(!OrdinaryCombatOwner||!_activeSkillOpen||!_ordinaryActiveSkill)return "等待当前角色战斗状态同步";
         if(_travelReconnectRunning)return "连接恢复中，等待服务器重新同步";
         if(TravelGeometrySuppressed)return "切换场景中，等待服务器确认";

@@ -28,7 +28,7 @@ public partial class BusinessMain
         if (_pendingAdventureWorld is { } id) _pending.Remove(id);
         _pendingAdventureWorld = null; _adventureWorld = null; _adventureWorldElapsed = 0; _pendingAdventureWorldSession = "";
     }
-    private bool CanSendAdventureWorld() => _inAdventure && _authenticated && !_leaving && _selected != 0 &&
+    private bool CanSendAdventureWorld() => OrdinarySkillRecoveryAllowsWorld && _inAdventure && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is not null && _pendingAdventureWorld is null;
     private void TrackAdventureWorldRequest(string id, ushort opcode)
     {
@@ -70,6 +70,7 @@ public partial class BusinessMain
             if (!movement.Saved && ownMovement.Saved) _ui.SetAdventureNotice("位置已重新确认保存");
             if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, ownMovement, _authenticationGeneration, _travelState?.MapEpoch ?? "");
         }
+        OrdinarySkillRecoveryWorldObserved(world);
         NpcApproachWorldObserved(world);
         _ui.UpdateAdventurePlayer(world.Self);
         StarterStoryMovementObserved(); Quest283MovementObserved();

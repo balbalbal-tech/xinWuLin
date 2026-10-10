@@ -197,6 +197,7 @@ public partial class BusinessMain : Node
     private void Handle(Packet packet)
     {
         if (HandleQuest283ConnectionFailure(packet)) return;
+        if (HandleOrdinarySkillWaitBeforePacket(packet)) return;
         if (HandleFactionTravelConnectionFailure(packet)) return;
         if (HandleFactionTravel(packet)) return;
         if (TravelGeometrySuppressed && packet.Opcode != Op.AuthResult)

@@ -1,0 +1,40 @@
+--- r2/client/QA/BusinessMain.OrdinarySkillXuanmingProbe.cs
++++ r3/client/QA/BusinessMain.OrdinarySkillXuanmingProbe.cs
+@@ -370,9 +370,35 @@
+                 await Receive(BusinessOp.State,actor);StillHeld("business_alone_does_not_complete_finish");
+                 await Receive(AdventureOp.World,World());
+             }
+-            Check(_pendingQuest283 is null&&_quest283State?.Phase=="completed"&&flow.Count(x=>x.Kind=="ui_success")==1&&
+-                flow.Count(x=>x.Kind=="consumed"&&x.Opcode==Quest283Op.Commit)==1,"exact_business_and_world_release_one_finish_success");
++            // A complete production frame may already own a new read-only State
++            // after consuming the held Commit. Diagnose each original conjunct,
++            // then prove both retired Commit and exact new refresh ownership.
++            var afterPending=_pendingQuest283;
++            int successes=flow.Count(x=>x.Kind=="ui_success");
++            int commitConsumptions=flow.Count(x=>x.Kind=="consumed"&&x.Opcode==Quest283Op.Commit&&x.RequestId==command.RequestId);
++            GD.Print("SKILL_XUANMING_HELD_DIAGNOSTIC "+System.Text.Json.JsonSerializer.Serialize(new
++            {
++                mode,CommitRequestId=command.RequestId,PendingNull=afterPending is null,
++                PendingOpcode=afterPending?.Opcode,PendingRequestId=afterPending?.Request.RequestId,
++                OriginalPendingRetained=ReferenceEquals(owner,afterPending),OriginalGenericPending=_pending.ContainsKey(command.RequestId),
++                HeldFlightPresent=_quest283CommitFlight is not null,Phase=_quest283State?.Phase,
++                UiSuccesses=successes,CommitConsumptions=commitConsumptions,Flow=flow.ToArray()
++            }));
++            Check(!ReferenceEquals(owner,afterPending)&&!_pending.ContainsKey(command.RequestId),"finish_original_commit_rpc_retired");
++            Check(_quest283CommitFlight is null,"finish_held_commit_slot_cleared");
++            Check(_quest283State?.Phase=="completed","finish_completed_projection_observed");
++            Check(successes==1&&commitConsumptions==1,"finish_exact_single_success_and_consumed_commit");
++            var refresh=afterPending??throw new InvalidOperationException("finish_same_frame_refresh_missing");
++            Check(refresh.Opcode==Quest283Op.StateRequest&&refresh.Request.RequestId!=command.RequestId&&
++                Quest283PendingCurrent(refresh)&&_pending.ContainsKey(refresh.Request.RequestId),
++                "finish_same_frame_current_readonly_refresh_has_new_request_id");
+             questOverride=completed;await DrainReadOnly("all_post_finish_actual_reads_consumed");
++            Check(sent.Count(x=>x.Opcode==Quest283Op.StateRequest&&x.Id==refresh.Request.RequestId)==1&&
++                flow.Count(x=>x.Kind=="consumed"&&x.Opcode==Quest283Op.StateRequest&&x.RequestId==refresh.Request.RequestId)==1,
++                "finish_exact_new_refresh_sent_and_consumed_once");
++            Check(_pendingQuest283 is null&&_quest283CommitFlight is null&&_quest283State?.Phase=="completed"&&
++                flow.Count(x=>x.Kind=="ui_success")==1&&flow.Count(x=>x.Kind=="consumed"&&x.Opcode==Quest283Op.Commit)==1,
++                "exact_business_and_world_release_one_finish_success");
+             await Receive(Quest283Op.Reply,ack);await Receive(AdventureOp.World,World());
+             Check(flow.Count(x=>x.Kind=="ui_success")==1&&_cachedBusinessState!.Adventure!.Experience==500&&_adventureWorld!.Self.Experience==500&&
+                 _adventure.NpcAudioForQa!.NpcInteractionPlayCount==plays&&shownPlayer.NpcHeadingForQa==heading&&!shownPlayer.NpcFacingHeldForQa,

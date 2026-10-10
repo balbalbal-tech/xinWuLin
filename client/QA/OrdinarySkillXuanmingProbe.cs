@@ -1,0 +1,15 @@
+using Godot;
+using Jianxia2.Client.Business;
+namespace Jianxia2.Client.QA;
+public partial class OrdinarySkillXuanmingProbe:Node
+{
+    public override async void _Ready()
+    {
+        try
+        {
+            var main=new BusinessMain();AddChild(main);
+            await main.RunOrdinarySkillXuanmingProbe();GetTree().Quit(0);
+        }
+        catch(Exception error){GD.PrintErr("SKILL_XUANMING_FAILED "+error);GetTree().Quit(1);}
+    }
+}

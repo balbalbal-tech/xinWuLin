@@ -11,7 +11,7 @@ public partial class BusinessMain
     private int _activeRequestedSkill=35;
     private readonly ActiveSkillCooldown _activeSkillCooldown=new(()=>checked((long)Time.GetTicksMsec()));
     private readonly ActiveSkillEventReceipts _activeSkillReceipts=new();
-    private sealed record ActiveSkillPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long Revision,long Sequence,long Target,int TargetGeneration,int SkillId,OwnedRabbitTargetRef? RabbitTarget=null);
+    private sealed record ActiveSkillPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long Revision,long Sequence,long Target,int TargetGeneration,int SkillId,OwnedRabbitTargetRef? RabbitTarget=null,ulong Sent=0);
     internal Action<ActiveSkillState>? ActiveSkillObservedForQa {get;set;}
     internal Action<ActiveSkillEvent>? ActiveSkillEventObservedForQa {get;set;}
     private static bool IsActiveSkillRequest(ushort op)=>op is ActiveSkillOp.StateRequest or ActiveSkillOp.Cast;
@@ -19,6 +19,7 @@ public partial class BusinessMain
     {_ui.ActiveSkillsOpenRequested+=OpenActiveSkills;_ui.ActiveSkillsCloseRequested+=CloseActiveSkills;_ui.ActiveSkillCastRequested+=CastActiveSkill;}
     private void CloseActiveSkills()
     {
+        RetireOrdinarySkillWait();
         _activeSkillEpoch++;_activeSkillOpen=false;_ordinaryActiveSkill=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;CancelOrdinaryTargetGesture();
         if(_pendingActiveSkill is{} p)_pending.Remove(p.Id);
         _pendingActiveSkill=null;_activeSkillState=null;_activeSkillCursor=0;_activeSkillReceipts.Clear();_activeSkillCooldown.Clear();
@@ -30,7 +31,7 @@ public partial class BusinessMain
         if(_ordinaryActiveSkill||!_activeSkillOpen||e is not InputEventKey{Pressed:true,Echo:false,Keycode:Key.Escape})return false;
         CloseActiveSkills();GetViewport().SetInputAsHandled();return true;
     }
-    private bool CanSendActiveSkill(ushort op)=>QuanzhouGameplayReady&&_activeSkillOpen&&_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&
+    private bool CanSendActiveSkill(ushort op)=>OrdinarySkillRecoveryAllowsActive(op)&&QuanzhouGameplayReady&&_activeSkillOpen&&_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&
         _cachedBusinessState?.CharacterId==_selected&&_adventureMovement is{Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState.Generation&&
         _pendingAdventureMovement is null&&_pendingActiveSkill is null&&_adventure.IsReady&&(!_ordinaryActiveSkill||!OrdinaryCombatDeathBlocked)&&
         (op==ActiveSkillOp.StateRequest?(!_ordinaryActiveSkill||HasOrdinaryCombatOwnership):
@@ -55,7 +56,8 @@ public partial class BusinessMain
     private void TrackActiveSkillRequest(string id,ushort opcode)
     {
         if(!IsActiveSkillRequest(opcode))return;
-        _pendingActiveSkill=new(id,opcode,_activeSkillEpoch,_selected,_cachedBusinessState!.Generation,_adventureMovement!.Session,_adventureMovement.PositionRevision,_activeSkillState?.Revision??0,_activeSkillState?.NextCastSequence??0,_activeSkillState is {} s?CurrentActiveSkillTarget(s)?.EntityId??0:0,_activeSkillState is {} g?CurrentActiveSkillTarget(g)?.Generation??0:0,_activeRequestedSkill,_ordinaryRabbitSelection);
+        _pendingActiveSkill=new(id,opcode,_activeSkillEpoch,_selected,_cachedBusinessState!.Generation,_adventureMovement!.Session,_adventureMovement.PositionRevision,_activeSkillState?.Revision??0,_activeSkillState?.NextCastSequence??0,_activeSkillState is {} s?CurrentActiveSkillTarget(s)?.EntityId??0:0,_activeSkillState is {} g?CurrentActiveSkillTarget(g)?.Generation??0:0,_activeRequestedSkill,_ordinaryRabbitSelection,OrdinarySkillNow);
+        TrackOrdinarySkillRecoveryActive(id,opcode);
         if(_ordinaryActiveSkill)RefreshOrdinaryCombatCast("等待服务器确认…");
         else _ui.ShowActiveSkills(_activeSkillState,"等待服务器确认…",true,_adventure.ActiveSkillReady);
     }
@@ -146,7 +148,8 @@ public partial class BusinessMain
             _ordinaryCombatState=updatedOwner with{PlayerRevision=state.PlayerRevision,PositionRevision=state.PositionRevision,Combat=state};
         if(_rabbitSkillHandoff is {} handoff&&state.PlayerRevision>=handoff.AfterRevision)_rabbitSkillHandoff=null;
         _activeSkillState=state;
-        string notice=!state.Enabled?"当前账号没有成熟隔离验证配置":!prepared?"原动作暂不支持此角色："+_adventure.ActiveSkillDiagnostic:
+        bool recovered=CompleteOrdinarySkillRecovery(state,pending);
+        string notice=recovered?"服务器战斗状态已重新同步；请重新选中目标":!state.Enabled?"当前账号没有成熟隔离验证配置":!prepared?"原动作暂不支持此角色："+_adventure.ActiveSkillDiagnostic:
             reply is{Accepted:false}?ActiveSkillNotice(reply.Code):gap?"事件历史已更新，展示已同步服务器状态":CurrentActiveSkillTarget(state)?.Lifecycle=="despawned"?"目标已离场 · 服务端确认":
             CurrentActiveSkillTarget(state)?.Lifecycle=="dead"?"目标已击倒 · 服务端确认":state.PendingCastId.Length>0?"服务器已接受施放":_ordinaryActiveSkill? $"NEW本地教学 · 练习怒气 {state.Gas}/{state.MaxGas} · 目标气血 {CurrentActiveSkillTarget(state)?.Hp}/{CurrentActiveSkillTarget(state)?.MaxHp}":"服务端气血与怒气已同步";
         RefreshActiveSkillUi(notice);
@@ -161,6 +164,7 @@ public partial class BusinessMain
     }
     private void ProcessActiveSkillCooldown()
     {
+        if(ProcessOrdinarySkillWait())return;
         if(!_activeSkillOpen)return;
         if(_ordinaryActiveSkill){RefreshOrdinaryCombatCast();return;}
         _ui.UpdateActiveSkillCooldown(_activeSkillCooldown.RemainingMs,CanSendActiveSkill(ActiveSkillOp.Cast));
