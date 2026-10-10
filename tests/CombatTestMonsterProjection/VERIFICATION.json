@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "testScope": "NEW pure .NET monster presentation and selection contract using synthetic observations of the real Shared DTO types.",
+  "verifiedDateUtc": "2026-10-10",
+  "sdk": "8.0.425",
+  "framework": "net8.0",
+  "build": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "test": {
+    "exitCode": 0,
+    "checks": 154
+  },
+  "compiledIdentity": {
+    "runtimeMvid": "b18675ed-53ec-4cd2-aa30-eeb939cbdf4a",
+    "diskMvid": "b18675ed-53ec-4cd2-aa30-eeb939cbdf4a",
+    "assemblySha256": "3fa0fc03c4d78eaf8d9e2057f7a0f28c326d90daf5c3d98c84703332edef98e4",
+    "pdbSha256": "24020597e792eaf31fcd39fc908f2ea9b8b03af8d3e9a56aa5249b8c6af5b3e0",
+    "documents": {
+      "client/Business/CombatTestMonsterProjection.cs": "b08c94e5efbc3501deeb0d90bbd96a71ad70c229b3261bed35f474be351eea97",
+      "tests/CombatTestMonsterProjection/Program.cs": "9ff07c1435aed3641cbe5418ef4da77d3a8318b79ce5bd96e902205a41ef5990",
+      "tests/CombatTestMonsterProjection/CompiledSourceIdentity.cs": "b2dd4b3f3defb92147057cd2b32b7972a9b3805adc3b897cba5702c7e6610d17"
+    }
+  },
+  "peakOwnedRssBytes": 348368896,
+  "resourceLimits": {
+    "cpuCount": 1,
+    "startupAvailableBytes": 4294967296,
+    "runtimeAvailableBytes": 2147483648,
+    "ownedRssBytes": 3221225472
+  },
+  "allOwnedProcessesReleased": true,
+  "kernelConfirmedNoChildProcesses": true,
+  "historicalPassInherited": false,
+  "notCovered": [
+    "Godot or native model loading",
+    "networked server execution",
+    "full Client build or login",
+    "screen rendering or hit testing",
+    "original combat AI, attacks, projectiles or effects"
+  ],
+  "reproduction": [
+    "From repository root with SDK 8.0.425: dotnet build tests/CombatTestMonsterProjection --configfile tests/CombatTestNuGet.Config",
+    "dotnet run --no-build --project tests/CombatTestMonsterProjection -- --repository-root \"$PWD\""
+  ],
+  "identityNotes": "The recorded MVID and binary hashes belong to this executed build. A fresh checkout rebuild can differ in MVID/PDB path while still verifying its actual runtime module, PDB association and three source-document checksums. The test checks actual checkout source bytes, so ordinary LF/CRLF checkout differences are permitted by recompilation rather than by reusing a previously built assembly.",
+  "reproductionConfigurationNote": "The executed producer used a temporary clear-only root NuGet configuration. The documented command explicitly uses the existing repository clear-only tests/CombatTestNuGet.Config. No temporary root configuration is a publication dependency. Only package-source lookup differs by config location; no external packages are referenced.",
+  "packagingNote": "The four C#/project files retain the exact executed bytes. README reproduction instructions and the two evidence JSON files were prepared after the run and do not claim a new execution."
+}
