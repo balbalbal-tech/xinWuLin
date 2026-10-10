@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ExistingSourceRoot Condition="'$(ExistingSourceRoot)' == ''">$(MSBuildThisFileDirectory)../..</ExistingSourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(ExistingSourceRoot)/shared/Jianxia2.Shared.csproj" />
+    <Compile Include="../../client/Business/CombatTestDefaultAttack.cs" Link="Production/CombatTestDefaultAttack.cs" />
+    <Compile Include="../../client/Business/CombatTestAttackPlanner.cs" Link="Production/CombatTestAttackPlanner.cs" />
+    <Compile Include="../../client/Business/CombatTestClickAttackIntent.cs" Link="Production/CombatTestClickAttackIntent.cs" />
+    <Compile Include="$(ExistingSourceRoot)/client/Business/CombatTestSkillBook.cs" Link="Production/CombatTestSkillBook.cs" />
+    <Compile Include="$(ExistingSourceRoot)/client/Business/CombatTestMonsterProjection.cs" Link="Production/CombatTestMonsterProjection.cs" />
+  </ItemGroup>
+</Project>
