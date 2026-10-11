@@ -44,7 +44,7 @@ public partial class BusinessMain
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestState=null;_combatTestStateSession=_combatTestStateMapEpoch="";_combatTestStateViewEpoch=0;
         _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=0;
         if(CombatTestUiAlive){_ui.ResetCombatTestNpcMenu();_ui.ResetCombatTestReturn();_ui.ResetCombatTestStatus();}
-        ClearCombatTestTargetInput();_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi();
+        ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi();
     }
     // Called only after the full World decoder and current owner/session/map/
     // sequence/revision controller gates accept this World.
@@ -190,6 +190,7 @@ public partial class BusinessMain
             if(pending.Opcode==CombatTestOp.Open)CancelCombatTestNpc();
         }
         ProcessCombatTestAdditionalUi();
+        ProcessCombatTestClickAttack();
         if(_pendingCombatTest is null&&Time.GetTicksMsec()>=_combatTestNextRead)RequestCombatTestState();
         if(_ui.CombatTestNpcOpen)_ui.SetCombatTestNpcBusy(_pendingCombatTest is not null||!CombatTestSnapshotCurrent(out _));
     }

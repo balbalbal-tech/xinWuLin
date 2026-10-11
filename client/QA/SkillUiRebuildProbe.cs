@@ -36,18 +36,18 @@ public partial class SkillUiRebuildProbe : Node
             _ui.ObserveOrdinaryCombat(ordinary);_ui.UpdateOrdinaryCombatCastFeedback(ordinaryCast,0,true,true,"ready","",null);
             Check(_ui.OrdinaryCombatCastEnabled&&!FindButton("OrdinaryCombatCast0").Disabled,"positive_control_old_ordinary_gate_enabled_before_takeover");
             var skills=Enumerable.Range(1,1245).Select(i=>new CombatTestSkillView(i,"已学技能"+i,(i-1)%10+1,(i-1)%22+1,1,20,i==35||i==36,i==35||i==36?"":"not_implemented","NEW类型位1",MaximumExecutableLevel:1,WeaponRequirementMask:1)).ToArray();
-            skills[34]=skills[34] with {Name="罗汉拳",Level=3,MaximumExecutableLevel=3};
+            skills[34]=skills[34] with {Name="罗汉拳",Faction=1,Route=4,Level=3,MaximumLevel=7,MaximumExecutableLevel=3};
+            skills[35]=skills[35] with {Name="迦叶腿",Faction=1,Route=4,MaximumLevel=7};
             var state=new CombatTestSkillBookSnapshot(7,1,1,"synthetic-session-a",true,0,skills);
             Check(_ui.ObserveCombatTestSkills(state),"validated_snapshot_projects_actual_widgets");
             Check(!_ui.OrdinaryCombatCastEnabled,"test_takeover_clears_previously_live_ordinary_gate");
             Check(_ui.SkillUiProbeBook.PageCount==52,"1245_skills_have_52_ui_pages_of_24_distinct_from_26_wire_pages");
             Check(Walk(_ui).OfType<SourcePrefabView>().Count(v=>v.Name=="UnityLegacyMainWindow")==1,"nine_slots_reuse_one_loaded_legacy_main_view");
             await Frames(2); CheckSlots();
-            var authored=Enumerable.Range(0,9).Select(i=>_ui.SkillUiProbeSlot(i).Position).ToArray();
-            foreach(var size in new[]{new Vector2I(1280,720),new Vector2I(1920,1080),new Vector2I(1024,768),new Vector2I(1440,900)})
+            foreach(var size in new[]{new Vector2I(1280,800),new Vector2I(1280,720),new Vector2I(1920,1080),new Vector2I(1024,768),new Vector2I(1440,900)})
             {
                 GetTree().Root.Size=size;GetTree().Root.ContentScaleSize=size;await Frames(3);CheckSlots();
-                Check(Enumerable.Range(0,9).All(i=>_ui.SkillUiProbeSlot(i).Position==authored[i]),"resize_preserves_nine_authored_relative_positions_"+size);
+                Check(Enumerable.Range(0,9).All(i=>_ui.SkillUiProbeSlot(i).HasMeta("unity_file_id")),"resize_preserves_original_slot_identities_"+size);
             }
             await Click(FindButton("OrdinarySkillsOpen"));Check(_ui.CombatTestSkillsOpen,"original_skill_button_opens_retained_skill_form");
             Check(_ui.SkillUiProbePanel.SourcePath=="Assets/Resources/SkillForm.prefab","original_skill_prefab_identity");
@@ -66,6 +66,7 @@ public partial class SkillUiRebuildProbe : Node
             await Click(FindButton("CombatTestSkillNextPage"));Check(_ui.SkillUiProbeBook.Page==51,"last_page_clamped");
             await Click(FindButton("CombatTestSkillFilterAll"));Check(_ui.SkillUiProbeBook.Page==0,"filter_resets_page");
             await Click(FindButton("CombatTestSkillFilterFaction"));Check(_ui.SkillUiProbeBook.Filtered.All(s=>s.Faction==1),"faction_filter_uses_authoritative_rows");
+            await Click(FindButton("CombatTestSkillFilterFaction"));Check(_ui.SkillUiProbeBook.Filtered.All(s=>s.Faction==2),"second_faction_has_no_synthetic_supported_rows");
             await Click(FindButton("CombatTestSkillFilterSupported"));Check(_ui.SkillUiProbeBook.Filtered.Count==0,"empty_filter_is_not_fabricated");
             await Click(FindButton("CombatTestSkillFilterAll"));await Click(FindButton("CombatTestSkillFilterSupported"));
             Check(_ui.SkillUiProbeBook.Filtered.Count==2,"proxy_filter_does_not_claim_all_1245_executable");
@@ -125,7 +126,7 @@ public partial class SkillUiRebuildProbe : Node
             oldHudAction();Check(_casts==3,"retired_hud_callback_cannot_cast_new_session");
             _ui.CloseModal();_ui.ResetCombatTestSkills();await Frames(2);
             Check(!_ui.CombatTestSkillsAvailable&&_ui.CombatTestSkillBindings.All(b=>b is null),"mode_retirement_clears_book_and_binding_authority");
-            Check(!Walk(_ui).Any(n=>n.Name=="CombatTestAuthoredSkillGroup"),"mode_retirement_removes_only_adapter_group");
+            Check(!Walk(_ui).Any(n=>n.Name=="CombatTestCompactSkillGroup"),"mode_retirement_removes_only_adapter_group");
             Check(Walk(_ui).OfType<SourcePrefabView>().Count(v=>v.Name=="UnityLegacyMainWindow")==1,"mode_retirement_preserves_shared_ordinary_hud_view");
             var producer=CombatTestRuntimeProducer.Capture(typeof(GameUi).Assembly);
             var sourceEvidence=VerifyActualPdb(producer.Path);
@@ -178,13 +179,18 @@ public partial class SkillUiRebuildProbe : Node
     {Check(_ui.UpdateCombatTestSkillGates(_ui.SkillUiProbeBook.Snapshot!.Revision,++_sequence,[new(35,enabled,reason,remaining,duration)],resolved),"gate_sample_"+_sequence);}
     private void CheckSlots()
     {
-        var screen=GetViewport().GetVisibleRect();
+        var screen=GetViewport().GetScreenTransform()*GetViewport().GetVisibleRect();
+        var rects=Enumerable.Range(0,9).Select(i=>GetViewport().GetScreenTransform()*(_ui.SkillUiProbeRootButton(i).GetGlobalTransformWithCanvas()*new Rect2(Vector2.Zero,_ui.SkillUiProbeRootButton(i).Size))).ToArray();
         for(int i=0;i<9;i++)
         {
             var slot=_ui.SkillUiProbeSlot(i);var button=_ui.SkillUiProbeRootButton(i);
-            Check(slot.IsVisibleInTree()&&screen.Encloses(button.GetGlobalRect()),"authored_slot_in_viewport_"+(i+1));
+            Check(slot.IsVisibleInTree()&&screen.Grow(-8).Encloses(rects[i]),"original_slot_in_safe_viewport_"+(i+1));
             Check(button.Disabled,"unbound_slot_disabled_"+(i+1));
+            Check(rects[i].Size.X>=40&&rects[i].Size.Y>=40,"original_slot_minimum_hit_area_"+(i+1));
+            if(i>0)Check(rects[i-1].End.X<=rects[i].Position.X+.1f&&Math.Abs(rects[i-1].GetCenter().Y-rects[i].GetCenter().Y)<=2,"compact_single_row_order_"+(i+1));
         }
+        Rect2 bounds=rects.Aggregate((a,b)=>a.Merge(b));
+        Check(bounds.Size.Y<=128&&bounds.Position.Y>=screen.Position.Y+screen.Size.Y*.60f,"compact_toolbar_protects_gameplay_area");
     }
     private Button FindButton(string name)=>Walk(_ui).OfType<Button>().Single(b=>b.Name==name&&b.IsVisibleInTree()&&!b.IsQueuedForDeletion());
     private static IEnumerable<Node> Walk(Node n){yield return n;foreach(var c in n.GetChildren())foreach(var d in Walk(c))yield return d;}

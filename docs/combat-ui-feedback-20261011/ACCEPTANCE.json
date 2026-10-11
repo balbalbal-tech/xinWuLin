@@ -1,0 +1,328 @@
+{
+  "status": "ACTUAL_COMPONENT_STAGES_PASS_AND_CORRECTED_READ_ONLY_AUDIT_PASS",
+  "actualStages": [
+    {
+      "stage": "skill-icons-build",
+      "checks": 0,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "c049159b41debe0fe1351e5f15517dec2e5a94470fc12dd3df64da309274e2b5"
+    },
+    {
+      "stage": "skill-icons-test",
+      "checks": 6730,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "075cd1bf5d558ceb2f48c5f98d3be2e288d2914a396a5a641bd9b3c10ad6a59d"
+    },
+    {
+      "stage": "click-attack-build",
+      "checks": 0,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "c1f857faf88e5a398d1e5abbbe9a505f5e2b3745006edac74ac02209d066d8f9"
+    },
+    {
+      "stage": "click-attack-test",
+      "checks": 239,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "68401fe7345e81973d293f1edeede9f37a2495ab8a34ff1262349bf7b94bfee5"
+    },
+    {
+      "stage": "client-build",
+      "checks": 0,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "abf89aa3854b6df68c570476e5fdd2d70ce483d6187edd823241d142c96031d0"
+    },
+    {
+      "stage": "envelope-build",
+      "checks": 0,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "d0e987f24e0f4d237b868da8ebc131e922867d8c1b67d1cd66cd03315b7bf658"
+    },
+    {
+      "stage": "world-build",
+      "checks": 0,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "093976db8c1eadaa2a8b06ad68edc233e47729cabfadd026c9562b3ce987f4ee"
+    },
+    {
+      "stage": "envelope-test",
+      "checks": 104,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "3ad630ba6d79e17c5fe6e3968d79293fc4dc1f03fe929fec4f9cccfa4c394db1"
+    },
+    {
+      "stage": "world-test",
+      "checks": 104,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "82373293c244e564ceb9b4de7f1ef9c1354cf81d109878476b32f64e51099184"
+    },
+    {
+      "stage": "feedback-ui-headless",
+      "checks": 359,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "217e92850dc276aa16ce173df5be0617b9d3917866e794d486d8792e403b6068"
+    },
+    {
+      "stage": "skill-icons-headless",
+      "checks": 5952,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "af978eea75523284bab66134d788d442757290d2a491270b2c5dde6fdd292708"
+    },
+    {
+      "stage": "click-attack-headless",
+      "checks": 136,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "65ce2bad5e31f7ecff679bd1a69c79c2217482be0c63fc5ee94035f078ebb314"
+    },
+    {
+      "stage": "items-boundary-headless",
+      "checks": 273,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "9b7f4c18f1e6987e7d11effc801c346013bf72ffff7e1d17827c09a424d82969"
+    },
+    {
+      "stage": "visual-headless",
+      "checks": 59,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "9e2da39af974d68bbdc510a46b18338365661263cc340820520fd5bcc19b0d41"
+    },
+    {
+      "stage": "lifecycle-headless",
+      "checks": 32,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "2d71d1882b45d1a98bc0d482d23244e34c8e6684658096689daa7b8a3801a77a"
+    },
+    {
+      "stage": "npc-approach-headless",
+      "checks": 171,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "27bf9a1904a29cac183d48dca2ecfa0e8f97061f398253fc9e70de0df9010c27"
+    },
+    {
+      "stage": "npc-path-headless",
+      "checks": 159,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "e755ae10ae00e54b2157d7f1fe8839f541a75eb2619b0fea614112cafb75f95e"
+    },
+    {
+      "stage": "npc-headless",
+      "checks": 30,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "1c9c32baf20aa8a175521d7904a8a8b282af361a27bb757ae256c433716f30bc"
+    },
+    {
+      "stage": "monsters-headless",
+      "checks": 57,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "41a2c210edb64a03526a21acb9b186ad7bf268deb2a1458ec4d9dc46571b6d1e"
+    },
+    {
+      "stage": "recovery-headless",
+      "checks": 23,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "e6d9c513e8d1949cb957fd5ee6f0e3744c36dc23e7ac231a5af66cba8ba443c7"
+    },
+    {
+      "stage": "skill-bridge-headless",
+      "checks": 96,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "1336ea53f85a7deb856289047b71e8a1291398b00427204b0a7a145a04bcb962"
+    },
+    {
+      "stage": "skill-ui-headless",
+      "checks": 2011,
+      "status": "PASS",
+      "exitCode": 0,
+      "stdoutSha256": "c6932359f40aa5d452bec00282909f6b481fe6592f6e71c5de745073c55cafec"
+    }
+  ],
+  "actualStageAssertions": 16535,
+  "feedbackUiAssertions": 359,
+  "skillUiRegressionAssertions": 2011,
+  "sourceBindingsSha256": "02e9a29e3f9ae2b61af957a11bd0d39ea32c7c12b40de8e18e22352bb2ae1c78",
+  "buildBindingSha256": "d9726b90bbe80d9cb75b5d9e21bdc457f97987ae40e6dc4909b0d6945c1c175c",
+  "compiledHandwrittenSourceCount": 493,
+  "producer": {
+    "clientDllSha256": "c7bdf72a488b68b8001c7d46acc9a332b00563e038148bb1fedd29e718dc1b3e",
+    "clientMvid": "59ddb98e-09cc-4515-a6c1-109184293088",
+    "pairs": [
+      {
+        "dll": {
+          "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+          "sha256": "c7bdf72a488b68b8001c7d46acc9a332b00563e038148bb1fedd29e718dc1b3e"
+        },
+        "pdb": {
+          "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+          "sha256": "bb0d00b6cabf16b4e5f0d04886f495416b5b84b9361ed0d7fb420668f449d29d",
+          "codeViewLinked": true,
+          "peDeterministicChecksumVerified": true,
+          "deterministicChecksum": "dadcf3e4555b8c4c0f878125f69b6248830a86cabd0de6ed453ec5d3c341fa39"
+        }
+      },
+      {
+        "dll": {
+          "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+          "sha256": "ad06b5bd65bf8e8ecacc07df852069cde1a4c6acd243ea3e07a42104d40718c8"
+        },
+        "pdb": {
+          "path": "shared/bin/Debug/net8.0/Jianxia2.Shared.pdb",
+          "sha256": "8883f7047b8868b6c8ef2726203edd5f4e28876f94e5e4d242b0816d642aff5b",
+          "codeViewLinked": true,
+          "peDeterministicChecksumVerified": true,
+          "deterministicChecksum": "d9e80f7126d50bce42d6e94e99cda450440daec88b8ce93861128e1df82a359f"
+        }
+      },
+      {
+        "dll": {
+          "path": "tests/CombatTestEnvelope/bin/Debug/net8.0/CombatTestEnvelope.dll",
+          "sha256": "8dcd9e14383d4a2faf09af5e008e895423993e34eedefc493b39cc9336c95d7b"
+        },
+        "pdb": {
+          "path": "tests/CombatTestEnvelope/bin/Debug/net8.0/CombatTestEnvelope.pdb",
+          "sha256": "9cfdffecee92b3bd8bc631d669d385619dabba280dde3d5cf7fbcfe2bc3dbfbb",
+          "codeViewLinked": true,
+          "peDeterministicChecksumVerified": true,
+          "deterministicChecksum": "a128cc03b9887a66626122f4250ef99b01e533a3371131c112a98225c89d94a6"
+        }
+      },
+      {
+        "dll": {
+          "path": "tests/CombatTestWorldContract/bin/Debug/net8.0/CombatTestWorldContract.dll",
+          "sha256": "bca9b338aa77de2752cd9c707837d16272fa0230b77bba0f719868ccf9262e3e"
+        },
+        "pdb": {
+          "path": "tests/CombatTestWorldContract/bin/Debug/net8.0/CombatTestWorldContract.pdb",
+          "sha256": "8cab4704b50aa56ed7d8c8afe631337000009d4e1e8274c8c511af440de311e4",
+          "codeViewLinked": true,
+          "peDeterministicChecksumVerified": true,
+          "deterministicChecksum": "3ec6d5902287c195907c734e30a46d69a192888084e78aa9a7030eb9199a4d7a"
+        }
+      },
+      {
+        "dll": {
+          "path": "tests/CombatTestSkillIcons/bin/Debug/net8.0/CombatTestSkillIcons.dll",
+          "sha256": "2fbe787516d3e8febb2764a6838744b01621c51da170076028aff8de44b395d9"
+        },
+        "pdb": {
+          "path": "tests/CombatTestSkillIcons/bin/Debug/net8.0/CombatTestSkillIcons.pdb",
+          "sha256": "7f70272b038323fa613fb2b5e199144bc483ad4e26126ec30e626dc3fb24d51e",
+          "codeViewLinked": true,
+          "peDeterministicChecksumVerified": true,
+          "deterministicChecksum": "b0dcbb7c22979c376e4653f889a5aa6d742dde7ad42b967a0327bbd2010dcffe"
+        }
+      },
+      {
+        "dll": {
+          "path": "tests/CombatTestClickAttack/bin/Debug/net8.0/CombatTestClickAttack.dll",
+          "sha256": "904d2d32b5040239130d3d5236c0968ccbd41a9608e74634a059010909584032"
+        },
+        "pdb": {
+          "path": "tests/CombatTestClickAttack/bin/Debug/net8.0/CombatTestClickAttack.pdb",
+          "sha256": "d96befce4a721d13726848645b1162ddf26f52aa79bb63aa1d3dbc037852ed06",
+          "codeViewLinked": true,
+          "peDeterministicChecksumVerified": true,
+          "deterministicChecksum": "f6647ba78c60a9b2b737783059d28d24eb267674c2028770a61901a38e5b10e8"
+        }
+      }
+    ]
+  },
+  "originalRunner": {
+    "success": false,
+    "error": "AssertionError: compact_toolbar_protects_gameplay_area",
+    "resultSha256": "929590f36118e326fc005f3f5f505a88f586628c7e6ef769eb6515899670fe1e",
+    "releasedUtc": "2026-10-11T01:02:57.627670+00:00",
+    "all22ChildStagesPassed": true,
+    "unchanged": true
+  },
+  "correctedReadOnlyAudit": {
+    "success": true,
+    "resultSha256": "551487406ed326b3c686d053895495f1d79b7d4b7abd75347402febdf9447aa0",
+    "auditScriptSha256": "61b7b683fcdff3eafe7768c3b6919773921f3dcef66d62f5438ad8986b04acff",
+    "noSdkOrGameRerun": true,
+    "exactSixOrderedViewportGroups": [
+      {
+        "ordinal": 0,
+        "width": 1440,
+        "height": 900,
+        "assertionStart": 5,
+        "assertionEnd": 40
+      },
+      {
+        "ordinal": 1,
+        "width": 1280,
+        "height": 800,
+        "assertionStart": 41,
+        "assertionEnd": 76
+      },
+      {
+        "ordinal": 2,
+        "width": 1280,
+        "height": 720,
+        "assertionStart": 78,
+        "assertionEnd": 113
+      },
+      {
+        "ordinal": 3,
+        "width": 1920,
+        "height": 1080,
+        "assertionStart": 115,
+        "assertionEnd": 150
+      },
+      {
+        "ordinal": 4,
+        "width": 1024,
+        "height": 768,
+        "assertionStart": 152,
+        "assertionEnd": 187
+      },
+      {
+        "ordinal": 5,
+        "width": 1440,
+        "height": 900,
+        "assertionStart": 189,
+        "assertionEnd": 224
+      }
+    ],
+    "allOriginalInputsAndOutputsUnchanged": true,
+    "allSixPePdbPairsReparsed": true,
+    "negativeTestMethods": 13,
+    "clientMvidReadDirectlyFromPe": true,
+    "peMvidParserSha256": "6940cab8ed207580c2397d86f9ac133251708bb80121b3eb544b848119f20fb2"
+  },
+  "separateLiveEvidence": {
+    "file": "live/RESULT.json",
+    "checks": 281,
+    "producerRevision": "R3",
+    "sameProductionBytes": true,
+    "sameBinary": false,
+    "firstCastDamage": 50,
+    "secondCastOutcome": "Miss",
+    "secondCastDamage": 0,
+    "coldReconnectTested": false
+  },
+  "renderedPixelsReviewed": false,
+  "screenCaptures": 0,
+  "originalAudioAudibilityVerified": false,
+  "all1245LearnedSkillsCombatTested": false,
+  "privateRawIncluded": false
+}

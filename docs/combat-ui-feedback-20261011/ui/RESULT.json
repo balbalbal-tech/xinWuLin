@@ -1,0 +1,132 @@
+{
+  "schema": "combat-ui-feedback-component-acceptance-v1",
+  "status": "PASS",
+  "scope": "Real retained Godot controls with synthetic saved skill model/gates; no Host or gameplay world in this component fixture.",
+  "scene": "res://QA/CombatUiFeedbackProbe.tscn",
+  "outputEnvironment": "COMBAT_UI_FEEDBACK_OUTPUT",
+  "optionalCaptureEnvironment": "COMBAT_UI_FEEDBACK_CAPTURE=1",
+  "actualAssertions": 359,
+  "independentEvidenceChecks": 47,
+  "countsAreNotAdded": true,
+  "physicalDownCount": 11,
+  "castIntentCount": 1,
+  "producer": {
+    "Sha256": "c7bdf72a488b68b8001c7d46acc9a332b00563e038148bb1fedd29e718dc1b3e",
+    "Mvid": "59ddb98e-09cc-4515-a6c1-109184293088",
+    "DiskMvid": "59ddb98e-09cc-4515-a6c1-109184293088",
+    "LoadKind": "godot-byte-loaded-mvid-verified"
+  },
+  "qaSourceSha256": "8b3f785cf6c713bfbaa599f392bb6fcf6fa55f2c63edafc114b71fd371f476ad",
+  "resultSha256": "9e101fc205ce51ec698a9d936cb3040ccd6f7e3b4b04e1d12701f383efc8c011",
+  "toolbarViewportCases": [
+    {
+      "width": 1280,
+      "height": 800,
+      "contentWidth": 1280,
+      "contentHeight": 800
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "contentWidth": 1280,
+      "contentHeight": 720
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "contentWidth": 1024,
+      "contentHeight": 768
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "contentWidth": 1920,
+      "contentHeight": 1080
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "contentWidth": 1440,
+      "contentHeight": 900
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "contentWidth": 1024,
+      "contentHeight": 640
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "contentWidth": 1440,
+      "contentHeight": 900
+    }
+  ],
+  "toolbarReceiversPerCase": 9,
+  "minimumPhysicalReceiverPixels": 40,
+  "minimumPhysicalNoticeAndFeedbackFontPixels": 12,
+  "panelCanvasSafeMargin": 4,
+  "panelClassification": {
+    "rule": "Only a disabled SourceDepthButton with Ignore pointer, None focus, empty text, null icon and all six empty styles excludes its own no-pixel rectangle; children remain independently checked.",
+    "nativePositiveNegativeAssertions": 14,
+    "panels": [
+      {
+        "name": "skill_list",
+        "offendingNodes": 0,
+        "excludedInertReceiverNodes": 1,
+        "sampleTruncated": false
+      },
+      {
+        "name": "selected_skill_and_choice",
+        "offendingNodes": 0,
+        "excludedInertReceiverNodes": 1,
+        "sampleTruncated": false
+      }
+    ]
+  },
+  "pointerCoverage": [
+    "Original skill button opens modal and hides HUD",
+    "Original row/level/slot controls bind GS24",
+    "Incompatible blade skill with current sword shows actionable Chinese requirement/current weapon, emits zero cast",
+    "Ready original sender emits one intent; pending second press emits no second intent",
+    "Modal consumes pointer and prevents world/cast leakage",
+    "Retirement invalidates the old callback and binding"
+  ],
+  "process": {
+    "exitCode": 0,
+    "hardDiagnosticCount": 0,
+    "naturalStageRelease": true,
+    "kernelNoChildren": true
+  },
+  "captureCount": 0,
+  "renderedPixelsReviewed": false,
+  "realHost": false,
+  "authenticatedWorldReady": false,
+  "worldSceneLoaded": false,
+  "overallIntegrationResult": "Not established by this component report",
+  "historicalFailuresRetained": [
+    {
+      "revision": "R2",
+      "passedAssertionsBeforeFailure": 173,
+      "failure": "Physical hit area under viewport stretch; per-collider fit and explicit viewport-screen transform corrected."
+    },
+    {
+      "revision": "R3",
+      "passedAssertionsBeforeFailure": 253,
+      "failure": "Panel bounds counted an inert empty disabled original close receiver as visible content; narrow six-style predicate and node diagnostics added."
+    }
+  ],
+  "separatePriorRealHost": {
+    "actualAssertions": 281,
+    "productionSameAsThisR4": true,
+    "qaProducerDifferent": true,
+    "summary": "Independent normal original-control Host run verified wrong-weapon feedback, first-select/second-click approach Saved-stop cast, different-target HUD cast, normal return/logout. Its two GS78 outcomes were Damage50 and Miss0.",
+    "assertionsInherited": false
+  },
+  "limits": [
+    "No original pixel review or screenshot in this component run",
+    "No all-22-stage result claimed here",
+    "No all-skill real-map coverage implied",
+    "No new Host result attributed to this R4 component producer"
+  ]
+}

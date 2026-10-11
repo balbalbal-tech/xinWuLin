@@ -65,6 +65,7 @@ public partial class BusinessMain
     }
     private void StopAdventureMovement()
     {
+        CancelCombatTestClickAttack("explicit_movement_stop");
         CancelCombatTestNpc();
         CancelFactionTravelNavigation();
         CancelNpcApproach();
@@ -104,6 +105,7 @@ public partial class BusinessMain
         }
         else if (reply.Accepted || changed) return;
         if (!changed) { _pending.Remove(reply.RequestId); _pendingAdventureMovement = null; }
+        if (!reply.Accepted) CancelCombatTestClickAttack("matched_movement_rejected");
         if (reply.State is null)
         {
             if (_inAdventure) _ui.SetAdventureNotice("行走状态未取得：" + reply.Code);
@@ -129,7 +131,7 @@ public partial class BusinessMain
     {
         if (_pendingAdventureMovement is not { } pending || pending.Id != result.RequestId || pending.Opcode != result.RequestOpcode ||
             pending.Epoch != _adventureEpoch || pending.Generation != _cachedBusinessState?.Generation) return;
-        _pendingAdventureMovement = null; CancelNpcApproach();
+        _pendingAdventureMovement = null; CancelNpcApproach(); CancelCombatTestClickAttack("matched_movement_action_failure");
         if (_inAdventure) _ui.SetAdventureNotice("行走请求未完成：" + result.Error);
     }
     private void AdventurePresentationChanged(string phase, string message)
@@ -150,7 +152,7 @@ public partial class BusinessMain
         if (e is not InputEventMouseButton mouse || mouse.ButtonIndex != MouseButton.Left) return false;
         if (!AdventureGameplayReady || !_adventure.IsReady || _ui.ModalOpen || _ui.TextFocused || SourceClickGesture.IsPointerOverGui(GetViewport(), mouse.Position))
         { _adventureClick.Cancel(); return false; }
-        if (mouse.Pressed) { _adventureClick.Begin(mouse, GetViewport().GetScreenTransform()); return true; }
+        if (mouse.Pressed) { CancelCombatTestClickAttack("explicit_ground_click"); _adventureClick.Begin(mouse, GetViewport().GetScreenTransform()); return true; }
         if (_adventureClick.TryRelease(mouse) && _adventure.TryDestination(mouse.Position, out var destination))
         { MoveAdventure(destination); GetViewport().SetInputAsHandled(); return true; }
         return false;

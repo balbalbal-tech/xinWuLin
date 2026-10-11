@@ -1,0 +1,15 @@
+{
+  "status": "OPEN_SEPARATE_UI_ACCEPTANCE",
+  "producerComponentOverallSuccess": false,
+  "uiSafeareaPassed": false,
+  "componentResultAndReleaseSha256": "2c9bdda8dde6a24ad45f481bc3dae32333859125e3533530b91c6f207554678e",
+  "knownFailure": {
+    "stage": "feedback-ui-headless",
+    "checksBeforeFailure": 253,
+    "diagnostic": "skill_list_visible_authored_content_in_safearea",
+    "exitCode": 1,
+    "forcedCleanupRequested": true
+  },
+  "limitedLiveRouteStatus": "PASS",
+  "interpretation": "The successful real Host route does not change the failed UI safearea result. Normal controls and physical input were used without bypass."
+}

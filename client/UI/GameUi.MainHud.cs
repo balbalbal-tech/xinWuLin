@@ -117,7 +117,7 @@ public partial class GameUi
         // All world-facing controls are now visible retained cells. Unavailable
         // social, riding, auto-combat and chat buttons remain hidden, not fake.
         foreach (var (_, button) in hud.Buttons()) button.FocusMode = FocusModeEnum.None;
-        if (_ordinarySkillBar is { } skills && skills.Object("MainWindow") is { } skillRoot)
+        if (!CombatTestSkillHudOwnsSlots && _ordinarySkillBar is { } skills && skills.Object("MainWindow") is { } skillRoot)
         {
             foreach (var (slot, x) in new[] { (_ordinarySkillSlot, -76f), (_ordinaryJiayeSlot, 76f) })
             {
@@ -127,12 +127,13 @@ public partial class GameUi
             }
             void FitSkills()
             {
-                if (!GodotObject.IsInstanceValid(hud) || !GodotObject.IsInstanceValid(skills)) return;
+                if (CombatTestSkillHudOwnsSlots || !ReferenceEquals(hud,_adventureHud) || !ReferenceEquals(skills,_ordinarySkillBar) ||
+                    !GodotObject.IsInstanceValid(hud) || !GodotObject.IsInstanceValid(skills)) return;
                 // NGUI and UGUI can have different aspect-ratio canvas origins.
                 // Resolve through global coordinates on every resize.
                 var canvas = skillRoot.GetGlobalTransform().AffineInverse();
                 foreach (var (slot, x) in new[] { (_ordinarySkillSlot, -76f), (_ordinaryJiayeSlot, 76f) })
-                    if (slot is not null && GodotObject.IsInstanceValid(slot))
+                    if (slot is not null && GodotObject.IsInstanceValid(slot) && slot.GetParent()==skillRoot)
                         slot.Position = canvas * (root.GetGlobalTransform() * new Vector2(root.Size.X / 2 + x, root.Size.Y - 88));
             }
             hud.Resized += () => Callable.From(FitSkills).CallDeferred(); FitSkills();

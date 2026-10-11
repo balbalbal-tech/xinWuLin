@@ -143,8 +143,8 @@ internal partial class AdventureView
         foreach (var monster in _combatProjection.Frame!.Monsters) SetCombatMonsterLabel(monster, _combatActors[monster.EntityId].Label);
         return true;
     }
-    // NEW screen-space mesh-bounds hit testing. This is not Unity's original
-    // physics collider selection, source sfx_ty1003 ring, or second-click attack.
+    // NEW screen-space hit testing of the original mesh and the actual shaped
+    // name/HP label separately. The space between them is not a hit rectangle.
     internal bool TryHitCombatTest(Vector2 screen, out CombatTestTargetRef target)
     {
         target = null!;
@@ -152,8 +152,13 @@ internal partial class AdventureView
         float closest = float.PositiveInfinity;
         foreach (var monster in _combatProjection.Frame!.Monsters)
         {
-            if (!monster.Alive || !TryCombatScreenBounds(_combatActors[monster.EntityId].Actor, out var bounds) || !bounds.Grow(6).HasPoint(screen)) continue;
-            float distance = bounds.GetCenter().DistanceSquaredTo(screen);
+            if (!monster.Alive) continue;
+            var shown = _combatActors[monster.EntityId];
+            bool meshHit = TryCombatScreenBounds(shown.Actor, out var bounds) && bounds.Grow(6).HasPoint(screen);
+            bool labelHit = TryCombatLabelScreenBounds(shown.Label, out var labelBounds) && labelBounds.Grow(3).HasPoint(screen);
+            if (!meshHit && !labelHit) continue;
+            float distance = Math.Min(meshHit ? bounds.GetCenter().DistanceSquaredTo(screen) : float.PositiveInfinity,
+                labelHit ? labelBounds.GetCenter().DistanceSquaredTo(screen) : float.PositiveInfinity);
             if (distance >= closest) continue;
             var observed = _combatProjection.Target(monster.EntityId); if (observed is null) continue;
             closest = distance; target = observed;
@@ -162,6 +167,30 @@ internal partial class AdventureView
     }
     internal Vector2? CombatTestTargetScreenPoint(long entityId) => CombatTestActorsReady && _combatActors.TryGetValue(entityId, out var shown) &&
         TryCombatScreenBounds(shown.Actor, out var bounds) ? bounds.GetCenter() : null;
+    private bool TryCombatLabelScreenBounds(Label3D label, out Rect2 bounds)
+    {
+        bounds = default;
+        if (_camera is null || !GodotObject.IsInstanceValid(label) || label.IsQueuedForDeletion() || !label.IsVisibleInTree()) return false;
+        // Godot supplies the shaped text bounds (including multiline layout),
+        // already in PixelSize-scaled local units. This local RefCounted wrapper
+        // owns only a reference; the label retains its cached native mesh.
+        using var mesh = label.GenerateTriangleMesh();
+        if (mesh is null) return false;
+        var vertices = mesh.GetFaces(); if (vertices.Length == 0) return false;
+        var camera = _camera;
+        Vector2 minimum = new(float.PositiveInfinity, float.PositiveInfinity), maximum = new(float.NegativeInfinity, float.NegativeInfinity);
+        Vector3 right = camera.GlobalTransform.Basis.X.Normalized(), up = camera.GlobalTransform.Basis.Y.Normalized();
+        float scaleX = label.GlobalTransform.Basis.X.Length(), scaleY = label.GlobalTransform.Basis.Y.Length();
+        foreach (var vertex in vertices)
+        {
+            Vector3 world = label.Billboard == BaseMaterial3D.BillboardModeEnum.Enabled
+                ? label.GlobalPosition + right * vertex.X * scaleX + up * vertex.Y * scaleY : label.GlobalTransform * vertex;
+            if (camera.IsPositionBehind(world)) return false;
+            Vector2 point = camera.UnprojectPosition(world); if (!point.IsFinite()) return false;
+            minimum = minimum.Min(point); maximum = maximum.Max(point);
+        }
+        bounds = new(minimum, maximum - minimum); return bounds.Size.X > 0 && bounds.Size.Y > 0;
+    }
     private bool TryCombatScreenBounds(ActorView actor, out Rect2 bounds)
     {
         bounds = default; if (_camera is null) return false;

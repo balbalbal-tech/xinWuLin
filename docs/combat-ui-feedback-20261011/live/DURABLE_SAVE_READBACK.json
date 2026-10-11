@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "report": {
+    "status": "PASS",
+    "scope": "narrow_feedback_eight_action_read_only_durable_save_audit",
+    "receiptCount": 8,
+    "castCount": 2,
+    "skillIds": [
+      78,
+      78
+    ],
+    "distinctFreshTargets": true,
+    "oneFieldVisit": true,
+    "casts": [
+      {
+        "Kind": "Damage",
+        "Damage": 50,
+        "HpBefore": 50,
+        "HpAfter": 0,
+        "ManaBefore": 70,
+        "ManaAfter": 69
+      },
+      {
+        "Kind": "Miss",
+        "Damage": 0,
+        "HpBefore": 104,
+        "HpAfter": 104,
+        "ManaBefore": 69,
+        "ManaAfter": 68
+      }
+    ],
+    "inventoryInstances": 49,
+    "occupiedBagSlots": 44,
+    "equippedItems": 5,
+    "freeBagSlots": 20,
+    "potionQuantities": [
+      990,
+      990,
+      990
+    ],
+    "potionUses": 0,
+    "postGrantItemMutations": 0,
+    "defaultWeaponType": 2,
+    "intent_digest_recomputed": false,
+    "full_combat_ledger_replayed": false,
+    "cold_reconnect": false,
+    "privateIdentitiesEmitted": false,
+    "actual_read_bytes_sha256": {
+      "save": "5f2ffe5e9b1a3203c63c88fe3ff9bf9464537e52a2c13407c854130b694e84e6",
+      "fences": "9da03c5febbd298cf5b054c66fbef2aa2441653f401957e89d7d0fbe27c05cf1",
+      "client_result": "dc7c1e7dc5a85cb766f510af9e9c09699c0295aa423765860cd42b0000bac72f"
+    },
+    "lifecycle_provenance": "caller_attestation_only"
+  },
+  "callerLifecycleEvidence": "same-attempt actual Live PASS, both exit zero, complete stop, kernel ECHILD",
+  "liveStageResultSha256": "c96c988d3f550e289a11dde09efa1a769336eec95ee9dd25c4a4a0b5467431df",
+  "actualReadBytesSha256": {
+    "save": "5f2ffe5e9b1a3203c63c88fe3ff9bf9464537e52a2c13407c854130b694e84e6",
+    "fences": "9da03c5febbd298cf5b054c66fbef2aa2441653f401957e89d7d0fbe27c05cf1",
+    "client_result": "dc7c1e7dc5a85cb766f510af9e9c09699c0295aa423765860cd42b0000bac72f"
+  },
+  "sameLiveRawBytesAndStableStoppedSaveVerified": true,
+  "actualLiveInputGesturesSha256": "bba5e8dc57eedd5651044057967fc990db5e1fc6bc4efac911f9d9f49833b1ab",
+  "actualLiveControllerObservationsSha256": "f3866177873b350c417a9cfd05fb979b03d20c5de6a0f556164b40df4da3fa12",
+  "coldReconnectTested": false,
+  "privateIdentityFieldsPublished": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "feedback-eight-action-live-redacted-v1",
+  "status": "PASS",
+  "scope": "limited original-control real Host route; separate UI safearea acceptance remains open",
+  "actualChecks": 281,
+  "actualOperations": 8,
+  "releasedUtc": "2026-10-11T00:38:41.916386+00:00",
+  "totalSeconds": 226.7607511160022,
+  "stages": [
+    {
+      "step": "host-metadata-before",
+      "status": "PASS",
+      "seconds": 1.8801531640056055,
+      "hostExitCode": null,
+      "clientExitCode": null,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "step": "client-metadata-before",
+      "status": "PASS",
+      "seconds": 2.323605685996881,
+      "hostExitCode": null,
+      "clientExitCode": null,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "step": "native-live",
+      "status": "PASS",
+      "seconds": 63.353533992005396,
+      "hostExitCode": 0,
+      "clientExitCode": 0,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "step": "durable-save-readback",
+      "status": "PASS",
+      "seconds": 1.7231722389988136,
+      "hostExitCode": null,
+      "clientExitCode": null,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "step": "client-metadata-after",
+      "status": "PASS",
+      "seconds": 1.85748018900631,
+      "hostExitCode": null,
+      "clientExitCode": null,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "step": "host-metadata-after",
+      "status": "PASS",
+      "seconds": 1.8765399839976453,
+      "hostExitCode": null,
+      "clientExitCode": null,
+      "naturalReleaseBeforeCleanup": true
+    }
+  ],
+  "nativeTown": true,
+  "nativeField": true,
+  "returned": true,
+  "loggedOut": true,
+  "oneContinuousClient": true,
+  "naturalKernelNoChildren": true,
+  "matchingLiveProcesses": 0,
+  "metadata": [
+    {
+      "group": "client",
+      "pairs": 6,
+      "allReportBytesIdentical": true
+    },
+    {
+      "group": "host",
+      "pairs": 14,
+      "allReportBytesIdentical": true
+    }
+  ],
+  "inputMetadataBeforeAfterIdentical": true,
+  "inputMetadataSha256": "8938b8730817d9fb46c0cacf384ad7ac13ad398b1fd46a1f1a8c42b5fa9c2eb0",
+  "resultAndReleaseSha256": "f9d821261374853c7b06de6a24018cfd15911a0ea2506bc7261728ce9bc87619",
+  "actualPixels": false,
+  "coldReconnectTested": false,
+  "fullWireTrace": false,
+  "controllerObservationOnly": true,
+  "forcedGC": false,
+  "uiSafeareaPassed": false,
+  "upstreamComponentOverallSuccess": false,
+  "historical5952And136AddedTo281": false
+}

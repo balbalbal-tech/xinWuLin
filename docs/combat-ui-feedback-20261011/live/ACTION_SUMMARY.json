@@ -1,0 +1,113 @@
+{
+  "orderedActions": [
+    "level-60",
+    "learn-all-skills",
+    "grant-equipment",
+    "grant-potions",
+    "travel-out",
+    "cast-skill",
+    "cast-skill",
+    "travel-return"
+  ],
+  "firstClickSelectsOnly": true,
+  "sameTargetSecondClickOwnsOneApproach": true,
+  "actualSavedStopSameOwnedSequenceAndEndpoint": true,
+  "explicitGs24BindingPreservedByDefaultAttack": true,
+  "casts": [
+    {
+      "label": "default_approach_gs78",
+      "SkillId": 78,
+      "Kind": "Damage",
+      "Damage": 50,
+      "HpBefore": 50,
+      "HpAfter": 0,
+      "manaBefore": 70,
+      "manaAfter": 69
+    },
+    {
+      "label": "explicit_hud_gs78",
+      "SkillId": 78,
+      "Kind": "Miss",
+      "Damage": 0,
+      "HpBefore": 104,
+      "HpAfter": 104,
+      "manaBefore": 69,
+      "manaAfter": 68
+    }
+  ],
+  "distinctFreshTargets": true,
+  "criticalGestures": [
+    {
+      "label": "wrong_weapon_explanation",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downElapsedMs": 27,
+      "returned": true,
+      "elapsedMs": 114,
+      "deadlineMs": 8000
+    },
+    {
+      "label": "rabbit_label_first_select",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downElapsedMs": 78,
+      "returned": true,
+      "elapsedMs": 116,
+      "deadlineMs": 8000
+    },
+    {
+      "label": "rabbit_second_click_attack",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downElapsedMs": 16,
+      "returned": true,
+      "elapsedMs": 108,
+      "deadlineMs": 8000
+    },
+    {
+      "label": "different_target_first_select",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downElapsedMs": 35,
+      "returned": true,
+      "elapsedMs": 102,
+      "deadlineMs": 8000
+    },
+    {
+      "label": "compatible_original_hud",
+      "attempts": 1,
+      "physicalDownCount": 1,
+      "downStarted": true,
+      "downElapsedMs": 39,
+      "downWindowMs": 285,
+      "returned": true,
+      "elapsedMs": 228,
+      "deadlineMs": 8000
+    }
+  ],
+  "negativeActionWindows": [
+    {
+      "label": "wrong_weapon",
+      "commands": 0,
+      "moves": 0,
+      "sequenceDelta": 0
+    },
+    {
+      "label": "rabbit_first_label",
+      "commands": 0,
+      "moves": 0,
+      "sequenceDelta": 0
+    }
+  ],
+  "negativeScope": "existing production controller pending and movement observations; not a full network capture",
+  "operationReplays": 0,
+  "forcedDamageOutcome": false,
+  "rawResultSha256": "dc7c1e7dc5a85cb766f510af9e9c09699c0295aa423765860cd42b0000bac72f",
+  "rawFenceSha256": "9da03c5febbd298cf5b054c66fbef2aa2441653f401957e89d7d0fbe27c05cf1",
+  "rawGesturesSha256": "bba5e8dc57eedd5651044057967fc990db5e1fc6bc4efac911f9d9f49833b1ab",
+  "rawControllerObservationsSha256": "f3866177873b350c417a9cfd05fb979b03d20c5de6a0f556164b40df4da3fa12"
+}

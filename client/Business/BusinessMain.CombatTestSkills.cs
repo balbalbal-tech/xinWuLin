@@ -54,12 +54,21 @@ public partial class BusinessMain
         skill.Faction, skill.Route, skill.Level, skill.MaxLevel, skill.Executable && skill.ExecutionKind == "test-proxy-single-impact", skill.Executable && skill.ExecutionKind != "test-proxy-single-impact" ? "execution_contract_unknown:" + skill.ExecutionKind : skill.UnavailableCode,
         CombatTestWeaponRequirement(skill.WeaponRequirement), skill.SourceClientSkillId ?? 0, skill.Type == 3,
         Math.Max(1, skill.Level), skill.WeaponRequirement, skill.ExecutionKind, skill.VisualCoverage);
+    // NEW display names for the tested GS category bits. Original equipment
+    // catalogue sourceCells[21] supplies the category/art identifiers; this does
+    // not change bit matching, and equipped gloves (0) differ from no weapon (-1).
+    private static string CombatTestWeaponName(int type) => type switch
+    {
+        -1=>"未装备武器",0=>"拳套",1=>"暗器",2=>"长剑",3=>"单刀",4=>"弓",5=>"棍",6=>"枪",
+        7=>"双刀",8=>"锡杖",9=>"笔",10=>"琴",11=>"爪",12=>"笛",13=>"灵枝",14=>"匕首",15=>"未装备武器",
+        _=>"未知武器类别"+type
+    };
     private static string CombatTestWeaponRequirement(int mask)
     {
         if (mask == -1) return "不限（原GS -1；测试规则）";
         if (mask == 0) return "原GS掩码0，当前测试执行器拒绝";
-        var types = Enumerable.Range(0, 16).Where(t => (mask & (1 << t)) != 0).Select(t => t == 15 ? "空手" : "类别" + t);
-        return string.Join(" / ", types) + $"（GS {mask}；NEW按类别位检查）";
+        var types = Enumerable.Range(0, 16).Where(t => (mask & (1 << t)) != 0).Select(CombatTestWeaponName);
+        return string.Join(" / ", types);
     }
     private void ApplyCombatTestSkillBook(CombatTestState state, string session)
     {
