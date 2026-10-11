@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../server-business/Online/CombatTestPassive/SelectedPassive1228.cs" Link="SelectedPassive1228.cs" />
+    <Compile Include="../../server/GS/PassiveRegeneration1228/Recovered_RegenerationMath.cs" Link="Original/Recovered_RegenerationMath.cs" />
+    <Compile Include="../../server/GS/PassiveRegeneration1228/New_KnownInputs.cs" Link="Original/New_KnownInputs.cs" />
+  </ItemGroup>
+</Project>

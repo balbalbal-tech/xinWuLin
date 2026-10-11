@@ -1,0 +1,127 @@
+{
+  "status": "PURE_POLICY_AND_HOST_COMPILE_ACTUAL_PASS_NO_GAMEPLAY_INTEGRATION",
+  "policy": "new-gs105-selected-passive1228-lv1-v1",
+  "actualPolicyChecks": 92,
+  "independentPythonGuardChecks": 24,
+  "countsAreNotAdded": true,
+  "sourceCandidateSha256": "85b6c2c1ee9d0d0408732ff94de62a0f97f14f513c5f5a3f15d66a84e3431e52",
+  "actualExecutionBindingSha256": "7b25af75928ba08e974dcebc2be843568b6a28cd2f1e10acb77133c8d885db3d",
+  "actualFinalResultSha256": "d8551a922b764064e3bf42989867631915e570054f3e174e0e6ad3904c2f6b1f",
+  "releasedUtc": "2026-10-11T08:59:21.177427+00:00",
+  "actualBuild": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "elapsedSeconds": 5.22
+  },
+  "actualStages": [
+    "build",
+    "pdb-before",
+    "test",
+    "pdb-after"
+  ],
+  "allStageNaturalReleaseBeforeCleanup": true,
+  "allStageExitCode": 0,
+  "finalKernelNoChildren": true,
+  "remainingOwnedProcesses": 0,
+  "stageGapSeconds": [
+    31.40908021198993,
+    31.125070713009336,
+    31.100789471995085
+  ],
+  "pdb": {
+    "handwrittenDocuments": 4,
+    "generatedDocuments": 3,
+    "unmaterializedDocuments": 0,
+    "mismatches": 0,
+    "codeViewLinked": true,
+    "peDeterministicChecksumVerified": true,
+    "beforeAfterReportByteIdentical": true,
+    "reportSha256": "61c9fec84e8e67e2e73c08a05f45922e01c52b437463a58fac7fd8580bff5391",
+    "dllSha256": "a7617b7af2b740534477e96b408c280aa9749c64fd5d27f2eecf59fda5e6c809",
+    "pdbSha256": "35f3682633f9f60a27e817db84d81c60ecab945bdfb96c058eab6bb312008e66"
+  },
+  "sources": [
+    {
+      "repositoryPath": "server-business/Online/CombatTestPassive/SelectedPassive1228.cs",
+      "sha256": "3cf3b80024df5b0458dbda2172b2f1b042f3cd6c9c097b93a8a36ac66098b0a8"
+    },
+    {
+      "repositoryPath": "tests/CombatTestPassive1228Policy/Program.cs",
+      "sha256": "77728276d0f7ff8b9c37d3d456f2e5fb6436489429981f686931243a596a5317"
+    },
+    {
+      "repositoryPath": "server/GS/PassiveRegeneration1228/Recovered_RegenerationMath.cs",
+      "sha256": "828be659e8ec028a09c55d07e451ae8fff3757cfbfe0c2eaf8e517efc7c5ccd2"
+    },
+    {
+      "repositoryPath": "server/GS/PassiveRegeneration1228/New_KnownInputs.cs",
+      "sha256": "ccadb55106f2b8d195dbf6606530f3eaf430e3263bc312f2d1ddab4bd5d44d2e"
+    }
+  ],
+  "repositoryWrapper": {
+    "status": "ACTUAL_PASS",
+    "changedLines": 3,
+    "change": "Compile Include paths only; no C# or assertions changed",
+    "sha256": "ac3309f7c4d2ce791de4203c977cd84112e98ce6f3a4a8d461cbb0fdca43dba2",
+    "actualChecks": 92,
+    "countsAreNotAddedToOriginal92": true,
+    "sourceBindingsSha256": "0024a64d9817ba13c74333d2d5221b6067384ccb5660665359c8b0bb6cfefb02",
+    "finalResultSha256": "f3fd3fbc206f677ad6fefb30f007c9843191e2172c36b1bd83ff6834987f3d69",
+    "releasedUtc": "2026-10-11T09:08:26.473804+00:00",
+    "buildSeconds": 4.39,
+    "warnings": 0,
+    "errors": 0,
+    "allFourStagesNaturalExit0": true,
+    "stageGapSeconds": [
+      31.11055612700875,
+      31.23982513700321,
+      31.887984771994525
+    ],
+    "pdbReportBeforeAfterSame": true,
+    "pdbReportSha256": "7049c11d13bcb9d565be54e60b2339e0c42a9b5714e801e81a0967256bd0f521",
+    "dllSha256": "ae1b0cc0102773a0eb592fcea41de9381dae73d2ade71b1772478bf9227e1b4e",
+    "pdbSha256": "2dba42c40a3ebffd02dc1d642ace1d09d5ca66ff8503e59603603519a5ab6d24",
+    "handwrittenSourceCount": 4,
+    "generatedSourceCount": 3
+  },
+  "realHost": false,
+  "gameplayMap105PassiveActive": false,
+  "v1ProtocolOrSaveIntegrated": false,
+  "authNpcOrLedgerJoinsProved": false,
+  "realClockWaitTested": false,
+  "actualHealing": false,
+  "manualTimeProvider": true,
+  "syntheticContexts": true,
+  "originalFactionRouteRequirementWaivedOnlyByExplicitNewTestPolicy": true,
+  "worlddbDependencyAdded": false,
+  "privateIdentityFieldsPublished": false,
+  "hostCompileCompatibility": {
+    "status": "ACTUAL_FULL_HOST_BUILD_PASS",
+    "baseCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+    "sourceDelta": "One pure SelectedPassive1228.cs added under Host default compile directory",
+    "productionCodeOtherThanAddedKernelChanged": false,
+    "sourceBindingsSha256": "49ae62e2f8be0fead4231bc3821ae4e9262e4161e701bad4f4053fa9b69fbac0",
+    "finalResultSha256": "34ae321c2357949956e8b4ea5ad6f49ded3b3cf1e69a6658fbbd695919a5ddc4",
+    "metadataResultSha256": "799bdf58197a04c53d2a61d311121102b3d8cd06347e462a417958f21c8913d4",
+    "buildSeconds": 55.94,
+    "warnings": 0,
+    "errors": 0,
+    "assemblies": 13,
+    "handwrittenCompilerSources": 254,
+    "newKernelDocumentMatched": true,
+    "hostDllSha256": "505003fdc9a452a1e699f324b886260400756443fbcdd96f30233cbc1d6adbc4",
+    "hostPdbSha256": "049e0c7b4f72a524735882ac507f13d2124bf906721dfc96dfe14aa2e971e2b0",
+    "allStageExitCode": 0,
+    "allStageNaturalReleaseBeforeCleanup": true,
+    "finalKernelNoChildren": true,
+    "remainingOwnedProcesses": 0,
+    "releasedUtc": "2026-10-11T09:17:02.321327+00:00",
+    "independentMetadataReviewChecks": 52,
+    "independentReviewCountsAreNotGameplayAssertions": true,
+    "independentActual13PePdbReportsByteMatched": true,
+    "hostStarted": false,
+    "gameplayHook": false,
+    "runtimeIntegrationClaimed": false
+  }
+}
