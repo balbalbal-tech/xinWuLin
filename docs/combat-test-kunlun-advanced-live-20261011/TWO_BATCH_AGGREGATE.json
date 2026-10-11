@@ -1,0 +1,63 @@
+{
+  "status": "PASS_TWO_INDEPENDENT_MANIFEST_BATCHES",
+  "oneActualProducer": true,
+  "clientDllSha256": "61e83fa02d8987d3fbbfbdc7730558ffd12625520b17e1747e527c33cdccef90",
+  "clientPdbSha256": "d015a35d561028000c8e772e0e0b259751ac60d96c389c350b511b4f1337a173",
+  "clientMvid": "1e7cca5a-dc1b-475a-8ed7-9cb506c83c47",
+  "batches": [
+    {
+      "batchName": "kunlun-primary-three",
+      "manifestSha256": "7f2010bd84323750d2011dc291a778fe08e5af656161c138beb578193cdd0b2f",
+      "skillIds": [
+        1020,
+        1021,
+        1024
+      ],
+      "slotIndices": [
+        0,
+        1,
+        2
+      ],
+      "receiptCount": 9,
+      "castCount": 3,
+      "actualGroundMoves": 3,
+      "expectedBusinessMutations": 12,
+      "actualChecks": 972,
+      "releaseSha256": "17e5853d8e57ed5a8fc805cc472bccdd3fa81d156b433f571ee67c36ef1e5f3c"
+    },
+    {
+      "batchName": "kunlun-advanced-three",
+      "manifestSha256": "3ba09a3fd5bef5159641538baf1f78104daeed2da0d6690f9622f74424f8b776",
+      "skillIds": [
+        2343,
+        2344,
+        2345
+      ],
+      "slotIndices": [
+        0,
+        1,
+        2
+      ],
+      "receiptCount": 9,
+      "castCount": 3,
+      "actualGroundMoves": 3,
+      "expectedBusinessMutations": 12,
+      "actualChecks": 1002,
+      "releaseSha256": "babb6df24cc32f6c894692fc7e9f62e7ce363b84b9c2b0ffe0e7b1ce484ec950"
+    }
+  ],
+  "attemptedSkillRows": 6,
+  "uniqueSkillIds": [
+    1020,
+    1021,
+    1024,
+    2343,
+    2344,
+    2345
+  ],
+  "originalActionFxBound": false,
+  "actualPixels": false,
+  "coldReconnectTested": false,
+  "fullWireTrace": false,
+  "individualViewsFreedObserved": false
+}

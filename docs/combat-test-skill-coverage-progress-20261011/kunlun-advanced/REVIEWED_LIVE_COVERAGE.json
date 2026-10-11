@@ -1,0 +1,1526 @@
+{
+  "schema": "cumulative-reviewed-proxy-live-coverage-v1",
+  "status": "VERIFIED_CUMULATIVE_SNAPSHOT_WITH_EXACT_EVIDENCE",
+  "asOfActualReleaseUtc": "2026-10-11T22:54:15.348823+00:00",
+  "sourceLearningEntries": 1245,
+  "serverExecutableProxyEntries": 136,
+  "sourceEntriesOutsideExecutableProxyCohort": 1109,
+  "genericQaRuntimeCapabilityIds": [
+    24,
+    25,
+    27,
+    39,
+    78,
+    126,
+    127,
+    128,
+    129,
+    130,
+    136,
+    1020,
+    1021,
+    1024,
+    1062,
+    1064,
+    1065,
+    2148,
+    2314,
+    2315,
+    2343,
+    2344,
+    2345,
+    2359,
+    2360,
+    2457,
+    2458
+  ],
+  "genericQaRuntimeCapabilityCount": 27,
+  "genericCapabilityCountIsNotGlobalClientCoverage": true,
+  "reviewedRealHostUniqueSkillIds": [
+    24,
+    25,
+    27,
+    35,
+    36,
+    39,
+    78,
+    126,
+    127,
+    128,
+    129,
+    130,
+    136,
+    1020,
+    1021,
+    1024,
+    1062,
+    1064,
+    1065,
+    2148,
+    2314,
+    2315,
+    2343,
+    2344,
+    2345,
+    2359,
+    2360,
+    2457,
+    2458
+  ],
+  "reviewedRealHostUniqueSkillCount": 29,
+  "countingMethod": "Union of authoritative cast IDs in the separately referenced completed run groups; repeated IDs count once. This is a documented lower bound. Game checks, synthetic checks and independent audits are never added together.",
+  "runtimeAndHistoricalCoverageAreNotNested": false,
+  "sourceCoverageArtifact": {
+    "repositoryPath": "docs/combat-test-all-skills-coverage-20261011/COVERAGE.json",
+    "sha256": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "changedByThisProgressDocument": false
+  },
+  "skills": [
+    {
+      "skillId": 24,
+      "name": "斩魔刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "blade24_25_27",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 372,
+          "rawResultAndReleaseSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 4956,
+              "sha256": "188ceaeaebe9be524836a1fb31d0461c16abb47de2e379681a6b93d15c4ccb5e",
+              "gitBlob": "c56505ea62a625764e932e96617acf3abc82b954",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/RESULT.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 2408,
+              "sha256": "f5673ccfa060ed9e9a3067075e01388cc159090c23ef9bbfa686d147e4205b43",
+              "gitBlob": "41df09489af549a56a2a6f947d508269f4db2c2f",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 25,
+      "name": "封魔刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "blade24_25_27",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 372,
+          "rawResultAndReleaseSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 4956,
+              "sha256": "188ceaeaebe9be524836a1fb31d0461c16abb47de2e379681a6b93d15c4ccb5e",
+              "gitBlob": "c56505ea62a625764e932e96617acf3abc82b954",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/RESULT.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 2408,
+              "sha256": "f5673ccfa060ed9e9a3067075e01388cc159090c23ef9bbfa686d147e4205b43",
+              "gitBlob": "41df09489af549a56a2a6f947d508269f4db2c2f",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 27,
+      "name": "燃木刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "blade24_25_27",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 498,
+          "gameChecksForWholeRun": 372,
+          "rawResultAndReleaseSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 4956,
+              "sha256": "188ceaeaebe9be524836a1fb31d0461c16abb47de2e379681a6b93d15c4ccb5e",
+              "gitBlob": "c56505ea62a625764e932e96617acf3abc82b954",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/RESULT.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 2408,
+              "sha256": "f5673ccfa060ed9e9a3067075e01388cc159090c23ef9bbfa686d147e4205b43",
+              "gitBlob": "41df09489af549a56a2a6f947d508269f4db2c2f",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 35,
+      "name": "罗汉拳",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "combined35_36_78",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 451,
+          "rawResultAndReleaseSha256": "1ca804207226d8b57456bf3805de2e87239bb4b5844180a52609681e646f6624",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-c2-fx-combined-20261010/live/RESULT.json",
+              "publishedCommit": "5407a1faa6da8dda3b0ca09d51fd57e563ef46ea",
+              "bytes": 3342,
+              "sha256": "cd6aa221e9c5f65168ef550e749a81b8b22297cef88e8c050de4b73bc13c0bd4",
+              "gitBlob": "aa0f05e173804ffe7d6a89caaf89338e25bf6320",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5407a1faa6da8dda3b0ca09d51fd57e563ef46ea/docs/combat-test-c2-fx-combined-20261010/live/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": true,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 36,
+      "name": "迦叶腿",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "combined35_36_78",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 451,
+          "rawResultAndReleaseSha256": "1ca804207226d8b57456bf3805de2e87239bb4b5844180a52609681e646f6624",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-c2-fx-combined-20261010/live/RESULT.json",
+              "publishedCommit": "5407a1faa6da8dda3b0ca09d51fd57e563ef46ea",
+              "bytes": 3342,
+              "sha256": "cd6aa221e9c5f65168ef550e749a81b8b22297cef88e8c050de4b73bc13c0bd4",
+              "gitBlob": "aa0f05e173804ffe7d6a89caaf89338e25bf6320",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5407a1faa6da8dda3b0ca09d51fd57e563ef46ea/docs/combat-test-c2-fx-combined-20261010/live/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": true,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 39,
+      "name": "文殊出云腿",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wenshu39",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 268,
+          "rawResultAndReleaseSha256": "f37c694e73396e994769237221401aba10e2830c30d68e64af565423a1c9db45",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wenshu39-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "4a954c57e4c1443b4c808bddc5021827f3448595",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 4267,
+              "sha256": "b62009458082df8dac79537b473142cd6e2659cf790de5ed2078e8a1dcfcf02a",
+              "gitBlob": "521e577d5ebfb1db454ab5a93105fc2baed0e6b3",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4a954c57e4c1443b4c808bddc5021827f3448595/docs/combat-test-wenshu39-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wenshu39-live-20261011/RESULT.json",
+              "publishedCommit": "4a954c57e4c1443b4c808bddc5021827f3448595",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2141,
+              "sha256": "e38cedb7a81f39d8bdc96781faaedeac4e3e15db70c290532ba03d3a493f8558",
+              "gitBlob": "d8786c54e25ae97b87e8ed6b250ba268b92a4c1b",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4a954c57e4c1443b4c808bddc5021827f3448595/docs/combat-test-wenshu39-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wenshu39-live-20261011/IDENTITIES.json",
+              "publishedCommit": "4a954c57e4c1443b4c808bddc5021827f3448595",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 8790,
+              "sha256": "bb4911b12629188ac808567ad1d512a2f509312aaf1a4ad6817beae3eaa4bff3",
+              "gitBlob": "d71c879adc33723f798b7caea23a1735dd9ab246",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4a954c57e4c1443b4c808bddc5021827f3448595/docs/combat-test-wenshu39-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": true,
+          "nativeNaturalChantAndImpactTailsObserved": true,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 78,
+      "name": "玉女剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "combined35_36_78",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 104,
+          "gameChecksForWholeRun": 451,
+          "rawResultAndReleaseSha256": "1ca804207226d8b57456bf3805de2e87239bb4b5844180a52609681e646f6624",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-c2-fx-combined-20261010/live/RESULT.json",
+              "publishedCommit": "5407a1faa6da8dda3b0ca09d51fd57e563ef46ea",
+              "bytes": 3342,
+              "sha256": "cd6aa221e9c5f65168ef550e749a81b8b22297cef88e8c050de4b73bc13c0bd4",
+              "gitBlob": "aa0f05e173804ffe7d6a89caaf89338e25bf6320",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5407a1faa6da8dda3b0ca09d51fd57e563ef46ea/docs/combat-test-c2-fx-combined-20261010/live/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        },
+        {
+          "evidenceGroup": "default_sword78_126_127",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 648,
+          "rawResultAndReleaseSha256": "279c2d730f51e0e2933bb75e4a8a5c8329e465f464552a4e78419889bfcbad70",
+          "formalEvidence": [
+            {
+              "bytes": 3288,
+              "sha256": "3c8c755eb45353a8a7dcef1e80b0955db9cd8c0432a42d6d3ae568113fa73eb0",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/RESULT.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/RESULT.json"
+            },
+            {
+              "bytes": 3172,
+              "sha256": "d58d921568783dd29086144a4a702c78cc531b066f292e81cf5af43d8a28913a",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 126,
+      "name": "武当剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "default_sword78_126_127",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 648,
+          "rawResultAndReleaseSha256": "279c2d730f51e0e2933bb75e4a8a5c8329e465f464552a4e78419889bfcbad70",
+          "formalEvidence": [
+            {
+              "bytes": 3288,
+              "sha256": "3c8c755eb45353a8a7dcef1e80b0955db9cd8c0432a42d6d3ae568113fa73eb0",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/RESULT.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/RESULT.json"
+            },
+            {
+              "bytes": 3172,
+              "sha256": "d58d921568783dd29086144a4a702c78cc531b066f292e81cf5af43d8a28913a",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 127,
+      "name": "流光剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "default_sword78_126_127",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 372,
+          "gameChecksForWholeRun": 648,
+          "rawResultAndReleaseSha256": "279c2d730f51e0e2933bb75e4a8a5c8329e465f464552a4e78419889bfcbad70",
+          "formalEvidence": [
+            {
+              "bytes": 3288,
+              "sha256": "3c8c755eb45353a8a7dcef1e80b0955db9cd8c0432a42d6d3ae568113fa73eb0",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/RESULT.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/RESULT.json"
+            },
+            {
+              "bytes": 3172,
+              "sha256": "d58d921568783dd29086144a4a702c78cc531b066f292e81cf5af43d8a28913a",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 128,
+      "name": "未央剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wudangSword128_129_130",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 696,
+          "rawResultAndReleaseSha256": "3a9af9725116deae28ab5619b2a508b46760a30ea7fac51e8633d2abe93d4785",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7145,
+              "sha256": "e6606d56999384670b776f09e991204324ebe2fbaea7a591bcf1c171a7ca574b",
+              "gitBlob": "7e80a3dcc95a0a330d5be58f913985d5e2fe4b16",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/RESULT.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2278,
+              "sha256": "bc0db42273d7d0bfdf9a747ca5551c44d2781646059c9e15ba39972a0d526ca9",
+              "gitBlob": "7d8ce28f5b7fae4667f6a722c0d7a257e2186843",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/IDENTITIES.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9078,
+              "sha256": "be8a46d3ff75704b030b625511bdb1bbeae7be82f69333d3eab9f386b6942b11",
+              "gitBlob": "357da56fa70e20e8316f4c68f59b5d22b29eeb06",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 129,
+      "name": "柔云剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wudangSword128_129_130",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 696,
+          "rawResultAndReleaseSha256": "3a9af9725116deae28ab5619b2a508b46760a30ea7fac51e8633d2abe93d4785",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7145,
+              "sha256": "e6606d56999384670b776f09e991204324ebe2fbaea7a591bcf1c171a7ca574b",
+              "gitBlob": "7e80a3dcc95a0a330d5be58f913985d5e2fe4b16",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/RESULT.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2278,
+              "sha256": "bc0db42273d7d0bfdf9a747ca5551c44d2781646059c9e15ba39972a0d526ca9",
+              "gitBlob": "7d8ce28f5b7fae4667f6a722c0d7a257e2186843",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/IDENTITIES.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9078,
+              "sha256": "be8a46d3ff75704b030b625511bdb1bbeae7be82f69333d3eab9f386b6942b11",
+              "gitBlob": "357da56fa70e20e8316f4c68f59b5d22b29eeb06",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 130,
+      "name": "烈焰剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wudangSword128_129_130",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 372,
+          "gameChecksForWholeRun": 696,
+          "rawResultAndReleaseSha256": "3a9af9725116deae28ab5619b2a508b46760a30ea7fac51e8633d2abe93d4785",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7145,
+              "sha256": "e6606d56999384670b776f09e991204324ebe2fbaea7a591bcf1c171a7ca574b",
+              "gitBlob": "7e80a3dcc95a0a330d5be58f913985d5e2fe4b16",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/RESULT.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2278,
+              "sha256": "bc0db42273d7d0bfdf9a747ca5551c44d2781646059c9e15ba39972a0d526ca9",
+              "gitBlob": "7d8ce28f5b7fae4667f6a722c0d7a257e2186843",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-sword-live-20261011/IDENTITIES.json",
+              "publishedCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9078,
+              "sha256": "be8a46d3ff75704b030b625511bdb1bbeae7be82f69333d3eab9f386b6942b11",
+              "gitBlob": "357da56fa70e20e8316f4c68f59b5d22b29eeb06",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c2c54e054ec70dd524066007fc034a1fef876bf5/docs/combat-test-wudang-sword-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 136,
+      "name": "炙阳剑气",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wudangQi136_2314_2315",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 750,
+          "rawResultAndReleaseSha256": "149c97c7f473e70598e5ad4d6999f532474567686cdcad8f08beb1a258b82384",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7164,
+              "sha256": "35cc41045c4bbaa04dae66f68d193f8953787a354914fef3f2aa599b0dacd98a",
+              "gitBlob": "5edff4ed576f052311653be5aba20e9133d9df1c",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/RESULT.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2277,
+              "sha256": "d5856cf7c403477e43e8b992bce2a1d39f1e0de79b564fcd16eba26623708d86",
+              "gitBlob": "c2d638ec0f5558a59fb1679aa5030057a5977acf",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/IDENTITIES.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9078,
+              "sha256": "d4799bed99d1924097086a562f0fe471a78e7917bfc4780782bd02eb705c5322",
+              "gitBlob": "ee5c321f3b80bfdeb6752adc0f8ebd1a61327a47",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1020,
+      "name": "天雷符",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "kunlunPrimary1020_1021_1024",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 972,
+          "rawResultAndReleaseSha256": "17e5853d8e57ed5a8fc805cc472bccdd3fa81d156b433f571ee67c36ef1e5f3c",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7171,
+              "sha256": "ab7d272970b7cf8ad87ed934614c0771794fbd68185ba8271aa50f675716f855",
+              "gitBlob": "4a8eb9714bdc7f29ca5693a12d77ef77dfcd9d44",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/RESULT.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2281,
+              "sha256": "2e5036f9ae9ac4c6c33beb59f3c8e04d962e884164a941999e0f3d750c162fdb",
+              "gitBlob": "a334f6a349545058497e9d6a7cf5c562450356b8",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/IDENTITIES.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9618,
+              "sha256": "111f1e17fbf15c76c51b4121d068c542855294100af624e374a76556781504a9",
+              "gitBlob": "619585c0749f6a7a59ba4495691fe59e201c07b2",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1021,
+      "name": "冰风诀",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "kunlunPrimary1020_1021_1024",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 972,
+          "rawResultAndReleaseSha256": "17e5853d8e57ed5a8fc805cc472bccdd3fa81d156b433f571ee67c36ef1e5f3c",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7171,
+              "sha256": "ab7d272970b7cf8ad87ed934614c0771794fbd68185ba8271aa50f675716f855",
+              "gitBlob": "4a8eb9714bdc7f29ca5693a12d77ef77dfcd9d44",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/RESULT.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2281,
+              "sha256": "2e5036f9ae9ac4c6c33beb59f3c8e04d962e884164a941999e0f3d750c162fdb",
+              "gitBlob": "a334f6a349545058497e9d6a7cf5c562450356b8",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/IDENTITIES.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9618,
+              "sha256": "111f1e17fbf15c76c51b4121d068c542855294100af624e374a76556781504a9",
+              "gitBlob": "619585c0749f6a7a59ba4495691fe59e201c07b2",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1024,
+      "name": "轰雷符",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "kunlunPrimary1020_1021_1024",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 372,
+          "gameChecksForWholeRun": 972,
+          "rawResultAndReleaseSha256": "17e5853d8e57ed5a8fc805cc472bccdd3fa81d156b433f571ee67c36ef1e5f3c",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7171,
+              "sha256": "ab7d272970b7cf8ad87ed934614c0771794fbd68185ba8271aa50f675716f855",
+              "gitBlob": "4a8eb9714bdc7f29ca5693a12d77ef77dfcd9d44",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/RESULT.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2281,
+              "sha256": "2e5036f9ae9ac4c6c33beb59f3c8e04d962e884164a941999e0f3d750c162fdb",
+              "gitBlob": "a334f6a349545058497e9d6a7cf5c562450356b8",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-primary-live-20261011/IDENTITIES.json",
+              "publishedCommit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9618,
+              "sha256": "111f1e17fbf15c76c51b4121d068c542855294100af624e374a76556781504a9",
+              "gitBlob": "619585c0749f6a7a59ba4495691fe59e201c07b2",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/735bfc078e9b9fca975bcfcd49909b67bcf10f03/docs/combat-test-kunlun-primary-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1062,
+      "name": "霸煌断",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "mingjiao1062_1064_1065",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 1062,
+          "rawResultAndReleaseSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 5543,
+              "sha256": "43869d445ccb4e76e55851a300563fdecbd7b36ba77b8101950556c188db8cf1",
+              "gitBlob": "0c29b5796311128eb8bbec11d59b5d9a3fe73d1a",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 6801,
+              "sha256": "7a40647ecd3df7c2110b939de3b9901768a00655f5cc306605c7b09d4e4bf4fc",
+              "gitBlob": "e62324b4436530b9b882d1d819b322f0819736eb",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1064,
+      "name": "阳炎爆",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "mingjiao1062_1064_1065",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 1062,
+          "rawResultAndReleaseSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 5543,
+              "sha256": "43869d445ccb4e76e55851a300563fdecbd7b36ba77b8101950556c188db8cf1",
+              "gitBlob": "0c29b5796311128eb8bbec11d59b5d9a3fe73d1a",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 6801,
+              "sha256": "7a40647ecd3df7c2110b939de3b9901768a00655f5cc306605c7b09d4e4bf4fc",
+              "gitBlob": "e62324b4436530b9b882d1d819b322f0819736eb",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1065,
+      "name": "暴杀劲",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "mingjiao1062_1064_1065",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 498,
+          "gameChecksForWholeRun": 1062,
+          "rawResultAndReleaseSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 5543,
+              "sha256": "43869d445ccb4e76e55851a300563fdecbd7b36ba77b8101950556c188db8cf1",
+              "gitBlob": "0c29b5796311128eb8bbec11d59b5d9a3fe73d1a",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 6801,
+              "sha256": "7a40647ecd3df7c2110b939de3b9901768a00655f5cc306605c7b09d4e4bf4fc",
+              "gitBlob": "e62324b4436530b9b882d1d819b322f0819736eb",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2148,
+      "name": "燃木刀法(招新)",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "sabreRemaining2148_2457",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 555,
+          "rawResultAndReleaseSha256": "2d45493f6ad304550a175fa2f11bd1f78aa7a8f4904a66af523f3de1eb861013",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-sabre-remaining-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "c9df0d3c351422a4786be0b9a4bd9d372f457a0d",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 5165,
+              "sha256": "2f2743618b020ea3c12eeb84652e520707fe97e6ec08694ff7d577a5f752377c",
+              "gitBlob": "db145dc3c6b54591a8fb5f66a9c5e031eb9d1ba9",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c9df0d3c351422a4786be0b9a4bd9d372f457a0d/docs/combat-test-sabre-remaining-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-remaining-live-20261011/RESULT.json",
+              "publishedCommit": "c9df0d3c351422a4786be0b9a4bd9d372f457a0d",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2218,
+              "sha256": "b234bb339c02f294201350f6b360e82cbe2fc0df7626d64dcdd9b5d69ffde962",
+              "gitBlob": "32ff412ade9da31b0f039479f071465f0a2a5d34",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c9df0d3c351422a4786be0b9a4bd9d372f457a0d/docs/combat-test-sabre-remaining-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-remaining-live-20261011/IDENTITIES.json",
+              "publishedCommit": "c9df0d3c351422a4786be0b9a4bd9d372f457a0d",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 8843,
+              "sha256": "bb0a9bedc64f50c432811ff5b7a0fc7c0088d8e4334ab801b7cd722d2183aebf",
+              "gitBlob": "f7729b7a46d39b31ac55bf963aab7a683bbfc072",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c9df0d3c351422a4786be0b9a4bd9d372f457a0d/docs/combat-test-sabre-remaining-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2314,
+      "name": "真阳剑气",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wudangQi136_2314_2315",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 750,
+          "rawResultAndReleaseSha256": "149c97c7f473e70598e5ad4d6999f532474567686cdcad8f08beb1a258b82384",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7164,
+              "sha256": "35cc41045c4bbaa04dae66f68d193f8953787a354914fef3f2aa599b0dacd98a",
+              "gitBlob": "5edff4ed576f052311653be5aba20e9133d9df1c",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/RESULT.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2277,
+              "sha256": "d5856cf7c403477e43e8b992bce2a1d39f1e0de79b564fcd16eba26623708d86",
+              "gitBlob": "c2d638ec0f5558a59fb1679aa5030057a5977acf",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/IDENTITIES.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9078,
+              "sha256": "d4799bed99d1924097086a562f0fe471a78e7917bfc4780782bd02eb705c5322",
+              "gitBlob": "ee5c321f3b80bfdeb6752adc0f8ebd1a61327a47",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2315,
+      "name": "玄阴剑气",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wudangQi136_2314_2315",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 372,
+          "gameChecksForWholeRun": 750,
+          "rawResultAndReleaseSha256": "149c97c7f473e70598e5ad4d6999f532474567686cdcad8f08beb1a258b82384",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 7164,
+              "sha256": "35cc41045c4bbaa04dae66f68d193f8953787a354914fef3f2aa599b0dacd98a",
+              "gitBlob": "5edff4ed576f052311653be5aba20e9133d9df1c",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/RESULT.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2277,
+              "sha256": "d5856cf7c403477e43e8b992bce2a1d39f1e0de79b564fcd16eba26623708d86",
+              "gitBlob": "c2d638ec0f5558a59fb1679aa5030057a5977acf",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wudang-qi-live-20261011/IDENTITIES.json",
+              "publishedCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 9078,
+              "sha256": "d4799bed99d1924097086a562f0fe471a78e7917bfc4780782bd02eb705c5322",
+              "gitBlob": "ee5c321f3b80bfdeb6752adc0f8ebd1a61327a47",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8492e0c99c82856e42878de6df4faaafe5804d4a/docs/combat-test-wudang-qi-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2343,
+      "name": "落雷",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "kunlunAdvanced2343_2344_2345",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 1002,
+          "rawResultAndReleaseSha256": "babb6df24cc32f6c894692fc7e9f62e7ce363b84b9c2b0ffe0e7b1ce484ec950",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 7165,
+              "sha256": "619b90b7e2538735c5742a5ca2a0b2896ac56885d70db0e0addf288d33e61767",
+              "gitBlob": "30ee9b0600f962733598fb2b98c7dbccb5c11dac"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/RESULT.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 2283,
+              "sha256": "d603c6ffaa7531f467da8fc74a67cd8fb06a63451b7724cc3ed0a0b777715815",
+              "gitBlob": "49dea3cee4845ff73789d9b64c3c807d1d75645e"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/IDENTITIES.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 9611,
+              "sha256": "c91f28c00590afa7c7d2585cd29e8a43b60aedba017da67298e21470d07749b4",
+              "gitBlob": "d2b8b8b89b7747952351a17315950fbe9601be09"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2344,
+      "name": "旋风",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "kunlunAdvanced2343_2344_2345",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 1002,
+          "rawResultAndReleaseSha256": "babb6df24cc32f6c894692fc7e9f62e7ce363b84b9c2b0ffe0e7b1ce484ec950",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 7165,
+              "sha256": "619b90b7e2538735c5742a5ca2a0b2896ac56885d70db0e0addf288d33e61767",
+              "gitBlob": "30ee9b0600f962733598fb2b98c7dbccb5c11dac"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/RESULT.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 2283,
+              "sha256": "d603c6ffaa7531f467da8fc74a67cd8fb06a63451b7724cc3ed0a0b777715815",
+              "gitBlob": "49dea3cee4845ff73789d9b64c3c807d1d75645e"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/IDENTITIES.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 9611,
+              "sha256": "c91f28c00590afa7c7d2585cd29e8a43b60aedba017da67298e21470d07749b4",
+              "gitBlob": "d2b8b8b89b7747952351a17315950fbe9601be09"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2345,
+      "name": "风雷咒",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "kunlunAdvanced2343_2344_2345",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 372,
+          "gameChecksForWholeRun": 1002,
+          "rawResultAndReleaseSha256": "babb6df24cc32f6c894692fc7e9f62e7ce363b84b9c2b0ffe0e7b1ce484ec950",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 7165,
+              "sha256": "619b90b7e2538735c5742a5ca2a0b2896ac56885d70db0e0addf288d33e61767",
+              "gitBlob": "30ee9b0600f962733598fb2b98c7dbccb5c11dac"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/RESULT.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 2283,
+              "sha256": "d603c6ffaa7531f467da8fc74a67cd8fb06a63451b7724cc3ed0a0b777715815",
+              "gitBlob": "49dea3cee4845ff73789d9b64c3c807d1d75645e"
+            },
+            {
+              "repositoryPath": "docs/combat-test-kunlun-advanced-live-20261011/IDENTITIES.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 9611,
+              "sha256": "c91f28c00590afa7c7d2585cd29e8a43b60aedba017da67298e21470d07749b4",
+              "gitBlob": "d2b8b8b89b7747952351a17315950fbe9601be09"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2359,
+      "name": "屠魔刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "sabreRoots2359_2360_2458",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 649,
+          "rawResultAndReleaseSha256": "bc7c8e4c7cff0cd7667dd05e2f62ef656b5751b3cdd530bb825d8c74a99870a4",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 3522,
+              "sha256": "c0d72ac1d09f4dbbad54c0dbc367eaca72744bf7df8305a04aba4253352a3170",
+              "gitBlob": "a1a7188e8c50f0afdd5cc059af431ae270e376c9",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/RESULT.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2081,
+              "sha256": "167156c4ddd8e6afffaa4b1796096b6ac86a2e7ecaa2fc59d45f78d12524fe39",
+              "gitBlob": "59fbdc475f4815b29eac549450c43cdb023ae4c5",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/IDENTITIES.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 8793,
+              "sha256": "2f64e40521739bcd21a317893743cd004403a8213b8aee3b685f0a62a73d5c67",
+              "gitBlob": "a1328a70d2ec6d17025c60beb9ec9960661e1f80",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2360,
+      "name": "无怖刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "sabreRoots2359_2360_2458",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 649,
+          "rawResultAndReleaseSha256": "bc7c8e4c7cff0cd7667dd05e2f62ef656b5751b3cdd530bb825d8c74a99870a4",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 3522,
+              "sha256": "c0d72ac1d09f4dbbad54c0dbc367eaca72744bf7df8305a04aba4253352a3170",
+              "gitBlob": "a1a7188e8c50f0afdd5cc059af431ae270e376c9",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/RESULT.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2081,
+              "sha256": "167156c4ddd8e6afffaa4b1796096b6ac86a2e7ecaa2fc59d45f78d12524fe39",
+              "gitBlob": "59fbdc475f4815b29eac549450c43cdb023ae4c5",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/IDENTITIES.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 8793,
+              "sha256": "2f64e40521739bcd21a317893743cd004403a8213b8aee3b685f0a62a73d5c67",
+              "gitBlob": "a1328a70d2ec6d17025c60beb9ec9960661e1f80",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2457,
+      "name": "炎风",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "sabreRemaining2148_2457",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 555,
+          "rawResultAndReleaseSha256": "2d45493f6ad304550a175fa2f11bd1f78aa7a8f4904a66af523f3de1eb861013",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-sabre-remaining-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "c9df0d3c351422a4786be0b9a4bd9d372f457a0d",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 5165,
+              "sha256": "2f2743618b020ea3c12eeb84652e520707fe97e6ec08694ff7d577a5f752377c",
+              "gitBlob": "db145dc3c6b54591a8fb5f66a9c5e031eb9d1ba9",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c9df0d3c351422a4786be0b9a4bd9d372f457a0d/docs/combat-test-sabre-remaining-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-remaining-live-20261011/RESULT.json",
+              "publishedCommit": "c9df0d3c351422a4786be0b9a4bd9d372f457a0d",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2218,
+              "sha256": "b234bb339c02f294201350f6b360e82cbe2fc0df7626d64dcdd9b5d69ffde962",
+              "gitBlob": "32ff412ade9da31b0f039479f071465f0a2a5d34",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c9df0d3c351422a4786be0b9a4bd9d372f457a0d/docs/combat-test-sabre-remaining-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-remaining-live-20261011/IDENTITIES.json",
+              "publishedCommit": "c9df0d3c351422a4786be0b9a4bd9d372f457a0d",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 8843,
+              "sha256": "bb0a9bedc64f50c432811ff5b7a0fc7c0088d8e4334ab801b7cd722d2183aebf",
+              "gitBlob": "f7729b7a46d39b31ac55bf963aab7a683bbfc072",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/c9df0d3c351422a4786be0b9a4bd9d372f457a0d/docs/combat-test-sabre-remaining-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 2458,
+      "name": "阳炎刀",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "sabreRoots2359_2360_2458",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 498,
+          "gameChecksForWholeRun": 649,
+          "rawResultAndReleaseSha256": "bc7c8e4c7cff0cd7667dd05e2f62ef656b5751b3cdd530bb825d8c74a99870a4",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 3522,
+              "sha256": "c0d72ac1d09f4dbbad54c0dbc367eaca72744bf7df8305a04aba4253352a3170",
+              "gitBlob": "a1a7188e8c50f0afdd5cc059af431ae270e376c9",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/CAST_AND_DURABLE_EVIDENCE.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/RESULT.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 2081,
+              "sha256": "167156c4ddd8e6afffaa4b1796096b6ac86a2e7ecaa2fc59d45f78d12524fe39",
+              "gitBlob": "59fbdc475f4815b29eac549450c43cdb023ae4c5",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/RESULT.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-sabre-roots-live-20261011/IDENTITIES.json",
+              "publishedCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "bytes": 8793,
+              "sha256": "2f64e40521739bcd21a317893743cd004403a8213b8aee3b685f0a62a73d5c67",
+              "gitBlob": "a1328a70d2ec6d17025c60beb9ec9960661e1f80",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba/docs/combat-test-sabre-roots-live-20261011/IDENTITIES.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    }
+  ],
+  "pendingNotCounted": [],
+  "limits": [
+    "Observed Miss is a terminal server outcome, not a successful damage or original effect claim; no retry-until-hit.",
+    "136 proxy entries use explicit temporary single-impact/resource/cooldown rules; 1245 learning rows include derived/passive rows and are not 1245 complete active skills.",
+    "Checks from different producer DLLs, component tests, synthetic data and independent audits are not added together.",
+    "Original35/36 and39 action/impact observations are restricted to their recorded actor/target scope. Other listed batches leave dedicated action/FX unbound.",
+    "No pixels, audibility, full original skill mechanics, full skill-level range or cold-login coverage is established by this progress summary.",
+    "Earlier failed runs and the three-batch readback correction remain in their original reports; this document does not change them.",
+    "2148 retains explicit generic original art and an unmapped notice, not a dedicated recovered icon.",
+    "2457 uses the existing12-unit range clamp; its original gas10 and2460–2464 derived chain remain unimplemented.",
+    "128/129/130 use the original dedicated same-ID icon joins and6.0 range; children252/253/254, original action/FX, missile chains and original cost/interrupt behavior remain unimplemented.",
+    "136/2314/2315 use the original dedicated same-ID icon joins and6.0 range; children261/2317/2318/2319/2320, original action/FX, missile chains and original cost/interrupt behavior remain unimplemented.",
+    "1020/1021/1024 retain GS mask4/type2/range6.0 and original same-root icons. OriginalSpecialState restrictions, missile multiplicity, costs, interruption and derived1035/1036/1039 chains and original action FX are not restored.",
+    "All 27 current finite generic QA capability IDs now have real level-1 proxy outcomes across their own historical runs. The cumulative 29 IDs also include historical35/36; this is neither one29-skill run nor full original skill parity.",
+    "Advanced2343/2344/2345 are three independent roots with actual outcomes Damage50/Miss0/Damage372. Original derived2346–2349 chains, original state/AR/knockback/interrupt behavior and action FX remain outside the tested temporary single-impact scope."
+  ],
+  "supersedesSnapshot": {
+    "repositoryPath": "docs/combat-test-skill-coverage-progress-20261011/kunlun-primary/REVIEWED_LIVE_COVERAGE.json",
+    "commit": "735bfc078e9b9fca975bcfcd49909b67bcf10f03",
+    "sha256": "ea6679e74c39a64985aa798e4a6a975a96f7f26d41e3190fd94ef2fe951dd244",
+    "historyFileModified": false
+  },
+  "genericQaRuntimeCapabilityCoveredIds": [
+    24,
+    25,
+    27,
+    39,
+    78,
+    126,
+    127,
+    128,
+    129,
+    130,
+    136,
+    1020,
+    1021,
+    1024,
+    1062,
+    1064,
+    1065,
+    2148,
+    2314,
+    2315,
+    2343,
+    2344,
+    2345,
+    2359,
+    2360,
+    2457,
+    2458
+  ],
+  "genericQaRuntimeCapabilityAllObserved": true,
+  "historicalObservedOutsideCurrentGenericCapabilityIds": [
+    35,
+    36
+  ]
+}

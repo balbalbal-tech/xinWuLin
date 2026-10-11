@@ -1,0 +1,214 @@
+{
+  "receiptCount": 9,
+  "castCount": 3,
+  "casts": [
+    {
+      "Damage": 50,
+      "HpAfter": 0,
+      "HpBefore": 50,
+      "Kind": "Damage",
+      "ManaAfter": 69,
+      "ManaBefore": 70,
+      "playerHpAfter": 3000,
+      "playerHpBefore": 3000,
+      "skillId": 2343,
+      "staminaAfter": 99,
+      "staminaBefore": 100
+    },
+    {
+      "Damage": 0,
+      "HpAfter": 104,
+      "HpBefore": 104,
+      "Kind": "Miss",
+      "ManaAfter": 68,
+      "ManaBefore": 69,
+      "playerHpAfter": 2999,
+      "playerHpBefore": 3000,
+      "skillId": 2344,
+      "staminaAfter": 98,
+      "staminaBefore": 99
+    },
+    {
+      "Damage": 372,
+      "HpAfter": 2043,
+      "HpBefore": 2415,
+      "Kind": "Damage",
+      "ManaAfter": 67,
+      "ManaBefore": 68,
+      "playerHpAfter": 2998,
+      "playerHpBefore": 2999,
+      "skillId": 2345,
+      "staminaAfter": 97,
+      "staminaBefore": 98
+    }
+  ],
+  "routeMoveCount": 3,
+  "expectedBusinessMutations": 12,
+  "skillIds": [
+    2343,
+    2344,
+    2345
+  ],
+  "slotIndices": [
+    0,
+    1,
+    2
+  ],
+  "declaredRouteSteps": [
+    {
+      "AnchorModel": "monster_10025",
+      "BeforeSkillId": 2343,
+      "Kind": "approach"
+    },
+    {
+      "AnchorModel": "monster_10026",
+      "BeforeSkillId": 2344,
+      "Kind": "approach"
+    },
+    {
+      "AnchorModel": "monster_10027",
+      "BeforeSkillId": 2345,
+      "Kind": "approach"
+    }
+  ],
+  "actual_read_bytes_sha256": {
+    "batch_manifest": "3ba09a3fd5bef5159641538baf1f78104daeed2da0d6690f9622f74424f8b776",
+    "client_result": "06802fd096f387d60abc2c300d6d219f3b7fc22ba0d705f2188db698f2c94d6f",
+    "controller": "9710bf5af873769231815d9a997af97e51767d19ba275d05fc0b5aa7472d46d3",
+    "coverage_data": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "coverage_index": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+    "fences": "ee5ced33b11fb6ab8d387148832b0b29646e77f808a2b4e88bd4576dad07e263",
+    "gestures": "5c0e352fa192fe3240ca2e423edf546ff5d067a180e6754e2f7eb000c5a8a50f",
+    "item_catalog": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+    "save": "9a3d49d6058d3ca1b57d1d84208c94e71f2c8fb5b9cc5a17c200c167043acade"
+  },
+  "inventoryInstances": 49,
+  "occupiedBagSlots": 44,
+  "equippedItems": 5,
+  "freeBagSlots": 20,
+  "potionQuantities": [
+    990,
+    990,
+    990
+  ],
+  "potionUses": 0,
+  "equippedWeaponType": 2,
+  "postGrantItemMutations": 0,
+  "declaredWeaponTransitionOnly": true,
+  "bladeSwordLocationSwapOnly": false,
+  "oneFieldVisit": true,
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "staminaEvidence": "actual Client Saved observations plus pinned source rules; no stamina event field",
+  "visualEventAudit": null,
+  "full_combat_ledger_replayed": false,
+  "intent_digest_recomputed": false,
+  "cold_reconnect": false,
+  "businessMutationScope": "test combat phase only:9 CombatTest commands+3 Move; registration/character/session actions excluded",
+  "actualDeclaredWeapon": {
+    "genre": 0,
+    "detail": 2,
+    "particular": 14219,
+    "equipmentSlot": 2
+  },
+  "weaponTransition": "none",
+  "weaponConfirmedSavedBeforeCasts": true,
+  "allGestureRows": 142,
+  "gestureCapacity": 220,
+  "actualHudDownCount": 3,
+  "criticalPhysicalDowns": 6,
+  "conditionalTargetSelectionDowns": 3,
+  "nineActualBufferIdentityStable": true,
+  "actualAdmissionSha256": "e734abbe923963322f4964e45acc82eaff3935df03d775a88bf24a80116bafae",
+  "declaredUnboundVisualWatermarksObserved": true,
+  "originalActionFxBound": false,
+  "newOriginalVisualPlaybackObserved": false,
+  "perSkillControlAndIconEvidence": [
+    {
+      "skillId": 2343,
+      "Level": 1,
+      "SlotIndex": 0,
+      "TargetModel": "monster_10025",
+      "Presentation": "receipt-watermark-only",
+      "Range": 6,
+      "sourceCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+      "authoritativeSavedCast": true,
+      "authoritativeResourceAndImpactMeasured": true,
+      "originalControlAndIconBound": true,
+      "originalControlBound": true,
+      "originalIconDisplayBound": true,
+      "iconDisplayPolicy": "ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN",
+      "iconKey": "UI_Skill:luo_lei",
+      "nativeCanonicalTargetReconciled": true,
+      "originalPresentation": "unbound-watermark-only",
+      "oneActualAttempt": true
+    },
+    {
+      "skillId": 2344,
+      "Level": 1,
+      "SlotIndex": 1,
+      "TargetModel": "monster_10026",
+      "Presentation": "receipt-watermark-only",
+      "Range": 6,
+      "sourceCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+      "authoritativeSavedCast": true,
+      "authoritativeResourceAndImpactMeasured": true,
+      "originalControlAndIconBound": true,
+      "originalControlBound": true,
+      "originalIconDisplayBound": true,
+      "iconDisplayPolicy": "ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN",
+      "iconKey": "UI_Skill:xuan_feng",
+      "nativeCanonicalTargetReconciled": true,
+      "originalPresentation": "unbound-watermark-only",
+      "oneActualAttempt": true
+    },
+    {
+      "skillId": 2345,
+      "Level": 1,
+      "SlotIndex": 2,
+      "TargetModel": "monster_10027",
+      "Presentation": "receipt-watermark-only",
+      "Range": 6,
+      "sourceCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+      "authoritativeSavedCast": true,
+      "authoritativeResourceAndImpactMeasured": true,
+      "originalControlAndIconBound": true,
+      "originalControlBound": true,
+      "originalIconDisplayBound": true,
+      "iconDisplayPolicy": "ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN",
+      "iconKey": "UI_Skill:feng_lei_zhou",
+      "nativeCanonicalTargetReconciled": true,
+      "originalPresentation": "unbound-watermark-only",
+      "oneActualAttempt": true
+    }
+  ],
+  "actualPerSkillIconPolicyLabels": {
+    "2343": [
+      "icon_policy_matches_bound_source_crosswalk_2343",
+      "learned_row_exact_admitted_icon_policy_2343",
+      "unmapped_row_explicit_generic_notice_2343",
+      "selected_skill_has_exact_admitted_icon_policy_2343",
+      "unmapped_detail_does_not_claim_dedicated_icon_2343",
+      "original_hud_exact_admitted_icon_policy_2343",
+      "unmapped_hud_preserves_explicit_generic_notice_2343"
+    ],
+    "2344": [
+      "icon_policy_matches_bound_source_crosswalk_2344",
+      "learned_row_exact_admitted_icon_policy_2344",
+      "unmapped_row_explicit_generic_notice_2344",
+      "selected_skill_has_exact_admitted_icon_policy_2344",
+      "unmapped_detail_does_not_claim_dedicated_icon_2344",
+      "original_hud_exact_admitted_icon_policy_2344",
+      "unmapped_hud_preserves_explicit_generic_notice_2344"
+    ],
+    "2345": [
+      "icon_policy_matches_bound_source_crosswalk_2345",
+      "learned_row_exact_admitted_icon_policy_2345",
+      "unmapped_row_explicit_generic_notice_2345",
+      "selected_skill_has_exact_admitted_icon_policy_2345",
+      "unmapped_detail_does_not_claim_dedicated_icon_2345",
+      "original_hud_exact_admitted_icon_policy_2345",
+      "unmapped_hud_preserves_explicit_generic_notice_2345"
+    ]
+  },
+  "eachIconPolicyLabelOccurrences": 1
+}
