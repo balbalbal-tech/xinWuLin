@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Jianxia2.Client.QA;
-if(args.Length!=3)throw new ArgumentException("COVERAGE_INDEX COVERAGE_JSON ITEM_CATALOG");
+if(args.Length!=4)throw new ArgumentException("COVERAGE_INDEX COVERAGE_JSON ITEM_CATALOG WUDANG_MANIFEST");
 byte[] index=File.ReadAllBytes(args[0]),coverage=File.ReadAllBytes(args[1]),items=File.ReadAllBytes(args[2]);
 using var catalogue=JsonDocument.Parse(coverage);
 var all=catalogue.RootElement.GetProperty("rows").EnumerateArray().ToArray();
@@ -124,7 +124,7 @@ foreach(var row in admitted.Where(x=>!CombatTestSkillBatchStrategy.RegisteredSki
     try{CombatTestSkillBatchStrategy.Require(parsed);}catch(InvalidDataException){denied=true;}
     Check(denied,"unregistered_runtime_strategy_rejected_before_controller_"+id);
 }
-Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,1062,1064,1065,2148,2359,2360,2457,2458}),"runtime_finite_fifteen_cohort_not_source136");
+Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,128,129,130,1062,1064,1065,2148,2359,2360,2457,2458}),"runtime_finite_eighteen_cohort_not_source136");
 foreach(int id in CombatTestSkillBatchStrategy.SabreSkillIds)
 {
     var single=Load(Make([id]));CombatTestSkillBatchStrategy.Require(single);
@@ -192,4 +192,45 @@ try
     Check(absent,"bound_manifest_removed_is_fail_closed");
 }
 finally{Directory.Delete(temp,true);}
-Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks=checks.Count,assertions=checks,registeredProxyRows=136,syntheticManifestInputs=true,businessMutationApiPresent=false,realHost=false,realUi=false,policy=CombatTestSkillBatchManifest.RegisteredPolicy}));
+// The old finite15 implementation is preserved in a test-only class-name copy.
+Check(BaselineFinite15Strategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,1062,1064,1065,2148,2359,2360,2457,2458}),"baseline_finite15_exact_identity");
+Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.Except(BaselineFinite15Strategy.RegisteredSkillIds).SequenceEqual(new[]{128,129,130})&&
+    !BaselineFinite15Strategy.RegisteredSkillIds.Except(CombatTestSkillBatchStrategy.RegisteredSkillIds).Any()&&
+    CombatTestSkillBatchStrategy.SabreSkillIds.SequenceEqual(BaselineFinite15Strategy.SabreSkillIds)&&
+    CombatTestSkillBatchStrategy.SwordSkillIds.SequenceEqual(new[]{78,126,127,128,129,130}),"finite18_adds_only_three_sword_roots");
+foreach(int id in new[]{128,129,130})
+{
+    bool denied=false;try{BaselineFinite15Strategy.Require(Load(Make([id])));}catch(InvalidDataException e){denied=e.Message=="skill_batch_strategy_skill_target_or_presentation_not_registered";}
+    Check(denied,"baseline_finite15_rejects_new_root_"+id);
+}
+string[] wudangKeys=["UI_Skill:wei_yang_jian_fa","UI_Skill:rou_yun_jian_fa","UI_Skill:lie_yan_jian_fa"];
+foreach(int id in new[]{128,129,130})
+{
+    var parsed=Load(Make([id]));CombatTestSkillBatchStrategy.Require(parsed);var skill=parsed.Skills.Single();
+    Check(skill.SkillId==id&&skill.Level==1&&skill.FactionId==13&&skill.RouteId==14&&skill.SourceMaxLevel==8&&skill.WeaponMask==4&&skill.Range==6f&&
+        skill.Presentation=="receipt-watermark-only"&&skill.IconStatus=="ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN"&&skill.IconKey==wudangKeys[id-128]&&
+        parsed.Weapon is{Action:"none",EffectiveWeaponType:2},"finite18_actual_source_sword_range_icon_"+id);
+}
+foreach(int child in new[]{252,253,254})
+{
+    var requested=Make([128]);requested["skills"]![0]!["skillId"]=child;requested["routeSteps"]![0]!["beforeSkillId"]=child;
+    bool denied=false;try{Load(requested);}catch(InvalidDataException e){denied=e.Message=="skill_batch_manifest_unregistered_skill_level_slot_or_target";}
+    Check(denied&&!CombatTestSkillBatchStrategy.RegisteredSkillIds.Contains(child),"derived_child_not_root_admitted_"+child);
+}
+foreach(int id in new[]{128,129,130})
+{
+    var requested=Make([id]);requested["weaponTransition"]=new JsonObject{["action"]="equip",["genre"]=0,["detail"]=3,["particular"]=2219,["equipmentSlot"]=2};
+    ((JsonArray)requested["orderedActions"]!).Insert(5,"equip");RejectStrategy("new_sword_root_rejects_sabre_"+id,requested);
+}
+var actualWudang=CombatTestSkillBatchManifest.LoadFiles(args[3],args[0],args[1],args[2]);
+Check(actualWudang.ManifestSha256=="ab0666585cc09f1588a63914d1fc0dde6a2e6ba211e1b212cf7592cbd1fae527","actual_wudang_manifest_exact_buffer_identity");
+Check(actualWudang.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(128,1,0),(129,1,1),(130,1,2)}),"actual_wudang_manifest_exact_ids_levels_slots");
+Check(actualWudang.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_wudang_manifest_default_sword_none");
+Check(actualWudang.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&
+    actualWudang.ExpectedBusinessMutations==12&&actualWudang.RouteSteps.SequenceEqual(new[]{new CombatTestBatchRouteStep(128,"monster_10025","approach"),new CombatTestBatchRouteStep(129,"monster_10026","approach"),new CombatTestBatchRouteStep(130,"monster_10027","approach")}),"actual_wudang_manifest_nine_commands_three_saved_routes");
+Check(actualWudang.Skills.Select(x=>x.IconKey).SequenceEqual(wudangKeys)&&actualWudang.Skills.All(x=>x.WeaponMask==4&&x.Range==6f&&x.Presentation=="receipt-watermark-only"),"actual_wudang_manifest_source_range_and_dedicated_icons");
+actualWudang.VerifyFrozenInputs();Check(true,"actual_wudang_manifest_all_four_buffers_remain_frozen");
+bool oldTripleDenied=false;try{BaselineFinite15Strategy.Require(actualWudang);}catch(InvalidDataException e){oldTripleDenied=e.Message=="skill_batch_strategy_skill_target_or_presentation_not_registered";}
+Check(oldTripleDenied,"actual_wudang_manifest_rejected_by_baseline_finite15");
+CombatTestSkillBatchStrategy.Require(actualWudang);Check(true,"actual_wudang_manifest_admitted_by_finite18");
+Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks=checks.Count,assertions=checks,registeredProxyRows=136,runtimeSupportedSkillIds=CombatTestSkillBatchStrategy.RegisteredSkillIds,syntheticManifestInputs=true,actualManifestInputs=actualWudang.Inputs,actualManifestSha256=actualWudang.ManifestSha256,businessMutationApiPresent=false,realHost=false,realUi=false,policy=CombatTestSkillBatchManifest.RegisteredPolicy}));

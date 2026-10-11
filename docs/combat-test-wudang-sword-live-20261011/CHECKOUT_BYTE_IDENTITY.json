@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": "Linux Git core.autocrlf=true isolated index and checkout byte-identity test",
+  "testedUtc": "2026-10-11T20:41:28.098968+00:00",
+  "gitVersion": "git version 2.52.0",
+  "baseCommit": "c9df0d3c351422a4786be0b9a4bd9d372f457a0d",
+  "baseAttributes": {
+    "bytes": 52697,
+    "sha256": "5746d739a03aeb634dc0e87b6620aadb640c89343831172b00a73199e68b5748",
+    "gitBlobSha1": "5ee3bc6162c33d2f363ba158f2065f06d2cc56f3"
+  },
+  "candidateAttributes": {
+    "bytes": 52775,
+    "sha256": "a12b07e8773ca9cd84e2615ef18cf287d32d689b389593a072efa49e0c04d609",
+    "gitBlobSha1": "7559ff8cbf7491e7ca055ba6a62756ff8cda16bc"
+  },
+  "exactOneRuleAppended": true,
+  "originalAttributesPrefixPreserved": true,
+  "allPriorExactRulesChecked": 748,
+  "nonTargetControls": [
+    "tests/CombatTestSkillBatchManifest/manifests/non-target.json",
+    "tests/CombatTestSkillBatchManifest/Program.cs",
+    "client/QA/NonTarget.cs"
+  ],
+  "nonTargetRulesUnchanged": true,
+  "controlCheckoutCrlfObserved": true,
+  "files": [
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/wudang-sword-three.json",
+      "bytes": 1576,
+      "sha256": "ab0666585cc09f1588a63914d1fc0dde6a2e6ba211e1b212cf7592cbd1fae527",
+      "gitBlobSha1": "2c7da319898e754a69f2a230f3806d0fd8869760",
+      "indexBlob": "2c7da319898e754a69f2a230f3806d0fd8869760",
+      "checkoutSha256": "ab0666585cc09f1588a63914d1fc0dde6a2e6ba211e1b212cf7592cbd1fae527"
+    }
+  ],
+  "hashGateRoles": {
+    "runtimeManifestRawHash": [
+      "tests/CombatTestSkillBatchManifest/manifests/wudang-sword-three.json"
+    ]
+  },
+  "windowsOsRun": false,
+  "gameRuntimeRunByThisTest": false,
+  "remoteGitWritten": false,
+  "passed": true
+}
