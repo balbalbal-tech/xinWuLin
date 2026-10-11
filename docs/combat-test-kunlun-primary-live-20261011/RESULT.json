@@ -1,0 +1,78 @@
+{
+  "schema": "actual-kunlun-primary-three-public-v1",
+  "status": "PASS",
+  "skillIds": [
+    1020,
+    1021,
+    1024
+  ],
+  "actualGameChecks": 972,
+  "independentReadonlyChecks": 191,
+  "independentReadonlyReviewSha256": "4808e528bf59b5e31b787acefa1a1d5b9e61eb499ec53a77e2f75bed5145ecc1",
+  "checkCountsAddedTogether": false,
+  "combatTestReceipts": 9,
+  "ordinaryMoveRequests": 3,
+  "battlePhaseMutations": 12,
+  "businessMutationScope": "test combat phase only:9 CombatTest commands+3 Move; registration/character/session actions excluded",
+  "newSave": true,
+  "oneActualCastPerDeclaredSkill": true,
+  "repeatOnMissOrUnknown": false,
+  "hostExitCode": 0,
+  "clientExitCode": 0,
+  "naturalOwnedProcessRelease": true,
+  "releasedUtc": "2026-10-11T22:45:16.894153+00:00",
+  "totalDurationSeconds": 289.1778301519953,
+  "nativeLiveSeconds": 126.4535412240075,
+  "stages": [
+    {
+      "name": "host-metadata-before",
+      "status": "PASS",
+      "seconds": 1.9970540220092516,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-before",
+      "status": "PASS",
+      "seconds": 1.6909361760044703,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "native-live",
+      "status": "PASS",
+      "seconds": 126.4535412240075,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "durable-save-readback",
+      "status": "PASS",
+      "seconds": 1.2716726299986476,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-after",
+      "status": "PASS",
+      "seconds": 1.8277943909924943,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "host-metadata-after",
+      "status": "PASS",
+      "seconds": 2.1784959720098414,
+      "naturalReleaseBeforeCleanup": true
+    }
+  ],
+  "originalActionFxBound": false,
+  "normalReturnLogout": true,
+  "ownedQaTreeFreed": true,
+  "ownedQaTreeFreedScope": [
+    "Main",
+    "Adventure",
+    "Station",
+    "Ui"
+  ],
+  "individualViewsFreedObserved": false,
+  "actualPixels": false,
+  "audibilityTested": false,
+  "sourceCoordinatorResultAndReleaseSha256": "17e5853d8e57ed5a8fc805cc472bccdd3fa81d156b433f571ee67c36ef1e5f3c",
+  "rawClientResultSha256": "68a9b290d198e0b8a83e3cde8bded8043b316504256b64e930680cfdcfe151d3"
+}

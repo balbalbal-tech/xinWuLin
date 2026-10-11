@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "scope": "Linux Git core.autocrlf=true isolated index and checkout byte-identity test",
+  "testedUtc": "2026-10-11T22:18:37.594975+00:00",
+  "gitVersion": "git version 2.52.0",
+  "baseCommit": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+  "baseAttributes": {
+    "bytes": 52850,
+    "sha256": "05bbbe5059a2e11c767ff8fa6f9da7d6c3e546c861611adff3aa08dcf1188f7e",
+    "gitBlobSha1": "5a7eb990c53d3260a64d05b5517c9da021f51053"
+  },
+  "candidateAttributes": {
+    "bytes": 53011,
+    "sha256": "f6bb9865680005a3391f05e264abf09b8bd5df398d5d0855f5dc906bde420cfc",
+    "gitBlobSha1": "ec906e67b9c96b88deb64eccdf3b9bb26bd268cc"
+  },
+  "exactTwoRulesAppended": true,
+  "originalAttributesPrefixPreserved": true,
+  "allPriorExactRulesChecked": 750,
+  "nonTargetControls": [
+    "tests/CombatTestSkillBatchManifest/manifests/non-target.json",
+    "tests/CombatTestSkillBatchManifest/Program.cs",
+    "client/QA/NonTarget.cs"
+  ],
+  "nonTargetRulesUnchanged": true,
+  "controlCheckoutCrlfObserved": true,
+  "files": [
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/kunlun-primary-three.json",
+      "bytes": 1582,
+      "sha256": "7f2010bd84323750d2011dc291a778fe08e5af656161c138beb578193cdd0b2f",
+      "gitBlobSha1": "307ed3711740062d1faafef0eaf82b0696f5b4d5",
+      "indexBlob": "307ed3711740062d1faafef0eaf82b0696f5b4d5",
+      "checkoutSha256": "7f2010bd84323750d2011dc291a778fe08e5af656161c138beb578193cdd0b2f"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/kunlun-advanced-three.json",
+      "bytes": 1582,
+      "sha256": "3ba09a3fd5bef5159641538baf1f78104daeed2da0d6690f9622f74424f8b776",
+      "gitBlobSha1": "415e2ed4c954ac3c19de320535c9d7e6fce6a52b",
+      "indexBlob": "415e2ed4c954ac3c19de320535c9d7e6fce6a52b",
+      "checkoutSha256": "3ba09a3fd5bef5159641538baf1f78104daeed2da0d6690f9622f74424f8b776"
+    }
+  ],
+  "hashGateRoles": {
+    "runtimeManifestRawHash": [
+      "tests/CombatTestSkillBatchManifest/manifests/kunlun-primary-three.json",
+      "tests/CombatTestSkillBatchManifest/manifests/kunlun-advanced-three.json"
+    ]
+  },
+  "windowsOsRun": false,
+  "gameRuntimeRunByThisTest": false,
+  "remoteGitWritten": false,
+  "passed": true
+}

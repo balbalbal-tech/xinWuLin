@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Jianxia2.Client.QA;
-if(args.Length!=5)throw new ArgumentException("COVERAGE_INDEX COVERAGE_JSON ITEM_CATALOG WUDANG_MANIFEST QI_MANIFEST");
+if(args.Length!=7)throw new ArgumentException("COVERAGE_INDEX COVERAGE_JSON ITEM_CATALOG WUDANG_MANIFEST QI_MANIFEST KUNLUN_PRIMARY_MANIFEST KUNLUN_ADVANCED_MANIFEST");
 byte[] index=File.ReadAllBytes(args[0]),coverage=File.ReadAllBytes(args[1]),items=File.ReadAllBytes(args[2]);
 using var catalogue=JsonDocument.Parse(coverage);
 var all=catalogue.RootElement.GetProperty("rows").EnumerateArray().ToArray();
@@ -124,7 +124,7 @@ foreach(var row in admitted.Where(x=>!CombatTestSkillBatchStrategy.RegisteredSki
     try{CombatTestSkillBatchStrategy.Require(parsed);}catch(InvalidDataException){denied=true;}
     Check(denied,"unregistered_runtime_strategy_rejected_before_controller_"+id);
 }
-Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,128,129,130,136,1062,1064,1065,2148,2314,2315,2359,2360,2457,2458}),"runtime_finite_twenty_one_cohort_not_source136");
+Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,128,129,130,136,1020,1021,1024,1062,1064,1065,2148,2314,2315,2343,2344,2345,2359,2360,2457,2458}),"runtime_finite_twenty_seven_cohort_not_source136");
 foreach(int id in CombatTestSkillBatchStrategy.SabreSkillIds)
 {
     var single=Load(Make([id]));CombatTestSkillBatchStrategy.Require(single);
@@ -235,10 +235,10 @@ Check(oldTripleDenied,"actual_wudang_manifest_rejected_by_baseline_finite15");
 BaselineFinite18Strategy.Require(actualWudang);Check(true,"actual_wudang_manifest_admitted_by_finite18");
 // Finite21 adds exactly three source roots; old18 is compiled as an exact test-only copy.
 Check(BaselineFinite18Strategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,128,129,130,1062,1064,1065,2148,2359,2360,2457,2458}),"baseline_finite18_exact_identity");
-Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.Except(BaselineFinite18Strategy.RegisteredSkillIds).SequenceEqual(new[]{136,2314,2315})&&
-    !BaselineFinite18Strategy.RegisteredSkillIds.Except(CombatTestSkillBatchStrategy.RegisteredSkillIds).Any()&&
-    CombatTestSkillBatchStrategy.SabreSkillIds.SequenceEqual(BaselineFinite18Strategy.SabreSkillIds)&&
-    CombatTestSkillBatchStrategy.SwordSkillIds.SequenceEqual(new[]{78,126,127,128,129,130,136,2314,2315}),"finite21_adds_only_three_qi_roots");
+Check(BaselineFinite21Strategy.RegisteredSkillIds.Except(BaselineFinite18Strategy.RegisteredSkillIds).SequenceEqual(new[]{136,2314,2315})&&
+    !BaselineFinite18Strategy.RegisteredSkillIds.Except(BaselineFinite21Strategy.RegisteredSkillIds).Any()&&
+    BaselineFinite21Strategy.SabreSkillIds.SequenceEqual(BaselineFinite18Strategy.SabreSkillIds)&&
+    BaselineFinite21Strategy.SwordSkillIds.SequenceEqual(new[]{78,126,127,128,129,130,136,2314,2315}),"finite21_adds_only_three_qi_roots");
 foreach(int id in new[]{136,2314,2315})
 {
     bool denied=false;try{BaselineFinite18Strategy.Require(Load(Make([id])));}catch(InvalidDataException e){denied=e.Message=="skill_batch_strategy_skill_target_or_presentation_not_registered";}
@@ -274,6 +274,63 @@ Check(actualQi.Skills.Select(x=>x.IconKey).SequenceEqual(qiKeys)&&actualQi.Skill
 actualQi.VerifyFrozenInputs();actualWudang.VerifyFrozenInputs();Check(true,"actual_qi_manifest_all_source_buffers_remain_frozen");
 bool priorTripleDenied=false;try{BaselineFinite18Strategy.Require(actualQi);}catch(InvalidDataException e){priorTripleDenied=e.Message=="skill_batch_strategy_skill_target_or_presentation_not_registered";}
 Check(priorTripleDenied,"actual_qi_manifest_rejected_by_baseline_finite18");
-CombatTestSkillBatchStrategy.Require(actualQi);Check(true,"actual_qi_manifest_admitted_by_finite21");
-CombatTestSkillBatchStrategy.Require(actualWudang);Check(true,"prior_wudang_manifest_retained_by_finite21");
-Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks=checks.Count,assertions=checks,registeredProxyRows=136,runtimeSupportedSkillIds=CombatTestSkillBatchStrategy.RegisteredSkillIds,syntheticManifestInputs=true,actualManifestInputs=actualQi.Inputs,actualManifestSha256=actualQi.ManifestSha256,priorActualManifestInputs=actualWudang.Inputs,priorActualManifestSha256=actualWudang.ManifestSha256,businessMutationApiPresent=false,realHost=false,realUi=false,policy=CombatTestSkillBatchManifest.RegisteredPolicy}));
+BaselineFinite21Strategy.Require(actualQi);Check(true,"actual_qi_manifest_admitted_by_finite21");
+BaselineFinite21Strategy.Require(actualWudang);Check(true,"prior_wudang_manifest_retained_by_finite21");
+// Finite27 adds six Kunlun source roots in two bounded three-skill manifests.
+Check(BaselineFinite21Strategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,128,129,130,136,1062,1064,1065,2148,2314,2315,2359,2360,2457,2458}),"baseline_finite21_exact_identity");
+Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.Except(BaselineFinite21Strategy.RegisteredSkillIds).SequenceEqual(new[]{1020,1021,1024,2343,2344,2345})&&
+    !BaselineFinite21Strategy.RegisteredSkillIds.Except(CombatTestSkillBatchStrategy.RegisteredSkillIds).Any()&&
+    CombatTestSkillBatchStrategy.SabreSkillIds.SequenceEqual(BaselineFinite21Strategy.SabreSkillIds)&&
+    CombatTestSkillBatchStrategy.SwordSkillIds.SequenceEqual(new[]{78,126,127,128,129,130,136,1020,1021,1024,2314,2315,2343,2344,2345}),"finite27_adds_only_six_kunlun_roots");
+foreach(int id in new[]{1020,1021,1024,2343,2344,2345})
+{
+    bool denied=false;try{BaselineFinite21Strategy.Require(Load(Make([id])));}catch(InvalidDataException e){denied=e.Message=="skill_batch_strategy_skill_target_or_presentation_not_registered";}
+    Check(denied,"baseline_finite21_rejects_kunlun_root_"+id);
+}
+int[] kunlunIds=[1020,1021,1024,2343,2344,2345];int[] kunlunMaxLevels=[7,7,6,1,1,1];
+string[] kunlunKeys=["UI_Skill:tian_lei_fu","UI_Skill:bing_feng_jue","UI_Skill:hong_lei_fu","UI_Skill:luo_lei","UI_Skill:xuan_feng","UI_Skill:feng_lei_zhou"];
+foreach(int id in kunlunIds)
+{
+    var parsed=Load(Make([id]));CombatTestSkillBatchStrategy.Require(parsed);var skill=parsed.Skills.Single();int at=Array.IndexOf(kunlunIds,id);
+    Check(skill.SkillId==id&&skill.Level==1&&skill.FactionId==22&&skill.RouteId==23&&skill.SourceMaxLevel==kunlunMaxLevels[at]&&skill.WeaponMask==4&&skill.Range==6f&&
+        skill.Presentation=="receipt-watermark-only"&&skill.IconStatus=="ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN"&&skill.IconKey==kunlunKeys[at]&&
+        parsed.Weapon is{Action:"none",EffectiveWeaponType:2},"finite27_kunlun_source_range_icon_"+id);
+}
+foreach(int child in new[]{1035,1036,1039,2346,2347,2348,2349})
+{
+    var requested=Make([1020]);requested["skills"]![0]!["skillId"]=child;requested["routeSteps"]![0]!["beforeSkillId"]=child;
+    bool denied=false;try{Load(requested);}catch(InvalidDataException e){denied=e.Message=="skill_batch_manifest_unregistered_skill_level_slot_or_target";}
+    Check(denied&&!CombatTestSkillBatchStrategy.RegisteredSkillIds.Contains(child),"kunlun_transitive_child_not_root_admitted_"+child);
+}
+foreach(int id in kunlunIds)
+{
+    var requested=Make([id]);requested["weaponTransition"]=new JsonObject{["action"]="equip",["genre"]=0,["detail"]=3,["particular"]=2219,["equipmentSlot"]=2};
+    ((JsonArray)requested["orderedActions"]!).Insert(5,"equip");RejectStrategy("kunlun_root_rejects_sabre_"+id,requested);
+}
+var actualKunlunPrimary=CombatTestSkillBatchManifest.LoadFiles(args[5],args[0],args[1],args[2]);
+Check(actualKunlunPrimary.ManifestSha256=="7f2010bd84323750d2011dc291a778fe08e5af656161c138beb578193cdd0b2f","actual_kunlun_primary_manifest_exact_buffer_identity");
+Check(actualKunlunPrimary.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(1020,1,0),(1021,1,1),(1024,1,2)}),"actual_kunlun_primary_manifest_exact_ids_levels_slots");
+Check(actualKunlunPrimary.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_kunlun_primary_manifest_default_sword_none");
+Check(actualKunlunPrimary.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&
+    actualKunlunPrimary.ExpectedBusinessMutations==12&&actualKunlunPrimary.RouteSteps.SequenceEqual(new[]{new CombatTestBatchRouteStep(1020,"monster_10025","approach"),new CombatTestBatchRouteStep(1021,"monster_10026","approach"),new CombatTestBatchRouteStep(1024,"monster_10027","approach")}),"actual_kunlun_primary_manifest_nine_commands_three_saved_routes");
+Check(actualKunlunPrimary.Skills.Select(x=>x.IconKey).SequenceEqual(kunlunKeys.Take(3))&&actualKunlunPrimary.Skills.All(x=>x.WeaponMask==4&&x.Range==6f&&x.Presentation=="receipt-watermark-only"),"actual_kunlun_primary_manifest_source_range_and_dedicated_icons");
+actualKunlunPrimary.VerifyFrozenInputs();Check(true,"actual_kunlun_primary_manifest_all_four_buffers_remain_frozen");
+bool primaryDenied=false;try{BaselineFinite21Strategy.Require(actualKunlunPrimary);}catch(InvalidDataException e){primaryDenied=e.Message=="skill_batch_strategy_skill_target_or_presentation_not_registered";}
+Check(primaryDenied,"actual_kunlun_primary_manifest_rejected_by_baseline_finite21");
+CombatTestSkillBatchStrategy.Require(actualKunlunPrimary);Check(true,"actual_kunlun_primary_manifest_admitted_by_finite27");
+var actualKunlunAdvanced=CombatTestSkillBatchManifest.LoadFiles(args[6],args[0],args[1],args[2]);
+Check(actualKunlunAdvanced.ManifestSha256=="3ba09a3fd5bef5159641538baf1f78104daeed2da0d6690f9622f74424f8b776","actual_kunlun_advanced_manifest_exact_buffer_identity");
+Check(actualKunlunAdvanced.Skills.Select(x=>(x.SkillId,x.Level,x.SlotIndex)).SequenceEqual(new[]{(2343,1,0),(2344,1,1),(2345,1,2)}),"actual_kunlun_advanced_manifest_exact_ids_levels_slots");
+Check(actualKunlunAdvanced.Weapon is{Action:"none",Genre:0,Detail:0,Particular:0,EquipmentSlot:2,EffectiveWeaponType:2},"actual_kunlun_advanced_manifest_default_sword_none");
+Check(actualKunlunAdvanced.OrderedActions.SequenceEqual(new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","travel-out","cast-skill","cast-skill","cast-skill","travel-return"})&&
+    actualKunlunAdvanced.ExpectedBusinessMutations==12&&actualKunlunAdvanced.RouteSteps.SequenceEqual(new[]{new CombatTestBatchRouteStep(2343,"monster_10025","approach"),new CombatTestBatchRouteStep(2344,"monster_10026","approach"),new CombatTestBatchRouteStep(2345,"monster_10027","approach")}),"actual_kunlun_advanced_manifest_nine_commands_three_saved_routes");
+Check(actualKunlunAdvanced.Skills.Select(x=>x.IconKey).SequenceEqual(kunlunKeys.Skip(3))&&actualKunlunAdvanced.Skills.All(x=>x.WeaponMask==4&&x.Range==6f&&x.Presentation=="receipt-watermark-only"),"actual_kunlun_advanced_manifest_source_range_and_dedicated_icons");
+actualKunlunAdvanced.VerifyFrozenInputs();Check(true,"actual_kunlun_advanced_manifest_all_four_buffers_remain_frozen");
+bool advancedDenied=false;try{BaselineFinite21Strategy.Require(actualKunlunAdvanced);}catch(InvalidDataException e){advancedDenied=e.Message=="skill_batch_strategy_skill_target_or_presentation_not_registered";}
+Check(advancedDenied,"actual_kunlun_advanced_manifest_rejected_by_baseline_finite21");
+CombatTestSkillBatchStrategy.Require(actualKunlunAdvanced);Check(true,"actual_kunlun_advanced_manifest_admitted_by_finite27");
+Check(actualKunlunPrimary.Inputs.Skip(1).SequenceEqual(actualKunlunAdvanced.Inputs.Skip(1))&&actualKunlunPrimary.Inputs.Skip(1).SequenceEqual(actualQi.Inputs.Skip(1))&&actualKunlunPrimary.Inputs.Skip(1).SequenceEqual(actualWudang.Inputs.Skip(1)),"four_actual_manifests_share_exact_three_source_buffers");
+actualKunlunPrimary.VerifyFrozenInputs();actualKunlunAdvanced.VerifyFrozenInputs();actualQi.VerifyFrozenInputs();actualWudang.VerifyFrozenInputs();Check(true,"four_actual_manifest_buffers_unchanged_at_end");
+CombatTestSkillBatchStrategy.Require(actualQi);Check(true,"prior_qi_manifest_retained_by_finite27");
+CombatTestSkillBatchStrategy.Require(actualWudang);Check(true,"prior_wudang_manifest_retained_by_finite27");
+Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks=checks.Count,assertions=checks,registeredProxyRows=136,runtimeSupportedSkillIds=CombatTestSkillBatchStrategy.RegisteredSkillIds,syntheticManifestInputs=true,actualManifestInputs=actualQi.Inputs,actualManifestSha256=actualQi.ManifestSha256,priorActualManifestInputs=actualWudang.Inputs,priorActualManifestSha256=actualWudang.ManifestSha256,newManifestInputs=new[]{actualKunlunPrimary.Inputs,actualKunlunAdvanced.Inputs},newManifestSha256=new[]{actualKunlunPrimary.ManifestSha256,actualKunlunAdvanced.ManifestSha256},businessMutationApiPresent=false,realHost=false,realUi=false,policy=CombatTestSkillBatchManifest.RegisteredPolicy}));

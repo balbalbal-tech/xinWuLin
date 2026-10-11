@@ -1,0 +1,203 @@
+{
+  "liveSourceBindingsSha256": "befb12ef436f521237d83921aea78abb3d0da525e6fa0a3a1d8ac1390e2946a8",
+  "liveRunnerSha256": "518f4ea239af16c71d6ba24d0541e1a6d0b977617a6d7b69f7fb95bbbadbb385",
+  "consumerSourceIndexSha256": "fd05ddae890e42820168bb90474aaa6f045a22c2a3e57efc007d931a66f13678",
+  "producerSourceSha256": "032fd3bdc9d17abb6480ae0f0751344c23ba05d34ea2d3238bd65ea6159e27d0",
+  "actualBuildSha256": "6c1a7093908c15cf0953c156b0b56a93b1e18f7fa402aa2f842af646bf54bc06",
+  "newProducer": {
+    "success": true,
+    "resultSha256": "100b04f89ce01f3cc391d51d29f1e4f41cbe58689e473d06591813b51cb5e538",
+    "pureChecks": 456,
+    "pureProject": "CombatTestSkillBatchManifest",
+    "actualAdmissionManifestSha256": "7f2010bd84323750d2011dc291a778fe08e5af656161c138beb578193cdd0b2f",
+    "admissionResultSha256": "4855186e218924c7680088effaed8c33f7937e0af8074bde4a4170631fa89d62",
+    "admissionBusinessMutations": 0,
+    "newClientCompiled": true,
+    "liveSeparateRun": true,
+    "actualPureManifestCount": 4,
+    "admissionManifests": [
+      {
+        "manifestSha256": "7f2010bd84323750d2011dc291a778fe08e5af656161c138beb578193cdd0b2f",
+        "resultSha256": "4855186e218924c7680088effaed8c33f7937e0af8074bde4a4170631fa89d62",
+        "businessMutations": 0
+      },
+      {
+        "manifestSha256": "3ba09a3fd5bef5159641538baf1f78104daeed2da0d6690f9622f74424f8b776",
+        "resultSha256": "4b8dd7c48d87a0acf0f131960f354b6dc4b3dcafa9b82ed9bec51b9cb5fe07fa",
+        "businessMutations": 0
+      }
+    ]
+  },
+  "clientDllSha256": "61e83fa02d8987d3fbbfbdc7730558ffd12625520b17e1747e527c33cdccef90",
+  "clientPdbSha256": "d015a35d561028000c8e772e0e0b259751ac60d96c389c350b511b4f1337a173",
+  "clientMvid": "1e7cca5a-dc1b-475a-8ed7-9cb506c83c47",
+  "actualLoadedMvidEqualsPe": true,
+  "loadKind": "godot-byte-loaded-mvid-verified",
+  "boundHandwrittenSources": 534,
+  "actualCompiledHandwrittenSources": 525,
+  "clientMetadataPairs": 3,
+  "metadataAssemblyNames": [
+    "CombatTestSkillBatchManifest",
+    "Jianxia2.Client",
+    "Jianxia2.Shared"
+  ],
+  "hostMetadataPairsIncludingLiveHarness": 14,
+  "ordinarySourceMainReference": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+  "publishedGS38R2SourceIncludedInNewClient": true,
+  "GS38NativeResultsRetestedByThisProducer": false,
+  "passiveV3IncludedInLiveHost": false,
+  "latestFinite27ProducerReleaseUsedForSlotOwnership": true,
+  "metadataReports": [
+    {
+      "kind": "client",
+      "report": "CombatTestSkillBatchManifest.json",
+      "sha256": "3d90dc9d07c599f746031fda79808ca4d7a590583ea3bacac40410b8b03eb5c0",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "7c8d4bec5471b04a39e0021af177ccbda548d8b519afb4241aca004df0086a93",
+      "pdbSha256": "474daceef6de29087aa061b8fbebc1d40b5251300fd05f1f1124ce84c93fe546"
+    },
+    {
+      "kind": "client",
+      "report": "Jianxia2.Client.json",
+      "sha256": "1cfc7618425c07efdeab09a21e46a0a0d937978d29fc17a077ec17984f78b323",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "61e83fa02d8987d3fbbfbdc7730558ffd12625520b17e1747e527c33cdccef90",
+      "pdbSha256": "d015a35d561028000c8e772e0e0b259751ac60d96c389c350b511b4f1337a173"
+    },
+    {
+      "kind": "client",
+      "report": "Jianxia2.Shared.json",
+      "sha256": "2837d8d86ad7150de5cc6bcae55bfae23f492da3127cdd598a37b8b97370bb79",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "a0c86bf6965470d1111d2fab6d95644c4defa79a6284f5235165bc19b22d6f65",
+      "pdbSha256": "4eeaca86584da5590288ff9084a6d9b852f7fd306186587e5ffa06c73a113fae"
+    },
+    {
+      "kind": "client",
+      "report": "RESULT.json",
+      "sha256": "ad974209fe8396f59f3f570f24058b3de54b1ba520d9e57ca782b3f6d8dedcdd",
+      "beforeAfterByteEqual": true
+    },
+    {
+      "kind": "host",
+      "report": "RESULT.json",
+      "sha256": "97feb887abf917adf89040a627a588becec681af82ad224f960df0709dd0459b",
+      "beforeAfterByteEqual": true
+    },
+    {
+      "kind": "host",
+      "report": "host-Admission1228.json",
+      "sha256": "28f60c137ef38f20c15e0a8101225b47bed7c01c13eb79e786cbdcab91d7b44c",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "0f176ca614f61101778de9206dbee0129e73cde8bd2515761b54de04467ef405",
+      "pdbSha256": "869889495b026c3e71ae1deaef8f5c84176f42116cd9f999c26fc5226cf46b6e"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.ActorInitialization.json",
+      "sha256": "a1676c67164c2228e847f2894cec0714a101f2d708ea4afb9f44bd0a1f9f39c6",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "d03903ca2fff390c18eea4f51668cd81d228e4d48865661468845857c7b96c41",
+      "pdbSha256": "2134dc7c1f049619ed85b18f4e6f8871f2249fe6a1aa83572267093321b2f37c"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.ActorSubobjects.json",
+      "sha256": "7479c65859b3bfcb41b95c342ba8bc59c020fec6310a9bdbf85eebade5fd3a70",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "8224e153c11e547556f48a87259782f0b4baaf5a17fad1b26848ab81caf8f6ca",
+      "pdbSha256": "0d41933a1cbb7a2f50af22f132d9a90cf89fb323b9a9cace2bd3f58ea22ddf56"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.AttributeConstruction.json",
+      "sha256": "c71b676de8236f0837f426d5e891f15fed82a69bc2428b747087bd7c2da4cdb7",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "ef4a0e5c80c594b8205a60bf5e20fd40fc6ea64a1c1177f021621b229f8bbede",
+      "pdbSha256": "f31677b47b1e9531cf8c895cf9943a83406324168b47e0a0f4f6fbcfb64d23e4"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.AttributeFreshReset.json",
+      "sha256": "c85c4ff8e95c674a214fff81ff402c54cb6053cbb2da23957fd4f14047de3cef",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "0ccb91ec363b596376c31baddf15377d4b2a4fe5d5c9b9c9f906886e366484a8",
+      "pdbSha256": "f2717dba291bd4460c017289fdde3a4c530e3b56fcaf5f1d18c47bfa67c848ca"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.CharacterConstruction.json",
+      "sha256": "68988174f6161475e457dd60f7920aeed72e7afb08aea34febf9e3bf2d8e483c",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "adc69f6e4a3cafb53aef1b2a1a2f5c86d67545bcfa0af5b5d487004d4ae62bc1",
+      "pdbSha256": "f2ae7a279b91b24b75a2888784547d06e3ad2961fd1f7561ea03ddfaae947114"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.IntrusiveLists.json",
+      "sha256": "8ab4a1a3b73bcb3b56086f6c4865576902137ff485812e87a6a4775df0d9592e",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "096b5b11673141cf3186905fe6a476d434a1187e55b33b06db9366f702b2a1e6",
+      "pdbSha256": "3702ea6fa3346e9e2cbd75de43677847d41e6b3b7b9fd7949c08018160a1bc5a"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.Lifecycle.json",
+      "sha256": "10880ef54c6dcee0e9dd32662ac7aafb39ac04bbe768a699d63642cc660d5038",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "b101a2554d93d8f3a40b2251bf2b32bee31f639e71d2c42fd1b9d879b80c51c1",
+      "pdbSha256": "cc8a373a0905e2e78da6ec184f0fa7750192fb2df309fd4f79388594c61fa9bc"
+    },
+    {
+      "kind": "host",
+      "report": "host-GsFoundation.PassiveRegeneration1228.json",
+      "sha256": "1705f6ad0f4968fc457a642bd209591071f043c0ad71dd298d7c3811b731ba57",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "f0755868477f84e2e68c27172f720e4ff13a0cffd720c3ae93c067abca5da869",
+      "pdbSha256": "b00af5c799cad77a9727f31cc76f5c722f2d86300b69ed2b8041617301456b88"
+    },
+    {
+      "kind": "host",
+      "report": "host-Jianxia2.BusinessHost.Tests.json",
+      "sha256": "1f88c18c79cd28d458e29dd1f63f6a48fa9114f5c099c49a0c07559dcbf32109",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "fb25fed2ba74adda8f1b5a2b03659a81809a7f77d78e37978f3a2d426c4a4d4f",
+      "pdbSha256": "9a8a96418a4b32e36c0ab6815832e749c2e4decf057850887116f44f88741f97"
+    },
+    {
+      "kind": "host",
+      "report": "host-Jianxia2.BusinessHost.json",
+      "sha256": "64c518be3cd143321dc850997ae4671878433d022f10459911b7894b9d45241e",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "a1fed96f9d4b42fdf0acc481b7c3f22faac1d4b15c975cd3031d06d763f6321c",
+      "pdbSha256": "a18da50d561ea622aceafb283d91660c6e9d125c810bb23a1b5af47c3388b571"
+    },
+    {
+      "kind": "host",
+      "report": "host-Jianxia2.BusinessScripts.json",
+      "sha256": "c1182fc6ec9e625d47e05abbf1faa90953d510756425bfb7c37a815af415a6dc",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "80be288d93390117aa83f6856b4899c945caf17e719c17936e8ee33f3983fb71",
+      "pdbSha256": "f0842a26e20eb04fb321e4ccd70aae6fcec719ad57815074a0e1bce9dff07874"
+    },
+    {
+      "kind": "host",
+      "report": "host-Jianxia2.Shared.json",
+      "sha256": "39e003b4738b5070201aa6b275450db88a78be0ede570828731f6d5fb6c949b3",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "2bd6faba5d44a8e2f8424613bf8bd40d7d76a11ce953f645976546aa45d215c9",
+      "pdbSha256": "412fe1ab5c9ed0b1b53188bab814caf79eb3c332fb6c793c5772d7c80bd1b082"
+    },
+    {
+      "kind": "host",
+      "report": "host-Recovered.GsPak.json",
+      "sha256": "dd81bd8a3547442d160425e5e65395d9394a361525ccae8afa6e003dbaa2290a",
+      "beforeAfterByteEqual": true,
+      "dllSha256": "e0e3319b1fe9c63ba1034f9dcc405c5c51456ee2ba6ff9aa5f416de10419e2f5",
+      "pdbSha256": "f41d8f2751dda6aa4b1dc1ee4ac48adb0e7b8cd2f88ebbdd57cb1702cdba3b35"
+    }
+  ],
+  "inputMetadataBeforeAfterSha256": "750eddd0828813a9bb4e7e0aec4008c19321ebc15f19da54349f8cd137cad61d",
+  "physicalHandwrittenPdbDocumentsVerified": true,
+  "generatedDocuments": "Materialized bytes checked where present; remaining generated documents linked by full PE/PDB reports. No claim all generated source bytes were materialized."
+}
