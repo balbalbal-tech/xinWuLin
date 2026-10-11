@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_ONLY_COVERAGE_FRAMEWORK_WITH_NARROW_HISTORICAL_EVIDENCE",
+  "learnedRows": 1245,
+  "admittedProxyRows": 136,
+  "implementationRequiredRows": 1109,
+  "real105Level1ProxyAcceptedSkills": [
+    35,
+    36,
+    78
+  ],
+  "real105Level1ProxyAcceptedCount": 3,
+  "admittedProxyWithoutRegisteredRealCastEvidence": 133,
+  "nextPreparedNotRunSkills": [
+    24,
+    25,
+    27
+  ],
+  "rowStatusCounts": {
+    "IMPLEMENTATION_REQUIRED": 1109,
+    "QA_PREPARED_REAL_CAST_NOT_RUN": 3,
+    "ADMITTED_PROXY_REAL_CAST_NOT_ATTEMPTED": 130,
+    "REAL105_LEVEL1_PROXY_ACCEPTED": 3
+  },
+  "sourceClassificationCounts": {
+    "root-candidate": 733,
+    "derived-stage": 512
+  },
+  "currentHostUnavailableCodeCounts": {
+    "combat_test_passive_not_implemented": 105,
+    "combat_test_target_mode_not_implemented": 457,
+    "combat_test_derived_not_castable": 512,
+    "combat_test_skill_family_not_implemented": 35
+  },
+  "iconCounts": {
+    "rootDisplayJoin": 362,
+    "familyDisplayJoin": 381,
+    "unmapped": 502
+  },
+  "originalNativeRuntimeActionFxSkills": [
+    35,
+    36
+  ],
+  "allSkillsTested": false,
+  "originalGameplayParityClaimed": false,
+  "newSdkStarted": false,
+  "newHostStarted": false,
+  "newGodotStarted": false,
+  "batchArchitecture": "compile_once_run_many_validated_manifest_and_fresh_save; serial_exclusive_runtime_lease",
+  "currentGeneratedCatalogFileSha256": "a579455b88e25ad6b0dad9de6f7ec9f524d56a08027f4038a770fc5e6ac625a0",
+  "currentWireSkillCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e"
+}

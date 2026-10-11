@@ -1,0 +1,32 @@
+{
+  "status": "PASS_STATIC_COVERAGE_AND_NEGATIVE_CHECKS",
+  "sourceRowsVerified": 1245,
+  "sourceInputsVerified": 31,
+  "csvRowsVerified": 1245,
+  "negativeCasesRejected": 19,
+  "negativeCases": [
+    "removed_source_row",
+    "duplicate_source_row",
+    "boolean_skill_identity",
+    "derived_marked_castable",
+    "passive_marked_castable",
+    "planned24_claims_actual_damage",
+    "family160_inherits_parent_action",
+    "unmapped99_gets_invented_icon",
+    "weapon_mask_changed",
+    "wrong_visual_binding78",
+    "missing_allowed_blade",
+    "level1_result_claimed_for_level2",
+    "erased_unsupported_reason",
+    "claims_all_skills_tested",
+    "erased_pending_reason",
+    "miss_rewritten_as_damage",
+    "blade_source_claimed_runtime_fx",
+    "unresolved_gate_reference",
+    "physical_pixels_claimed_from_headless"
+  ],
+  "newSdkStarted": false,
+  "newHostStarted": false,
+  "newGodotStarted": false,
+  "gameAssertionsAdded": 0
+}

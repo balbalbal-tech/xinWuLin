@@ -1,0 +1,158 @@
+{
+  "schema": "all-skills-public-provenance-v1",
+  "sourceModel": {
+    "originalGsSkillsGitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+    "originalGsFileRows": 2895,
+    "learnedCohortOnly": true,
+    "generatedCatalogContentDigest": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+    "originalCodeRepository": "balbalbal-tech/jian2Code",
+    "originalCodeCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "originalUnityExportGitBlob": "0dd5cde58559f31d53077998bb5fbb8b4c1670a0",
+    "originalUnityAssetCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "iconJoinIsCrossVersionDisplayPolicy": true
+  },
+  "sourceFiles": [
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/CombatTest/CombatTestCatalog.Generated.cs",
+      "bytes": 168086,
+      "sha256": "a579455b88e25ad6b0dad9de6f7ec9f524d56a08027f4038a770fc5e6ac625a0"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/CombatTest/CombatTestCombatService.cs",
+      "bytes": 15030,
+      "sha256": "a19bfd84699e6ea0f15bb59cec8b5bd9639664922496f126c677e79bf62e5f26"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/CombatTest/CombatTestCombatRules.cs",
+      "bytes": 1834,
+      "sha256": "20e32908639536627bdd4ac7ef6845c092ba18e8c914eba6b5597041278759be"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/CombatTest/CombatTestService.cs",
+      "bytes": 17229,
+      "sha256": "7cb112282d442eef26e3f9e28630fb6e24a2604cd2afa3392ba42806666195e5"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "bytes": 5640,
+      "sha256": "7129ba8cfc26e566e106f6010c03136016745e62e6941b606d52896c4c9db7ba"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/BusinessStore.cs",
+      "bytes": 17249,
+      "sha256": "233bf3874393bad044d05ea4503be340e7224b0bacb63d2a58cc6dfb84107787"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "client/SkillVisual/CombatTestVisualReceipts.cs",
+      "bytes": 8583,
+      "sha256": "810ce2e19a4adb09b5a4097aacdd08505660f394dd78fd28cc0d74661e0af394"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "client/SkillVisual/CombatTestVisualAdapter.cs",
+      "bytes": 10608,
+      "sha256": "20c5f5f9b56499574bd2a5de2bde91b9aaee71e5ae969e5c148a48fb5f26b86f"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "client/Business/CombatTestSkillIconCatalog.cs",
+      "bytes": 81181,
+      "sha256": "e14edd75c47194fc1664f98a56d6a26195b0a0efbd5b8d9af31d27612dd3505d"
+    },
+    {
+      "kind": "original_jian2Code_source_at_28a9d045",
+      "sourcePath": "SpellExhibitionMgr.cs",
+      "bytes": 17319,
+      "sha256": "293b76321e52eb632c287a03f189beb14993333a4e4a65b13cb75bf5eab6355d"
+    },
+    {
+      "kind": "original_jian2Code_source_at_28a9d045",
+      "sourcePath": "SpellEffectComponent.cs",
+      "bytes": 16908,
+      "sha256": "c4f054c3b3ecdb9460fee937588ec92a86eac51335f497283a9d3487c8591a08"
+    },
+    {
+      "kind": "original_jian2Code_source_at_28a9d045",
+      "sourcePath": "AnimationComponent.cs",
+      "bytes": 19384,
+      "sha256": "cef6e42ea869d3e5a4aa0ba1f9e75f8e1b55ffc67acda711aded83f6f65fc279"
+    },
+    {
+      "kind": "original_jian2Code_source_at_28a9d045",
+      "sourcePath": "AnimationClipManager.cs",
+      "bytes": 3557,
+      "sha256": "3144d6e198cd7c67868cf38b16adf3f34df08fca6e280b55e60fe43932caa3bd"
+    },
+    {
+      "kind": "original_jian2Code_source_at_28a9d045",
+      "sourcePath": "WeaponLoader.cs",
+      "bytes": 2706,
+      "sha256": "ebef903b9a0e0fdfaad5cb53242df37a115d5f4dc612046bf61d4a623d3cf8e1"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/CombatTestItems/Resources/catalog.json",
+      "bytes": 26533,
+      "sha256": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649"
+    },
+    {
+      "kind": "rebuild_repository_source",
+      "sourcePath": "server-business/Online/CombatSkills/Resources/native/manifest.json",
+      "bytes": 1568,
+      "sha256": "878e958181d9487d2952a38abb3225bd16dfc8244d3f03835d6c7c43c366d752"
+    }
+  ],
+  "runtimeSkillCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+  "generatedCatalogFileSha256": "a579455b88e25ad6b0dad9de6f7ec9f524d56a08027f4038a770fc5e6ac625a0",
+  "rulesAuthority": "Original GS configuration and actual Host source only; no new worlddb.bin dependency.",
+  "historicalEvidence": {
+    "combined14_real105_451": {
+      "kind": "ACTUAL_REAL_HOST",
+      "scope": "Normal original controls, two field105 visits; GS35/36/78 level1 Saved proxy casts; distinct actual target fences. Whole-scene assertions are not per-skill counts.",
+      "sceneAssertions": 451,
+      "reviewSha256": "a40352c81f1ff926dc53d3ad3af911acec9d353b9a1b2078390dcdf2e2a1bc0b",
+      "actualResultSha256": "97d475329b2fa5b8704d50c19855a63e176632290429f7b375988932d6db4e46",
+      "originalFxSkills": [
+        35,
+        36
+      ],
+      "pixelsReviewed": false,
+      "audibilityTested": false,
+      "coldReconnectTested": false
+    },
+    "feedback8_real105_281": {
+      "kind": "ACTUAL_REAL_HOST",
+      "scope": "GS24 with sword rejected through visible original feedback without cast; compatible GS78 default-controller and original HUD single casts.",
+      "sceneAssertions": 281,
+      "reviewSha256": "8c7cac558c986252a659a5e95b66ffbfd18700f955f94a35243945212f61174c",
+      "pixelsReviewed": false,
+      "fullWireTrace": false,
+      "coldReconnectTested": false
+    },
+    "blade_three_prepared": {
+      "kind": "QA_SOURCE_PREPARATION_ONLY",
+      "skills": [
+        24,
+        25,
+        27
+      ],
+      "candidateIndexSha256": "3e2b048e45a563a37e39b91f52231c16f49a08eeb0ceff6faeff9a7a786c41c3",
+      "compiled": false,
+      "executed": false
+    }
+  },
+  "scope": "Only sanitized source identity and aggregate historical evidence. No account, session, operation/request nonce, save data, runtime lease or local workspace path included."
+}
