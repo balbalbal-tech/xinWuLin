@@ -9,9 +9,9 @@ internal static class CombatTestSkillBatchStrategy
     internal const string WenshuIdentity="original-ui-glove39-white-impact-v1";
     internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> SabreSkillIds=
         Array.AsReadOnly(new[]{24,25,27,1062,1064,1065,2148,2359,2360,2457,2458});
-    internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> SwordSkillIds=Array.AsReadOnly(new[]{78,126,127,128,129,130});
+    internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> SwordSkillIds=Array.AsReadOnly(new[]{78,126,127,128,129,130,136,2314,2315});
     internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> RegisteredSkillIds=
-        Array.AsReadOnly(new[]{24,25,27,39,78,126,127,128,129,130,1062,1064,1065,2148,2359,2360,2457,2458});
+        Array.AsReadOnly(new[]{24,25,27,39,78,126,127,128,129,130,136,1062,1064,1065,2148,2314,2315,2359,2360,2457,2458});
     internal static string IdentityFor(CombatTestSkillBatchManifest batch)=>batch.Weapon switch
     {
         {Action:"equip",Genre:0,Detail:3,Particular:2219,EquipmentSlot:2,EffectiveWeaponType:3}=>Identity,

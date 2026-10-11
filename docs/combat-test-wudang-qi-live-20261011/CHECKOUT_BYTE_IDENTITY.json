@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": "Linux Git core.autocrlf=true isolated index and checkout byte-identity test",
+  "testedUtc": "2026-10-11T21:55:57.845408+00:00",
+  "gitVersion": "git version 2.52.0",
+  "baseCommit": "c2c54e054ec70dd524066007fc034a1fef876bf5",
+  "baseAttributes": {
+    "bytes": 52775,
+    "sha256": "a12b07e8773ca9cd84e2615ef18cf287d32d689b389593a072efa49e0c04d609",
+    "gitBlobSha1": "7559ff8cbf7491e7ca055ba6a62756ff8cda16bc"
+  },
+  "candidateAttributes": {
+    "bytes": 52850,
+    "sha256": "05bbbe5059a2e11c767ff8fa6f9da7d6c3e546c861611adff3aa08dcf1188f7e",
+    "gitBlobSha1": "5a7eb990c53d3260a64d05b5517c9da021f51053"
+  },
+  "exactOneRuleAppended": true,
+  "originalAttributesPrefixPreserved": true,
+  "allPriorExactRulesChecked": 749,
+  "nonTargetControls": [
+    "tests/CombatTestSkillBatchManifest/manifests/non-target.json",
+    "tests/CombatTestSkillBatchManifest/Program.cs",
+    "client/QA/NonTarget.cs"
+  ],
+  "nonTargetRulesUnchanged": true,
+  "controlCheckoutCrlfObserved": true,
+  "files": [
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/wudang-qi-three.json",
+      "bytes": 1580,
+      "sha256": "b6630915f950d5693a239298b5923e803c6b9a0dc2e8054251811bf396f1266b",
+      "gitBlobSha1": "d84187938f0583ed366077eab62180be3303655c",
+      "indexBlob": "d84187938f0583ed366077eab62180be3303655c",
+      "checkoutSha256": "b6630915f950d5693a239298b5923e803c6b9a0dc2e8054251811bf396f1266b"
+    }
+  ],
+  "hashGateRoles": {
+    "runtimeManifestRawHash": [
+      "tests/CombatTestSkillBatchManifest/manifests/wudang-qi-three.json"
+    ]
+  },
+  "windowsOsRun": false,
+  "gameRuntimeRunByThisTest": false,
+  "remoteGitWritten": false,
+  "passed": true
+}
