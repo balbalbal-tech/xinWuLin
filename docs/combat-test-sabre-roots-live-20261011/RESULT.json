@@ -1,0 +1,75 @@
+{
+  "schema": "actual-sabre-roots-live-public-v1",
+  "status": "PASS",
+  "skillIds": [
+    2359,
+    2360,
+    2458
+  ],
+  "actualGameChecks": 649,
+  "combatTestReceipts": 10,
+  "ordinaryMoveRequests": 3,
+  "businessMutations": 13,
+  "businessMutationScope": "test combat phase only: 10 CombatTest + 3 Move; account registration/character creation excluded",
+  "newSave": true,
+  "oneActualCastPerDeclaredSkill": true,
+  "repeatOnMissOrUnknown": false,
+  "hostExitCode": 0,
+  "clientExitCode": 0,
+  "naturalOwnedProcessRelease": true,
+  "releasedUtc": "2026-10-11T13:52:59.468656+00:00",
+  "totalDurationSeconds": 256.2568129059946,
+  "stages": [
+    {
+      "name": "host-metadata-before",
+      "status": "PASS",
+      "seconds": 1.9814678630064009,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-before",
+      "status": "PASS",
+      "seconds": 3.7057228589983424,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "native-live",
+      "status": "PASS",
+      "seconds": 92.06496102000528,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "durable-save-readback",
+      "status": "PASS",
+      "seconds": 1.1834598560089944,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-after",
+      "status": "PASS",
+      "seconds": 1.986116576998029,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "host-metadata-after",
+      "status": "PASS",
+      "seconds": 2.0862249649944715,
+      "naturalReleaseBeforeCleanup": true
+    }
+  ],
+  "originalActionFxBound": false,
+  "actualVisualOutcome": null,
+  "normalReturnLogout": true,
+  "ownedQaTreeFreed": true,
+  "ownedQaTreeFreedScope": [
+    "Main",
+    "Adventure",
+    "Station",
+    "Ui"
+  ],
+  "individualViewsFreedObserved": false,
+  "actualPixels": false,
+  "audibilityTested": false,
+  "sourceCoordinatorResultAndReleaseSha256": "bc7c8e4c7cff0cd7667dd05e2f62ef656b5751b3cdd530bb825d8c74a99870a4",
+  "rawClientResultSha256": "e9c18e48351ed596ed5e8f72d017c39d03143570b01d39ad66a1116f29627e64"
+}

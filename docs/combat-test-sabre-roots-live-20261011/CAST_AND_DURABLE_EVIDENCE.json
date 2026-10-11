@@ -1,0 +1,122 @@
+{
+  "receiptCount": 10,
+  "castCount": 3,
+  "casts": [
+    {
+      "Damage": 50,
+      "HpAfter": 0,
+      "HpBefore": 50,
+      "Kind": "Damage",
+      "ManaAfter": 69,
+      "ManaBefore": 70,
+      "playerHpAfter": 3000,
+      "playerHpBefore": 3000,
+      "skillId": 2359,
+      "staminaAfter": 99,
+      "staminaBefore": 100
+    },
+    {
+      "Damage": 0,
+      "HpAfter": 104,
+      "HpBefore": 104,
+      "Kind": "Miss",
+      "ManaAfter": 68,
+      "ManaBefore": 69,
+      "playerHpAfter": 2999,
+      "playerHpBefore": 3000,
+      "skillId": 2360,
+      "staminaAfter": 98,
+      "staminaBefore": 99
+    },
+    {
+      "Damage": 498,
+      "HpAfter": 1917,
+      "HpBefore": 2415,
+      "Kind": "Damage",
+      "ManaAfter": 67,
+      "ManaBefore": 68,
+      "playerHpAfter": 2998,
+      "playerHpBefore": 2999,
+      "skillId": 2458,
+      "staminaAfter": 97,
+      "staminaBefore": 98
+    }
+  ],
+  "routeMoveCount": 3,
+  "expectedBusinessMutations": 13,
+  "skillIds": [
+    2359,
+    2360,
+    2458
+  ],
+  "slotIndices": [
+    0,
+    1,
+    2
+  ],
+  "declaredRouteSteps": [
+    {
+      "AnchorModel": "monster_10025",
+      "BeforeSkillId": 2359,
+      "Kind": "approach"
+    },
+    {
+      "AnchorModel": "monster_10026",
+      "BeforeSkillId": 2360,
+      "Kind": "approach"
+    },
+    {
+      "AnchorModel": "monster_10027",
+      "BeforeSkillId": 2458,
+      "Kind": "approach"
+    }
+  ],
+  "actual_read_bytes_sha256": {
+    "batch_manifest": "c03c9ee035183f66447efba5a87c3347275ff3dfe8f9c75f8c0e935bfd57834e",
+    "client_result": "e9c18e48351ed596ed5e8f72d017c39d03143570b01d39ad66a1116f29627e64",
+    "controller": "d79c70f2ddbfec5623658ddde6c738b27fbc7f9f218b2a6ec5d1f4687d8add0d",
+    "coverage_data": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "coverage_index": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+    "fences": "fd6f42b5faffe9eb1dbbfdebc96509fc340ccacef6a0153f448ec3fa086be5ca",
+    "gestures": "f7d6a33a6a52a7fd91d4935edee048e9f5bef87d7a4a5e4bd59110ae0fd66ba5",
+    "item_catalog": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+    "save": "1bb17f14e7ca861b08798c006069f65429301d334542ab7da069fa011f1881db"
+  },
+  "inventoryInstances": 49,
+  "occupiedBagSlots": 44,
+  "equippedItems": 5,
+  "freeBagSlots": 20,
+  "potionQuantities": [
+    990,
+    990,
+    990
+  ],
+  "potionUses": 0,
+  "equippedWeaponType": 3,
+  "postGrantItemMutations": 1,
+  "declaredWeaponTransitionOnly": true,
+  "bladeSwordLocationSwapOnly": true,
+  "oneFieldVisit": true,
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "staminaEvidence": "actual Client Saved observations plus pinned source rules; no stamina event field",
+  "visualEventAudit": null,
+  "full_combat_ledger_replayed": false,
+  "intent_digest_recomputed": false,
+  "cold_reconnect": false,
+  "businessMutationScope": "test combat phase only: 10 CombatTest + 3 Move; account registration/character creation excluded",
+  "actualDeclaredWeapon": {
+    "genre": 0,
+    "detail": 3,
+    "particular": 2219
+  },
+  "weaponConfirmedSavedBeforeCasts": true,
+  "allGestureRows": 82,
+  "actualHudDownCount": 3,
+  "criticalPhysicalDowns": 8,
+  "conditionalTargetSelectionDowns": 3,
+  "nineActualBufferIdentityStable": true,
+  "actualAdmissionSha256": "f654f048a6c59116218b649ba37c9d082f5ae0f51c2e8578ac0a96e9bf1d3dab",
+  "declaredUnboundVisualWatermarksObserved": true,
+  "originalActionFxBound": false,
+  "newOriginalVisualPlaybackObserved": false
+}

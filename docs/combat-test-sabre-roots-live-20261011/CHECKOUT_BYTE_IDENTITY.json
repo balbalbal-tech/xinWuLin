@@ -1,0 +1,237 @@
+{
+  "status": "PASS_ACTUAL_LINUX_GIT_AUTOCrlf_TRUE_CHECKOUT",
+  "baseCommit": "4a954c57e4c1443b4c808bddc5021827f3448595",
+  "baseAttributesSha256": "e0c72ac99636eeb5a6ed313bfecea4fa00c3ff46ebd656d2e2372013b6ee9387",
+  "baseAttributesGitBlob": "096619722b55ec60e2fcaac196d6a72b956f25c6",
+  "oldAttributesPrefixByteIdentical": true,
+  "onlyNewRules": [
+    "tests/CombatTestSkillBatchManifest/manifests/sabre-roots-three.json"
+  ],
+  "platform": "Linux",
+  "gitVersion": "git version 2.52.0",
+  "windowsRuntimeTested": false,
+  "csharpRulesChanged": false,
+  "sourceFilesUnmodified": true,
+  "cases": [
+    {
+      "case": "main4a954",
+      "attrsSha256": "e0c72ac99636eeb5a6ed313bfecea4fa00c3ff46ebd656d2e2372013b6ee9387",
+      "attrsGitBlob": "096619722b55ec60e2fcaac196d6a72b956f25c6",
+      "appendedExactPaths": [],
+      "attributes": [
+        "tests/CombatTestSkillBatchManifest/manifests/sword-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json: text: unset",
+        "client/SkillVisual/Wenshu/Source/wenshu-source.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-roots-three.json: text: unspecified",
+        "unrelated-control.cs: text: unspecified",
+        "unrelated-control.json: text: unspecified",
+        "unrelated-control.bin: text: unspecified"
+      ],
+      "files": [
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sword-three.json",
+          "originalSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+          "originalGitBlob": "e8a8b64c6217069c1773bedcf5952693e42b9883",
+          "checkoutSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+          "checkoutGitBlob": "e8a8b64c6217069c1773bedcf5952693e42b9883",
+          "originalBytes": 1574,
+          "checkoutBytes": 1574,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json",
+          "originalSha256": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+          "originalGitBlob": "f8cfc03246e211319fc17639b0cd3736373bfdfa",
+          "checkoutSha256": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+          "checkoutGitBlob": "f8cfc03246e211319fc17639b0cd3736373bfdfa",
+          "originalBytes": 1028,
+          "checkoutBytes": 1028,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+          "originalSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "originalGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "checkoutSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "checkoutGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "originalBytes": 1587,
+          "checkoutBytes": 1587,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+          "originalSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "originalGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "checkoutSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "checkoutGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "originalBytes": 1017,
+          "checkoutBytes": 1017,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "client/SkillVisual/Wenshu/Source/wenshu-source.json",
+          "originalSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "originalGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "checkoutSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "checkoutGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "originalBytes": 801830,
+          "checkoutBytes": 801830,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-roots-three.json",
+          "originalSha256": "c03c9ee035183f66447efba5a87c3347275ff3dfe8f9c75f8c0e935bfd57834e",
+          "originalGitBlob": "943ffb5653f2c21406b74e3347f6e81bd30728bd",
+          "checkoutSha256": "0d5a5c72bd6c3cc1b0328ccfbb00f3f61ca608f05d6b00da090b1beba91e41ad",
+          "checkoutGitBlob": "25da70390bb387c423308e2b2025830949715404",
+          "originalBytes": 1599,
+          "checkoutBytes": 1666,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.cs",
+          "originalSha256": "3fb65e944c76fc0a15cd4d507b05fd01057fef8ac08faef065b747bd6b6cbc4e",
+          "originalGitBlob": "2af690e1210185323f8458842b26072a590301ff",
+          "checkoutSha256": "9107efdaae86aa640b3ff0f9fbcb4d8fe8c6a0538febc0468ea2820ba80c6165",
+          "checkoutGitBlob": "2b5aa39d0eacb2c7271acf8c60ae0e9b83d51ce1",
+          "originalBytes": 25,
+          "checkoutBytes": 27,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.json",
+          "originalSha256": "ca4b957d17a6747823cc136be0a06f14d446a9642e80968b55c2c3108765ad98",
+          "originalGitBlob": "769d078bde1716dc21e98eea164d1a285ac6cfc3",
+          "checkoutSha256": "37fe9306d8fdab7067252065ba8216e2404f7eff2017d3eb96cd4b8a763350f0",
+          "checkoutGitBlob": "470961765df5f4aa8689546fbb6bd7683be4766c",
+          "originalBytes": 22,
+          "checkoutBytes": 25,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.bin",
+          "originalSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "originalGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "checkoutSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "checkoutGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "originalBytes": 10,
+          "checkoutBytes": 10,
+          "exactOriginalBytes": true
+        }
+      ]
+    },
+    {
+      "case": "sabre-roots-one-manifest",
+      "attrsSha256": "6d8631abecdff5bcbae966fdbe8f4bb8acb11c58a82ac3582083827b74806f05",
+      "attrsGitBlob": "afe805f698280deb267f2d5c78b50d25ea958b45",
+      "appendedExactPaths": [
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-roots-three.json"
+      ],
+      "attributes": [
+        "tests/CombatTestSkillBatchManifest/manifests/sword-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json: text: unset",
+        "client/SkillVisual/Wenshu/Source/wenshu-source.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-roots-three.json: text: unset",
+        "unrelated-control.cs: text: unspecified",
+        "unrelated-control.json: text: unspecified",
+        "unrelated-control.bin: text: unspecified"
+      ],
+      "files": [
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sword-three.json",
+          "originalSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+          "originalGitBlob": "e8a8b64c6217069c1773bedcf5952693e42b9883",
+          "checkoutSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+          "checkoutGitBlob": "e8a8b64c6217069c1773bedcf5952693e42b9883",
+          "originalBytes": 1574,
+          "checkoutBytes": 1574,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json",
+          "originalSha256": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+          "originalGitBlob": "f8cfc03246e211319fc17639b0cd3736373bfdfa",
+          "checkoutSha256": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+          "checkoutGitBlob": "f8cfc03246e211319fc17639b0cd3736373bfdfa",
+          "originalBytes": 1028,
+          "checkoutBytes": 1028,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+          "originalSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "originalGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "checkoutSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "checkoutGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "originalBytes": 1587,
+          "checkoutBytes": 1587,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+          "originalSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "originalGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "checkoutSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "checkoutGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "originalBytes": 1017,
+          "checkoutBytes": 1017,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "client/SkillVisual/Wenshu/Source/wenshu-source.json",
+          "originalSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "originalGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "checkoutSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "checkoutGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "originalBytes": 801830,
+          "checkoutBytes": 801830,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-roots-three.json",
+          "originalSha256": "c03c9ee035183f66447efba5a87c3347275ff3dfe8f9c75f8c0e935bfd57834e",
+          "originalGitBlob": "943ffb5653f2c21406b74e3347f6e81bd30728bd",
+          "checkoutSha256": "c03c9ee035183f66447efba5a87c3347275ff3dfe8f9c75f8c0e935bfd57834e",
+          "checkoutGitBlob": "943ffb5653f2c21406b74e3347f6e81bd30728bd",
+          "originalBytes": 1599,
+          "checkoutBytes": 1599,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "unrelated-control.cs",
+          "originalSha256": "3fb65e944c76fc0a15cd4d507b05fd01057fef8ac08faef065b747bd6b6cbc4e",
+          "originalGitBlob": "2af690e1210185323f8458842b26072a590301ff",
+          "checkoutSha256": "9107efdaae86aa640b3ff0f9fbcb4d8fe8c6a0538febc0468ea2820ba80c6165",
+          "checkoutGitBlob": "2b5aa39d0eacb2c7271acf8c60ae0e9b83d51ce1",
+          "originalBytes": 25,
+          "checkoutBytes": 27,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.json",
+          "originalSha256": "ca4b957d17a6747823cc136be0a06f14d446a9642e80968b55c2c3108765ad98",
+          "originalGitBlob": "769d078bde1716dc21e98eea164d1a285ac6cfc3",
+          "checkoutSha256": "37fe9306d8fdab7067252065ba8216e2404f7eff2017d3eb96cd4b8a763350f0",
+          "checkoutGitBlob": "470961765df5f4aa8689546fbb6bd7683be4766c",
+          "originalBytes": 22,
+          "checkoutBytes": 25,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.bin",
+          "originalSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "originalGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "checkoutSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "checkoutGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "originalBytes": 10,
+          "checkoutBytes": 10,
+          "exactOriginalBytes": true
+        }
+      ]
+    }
+  ]
+}
