@@ -1,0 +1,229 @@
+{
+  "orderedActions": [
+    "level-60",
+    "learn-all-skills",
+    "grant-equipment",
+    "grant-potions",
+    "travel-out",
+    "equip",
+    "cast-skill",
+    "cast-skill",
+    "cast-skill",
+    "travel-return"
+  ],
+  "weapon": {
+    "genre": 0,
+    "detail": 3,
+    "particular": 2219,
+    "name": "伏魔金刚之战意刀",
+    "equipmentSlot": 2,
+    "sourceWeaponType": 3,
+    "actualSavedBeforeSkillBinding": true
+  },
+  "threeCurrentDistinctTargets": true,
+  "targetModels": [
+    "monster_10025",
+    "monster_10026",
+    "monster_10027"
+  ],
+  "freshTargetGeneration": 1,
+  "impacts": [
+    {
+      "SkillId": 24,
+      "Kind": "Damage",
+      "Damage": 50,
+      "HpBefore": 50,
+      "HpAfter": 0,
+      "playerHpBefore": 3000,
+      "playerHpAfter": 3000,
+      "manaBefore": 70,
+      "manaAfter": 69,
+      "staminaBefore": 100,
+      "staminaAfter": 99,
+      "expectedTargetRevision": 1,
+      "actualTargetRevision": 2,
+      "originalActionFxBound": false
+    },
+    {
+      "SkillId": 25,
+      "Kind": "Miss",
+      "Damage": 0,
+      "HpBefore": 104,
+      "HpAfter": 104,
+      "playerHpBefore": 3000,
+      "playerHpAfter": 2999,
+      "manaBefore": 69,
+      "manaAfter": 68,
+      "staminaBefore": 99,
+      "staminaAfter": 98,
+      "expectedTargetRevision": 1,
+      "actualTargetRevision": 2,
+      "originalActionFxBound": false
+    },
+    {
+      "SkillId": 27,
+      "Kind": "Damage",
+      "Damage": 498,
+      "HpBefore": 2415,
+      "HpAfter": 1917,
+      "playerHpBefore": 2999,
+      "playerHpAfter": 2998,
+      "manaBefore": 68,
+      "manaAfter": 67,
+      "staminaBefore": 98,
+      "staminaAfter": 97,
+      "expectedTargetRevision": 1,
+      "actualTargetRevision": 2,
+      "originalActionFxBound": false
+    }
+  ],
+  "resourceBeforeReturn": {
+    "mana": [
+      70,
+      69,
+      68,
+      67
+    ],
+    "stamina": [
+      100,
+      99,
+      98,
+      97
+    ],
+    "hp": [
+      3000,
+      3000,
+      2999,
+      2998
+    ]
+  },
+  "miss": {
+    "skillId": 25,
+    "terminal": true,
+    "repeated": false,
+    "retaliationDamage": 1
+  },
+  "physicalCriticalDowns": 8,
+  "conditionalSelectionDowns": 3,
+  "actualGroundMoves": 3,
+  "observedLifecycleMoves": 3,
+  "controllerObservationOnly": true,
+  "fullWireTrace": false,
+  "visualObservations": [
+    {
+      "skillId": 24,
+      "watermarkBefore": 0,
+      "watermarkAfterSaved": 5,
+      "watermarkAfterPoll": 5,
+      "before": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "afterSaved": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "afterPoll": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "lastResultSameAfter": true,
+      "lastResultSameAfterPoll": true,
+      "priorResultNull": true,
+      "afterPollResultNull": true,
+      "originalActionFxBound": false
+    },
+    {
+      "skillId": 25,
+      "watermarkBefore": 5,
+      "watermarkAfterSaved": 9,
+      "watermarkAfterPoll": 9,
+      "before": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "afterSaved": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "afterPoll": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "lastResultSameAfter": true,
+      "lastResultSameAfterPoll": true,
+      "priorResultNull": true,
+      "afterPollResultNull": true,
+      "originalActionFxBound": false
+    },
+    {
+      "skillId": 27,
+      "watermarkBefore": 9,
+      "watermarkAfterSaved": 14,
+      "watermarkAfterPoll": 14,
+      "before": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "afterSaved": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "afterPoll": {
+        "Chant": 0,
+        "Impact": 0,
+        "Hurt": 0,
+        "Death": 0,
+        "CasterDeath": 0,
+        "Sound": 0,
+        "Active": 0
+      },
+      "lastResultSameAfter": true,
+      "lastResultSameAfterPoll": true,
+      "priorResultNull": true,
+      "afterPollResultNull": true,
+      "originalActionFxBound": false
+    }
+  ],
+  "visualScope": "Only actual receipt watermark progression and no new/old visual replay are verified; original GS24/25/27 actions and effects are not connected."
+}

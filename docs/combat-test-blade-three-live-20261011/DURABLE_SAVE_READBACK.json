@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "report": {
+    "status": "PASS",
+    "scope": "narrow_blade_three_ten_action_read_only_durable_save_audit",
+    "receiptCount": 10,
+    "castCount": 3,
+    "skillIds": [
+      24,
+      25,
+      27
+    ],
+    "distinctFreshTargets": true,
+    "oneFieldVisit": true,
+    "casts": [
+      {
+        "Kind": "Damage",
+        "Damage": 50,
+        "HpBefore": 50,
+        "HpAfter": 0,
+        "ManaBefore": 70,
+        "ManaAfter": 69,
+        "skillId": 24,
+        "playerHpBefore": 3000,
+        "playerHpAfter": 3000,
+        "staminaBefore": 100,
+        "staminaAfter": 99
+      },
+      {
+        "Kind": "Miss",
+        "Damage": 0,
+        "HpBefore": 104,
+        "HpAfter": 104,
+        "ManaBefore": 69,
+        "ManaAfter": 68,
+        "skillId": 25,
+        "playerHpBefore": 3000,
+        "playerHpAfter": 2999,
+        "staminaBefore": 99,
+        "staminaAfter": 98
+      },
+      {
+        "Kind": "Damage",
+        "Damage": 498,
+        "HpBefore": 2415,
+        "HpAfter": 1917,
+        "ManaBefore": 68,
+        "ManaAfter": 67,
+        "skillId": 27,
+        "playerHpBefore": 2999,
+        "playerHpAfter": 2998,
+        "staminaBefore": 98,
+        "staminaAfter": 97
+      }
+    ],
+    "inventoryInstances": 49,
+    "occupiedBagSlots": 44,
+    "equippedItems": 5,
+    "freeBagSlots": 20,
+    "potionQuantities": [
+      990,
+      990,
+      990
+    ],
+    "potionUses": 0,
+    "postGrantItemMutations": 1,
+    "equippedWeaponType": 3,
+    "bladeSwordLocationSwapOnly": true,
+    "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+    "staminaEvidence": "actual Client Saved observations plus pinned source rules; no stamina event field",
+    "intent_digest_recomputed": false,
+    "full_combat_ledger_replayed": false,
+    "cold_reconnect": false,
+    "privateIdentitiesEmitted": false,
+    "actual_read_bytes_sha256": {
+      "save": "329c4d889cc21068087b914679fbedbc89607b6747276fc7dc844c85de93a824",
+      "fences": "ae6cd23d7dbea877a1945d1b75539a6eee1a9f966f5aa238b67942e59b0d34c2",
+      "client_result": "f061cd8e06ddcd72e64f199efbc25f3f784b53fd015925c73702f2c4037b6f62"
+    },
+    "lifecycle_provenance": "caller_attestation_only"
+  },
+  "actualThreeBuffersStillMatchedOnEvidencePreparation": true,
+  "sameLiveRawBytesAndStableStoppedSaveVerified": true,
+  "actualReadBytesSha256": {
+    "save": "329c4d889cc21068087b914679fbedbc89607b6747276fc7dc844c85de93a824",
+    "fences": "ae6cd23d7dbea877a1945d1b75539a6eee1a9f966f5aa238b67942e59b0d34c2",
+    "client_result": "f061cd8e06ddcd72e64f199efbc25f3f784b53fd015925c73702f2c4037b6f62"
+  },
+  "actualLiveInputGesturesSha256": "4bd1ba2f28d8e9e4bc845e8cc96a0e569e2c04a71c5abbfe613a501893abeea9",
+  "actualLiveControllerObservationsSha256": "0d81e4b61b709fd29c41b2c8be17ec079626e4d476f946b079827a5e6f6f8377",
+  "liveStageResultSha256": "85c65f6888ac80f5eb8c2a740b95a321d7c43b3533a41ce5d4b639fd01d74239",
+  "actualCallerLifecycleVerified": {
+    "bothExitZero": true,
+    "normalSceneStop": true,
+    "naturalEchildBeforeReadback": true
+  },
+  "coldReconnectTested": false,
+  "originalReportSha256": "5c350c938ebb2934997dd380a8d0065a079b69ad555efc52ce126492d42d0c70"
+}

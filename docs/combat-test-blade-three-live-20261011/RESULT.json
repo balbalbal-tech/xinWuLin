@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "scope": "actual GS105 three-blade ordinary-UI Host integration, NEW single-impact proxy rules",
+  "gameChecks": 372,
+  "uniqueCommandReceipts": 10,
+  "casts": 3,
+  "skillIds": [
+    24,
+    25,
+    27
+  ],
+  "oneContinuousClient": true,
+  "nativeTown": true,
+  "nativeField": true,
+  "returned": true,
+  "loggedOut": true,
+  "hostExitCode": 0,
+  "clientExitCode": 0,
+  "naturalReleaseBeforeCleanup": true,
+  "releasedUtc": "2026-10-11T01:57:47.239593+00:00",
+  "kernelNoChildren": true,
+  "matchingLiveIdentitiesEmpty": true,
+  "totalDurationSeconds": 232.47517207999772,
+  "nativeLiveDurationSeconds": 72.17164395000145,
+  "liveBudgetSecondsIncludingReady": 480,
+  "readyBudgetSeconds": 30,
+  "normalStopBudgetSeconds": 15,
+  "stages": [
+    {
+      "step": "host-metadata-before",
+      "status": "PASS",
+      "naturalReleaseBeforeCleanup": true,
+      "seconds": 1.8518874849978602,
+      "hardLimitSeconds": 180,
+      "hardDiagnosticCount": 0
+    },
+    {
+      "step": "client-metadata-before",
+      "status": "PASS",
+      "naturalReleaseBeforeCleanup": true,
+      "seconds": 1.4879126279993216,
+      "hardLimitSeconds": 180,
+      "hardDiagnosticCount": 0
+    },
+    {
+      "step": "native-live",
+      "status": "PASS",
+      "naturalReleaseBeforeCleanup": true,
+      "seconds": 72.17164395000145,
+      "hardLimitSeconds": 480,
+      "hardDiagnosticCount": 0
+    },
+    {
+      "step": "durable-save-readback",
+      "status": "PASS",
+      "naturalReleaseBeforeCleanup": true,
+      "seconds": 1.1840875950001646,
+      "hardLimitSeconds": 180,
+      "hardDiagnosticCount": 0
+    },
+    {
+      "step": "client-metadata-after",
+      "status": "PASS",
+      "naturalReleaseBeforeCleanup": true,
+      "seconds": 1.5017439770017518,
+      "hardLimitSeconds": 180,
+      "hardDiagnosticCount": 0
+    },
+    {
+      "step": "host-metadata-after",
+      "status": "PASS",
+      "naturalReleaseBeforeCleanup": true,
+      "seconds": 1.8402286109994748,
+      "hardLimitSeconds": 180,
+      "hardDiagnosticCount": 0
+    }
+  ],
+  "rawResultSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+  "rawReleaseSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+  "actualPixels": false,
+  "originalActionFxBound": false,
+  "coldReconnectTested": false,
+  "repeatUntilHit": false,
+  "historicalResultsAddedToCheckCount": false
+}
