@@ -1,0 +1,268 @@
+{
+  "status": "PASS_ACTUAL_LINUX_GIT_INDEX_CHECKOUT_AUTOCrlf_TRUE",
+  "baseAttributesSha256": "4566582b7a4d2fad2d8fc667a0a1b720be7dc768a9929f64676be5e414f2e70e",
+  "baseAttributesGitBlob": "abff463e82de1556067ba631120ea2ab82c4ab77",
+  "gitVersion": "git version 2.52.0",
+  "platform": "Linux",
+  "actualWindowsRuntimeTested": false,
+  "existingSourceBytesUnchanged": true,
+  "cases": [
+    {
+      "case": "published-main-6a63",
+      "appendedExactPaths": [],
+      "attributesSha256": "4566582b7a4d2fad2d8fc667a0a1b720be7dc768a9929f64676be5e414f2e70e",
+      "attributesGitBlob": "abff463e82de1556067ba631120ea2ab82c4ab77",
+      "baseRulesUnchanged": true,
+      "attributes": [
+        "client/SkillVisual/Wenshu/Source/wenshu-source.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json: text: unspecified",
+        "docs/combat-test-all-skills-coverage-20261011/COVERAGE.json: text: unspecified",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json: text: unspecified",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-pair.json: text: unspecified",
+        "tests/CombatTestSkillBatchManifest/manifests/mingjiao-three.json: text: unspecified"
+      ],
+      "checks": [
+        {
+          "path": "client/SkillVisual/Wenshu/Source/wenshu-source.json",
+          "protected": true,
+          "sourceBytes": 801830,
+          "sourceSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "sourceGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "checkoutBytes": 801830,
+          "checkoutSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "checkoutGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+          "protected": false,
+          "sourceBytes": 1017,
+          "sourceSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "sourceGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "checkoutBytes": 1042,
+          "checkoutSha256": "6098057284ebed9015e3080df53e2a7775b848bfbbd2ac2a872f2e95f6053823",
+          "checkoutGitBlob": "772ca82be52f82cdfa4037107c014857accc9c07",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "docs/combat-test-all-skills-coverage-20261011/COVERAGE.json",
+          "protected": false,
+          "sourceBytes": 6048568,
+          "sourceSha256": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+          "sourceGitBlob": "11e65ede82119e042e868054c2709b3d2c6021fe",
+          "checkoutBytes": 6241409,
+          "checkoutSha256": "b9f286c77991513eb26354a3f1e1cc2c637c36037683582def1fb5d56957b76d",
+          "checkoutGitBlob": "bc34391e98690f6c181bfa263064b61cff6c8635",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+          "protected": false,
+          "sourceBytes": 1587,
+          "sourceSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "sourceGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "checkoutBytes": 1654,
+          "checkoutSha256": "9f8caf166bcd315f94ea484f27e2833ac1eb0c8f1d7977694b61b01f54e0ede8",
+          "checkoutGitBlob": "f5bc269f2df296ada490588f9056cd74da4153c4",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-pair.json",
+          "protected": false,
+          "sourceBytes": 1409,
+          "sourceSha256": "a304b9e32237aac1aa6778eb428ecc27bf1b71c4bf9e652849a93c34acf14037",
+          "sourceGitBlob": "87c1d9fb9fa9920720515ea317362d490f00bf05",
+          "checkoutBytes": 1468,
+          "checkoutSha256": "9c78c5a4d1d1766f56d3e6ed3258cdd07b55b2c3c6149b80d2c571a203883bd9",
+          "checkoutGitBlob": "ad84b73efd856694f1d9aac6f70abcc464c2b064",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/mingjiao-three.json",
+          "protected": false,
+          "sourceBytes": 1599,
+          "sourceSha256": "d280981ce960c2d9d5b942c589d902b0f6da8352284f3704d681f117414382aa",
+          "sourceGitBlob": "5916e9bfb4ee2726d780e1ce570fe7dd32b8e49f",
+          "checkoutBytes": 1666,
+          "checkoutSha256": "cb8f0a152824ef5cd578718adb1792148c404143be0334c4c8833b8b7e736f97",
+          "checkoutGitBlob": "ec5fecc8e1e33b5fb261e38f9fe6ee61474ce191",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "non-target-control.cs",
+          "protected": false,
+          "sourceBytes": 36,
+          "sourceSha256": "b2fe9d669b7fc442a3db289a73b22c1ac2e1c250f997b30e410121143da3f0a6",
+          "sourceGitBlob": "a92af2dbc3356163b93df66e030cdc7935753ad2",
+          "checkoutBytes": 38,
+          "checkoutSha256": "ea248bdc546f932a3cd60291e05c7579f2c400c9b05bf5d4952c40da479938ff",
+          "checkoutGitBlob": "b718adfb8a70088ac1239bd30af223dd3fcd8c00",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "non-target-control.json",
+          "protected": false,
+          "sourceBytes": 22,
+          "sourceSha256": "ca4b957d17a6747823cc136be0a06f14d446a9642e80968b55c2c3108765ad98",
+          "sourceGitBlob": "769d078bde1716dc21e98eea164d1a285ac6cfc3",
+          "checkoutBytes": 25,
+          "checkoutSha256": "37fe9306d8fdab7067252065ba8216e2404f7eff2017d3eb96cd4b8a763350f0",
+          "checkoutGitBlob": "470961765df5f4aa8689546fbb6bd7683be4766c",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "non-target-control.bin",
+          "protected": false,
+          "sourceBytes": 12,
+          "sourceSha256": "7c0ca3cc99925d136ebfd9747d80a616f096c5737dd6773c85dadc6d49528001",
+          "sourceGitBlob": "ee54ac1fdc24bcc203f21d6728a51ed83c5a6cbe",
+          "checkoutBytes": 12,
+          "checkoutSha256": "7c0ca3cc99925d136ebfd9747d80a616f096c5737dd6773c85dadc6d49528001",
+          "checkoutGitBlob": "ee54ac1fdc24bcc203f21d6728a51ed83c5a6cbe",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        }
+      ]
+    },
+    {
+      "case": "generic-five-after-wenshu",
+      "appendedExactPaths": [
+        "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+        "docs/combat-test-all-skills-coverage-20261011/COVERAGE.json",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-pair.json",
+        "tests/CombatTestSkillBatchManifest/manifests/mingjiao-three.json"
+      ],
+      "attributesSha256": "d40b0f31dbdaa66191d2b071c7671f2da643b82f127bfb98183e6b30967b627a",
+      "attributesGitBlob": "ef499d59db32e73b88fd9eb6d426e425c836609f",
+      "baseRulesUnchanged": true,
+      "attributes": [
+        "client/SkillVisual/Wenshu/Source/wenshu-source.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json: text: unset",
+        "docs/combat-test-all-skills-coverage-20261011/COVERAGE.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-pair.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/mingjiao-three.json: text: unset"
+      ],
+      "checks": [
+        {
+          "path": "client/SkillVisual/Wenshu/Source/wenshu-source.json",
+          "protected": true,
+          "sourceBytes": 801830,
+          "sourceSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "sourceGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "checkoutBytes": 801830,
+          "checkoutSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "checkoutGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+          "protected": true,
+          "sourceBytes": 1017,
+          "sourceSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "sourceGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "checkoutBytes": 1017,
+          "checkoutSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "checkoutGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        },
+        {
+          "path": "docs/combat-test-all-skills-coverage-20261011/COVERAGE.json",
+          "protected": true,
+          "sourceBytes": 6048568,
+          "sourceSha256": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+          "sourceGitBlob": "11e65ede82119e042e868054c2709b3d2c6021fe",
+          "checkoutBytes": 6048568,
+          "checkoutSha256": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+          "checkoutGitBlob": "11e65ede82119e042e868054c2709b3d2c6021fe",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+          "protected": true,
+          "sourceBytes": 1587,
+          "sourceSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "sourceGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "checkoutBytes": 1587,
+          "checkoutSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "checkoutGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-pair.json",
+          "protected": true,
+          "sourceBytes": 1409,
+          "sourceSha256": "a304b9e32237aac1aa6778eb428ecc27bf1b71c4bf9e652849a93c34acf14037",
+          "sourceGitBlob": "87c1d9fb9fa9920720515ea317362d490f00bf05",
+          "checkoutBytes": 1409,
+          "checkoutSha256": "a304b9e32237aac1aa6778eb428ecc27bf1b71c4bf9e652849a93c34acf14037",
+          "checkoutGitBlob": "87c1d9fb9fa9920720515ea317362d490f00bf05",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/mingjiao-three.json",
+          "protected": true,
+          "sourceBytes": 1599,
+          "sourceSha256": "d280981ce960c2d9d5b942c589d902b0f6da8352284f3704d681f117414382aa",
+          "sourceGitBlob": "5916e9bfb4ee2726d780e1ce570fe7dd32b8e49f",
+          "checkoutBytes": 1599,
+          "checkoutSha256": "d280981ce960c2d9d5b942c589d902b0f6da8352284f3704d681f117414382aa",
+          "checkoutGitBlob": "5916e9bfb4ee2726d780e1ce570fe7dd32b8e49f",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        },
+        {
+          "path": "non-target-control.cs",
+          "protected": false,
+          "sourceBytes": 36,
+          "sourceSha256": "b2fe9d669b7fc442a3db289a73b22c1ac2e1c250f997b30e410121143da3f0a6",
+          "sourceGitBlob": "a92af2dbc3356163b93df66e030cdc7935753ad2",
+          "checkoutBytes": 38,
+          "checkoutSha256": "ea248bdc546f932a3cd60291e05c7579f2c400c9b05bf5d4952c40da479938ff",
+          "checkoutGitBlob": "b718adfb8a70088ac1239bd30af223dd3fcd8c00",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "non-target-control.json",
+          "protected": false,
+          "sourceBytes": 22,
+          "sourceSha256": "ca4b957d17a6747823cc136be0a06f14d446a9642e80968b55c2c3108765ad98",
+          "sourceGitBlob": "769d078bde1716dc21e98eea164d1a285ac6cfc3",
+          "checkoutBytes": 25,
+          "checkoutSha256": "37fe9306d8fdab7067252065ba8216e2404f7eff2017d3eb96cd4b8a763350f0",
+          "checkoutGitBlob": "470961765df5f4aa8689546fbb6bd7683be4766c",
+          "exactOriginalBytes": false,
+          "crlfTransformationObserved": true
+        },
+        {
+          "path": "non-target-control.bin",
+          "protected": false,
+          "sourceBytes": 12,
+          "sourceSha256": "7c0ca3cc99925d136ebfd9747d80a616f096c5737dd6773c85dadc6d49528001",
+          "sourceGitBlob": "ee54ac1fdc24bcc203f21d6728a51ed83c5a6cbe",
+          "checkoutBytes": 12,
+          "checkoutSha256": "7c0ca3cc99925d136ebfd9747d80a616f096c5737dd6773c85dadc6d49528001",
+          "checkoutGitBlob": "ee54ac1fdc24bcc203f21d6728a51ed83c5a6cbe",
+          "exactOriginalBytes": true,
+          "crlfTransformationObserved": false
+        }
+      ]
+    }
+  ],
+  "scope": "Exact raw-byte hash contract resources only; no C# attribute rule changes; no SDK or network execution."
+}

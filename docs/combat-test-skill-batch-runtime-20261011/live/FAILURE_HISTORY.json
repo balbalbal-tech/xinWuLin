@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "name": "initial-pair-227",
+      "gameAssertionsBeforeFailure": 227,
+      "reason": "No eligible projected ground point for direct white-to-black route; GS27 had zero Down and no mutation. Later route-v2 declared a gray transit.",
+      "reclassifiedAsPass": false,
+      "originalResultSha256": "8708204762d60911fe1d0315d5dd69047b5c232d182a7a6cfc1a66700a7c0749"
+    },
+    {
+      "name": "route-v2-three-readback",
+      "originalCoordinatorResultSha256": "4cb27182035965a33f7ebc36c68bf7e7f9432b48dc5f663639b105a5fd548ef0",
+      "reason": "Parser incorrectly expected persistent monster Position in X/Y/Z instead of Map/XQ16/YQ16. R4 re-read the same original nine buffers.",
+      "originalCoordinatorSuccess": false,
+      "correctedReadbackPassed": true,
+      "gameRerun": false
+    },
+    {
+      "name": "route-v2-mingjiao-959",
+      "originalResultSha256": "3b7bf8b5c29b529dcb2458932df214cc26011d564350b954ba0e47c053f75498",
+      "gameAssertionsBeforeFailure": 959,
+      "firstFailedLabel": "gs1064_selection_only_no_default_attack",
+      "actualReceipts": 7,
+      "actualMoves": 2,
+      "clientExitCode": -11,
+      "hostExitCode": 143,
+      "naturalProcessReleaseBeforeCleanup": false,
+      "controlledCleanupEventuallyECHILD": true,
+      "rootCause": "Unresolved: old evidence did not capture individual selection predicates. The new attempt did not reproduce the failure.",
+      "knownEvidenceGap": "Old 128-row helper silently omitted later HUD gesture rows. New 220-row bounded ledger rejects before input rather than truncating.",
+      "reclassifiedAsPass": false
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "skill-batch-build-and-admission-acceptance-v1",
+  "scope": "QA-only bounded manifest executor; three real field runs use two production-source-identical Client producers, not one DLL.",
+  "currentSourceBindingsSha256": "5e863c47ac0bc6e03e5b3a10903f957edb3610e01770c59161817e372bdef81f",
+  "buildBindingSha256": "dc36e5ac471335660723647d78fd5949a16dc6bdf5d0ceb60a1746c2cab7dd33",
+  "executionResultSha256": "da4714da692ee83bbfa53e542beee0493b7ccf122bbb30362c9ee493f02a94c7",
+  "clientDllSha256": "3ad7a2a09b7a50c45e985adf4bc1e82a58b4625f06c157487feba5961c155688",
+  "clientPdbSha256": "1871a7eb3123716c8f0553bb1c6d4b4ef11c2359a57ea9fe564ccf060c5c52ce",
+  "clientMvid": "2f831d19-821f-4581-a64e-f720ccea01e0",
+  "compiledHandwrittenSourceCount": 511,
+  "boundHandwrittenSourceCount": 519,
+  "pePdbPairCount": 2,
+  "stages": [
+    {
+      "step": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0,
+      "stdoutSha256": "f3863e27d82def306054cbe1fb188eb38a708db401717b0ae2338329e0ac9a42"
+    },
+    {
+      "step": "failure-cleanup-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 12,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0,
+      "stdoutSha256": "5da7740f19754163f2c35d1c03c4ffe7cbb7f4253718d4fdfe8736db3cb8ffa2"
+    },
+    {
+      "step": "batch-three-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0,
+      "stdoutSha256": "07f79c14946d2f7e13bfc277fc360523ba49ffbb73b05f8653b2767536c91f49"
+    },
+    {
+      "step": "batch-pair-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0,
+      "stdoutSha256": "07f79c14946d2f7e13bfc277fc360523ba49ffbb73b05f8653b2767536c91f49"
+    },
+    {
+      "step": "batch-mingjiao-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0,
+      "stdoutSha256": "07f79c14946d2f7e13bfc277fc360523ba49ffbb73b05f8653b2767536c91f49"
+    }
+  ],
+  "releaseUtc": "2026-10-11T11:59:37.852701+00:00",
+  "kernelNoChildren": true,
+  "pureManifestEvidence": {
+    "checks": 362,
+    "producerSourceBindingsSha256": "72c14bebb9d219bac5d57fe74f571f46c4af59d7a74d83809779bd713fb2101c",
+    "newFiveStageRunRepeatedPure": false,
+    "manifestStrategyProgramBytesUnchanged": true
+  },
+  "sourceAdmittedProxySkills": 136,
+  "runtimeSupportedSkills": 11,
+  "runtimeSupportedMeans": "finite admission capability, not eleven tested skills",
+  "currentRealMingjiaoChecks": 1062,
+  "currentRealMingjiaoResultSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+  "cleanupProbe": {
+    "ownChecks": 8,
+    "fixtureChecks": 4,
+    "syntheticFailureInjection": true,
+    "oldNativeCrashRootCauseProven": false
+  },
+  "retainedFailure": {
+    "oldMingjiaoChecks": 959,
+    "oldClientExit": -11,
+    "selectionFailureReproduced": false,
+    "rootCause": "unknown"
+  },
+  "renderedPixels": false,
+  "sourceFiles": [
+    {
+      "path": "client/QA/BusinessMain.CombatTestSkillBatchLiveProbe.cs",
+      "bytes": 78325,
+      "sha256": "4477ee79e0254a098bd424d31ef31bca1092cb7c024fc694373ea32346e742cc"
+    },
+    {
+      "path": "client/QA/CombatTestSkillBatchLiveProbe.cs",
+      "bytes": 11444,
+      "sha256": "ace9352931da3ecb45924aada75da3021ce6fbce89da77bac460cba577f4354c"
+    },
+    {
+      "path": "client/QA/CombatTestSkillBatchLiveProbe.tscn",
+      "bytes": 200,
+      "sha256": "bd0c57068dce6c484f4fd77184632ddec12f910394a7d75506c344f2574b5d8d"
+    },
+    {
+      "path": "client/QA/CombatTestSkillBatchManifest.cs",
+      "bytes": 17082,
+      "sha256": "7992555abcb9c712c55e96d13aa23089ec1870f2c8dfb34ae4ae83bd66cb1ab7"
+    },
+    {
+      "path": "client/QA/CombatTestSkillBatchStrategy.cs",
+      "bytes": 2250,
+      "sha256": "722f2255a2a96a4b01878696dc8c228f7f09f4694592097cc5d50a56ed658695"
+    },
+    {
+      "path": "client/QA/GameUi.CombatTestSkillBatchLiveProbe.cs",
+      "bytes": 2610,
+      "sha256": "e91784d852b713579833a47c97a151347ce65cb33f072268b9f7327f156a16b3"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+      "bytes": 1017,
+      "sha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/CombatTestSkillBatchManifest.csproj",
+      "bytes": 531,
+      "sha256": "4b1e8deec9bb9d6443da0b0ad8b60d166c6ec658b5e25ba09a973642a7a1ebb1"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/Program.cs",
+      "bytes": 18959,
+      "sha256": "36d3bd62acc355d063cf61a41d8dfa10906167c2c0f6a47f52e8c1dd823f20ee"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/mingjiao-three.json",
+      "bytes": 1599,
+      "sha256": "d280981ce960c2d9d5b942c589d902b0f6da8352284f3704d681f117414382aa"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-pair.json",
+      "bytes": 1409,
+      "sha256": "a304b9e32237aac1aa6778eb428ecc27bf1b71c4bf9e652849a93c34acf14037"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+      "bytes": 1587,
+      "sha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7"
+    },
+    {
+      "path": "client/QA/CombatTestSkillBatchFailureCleanupProbe.cs",
+      "bytes": 4704,
+      "sha256": "963f488ccf63ac7ec942932e9bb1ac267eecd9aef5a62093a10d74324d2c3102"
+    },
+    {
+      "path": "client/QA/CombatTestSkillBatchFailureCleanupProbe.tscn",
+      "bytes": 220,
+      "sha256": "a7037a5b1eb521e891c00dcf84b2064ecb5a517988a65fcd20f1218a87a8e974"
+    }
+  ]
+}

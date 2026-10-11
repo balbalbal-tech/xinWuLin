@@ -1,0 +1,67 @@
+{
+  "schema": "real-field-skill-batch-route-v2",
+  "coverageIndexSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+  "skillCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "policyId": "new-source-monster-single-impact-five-models-v2",
+  "skills": [
+    {
+      "skillId": 1062,
+      "level": 1,
+      "slotIndex": 0,
+      "targetModel": "monster_10025",
+      "presentation": "receipt-watermark-only"
+    },
+    {
+      "skillId": 1064,
+      "level": 1,
+      "slotIndex": 1,
+      "targetModel": "monster_10026",
+      "presentation": "receipt-watermark-only"
+    },
+    {
+      "skillId": 1065,
+      "level": 1,
+      "slotIndex": 2,
+      "targetModel": "monster_10027",
+      "presentation": "receipt-watermark-only"
+    }
+  ],
+  "weaponTransition": {
+    "action": "equip",
+    "genre": 0,
+    "detail": 3,
+    "particular": 2219,
+    "equipmentSlot": 2
+  },
+  "orderedActions": [
+    "level-60",
+    "learn-all-skills",
+    "grant-equipment",
+    "grant-potions",
+    "travel-out",
+    "equip",
+    "cast-skill",
+    "cast-skill",
+    "cast-skill",
+    "travel-return"
+  ],
+  "oneActualAttempt": true,
+  "routeSteps": [
+    {
+      "beforeSkillId": 1062,
+      "anchorModel": "monster_10025",
+      "kind": "approach"
+    },
+    {
+      "beforeSkillId": 1064,
+      "anchorModel": "monster_10026",
+      "kind": "approach"
+    },
+    {
+      "beforeSkillId": 1065,
+      "anchorModel": "monster_10027",
+      "kind": "approach"
+    }
+  ]
+}

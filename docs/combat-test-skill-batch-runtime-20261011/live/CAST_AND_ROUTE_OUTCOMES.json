@@ -1,0 +1,214 @@
+{
+  "batches": [
+    {
+      "batch": "three",
+      "casts": [
+        {
+          "Damage": 50,
+          "HpAfter": 0,
+          "HpBefore": 50,
+          "Kind": "Damage",
+          "ManaAfter": 69,
+          "ManaBefore": 70,
+          "playerHpAfter": 3000,
+          "playerHpBefore": 3000,
+          "skillId": 24,
+          "staminaAfter": 99,
+          "staminaBefore": 100
+        },
+        {
+          "Damage": 0,
+          "HpAfter": 104,
+          "HpBefore": 104,
+          "Kind": "Miss",
+          "ManaAfter": 68,
+          "ManaBefore": 69,
+          "playerHpAfter": 2999,
+          "playerHpBefore": 3000,
+          "skillId": 25,
+          "staminaAfter": 98,
+          "staminaBefore": 99
+        },
+        {
+          "Damage": 498,
+          "HpAfter": 1917,
+          "HpBefore": 2415,
+          "Kind": "Damage",
+          "ManaAfter": 67,
+          "ManaBefore": 68,
+          "playerHpAfter": 2998,
+          "playerHpBefore": 2999,
+          "skillId": 27,
+          "staminaAfter": 97,
+          "staminaBefore": 98
+        }
+      ],
+      "manaBeforeCasts": 70,
+      "manaAfterCasts": 67,
+      "staminaBeforeCasts": 100,
+      "staminaAfterCasts": 97,
+      "normalReturnRestorationSeparate": true,
+      "missNotRetried": true,
+      "sourceBladeEquippedBeforeCasts": true,
+      "originalActionFxBound": false,
+      "receiptWatermarkAndNoHistoricalOriginalVisualReplay": true,
+      "routeSteps": [
+        {
+          "BeforeSkillId": 24,
+          "AnchorModel": "monster_10025",
+          "Kind": "approach"
+        },
+        {
+          "BeforeSkillId": 25,
+          "AnchorModel": "monster_10026",
+          "Kind": "approach"
+        },
+        {
+          "BeforeSkillId": 27,
+          "AnchorModel": "monster_10027",
+          "Kind": "approach"
+        }
+      ],
+      "transitAnchors": []
+    },
+    {
+      "batch": "pair",
+      "casts": [
+        {
+          "Damage": 50,
+          "HpAfter": 0,
+          "HpBefore": 50,
+          "Kind": "Damage",
+          "ManaAfter": 69,
+          "ManaBefore": 70,
+          "playerHpAfter": 3000,
+          "playerHpBefore": 3000,
+          "skillId": 24,
+          "staminaAfter": 99,
+          "staminaBefore": 100
+        },
+        {
+          "Damage": 0,
+          "HpAfter": 2415,
+          "HpBefore": 2415,
+          "Kind": "Miss",
+          "ManaAfter": 68,
+          "ManaBefore": 69,
+          "playerHpAfter": 2999,
+          "playerHpBefore": 3000,
+          "skillId": 27,
+          "staminaAfter": 98,
+          "staminaBefore": 99
+        }
+      ],
+      "manaBeforeCasts": 70,
+      "manaAfterCasts": 68,
+      "staminaBeforeCasts": 100,
+      "staminaAfterCasts": 98,
+      "normalReturnRestorationSeparate": true,
+      "missNotRetried": true,
+      "sourceBladeEquippedBeforeCasts": true,
+      "originalActionFxBound": false,
+      "receiptWatermarkAndNoHistoricalOriginalVisualReplay": true,
+      "routeSteps": [
+        {
+          "BeforeSkillId": 24,
+          "AnchorModel": "monster_10025",
+          "Kind": "approach"
+        },
+        {
+          "BeforeSkillId": 27,
+          "AnchorModel": "monster_10026",
+          "Kind": "transit"
+        },
+        {
+          "BeforeSkillId": 27,
+          "AnchorModel": "monster_10027",
+          "Kind": "approach"
+        }
+      ],
+      "transitAnchors": [
+        {
+          "generation": 1,
+          "hp": 104,
+          "model": "monster_10026",
+          "revision": 1,
+          "routeOrdinal": 1
+        }
+      ]
+    },
+    {
+      "batch": "mingjiao",
+      "casts": [
+        {
+          "Damage": 50,
+          "HpAfter": 0,
+          "HpBefore": 50,
+          "Kind": "Damage",
+          "ManaAfter": 69,
+          "ManaBefore": 70,
+          "playerHpAfter": 3000,
+          "playerHpBefore": 3000,
+          "skillId": 1062,
+          "staminaAfter": 99,
+          "staminaBefore": 100
+        },
+        {
+          "Damage": 0,
+          "HpAfter": 104,
+          "HpBefore": 104,
+          "Kind": "Miss",
+          "ManaAfter": 68,
+          "ManaBefore": 69,
+          "playerHpAfter": 2999,
+          "playerHpBefore": 3000,
+          "skillId": 1064,
+          "staminaAfter": 98,
+          "staminaBefore": 99
+        },
+        {
+          "Damage": 498,
+          "HpAfter": 1917,
+          "HpBefore": 2415,
+          "Kind": "Damage",
+          "ManaAfter": 67,
+          "ManaBefore": 68,
+          "playerHpAfter": 2998,
+          "playerHpBefore": 2999,
+          "skillId": 1065,
+          "staminaAfter": 97,
+          "staminaBefore": 98
+        }
+      ],
+      "manaBeforeCasts": 70,
+      "manaAfterCasts": 67,
+      "staminaBeforeCasts": 100,
+      "staminaAfterCasts": 97,
+      "normalReturnRestorationSeparate": true,
+      "missNotRetried": true,
+      "sourceBladeEquippedBeforeCasts": true,
+      "originalActionFxBound": false,
+      "receiptWatermarkAndNoHistoricalOriginalVisualReplay": true,
+      "routeSteps": [
+        {
+          "BeforeSkillId": 1062,
+          "AnchorModel": "monster_10025",
+          "Kind": "approach"
+        },
+        {
+          "BeforeSkillId": 1064,
+          "AnchorModel": "monster_10026",
+          "Kind": "approach"
+        },
+        {
+          "BeforeSkillId": 1065,
+          "AnchorModel": "monster_10027",
+          "Kind": "approach"
+        }
+      ],
+      "transitAnchors": []
+    }
+  ],
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "ruleScope": "NEW single-impact proxy, not original per-skill formula or visual parity"
+}

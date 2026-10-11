@@ -1,0 +1,224 @@
+{
+  "schema": "manifest-field105-exact-producer-evidence-v1",
+  "scope": "Independent runs with explicitly identified producers; no combined same-DLL all-three result",
+  "batches": [
+    {
+      "batch": "three",
+      "assertions": 396,
+      "manifestSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+      "skillIds": [
+        24,
+        25,
+        27
+      ],
+      "slots": [
+        0,
+        1,
+        2
+      ],
+      "combatTestReceipts": 10,
+      "actualMoveRequests": 3,
+      "observedBusinessMutations": 13,
+      "originalCoordinatorSuccess": false,
+      "nativeStagePassed": true,
+      "normalClientExitCode": 0,
+      "normalHostExitCode": 0,
+      "naturalProcessRelease": true,
+      "allSixOriginalStagesPassed": false,
+      "releasedUtc": "2026-10-11T11:09:57.976425+00:00",
+      "originalResultSha256": "4cb27182035965a33f7ebc36c68bf7e7f9432b48dc5f663639b105a5fd548ef0",
+      "clientDllSha256": "0c529a94b161439f8d0c2ec8d8e1b9492387c4794c7130f0a54fe3c01b4aa5b9",
+      "clientMvid": "00b4c73a-08da-4738-9bd4-c9e22f60b8f9",
+      "readbackCorrection": {
+        "originalCoordinatorSuccess": false,
+        "originalResultSha256": "4cb27182035965a33f7ebc36c68bf7e7f9432b48dc5f663639b105a5fd548ef0",
+        "readOnlyCorrectionReviewSha256": "8a9a6df40cd617c4d840873ef8fcd9474f36a57513951af863862186e3ac10c8",
+        "correctedReadbackSha256": "a454076d3070569615cab64dbb6fcee3aab8910f1097567f3fff63848ca85402",
+        "sameOriginalNineBuffers": true,
+        "gameRerun": false
+      },
+      "stages": [
+        {
+          "name": "host-metadata-before",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.8283559400006197
+        },
+        {
+          "name": "client-metadata-before",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.4695658319978975
+        },
+        {
+          "name": "native-live",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 64.33671920200868
+        },
+        {
+          "name": "durable-save-readback",
+          "status": "FAIL",
+          "naturalRelease": true,
+          "durationSeconds": 1.1429631209903164
+        },
+        {
+          "name": "client-metadata-after",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.4886966630001552
+        },
+        {
+          "name": "host-metadata-after",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.942120652005542
+        }
+      ]
+    },
+    {
+      "batch": "pair",
+      "assertions": 322,
+      "manifestSha256": "a304b9e32237aac1aa6778eb428ecc27bf1b71c4bf9e652849a93c34acf14037",
+      "skillIds": [
+        24,
+        27
+      ],
+      "slots": [
+        2,
+        0
+      ],
+      "combatTestReceipts": 9,
+      "actualMoveRequests": 3,
+      "observedBusinessMutations": 12,
+      "originalCoordinatorSuccess": true,
+      "nativeStagePassed": true,
+      "normalClientExitCode": 0,
+      "normalHostExitCode": 0,
+      "naturalProcessRelease": true,
+      "allSixOriginalStagesPassed": true,
+      "releasedUtc": "2026-10-11T11:25:09.778902+00:00",
+      "originalResultSha256": "b85760d93538c95c65a48ff16649e06b2fa26b41500da82c54807350ec81944f",
+      "clientDllSha256": "0c529a94b161439f8d0c2ec8d8e1b9492387c4794c7130f0a54fe3c01b4aa5b9",
+      "clientMvid": "00b4c73a-08da-4738-9bd4-c9e22f60b8f9",
+      "readbackCorrection": null,
+      "stages": [
+        {
+          "name": "host-metadata-before",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 3.3149215540033765
+        },
+        {
+          "name": "client-metadata-before",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.867331418005051
+        },
+        {
+          "name": "native-live",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 58.641827216997626
+        },
+        {
+          "name": "durable-save-readback",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.1599390240007779
+        },
+        {
+          "name": "client-metadata-after",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.5425127869966673
+        },
+        {
+          "name": "host-metadata-after",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 2.057534713007044
+        }
+      ]
+    },
+    {
+      "batch": "mingjiao",
+      "assertions": 1062,
+      "manifestSha256": "d280981ce960c2d9d5b942c589d902b0f6da8352284f3704d681f117414382aa",
+      "skillIds": [
+        1062,
+        1064,
+        1065
+      ],
+      "slots": [
+        0,
+        1,
+        2
+      ],
+      "combatTestReceipts": 10,
+      "actualMoveRequests": 3,
+      "observedBusinessMutations": 13,
+      "originalCoordinatorSuccess": true,
+      "nativeStagePassed": true,
+      "normalClientExitCode": 0,
+      "normalHostExitCode": 0,
+      "naturalProcessRelease": true,
+      "allSixOriginalStagesPassed": true,
+      "releasedUtc": "2026-10-11T12:10:28.469631+00:00",
+      "originalResultSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+      "clientDllSha256": "3ad7a2a09b7a50c45e985adf4bc1e82a58b4625f06c157487feba5961c155688",
+      "clientMvid": "2f831d19-821f-4581-a64e-f720ccea01e0",
+      "readbackCorrection": null,
+      "stages": [
+        {
+          "name": "host-metadata-before",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.9199427080020541
+        },
+        {
+          "name": "client-metadata-before",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.638101928998367
+        },
+        {
+          "name": "native-live",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 150.61108805800905
+        },
+        {
+          "name": "durable-save-readback",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 1.2084940890053986
+        },
+        {
+          "name": "client-metadata-after",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 4.134232319003786
+        },
+        {
+          "name": "host-metadata-after",
+          "status": "PASS",
+          "naturalRelease": true,
+          "durationSeconds": 2.17872841800272
+        }
+      ]
+    }
+  ],
+  "uniqueSkillIdsObserved": [
+    24,
+    25,
+    27,
+    1062,
+    1064,
+    1065
+  ],
+  "assertionCountsAreSeparate": true,
+  "actualPixels": false,
+  "coldReconnectTested": false,
+  "all1245SkillsComplete": false
+}
