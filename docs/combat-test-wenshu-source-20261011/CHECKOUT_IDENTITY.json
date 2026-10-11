@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LINUX_GIT_AUTOCrlf_TRUE_CHECKOUT",
+  "platform": "Linux",
+  "gitVersion": "git version 2.52.0",
+  "actualWindowsRuntimeTested": false,
+  "unchangedPreviousAttributesGitBlob": "b13dddf2c29541d01627e47a9df5622fee2efe54",
+  "updatedAttributesGitBlob": "abff463e82de1556067ba631120ea2ab82c4ab77",
+  "appendedExactRule": "\"/client/SkillVisual/Wenshu/Source/wenshu-source.json\" -text",
+  "oldRulesByteIdentical": true,
+  "runtimeRawHashContract": {
+    "path": "client/SkillVisual/Wenshu/Source/wenshu-source.json",
+    "bytes": 801830,
+    "sha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+    "gitBlob": "a0db8831c8efd880595ebe21a03e895098d14956"
+  },
+  "originalRulesCheckout": {
+    "crlfTransformationObserved": true,
+    "bytes": 836298,
+    "sha256": "4f0fe16cf70846a118230902cb6472d8df7b2e779ae28e7357ddc1e1d4b47da7"
+  },
+  "protectedCheckout": {
+    "exactOriginalBytes": true,
+    "bytes": 801830,
+    "sha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+    "gitBlob": "a0db8831c8efd880595ebe21a03e895098d14956"
+  },
+  "negativeControls": {
+    "unrelatedCsAndJsonStillConvertedToCrlf": true,
+    "binaryUnchanged": true
+  },
+  "sourceFilesEditedByVerification": false,
+  "scope": "An actual isolated Git index/checkout used core.autocrlf=true. This protects the existing raw-byte identity contract without changing C# or relaxing checks; it does not claim Windows OS runtime acceptance."
+}

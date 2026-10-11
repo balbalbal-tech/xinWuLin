@@ -8,7 +8,7 @@ public partial class ActorView
 {
     private LuohanSourceAnimation? _sourceSkillAnimation;
     private JiayeSourceAnimation? _jiayeSkillAnimation;
-    private bool SourceSkillHoldsAnimation => _sourceSkillAnimation is { Finished: false } && _playing == LuohanSourceData.ClipName || _jiayeSkillAnimation is { Finished: false } && _playing == JiayeSourceData.ClipName;
+    private bool SourceSkillHoldsAnimation => _sourceSkillAnimation is { Finished: false } && _playing == LuohanSourceData.ClipName || _jiayeSkillAnimation is { Finished: false } && _playing == JiayeSourceData.ClipName || WenshuHoldsAnimation;
     internal bool BeginLuohanAnimation(LuohanSourceAnimation owner, LuohanSourceData data)
     {
         if (_anim is null || _model is null || _mounted || Dead || ModelPath != "res://assets/characters/player_unity_1011.gltf") return false;

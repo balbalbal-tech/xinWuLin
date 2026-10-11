@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/SkillVisual/Wenshu/WenshuParticleTimeline.cs" Link="Production/WenshuParticleTimeline.cs" />
+    <Compile Include="../../client/SkillVisual/UnitySourceCurve.cs" Link="Production/UnitySourceCurve.cs" />
+    <None Include="../../client/SkillVisual/Wenshu/Source/wenshu-source.json" Link="wenshu-source.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="source-golden.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
