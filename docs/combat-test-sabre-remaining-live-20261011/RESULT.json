@@ -1,0 +1,76 @@
+{
+  "schema": "actual-sabre-remaining-live-public-v1",
+  "status": "PASS",
+  "skillIds": [
+    2148,
+    2457
+  ],
+  "actualGameChecks": 555,
+  "independentReadonlyChecks": 138,
+  "independentReadonlyReviewSha256": "984e1bb389c9445db1b012efed90c6d8318d4f9508b898fc56bc0e7e9839ae0d",
+  "checkCountsAddedTogether": false,
+  "combatTestReceipts": 9,
+  "ordinaryMoveRequests": 2,
+  "battlePhaseMutations": 11,
+  "businessMutationScope": "test combat phase only:9 CombatTest+2 Move; registration/character/session actions excluded",
+  "newSave": true,
+  "oneActualCastPerDeclaredSkill": true,
+  "repeatOnMissOrUnknown": false,
+  "hostExitCode": 0,
+  "clientExitCode": 0,
+  "naturalOwnedProcessRelease": true,
+  "releasedUtc": "2026-10-11T20:11:40.543291+00:00",
+  "totalDurationSeconds": 257.99050115000864,
+  "stages": [
+    {
+      "name": "host-metadata-before",
+      "status": "PASS",
+      "seconds": 2.162446080998052,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-before",
+      "status": "PASS",
+      "seconds": 4.0279968659888254,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "native-live",
+      "status": "PASS",
+      "seconds": 93.66438039799687,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "durable-save-readback",
+      "status": "PASS",
+      "seconds": 1.6301538750121836,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-after",
+      "status": "PASS",
+      "seconds": 1.60121431099833,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "host-metadata-after",
+      "status": "PASS",
+      "seconds": 1.9522607830003835,
+      "naturalReleaseBeforeCleanup": true
+    }
+  ],
+  "originalActionFxBound": false,
+  "normalReturnLogout": true,
+  "ownedQaTreeFreed": true,
+  "ownedQaTreeFreedScope": [
+    "Main",
+    "Adventure",
+    "Station",
+    "Ui"
+  ],
+  "individualViewsFreedObserved": false,
+  "actualPixels": false,
+  "audibilityTested": false,
+  "sourceCoordinatorResultAndReleaseSha256": "2d45493f6ad304550a175fa2f11bd1f78aa7a8f4904a66af523f3de1eb861013",
+  "rawClientResultSha256": "e97866c0174da8a93cf2afac87390b161e2cecb7ac574062a5a5bc88e13c1637"
+}

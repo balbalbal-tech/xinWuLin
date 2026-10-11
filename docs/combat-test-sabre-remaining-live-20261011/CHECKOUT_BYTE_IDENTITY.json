@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": "Linux Git core.autocrlf=true isolated index and checkout byte-identity test",
+  "testedUtc": "2026-10-11T20:07:47.094576+00:00",
+  "gitVersion": "git version 2.52.0",
+  "baseCommit": "8f285a7f2bb5ae60658fec817dfd1e380e7dd6ba",
+  "baseAttributes": {
+    "bytes": 52617,
+    "sha256": "daedb8afe8dd3c87318ba4094a790c4403729b6da9e6415de70b161a2e0f23d9",
+    "gitBlobSha1": "be89c1d9d3827c7a00999871e19bc8d5275569f7"
+  },
+  "candidateAttributes": {
+    "bytes": 52697,
+    "sha256": "5746d739a03aeb634dc0e87b6620aadb640c89343831172b00a73199e68b5748",
+    "gitBlobSha1": "5ee3bc6162c33d2f363ba158f2065f06d2cc56f3"
+  },
+  "exactOneRuleAppended": true,
+  "originalAttributesPrefixPreserved": true,
+  "allPriorExactRulesChecked": 747,
+  "nonTargetControls": [
+    "tests/CombatTestSkillBatchManifest/manifests/non-target.json",
+    "tests/CombatTestSkillBatchManifest/Program.cs",
+    "client/QA/NonTarget.cs"
+  ],
+  "nonTargetRulesUnchanged": true,
+  "controlCheckoutCrlfObserved": true,
+  "files": [
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-remaining-pair.json",
+      "bytes": 1315,
+      "sha256": "21a97f0584a90f34fbd8a4d5fd8b724fac991abf6c65fb36eb3b7d886ef7ac53",
+      "gitBlobSha1": "43f621321ee2246130aa7df471e98fc182f63356",
+      "indexBlob": "43f621321ee2246130aa7df471e98fc182f63356",
+      "checkoutSha256": "21a97f0584a90f34fbd8a4d5fd8b724fac991abf6c65fb36eb3b7d886ef7ac53"
+    }
+  ],
+  "hashGateRoles": {
+    "runtimeManifestRawHash": [
+      "tests/CombatTestSkillBatchManifest/manifests/sabre-remaining-pair.json"
+    ]
+  },
+  "windowsOsRun": false,
+  "gameRuntimeRunByThisTest": false,
+  "remoteGitWritten": false,
+  "passed": true
+}

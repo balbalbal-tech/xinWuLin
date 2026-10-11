@@ -1,0 +1,154 @@
+{
+  "receiptCount": 9,
+  "castCount": 2,
+  "casts": [
+    {
+      "Damage": 50,
+      "HpAfter": 0,
+      "HpBefore": 50,
+      "Kind": "Damage",
+      "ManaAfter": 69,
+      "ManaBefore": 70,
+      "playerHpAfter": 3000,
+      "playerHpBefore": 3000,
+      "skillId": 2148,
+      "staminaAfter": 99,
+      "staminaBefore": 100
+    },
+    {
+      "Damage": 0,
+      "HpAfter": 104,
+      "HpBefore": 104,
+      "Kind": "Miss",
+      "ManaAfter": 68,
+      "ManaBefore": 69,
+      "playerHpAfter": 2999,
+      "playerHpBefore": 3000,
+      "skillId": 2457,
+      "staminaAfter": 98,
+      "staminaBefore": 99
+    }
+  ],
+  "routeMoveCount": 2,
+  "expectedBusinessMutations": 11,
+  "skillIds": [
+    2148,
+    2457
+  ],
+  "slotIndices": [
+    0,
+    1
+  ],
+  "declaredRouteSteps": [
+    {
+      "AnchorModel": "monster_10025",
+      "BeforeSkillId": 2148,
+      "Kind": "approach"
+    },
+    {
+      "AnchorModel": "monster_10026",
+      "BeforeSkillId": 2457,
+      "Kind": "approach"
+    }
+  ],
+  "actual_read_bytes_sha256": {
+    "batch_manifest": "21a97f0584a90f34fbd8a4d5fd8b724fac991abf6c65fb36eb3b7d886ef7ac53",
+    "client_result": "e97866c0174da8a93cf2afac87390b161e2cecb7ac574062a5a5bc88e13c1637",
+    "controller": "0a78485164cc1b85089cd7a241028c9b62e4e10e372344ecd2604251125e47c1",
+    "coverage_data": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "coverage_index": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+    "fences": "1c7d155c6010c9eab58bb316752001c9feea9a038b6747d034161548e66b1c17",
+    "gestures": "3451a60731bb4c3b03585d1143282a774c57593e0214c1930d4a971154c9722b",
+    "item_catalog": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+    "save": "d2d861524669cb2f00fee13ad14dfdfaeeb28305a55f0b6b14963ea3f817d64f"
+  },
+  "inventoryInstances": 49,
+  "occupiedBagSlots": 44,
+  "equippedItems": 5,
+  "freeBagSlots": 20,
+  "potionQuantities": [
+    990,
+    990,
+    990
+  ],
+  "potionUses": 0,
+  "equippedWeaponType": 3,
+  "postGrantItemMutations": 1,
+  "declaredWeaponTransitionOnly": true,
+  "bladeSwordLocationSwapOnly": true,
+  "oneFieldVisit": true,
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "staminaEvidence": "actual Client Saved observations plus pinned source rules; no stamina event field",
+  "visualEventAudit": null,
+  "full_combat_ledger_replayed": false,
+  "intent_digest_recomputed": false,
+  "cold_reconnect": false,
+  "businessMutationScope": "test combat phase only:9 CombatTest+2 Move; registration/character/session actions excluded",
+  "actualDeclaredWeapon": {
+    "genre": 0,
+    "detail": 3,
+    "particular": 2219
+  },
+  "weaponConfirmedSavedBeforeCasts": true,
+  "allGestureRows": 72,
+  "gestureCapacity": 220,
+  "actualHudDownCount": 2,
+  "criticalPhysicalDowns": 6,
+  "conditionalTargetSelectionDowns": 2,
+  "nineActualBufferIdentityStable": true,
+  "actualAdmissionSha256": "9851c6174d19421d7aec3007bbc2a2d436afc5f86644e071112510817bccca5c",
+  "declaredUnboundVisualWatermarksObserved": true,
+  "originalActionFxBound": false,
+  "newOriginalVisualPlaybackObserved": false,
+  "perSkillControlAndIconEvidence": [
+    {
+      "skillId": 2148,
+      "Level": 1,
+      "SlotIndex": 0,
+      "TargetModel": "monster_10025",
+      "Presentation": "receipt-watermark-only",
+      "Range": 3,
+      "sourceCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+      "authoritativeSavedCast": true,
+      "authoritativeResourceAndImpactMeasured": true,
+      "originalControlAndIconBound": false,
+      "originalControlBound": true,
+      "originalIconDisplayBound": true,
+      "iconDisplayPolicy": "UNMAPPED_EXPLICIT_GENERIC_AND_TEXT",
+      "iconKey": "",
+      "nativeCanonicalTargetReconciled": true,
+      "originalPresentation": "unbound-watermark-only",
+      "oneActualAttempt": true
+    },
+    {
+      "skillId": 2457,
+      "Level": 1,
+      "SlotIndex": 1,
+      "TargetModel": "monster_10026",
+      "Presentation": "receipt-watermark-only",
+      "Range": 12,
+      "sourceCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+      "authoritativeSavedCast": true,
+      "authoritativeResourceAndImpactMeasured": true,
+      "originalControlAndIconBound": true,
+      "originalControlBound": true,
+      "originalIconDisplayBound": true,
+      "iconDisplayPolicy": "ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN",
+      "iconKey": "UI_Skill:yan_feng",
+      "nativeCanonicalTargetReconciled": true,
+      "originalPresentation": "unbound-watermark-only",
+      "oneActualAttempt": true
+    }
+  ],
+  "actual2148GenericIconLabels": [
+    "icon_policy_matches_bound_source_crosswalk_2148",
+    "learned_row_exact_admitted_icon_policy_2148",
+    "unmapped_row_explicit_generic_notice_2148",
+    "selected_skill_has_exact_admitted_icon_policy_2148",
+    "unmapped_detail_does_not_claim_dedicated_icon_2148",
+    "original_hud_exact_admitted_icon_policy_2148",
+    "unmapped_hud_preserves_explicit_generic_notice_2148"
+  ],
+  "actual2148GenericIconEachLabelOccurrences": 1,
+  "actual2148GenericNotice": "原通用技能图；当前技能图标未对应"
+}
