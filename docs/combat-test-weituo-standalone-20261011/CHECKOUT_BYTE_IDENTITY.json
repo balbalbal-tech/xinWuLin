@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "scope": "Linux Git core.autocrlf=true isolated index and checkout byte-identity test",
+  "testedUtc": "2026-10-11T19:13:13.376724+00:00",
+  "gitVersion": "git version 2.52.0",
+  "baseCommit": "9448a2168234da8f5e2b8e7ea265cb0bf387665a",
+  "baseAttributes": {
+    "bytes": 52374,
+    "sha256": "6d8631abecdff5bcbae966fdbe8f4bb8acb11c58a82ac3582083827b74806f05",
+    "gitBlobSha1": "afe805f698280deb267f2d5c78b50d25ea958b45"
+  },
+  "candidateAttributes": {
+    "bytes": 52617,
+    "sha256": "daedb8afe8dd3c87318ba4094a790c4403729b6da9e6415de70b161a2e0f23d9",
+    "gitBlobSha1": "be89c1d9d3827c7a00999871e19bc8d5275569f7"
+  },
+  "exactFourRulesAppended": true,
+  "originalAttributesPrefixPreserved": true,
+  "allPriorExactRulesChecked": 743,
+  "nonTargetControls": [
+    "client/SkillVisual/Weituo/Source/non-target.json",
+    "tests/CombatTestWeituoSource/non-target.json",
+    "tests/CombatTestWeituoHit/non-target.json",
+    "client/SkillVisual/Weituo/WeituoHitSourceData.cs"
+  ],
+  "nonTargetRulesUnchanged": true,
+  "controlCheckoutCrlfObserved": true,
+  "files": [
+    {
+      "path": "client/SkillVisual/Weituo/Source/weituo-ready-source.json",
+      "bytes": 543836,
+      "sha256": "5e9c24d98093476b3612e7fa2d54a30b8cf2c3ec1509283c87d99ae2d71f86fe",
+      "gitBlobSha1": "1415644cb1263a3337bb1f79cded088dfdd2aaa0",
+      "indexBlob": "1415644cb1263a3337bb1f79cded088dfdd2aaa0",
+      "checkoutSha256": "5e9c24d98093476b3612e7fa2d54a30b8cf2c3ec1509283c87d99ae2d71f86fe"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/Source/weituo-hit-source.json",
+      "bytes": 779072,
+      "sha256": "5c513fbcd035795fcb22292c5552ae674d47f44e11f71907a63b9100226d4d0e",
+      "gitBlobSha1": "bd994ec553904d9a4c0ea8a50e8d5d78d0d85ab4",
+      "indexBlob": "bd994ec553904d9a4c0ea8a50e8d5d78d0d85ab4",
+      "checkoutSha256": "5c513fbcd035795fcb22292c5552ae674d47f44e11f71907a63b9100226d4d0e"
+    },
+    {
+      "path": "tests/CombatTestWeituoSource/source-golden.json",
+      "bytes": 165589,
+      "sha256": "9004ac00918003d3ddc68d2641d0fa942ebfb672b44749807b2d48d3c467b9e8",
+      "gitBlobSha1": "a5c1148b00a67a130e989da42dfd5f646200c8bb",
+      "indexBlob": "a5c1148b00a67a130e989da42dfd5f646200c8bb",
+      "checkoutSha256": "9004ac00918003d3ddc68d2641d0fa942ebfb672b44749807b2d48d3c467b9e8"
+    },
+    {
+      "path": "tests/CombatTestWeituoHit/source-golden.json",
+      "bytes": 107033,
+      "sha256": "bb758a28da2f55e9ba2755725ffa33a71d954dc3d9cc204bc2f5fe73ac63ea49",
+      "gitBlobSha1": "1e13c685e5b8465865364ac7d658c13d38c42194",
+      "indexBlob": "1e13c685e5b8465865364ac7d658c13d38c42194",
+      "checkoutSha256": "bb758a28da2f55e9ba2755725ffa33a71d954dc3d9cc204bc2f5fe73ac63ea49"
+    }
+  ],
+  "hashGateRoles": {
+    "productionParser": [
+      "client/SkillVisual/Weituo/Source/weituo-ready-source.json",
+      "client/SkillVisual/Weituo/Source/weituo-hit-source.json"
+    ],
+    "pureProgramGoldenHash": [
+      "tests/CombatTestWeituoHit/source-golden.json"
+    ],
+    "testedInputIdentityOnly": [
+      "tests/CombatTestWeituoSource/source-golden.json"
+    ]
+  },
+  "windowsOsRun": false,
+  "gameRuntimeRunByThisTest": false,
+  "remoteGitWritten": false,
+  "passed": true
+}

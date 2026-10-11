@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "scope": "GS38 standalone original action/ready/hit component validation",
+  "originalRunner": {
+    "success": false,
+    "error": "ValidationError: normal_row_84:source_normal_bits",
+    "resultSha256": "3c85264584a3a1738f34145822bf24fcd72fbf6e207caabeb3e92fe4da54c836",
+    "releasedUtc": "2026-10-11T19:12:20.644932+00:00",
+    "kernelNoChildren": true,
+    "allSevenActualStagesNaturalExitZero": true
+  },
+  "correctedReadOnlyAudit": {
+    "passed": true,
+    "resultSha256": "455676d7e67c65cbcbe7c7adfe3bb10136db1958587173806e6a79cf753b85c0",
+    "independentReviewSha256": "274f7652aee51c7dee8fbfcf86743a776864afa098a69befe48ad69dff2081f3",
+    "newSdkExecution": false,
+    "rewroteOriginalRun": false,
+    "jsonZeroExplanation": "Godot emitted the valid JSON token -0. Python default integer parsing produced int0, losing the sign. Decimal +/-0 may compare equal; authoritative sourceBits and all packed/readback bits remain exact.",
+    "lexicalClarificationSha256": "9fe9d8c40623a5efb11207308823d721e9fa5273277424e9e2e635f455cfe950",
+    "decimalZeroRows": [
+      {
+        "row": 84,
+        "mesh": "hit_pfq_yanwu_9",
+        "index": 20,
+        "rawJsonZeroToken": "-0",
+        "sourceBits": [
+          -1082194274,
+          1035108008,
+          -2147483648
+        ],
+        "packedOctUint16": [
+          2636,
+          35403
+        ],
+        "actualBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ],
+        "expectedBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ]
+      },
+      {
+        "row": 85,
+        "mesh": "hit_pfq_yanwu_9",
+        "index": 21,
+        "rawJsonZeroToken": "-0",
+        "sourceBits": [
+          -1082194274,
+          1035108007,
+          -2147483648
+        ],
+        "packedOctUint16": [
+          2636,
+          35403
+        ],
+        "actualBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ],
+        "expectedBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ]
+      },
+      {
+        "row": 86,
+        "mesh": "hit_pfq_yanwu_9",
+        "index": 22,
+        "rawJsonZeroToken": "-0",
+        "sourceBits": [
+          -1082194274,
+          1035108007,
+          -2147483648
+        ],
+        "packedOctUint16": [
+          2636,
+          35403
+        ],
+        "actualBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ],
+        "expectedBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ]
+      },
+      {
+        "row": 87,
+        "mesh": "hit_pfq_yanwu_9",
+        "index": 23,
+        "rawJsonZeroToken": "-0",
+        "sourceBits": [
+          -1082194274,
+          1035108009,
+          -2147483648
+        ],
+        "packedOctUint16": [
+          2636,
+          35403
+        ],
+        "actualBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ],
+        "expectedBits": [
+          -1082194242,
+          1035105090,
+          931870153
+        ]
+      }
+    ]
+  },
+  "actualProducer": {
+    "clientDllSha256": "5a170c41b179f5f740384be66d6c03b7339618928c17e4aac600113d5bd4e4ad",
+    "clientMvid": "2799068d-f6ee-4c3b-8f86-29266dc214e0",
+    "buildBindingSha256": "02084686feaed310da5de9abfa446a229666140ff6de1d446cc0969a11bfc91e",
+    "compiledHandwrittenSources": 523,
+    "boundHandwrittenSources": 531,
+    "pdbPairs": 4,
+    "runtimeFilesBeforeAfter": 20
+  },
+  "stages": [
+    {
+      "step": "ready-pure-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "hardLogDiagnosticCount": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "stdoutSha256": "8b80ab841a672f3068c746f6fdc41f3d24eea47d65b8f1a66916a414437c3dad",
+      "seconds": 6.621121381002013
+    },
+    {
+      "step": "ready-pure",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 642,
+      "hardLogDiagnosticCount": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "stdoutSha256": "79f71f5e7fff8495db0d02b744a6f9633abc0ef74b224b36737dbefd80aaeaa1",
+      "seconds": 1.192844127988792
+    },
+    {
+      "step": "hit-pure-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "hardLogDiagnosticCount": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "stdoutSha256": "9fbc41878766cda4c5729ed90c2d588fa627d05d4c7b598cf86cf8d74a85055b",
+      "seconds": 6.408039601999917
+    },
+    {
+      "step": "hit-pure",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 138,
+      "hardLogDiagnosticCount": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "stdoutSha256": "cb3c48baf50259431ea90a0d676c494907a24660d1b1e009ceeaf93a9fa72a76",
+      "seconds": 1.2644816899992293
+    },
+    {
+      "step": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 0,
+      "hardLogDiagnosticCount": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "stdoutSha256": "31f8544ad2d63f91f550c8acd5825f5441c1a058cce8b8d3e5aa760128274fcf",
+      "seconds": 289.18585635800264
+    },
+    {
+      "step": "weituo-ready-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 197,
+      "hardLogDiagnosticCount": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "stdoutSha256": "d94363ab90f23b285e56eca11f57959470c3d9ba452b529e28debf0509d677fd",
+      "seconds": 3.5235744639940094
+    },
+    {
+      "step": "weituo-hit-headless",
+      "status": "PASS",
+      "exitCode": 0,
+      "checks": 151,
+      "hardLogDiagnosticCount": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "stdoutSha256": "2382fd99ba449021bf582bb7e6cfe9c2fc804402f5b2f05b72128737f887ea9f",
+      "seconds": 4.8879407979984535
+    }
+  ],
+  "componentChecks": {
+    "readyPure": 642,
+    "hitParserCurveTimelinePure": 138,
+    "readyNativeManualSourceClock": 197,
+    "hitNativeIncludingNaturalProcess": 151
+  },
+  "hitNative": {
+    "checks": 151,
+    "godotVersion": "4.6.3-stable (official)",
+    "normalStorage": "godot_4_6_3_octahedral_uint16_pair",
+    "strictNormalRows": 154,
+    "originalModels": 9,
+    "fixedSourceFrames": 13,
+    "naturalSamples": 199,
+    "manualAdvance": false,
+    "hardRealtimeBound": false,
+    "observationComplete": true,
+    "chantFinishedAge": 1.002203999999999,
+    "lastSample": {
+      "frame": 210,
+      "wallTicks": 3642209,
+      "readyAge": 1.5,
+      "hitAge": 1.5,
+      "chantFinished": true,
+      "readyActive": false,
+      "hitActive": false,
+      "readyVisible": false,
+      "hitVisible": 0,
+      "hitBirths": []
+    },
+    "maximumVisibleHitLayers": 4,
+    "observedBirthIdentities": [
+      "1:0",
+      "2:0",
+      "3:0",
+      "4:3",
+      "4:6",
+      "5:3",
+      "5:6",
+      "6:0",
+      "6:9",
+      "7:0",
+      "7:8"
+    ],
+    "cleanupFrames": 3,
+    "cleanupErrors": []
+  },
+  "historicalFirstFailure": {
+    "resultSha256": "7d7c07a5acb11bf90d28e093b8c0d74f8b63de4d443b0bc6826efd16ecae58d7",
+    "overallSuccess": false,
+    "hitNativeChecks": 2,
+    "reason": "Derived hit profile omitted original weightedMode/inWeight/outWeight columns required by strict shared parser. Old hit pure102 linked only the timeline.",
+    "fix": "Restore all original seven fields for14 keys and add36 tests of the actual parser and shared curve; original geometry/images/native probes remain unchanged."
+  },
+  "boundaries": {
+    "standaloneOnly": true,
+    "actualHost": false,
+    "receiptAdapter": false,
+    "adventureViewHook": false,
+    "goResolved": false,
+    "renderedPixels": false,
+    "completeOriginalGs38Gameplay": false,
+    "unityParticleRandomParity": false,
+    "rageOrComboGameplayRestored": false
+  }
+}

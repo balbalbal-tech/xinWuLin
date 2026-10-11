@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/SkillVisual/Weituo/WeituoSourceData.cs" Link="Production/WeituoSourceData.cs" />
+    <Compile Include="../../client/SkillVisual/Weituo/WeituoReadyTimeline.cs" Link="Production/WeituoReadyTimeline.cs" />
+    <Compile Include="../../client/SkillVisual/UnitySourceCurve.cs" Link="Production/UnitySourceCurve.cs" />
+    <None Include="../../client/SkillVisual/Weituo/Source/weituo-ready-source.json" Link="weituo-ready-source.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="source-golden.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
