@@ -13,7 +13,7 @@ public partial class WenshuUnityVisuals:Node
     private WenshuSourceData? _data;
     private WenshuSourceAnimation? _animation;
     private WenshuMeshImpact? _impact;
-    private long _highWater,_owner;
+    private long _highWater,_owner,_animationLease;
     private bool _active,_exited,_impactAttempted;
     public bool AutomaticAdvance {get;set;}=true;
     public string Diagnostic {get;private set;}="inactive";
@@ -21,6 +21,10 @@ public partial class WenshuUnityVisuals:Node
     public int ChantCount {get;private set;}
     public int ImpactCount {get;private set;}
     public bool Active=>_active;
+    // Eligible owned presentation roots, not the persistent command context or all mesh children.
+    public int ActiveNodeCount=>!Live?0:
+        (Valid(_animation)&&!_animation!.Finished?1:0)+(Valid(_impact)&&!_impact!.Finished?1:0);
+    internal long AnimationLeaseForInspection=>_animationLease;
     internal WenshuSourceAnimation? AnimationForInspection=>_animation;
     internal WenshuMeshImpact? ImpactForInspection=>_impact;
     private bool Live=>!_exited&&GodotObject.IsInstanceValid(this)&&!IsQueuedForDeletion()&&IsInsideTree();
@@ -34,8 +38,9 @@ public partial class WenshuUnityVisuals:Node
         try
         {
             _data??=WenshuSourceData.Load();
+            if(!caster.TryReserveWenshuAnimationOwner(out _animationLease)){Clear();return Reject("source_actor_lease_unavailable");}
             _animation=new WenshuSourceAnimation{AutomaticAdvance=false};caster.AddChild(_animation);
-            if(!_animation.Initialize(caster,_data,owner)){Clear();return Reject("unsupported_source_actor");}
+            if(!_animation.Initialize(caster,_data,_animationLease)){Clear();return Reject("unsupported_source_actor");}
             _active=true;ChantCount++;Diagnostic="standalone_original123_tracks_new_endpoint";return true;
         }
         catch(Exception e){Clear();return Reject("source_animation_failed:"+e.Message);}
@@ -64,13 +69,22 @@ public partial class WenshuUnityVisuals:Node
         _impact?.Advance(owner,delta);
         return true;
     }
+    // Current Saved PlayerDeath retires the exact chant without cancelling target
+    // impact admission or a target effect already confirmed by that same receipt.
+    public bool RetireChant(long owner)
+    {
+        if(!Live||!_active||owner!=_owner)return false;
+        if(!BindingValid){Clear();return Reject("actor_instance_or_parent_retired");}
+        bool hadChant=Valid(_animation)&&!_animation!.Finished;
+        _animation?.Stop();_animation=null;return hadChant;
+    }
     public bool Retire(long owner)
     {if(!Live||owner!=_owner||!_active)return false;Clear();Diagnostic="retired";return true;}
     private void Clear()
     {
         _animation?.Stop();_animation=null;
         if(_impact is not null&&GodotObject.IsInstanceValid(_impact)){_impact.Retire(_owner);if(!_impact.IsQueuedForDeletion())_impact.QueueFree();}
-        _impact=null;_active=false;_caster=null;_target=null;_casterParent=null;_targetParent=null;
+        _impact=null;_active=false;_animationLease=0;_caster=null;_target=null;_casterParent=null;_targetParent=null;
     }
     private bool Reject(string message){Diagnostic=message;return false;}
     public override void _ExitTree(){_exited=true;Clear();_data=null;if(!IsQueuedForDeletion())QueueFree();}

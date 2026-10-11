@@ -60,7 +60,7 @@ internal sealed class CombatTestVisualReceipts
         if (before.Binding != captured || command.Generation != captured.CharacterGeneration ||
             command.MovementSession != captured.MovementSession || command.CombatEpoch != before.CombatEpoch ||
             command.ExpectedActorRevision < before.ActorRevision || command.ExpectedPlayerRevision < before.PlayerRevision ||
-            command.ExpectedTestRevision != before.StateRevision || command.SkillId is not (35 or 36) || command.SkillLevel < 1)
+            command.ExpectedTestRevision != before.StateRevision || command.SkillId is not (35 or 36 or 39) || command.SkillLevel < 1)
             return Reject("visual_command_baseline_mismatch");
         var oldTarget = before.Monsters.SingleOrDefault(m => m.EntityId == command.TargetId);
         var combat = state.Combat!;

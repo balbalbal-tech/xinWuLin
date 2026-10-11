@@ -1,6 +1,7 @@
 using Godot;
 using Jianxia2.Client.Business;
 using Jianxia2.Client.World;
+using Jianxia2.Client.SkillVisual.Wenshu;
 
 namespace Jianxia2.Client.SkillVisual;
 
@@ -25,6 +26,9 @@ internal partial class CombatTestVisualAdapter : Node
     private ActorView? _caster;
     private LuohanUnityVisuals? _luohan;
     private JiayeUnityVisuals? _jiaye;
+    private WenshuUnityVisuals? _wenshu;
+    private long _wenshuOrdinal;
+    private ActorView? _wenshuTarget;
     internal string Diagnostic { get; private set; } = "inactive";
     internal int ChantCount { get; private set; }
     internal int ImpactCount { get; private set; }
@@ -33,14 +37,16 @@ internal partial class CombatTestVisualAdapter : Node
     internal int CasterDeathRetireCount { get; private set; }
     internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0);
     internal bool AutomaticAdvance { get; set; } = true;
-    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0);
+    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0);
 
     internal static bool KnownImpactTarget(string modelPath) => modelPath is
         "res://assets/characters/monster_10025.gltf" or "res://assets/characters/monster_10001.gltf";
+    private static bool KnownImpactTargetForSkill(int skillId, string modelPath) =>
+        skillId == 39 ? modelPath == "res://assets/characters/monster_10025.gltf" : KnownImpactTarget(modelPath);
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
-        skillId is not (35 or 36) ? "original_skill_unbound" :
+        skillId is not (35 or 36 or 39) ? "original_skill_unbound" :
         casterModel != TrainingAssets.Model ? "original_caster_unbound" :
-        KnownImpactTarget(targetModel) ? "original_cast_and_whitelisted_impact" : "original_cast_only_target_impact_unbound";
+        KnownImpactTargetForSkill(skillId,targetModel) ? "original_cast_and_whitelisted_impact" : "original_cast_only_target_impact_unbound";
 
     internal bool Activate(CombatTestViewBinding binding, string combatEpoch)
     {
@@ -57,6 +63,8 @@ internal partial class CombatTestVisualAdapter : Node
         if (_luohan.GetParent() is null) AddChild(_luohan);
         if (_jiaye.GetParent() is null) AddChild(_jiaye);
         if (!_luohan.Activate(_fence) || !_jiaye.Activate(_fence)) { Invalidate(); return Reject("original_visual_activation_failed"); }
+        _wenshu ??= new WenshuUnityVisuals { AutomaticAdvance = false };
+        if (_wenshu.GetParent() is null) AddChild(_wenshu);
         Diagnostic = "ready"; return true;
     }
 
@@ -93,10 +101,17 @@ internal partial class CombatTestVisualAdapter : Node
             // These adapters preserve exact original clip bindings, named $hit
             // children, source textures and sounds. No placeholder is created.
             caster.FacePoint(target.Position);
-            chant = batch.SkillId == 35 ? _luohan!.PlayChant(_fence, ordinal, batch.FirstEventId, caster) :
+            if (batch.SkillId == 39)
+            {
+                // The NEW wrapper reserves an actor-issued animation lease. This
+                // logical ordinal stays adapter-local and is never an actor token.
+                _wenshuOrdinal = ordinal; _wenshuTarget = target;
+                chant = _wenshu!.Begin(ordinal, caster, target);
+            }
+            else chant = batch.SkillId == 35 ? _luohan!.PlayChant(_fence, ordinal, batch.FirstEventId, caster) :
                 _jiaye!.PlayChant(_fence, ordinal, batch.FirstEventId, caster);
             if (!chant) return Finish(false, false, false, false, none,
-                batch.SkillId == 35 ? _luohan!.Diagnostic : _jiaye!.Diagnostic);
+                batch.SkillId == 39 ? _wenshu!.Diagnostic : batch.SkillId == 35 ? _luohan!.Diagnostic : _jiaye!.Diagnostic);
             ChantCount++;
             if (batch.Events.Any(e => e.Kind == "PlayerDeath" && e.PlayerHpAfter == 0))
             {
@@ -104,11 +119,12 @@ internal partial class CombatTestVisualAdapter : Node
                 // receipt. Keep the real target impact; canonical player Dead
                 // still comes from the later server World/actor observation.
                 _luohan!.RetireChant(ordinal); _jiaye!.RetireChant(ordinal);
+                if (batch.SkillId == 39) _wenshu!.RetireChant(ordinal);
                 CasterDeathRetireCount++;
             }
             var receivedHurt = batch.Events.SingleOrDefault(e => e.Kind == "Hurt");
             if (receivedHurt is null) return Finish(true, false, false, false, coverage, "original_cast_server_miss");
-            if (!KnownImpactTarget(target.ModelPath))
+            if (!KnownImpactTargetForSkill(batch.SkillId,target.ModelPath))
                 return Finish(true, false, false, false, coverage, "original_target_impact_unbound");
             target.TrainingClipLength("hurt"); target.TrainingClipLength("death");
             if (batch.SkillId == 35)
@@ -118,9 +134,10 @@ internal partial class CombatTestVisualAdapter : Node
                     LuohanImpactPlacement.ForRabbit() : LuohanImpactPlacement.FromProject();
                 impact = _luohan.PlayImpact(_fence, ordinal, receivedHurt.EventId, caster, target);
             }
+            else if (batch.SkillId == 39) impact = _wenshu!.ShowImpact(ordinal);
             else impact = _jiaye!.PlayImpact(_fence, ordinal, receivedHurt.EventId, caster, target);
             if (!impact) return Finish(true, false, false, false, "original_cast_only_impact_failed",
-                batch.SkillId == 35 ? _luohan!.Diagnostic : _jiaye!.Diagnostic);
+                batch.SkillId == 39 ? _wenshu!.Diagnostic : batch.SkillId == 35 ? _luohan!.Diagnostic : _jiaye!.Diagnostic);
             ImpactCount++;
             target.PlayActiveSkillReaction("hurt"); hurt = true; HurtCount++;
             if (batch.TargetDied) { target.PlayActiveSkillReaction("death"); death = true; DeathCount++; }
@@ -132,6 +149,7 @@ internal partial class CombatTestVisualAdapter : Node
         catch (Exception error)
         {
             _luohan?.CancelCast(ordinal); _jiaye?.CancelCast(ordinal);
+            if (batch.SkillId == 39) _wenshu?.Retire(ordinal);
             return Finish(false, false, hurt, death, "original_visual_cancelled_after_failure",
                 "original_visual_asset_or_binding_failed:" + error.Message);
         }
@@ -140,10 +158,13 @@ internal partial class CombatTestVisualAdapter : Node
     {
         if (!_targets.Remove((id, generation), out var target)) return;
         _luohan?.Despawn(target); _jiaye?.Despawn(target);
+        if (ReferenceEquals(target,_wenshuTarget))
+        { _wenshu?.Retire(_wenshuOrdinal); _wenshuTarget=null; _wenshuOrdinal=0; }
     }
     internal void Invalidate()
     {
         _luohan?.Invalidate(); _jiaye?.Invalidate(); _binding = null; _combatEpoch = "";
+        _wenshu?.Retire(_wenshuOrdinal); _wenshuOrdinal=0; _wenshuTarget=null;
         _targets.Clear(); _caster = null; _lastEvent = 0; Diagnostic = "retired_visual_context";
     }
     public override void _Ready() => ProcessPriority = 25;
@@ -153,7 +174,7 @@ internal partial class CombatTestVisualAdapter : Node
     {
         if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
         if (_binding is null) return;
-        try { _luohan?.Advance(delta); _jiaye?.Advance(delta); }
+        try { _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
         catch (Exception error)
         {
             Invalidate();
