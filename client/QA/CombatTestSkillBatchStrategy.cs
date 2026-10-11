@@ -9,9 +9,9 @@ internal static class CombatTestSkillBatchStrategy
     internal const string WenshuIdentity="original-ui-glove39-white-impact-v1";
     internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> SabreSkillIds=
         Array.AsReadOnly(new[]{24,25,27,1062,1064,1065,2148,2359,2360,2457,2458});
-    internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> SwordSkillIds=Array.AsReadOnly(new[]{78,126,127,128,129,130,136,1020,1021,1024,2314,2315,2343,2344,2345});
+    internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> SwordSkillIds=Array.AsReadOnly(new[]{78,126,127,128,129,130,131,136,1020,1021,1024,1030,2314,2315,2343,2344,2345,2410,2411});
     internal static readonly System.Collections.ObjectModel.ReadOnlyCollection<int> RegisteredSkillIds=
-        Array.AsReadOnly(new[]{24,25,27,39,78,126,127,128,129,130,136,1020,1021,1024,1062,1064,1065,2148,2314,2315,2343,2344,2345,2359,2360,2457,2458});
+        Array.AsReadOnly(new[]{24,25,27,39,78,126,127,128,129,130,131,136,1020,1021,1024,1030,1062,1064,1065,2148,2314,2315,2343,2344,2345,2359,2360,2410,2411,2457,2458});
     internal static string IdentityFor(CombatTestSkillBatchManifest batch)=>batch.Weapon switch
     {
         {Action:"equip",Genre:0,Detail:3,Particular:2219,EquipmentSlot:2,EffectiveWeaponType:3}=>Identity,
@@ -23,6 +23,7 @@ internal static class CombatTestSkillBatchStrategy
     {
         string identity=IdentityFor(batch);
         if(identity==WenshuIdentity&&batch.Skills.Count!=1)throw new InvalidDataException("skill_batch_strategy39_single_target_only");
+        if(identity==SwordIdentity&&batch.Skills.Any(x=>x.SkillId==131)&&batch.Skills.Count!=1)throw new InvalidDataException("skill_batch_strategy131_single_target_only");
         var expectedRoutes=new List<CombatTestBatchRouteStep>();string previousAnchor="";int previousTargetRank=-1;
         foreach(var skill in batch.Skills)
         {
@@ -32,7 +33,7 @@ internal static class CombatTestSkillBatchStrategy
             bool registered=identity switch
             {
                 Identity=>SabreSkillIds.Contains(skill.SkillId)&&skill.WeaponMask==8&&skill.Range>=1.4f&&skill.Range<=12f&&skill.Presentation=="receipt-watermark-only"&&(mapped||generic),
-                SwordIdentity=>SwordSkillIds.Contains(skill.SkillId)&&skill.WeaponMask==4&&skill.Range==6f&&skill.Presentation=="receipt-watermark-only"&&mapped,
+                SwordIdentity=>SwordSkillIds.Contains(skill.SkillId)&&skill.WeaponMask==4&&skill.Range==6f&&skill.Presentation=="receipt-watermark-only"&&(skill.SkillId==131?generic:mapped),
                 WenshuIdentity=>skill.SkillId==39&&skill.WeaponMask==1&&skill.Range==.96f&&model=="monster_10025"&&skill.Presentation=="original39-white-impact"&&mapped,
                 _=>false
             };

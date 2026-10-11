@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "scope": "Linux Git core.autocrlf=true isolated index and checkout byte-identity test",
+  "testedUtc": "2026-10-11T23:29:34.255663+00:00",
+  "gitVersion": "git version 2.52.0",
+  "baseCommit": "97737f29d8828fcb4d839a32ab71f282baec88de",
+  "baseAttributes": {
+    "bytes": 53011,
+    "sha256": "f6bb9865680005a3391f05e264abf09b8bd5df398d5d0855f5dc906bde420cfc",
+    "gitBlobSha1": "ec906e67b9c96b88deb64eccdf3b9bb26bd268cc"
+  },
+  "candidateAttributes": {
+    "bytes": 53185,
+    "sha256": "37e23a781ff5530ba1b112edbcc58183035a8345345112ca44ca1c95e9d4dc43",
+    "gitBlobSha1": "d309c64f792b40b9d964e7ebb76778100dc22850"
+  },
+  "exactTwoRulesAppended": true,
+  "originalAttributesPrefixPreserved": true,
+  "allPriorExactRulesChecked": 752,
+  "nonTargetControls": [
+    "tests/CombatTestSkillBatchManifest/manifests/non-target.json",
+    "tests/CombatTestSkillBatchManifest/Program.cs",
+    "client/QA/NonTarget.cs"
+  ],
+  "nonTargetRulesUnchanged": true,
+  "controlCheckoutCrlfObserved": true,
+  "files": [
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/sword-remaining-three-own-icons.json",
+      "bytes": 1582,
+      "sha256": "25a66a2eec4ae46ba536d8604761b5a781f04a2a79aad3a3469f049dfde53624",
+      "gitBlobSha1": "1fee5bd54d939c1637db42c4184627a955ea721b",
+      "indexBlob": "1fee5bd54d939c1637db42c4184627a955ea721b",
+      "checkoutSha256": "25a66a2eec4ae46ba536d8604761b5a781f04a2a79aad3a3469f049dfde53624"
+    },
+    {
+      "path": "tests/CombatTestSkillBatchManifest/manifests/sword131-generic-single.json",
+      "bytes": 1012,
+      "sha256": "dbf37b900e51ed8e6b6acaf20d5af33faa7a618922e7bd69f580b41d932acb5f",
+      "gitBlobSha1": "d61aa6e4440347eebd84e8898319cfa2231bf8ff",
+      "indexBlob": "d61aa6e4440347eebd84e8898319cfa2231bf8ff",
+      "checkoutSha256": "dbf37b900e51ed8e6b6acaf20d5af33faa7a618922e7bd69f580b41d932acb5f"
+    }
+  ],
+  "hashGateRoles": {
+    "runtimeManifestRawHash": [
+      "tests/CombatTestSkillBatchManifest/manifests/sword-remaining-three-own-icons.json",
+      "tests/CombatTestSkillBatchManifest/manifests/sword131-generic-single.json"
+    ]
+  },
+  "windowsOsRun": false,
+  "gameRuntimeRunByThisTest": false,
+  "remoteGitWritten": false,
+  "passed": true
+}

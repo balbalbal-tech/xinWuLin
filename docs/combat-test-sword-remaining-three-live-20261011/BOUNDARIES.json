@@ -1,0 +1,121 @@
+{
+  "actualScope": "Three level1 roots1030/2410/2411 single-impact proxy casts on field105 using the actual Saved default sword14219",
+  "originalGameplayParity": false,
+  "originalMechanicsRestored": false,
+  "sourceSkillRows": 1245,
+  "sourceAdmittedProxyCount": 136,
+  "finiteRuntimeCapabilityCount": 31,
+  "historicalActualIdCountBeforeBatch": 29,
+  "newlyObservedIds": [
+    1030,
+    2410,
+    2411
+  ],
+  "cumulativeActualIdCount": 32,
+  "finiteIdsWithHistoricalActualObservations": 30,
+  "countScope": "Historical32 includes35/36 outside finite31; this package adds only three own-icon roots. GS131 has component admission evidence only in this package.",
+  "single131ActualIdsAddedByThisPackage": [],
+  "originalSourceRows": [
+    {
+      "skillId": 1030,
+      "name": "万雷碎星符",
+      "faction": 22,
+      "route": 23,
+      "maxLevel": 8,
+      "weaponLimit": 4,
+      "useRange": 600,
+      "specialStateLimitRaw": "32",
+      "horseLimit": 1,
+      "castInCity": 0,
+      "castInLeftKey": 0,
+      "useAR": 0,
+      "childClosure": [
+        1045,
+        1051
+      ],
+      "rawSourceLineSha256": "adc8105248e744b0bfd1141cc5a7dde8237e008ba67879f5d171c489f8492de4"
+    },
+    {
+      "skillId": 2410,
+      "name": "比丘剑法",
+      "faction": 7,
+      "route": 8,
+      "maxLevel": 1,
+      "weaponLimit": 4,
+      "useRange": 600,
+      "specialStateLimitRaw": "",
+      "horseLimit": 1,
+      "castInCity": 0,
+      "castInLeftKey": 1,
+      "useAR": 1,
+      "childClosure": [
+        2412,
+        2413
+      ],
+      "rawSourceLineSha256": "c95a00c1ebf03179f304d26b390d2cc84d65a8bd5b23d4aaa7dd7230cfab929a"
+    },
+    {
+      "skillId": 2411,
+      "name": "菩提证果剑",
+      "faction": 7,
+      "route": 8,
+      "maxLevel": 1,
+      "weaponLimit": 4,
+      "useRange": 600,
+      "specialStateLimitRaw": "",
+      "horseLimit": 1,
+      "castInCity": 0,
+      "castInLeftKey": 1,
+      "useAR": 1,
+      "childClosure": [
+        2414
+      ],
+      "rawSourceLineSha256": "b603328615d2dad318e7af6e2f089d7f2ae54e6c1e324eb6746b4f7ca6ca4bd6"
+    }
+  ],
+  "actualWeaponType": 2,
+  "existingNewRange": 6,
+  "rulesChangedByThisBatch": false,
+  "maximumRangeBoundaryActuallyTested": false,
+  "originalDescriptionRangeDifferences": {
+    "1030": {
+      "originalClientDescription": 5,
+      "originalGsAndCurrentNew": 6
+    },
+    "2411": {
+      "originalClientDescription": 4,
+      "originalGsAndCurrentNew": 6
+    }
+  },
+  "currentNewMPAndStaminaPerCast": [
+    1,
+    1
+  ],
+  "originalChildIdsNotExecuted": [
+    1045,
+    1051,
+    2412,
+    2413,
+    2414
+  ],
+  "otherFiniteExcludedChildIds": [
+    255,
+    2472,
+    2473,
+    2474,
+    2475
+  ],
+  "originalMissileChainInterruptRateAndTimingRestored": false,
+  "originalActionFxBound": false,
+  "dedicatedOriginalIconsObserved": true,
+  "pixelOrAudibilityReview": false,
+  "missBranchExecutedInThisLiveRun": true,
+  "ownedQaTreeFreedObserved": true,
+  "individualViewsFreedObserved": false,
+  "oldLiveResultsCombined": false,
+  "fullCombatLedgerReplayedByNarrowReader": false,
+  "intentDigestRecomputedByNarrowReader": false,
+  "coldReconnectTested": false,
+  "privateRawIncluded": false,
+  "privateRuntimeIdentifiersIncluded": false
+}
