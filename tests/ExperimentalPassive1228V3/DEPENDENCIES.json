@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "INVENTORY_ONLY_NOT_A_RUNNABLE_WRAPPER",
+  "targetFramework": "net8.0",
+  "actualSdk": "8.0.425",
+  "actualSdkExecutableSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "configuration": "Debug",
+  "historicalBuildProperties": [
+    "BuildProjectReferences=false",
+    "ProductionRoot=<actual isolated fully composed source root>"
+  ],
+  "wrapperDefaultProductionRoot": "$(MSBuildThisFileDirectory)../tree",
+  "mustExplicitlyBindProductionRootForAnyNewComposition": true,
+  "requiredFutureWork": "Build and execute any newly composed repository/wrapper with its actual source/PDB/runtime identities before claiming it reproduces this run.",
+  "staticSourceClosure": "SOURCE_CLOSURE.json",
+  "buildControls": [
+    {
+      "actualRelativePath": "global.json",
+      "bytes": 78,
+      "sha256": "8fe9f4e7c811472092c6264a786c677dbe383a521b82a3982b257443defcc805",
+      "includedInOverlay": false,
+      "baseOriginalPathExists": false,
+      "baseOriginalPathAbsenceIndependentlyVerified": true
+    },
+    {
+      "actualRelativePath": "tests/NuGet.Config",
+      "bytes": 112,
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a",
+      "includedInOverlay": false,
+      "baseOriginalPathExists": false,
+      "baseOriginalPathAbsenceIndependentlyVerified": true,
+      "sameBytesAlternateBasePath": "tests/CombatTestFeedbackNuGet.Config",
+      "alternatePathIsNotTheOriginalBuildPath": true,
+      "alternateBaseGitBlob": "512d3d0baf121404b479e8a762d9a20cd68519fc"
+    }
+  ],
+  "externalInputs": [
+    {
+      "role": "maps",
+      "name": "maps_s.pak",
+      "bytes": 27162910,
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+      "included": false
+    },
+    {
+      "role": "nativeLua",
+      "name": "libbusiness_lua.so",
+      "bytes": 280520,
+      "sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f",
+      "included": false
+    }
+  ],
+  "privateHistoricalV2Fixture": {
+    "requiredByOriginalFourArgumentEntry": true,
+    "purpose": "Historical v2 positive-healing/cursor/encoding regression, separate from v3 zero-heal source checks",
+    "bytes": 351394,
+    "sha256": "80254d41eeae7f0cebe86a47faa7083217ea88a3b38b9e9841ab20fd480ebfee",
+    "included": false,
+    "credentialsOrContentsPublished": false,
+    "syntheticReplacementCountsAsSameTest": false
+  },
+  "fixtureArguments": [
+    "composedSourceRoot",
+    "mapsPackage",
+    "freshPrivateReportDirectory",
+    "exactHistoricalV2Save"
+  ],
+  "newV3ClientOrAuthInputsIncluded": false,
+  "sdkPdbBinariesIncluded": false
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <ProductionRoot Condition="'$(ProductionRoot)' == ''">$(MSBuildThisFileDirectory)../tree</ProductionRoot>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(ProductionRoot)/server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
+  <Target Name="RequireV3Bridge" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(ProductionRoot)/server-business/Online/CombatTestPassive/CapacityV3/Capacity1228HostColdBridge.cs')" Text="QA_API_BLOCKER: compose the exact isolated v3 bridge first." />
+  </Target>
+</Project>

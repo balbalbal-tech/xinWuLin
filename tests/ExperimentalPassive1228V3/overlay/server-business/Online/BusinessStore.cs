@@ -1,0 +1,254 @@
+using Jianxia2.BusinessHost.CombatTestPassive.CapacityV3;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Jianxia2.Shared;
+using Jianxia2.BusinessScripts;
+using Jianxia2.BusinessHost.Training;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.MonsterConfiguration;
+using Jianxia2.BusinessHost.WantedCombat;
+using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.CombatSkills;
+using Jianxia2.BusinessHost.ActiveSkills;
+namespace Jianxia2.BusinessHost;
+
+internal sealed class LocalAccount
+{
+    [JsonRequired]public string Username{get;set;}="";[JsonRequired]public string Salt{get;set;}="";[JsonRequired]public string PasswordHash{get;set;}="";[JsonRequired]public int Iterations{get;set;}=PasswordCredentials.Iterations;
+}
+internal sealed record OwnedCharacter([property:JsonRequired]uint Id,[property:JsonRequired]string Account,[property:JsonRequired]string Name,[property:JsonRequired]string ProvenanceKind,[property:JsonRequired]string ProvenanceDescription,[property:JsonRequired]List<string> AuthorizedBusinessNpcs);
+internal sealed class OnlineState
+{
+    // Only the OnlineState converter writes this under the external Passive1228World field.
+    [JsonIgnore] public StoredCapacity1228HostWorld? Capacity1228World { get; set; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTestPassive.StoredPassive1228World? Passive1228World { get; set; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public CombatTest.StoredCombatTestWorld? CombatTestWorld { get; set; }
+    [JsonRequired]public string Mode{get;set;}=BusinessStore.Mode;[JsonRequired]public int Version{get;set;}=1;[JsonRequired]public uint NextCharacterId{get;set;}=1;
+    [JsonRequired]public Dictionary<string,LocalAccount> Accounts{get;set;}=[];[JsonRequired]public Dictionary<uint,OwnedCharacter> Characters{get;set;}=[];
+    [JsonRequired]public LearningState Gameplay{get;set;}=new(){Parties=[],WorldProfile=TransferWorldCatalog.PackageSha256};
+    // Additive optional field: old saves contain no training rounds. This never
+    // supplies missing production actor HP or combat initialization values.
+    public Dictionary<uint,StoredTrainingRound> Training{get;set;}=[];
+    // Absent in older saves means no trusted wanted-dialogue assignment.
+    // It never supplies missing tasks, native monster attributes or kill rights.
+    public Dictionary<uint,StoredWantedAssignment> Wanted{get;set;}=[];
+    // Optional additive profile. Absence leaves turn-in prerequisites Unknown.
+    public Dictionary<uint,StoredWantedTurnIn> WantedTurnIns{get;set;}=[];
+    // Canonical lifecycle player state is mutually exclusive with those legacy profiles.
+    public Dictionary<uint,StoredWantedLifecycle> WantedLifecycles{get;set;}=[];
+    // Optional additive receipts of actual trusted map transitions. No import or
+    // client request can supply these; absence in an old save means no arrival.
+    public Dictionary<uint,StoredWantedMapEntry> WantedMapEntries{get;set;}=[];
+    // Optional, explicit own-world combat state. Old saves retain Unknown player
+    // combat values; enabling the mode never creates a fixture profile.
+    public StoredWantedCombat? WantedCombat{get;set;}
+    // Independent, bounded journal survives lifecycle spawn/death journal replacement.
+    public Dictionary<uint,StoredWantedWarrantState> WantedWarrants{get;set;}=[];
+    public Dictionary<uint,StoredWantedRecovery> WantedRecoveries{get;set;}=[];
+    public Dictionary<uint,StoredPlayerGrowth> PlayerGrowth{get;set;}=[];
+    // Explicit fresh-player policy; old imports receive no inferred actor values.
+    public Dictionary<uint,StoredAdventurePlayer> AdventurePlayers{get;set;}=[];
+    public Dictionary<string,StoredAdventureCreation> AdventureCreations{get;set;}=[];
+    // Optional combat ownership is separate from life skills. Missing means none.
+    public StoredCombatSkillWorld? CombatSkillWorld{get;set;}
+    public Dictionary<uint,StoredCombatSkills> CombatSkills{get;set;}=[];
+    public StoredActiveSkillWorld? ActiveSkillWorld{get;set;}
+    public Dictionary<uint,StoredActiveSkillOwner> ActiveSkills{get;set;}=[];
+}
+public sealed class ImportedEconomy
+{
+    [JsonRequired]public long? Cash{get;set;}[JsonRequired]public long? ForgetTask1941{get;set;}[JsonRequired]public List<long>? Skill3Recipes{get;set;}
+}
+public sealed class ImportedActor
+{
+    [JsonRequired]public string Account{get;set;}="";[JsonRequired]public string Name{get;set;}="";[JsonRequired]public int Level{get;set;}[JsonRequired]public int Map{get;set;}[JsonRequired]public int X{get;set;}[JsonRequired]public int Y{get;set;}
+    [JsonRequired]public List<string> AuthorizedBusinessNpcs{get;set;}=[];
+    [JsonRequired]public List<LifeSkill> Skills{get;set;}=[];[JsonRequired]public ImportedEconomy? Economy{get;set;}[JsonRequired]public ActorTravelState? Travel{get;set;}
+}
+public sealed class TrustedCharacterImport
+{
+    [JsonRequired]public int Version{get;set;}[JsonRequired]public string ProvenanceKind{get;set;}="";[JsonRequired]public string ProvenanceDescription{get;set;}="";[JsonRequired]public List<ImportedActor> Characters{get;set;}=[];
+}
+internal sealed partial class BusinessStore:IDisposable
+{
+    internal const string Mode="gs-business-lua55-online-v1";internal const int MetadataLimit=512*1024;
+    internal static readonly JsonSerializerOptions LegacyJson=new(){WriteIndented=true,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,Converters={new CombatKnownJson()}};
+    internal static readonly JsonSerializerOptions Json=new(LegacyJson){Converters={new Capacity1228OnlineStateConverter()}};
+    private readonly string _file;private readonly FileStream _lease;private readonly HashSet<int> _permittedWorlds;internal OnlineState State{get;private set;}
+    // Process-local attempt identity only. Never serialized or accepted as a
+    // persisted proof. Every path that actually attempts the central Write
+    // invalidates admission tokens, including rejected/pre-replace attempts.
+    private long capacityWriteAttemptEpoch;
+    private bool capacityWriteEpochExhausted;
+    private bool capacityWriteInProgress;
+    internal long CapacityWriteAttemptEpoch=>capacityWriteAttemptEpoch;
+    internal bool CapacityWriteEpochExhausted=>capacityWriteEpochExhausted;
+    internal bool CapacityWriteInProgress=>capacityWriteInProgress;
+    private void BeginCapacityWriteAttempt()
+    {
+        if(capacityWriteEpochExhausted)throw new InvalidOperationException("capacity_v3_write_epoch_exhausted");
+        try{capacityWriteAttemptEpoch=checked(capacityWriteAttemptEpoch+1);}
+        catch(OverflowException){capacityWriteEpochExhausted=true;throw;}
+    }
+    internal Action? BeforeReplace{get;set;}
+    internal Func<bool>? HasIncompleteSourceSlice{get;set;}
+    internal Func<bool>? HasUnpublishedDurableSnapshot{get;set;}
+    internal WantedMapEntryPersistence.Movement? PendingWantedMapEntry{get;set;}
+    private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,bool passive1228Enabled=false,long? passive1228CreatedUnixMs=null,bool passive1228CapacityV3=false,Capacity1228HostColdBridge? capacityColdBridge=null)
+    {
+        if(capacityColdBridge is not null&&!passive1228CapacityV3)throw new InvalidDataException("capacity_v3_bridge_mode_required");
+        if(passive1228CapacityV3&&(passive1228Enabled||!combatTestEnabled))throw new InvalidDataException("capacity_v3_explicit_isolated_mode_required");
+        if(passive1228Enabled&&!combatTestEnabled)throw new InvalidDataException("passive1228_requires_explicit_combat_test_mode");
+        _travelMaps=travelMaps;
+        _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
+        var permittedDomain=combatTestEnabled&&travelMaps?.CombatTestLoaded==true?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
+        if(!_permittedWorlds.IsSubsetOf(permittedDomain)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
+        Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
+        _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
+        try{State=File.Exists(_file)?ReadPassive1228AwareSnapshot(BoundedFile.Read(_file,8*1024*1024),passive1228Enabled,passive1228CapacityV3):new();
+            if(passive1228CapacityV3)ConfigureCapacity1228Open(File.Exists(_file),passive1228CreatedUnixMs??DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            else ConfigurePassive1228Open(passive1228Enabled,File.Exists(_file),passive1228CreatedUnixMs??DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            // Decide the mode before any level/inventory/map-specific validation.
+            // A failed opt-in/open never rewrites an existing player's save.
+            if(State.CombatTestWorld is not null&&!combatTestEnabled)throw new InvalidDataException("combat_test_mode_required_for_existing_save");
+            if(combatTestEnabled&&State.CombatTestWorld is null&&(State.Characters is {Count:>0}||State.AdventurePlayers is {Count:>0}||State.Gameplay?.Actors is {Count:>0}))
+                throw new InvalidDataException("combat_test_empty_save_required");
+            Validate(State);ValidateHeldDomain(State);
+            if(passive1228CapacityV3)
+            {
+                if(State.Capacity1228World!.Owners.Count>0&&capacityColdBridge is null)
+                    throw new InvalidDataException("capacity_v3_complete_cold_bridge_required");
+                capacityColdBridge?.InstallValidation(this);
+            }
+            if(!File.Exists(_file))Save();}catch{_lease.Dispose();throw;}
+    }
+    internal static string NormalizeAccount(string s)=>s.Trim().ToLowerInvariant();
+    internal static bool AccountNameValid(string s)=>s.Length is >=3 and <=32&&s.All(c=>char.IsAsciiLetterOrDigit(c)||c is '_' or '-' or '.')&&s==NormalizeAccount(s);
+    internal static bool CharacterNameValid(string s)=>s.Length is >=2 and <=20&&s==s.Trim()&&!s.Any(char.IsControl);
+    internal static int MetadataBytes(OnlineState s)=>JsonSerializer.SerializeToUtf8Bytes(new{s.Accounts,s.Characters,s.NextCharacterId},Json).Length;
+    internal static void Validate(OnlineState s)
+    {
+        if(!((s.Mode==Mode&&s.Version==1&&s.Passive1228World is null&&s.Capacity1228World is null)||(s.Mode==CombatTestPassive.Passive1228StoredWorld.OnlineMode&&s.Version==2&&s.Passive1228World is not null&&s.Capacity1228World is null)||(s.Mode==CapacityMeasuredTicket.RuntimeMode&&s.Version==3&&s.Passive1228World is null&&s.Capacity1228World is not null))||s.Accounts is null||s.Characters is null||s.Gameplay is null||s.Accounts.Count>1000||s.Characters.Count>1000||s.NextCharacterId<1)throw new InvalidDataException("online_save_schema");
+        NpcLearningService.Validate(s.Gameplay,true);
+        if(s.Gameplay.Parties is not{Count:0}||s.Gameplay.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("online_party_profile_unsupported");
+        foreach(var p in s.Accounts){var a=p.Value;if(a is null||p.Key!=a.Username||!AccountNameValid(a.Username)||a.Iterations!=PasswordCredentials.Iterations||Convert.FromBase64String(a.Salt).Length!=16||Convert.FromBase64String(a.PasswordHash).Length!=32)throw new InvalidDataException("online_account_schema");}
+        HashSet<string> names=new(StringComparer.OrdinalIgnoreCase);
+        foreach(var p in s.Characters){var c=p.Value;if(c is null||c.Id!=p.Key||c.Id<1||c.Id>=s.NextCharacterId||!CharacterNameValid(c.Name)||c.ProvenanceKind is not("new-test-fixture" or "trusted-existing-state" or AdventureInitialPolicy.ProvenanceKind)||c.ProvenanceDescription.Length is <1 or >512||c.AuthorizedBusinessNpcs is null||c.AuthorizedBusinessNpcs.Count>1||c.AuthorizedBusinessNpcs.Any(n=>n!=NpcLearningService.LiFengShou.Token.Key)||!names.Add(c.Name)||!s.Accounts.ContainsKey(c.Account)||!s.Gameplay.Actors.TryGetValue(c.Id,out var a)||a.Generation!=1||a.Travel?.PartyId is not null||!WantedLifecycleWorlds.All.Contains(a.Map)&&!(a.Map==105&&CombatTestMap.CombatTestPositionBinding.Valid(s,c.Id)))throw new InvalidDataException("online_character_ownership");}
+        if(s.Gameplay.Actors.Count!=s.Characters.Count||s.Characters.Values.GroupBy(c=>c.Account).Any(g=>g.Count()>4))throw new InvalidDataException("online_character_membership");
+        if(MetadataBytes(s)>MetadataLimit)throw new InvalidDataException("online_metadata_budget");
+        TrainingService.Validate(s.Training,s);
+        WantedDialogueService.Validate(s.Wanted,s);
+        WantedTurnInService.Validate(s.WantedTurnIns,s);
+        WantedLifecycleService.Validate(s.WantedLifecycles,s);
+        WantedMapEntryPersistence.Validate(s);
+        WantedWorldService.Validate(s.WantedCombat,s);
+        WantedWarrantService.Validate(s);
+        WantedRecoveryService.Validate(s);
+        PlayerGrowthService.Validate(s);
+        AdventureCreationService.Validate(s);
+        OrdinaryGrowth.OrdinaryGrowthService.Validate(s);
+        OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
+        StarterStory.StarterStoryService.Validate(s);
+        Quest283Transactions.Quest283Policy.Validate(s);
+        OrdinaryStorage.OrdinaryStoragePolicy.Validate(s);
+        Headgear.HeadgearPolicy.Validate(s);
+        CombatSkillService.Validate(s);
+        ActiveSkillService.Validate(s);
+        CombatTest.CombatTestService.Validate(s);
+        CombatTestItems.CombatTestItemPolicy.Validate(s);
+        if(s.Capacity1228World is not null)Capacity1228HostSnapshotCodec.ValidateEnvelope(s);
+        else CombatTestPassive.Passive1228StoredWorld.ValidateEnvelope(s);
+    }
+    internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
+    private void Write(OnlineState state, string? wholeBeforeSha256 = null, Action? validateWholeContext = null)
+    {
+        // Legacy v1/v2 retain their original execution path. A v3 held state
+        // also guards an invalid non-v3 proposal before validation can reject it.
+        bool capacityWrite=State.Version==3||state.Version==3;
+        long capacityAttempt=0;
+        if(capacityWrite)
+        {
+            BeginCapacityWriteAttempt();
+            capacityAttempt=capacityWriteAttemptEpoch;
+            if(capacityWriteInProgress)throw new InvalidOperationException("capacity_v3_write_reentry");
+            capacityWriteInProgress=true;
+        }
+        try
+        {
+        if (SecondLessonUnpublished || WholeTransitionUnpublished || wholeTransitionPending && wholeBeforeSha256 is null)
+            throw new InvalidOperationException("whole_proposal_unpublished_snapshot_write_forbidden");
+        if(HasUnpublishedDurableSnapshot?.Invoke()==true)throw new InvalidOperationException("ordinary_growth_unpublished_snapshot_write_forbidden");
+        if(HasIncompleteSourceSlice?.Invoke()==true)throw new InvalidOperationException("combat_incomplete_slice_checkpoint_forbidden");
+        Validate(state);ValidateHeldDomain(state);ValidatePassive1228ForWrite(state);ValidateCombatTestExtra?.Invoke(state);
+        var resolved=WantedMapEntryPersistence.RemoveResolved(state);
+        try
+        {
+            byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(state,Json);if(bytes.Length>OnlineSnapshotCapacity.MaximumBytes)throw new InvalidDataException("online_snapshot_budget");
+            if((state.Passive1228World is not null||state.Capacity1228World is not null)&&bytes.Length>CombatTestPassive.Passive1228StoredWorld.MaximumBytes)throw new InvalidDataException("passive1228_raw_snapshot_budget");
+            string temp=_file+"."+Guid.NewGuid().ToString("N")+".tmp";
+            try{using(var stream=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){stream.Write(bytes);stream.Flush(true);}BeforeReplace?.Invoke();
+                if (wholeBeforeSha256 is not null && PreparedWholeTransition.Fingerprint(State) != wholeBeforeSha256)
+                    throw new InvalidOperationException("whole_proposal_stale_before_replace");
+                validateWholeContext?.Invoke();
+                if(capacityWrite&&(capacityWriteEpochExhausted||!capacityWriteInProgress||capacityWriteAttemptEpoch!=capacityAttempt))
+                    throw new InvalidOperationException("capacity_v3_write_attempt_changed");
+                if(wholeBeforeSha256 is not null)WholeTransitionReplacementAttempted=true;
+                if(secondLessonWriting)secondLessonReplacementAttempted=true;
+                File.Move(temp,_file,true);}finally{if(File.Exists(temp))File.Delete(temp);}
+        }
+        catch{WantedMapEntryPersistence.Restore(state,resolved);throw;}
+        }
+        finally{if(capacityWrite)capacityWriteInProgress=false;}
+    }
+    // Stop-only operation: constructing another owner while the server is live
+    // fails its exclusive lease. No network opcode reaches this method.
+    internal IReadOnlyList<uint> Import(TrustedCharacterImport input)
+    {
+        if(input.Version!=1||input.ProvenanceKind is not("new-test-fixture" or "trusted-existing-state")||input.ProvenanceDescription.Length is <1 or >512||input.Characters is not{Count:>=1 and <=100})throw new InvalidDataException("trusted_import_schema");
+        OnlineState next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;List<uint> added=[];
+        foreach(var entry in input.Characters)
+        {
+            if(entry is null||!next.Accounts.ContainsKey(entry.Account)||!CharacterNameValid(entry.Name)||entry.Skills is null||entry.AuthorizedBusinessNpcs is null||entry.Travel?.PartyId is not null)throw new InvalidDataException("trusted_import_actor");
+            uint id=next.NextCharacterId;next.NextCharacterId=checked(id+1);next.Characters.Add(id,new(id,entry.Account,entry.Name,input.ProvenanceKind,input.ProvenanceDescription,entry.AuthorizedBusinessNpcs.ToList()));
+            next.Gameplay.Actors.Add(id,new(){Id=id,Generation=1,Level=entry.Level,Map=entry.Map,X=entry.X,Y=entry.Y,Skills=entry.Skills.ToDictionary(s=>s.Id),Economy=entry.Economy is null?null:new(){Cash=entry.Economy.Cash,ForgetTask1941=entry.Economy.ForgetTask1941,Skill3Recipes=entry.Economy.Skill3Recipes?.ToList()},Travel=entry.Travel is null?null:new(){FightState=entry.Travel.FightState,PartyId=entry.Travel.PartyId,InteractionDomain=entry.Travel.InteractionDomain}});added.Add(id);
+        }
+        OnlineSnapshotCapacity.RequireImportRoom(next);Write(next);State=next;return added;
+    }
+    internal IReadOnlyList<uint> ImportWanted(TrustedWantedImport input,WantedKillerCatalog catalog)
+    {
+        // Same stop-only exclusive store lease and whole-snapshot commit as actor import.
+        OnlineState next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
+        var added=WantedDialogueService.Import(next,input,catalog);
+        OnlineSnapshotCapacity.RequireImportRoom(next);Write(next);State=next;return added;
+    }
+    internal IReadOnlyList<uint> ImportWantedTurnIn(TrustedWantedTurnInImport input,string dataRoot)
+    {
+        // Same exclusive stopped-server lease. No wire command supplies this state.
+        OnlineState next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
+        var added=WantedTurnInService.Import(next,input,dataRoot);
+        OnlineSnapshotCapacity.RequireImportRoom(next);Write(next);State=next;return added;
+    }
+    internal IReadOnlyList<uint> ImportWantedLifecycle(TrustedWantedLifecycleImport input,string dataRoot)
+    {
+        OnlineState next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
+        var added=WantedLifecycleService.Import(next,input,dataRoot);
+        OnlineSnapshotCapacity.RequireImportRoom(next);Write(next);State=next;return added;
+    }
+    private void ValidateHeldDomain(OnlineState state)
+    {
+        if(state.Gameplay.Actors.Values.Any(a=>!_permittedWorlds.Contains(a.Map)))throw new InvalidDataException("online_actor_world_profile_not_enabled");
+        foreach(var p in state.AdventurePlayers.Values.Where(p=>p.FactionTravel is not null))
+        {
+            if(_travelMaps?.ShaolinLoaded!=true||!_permittedWorlds.Contains(204))throw new InvalidDataException("travel_profile_required_for_existing_history");
+            if(!_travelMaps.BindingMatches(p)||!_travelMaps.Contains(p.Position))throw new InvalidDataException("travel_current_position_invalid");
+            foreach(var r in p.FactionTravel!.Receipts)
+                if(!_travelMaps.Contains(r.Data.BeforePosition)||!_travelMaps.Contains(r.Data.AfterPosition)||
+                    r.Data.Request.Action==FactionTravelContract.Depart&&!_travelMaps.CanContactGuide(r.Data.BeforePosition))
+                    throw new InvalidDataException("travel_history_geometry_invalid");
+        }
+    }
+    public void Dispose()=>_lease.Dispose();
+}

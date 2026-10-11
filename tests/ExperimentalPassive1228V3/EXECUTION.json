@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_ISOLATED_R6_PASS",
+  "baseCommitForThisSourceArchive": "8492e0c99c82856e42878de6df4faaafe5804d4a",
+  "scope": "original in-process Host executors, actual Store files and cold validation; no network authentication/Client/public v3 feature",
+  "actualRun": {
+    "sourceBindingsSha256": "9a65192605264cafda700057e2946a64035d60eee658809f3ee793b4c2781907",
+    "resultReleaseSha256": "f57052469937a4fe05408ce34927567418f4a32c1bd364cc0dbbf45b007fb4c8",
+    "releasedUtc": "2026-10-11T22:19:00.835061+00:00",
+    "checks": 269,
+    "stageChecksIncludingTerminal": 270,
+    "stages": [
+      {
+        "step": "passive-host-build",
+        "status": "PASS",
+        "exitCode": 0,
+        "seconds": 27.62169349800388,
+        "checks": 0,
+        "naturalReleaseBeforeCleanup": true,
+        "hardLogDiagnosticCount": 0
+      },
+      {
+        "step": "passive-fixture-build",
+        "status": "PASS",
+        "exitCode": 0,
+        "seconds": 7.884909742002492,
+        "checks": 0,
+        "naturalReleaseBeforeCleanup": true,
+        "hardLogDiagnosticCount": 0
+      },
+      {
+        "step": "passive-v3-host-bridge",
+        "status": "PASS",
+        "exitCode": 0,
+        "seconds": 212.20240985701093,
+        "checks": 270,
+        "naturalReleaseBeforeCleanup": true,
+        "hardLogDiagnosticCount": 0
+      }
+    ]
+  },
+  "identity": {
+    "buildBindingSha256": "ba2a69cf112c9bb7f057ccb52ec4e8adac5f44aef67b6da623e24bfe7e7963af",
+    "metadataBeforeAfterSha256": "a16c3f5124eb8193ef4d26f5f51035f434d1da799908e8d8c0a49306ac8022d4",
+    "assemblies": 16,
+    "physicalPairs": 55,
+    "compiledHandwritten": 765,
+    "boundCsharp": 775,
+    "newHostAndFixtureSources": 211,
+    "otherAssembliesUnchanged": 14
+  },
+  "hostAndFixtureIdentities": {
+    "Jianxia2.BusinessHost": {
+      "dllSha256": "299c12f33f1a85cdd78aeee7ee30b7d7f33e3a492051db8050cb800c28511b5d",
+      "pdbSha256": "11541d6f81840f58fc72fae9e46702ca209ae97af2c20f57188da7d82b4dd597",
+      "mvid": "7ace3a5b-d9f6-45ea-a144-f8c750fa8f0a"
+    },
+    "Jianxia2.BusinessHost.Tests": {
+      "dllSha256": "075bdffa0a13d12bbea51167acdc3efbc5e88c54a2f3e8ef66ce15b3a56eda67",
+      "pdbSha256": "87b471abc3de906f7dce51a2c5f4181dd6885f094b9975cae71f2d860f2946d6",
+      "mvid": "b9b2a1d5-6b9f-407a-92e9-bcf02dce94bb"
+    },
+    "Jianxia2.Shared": {
+      "dllSha256": "5571ccb75706041559662d89d6679c69852153490e75f723aeaf2852659c87fe",
+      "pdbSha256": "8c0d88c70e6787c3a3cb64783c91271f6b43f41dce7bb689747e9e38626389e7",
+      "mvid": "ea265750-1324-4d44-9439-5d8baf2a60d3"
+    }
+  },
+  "actualSaved": {
+    "wholeBytes": 861842,
+    "wholeSha256": "4aa711bbde43e3355c390334fc2a10fb7249615792328eaeaa397c05f8c19629",
+    "commitRevision": 125,
+    "highestSavedOwnerFrame": 20700,
+    "storedOwnerWindows": 2,
+    "primaryPrefixFacts": 117,
+    "primaryClockFacts": 114,
+    "clockFrames": {
+      "first": 180,
+      "last": 20520,
+      "stride": 180
+    },
+    "clockHpBeforeAfter": 3000,
+    "positiveHealObserved": false,
+    "closeCause": "SourceBytes",
+    "safetyStopAcceptedFrame": 20520,
+    "closeAcceptedFrame": 20700,
+    "closeCommit": 121,
+    "uniqueReturnCommit": 122,
+    "uniqueReturnReceiptIndex": 6,
+    "returnMap": 100,
+    "latestSessionCommit": 125,
+    "latestSessionKind": "Reconnect",
+    "otherOwnerPrefixFacts": 2,
+    "otherOwnerClosed": false
+  },
+  "cpuSamples": {
+    "count": 539,
+    "wallSpanSeconds": 211.35583950400178,
+    "ownedCpuSeconds": 162.18,
+    "guardProcessCpuSeconds": 48.383592747,
+    "guardMainThreadCpuSeconds": 34.293460583,
+    "maximumSampleIntervalSeconds": 0.5798011199949542,
+    "methodLevelCpuAttribution": false
+  },
+  "limits": {
+    "historicalV2PositiveHealingSeparate": true,
+    "newV3InjuryHealing": false,
+    "fullCount252HostRun": false,
+    "fullMultiOwnerCoordinator": false,
+    "tcpAuthentication": false,
+    "clientIntegration": false,
+    "publicCliEnabled": false,
+    "requestTriggeredCloseEnabled": false,
+    "originalR5TimeoutPreserved": true,
+    "sameWorkloadPerformanceBenchmarkClaimed": false
+  },
+  "finalClockBoundary": {
+    "remainingOnlineOpenOwnerFrame": 180,
+    "worldHighestSavedOwnerFrame": 20700,
+    "coldFileConsistencyPassed": true,
+    "newClockFromFinalFileExpectedFailClosed": true,
+    "newClockFromFinalFileActuallyRetried": false,
+    "completeRestartPumpRecovery": false
+  },
+  "historicalCandidateProof": {
+    "priorWholeAndRejectedCandidateRawBuffersPublished": false,
+    "priorWholeAndRejectedCandidateRawBuffersRetained": false,
+    "recordedHistoricalHashesAndSizeAreReferences": true,
+    "actualEncodeEvaluateAndSourceJoinExecuted": true,
+    "independentPostRunRehashOfThoseMissingBuffers": false
+  },
+  "previousR5": {
+    "resultSha256": "9e4d07a44ca358aa77e40eec7ee66996f4226bd8cd7f17150e73a6232062b904",
+    "success": false,
+    "runtimeExitCode": 143,
+    "reason": "300-second timeout",
+    "businessChecks": 136,
+    "forcedCleanup": true,
+    "unchangedHistoricalResult": true
+  },
+  "buildRecordTiming": "BUILD_BINDING was emitted before runtime and retains actualHostRunCompleted=false; the later immutable successful RESULT/release establishes completed execution.",
+  "publicationChangesProductionRoots": false,
+  "newPublicWrapperExecuted": false,
+  "privateCredentialsOrSavePayloadsIncluded": false
+}
