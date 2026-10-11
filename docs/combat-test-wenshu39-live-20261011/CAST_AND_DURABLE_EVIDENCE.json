@@ -1,0 +1,135 @@
+{
+  "receiptCount": 8,
+  "castCount": 1,
+  "casts": [
+    {
+      "Damage": 50,
+      "HpAfter": 0,
+      "HpBefore": 50,
+      "Kind": "Damage",
+      "ManaAfter": 69,
+      "ManaBefore": 70,
+      "playerHpAfter": 3000,
+      "playerHpBefore": 3000,
+      "skillId": 39,
+      "staminaAfter": 99,
+      "staminaBefore": 100
+    }
+  ],
+  "routeMoveCount": 1,
+  "expectedBusinessMutations": 9,
+  "skillIds": [
+    39
+  ],
+  "slotIndices": [
+    0
+  ],
+  "declaredRouteSteps": [
+    {
+      "AnchorModel": "monster_10025",
+      "BeforeSkillId": 39,
+      "Kind": "approach"
+    }
+  ],
+  "actual_read_bytes_sha256": {
+    "batch_manifest": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+    "client_result": "d610b444ef436d205c87a58beb8f5a2a102295d5d6ceff26959635885defe4a1",
+    "controller": "4f279e47044e9e1791a57ea9d2af3086c6746b0a165c459249227269c917c2f4",
+    "coverage_data": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "coverage_index": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+    "fences": "e6a01cf5392a25b62731c73114dbb919e2ba59466eecd74544f4a02d94b40dad",
+    "gestures": "62501cd97c9abb3a9e7662a2e41130ef9b4ed8fb4cc4116e73cea3912ed37d88",
+    "item_catalog": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+    "save": "6d106b9228a6f38d651404fd1c2d72a0aff1d7a9561791c86305ea39ad9354b5"
+  },
+  "inventoryInstances": 49,
+  "occupiedBagSlots": 44,
+  "equippedItems": 5,
+  "freeBagSlots": 20,
+  "potionQuantities": [
+    990,
+    990,
+    990
+  ],
+  "potionUses": 0,
+  "equippedWeaponType": 0,
+  "postGrantItemMutations": 1,
+  "declaredWeaponTransitionOnly": true,
+  "bladeSwordLocationSwapOnly": false,
+  "oneFieldVisit": true,
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "staminaEvidence": "actual Client Saved observations plus pinned source rules; no stamina event field",
+  "visualEventAudit": {
+    "actualVisualEventLedgerJoined": true,
+    "audibilityTested": false,
+    "naturalTailObserved": {
+      "chant": true,
+      "impact": true
+    },
+    "originalRageComboImplemented": false,
+    "pixelsReviewed": false
+  },
+  "full_combat_ledger_replayed": false,
+  "intent_digest_recomputed": false,
+  "cold_reconnect": false,
+  "actualDeclaredWeapon": {
+    "genre": 0,
+    "detail": 0,
+    "particular": 4219
+  },
+  "weaponConfirmedSavedBeforeCast": true,
+  "allGestureRows": 29,
+  "actualHudDownCount": 1,
+  "criticalPhysicalDowns": 4,
+  "conditionalTargetSelectionDowns": 1,
+  "nineActualBufferIdentityStable": true,
+  "actualAdmissionSha256": "4ce33216c283dc53480aabf32ed6a3c9019788fa21402bd9d0f0bc3e886828ce",
+  "nativeVisual": {
+    "sourceTracks": 123,
+    "chantSamples": 27,
+    "impactSamples": 40,
+    "chantNaturalTerminalSourceAgeSeconds": 1,
+    "impactNaturalTerminalSourceAgeSeconds": 1.5,
+    "chantNaturalTailObserved": true,
+    "impactNaturalTailObserved": true,
+    "actualOriginalImpactLayers": 4,
+    "maxVisibleLayers": 4,
+    "savedCounters": {
+      "Chant": 1,
+      "Impact": 1,
+      "Hurt": 1,
+      "Death": 1,
+      "CasterDeath": 0,
+      "Sound": 0,
+      "Active": 2
+    },
+    "afterNaturalTailCounters": {
+      "Chant": 1,
+      "Impact": 1,
+      "Hurt": 1,
+      "Death": 1,
+      "CasterDeath": 0,
+      "Sound": 0,
+      "Active": 0
+    },
+    "afterReadonlyPollCounters": {
+      "Chant": 1,
+      "Impact": 1,
+      "Hurt": 1,
+      "Death": 1,
+      "CasterDeath": 0,
+      "Sound": 0,
+      "Active": 0
+    },
+    "sourceFileIdentityAuthority": "Frozen producer resource closure; observer reads native asset identity, not rehashing each source file in the game loop",
+    "profileExpectedSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+    "textureExpectedSha256": {
+      "yan_01_11.png": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+      "罗汉阵_(光晕)_0.png": "e5d6455358b5215b95ca761e59f5fffcba6034356b334e209f7e17040425dffb"
+    },
+    "targetPlacement": "existing white rabbit10025 raw original impact binding",
+    "pixelsReviewed": false,
+    "audibilityTested": false
+  },
+  "businessMutationScope": "test combat phase only: 8 CombatTest + 1 Move; account registration/character creation excluded"
+}

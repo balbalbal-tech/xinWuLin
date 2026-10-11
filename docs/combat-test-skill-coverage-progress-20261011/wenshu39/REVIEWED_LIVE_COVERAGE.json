@@ -1,0 +1,582 @@
+{
+  "schema": "cumulative-reviewed-proxy-live-coverage-v1",
+  "status": "VERIFIED_CUMULATIVE_SNAPSHOT_WITH_EXACT_EVIDENCE",
+  "asOfActualReleaseUtc": "2026-10-11T13:33:35.756736+00:00",
+  "sourceLearningEntries": 1245,
+  "serverExecutableProxyEntries": 136,
+  "sourceEntriesOutsideExecutableProxyCohort": 1109,
+  "genericQaRuntimeCapabilityIds": [
+    24,
+    25,
+    27,
+    39,
+    78,
+    126,
+    127,
+    1062,
+    1064,
+    1065,
+    2148,
+    2359,
+    2360,
+    2457,
+    2458
+  ],
+  "genericQaRuntimeCapabilityCount": 15,
+  "genericCapabilityCountIsNotGlobalClientCoverage": true,
+  "reviewedRealHostUniqueSkillIds": [
+    24,
+    25,
+    27,
+    35,
+    36,
+    39,
+    78,
+    126,
+    127,
+    1062,
+    1064,
+    1065
+  ],
+  "reviewedRealHostUniqueSkillCount": 12,
+  "countingMethod": "Union of authoritative cast IDs in the five referenced completed run groups; repeated78 counts once. This is a documented lower bound. Game checks, synthetic checks and independent audits are never added together.",
+  "runtimeAndHistoricalCoverageAreNotNested": "35/36 are established by the separate combined UI/FX path, not by the finite generic runtime list.",
+  "sourceCoverageArtifact": {
+    "repositoryPath": "docs/combat-test-all-skills-coverage-20261011/COVERAGE.json",
+    "sha256": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "changedByThisProgressDocument": false
+  },
+  "skills": [
+    {
+      "skillId": 24,
+      "name": "斩魔刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "blade24_25_27",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 372,
+          "rawResultAndReleaseSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 4956,
+              "sha256": "188ceaeaebe9be524836a1fb31d0461c16abb47de2e379681a6b93d15c4ccb5e",
+              "gitBlob": "c56505ea62a625764e932e96617acf3abc82b954",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/RESULT.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 2408,
+              "sha256": "f5673ccfa060ed9e9a3067075e01388cc159090c23ef9bbfa686d147e4205b43",
+              "gitBlob": "41df09489af549a56a2a6f947d508269f4db2c2f",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 25,
+      "name": "封魔刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "blade24_25_27",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 372,
+          "rawResultAndReleaseSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 4956,
+              "sha256": "188ceaeaebe9be524836a1fb31d0461c16abb47de2e379681a6b93d15c4ccb5e",
+              "gitBlob": "c56505ea62a625764e932e96617acf3abc82b954",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/RESULT.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 2408,
+              "sha256": "f5673ccfa060ed9e9a3067075e01388cc159090c23ef9bbfa686d147e4205b43",
+              "gitBlob": "41df09489af549a56a2a6f947d508269f4db2c2f",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 27,
+      "name": "燃木刀法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "blade24_25_27",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 498,
+          "gameChecksForWholeRun": 372,
+          "rawResultAndReleaseSha256": "486846f86ea44f4e6b9512f3ca724152714f709ba10a31a06b2ab079a4ddf7cc",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 4956,
+              "sha256": "188ceaeaebe9be524836a1fb31d0461c16abb47de2e379681a6b93d15c4ccb5e",
+              "gitBlob": "c56505ea62a625764e932e96617acf3abc82b954",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/ACTION_SUMMARY.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-blade-three-live-20261011/RESULT.json",
+              "publishedCommit": "636c2c67f4a1bfa3e810b422fdaac41b2a33a18e",
+              "bytes": 2408,
+              "sha256": "f5673ccfa060ed9e9a3067075e01388cc159090c23ef9bbfa686d147e4205b43",
+              "gitBlob": "41df09489af549a56a2a6f947d508269f4db2c2f",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/636c2c67f4a1bfa3e810b422fdaac41b2a33a18e/docs/combat-test-blade-three-live-20261011/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 35,
+      "name": "罗汉拳",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "combined35_36_78",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 451,
+          "rawResultAndReleaseSha256": "1ca804207226d8b57456bf3805de2e87239bb4b5844180a52609681e646f6624",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-c2-fx-combined-20261010/live/RESULT.json",
+              "publishedCommit": "5407a1faa6da8dda3b0ca09d51fd57e563ef46ea",
+              "bytes": 3342,
+              "sha256": "cd6aa221e9c5f65168ef550e749a81b8b22297cef88e8c050de4b73bc13c0bd4",
+              "gitBlob": "aa0f05e173804ffe7d6a89caaf89338e25bf6320",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5407a1faa6da8dda3b0ca09d51fd57e563ef46ea/docs/combat-test-c2-fx-combined-20261010/live/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": true,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 36,
+      "name": "迦叶腿",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "combined35_36_78",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 451,
+          "rawResultAndReleaseSha256": "1ca804207226d8b57456bf3805de2e87239bb4b5844180a52609681e646f6624",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-c2-fx-combined-20261010/live/RESULT.json",
+              "publishedCommit": "5407a1faa6da8dda3b0ca09d51fd57e563ef46ea",
+              "bytes": 3342,
+              "sha256": "cd6aa221e9c5f65168ef550e749a81b8b22297cef88e8c050de4b73bc13c0bd4",
+              "gitBlob": "aa0f05e173804ffe7d6a89caaf89338e25bf6320",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5407a1faa6da8dda3b0ca09d51fd57e563ef46ea/docs/combat-test-c2-fx-combined-20261010/live/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": true,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 39,
+      "name": "文殊出云腿",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "wenshu39",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 268,
+          "rawResultAndReleaseSha256": "f37c694e73396e994769237221401aba10e2830c30d68e64af565423a1c9db45",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-wenshu39-live-20261011/CAST_AND_DURABLE_EVIDENCE.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 4267,
+              "sha256": "b62009458082df8dac79537b473142cd6e2659cf790de5ed2078e8a1dcfcf02a",
+              "gitBlob": "521e577d5ebfb1db454ab5a93105fc2baed0e6b3"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wenshu39-live-20261011/RESULT.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 2141,
+              "sha256": "e38cedb7a81f39d8bdc96781faaedeac4e3e15db70c290532ba03d3a493f8558",
+              "gitBlob": "d8786c54e25ae97b87e8ed6b250ba268b92a4c1b"
+            },
+            {
+              "repositoryPath": "docs/combat-test-wenshu39-live-20261011/IDENTITIES.json",
+              "publishedCommit": null,
+              "publicationStatus": "INCLUDED_WITH_THIS_SNAPSHOT",
+              "bytes": 8790,
+              "sha256": "bb4911b12629188ac808567ad1d512a2f509312aaf1a4ad6817beae3eaa4bff3",
+              "gitBlob": "d71c879adc33723f798b7caea23a1735dd9ab246"
+            }
+          ],
+          "originalActionFxObservedForThisCast": true,
+          "nativeNaturalChantAndImpactTailsObserved": true,
+          "pixelsReviewed": false,
+          "audibilityTested": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 78,
+      "name": "玉女剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "combined35_36_78",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 104,
+          "gameChecksForWholeRun": 451,
+          "rawResultAndReleaseSha256": "1ca804207226d8b57456bf3805de2e87239bb4b5844180a52609681e646f6624",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-c2-fx-combined-20261010/live/RESULT.json",
+              "publishedCommit": "5407a1faa6da8dda3b0ca09d51fd57e563ef46ea",
+              "bytes": 3342,
+              "sha256": "cd6aa221e9c5f65168ef550e749a81b8b22297cef88e8c050de4b73bc13c0bd4",
+              "gitBlob": "aa0f05e173804ffe7d6a89caaf89338e25bf6320",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/5407a1faa6da8dda3b0ca09d51fd57e563ef46ea/docs/combat-test-c2-fx-combined-20261010/live/RESULT.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        },
+        {
+          "evidenceGroup": "default_sword78_126_127",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 648,
+          "rawResultAndReleaseSha256": "279c2d730f51e0e2933bb75e4a8a5c8329e465f464552a4e78419889bfcbad70",
+          "formalEvidence": [
+            {
+              "bytes": 3288,
+              "sha256": "3c8c755eb45353a8a7dcef1e80b0955db9cd8c0432a42d6d3ae568113fa73eb0",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/RESULT.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/RESULT.json"
+            },
+            {
+              "bytes": 3172,
+              "sha256": "d58d921568783dd29086144a4a702c78cc531b066f292e81cf5af43d8a28913a",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 126,
+      "name": "武当剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "default_sword78_126_127",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 648,
+          "rawResultAndReleaseSha256": "279c2d730f51e0e2933bb75e4a8a5c8329e465f464552a4e78419889bfcbad70",
+          "formalEvidence": [
+            {
+              "bytes": 3288,
+              "sha256": "3c8c755eb45353a8a7dcef1e80b0955db9cd8c0432a42d6d3ae568113fa73eb0",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/RESULT.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/RESULT.json"
+            },
+            {
+              "bytes": 3172,
+              "sha256": "d58d921568783dd29086144a4a702c78cc531b066f292e81cf5af43d8a28913a",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 127,
+      "name": "流光剑法",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "default_sword78_126_127",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 372,
+          "gameChecksForWholeRun": 648,
+          "rawResultAndReleaseSha256": "279c2d730f51e0e2933bb75e4a8a5c8329e465f464552a4e78419889bfcbad70",
+          "formalEvidence": [
+            {
+              "bytes": 3288,
+              "sha256": "3c8c755eb45353a8a7dcef1e80b0955db9cd8c0432a42d6d3ae568113fa73eb0",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/RESULT.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/RESULT.json"
+            },
+            {
+              "bytes": 3172,
+              "sha256": "d58d921568783dd29086144a4a702c78cc531b066f292e81cf5af43d8a28913a",
+              "publishedCommit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+              "publicationStatus": "OFFICIAL_REMOTE_BYTES_VERIFIED",
+              "repositoryPath": "docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/3c43e3dc3d33b7f1618d65b57da3841916b6e6f5/docs/combat-test-skill-batch-sword-20261011/live/CAST_AND_DURABLE_EVIDENCE.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1062,
+      "name": "霸煌断",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "mingjiao1062_1064_1065",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 50,
+          "gameChecksForWholeRun": 1062,
+          "rawResultAndReleaseSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 5543,
+              "sha256": "43869d445ccb4e76e55851a300563fdecbd7b36ba77b8101950556c188db8cf1",
+              "gitBlob": "0c29b5796311128eb8bbec11d59b5d9a3fe73d1a",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 6801,
+              "sha256": "7a40647ecd3df7c2110b939de3b9901768a00655f5cc306605c7b09d4e4bf4fc",
+              "gitBlob": "e62324b4436530b9b882d1d819b322f0819736eb",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1064,
+      "name": "阳炎爆",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Miss"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "mingjiao1062_1064_1065",
+          "level": 1,
+          "authoritativeOutcome": "Miss",
+          "actualDamage": 0,
+          "gameChecksForWholeRun": 1062,
+          "rawResultAndReleaseSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 5543,
+              "sha256": "43869d445ccb4e76e55851a300563fdecbd7b36ba77b8101950556c188db8cf1",
+              "gitBlob": "0c29b5796311128eb8bbec11d59b5d9a3fe73d1a",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 6801,
+              "sha256": "7a40647ecd3df7c2110b939de3b9901768a00655f5cc306605c7b09d4e4bf4fc",
+              "gitBlob": "e62324b4436530b9b882d1d819b322f0819736eb",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    },
+    {
+      "skillId": 1065,
+      "name": "暴杀劲",
+      "levelCoverage": [
+        1
+      ],
+      "observedAuthoritativeOutcomes": [
+        "Damage"
+      ],
+      "evidence": [
+        {
+          "evidenceGroup": "mingjiao1062_1064_1065",
+          "level": 1,
+          "authoritativeOutcome": "Damage",
+          "actualDamage": 498,
+          "gameChecksForWholeRun": 1062,
+          "rawResultAndReleaseSha256": "6d76fe79d9263b3b30181313f55c22e278baa5b527ec859cee769294afe26229",
+          "formalEvidence": [
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 5543,
+              "sha256": "43869d445ccb4e76e55851a300563fdecbd7b36ba77b8101950556c188db8cf1",
+              "gitBlob": "0c29b5796311128eb8bbec11d59b5d9a3fe73d1a",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/CAST_AND_ROUTE_OUTCOMES.json"
+            },
+            {
+              "repositoryPath": "docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json",
+              "publishedCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+              "bytes": 6801,
+              "sha256": "7a40647ecd3df7c2110b939de3b9901768a00655f5cc306605c7b09d4e4bf4fc",
+              "gitBlob": "e62324b4436530b9b882d1d819b322f0819736eb",
+              "url": "https://github.com/balbalbal-tech/xinWuLin/blob/88c40bc20c9e8afdf772f90b0fab8f4529c9eefe/docs/combat-test-skill-batch-runtime-20261011/live/RESULTS.json"
+            }
+          ],
+          "originalActionFxObservedForThisCast": false,
+          "fullOriginalSkillParityEstablished": false
+        }
+      ]
+    }
+  ],
+  "pendingNotCounted": [
+    {
+      "skillId": 2148,
+      "reason": "Finite generic QA capability only; no successful real Host cast is included for this ID in this snapshot."
+    },
+    {
+      "skillId": 2359,
+      "reason": "Finite generic QA capability only; no successful real Host cast is included for this ID in this snapshot."
+    },
+    {
+      "skillId": 2360,
+      "reason": "Finite generic QA capability only; no successful real Host cast is included for this ID in this snapshot."
+    },
+    {
+      "skillId": 2457,
+      "reason": "Finite generic QA capability only; no successful real Host cast is included for this ID in this snapshot."
+    },
+    {
+      "skillId": 2458,
+      "reason": "Finite generic QA capability only; no successful real Host cast is included for this ID in this snapshot."
+    }
+  ],
+  "limits": [
+    "Observed Miss is a terminal server outcome, not a successful damage or original effect claim; no retry-until-hit.",
+    "136 proxy entries use explicit temporary single-impact/resource/cooldown rules; 1245 learning rows include derived/passive rows and are not 1245 complete active skills.",
+    "Checks from different producer DLLs, component tests, synthetic data and independent audits are not added together.",
+    "Original35/36 and39 action/impact observations are restricted to their recorded actor/target scope. Other listed batches leave dedicated action/FX unbound.",
+    "No pixels, audibility, full original skill mechanics, full skill-level range or cold-login coverage is established by this progress summary.",
+    "Earlier failed runs and the three-batch readback correction remain in their original reports; this document does not change them."
+  ],
+  "supersedesSnapshot": {
+    "repositoryPath": "docs/combat-test-skill-coverage-progress-20261011/REVIEWED_LIVE_COVERAGE.json",
+    "commit": "3c43e3dc3d33b7f1618d65b57da3841916b6e6f5",
+    "sha256": "4177ac2c77743911633be1328547f70588d3d73d4d2afc2c447de0e9ccd2810f",
+    "historyFileModified": false
+  }
+}

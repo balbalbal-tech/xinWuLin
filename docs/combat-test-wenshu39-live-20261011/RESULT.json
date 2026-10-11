@@ -1,0 +1,78 @@
+{
+  "schema": "actual-wenshu39-live-public-v1",
+  "status": "PASS",
+  "skillIds": [
+    39
+  ],
+  "actualGameChecks": 268,
+  "combatTestReceipts": 8,
+  "ordinaryMoveRequests": 1,
+  "businessMutations": 9,
+  "newSave": true,
+  "oneActualCast": true,
+  "repeatOnMissOrUnknown": false,
+  "hostExitCode": 0,
+  "clientExitCode": 0,
+  "naturalOwnedProcessRelease": true,
+  "releasedUtc": "2026-10-11T13:33:35.756736+00:00",
+  "totalDurationSeconds": 226.20831990901206,
+  "stages": [
+    {
+      "name": "host-metadata-before",
+      "status": "PASS",
+      "seconds": 1.9699712209985591,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-before",
+      "status": "PASS",
+      "seconds": 2.03398522399948,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "native-live",
+      "status": "PASS",
+      "seconds": 63.77537305401347,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "durable-save-readback",
+      "status": "PASS",
+      "seconds": 1.4712802160065621,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "client-metadata-after",
+      "status": "PASS",
+      "seconds": 1.9229843789944425,
+      "naturalReleaseBeforeCleanup": true
+    },
+    {
+      "name": "host-metadata-after",
+      "status": "PASS",
+      "seconds": 1.8526627099927282,
+      "naturalReleaseBeforeCleanup": true
+    }
+  ],
+  "originalActionFxBound": true,
+  "actualVisualOutcome": {
+    "hit": true,
+    "miss": false,
+    "naturalChantObserved": true,
+    "naturalImpactObserved": true
+  },
+  "normalReturnLogout": true,
+  "ownedQaTreeFreed": true,
+  "ownedQaTreeFreedScope": [
+    "Main",
+    "Adventure",
+    "Station",
+    "Ui"
+  ],
+  "individualViewsFreedObserved": false,
+  "actualPixels": false,
+  "audibilityTested": false,
+  "sourceCoordinatorResultAndReleaseSha256": "f37c694e73396e994769237221401aba10e2830c30d68e64af565423a1c9db45",
+  "rawClientResultSha256": "d610b444ef436d205c87a58beb8f5a2a102295d5d6ceff26959635885defe4a1",
+  "businessMutationScope": "test combat phase only: 8 CombatTest + 1 Move; account registration/character creation excluded"
+}
