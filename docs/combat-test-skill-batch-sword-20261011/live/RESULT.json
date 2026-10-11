@@ -1,0 +1,121 @@
+{
+  "schema": "actual-default-sword-batch-summary-v1",
+  "status": "PASS",
+  "gameChecks": 648,
+  "coordinatorStages": [
+    {
+      "step": "host-metadata-before",
+      "status": "PASS",
+      "seconds": 1.8809463979996508,
+      "activeSecondsBeforeCleanup": 1.144035201999941,
+      "hardLimitSeconds": 180,
+      "naturalReleaseBeforeCleanup": true,
+      "exitCode": 0
+    },
+    {
+      "step": "client-metadata-before",
+      "status": "PASS",
+      "seconds": 1.6144779390015174,
+      "activeSecondsBeforeCleanup": 0.8365140479872935,
+      "hardLimitSeconds": 180,
+      "naturalReleaseBeforeCleanup": true,
+      "exitCode": 0
+    },
+    {
+      "step": "native-live",
+      "status": "PASS",
+      "seconds": 100.67801636399236,
+      "activeSecondsBeforeCleanup": 99.95182433299487,
+      "hardLimitSeconds": 480,
+      "naturalReleaseBeforeCleanup": true,
+      "hostExitCode": 0,
+      "clientExitCode": 0
+    },
+    {
+      "step": "durable-save-readback",
+      "status": "PASS",
+      "seconds": 1.1638454650092172,
+      "activeSecondsBeforeCleanup": 0.4171276810084237,
+      "hardLimitSeconds": 180,
+      "naturalReleaseBeforeCleanup": true,
+      "exitCode": 0
+    },
+    {
+      "step": "client-metadata-after",
+      "status": "PASS",
+      "seconds": 1.4989000469940947,
+      "activeSecondsBeforeCleanup": 0.7851566969911801,
+      "hardLimitSeconds": 180,
+      "naturalReleaseBeforeCleanup": true,
+      "exitCode": 0
+    },
+    {
+      "step": "host-metadata-after",
+      "status": "PASS",
+      "seconds": 1.9716870970005402,
+      "activeSecondsBeforeCleanup": 1.1843230550002772,
+      "hardLimitSeconds": 180,
+      "naturalReleaseBeforeCleanup": true,
+      "exitCode": 0
+    }
+  ],
+  "releasedUtc": "2026-10-11T13:00:39.627473+00:00",
+  "totalDurationSeconds": 262.47091194300447,
+  "resultAndReleaseSha256": "279c2d730f51e0e2933bb75e4a8a5c8329e465f464552a4e78419889bfcbad70",
+  "naturalEchild": true,
+  "liveIdentitiesRemaining": 0,
+  "sourceBindingsSha256": "5bb7f1dedfe786f0af50cb8bd7000dbc18e4998302e07028c32a1dfd1a6b5a63",
+  "manifestSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+  "skills": [
+    78,
+    126,
+    127
+  ],
+  "slots": [
+    0,
+    1,
+    2
+  ],
+  "combatTestReceipts": 9,
+  "movementRequests": 3,
+  "totalBusinessMutations": 12,
+  "actualEquippedWeapon": {
+    "genre": 0,
+    "detail": 2,
+    "particular": 14219,
+    "weaponType": 2,
+    "name": "无我道人之四象法剑"
+  },
+  "postGrantItemMutations": 0,
+  "equippingRequestCount": 0,
+  "gestureRows": 83,
+  "gestureCapacity": 220,
+  "criticalDowns": {
+    "ground": 3,
+    "hud": 3,
+    "conditionalTargetSelection": 3
+  },
+  "oneContinuousClient": true,
+  "nativeTown": true,
+  "nativeField": true,
+  "returned": true,
+  "loggedOut": true,
+  "ownedQaTreeFreedObserved": true,
+  "ownedQaTreeFreedScope": [
+    "Main",
+    "Adventure",
+    "Station",
+    "Ui"
+  ],
+  "individualViewsFreedObserved": false,
+  "actualPixels": false,
+  "originalActionFxBound": false,
+  "gs39Attempted": false,
+  "replayedUnknownCommands": false,
+  "historicalGamePassInherited": false,
+  "independentRawFieldReview": {
+    "checks": 157,
+    "sha256": "4b08285d80a195b44fababcc8d1432cfa87398bd67352dffe2224678f012b493",
+    "addedToGameChecks": false
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "receiptCount": 9,
+  "castCount": 3,
+  "skillIds": [
+    78,
+    126,
+    127
+  ],
+  "slotIndices": [
+    0,
+    1,
+    2
+  ],
+  "routeMoveCount": 3,
+  "declaredRouteSteps": [
+    {
+      "AnchorModel": "monster_10025",
+      "BeforeSkillId": 78,
+      "Kind": "approach"
+    },
+    {
+      "AnchorModel": "monster_10026",
+      "BeforeSkillId": 126,
+      "Kind": "approach"
+    },
+    {
+      "AnchorModel": "monster_10027",
+      "BeforeSkillId": 127,
+      "Kind": "approach"
+    }
+  ],
+  "expectedBusinessMutations": 12,
+  "casts": [
+    {
+      "Damage": 50,
+      "HpAfter": 0,
+      "HpBefore": 50,
+      "Kind": "Damage",
+      "ManaAfter": 69,
+      "ManaBefore": 70,
+      "playerHpAfter": 3000,
+      "playerHpBefore": 3000,
+      "skillId": 78,
+      "staminaAfter": 99,
+      "staminaBefore": 100
+    },
+    {
+      "Damage": 0,
+      "HpAfter": 104,
+      "HpBefore": 104,
+      "Kind": "Miss",
+      "ManaAfter": 68,
+      "ManaBefore": 69,
+      "playerHpAfter": 2999,
+      "playerHpBefore": 3000,
+      "skillId": 126,
+      "staminaAfter": 98,
+      "staminaBefore": 99
+    },
+    {
+      "Damage": 372,
+      "HpAfter": 2043,
+      "HpBefore": 2415,
+      "Kind": "Damage",
+      "ManaAfter": 67,
+      "ManaBefore": 68,
+      "playerHpAfter": 2998,
+      "playerHpBefore": 2999,
+      "skillId": 127,
+      "staminaAfter": 97,
+      "staminaBefore": 98
+    }
+  ],
+  "inventoryInstances": 49,
+  "occupiedBagSlots": 44,
+  "equippedItems": 5,
+  "freeBagSlots": 20,
+  "potionQuantities": [
+    990,
+    990,
+    990
+  ],
+  "potionUses": 0,
+  "postGrantItemMutations": 0,
+  "equippedWeaponType": 2,
+  "declaredWeaponTransitionOnly": true,
+  "cold_reconnect": false,
+  "intent_digest_recomputed": false,
+  "full_combat_ledger_replayed": false,
+  "staminaEvidence": "actual Client Saved observations plus pinned source rules; no stamina event field",
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "nineOriginalBufferSha256": {
+    "batch_manifest": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+    "client_result": "ffab6dadbb3b7313ba699ce28f1b1f243adc0701ab1706e5b928e6c593135759",
+    "controller": "c6843310ceee5684ae27d7153151fe5139bd7249107751a14b54d91016bff99d",
+    "coverage_data": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "coverage_index": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+    "fences": "2a98e2b5494dbd7cd0b88ccaca8ab18cd8ac57fabfb4bce5cc7b0536bcb64643",
+    "gestures": "1132da8d251088fbb7b4c9f97c6bf2af953885dba9ee8737017c8fea7ea71a37",
+    "item_catalog": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+    "save": "89a2d91360ef3460de78e3898b9efb9510740535141e618f1df830c834a9629b"
+  },
+  "admissionSha256": "82d94142e186cec9e8e3d82cdc8d4eb31faab7faed09a9440013a23fc7ebe97c",
+  "stoppedReadbackSha256": "aaf00ee1347739bcb6cf1941d0b63cba526043fa18091e03eb7719f4f304851f",
+  "nineBuffersStableBeforeAfterAudit": true,
+  "inputMetadataBeforeAfterByteEqual": true,
+  "sameMapThreeDistinctEntityGenerationPairs": true,
+  "nativeActionFxWereUnbound": true,
+  "historic35And36NotReplayed": true
+}

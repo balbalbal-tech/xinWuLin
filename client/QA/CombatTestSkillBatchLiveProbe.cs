@@ -33,7 +33,7 @@ public partial class CombatTestSkillBatchLiveProbe : Node
             if(validation!="1"&&string.IsNullOrWhiteSpace(OS.GetEnvironment("COMBAT_TEST_LIVE_HOST_OUTPUT")))
                 throw new InvalidDataException("skill_batch_host_output_required");
             var admission=new{status="ADMITTED",batch.ManifestSha256,boundInputs=batch.Inputs,producer,
-                strategy=CombatTestSkillBatchStrategy.Identity,sourceAdmittedProxyCount=136,runtimeSupportedSkillIds=CombatTestSkillBatchStrategy.RegisteredSkillIds,skills=batch.Skills,orderedActions=batch.OrderedActions,declaredRouteSteps=batch.RouteSteps,expectedBusinessMutations=batch.ExpectedBusinessMutations,
+                strategy=CombatTestSkillBatchStrategy.IdentityFor(batch),sourceAdmittedProxyCount=136,runtimeSupportedSkillIds=CombatTestSkillBatchStrategy.RegisteredSkillIds,skills=batch.Skills,orderedActions=batch.OrderedActions,declaredRouteSteps=batch.RouteSteps,expectedBusinessMutations=batch.ExpectedBusinessMutations,
                 validatedBeforeControllerCreated=true,businessControllerCreated=false,businessMutations=0};
             File.WriteAllText(Path.Combine(output,"admission.json"),JsonSerializer.Serialize(admission,new JsonSerializerOptions{WriteIndented=true}));
             if(validation=="1")
@@ -41,7 +41,7 @@ public partial class CombatTestSkillBatchLiveProbe : Node
                 batch.VerifyFrozenInputs();var after=CombatTestRuntimeProducer.Capture(GetType().Assembly);
                 if(after!=producer.Value)throw new InvalidDataException("skill_batch_producer_changed_during_admission");
                 File.WriteAllText(Path.Combine(output,"RESULT.json"),JsonSerializer.Serialize(new{status="ADMISSION_ONLY_PASS",batch.ManifestSha256,
-                    boundInputs=batch.Inputs,producer,finalProducer=after,inputsVerifiedAtEnd=true,strategy=CombatTestSkillBatchStrategy.Identity,
+                    boundInputs=batch.Inputs,producer,finalProducer=after,inputsVerifiedAtEnd=true,strategy=CombatTestSkillBatchStrategy.IdentityFor(batch),
                     declaredRouteSteps=batch.RouteSteps,expectedBusinessMutations=batch.ExpectedBusinessMutations,businessControllerCreated=false,businessMutations=0,liveHost=false},new JsonSerializerOptions{WriteIndented=true}));
                 admissionOnly=true;exit=0;GD.Print("COMBAT_TEST_SKILL_BATCH_ADMISSION PASS");return;
             }

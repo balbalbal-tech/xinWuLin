@@ -14,7 +14,7 @@ JsonObject Make(int[] ids,int[]? slots=null)
     var row=all.Single(x=>x.GetProperty("skillId").GetInt32()==ids[0]);var host=row.GetProperty("host");int weapon=host.GetProperty("preferredBatchWeaponType").GetInt32();
     var item=host.GetProperty("preferredItemIdentity");string action=weapon==2?"none":"equip";
     var skills=new JsonArray();string[] targets=["monster_10025","monster_10026","monster_10027"];
-    for(int i=0;i<ids.Length;i++)skills.Add(new JsonObject{["skillId"]=ids[i],["level"]=1,["slotIndex"]=slots?[i]??i,["targetModel"]=targets[i],["presentation"]=ids[i]==35?"original35-restricted":ids[i]==36?"original36-restricted":"receipt-watermark-only"});
+    for(int i=0;i<ids.Length;i++)skills.Add(new JsonObject{["skillId"]=ids[i],["level"]=1,["slotIndex"]=slots?[i]??i,["targetModel"]=targets[i],["presentation"]=ids[i]==35?"original35-restricted":ids[i]==36?"original36-restricted":ids[i]==39?"original39-white-impact":"receipt-watermark-only"});
     var routes=new JsonArray();string previousAnchor="";
     for(int i=0;i<ids.Length;i++)
     {
@@ -124,14 +124,33 @@ foreach(var row in admitted.Where(x=>!CombatTestSkillBatchStrategy.RegisteredSki
     try{CombatTestSkillBatchStrategy.Require(parsed);}catch(InvalidDataException){denied=true;}
     Check(denied,"unregistered_runtime_strategy_rejected_before_controller_"+id);
 }
-Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,1062,1064,1065,2148,2359,2360,2457,2458}),"runtime_finite_eleven_cohort_not_source136");
-foreach(int id in CombatTestSkillBatchStrategy.RegisteredSkillIds)
+Check(CombatTestSkillBatchStrategy.RegisteredSkillIds.SequenceEqual(new[]{24,25,27,39,78,126,127,1062,1064,1065,2148,2359,2360,2457,2458}),"runtime_finite_fifteen_cohort_not_source136");
+foreach(int id in CombatTestSkillBatchStrategy.SabreSkillIds)
 {
     var single=Load(Make([id]));CombatTestSkillBatchStrategy.Require(single);
     Check(single.Weapon.EffectiveWeaponType==3&&single.Skills[0].WeaponMask==8&&single.Skills[0].Range>=1.4f,"finite_sabre_runtime_source_gate_"+id);
 }
 var newTriple=Load(Make([1062,1064,1065]));CombatTestSkillBatchStrategy.Require(newTriple);
 Check(newTriple.Skills.Select(s=>s.Range).SequenceEqual(new[]{6f,3f,3f})&&newTriple.ExpectedBusinessMutations==13,"new_mingjiao_triple_actual_source_ranges_and_explicit_moves");
+var swordThree=Load(Make([78,126,127]));CombatTestSkillBatchStrategy.Require(swordThree);
+Check(CombatTestSkillBatchStrategy.IdentityFor(swordThree)==CombatTestSkillBatchStrategy.SwordIdentity&&swordThree.Weapon.Action=="none"&&swordThree.Weapon.EffectiveWeaponType==2&&
+    swordThree.OrderedActions.Count==9&&swordThree.ExpectedBusinessMutations==12&&swordThree.RouteSteps.Count==3,"default_sword_three_none_nine_commands_three_routes");
+foreach(var skill in swordThree.Skills)Check(skill.WeaponMask==4&&skill.Range==6f&&skill.Presentation=="receipt-watermark-only"&&skill.IconStatus=="ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN","default_sword_exact_source_and_icon_"+skill.SkillId);
+var wenshu=Load(Make([39]));CombatTestSkillBatchStrategy.Require(wenshu);
+Check(CombatTestSkillBatchStrategy.IdentityFor(wenshu)==CombatTestSkillBatchStrategy.WenshuIdentity&&wenshu.Weapon is{Action:"equip",Genre:0,Detail:0,Particular:4219,EffectiveWeaponType:0}&&
+    wenshu.OrderedActions.Count==8&&wenshu.ExpectedBusinessMutations==9&&wenshu.RouteSteps.Count==1,"wenshu_glove_eight_commands_one_route");
+Check(wenshu.Skills[0] is{SkillId:39,Level:1,WeaponMask:1,Range:.96f,TargetModel:"monster_10025",Presentation:"original39-white-impact",IconStatus:"ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN"},"wenshu_original_range096_and_exact_white_presentation");
+void RejectStrategy(string label,JsonObject input)
+{
+    bool rejected=false;try{CombatTestSkillBatchStrategy.Require(Load(input));}catch(InvalidDataException){rejected=true;}
+    Check(rejected,label);
+}
+var wenshuWrongPresentation=Make([39]);wenshuWrongPresentation["skills"]![0]!["presentation"]="receipt-watermark-only";RejectStrategy("wenshu_generic_presentation_rejected",wenshuWrongPresentation);
+var wenshuGrey=Make([39]);wenshuGrey["skills"]![0]!["targetModel"]="monster_10026";wenshuGrey["routeSteps"]![0]!["anchorModel"]="monster_10026";RejectStrategy("wenshu_grey_impact_policy_rejected",wenshuGrey);
+var wenshuTwo=Make([39,35]);RejectStrategy("wenshu_multi_skill_batch_rejected",wenshuTwo);
+var swordEquip=Make([78]);swordEquip["weaponTransition"]!["action"]="equip";swordEquip["weaponTransition"]!["detail"]=2;swordEquip["weaponTransition"]!["particular"]=14219;((JsonArray)swordEquip["orderedActions"]!).Insert(5,"equip");RejectStrategy("sword_policy_requires_actual_none_transition",swordEquip);
+var swordWenshuPresentation=Make([78]);swordWenshuPresentation["skills"]![0]!["presentation"]="original39-white-impact";RejectStrategy("sword_cannot_borrow_wenshu_presentation",swordWenshuPresentation);
+var gloveOther=Make([35]);RejectStrategy("glove_policy_does_not_admit_other_glove_skills",gloveOther);
 Check(Load(Make([2148])).Skills[0] is{IconStatus:"UNMAPPED_EXPLICIT_GENERIC_AND_TEXT",IconKey:""},"registered_unknown_icon_uses_only_explicit_generic_policy");
 var wrongTarget=Make([24]);wrongTarget["skills"]![0]!["targetModel"]="monster_10026";bool deniedTarget=false;
 try{CombatTestSkillBatchStrategy.Require(Load(wrongTarget));}catch(InvalidDataException){deniedTarget=true;}

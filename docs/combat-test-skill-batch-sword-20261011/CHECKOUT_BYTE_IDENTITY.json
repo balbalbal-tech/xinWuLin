@@ -1,0 +1,217 @@
+{
+  "status": "PASS_ACTUAL_LINUX_GIT_AUTOCrlf_TRUE_CHECKOUT",
+  "baseCommit": "88c40bc20c9e8afdf772f90b0fab8f4529c9eefe",
+  "baseAttributesSha256": "d40b0f31dbdaa66191d2b071c7671f2da643b82f127bfb98183e6b30967b627a",
+  "baseAttributesGitBlob": "ef499d59db32e73b88fd9eb6d426e425c836609f",
+  "oldAttributesPrefixByteIdentical": true,
+  "onlyNewRules": [
+    "tests/CombatTestSkillBatchManifest/manifests/sword-three.json",
+    "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json"
+  ],
+  "platform": "Linux",
+  "gitVersion": "git version 2.52.0",
+  "windowsRuntimeTested": false,
+  "csharpRulesChanged": false,
+  "sourceFilesUnmodified": true,
+  "cases": [
+    {
+      "case": "main88c4",
+      "attrsSha256": "d40b0f31dbdaa66191d2b071c7671f2da643b82f127bfb98183e6b30967b627a",
+      "attrsGitBlob": "ef499d59db32e73b88fd9eb6d426e425c836609f",
+      "appendedExactPaths": [],
+      "attributes": [
+        "tests/CombatTestSkillBatchManifest/manifests/sword-three.json: text: unspecified",
+        "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json: text: unspecified",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json: text: unset",
+        "client/SkillVisual/Wenshu/Source/wenshu-source.json: text: unset",
+        "unrelated-control.cs: text: unspecified",
+        "unrelated-control.json: text: unspecified",
+        "unrelated-control.bin: text: unspecified"
+      ],
+      "files": [
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sword-three.json",
+          "originalSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+          "originalGitBlob": "e8a8b64c6217069c1773bedcf5952693e42b9883",
+          "checkoutSha256": "98889e88413eb75a80f42157b91f124b51fc23fe74db49b60ba37614249e9227",
+          "checkoutGitBlob": "7a0757268504f7e19bc60eb49cf190da6f2127e2",
+          "originalBytes": 1574,
+          "checkoutBytes": 1640,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json",
+          "originalSha256": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+          "originalGitBlob": "f8cfc03246e211319fc17639b0cd3736373bfdfa",
+          "checkoutSha256": "b147a26bd0ec642722653eec20606afd0d64159280f384d2a8cac170049df921",
+          "checkoutGitBlob": "664e1f328bc7c1507e0dde9fd1060335b7e96dcf",
+          "originalBytes": 1028,
+          "checkoutBytes": 1069,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+          "originalSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "originalGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "checkoutSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "checkoutGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "originalBytes": 1587,
+          "checkoutBytes": 1587,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+          "originalSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "originalGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "checkoutSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "checkoutGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "originalBytes": 1017,
+          "checkoutBytes": 1017,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "client/SkillVisual/Wenshu/Source/wenshu-source.json",
+          "originalSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "originalGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "checkoutSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "checkoutGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "originalBytes": 801830,
+          "checkoutBytes": 801830,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "unrelated-control.cs",
+          "originalSha256": "3fb65e944c76fc0a15cd4d507b05fd01057fef8ac08faef065b747bd6b6cbc4e",
+          "originalGitBlob": "2af690e1210185323f8458842b26072a590301ff",
+          "checkoutSha256": "9107efdaae86aa640b3ff0f9fbcb4d8fe8c6a0538febc0468ea2820ba80c6165",
+          "checkoutGitBlob": "2b5aa39d0eacb2c7271acf8c60ae0e9b83d51ce1",
+          "originalBytes": 25,
+          "checkoutBytes": 27,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.json",
+          "originalSha256": "ca4b957d17a6747823cc136be0a06f14d446a9642e80968b55c2c3108765ad98",
+          "originalGitBlob": "769d078bde1716dc21e98eea164d1a285ac6cfc3",
+          "checkoutSha256": "37fe9306d8fdab7067252065ba8216e2404f7eff2017d3eb96cd4b8a763350f0",
+          "checkoutGitBlob": "470961765df5f4aa8689546fbb6bd7683be4766c",
+          "originalBytes": 22,
+          "checkoutBytes": 25,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.bin",
+          "originalSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "originalGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "checkoutSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "checkoutGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "originalBytes": 10,
+          "checkoutBytes": 10,
+          "exactOriginalBytes": true
+        }
+      ]
+    },
+    {
+      "case": "finite15-two-manifests",
+      "attrsSha256": "e0c72ac99636eeb5a6ed313bfecea4fa00c3ff46ebd656d2e2372013b6ee9387",
+      "attrsGitBlob": "096619722b55ec60e2fcaac196d6a72b956f25c6",
+      "appendedExactPaths": [
+        "tests/CombatTestSkillBatchManifest/manifests/sword-three.json",
+        "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json"
+      ],
+      "attributes": [
+        "tests/CombatTestSkillBatchManifest/manifests/sword-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json: text: unset",
+        "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json: text: unset",
+        "client/SkillVisual/Wenshu/Source/wenshu-source.json: text: unset",
+        "unrelated-control.cs: text: unspecified",
+        "unrelated-control.json: text: unspecified",
+        "unrelated-control.bin: text: unspecified"
+      ],
+      "files": [
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sword-three.json",
+          "originalSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+          "originalGitBlob": "e8a8b64c6217069c1773bedcf5952693e42b9883",
+          "checkoutSha256": "03b302d7bca865cb51686b557ac35fe724a9f3f2dd21fa2fa5580d3bec6ed02a",
+          "checkoutGitBlob": "e8a8b64c6217069c1773bedcf5952693e42b9883",
+          "originalBytes": 1574,
+          "checkoutBytes": 1574,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/wenshu39.json",
+          "originalSha256": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+          "originalGitBlob": "f8cfc03246e211319fc17639b0cd3736373bfdfa",
+          "checkoutSha256": "9264b9ecba70678d876d43020335050e09935072378609d18bc3750ebd32dd9c",
+          "checkoutGitBlob": "f8cfc03246e211319fc17639b0cd3736373bfdfa",
+          "originalBytes": 1028,
+          "checkoutBytes": 1028,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/manifests/sabre-three.json",
+          "originalSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "originalGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "checkoutSha256": "1974c3e8869210ff80a3b0a9e420be2645b4c6e2b8594d59d00f03398cd848f7",
+          "checkoutGitBlob": "3701b419cd3ef24e2d25882a04241fa98982c692",
+          "originalBytes": 1587,
+          "checkoutBytes": 1587,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "tests/CombatTestSkillBatchManifest/BATCH_SOURCE_INDEX.json",
+          "originalSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "originalGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "checkoutSha256": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+          "checkoutGitBlob": "94ce27b982514be19ae6c141e6a7a9fd595dad9c",
+          "originalBytes": 1017,
+          "checkoutBytes": 1017,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "client/SkillVisual/Wenshu/Source/wenshu-source.json",
+          "originalSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "originalGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "checkoutSha256": "80362f35a6265c1844322d36e37a934f66456b222aa59ac4771c2588a966b778",
+          "checkoutGitBlob": "a0db8831c8efd880595ebe21a03e895098d14956",
+          "originalBytes": 801830,
+          "checkoutBytes": 801830,
+          "exactOriginalBytes": true
+        },
+        {
+          "path": "unrelated-control.cs",
+          "originalSha256": "3fb65e944c76fc0a15cd4d507b05fd01057fef8ac08faef065b747bd6b6cbc4e",
+          "originalGitBlob": "2af690e1210185323f8458842b26072a590301ff",
+          "checkoutSha256": "9107efdaae86aa640b3ff0f9fbcb4d8fe8c6a0538febc0468ea2820ba80c6165",
+          "checkoutGitBlob": "2b5aa39d0eacb2c7271acf8c60ae0e9b83d51ce1",
+          "originalBytes": 25,
+          "checkoutBytes": 27,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.json",
+          "originalSha256": "ca4b957d17a6747823cc136be0a06f14d446a9642e80968b55c2c3108765ad98",
+          "originalGitBlob": "769d078bde1716dc21e98eea164d1a285ac6cfc3",
+          "checkoutSha256": "37fe9306d8fdab7067252065ba8216e2404f7eff2017d3eb96cd4b8a763350f0",
+          "checkoutGitBlob": "470961765df5f4aa8689546fbb6bd7683be4766c",
+          "originalBytes": 22,
+          "checkoutBytes": 25,
+          "exactOriginalBytes": false
+        },
+        {
+          "path": "unrelated-control.bin",
+          "originalSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "originalGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "checkoutSha256": "aefb143b116dbdae8779f1a514721ce2e448b200ef1593b08d8816c55dee89dc",
+          "checkoutGitBlob": "d79dd4d524ed6210236fe661329042b77c01c6ee",
+          "originalBytes": 10,
+          "checkoutBytes": 10,
+          "exactOriginalBytes": true
+        }
+      ]
+    }
+  ]
+}

@@ -52,11 +52,15 @@ public partial class BusinessMain
         string output=OS.GetEnvironment("COMBAT_TEST_SKILL_BATCH_LIVE_OUTPUT"),hostOutput=OS.GetEnvironment("COMBAT_TEST_LIVE_HOST_OUTPUT");
         var checks=new List<string>();var operations=new List<object>();var explicitActions=new List<CombatTestActionRequest>();
         string phase="initializing";string? error=null;string? errorReason=null;int exit=1;object? producer=null;
-        object? finalProducer=null;bool inputsVerifiedAtEnd=false;var perSkillEvidence=new List<object>();
+        object? finalProducer=null;object? weaponTransitionEvidence=null;bool inputsVerifiedAtEnd=false;var perSkillEvidence=new List<object>();
         uint owner=0;int generation=0;bool nativeTown=false,nativeField=false,returned=false,loggedOut=false;
         var captures=new List<object>();var impacts=new List<object>();var inventorySnapshots=new List<object>();var visualObservations=new List<object>();var selectionObservations=new List<object>();var groundMoves=new List<AdventureMoveRequest>();var groundObservations=new List<object>();var castInputObservations=new List<object>();
+        string strategy=CombatTestSkillBatchStrategy.IdentityFor(batch);
+        bool isWenshu=strategy==CombatTestSkillBatchStrategy.WenshuIdentity;
+        string weaponLabel=batch.Weapon.Action=="none"?"default_sword":isWenshu?"glove":"blade";
         bool capture=OS.GetEnvironment("COMBAT_TEST_SKILL_BATCH_CAPTURE")=="1";
         bool watchingGround=false;Action<AdventureMoveRequest>? previousMoveObserver=AdventureMoveRequestedForQa;
+        WenshuLiveWitness? wenshuWitness=null;object? visualEvidence=null;bool visualWitnessCreated=false,visualWitnessFreed=false;
         var groundDiagnostics=new List<object>();
         var targetSelectionDiagnostics=new List<object>();
         var inputDiagnostics=new List<object>();var inputGestures=new List<object>();ulong lastInputDiagnostic=0;
@@ -491,23 +495,23 @@ public partial class BusinessMain
             inventorySnapshots.Add(new{label,state.Revision,state.ActorRevision,state.PlayerRevision,state.EquippedWeaponType,state.InventoryFreeCells,
                 items=state.Items.Select(i=>new{i.InstanceId,i.Generation,i.Genre,i.Detail,i.Particular,i.Quantity,i.BagCell,i.EquipmentSlot,i.WeaponType}).ToArray()});
         }
-        async Task<CombatTestActionRequest> EquipBlade(CombatTestItemSnapshot item)
+        async Task<CombatTestActionRequest> EquipOriginalWeapon(CombatTestItemSnapshot item)
         {
             await Until(()=>StableOwner(105)&&FreshCombatReadWindow()&&_ui.CombatTestItemsOpen&&
-                ReferenceEquals(_ui.SkillBatchItemsSnapshot,_combatTestState),"blade_item_menu_current",8);
-            Check(_ui.SkillBatchBagItemReceivers(item.InstanceId).Length==1,"one_current_original_blade_90_by_90_receiver");
+                ReferenceEquals(_ui.SkillBatchItemsSnapshot,_combatTestState),"blade_item_menu_current".Replace("blade",weaponLabel,StringComparison.Ordinal),8);
+            Check(_ui.SkillBatchBagItemReceivers(item.InstanceId).Length==1,"one_current_original_blade_90_by_90_receiver".Replace("blade",weaponLabel,StringComparison.Ordinal));
             bool Gate()=>StableOwner(105)&&FreshCombatReadWindow()&&ReferenceEquals(_ui.SkillBatchItemsSnapshot,_combatTestState);
-            var selected=await ClickCandidates(()=>_ui.SkillBatchBagItemReceivers(item.InstanceId),"blade_bag_row",Gate);
-            Check(_ui.SkillBatchBagItemAliases(item.InstanceId).Contains(selected.Button)&&_ui.SkillBatchIsDirectBagReceiver(selected.Button),"original_receiver_bound_to_exact_blade");
-            Check(_ui.SkillBatchItemTipOpen,"original_blade_item_tip_visible");
-            var q=await ClickCandidates(()=>NamedButtons("CombatTestItemAction_"+item.InstanceId),"blade_equip_action",Gate);
-            var request=q.Request??throw new InvalidOperationException("blade_equip_command_not_sent");
-            Check(request.Action=="equip"&&request.ItemInstanceId==item.InstanceId&&request.ItemGeneration==item.Generation&&request.EquipmentSlot==2,"one_exact_blade_equip_intent");
+            var selected=await ClickCandidates(()=>_ui.SkillBatchBagItemReceivers(item.InstanceId),"blade_bag_row".Replace("blade",weaponLabel,StringComparison.Ordinal),Gate);
+            Check(_ui.SkillBatchBagItemAliases(item.InstanceId).Contains(selected.Button)&&_ui.SkillBatchIsDirectBagReceiver(selected.Button),"original_receiver_bound_to_exact_blade".Replace("blade",weaponLabel,StringComparison.Ordinal));
+            Check(_ui.SkillBatchItemTipOpen,"original_blade_item_tip_visible".Replace("blade",weaponLabel,StringComparison.Ordinal));
+            var q=await ClickCandidates(()=>NamedButtons("CombatTestItemAction_"+item.InstanceId),"blade_equip_action".Replace("blade",weaponLabel,StringComparison.Ordinal),Gate);
+            var request=q.Request??throw new InvalidOperationException("blade_equip_command_not_sent".Replace("blade",weaponLabel,StringComparison.Ordinal));
+            Check(request.Action=="equip"&&request.ItemInstanceId==item.InstanceId&&request.ItemGeneration==item.Generation&&request.EquipmentSlot==2,"one_exact_blade_equip_intent".Replace("blade",weaponLabel,StringComparison.Ordinal));
             await Until(()=>_pendingCombatTest is null&&_combatTestSaved&&_combatTestState is{} saved&&
-                saved.ActorRevision>request.ExpectedActorRevision&&saved.PlayerRevision>request.ExpectedPlayerRevision&&saved.Revision>request.ExpectedTestRevision,"blade_equip_saved_canonical_result",8);
-            Check(!_ui.SkillBatchItemTipOpen,"saved_blade_equip_retires_tip");
+                saved.ActorRevision>request.ExpectedActorRevision&&saved.PlayerRevision>request.ExpectedPlayerRevision&&saved.Revision>request.ExpectedTestRevision,"blade_equip_saved_canonical_result".Replace("blade",weaponLabel,StringComparison.Ordinal),8);
+            Check(!_ui.SkillBatchItemTipOpen,"saved_blade_equip_retires_tip".Replace("blade",weaponLabel,StringComparison.Ordinal));
             await KeyInput(Key.Escape);
-            Check(!_ui.CombatTestItemsOpen&&!_ui.SkillBatchItemTipOpen&&!_ui.ModalOpen,"original_bag_closed_after_saved_blade");
+            Check(!_ui.CombatTestItemsOpen&&!_ui.SkillBatchItemTipOpen&&!_ui.ModalOpen,"original_bag_closed_after_saved_blade".Replace("blade",weaponLabel,StringComparison.Ordinal));
             return request;
         }
         async Task MoveNear(CombatTestMonsterSnapshot target,string label,int routeOrdinal,CombatTestBatchRouteStep route)
@@ -515,7 +519,10 @@ public partial class BusinessMain
             SkillBatchGestureLedger.RequireRoom(inputGestures);
             batch.VerifyFrozenInputs();
             await Until(()=>StableOwner(105)&&!_ui.ModalOpen&&FreshCombatReadWindow(),label+"_ground_owner_current");
-            var offsets=new[]{new Vector2(1,0),new Vector2(-1,0),new Vector2(0,1),new Vector2(0,-1),new Vector2(.7f,.7f),new Vector2(-.7f,.7f),new Vector2(.7f,-.7f),new Vector2(-.7f,-.7f)};
+            bool shortApproach=isWenshu&&route.Kind=="approach";
+            float approachLimit=shortApproach ? .90f : 1.3f;
+            var offsets=shortApproach?new[]{new Vector2(.65f,0),new Vector2(-.65f,0),new Vector2(0,.65f),new Vector2(0,-.65f),new Vector2(.45f,.45f),new Vector2(-.45f,.45f),new Vector2(.45f,-.45f),new Vector2(-.45f,-.45f)}:
+                new[]{new Vector2(1,0),new Vector2(-1,0),new Vector2(0,1),new Vector2(0,-1),new Vector2(.7f,.7f),new Vector2(-.7f,.7f),new Vector2(.7f,-.7f),new Vector2(-.7f,-.7f)};
             Vector2? Pick()
             {
                 var candidates=new List<object>();Vector2? selectedPoint=null;
@@ -541,7 +548,7 @@ public partial class BusinessMain
                         else
                         {
                             endpoint=destination;
-                            if(Vec3.Distance(destination,target.Position)>=1.3||Vec3.Distance(destination,target.Position)<=.15)reason="projected_endpoint_outside_approach_ring";
+                            if(Vec3.Distance(destination,target.Position)>=approachLimit||Vec3.Distance(destination,target.Position)<=.15)reason="projected_endpoint_outside_approach_ring";
                             else if(!CombatTestAttackPlanner.KeepsTargetCenterClear(_adventureMovement.Position,destination,target.Position))reason="projected_approach_crosses_target_center";
                             else {reason="accepted";selectedPoint=projected;}
                         }
@@ -581,7 +588,7 @@ public partial class BusinessMain
                 Check(move.Sequence>previousSequence&&Vec3.Distance(new Vec3((float)move.TargetX,0,(float)move.TargetZ),chosen)<=.02,label+"_actual_move_matches_clicked_ground_endpoint");
                 await Until(()=>StableOwner(105)&&_adventureMovement!.LastSequence==move.Sequence&&
                     Vec3.Distance(_adventureMovement.Position,new Vec3((float)move.TargetX,0,(float)move.TargetZ))<=.02,label+"_real_saved_stopped_owned_endpoint",30);
-                Check(Vec3.Distance(_adventureMovement!.Position,target.Position)<1.4&&_adventure.Map!.IsWalkableSegment(new(_adventureMovement.Position.X,_adventureMovement.Position.Z),new(target.Position.X,target.Position.Z)),label+"_saved_stop_in_source_range_and_line_of_sight");
+                Check(Vec3.Distance(_adventureMovement!.Position,target.Position)<(shortApproach ? .96f : 1.4f)&&_adventure.Map!.IsWalkableSegment(new(_adventureMovement.Position.X,_adventureMovement.Position.Z),new(target.Position.X,target.Position.Z)),label+"_saved_stop_in_source_range_and_line_of_sight");
                 Check(_skillBatchLiveMoveObservations.Count==observedMovesBefore+1,label+"_one_continuous_pending_move_observation");
                 var anchorAfter=_combatTestState!.Combat!.Monsters.Single(m=>m.EntityId==target.EntityId);
                 var selectionAfter=_adventure.SelectedCombatTestTarget;
@@ -600,7 +607,9 @@ public partial class BusinessMain
         {
             Check(q.Action=="cast-skill"&&q.SkillId==skillId&&q.SkillLevel==1&&q.TargetId==target.EntityId&&q.TargetGeneration==target.Generation&&q.ExpectedTargetRevision==target.Revision,label+"_one_exact_current_target_intent");
             await Until(()=>_pendingCombatTest is null&&_combatTestSaved&&_combatTestState?.Combat?.Events.Any(e=>e.OperationId==q.OperationId&&e.Kind=="Completed")==true,label+"_real_saved_completed_event",8);
-            var after=_combatTestState!;var events=after.Combat!.Events.Where(e=>e.OperationId==q.OperationId).ToArray();var impact=events.Single(e=>e.Kind is "Damage" or "Miss");
+            var after=_combatTestState!;
+            if(isWenshu&&!wenshuWitness!.RecordSaved(q,after))throw new InvalidOperationException("gs39_observer_saved_receipt_rejected");
+            var events=after.Combat!.Events.Where(e=>e.OperationId==q.OperationId).ToArray();var impact=events.Single(e=>e.Kind is "Damage" or "Miss");
             var afterTarget=after.Combat.Monsters.Single(m=>m.EntityId==target.EntityId);
             Check(events.Length is>=3 and<=6&&events[0].Kind=="Cast"&&events[^1].Kind=="Completed"&&events.Count(e=>e.Kind=="Completed")==1,label+"_one_cast_impact_completed_group");
             Check(events.Select((e,i)=>e.EventId==before.Combat!.LastEventId+1+i&&e.OperationId==q.OperationId&&e.SkillId==skillId&&e.SkillLevel==1&&e.TargetId==target.EntityId&&e.TargetGeneration==target.Generation).All(x=>x)&&events[^1].EventId==after.Combat.LastEventId,label+"_contiguous_current_event_identity");
@@ -625,7 +634,7 @@ public partial class BusinessMain
             impacts.Add(new{label,q.OperationId,q.SkillId,q.TargetId,q.TargetGeneration,expectedTargetRevision=q.ExpectedTargetRevision,actualTargetRevision=afterTarget.Revision,
                 impact.Kind,impact.Damage,impact.HpBefore,impact.HpAfter,playerHpBefore=before.Hp,playerHpAfter=after.Hp,manaBefore=before.Mana,manaAfter=after.Mana,
                 staminaBefore=before.Stamina,staminaAfter=after.Stamina,firstEventId=events[0].EventId,lastEventId=events[^1].EventId,rulesSha256=after.Combat.RulesSha256,
-                originalActionFxBound=false});
+                originalActionFxBound=isWenshu});
         }
         try
         {
@@ -662,19 +671,40 @@ public partial class BusinessMain
             Check(_combatTestState.CombatManaCost==1&&_combatTestState.CombatStaminaCost==1&&_combatTestState.CombatCooldownMs==1000&&
                 _combatTestState.Combat!.RulesSha256=="0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb"&&_combatTestState.Combat.PolicyId=="new-source-monster-single-impact-five-models-v2","actual_default_resource_cooldown_and_rules_identity");
             Check(_adventure.QaVisualAdapter is null&&_adventure.LastCombatTestVisualResult is null,"fresh_field_has_no_inherited_original_visual_adapter_or_result");
-            InventoryShape("before_blade");
+            InventoryShape("before_"+weaponLabel);
             var originalSword=_combatTestState.Items.Single(i=>i.EquipmentSlot==2);
-            var blade=_combatTestState.Items.Single(i=>i.Genre==batch.Weapon.Genre&&i.Detail==batch.Weapon.Detail&&i.Particular==batch.Weapon.Particular&&i.BagCell>=0);
-            Check(blade.Name=="伏魔金刚之战意刀"&&blade.RequiredLevel==60&&blade.WeaponType==3&&blade.AllowedEquipmentSlot==2&&blade.CanEquip&&originalSword.WeaponType==2,"actual_level60_detail3_particular2219_blade_source_identity");
-            int originalBladeCell=blade.BagCell;
-            await Click("StarterOpenInventory");await Until(()=>_ui.CombatTestItemsOpen,"original_inventory_open_before_blade",8);
-            var equipment=await EquipBlade(blade);
-            var equipped=_combatTestState!.Items.Single(i=>i.InstanceId==blade.InstanceId);
-            var displaced=_combatTestState.Items.Single(i=>i.InstanceId==originalSword.InstanceId);
-            Check(_combatTestState.EquippedWeaponType==3&&equipped.EquipmentSlot==2&&equipped.BagCell==-1&&equipped.Generation==blade.Generation&&
-                displaced.BagCell==originalBladeCell&&displaced.EquipmentSlot==0&&displaced.Generation==originalSword.Generation,"saved_exact_blade_replaces_sword_before_any_skill_binding");
-            InventoryShape("after_blade");
-            CheckHud("blade_field1280x800");await Capture("01-original-blade-field-hud.png");
+            Check(originalSword is{Genre:0,Detail:2,Particular:14219,WeaponType:2,EquipmentSlot:2,BagCell:-1,Generation:1}&&
+                originalSword.Name=="无我道人之四象法剑"&&originalSword.RequiredLevel==60,"actual_saved_default_sword_exact_source_identity");
+            int equipmentCommandsBefore=explicitActions.Count;
+            if(batch.Weapon.Action=="none")
+            {
+                // A no-transition policy performs no bag interaction or equip request.
+                var unchanged=_combatTestState.Items.Single(i=>i.EquipmentSlot==2);
+                Check(ReferenceEquals(originalSword,unchanged)&&explicitActions.Count==equipmentCommandsBefore&&
+                    _combatTestState.EquippedWeaponType==2&&!_ui.CombatTestItemsOpen&&!_ui.ModalOpen,"default_sword_none_no_item_input_or_equipment_command");
+                weaponTransitionEvidence=new{action="none",effectiveWeaponType=2,commandsBefore=equipmentCommandsBefore,commandsAfter=explicitActions.Count,
+                    request=(CombatTestActionRequest?)null,selectedBefore=originalSword,selectedAfter=unchanged,defaultSwordBefore=originalSword,defaultSwordAfter=unchanged};
+            }
+            else
+            {
+                var weapon=_combatTestState.Items.Single(i=>i.Genre==batch.Weapon.Genre&&i.Detail==batch.Weapon.Detail&&i.Particular==batch.Weapon.Particular&&i.BagCell>=0);
+                string expectedName=isWenshu?"护法罗汉之斗气手":"伏魔金刚之战意刀";
+                Check(weapon.Name==expectedName&&weapon.RequiredLevel==60&&weapon.WeaponType==batch.Weapon.EffectiveWeaponType&&
+                    weapon.AllowedEquipmentSlot==2&&weapon.CanEquip,
+                    isWenshu?"actual_level60_detail0_particular4219_glove_source_identity":"actual_level60_detail3_particular2219_blade_source_identity");
+                int originalCell=weapon.BagCell;
+                await Click("StarterOpenInventory");await Until(()=>_ui.CombatTestItemsOpen,"original_inventory_open_before_"+weaponLabel,8);
+                var equipment=await EquipOriginalWeapon(weapon);
+                var equipped=_combatTestState!.Items.Single(i=>i.InstanceId==weapon.InstanceId);
+                var displaced=_combatTestState.Items.Single(i=>i.InstanceId==originalSword.InstanceId);
+                Check(_combatTestState.EquippedWeaponType==batch.Weapon.EffectiveWeaponType&&equipped.EquipmentSlot==2&&equipped.BagCell==-1&&equipped.Generation==weapon.Generation&&
+                    displaced.BagCell==originalCell&&displaced.EquipmentSlot==0&&displaced.Generation==originalSword.Generation,
+                    "saved_exact_"+weaponLabel+"_replaces_sword_before_any_skill_binding");
+                weaponTransitionEvidence=new{action="equip",effectiveWeaponType=batch.Weapon.EffectiveWeaponType,commandsBefore=equipmentCommandsBefore,commandsAfter=explicitActions.Count,
+                    request=equipment,selectedBefore=weapon,selectedAfter=equipped,defaultSwordBefore=originalSword,defaultSwordAfter=displaced};
+            }
+            InventoryShape("after_"+weaponLabel);
+            CheckHud(weaponLabel+"_field1280x800");await Capture("01-original-"+weaponLabel+"-field-hud.png");
             foreach(var declared in batch.Skills)await BindOriginalSkill(declared.SkillId,declared.SlotIndex);
             var models=batch.Skills.Select(s=>s.TargetModel).ToArray();var skills=batch.Skills;
             var selectedTargets=new HashSet<(long,int)>();
@@ -709,9 +739,15 @@ public partial class BusinessMain
                     selectedEntityMatches,selectedGenerationMatches,noPendingAttack,noCommandAdded,noMoveAdded,
                     commandsBefore,commandsAfter=explicitActions.Count,movesBefore,movesAfter=_skillBatchLiveMoveObservations.Count});
                 Check(selectedEntityMatches&&selectedGenerationMatches&&noPendingAttack&&noCommandAdded&&noMoveAdded,label+"_selection_only_no_default_attack");
-                await Until(()=>StableOwner(105)&&_combatTestState!.EquippedWeaponType==3&&CanCastCombatTestSkill(skillId,1,out _)&&FreshCombatReadWindow()&&!_ui.SkillUiProbeRootButton(slotIndex).Disabled,label+"_original_hud_final_server_gate");
+                await Until(()=>StableOwner(105)&&_combatTestState!.EquippedWeaponType==batch.Weapon.EffectiveWeaponType&&CanCastCombatTestSkill(skillId,1,out _)&&FreshCombatReadWindow()&&!_ui.SkillUiProbeRootButton(slotIndex).Disabled,label+"_original_hud_final_server_gate");
                 var before=_combatTestState!;var beforeVisual=VisualCounts();var priorVisualResult=_adventure.LastCombatTestVisualResult;long watermarkBefore=_adventure.QaVisualWatermark;
                 Check(before.Combat!.Monsters.Single(m=>m.EntityId==target.EntityId).Generation==target.Generation&&before.Combat.Monsters.Single(m=>m.EntityId==target.EntityId).Revision==target.Revision,label+"_captured_target_still_current_at_down");
+                if(isWenshu)
+                {
+                    wenshuWitness=new WenshuLiveWitness();visualWitnessCreated=true;GetParent().AddChild(wenshuWitness);
+                    bool observing=wenshuWitness.Begin(_adventure,_adventure.Player!,_adventure.QaVisualTarget(target.EntityId));
+                    Check(observing&&wenshuWitness.Failure is null,"gs39_real_observer_attached_before_single_hud_down");
+                }
                 var cast=await ClickOriginalHud(skillId,slotIndex,label+"_original_hud");
                 Check(explicitActions.Count==commandsBefore+1&&_skillBatchLiveMoveObservations.Count==movesBefore,label+"_one_hud_command_no_extra_move_or_default_cast");
                 Check(_skillBatchLiveCastMovement.TryGetValue(cast.OperationId,out var stopped)&&stopped is{Saved:true,Moving:false}&&
@@ -720,28 +756,65 @@ public partial class BusinessMain
                     observedCommandsBefore=commandsBefore,observedCommandsAfter=explicitActions.Count,savedStop=stopped,
                     targetPosition=target.Position,distance=Vec3.Distance(stopped!.Position,target.Position)});
                 await ObserveSavedBladeCast(cast,before,target,skillId,label);
-                Check(CombatTestVisualAdapter.Coverage(skillId,TrainingAssets.Model,"res://assets/characters/"+target.ModelResource+".gltf")=="original_skill_unbound",label+"_static_original_action_fx_not_bound");
-                Check(!_adventure.CombatTestVisualDiagnostic.StartsWith("original_visual_failed",StringComparison.Ordinal)&&VisualCounts()==beforeVisual&&ReferenceEquals(priorVisualResult,_adventure.LastCombatTestVisualResult)&&
-                    _adventure.QaVisualWatermark==_combatTestState!.Combat!.LastEventId,label+"_saved_receipt_watermark_without_new_or_historical_original_visual");
+                if(isWenshu)
+                {
+                    var visual=_adventure.LastCombatTestVisualResult;
+                    var impact=_combatTestState!.Combat!.Events.Single(e=>e.OperationId==cast.OperationId&&e.Kind is "Damage" or "Miss");
+                    bool hit=impact.Kind=="Damage";
+                    Check(CombatTestVisualAdapter.Coverage(skillId,TrainingAssets.Model,"res://assets/characters/"+target.ModelResource+".gltf")=="original_cast_and_whitelisted_impact"&&
+                        visual is{CastPlayed:true,Coverage:"original_cast_and_whitelisted_impact"}&&visual.Receipt.OperationId==cast.OperationId&&
+                        visual.Receipt.SkillId==39&&visual.Receipt.TargetId==target.EntityId&&visual.Receipt.TargetGeneration==target.Generation,
+                        "gs39_actual_saved_receipt_and_original_adapter_identity");
+                    var actualVisual=VisualCounts();
+                    Check(visual!.ImpactPlayed==hit&&visual.TargetReactionPlayed==hit&&visual.TargetDeathPlayed==(hit&&impact.HpAfter==0)&&
+                        actualVisual.Chant==beforeVisual.Chant+1&&actualVisual.Impact==beforeVisual.Impact+(hit?1:0)&&
+                        actualVisual.Hurt==beforeVisual.Hurt+(hit?1:0)&&actualVisual.Death==beforeVisual.Death+(hit&&impact.HpAfter==0?1:0)&&
+                        actualVisual.Sound==beforeVisual.Sound&&actualVisual.CasterDeath==beforeVisual.CasterDeath+(visual.CasterCastRetired?1:0),"gs39_one_actual_chant_hit_or_miss_branch_no_borrowed_audio");
+                    Check(!_adventure.CombatTestVisualDiagnostic.StartsWith("original_visual_failed",StringComparison.Ordinal)&&
+                        _adventure.QaVisualWatermark==_combatTestState.Combat.LastEventId,"gs39_saved_watermark_matches_actual_receipt");
+                }
+                else
+                {
+                    Check(CombatTestVisualAdapter.Coverage(skillId,TrainingAssets.Model,"res://assets/characters/"+target.ModelResource+".gltf")=="original_skill_unbound",label+"_static_original_action_fx_not_bound");
+                    Check(!_adventure.CombatTestVisualDiagnostic.StartsWith("original_visual_failed",StringComparison.Ordinal)&&VisualCounts()==beforeVisual&&ReferenceEquals(priorVisualResult,_adventure.LastCombatTestVisualResult)&&
+                        _adventure.QaVisualWatermark==_combatTestState!.Combat!.LastEventId,label+"_saved_receipt_watermark_without_new_or_historical_original_visual");
+                }
                 var afterCastState=_combatTestState!;var targetAfterCast=afterCastState.Combat!.Monsters.Single(m=>m.EntityId==target.EntityId);
                 var afterVisual=VisualCounts();bool lastResultSameAfter=ReferenceEquals(priorVisualResult,_adventure.LastCombatTestVisualResult);
-                long eventId=_combatTestState.Combat.LastEventId;ulong nextRead=_combatTestNextRead;
+                var savedVisualResult=_adventure.LastCombatTestVisualResult;
+                long eventId=_combatTestState.Combat.LastEventId;
+                if(isWenshu)
+                {
+                    await Until(()=>wenshuWitness!.Failure is not null||wenshuWitness.ObservationComplete,"gs39_actual_native_lifecycle_observed",8);
+                    Check(wenshuWitness!.Failure is null,"gs39_live_observer_has_no_sampling_or_lifecycle_failure");
+                    wenshuWitness.Capture("afterNaturalObservation");
+                    Check(VisualCounts().Active==0,"gs39_no_active_visual_roots_after_observed_lifetime");
+                }
+                ulong nextRead=_combatTestNextRead;
                 await Until(()=>StableOwner(105)&&_pendingCombatTest is null&&_combatTestNextRead>nextRead,label+"_one_new_real_saved_poll",8);
                 await Until(()=>StableOwner(105)&&CombatTestSkillResourcesReady(_combatTestState!,out _),label+"_cooldown_elapsed_without_retry",8);
                 Check(_combatTestState!.Hp==afterCastState.Hp&&_combatTestState.Mana==afterCastState.Mana&&_combatTestState.Stamina==afterCastState.Stamina&&
                     _combatTestState.Combat!.Monsters.Single(m=>m.EntityId==target.EntityId).Hp==targetAfterCast.Hp&&
                     _combatTestState.Combat.Monsters.Single(m=>m.EntityId==target.EntityId).Revision==targetAfterCast.Revision,label+"_poll_and_cooldown_do_not_repeat_hp_or_resources");
-                Check(VisualCounts()==beforeVisual&&ReferenceEquals(priorVisualResult,_adventure.LastCombatTestVisualResult)&&_adventure.QaVisualWatermark==eventId&&
+                if(isWenshu)
+                {
+                    wenshuWitness!.Capture("afterPoll");var polled=VisualCounts();
+                    Check(polled.Chant==afterVisual.Chant&&polled.Impact==afterVisual.Impact&&polled.Hurt==afterVisual.Hurt&&
+                        polled.Death==afterVisual.Death&&polled.CasterDeath==afterVisual.CasterDeath&&polled.Sound==afterVisual.Sound&&polled.Active==0&&
+                        ReferenceEquals(savedVisualResult,_adventure.LastCombatTestVisualResult)&&_adventure.QaVisualWatermark==eventId&&
+                        explicitActions.Count==commandsBefore+1&&_combatTestState.Combat!.LastEventId==eventId,"gs39_real_poll_preserves_counts_watermark_and_no_replay");
+                }
+                else Check(VisualCounts()==beforeVisual&&ReferenceEquals(priorVisualResult,_adventure.LastCombatTestVisualResult)&&_adventure.QaVisualWatermark==eventId&&
                     explicitActions.Count==commandsBefore+1&&_combatTestState.Combat!.LastEventId==eventId,label+"_poll_does_not_replay_damage_or_original_fx");
                 visualObservations.Add(new{skillId,operationId=cast.OperationId,watermarkBefore,watermarkAfterSaved=eventId,watermarkAfterPoll=_adventure.QaVisualWatermark,
                     before=VisualSnapshot(beforeVisual),afterSaved=VisualSnapshot(afterVisual),afterPoll=VisualSnapshot(VisualCounts()),
                     lastResultSameAfter,lastResultSameAfterPoll=ReferenceEquals(priorVisualResult,_adventure.LastCombatTestVisualResult),
-                    priorResultNull=priorVisualResult is null,afterPollResultNull=_adventure.LastCombatTestVisualResult is null,originalActionFxBound=false});
+                    priorResultNull=priorVisualResult is null,afterPollResultNull=_adventure.LastCombatTestVisualResult is null,originalActionFxBound=isWenshu});
                 perSkillEvidence.Add(new{skillId,declared.Level,declared.SlotIndex,declared.TargetModel,declared.Presentation,declared.Range,
                     sourceCatalogSha256=CombatTestSkillBatchManifest.WireCatalogIdentity,operationId=cast.OperationId,
                     authoritativeSavedCast=true,authoritativeResourceAndImpactMeasured=true,originalControlAndIconBound=declared.IconStatus=="ORIGINAL_ROOT_ICON_DISPLAY_NAME_JOIN",
                     originalControlBound=true,originalIconDisplayBound=true,iconDisplayPolicy=declared.IconStatus,iconKey=declared.IconKey,
-                    nativeCanonicalTargetReconciled=true,originalPresentation="unbound-watermark-only",oneActualAttempt=true});
+                    nativeCanonicalTargetReconciled=true,originalPresentation=isWenshu?"original39-white-impact":"unbound-watermark-only",oneActualAttempt=true});
                 batch.VerifyFrozenInputs();
             }
             Check(_combatTestState!.Mana==70-batch.Skills.Count&&_combatTestState.Stamina==100-batch.Skills.Count,"declared_single_debits_before_return_refill");
@@ -752,7 +825,12 @@ public partial class BusinessMain
             var returning=await Click("CombatTestReturn",()=>CanReturnCombatTest(out _)&&FreshCombatReadWindow())??throw new InvalidOperationException("return_not_sent");
             Check(returning is{Action:"travel-return",TargetMap:100},"one_normal_return_request");await Until(()=>StableOwner(100),"normal_returned_town_ready",90);returned=true;
             Check(_travelState!.MapEpoch==MapEpoch(returning.OperationId),"real_saved_return_epoch");
-            Check(_combatTestState!.Mana==70&&_combatTestState.Stamina==100&&_combatTestState.EquippedWeaponType==3,"return_refill_after_declared_casts_blade_retained");InventoryShape("after_return");
+            if(isWenshu)
+            {
+                wenshuWitness!.Capture("afterReturn");
+                Check(wenshuWitness.Failure is null&&_adventure.QaVisualAdapter is null,"gs39_return_retires_old_view_adapter_without_replay");
+            }
+            Check(_combatTestState!.Mana==70&&_combatTestState.Stamina==100&&_combatTestState.EquippedWeaponType==batch.Weapon.EffectiveWeaponType,"return_refill_after_declared_casts_"+weaponLabel+"_retained");InventoryShape("after_return");
             await Click("AdventureMenu");await Click("AdventureReturn");await Until(()=>_selected==0&&!_leaving&&_ui.Page=="characters"&&ButtonsReady("CharacterLogoutButton"),"normal_leave_character");
             await Click("CharacterLogoutButton");await Until(()=>!_logoutPending&&!_authenticated&&_ui.Page=="login"&&_ui.BusinessStatus=="已退出登录","normal_logout_confirmed",30);loggedOut=true;
             Check(!_connection.Connected,"normal_logout_releases_connection");ObserveCombatTestSkillBatchLive();
@@ -777,6 +855,17 @@ public partial class BusinessMain
             ObserveCombatTestSkillBatchLive();_skillBatchLiveObserving=false;_skillBatchLiveCommand=null;AdventureMoveRequestedForQa=previousMoveObserver;
             try
             {
+                if(wenshuWitness is not null)
+                {
+                    try{visualEvidence=wenshuWitness.GetEvidence();}
+                    finally
+                    {
+                        try{wenshuWitness.Detach();}
+                        finally{wenshuWitness.QueueFree();await Frames(3);}
+                        visualWitnessFreed=!GodotObject.IsInstanceValid(wenshuWitness);
+                        if(!visualWitnessFreed)throw new InvalidOperationException("gs39_readonly_witness_not_freed");
+                    }
+                }
                 // Ownership retirement/load cancellation is centralized in the parent cleanup.
                 batch.VerifyFrozenInputs();inputsVerifiedAtEnd=true;
                 var endingProducer=CombatTestRuntimeProducer.Capture(typeof(BusinessMain).Assembly);finalProducer=endingProducer;
@@ -790,10 +879,10 @@ public partial class BusinessMain
             catch(Exception ex){error??="evidence_write_failed:"+ex.GetType().Name;exit=1;}
             if(output.Length>0)File.WriteAllText(Path.Combine(output,"RESULT.json"),JsonSerializer.Serialize(new{status=exit==0?"PASS":"FAIL",checks=checks.Count,assertions=checks,error,errorReason,phase,producer,
                 finalProducer,inputsVerifiedAtEnd,manifestSha256=batch.ManifestSha256,boundInputs=batch.Inputs,
-                strategy=CombatTestSkillBatchStrategy.Identity,declaredSkills=batch.Skills,declaredActions=batch.OrderedActions,declaredRouteSteps=batch.RouteSteps,expectedBusinessMutations=batch.ExpectedBusinessMutations,routeMoveCount=groundMoves.Count,observedBusinessMutations=explicitActions.Count+_skillBatchLiveMoveObservations.Count,perSkillEvidence,
-                liveHost=true,syntheticWire=false,oneContinuousClient=true,nativeTown,nativeField,returned,loggedOut,characterId=owner,generation,operations,impacts,inventorySnapshots,visualObservations,selectionObservations,targetSelectionDiagnostics,
+                strategy,declaredSkills=batch.Skills,declaredActions=batch.OrderedActions,declaredRouteSteps=batch.RouteSteps,expectedBusinessMutations=batch.ExpectedBusinessMutations,routeMoveCount=groundMoves.Count,observedBusinessMutations=explicitActions.Count+_skillBatchLiveMoveObservations.Count,perSkillEvidence,
+                liveHost=true,syntheticWire=false,oneContinuousClient=true,nativeTown,nativeField,returned,loggedOut,characterId=owner,generation,operations,impacts,inventorySnapshots,visualObservations,visualEvidence,visualWitnessCreated,visualWitnessFreed,selectionObservations,targetSelectionDiagnostics,
                 controllerObservationOnly=true,fullWireTrace=false,actualPixels=captures.Count>0,renderedPixelsReviewed=false,captures,inputGestureRows=inputGestures.Count,inputGestureCapacity=SkillBatchGestureLedger.MaximumRecords,
-                observerError=_skillBatchLiveObserverError,inventoryMutationAfterGrant=true,equipOperations=1,potionUses=0,sourceAdmittedProxyCount=136,runtimeSupportedSkillIds=CombatTestSkillBatchStrategy.RegisteredSkillIds,attemptedSkillCount=batch.Skills.Count,originalActionFxBound=false,coldReconnectTested=false},new JsonSerializerOptions{WriteIndented=true}));
+                observerError=_skillBatchLiveObserverError,weaponTransitionEvidence,inventoryMutationAfterGrant=batch.Weapon.Action!="none",equipOperations=explicitActions.Count(q=>q.Action=="equip"),potionUses=0,sourceAdmittedProxyCount=136,runtimeSupportedSkillIds=CombatTestSkillBatchStrategy.RegisteredSkillIds,attemptedSkillCount=batch.Skills.Count,originalActionFxBound=isWenshu,coldReconnectTested=false},new JsonSerializerOptions{WriteIndented=true}));
         }
         return exit;
     }

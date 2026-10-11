@@ -145,7 +145,7 @@ internal sealed class CombatTestSkillBatchManifest
             if(!ids.Add(id)||!slots.Add(s)||!models.Add(model))throw Bad("duplicate_skill_slot_or_target");
             if(level!=1||s is <0 or >2||!TargetModels.Contains(model)||!admitted.TryGetValue(id,out var source))throw Bad("unregistered_skill_level_slot_or_target");
             if(Number(source,"sourceMaxLevel")<level||Number(source,"learnAllGrantedLevel")!=1||Number(source,"requestedLevel")!=1||!WeaponAllowed(Number(source,"weaponMask"),effective))throw Bad("skill_weapon_or_level");
-            string expectedPresentation=id==35?"original35-restricted":id==36?"original36-restricted":"receipt-watermark-only";
+            string expectedPresentation=id==35?"original35-restricted":id==36?"original36-restricted":id==39?"original39-white-impact":"receipt-watermark-only";
             if(presentation!=expectedPresentation)throw Bad("unregistered_presentation_strategy");
             var icon=source.GetProperty("icon");string key=icon.TryGetProperty("iconKey",out var iconKey)&&iconKey.ValueKind==JsonValueKind.String?iconKey.GetString()!:"";
             skills.Add(new(id,level,s,model,presentation,Text(source,"name",128),Number(source,"factionId"),Number(source,"routeId"),Number(source,"sourceMaxLevel"),Number(source,"weaponMask"),source.GetProperty("host").GetProperty("range").GetSingle(),Text(icon,"status",128),key));
