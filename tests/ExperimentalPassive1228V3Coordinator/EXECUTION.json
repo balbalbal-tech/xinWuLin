@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_COORDINATOR_FIVE_STAGE_PASS",
+  "sourceIndexSha256": "f1413dd4687d5a597524cfa73af38efa1078ca7a2618b7151bd425143143e441",
+  "producerSourceBindingsSha256": "1f0f53125faa954ecff4fde9cc12e8440c7d86a7730fb76e104b6d955d7ffe97",
+  "producerRunnerSha256": "744c3a14fecefa1d6b80559d5f0dcbd6dfb3c5fde68faa032e2e7e258c77072f",
+  "resultReleaseSha256": "270a27be89f89ad184a90259ade12224286f7d8669608f32aecf31a59902d4c5",
+  "actualBuildBindingSha256": "9bcd87ac52dceeb3d3df1e3597fb2e9b701fca7eb899da0804b0f79ea7bbd75a",
+  "releasedUtc": "2026-10-11T23:22:47.496034+00:00",
+  "allStagesNatural": true,
+  "kernelNoChildren": true,
+  "stages": [
+    {
+      "step": "passive-host-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 28.317676833001315,
+      "checks": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0
+    },
+    {
+      "step": "passive-fixture-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 7.819303691998357,
+      "checks": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0
+    },
+    {
+      "step": "coordinator-historical",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 117.8767965399893,
+      "checks": 71,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0
+    },
+    {
+      "step": "coordinator-multiowner",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 68.10621245499351,
+      "checks": 34,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0
+    },
+    {
+      "step": "coordinator-near-capacity",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 74.41521873699094,
+      "checks": 9,
+      "naturalReleaseBeforeCleanup": true,
+      "hardLogDiagnosticCount": 0
+    }
+  ],
+  "businessChecks": 111,
+  "identity": {
+    "assemblies": 16,
+    "physicalPairs": 55,
+    "compiledHandwrittenSources": 764,
+    "boundCsharp": 774,
+    "newlyRebuiltHostSources": 207,
+    "newlyRebuiltFixtureSources": 3,
+    "unchangedAssemblies": 14,
+    "metadataBeforeAfterSha256": "f2a3e4142926a014c037a3a23d31dad2a0ef4e46cf66ac41d67863917e25a5f2",
+    "metadataBeforeAfterIdentical": true
+  },
+  "hostAndFixtureIdentities": {
+    "Jianxia2.BusinessHost": {
+      "dllSha256": "34f881338bad6e1bba1bc0036feeca78c566ba7e3c208795b286353b059468a2",
+      "pdbSha256": "2e4408dd16b0aa0033966be4c48eab03df532898286d357c66ae55b44ade54bf",
+      "mvid": "b7ef5d38-fdeb-49ff-aa20-c8991ddb4f05"
+    },
+    "Jianxia2.BusinessHost.Tests": {
+      "dllSha256": "b29ec6f8733615de2d121a506f380f763a319ace88c34bf05d0b23ec31041c7e",
+      "pdbSha256": "aaa70907577d20a35c62eae216e2a79e7e2b9a3996c9054654eec304ea41a3bf",
+      "mvid": "fd689526-050a-42d8-b3fe-e20f811962c5"
+    }
+  },
+  "historicalRecovery": {
+    "inputR6Sha256": "4aa711bbde43e3355c390334fc2a10fb7249615792328eaeaa397c05f8c19629",
+    "inputBytes": 861842,
+    "inputWorldHighestSavedFrame": 20700,
+    "inputSecondaryOnlineTailFrame": 180,
+    "atomicAllOwnerRestartSaved": true,
+    "restartBoundaryFrame": 20700,
+    "originalSessionZeroRebind": true,
+    "nextActualCoreFrame": 20701,
+    "offlineHealing": 0,
+    "businessHpRevisionsUnchangedByRestart": true
+  },
+  "multiowner": {
+    "priorCreatedThroughOriginalExecutorsInGroup": true,
+    "sameFrame": 180,
+    "savedAThenDefiniteFailedBRetry": true,
+    "duplicateASourceTickOnRetry": false,
+    "unknownReplaceBlocksOriginalStoreInstance": true,
+    "coldReopenUsesNewStoreMovementCoordinatorInSameFixtureProcess": true,
+    "completeMembershipAndSameSessionSequenceChecks": true,
+    "positiveHealingTested": false
+  },
+  "nearCapacity": {
+    "inputOriginalRunStatus": "FAIL_TIMEOUT_PRESERVED",
+    "completedPumps": 7,
+    "failedPendingFrame": 20160,
+    "savedWorldFrame": 19980,
+    "savedGlobalCommit": 127,
+    "savedOwnerSourceCounts": [
+      116,
+      11
+    ],
+    "cause": "SourceBytes",
+    "actualFailureTimeSavedBytes": 887474,
+    "actualFailureTimeSavedSha256": "8e8196354eb0ee214c0b727fd82f6f44b624b8e81741839165d406e0398b8e81",
+    "reopenedDisconnectCandidateRejected": true,
+    "replacementCount": 0,
+    "originalFileAndAllOwnersUnchanged": true,
+    "allValidOrFullSavesGuaranteedToRestart": false,
+    "independentCurrentSavedSourceProtectedBytes": 785250,
+    "sourceLimitBytes": 786432,
+    "sourceRemainingProtectedHeadroomBytes": 1182,
+    "minimumRequiredDisconnectAdditionalBytes": 1255,
+    "independentCurrentWholeProtectedBytes": 2243854,
+    "rejectedCandidateOriginalBufferRetained": false,
+    "historicalRejectedCandidateHashRecomputed": false
+  },
+  "independentReviews": [
+    {
+      "name": "combat-test-passive1228-v3-coordinator-actual-independent-review-20261011",
+      "sha256": "c675fcbc289284e0a95052c3d622841100c482865d0f6536eaba6b0cdb4a3211"
+    },
+    {
+      "name": "coordinator-actual-raw-review-20261011",
+      "sha256": "b1e5f4ebb031f1c5d40ae56844acef921c753392c3f3fba740a3411e7d23a064"
+    }
+  ],
+  "buildRecordTiming": {
+    "actualHostRunCompletedInBuildRecord": false,
+    "meaning": "build record was captured before the later five-stage result; original build record is not rewritten"
+  },
+  "processBoundary": {
+    "fixtureGroupsAreSeparateOsProcesses": true,
+    "restartCasesWithinGroupUseExactSavedByteCopiesAndNewStoreMovementCoordinator": true,
+    "secondOsHostProcessRestartTested": false
+  },
+  "actualTcp": false,
+  "actualAuthentication": false,
+  "clientIntegrated": false,
+  "publicV3CliEnabled": false,
+  "newPublicWrapperExecuted": false,
+  "privateCredentialsOrSavePayloadsIncluded": false
+}

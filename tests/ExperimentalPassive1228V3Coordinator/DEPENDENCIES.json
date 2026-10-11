@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "status": "INVENTORY_ONLY_NOT_OUT_OF_BOX_RUNNABLE",
+  "dependencyCommit": "0b43091122703a7df77de746a804ad6de4662319",
+  "priorSnapshot": "tests/ExperimentalPassive1228V3",
+  "priorManifestSha256": "20614fdb3c4f868541c46e1658daa4b7b742ca28dcf8bdd28e0537179917d259",
+  "targetFramework": "net8.0",
+  "actualSdk": "8.0.425",
+  "actualSdkExecutableSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "configuration": "Debug",
+  "projectProperties": [
+    "BuildProjectReferences=false",
+    "ProductionRoot=<fully composed original-path source root>"
+  ],
+  "implicitProductionRootAllowed": false,
+  "staticComposition": "SOURCE_COMPOSITION.json",
+  "buildControls": [
+    {
+      "actualRelativePath": "global.json",
+      "bytes": 78,
+      "sha256": "8fe9f4e7c811472092c6264a786c677dbe383a521b82a3982b257443defcc805",
+      "includedInOverlay": false,
+      "baseOriginalPathExists": false,
+      "baseOriginalPathAbsenceIndependentlyVerified": true
+    },
+    {
+      "actualRelativePath": "tests/NuGet.Config",
+      "bytes": 112,
+      "sha256": "7d59a339f0f6022f0710d690fe52e2a0f868519847651f6c10f6c9ff1bd7213a",
+      "includedInOverlay": false,
+      "baseOriginalPathExists": false,
+      "baseOriginalPathAbsenceIndependentlyVerified": true,
+      "sameBytesAlternateBasePath": "tests/CombatTestFeedbackNuGet.Config",
+      "alternatePathIsNotTheOriginalBuildPath": true,
+      "alternateBaseGitBlob": "512d3d0baf121404b479e8a762d9a20cd68519fc"
+    }
+  ],
+  "externalInputs": [
+    {
+      "role": "maps",
+      "name": "maps_s.pak",
+      "bytes": 27162910,
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+      "included": false
+    },
+    {
+      "role": "nativeLua",
+      "name": "libbusiness_lua.so",
+      "bytes": 280520,
+      "sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f",
+      "included": false
+    }
+  ],
+  "privateHistoricalInputs": [
+    {
+      "purpose": "historical recovery group",
+      "bytes": 861842,
+      "sha256": "4aa711bbde43e3355c390334fc2a10fb7249615792328eaeaa397c05f8c19629",
+      "included": false
+    },
+    {
+      "purpose": "near-capacity group, prior failed run remains failed",
+      "bytes": 775032,
+      "sha256": "6cc18f8258e40ac37b3ea1c145bb7508327c387db7641b48f6c1456d92e61922",
+      "included": false
+    }
+  ],
+  "fixtureArguments": [
+    "composed source root",
+    "original maps package",
+    "fresh private report directory",
+    "private historical R6 file",
+    "private near-capacity R5 file",
+    "exact group: historical | multiowner | near-capacity"
+  ],
+  "limits": {
+    "buildTimeoutSeconds": 600,
+    "eachGroupTimeoutSeconds": 300,
+    "minimumInterstageSeconds": 30,
+    "originalEightSecondTcpRequestGateChanged": false
+  },
+  "requiredFutureWork": "Any new public composition or runnable wrapper must undergo its own actual build, source/PDB/runtime identity checks and execution. Neither the private inputs nor external runtime resources are supplied here."
+}

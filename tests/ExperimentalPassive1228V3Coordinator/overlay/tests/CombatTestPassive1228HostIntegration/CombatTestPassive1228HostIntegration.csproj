@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <!-- Intentionally no implicit historical or unrelated production root. -->
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ProductionRoot)' != ''">
+    <ProjectReference Include="$(ProductionRoot)/server-business/Online/Jianxia2.BusinessHost.csproj" />
+  </ItemGroup>
+  <Target Name="RequireExplicitCoordinatorRoot" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(ProductionRoot)' == ''" Text="QA_ROOT_REQUIRED: supply ProductionRoot explicitly." />
+    <Error Condition="!Exists('$(ProductionRoot)/server-business/Online/CombatTestPassive/CapacityV3/Capacity1228HostCoordinator.cs')" Text="QA_COORDINATOR_REQUIRED: compose the isolated coordinator candidate first." />
+  </Target>
+</Project>
