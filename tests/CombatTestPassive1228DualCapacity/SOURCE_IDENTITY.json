@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact source/project/offline configuration bytes of the actual pure68 build; repository-root relocation only.",
+  "handwrittenSources": 10,
+  "newPureSources": 3,
+  "referenceSources": 6,
+  "qaSources": 1,
+  "nonSourceInputs": 3,
+  "actualCandidateSha256": "74475e5ff2e9fceb4dcd243eb078be9c2b349dd00ac53a8eeffa6ab4522f8e70",
+  "actualExecutionBindingSha256": "029915bfa96f68c5d1321a8ae41042353ce3eec763f2a0d63d6e5c6449d73df4",
+  "files": [
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "gitBlobSha1": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a",
+      "compilerPdbSha256": null
+    },
+    {
+      "path": "global.json",
+      "bytes": 78,
+      "sha256": "8fe9f4e7c811472092c6264a786c677dbe383a521b82a3982b257443defcc805",
+      "gitBlobSha1": "656336c200fed4e71d927deb164fc9b526ab03b2",
+      "compilerPdbSha256": null
+    },
+    {
+      "path": "reference/CombatTestPassive1228Journal.cs",
+      "bytes": 9725,
+      "sha256": "6b7028085cfef2b037daa5efe6113acf0f05738c96f4b17b9757a5df64279255",
+      "gitBlobSha1": "d133cecc3889d4841ca721f2c249c5b50df9f4b8",
+      "compilerPdbSha256": "6b7028085cfef2b037daa5efe6113acf0f05738c96f4b17b9757a5df64279255"
+    },
+    {
+      "path": "reference/New_KnownInputs.cs",
+      "bytes": 3678,
+      "sha256": "ccadb55106f2b8d195dbf6606530f3eaf430e3263bc312f2d1ddab4bd5d44d2e",
+      "gitBlobSha1": "8fd29e3b52b82cd73419e7b3395d449051bde906",
+      "compilerPdbSha256": "ccadb55106f2b8d195dbf6606530f3eaf430e3263bc312f2d1ddab4bd5d44d2e"
+    },
+    {
+      "path": "reference/Passive1228AuthorityWindow.cs",
+      "bytes": 11413,
+      "sha256": "e2488a91828b188967bab64f88caa093e04c3573f0f0d1cb09c0d8e50ffbf387",
+      "gitBlobSha1": "b9a1eb3df215eac963536ae31e9dc895aa3f3850",
+      "compilerPdbSha256": "e2488a91828b188967bab64f88caa093e04c3573f0f0d1cb09c0d8e50ffbf387"
+    },
+    {
+      "path": "reference/Passive1228WindowReplayAuthority.cs",
+      "bytes": 6541,
+      "sha256": "c75417a8bee7f8b0ba84444b98d4da055d39966f9a3fc975157b6c140d3a4d9e",
+      "gitBlobSha1": "2305248e282ee55843bdaf9ccc52ed1f6699e68e",
+      "compilerPdbSha256": "c75417a8bee7f8b0ba84444b98d4da055d39966f9a3fc975157b6c140d3a4d9e"
+    },
+    {
+      "path": "reference/Recovered_RegenerationMath.cs",
+      "bytes": 5581,
+      "sha256": "828be659e8ec028a09c55d07e451ae8fff3757cfbfe0c2eaf8e517efc7c5ccd2",
+      "gitBlobSha1": "c772e8f3cf341c751c4e6caeb04cdf2c9b900d89",
+      "compilerPdbSha256": "828be659e8ec028a09c55d07e451ae8fff3757cfbfe0c2eaf8e517efc7c5ccd2"
+    },
+    {
+      "path": "reference/SelectedPassive1228.cs",
+      "bytes": 17267,
+      "sha256": "3cf3b80024df5b0458dbda2172b2f1b042f3cd6c9c097b93a8a36ac66098b0a8",
+      "gitBlobSha1": "73fe1fff249a9cb69aa21b0d626749aff070750c",
+      "compilerPdbSha256": "3cf3b80024df5b0458dbda2172b2f1b042f3cd6c9c097b93a8a36ac66098b0a8"
+    },
+    {
+      "path": "src/Capacity1228ByteBudget.cs",
+      "bytes": 15202,
+      "sha256": "26f7c7bf76a3d5b95e4bc357ea30ffb9fcff888dd6913787b60dd426bf5d796e",
+      "gitBlobSha1": "4f40adb5bbce995204840011acbae3c146066845",
+      "compilerPdbSha256": "26f7c7bf76a3d5b95e4bc357ea30ffb9fcff888dd6913787b60dd426bf5d796e"
+    },
+    {
+      "path": "src/Capacity1228Continuation.cs",
+      "bytes": 20621,
+      "sha256": "0b13b16d78e3d86f747245b0c06464c04e761e01ff6c2af82c151e3207c98a5d",
+      "gitBlobSha1": "e080002ec0d83a5caa783565177700d00e27712c",
+      "compilerPdbSha256": "0b13b16d78e3d86f747245b0c06464c04e761e01ff6c2af82c151e3207c98a5d"
+    },
+    {
+      "path": "src/Capacity1228MeasuredAdmission.cs",
+      "bytes": 10357,
+      "sha256": "181a939bb69aaf952bbcb5050dc48da32e5d613594a94872da9f269441165778",
+      "gitBlobSha1": "d6eb75150fb07559179815e58fc32efa76461639",
+      "compilerPdbSha256": "181a939bb69aaf952bbcb5050dc48da32e5d613594a94872da9f269441165778"
+    },
+    {
+      "path": "tests/Capacity1228.csproj",
+      "bytes": 438,
+      "sha256": "a752703fb79adfabd8e8d3212a30621cf3c1aa16faecccb821cf3b39b315c220",
+      "gitBlobSha1": "6d6c529d0329e901a045381629bbb851f8963e9a",
+      "compilerPdbSha256": null
+    },
+    {
+      "path": "tests/Program.cs",
+      "bytes": 78399,
+      "sha256": "c54ced3506cb0504016b9782427487d4cf65fa974d82c7f3d88bff7f16cf8db8",
+      "gitBlobSha1": "34d093333f65f0a00b4e3a7303bbbdb0a58f5f5d",
+      "compilerPdbSha256": "c54ced3506cb0504016b9782427487d4cf65fa974d82c7f3d88bff7f16cf8db8"
+    }
+  ]
+}
