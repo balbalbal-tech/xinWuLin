@@ -1,0 +1,87 @@
+{
+  "status": "PASS_FOR_NATIVE_ICON_FIXTURE",
+  "dateUtc": "2026-10-11",
+  "checks": 5952,
+  "assertionCount": 5952,
+  "checkedCategories": [
+    "original atlas dimensions and pixel identity",
+    "743 strict skill identities",
+    "exact native sprite region and padding",
+    "shared sprite and atlas resources",
+    "nontransparent original sprite content",
+    "mismatched identities return null",
+    "explicit generic unmapped marker and no repeated allocation"
+  ],
+  "scope": "Original native atlas data, shared resources, exact regions/padding, strict display identities and explicit unmapped marker. No complete page rendering or Host.",
+  "mapped": 743,
+  "rootIcons": 362,
+  "explicitFamilyIcons": 381,
+  "unmappedServerSkills": 502,
+  "sourceFiles": [
+    {
+      "path": "client/UI/CombatTestSkillIcons.cs",
+      "bytes": 1702,
+      "sha256": "313b32ed562ddaa895c3ce481f82a52d8c050673fe84ee74a5e828f3f1a40c60",
+      "gitBlob": "783ac1629f6f45c4eb71038f068c42e2606f52f6"
+    },
+    {
+      "path": "client/QA/CombatTestSkillIconsProbe.cs",
+      "bytes": 6101,
+      "sha256": "2fef7cc5a499e71a4cd23f790c2a681a13d6be44c596ad537f180e5ce5a80e81",
+      "gitBlob": "dbb25f4f673f20b0d1500403fbd9b2acaf4b624d"
+    },
+    {
+      "path": "client/QA/CombatTestSkillIconsProbe.tscn",
+      "bytes": 192,
+      "sha256": "461c390113b612ac7ec56019867c5d9ffea8992c6f28c8c1bdf1c6dc8759bb7e",
+      "gitBlob": "f0cabcbd8e160839b9b995c635381da5ae29564c"
+    }
+  ],
+  "producer": {
+    "clientDllSha256": "190f9f6069e2dee802662beb6a739039fc4a8383a5bfcc7f3af87fc81f003dc1",
+    "clientPdbSha256": "7aaa393b051dfbb1e5e4c100cad4901759ab9861ec6b360cabf0d0f2a2a7cac1",
+    "mvid": "2835cbd1-22bb-4c35-a4ca-e7504d10877a",
+    "runtimeMvidEqualsDiskMvid": true,
+    "portablePdbCodeViewLinked": true,
+    "peDeterministicChecksumVerified": true,
+    "allUniqueHandwrittenDocuments": 493,
+    "allVerifiedPePdbPairs": 6,
+    "actualBuildBindingSha256": "a825044d7fa274b7ecde6b8cd3dab5616ce9cc6c5e4a206d97f48985f2973fe5",
+    "runtimeResultSha256": "feb89016354812a696c75890c987caad65abe51d4a611292fc2c42dd492e5680"
+  },
+  "actualNativeRun": {
+    "exitCode": 0,
+    "hardDiagnostics": 0,
+    "naturalRelease": true,
+    "activeSeconds": 2.508921280001232,
+    "ownedRssPeakBytes": 353144832,
+    "metadataBeforeAfterIdentical": true,
+    "sixPairMetadataSha256": "9be7aa8e998b3a645a5b41226ddf76320c9b29880ef62bfbe27acf35cd270d52",
+    "releasedUtc": "2026-10-11T00:13:06.461557+00:00",
+    "resultAndReleaseSha256": "11b36cffd05881f838827bde51cf109440386f4e8c6fc585cdb8452fb177fbf0"
+  },
+  "packageIdentity": {
+    "allThreeFilesEqualExecutedInputs": true,
+    "bothCSharpFilesMatchActualPortablePdb": true,
+    "noNewProjectOrScenePath": true,
+    "entireMainPlusThisSubsetRebuilt": false,
+    "explanation": "The exact adapter and scene were compiled and executed inside a larger successful R2 Client build. Their existing direct dependencies match this main base; this small main overlay itself has not been rebuilt."
+  },
+  "upstreamUiLayoutFailure": {
+    "status": "FAIL",
+    "checksBeforeFailure": 173,
+    "reason": "slot_hit_area_(1280, 800)_2",
+    "preserved": true,
+    "resolvedByThisCommit": false
+  },
+  "notCovered": [
+    "integrated skills page or HUD wiring",
+    "1280x800 page pixels",
+    "all icon meanings confirmed against original runtime",
+    "real Host skill execution",
+    "user-visible complete layout fix",
+    "audio",
+    "cold login"
+  ],
+  "originalPure6730IsSeparateEvidence": "docs/CombatTestFeedbackPure/VERIFICATION.json"
+}
