@@ -2,7 +2,7 @@ using Godot;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.UI;
 
-// NEW test-only five-option menu composed from the original NPC window prefab.
+// NEW test-only menu composed from the original NPC window prefab.
 public partial class GameUi
 {
     public event Action<CombatTestState,string>? CombatTestNpcActionRequested;
@@ -25,8 +25,13 @@ public partial class GameUi
         _combatTestNpcBusy=busy;
         foreach(var (action,buttons) in _combatTestNpcButtons)
         {
-            bool enabled=action=="close"||_combatTestNpcState?.Menu.SingleOrDefault(m=>m.Action==action)?.Enabled==true&&(action!="travel-out"||_combatTestTravelAvailable);
-            foreach(var button in buttons)if(GodotObject.IsInstanceValid(button))button.Disabled=action!="close"&&(busy||!enabled);
+            bool enabled=action=="close"||_combatTestNpcState?.Menu.SingleOrDefault(m=>m.Action==action)?.Enabled==true&&(action!="travel-out"||_combatTestTravelAvailable&&CombatTestTrainingPresentation.Ready(_combatTestNpcState!));
+            foreach(var button in buttons)if(GodotObject.IsInstanceValid(button))
+            {
+                button.Disabled=action!="close"&&(busy||!enabled);
+                if(action=="travel-out"&&_combatTestNpcState is{} shown)
+                    button.TooltipText=CombatTestTrainingPresentation.Ready(shown)?"前往野外测试区":CombatTestTrainingPresentation.Requirements(shown);
+            }
         }
     }
     public void ShowCombatTestNpcMenu(CombatTestState state,string actorName,bool busy=false,string notice="",bool travelAvailable=false)
@@ -57,7 +62,7 @@ public partial class GameUi
                     {
                         if(rendered!=_combatTestNpcRender||!CombatTestNpcOpen||!ReferenceEquals(_sourcePanel,panel)||!ReferenceEquals(_combatTestNpcPanel,panel))return;
                         if(option.Item1=="close"){ResetCombatTestNpcMenu();CombatTestNpcCloseRequested?.Invoke();return;}
-                        if(_combatTestNpcBusy||option.Item1=="travel-out"&&!_combatTestTravelAvailable||_combatTestNpcState is not{} shown||shown.Menu.SingleOrDefault(m=>m.Action==option.Item1) is not{Enabled:true})return;
+                        if(_combatTestNpcBusy||_combatTestNpcState is not{} shown||option.Item1=="travel-out"&&(!_combatTestTravelAvailable||!CombatTestTrainingPresentation.Ready(shown))||shown.Menu.SingleOrDefault(m=>m.Action==option.Item1) is not{Enabled:true})return;
                         SetCombatTestNpcBusy(true);CombatTestNpcActionRequested?.Invoke(shown,option.Item1);
                     };
                 }
@@ -70,7 +75,7 @@ public partial class GameUi
                 var scroll=panel.MakeScroll(grid,bounds,content,"CombatTestNpcOptionsScroll");scroll.ResetVertical(0);
             }
         }
-        _combatTestNpcPanel!.SetRichText("$connectLbl",GsText("这是独立测试环境。各选项由服务器分别核对并保存。\n"+notice),"战斗测试员",actorName);
+        _combatTestNpcPanel!.SetRichText("$connectLbl",GsText("这是独立测试环境。各选项由服务器分别核对并保存。\n"+CombatTestTrainingPresentation.Status(state)+"\n"+notice),"战斗测试员",actorName);
         SetCombatTestNpcBusy(busy);
     }
 }

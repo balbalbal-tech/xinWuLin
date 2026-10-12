@@ -85,7 +85,8 @@ internal sealed partial class CombatTestService
                 new("grant-equipment", "领取测试装备", ready), new("grant-potions", "补满测试药品", ready),
                 new("grant-appearance-weapons", "领取外观测试武器", ready && row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") != true,
                     row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") == true ? "combat_test_appearance_weapons_already_owned" : denied),
-                new("travel-out", "前往野外测试区", ready)],
+                new("travel-out", "前往野外测试区", ready && a.Level == 60 && count > 0,
+                    a.Level == 60 && count > 0 ? denied : "combat_test_training_required")],
             InventoryFreeCells = p.Inventory.FreeCells, InventoryWeight = p.Inventory.CurrentWeight, InventoryMaximumWeight = p.Inventory.MaximumWeight };
         return DecorateState?.Invoke(state, caller.CharacterId, view) ?? view;
     }

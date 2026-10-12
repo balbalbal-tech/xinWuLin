@@ -165,10 +165,10 @@ public partial class BusinessMain
         if(_combatTestNpcWanted&&_ui.CombatTestNavigationRevision==_combatTestNpcNavigation&&state is{Map:100}&&
             reply.Saved&&CombatTestContactCurrent&&state.MenuToken.Length>0&&state.MenuExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
         {
-            _ui.ShowCombatTestNpcMenu(state,_cachedBusinessState!.Name,false,reply.Accepted?"":"操作未完成："+reply.Code,AdventureMapProfiles.Find(105,10008) is not null);
+            _ui.ShowCombatTestNpcMenu(state,_cachedBusinessState!.Name,false,reply.Accepted?"":"操作未完成："+CombatTestTrainingPresentation.Explain(reply.Code,state),AdventureMapProfiles.Find(105,10008) is not null);
             _combatTestNpcNavigation=_ui.CombatTestNavigationRevision;
         }
-        if(!reply.Accepted)_ui.SetAdventureNotice("测试操作未完成："+reply.Code,true);
+        if(!reply.Accepted)_ui.SetAdventureNotice("测试操作未完成："+CombatTestTrainingPresentation.Explain(reply.Code,state),true);
         else if(pending.Opcode==CombatTestOp.Command)_ui.SetAdventureNotice("测试操作已确认 · 已保存");
     }
     private bool CombatTestActionMatches(ActionResult result)=>_combatTestRequest is{} p&&CombatTestPendingCurrent(p)&&p.Id==result.RequestId&&p.Opcode==result.RequestOpcode;
@@ -179,7 +179,7 @@ public partial class BusinessMain
         {ConnectionLost("测试操作结果需要重新登录核对存档");return true;}
         if(_combatTestRequest!.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;_combatTestNextRead=0;
-        _ui.SetCombatTestNpcBusy(true);_ui.SetAdventureNotice("测试操作未完成："+result.Error,true);return true;
+        _ui.SetCombatTestNpcBusy(true);_ui.SetAdventureNotice("测试操作未完成："+CombatTestTrainingPresentation.Explain(result.Error,null),true);return true;
     }
     private void ProcessCombatTest()
     {

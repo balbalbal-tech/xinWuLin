@@ -1,0 +1,84 @@
+{
+  "schema": "combat-test-travel-readiness-source-identity-v1",
+  "lastConfirmedMain": "75d625c7fdf1939a554ca1eececcf49c88fb3db1",
+  "testedUiSourceSha256": "0d26928ee1b005d7ccebfe5f9b5857f79bc4924a2f44fbaf83fa6f1309d9031b",
+  "testedUiReleaseSha256": "5327b0a576cb0a30915c9ec8631238343344e773955f9a978a494829050a063d",
+  "authorSourceSha256": "a367f3842ffb6454ebc81cb116c3e96e2a8a523d951cd2c2feece0bbeb20e36f",
+  "compositionSha256": "c0b3306ea769c744eed51a37ce9338fa270bb7bef2dbc1ee88dc3fd6249b0154",
+  "finalIdentitySha256": "bb0f3e538e00879e09a1d062f2da07f0b4d2ba61baaf703a9e835ecc772d2329",
+  "productionFiles": 4,
+  "authorityChanged": false,
+  "automaticTraining": false,
+  "saveMigration": false,
+  "sourceFiles": [
+    {
+      "path": "client/Business/BusinessMain.CombatTest.cs",
+      "bytes": 18688,
+      "sha256": "52fee141637e9027bd86a463f4f5308357ef9ab0c4a83fe85db76d6f21e6b36c",
+      "preimageSha256": "5ea2b840f9fcc724029a1ce891ae13ba397f430ca66628cf7af71869dd9c1753"
+    },
+    {
+      "path": "client/CombatTestTrainingPresentation.cs",
+      "bytes": 1749,
+      "sha256": "1cff17a84043cd85933fe7cf0e092ecb256cc986e8b71fad6369a96b26ef4266",
+      "preimageSha256": null
+    },
+    {
+      "path": "client/UI/GameUi.CombatTestNpc.cs",
+      "bytes": 5501,
+      "sha256": "443aa5794136e7931dd54fc64622ba4c8db226e9c2600f9add98aa722b447356",
+      "preimageSha256": "69f9a7e3cd3e7262f0a973aefb255d3d8505dd89dcc43f8748b2d7fbba7eeb2b"
+    },
+    {
+      "path": "server-business/Online/CombatTest/CombatTestService.cs",
+      "bytes": 18071,
+      "sha256": "f3635268260844003be2bdc298b1a6a9344642a3de2de329c2d79c0950db379a",
+      "preimageSha256": "3415c4e6974efa8d06fff6ef705a45a47268fb31c712e6ff4066ee09db690fff"
+    },
+    {
+      "path": "tests/CombatTestTravelReadiness/CombatTestTravelReadiness.csproj",
+      "bytes": 982,
+      "sha256": "1ee28b210f92df4a4c12815d31e19a781577af6b0e35865a992ff18abbdf79e8",
+      "preimageSha256": null
+    },
+    {
+      "path": "tests/CombatTestTravelReadiness/EXPECTED_RESULT.json",
+      "bytes": 2212,
+      "sha256": "ddd94f41559b7a3946f69909e5f7c7d7f92f6b64b12bacdc5e639f96c919f1fb",
+      "preimageSha256": null
+    },
+    {
+      "path": "tests/CombatTestTravelReadiness/Program.cs",
+      "bytes": 8199,
+      "sha256": "4f09010f270da513c99a777cecc17c757fe8409782bce404c9fc5b97d54352a1",
+      "preimageSha256": null
+    },
+    {
+      "path": "tests/CombatTestTravelReadiness/test_validate_result.py",
+      "bytes": 2770,
+      "sha256": "c47c29dcb130a99d5d8f248c2deff2d1e68c314c04bfe2e929d64473eb7f20bb",
+      "preimageSha256": null
+    },
+    {
+      "path": "tests/CombatTestTravelReadiness/validate_result.py",
+      "bytes": 1664,
+      "sha256": "a0ee7ec4584d33d3f768bbd1088da235a32864c6663938304443d65ed76b9a54",
+      "preimageSha256": null
+    }
+  ],
+  "Jianxia2.Client": {
+    "dllSha256": "39376da17b2f4bc4a1ae70f3559cbd4a6036fb73a7424997f9288b86a1da6539",
+    "pdbSha256": "22f5f72eb7318d67324f77fae96efae36c86c398fe0fff75545579e1450505ae",
+    "mvid": "a61cc373-cb74-49cd-8529-6cea174b7a01"
+  },
+  "Jianxia2.BusinessHost": {
+    "dllSha256": "134e9f1eada8d2afcbb0a1ada9853e243d30b38e6fef9344b8dfc6c8b9dbc8b5",
+    "pdbSha256": "945d26aa9fa0fdf5b22fc6d17d04676ba23b2ef10af1fa4dac23de204027823f",
+    "mvid": "582abdd2-72fc-4015-955c-ada405c571c3"
+  },
+  "Jianxia2.BusinessHost.Tests": {
+    "dllSha256": "b84e8b7b2abd232b0ab951b1e912eed8b4c05b030abc80d9e14654ad04df8cee",
+    "pdbSha256": "9157fb9e574eb18e5ff800b57fb443862d3c5a6f621dd85b9562c2874dd6e057",
+    "mvid": "2c163108-8460-431c-b8b5-7b27fd2e84c0"
+  }
+}
