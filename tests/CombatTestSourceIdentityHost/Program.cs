@@ -129,6 +129,10 @@ try
     Check(ranmu.SourceClientSkillId==11037,"real_production_source_mapping_27_11037");
     Check(ranmu is {Executable:true,ExecutionKind:"test-proxy-single-impact",Level:1,WeaponRequirement:8},"real_execution_blade_requirement_level_27");
     Check(ranmu.VisualCoverage=="original-chant-ready-go-hit-empty-missile-unbound","27_male_source_coverage_empty_go_hit_missile_unbound");
+    var tumo=all.Single(s=>s.SkillId==2359);
+    Check(tumo.SourceClientSkillId==1038,"real_production_source_mapping_2359_1038");
+    Check(tumo is {Executable:true,ExecutionKind:"test-proxy-single-impact",Level:1,WeaponRequirement:8},"real_execution_blade_requirement_level_2359");
+    Check(tumo.VisualCoverage=="original-chant-channel-ready-go-hit-missile-empty","2359_male_source_coverage_ready_go_hit_missile_empty");
     BusinessStore.Validate(store.State); store.ValidateCombatTestExtra!(store.State);
     Check(!service.Faulted&&service.IsSaved,"actual_store_validation_and_saved_service");
     passed=true;

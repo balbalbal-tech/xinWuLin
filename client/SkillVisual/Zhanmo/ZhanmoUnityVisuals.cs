@@ -3,7 +3,8 @@ using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
-// Shared original-curve/right-hand-trail owner: GS24 act_j2/zmdf, GS27 skill_sl_1009/no sound.
+// Shared original-curve owner: GS2359 skill_sl_1005/zmdf has no Ready, Go, Hit or missile FX.
+// Existing right-hand-trail profiles: GS24 act_j2/zmdf, GS27 skill_sl_1009/no sound.
 // GS27 uses its explicit 1033ms Ready duration; every old GS24 default is unchanged. The unproved
 // sfx_sl_skr1011 addressable key is deliberately not replaced by *_hit.
 internal partial class ZhanmoUnityVisuals : Node
@@ -26,7 +27,7 @@ internal partial class ZhanmoUnityVisuals : Node
     internal string Diagnostic { get; private set; } = "inactive";
     internal int ActiveNodeCount => !Active ? 0 :
         (Valid(_animation) && !_animation!.Finished ? 1 : 0) + (Valid(_trail) && !_trail!.Finished ? 1 : 0);
-    internal static bool Supports(string model, int skillId = 24) => skillId == 27 ?
+    internal static bool Supports(string model, int skillId = 24) => skillId is 27 or 2359 ?
         model == ZhanmoSourceData.MaleModelPath : skillId == 24 &&
         model is ZhanmoSourceData.MaleModelPath or ZhanmoSourceData.FemaleModelPath;
     private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) &&
@@ -46,7 +47,7 @@ internal partial class ZhanmoUnityVisuals : Node
         try
         {
             int body = caster.ModelPath.EndsWith("_1011.gltf", StringComparison.Ordinal) ? 1011 : 10212;
-            var data = skillId == 27 ? Ranmu.RanmuPresentationProfile.Load() : ZhanmoSourceData.Load(body);
+            var data = skillId == 2359 ? Tumo.TumoPresentationProfile.Load() : skillId == 27 ? Ranmu.RanmuPresentationProfile.Load() : ZhanmoSourceData.Load(body);
             if (!caster.TryReserveZhanmoAnimationOwner(out _animationLease)) throw new InvalidOperationException("source_actor_lease_unavailable");
             _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; caster.AddChild(_animation);
             if (!_animation.Initialize(caster, data, _animationLease)) throw new InvalidOperationException("source_animation_binding");
@@ -55,8 +56,9 @@ internal partial class ZhanmoUnityVisuals : Node
             caster.TreeExiting += _ownerExit; target.TreeExiting += _ownerExit;
             // Each optional source layer fails independently; a missing trail or
             // decoder never discards the authoritative feedback scheduled below.
-            string layers = skillId == 27 ? "original_skill_sl_1009_m1" : "original_act_j2";
-            try
+            string layers = skillId == 2359 ? "original_skill_sl_1005_m1" : skillId == 27 ? "original_skill_sl_1009_m1" : "original_act_j2";
+            // GS2359 original Ready is empty: do not construct a trail or any substitute FX.
+            if (skillId != 2359) try
             {
                 var socket = caster.ResolveZhanmoReadySocket() ?? throw new InvalidDataException("original_youshou_missing");
                 _trail = new ZhanmoWeaponTrail(); AddChild(_trail);
@@ -65,7 +67,7 @@ internal partial class ZhanmoUnityVisuals : Node
             catch (Exception e) { StopTrail(); layers += ";ready_unavailable:" + e.GetType().Name; }
             // GS27 soundGo and spellSoundCatalog are actually empty. rmdf belongs
             // only to the original missile event, which this single-impact proxy lacks.
-            if (skillId == 24) try
+            if (skillId is 24 or 2359) try
             {
                 byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "assets/audio/zmdf.ogg", CancellationToken.None, 32_768);
                 var stream = AudioStreamOggVorbis.LoadFromBuffer(bytes) ?? throw new InvalidDataException("zmdf_decode");
@@ -75,7 +77,7 @@ internal partial class ZhanmoUnityVisuals : Node
                 sound.Play(); SoundCount++; layers += ";original_channel_zmdf";
             }
             catch (Exception e) { StopSound(); layers += ";channel_sound_unavailable:" + e.GetType().Name; }
-            Diagnostic = layers + (skillId == 27 ? ";original_sound_fields_empty;default_table_timing;go_hit_empty;missile_audio_event_unbound" :
+            Diagnostic = layers + (skillId == 2359 ? ";default_table_timing;ready_go_hit_missile_empty" : skillId == 27 ? ";original_sound_fields_empty;default_table_timing;go_hit_empty;missile_audio_event_unbound" :
                 ";default_table_timing;go_hit_addressable_unbound");
             return true;
         }
