@@ -6,7 +6,7 @@ public sealed record CombatTestSkillView(int SkillId, string Name, int Faction, 
     int Level, int MaximumLevel, bool Supported, string UnavailableCode, string WeaponRequirement,
     int SourceClientSkillId = 0, bool Passive = false, int MaximumExecutableLevel = 1, int WeaponRequirementMask = -1, string ExecutionKind = "test-proxy-single-impact", string VisualCoverage = "unbound");
 public sealed record CombatTestSkillBookSnapshot(uint CharacterId, int Generation, long Revision,
-    string MovementSession, bool Saved, int Faction, IReadOnlyList<CombatTestSkillView> Skills);
+    string MovementSession, bool Saved, int Faction, IReadOnlyList<CombatTestSkillView> Skills, int Route = 0, bool CareerIdentityKnown = false);
 public sealed record CombatTestSkillGate(int SkillId, bool CanCast, string Reason,
     long RemainingMs = 0, long DurationMs = 0);
 public sealed record CombatTestSkillBinding(int SkillId, int Level);

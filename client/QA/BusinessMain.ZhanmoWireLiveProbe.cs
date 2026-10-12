@@ -344,15 +344,20 @@ public partial class BusinessMain
             Check(CombatTestSkillIcons.TryResolve(skill,out var sourceIcon)&&sourceIcon is{FamilyIcon:false},"gs24_original_exact_row_icon_resolves");
             var expectedIcon=CombatTestSkillIcons.Get(skill);Check(expectedIcon is not null,"gs24_original_icon_resource_exists");
             await Click("OrdinarySkillsOpen");await Until(()=>_ui.CombatTestSkillsOpen,"original_skill_panel_open");
-            await Click("CombatTestSkillFilterAll");
-            int pages=0;Check(_ui.SkillUiProbeBook.PageCount is>0 and<=256,"bounded_original_book_pages");
-            while(!ButtonsReady("CombatTestLearnedSkill24"))
-            {if(++pages>_ui.SkillUiProbeBook.PageCount)throw new InvalidDataException("gs24_missing_from_real_book");await Click("CombatTestSkillNextPage");}
-            Check(ReferenceEquals(_ui.SkillBatchRowIcon(24)?.Texture,expectedIcon),"gs24_original_learned_row_icon_identity");
-            await Click("CombatTestLearnedSkill24");await Click("CombatTestSkillLevel1");await Click("CombatTestBindSlot8");
+            Check(_ui.SkillUiProbeBook.PageCount is>0 and<=256,"bounded_original_book_pages");
+            await Click("OriginalSkillPage1");
+            await Until(()=>ButtonsReady("OriginalStudy104"),"original_shaolin_study104_visible");
+            var originalStudyButton=Nodes(_ui.SkillUiProbePanel).OfType<Button>().Single(b=>b.Name=="OriginalStudy104"&&b.IsVisibleInTree());
+            SourcePrefabImage? originalStudyIcon=null;
+            for(Node? owner=originalStudyButton.GetParent();owner is Control originalRow;owner=owner.GetParent())
+                if(SourcePrefabView.ChildComponent<Label>(originalRow,"$level") is not null)
+                {originalStudyIcon=SourcePrefabView.ChildComponent<SourcePrefabImage>(originalRow,"$Icon");break;}
+            Check(originalStudyIcon is not null&&originalStudyIcon.IsVisibleInTree()&&ReferenceEquals(originalStudyIcon.Texture,expectedIcon),"gs24_original_learned_row_icon_identity");
+            await Click("OriginalStudy104");
+            var selectedIcon=SourcePrefabView.ChildComponent<SourcePrefabImage>(_ui.SkillUiProbeChoice,"$icon");
+            Check(selectedIcon is not null&&selectedIcon.IsVisibleInTree()&&ReferenceEquals(selectedIcon.Texture,expectedIcon),"gs24_selected_original_icon_identity");
+            await Click("CombatTestSkillLevel1");await Click("CombatTestBindSlot8");
             Check(_ui.CombatTestSkillBindings[7] is{SkillId:24,Level:1},"gs24_level1_real_slot8_bound");
-            var selectedIcon=Nodes(_ui.SkillUiProbePanel).OfType<SourcePrefabImage>().Single(i=>i.Name=="CombatTestSelectedSkillIcon");
-            Check(selectedIcon.IsVisibleInTree()&&ReferenceEquals(selectedIcon.Texture,expectedIcon),"gs24_selected_original_icon_identity");
             await KeyInput(Key.Escape);if(_ui.CombatTestSkillsOpen)await KeyInput(Key.Escape);
             Check(!_ui.ModalOpen&&!_ui.CombatTestSkillsOpen&&ReferenceEquals(_ui.SkillBatchHudIcon(7)?.Texture,expectedIcon),"gs24_real_hud_original_icon_visible");
         }

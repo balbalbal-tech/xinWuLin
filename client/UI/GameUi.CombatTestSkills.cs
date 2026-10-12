@@ -81,96 +81,8 @@ public partial class GameUi
     private static string CombatTestExecutionText(CombatTestSkillView skill) => skill.Passive ? "被动 · 仅已学习" :
         skill.Supported && skill.ExecutionKind == "test-proxy-single-impact" ? "测试代理执行" : "仅已学习 · 未实现施放";
 
-    public void ShowCombatTestSkills()
-    {
-        if (Page != "adventure" || !CombatTestSkillsAvailable) return;
-        // Exclusive lifetime is opt-in only for this independent modal. Its
-        // graphics are never moved to the HUD and shared SourceIcons stay shared.
-        var panel = OpenRetainedPanel("LegacySkillForm", "combat-test-skills", exclusiveTextureLifetime:true);
-        _combatTestSkillPanel = panel; panel.SetLegacyLayerOffset(1500);
-        _combatTestPanelClicks.Clear(); _combatTestSkillRows.Clear(); _combatTestLevelRows.Clear();
-        foreach (var (_, button) in panel.Buttons()) button.Disabled = true;
-        foreach (var page in new[]{"$jinJiePage?","$miJiPage?","$fuMiJiPage?","$shengHuoPage?"}) panel.SetVisible(page, false);
-        panel.SetVisible("$jiBenPage?", true);
-        _combatTestSkillPage = panel.Object("$jiBenPage?") ?? throw new InvalidDataException("combat_test_skill_source_page_missing");
-        _combatTestChoice = SourcePrefabView.ChildNamed(_combatTestSkillPage, "$SpellChoseForm?") ?? throw new InvalidDataException("combat_test_skill_source_choice_missing");
-        _combatTestChoice.Visible = false;
-        foreach (var rootClose in panel.Objects("$closeBtn"))
-            if (FirstButton(rootClose) is {} close) close.Disabled = false;
-        // SourcePanels' generic close observes this metadata at invocation time.
-        // Keep its identity fence and all other listeners; never disconnect all.
-        foreach (var close in Tree(_combatTestChoice).Where(c => c.HasMeta("unity_name") && c.GetMeta("unity_name").AsString() == "$CloseBtn"))
-            if (FirstButton(close) is {} button)
-            {
-                button.SetMeta("combat_test_choice_close", true); button.Disabled = false;
-                BindCombatTestPanelClick(button, () => { if (CombatTestPanelCurrent(panel)) _combatTestChoice!.Visible = false; }, "CombatTestChoiceClose");
-            }
-        BindTab("$jiBenBtn", "全部", "CombatTestSkillFilterAll", () => _combatTestSkillBook.SetFilter(0, false));
-        BindTab("$jinJieBtn", "门派", "CombatTestSkillFilterFaction", () => _combatTestSkillBook.CycleFaction(1));
-        BindTab("$miJiBtn", "可执行", "CombatTestSkillFilterSupported", () => _combatTestSkillBook.SetFilter(_combatTestSkillBook.FactionFilter, !_combatTestSkillBook.SupportedOnly));
-        BindTab("$fuMiJiBtn", "上一页", "CombatTestSkillPreviousPage", () => _combatTestSkillBook.ChangePage(-1));
-        BindTab("$shengHuoBtn", "下一页", "CombatTestSkillNextPage", () => _combatTestSkillBook.ChangePage(1));
-        var list = SourcePrefabView.ChildNamed(_combatTestSkillPage, "ItemsView") ?? throw new InvalidDataException("combat_test_skill_source_scroll_missing");
-        _combatTestRowsScroll = panel.MakePanelScroll(list, "CombatTestSkillRowsScroll");
-        ConfigureCombatTestSkillList(panel,_combatTestSkillPage,list,_combatTestRowsScroll);
-        var levelPanel = _combatTestChoice.GetChildren().OfType<Control>().FirstOrDefault(c => c.HasMeta("unity_name") && c.GetMeta("unity_name").AsString() == "panel")
-            ?? throw new InvalidDataException("combat_test_skill_source_levels_missing");
-        _combatTestLevelsScroll = panel.MakePanelScroll(levelPanel, "CombatTestSkillLevelsScroll");
-        panel.TreeExiting += () =>
-        {
-            if (!ReferenceEquals(_combatTestSkillPanel, panel)) return;
-            _combatTestSkillPanel = null; _combatTestSkillPage = _combatTestChoice = null;
-            _combatTestPanelClicks.Clear(); _combatTestSkillRows.Clear(); _combatTestLevelRows.Clear();
-        };
-        RenderCombatTestSkillRows();RefreshCombatTestSkillsHud();
-        void BindTab(string source, string caption, string name, Action change)
-        {
-            var owner = panel.Object(source) ?? throw new InvalidDataException("combat_test_skill_source_tab_missing:"+source);
-            CombatTestSourceCaption(owner, caption);
-            if (FirstButton(owner) is not {} button) throw new InvalidDataException("combat_test_skill_source_tab_button_missing");
-            button.Disabled = false; button.ToggleMode = false; button.ButtonGroup = null;
-            button.TooltipText = "NEW服务端测试列表筛选/分页；沿用原技能页控件";
-            BindCombatTestPanelClick(button, () => { if (!CombatTestPanelCurrent(panel) || !CombatTestSkillsAvailable) return; change(); RenderCombatTestSkillRows(); }, name);
-        }
-    }
-    private void RenderCombatTestSkillRows()
-    {
-        if (_combatTestSkillPanel is not {} panel || !CombatTestPanelCurrent(panel) || _combatTestSkillPage is not {} page) return;
-        var book = _combatTestSkillBook; long epoch = book.Epoch, rowsToken = ++_combatTestRowsEpoch; _combatTestChoiceEpoch++;
-        if (_combatTestChoice is {} choice) choice.Visible = false;
-        foreach (string name in new[]{"$SpellSkillTable","$NextDetail","$UpdataNeed"}) VisibleIn(page, name, false);
-        TextIn(page, "$info", CombatTestSkillsAvailable ?
-            $"已学{book.Snapshot!.Skills.Count} · {(book.FactionFilter==0?"全部门派":"门派"+book.FactionFilter)} · {(book.SupportedOnly?"可执行":"全部")} · {book.Page+1}/{book.PageCount}页\n点技能选等级和快捷槽 · 滚轮翻阅" : "等待服务器同步；暂不接受绑定/施放");
-        var grid = SourcePrefabView.ChildNamed(page, "$skillGrid?") ?? throw new InvalidDataException("combat_test_skill_source_grid_missing");
-        var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("combat_test_skill_source_row_missing");
-        if (_combatTestSkillRows.Count == 0)
-        {
-            _combatTestSkillRows.Add(template);
-            for (int i=1; i<CombatTestSkillBook.PageSize; i++) _combatTestSkillRows.Add(panel.CloneSubtree(template, grid));
-        }
-        var skills = book.PageSkills;
-        for (int i=0; i<_combatTestSkillRows.Count; i++)
-        {
-            var row = _combatTestSkillRows[i]; row.Visible = i < skills.Count;
-            if (!row.Visible) continue;
-            var skill = skills[i];LayoutCombatTestSkillRow(row,grid,i);
-            TextIn(row,"$skillName",$"{skill.Name} · {skill.Level}级");
-            TextIn(row,"$skillInfo",CombatTestExecutionText(skill));
-            var icon = CombatTestDisplayIcon(skill); SpriteIn(row,"$skillIcon",icon); VisibleIn(row,"$skillIcon",icon is not null);
-            CombatTestMissingIconLabel(row,CombatTestKnownIcon(skill),SourcePrefabView.ChildComponent<SourcePrefabImage>(row,"$skillIcon"),new Vector2(12,14),new Vector2(72,72));
-            foreach (var button in Tree(row).OfType<Button>())
-            {
-                button.Disabled = !CombatTestSkillsAvailable;
-                button.TooltipText = $"{skill.Name}\n{CombatTestExecutionText(skill)}\n武器：{skill.WeaponRequirement}\n{CombatTestIconDescription(skill)}";
-                BindCombatTestPanelClick(button, () =>
-                { if (!CombatTestPanelEpoch(panel,epoch) || rowsToken != _combatTestRowsEpoch || !row.IsVisibleInTree() || !button.IsVisibleInTree() || !book.Select(skill.SkillId)) return; RenderCombatTestSkillDetail(panel,page,skill); ShowCombatTestSkillChoice(panel,skill,epoch); }, "CombatTestLearnedSkill"+skill.SkillId);
-            }
-        }
-        _combatTestRowsScroll?.RefreshBounds(); _combatTestRowsScroll?.ResetVertical(0);
-        var selected = book.Skill(book.SelectedSkillId) ?? skills.FirstOrDefault();
-        VisibleIn(page,"$Tips",selected is not null);
-        if (selected is not null) RenderCombatTestSkillDetail(panel,page,selected);
-    }
+    public void ShowCombatTestSkills() => ShowOriginalSkillForm();
+    private void RenderCombatTestSkillRows() => RenderOriginalSkillPage();
     private void RenderCombatTestSkillDetail(SourcePrefabView panel, Control page, CombatTestSkillView skill)
     {
         TextIn(page,"$SpellName",skill.Name+" · GS"+skill.SkillId);
@@ -231,15 +143,6 @@ public partial class GameUi
             var row = _combatTestLevelRows[i]; row.Visible = i < skill.Level; if (!row.Visible) continue;
             int level = i+1; row.Position = origin+new Vector2(i%5*cell.X,i/5*cell.Y);
             TextIn(row,"$level",level.ToString()); VisibleIn(row,"$level",true); VisibleIn(row,"$select",false);
-            if(SourcePrefabView.ChildComponent<Label>(row,"$level") is {} number)
-            {
-                // Source label starts outside its 90px cell; keep its original
-                // font but bind up to three digits inside that existing cell.
-                ((Control)number.GetParent()).Position=new Vector2(0,20);
-                number.SetMeta("unity_fixed_layout",true);number.SetMeta("unity_bound_text_rect",new Vector2(80,30));
-                number.Position=new Vector2(-40,-15);number.Size=new Vector2(80,30);number.ClipText=true;
-                number.HorizontalAlignment=HorizontalAlignment.Center;number.VerticalAlignment=VerticalAlignment.Center;
-            }
             var icon=CombatTestDisplayIcon(skill); SpriteIn(row,"$icon",icon); VisibleIn(row,"$icon",icon is not null);
             foreach (var button in Tree(row).OfType<Button>())
             {

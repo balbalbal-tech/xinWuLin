@@ -171,6 +171,14 @@ def validate_result(r, prepared, prepared_sha):
     cast=ops[5]
     need(cast["SkillId"] == 24 and cast["SkillLevel"] == 1 and cast["TargetId"] == prepared["targetEntityId"], "one_exact_cast")
     gestures=r["inputGestures"]
+    original_skill_controls=("OrdinarySkillsOpen", "OriginalSkillPage1", "OriginalStudy104", "CombatTestSkillLevel1", "CombatTestBindSlot8")
+    positions=[]
+    for control in original_skill_controls:
+        hits=[i for i,g in enumerate(gestures) if g["label"]==control]
+        need(len(hits)==1, "original_skill_ui_exact_control_"+control)
+        positions.append(hits[0])
+    need(positions==sorted(positions), "original_skill_ui_pointer_order")
+    need(not any(g["label"] in ("CombatTestSkillFilterAll", "CombatTestSkillNextPage", "CombatTestLearnedSkill24") for g in gestures), "retired_skill_ui_not_used")
     need(gestures and all(g["physicalDownCount"] == 1 and g["downStarted"] is True and g["returned"] is True for g in gestures), "one_down_per_completed_gesture")
     for label in ("ground_move","target_selection","gs24_original_hud"):
         need(sum(g["label"] == label for g in gestures) == 1, "single_"+label)

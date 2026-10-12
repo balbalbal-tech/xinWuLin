@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../client/Business/OriginalSkillUiCatalog.cs" Link="OriginalSkillUiCatalog.cs" />
+    <Compile Include="../../client/Business/OriginalSkillUiProjection.cs" Link="OriginalSkillUiProjection.cs" />
+    <Compile Include="../../client/Business/CombatTestSkillBook.cs" Link="CombatTestSkillBook.cs" />
+    <Compile Include="../../client/Business/CombatTestSkillIconCatalog.cs" Link="CombatTestSkillIconCatalog.cs" />
+  </ItemGroup>
+</Project>

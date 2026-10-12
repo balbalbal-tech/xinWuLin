@@ -8,8 +8,12 @@ public partial class SourcePrefabView
     // Adapts NGUI's color encoding to Godot shaping without changing source
     // font, authored origin, width, point size, depth or frame artwork.
     public RichTextLabel? SetRichText(string name,string sourceText,string npcName="",string playerName="")
+        => SetRichTextLabel(Component<Label>(name),sourceText,npcName,playerName);
+    public RichTextLabel? SetRichTextWithin(Control root,string name,string sourceText)
+        => SetRichTextLabel(ChildComponent<Label>(root,name),sourceText,"","");
+    private static RichTextLabel? SetRichTextLabel(Label? original,string sourceText,string npcName,string playerName)
     {
-        var original=Component<Label>(name);if(original==null)return null;
+        if(original==null)return null;
         var owner=(Control)original.GetParent();var rich=Descendants(owner).OfType<RichTextLabel>().FirstOrDefault();
         if(rich==null)
         {

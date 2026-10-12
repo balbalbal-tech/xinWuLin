@@ -1,0 +1,75 @@
+{
+  "schema": "original-skill-ui-actual-v1",
+  "sourceIndexSha256": "5a0ccde89e1bde402f18a3d4c3aec3c08013b86e5984b3936135c803461ade9f",
+  "actualGs24BaselineResultSha256": "df325ee90bda74da6dc4a60cfca1431c995120fb49e5a7205d5ce269ebd875a6",
+  "releaseSha256": "5327b0a576cb0a30915c9ec8631238343344e773955f9a978a494829050a063d",
+  "releasedUtc": "2026-10-12T20:16:59.077146+00:00",
+  "bindingSha256": "0d26928ee1b005d7ccebfe5f9b5857f79bc4924a2f44fbaf83fa6f1309d9031b",
+  "runnerSha256": "eff7915f2a573fe4bf1a7ec5963bcf4b190f157a8e1345f924e34c18463d1a77",
+  "newClientSha256": "e995750c88dea43e90275c718140ba585403a2f844223f5f3e38351e0ddc98a1",
+  "allFourStagesPassedNaturally": true,
+  "checks": {
+    "pureReusedSameSource": 68,
+    "actualGodotWidgetsWithSyntheticSaved": 102,
+    "actualNormalMainHostTcp": 205
+  },
+  "exactOriginalSkillUiPointerSequence": [
+    "OrdinarySkillsOpen",
+    "OriginalSkillPage1",
+    "OriginalStudy104",
+    "CombatTestSkillLevel1",
+    "CombatTestBindSlot8"
+  ],
+  "onePhysicalDownPerGesture": true,
+  "realWire": {
+    "oneContinuousClient": true,
+    "syntheticSaved": false,
+    "directAdapterPlay": false,
+    "manualSourceClock": false,
+    "singleGroundMove": true,
+    "singleGs24Cast": true,
+    "skillLevel": 1,
+    "shortcut": 8,
+    "damage": 144,
+    "missed": false,
+    "returned": true,
+    "loggedOut": true,
+    "coldHostValidationCompleted": true
+  },
+  "scope": {
+    "pixelsReviewed": false,
+    "audibilityTested": false,
+    "originalDamageFormulaClaimed": false
+  },
+  "identity": {
+    "physicalPairs": 69,
+    "uniqueMvids": 15,
+    "actualCompileProjects": 15,
+    "actualCompileItems": 829,
+    "nonGeneratedPdbDocuments": 784,
+    "sharedCopies": 5,
+    "newlyCompiledProjects": 1,
+    "reusedCompileProjects": 14,
+    "newClientPairs": 2,
+    "reusedPairs": 67
+  },
+  "sourceCounts": {
+    "originalCareers": 22,
+    "originalStudies": 395,
+    "authoredTreeSlots": 290,
+    "originalCareerIcons": 22
+  },
+  "evidenceHashes": {
+    "pureLog": "1ab1288a0dbba75ffb607be67e1966f2ff762fec01d31740350cbc89c5b645e8",
+    "native102Log": "e1cc489c5e18f6fe037d11bf65401f7f76230ae546903bbc12bab5d611ee897a",
+    "real205ClientLog": "f93cba103e400e41f3f7f8723714730f97788a14ca8418eee3f4f0d4531e2cfa",
+    "realRawObservations": "f0cbe66abaa1770867d715714ad28e7b1607bc7e477434a8a977a082a030bfa4",
+    "realClientResult": "d11f1045526b5879da1e9f95452ed0cf73bed7357caa1ba236ab1a4e8237dc71",
+    "hostCompleted": "8c99aab555300408c417ebe9ccfae1713b901ad8942f845cbe96637cdd9142ce",
+    "independentWireAudit": "eaefb6fdd3a20490f3578c091b3c29d6d5f52197c0fee5e7a842d54c9e8f7ea1",
+    "finalIdentity": "c8dba953b8fee9666500577275df0518c5058607ffd941b8ebc3cffc148f608e"
+  },
+  "deliveryStatus": "Tested UI recovery candidate; Git publication not claimed",
+  "dependency": "47-file GS24 R11 candidate preserved by V79 backup; requires accepted baseline and exact preimage verification",
+  "independentActualReviewSha256": "3b250c58a723739933b3bbb27415be96cbcf1ea8eb241b4a8f5130860011774a"
+}

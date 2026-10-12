@@ -11,7 +11,7 @@ public static class SourceIcons
     {
         if(_nativeLoaded)return;_nativeLoaded=true;
         var textures=new Dictionary<string,Texture2D>(StringComparer.Ordinal);
-        foreach(string path in new[]{"res://assets/ui/source/runtime-item-icons.json","res://assets/ui/source/runtime-skill-ui.json"})
+        foreach(string path in new[]{"res://assets/ui/source/runtime-item-icons.json","res://assets/ui/source/runtime-skill-ui.json","res://assets/ui/source/runtime-career-icons.json"})
         {
         if(!Godot.FileAccess.FileExists(path))continue;
         using var data=System.Text.Json.JsonDocument.Parse(Godot.FileAccess.GetFileAsString(path));

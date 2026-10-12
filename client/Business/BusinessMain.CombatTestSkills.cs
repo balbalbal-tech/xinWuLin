@@ -10,6 +10,7 @@ public partial class BusinessMain
     private string _combatTestSkillAcceptedSession = "";
     private string _combatTestSkillClockEpoch = "", _combatTestSkillAppliedHash = "", _combatTestSkillAppliedCatalog = "", _combatTestSkillAppliedOwner = "";
     private long _combatTestSkillAppliedRevision = -1;
+    private string _combatTestSkillAppliedCareer = "";
     private bool _combatTestSkillSaved, _combatTestSkillIntentResolved;
     private void InitializeCombatTestSkillUi()
     {
@@ -25,7 +26,7 @@ public partial class BusinessMain
     private void ResetCombatTestSkillUi()
     {
         _combatTestSkillPages.Clear(); _combatTestLearnedById.Clear(); _combatTestSkillGateSequence = _combatTestSkillClockAt = _combatTestSkillServerTime = 0;
-        _combatTestSkillClockEpoch = _combatTestSkillAppliedHash = _combatTestSkillAppliedCatalog = _combatTestSkillAppliedOwner = ""; _combatTestSkillAppliedRevision = -1;
+        _combatTestSkillClockEpoch = _combatTestSkillAppliedHash = _combatTestSkillAppliedCatalog = _combatTestSkillAppliedOwner = ""; _combatTestSkillAppliedRevision = -1; _combatTestSkillAppliedCareer = "";
         _combatTestSkillSaved = _combatTestSkillIntentResolved = false; _combatTestSkillAcceptedSession = ""; if(CombatTestUiAlive)_ui.ResetCombatTestSkills();
     }
     private CombatTestSkillView? FindCombatTestLearnedSkill(int id) => _combatTestSkillSaved && _combatTestSkillAcceptedSession == _adventureMovement?.Session && _combatTestSkillPages.Complete is not null
@@ -74,12 +75,17 @@ public partial class BusinessMain
     {
         if (_combatTestSkillPages.Complete is not {} skills) return;
         string owner = $"{state.CharacterId}:{state.Generation}:{session}";
-        if (_combatTestSkillAppliedOwner == owner && _combatTestSkillAppliedHash == state.LearnedSkillsSha256 && _combatTestSkillAppliedCatalog == state.SkillCatalogSha256 && _combatTestSkillAppliedRevision == state.Revision) return;
-        var snapshot = new CombatTestSkillBookSnapshot(state.CharacterId, state.Generation, state.Revision, session, _combatTestSkillSaved, 0, skills);
+        var actor = _cachedBusinessState is { Saved: true } ownerState && ownerState.CharacterId == state.CharacterId && ownerState.Generation == state.Generation &&
+            ownerState.Adventure is {} presentation && presentation.CharacterId == state.CharacterId && presentation.CharacterGeneration == state.Generation
+            ? presentation : null;
+        string careerIdentity = actor is null ? "unknown" : $"{actor.Sect}:{actor.Route}";
+        if (_combatTestSkillAppliedOwner == owner && _combatTestSkillAppliedHash == state.LearnedSkillsSha256 && _combatTestSkillAppliedCatalog == state.SkillCatalogSha256 && _combatTestSkillAppliedRevision == state.Revision && _combatTestSkillAppliedCareer == careerIdentity) return;
+        var snapshot = new CombatTestSkillBookSnapshot(state.CharacterId, state.Generation, state.Revision, session, _combatTestSkillSaved,
+            actor?.Sect ?? 0, skills, actor?.Route ?? 0, actor is not null);
         if (_ui.ObserveCombatTestSkills(snapshot))
         {
             _combatTestLearnedById.Clear(); foreach (var skill in skills) _combatTestLearnedById.Add(skill.SkillId, skill);
-            _combatTestSkillAppliedOwner = owner; _combatTestSkillAppliedHash = state.LearnedSkillsSha256; _combatTestSkillAppliedCatalog = state.SkillCatalogSha256; _combatTestSkillAppliedRevision = state.Revision;
+            _combatTestSkillAppliedOwner = owner; _combatTestSkillAppliedHash = state.LearnedSkillsSha256; _combatTestSkillAppliedCatalog = state.SkillCatalogSha256; _combatTestSkillAppliedRevision = state.Revision; _combatTestSkillAppliedCareer = careerIdentity;
         }
         else { _combatTestSkillSaved = false; _ui.SuspendCombatTestSkills(); }
     }
