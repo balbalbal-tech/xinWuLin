@@ -9,6 +9,9 @@ internal partial class AdventureView
     private readonly CombatTestVisualReceipts _combatVisualReceipts = new();
     private CombatTestViewBinding? _combatVisualBinding;
     private CombatTestVisualAdapter? _combatTestVisual;
+    internal string LastCombatCastVisualDiagnostic { get; private set; } = "no_cast_reply";
+    internal int LastCombatCastVisualSkillId { get; private set; }
+    internal long CombatCastVisualObservationCount { get; private set; }
     internal string CombatTestVisualDiagnostic { get; private set; } = "inactive";
     internal CombatTestVisualResult? LastCombatTestVisualResult { get; private set; }
 
@@ -19,6 +22,7 @@ internal partial class AdventureView
         AdventureMovementState movement, long authentication, string mapEpoch, long viewEpoch,
         CombatTestLearnedExecutionContext? learned)
     {
+        if (action is { Action: "cast-skill" }) CombatTestVisualDiagnostic = "cast_reply_current_view_not_admitted";
         try { ObserveCombatTestVisualReplyCore(reply, action, movement, authentication, mapEpoch, viewEpoch, learned); }
         catch (Exception error)
         {
@@ -32,6 +36,19 @@ internal partial class AdventureView
             }
             catch (Exception) { /* The retiring native root remains the final owner. */ }
             _combatTestVisual = null; LastCombatTestVisualResult = null;
+        }
+        finally
+        {
+            if (action is { Action: "cast-skill" })
+            {
+                LastCombatCastVisualSkillId = action.SkillId; LastCombatCastVisualDiagnostic = CombatTestVisualDiagnostic;
+                CombatCastVisualObservationCount++;
+                // One bounded public diagnostic per actual cast reply. Polls do
+                // not erase it; protocol identities and credentials are omitted.
+                GD.Print(System.Text.Json.JsonSerializer.Serialize(new {
+                    kind = "combat_visual_result", skillId = action.SkillId, reply.Accepted, reply.Saved,
+                    phase = "saved_reply_presentation", reason = CombatTestVisualDiagnostic.Split(':')[0] }));
+            }
         }
     }
     private void ObserveCombatTestVisualReplyCore(CombatTestReply reply, CombatTestActionRequest? action,
@@ -66,6 +83,7 @@ internal partial class AdventureView
             if (_combatTestVisual is not null && GodotObject.IsInstanceValid(_combatTestVisual))
             { _combatTestVisual.Invalidate(); _combatTestVisual.QueueFree(); }
             _combatTestVisual = new CombatTestVisualAdapter(); _combatRoot.AddChild(_combatTestVisual);
+            AttachZhanmoPresentationCallbacks(_combatTestVisual);
             if (!_combatTestVisual.Activate(current, batch.CombatEpoch))
             { CombatTestVisualDiagnostic = _combatTestVisual.Diagnostic; return; }
         }

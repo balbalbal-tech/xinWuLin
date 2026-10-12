@@ -32,7 +32,7 @@ internal partial class AdventureView
             _combatActors.TryGetValue(m.EntityId, out var shown) && shown.Generation == m.Generation &&
             GodotObject.IsInstanceValid(shown.Actor) && !shown.Actor.IsQueuedForDeletion() &&
             shown.Actor.NativePresentation && shown.Actor.SourceMeshCount > 0 && shown.Actor.ModelPath == m.ModelPath &&
-            shown.Actor.Dead == !m.Alive);
+            (shown.Actor.Dead == !m.Alive || TryHoldCombatTargetLife(m, shown.Actor)));
 
     // All five context arguments are captured with the admitted request. In
     // particular, viewEpoch is never filled from today's view on a late reply.
@@ -121,7 +121,7 @@ internal partial class AdventureView
                 // Snapshot-only reconciliation uses the terminal original death
                 // pose, rather than replaying an old kill on reconnect/poll.
                 shown.Actor.UpdateState(_map.RenderActorPosition(monster.Position), false, shown.Actor.Dead, snap: true);
-                if (shown.Actor.Dead == monster.Alive) shown.Actor.ReconcileActiveSkillLife(!monster.Alive);
+                if (shown.Actor.Dead == monster.Alive && !TryHoldCombatTargetLife(monster, shown.Actor)) shown.Actor.ReconcileActiveSkillLife(!monster.Alive);
                 // No SetSourceHeading/FacePoint: the current wire has no heading.
                 SetCombatMonsterLabel(monster, shown.Label);
             }

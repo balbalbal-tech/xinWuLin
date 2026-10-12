@@ -1,0 +1,150 @@
+{
+  "schema": "gs24-published-actual-scope-v1",
+  "status": "PASS",
+  "baseCommit": "75d625c7fdf1939a554ca1eececcf49c88fb3db1",
+  "actualResultSha256": "df325ee90bda74da6dc4a60cfca1431c995120fb49e5a7205d5ce269ebd875a6",
+  "releasedUtc": "2026-10-12T19:44:25.220203+00:00",
+  "naturalProcessRelease": true,
+  "osChildrenReaped": true,
+  "engineZeroResidualClaim": false,
+  "sameClient": {
+    "sha256": "4c500623ae7c974365d81f3b56e0fd29767fbb076c35010f7b66af42761a86c0",
+    "mvid": "caf39d54-b1c6-4104-a0b8-237b260d9f68"
+  },
+  "stages": [
+    {
+      "name": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "natural": true,
+      "stdoutSha256": "3aabf49903d24055ebb8dc0465a174c52b5db7dbcc3dbcf56e7244086355d7ae"
+    },
+    {
+      "name": "zhanmo-nodes",
+      "status": "PASS",
+      "exitCode": 0,
+      "natural": true,
+      "stdoutSha256": "87585e8c9b3145357911ece836475ee6b6cab70dc0001d854a2dfbe57688036c"
+    },
+    {
+      "name": "normal-hud-wire",
+      "status": "PASS",
+      "exitCode": 0,
+      "natural": true,
+      "stdoutSha256": "204b9fe9fa67177a0ed67fe12ffc298156fccbea74f564d6424c56a8c4a6f3f6"
+    },
+    {
+      "name": "luohan-jiaye",
+      "status": "PASS",
+      "exitCode": 0,
+      "natural": true,
+      "stdoutSha256": "c3bc20ef6159136f0e157155a259cc447d6b24dabfd41f52fa36e510d6cbfda1"
+    },
+    {
+      "name": "human-main",
+      "status": "PASS",
+      "exitCode": 0,
+      "natural": true,
+      "stdoutSha256": "3e7c1a49711c06cf8ff8b9987e4d27d6fb545b1896b5b3d610edec242df50bff"
+    },
+    {
+      "name": "source-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "natural": true,
+      "stdoutSha256": "853cc313d4f6af494f9a5b5dff67e46cde4cdfdcb69c6905756f48f243f605ec"
+    }
+  ],
+  "checks": {
+    "gs24Nodes": 85,
+    "actualNormalHud": 205,
+    "gs35Gs36Regression": 104,
+    "gs39HumanoidRegression": 61,
+    "sourceIdentityRegression": 30
+  },
+  "actualNormalHud": {
+    "syntheticSaved": false,
+    "directAdapterCall": false,
+    "oneContinuousClient": true,
+    "fullServerConstructor": true,
+    "actualTcp": true,
+    "normalUiPhysicalEvents": true,
+    "defaultHitPercent": 90,
+    "groundClicks": 1,
+    "movementRequests": 1,
+    "hudCastClicks": 1,
+    "castRequests": 1,
+    "hit": true,
+    "damage": 144,
+    "beforeTargetHp": 144,
+    "afterTargetHp": 0,
+    "canonicalDeadAtModuleAge": 0,
+    "deadPoseAtCanonicalUpdate": false,
+    "lastObservedHeldPoseAge": 0.662445,
+    "firstObservedDeathPoseAge": 0.6804746666666665,
+    "deathFeedbackCount": 1,
+    "damageTextCount": 1,
+    "nativeEveryFrameSamples": 74,
+    "sourcePoseFrames": 41,
+    "clip": "act_j2_m1",
+    "boundOriginalTracks": 123,
+    "trailVertices": [
+      90
+    ],
+    "trailIndices": [
+      348
+    ],
+    "trailNaturalEnd": true,
+    "originalSound": "zmdf.ogg",
+    "soundStreamType": "AudioStreamOggVorbis",
+    "soundLengthSeconds": 0.5079365372657776,
+    "soundFinished": true,
+    "soundExited": true,
+    "returned": true,
+    "loggedOut": true,
+    "clientResultSha256": "56970e5cbd036833fdd52b364b9cb5a8f6e178cd14cea55f511c2647928f19e8",
+    "hostCompletedSha256": "0b19a5fcc6369b7c84bdd0c7c1c00da11a3b3eba2bf4f40b4b33d12d0b336ccc",
+    "independentReader": {
+      "status": "PASS",
+      "schema": "gs24-wire-independent-reader-v1",
+      "canonicalDeathBeforeVisual": true,
+      "hitObserved": true,
+      "everyFrameSamples": 74,
+      "poseFrames": 41,
+      "pixelsReviewed": false,
+      "audibilityTested": false,
+      "wireTraceClaimed": false
+    }
+  },
+  "regressionScope": {
+    "gs24Female10212": "original act_j2_w1 node/geometry/lifecycle only",
+    "gs35Gs36AndGs39": "actual service-produced book with synthetic Saved casts; separate from GS24 true TCP case"
+  },
+  "limits": {
+    "goHitAddressableBound": false,
+    "luaOverrideProved": false,
+    "gpuPixelsReviewed": false,
+    "audibilityVerified": false,
+    "allSkillsReconstructed": false
+  },
+  "diagnostics": [
+    {
+      "stageLog": "zhanmo-nodes.log",
+      "line": "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+      "logSha256": "87585e8c9b3145357911ece836475ee6b6cab70dc0001d854a2dfbe57688036c"
+    }
+  ],
+  "failedHistory": [
+    {
+      "run": "R10",
+      "wholeRunSuccess": false,
+      "resultSha256": "d468957231e4bda4e588ac415109e87390daddc060b3e301a864993107576ee1",
+      "realNormalHudChecks": 205,
+      "realNormalHudHitDamage": 144,
+      "laterRegressionChecks": 101,
+      "laterRegressionExpected": 104,
+      "reason": "first short GS35 sound was observed again only after synchronous evidence I/O and a second decode; Playing changed from true to false; original whole-run FAIL is retained",
+      "r11Change": "QA-only same-cast start snapshot before evidence I/O and early Finished subscription; no production or original audio changes"
+    }
+  ]
+}

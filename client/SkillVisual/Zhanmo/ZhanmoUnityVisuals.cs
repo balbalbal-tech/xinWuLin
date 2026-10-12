@@ -1,0 +1,115 @@
+using Godot;
+using Jianxia2.Client.World;
+
+namespace Jianxia2.Client.SkillVisual.Zhanmo;
+
+// Exact original act_j2 / sfx_sl_ty_dg / zmdf layers. The unproved
+// sfx_sl_skr1011 addressable key is deliberately not replaced by *_hit.
+internal partial class ZhanmoUnityVisuals : Node
+{
+    private ActorView? _caster, _target;
+    private Node? _casterParent, _targetParent;
+    private ZhanmoSourceAnimation? _animation;
+    private ZhanmoWeaponTrail? _trail;
+    private AudioStreamPlayer? _sound;
+    private ZhanmoPresentationClock? _clock;
+    private Action? _ownerExit;
+    private Action<long>? _castPoint, _retired;
+    private long _owner, _highWater, _animationLease;
+    internal long CastOwner => _owner;
+    internal bool Active { get; private set; }
+    internal bool CastDue => _clock?.CastDue == true;
+    internal double Age => _clock?.Age ?? 0;
+    internal bool SoundPlaying => Valid(_sound) && _sound!.Playing;
+    internal int SoundCount { get; private set; }
+    internal string Diagnostic { get; private set; } = "inactive";
+    internal int ActiveNodeCount => !Active ? 0 :
+        (Valid(_animation) && !_animation!.Finished ? 1 : 0) + (Valid(_trail) && !_trail!.Finished ? 1 : 0);
+    internal static bool Supports(string model) => model is
+        "res://assets/characters/player_unity_1011.gltf" or "res://assets/characters/player_unity_10212.gltf";
+    private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) &&
+        !n.IsQueuedForDeletion() && n.IsInsideTree();
+    private bool BindingValid => Valid(_caster) && Valid(_target) &&
+        _caster!.GetParent() == _casterParent && _target!.GetParent() == _targetParent;
+
+    internal bool Begin(long owner, ActorView caster, ActorView target,
+        Action<long> castPoint, Action<long> retired)
+    {
+        if (!IsInsideTree() || owner <= _highWater || !Valid(caster) || !Valid(target) ||
+            caster.Dead || target.Dead || caster == target || !Supports(caster.ModelPath))
+            return Reject("zhanmo_actor_or_owner_unavailable");
+        Clear(false); _owner = _highWater = owner;
+        _caster = caster; _target = target; _casterParent = caster.GetParent(); _targetParent = target.GetParent();
+        _castPoint = castPoint; _retired = retired; _clock = new();
+        try
+        {
+            int body = caster.ModelPath.EndsWith("_1011.gltf", StringComparison.Ordinal) ? 1011 : 10212;
+            var data = ZhanmoSourceData.Load(body);
+            if (!caster.TryReserveZhanmoAnimationOwner(out _animationLease)) throw new InvalidOperationException("source_actor_lease_unavailable");
+            _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; caster.AddChild(_animation);
+            if (!_animation.Initialize(caster, data, _animationLease)) throw new InvalidOperationException("source_animation_binding");
+            Active = true;
+            _ownerExit = () => { if (Active && _owner == owner && ReferenceEquals(_caster, caster) && ReferenceEquals(_target, target)) Clear(true); };
+            caster.TreeExiting += _ownerExit; target.TreeExiting += _ownerExit;
+            // Each optional source layer fails independently; a missing trail or
+            // decoder never discards the authoritative feedback scheduled below.
+            string layers = "original_act_j2";
+            try
+            {
+                var socket = caster.ResolveZhanmoReadySocket() ?? throw new InvalidDataException("original_youshou_missing");
+                _trail = new ZhanmoWeaponTrail(); AddChild(_trail);
+                _trail.Initialize(caster); layers += ";original_ready_trail";
+            }
+            catch (Exception e) { StopTrail(); layers += ";ready_unavailable:" + e.GetType().Name; }
+            try
+            {
+                byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "assets/audio/zmdf.ogg", CancellationToken.None, 32_768);
+                var stream = AudioStreamOggVorbis.LoadFromBuffer(bytes) ?? throw new InvalidDataException("zmdf_decode");
+                _sound = new AudioStreamPlayer { Stream = stream, Bus = "Master" }; AddChild(_sound);
+                var sound = _sound;
+                sound.Finished += () => { if (ReferenceEquals(_sound, sound)) _sound = null; if (GodotObject.IsInstanceValid(sound) && !sound.IsQueuedForDeletion()) sound.QueueFree(); };
+                sound.Play(); SoundCount++; layers += ";original_channel_zmdf";
+            }
+            catch (Exception e) { StopSound(); layers += ";channel_sound_unavailable:" + e.GetType().Name; }
+            Diagnostic = layers + ";default_table_timing;go_hit_addressable_unbound";
+            return true;
+        }
+        catch (Exception e) { Clear(false); return Reject("zhanmo_source_failed:" + e.GetType().Name + ":" + e.Message); }
+    }
+    internal void Advance(long owner, double delta)
+    {
+        if (!Active || owner != _owner || !double.IsFinite(delta) || delta < 0 || delta > 60) return;
+        if (!BindingValid || _caster!.Dead) { Clear(true); return; }
+        _animation?.Advance(delta);
+        _trail?.Advance(delta);
+        if (_clock!.Advance(delta)) _castPoint?.Invoke(owner);
+    }
+    internal void Retire(long owner) { if (Active && owner == _owner) Clear(true); }
+    private void StopTrail()
+    {
+        if (_trail is not null && GodotObject.IsInstanceValid(_trail)) { _trail.Retire(); if (!_trail.IsQueuedForDeletion()) _trail.QueueFree(); }
+        _trail = null;
+    }
+    private void StopSound()
+    {
+        if (_sound is not null && GodotObject.IsInstanceValid(_sound)) { _sound.Stop(); if (!_sound.IsQueuedForDeletion()) _sound.QueueFree(); }
+        _sound = null;
+    }
+    private void Clear(bool notify)
+    {
+        var retired = _retired; long owner = _owner;
+        _castPoint = null; _retired = null; Active = false; _clock?.Cancel();
+        var exit = _ownerExit; _ownerExit = null;
+        if (exit is not null)
+        {
+            if (_caster is not null && GodotObject.IsInstanceValid(_caster)) _caster.TreeExiting -= exit;
+            if (_target is not null && GodotObject.IsInstanceValid(_target)) _target.TreeExiting -= exit;
+        }
+        _animation?.Stop(); _animation = null; StopTrail(); StopSound();
+        _caster = null; _target = null; _casterParent = null; _targetParent = null; _animationLease = 0;
+        Diagnostic = "zhanmo_owner_retired";
+        if (notify) retired?.Invoke(owner);
+    }
+    private bool Reject(string reason) { Diagnostic = reason; return false; }
+    public override void _ExitTree() => Clear(true);
+}

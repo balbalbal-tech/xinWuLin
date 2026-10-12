@@ -1,0 +1,251 @@
+{
+  "schema": "gs24-tested-source-identity-v1",
+  "baseCommit": "75d625c7fdf1939a554ca1eececcf49c88fb3db1",
+  "executionSourceSha256": "dc90aea490add018cd13b69cc054fabe2e1135bbf91c8308221f25de690429be",
+  "runnerSha256": "4d91ff6a225331877f3a24641d8851f86038619522d064be565126d0602125d6",
+  "client": {
+    "sha256": "4c500623ae7c974365d81f3b56e0fd29767fbb076c35010f7b66af42761a86c0",
+    "mvid": "caf39d54-b1c6-4104-a0b8-237b260d9f68"
+  },
+  "pePdbSummary": {
+    "physicalPairs": 69,
+    "uniqueMvids": 15,
+    "actualCompileProjects": 15,
+    "actualCompileItems": 824,
+    "nonGeneratedPdbDocuments": 779,
+    "sharedCopies": 5,
+    "newlyCompiledProjects": 1,
+    "reusedCompileProjects": 14,
+    "newClientPairs": 2,
+    "reusedPairs": 67
+  },
+  "payloadFiles": [
+    {
+      "repositoryPath": "client/Business/AdventureView.CombatTest.cs",
+      "bytes": 21127,
+      "sha256": "006c1a45d612e2c8e8cd8f8bb1e17c00e842b9cf97fb49533bbde1c2ad4918ee"
+    },
+    {
+      "repositoryPath": "client/Business/AdventureView.CombatTestVisual.cs",
+      "bytes": 6374,
+      "sha256": "44022bb6087a0455ce2e2c622d4a9a8fdf4f39c02745aefcdf420d65276f3086"
+    },
+    {
+      "repositoryPath": "client/Business/AdventureView.ZhanmoPresentation.cs",
+      "bytes": 1785,
+      "sha256": "18c604c34adce76944ba82c2b3fafe5926605e8019939fb8bf87621335ff9c26"
+    },
+    {
+      "repositoryPath": "client/Business/BusinessMain.CombatTestVisual.cs",
+      "bytes": 3145,
+      "sha256": "3883ee88663b571c04a552b85873c0c68622d350e1ac72cd61ecf8e1bcb0b417"
+    },
+    {
+      "repositoryPath": "client/QA/BusinessMain.ZhanmoWireLiveProbe.cs",
+      "bytes": 59252,
+      "sha256": "16c8756a9d46e46fbcfe94daba7d60e40b30424ad990141e89fc7999ee2052b3"
+    },
+    {
+      "repositoryPath": "client/QA/LuohanJiayeHumanoidProbe.cs",
+      "bytes": 32507,
+      "sha256": "fb6080d17d3d1507bc38d43b890db8adc7becdfdcce76671ef92f6d2fac20d13"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoNodesProbe.cs",
+      "bytes": 10824,
+      "sha256": "82e74b63fed84b15811c5213f7fb0fb7c7d743da4708cc5f0c3424f0fc354e6c"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoNodesProbe.tscn",
+      "bytes": 178,
+      "sha256": "b2f6b6d8d43464c10815f0e64b5ac34af88123edb023e4dff6944f819f705105"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoSchedulingChecks.cs",
+      "bytes": 6431,
+      "sha256": "d4c20780691f35e2cab3e76d84eff13c89bfdab01997f59d9269047a7a880fc6"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoTrailChecks.cs",
+      "bytes": 12073,
+      "sha256": "407197752ae05c2b4938a11aa1163dff1226c6704b5a4f8a40431abfa0b5ef48"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoWireContract.cs",
+      "bytes": 5474,
+      "sha256": "a1ad76f689e0dfd86c7a82498cc7a1c4828938ba81caa9262456431eb2680613"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoWireLiveProbe.cs",
+      "bytes": 3498,
+      "sha256": "be8827c8a30e745745a2dddbc7ac4b79d20da7a29f47afbb1ae6c6f4e846cca0"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoWireLiveProbe.tscn",
+      "bytes": 180,
+      "sha256": "91fb246aa6c0050785d75160ecde2d02a3dbe48a6db2ff1bfca275feecd7da32"
+    },
+    {
+      "repositoryPath": "client/QA/ZhanmoWireWitness.cs",
+      "bytes": 13284,
+      "sha256": "8d10f4302ed1eb7437a5deeb9f95329c9b7f89745b342d053a70cdfe87ee0743"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/ActorView.SkillVisual.cs",
+      "bytes": 3002,
+      "sha256": "0777fd7fbedccba5f95d44b59b8df1fe77d0fce809120646da9161daa09184a3"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/ActorView.Zhanmo.cs",
+      "bytes": 4295,
+      "sha256": "c208aa958f502e6602a908a53328fc849ed9f57a0fafcf757c85cf08ab06d3fe"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/CombatTestVisualAdapter.Zhanmo.cs",
+      "bytes": 6336,
+      "sha256": "09d8e2c48684e8613e4ebe5a88eb47b67c9bcd37d69bc755dec85af1f5b583c2"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/CombatTestVisualAdapter.cs",
+      "bytes": 17676,
+      "sha256": "8cb7266a3b69a027144976d2bd07c32b450c91c6794ab469cacc1322cb59a478"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/LEVEL_TIMING_ROWS.json",
+      "bytes": 3351,
+      "sha256": "4cbad0f211c76c4aaf3a6fa55caa27f652e04a7f5ea5e870b8040ff4e87177c9"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/Original/act_j2_m1.anim.source",
+      "bytes": 407754,
+      "sha256": "b94fa07d8b3fba0421e86b5eae9fdbd44230cd78eebf54d78ce5eedd78685c5b"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/Original/act_j2_w1.anim.source",
+      "bytes": 405212,
+      "sha256": "e51e864057f5ebc49db4b37740d2ac6926495e6ad0a0dd1c3db8d92feea86a7c"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/VERIFIED_BINDINGS.json",
+      "bytes": 7664,
+      "sha256": "162440a539f5908278f42309ba2fdf76ab0b18f3276ec53b1b23b1d74b1f3682"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/animation-provenance.json",
+      "bytes": 3238,
+      "sha256": "b586d204fb65535e2a6cae8004ccdd7aa959e21d8eeba7e783a8700251c0d109"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/animation-source-tests.json",
+      "bytes": 476,
+      "sha256": "0c249b500bdfb1163607c662d951f280fa155c63135f5abdd1bdbf7c3c8ea680"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/zhanmo-m1.json",
+      "bytes": 200245,
+      "sha256": "7394ecd612ec97cfcc67164983a6bea8a643dfb82d9007acfc04bd0228c36ffc"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/Source/zhanmo-w1.json",
+      "bytes": 199101,
+      "sha256": "842a86820e4e94c822673d804b0cdc3e695b7a94465003918d24a8886f057884"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/ZhanmoPresentationClock.cs",
+      "bytes": 1030,
+      "sha256": "b82b1292fe2c9d8df7b4d889956d5d5963fa5cdaf09e4c26c754d26155f06ec1"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs",
+      "bytes": 9184,
+      "sha256": "898297e41d5de0c1f04e53f0a824b68a1e526ecbe91f54b74e8d5f8243b49bee"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/ZhanmoSourceData.cs",
+      "bytes": 7669,
+      "sha256": "3e84f7e6b6b529e78072268f8cfbbe671160b044f247135726e9ffa39c2367e2"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/ZhanmoTrailGeometry.cs",
+      "bytes": 7729,
+      "sha256": "96e5b20fea249c17b650305fead2059666bef2efd71a50db5d8f4c41f76eee1f"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/ZhanmoUnityVisuals.cs",
+      "bytes": 6589,
+      "sha256": "eb4b48b3e4efc67479c1e4d58506c7436d22c50a402b17d6214f4f416a7452c9"
+    },
+    {
+      "repositoryPath": "client/SkillVisual/Zhanmo/ZhanmoWeaponTrail.cs",
+      "bytes": 7575,
+      "sha256": "6797bfd3d07b4ca5fd4904b0310d6535b160d7e9a6ef3d4151c8e35f31b6f746"
+    },
+    {
+      "repositoryPath": "client/assets/skill_visual/zhanmo/dg_03_0.png",
+      "bytes": 5860,
+      "sha256": "7ab8441d97513e36d1d503225131448483c5ccf7648955cb699a62cdea18ae53"
+    },
+    {
+      "repositoryPath": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "bytes": 6300,
+      "sha256": "c948a265d0f004839516352b0fda2f5b92b55338ad92639a31cbb9571b711a32"
+    },
+    {
+      "repositoryPath": "tests/CombatTestLuohanJiayeHumanoid/LUOHAN_JIAYE_CONTRACT.json",
+      "bytes": 16371,
+      "sha256": "ce91651d5a6727d51d81e429b4918573fcf0d8eb581ed14422d7e3a6a2d014d3"
+    },
+    {
+      "repositoryPath": "tests/CombatTestZhanmo/NODES_CONTRACT.json",
+      "bytes": 4405,
+      "sha256": "cc5c14f8b2eb1f1abe437ccaa516a3a2d5a304bfa09a1c260642d54eff704874"
+    },
+    {
+      "repositoryPath": "tests/CombatTestZhanmo/test_nodes.py",
+      "bytes": 4871,
+      "sha256": "5186c12eb6951c8d4e8a8055efc36b41415cc91355f9b02c4c46b1e13d746a11"
+    },
+    {
+      "repositoryPath": "tests/CombatTestZhanmo/validate_nodes.py",
+      "bytes": 4325,
+      "sha256": "f1ae8871f03c9a09a3656b5fab169f485168720fd89b4cbbd28bc47ec70baaae"
+    },
+    {
+      "repositoryPath": "tests/ZhanmoLiveHost/Program.cs",
+      "bytes": 10307,
+      "sha256": "7529f585ac8da1a99f6290655f3f0034311e54bc864fa9f147d307534af8d006"
+    },
+    {
+      "repositoryPath": "tests/ZhanmoLiveHost/ZhanmoLiveHost.csproj",
+      "bytes": 517,
+      "sha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315"
+    },
+    {
+      "repositoryPath": "tools/export_zhanmo_visual.py",
+      "bytes": 18377,
+      "sha256": "c75e02797a5f5a84a41ac35fe2b350468bbc299dd203b4a14bff5ba8e8458c34"
+    },
+    {
+      "repositoryPath": "tools/test_zhanmo_wire_contract.py",
+      "bytes": 19529,
+      "sha256": "82ba78dc97eed5a18a7fd2b2dd2dba65322e046386d56a2e067d6e141741e16d"
+    },
+    {
+      "repositoryPath": "tools/zhanmo_wire_contract.py",
+      "bytes": 18682,
+      "sha256": "00c9e0ddb5a899059cfcddddf0ee6cf406da4df11751a66ffc123573c16066ed"
+    }
+  ],
+  "existingSourceDependency": {
+    "repositoryPath": "client/assets/audio/zmdf.ogg",
+    "bytes": 11681,
+    "sha256": "513f15b272be90b79e459858cd8db7f948ae6a5b4c0f39801fc270db2faceb00",
+    "alreadyPresentInBase": true
+  },
+  "sourceProvenance": [
+    "client/SkillVisual/Zhanmo/Source/VERIFIED_BINDINGS.json",
+    "client/SkillVisual/Zhanmo/Source/animation-provenance.json",
+    "client/SkillVisual/Zhanmo/Source/LEVEL_TIMING_ROWS.json"
+  ],
+  "sourceClockScope": "default original table timing; unavailable script.bin override not proved"
+}

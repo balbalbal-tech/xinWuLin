@@ -1,0 +1,192 @@
+{
+  "status": "source-only-schema-and-default-stage-verified",
+  "gsRoot": 24,
+  "gsChildren": [
+    160,
+    161
+  ],
+  "sourceClientId": 11036,
+  "iconId": 30045,
+  "worlddb": {
+    "path": "worlddb-original-recovery-20261012/accepted/worlddb.bin",
+    "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "castRows": 1231,
+    "spellInfoRows": 1851,
+    "unreadBytes": 0
+  },
+  "cast": {
+    "id": 11036,
+    "castName": "斩魔刀法",
+    "animIdChant": "act_j2",
+    "animIdGo": null,
+    "sfxReady": "sfx_sl_ty_dg|true|self|$youshou|1000|0.8|CasterRotation",
+    "sfxGo": "sfx_sl_skr1011|false|self",
+    "spellHurtSfx": "sfx_sl_skr1011|1",
+    "soundGo": "zmdf|0;zmdf|0;zmdf|0;zmdf|0",
+    "spellSoundCatalog": null,
+    "readyTime": 0,
+    "chantTime": 0,
+    "channelTime": 0,
+    "goTime": 1000,
+    "sfxMissile": null,
+    "sfxMissileHit": null,
+    "missileSoundGo": null
+  },
+  "verifiedSemantics": {
+    "readyDurationSeconds": 1,
+    "readyDelaySeconds": 0,
+    "readyScale": 0.8,
+    "readyFollow": true,
+    "readySocket": "$youshou",
+    "readyRotation": "parent rotation, local identity",
+    "audioStage": "Channel",
+    "audioPerBody": "one zmdf at zero delay; semicolon selects sizeId-1, not repeated sounds",
+    "hitSocket": "$hit/1",
+    "hitRotation": "world identity on spawn",
+    "hitRequires": "real nonzero combat-log damage",
+    "castFxKey": "sfx_sl_skr1011",
+    "hitFxKey": "sfx_sl_skr1011",
+    "noAutomaticHitSuffix": true,
+    "goTimeIsNotEstablishedImpactOffset": true
+  },
+  "spellInfo": {
+    "spellSpeedType": 2,
+    "originalAnimationSpeed": "1+(Unit.GetF32Value(12)+spellModifier.castSpeed)/100",
+    "spellLimitWeapons": 80,
+    "spellLimitCareers": 2,
+    "spellInterruptBys": 2,
+    "isCastMovable": true,
+    "isMountCastable": false,
+    "isCanCancel": false,
+    "isTargetNullable": false,
+    "isCheckCastDist": false,
+    "spellLevelScript": "skills/shaolin_sujia/ZhanMoDaoFa.lua"
+  },
+  "gaps": [
+    "Addressables key sfx_sl_skr1011 has not been proven to map to recovered sfx_sl_skr1011_hit.prefab",
+    "Unity skills/shaolin_sujia/ZhanMoDaoFa.lua or original script.bin needed to exclude runtime stagetime/castID overrides",
+    "GS24/160/161 level Lua formula and timing-unit execution remain unverified"
+  ],
+  "verification": "No SDK, compilation, gameplay execution or visual acceptance performed.",
+  "fullOriginalRows": "DECODED_ORIGINAL_ROWS.json",
+  "reproduce": "python -B combat-zhanmo-source-20261012/decode_zhanmo_sources.py",
+  "baseTiming": {
+    "source": "spell_level_info row spellID=spellLevelID=spellCastID=11036",
+    "stageTypeEnum": {
+      "Chant": 0,
+      "Channel": 1,
+      "Cast": 2,
+      "Cleanup": 3,
+      "Stop": 4
+    },
+    "stageDurationsMs": {
+      "Chant": 0,
+      "Channel": 666,
+      "Cast": 333,
+      "Cleanup": 0
+    },
+    "nominalCastStageOffsetMs": 666,
+    "nominalEndMs": 999,
+    "interpretation": "Arithmetic baseline from declared stage durations, not evidence of live-server message arrival or a universal fixed impact time. Original runtime uses level Lua and speed modifiers.",
+    "effectID": 109,
+    "effectType": {
+      "value": 2,
+      "name": "Attack"
+    },
+    "triggerStage": {
+      "value": 2,
+      "name": "Cast"
+    },
+    "triggerDelayMs": 0,
+    "effectiveDelayMs": 0,
+    "selectType": {
+      "value": 3,
+      "name": "Enemy"
+    },
+    "selectMode": {
+      "value": 2,
+      "name": "Sector"
+    },
+    "selectArgs": [
+      1.5,
+      90.0,
+      0.0,
+      0.0
+    ],
+    "selectNumber": 1,
+    "effectiveChance": 1.0,
+    "maximumCount": 1
+  },
+  "runtimeOverrideCaveat": {
+    "levelScript": "skills/shaolin_sujia/ZhanMoDaoFa.lua",
+    "stagetime": "SpellLevelArgs.cs:152-165 replaces all four stage values when Lua stagetime returns nonnull.",
+    "castIdentity": "SpellLevelArgs.cs:178-186 accepts Lua misc castID and rebinds sciInfo/smiInfo.",
+    "loader": "LuaMgr.cs:168 loads script.bin; current local input and pinned searched asset trees do not supply this script.",
+    "cannotClaim": "These database values cannot prove runtime level-specific stage times or castID without corresponding Lua results."
+  },
+  "codeSources": [
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/LuaMgr.cs",
+      "bytes": 7871,
+      "sha256": "af04f08293330658fbd5630a16fc2547a4d45944205dab5b8bc5945fa9d17593",
+      "gitBlob": "520f26b4b60ff229488a9f5e25bb00b024eb3540",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LuaMgr.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellDef.cs",
+      "bytes": 2476,
+      "sha256": "fb17d510f93ec2a8b7d3280de6a901064f1957fccf71fc0a93fd6ad82c0c7a0e",
+      "gitBlob": "1f93bb1f13c9893056b0305c6cf03a57999e8a89",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellDef.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellEffectType.cs",
+      "bytes": 1161,
+      "sha256": "a8e5be35566ecf747a452d0115f90608b5c1cecb64e1476aa42d8a71321db778",
+      "gitBlob": "980ac923a494df045734cb03e1f73b5b57d66664",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellEffectType.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellLevelArgs.cs",
+      "bytes": 14269,
+      "sha256": "811de4f0a9dc9005bd450433ad2ba8b0275051efe5db1d2383bf98400cd1c9ee",
+      "gitBlob": "f0e1933590af99196c75c37d5cb74e1e993adf62",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelArgs.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellLevelEffectInfo.cs",
+      "bytes": 6596,
+      "sha256": "36833162dab8f0fa80d65ed301d7a261df3da2f8d17112a24dcd5e3a957b4b91",
+      "gitBlob": "8acc34be04a17b9c62f37cf75e457b521da1193a",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelEffectInfo.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellLevelInfo.cs",
+      "bytes": 5574,
+      "sha256": "346c40607ffde3210f6c8f7925f63855b0aceb17bcb69ad05a51716792f94fdc",
+      "gitBlob": "5372de4c2cba0cb665766a7202dd0c6f93cc9cd8",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellLevelInfo.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellSelectMode.cs",
+      "bytes": 79,
+      "sha256": "8d146407c9d142a57c2d7777038340ed0ca209ca37d04047c2b0dd53d67a2121",
+      "gitBlob": "723a86c1cb172d6827b713b2e7cf8179b29810a9",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellSelectMode.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellSelectType.cs",
+      "bytes": 258,
+      "sha256": "a6a2654c988ab7e1938836d6e577a0427c760c3f3e2985c54b56981934f2cf71",
+      "gitBlob": "e1bcbabceba49887f8f1b2b51d3ac4e4abf0ed59",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellSelectType.cs"
+    },
+    {
+      "path": "combat-zhanmo-source-20261012/original/jian2Code/SpellState.cs",
+      "bytes": 6124,
+      "sha256": "e182ed06231afa520a56705690288f907203772fc77b753bb75bcc6ef9262394",
+      "gitBlob": "b001c568ca526c4edd63f8081a09316660c0fc59",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellState.cs"
+    }
+  ]
+}

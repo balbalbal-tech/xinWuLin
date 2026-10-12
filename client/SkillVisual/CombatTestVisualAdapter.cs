@@ -11,6 +11,8 @@ internal sealed record CombatTestVisualResult(CombatTestVisualBatch Receipt, boo
     // CastPlayed means the exact sampler was started, not that its full duration
     // was shown. This distinguishes a same-receipt terminal caster interruption.
     internal bool CasterCastRetired { get; init; }
+    internal bool FeedbackDeferred { get; init; }
+    internal long PresentationOwner { get; init; }
     internal bool DamageTextShown { get; init; }
     internal bool MissTextShown { get; init; }
     internal string TargetFeedbackDiagnostic { get; init; } = "not_consumed";
@@ -42,9 +44,9 @@ internal partial class CombatTestVisualAdapter : Node
     internal int MissTextCount => _targetFeedback?.MissTextCount ?? 0;
     internal int ActiveFeedbackTextCount => _targetFeedback?.ActiveTextCount ?? 0;
     internal int CasterDeathRetireCount { get; private set; }
-    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0) + (_wenshu?.HitSoundCount ?? 0);
+    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0) + (_wenshu?.HitSoundCount ?? 0) + (_zhanmo?.SoundCount ?? 0);
     internal bool AutomaticAdvance { get; set; } = true;
-    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0);
+    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0) + (_zhanmo?.ActiveNodeCount ?? 0);
 
     internal static bool KnownImpactTarget(string modelPath) => modelPath is
         "res://assets/characters/monster_10025.gltf" or "res://assets/characters/monster_10001.gltf";
@@ -52,6 +54,7 @@ internal partial class CombatTestVisualAdapter : Node
         skillId == 39 ? WenshuImpactTargets.Supports(modelPath) :
         KnownImpactTarget(modelPath) || (skillId is 35 or 36) && modelPath == HumanoidImpactTargets.Model;
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
+        skillId == 24 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel) ? "original_zhanmo_chant_ready_channel_go_hit_unbound" : "original_caster_unbound") :
         skillId is not (35 or 36 or 39) ? "original_skill_unbound" :
         casterModel != TrainingAssets.Model ? "original_caster_unbound" :
         KnownImpactTargetForSkill(skillId,targetModel) ? "original_cast_and_whitelisted_impact" : "original_cast_only_target_impact_unbound";
@@ -94,7 +97,7 @@ internal partial class CombatTestVisualAdapter : Node
             // Impact attaches while the current target is still alive. Only
             // afterward may the independent target event select its death clip.
             // Missing/throwing caster assets must not suppress this Saved result.
-            if (admitted)
+            if (admitted && visual?.FeedbackDeferred != true)
             {
                 try { feedback = _targetFeedback?.Play(batch, target, targetGeneration); }
                 catch (Exception error) { feedbackFailure = "target_feedback_failed:" + error.GetType().Name; }
@@ -137,6 +140,8 @@ internal partial class CombatTestVisualAdapter : Node
             return Finish(false, false, false, false, none, "same_generation_actor_replaced");
         _caster = caster; _targets[(batch.TargetId, targetGeneration)] = target;
         admitted = true; // common identity/once gates passed before any skill-specific capability
+        FlushPendingZhanmo();
+        if (batch.SkillId == 24) return PlayZhanmo(batch, caster, target, targetGeneration);
         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
         int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
         if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || batch.ExecutionKind != "test-proxy-single-impact"))
@@ -236,6 +241,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void RetireTarget(long id, int generation)
     {
+        RetireZhanmoTarget(id, generation);
         _targetFeedback?.RetireTarget(id, generation);
         if (!_targets.Remove((id, generation), out var target)) return;
         _luohan?.Despawn(target); _jiaye?.Despawn(target);
@@ -244,6 +250,8 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void Invalidate()
     {
+        _pendingZhanmo = null;
+        if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
         _targetFeedback?.Invalidate();
         _luohan?.Invalidate(); _jiaye?.Invalidate(); _binding = null; _combatEpoch = "";
         _wenshu?.Retire(_wenshuOrdinal); _wenshuOrdinal=0; _wenshuTarget=null;
@@ -256,7 +264,7 @@ internal partial class CombatTestVisualAdapter : Node
     {
         if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
         if (_binding is null) return;
-        try { _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
+        try { if (_zhanmo is { Active: true }) _zhanmo.Advance(_zhanmo.CastOwner, delta); _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
         catch (Exception error)
         {
             // An original FX failure retires that presentation layer only.
@@ -266,6 +274,7 @@ internal partial class CombatTestVisualAdapter : Node
             if (_jiaye is not null && GodotObject.IsInstanceValid(_jiaye)) _jiaye.Invalidate();
             if (_wenshu is not null && GodotObject.IsInstanceValid(_wenshu)) _wenshu.Retire(_wenshuOrdinal);
             _wenshuOrdinal=0; _wenshuTarget=null;
+            if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
             Diagnostic = "original_visual_tick_retired:" + error.GetType().Name + ":" + error.Message;
         }
     }

@@ -1,0 +1,105 @@
+using Godot;
+using Jianxia2.Client.Business;
+using Jianxia2.Client.World;
+using Jianxia2.Client.SkillVisual.Zhanmo;
+
+namespace Jianxia2.Client.SkillVisual;
+
+internal partial class CombatTestVisualAdapter
+{
+    private ZhanmoUnityVisuals? _zhanmo;
+    private PendingZhanmo? _pendingZhanmo;
+    internal event Action<CombatTestVisualResult>? DeferredPresentationCompleted;
+    internal event Action? PresentationHoldChanged;
+    private sealed record PendingZhanmo(long Owner, CombatTestVisualBatch Batch, ActorView Caster, ActorView Target,
+        int TargetGeneration, Node TargetParent, CombatTestVisualResult Initial);
+    internal bool ZhanmoFeedbackPending => _pendingZhanmo is not null;
+
+    internal bool HoldsZhanmoLife(CombatTestMonsterFrame frame, CombatTestMonsterPresentation monster, ActorView actor)
+    {
+        var p = _pendingZhanmo;
+        return p is not null && p.Batch.TargetDied && !monster.Alive &&
+            _binding == frame.Binding && p.Batch.Binding == frame.Binding &&
+            _combatEpoch == frame.CombatEpoch && p.Batch.CombatEpoch == frame.CombatEpoch &&
+            frame.LastEventId >= p.Batch.LastEventId && p.Batch.TargetId == monster.EntityId &&
+            p.TargetGeneration == monster.Generation && ReferenceEquals(p.Target, actor) &&
+            actor.EntityId == monster.EntityId && actor.ModelPath == monster.ModelPath &&
+            Valid(actor) && actor.GetParent() == p.TargetParent && _zhanmo is { Active: true, CastDue: false } &&
+            _zhanmo.CastOwner == p.Owner;
+    }
+    private CombatTestVisualResult PlayZhanmo(CombatTestVisualBatch batch, ActorView caster, ActorView target, int generation)
+    {
+        const string coverage = "original_zhanmo_chant_ready_channel_go_hit_unbound";
+        if (batch.SourceClientSkillId != 11036 || batch.ExecutionKind != "test-proxy-single-impact")
+            return new(batch, false, false, false, false, "original_source_mapping_unbound", "original_gs_client_skill_mapping_mismatch");
+        if (!ZhanmoUnityVisuals.Supports(caster.ModelPath) || caster.Dead || target.Dead)
+            return new(batch, false, false, false, false, "original_caster_unbound", "original_cast_actor_unavailable");
+        _zhanmo ??= new ZhanmoUnityVisuals();
+        if (!GodotObject.IsInstanceValid(_zhanmo) || _zhanmo.IsQueuedForDeletion())
+            return new(batch, false, false, false, false, coverage, "zhanmo_layer_retired");
+        if (_zhanmo.GetParent() is null) AddChild(_zhanmo);
+        long owner = checked(++_localCast);
+        caster.FacePoint(target.Position);
+        if (!_zhanmo.Begin(owner, caster, target, CompleteZhanmoCastPoint, RetiredZhanmo))
+            return new(batch, false, false, false, false, coverage, _zhanmo.Diagnostic);
+        ChantCount++;
+        if (batch.Events.Any(e => e.Kind == "PlayerDeath" && e.PlayerHpAfter == 0))
+        {
+            _zhanmo.Retire(owner); CasterDeathRetireCount++;
+            return new(batch, true, false, false, false, coverage, "zhanmo_terminal_caster_feedback_immediate")
+                { CasterCastRetired = true, PresentationOwner = owner };
+        }
+        var result = new CombatTestVisualResult(batch, true, false, false, false, coverage, _zhanmo.Diagnostic)
+        { FeedbackDeferred = true, PresentationOwner = owner };
+        _pendingZhanmo = new(owner, batch, caster, target, generation, target.GetParent(), result);
+        return result;
+    }
+    private void CompleteZhanmoCastPoint(long owner)
+    {
+        if (_pendingZhanmo is not { } pending || pending.Owner != owner) return;
+        _pendingZhanmo = null; // one attempt, including unavailable/retired native resources
+        CombatTestTargetFeedbackResult? feedback = null;
+        string why = "zhanmo_target_retired_before_cast_point";
+        if (_binding == pending.Batch.Binding && _combatEpoch == pending.Batch.CombatEpoch &&
+            Valid(pending.Target) && pending.Target.GetParent() == pending.TargetParent &&
+            _targets.TryGetValue((pending.Batch.TargetId, pending.TargetGeneration), out var current) && ReferenceEquals(current, pending.Target))
+        {
+            try { feedback = _targetFeedback?.Play(pending.Batch, pending.Target, pending.TargetGeneration); }
+            catch (Exception error) { why = "zhanmo_target_feedback_failed:" + error.GetType().Name; }
+        }
+        if (feedback?.HurtPlayed == true) HurtCount++;
+        if (feedback?.DeathPlayed == true) DeathCount++;
+        var result = pending.Initial with {
+            TargetReactionPlayed = feedback?.HurtPlayed ?? false, TargetDeathPlayed = feedback?.DeathPlayed ?? false,
+            DamageTextShown = feedback?.DamageTextShown ?? false, MissTextShown = feedback?.MissTextShown ?? false,
+            TargetFeedbackDiagnostic = feedback?.Diagnostic ?? why, FeedbackDeferred = false,
+            Diagnostic = "zhanmo_default_cast_point;go_hit_addressable_unbound" };
+        Diagnostic = result.Diagnostic;
+        DeferredPresentationCompleted?.Invoke(result);
+        PresentationHoldChanged?.Invoke();
+    }
+    private void RetiredZhanmo(long owner)
+    {
+        if (_pendingZhanmo is not { } pending || pending.Owner != owner) return;
+        // The state remains authoritative. Retirement discards this visual
+        // schedule; the owning view immediately reconciles the terminal pose.
+        _pendingZhanmo = null;
+        Diagnostic = "zhanmo_owner_retired_before_default_cast";
+        DeferredPresentationCompleted?.Invoke(pending.Initial with { FeedbackDeferred = false,
+            Diagnostic = Diagnostic, TargetFeedbackDiagnostic = "presentation_cancelled_canonical_retained" });
+        PresentationHoldChanged?.Invoke();
+    }
+    private void FlushPendingZhanmo()
+    {
+        // A newer admitted cast supersedes the prior actor presentation. It is
+        // cancellation, never an invented early original Cast point. Retire's
+        // callback releases the exact pose hold and the view reconciles its
+        // already-authoritative terminal state immediately.
+        if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
+    }
+    private void RetireZhanmoTarget(long id, int generation)
+    {
+        if (_pendingZhanmo is { } p && p.Batch.TargetId == id && p.TargetGeneration == generation)
+            _zhanmo?.Retire(p.Owner);
+    }
+}

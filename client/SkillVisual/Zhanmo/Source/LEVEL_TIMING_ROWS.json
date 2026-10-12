@@ -1,0 +1,117 @@
+{
+  "spell_level_effect_info": {
+    "validation": {
+      "compression": "deflate",
+      "decodedBytes": 282582,
+      "decodedSha256": "e37ea39b7bcc443225357b11224c19d889b7fa8c2a87458a815285e93e890504",
+      "declaredRows": 3130,
+      "decodedRows": 3130,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    "blockStoredSha256": "10501650a482d565d67de80e8c003d05dbafc96d231c3c7befd4d5b684938d41",
+    "rows": [
+      {
+        "spellLevelEffectID": 109,
+        "spellID": 11036,
+        "spellLevelID": 11036,
+        "spellEffectSfx": null,
+        "spellEffectFlags": {
+          "isResumable": false,
+          "isDeadResumable": false,
+          "isSync2Client": true,
+          "isSync2AllClient": true,
+          "isPausable": false,
+          "isTargetDeadable": false,
+          "isExcludeCaster": false,
+          "isOnlyCreature": false,
+          "isOverlayTime": false,
+          "isOfflineRemove": false,
+          "isSubSkillDisable": false,
+          "isOutAttack": true,
+          "isReferActive": false,
+          "isReferSpell": false,
+          "isPassiveReq": false,
+          "isMissile": false,
+          "isDtor": false
+        },
+        "spellEffectIconId": 0,
+        "spellEffectFuncType": 0,
+        "spellStageTrigger": 2,
+        "spellDelayTrigger": 0,
+        "spellSelectType": 3,
+        "spellSelectMode": 2,
+        "spellSelectArgs": [
+          1.5,
+          90.0,
+          0.0,
+          0.0
+        ],
+        "spellSelectNumber": 1,
+        "spellDelayEffective": 0,
+        "spellEffectiveChance": 1.0,
+        "spellEffectMaxCount": 1,
+        "spellEffectInterrupts": 0,
+        "spellEffectLabels": 0,
+        "spellEffectStyle": 0,
+        "spellEffectType": 2,
+        "spellEffectArgs": "1",
+        "spellEffectDescArgs": null
+      }
+    ]
+  },
+  "spell_level_info": {
+    "validation": {
+      "compression": "deflate",
+      "decodedBytes": 252285,
+      "decodedSha256": "3f1c2866a1c4de15d76405156de8b30401272c22ba49ee97f046b0e6644b3fe8",
+      "declaredRows": 1865,
+      "decodedRows": 1865,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    "blockStoredSha256": "b15dce4c1035e3bd392ab38d522c093594ef74381100879219b33e8b806f6760",
+    "rows": [
+      {
+        "spellLevelID": 11036,
+        "spellID": 11036,
+        "spellCastID": 11036,
+        "spellLimitLevel": 10,
+        "spellCastDistMin": 0.0,
+        "spellCastDistMax": 1.0,
+        "spellCastAngleLeft": 0.0,
+        "spellCastAngleRight": 0.0,
+        "spellStageTime": [
+          0,
+          666,
+          333,
+          0
+        ],
+        "spellPassiveArgs": null,
+        "spellPassiveChance": 0.0,
+        "spellPassiveInterval": 0,
+        "spellEvalScore": 0,
+        "spellCostHP": 0,
+        "spellCostHPPct": 0.0,
+        "spellCostMP": 0,
+        "spellCostMPPct": 0.0,
+        "spellCostMPPK": 0,
+        "spellCostMPPctPK": 0.0,
+        "spellCostBuffID": 0,
+        "spellCostBuffEIdx": 0,
+        "spellCostBuffNum": 0,
+        "spellCostItemID": 0,
+        "spellCostItemType": null,
+        "spellCostItemNum": 0,
+        "spellCostBattlePoint": 0,
+        "spellCostShaQiPoint": 0,
+        "spellCostJuQiPoint": 0,
+        "spellCostTiLiPoint": 0,
+        "spellCDCount": 0,
+        "spellCDTime": 0,
+        "spellGroupCDTime": 0,
+        "spellDetailArgs": null
+      }
+    ]
+  }
+}

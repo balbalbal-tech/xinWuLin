@@ -36,6 +36,32 @@ public partial class LuohanJiayeHumanoidProbe : Node3D
         internal CombatTestViewBinding Binding=null!;
         internal CombatTestState State=null!;
         internal bool Closed;
+        internal AudioStart? Audio;
+    }
+    // Captured synchronously from this cast's real player, before any evidence I/O.
+    private sealed class AudioStart
+    {
+        internal AudioStreamPlayer Player=null!;
+        internal AudioStream? Stream;
+        internal bool Playing,Finished;
+        internal float Pitch,Volume;
+        internal string Bus="";
+        internal int Count;
+        internal double? Length;
+    }
+    private sealed record ExpectedSound(string Path,string Sha256,double Length);
+    private ExpectedSound ReadExpectedSound()
+    {
+        byte[] bytes=ReadBounded(ProjectSettings.GlobalizePath("res://"+SoundPath),20000);
+        using var expected=AudioStreamOggVorbis.LoadFromBuffer(bytes)??throw new InvalidDataException("expected_original_ogg_decode");
+        return new(SoundPath,Hash(bytes),expected.GetLength());
+    }
+    private static AudioStart CaptureAudioStart(AudioStreamPlayer sound,int count)
+    {
+        var start=new AudioStart{Player=sound,Stream=sound.Stream,Playing=sound.Playing,
+            Pitch=sound.PitchScale,Volume=sound.VolumeDb,Bus=sound.Bus.ToString(),Count=count,Length=sound.Stream?.GetLength()};
+        sound.Finished+=()=>start.Finished=true;
+        return start;
     }
     private static IEnumerable<Node> Nodes(Node root)
     {yield return root;foreach(Node child in root.GetChildren())foreach(var n in Nodes(child))yield return n;}
@@ -149,7 +175,9 @@ public partial class LuohanJiayeHumanoidProbe : Node3D
         var context=CombatTestLearnedExecutionContext.Capture(s.State,_movement.Session,_skills,_skill)??throw new InvalidDataException("actual_page_context");
         if(!s.Receipts.TryConsume(s.Binding,op.Reply,op.Request,context,out var batch))throw new InvalidDataException("strict_receipt:"+s.Receipts.Diagnostic);
         int displayedGeneration=s.State.Combat!.Monsters.Single(m=>m.EntityId==s.Target.EntityId).Generation;
-        var result=s.Adapter.Play(batch,s.Caster,s.State.Generation,s.Target,displayedGeneration);s.State=op.Reply.State!;
+        var result=s.Adapter.Play(batch,s.Caster,s.State.Generation,s.Target,displayedGeneration);
+        var sound=Sounds(Module(s)).SingleOrDefault();s.Audio=sound is null?null:CaptureAudioStart(sound,s.Adapter.HitSoundCount);
+        s.State=op.Reply.State!;
         var row=s.State.Combat!.Monsters.Single(m=>m.EntityId==s.Target.EntityId);s.Target.UpdateState(s.Target.Position,false,row.Hp==0,true);Observe("receipt",s,result);return result;
     }
     private void Observe(string phase,Stage s,CombatTestVisualResult? r=null)
@@ -162,28 +190,31 @@ public partial class LuohanJiayeHumanoidProbe : Node3D
             impactOwnSocket=impact is not null&&ReferenceEquals(impact.GetParent(),socket),socketPath=SocketPath,socketPosition=socket is null?null:V(socket.Position),socketParent=socket?.GetParent()?.Name.ToString(),
             casterInstance=s.Caster.GetInstanceId().ToString(),casterModel=s.Caster.ModelPath,targetInstance=s.Target.GetInstanceId().ToString(),targetModel=s.Target.ModelPath,targetId=s.Target.EntityId,targetDead=s.Target.Dead,targetClip=s.Target.CurrentClip});Checkpoint(phase);
     }
-    private void OriginalSound(Stage s)
+    private void OriginalSound(Stage s,ExpectedSound expected)
     {
-        var sound=Sounds(Module(s)).Single();byte[] bytes=ReadBounded(ProjectSettings.GlobalizePath("res://"+SoundPath),20000);using var expected=AudioStreamOggVorbis.LoadFromBuffer(bytes)??throw new InvalidDataException("expected_original_ogg_decode");
-        _observations.Add(new{group=_group,phase="original_audio",path=SoundPath,sha256=Hash(bytes),length=expected.GetLength(),actualLength=sound.Stream?.GetLength(),playing=sound.Playing});Checkpoint("original_audio");
-        Check(sound.Stream is AudioStreamOggVorbis{Loop:false}&&sound.Playing&&sound.Stream.GetLength()>0&&Math.Abs(sound.Stream.GetLength()-expected.GetLength())<.000001&&sound.PitchScale==1&&sound.VolumeDb==0&&sound.Bus=="Master"&&s.Adapter.HitSoundCount==1,"original_ogg_started_once");
+        var start=s.Audio??throw new InvalidDataException("same_cast_audio_start_required");
+        if(!ReferenceEquals(start.Player,Sounds(Module(s)).Single())||!ReferenceEquals(start.Stream,start.Player.Stream))
+            throw new InvalidDataException("same_cast_audio_identity_required");
+        // This row describes the real Play-return snapshot, not a later Playing read.
+        _observations.Add(new{group=_group,phase="original_audio",path=expected.Path,sha256=expected.Sha256,length=expected.Length,actualLength=start.Length,playing=start.Playing});Checkpoint("original_audio");
+        Check(start.Stream is AudioStreamOggVorbis{Loop:false}&&start.Playing&&start.Length is double length&&length>0&&Math.Abs(length-expected.Length)<.000001&&start.Pitch==1&&start.Volume==0&&start.Bus=="Master"&&start.Count==1,"original_ogg_started_once");
     }
     private async Task Hit(bool lethal)
     {
-        var s=NewStage();var socket=s.Target.ResolveSourceSocket(SocketPath)!;
+        var s=NewStage();var socket=s.Target.ResolveSourceSocket(SocketPath)!;var expectedSound=ReadExpectedSound();
         Check(s.Caster.ModelPath==TrainingAssets.Model&&s.Caster.SourceMeshCount>0&&s.Target.ModelPath==HumanoidImpactTargets.Model&&s.Target.SourceMeshCount>0&&socket.Position.DistanceTo(_skill==35?Vector3.Zero:new(0,.642f,0))<.00001f&&socket.GetParent()?.Name=="$hit","actual_male_human_original_socket");
         var r=Deliver(s,Cast(s,lethal:lethal));var impact=Impact(s)!;var sampler=Animation(s)!;
         Check(r.CastPlayed&&r.ImpactPlayed&&r.DamageTextShown&&r.TargetReactionPlayed==!lethal&&r.TargetDeathPlayed==lethal&&s.Target.Dead==lethal,"strict_saved_layers_started");
         Check(Tracks(sampler)==123&&ReferenceEquals(impact.GetParent(),socket)&&impact.Position==Vector3.Zero&&impact.GlobalBasis.IsEqualApprox(Basis.Identity)&&Placement(impact)==(_skill==35?LuohanImpactPlacement.HumanoidId:JiayeImpactPlacement.HumanoidId),"own_123_tracks_original_socket_zero_offset");
-        OriginalSound(s);
+        OriginalSound(s,expectedSound);
         var a=Arm(s.Target);var c=Arm(s.Caster);var start=a.Skeleton.GetBonePoseRotation(a.Bone);var castStart=c.Skeleton.GetBonePoseRotation(c.Bone);
-        double? impactEnd=null,chantEnd=null;bool soundDone=false;int particles=Particles(impact);var sound=Sounds(Module(s)).Single();
-        impact.TreeExiting+=()=>impactEnd=Age(impact);sampler.TreeExiting+=()=>chantEnd=Age(sampler);sound.Finished+=()=>soundDone=true;
+        double? impactEnd=null,chantEnd=null;int particles=Particles(impact);var audioStart=s.Audio??throw new InvalidDataException("audio_start_missing");
+        impact.TreeExiting+=()=>impactEnd=Age(impact);sampler.TreeExiting+=()=>chantEnd=Age(sampler);
         await Wait(.17);var middle=a.Skeleton.GetBonePoseRotation(a.Bone);var castMiddle=c.Skeleton.GetBonePoseRotation(c.Bone);
         Check(start!=middle&&castStart!=castMiddle&&Live(impact)&&!Finished(impact)&&Age(impact)>0&&s.Adapter.ActiveFeedbackTextCount>0&&(!lethal||s.Target.CurrentClip=="death"),"actual_weighted_poses_move_and_impact_survives");
         await Wait(1.65);
-        _observations.Add(new{group=_group,phase="natural_tail",impactEnd,chantEnd,soundDone,particles,start=Q(start),middle=Q(middle),castStart=Q(castStart),castMiddle=Q(castMiddle),activeVisual=s.Adapter.ActiveVisualCount,activeSound=Sounds(Module(s)).Length,activeText=s.Adapter.ActiveFeedbackTextCount,targetDead=s.Target.Dead,targetClip=s.Target.CurrentClip});Checkpoint("natural_tail");
-        Check(particles==(_skill==35?8:6)&&impactEnd>=1.5&&chantEnd>=ClipDuration&&soundDone&&s.Adapter.ActiveVisualCount==0&&Sounds(Module(s)).Length==0&&s.Adapter.ActiveFeedbackTextCount==0&&s.Target.CurrentClip==(lethal?"death":"idle"),"natural_original_tails_and_feedback_retire");
+        _observations.Add(new{group=_group,phase="natural_tail",impactEnd,chantEnd,soundDone=audioStart.Finished,particles,start=Q(start),middle=Q(middle),castStart=Q(castStart),castMiddle=Q(castMiddle),activeVisual=s.Adapter.ActiveVisualCount,activeSound=Sounds(Module(s)).Length,activeText=s.Adapter.ActiveFeedbackTextCount,targetDead=s.Target.Dead,targetClip=s.Target.CurrentClip});Checkpoint("natural_tail");
+        Check(particles==(_skill==35?8:6)&&impactEnd>=1.5&&chantEnd>=ClipDuration&&audioStart.Finished&&s.Adapter.ActiveVisualCount==0&&Sounds(Module(s)).Length==0&&s.Adapter.ActiveFeedbackTextCount==0&&s.Target.CurrentClip==(lethal?"death":"idle"),"natural_original_tails_and_feedback_retire");
     }
     private async Task Miss()
     {
@@ -224,11 +255,11 @@ public partial class LuohanJiayeHumanoidProbe : Node3D
     }
     private async Task RabbitRegression()
     {
-        var s=NewStage(id:Rabbit);var socket=s.Target.ResolveSourceSocket(SocketPath)!;var r=Deliver(s,Cast(s));var impact=Impact(s)!;
+        var s=NewStage(id:Rabbit);var socket=s.Target.ResolveSourceSocket(SocketPath)!;var expectedSound=ReadExpectedSound();var r=Deliver(s,Cast(s));var impact=Impact(s)!;
         Check(r.CastPlayed&&r.ImpactPlayed&&r.TargetReactionPlayed&&r.DamageTextShown&&s.Target.ModelPath==NoviceHuntingAssets.Model,"real_rabbit_original_adapter_hit");
         Vector3 expected=_skill==35?new(-.7100001f,-.37f,.050000012f):new(0,-.30000004f,.208f);
         Check(Placement(impact)==(_skill==35?LuohanImpactPlacement.RabbitId:JiayeImpactPlacement.RabbitId)&&impact.Position.DistanceTo(expected)<.000001f&&ReferenceEquals(impact.GetParent(),socket)&&socket.Position.DistanceTo(_skill==35?new(0,.0076f,-.0255f):new(0,.0394f,0))<.00001f,"independent_original_rabbit_placement_preserved");
-        OriginalSound(s);await Wait(1.8);Observe("rabbit_tail",s);Check(s.Adapter.ActiveVisualCount==0&&Sounds(Module(s)).Length==0&&s.Adapter.ActiveFeedbackTextCount==0,"rabbit_natural_retirement");
+        OriginalSound(s,expectedSound);await Wait(1.8);Observe("rabbit_tail",s);Check(s.Adapter.ActiveVisualCount==0&&Sounds(Module(s)).Length==0&&s.Adapter.ActiveFeedbackTextCount==0,"rabbit_natural_retirement");
     }
     private async Task FemaleBoundary()
     {

@@ -1,0 +1,116 @@
+using Godot;
+using System.Text.Json;
+using Jianxia2.Client.World;
+
+namespace Jianxia2.Client.SkillVisual.Zhanmo;
+
+/// <summary>Exact original act_j2 body clips. Database stage defaults are evidence,
+/// not an authority for GS damage, network arrivals, Lua overrides, or cast speed.</summary>
+public sealed class ZhanmoSourceData
+{
+    public const string Root = "SkillVisual/Zhanmo/Source/";
+    public const string MaleClipName = "act_j2_m1", FemaleClipName = "act_j2_w1";
+    public const string MaleModelPath = "res://assets/characters/player_unity_1011.gltf";
+    public const string FemaleModelPath = "res://assets/characters/player_unity_10212.gltf";
+    public const int SourceSpellId = 11036, GsRootId = 24;
+    public const double KeyExtent = 1, SerializedClipStopTime = 1;
+    public const int DefaultChantMs = 0, DefaultChannelMs = 666, DefaultCastMs = 333, DefaultCleanupMs = 0;
+    public const int DefaultNominalCastOffsetMs = 666, DefaultNominalEndMs = 999;
+    public const bool RuntimeStageOverrideVerified = false;
+
+    public sealed record Track(string Path, string Kind, UnitySourceCurve[] Components, JsonElement Original)
+    {
+        public string BoneName => Path.Split('/')[^1];
+        public Vector3 Vector(double time)
+        {
+            var value = new Vector3((float)Components[0].Sample(time), (float)Components[1].Sample(time), (float)Components[2].Sample(time));
+            if (!value.IsFinite()) throw new InvalidDataException("zhanmo_sample_vector");
+            return value;
+        }
+        public Quaternion Rotation(double time)
+        {
+            var value = new Quaternion(-(float)Components[0].Sample(time), -(float)Components[1].Sample(time), (float)Components[2].Sample(time), (float)Components[3].Sample(time));
+            if (!value.IsFinite() || value.LengthSquared() < 1e-12f) throw new InvalidDataException("zhanmo_sample_rotation");
+            return value.Normalized();
+        }
+    }
+
+    public int AppearanceId { get; }
+    public int UnitySizeId { get; }
+    public string Gender { get; }
+    public string ClipName { get; }
+    public string ModelPath { get; }
+    public string SkeletonName { get; }
+    public IReadOnlyList<Track> Tracks { get; }
+    public JsonElement OriginalClipSettings { get; }
+
+    public static bool SupportsAppearance(int appearanceId) => appearanceId is 1011 or 10212;
+    public static string ModelPathFor(int appearanceId) => appearanceId switch
+    { 1011 => MaleModelPath, 10212 => FemaleModelPath, _ => throw new ArgumentOutOfRangeException(nameof(appearanceId)) };
+
+    private ZhanmoSourceData(JsonElement root, int appearanceId)
+    {
+        if (!SupportsAppearance(appearanceId)) throw new ArgumentOutOfRangeException(nameof(appearanceId));
+        AppearanceId = appearanceId;
+        UnitySizeId = appearanceId == 1011 ? 1 : 2;
+        Gender = appearanceId == 1011 ? "male" : "female";
+        ClipName = appearanceId == 1011 ? MaleClipName : FemaleClipName;
+        ModelPath = ModelPathFor(appearanceId);
+        SkeletonName = appearanceId == 1011 ? "skeleton_m1" : "skeleton_w1";
+        if (root.GetProperty("Version").GetInt32() != 1 || root.GetProperty("UnitySpellId").GetInt32() != SourceSpellId ||
+            root.GetProperty("GsRootId").GetInt32() != GsRootId || root.GetProperty("AppearanceId").GetInt32() != AppearanceId ||
+            root.GetProperty("UnitySizeId").GetInt32() != UnitySizeId || root.GetProperty("Gender").GetString() != Gender ||
+            root.GetProperty("Clip").GetString() != ClipName || root.GetProperty("ModelPath").GetString() != ModelPath ||
+            root.GetProperty("SkeletonName").GetString() != SkeletonName || root.GetProperty("ClipKeyExtent").GetDouble() != KeyExtent ||
+            root.GetProperty("SerializedClipStopTime").GetDouble() != SerializedClipStopTime || root.GetProperty("RuntimeStageOverrideVerified").GetBoolean())
+            throw new InvalidDataException("zhanmo_profile_identity");
+        if (!root.GetProperty("DefaultStageDurationsMs").EnumerateArray().Select(v => v.GetInt32()).SequenceEqual(new[] { 0, 666, 333, 0 }) ||
+            root.GetProperty("DefaultNominalCastOffsetMs").GetInt32() != DefaultNominalCastOffsetMs ||
+            root.GetProperty("DefaultNominalEndMs").GetInt32() != DefaultNominalEndMs)
+            throw new InvalidDataException("zhanmo_default_stage_evidence");
+        OriginalClipSettings = root.GetProperty("OriginalClipSettings").Clone();
+        if (OriginalClipSettings.GetProperty("m_StartTime").GetDouble() != 0 ||
+            OriginalClipSettings.GetProperty("m_StopTime").GetDouble() != SerializedClipStopTime ||
+            OriginalClipSettings.GetProperty("m_LoopTime").GetInt32() != 0 || root.GetProperty("OriginalEvents").GetArrayLength() != 0)
+            throw new InvalidDataException("zhanmo_clip_settings");
+        Tracks = root.GetProperty("Tracks").EnumerateArray().Select(ReadTrack).ToArray();
+        if (Tracks.Count != 123 || Tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != 123 ||
+            Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != 123 || Tracks.Select(t => t.Path).Distinct().Count() != 41 ||
+            Tracks.GroupBy(t => t.Path).Any(g => !g.Select(t => t.Kind).OrderBy(k => k).SequenceEqual(new[] { "Position", "Rotation", "Scale" })))
+            throw new InvalidDataException("zhanmo_track_coverage");
+        var times = Tracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
+        if (times.Min() != 0 || times.Max() != KeyExtent) throw new InvalidDataException("zhanmo_clip_extent");
+    }
+
+    private static Track ReadTrack(JsonElement value)
+    {
+        string path = value.GetProperty("Path").GetString() ?? "", kind = value.GetProperty("Kind").GetString() ?? "";
+        int dimensions = kind switch { "Position" or "Scale" => 3, "Rotation" => 4, _ => 0 };
+        var keys = value.GetProperty("Keys").EnumerateArray().ToArray();
+        if (dimensions == 0 || string.IsNullOrWhiteSpace(path) || path.Split('/').Any(p => string.IsNullOrWhiteSpace(p) || p is "." or "..") ||
+            keys.Length is < 1 or > 128 || value.GetProperty("PreInfinity").GetInt32() != 2 || value.GetProperty("PostInfinity").GetInt32() != 2 ||
+            keys.Any(k => k.GetArrayLength() != 8 || new[] { 1, 2, 3, 5, 6 }.Any(i => k[i].GetArrayLength() != dimensions) ||
+                k[4].GetInt32() != 0 || k[7].GetInt32() != 0))
+            throw new InvalidDataException("zhanmo_track_shape");
+        var components = Enumerable.Range(0, dimensions).Select(i => new UnitySourceCurve(keys.Select(k =>
+            new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble(),
+                k[4].GetInt32(), k[5][i].GetDouble(), k[6][i].GetDouble())))).ToArray();
+        return new Track(path, kind, components, value.Clone());
+    }
+
+    public static ZhanmoSourceData Parse(byte[] bytes, int appearanceId = 1011)
+    {
+        if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("zhanmo_profile_bytes");
+        using var document = JsonDocument.Parse(bytes);
+        return new ZhanmoSourceData(document.RootElement, appearanceId);
+    }
+
+    public static ZhanmoSourceData Load(int appearanceId = 1011)
+    {
+        _ = ModelPathFor(appearanceId);
+        string file = appearanceId == 1011 ? "zhanmo-m1.json" : "zhanmo-w1.json";
+        return Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"), Root + file, CancellationToken.None, 1_500_000), appearanceId);
+    }
+
+    internal static Vector3 Reflect(Vector3 value) => new(value.X, value.Y, -value.Z);
+}

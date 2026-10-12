@@ -1,0 +1,85 @@
+{
+  "Status": "source-only-exact-curves-and-skeleton-mapping-verified",
+  "Profiles": [
+    {
+      "Profile": "zhanmo-m1.json",
+      "Bytes": 200245,
+      "Sha256OfflineOnly": "7394ecd612ec97cfcc67164983a6bea8a643dfb82d9007acfc04bd0228c36ffc",
+      "Original": {
+        "path": "Assets/Resources/act_j2_m1.anim",
+        "bytes": 407754,
+        "sha256": "b94fa07d8b3fba0421e86b5eae9fdbd44230cd78eebf54d78ce5eedd78685c5b",
+        "gitBlob": "32427450cc60bf8f331ef29640be0c5a64e2c58b"
+      },
+      "Tracks": 123,
+      "Paths": 41,
+      "Keys": 863,
+      "MaximumKeysPerTrack": 26
+    },
+    {
+      "Profile": "zhanmo-w1.json",
+      "Bytes": 199101,
+      "Sha256OfflineOnly": "842a86820e4e94c822673d804b0cdc3e695b7a94465003918d24a8886f057884",
+      "Original": {
+        "path": "Assets/Resources/act_j2_w1.anim",
+        "bytes": 405212,
+        "sha256": "e51e864057f5ebc49db4b37740d2ac6926495e6ad0a0dd1c3db8d92feea86a7c",
+        "gitBlob": "1289e13e6621471de68f99ff9a4086f9b33fd141"
+      },
+      "Tracks": 123,
+      "Paths": 41,
+      "Keys": 857,
+      "MaximumKeysPerTrack": 26
+    }
+  ],
+  "SkeletonProofs": [
+    {
+      "AppearanceId": 1011,
+      "UnitySizeId": 1,
+      "Skeleton": "skeleton_m1",
+      "Model": "client/assets/characters/player_unity_1011.gltf",
+      "ModelSha256OfflineOnly": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+      "MatchedClipPaths": 41,
+      "MatchedIdleTracks": 123
+    },
+    {
+      "AppearanceId": 10212,
+      "UnitySizeId": 2,
+      "Skeleton": "skeleton_w1",
+      "Model": "client/assets/characters/player_unity_10212.gltf",
+      "ModelSha256OfflineOnly": "83fa3bb3c969e033df05ff13ed4a285827eed3b79392b828f4e6c5ebfa7162cd",
+      "MatchedClipPaths": 41,
+      "MatchedIdleTracks": 123,
+      "OriginalSkeletonProof": {
+        "AppearanceId": 10212,
+        "UnitySizeId": 2,
+        "UnityBodyEnum": "Woman_1",
+        "Suffix": "_w1",
+        "Skeleton": "Assets/Resources/Model/skeleton_w1.prefab",
+        "SkeletonGitBlob": "45d845e922ed56dddb3ed4670208633cf2dd11cd",
+        "AllSkeletonTransformsMatchReflectedOriginal": true,
+        "SkeletonTransformCount": 121,
+        "MatchedClipPaths": 41,
+        "BodySuffixSource": {
+          "sha": "1b8ad5a4b8b3ac73516a65990af81e056815423f",
+          "display_url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AnimationClipManager.cs",
+          "bytes": 3557,
+          "sha256": "3144d6e198cd7c67868cf38b16adf3f34df08fca6e280b55e60fe43932caa3bd",
+          "computedGitBlob": "1b8ad5a4b8b3ac73516a65990af81e056815423f"
+        },
+        "IdentitySource": "client/FemaleSource/visual-identity.json",
+        "Boundary": "Unity cosmetic identity only; no GS Body or mechanics inferred."
+      }
+    }
+  ],
+  "CoordinateMapping": "Source components are preserved verbatim. Reflection and quaternion normalization happen only at sample application.",
+  "RuntimeHashChecksAdded": false,
+  "BuildRun": false,
+  "NativeRun": false,
+  "Unverified": [
+    "Original Lua stagetime/castID overrides",
+    "Native Unity clip speed/visual fidelity",
+    "GS24/160/161 damage formulas/timing",
+    "Addressables sfx_sl_skr1011 -> _hit resolution"
+  ]
+}
