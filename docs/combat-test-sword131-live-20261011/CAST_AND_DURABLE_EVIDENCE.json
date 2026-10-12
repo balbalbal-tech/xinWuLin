@@ -1,0 +1,118 @@
+{
+  "receiptCount": 7,
+  "castCount": 1,
+  "casts": [
+    {
+      "Damage": 50,
+      "HpAfter": 0,
+      "HpBefore": 50,
+      "Kind": "Damage",
+      "ManaAfter": 69,
+      "ManaBefore": 70,
+      "playerHpAfter": 3000,
+      "playerHpBefore": 3000,
+      "skillId": 131,
+      "staminaAfter": 99,
+      "staminaBefore": 100
+    }
+  ],
+  "routeMoveCount": 1,
+  "expectedBusinessMutations": 8,
+  "skillIds": [
+    131
+  ],
+  "slotIndices": [
+    0
+  ],
+  "declaredRouteSteps": [
+    {
+      "AnchorModel": "monster_10025",
+      "BeforeSkillId": 131,
+      "Kind": "approach"
+    }
+  ],
+  "actual_read_bytes_sha256": {
+    "batch_manifest": "dbf37b900e51ed8e6b6acaf20d5af33faa7a618922e7bd69f580b41d932acb5f",
+    "client_result": "79856c40daafe32544dd04dce859d0897bff8a7056b96ee70f08d31420e103c8",
+    "controller": "fa4533a133a15d3711c5516e4af3aad2df1ccc6e933908b6c737977b08b3ef36",
+    "coverage_data": "d3d1c07240022e67c5d7d3c2d36a6909f6d8178a76d1147ea91139bf5fac8b09",
+    "coverage_index": "d9fe70bbc7abc334ae9e6f592259375140b948705df108e1deeffa6dffbc7d0d",
+    "fences": "1d17d893e9fd45834639c1f8eef620bf1e448a943419149c44ee71f4e87b5b47",
+    "gestures": "fa0c3cd13b7a976f5a12662bf4b761d76d268f12e873ceba0f7a6a8697891c70",
+    "item_catalog": "206486df4b0c80d19e5304e88b106dfe1c23fb1684fed915233e90f5c38a7649",
+    "save": "048f62ab8d690d6eb4e79f9edbfa8bf48effc287dae32a497d7f34763f560c37"
+  },
+  "inventoryInstances": 49,
+  "occupiedBagSlots": 44,
+  "equippedItems": 5,
+  "freeBagSlots": 20,
+  "potionQuantities": [
+    990,
+    990,
+    990
+  ],
+  "potionUses": 0,
+  "equippedWeaponType": 2,
+  "postGrantItemMutations": 0,
+  "declaredWeaponTransitionOnly": true,
+  "bladeSwordLocationSwapOnly": false,
+  "oneFieldVisit": true,
+  "rulesSha256": "0218a2498d1efd10d4fc62e2cc3baba8c1a710202c04d30a84481b9c3d8618cb",
+  "staminaEvidence": "actual Client Saved observations plus pinned source rules; no stamina event field",
+  "visualEventAudit": null,
+  "full_combat_ledger_replayed": false,
+  "intent_digest_recomputed": false,
+  "cold_reconnect": false,
+  "businessMutationScope": "test combat phase only:7 CombatTest commands+1 Move; registration/character/session actions excluded",
+  "actualDeclaredWeapon": {
+    "genre": 0,
+    "detail": 2,
+    "particular": 14219,
+    "equipmentSlot": 2
+  },
+  "weaponTransition": "none",
+  "weaponConfirmedSavedBeforeCasts": true,
+  "allGestureRows": 39,
+  "gestureCapacity": 220,
+  "actualHudDownCount": 1,
+  "criticalPhysicalDowns": 2,
+  "conditionalTargetSelectionDowns": 1,
+  "nineActualBufferIdentityStable": true,
+  "actualAdmissionSha256": "fe7bf304fc367522cc23ce034b55797ede6844910da559360324444af15ed1f1",
+  "declaredUnboundVisualWatermarksObserved": true,
+  "originalActionFxBound": false,
+  "newOriginalVisualPlaybackObserved": false,
+  "perSkillControlAndIconEvidence": [
+    {
+      "skillId": 131,
+      "Level": 1,
+      "SlotIndex": 0,
+      "TargetModel": "monster_10025",
+      "Presentation": "receipt-watermark-only",
+      "Range": 6,
+      "sourceCatalogSha256": "866cfb0c38432639aad28a1ed7afb10a82754fa82be2fba8e49312af5bb14f3e",
+      "authoritativeSavedCast": true,
+      "authoritativeResourceAndImpactMeasured": true,
+      "originalControlAndIconBound": false,
+      "originalControlBound": true,
+      "originalIconDisplayBound": true,
+      "iconDisplayPolicy": "UNMAPPED_EXPLICIT_GENERIC_AND_TEXT",
+      "iconKey": "",
+      "nativeCanonicalTargetReconciled": true,
+      "originalPresentation": "unbound-watermark-only",
+      "oneActualAttempt": true
+    }
+  ],
+  "actualPerSkillIconPolicyLabels": {
+    "131": [
+      "icon_policy_matches_bound_source_crosswalk_131",
+      "learned_row_exact_admitted_icon_policy_131",
+      "unmapped_row_explicit_generic_notice_131",
+      "selected_skill_has_exact_admitted_icon_policy_131",
+      "unmapped_detail_does_not_claim_dedicated_icon_131",
+      "original_hud_exact_admitted_icon_policy_131",
+      "unmapped_hud_preserves_explicit_generic_notice_131"
+    ]
+  },
+  "eachIconPolicyLabelOccurrences": 1
+}

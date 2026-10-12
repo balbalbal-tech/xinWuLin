@@ -1,0 +1,57 @@
+{
+  "status": "PASS_TWO_INDEPENDENT_MANIFEST_BATCHES",
+  "oneActualProducer": true,
+  "clientDllSha256": "d5a950601f8b39e7ca54ae3e318a68af8e5cceacbe68b0ca1dce00a5578bf236",
+  "clientPdbSha256": "60fe46f3d9a794d08b1ce32c7d4facf215e6b708de0d03e5ca184b0ac0332e38",
+  "clientMvid": "d7e6fa3f-2867-4203-b787-8df233444d09",
+  "batches": [
+    {
+      "batchName": "sword-remaining-three-own-icons",
+      "manifestSha256": "25a66a2eec4ae46ba536d8604761b5a781f04a2a79aad3a3469f049dfde53624",
+      "skillIds": [
+        1030,
+        2410,
+        2411
+      ],
+      "slotIndices": [
+        0,
+        1,
+        2
+      ],
+      "receiptCount": 9,
+      "castCount": 3,
+      "actualGroundMoves": 3,
+      "expectedBusinessMutations": 12,
+      "actualChecks": 708,
+      "releaseSha256": "ebc60feb2858ee63a5d27f3b5d7c8f815a5fad30181d3e4e254186814d902a15"
+    },
+    {
+      "batchName": "sword131-generic-single",
+      "manifestSha256": "dbf37b900e51ed8e6b6acaf20d5af33faa7a618922e7bd69f580b41d932acb5f",
+      "skillIds": [
+        131
+      ],
+      "slotIndices": [
+        0
+      ],
+      "receiptCount": 7,
+      "castCount": 1,
+      "actualGroundMoves": 1,
+      "expectedBusinessMutations": 8,
+      "actualChecks": 316,
+      "releaseSha256": "b4a2aea52018686d222b4535b6d3518602aba125a5b6714103130c83dfffa14a"
+    }
+  ],
+  "attemptedSkillRows": 4,
+  "uniqueSkillIds": [
+    1030,
+    2410,
+    2411,
+    131
+  ],
+  "originalActionFxBound": false,
+  "actualPixels": false,
+  "coldReconnectTested": false,
+  "fullWireTrace": false,
+  "individualViewsFreedObserved": false
+}
