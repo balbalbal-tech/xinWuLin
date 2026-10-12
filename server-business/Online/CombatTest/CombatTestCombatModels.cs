@@ -18,6 +18,7 @@ internal sealed class StoredCombatTestCombat
     [JsonRequired] public Dictionary<long, StoredCombatTestMonster> Monsters { get; set; } = [];
     [JsonRequired] public List<CombatTestCombatEvent> Events { get; set; } = [];
     [JsonRequired] public List<StoredCombatTestResolution> Resolutions { get; set; } = [];
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public List<StoredCombatTestRespawn>? Respawns { get; set; }
 }
 internal sealed class StoredCombatTestMonster
 {
@@ -36,6 +37,7 @@ internal sealed class StoredCombatTestMonster
     [JsonRequired] public int PhysicalMax { get; set; }
     [JsonRequired] public int OuterDefense { get; set; }
     [JsonRequired] public int InnerDefense { get; set; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? RespawnDueUnixMs { get; set; }
 }
 internal sealed record CombatTestMonsterSeed(string SourceKey,string TemplateKey,string Name,string ModelResource,
     AdventurePosition Position,int Level,int MaxHp,int PhysicalMin,int PhysicalMax,int OuterDefense,int InnerDefense);
@@ -50,3 +52,18 @@ internal sealed class StoredCombatTestResolution
     [JsonRequired] public AdventurePosition Position { get; set; }
     [JsonRequired] public Dictionary<int,long> Equipment { get; set; } = [];
 }
+
+// NEW server-owned journal. It is merged at the actual client-receipt cursor;
+// no client action or nonce is manufactured for a timer transition.
+internal sealed class StoredCombatTestRespawn
+{
+    [JsonRequired] public string PolicyId { get; set; } = "new-test-field-respawn-10seconds-v1";
+    [JsonRequired] public int AfterReceiptCount { get; set; }
+    [JsonRequired] public long UnixMs { get; set; }
+    [JsonRequired] public string Epoch { get; set; } = "";
+    [JsonRequired] public string OperationId { get; set; } = "";
+    [JsonRequired] public long TestRevisionBefore { get; set; }
+    [JsonRequired] public long TestRevisionAfter { get; set; }
+    [JsonRequired] public List<StoredCombatTestRespawnTarget> Targets { get; set; } = [];
+}
+internal sealed record StoredCombatTestRespawnTarget(long EntityId,int BeforeGeneration,long BeforeRevision,long DueUnixMs);

@@ -48,12 +48,12 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var test=state.CombatTestWorld!.Players[id];
         if(request.TargetMap!=CombatTestMapProfile.GsMap||p.Position.Map!=100||p.Hp<=0)return "combat_test_depart_invalid";
         if(a.Level!=60||test.Learned.Count==0)return "combat_test_training_required";
-        int generation=checked((test.Combat?.SpawnGeneration??0)+1);
+        int generation=NextFullGeneration(test.Combat,CombatTestDeployment.HumanoidField);
         var history=test.Combat;
         test.Combat=new(){Epoch=request.OperationId,RulesSha256=rules.Sha256,SourceCatalogSha256=CombatTestMapCatalog.SourceNpcSha256,
-            DeploymentId=CombatTestDeployment.HumanoidSeven,
+            DeploymentId=CombatTestDeployment.HumanoidField,
             ReturnPosition=p.Position,RandomSeed=unchecked(id*2654435761u+(uint)generation),SpawnGeneration=generation,
-            Resolutions=history?.Resolutions??[],Events=history?.Events??[],LastEventId=history?.LastEventId??0};
+            Resolutions=history?.Resolutions??[],Events=history?.Events??[],LastEventId=history?.LastEventId??0,Respawns=history?.Respawns??[]};
         if(test.Combat.RandomSeed==0)test.Combat.RandomSeed=1;
         Spawn(test.Combat);
         SetPosition(p,a,CombatTestMapProfile.Arrival,CombatTestMapProfile.Id,CombatTestMapProfile.Revision,1);
@@ -75,15 +75,15 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         var p=state.AdventurePlayers[id];var test=state.CombatTestWorld!.Players[id];
         if(p.Position.Map!=CombatTestMapProfile.GsMap||test.Combat is not{} combat||p.Hp<=0)return "combat_test_field_required";
         if(now<combat.CooldownUntilMs)return "combat_test_cooldown";
-        if(combat.SpawnGeneration>=1_000_000)return "combat_test_history_capacity";
-        combat.SpawnGeneration++;combat.DeploymentId=CombatTestDeployment.HumanoidSeven;Spawn(combat);return "";
+        combat.SpawnGeneration=NextFullGeneration(combat,CombatTestDeployment.HumanoidField);
+        combat.DeploymentId=CombatTestDeployment.HumanoidField;combat.Respawns??=[];Spawn(combat);return "";
     }
     private static void SetPosition(StoredAdventurePlayer p,Jianxia2.BusinessScripts.LearningActor a,AdventurePosition destination,string profile,int revision,int fight)
     {p.Position=destination;p.MovementProfileId=profile;p.MovementProfileRevision=revision;a.Map=destination.Map;a.X=destination.ScriptX;a.Y=destination.ScriptY;a.Travel!.FightState=fight;}
     private void Spawn(StoredCombatTestCombat combat)
     {
         var spawns=map.GetSpawnPlan(combat.DeploymentId);
-        if(spawns.Count>rules.MaximumTargets)throw new InvalidDataException("combat_test_spawn_budget");
+        if(spawns.Count>(Field(combat)?CombatTestDeployment.FieldCount:rules.MaximumTargets))throw new InvalidDataException("combat_test_spawn_budget");
         combat.Monsters=spawns.ToDictionary(s=>(long)s.Id,s=>new StoredCombatTestMonster
         {
             EntityId=s.Id,Generation=combat.SpawnGeneration,SourceKey=SpawnSourceKey(s,combat.DeploymentId),TemplateKey=s.Definition.Template,
@@ -134,7 +134,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         int weapon=(equipped.PhysicalMin+equipped.PhysicalMax)/2;
         int raw=checked((a.Level*rules.LevelDamage+weapon)*(100+request.SkillLevel*rules.SkillLevelPercent)/100);
         int damage=hit?Math.Min(target.Hp,Math.Max(1,raw-Math.Max(0,target.OuterDefense))):0;
-        target.Hp-=damage;target.Revision++;
+        target.Hp-=damage;target.Revision++;ObserveDeath(combat,target,now);
         test.Resources.Mana-=rules.ManaCost;test.Resources.Stamina-=rules.StaminaCost;
         combat.CooldownUntilMs=checked(now+rules.CooldownMs);combat.RandomSeed=seed;
         Emit(combat,request,"Cast",0,hpBefore,hpBefore,playerBefore,playerBefore,manaBefore,test.Resources.Mana,now);
@@ -163,12 +163,13 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
     {
         if(state.CombatTestWorld?.Players.GetValueOrDefault(id)?.Combat is not{} combat)return null;
         bool away=state.AdventurePlayers[id].Position.Map==CombatTestMapProfile.GsMap;
-        return new(){Epoch=combat.Epoch,RulesSha256=combat.RulesSha256,SourceCatalogSha256=combat.SourceCatalogSha256,DeploymentId=combat.DeploymentId,
+        var view=new CombatTestCombatSnapshot{Epoch=combat.Epoch,RulesSha256=combat.RulesSha256,SourceCatalogSha256=combat.SourceCatalogSha256,DeploymentId=combat.DeploymentId,
             GsMap=away?CombatTestMapProfile.GsMap:100,ClientMap=away?CombatTestMapProfile.ClientMap:10025,ServerTimeMs=now,
-            CooldownUntilMs=combat.CooldownUntilMs,LastEventId=combat.LastEventId,Events=combat.Events.ToArray(),
+            CooldownUntilMs=combat.CooldownUntilMs,LastEventId=combat.LastEventId,Events=(Field(combat)?combat.Events.TakeLast(CombatTestDeployment.FieldEventTail):combat.Events).ToArray(),
             Monsters=away?combat.Monsters.Values.OrderBy(m=>m.EntityId).Select(m=>new CombatTestMonsterSnapshot
             {EntityId=m.EntityId,Generation=m.Generation,Revision=m.Revision,TemplateKey=m.TemplateKey,SourceKey=m.SourceKey,
                 Name=m.Name,ModelResource=m.ModelResource,Position=CombatTestMapProfile.Project(m.Position),Level=m.Level,Hp=m.Hp,MaxHp=m.MaxHp,Lifecycle=m.Hp>0?"alive":"dead"}).ToArray():[]};
+        return Field(combat)?view with{Differences=view.Differences+"NEW全图40测试目标（36无赖）与10秒服务端重生；离线到期只在上线就绪后各补一次，不是原版刷怪。"}:view;
     }
     internal void Validate(OnlineState state,uint id)
     {
@@ -179,17 +180,19 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
             combat.RulesSha256!=rules.Sha256||combat.SourceCatalogSha256!=CombatTestMapCatalog.SourceNpcSha256||
             !AdventureInitialPolicy.PositionDomain(combat.ReturnPosition)||combat.SpawnGeneration is <1 or >1_000_000||
             combat.Events.Count>rules.RetainedEvents||combat.LastEventId<0||combat.CooldownUntilMs<0||
+            (Field(combat)?combat.Respawns is null:combat.Respawns is not null)||
             combat.Monsters.Count!=map.GetSpawnPlan(combat.DeploymentId).Count)throw new InvalidDataException("combat_test_combat_header");
         foreach(var spawn in map.GetSpawnPlan(combat.DeploymentId))
         {
             var d=spawn.Definition;
-            if(!combat.Monsters.TryGetValue(spawn.Id,out var m)||m.EntityId!=spawn.Id||m.Generation!=combat.SpawnGeneration||m.Revision<1||
+            if(!combat.Monsters.TryGetValue(spawn.Id,out var m)||m.EntityId!=spawn.Id||(Field(combat)?m.Generation<combat.SpawnGeneration||m.Generation>1_000_000:m.Generation!=combat.SpawnGeneration)||m.Revision<1||m.Revision>AdventureInitialPolicy.MaximumRevision||
+                (Field(combat)?(m.Hp==0)!=(m.RespawnDueUnixMs is not null):m.RespawnDueUnixMs is not null)||
                 m.TemplateKey!=d.Template||m.SourceKey!=SpawnSourceKey(spawn,combat.DeploymentId)||m.Name!=d.Name||m.ModelResource!=VisualResource(d)||
                 m.Position!=spawn.Position||m.Level!=d.TemplateLevel||m.MaxHp!=d.MaxHp||m.Hp<0||m.Hp>m.MaxHp||
                 m.PhysicalMin!=d.PhysicalBonusMin||m.PhysicalMax!=d.PhysicalBonusMax||m.OuterDefense!=d.PhysicalDefense||m.InnerDefense!=d.InnerDefense)
                 throw new InvalidDataException("combat_test_monster_source_mismatch");
         }
-        if(combat.Events.Any(e=>e.EventId<1||e.EventId>combat.LastEventId||e.HpAfter<0||e.HpBefore<e.HpAfter||e.Damage<0||e.OperationId.Length!=32)||
+        if(combat.Events.Any(e=>e.EventId<1||e.EventId>combat.LastEventId||e.HpAfter<0||e.HpBefore<e.HpAfter&&!(Field(combat)&&e.Kind=="Respawn"&&e.SkillId==0&&e.SkillLevel==0&&e.Damage==0&&e.HpBefore==0&&e.PlayerHpBefore==e.PlayerHpAfter&&e.ManaBefore==e.ManaAfter)||e.Damage<0||e.OperationId.Length!=32)||
             combat.Events.Zip(combat.Events.Skip(1),(a,b)=>b.EventId!=a.EventId+1).Any(x=>x))throw new InvalidDataException("combat_test_event_history");
     }
 }

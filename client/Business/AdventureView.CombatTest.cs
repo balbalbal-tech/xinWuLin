@@ -13,6 +13,8 @@ internal partial class AdventureView
     private CombatTestViewBinding? _combatViewBinding;
     private Node3D? _combatRoot;
     private readonly Dictionary<long, (int Generation, ActorView Actor, Label3D Label)> _combatActors = [];
+    private Dictionary<string,IReadOnlyList<(string Name,int Bytes,string Hash)>>? _combatModelClosures;
+    private bool _combatSyncInProgress;
     internal string CombatTestDiagnostic { get; private set; } = "inactive";
     internal CombatTestTargetRef? SelectedCombatTestTarget => CombatTestActorsReady ? _combatProjection.Selected : null;
 
@@ -66,9 +68,16 @@ internal partial class AdventureView
     private void ReleaseCombatNativeActors()
     {
         if (_combatRoot is not null) ReleaseScene(_combatRoot);
-        _combatRoot = null; _combatActors.Clear();
+        _combatRoot = null; _combatActors.Clear(); _combatModelClosures = null;
     }
     internal void SyncCombatTestActors()
+    {
+        if(_combatSyncInProgress)return;
+        _combatSyncInProgress=true;
+        try { SyncCombatTestActorsCore(); }
+        finally { _combatSyncInProgress=false; }
+    }
+    private void SyncCombatTestActorsCore()
     {
         var current = CurrentCombatViewBinding();
         if (current is null) { ClearCombatTestActors(); return; }
@@ -80,7 +89,8 @@ internal partial class AdventureView
         {
             bool rebuild = _combatRoot is null || !GodotObject.IsInstanceValid(_combatRoot) || _combatRoot.IsQueuedForDeletion() ||
                 _combatActors.Count != frame.Monsters.Count || frame.Monsters.Any(m =>
-                    !_combatActors.TryGetValue(m.EntityId, out var shown) || shown.Generation != m.Generation ||
+                    !_combatActors.TryGetValue(m.EntityId, out var shown) ||
+                    frame.DeploymentId!=CombatTestDeployment.HumanoidField && shown.Generation != m.Generation ||
                     !GodotObject.IsInstanceValid(shown.Actor) || shown.Actor.IsQueuedForDeletion() || shown.Actor.ModelPath != m.ModelPath);
             if (rebuild)
             {
@@ -90,21 +100,19 @@ internal partial class AdventureView
                 var actors = new Dictionary<long, (int Generation, ActorView Actor, Label3D Label)>();
                 foreach (var monster in frame.Monsters)
                 {
-                    var actor = new ActorView(); candidate.AddChild(actor);
-                    actor.Initialize(checked((uint)monster.EntityId), monster.Name, monster.ModelPath, Colors.White, nativePresentation: true);
-                    var closure = closures[monster.ModelResource];
-                    bool Found(Node node) => node is Node3D model && SourceModelLoader.HasExactLoadedSource(model, monster.ModelPath, closure) || node.GetChildren().Any(Found);
-                    if (!Found(actor) || actor.SourceMeshCount < 1) throw new InvalidDataException("combat_monster_native_closure_missing");
-                    actor.TrainingClipLength("idle"); actor.TrainingClipLength("death");
-                    var label = new Label3D { Name = "ServerMonsterName", Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
-                        FontSize = 32, PixelSize = .007f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
-                        RenderPriority = 110, OutlineRenderPriority = 109, OutlineSize = 8, Position = new(0, .08f, -1.12f) };
-                    actor.AddChild(label); actors.Add(monster.EntityId, (monster.Generation, actor, label));
+                    var shown=CreateCombatMonsterActor(candidate,monster,closures[monster.ModelResource]);
+                    actors.Add(monster.EntityId,shown);
                 }
                 // Protect publication even if a scene callback retired this view.
                 if (CurrentCombatViewBinding() != current || !ReferenceEquals(_combatProjection.Frame, frame)) return;
                 ReleaseCombatNativeActors(); _combatRoot = candidate; candidate = null;
                 foreach (var pair in actors) _combatActors.Add(pair.Key, pair.Value);
+                _combatModelClosures=closures;
+            }
+            else if(frame.DeploymentId==CombatTestDeployment.HumanoidField &&
+                frame.Monsters.Any(m=>_combatActors[m.EntityId].Generation!=m.Generation))
+            {
+                if(!ReplaceCombatMonsterGenerations(current,frame))return;
             }
             foreach (var monster in frame.Monsters)
             {
@@ -130,12 +138,80 @@ internal partial class AdventureView
         }
         finally { if (candidate is not null) ReleaseScene(candidate); }
     }
+    private (int Generation,ActorView Actor,Label3D Label) CreateCombatMonsterActor(Node3D parent,
+        CombatTestMonsterPresentation monster,IReadOnlyList<(string Name,int Bytes,string Hash)> closure,bool hidden=false)
+    {
+        var actor=new ActorView{Visible=!hidden}; parent.AddChild(actor);
+        try
+        {
+        actor.Initialize(checked((uint)monster.EntityId),monster.Name,monster.ModelPath,Colors.White,nativePresentation:true);
+        bool Found(Node node)=>node is Node3D model && SourceModelLoader.HasExactLoadedSource(model,monster.ModelPath,closure) || node.GetChildren().Any(Found);
+        if(!Found(actor)||actor.SourceMeshCount<1)throw new InvalidDataException("combat_monster_native_closure_missing");
+        actor.TrainingClipLength("idle"); actor.TrainingClipLength("death");
+        var label=new Label3D {Name="ServerMonsterName",Font=Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
+            FontSize=32,PixelSize=.007f,Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,
+            RenderPriority=110,OutlineRenderPriority=109,OutlineSize=8,Position=new(0,.08f,-1.12f)};
+        actor.AddChild(label); return(monster.Generation,actor,label);
+        }
+        catch { ReleaseScene(actor); throw; }
+    }
+    // Only the new bounded field permits independently replaced generations.
+    // The model/texture cache is shared, but Actor/Animator/Skeleton/Label and
+    // all target feedback ownership remain per entity and per generation.
+    private bool ReplaceCombatMonsterGenerations(CombatTestViewBinding current,CombatTestMonsterFrame frame)
+    {
+        if(_held is null || _map is null || _combatRoot is null || _combatModelClosures is null)return false;
+        var heldRoot=_combatRoot;
+        bool Current()=>CurrentCombatViewBinding()==current && ReferenceEquals(_combatProjection.Frame,frame) &&
+            ReferenceEquals(_combatRoot,heldRoot) && GodotObject.IsInstanceValid(heldRoot) && !heldRoot.IsQueuedForDeletion();
+        var replacements=new Dictionary<long,(int Generation,ActorView Actor,Label3D Label)>();
+        try
+        {
+            foreach(var monster in frame.Monsters.Where(m=>_combatActors[m.EntityId].Generation!=m.Generation))
+            {
+                var shown=CreateCombatMonsterActor(heldRoot,monster,_combatModelClosures[monster.ModelResource],hidden:true);
+                replacements.Add(monster.EntityId,shown);
+                shown.Actor.UpdateState(_map.RenderActorPosition(monster.Position),false,false,snap:true);
+                if(!monster.Alive)shown.Actor.ReconcileActiveSkillLife(true);
+                SetCombatMonsterLabel(monster,shown.Label);
+            }
+            if(!Current())return false;
+            foreach(var pair in replacements)
+            {
+                var previous=_combatActors[pair.Key];
+                // Retire the exact old generation before its native instance:
+                // old impacts/texts cannot attach to the replacement, and the
+                // bounded feedback dictionary cannot leak one slot per life.
+                if(_combatTestVisual is not null && GodotObject.IsInstanceValid(_combatTestVisual) && !_combatTestVisual.IsQueuedForDeletion())
+                    _combatTestVisual.RetireTarget(pair.Key,previous.Generation);
+                if(!Current())return false;
+                // Never reparent an initialized ActorView: its real _ExitTree
+                // clears/disposes registered source meshes/materials. Candidates
+                // were built hidden under this final root from their first entry.
+                _combatActors[pair.Key]=pair.Value;
+                pair.Value.Actor.Visible=true;
+                ReleaseScene(previous.Actor);
+                if(!Current())return false;
+                pair.Value.Actor.Name="Actor_"+pair.Key;
+            }
+            return true;
+        }
+        finally
+        {
+            foreach(var pair in replacements)
+                if(!_combatActors.TryGetValue(pair.Key,out var published)||!ReferenceEquals(published.Actor,pair.Value.Actor))
+                    ReleaseScene(pair.Value.Actor);
+        }
+    }
     private void SetCombatMonsterLabel(CombatTestMonsterPresentation monster, Label3D label)
     {
         bool selected = _combatProjection.Selected?.EntityId == monster.EntityId && monster.Alive;
-        label.Text = $"{monster.Name} · {monster.Level}级\n气血 {monster.Hp}/{monster.MaxHp}" +
+        string text=$"{monster.Name} · {monster.Level}级\n气血 {monster.Hp}/{monster.MaxHp}" +
             (monster.Alive ? selected ? " · 已选中" : "" : " · 已击倒");
-        label.Modulate = !monster.Alive ? Colors.LightGray : selected ? Colors.Gold : Colors.LightGreen;
+        // Avoid invalidating 40 shaped labels on every unchanged snapshot/frame.
+        if(label.Text!=text)label.Text=text;
+        var color=!monster.Alive?Colors.LightGray:selected?Colors.Gold:Colors.LightGreen;
+        if(label.Modulate!=color)label.Modulate=color;
     }
     internal bool SelectCombatTestTarget(CombatTestTargetRef? target)
     {

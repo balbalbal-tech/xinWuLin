@@ -43,9 +43,10 @@ internal static class CombatTestEnvelope
                 if(combat.ValueKind!=JsonValueKind.Null)
                 {
                     bool hasDeployment=combat.TryGetProperty("deploymentId",out var deployment);
-                    if(hasDeployment&&(deployment.ValueKind!=JsonValueKind.String||deployment.GetString()!=CombatTestDeployment.HumanoidSeven))return false;
+                    if(hasDeployment&&(deployment.ValueKind!=JsonValueKind.String||!CombatTestDeployment.Known(deployment.GetString())))return false;
                     if(!Object(combat,CombatFields+(hasDeployment?" deploymentId":""))||
-                        !Array(combat.GetProperty("monsters"),MonsterFields,7)||!Array(combat.GetProperty("events"),EventFields,128))return false;
+                        !Array(combat.GetProperty("monsters"),MonsterFields,CombatTestDeployment.Count(hasDeployment?deployment.GetString():null))||
+                        !Array(combat.GetProperty("events"),EventFields,hasDeployment&&deployment.GetString()==CombatTestDeployment.HumanoidField?CombatTestDeployment.FieldEventTail:128))return false;
                     foreach(var monster in combat.GetProperty("monsters").EnumerateArray())
                     {
                         var position=monster.GetProperty("position");
@@ -95,7 +96,7 @@ internal static class CombatTestEnvelope
     {
         if(c.PolicyId!="new-source-monster-single-impact-five-models-v2"||!CombatTestDeployment.Known(c.DeploymentId)||!Hex(c.Epoch,32)||!Hex(c.RulesSha256,64)||!Hex(c.SourceCatalogSha256,64)||
             c.GsMap!=map||c.ClientMap!=(map==100?10025:10008)||c.ServerTimeMs<0||c.CooldownUntilMs<0||c.LastEventId<0||
-            !Text(c.Differences,4096,false)||c.Monsters is null||c.Monsters.Count!=(map==100?0:CombatTestDeployment.Count(c.DeploymentId))||c.Events is null||c.Events.Count>128||
+            !Text(c.Differences,4096,false)||c.Monsters is null||c.Monsters.Count!=(map==100?0:CombatTestDeployment.Count(c.DeploymentId))||c.Events is null||c.Events.Count>(c.DeploymentId==CombatTestDeployment.HumanoidField?CombatTestDeployment.FieldEventTail:128)||
             c.Monsters.Any(m=>m is null||!CombatTestDeployment.TryBinding(c.DeploymentId,m.EntityId,out var template,out var source,out var model)||
                 m.TemplateKey!=template||m.SourceKey!=source||m.ModelResource!=model||m.Generation<=0||!Revision(m.Revision)||!Text(m.TemplateKey,256,false)||
                 !Text(m.SourceKey,64,false)||!Text(m.Name,256,false)||!Text(m.ModelResource,64,false)||!m.Position.IsFinite||m.Level<0||
@@ -106,7 +107,20 @@ internal static class CombatTestEnvelope
         {
             if(e is null||e.EventId<=0||e.EventId>c.LastEventId||previous>0&&e.EventId!=previous+1||!Hex(e.OperationId,32)||
                 !Text(e.Kind,128,false)||e.SkillId<0||e.SkillLevel<0||e.TargetId<=0||e.TargetGeneration<=0||e.Damage<0||
-                e.HpBefore<e.HpAfter||e.HpAfter<0||e.PlayerHpBefore<0||e.PlayerHpAfter<0||e.ManaBefore<0||e.ManaAfter<0||e.ServerTimeMs<0)return false;
+                e.HpBefore<0||e.HpAfter<0||e.PlayerHpBefore<0||e.PlayerHpAfter<0||e.ManaBefore<0||e.ManaAfter<0||e.ServerTimeMs<0)return false;
+            if(e.Kind=="Respawn")
+            {
+                // A system respawn is only a canonical snapshot change. It is
+                // never admitted as a cast, hurt, death, number, or skill FX.
+                if(c.DeploymentId!=CombatTestDeployment.HumanoidField ||
+                    !CombatTestDeployment.TryBinding(c.DeploymentId,e.TargetId,out _,out _,out _) ||
+                    e.SkillId!=0 || e.SkillLevel!=0 || e.Damage!=0 || e.TargetGeneration<2 ||
+                    e.HpBefore!=0 || e.HpAfter<=0 || e.PlayerHpBefore!=e.PlayerHpAfter || e.ManaBefore!=e.ManaAfter)
+                    return false;
+                var target=c.Monsters.SingleOrDefault(m=>m.EntityId==e.TargetId);
+                if(map==105 && (target is null || e.TargetGeneration>target.Generation || e.HpAfter!=target.MaxHp))return false;
+            }
+            else if(e.HpBefore<e.HpAfter)return false;
             previous=e.EventId;
         }
         return true;

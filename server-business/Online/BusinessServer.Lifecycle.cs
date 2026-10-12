@@ -100,6 +100,8 @@ public sealed partial class BusinessServer
                         changed.UnionWith(_wantedLifecycle?.TickDue()??[]);
                         if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         var onlineOwners=AuthenticatedWorldOwners();
+                        TickCombatTestRespawns(onlineOwners);
+                        if(ObserveUnpublishedRecovery())continue;
                         TickActiveSkills();
                         if(ObserveUnpublishedRecovery()){ObserveRecoveryTick();continue;}
                         if(_activeSkills is not null&&!_activeSkills.IsSaved)continue;

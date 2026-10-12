@@ -6,8 +6,10 @@ namespace Jianxia2.Shared;
 public static class CombatTestDeployment
 {
     public const string HumanoidSeven = "new-combat-test-gs105-seven-instances-v3";
-    public static bool Known(string? value) => value is null or HumanoidSeven;
-    public static int Count(string? value) => value is null ? 5 : value == HumanoidSeven ? 7 : 0;
+    public const string HumanoidField = "new-combat-test-gs105-humanoid-field-v4";
+    public const int FieldEventTail = 8, FieldRespawnDelayMs = 10000, FieldCount = 40;
+    public static bool Known(string? value) => value is null or HumanoidSeven or HumanoidField;
+    public static int Count(string? value) => value is null ? 5 : value == HumanoidSeven ? 7 : value == HumanoidField ? FieldCount : 0;
     public static bool TryBinding(string? deployment,long id,out string template,out string sourceKey,out string model)
     {
         template=sourceKey=model="";
@@ -15,11 +17,11 @@ public static class CombatTestDeployment
         (template,model)=id switch
         {
             105001=>("小白兔","monster_10025"),105002=>("小灰兔","monster_10026"),
-            105003=>("小黑兔","monster_10027"),105004 or 105006 or 105007=>("无赖","monster_10019"),
+            105003=>("小黑兔","monster_10027"),105004 or >=105006=>("无赖","monster_10019"),
             105005=>("小野猪","monster_10023"),_=>("","")
         };
         sourceKey=id<=105005?"sort"+(id-105001).ToString(System.Globalization.CultureInfo.InvariantCulture):
-            id==105006?"sort3-extra1":"sort3-extra2";
+            "sort3-extra"+(id-105005).ToString(System.Globalization.CultureInfo.InvariantCulture);
         return true;
     }
 }

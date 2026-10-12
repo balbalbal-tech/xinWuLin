@@ -18,8 +18,18 @@ internal sealed partial class CombatTestCombatService
         var projection=new StoredCombatTestCombat();bool hasCombat=false,learned=false;int level=1,hp=100,maxHp=100,mana=0,maxMana=0,stamina=0,maxStamina=0,currentMap=100;
         int resolutionCount=0;HashSet<long> issuedBefore=[];
         void Require(bool okay){if(!okay)throw new InvalidDataException("combat_test_resolution_replay_mismatch");}
+        var respawns=actual?.Respawns??[];int system=0,cursor=0;
+        void RespawnAtCursor()
+        {
+            while(system<respawns.Count&&respawns[system].AfterReceiptCount==cursor)
+            {
+                Require(hasCombat&&currentMap==105);
+                ApplyRespawnRow(projection,respawns[system++],state.CombatTestWorld!.WorldId,id,test.Generation,hp,mana);
+            }
+        }
         foreach(var receipt in test.Receipts)
         {
+            RespawnAtCursor();cursor++;
             if(receipt.Action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons")
             {
                 var grant=test.Items?.Grants.SingleOrDefault(g=>g.OperationId==receipt.OperationId);Require(grant is not null);
@@ -43,8 +53,8 @@ internal sealed partial class CombatTestCombatService
             if(q.Action=="travel-out")
             {
                 Require(currentMap==100&&level==60&&learned&&hp>0&&q.TargetMap==105&&AdventureInitialPolicy.PositionDomain(row.Position));
-                Require(projection.DeploymentId is null||row.DeploymentId==CombatTestDeployment.HumanoidSeven);
-                projection.SpawnGeneration=hasCombat?projection.SpawnGeneration+1:1;hasCombat=true;projection.Epoch=q.OperationId;
+                Require(DeploymentFollows(projection.DeploymentId,row.DeploymentId));
+                projection.SpawnGeneration=NextFullGeneration(hasCombat?projection:null,row.DeploymentId);hasCombat=true;projection.Epoch=q.OperationId;
                 projection.DeploymentId=row.DeploymentId;
                 projection.ReturnPosition=row.Position;projection.CooldownUntilMs=0;projection.RandomSeed=unchecked(id*2654435761u+(uint)projection.SpawnGeneration);
                 if(projection.RandomSeed==0)projection.RandomSeed=1;Spawn(projection);currentMap=105;continue;
@@ -54,8 +64,8 @@ internal sealed partial class CombatTestCombatService
             {Require(q.TargetMap==100);currentMap=100;hp=maxHp;mana=maxMana;stamina=maxStamina;projection.Epoch=q.OperationId;projection.CooldownUntilMs=0;continue;}
             if(q.Action=="reset-monsters")
             {Require(hp>0&&row.UnixMs>=projection.CooldownUntilMs&&
-                (projection.DeploymentId is null||row.DeploymentId==CombatTestDeployment.HumanoidSeven));
-                projection.SpawnGeneration++;projection.DeploymentId=row.DeploymentId;Spawn(projection);continue;}
+                DeploymentFollows(projection.DeploymentId,row.DeploymentId));
+                projection.SpawnGeneration=NextFullGeneration(projection,row.DeploymentId);projection.DeploymentId=row.DeploymentId;Spawn(projection);continue;}
             Require(hp>0&&learned&&q.CombatEpoch==projection.Epoch&&row.UnixMs>=projection.CooldownUntilMs&&
                 mana>=rules.ManaCost&&stamina>=rules.StaminaCost&&CombatTestCatalog.TryGet(q.SkillId,out _));
             var skill=CombatTestCatalog.Definitions.Single(s=>s.SkillId==q.SkillId);
@@ -70,7 +80,7 @@ internal sealed partial class CombatTestCombatService
             uint seed=projection.RandomSeed;bool hit=(int)(Next(ref seed)%100)<rules.HitPercent;
             int raw=checked((level*rules.LevelDamage+(equipment.PhysicalMin+equipment.PhysicalMax)/2)*(100+q.SkillLevel*rules.SkillLevelPercent)/100);
             int damage=hit?Math.Min(target.Hp,Math.Max(1,raw-Math.Max(0,target.OuterDefense))):0;
-            target.Hp-=damage;target.Revision++;mana-=rules.ManaCost;stamina-=rules.StaminaCost;projection.RandomSeed=seed;projection.CooldownUntilMs=checked(row.UnixMs+rules.CooldownMs);
+            target.Hp-=damage;target.Revision++;ObserveDeath(projection,target,row.UnixMs);mana-=rules.ManaCost;stamina-=rules.StaminaCost;projection.RandomSeed=seed;projection.CooldownUntilMs=checked(row.UnixMs+rules.CooldownMs);
             Emit(projection,q,"Cast",0,hpBefore,hpBefore,playerBefore,playerBefore,manaBefore,mana,row.UnixMs);
             Emit(projection,q,hit?"Damage":"Miss",damage,hpBefore,target.Hp,playerBefore,playerBefore,manaBefore,mana,row.UnixMs);
             if(hit)Emit(projection,q,"Hurt",0,target.Hp,target.Hp,playerBefore,playerBefore,manaBefore,mana,row.UnixMs);
@@ -82,6 +92,7 @@ internal sealed partial class CombatTestCombatService
             }
             Emit(projection,q,"Completed",0,target.Hp,target.Hp,hp,hp,manaBefore,mana,row.UnixMs);
         }
+        RespawnAtCursor();Require(system==respawns.Count);
         Require(resolutionCount==resolutions.Count&&currentMap==player.Position.Map&&hp==player.Hp&&maxHp==player.MaxHp&&mana==test.Resources.Mana&&
             maxMana==test.Resources.MaxMana&&stamina==test.Resources.Stamina&&maxStamina==test.Resources.MaxStamina&&hasCombat==(actual is not null));
         if(actual is null)return;
@@ -89,7 +100,7 @@ internal sealed partial class CombatTestCombatService
             actual.RandomSeed==projection.RandomSeed&&actual.CooldownUntilMs==projection.CooldownUntilMs&&actual.LastEventId==projection.LastEventId&&
             actual.Events.SequenceEqual(projection.Events)&&actual.Monsters.Count==projection.Monsters.Count);
         foreach(var (key,m) in projection.Monsters)
-            Require(actual.Monsters.TryGetValue(key,out var held)&&held.Generation==m.Generation&&held.Revision==m.Revision&&held.Hp==m.Hp);
+            Require(actual.Monsters.TryGetValue(key,out var held)&&held.Generation==m.Generation&&held.Revision==m.Revision&&held.Hp==m.Hp&&held.RespawnDueUnixMs==m.RespawnDueUnixMs);
     }
     private static CombatTestEquipmentStats HistoricalEquipment(StoredCombatTestPlayer test,Dictionary<int,long> equipment,HashSet<long> issuedBefore)
     {

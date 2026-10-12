@@ -91,7 +91,8 @@ internal sealed class CombatTestMonsterProjection
                 m.ModelResource, m.Position, m.Level, m.Hp, m.MaxHp, m.Lifecycle));
         }
         rows.Sort((a, b) => a.EntityId.CompareTo(b.EntityId));
-        if(rows.Select(m=>m.Generation).Distinct().Count()!=1)return Reject("mixed_spawn_generation");
+        if(combat.DeploymentId!=CombatTestDeployment.HumanoidField&&
+            rows.Select(m=>m.Generation).Distinct().Count()!=1)return Reject("mixed_spawn_generation");
         var next = new CombatTestMonsterFrame(_binding, combat.Epoch, state.Revision, state.ActorRevision,
             state.PlayerRevision, combat.LastEventId, combat.RulesSha256, combat.SourceCatalogSha256,
             new ReadOnlyCollection<CombatTestMonsterPresentation>(rows)){DeploymentId=combat.DeploymentId};
@@ -105,10 +106,17 @@ internal sealed class CombatTestMonsterProjection
             if (next.StateRevision < old.StateRevision || next.ActorRevision < old.ActorRevision ||
                 next.PlayerRevision < old.PlayerRevision || next.LastEventId < old.LastEventId)
                 return Reject("server_revision_regression");
-            if(next.DeploymentId!=old.DeploymentId&&
-                (old.DeploymentId is not null||next.DeploymentId!=CombatTestDeployment.HumanoidSeven||
-                 next.StateRevision<=old.StateRevision||rows[0].Generation<=old.Monsters[0].Generation))
-                return Reject("deployment_requires_explicit_new_spawn");
+            if(next.DeploymentId!=old.DeploymentId)
+            {
+                bool upgrade = old.DeploymentId is null && next.DeploymentId==CombatTestDeployment.HumanoidSeven ||
+                    (old.DeploymentId is null or CombatTestDeployment.HumanoidSeven) && next.DeploymentId==CombatTestDeployment.HumanoidField;
+                // A deployment upgrade is an explicit whole-map spawn, never a
+                // timer respawn or an implicit interpretation of an old save.
+                if(!upgrade || next.StateRevision<=old.StateRevision ||
+                    rows.Select(m=>m.Generation).Distinct().Count()!=1 ||
+                    rows[0].Generation<=old.Monsters.Max(m=>m.Generation))
+                    return Reject("deployment_requires_explicit_new_spawn");
+            }
             foreach(var before in old.Monsters)
             {
                 var after=rows.Single(m=>m.EntityId==before.EntityId);

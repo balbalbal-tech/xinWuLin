@@ -1,0 +1,155 @@
+{
+  "schema": "combat-humanoid-respawn-client-actual-v1",
+  "passed": true,
+  "dateUtc": "2026-10-12",
+  "releaseUtc": "2026-10-12T14:31:36.982354+00:00",
+  "sourceIndexSha256": "5d4c42406ddefecf004e341d0dd8536a57b6a4ee74d727c7516012037d22ef0d",
+  "executionSourceSha256": "b9c17010e3222f6529be780c47749a5c99b78ea8ab71629a450fbc599729bf03",
+  "runnerSha256": "2f0c69cee78407ea3fd5771c34411bc125fc3c3270a0f91a2b20db88560fb9f9",
+  "pairedResultReleaseSha256": "0488d2f6d89b2aab62712364fe62d652c96369f3c859a4d15df94235f5d66c10",
+  "pureResultSha256": "fa562a55e1b2ecdeb0d67c752a556c72125ca149e491d26022ccf5cd8fafd3a1",
+  "nativeResultSha256": "f7ae09b778b69544ba9e3cfd4f890837d3a80dfb15865c483176a324adadf2bf",
+  "formalBaselineCommit": "838cdcf5eea3f37e1b1ae51ccc0b77b81cbc14ab",
+  "sharedProtocolSha256": "4290bf5bb9048d5bd92a64e755bc6df0d9a830b2c6afce9c4a8e37c272363ce6",
+  "stages": [
+    {
+      "step": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 251.15773926999827,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "peakOwnedRssBytes": 1975562240
+    },
+    {
+      "step": "pure-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 10.079033686000912,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "peakOwnedRssBytes": 245866496
+    },
+    {
+      "step": "pure-run",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 6.064805519999936,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "peakOwnedRssBytes": 0
+    },
+    {
+      "step": "respawn-native",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 10.731949023000197,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "peakOwnedRssBytes": 363204608
+    }
+  ],
+  "pureChecks": 56,
+  "nativeChecks": 637,
+  "nativeObservations": [
+    {
+      "kind": "original_death_pose",
+      "before": [
+        0.043051846,
+        -0.049399972,
+        0.30196002,
+        0.9510659
+      ],
+      "after": [
+        -0.004249975,
+        0.18539315,
+        0.07476809,
+        0.97980666
+      ]
+    },
+    {
+      "kind": "repeat_respawn_budget",
+      "cycles": 70,
+      "elapsedWallMs": 1268,
+      "liveActors": 40,
+      "stableOtherActors": 39,
+      "deathTransitions": 70,
+      "activeText": 0
+    }
+  ],
+  "identitySummary": {
+    "physicalPairs": 8,
+    "uniqueMvids": 3,
+    "actualCompileProjects": 3,
+    "actualCompileItems": 547,
+    "nonGeneratedPdbDocuments": 538,
+    "sharedCopies": 4
+  },
+  "actualPePdbPairs": [
+    {
+      "dll": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "dllSha256": "004226addf901c31db89c63bbd1ae434a89466cb08c870dd27439794fe2a465c",
+      "pdbSha256": "32c3a658dd8f7b7141431db069403e38c8eb62ea145dbd0f13380aa0aea770e6",
+      "mvid": "223ce014-21ff-46ea-9418-21e8b9cbd225"
+    },
+    {
+      "dll": "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+      "dllSha256": "83cb82a818f5417dd13732b7c5e5a37abc7ecf8d249ac93293003a82439c5757",
+      "pdbSha256": "4df28fd82ffe6bb19c6003538c9f55808e54adbfe107852878feca2dea0b7ae8",
+      "mvid": "37704206-540b-4844-9fcd-619f569962dd"
+    },
+    {
+      "dll": "client/.godot/mono/temp/obj/Debug/Jianxia2.Client.dll",
+      "dllSha256": "004226addf901c31db89c63bbd1ae434a89466cb08c870dd27439794fe2a465c",
+      "pdbSha256": "32c3a658dd8f7b7141431db069403e38c8eb62ea145dbd0f13380aa0aea770e6",
+      "mvid": "223ce014-21ff-46ea-9418-21e8b9cbd225"
+    },
+    {
+      "dll": "shared/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "dllSha256": "83cb82a818f5417dd13732b7c5e5a37abc7ecf8d249ac93293003a82439c5757",
+      "pdbSha256": "4df28fd82ffe6bb19c6003538c9f55808e54adbfe107852878feca2dea0b7ae8",
+      "mvid": "37704206-540b-4844-9fcd-619f569962dd"
+    },
+    {
+      "dll": "shared/obj/Debug/net8.0/Jianxia2.Shared.dll",
+      "dllSha256": "83cb82a818f5417dd13732b7c5e5a37abc7ecf8d249ac93293003a82439c5757",
+      "pdbSha256": "4df28fd82ffe6bb19c6003538c9f55808e54adbfe107852878feca2dea0b7ae8",
+      "mvid": "37704206-540b-4844-9fcd-619f569962dd"
+    },
+    {
+      "dll": "tests/CombatTestRespawnClient/bin/Debug/net8.0/CombatTestRespawnClient.dll",
+      "dllSha256": "9e635560796fae5393dbeb84178abe0dddeb9e68fa137c18895501f8c796d177",
+      "pdbSha256": "a2db37d5d9ccb9a23b329dfa08e2dcd787d701108c9a4f925bc9538d64b9af08",
+      "mvid": "b7a8a8e4-aecb-4999-8573-e7ec37516778"
+    },
+    {
+      "dll": "tests/CombatTestRespawnClient/bin/Debug/net8.0/Jianxia2.Shared.dll",
+      "dllSha256": "83cb82a818f5417dd13732b7c5e5a37abc7ecf8d249ac93293003a82439c5757",
+      "pdbSha256": "4df28fd82ffe6bb19c6003538c9f55808e54adbfe107852878feca2dea0b7ae8",
+      "mvid": "37704206-540b-4844-9fcd-619f569962dd"
+    },
+    {
+      "dll": "tests/CombatTestRespawnClient/obj/Debug/net8.0/CombatTestRespawnClient.dll",
+      "dllSha256": "9e635560796fae5393dbeb84178abe0dddeb9e68fa137c18895501f8c796d177",
+      "pdbSha256": "a2db37d5d9ccb9a23b329dfa08e2dcd787d701108c9a4f925bc9538d64b9af08",
+      "mvid": "b7a8a8e4-aecb-4999-8573-e7ec37516778"
+    }
+  ],
+  "inputMetadataBeforeAfterEqual": true,
+  "runtimeIdentitiesStableAfterPureBuild": true,
+  "scope": {
+    "syntheticCanonicalSnapshots": true,
+    "realGodotNodesAndOriginalResources": true,
+    "actualServerTimer": false,
+    "network": false,
+    "renderedPixelsCaptured": false,
+    "skillSpecificFxAudio": false,
+    "audibilityVerified": false,
+    "equipmentGeometryVerified": false
+  },
+  "countsAreSeparate": true
+}

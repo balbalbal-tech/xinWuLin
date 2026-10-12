@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+<Target Name="SourceRoot" BeforeTargets="PrepareForBuild"><Error Condition="'$(ProductionRoot)' == ''" Text="Explicit exact composed ProductionRoot required." /></Target>
+<ItemGroup><ProjectReference Include="$(ProductionRoot)/server-business/Online/Jianxia2.BusinessHost.csproj"/><Compile Include="$(ProductionRoot)/tests/CombatTestNpc/QaEnvironment.cs" Link="QaEnvironment.cs"/></ItemGroup>
+</Project>

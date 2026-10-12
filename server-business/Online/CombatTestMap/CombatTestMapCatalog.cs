@@ -19,8 +19,8 @@ internal sealed record CombatTestMonsterSpawn(int Id, int Generation, CombatTest
     int SourcePointIndex, CombatTestSourcePoint SourcePoint, AdventurePosition Position, Vec3 PresentationPosition);
 
 // Source bytes, not a copied worlddb or client fixture, initialize every monster.
-// Legacy deployment uses all five source sorts, one each. The explicit new
-// deployment adds two instances of the same original humanoid template.
+// Legacy deployment uses all five source sorts, one each. v3 adds two
+// instances and v4 adds 35 instances of the same original humanoid template.
 // Original population limits and raw points remain separate provenance. Effective combat
 // formulas, loot and respawn are deliberately owned by the separate test runtime.
 internal sealed class CombatTestMapCatalog
@@ -34,6 +34,7 @@ internal sealed class CombatTestMapCatalog
     internal IReadOnlyList<CombatTestMonsterDefinition> Definitions { get; }
     private readonly ReadOnlyCollection<CombatTestMonsterSpawn> spawns;
     private readonly ReadOnlyCollection<CombatTestMonsterSpawn> humanoidSpawns;
+    private readonly ReadOnlyCollection<CombatTestMonsterSpawn> fieldSpawns;
     private CombatTestMapCatalog(CombatTestMapProfile navigation, CombatTestMonsterDefinition[] definitions, CombatTestMonsterSpawn[] spawns)
     {
         Navigation = navigation; Definitions = Array.AsReadOnly(definitions); this.spawns = Array.AsReadOnly(spawns);
@@ -51,9 +52,22 @@ internal sealed class CombatTestMapCatalog
             expanded.Add(source with{Id=105006+i,Position=position,PresentationPosition=CombatTestMapProfile.Project(position)});
         }
         humanoidSpawns=Array.AsReadOnly(expanded.ToArray());
+        // NEW full-field samples on the unchanged original navigation mesh.
+        // Actual forty-point Q16/Contains/TryPlan proof precedes this source.
+        (double X,double Z)[] field=[(72.744450887044266,5.5500001907348633),(5.7300003051757811,7.6233336448669435),(3.616666853427887,57.608338356018066),(39.850001335144043,12.250000953674316),(73.075006484985352,37.420834541320801),(19.396667861938475,30.673335647583009),(53.683337211608887,29.116668701171875),(66.820833206176758,57.900003433227539),(23.660000610351563,6.0700002670288082),(18.100000858306885,47.954167366027832),(35.772223790486656,28.488891283671062),(57.32083797454834,10.666667461395264),(67.670835494995117,23.054166793823242),(4.6250002384185791,30.137502193450928),(60.23333740234375,45.408334732055664),(15.741667747497559,16.754168033599854),(27.320002365112305,57.390004730224611),(27.766669273376465,19.247222900390625),(27.913335418701173,40.786668395996095),(44.730001068115236,36.590001678466798),(49.066667556762695,19.200000762939453),(8.2916669845581055,43.345834732055664),(14.383334477742514,58.661115010579429),(70.644447326660156,47.611113230387367),(48.346668243408203,6.1966670036315916),(6.3805559476216631,19.86388937632243),(63.091672897338867,31.65833568572998),(57.413893381754555,57.491671244303383),(32.811113993326821,4.8833335240681963),(44.626667785644528,27.646669006347658),(14.930001068115235,7.0100004196166994),(65.94000244140625,10.750000572204589),(57.600004196166992,19.200000762939453)];
+        for(int i=0;i<field.Length;i++)
+        {
+            var at=field[i];
+            if(!CombatTestMapProfile.TryQuantize(at.X,at.Z,out var position)||!navigation.Contains(position)||
+                !navigation.TryPlan(CombatTestMapProfile.Arrival,at.X,at.Z,out _,out _)||expanded.Any(s=>s.Position==position))
+                throw new InvalidDataException("combat_test_field_humanoid_not_reachable");
+            expanded.Add(source with{Id=105008+i,Position=position,PresentationPosition=CombatTestMapProfile.Project(position)});
+        }
+        if(expanded.Count!=CombatTestDeployment.FieldCount)throw new InvalidDataException("combat_test_field_count");
+        fieldSpawns=Array.AsReadOnly(expanded.ToArray());
     }
     internal IReadOnlyList<CombatTestMonsterSpawn> GetSpawnPlan(string? deploymentId=null) => deploymentId switch
-    { null=>spawns,CombatTestDeployment.HumanoidSeven=>humanoidSpawns,_=>throw new InvalidDataException("combat_test_deployment_unknown") };
+    { null=>spawns,CombatTestDeployment.HumanoidSeven=>humanoidSpawns,CombatTestDeployment.HumanoidField=>fieldSpawns,_=>throw new InvalidDataException("combat_test_deployment_unknown") };
     private static Encoding MakeEncoding()
     { Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); return Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback); }
     internal static byte[] ReadVerified(string path, int length, string sha256)
