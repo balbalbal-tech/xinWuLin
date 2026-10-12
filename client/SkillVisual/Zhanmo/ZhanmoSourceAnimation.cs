@@ -3,7 +3,8 @@ using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
-/// <summary>Original 123 transform curves, sampled on the matching verified m1/w1 skeleton.
+/// <summary>Original 123 transform curves, sampled on the matching verified skeleton.
+/// GS24 supports its verified m1/w1 profiles; GS27 is deliberately m1-only.
 /// Sampling uses original tangents; it does not rename attack or bake a substitute clip.</summary>
 public partial class ZhanmoSourceAnimation : Node
 {
@@ -91,16 +92,18 @@ public partial class ZhanmoSourceAnimation : Node
         if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
         if (_exited || Finished || _actor is null) return;
         if (!GodotObject.IsInstanceValid(_actor) || !_actor.IsInsideTree() || _actor.Dead || !_actor.OwnsZhanmoAnimation(this, _owner)) { Stop(); return; }
-        Age = Math.Min(ZhanmoSourceData.SerializedClipStopTime, Age + delta);
-        Sample(Math.Min(Age, ZhanmoSourceData.KeyExtent));
-        // NEW baseline playback is 1x source seconds. Both clips really key through 1s.
+        Age = Math.Min(Data!.PlaybackDurationSeconds, Age + delta);
+        Sample(Math.Min(Age, Data!.SourceKeyExtent));
+        // NEW baseline playback is 1x source seconds. GS24 keeps its exact 1s.
+        // GS27 preserves every original key through 1.0333334s; its separately
+        // serialized StopTime=1 is retained as evidence, not claimed native clip.length.
         // Do not time-warp to the database's nominal 999ms stage total, infer hit time,
         // or invent original Unit field12/castSpeed. Receipt/owner/death can retire sooner.
-        if (!Finished && Age >= ZhanmoSourceData.SerializedClipStopTime) { Completed = true; Stop(); }
+        if (!Finished && Age >= Data!.PlaybackDurationSeconds) { Completed = true; Stop(); }
     }
     internal void Sample(double time)
     {
-        if (!double.IsFinite(time) || time < 0 || time > ZhanmoSourceData.KeyExtent) throw new ArgumentOutOfRangeException(nameof(time));
+        if (!double.IsFinite(time) || time < 0 || time > (Data?.SourceKeyExtent ?? 0)) throw new ArgumentOutOfRangeException(nameof(time));
         if (_exited || Finished || _actor is null || !GodotObject.IsInstanceValid(_actor) || !_actor.OwnsZhanmoAnimation(this, _owner)) return;
         if (_bindings.Any(b => !GodotObject.IsInstanceValid(b.Node) || b.Node.IsQueuedForDeletion() || !b.Node.IsInsideTree() ||
             !_actor.IsAncestorOf(b.Node) || b.Node is Skeleton3D skeleton && b.Bone >= skeleton.GetBoneCount())) { Stop(); return; }

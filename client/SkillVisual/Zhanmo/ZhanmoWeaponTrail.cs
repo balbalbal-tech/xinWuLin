@@ -21,6 +21,7 @@ public partial class ZhanmoWeaponTrail : Node3D
     private bool _initialized, _subscribed;
     public bool Finished { get; private set; }
     public double Age { get; private set; }
+    public int DurationMilliseconds { get; private set; } = 1000;
     public int VertexCount => _initialized ? ZhanmoTrailGeometry.VertexCount : 0;
     public int IndexCount => _initialized ? ZhanmoTrailGeometry.IndexCount : 0;
     public string Diagnostic { get; private set; } = "not_initialized";
@@ -28,9 +29,11 @@ public partial class ZhanmoWeaponTrail : Node3D
     public Vector3 EndWorld { get; private set; }
     public ZhanmoTrailGeometry.State Snapshot() => _geometry.Snapshot();
 
-    public void Initialize(ActorView caster)
+    public void Initialize(ActorView caster, int durationMilliseconds = 1000)
     {
         if (_initialized || Finished || !IsInsideTree()) throw new InvalidOperationException("zhanmo_trail_initialize_once_in_tree");
+        if (durationMilliseconds is < 1 or > 60_000) throw new ArgumentOutOfRangeException(nameof(durationMilliseconds));
+        DurationMilliseconds = durationMilliseconds;
         _caster = caster;
         _socket = caster.ResolveZhanmoReadySocket();
         if (!ValidOwner()) throw new InvalidDataException("zhanmo_trail_original_socket");
@@ -68,7 +71,8 @@ public partial class ZhanmoWeaponTrail : Node3D
                 CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
             AddChild(_instance); _initialized = true;
             _caster.TreeExiting += OwnerExit; _socket!.TreeExiting += OwnerExit; _subscribed = true;
-            RebuildMesh(); Diagnostic = "original_xft_ready_youshou_1s";
+            RebuildMesh(); Diagnostic = DurationMilliseconds == 1000 ? "original_xft_ready_youshou_1s" :
+                "original_xft_ready_youshou_" + DurationMilliseconds + "ms";
         }
         catch { Retire(); throw; }
     }
@@ -78,7 +82,7 @@ public partial class ZhanmoWeaponTrail : Node3D
         if (!_initialized || Finished) return;
         if (!ValidOwner()) { Diagnostic = "original_socket_retired"; Retire(); return; }
         Age += delta;
-        if (Age >= LifetimeSeconds) { Diagnostic = "original_ready_duration_complete"; Retire(); return; }
+        if (Age >= DurationMilliseconds / 1000.0) { Diagnostic = "original_ready_duration_complete"; Retire(); return; }
         SampleEndpoints(); _geometry.Advance((float)delta, ToNumerics(StartWorld), ToNumerics(EndWorld)); RebuildMesh();
     }
     public void Retire()

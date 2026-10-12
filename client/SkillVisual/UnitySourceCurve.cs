@@ -10,15 +10,18 @@ public sealed class UnitySourceCurve
         int WeightedMode = 0, double InWeight = 1.0 / 3, double OutWeight = 1.0 / 3);
     private readonly Key[] _keys;
     public double Multiplier { get; }
-    public UnitySourceCurve(IEnumerable<Key> keys, double multiplier = 1)
+    public UnitySourceCurve(IEnumerable<Key> keys, double multiplier = 1, double maximumKeyTime = 1.00001)
     {
         _keys = keys.ToArray(); Multiplier = multiplier;
-        if (_keys.Length is < 1 or > 128 || !double.IsFinite(multiplier)) throw new InvalidDataException("source_curve_bounds");
+        // Normalized effect curves keep the historical default. Exact source-second
+        // animation profiles may explicitly supply their verified, bounded extent.
+        if (_keys.Length is < 1 or > 128 || !double.IsFinite(multiplier) ||
+            !double.IsFinite(maximumKeyTime) || maximumKeyTime is <= 0 or > 60) throw new InvalidDataException("source_curve_bounds");
         for (int i = 0; i < _keys.Length; i++)
         {
             var k = _keys[i];
             if (!new[] { k.Time, k.Value, k.InSlope, k.OutSlope, k.InWeight, k.OutWeight }.All(double.IsFinite)
-                || k.Time < 0 || k.Time > 1.00001 || (i > 0 && k.Time <= _keys[i - 1].Time)
+                || k.Time < 0 || k.Time > maximumKeyTime || (i > 0 && k.Time <= _keys[i - 1].Time)
                 || k.WeightedMode is < 0 or > 3 || k.InWeight is < 0 or > 1 || k.OutWeight is < 0 or > 1)
                 throw new InvalidDataException("source_curve_key");
         }

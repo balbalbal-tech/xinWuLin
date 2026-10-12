@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "baseCommit": "9dc9344d3e63adb102e1de78f4bcb305f39a04cc",
+  "baseTree": "bdfff462d50cfa4c73a9541168a5930e52c606e4",
+  "exactExistingPreimages": 11,
+  "newPathsAbsent": 14,
+  "allUntruncatedTrees": 10,
+  "changes": [
+    {
+      "path": "client/QA/BusinessMain.RanmuLiveProbe.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/QA/RanmuCrossSkillChecks.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/QA/RanmuLiveProbe.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/QA/RanmuLiveProbe.tscn",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/QA/RanmuLiveWitness.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/QA/RanmuNodesProbe.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/QA/RanmuNodesProbe.tscn",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/QA/RanmuReceiptChecks.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/SkillVisual/CombatTestVisualAdapter.Zhanmo.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "09d8e2c48684e8613e4ebe5a88eb47b67c9bcd37d69bc755dec85af1f5b583c2",
+      "preimageGitBlobSha1": "2084f8abd3077875cf6b00cd61072afb1823e1ca",
+      "bytes": 6336
+    },
+    {
+      "path": "client/SkillVisual/CombatTestVisualAdapter.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "cc6a633c0784a792b18f90d867bb3d63de7f3d33c4ff878ab02f768ef649d740",
+      "preimageGitBlobSha1": "72975215eeb892caf47225f4470e84f84a8b1944",
+      "bytes": 18170
+    },
+    {
+      "path": "client/SkillVisual/Ranmu/RanmuPresentationProfile.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/SkillVisual/Ranmu/Source/ranmu-m1.json",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "client/SkillVisual/UnitySourceCurve.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "6cfa8a60b47760c7a94ba21761e6a2026f875158f85aa833bbc19afc432e789b",
+      "preimageGitBlobSha1": "5b5f51967481429aec7696f490f282575ab73666",
+      "bytes": 4084
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "5876017ebbbb260c57bfc8a93ca15f3f791da158d892aa3c3d553d5bac74691b",
+      "preimageGitBlobSha1": "c404e0ec4bcc5096c5660ce830bb07d9a6a07eb1",
+      "bytes": 9267
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceData.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "3e84f7e6b6b529e78072268f8cfbbe671160b044f247135726e9ffa39c2367e2",
+      "preimageGitBlobSha1": "8cd71c90f618cec88da7ad656ed96aa983022334",
+      "bytes": 7669
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoUnityVisuals.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "ddc02031865221caaf0cc41e57cc43f880e359256dc01d808a36fa780504b477",
+      "preimageGitBlobSha1": "bc666155b54c80ade3182af36fbd6725419ad677",
+      "bytes": 7136
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoWeaponTrail.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "6797bfd3d07b4ca5fd4904b0310d6535b160d7e9a6ef3d4151c8e35f31b6f746",
+      "preimageGitBlobSha1": "2e158350c4bf7c350a3c35b2186ef562f130afce",
+      "bytes": 7575
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "d0526f4ccf019296aa1782967c24ca2629b00161eed1e662178bdd6ee33a81cb",
+      "preimageGitBlobSha1": "1268464ecce5864ca2a2567a44e04b3756f12954",
+      "bytes": 6492
+    },
+    {
+      "path": "tests/CombatTestSourceIdentityHost/EXPECTED_ASSERTIONS.json",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "dc748ef4ab806a861cc0d62f48dc41d97da89f39341756f0846ca4fe7f9444b8",
+      "preimageGitBlobSha1": "8608474a99ff649ebe60392719e9be5f5d7dc7eb",
+      "bytes": 2333
+    },
+    {
+      "path": "tests/CombatTestSourceIdentityHost/Program.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "e0b7e643369f083d1f2ae3f7d8bb6111095713d441961af93b4a5c42095a9c19",
+      "preimageGitBlobSha1": "fe2fb57ddc16823c9cbb256508cafdf498cc31e1",
+      "bytes": 10577
+    },
+    {
+      "path": "tests/CombatTestVisualReceipts/Program.cs",
+      "status": "exact_remote_preimage_matches_tested_parent",
+      "preimageSha256": "6418e71cb83469de197499135bfcfcd0f0b881e1666daf67d25ce15019e63328",
+      "preimageGitBlobSha1": "e0b866bc20a0db1e58891de1ed7bdc191c3dc75e",
+      "bytes": 19167
+    },
+    {
+      "path": "tests/RanmuLiveHost/Program.cs",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "tests/RanmuLiveHost/README.md",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "tests/RanmuLiveHost/RanmuLiveHost.csproj",
+      "status": "new_path_absent_in_main"
+    },
+    {
+      "path": "tests/RanmuLiveHost/run_RanmuLive.py",
+      "status": "new_path_absent_in_main"
+    }
+  ],
+  "protectedTravelPaths": [
+    "client/Business/BusinessMain.CombatTest.cs",
+    "client/CombatTestTrainingPresentation.cs",
+    "client/UI/GameUi.CombatTestNpc.cs",
+    "docs/combat-test-travel-readiness-20261012/README.md",
+    "docs/combat-test-travel-readiness-20261012/RESULT.json",
+    "docs/combat-test-travel-readiness-20261012/SOURCE_IDENTITY.json",
+    "server-business/Online/CombatTest/CombatTestService.cs",
+    "tests/CombatTestTravelReadiness/CombatTestTravelReadiness.csproj",
+    "tests/CombatTestTravelReadiness/EXPECTED_RESULT.json",
+    "tests/CombatTestTravelReadiness/Program.cs",
+    "tests/CombatTestTravelReadiness/test_validate_result.py",
+    "tests/CombatTestTravelReadiness/validate_result.py"
+  ],
+  "travelIntersection": [],
+  "warning": "The27 actual17-stage run used the passed R8 source baseline. Latest9dc travel changes are path-disjoint and preserved by this minimal delta; no new SDK run on a combined9dc+27 tree is claimed."
+}

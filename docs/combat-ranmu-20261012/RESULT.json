@@ -1,0 +1,290 @@
+{
+  "schema": "ranmu-clean-actual-result-v1",
+  "passed": true,
+  "releaseSha256": "4fcaf54c3fe36cafcf435fde2749be35091bb76b9ff084849e06c0b07eef300b",
+  "sourceBindingsSha256": "98e1c07a63d21387a98f53f119858039e808916bca67332c437607b282379215",
+  "runnerSha256": "bf89f6dc160e69fa3f526281db5fe90c2970bb76cfe5f079c84d5dc492c22892",
+  "releasedUtc": "2026-10-12T22:54:30.418731+00:00",
+  "kernelECHILD": true,
+  "matchingLiveIdentities": [],
+  "stages": [
+    {
+      "name": "host-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "host-fixture-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "ranmu-fixture-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "ready-pure-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "ready-pure",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 642
+    },
+    {
+      "name": "hit-pure-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "hit-pure",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 138
+    },
+    {
+      "name": "receipt-pure-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "receipt-pure",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 133
+    },
+    {
+      "name": "source-pages-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 0
+    },
+    {
+      "name": "source-pages",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 55
+    },
+    {
+      "name": "weituo-native",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 160
+    },
+    {
+      "name": "gs24-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 85
+    },
+    {
+      "name": "ranmu-native",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": 641
+    },
+    {
+      "name": "weituo-real-ui-tcp",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": null
+    },
+    {
+      "name": "ranmu-real-ui-tcp",
+      "status": "PASS",
+      "exitCode": 0,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "checks": null
+    }
+  ],
+  "freshBuildProjects": 8,
+  "binaries": {
+    "host-build": {
+      "assembly": "Jianxia2.BusinessHost",
+      "dllSha256": "4cc3d5ec5a23233f7f749971816106e90ee713c1e88e69a6efd14929e5a44d56",
+      "pdbSha256": "76150e6c3554061c4f4fd5e057fb2eaebc55910a3f324e419a25ca01a570d851",
+      "mvid": "e6519b71-5eb2-48bb-8384-247e15e14bbc",
+      "compileItems": 186,
+      "sourceDocuments": 186
+    },
+    "client-build": {
+      "assembly": "Jianxia2.Client",
+      "dllSha256": "4ac77caaf89f4a32262d4048cf583dd0043016c027ba3660e3a28439d70cdc17",
+      "pdbSha256": "eccf3671ef7b917505834b911e74a90467e3833fe7fc9f0439d1a5d0113f8560",
+      "mvid": "3da8befa-da11-4ff1-ba2b-2c897b27989f",
+      "compileItems": 549,
+      "sourceDocuments": 1786
+    },
+    "host-fixture-build": {
+      "assembly": "Jianxia2.BusinessHost.Tests",
+      "dllSha256": "fde694acae08a68ac48ba03317ebbd86e5f979d47daede799235498e6cecd1b0",
+      "pdbSha256": "659f2cedb2ad2b8edbf02aa0a23c38568a9d4a863b89db19c7b4de6f750dc541",
+      "mvid": "248589c8-4a4e-4030-abce-09c7c270b2e1",
+      "compileItems": 4,
+      "sourceDocuments": 4
+    },
+    "ranmu-fixture-build": {
+      "assembly": "Jianxia2.BusinessHost.Tests",
+      "dllSha256": "d243d7d924db9f58bfdc962dbe058dd9c8ccd57a5aeb7f152fd9c6ca5b82801a",
+      "pdbSha256": "ce8bbce1c119c9a2d0b66e0dda504cee53e69bbb2696e43076523097cd2e20f8",
+      "mvid": "70924371-9233-4f51-aaa2-4980614230b3",
+      "compileItems": 4,
+      "sourceDocuments": 4
+    }
+  },
+  "checks": {
+    "readyPure": 642,
+    "hitPure": 138,
+    "receiptPure": 133,
+    "sourcePageAssertions": 55,
+    "sourcePages": 26,
+    "weituoNative": 160,
+    "zhanmoRegression": 85,
+    "ranmuNative": 641,
+    "weituoOriginalUiTcp": 218,
+    "ranmuOriginalUiTcp": 210
+  },
+  "ranmuActual": {
+    "gsSkillId": 27,
+    "clientSkillId": 11037,
+    "appearanceId": 1011,
+    "weaponType": 3,
+    "weaponParticular": 2219,
+    "career": 1,
+    "originalPage": 1,
+    "studyId": 107,
+    "hudSlot": 8,
+    "gsMap": 105,
+    "clientMap": 10008,
+    "targetEntityId": 105004,
+    "hitCasts": 1,
+    "missCasts": 0,
+    "missBranch": "unobserved",
+    "damage": 144,
+    "hpBefore": 144,
+    "hpAfter": 0,
+    "manaBefore": 70,
+    "manaAfter": 69,
+    "staminaBefore": 100,
+    "staminaAfter": 99,
+    "eventKinds": [
+      "Cast",
+      "Damage",
+      "Hurt",
+      "Death",
+      "Completed"
+    ],
+    "nativeTrackedPaths": 41,
+    "nativeTracks": 123,
+    "sourceKeyExtent": 1.0333334,
+    "serializedClipStopTime": 1,
+    "fullKeyExtentCompleted": true,
+    "narrowTailFrameActuallyObserved": true,
+    "actualTailAnimationAges": [
+      1.0052023333333344,
+      1.0333333333333332
+    ],
+    "readyDurationMs": 1033,
+    "newDefaultCastMs": 666,
+    "firstObservedFeedbackFrameAge": 0.6776818888888899,
+    "noEarlyFeedback": true,
+    "canonicalSavedBeforeFeedback": true,
+    "readyMeshObserved": true,
+    "original123TrackPoseObserved": true,
+    "addedImpactCount": 0,
+    "soundStarts": 0,
+    "finalActiveVisualNodes": 0,
+    "targetDeathCount": 1,
+    "damageTextCount": 1,
+    "returned": true,
+    "loggedOut": true,
+    "cleanupComplete": true,
+    "coldSaveBytes": 83184,
+    "coldBytesUnchanged": true
+  },
+  "scope": {
+    "actualHostTcp": true,
+    "normalMain": true,
+    "oneContinuousClient": true,
+    "syntheticSaved": false,
+    "directAdapterPlay": false,
+    "manualSourceClock": false,
+    "defaultRandomHit": true,
+    "forcedHit": false,
+    "inventedSecondImpact": false,
+    "pixelsReviewed": false,
+    "audibilityTested": false,
+    "sourceClientSkillId": 11037,
+    "newCastDelayMs": 666,
+    "originalFormulaClaimed": false,
+    "goHitFieldsEmpty": true,
+    "missileAudioEventImplemented": false,
+    "sourceKeyExtent": 1.0333334,
+    "serializedClipStopTime": 1,
+    "readyDurationMs": 1033
+  },
+  "warning": [
+    {
+      "stage": "gs24-regression",
+      "message": "ObjectDB instances leaked at exit (run with --verbose for details).",
+      "exitCode": 0,
+      "assertionsPassed": 85,
+      "boundary": "Engine shutdown warning retained; do not claim the complete suite had zero runtime warnings or no Godot object leaks."
+    }
+  ],
+  "publicationCompatibility": {
+    "baseCommit": "9dc9344d3e63adb102e1de78f4bcb305f39a04cc",
+    "exactExistingPreimages": 11,
+    "newPathsAbsent": 14,
+    "travelPathIntersection": [],
+    "combined9dcPlus27SdkRun": false
+  }
+}

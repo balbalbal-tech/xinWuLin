@@ -4,7 +4,8 @@ using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
-/// <summary>Exact original act_j2 body clips. Database stage defaults are evidence,
+/// <summary>Exact original act_j2 body clips and the male-only skill_sl_1009 profile.
+/// The shared parser/sampler never substitutes one skill or body for another. Database stage defaults are evidence,
 /// not an authority for GS damage, network arrivals, Lua overrides, or cast speed.</summary>
 public sealed class ZhanmoSourceData
 {
@@ -35,6 +36,9 @@ public sealed class ZhanmoSourceData
         }
     }
 
+    public bool IsRanmu { get; }
+    public double SourceKeyExtent { get; }
+    public double PlaybackDurationSeconds { get; }
     public int AppearanceId { get; }
     public int UnitySizeId { get; }
     public string Gender { get; }
@@ -48,22 +52,27 @@ public sealed class ZhanmoSourceData
     public static string ModelPathFor(int appearanceId) => appearanceId switch
     { 1011 => MaleModelPath, 10212 => FemaleModelPath, _ => throw new ArgumentOutOfRangeException(nameof(appearanceId)) };
 
-    private ZhanmoSourceData(JsonElement root, int appearanceId)
+    private ZhanmoSourceData(JsonElement root, int appearanceId, bool ranmu = false)
     {
-        if (!SupportsAppearance(appearanceId)) throw new ArgumentOutOfRangeException(nameof(appearanceId));
+        if (!SupportsAppearance(appearanceId) || ranmu && appearanceId != 1011) throw new ArgumentOutOfRangeException(nameof(appearanceId));
+        IsRanmu = ranmu;
+        SourceKeyExtent = ranmu ? Ranmu.RanmuPresentationProfile.KeyExtent : KeyExtent;
+        PlaybackDurationSeconds = ranmu ? SourceKeyExtent : SerializedClipStopTime;
         AppearanceId = appearanceId;
         UnitySizeId = appearanceId == 1011 ? 1 : 2;
         Gender = appearanceId == 1011 ? "male" : "female";
-        ClipName = appearanceId == 1011 ? MaleClipName : FemaleClipName;
+        ClipName = ranmu ? Ranmu.RanmuPresentationProfile.ClipName : appearanceId == 1011 ? MaleClipName : FemaleClipName;
         ModelPath = ModelPathFor(appearanceId);
         SkeletonName = appearanceId == 1011 ? "skeleton_m1" : "skeleton_w1";
-        if (root.GetProperty("Version").GetInt32() != 1 || root.GetProperty("UnitySpellId").GetInt32() != SourceSpellId ||
-            root.GetProperty("GsRootId").GetInt32() != GsRootId || root.GetProperty("AppearanceId").GetInt32() != AppearanceId ||
+        if (root.GetProperty("Version").GetInt32() != 1 || root.GetProperty("UnitySpellId").GetInt32() != (ranmu ? 11037 : SourceSpellId) ||
+            root.GetProperty("GsRootId").GetInt32() != (ranmu ? 27 : GsRootId) || root.GetProperty("AppearanceId").GetInt32() != AppearanceId ||
             root.GetProperty("UnitySizeId").GetInt32() != UnitySizeId || root.GetProperty("Gender").GetString() != Gender ||
             root.GetProperty("Clip").GetString() != ClipName || root.GetProperty("ModelPath").GetString() != ModelPath ||
-            root.GetProperty("SkeletonName").GetString() != SkeletonName || root.GetProperty("ClipKeyExtent").GetDouble() != KeyExtent ||
+            root.GetProperty("SkeletonName").GetString() != SkeletonName || root.GetProperty("ClipKeyExtent").GetDouble() != SourceKeyExtent ||
             root.GetProperty("SerializedClipStopTime").GetDouble() != SerializedClipStopTime || root.GetProperty("RuntimeStageOverrideVerified").GetBoolean())
             throw new InvalidDataException("zhanmo_profile_identity");
+        if (ranmu && root.GetProperty("PlaybackDurationSeconds").GetDouble() != SourceKeyExtent)
+            throw new InvalidDataException("ranmu_full_key_extent_playback");
         if (!root.GetProperty("DefaultStageDurationsMs").EnumerateArray().Select(v => v.GetInt32()).SequenceEqual(new[] { 0, 666, 333, 0 }) ||
             root.GetProperty("DefaultNominalCastOffsetMs").GetInt32() != DefaultNominalCastOffsetMs ||
             root.GetProperty("DefaultNominalEndMs").GetInt32() != DefaultNominalEndMs)
@@ -79,10 +88,10 @@ public sealed class ZhanmoSourceData
             Tracks.GroupBy(t => t.Path).Any(g => !g.Select(t => t.Kind).OrderBy(k => k).SequenceEqual(new[] { "Position", "Rotation", "Scale" })))
             throw new InvalidDataException("zhanmo_track_coverage");
         var times = Tracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
-        if (times.Min() != 0 || times.Max() != KeyExtent) throw new InvalidDataException("zhanmo_clip_extent");
+        if (times.Min() != 0 || times.Max() != SourceKeyExtent) throw new InvalidDataException("zhanmo_clip_extent");
     }
 
-    private static Track ReadTrack(JsonElement value)
+    private Track ReadTrack(JsonElement value)
     {
         string path = value.GetProperty("Path").GetString() ?? "", kind = value.GetProperty("Kind").GetString() ?? "";
         int dimensions = kind switch { "Position" or "Scale" => 3, "Rotation" => 4, _ => 0 };
@@ -94,7 +103,8 @@ public sealed class ZhanmoSourceData
             throw new InvalidDataException("zhanmo_track_shape");
         var components = Enumerable.Range(0, dimensions).Select(i => new UnitySourceCurve(keys.Select(k =>
             new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble(),
-                k[4].GetInt32(), k[5][i].GetDouble(), k[6][i].GetDouble())))).ToArray();
+                k[4].GetInt32(), k[5][i].GetDouble(), k[6][i].GetDouble())),
+                maximumKeyTime: IsRanmu ? SourceKeyExtent : 1.00001)).ToArray();
         return new Track(path, kind, components, value.Clone());
     }
 
@@ -103,6 +113,13 @@ public sealed class ZhanmoSourceData
         if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("zhanmo_profile_bytes");
         using var document = JsonDocument.Parse(bytes);
         return new ZhanmoSourceData(document.RootElement, appearanceId);
+    }
+
+    internal static ZhanmoSourceData ParseRanmu(byte[] bytes)
+    {
+        if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("ranmu_profile_bytes");
+        using var document = JsonDocument.Parse(bytes);
+        return new ZhanmoSourceData(document.RootElement, 1011, ranmu: true);
     }
 
     public static ZhanmoSourceData Load(int appearanceId = 1011)

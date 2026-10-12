@@ -282,6 +282,15 @@ Check("production_weituo38_learned_source_identity11072",()=>
     Require(r.TryConsume(binding,reply,command with{SkillId=38},ctx,out var batch));
     Require(batch.SkillId==38&&batch.SourceClientSkillId==11072&&batch.ExecutionKind=="test-proxy-single-impact");
 });
+Check("production_ranmu27_learned_source_identity11037",()=>
+{
+    var skill=Known(27) with{SourceClientSkillId=11037,WeaponRequirementMask=8};
+    var before=Learned(baseline,[skill]) with{EquippedWeaponType=3};var r=GeneralFresh(before);
+    var ctx=CombatTestLearnedExecutionContext.Capture(before,"movement",[skill],27);Require(ctx is not null);
+    var reply=GeneralReply(27);reply=reply with{State=reply.State! with{EquippedWeaponType=3}};
+    Require(r.TryConsume(binding,reply,command with{SkillId=27},ctx,out var batch));
+    Require(batch.SkillId==27&&batch.SourceClientSkillId==11037&&batch.ExecutionKind=="test-proxy-single-impact");
+});
 Console.WriteLine($"Passed {passed} pure receipt checks. No Godot, source asset loading, pixels, audio, or Host execution is covered.");
 
 Console.WriteLine("COMBAT_TEST_VISUAL_RECEIPTS_PASS " + passed);

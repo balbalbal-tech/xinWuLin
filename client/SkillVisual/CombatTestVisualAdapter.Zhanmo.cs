@@ -29,10 +29,10 @@ internal partial class CombatTestVisualAdapter
     }
     private CombatTestVisualResult PlayZhanmo(CombatTestVisualBatch batch, ActorView caster, ActorView target, int generation)
     {
-        const string coverage = "original_zhanmo_chant_ready_channel_go_hit_unbound";
-        if (batch.SourceClientSkillId != 11036 || batch.ExecutionKind != "test-proxy-single-impact")
+        string coverage = batch.SkillId == 27 ? Ranmu.RanmuPresentationProfile.Coverage : "original_zhanmo_chant_ready_channel_go_hit_unbound";
+        if (batch.SkillId is not (24 or 27) || batch.SourceClientSkillId != (batch.SkillId == 27 ? 11037 : 11036) || batch.ExecutionKind != "test-proxy-single-impact")
             return new(batch, false, false, false, false, "original_source_mapping_unbound", "original_gs_client_skill_mapping_mismatch");
-        if (!ZhanmoUnityVisuals.Supports(caster.ModelPath) || caster.Dead || target.Dead)
+        if (!ZhanmoUnityVisuals.Supports(caster.ModelPath, batch.SkillId) || caster.Dead || target.Dead)
             return new(batch, false, false, false, false, "original_caster_unbound", "original_cast_actor_unavailable");
         _zhanmo ??= new ZhanmoUnityVisuals();
         if (!GodotObject.IsInstanceValid(_zhanmo) || _zhanmo.IsQueuedForDeletion())
@@ -40,7 +40,7 @@ internal partial class CombatTestVisualAdapter
         if (_zhanmo.GetParent() is null) AddChild(_zhanmo);
         long owner = checked(++_localCast);
         caster.FacePoint(target.Position);
-        if (!_zhanmo.Begin(owner, caster, target, CompleteZhanmoCastPoint, RetiredZhanmo))
+        if (!_zhanmo.Begin(owner, caster, target, CompleteZhanmoCastPoint, RetiredZhanmo, batch.SkillId))
             return new(batch, false, false, false, false, coverage, _zhanmo.Diagnostic);
         ChantCount++;
         if (batch.Events.Any(e => e.Kind == "PlayerDeath" && e.PlayerHpAfter == 0))
@@ -73,7 +73,7 @@ internal partial class CombatTestVisualAdapter
             TargetReactionPlayed = feedback?.HurtPlayed ?? false, TargetDeathPlayed = feedback?.DeathPlayed ?? false,
             DamageTextShown = feedback?.DamageTextShown ?? false, MissTextShown = feedback?.MissTextShown ?? false,
             TargetFeedbackDiagnostic = feedback?.Diagnostic ?? why, FeedbackDeferred = false,
-            Diagnostic = "zhanmo_default_cast_point;go_hit_addressable_unbound" };
+            Diagnostic = pending.Batch.SkillId == 27 ? "ranmu_default_cast_point;go_hit_empty;missile_audio_event_unbound" : "zhanmo_default_cast_point;go_hit_addressable_unbound" };
         Diagnostic = result.Diagnostic;
         DeferredPresentationCompleted?.Invoke(result);
         PresentationHoldChanged?.Invoke();
@@ -84,7 +84,7 @@ internal partial class CombatTestVisualAdapter
         // The state remains authoritative. Retirement discards this visual
         // schedule; the owning view immediately reconciles the terminal pose.
         _pendingZhanmo = null;
-        Diagnostic = "zhanmo_owner_retired_before_default_cast";
+        Diagnostic = pending.Batch.SkillId == 27 ? "ranmu_owner_retired_before_default_cast" : "zhanmo_owner_retired_before_default_cast";
         DeferredPresentationCompleted?.Invoke(pending.Initial with { FeedbackDeferred = false,
             Diagnostic = Diagnostic, TargetFeedbackDiagnostic = "presentation_cancelled_canonical_retained" });
         PresentationHoldChanged?.Invoke();

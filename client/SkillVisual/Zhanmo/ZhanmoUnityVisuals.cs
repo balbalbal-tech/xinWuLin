@@ -3,7 +3,8 @@ using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
-// Exact original act_j2 / sfx_sl_ty_dg / zmdf layers. The unproved
+// Shared original-curve/right-hand-trail owner: GS24 act_j2/zmdf, GS27 skill_sl_1009/no sound.
+// GS27 uses its explicit 1033ms Ready duration; every old GS24 default is unchanged. The unproved
 // sfx_sl_skr1011 addressable key is deliberately not replaced by *_hit.
 internal partial class ZhanmoUnityVisuals : Node
 {
@@ -25,18 +26,19 @@ internal partial class ZhanmoUnityVisuals : Node
     internal string Diagnostic { get; private set; } = "inactive";
     internal int ActiveNodeCount => !Active ? 0 :
         (Valid(_animation) && !_animation!.Finished ? 1 : 0) + (Valid(_trail) && !_trail!.Finished ? 1 : 0);
-    internal static bool Supports(string model) => model is
-        "res://assets/characters/player_unity_1011.gltf" or "res://assets/characters/player_unity_10212.gltf";
+    internal static bool Supports(string model, int skillId = 24) => skillId == 27 ?
+        model == ZhanmoSourceData.MaleModelPath : skillId == 24 &&
+        model is ZhanmoSourceData.MaleModelPath or ZhanmoSourceData.FemaleModelPath;
     private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) &&
         !n.IsQueuedForDeletion() && n.IsInsideTree();
     private bool BindingValid => Valid(_caster) && Valid(_target) &&
         _caster!.GetParent() == _casterParent && _target!.GetParent() == _targetParent;
 
     internal bool Begin(long owner, ActorView caster, ActorView target,
-        Action<long> castPoint, Action<long> retired)
+        Action<long> castPoint, Action<long> retired, int skillId = 24)
     {
         if (!IsInsideTree() || owner <= _highWater || !Valid(caster) || !Valid(target) ||
-            caster.Dead || target.Dead || caster == target || !Supports(caster.ModelPath))
+            caster.Dead || target.Dead || caster == target || !Supports(caster.ModelPath, skillId))
             return Reject("zhanmo_actor_or_owner_unavailable");
         Clear(false); _owner = _highWater = owner;
         _caster = caster; _target = target; _casterParent = caster.GetParent(); _targetParent = target.GetParent();
@@ -44,7 +46,7 @@ internal partial class ZhanmoUnityVisuals : Node
         try
         {
             int body = caster.ModelPath.EndsWith("_1011.gltf", StringComparison.Ordinal) ? 1011 : 10212;
-            var data = ZhanmoSourceData.Load(body);
+            var data = skillId == 27 ? Ranmu.RanmuPresentationProfile.Load() : ZhanmoSourceData.Load(body);
             if (!caster.TryReserveZhanmoAnimationOwner(out _animationLease)) throw new InvalidOperationException("source_actor_lease_unavailable");
             _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; caster.AddChild(_animation);
             if (!_animation.Initialize(caster, data, _animationLease)) throw new InvalidOperationException("source_animation_binding");
@@ -53,15 +55,17 @@ internal partial class ZhanmoUnityVisuals : Node
             caster.TreeExiting += _ownerExit; target.TreeExiting += _ownerExit;
             // Each optional source layer fails independently; a missing trail or
             // decoder never discards the authoritative feedback scheduled below.
-            string layers = "original_act_j2";
+            string layers = skillId == 27 ? "original_skill_sl_1009_m1" : "original_act_j2";
             try
             {
                 var socket = caster.ResolveZhanmoReadySocket() ?? throw new InvalidDataException("original_youshou_missing");
                 _trail = new ZhanmoWeaponTrail(); AddChild(_trail);
-                _trail.Initialize(caster); layers += ";original_ready_trail";
+                _trail.Initialize(caster, skillId == 27 ? Ranmu.RanmuPresentationProfile.ReadyDurationMilliseconds : 1000); layers += ";original_ready_trail";
             }
             catch (Exception e) { StopTrail(); layers += ";ready_unavailable:" + e.GetType().Name; }
-            try
+            // GS27 soundGo and spellSoundCatalog are actually empty. rmdf belongs
+            // only to the original missile event, which this single-impact proxy lacks.
+            if (skillId == 24) try
             {
                 byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "assets/audio/zmdf.ogg", CancellationToken.None, 32_768);
                 var stream = AudioStreamOggVorbis.LoadFromBuffer(bytes) ?? throw new InvalidDataException("zmdf_decode");
@@ -71,7 +75,8 @@ internal partial class ZhanmoUnityVisuals : Node
                 sound.Play(); SoundCount++; layers += ";original_channel_zmdf";
             }
             catch (Exception e) { StopSound(); layers += ";channel_sound_unavailable:" + e.GetType().Name; }
-            Diagnostic = layers + ";default_table_timing;go_hit_addressable_unbound";
+            Diagnostic = layers + (skillId == 27 ? ";original_sound_fields_empty;default_table_timing;go_hit_empty;missile_audio_event_unbound" :
+                ";default_table_timing;go_hit_addressable_unbound");
             return true;
         }
         catch (Exception e) { Clear(false); return Reject("zhanmo_source_failed:" + e.GetType().Name + ":" + e.Message); }

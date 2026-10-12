@@ -125,6 +125,10 @@ try
     Check(all.Single(s=>s.SkillId==35).VisualCoverage=="original-main-stage-only"&&
           all.Single(s=>s.SkillId==36).VisualCoverage=="original-main-stage-only","35_36_coverage_unchanged");
     Check(all.Single(s=>s.SkillId==38).VisualCoverage=="original-chant-ready-hit-damage-sound-go-unbound","38_male_source_coverage_go_explicitly_unbound");
+    var ranmu=all.Single(s=>s.SkillId==27);
+    Check(ranmu.SourceClientSkillId==11037,"real_production_source_mapping_27_11037");
+    Check(ranmu is {Executable:true,ExecutionKind:"test-proxy-single-impact",Level:1,WeaponRequirement:8},"real_execution_blade_requirement_level_27");
+    Check(ranmu.VisualCoverage=="original-chant-ready-go-hit-empty-missile-unbound","27_male_source_coverage_empty_go_hit_missile_unbound");
     BusinessStore.Validate(store.State); store.ValidateCombatTestExtra!(store.State);
     Check(!service.Faulted&&service.IsSaved,"actual_store_validation_and_saved_service");
     passed=true;

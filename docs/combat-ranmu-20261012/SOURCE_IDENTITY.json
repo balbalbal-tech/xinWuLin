@@ -1,0 +1,259 @@
+{
+  "schema": "ranmu-original-source-identity-v1",
+  "resourceRepository": "balbalbal-tech/jianxia2",
+  "resourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "codeRepository": "balbalbal-tech/jian2Code",
+  "codeCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "animation": {
+    "name": "skill_sl_1009_m1.anim",
+    "appearanceId": 1011,
+    "gitBlobSha1": "ae77d4c03f347a3fc09720155b1951a6f0bdb4a5",
+    "sha256": "4a931919d3d1271f60287717654a2b5d460f00ad8345180c6a8f557b96fc2c8e",
+    "bytes": 510470,
+    "tracks": 123,
+    "bonePaths": 41,
+    "keys": 1072,
+    "serializedStop": 1,
+    "keyExtent": 1.0333334
+  },
+  "ready": "sfx_sl_ty_dg|true|self|$youshou|1033|0.8|CasterRotation",
+  "readyOriginalPrefabBlob": "844f950633121c7feb623782de8316ecdf1e05a0",
+  "originalEmptyFields": [
+    "Go",
+    "Hit",
+    "soundGo",
+    "spellSoundCatalog"
+  ],
+  "missileSoundGo": "rmdf",
+  "missileBoundary": "Original AddSpellMissileLineSFX branch only. No missile event exists in this single-impact proxy; no rmdf playback.",
+  "timingBoundary": "NEW display timing takes original table default Cast666ms after genuine Saved; original Lua/stage network timing not verified. Full1.0333334 playback preserves all source keys; serializedStop1 remains a separate source fact.",
+  "femaleClipVerified": false,
+  "gameplayRangeNumbersCooldownChanged": false,
+  "files": [
+    {
+      "path": "client/QA/BusinessMain.RanmuLiveProbe.cs",
+      "status": "added",
+      "bytes": 56323,
+      "sha256": "66fa552a39f453ac25a55cf96e0bb5db9b4fccb5db07c1e40ac76b9f96727f86",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/QA/RanmuCrossSkillChecks.cs",
+      "status": "added",
+      "bytes": 3679,
+      "sha256": "07e83d847082c2ff65cae76dfef35287f6c48961c27f34bcf18775f6b24f37b4",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/QA/RanmuLiveProbe.cs",
+      "status": "added",
+      "bytes": 2652,
+      "sha256": "793e154f7f7809335d9bfd2c289510ada285c405688b3d70598a67f38306fca8",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/QA/RanmuLiveProbe.tscn",
+      "status": "added",
+      "bytes": 170,
+      "sha256": "e3a66fe0e0aa6b45d006818002a418aba6d02e91c17089b766f028a316f3491a",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/QA/RanmuLiveWitness.cs",
+      "status": "added",
+      "bytes": 10612,
+      "sha256": "3dc89eba6c5c9dfc280b18eb2e67ec1098c0624c0932d81e1e380d28f6b996f9",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/QA/RanmuNodesProbe.cs",
+      "status": "added",
+      "bytes": 11404,
+      "sha256": "2f97d1aef52314e24f3bba4dcb7e1ef42b9a69bfa1c6ac4e2516d5a6967f90fc",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/QA/RanmuNodesProbe.tscn",
+      "status": "added",
+      "bytes": 176,
+      "sha256": "d9ea0a085d4a40b85089dc4c4bcda72699d93dc6cd50a095c66c7b0d7c86ae0e",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/QA/RanmuReceiptChecks.cs",
+      "status": "added",
+      "bytes": 11651,
+      "sha256": "b8dbb87527766018c9165b11ff9478a60edc5fd5475a7553ec4930c1e2ecfa97",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "client/SkillVisual/CombatTestVisualAdapter.Zhanmo.cs",
+      "status": "changed",
+      "bytes": 6665,
+      "sha256": "dcb4397f36c19cc9cc532c7501eebb9ff7faa9fdb26ba4750c37c634f3950854",
+      "preimageSha256": "09d8e2c48684e8613e4ebe5a88eb47b67c9bcd37d69bc755dec85af1f5b583c2",
+      "preimageGitBlobSha1": "2084f8abd3077875cf6b00cd61072afb1823e1ca",
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/CombatTestVisualAdapter.cs",
+      "status": "changed",
+      "bytes": 18326,
+      "sha256": "257a952f2054123fe136cf95b82d772c40ec4c1653b47386871416af338d9854",
+      "preimageSha256": "cc6a633c0784a792b18f90d867bb3d63de7f3d33c4ff878ab02f768ef649d740",
+      "preimageGitBlobSha1": "72975215eeb892caf47225f4470e84f84a8b1944",
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/Ranmu/RanmuPresentationProfile.cs",
+      "status": "added",
+      "bytes": 985,
+      "sha256": "230562a57d779848965323d18608e3b3f7336539c6221691c6f1e7d545946777",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/Ranmu/Source/ranmu-m1.json",
+      "status": "added",
+      "bytes": 252433,
+      "sha256": "c006e3384181950b6227cc527bf6683f561244d896a89b52336fccb65efb6a0f",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/UnitySourceCurve.cs",
+      "status": "changed",
+      "bytes": 4375,
+      "sha256": "87ffdd97e2acf0efc4363c2f4094d75a8f2dd26c7546f2911898a541f16bcc8a",
+      "preimageSha256": "6cfa8a60b47760c7a94ba21761e6a2026f875158f85aa833bbc19afc432e789b",
+      "preimageGitBlobSha1": "5b5f51967481429aec7696f490f282575ab73666",
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs",
+      "status": "changed",
+      "bytes": 9476,
+      "sha256": "b15cfedf4bbd439a07a02a77ac307f8761425fd1766b86c7611956bdfa710a5a",
+      "preimageSha256": "5876017ebbbb260c57bfc8a93ca15f3f791da158d892aa3c3d553d5bac74691b",
+      "preimageGitBlobSha1": "c404e0ec4bcc5096c5660ce830bb07d9a6a07eb1",
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceData.cs",
+      "status": "changed",
+      "bytes": 8809,
+      "sha256": "e447ece123cc99383cf47e523905688dfd0e6d8ca25f1b488667db020317e9b2",
+      "preimageSha256": "3e84f7e6b6b529e78072268f8cfbbe671160b044f247135726e9ffa39c2367e2",
+      "preimageGitBlobSha1": "8cd71c90f618cec88da7ad656ed96aa983022334",
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoUnityVisuals.cs",
+      "status": "changed",
+      "bytes": 7859,
+      "sha256": "6e9aaf94bf5c8f68c7a065904a467f3b82081a4c21967c0158bda2afe8101233",
+      "preimageSha256": "ddc02031865221caaf0cc41e57cc43f880e359256dc01d808a36fa780504b477",
+      "preimageGitBlobSha1": "bc666155b54c80ade3182af36fbd6725419ad677",
+      "role": "production"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoWeaponTrail.cs",
+      "status": "changed",
+      "bytes": 7972,
+      "sha256": "f725fe2fc6031a482a729e6f33d467f5e007da48ba8b3cdbe97547958cf2581e",
+      "preimageSha256": "6797bfd3d07b4ca5fd4904b0310d6535b160d7e9a6ef3d4151c8e35f31b6f746",
+      "preimageGitBlobSha1": "2e158350c4bf7c350a3c35b2186ef562f130afce",
+      "role": "production"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "status": "changed",
+      "bytes": 6685,
+      "sha256": "06c299906c009f26135a57b50890eebd43a24ac186e684fb8a32fff67bf26315",
+      "preimageSha256": "d0526f4ccf019296aa1782967c24ca2629b00161eed1e662178bdd6ee33a81cb",
+      "preimageGitBlobSha1": "1268464ecce5864ca2a2567a44e04b3756f12954",
+      "role": "production"
+    },
+    {
+      "path": "tests/CombatTestSourceIdentityHost/EXPECTED_ASSERTIONS.json",
+      "status": "changed",
+      "bytes": 2489,
+      "sha256": "1a09ba6c94b150a95f9d1a1e89184d4f27b1470a0f31706d532290a9e071c703",
+      "preimageSha256": "dc748ef4ab806a861cc0d62f48dc41d97da89f39341756f0846ca4fe7f9444b8",
+      "preimageGitBlobSha1": "8608474a99ff649ebe60392719e9be5f5d7dc7eb",
+      "role": "QA"
+    },
+    {
+      "path": "tests/CombatTestSourceIdentityHost/Program.cs",
+      "status": "changed",
+      "bytes": 11001,
+      "sha256": "0af699a0e89e2343c3fdcfb5961ee3eec00da62dd61d47f8aac2c5bf93d2b276",
+      "preimageSha256": "e0b7e643369f083d1f2ae3f7d8bb6111095713d441961af93b4a5c42095a9c19",
+      "preimageGitBlobSha1": "fe2fb57ddc16823c9cbb256508cafdf498cc31e1",
+      "role": "QA"
+    },
+    {
+      "path": "tests/CombatTestVisualReceipts/Program.cs",
+      "status": "changed",
+      "bytes": 19817,
+      "sha256": "d8e4ce84489a42bf9633d2b9904d9096aed8b2e4634b9c5d5f2db527adb38da8",
+      "preimageSha256": "6418e71cb83469de197499135bfcfcd0f0b881e1666daf67d25ce15019e63328",
+      "preimageGitBlobSha1": "e0b866bc20a0db1e58891de1ed7bdc191c3dc75e",
+      "role": "QA"
+    },
+    {
+      "path": "tests/RanmuLiveHost/Program.cs",
+      "status": "added",
+      "bytes": 10302,
+      "sha256": "98e843dac39bc0cc6cd2795108a484a4c56021f20c85b63247a45d7b759054d9",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "tests/RanmuLiveHost/README.md",
+      "status": "added",
+      "bytes": 2743,
+      "sha256": "b7391c845835cbd6f7f8ed3ddb60277db3038f3f9b0e47789f8edb761b2c3b3c",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "tests/RanmuLiveHost/RanmuLiveHost.csproj",
+      "status": "added",
+      "bytes": 517,
+      "sha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    },
+    {
+      "path": "tests/RanmuLiveHost/run_RanmuLive.py",
+      "status": "added",
+      "bytes": 6332,
+      "sha256": "54dc7662963873ef003f7f575828c2b04401f97db982471433fe467fa767b25d",
+      "preimageSha256": null,
+      "preimageGitBlobSha1": null,
+      "role": "QA"
+    }
+  ]
+}
