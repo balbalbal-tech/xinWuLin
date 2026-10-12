@@ -2,6 +2,7 @@
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../shared/Jianxia2.Shared.csproj" />
+    <Compile Include="../../client/Business/CombatTestClothingAppearance.cs" Link="Production/CombatTestClothingAppearance.cs" />
     <Compile Include="../../client/Business/CombatTestEquipmentAppearance.cs" Link="Production/CombatTestEquipmentAppearance.cs" />
     <Compile Include="../../client/Business/CombatTestItemGate.cs" Link="Production/CombatTestItemGate.cs" />
   </ItemGroup>

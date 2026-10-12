@@ -31,7 +31,8 @@ internal partial class AdventureView
         try
         {
             _player.SetCombatTestEquipmentAppearance(frame.Weapon);
-            CombatTestEquipmentDiagnostic=frame.Diagnostic;
+            _player.SetCombatTestClothingAppearance(frame.UpperBody);
+            CombatTestEquipmentDiagnostic=frame.Diagnostic+";"+_player.EquippedClothingDiagnostic;
         }
         catch(Exception error)
         {
@@ -45,6 +46,9 @@ internal partial class AdventureView
     {
         _equipmentProjection.Retire();CombatTestEquipmentDiagnostic="inactive";
         if(_player is not null && GodotObject.IsInstanceValid(_player) && !_player.IsQueuedForDeletion())
+        {
             _player.SetCombatTestEquipmentAppearance(null);
+            _player.SetCombatTestClothingAppearance(null);
+        }
     }
 }

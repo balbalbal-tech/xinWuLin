@@ -14,7 +14,7 @@ public partial class ActorView
     internal void SetCombatTestEquipmentAppearance(CombatTestWeaponAppearance? exact)
     {
         if(!NativePresentation)throw new InvalidOperationException("Equipment appearance requires original actor");
-        if(exact is not null && exact != CombatTestEquipmentAppearance.Blade && exact != CombatTestEquipmentAppearance.Staff)
+        if(exact is not null && !CombatTestEquipmentAppearance.Registered(exact))
             throw new InvalidDataException("Unregistered exact equipment binding");
         string identity=exact?.Identity ?? "unarmed";
         if(EquippedAppearanceIdentity==identity && (exact is null || _weaponAttachment is not null && GodotObject.IsInstanceValid(_weaponAttachment)))return;

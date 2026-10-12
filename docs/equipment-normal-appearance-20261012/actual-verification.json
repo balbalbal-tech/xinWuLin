@@ -1,0 +1,567 @@
+{
+  "schema": "normal-equipment-actual-verification-v1",
+  "completedUtc": "2026-10-12T13:19:35.812558+00:00",
+  "sourceAuthorIndexSha256": "61f570ebb635c584dad795a8843914b135f158df142db6ce15bf244c0c937208",
+  "sourceBindingsSha256": "b334c7ffb1ed749d5c2c36e68c9cddb1d21073a74b55341e6e710f47bd1e0254",
+  "runnerSha256": "103fee83e91bd716d933ed717443eb0a3d67e54246ac70ba72d0626e718e67d8",
+  "resultAndReleaseSha256": "70aa0e77c7d47cf00e437239f9a37a89449f06e60ebbefcc274f1f3839fbcbd7",
+  "predecessorFailedClientBuild": {
+    "resultAndReleaseSha256": "3b7fe5d9fedf01cc19c2d40c3465e60e4031fa0eb340ba8ef6ce5431b67466c7",
+    "reason": "QA-only unused KeyInput/MapEpoch local functions were errors under TreatWarningsAsErrors; R3 removes only them. The passed Host was reverified at its original source origin."
+  },
+  "stages": [
+    {
+      "step": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 250.91341470399857,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "stdoutSha256": "b8a0d972b5a45b37bee61eca8670d3b06c4c67857edb810322cda90b4b389212",
+      "result": {
+        "checks": 0,
+        "labels": []
+      },
+      "identity": {
+        "physicalPairs": 54,
+        "uniqueMvids": 14,
+        "actualCompileProjects": 14,
+        "actualCompileItems": 791,
+        "nonGeneratedPdbDocuments": 749,
+        "sharedCopies": 4
+      },
+      "engineWarnings": []
+    },
+    {
+      "step": "pure-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 13.528741558000547,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "stdoutSha256": "ff6f9815f3df8e7a08ae277ebf790a4cd0f36aefcaa4aef2f9d4eb533f0bc6b2",
+      "result": {
+        "checks": 0,
+        "labels": []
+      },
+      "identity": {
+        "physicalPairs": 57,
+        "uniqueMvids": 15,
+        "actualCompileProjects": 15,
+        "actualCompileItems": 795,
+        "nonGeneratedPdbDocuments": 750,
+        "sharedCopies": 5
+      },
+      "engineWarnings": []
+    },
+    {
+      "step": "pure-run",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 6.0595454899994365,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "stdoutSha256": "73f658fb3e75977c4592639dcc5a61396a20577313b06186d6d662ae28d16b7d",
+      "result": {
+        "checks": 50,
+        "labels": [
+          "town_binding",
+          "unsaved_rejected",
+          "unsaved_no_projection",
+          "disabled_policy_rejected",
+          "foreign_policy_rejected",
+          "blade_saved_projection",
+          "blade_exact_gs_to_unity_binding",
+          "blade_original_hand_model",
+          "label_separate_from_source_name",
+          "source_name_unmodified",
+          "identical_snapshot_idempotent",
+          "same_revision_conflict_rejected",
+          "conflict_preserves_admitted_state",
+          "staff_switch_new_revision",
+          "staff_original_model4229",
+          "older_reply_rejected",
+          "old_session_rejected",
+          "different_view_rejected",
+          "old_map_epoch_rejected",
+          "wrong_character_rejected",
+          "wrong_character_generation_rejected",
+          "weapon_type_disagreement_rejected",
+          "unknown_staff_admitted_without_substitution",
+          "unknown_staff_clears_visual",
+          "original_high_blade_explicit_source_bridge",
+          "original_high_staff_explicit_source_bridge",
+          "default_high_sword_explicit_source_bridge",
+          "normal_item_name_no_test_suffix",
+          "wrong_source_not_mapped",
+          "wrong_source_name_not_mapped",
+          "stack_not_mapped",
+          "wrong_allowed_slot_not_mapped",
+          "unequip_restores_unarmed",
+          "unknown_clothing_admitted",
+          "unknown_clothing_base_fallback_explicit",
+          "duplicate_weapon_slot_rejected",
+          "reconnect_new_binding",
+          "reconnect_clears_old_equipment",
+          "late_old_reply_after_reconnect_rejected",
+          "field_binding",
+          "field_restores_equipped_snapshot",
+          "retired_no_resurrection",
+          "outside_test_scope_rejected",
+          "full_table_exact_blue_whale_join",
+          "no_neighbor_armor_guess",
+          "wrong_armor_source_rejected",
+          "stacked_armor_rejected",
+          "armor_bind_current_owner",
+          "saved_full_table_armor_projection",
+          "saved_armor_unequip_projection"
+        ],
+        "renderedPixels": false,
+        "realWire": false
+      },
+      "identity": {
+        "physicalPairs": 57,
+        "uniqueMvids": 15,
+        "actualCompileProjects": 15,
+        "actualCompileItems": 795,
+        "nonGeneratedPdbDocuments": 750,
+        "sharedCopies": 5
+      },
+      "engineWarnings": []
+    },
+    {
+      "step": "weapon-nodes",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 8.844390575999569,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "stdoutSha256": "74820a71cbbd974b5a5bca90f6420b1a69becbd4c078cc6e5e1d29718334cdb4",
+      "result": {
+        "checks": 83,
+        "labels": [
+          "male_base_original_meshes",
+          "male_source_right_hand",
+          "male_wea_sword_16_exact_identity",
+          "male_wea_sword_16_one_real_weapon_mesh",
+          "male_wea_sword_16_single_original_socket",
+          "male_wea_sword_16_identity_root",
+          "male_wea_sword_16_duplicate_no_reload",
+          "male_wea_sword_16_single_model",
+          "male_wea_knife_16_exact_identity",
+          "male_wea_knife_16_one_real_weapon_mesh",
+          "male_wea_knife_16_single_original_socket",
+          "male_wea_knife_16_identity_root",
+          "male_wea_knife_16_duplicate_no_reload",
+          "male_wea_knife_16_single_model",
+          "male_wea_rod_3_exact_identity",
+          "male_wea_rod_3_one_real_weapon_mesh",
+          "male_wea_rod_3_single_original_socket",
+          "male_wea_rod_3_identity_root",
+          "male_wea_rod_3_duplicate_no_reload",
+          "male_wea_rod_3_single_model",
+          "male_wea_knife_5_exact_identity",
+          "male_wea_knife_5_one_real_weapon_mesh",
+          "male_wea_knife_5_single_original_socket",
+          "male_wea_knife_5_identity_root",
+          "male_wea_knife_5_duplicate_no_reload",
+          "male_wea_knife_5_single_model",
+          "male_wea_spear_10_exact_identity",
+          "male_wea_spear_10_one_real_weapon_mesh",
+          "male_wea_spear_10_single_original_socket",
+          "male_wea_spear_10_identity_root",
+          "male_wea_spear_10_duplicate_no_reload",
+          "male_wea_spear_10_single_model",
+          "male_wea_sword_16_exact_identity",
+          "male_wea_sword_16_one_real_weapon_mesh",
+          "male_wea_sword_16_single_original_socket",
+          "male_wea_sword_16_identity_root",
+          "male_wea_sword_16_duplicate_no_reload",
+          "male_wea_sword_16_single_model",
+          "male_unequip_restores_base_without_missing_clothing",
+          "male_unmapped_cannot_retain_previous_weapon",
+          "male_actor_retired",
+          "female_base_original_meshes",
+          "female_source_right_hand",
+          "female_wea_sword_16_exact_identity",
+          "female_wea_sword_16_one_real_weapon_mesh",
+          "female_wea_sword_16_single_original_socket",
+          "female_wea_sword_16_identity_root",
+          "female_wea_sword_16_duplicate_no_reload",
+          "female_wea_sword_16_single_model",
+          "female_wea_knife_16_exact_identity",
+          "female_wea_knife_16_one_real_weapon_mesh",
+          "female_wea_knife_16_single_original_socket",
+          "female_wea_knife_16_identity_root",
+          "female_wea_knife_16_duplicate_no_reload",
+          "female_wea_knife_16_single_model",
+          "female_wea_rod_3_exact_identity",
+          "female_wea_rod_3_one_real_weapon_mesh",
+          "female_wea_rod_3_single_original_socket",
+          "female_wea_rod_3_identity_root",
+          "female_wea_rod_3_duplicate_no_reload",
+          "female_wea_rod_3_single_model",
+          "female_wea_knife_5_exact_identity",
+          "female_wea_knife_5_one_real_weapon_mesh",
+          "female_wea_knife_5_single_original_socket",
+          "female_wea_knife_5_identity_root",
+          "female_wea_knife_5_duplicate_no_reload",
+          "female_wea_knife_5_single_model",
+          "female_wea_spear_10_exact_identity",
+          "female_wea_spear_10_one_real_weapon_mesh",
+          "female_wea_spear_10_single_original_socket",
+          "female_wea_spear_10_identity_root",
+          "female_wea_spear_10_duplicate_no_reload",
+          "female_wea_spear_10_single_model",
+          "female_wea_sword_16_exact_identity",
+          "female_wea_sword_16_one_real_weapon_mesh",
+          "female_wea_sword_16_single_original_socket",
+          "female_wea_sword_16_identity_root",
+          "female_wea_sword_16_duplicate_no_reload",
+          "female_wea_sword_16_single_model",
+          "female_unequip_restores_base_without_missing_clothing",
+          "female_unmapped_cannot_retain_previous_weapon",
+          "female_actor_retired",
+          "original_model_cache_released"
+        ],
+        "renderedPixels": false,
+        "realWire": false
+      },
+      "identity": {
+        "physicalPairs": 57,
+        "uniqueMvids": 15,
+        "actualCompileProjects": 15,
+        "actualCompileItems": 795,
+        "nonGeneratedPdbDocuments": 750,
+        "sharedCopies": 5
+      },
+      "engineWarnings": []
+    },
+    {
+      "step": "clothing-nodes",
+      "status": "PASS",
+      "exitCode": 0,
+      "seconds": 6.259905797000101,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "stdoutSha256": "471ac193bd5a19025eea2c3678928116ddfeb1861fedecc185950db1ce98d174",
+      "result": {
+        "checks": 14,
+        "labels": [
+          "original_base_upper_visible",
+          "exact_original_armor_resource",
+          "one_replacement_upper_visible",
+          "all36_original_skin_binds",
+          "real_actor_skeleton_rebound",
+          "no_disconnected_secondary_skeleton",
+          "one_added_original_clothing_mesh",
+          "same_armor_idempotent",
+          "unequip_restores_only_original_upper",
+          "unequip_unregisters_clothing_mesh",
+          "reequip_original_armor",
+          "male_retired_without_attachment",
+          "female_original_requirement_explicit",
+          "female_base_body_preserved"
+        ],
+        "renderedPixels": false,
+        "realWire": false
+      },
+      "identity": {
+        "physicalPairs": 57,
+        "uniqueMvids": 15,
+        "actualCompileProjects": 15,
+        "actualCompileItems": 795,
+        "nonGeneratedPdbDocuments": 750,
+        "sharedCopies": 5
+      },
+      "engineWarnings": [
+        "WARNING: Adding 'mod_m1_1030_2_mesh' as child to '@Node3D@3' will make owner '' inconsistent. Consider unsetting the owner beforehand.",
+        "WARNING: Adding 'mod_m1_1030_2_mesh' as child to '@Node3D@3' will make owner '' inconsistent. Consider unsetting the owner beforehand."
+      ]
+    }
+  ],
+  "compiledIdentity": {
+    "physicalPairs": 57,
+    "uniqueMvids": 15,
+    "actualCompileProjects": 15,
+    "actualCompileItems": 795,
+    "nonGeneratedPdbDocuments": 750,
+    "sharedCopies": 5
+  },
+  "runtimeProducts": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": {
+      "bytes": 7878656,
+      "sha256": "dd578bf469dcec8095eb6ec2ea5fd799dcc539815c1f49027b0c1aa2107a708a"
+    },
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb": {
+      "bytes": 2347540,
+      "sha256": "3d2bcfe19c6a6fbb5c1a8317f6c672a23ebe02b06bdcf916565f864e66e2acc2"
+    },
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": {
+      "bytes": 740352,
+      "sha256": "cf4e2d129ffdc5e0c7a8aa750f27e13c3988a7b9a5347514c699259a563bcb0b"
+    },
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.pdb": {
+      "bytes": 152008,
+      "sha256": "253141d931d22e9d23de8811c1f9bb7ff18f249673656c50fade73bed5e155e3"
+    },
+    "client/.godot/mono/temp/obj/Debug/Jianxia2.Client.dll": {
+      "bytes": 7878656,
+      "sha256": "dd578bf469dcec8095eb6ec2ea5fd799dcc539815c1f49027b0c1aa2107a708a"
+    },
+    "client/.godot/mono/temp/obj/Debug/Jianxia2.Client.pdb": {
+      "bytes": 2347540,
+      "sha256": "3d2bcfe19c6a6fbb5c1a8317f6c672a23ebe02b06bdcf916565f864e66e2acc2"
+    },
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": {
+      "bytes": 740352,
+      "sha256": "cf4e2d129ffdc5e0c7a8aa750f27e13c3988a7b9a5347514c699259a563bcb0b"
+    },
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.pdb": {
+      "bytes": 152008,
+      "sha256": "253141d931d22e9d23de8811c1f9bb7ff18f249673656c50fade73bed5e155e3"
+    },
+    "shared/bin/Debug/net8.0/Jianxia2.Shared.dll": {
+      "bytes": 740352,
+      "sha256": "cf4e2d129ffdc5e0c7a8aa750f27e13c3988a7b9a5347514c699259a563bcb0b"
+    },
+    "shared/bin/Debug/net8.0/Jianxia2.Shared.pdb": {
+      "bytes": 152008,
+      "sha256": "253141d931d22e9d23de8811c1f9bb7ff18f249673656c50fade73bed5e155e3"
+    },
+    "shared/obj/Debug/net8.0/Jianxia2.Shared.dll": {
+      "bytes": 740352,
+      "sha256": "cf4e2d129ffdc5e0c7a8aa750f27e13c3988a7b9a5347514c699259a563bcb0b"
+    },
+    "shared/obj/Debug/net8.0/Jianxia2.Shared.pdb": {
+      "bytes": 152008,
+      "sha256": "253141d931d22e9d23de8811c1f9bb7ff18f249673656c50fade73bed5e155e3"
+    },
+    "tests/EquipmentAppearance/bin/Debug/net8.0/EquipmentAppearance.dll": {
+      "bytes": 43008,
+      "sha256": "d465f96f2f5479d3e7c5ec0409232074ce44396014f980b489fa4b94774eb137"
+    },
+    "tests/EquipmentAppearance/bin/Debug/net8.0/EquipmentAppearance.pdb": {
+      "bytes": 15980,
+      "sha256": "8667c26816331b84e8753959a714dccadaff4b9769b35e23072bdc66ad65f4ab"
+    },
+    "tests/EquipmentAppearance/bin/Debug/net8.0/Jianxia2.Shared.dll": {
+      "bytes": 740352,
+      "sha256": "cf4e2d129ffdc5e0c7a8aa750f27e13c3988a7b9a5347514c699259a563bcb0b"
+    },
+    "tests/EquipmentAppearance/bin/Debug/net8.0/Jianxia2.Shared.pdb": {
+      "bytes": 152008,
+      "sha256": "253141d931d22e9d23de8811c1f9bb7ff18f249673656c50fade73bed5e155e3"
+    },
+    "tests/EquipmentAppearance/obj/Debug/net8.0/EquipmentAppearance.dll": {
+      "bytes": 43008,
+      "sha256": "d465f96f2f5479d3e7c5ec0409232074ce44396014f980b489fa4b94774eb137"
+    },
+    "tests/EquipmentAppearance/obj/Debug/net8.0/EquipmentAppearance.pdb": {
+      "bytes": 15980,
+      "sha256": "8667c26816331b84e8753959a714dccadaff4b9769b35e23072bdc66ad65f4ab"
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "client/Business/AdventureView.CombatTestEquipment.cs",
+      "bytes": 2780,
+      "sha256": "b5f511371fcf1593cceb74d85389aafb9bc6349ea6126db2d57ec32de7d48010"
+    },
+    {
+      "path": "client/Business/CombatTestClothingAppearance.cs",
+      "bytes": 953,
+      "sha256": "09819f819314db4b8d5aef387b00e2abff62b5fbce5b3508aaba09855401b332"
+    },
+    {
+      "path": "client/Business/CombatTestEquipmentAppearance.cs",
+      "bytes": 7405,
+      "sha256": "a97a7aa18733781402340aa74e68e8ed03b1d0969119cd9ab2387b246f4ec575"
+    },
+    {
+      "path": "client/QA/BusinessMain.EquipmentWireLiveProbe.cs",
+      "bytes": 27401,
+      "sha256": "65a1294e02d23557cb00e299a2e8fab5ea482718e69c0dd22f8e1043c9c7627e"
+    },
+    {
+      "path": "client/QA/ClothingAppearanceSceneProbe.cs",
+      "bytes": 3688,
+      "sha256": "14393145c357823457fcff2434cde880347d459802ba62af8fb307c9eed12010"
+    },
+    {
+      "path": "client/QA/ClothingAppearanceSceneProbe.tscn",
+      "bytes": 198,
+      "sha256": "0991e9df12d2b0f61dd4f22cc969007ecc8ead964c58c3e3214a9b03224a85a3"
+    },
+    {
+      "path": "client/QA/EquipmentAppearanceSceneProbe.cs",
+      "bytes": 4133,
+      "sha256": "727189e660c9ec043606e9fc46ba33df367a145b6412eb378c8fb3906d41a0a2"
+    },
+    {
+      "path": "client/QA/EquipmentWireLiveProbe.cs",
+      "bytes": 351,
+      "sha256": "b479cef8261a16fc161ef1cabf2143ed7ba4ab262a1c564d66243f13dbb5c0f8"
+    },
+    {
+      "path": "client/QA/EquipmentWireLiveProbe.tscn",
+      "bytes": 186,
+      "sha256": "e76678c1839e9b9d9014efe8a719a9eba87cac753af5854b07911c7f0d5ded59"
+    },
+    {
+      "path": "client/World/ActorView.ClothingAppearance.cs",
+      "bytes": 4887,
+      "sha256": "98cd5debfb784824a867d0972f28db9f39e14e5ca5f4e9cadc5679987c687ff8"
+    },
+    {
+      "path": "client/World/ActorView.EquipmentAppearance.cs",
+      "bytes": 2897,
+      "sha256": "4f903797a00328f675d9fffad6975a974bb56077e518fab88d5f96acae57c22f"
+    },
+    {
+      "path": "docs/equipment-normal-appearance-20261012/README.md",
+      "bytes": 3747,
+      "sha256": "bd059556e2f3783fbf853f34849849adf218f3ebd54a42e999f4a77ec31b1af6"
+    },
+    {
+      "path": "docs/equipment-normal-appearance-20261012/decode-verification.json",
+      "bytes": 2745,
+      "sha256": "c0ba798a2037baebf2ccf191f247eed1009225e03ae266d8349695e23c6acf23"
+    },
+    {
+      "path": "docs/equipment-normal-appearance-20261012/normal19-source-audit.json",
+      "bytes": 281289,
+      "sha256": "2f7ec9d8719c89e9e5bb67101be07cfe385eed3f27537e944b2e11cc0bcef5b8"
+    },
+    {
+      "path": "tests/EquipmentAppearance/EquipmentAppearance.csproj",
+      "bytes": 827,
+      "sha256": "e11eddfce08d4730866d97fec353189ad7d83c627318fe0f6ce6c44aae888d1e"
+    },
+    {
+      "path": "tests/EquipmentAppearance/Program.cs",
+      "bytes": 6625,
+      "sha256": "de8d81dd01e33c017233d7e74e5ac358db5358743ecffc1d51688d82245c019d"
+    }
+  ],
+  "existingAssetClosures": [
+    {
+      "path": "client/assets/characters/mod_m1_1030_2.bin",
+      "bytes": 25544,
+      "sha256": "2936f03e33c89bdb0b47d38a8876ffce852082098d0b88bf4cfc0bf30d96a232",
+      "gitBlob": "7d7169849491f775dc194cc68e05529806858c0f",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/mod_m1_1030_2.gltf",
+      "bytes": 25189,
+      "sha256": "3b44de7987f739170354b5935aaf389e59c007a4b18b71e766107b2d4e92fc63",
+      "gitBlob": "23f1e82953725a0f78f16ef74bae03c6b8f6d1af",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/textures/7fba69864fac8d5a.png",
+      "bytes": 32209,
+      "sha256": "7fba69864fac8d5a7bb7d9b07b8635a3f533e20057d56e94bdaffafa48809399",
+      "gitBlob": "faa9dc44e90efc86b79cad88f303d9a7e227089d",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/textures/9ff341821d90c39f.png",
+      "bytes": 23826,
+      "sha256": "9ff341821d90c39fd789a1a234752265f24c7443bf36bc2ef9fc59cf6ea4ac06",
+      "gitBlob": "a7520076b4c5b4744e33737728988f3663236d51",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/textures/c8a7738fd04fa1b7.png",
+      "bytes": 22575,
+      "sha256": "c8a7738fd04fa1b771b854990f8201e3732af31f60443fd26b25935b36b15a6a",
+      "gitBlob": "8cebffad14fae6e4485ec86d494bb1284d9cb51f",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/textures/ef14b3a1cbb05ba5.png",
+      "bytes": 19883,
+      "sha256": "ef14b3a1cbb05ba585a05d6b1dc13f2a5c3fcec3ca4794d922c8b84aadd54f77",
+      "gitBlob": "002a372c8ef9adff6d056fbde571795926c701f8",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/wea_knife_16.bin",
+      "bytes": 5736,
+      "sha256": "d2633b68da44a60e9c9fa285016168220192e511fbb27929907ea973376bdf37",
+      "gitBlob": "8cfc7c28b69af9b04dc4ab25a6132399cf7f36a2",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/wea_knife_16.gltf",
+      "bytes": 1789,
+      "sha256": "0a7eb132ebc80ceba57bd353b76d1dcd3aa81fbc6c94ebad821f42f3e033050b",
+      "gitBlob": "225d4ae7749e715c99ebeaeb5f5430a9ffd4712b",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/wea_rod_3.bin",
+      "bytes": 4024,
+      "sha256": "0009e7d3300b7df1b49b8dcbd9f3036b15128e6e95f07263a87ee4186e2fd61b",
+      "gitBlob": "21f22cc5b0870e360b0063431e9117d19f4a3efa",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/wea_rod_3.gltf",
+      "bytes": 1769,
+      "sha256": "42a952cf88d8a8146f39337ca09df4c031838904e8215dfecf29ab34b2e0b2c3",
+      "gitBlob": "fafc682aa36f768978c5dd56cb5a0aedac44453b",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/wea_sword_16.bin",
+      "bytes": 4312,
+      "sha256": "596b67ff5e5b28fc3d689fe7c34d7151a80351933bd4cf90901ec179a03938ca",
+      "gitBlob": "f7b3fc251b32d40a95f5d413c0ffe8aa671de480",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    },
+    {
+      "path": "client/assets/characters/wea_sword_16.gltf",
+      "bytes": 1793,
+      "sha256": "1c32e2aebc26f6feee5beaf0b59aa5ee8e4ac29537a8665c5d2984082050b8cc",
+      "gitBlob": "f8d0a950dfcccda7810b061ba0cf3b90302c8c47",
+      "existingAt": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a"
+    }
+  ],
+  "scope": {
+    "productionOriginalHighSwordBladeStaff": true,
+    "productionMaleBlueWhaleUpperBody": true,
+    "savedProjectionPureTested": true,
+    "actualGodotNodesTested": true,
+    "realTcpOriginalUiTested": false,
+    "renderedPixelsCaptured": false,
+    "skinAnimatedDeformationPixelsTested": false,
+    "itemIconsImplemented": false,
+    "bagCharacterPreviewImplemented": false,
+    "all19EquipmentImplemented": false
+  },
+  "fullUiDependencyGap": {
+    "missingOriginalPngCount": 22,
+    "restoredReferencedAssets": 27,
+    "originalFormJsonsRestored": 10,
+    "reason": "Exact originals exist in target repository; current Git binary transport cannot materialize files over 1MiB. No substitute artwork or synthetic end-to-end result was used."
+  },
+  "engineWarning": {
+    "count": 2,
+    "kind": "owner inconsistent while attaching original clothing mesh",
+    "location": "client/World/ActorView.ClothingAppearance.cs:57",
+    "effectObserved": "No engine ERROR; all14 mesh/bone/fallback/lifecycle checks passed. A separate future owner-null cleanup requires a new build and verification."
+  }
+}

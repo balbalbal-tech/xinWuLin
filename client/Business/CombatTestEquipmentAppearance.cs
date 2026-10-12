@@ -16,19 +16,27 @@ internal static class CombatTestEquipmentAppearance
     internal const string WeaponSourceSha256 = "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e";
     internal static readonly CombatTestWeaponAppearance Blade = new(0,3,53,"戒刀",1001,3009,2,"wea_knife_5");
     internal static readonly CombatTestWeaponAppearance Staff = new(0,8,86,"锡杖",1010,4229,2,"wea_spear_10");
+    // Explicit NEW display-equivalence bridge: all original GS appearance fields and every
+    // matching Unity presentation agree. UnityItem is an evidence witness, not a new item identity.
+    internal static readonly CombatTestWeaponAppearance OriginalSword=new(0,2,14219,"无我道人之四象法剑",2249,4496,2,"wea_sword_16");
+    internal static readonly CombatTestWeaponAppearance OriginalBlade=new(0,3,2219,"伏魔金刚之战意刀",2171,4629,2,"wea_knife_16");
+    internal static readonly CombatTestWeaponAppearance OriginalStaff=new(0,8,3219,"传经法师之禅静杖",2177,4490,2,"wea_rod_3");
+    internal static bool Registered(CombatTestWeaponAppearance value)=>value==Blade||value==Staff||value==OriginalSword||value==OriginalBlade||value==OriginalStaff;
     internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
     {
         if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
             return null;
         var binding = (item.Genre,item.Detail,item.Particular) switch
-        { (0,3,53) => Blade, (0,8,86) => Staff, _ => null };
+        { (0,3,53) => Blade, (0,8,86) => Staff, (0,2,14219)=>OriginalSword, (0,3,2219)=>OriginalBlade, (0,8,3219)=>OriginalStaff, _ => null };
         return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
     }
-    internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is null ? item.Name : item.Name + " [外观测试]";
+    internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is { } found && (found==Blade||found==Staff) ? item.Name + " [外观测试]" : item.Name;
     internal static string Description(CombatTestItemSnapshot item)
     {
         if(Find(item) is { } exact)
-            return $"NEW 外观测试武器；原模型 {exact.Resource}，原右手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
+            return $"{(exact==Blade||exact==Staff?"NEW 外观测试武器":"原GS显示字段等价桥")}；原模型 {exact.Resource}，原右手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
+        if(CombatTestClothingAppearance.Find(item) is not null)
+            return "原蓝鲸皮甲：男体型原衣片 mod_m1_1030_2；服务器确认后刷新，女性保留基础衣片";
         if(item.Genre != 0) return "";
         if(item.AllowedEquipmentSlot == 5) return "该饰品没有已验证的角色模型，保留基础外观";
         return item.AllowedEquipmentSlot == 2
@@ -41,7 +49,8 @@ internal sealed record CombatTestEquipmentBinding(long Authentication, long View
     int Generation, string Session, string MapEpoch, int GsMap, int ClientMap);
 internal sealed record CombatTestEquipmentFrame(CombatTestEquipmentBinding Binding, long Revision,
     long ActorRevision, long PlayerRevision, IReadOnlyList<CombatTestItemSnapshot> Equipped,
-    CombatTestWeaponAppearance? Weapon, string Diagnostic);
+    CombatTestWeaponAppearance? Weapon, string Diagnostic)
+{ internal CombatTestClothingBinding? UpperBody {get;init;} }
 
 // Holds an immutable admitted equipment projection even while map geometry is
 // loading. Requests carry captured context; a late reply cannot bind a new view.
@@ -82,9 +91,10 @@ internal sealed class CombatTestEquipmentProjection
         }
         var exact=CombatTestEquipmentAppearance.Find(weapon);
         string diagnostic=weapon is null?"unarmed":exact is null?"unmapped_weapon:"+$"{weapon.Genre}/{weapon.Detail}/{weapon.Particular}":"exact_weapon:"+exact.Resource;
-        if(equipped.Any(i=>i.EquipmentSlot is 1 or 3 or 4))diagnostic+=";unmapped_clothing_using_base";
+        if(equipped.Any(i=>i.EquipmentSlot is 1 or 3 or 4 && CombatTestClothingAppearance.Find(i) is null))diagnostic+=";unmapped_clothing_using_base";
         Frame = new(_binding,state.Revision,state.ActorRevision,state.PlayerRevision,
-            new ReadOnlyCollection<CombatTestItemSnapshot>(equipped),exact,diagnostic);
+            new ReadOnlyCollection<CombatTestItemSnapshot>(equipped),exact,diagnostic)
+        {UpperBody=CombatTestClothingAppearance.Find(equipped.SingleOrDefault(i=>i.EquipmentSlot==1))};
         Diagnostic=diagnostic;return true;
     }
 }

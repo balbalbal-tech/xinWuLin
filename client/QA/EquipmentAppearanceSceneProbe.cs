@@ -23,7 +23,7 @@ public partial class EquipmentAppearanceSceneProbe : Node3D
                 int original=actor.SourceMeshCount;
                 Check(original>0,gender+"_base_original_meshes");
                 Check(actor.ResolveSourceSocket("$youshou") is not null,gender+"_source_right_hand");
-                foreach(var weapon in new[]{CombatTestEquipmentAppearance.Blade,CombatTestEquipmentAppearance.Staff,CombatTestEquipmentAppearance.Blade})
+                foreach(var weapon in new[]{CombatTestEquipmentAppearance.OriginalSword,CombatTestEquipmentAppearance.OriginalBlade,CombatTestEquipmentAppearance.OriginalStaff,CombatTestEquipmentAppearance.Blade,CombatTestEquipmentAppearance.Staff,CombatTestEquipmentAppearance.OriginalSword})
                 {
                     actor.SetCombatTestEquipmentAppearance(weapon);
                     await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
