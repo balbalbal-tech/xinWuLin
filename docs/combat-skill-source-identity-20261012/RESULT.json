@@ -1,0 +1,141 @@
+{
+  "status": "PASS_SERVICE_PAGE_MAPPING_AND_HEADLESS_NODE_REGRESSION",
+  "baseCommit": "fc4d65b52ab8ea715727d3606d1e999b052b3b4a",
+  "productionChange": {
+    "file": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+    "sharedProductionDecorator": true,
+    "sourceClientSkillIds": {
+      "35": 11069,
+      "36": 11070,
+      "39": 11073
+    },
+    "otherExecutionRulesChanged": false,
+    "clientProductionChanged": false
+  },
+  "serviceRegression": {
+    "checks": 49,
+    "actualSkillPages": 26,
+    "completeLearnedSkillCount": 1245,
+    "map": 105,
+    "actualPersistentCommands": [
+      "level-60",
+      "learn-all-skills",
+      "grant-equipment",
+      "equip",
+      "travel-out"
+    ],
+    "actualWireJson": true,
+    "artifactSha256": "05039a2d66ee01847c21ca6b7d1f913d22ae449338b6d07b374730cf7362dcb5",
+    "hostDllSha256": "a244856d4602848b033ca9b6c2b3cbbedc8aa7c6324f40324c6604b523add76a",
+    "hostMvid": "44037b37-cb63-43ac-ac85-cc87f789c2ac",
+    "isEarlierRunEvidence": true
+  },
+  "nativeRegression": {
+    "checks": 30,
+    "groups": [
+      {
+        "name": "skill39",
+        "passed": true,
+        "error": null
+      },
+      {
+        "name": "missing39",
+        "passed": true,
+        "error": null
+      },
+      {
+        "name": "wrong39",
+        "passed": true,
+        "error": null
+      },
+      {
+        "name": "skill35",
+        "passed": true,
+        "error": null
+      },
+      {
+        "name": "skill36",
+        "passed": true,
+        "error": null
+      }
+    ],
+    "loadedClientSha256": "654e313962265a8963a78d322e1b2295bc934a7b05f15f822a9c4ef6718d065a",
+    "loadedClientMvid": "6069c821-8b2a-4f1a-b3db-d9735cabca1f",
+    "inputArtifactSha256": "05039a2d66ee01847c21ca6b7d1f913d22ae449338b6d07b374730cf7362dcb5",
+    "resultSha256": "a3d4637e50dd0b3da8718695ced9d91c5b6a566d81e357b7ed85b32b5aa196a0",
+    "receiptSource": "Synthetic Saved nonlethal cast replies, using actual service field state/movement and complete original client skill-book conversion/context.",
+    "positiveSkills": [
+      35,
+      36,
+      39
+    ],
+    "negative39Sources": [
+      null,
+      11070
+    ],
+    "checkpoints": 13,
+    "newCompilationsInThisRun": 0
+  },
+  "runtimeIdentity": {
+    "physicalPePdbPairs": 69,
+    "runtimeAndReferenceFiles": 190,
+    "assemblies": 15,
+    "sharedCopies": 5,
+    "newClientBuildOrigin": "R3 Client-only rebuild",
+    "otherAssemblyOrigin": "Original service-run Host/Shared/fixture build",
+    "finalAllCopiesMatched": true
+  },
+  "finalExecution": {
+    "resultSha256": "e92e5bc935179905ae3b1f8094b93c89badb7d7b4d7a43a8c3a88b814b6b97ae",
+    "releaseSha256": "e92e5bc935179905ae3b1f8094b93c89badb7d7b4d7a43a8c3a88b814b6b97ae",
+    "releasedUtc": "2026-10-12T12:49:30.013484+00:00",
+    "naturalExitCode": 0,
+    "kernelECHILD": true,
+    "matchingLiveIdentities": []
+  },
+  "historicalFailures": [
+    {
+      "resultSha256": "4f8edaf2eb3699527d4afac77be9d62335a4e352a212aa1e6b954ae489c7b4ca",
+      "overallPassed": false,
+      "failure": "Native skill35 combined assertion failed before per-field diagnostics; skill39 not reached."
+    },
+    {
+      "resultSha256": "2c092d931da32c31aa947143ebb7335c4c120ee4773128e6ce3a9939dd9c4343",
+      "overallPassed": false,
+      "failure": "QA checkpoint FileAccess namespace ambiguity: CS0104 and three CS1503. Native not started."
+    },
+    {
+      "resultSha256": "a7a1242444d3385e9f574ca008ff283f9c35ccd718b8a5b1b551cf78c639794d",
+      "overallPassed": false,
+      "failure": "35 missing original presentation JSON in recovered test tree;39/negative39/36 groups passed; overall28/30 false."
+    }
+  ],
+  "restoredExistingDependency": {
+    "path": "client/SkillVisual/Presentation/luohan-rabbit-impact-placement-v1.json",
+    "bytes": 1233,
+    "sha256": "00d86530951069cabb349e61b1ed44baf6e798975519f32d627591cab829b0d6",
+    "alreadyPublishedAtBaseCommit": true,
+    "includedAsNewPublication": false
+  },
+  "scope": {
+    "fullBusinessServerConstructor": false,
+    "tcpLoginOrActualNetworkCast": false,
+    "actualHostCastDamage": false,
+    "renderedPixels": false,
+    "allSkillsOriginalAnimationOrFx": false,
+    "newGameplayCoverageCount": 0,
+    "unchangedHistoricalProxyCount": 33
+  },
+  "privateArtifactsExcluded": [
+    "Accounts and private saves",
+    "Raw skill-page payloads",
+    "Movement owner/session identifiers",
+    "Original stdout and raw diagnostic checkpoints"
+  ],
+  "independentReviews": {
+    "writerActualSha256": "d8bd5c9066080993ba08a881cbc66edc69a1e6f500e2e139b4a8df0af052ae26",
+    "inventoryActualSha256": "372f64e02a877b3715bf8e4ed9baaf73245ec393684a457cb2157b979dde25d5",
+    "inventoryAuditChecks": 61,
+    "auditChecksNotAddedToNative30": true
+  }
+}

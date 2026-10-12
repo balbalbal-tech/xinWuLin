@@ -43,14 +43,7 @@ public sealed partial class BusinessServer
             if(next.AdventurePlayers[id].Position.Map==_store.State.AdventurePlayers[id].Position.Map)return (()=>{},()=>{});
             return _npc.PrepareAdventureTransferMembership(new(id,next.Gameplay.Actors[id].Generation),next.AdventurePlayers[id].Position.Map);
         };
-        _combatTest.DecorateSkill=(state,id,view)=>
-        {
-            var source=CombatTestCatalog.Definitions.Single(s=>s.SkillId==view.SkillId);
-            bool supported=CombatTestCombatService.Executable(source);
-            return view with{Executable=supported,UnavailableCode=CombatTestCombatService.UnsupportedCode(source),CooldownMs=supported?rules.CooldownMs:null,
-                ExecutionKind=supported?"test-proxy-single-impact":"unsupported",VisualCoverage=supported&&view.SkillId is 35 or 36&&state.AdventurePlayers[id].AppearanceId==AdventureInitialPolicy.AppearanceId&&state.AdventurePlayers[id].Gender=="male"?"original-main-stage-only":"unbound",
-                SourceClientSkillId=view.SkillId==35?11069:view.SkillId==36?11070:null};
-        };
+        _combatTest.DecorateSkill=(state,id,view)=>DecorateCombatTestSkill(state,id,view,rules);
         _combatTest.DecorateState=(state,id,view)=>view with
         {
             Combat=_combatTestCombat.Snapshot(state,id,Now),Items=CombatTestItemPolicy.View(state,id,Now),
@@ -58,6 +51,17 @@ public sealed partial class BusinessServer
             ItemCatalogSha256=CombatTestItemPolicy.CatalogSha256,CombatManaCost=rules.ManaCost,CombatStaminaCost=rules.StaminaCost,CombatCooldownMs=rules.CooldownMs,
             Menu=view.Map==105?[new("travel-return",view.Hp<=0?"复活回泉州（测试）":"返回泉州",true),new("reset-monsters","重置测试怪物",view.Hp>0)]:view.Menu
         };
+    }
+    // Shared by the actual Host skill-page callback and the service-chain regression.
+    // This exact identity is presentation metadata, never a new execution capability.
+    internal static CombatTestSkillSnapshot DecorateCombatTestSkill(OnlineState state,uint id,
+        CombatTestSkillSnapshot view,CombatTestCombatRules rules)
+    {
+        var source=CombatTestCatalog.Definitions.Single(s=>s.SkillId==view.SkillId);
+        bool supported=CombatTestCombatService.Executable(source);
+        return view with{Executable=supported,UnavailableCode=CombatTestCombatService.UnsupportedCode(source),CooldownMs=supported?rules.CooldownMs:null,
+            ExecutionKind=supported?"test-proxy-single-impact":"unsupported",VisualCoverage=supported&&view.SkillId is 35 or 36&&state.AdventurePlayers[id].AppearanceId==AdventureInitialPolicy.AppearanceId&&state.AdventurePlayers[id].Gender=="male"?"original-main-stage-only":"unbound",
+            SourceClientSkillId=view.SkillId==35?11069:view.SkillId==36?11070:view.SkillId==39?11073:null};
     }
     private void CombatTestCommitted(Peer peer,uint id,int oldMap,long oldRevision)
     {
