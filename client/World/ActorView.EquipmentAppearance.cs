@@ -21,7 +21,8 @@ public partial class ActorView
         // Removing first is deliberate: a failed new load must never leave an
         // old weapon looking like the newly authoritative equipment.
         if(_weaponAttachment is not null){RemoveSourceNode(_weaponAttachment);_weaponAttachment=null;}
-        _weaponDefinition="__unset";EquippedAppearanceIdentity="";EquippedAppearanceResource="";_playing="";
+        _weaponDefinition="__unset";EquippedAppearanceIdentity="";EquippedAppearanceResource="";
+        SetLocomotionEquipment(exact?.UnityItem ?? 0u);
         if(exact is null){EquippedAppearanceIdentity=identity;return;}
         if(_model is null)throw new InvalidDataException("Equipment avatar is not loaded");
         var socket=ResolveSourceSocket("$youshou") ?? throw new InvalidDataException("Original right-hand socket missing");

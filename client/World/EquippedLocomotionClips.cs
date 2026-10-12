@@ -1,0 +1,116 @@
+using Godot;
+using Jianxia2.Client.SkillVisual;
+using System.IO.Compression;
+using System.Text.Json;
+
+namespace Jianxia2.Client.World;
+
+// Adds exact original curves to this actor's AnimationPlayer, without copying
+// meshes or changing the existing glTF clips used by combat/training.
+internal static class EquippedLocomotionClips
+{
+    private const string LibraryName = "source_equipped";
+    private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
+    private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
+    private static Dictionary<string, Clip>? _clips;
+    private static IEnumerable<Node> Nodes(Node node)
+    { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
+
+    internal static string Ensure(AnimationPlayer player, string sourceClip)
+    {
+        string alias = LibraryName + "/" + sourceClip;
+        if (player.HasAnimation(alias)) return alias;
+        var clips = _clips ??= Load();
+        if (!clips.TryGetValue(sourceClip, out var source)) throw new InvalidDataException("clip_not_exported:" + sourceClip);
+        Node root = player.GetNode(player.RootNode);
+        var nodes = Nodes(root).OfType<Node3D>().ToArray();
+        var animation = new Animation { Length = (float)source.Duration, LoopMode = Animation.LoopModeEnum.Linear };
+        try
+        {
+            foreach (var track in source.Tracks)
+            {
+                string boneName = track.Path.Split('/')[^1];
+                var bones = nodes.OfType<Skeleton3D>().Where(s => s.FindBone(boneName) >= 0).ToArray();
+                NodePath path;
+                if (bones.Length == 1) path = new NodePath(root.GetPathTo(bones[0]).ToString() + ":" + boneName);
+                else
+                {
+                    var matches = nodes.Where(n => n.Name.ToString() == boneName && n is not BoneAttachment3D).ToArray();
+                    if (bones.Length != 0 || matches.Length != 1) throw new InvalidDataException("track_target_missing_or_ambiguous:" + track.Path);
+                    path = root.GetPathTo(matches[0]);
+                }
+                var kind = track.Kind switch
+                { "position" => Animation.TrackType.Position3D, "rotation" => Animation.TrackType.Rotation3D,
+                    "scale" => Animation.TrackType.Scale3D, _ => throw new InvalidDataException("track_kind") };
+                int index = animation.AddTrack(kind);
+                animation.TrackSetPath(index, path);
+                // Same 30 Hz Hermite baking policy as convert_characters. Legacy
+                // wrap=2 uses the actual key extent, never a synthetic 1s tail.
+                int steps = Math.Max(1, (int)Math.Ceiling(source.Duration * source.Rate - 1e-5));
+                Quaternion? previous = null;
+                for (int frame = 0; frame <= steps; frame++)
+                {
+                    double time = source.Duration * frame / steps;
+                    float x = (float)track.Components[0].Sample(time), y = (float)track.Components[1].Sample(time), z = (float)track.Components[2].Sample(time);
+                    if (kind == Animation.TrackType.Rotation3D)
+                    {
+                        var q = new Quaternion(-x, -y, z, (float)track.Components[3].Sample(time)).Normalized();
+                        if (previous is { } before && before.Dot(q) < 0) q = new Quaternion(-q.X, -q.Y, -q.Z, -q.W);
+                        animation.RotationTrackInsertKey(index, time, q); previous = q;
+                    }
+                    else if (kind == Animation.TrackType.Position3D) animation.PositionTrackInsertKey(index, time, new Vector3(x, y, -z));
+                    else animation.ScaleTrackInsertKey(index, time, new Vector3(x, y, z));
+                }
+            }
+            if (!player.HasAnimationLibrary(LibraryName))
+            {
+                var library = new AnimationLibrary();
+                if (player.AddAnimationLibrary(LibraryName, library) != Error.Ok)
+                { library.Dispose(); throw new InvalidDataException("animation_library_add_failed"); }
+            }
+            if (player.GetAnimationLibrary(LibraryName).AddAnimation(sourceClip, animation) != Error.Ok)
+                throw new InvalidDataException("animation_add_failed");
+            return alias;
+        }
+        catch { animation.Dispose(); throw; }
+    }
+
+    private static Dictionary<string, Clip> Load()
+    {
+        var bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "LocomotionSource/equipped-clips.json.gz", CancellationToken.None, 128 * 1024);
+        using var input = new MemoryStream(bytes);
+        using var zip = new GZipStream(input, CompressionMode.Decompress);
+        using var output = new MemoryStream();
+        var buffer = new byte[8192]; int count;
+        while ((count = zip.Read(buffer, 0, buffer.Length)) > 0)
+        { if (output.Length + count > 512 * 1024) throw new InvalidDataException("clip_bundle_size"); output.Write(buffer, 0, count); }
+        using var doc = JsonDocument.Parse(output.ToArray());
+        var root = doc.RootElement;
+        if (root.GetProperty("version").GetInt32() != 1) throw new InvalidDataException("clip_bundle_version");
+        var result = new Dictionary<string, Clip>(StringComparer.Ordinal);
+        var allowed = new HashSet<string>(StringComparer.Ordinal) { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" };
+        foreach (var value in root.GetProperty("clips").EnumerateArray())
+        {
+            string name = value.GetProperty("name").GetString()!;
+            double duration = value.GetProperty("duration").GetDouble();
+            int rate = value.GetProperty("rate").GetInt32();
+            if (!allowed.Remove(name) || !double.IsFinite(duration) || duration is <= 0 or > 3 || rate != 30)
+                throw new InvalidDataException("clip_identity_or_duration");
+            var tracks = value.GetProperty("tracks").EnumerateArray().Select(t =>
+            {
+                string kind = t.GetProperty("kind").GetString()!, path = t.GetProperty("path").GetString()!;
+                int dimensions = kind == "rotation" ? 4 : kind is "position" or "scale" ? 3 : 0;
+                var keys = t.GetProperty("keys").EnumerateArray().ToArray();
+                if (dimensions == 0 || string.IsNullOrEmpty(path) || keys.Length is < 1 or > 128 || keys.Any(k => k.GetArrayLength() != 4 || k[1].GetArrayLength() != dimensions || k[2].GetArrayLength() != dimensions || k[3].GetArrayLength() != dimensions))
+                    throw new InvalidDataException("clip_track_shape");
+                return new Track(path, kind, Enumerable.Range(0, dimensions).Select(c => new UnitySourceCurve(keys.Select(k => new UnitySourceCurve.Key(k[0].GetDouble(), k[1][c].GetDouble(), k[2][c].GetDouble(), k[3][c].GetDouble())), maximumKeyTime: duration + .00001)).ToArray());
+            }).ToArray();
+            int expected = name is "d_walk_m1" or "c_walk_m1" ? 126 : 123;
+            if (tracks.Length != expected || tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != expected)
+                throw new InvalidDataException("clip_track_coverage");
+            result.Add(name, new Clip(name, duration, rate, tracks));
+        }
+        if (allowed.Count != 0) throw new InvalidDataException("clip_bundle_incomplete");
+        return result;
+    }
+}

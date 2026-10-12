@@ -1,0 +1,47 @@
+using Godot;
+
+namespace Jianxia2.Client.World;
+
+public partial class ActorView
+{
+    private int _sourceEquipmentThirdClass;
+    internal string SourceLocomotionDiagnostic { get; private set; } = "unselected";
+
+    private void SetLocomotionEquipment(uint unityItem)
+    {
+        int thirdClass = SourceEquippedLocomotion.ThirdClass(unityItem);
+        if (_sourceEquipmentThirdClass == thirdClass) return;
+        _sourceEquipmentThirdClass = thirdClass;
+        // Skill leases compare _playing with the owned clip. Never invalidate
+        // that token, training playback, hurt/death, or the server motion buffer.
+        if (_playing is "idle" or "run") _playing = "";
+    }
+
+    private string ResolveSourceLocomotion(string name)
+    {
+        if (!UsesSourceLocomotion || name is not ("idle" or "run")) return name;
+        int body = SourceEquippedLocomotion.Body(ModelPath);
+        if (body == 0) return name; // This finite source export is only for these two avatars.
+        var selection = SourceEquippedLocomotion.Select(body, _sourceEquipmentThirdClass, name == "run");
+        string lookup = selection.FallbackAlias;
+        string diagnostic = selection.Diagnostic;
+        if (_sourceEquipmentThirdClass != 0 && selection.SourceClip.Length > 0)
+        {
+            try
+            {
+                if (_anim is null) throw new InvalidDataException("animation_player_missing");
+                lookup = EquippedLocomotionClips.Ensure(_anim, selection.SourceClip);
+            }
+            catch (Exception error)
+            {
+                diagnostic = $"source_locomotion_load_failed:{selection.Index}:{error.Message};new_fallback:{lookup}";
+            }
+        }
+        if (SourceLocomotionDiagnostic != diagnostic)
+        {
+            SourceLocomotionDiagnostic = diagnostic;
+            if (diagnostic.Contains("new_fallback:", StringComparison.Ordinal)) GD.PushWarning(diagnostic);
+        }
+        return lookup;
+    }
+}

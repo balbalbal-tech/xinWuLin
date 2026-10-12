@@ -1,0 +1,33 @@
+namespace Jianxia2.Client.World;
+
+// jian2Code AnimationComponent.EnterState: body*10000 + Item.Get3rdClass()*100 + state.
+// Unity item3rdClass is NOT the GS itemCatalog detail or the model's handType.
+internal static class SourceEquippedLocomotion
+{
+    internal readonly record struct Selection(int Index, string SourceClip, string FallbackAlias, string Diagnostic);
+    internal static int ThirdClass(uint unityItem) => unityItem switch
+    { 0 => 0, 1001 or 2171 => 4, 2249 => 3, 1010 or 2177 => 9, _ => -1 };
+    internal static int Body(string model) => model switch
+    {
+        "res://assets/characters/player_unity_1011.gltf" => 1,
+        "res://assets/characters/player_unity_10212.gltf" => 2,
+        _ => 0
+    };
+    internal static Selection Select(int body, int thirdClass, bool running)
+    {
+        int state = running ? 3 : 0;
+        int index = body * 10000 + thirdClass * 100 + state;
+        string fallback = running ? "locomotion_run" : "locomotion_idle";
+        string suffix = body == 1 ? "m1" : "w1";
+        // Explicit finite export of the recovered auto_basic_actions rows.
+        // Equipping alone never requests Battle_Stand(1) or Walk(2).
+        string? group = (body, thirdClass) switch
+        { (1 or 2, 0) => "k", (1 or 2, 3 or 4) => "d", (1, 9) => "c", _ => null };
+        if (group is null)
+            return new(index, "", fallback, (body, thirdClass) == (2, 9)
+                ? $"source_basic_action_empty:{index};new_fallback:{fallback}"
+                : $"unverified_basic_action:{index};new_fallback:{fallback}");
+        string source = group + (running ? "_walk_" : "_stand2_") + suffix;
+        return new(index, source, fallback, $"source_basic_action:{index}:{source}");
+    }
+}

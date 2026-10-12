@@ -92,7 +92,7 @@ public partial class ActorView : Node3D
     {
         string key=definition+"|"+modelPath;
         if(_weaponDefinition==key)return;
-        if(UsesSourceLocomotion)_playing="";
+        if(NativePresentation)SetLocomotionEquipment(string.IsNullOrEmpty(definition)?0u:definition=="unity:1001"?1001u:uint.MaxValue);
         if(_weaponAttachment is not null){RemoveSourceNode(_weaponAttachment);_weaponAttachment=null;}
         if(string.IsNullOrEmpty(definition)||_model is null){_weaponDefinition=key;return;}
         var hand=ResolveSourceSocket("$youshou");if(hand is null)throw new InvalidDataException("Original right-hand socket missing");
@@ -255,11 +255,7 @@ public partial class ActorView : Node3D
     {
         if(_mounted&&_mountAnim is not null){string horse=_moving?"run":"idle";if(_mountAnim.CurrentAnimation!=horse)_mountAnim.Play(horse,.1);if(name=="idle"||name=="run")name="ride_"+name;}
         if(_anim is null||_playing==name)return;
-        // Verified basic_actions body1/2, weapon0: Normal_Stand(0)=k_stand2,
-        // Run(3)=k_walk. Preserve independent equipped/training/combat aliases.
-        // Default playback 1x remains NEW: original field9/proto.speedWalk are absent.
-        string lookup=UsesSourceLocomotion&&_weaponAttachment is null
-            ? name switch {"idle"=>"locomotion_idle","run"=>"locomotion_run",_=>name}:name;
+        string lookup=ResolveSourceLocomotion(name);
         var actual=_anim.GetAnimationList().FirstOrDefault(x=>x==lookup||x.EndsWith("/"+lookup,StringComparison.Ordinal));
         if(actual is null)return;_anim.Play(actual,.12);_playing=name;
     }
