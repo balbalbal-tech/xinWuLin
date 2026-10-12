@@ -48,12 +48,13 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var test=state.CombatTestWorld!.Players[id];
         if(request.TargetMap!=CombatTestMapProfile.GsMap||p.Position.Map!=100||p.Hp<=0)return "combat_test_depart_invalid";
         if(a.Level!=60||test.Learned.Count==0)return "combat_test_training_required";
-        int generation=NextFullGeneration(test.Combat,CombatTestDeployment.HumanoidField);
+        int generation=NextFullGeneration(test.Combat,CombatTestDeployment.HumanoidDense);
         var history=test.Combat;
         test.Combat=new(){Epoch=request.OperationId,RulesSha256=rules.Sha256,SourceCatalogSha256=CombatTestMapCatalog.SourceNpcSha256,
-            DeploymentId=CombatTestDeployment.HumanoidField,
+            DeploymentId=CombatTestDeployment.HumanoidDense,
             ReturnPosition=p.Position,RandomSeed=unchecked(id*2654435761u+(uint)generation),SpawnGeneration=generation,
-            Resolutions=history?.Resolutions??[],Events=history?.Events??[],LastEventId=history?.LastEventId??0,Respawns=history?.Respawns??[]};
+            Resolutions=history?.Resolutions??[],Events=history?.Events??[],LastEventId=history?.LastEventId??0,Respawns=history?.Respawns??[],PopulationUpgrade=history?.PopulationUpgrade};
+        if(history is not null&&history.DeploymentId!=CombatTestDeployment.HumanoidDense)test.Combat.Events.Clear();
         if(test.Combat.RandomSeed==0)test.Combat.RandomSeed=1;
         Spawn(test.Combat);
         SetPosition(p,a,CombatTestMapProfile.Arrival,CombatTestMapProfile.Id,CombatTestMapProfile.Revision,1);
@@ -75,15 +76,16 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         var p=state.AdventurePlayers[id];var test=state.CombatTestWorld!.Players[id];
         if(p.Position.Map!=CombatTestMapProfile.GsMap||test.Combat is not{} combat||p.Hp<=0)return "combat_test_field_required";
         if(now<combat.CooldownUntilMs)return "combat_test_cooldown";
-        combat.SpawnGeneration=NextFullGeneration(combat,CombatTestDeployment.HumanoidField);
-        combat.DeploymentId=CombatTestDeployment.HumanoidField;combat.Respawns??=[];Spawn(combat);return "";
+        if(combat.DeploymentId!=CombatTestDeployment.HumanoidDense)combat.Events.Clear();
+        combat.SpawnGeneration=NextFullGeneration(combat,CombatTestDeployment.HumanoidDense);
+        combat.DeploymentId=CombatTestDeployment.HumanoidDense;combat.Respawns??=[];Spawn(combat);return "";
     }
     private static void SetPosition(StoredAdventurePlayer p,Jianxia2.BusinessScripts.LearningActor a,AdventurePosition destination,string profile,int revision,int fight)
     {p.Position=destination;p.MovementProfileId=profile;p.MovementProfileRevision=revision;a.Map=destination.Map;a.X=destination.ScriptX;a.Y=destination.ScriptY;a.Travel!.FightState=fight;}
     private void Spawn(StoredCombatTestCombat combat)
     {
         var spawns=map.GetSpawnPlan(combat.DeploymentId);
-        if(spawns.Count>(Field(combat)?CombatTestDeployment.FieldCount:rules.MaximumTargets))throw new InvalidDataException("combat_test_spawn_budget");
+        if(spawns.Count>(Field(combat)?CombatTestDeployment.Count(combat.DeploymentId):rules.MaximumTargets))throw new InvalidDataException("combat_test_spawn_budget");
         combat.Monsters=spawns.ToDictionary(s=>(long)s.Id,s=>new StoredCombatTestMonster
         {
             EntityId=s.Id,Generation=combat.SpawnGeneration,SourceKey=SpawnSourceKey(s,combat.DeploymentId),TemplateKey=s.Definition.Template,
@@ -169,7 +171,9 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
             Monsters=away?combat.Monsters.Values.OrderBy(m=>m.EntityId).Select(m=>new CombatTestMonsterSnapshot
             {EntityId=m.EntityId,Generation=m.Generation,Revision=m.Revision,TemplateKey=m.TemplateKey,SourceKey=m.SourceKey,
                 Name=m.Name,ModelResource=m.ModelResource,Position=CombatTestMapProfile.Project(m.Position),Level=m.Level,Hp=m.Hp,MaxHp=m.MaxHp,Lifecycle=m.Hp>0?"alive":"dead"}).ToArray():[]};
-        return Field(combat)?view with{Differences=view.Differences+"NEW全图40测试目标（36无赖）与10秒服务端重生；离线到期只在上线就绪后各补一次，不是原版刷怪。"}:view;
+        return Field(combat)?view with{Differences=view.Differences+(combat.DeploymentId==CombatTestDeployment.HumanoidDense?
+            "NEW全图80人形测试目标与10秒服务端重生；旧测试图自动版本升级，不改角色装备技能。离线到期上线就绪后各补一次，非原版刷怪。":
+            "NEW全图40测试目标（36无赖）与10秒服务端重生；离线到期只在上线就绪后各补一次，不是原版刷怪。")}:view;
     }
     internal void Validate(OnlineState state,uint id)
     {

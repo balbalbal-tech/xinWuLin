@@ -65,9 +65,10 @@ internal sealed partial class CombatTestService
     {
         if (!IsSaved || page < 0 || !Owned(caller, out var p, out var a, out _)) return null;
         var state = store.State; var row = state.CombatTestWorld!.Players.GetValueOrDefault(caller.CharacterId);
-        int count = row?.Learned.Count ?? 0, pages = Math.Max(1, (count + CombatTestContract.PageSize - 1) / CombatTestContract.PageSize);
+        int pageSize=CombatTestContract.PageSizeFor(row?.Combat?.DeploymentId);
+        int count = row?.Learned.Count ?? 0, pages = Math.Max(1, (count + pageSize - 1) / pageSize);
         if (page >= pages) return null;
-        var skills = (row?.Learned ?? []).OrderBy(x => x.Key).Skip(page * CombatTestContract.PageSize).Take(CombatTestContract.PageSize)
+        var skills = (row?.Learned ?? []).OrderBy(x => x.Key).Skip(page * pageSize).Take(pageSize)
             .Select(x => CombatTestCatalog.View(CombatTestCatalog.Definitions.Single(s => s.SkillId == x.Key), x.Value))
             .Select(s => DecorateSkill?.Invoke(state, caller.CharacterId, s) ?? s).ToArray();
         bool menuValid = menus.TryGetValue(caller.PeerId, out var menu) && menu.CharacterId == caller.CharacterId && menu.Generation == caller.Generation &&

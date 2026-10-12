@@ -6,6 +6,8 @@ internal sealed partial class CombatTestService
 {
     // Server-only entry. No new client action exists. The owning Host gate
     // serializes this entry with commands and their immediate snapshot replies.
+    // A legacy saved test-map population is atomically upgraded once, only after
+    // authenticated scene readiness; cold reading itself never rewrites a save.
     internal CombatTestResult TickRespawns(CombatTestCaller caller,CombatTestCombatService combat,Func<bool> sceneReady)
     {
         if(executing)return Reject("combat_test_reentry");
@@ -16,7 +18,8 @@ internal sealed partial class CombatTestService
         var state=store.State;var world=state.CombatTestWorld!;
         if(!world.Players.TryGetValue(caller.CharacterId,out var heldTest))return Reject("combat_test_respawn_not_due");
         long now=Now;
-        if(!CombatTestCombatService.HasDueRespawn(state,caller.CharacterId,now))return Reject("combat_test_respawn_not_due");
+        bool upgrade=CombatTestCombatService.HasPopulationUpgrade(state,caller.CharacterId);
+        if(!upgrade&&!CombatTestCombatService.HasDueRespawn(state,caller.CharacterId,now))return Reject("combat_test_respawn_not_due");
         executing=true;int published=0;string? before=null;
         try
         {
@@ -24,7 +27,7 @@ internal sealed partial class CombatTestService
             BusinessStore.Validate(state);store.ValidateCombatTestExtra?.Invoke(state);
             if(PreparedWholeTransition.Fingerprint(state)!=before)throw new InvalidOperationException("combat_test_respawn_preimage_changed");
             var next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(state,BusinessStore.Json),BusinessStore.Json)!;
-            code=combat.PrepareRespawn(next,caller.CharacterId,now);if(code.Length!=0)return Reject(code);
+            code=upgrade?combat.PreparePopulationUpgrade(next,caller.CharacterId,now):combat.PrepareRespawn(next,caller.CharacterId,now);if(code.Length!=0)return Reject(code);
             var t=next.CombatTestWorld!.Players[caller.CharacterId];string candidate=PreparedWholeTransition.Fingerprint(next);
             BusinessStore.Validate(next);store.ValidateCombatTestExtra?.Invoke(next);
             if(PreparedWholeTransition.Fingerprint(next)!=candidate)throw new InvalidOperationException("combat_test_respawn_candidate_changed");

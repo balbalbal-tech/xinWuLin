@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel>
+    <SourceRoot Condition="'$(SourceRoot)'==''">$(MSBuildThisFileDirectory)../..</SourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SourceRoot)/server-business/Online/Jianxia2.BusinessHost.csproj" />
+    <Compile Include="$(SourceRoot)/tests/CombatTestNpc/QaEnvironment.cs" Link="Production/QaEnvironment.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestSkillPageBuffer.cs" Link="Production/CombatTestSkillPageBuffer.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestMonsterProjection.cs" Link="Production/CombatTestMonsterProjection.cs" />
+    <Compile Include="$(SourceRoot)/client/SkillVisual/CombatTestVisualReceipts.cs" Link="Production/CombatTestVisualReceipts.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestEnvelope.cs" Link="Production/CombatTestEnvelope.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestWorldContract.cs" Link="Production/CombatTestWorldContract.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/AdventureEnvelope.cs" Link="Production/AdventureEnvelope.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/AdventureNpcAssets.cs" Link="Production/AdventureNpcAssets.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/AdventureMapProfiles.cs" Link="Production/AdventureMapProfiles.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CityTourNpcAssets.cs" Link="Production/CityTourNpcAssets.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/StarterTownNpcAssets.cs" Link="Production/StarterTownNpcAssets.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestMapAssets.cs" Link="Production/CombatTestMapAssets.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/FactionTravelAssets.cs" Link="Production/FactionTravelAssets.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/StationAssets.cs" Link="Production/StationAssets.cs" />
+    <Compile Include="$(SourceRoot)/client/World/SourceGroundSampler.cs" Link="Production/SourceGroundSampler.cs" />
+    <Compile Include="$(SourceRoot)/client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestClickAttackIntent.cs" Link="Production/CombatTestClickAttackIntent.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestDefaultAttack.cs" Link="Production/CombatTestDefaultAttack.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestAttackPlanner.cs" Link="Production/CombatTestAttackPlanner.cs" />
+    <Compile Include="$(SourceRoot)/client/Business/CombatTestSkillBook.cs" Link="Production/CombatTestSkillBook.cs" />
+  </ItemGroup>
+</Project>

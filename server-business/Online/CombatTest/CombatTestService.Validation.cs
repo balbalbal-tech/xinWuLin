@@ -34,7 +34,7 @@ internal sealed partial class CombatTestService
             if (t is null || t.CharacterId != id || !state.AdventurePlayers.TryGetValue(id, out var p) || !state.Gameplay.Actors.TryGetValue(id, out var a) ||
                 t.Generation != p.CharacterGeneration || t.Generation != a.Generation || t.CatalogSha256 != CombatTestCatalog.Sha256 ||
                 FreshProfileCode(state, id).Length != 0 || t.Resources is null || t.Receipts is null || t.Receipts.Count is < 1 or > MaximumReceipts ||
-                t.Revision != t.Receipts.Count + (long)(t.Combat?.Respawns?.Count ?? 0) || t.Learned is null || t.Learned.Count != 0 && t.Learned.Count != CombatTestCatalog.Definitions.Count ||
+                t.Revision != t.Receipts.Count + (long)(t.Combat?.Respawns?.Count ?? 0) + (t.Combat?.PopulationUpgrade is null?0:1) || t.Learned is null || t.Learned.Count != 0 && t.Learned.Count != CombatTestCatalog.Definitions.Count ||
                 t.Learned.Any(k => k.Value != 1 || !CombatTestCatalog.TryGet(k.Key, out _)))
                 throw new InvalidDataException("combat_test_player_schema");
             if (HasReturnReservation(state, id) && (t.Receipts.Count >= MaximumReceipts ||
@@ -45,16 +45,28 @@ internal sealed partial class CombatTestService
             var respawns=t.Combat?.Respawns??[];
             if(respawns.Count>MaximumReceipts||respawns.Any(r=>r is null)||t.Revision>AdventureInitialPolicy.MaximumRevision)
                 throw new InvalidDataException("combat_test_respawn_journal_bound");
+            var upgrade=t.Combat?.PopulationUpgrade;bool upgraded=false;
             int cursor=0,system=0;
             void ConsumeRespawns()
             {
-                while(system<respawns.Count&&respawns[system].AfterReceiptCount==cursor)
+                while(system<respawns.Count&&respawns[system].AfterReceiptCount==cursor||!upgraded&&upgrade is not null&&upgrade.AfterReceiptCount==cursor)
                 {
+                    if(!upgraded&&upgrade is not null&&upgrade.AfterReceiptCount==cursor&&
+                        (system==respawns.Count||respawns[system].AfterReceiptCount!=cursor||upgrade.TestRevisionBefore<respawns[system].TestRevisionBefore))
+                    {
+                        var u=upgrade;
+                        if(u.PolicyId!="new-test-population-upgrade-v5"||!Token(u.OperationId)||!operations.Add(u.OperationId)||!Token(u.Epoch)||
+                            u.AfterReceiptCount<1||u.UnixMs<stamp||u.UnixMs<p.CreatedUtc.ToUnixTimeMilliseconds()||u.UnixMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()||
+                            u.TestRevisionBefore!=revision||u.TestRevisionAfter!=checked(revision+1)||!CombatTestDeployment.Known(u.BeforeDeployment)||
+                            u.BeforeDeployment==CombatTestDeployment.HumanoidDense||u.BeforeMaximumGeneration is <1 or >=1_000_000)
+                            throw new InvalidDataException("combat_test_population_journal_shape");
+                        revision=u.TestRevisionAfter;stamp=u.UnixMs;upgraded=true;continue;
+                    }
                     var r=respawns[system++];
                     if(r.PolicyId!="new-test-field-respawn-10seconds-v1"||!Token(r.OperationId)||!operations.Add(r.OperationId)||!Token(r.Epoch)||
                         r.UnixMs<stamp||r.UnixMs<p.CreatedUtc.ToUnixTimeMilliseconds()||r.UnixMs>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()||
                         r.TestRevisionBefore!=revision||r.TestRevisionAfter!=checked(revision+1)||
-                        r.Targets is not{Count:>0 and <=CombatTestDeployment.FieldCount}||r.Targets.Any(x=>x is null||x.EntityId<105001||x.EntityId>105040||
+                        r.Targets is not{Count:>0 and <=CombatTestDeployment.DenseCount}||r.Targets.Any(x=>x is null||x.EntityId<105001||x.EntityId>105000+CombatTestDeployment.DenseCount||
                             x.BeforeGeneration is <1 or >=1_000_000||x.BeforeRevision<1||x.BeforeRevision>=AdventureInitialPolicy.MaximumRevision||
                             x.DueUnixMs<0||x.DueUnixMs>r.UnixMs)||
                         !r.Targets.Select(x=>x.EntityId).SequenceEqual(r.Targets.Select(x=>x.EntityId).Distinct().Order()))
@@ -73,7 +85,7 @@ internal sealed partial class CombatTestService
                 actor = r.ActorRevision; player = r.PlayerRevision; stamp = r.AcceptedUnixMs; cursor++;
             }
             ConsumeRespawns();
-            if(system!=respawns.Count||revision!=t.Revision)throw new InvalidDataException("combat_test_respawn_cursor");
+            if(system!=respawns.Count||(upgrade is not null)!=upgraded||revision!=t.Revision)throw new InvalidDataException("combat_test_respawn_cursor");
             if ((t.Learned.Count != 0 ? 1 : 0) != t.Receipts.Count(r => r.Action == "learn-all-skills"))
                 throw new InvalidDataException("combat_test_learning_receipt_required");
             var resources = t.Resources;

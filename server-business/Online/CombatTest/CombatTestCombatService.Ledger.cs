@@ -18,13 +18,18 @@ internal sealed partial class CombatTestCombatService
         var projection=new StoredCombatTestCombat();bool hasCombat=false,learned=false;int level=1,hp=100,maxHp=100,mana=0,maxMana=0,stamina=0,maxStamina=0,currentMap=100;
         int resolutionCount=0;HashSet<long> issuedBefore=[];
         void Require(bool okay){if(!okay)throw new InvalidDataException("combat_test_resolution_replay_mismatch");}
-        var respawns=actual?.Respawns??[];int system=0,cursor=0;
+        var respawns=actual?.Respawns??[];var upgrade=actual?.PopulationUpgrade;bool upgraded=false;int system=0,cursor=0;
         void RespawnAtCursor()
         {
-            while(system<respawns.Count&&respawns[system].AfterReceiptCount==cursor)
+            while(system<respawns.Count&&respawns[system].AfterReceiptCount==cursor||!upgraded&&upgrade is not null&&upgrade.AfterReceiptCount==cursor)
             {
                 Require(hasCombat&&currentMap==105);
-                ApplyRespawnRow(projection,respawns[system++],state.CombatTestWorld!.WorldId,id,test.Generation,hp,mana);
+                if(!upgraded&&upgrade is not null&&upgrade.AfterReceiptCount==cursor&&
+                    (system==respawns.Count||respawns[system].AfterReceiptCount!=cursor||upgrade.TestRevisionBefore<respawns[system].TestRevisionBefore))
+                {
+                    ApplyPopulationUpgrade(projection,upgrade,state.CombatTestWorld!.WorldId,id,test.Generation);upgraded=true;
+                }
+                else ApplyRespawnRow(projection,respawns[system++],state.CombatTestWorld!.WorldId,id,test.Generation,hp,mana);
             }
         }
         foreach(var receipt in test.Receipts)
@@ -55,6 +60,7 @@ internal sealed partial class CombatTestCombatService
                 Require(currentMap==100&&level==60&&learned&&hp>0&&q.TargetMap==105&&AdventureInitialPolicy.PositionDomain(row.Position));
                 Require(DeploymentFollows(projection.DeploymentId,row.DeploymentId));
                 projection.SpawnGeneration=NextFullGeneration(hasCombat?projection:null,row.DeploymentId);hasCombat=true;projection.Epoch=q.OperationId;
+                if(row.DeploymentId==CombatTestDeployment.HumanoidDense&&projection.DeploymentId!=row.DeploymentId)projection.Events.Clear();
                 projection.DeploymentId=row.DeploymentId;
                 projection.ReturnPosition=row.Position;projection.CooldownUntilMs=0;projection.RandomSeed=unchecked(id*2654435761u+(uint)projection.SpawnGeneration);
                 if(projection.RandomSeed==0)projection.RandomSeed=1;Spawn(projection);currentMap=105;continue;
@@ -65,6 +71,7 @@ internal sealed partial class CombatTestCombatService
             if(q.Action=="reset-monsters")
             {Require(hp>0&&row.UnixMs>=projection.CooldownUntilMs&&
                 DeploymentFollows(projection.DeploymentId,row.DeploymentId));
+                if(row.DeploymentId==CombatTestDeployment.HumanoidDense&&projection.DeploymentId!=row.DeploymentId)projection.Events.Clear();
                 projection.SpawnGeneration=NextFullGeneration(projection,row.DeploymentId);projection.DeploymentId=row.DeploymentId;Spawn(projection);continue;}
             Require(hp>0&&learned&&q.CombatEpoch==projection.Epoch&&row.UnixMs>=projection.CooldownUntilMs&&
                 mana>=rules.ManaCost&&stamina>=rules.StaminaCost&&CombatTestCatalog.TryGet(q.SkillId,out _));
@@ -92,7 +99,7 @@ internal sealed partial class CombatTestCombatService
             }
             Emit(projection,q,"Completed",0,target.Hp,target.Hp,hp,hp,manaBefore,mana,row.UnixMs);
         }
-        RespawnAtCursor();Require(system==respawns.Count);
+        RespawnAtCursor();Require(system==respawns.Count&&(upgrade is not null)==upgraded);
         Require(resolutionCount==resolutions.Count&&currentMap==player.Position.Map&&hp==player.Hp&&maxHp==player.MaxHp&&mana==test.Resources.Mana&&
             maxMana==test.Resources.MaxMana&&stamina==test.Resources.Stamina&&maxStamina==test.Resources.MaxStamina&&hasCombat==(actual is not null));
         if(actual is null)return;

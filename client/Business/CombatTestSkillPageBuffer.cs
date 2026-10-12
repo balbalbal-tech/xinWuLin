@@ -11,7 +11,7 @@ public sealed record CombatTestSkillPage(uint CharacterId, int Generation, strin
 /// whole learned collection, independent of unrelated combat revisions.</summary>
 public sealed class CombatTestSkillPageBuffer
 {
-    public const int WirePageSize = 48;
+    public const int WirePageSize = 48, DenseWirePageSize = 16;
     private CombatTestSkillPage? _identity;
     private readonly Dictionary<int, IReadOnlyList<CombatTestSkillView>> _pages = [];
     public IReadOnlyList<CombatTestSkillView>? Complete { get; private set; }
@@ -24,9 +24,12 @@ public sealed class CombatTestSkillPageBuffer
     private static bool Same(CombatTestSkillPage a, CombatTestSkillPage b) => a.CharacterId == b.CharacterId && a.Generation == b.Generation && a.MovementSession == b.MovementSession && a.CatalogHash == b.CatalogHash && a.LearnedHash == b.LearnedHash && a.Total == b.Total && a.PageCount == b.PageCount;
     public bool Observe(CombatTestSkillPage page)
     {
-        if (page.Total is < 0 or > 4096 || page.Page is < 0 or > 85 || page.PageCount is < 1 or > 86) return false;
-        int expectedPages = Math.Max(1, (page.Total + WirePageSize - 1) / WirePageSize);
-        int expectedCount = page.Total == 0 ? 0 : Math.Min(WirePageSize, page.Total - page.Page * WirePageSize);
+        if (page.Total is < 0 or > 4096 || page.Page is < 0 or > 255 || page.PageCount is < 1 or > 256) return false;
+        // The authenticated state envelope checks the deployment-specific size.
+        // Assembly accepts only the two published layouts, never arbitrary pages.
+        int size=page.PageCount==Math.Max(1,(page.Total+WirePageSize-1)/WirePageSize)?WirePageSize:DenseWirePageSize;
+        int expectedPages = Math.Max(1, (page.Total + size - 1) / size);
+        int expectedCount = page.Total == 0 ? 0 : Math.Min(size, page.Total - page.Page * size);
         if (page.CharacterId == 0 || page.Generation <= 0 || string.IsNullOrEmpty(page.MovementSession) || !Hash(page.CatalogHash) || !Hash(page.LearnedHash) ||
             page.Total is < 0 or > 4096 || page.PageCount != expectedPages || page.Page < 0 || page.Page >= page.PageCount || page.Skills is null || page.Skills.Count != expectedCount ||
             page.Skills.Any(s => s.SkillId <= 0 || s.Level <= 0 || s.MaximumLevel < s.Level) || page.Skills.Select(s => s.SkillId).Distinct().Count() != page.Skills.Count) return false;

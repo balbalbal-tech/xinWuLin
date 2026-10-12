@@ -83,7 +83,7 @@ public partial class BusinessMain
     {
         // Read-only state remains available before native Ready, so a failed
         // resource load can still expose the server's field-return operation.
-        if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||page<0||page>86)return;
+        if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||page<0||page>255)return;
         DispatchCombatTest(CombatTestOp.StateRequest,new CombatTestStateRequest{SkillPage=page});
     }
     private void DispatchCombatTest(ushort opcode,Versioned request)

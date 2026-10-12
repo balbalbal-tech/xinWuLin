@@ -91,7 +91,7 @@ internal partial class AdventureView
             bool rebuild = _combatRoot is null || !GodotObject.IsInstanceValid(_combatRoot) || _combatRoot.IsQueuedForDeletion() ||
                 _combatActors.Count != frame.Monsters.Count || frame.Monsters.Any(m =>
                     !_combatActors.TryGetValue(m.EntityId, out var shown) ||
-                    frame.DeploymentId!=CombatTestDeployment.HumanoidField && shown.Generation != m.Generation ||
+                    !CombatTestDeployment.IsField(frame.DeploymentId) && shown.Generation != m.Generation ||
                     !GodotObject.IsInstanceValid(shown.Actor) || shown.Actor.IsQueuedForDeletion() || shown.Actor.ModelPath != m.ModelPath);
             if (rebuild)
             {
@@ -110,7 +110,7 @@ internal partial class AdventureView
                 foreach (var pair in actors) _combatActors.Add(pair.Key, pair.Value);
                 _combatModelClosures=closures;
             }
-            else if(frame.DeploymentId==CombatTestDeployment.HumanoidField &&
+            else if(CombatTestDeployment.IsField(frame.DeploymentId) &&
                 frame.Monsters.Any(m=>_combatActors[m.EntityId].Generation!=m.Generation))
             {
                 if(!ReplaceCombatMonsterGenerations(current,frame))return;

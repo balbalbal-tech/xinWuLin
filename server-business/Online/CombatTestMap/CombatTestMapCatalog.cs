@@ -35,6 +35,7 @@ internal sealed class CombatTestMapCatalog
     private readonly ReadOnlyCollection<CombatTestMonsterSpawn> spawns;
     private readonly ReadOnlyCollection<CombatTestMonsterSpawn> humanoidSpawns;
     private readonly ReadOnlyCollection<CombatTestMonsterSpawn> fieldSpawns;
+    private readonly ReadOnlyCollection<CombatTestMonsterSpawn> denseSpawns;
     private CombatTestMapCatalog(CombatTestMapProfile navigation, CombatTestMonsterDefinition[] definitions, CombatTestMonsterSpawn[] spawns)
     {
         Navigation = navigation; Definitions = Array.AsReadOnly(definitions); this.spawns = Array.AsReadOnly(spawns);
@@ -65,9 +66,25 @@ internal sealed class CombatTestMapCatalog
         }
         if(expanded.Count!=CombatTestDeployment.FieldCount)throw new InvalidDataException("combat_test_field_count");
         fieldSpawns=Array.AsReadOnly(expanded.ToArray());
+        // NEW v5: original humanoid source attributes at all 80 server-owned points.
+        // Old versioned arrays above are immutable history for cold-save replay.
+        var dense=expanded.Select(s=>source with{Id=s.Id,Position=s.Position,PresentationPosition=s.PresentationPosition}).ToList();
+        (double X,double Z)[] extraDense=[(53.52000427246094,40.15666809082031),(14.929167747497559,37.89166831970215),(36.16250133514404,19.720834255218506),(12.433334112167358,25.18333387374878),(53.24667129516602,49.05),(27.016669273376465,29.116668701171875),(36.26666831970215,40.533334732055664),(30.177780151367188,12.155556360880533),(70.37222544352214,30.57778040568034),(66.43333435058594,40.51333465576172),(29.444446563720703,50.57777786254883),(7.606667137145996,50.28000106811523),(23.403334045410155,13.593334770202636),(19.320000839233398,23.85000076293945),(23.560000610351562,35.980001068115236),(9.079167127609253,14.058334589004517),(33.505558013916016,57.3333371480306),(30.68750238418579,35.300002098083496),(61.86667251586914,53.33333778381348),(20.333334350585936,57.570004272460935),(39.966668446858726,32.766669591267906),(32.19444719950358,44.938889821370445),(49.2000015258789,44.72333450317383),(23.46666717529297,50.445834159851074),(12.127778689066568,32.68889045715332),(65.10000038146973,17.77083396911621),(61.86667251586914,23.46666717529297),(53.4333381652832,14.973334312438965),(40.333334350585936,23.700000762939453),(23.246667098999023,44.13666763305664),(53.09000473022461,23.236667251586915),(57.60000419616699,36.26666831970215),(44.80000114440918,14.933334350585938),(70.98889414469402,54.15555953979492),(48.733334350585935,31.6433349609375),(40.810001373291016,6.793333721160889),(24.95833396911621,23.975000381469727),(21.772223154703777,18.816667556762695),(30.37916851043701,24.033334255218506),(69.61667060852051,14.820834636688232)];
+        for(int i=0;i<extraDense.Length;i++)
+        {
+            var at=extraDense[i];
+            if(!CombatTestMapProfile.TryQuantize(at.X,at.Z,out var position)||!navigation.Contains(position)||
+                !navigation.TryPlan(CombatTestMapProfile.Arrival,at.X,at.Z,out _,out _)||dense.Any(s=>s.Position==position)||
+                AdventureNavigation.Distance(CombatTestMapProfile.Project(CombatTestMapProfile.Arrival),CombatTestMapProfile.Project(position))<6||
+                dense.Any(s=>AdventureNavigation.Distance(s.PresentationPosition,CombatTestMapProfile.Project(position))<4))
+                throw new InvalidDataException("combat_test_dense_humanoid_not_reachable");
+            dense.Add(source with{Id=105041+i,Position=position,PresentationPosition=CombatTestMapProfile.Project(position)});
+        }
+        if(dense.Count!=CombatTestDeployment.DenseCount)throw new InvalidDataException("combat_test_dense_count");
+        denseSpawns=Array.AsReadOnly(dense.ToArray());
     }
     internal IReadOnlyList<CombatTestMonsterSpawn> GetSpawnPlan(string? deploymentId=null) => deploymentId switch
-    { null=>spawns,CombatTestDeployment.HumanoidSeven=>humanoidSpawns,CombatTestDeployment.HumanoidField=>fieldSpawns,_=>throw new InvalidDataException("combat_test_deployment_unknown") };
+    { null=>spawns,CombatTestDeployment.HumanoidSeven=>humanoidSpawns,CombatTestDeployment.HumanoidField=>fieldSpawns,CombatTestDeployment.HumanoidDense=>denseSpawns,_=>throw new InvalidDataException("combat_test_deployment_unknown") };
     private static Encoding MakeEncoding()
     { Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); return Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback); }
     internal static byte[] ReadVerified(string path, int length, string sha256)

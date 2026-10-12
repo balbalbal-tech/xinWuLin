@@ -6,12 +6,12 @@ namespace Jianxia2.BusinessHost.CombatTest;
 
 internal sealed partial class CombatTestCombatService
 {
-    private static bool Field(StoredCombatTestCombat combat)=>combat.DeploymentId==CombatTestDeployment.HumanoidField;
-    private static int DeploymentRank(string? id)=>id is null?0:id==CombatTestDeployment.HumanoidSeven?1:id==CombatTestDeployment.HumanoidField?2:-1;
+    private static bool Field(StoredCombatTestCombat combat)=>CombatTestDeployment.IsField(combat.DeploymentId);
+    private static int DeploymentRank(string? id)=>id is null?0:id==CombatTestDeployment.HumanoidSeven?1:id==CombatTestDeployment.HumanoidField?2:id==CombatTestDeployment.HumanoidDense?3:-1;
     private static bool DeploymentFollows(string? before,string? after)=>DeploymentRank(after)>=0&&DeploymentRank(after)>=DeploymentRank(before);
     private static int NextFullGeneration(StoredCombatTestCombat? combat,string? nextDeployment)
     {
-        int previous=combat is null?0:nextDeployment==CombatTestDeployment.HumanoidField?
+        int previous=combat is null?0:CombatTestDeployment.IsField(nextDeployment)?
             Math.Max(combat.SpawnGeneration,combat.Monsters.Values.Select(m=>m.Generation).DefaultIfEmpty(0).Max()):combat.SpawnGeneration;
         if(previous>=1_000_000)throw new InvalidDataException("combat_test_generation_capacity");
         return checked(previous+1);
@@ -38,7 +38,7 @@ internal sealed partial class CombatTestCombatService
     {
         var world=next.CombatTestWorld!;var t=world.Players[id];var p=next.AdventurePlayers[id];var combat=t.Combat!;
         if(p.Position.Map!=105||!Field(combat)||combat.Respawns is null)return "combat_test_respawn_not_field";
-        long previous=Math.Max(t.Receipts[^1].AcceptedUnixMs,combat.Respawns.LastOrDefault()?.UnixMs??0);
+        long previous=Math.Max(t.Receipts[^1].AcceptedUnixMs,Math.Max(combat.Respawns.LastOrDefault()?.UnixMs??0,combat.PopulationUpgrade?.UnixMs??0));
         if(now<previous||now>DateTimeOffset.MaxValue.ToUnixTimeMilliseconds())return "combat_test_clock_invalid";
         var due=Due(combat,now);if(due.Length==0)return "combat_test_respawn_not_due";
         if(combat.Respawns.Count>=CombatTestService.MaximumReceipts||t.Revision>=AdventureInitialPolicy.MaximumRevision-2||
@@ -53,7 +53,7 @@ internal sealed partial class CombatTestCombatService
     private void ApplyRespawnRow(StoredCombatTestCombat combat,StoredCombatTestRespawn row,string world,uint id,int generation,int hp,int mana)
     {
         if(!Field(combat)||row.Epoch!=combat.Epoch||row.OperationId!=RespawnOperation(world,id,generation,row)||
-            !Due(combat,row.UnixMs).SequenceEqual(row.Targets)||row.Targets.Count is <1 or >CombatTestDeployment.FieldCount||
+            !Due(combat,row.UnixMs).SequenceEqual(row.Targets)||row.Targets.Count<1||row.Targets.Count>CombatTestDeployment.Count(combat.DeploymentId)||
             combat.LastEventId>AdventureInitialPolicy.MaximumRevision-row.Targets.Count)
             throw new InvalidDataException("combat_test_respawn_replay");
         foreach(var target in row.Targets)

@@ -19,6 +19,7 @@ internal sealed class StoredCombatTestCombat
     [JsonRequired] public List<CombatTestCombatEvent> Events { get; set; } = [];
     [JsonRequired] public List<StoredCombatTestResolution> Resolutions { get; set; } = [];
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public List<StoredCombatTestRespawn>? Respawns { get; set; }
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredCombatTestPopulationUpgrade? PopulationUpgrade { get; set; }
 }
 internal sealed class StoredCombatTestMonster
 {
@@ -67,3 +68,18 @@ internal sealed class StoredCombatTestRespawn
     [JsonRequired] public List<StoredCombatTestRespawnTarget> Targets { get; set; } = [];
 }
 internal sealed record StoredCombatTestRespawnTarget(long EntityId,int BeforeGeneration,long BeforeRevision,long DueUnixMs);
+
+// At most one official v5 population migration per isolated character history.
+// The original receipts and respawns remain unmodified and independently replayed.
+internal sealed class StoredCombatTestPopulationUpgrade
+{
+    [JsonRequired] public string PolicyId { get; set; } = "new-test-population-upgrade-v5";
+    [JsonRequired] public int AfterReceiptCount { get; set; }
+    [JsonRequired] public long UnixMs { get; set; }
+    [JsonRequired] public string Epoch { get; set; } = "";
+    [JsonRequired] public string OperationId { get; set; } = "";
+    [JsonRequired] public long TestRevisionBefore { get; set; }
+    [JsonRequired] public long TestRevisionAfter { get; set; }
+    [JsonRequired] public string? BeforeDeployment { get; set; }
+    [JsonRequired] public int BeforeMaximumGeneration { get; set; }
+}

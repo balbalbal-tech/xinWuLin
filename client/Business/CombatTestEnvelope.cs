@@ -46,7 +46,7 @@ internal static class CombatTestEnvelope
                     if(hasDeployment&&(deployment.ValueKind!=JsonValueKind.String||!CombatTestDeployment.Known(deployment.GetString())))return false;
                     if(!Object(combat,CombatFields+(hasDeployment?" deploymentId":""))||
                         !Array(combat.GetProperty("monsters"),MonsterFields,CombatTestDeployment.Count(hasDeployment?deployment.GetString():null))||
-                        !Array(combat.GetProperty("events"),EventFields,hasDeployment&&deployment.GetString()==CombatTestDeployment.HumanoidField?CombatTestDeployment.FieldEventTail:128))return false;
+                        !Array(combat.GetProperty("events"),EventFields,hasDeployment&&CombatTestDeployment.IsField(deployment.GetString())?CombatTestDeployment.FieldEventTail:128))return false;
                     foreach(var monster in combat.GetProperty("monsters").EnumerateArray())
                     {
                         var position=monster.GetProperty("position");
@@ -70,9 +70,9 @@ internal static class CombatTestEnvelope
             s.MenuToken is null||s.MenuToken.Length!=0&&!Hex(s.MenuToken,32)||s.MenuExpiresUnixMs<0||
             (s.MenuToken.Length==0)!=(s.MenuExpiresUnixMs==0)||s.Level is <1 or >60||s.Potential<0||s.NextLevelExperience<0||
             !Resource(s.Hp,s.MaxHp)||s.MaxHp==0||!Resource(s.Mana,s.MaxMana)||!Resource(s.Stamina,s.MaxStamina)||
-            s.Map is not(100 or 105)||s.LearnedSkillCount is <0 or >4096||s.SkillPageCount!=Math.Max(1,(s.LearnedSkillCount+CombatTestContract.PageSize-1)/CombatTestContract.PageSize)||
+            s.Map is not(100 or 105)||s.LearnedSkillCount is <0 or >4096||s.SkillPageCount!=Math.Max(1,(s.LearnedSkillCount+CombatTestContract.PageSizeFor(s.Combat?.DeploymentId)-1)/CombatTestContract.PageSizeFor(s.Combat?.DeploymentId))||
             s.SkillPage<0||s.SkillPage>=s.SkillPageCount||!Hex(s.SkillCatalogSha256,64)||!Hex(s.LearnedSkillsSha256,64)||
-            s.Skills is null||s.Skills.Count!=Math.Min(CombatTestContract.PageSize,Math.Max(0,s.LearnedSkillCount-s.SkillPage*CombatTestContract.PageSize))||
+            s.Skills is null||s.Skills.Count!=Math.Min(CombatTestContract.PageSizeFor(s.Combat?.DeploymentId),Math.Max(0,s.LearnedSkillCount-s.SkillPage*CombatTestContract.PageSizeFor(s.Combat?.DeploymentId)))||
             s.Skills.Any(x=>!Skill(x))||s.Skills.Select(x=>x.SkillId).Distinct().Count()!=s.Skills.Count||
             s.Menu is null||s.Menu.Count!=(s.Map==100?TownActions.Length:FieldActions.Length)||s.Menu.Any(m=>m is null||!Text(m.Label,256,false)||!Text(m.Code))||
             !s.Menu.Select(m=>m.Action).ToHashSet(StringComparer.Ordinal).SetEquals(s.Map==100?TownActions:FieldActions)||
@@ -96,7 +96,7 @@ internal static class CombatTestEnvelope
     {
         if(c.PolicyId!="new-source-monster-single-impact-five-models-v2"||!CombatTestDeployment.Known(c.DeploymentId)||!Hex(c.Epoch,32)||!Hex(c.RulesSha256,64)||!Hex(c.SourceCatalogSha256,64)||
             c.GsMap!=map||c.ClientMap!=(map==100?10025:10008)||c.ServerTimeMs<0||c.CooldownUntilMs<0||c.LastEventId<0||
-            !Text(c.Differences,4096,false)||c.Monsters is null||c.Monsters.Count!=(map==100?0:CombatTestDeployment.Count(c.DeploymentId))||c.Events is null||c.Events.Count>(c.DeploymentId==CombatTestDeployment.HumanoidField?CombatTestDeployment.FieldEventTail:128)||
+            !Text(c.Differences,4096,false)||c.Monsters is null||c.Monsters.Count!=(map==100?0:CombatTestDeployment.Count(c.DeploymentId))||c.Events is null||c.Events.Count>(CombatTestDeployment.IsField(c.DeploymentId)?CombatTestDeployment.FieldEventTail:128)||
             c.Monsters.Any(m=>m is null||!CombatTestDeployment.TryBinding(c.DeploymentId,m.EntityId,out var template,out var source,out var model)||
                 m.TemplateKey!=template||m.SourceKey!=source||m.ModelResource!=model||m.Generation<=0||!Revision(m.Revision)||!Text(m.TemplateKey,256,false)||
                 !Text(m.SourceKey,64,false)||!Text(m.Name,256,false)||!Text(m.ModelResource,64,false)||!m.Position.IsFinite||m.Level<0||
@@ -112,7 +112,7 @@ internal static class CombatTestEnvelope
             {
                 // A system respawn is only a canonical snapshot change. It is
                 // never admitted as a cast, hurt, death, number, or skill FX.
-                if(c.DeploymentId!=CombatTestDeployment.HumanoidField ||
+                if(!CombatTestDeployment.IsField(c.DeploymentId) ||
                     !CombatTestDeployment.TryBinding(c.DeploymentId,e.TargetId,out _,out _,out _) ||
                     e.SkillId!=0 || e.SkillLevel!=0 || e.Damage!=0 || e.TargetGeneration<2 ||
                     e.HpBefore!=0 || e.HpAfter<=0 || e.PlayerHpBefore!=e.PlayerHpAfter || e.ManaBefore!=e.ManaAfter)

@@ -16,7 +16,7 @@ public sealed partial class BusinessServer
             _combatTestRespawnCursor=id;
             if(!_selected.TryGetValue(id,out long peerId)||!_peers.TryGetValue(peerId,out var peer)||
                 CombatTestCallerFor(peer) is not{} caller||CombatTestAuthority(caller,false) is not null||!TravelAllowsMovement(id)||
-                !CombatTestCombatService.HasDueRespawn(_store.State,id,Now))continue;
+                (!CombatTestCombatService.HasPopulationUpgrade(_store.State,id)&&!CombatTestCombatService.HasDueRespawn(_store.State,id,Now)))continue;
             _combatTest.TickRespawns(caller,_combatTestCombat,()=>TravelAllowsMovement(id));
             if(ObserveUnpublishedRecovery()||!AllBusinessSaved||++attempts>=2)break;
         }

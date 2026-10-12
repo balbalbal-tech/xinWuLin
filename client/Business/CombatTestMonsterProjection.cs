@@ -91,7 +91,7 @@ internal sealed class CombatTestMonsterProjection
                 m.ModelResource, m.Position, m.Level, m.Hp, m.MaxHp, m.Lifecycle));
         }
         rows.Sort((a, b) => a.EntityId.CompareTo(b.EntityId));
-        if(combat.DeploymentId!=CombatTestDeployment.HumanoidField&&
+        if(!CombatTestDeployment.IsField(combat.DeploymentId)&&
             rows.Select(m=>m.Generation).Distinct().Count()!=1)return Reject("mixed_spawn_generation");
         var next = new CombatTestMonsterFrame(_binding, combat.Epoch, state.Revision, state.ActorRevision,
             state.PlayerRevision, combat.LastEventId, combat.RulesSha256, combat.SourceCatalogSha256,
@@ -109,17 +109,20 @@ internal sealed class CombatTestMonsterProjection
             if(next.DeploymentId!=old.DeploymentId)
             {
                 bool upgrade = old.DeploymentId is null && next.DeploymentId==CombatTestDeployment.HumanoidSeven ||
-                    (old.DeploymentId is null or CombatTestDeployment.HumanoidSeven) && next.DeploymentId==CombatTestDeployment.HumanoidField;
+                    (old.DeploymentId is null or CombatTestDeployment.HumanoidSeven) && next.DeploymentId==CombatTestDeployment.HumanoidField ||
+                    (old.DeploymentId is null or CombatTestDeployment.HumanoidSeven or CombatTestDeployment.HumanoidField) && next.DeploymentId==CombatTestDeployment.HumanoidDense;
                 // A deployment upgrade is an explicit whole-map spawn, never a
-                // timer respawn or an implicit interpretation of an old save.
+                // timer respawn or a read-only interpretation of an old save.
+                // v5 may also be an explicit durable server-owned population upgrade.
                 if(!upgrade || next.StateRevision<=old.StateRevision ||
                     rows.Select(m=>m.Generation).Distinct().Count()!=1 ||
                     rows[0].Generation<=old.Monsters.Max(m=>m.Generation))
                     return Reject("deployment_requires_explicit_new_spawn");
             }
+            var byId=rows.ToDictionary(m=>m.EntityId);
             foreach(var before in old.Monsters)
             {
-                var after=rows.Single(m=>m.EntityId==before.EntityId);
+                if(!byId.TryGetValue(before.EntityId,out var after))return Reject("target_missing_after_deployment");
                 // Server reset increments Generation and deliberately restarts
                 // target Revision at 1. Revisions are monotonic within a life.
                 if (after.EntityId != before.EntityId || after.Generation < before.Generation ||

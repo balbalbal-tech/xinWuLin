@@ -1,0 +1,41 @@
+{
+  "status": "PASS_NECESSARY_COMPILE_AND_TARGETED_CHECKS",
+  "hostCompile": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "targetedChecks": 1183,
+  "oldSaveVersions": [
+    5,
+    7,
+    40
+  ],
+  "targetCount": 80,
+  "humanoidCount": 80,
+  "respawnMilliseconds": 10000,
+  "realNavigationPointsPassed": 80,
+  "characterEquipmentSkillsPreserved": true,
+  "atomicPreReplaceRollback": true,
+  "postReplaceUnknownFailsClosedAndColdRecovers": true,
+  "restartMigrationIdempotent": true,
+  "offlineRespawnOnce": true,
+  "actualInventoryMaximum": 51,
+  "skillCount": 1245,
+  "transportPages": 78,
+  "encodedFrames": 156,
+  "maximumPayloadBytes": 62738,
+  "frameLimitBytes": 65531,
+  "headroomBytes": 2793,
+  "nativeDensityVisuals": "user local acceptance",
+  "scope": "Real Host Store/services/cold replay and pure Client envelope/page/book checks. Authentication, readiness, clock, and cast position are fixture inputs. No full UI/TCP regression claimed.",
+  "clientCompile": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "combinedWith": [
+      "published Tumo21 source",
+      "equipped locomotion candidate"
+    ]
+  }
+}

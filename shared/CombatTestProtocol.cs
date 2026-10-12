@@ -9,7 +9,10 @@ public static class CombatTestContract
 {
     public const string Policy = "new-isolated-combat-test-v1";
     public const string NpcKey = "combat-test-npc";
-    public const int PageSize = 48;
+    public const int PageSize = 48, DensePageSize = 16;
+    // Historical deployments retain their page shape; the denser field reserves
+    // payload space without dropping any learned skill or changing frame limits.
+    public static int PageSizeFor(string? deployment) => deployment==CombatTestDeployment.HumanoidDense?DensePageSize:PageSize;
 }
 public sealed record CombatTestStateRequest : Versioned { public int SkillPage { get; init; } }
 public sealed record CombatTestOpenRequest : Versioned { public string NpcKey { get; init; } = CombatTestContract.NpcKey; public string MovementSession { get; init; } = ""; }
