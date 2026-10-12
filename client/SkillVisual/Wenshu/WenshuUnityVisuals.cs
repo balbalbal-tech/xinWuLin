@@ -13,6 +13,8 @@ public partial class WenshuUnityVisuals:Node
     private WenshuSourceData? _data;
     private WenshuSourceAnimation? _animation;
     private WenshuMeshImpact? _impact;
+    private AudioStreamPlayer? _sound;
+    private Action? _ownerExit;
     private long _highWater,_owner,_animationLease;
     private bool _active,_exited,_impactAttempted;
     public bool AutomaticAdvance {get;set;}=true;
@@ -20,6 +22,10 @@ public partial class WenshuUnityVisuals:Node
     public long LogicalOwner=>_owner;
     public int ChantCount {get;private set;}
     public int ImpactCount {get;private set;}
+    public int HitSoundCount {get;private set;}
+    public int ActiveSoundCount=>HitSoundPlaying?1:0;
+    internal bool HitSoundPlaying=>Valid(_sound)&&_sound!.Playing;
+    internal const string HitSoundPath="assets/audio/wscyt.ogg";
     public bool Active=>_active;
     // Eligible owned presentation roots, not the persistent command context or all mesh children.
     public int ActiveNodeCount=>!Live?0:
@@ -41,7 +47,13 @@ public partial class WenshuUnityVisuals:Node
             if(!caster.TryReserveWenshuAnimationOwner(out _animationLease)){Clear();return Reject("source_actor_lease_unavailable");}
             _animation=new WenshuSourceAnimation{AutomaticAdvance=false};caster.AddChild(_animation);
             if(!_animation.Initialize(caster,_data,_animationLease)){Clear();return Reject("unsupported_source_actor");}
-            _active=true;ChantCount++;Diagnostic="standalone_original123_tracks_new_endpoint";return true;
+            _active=true;
+            // Observe actual tree retirement even if the very same actor is
+            // removed and added back under its old parent within one frame.
+            _ownerExit=()=>{if(_active&&_owner==owner&&ReferenceEquals(_caster,caster)&&ReferenceEquals(_target,target))
+                {Clear();Diagnostic="source_actor_exited";}};
+            caster.TreeExiting+=_ownerExit;target.TreeExiting+=_ownerExit;
+            ChantCount++;Diagnostic="standalone_original123_tracks_new_endpoint";return true;
         }
         catch(Exception e){Clear();return Reject("source_animation_failed:"+e.Message);}
     }
@@ -53,10 +65,16 @@ public partial class WenshuUnityVisuals:Node
         try
         {
             _impact=new WenshuMeshImpact{AutomaticAdvance=false};AddChild(_impact);_impact.Initialize(_data!,_target!,owner);
+            byte[] soundBytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),HitSoundPath,CancellationToken.None,32_768);
+            var stream=AudioStreamOggVorbis.LoadFromBuffer(soundBytes)??throw new InvalidDataException("wenshu_original_hit_sound_decode");
+            _sound=new AudioStreamPlayer{Stream=stream,Bus="Master"};AddChild(_sound);
+            var ownedSound=_sound;
+            ownedSound.Finished+=()=>{if(ReferenceEquals(_sound,ownedSound))_sound=null;if(GodotObject.IsInstanceValid(ownedSound)&&!ownedSound.IsQueuedForDeletion())ownedSound.QueueFree();};
+            ownedSound.Play();HitSoundCount++;
             ImpactCount++;Diagnostic="standalone_original_assets_"+WenshuParticleTimeline.Policy;return true;
         }
         catch(Exception e)
-        {if(_impact is not null&&GodotObject.IsInstanceValid(_impact)){_impact.Retire(owner);if(!_impact.IsQueuedForDeletion())_impact.QueueFree();}_impact=null;return Reject("source_impact_failed:"+e.Message);}
+        {if(_impact is not null&&GodotObject.IsInstanceValid(_impact)){_impact.Retire(owner);if(!_impact.IsQueuedForDeletion())_impact.QueueFree();}_impact=null;StopSound();return Reject("source_impact_failed:"+e.Message);}
     }
     public override void _Process(double delta){if(AutomaticAdvance)Advance(_owner,delta);}
     public bool Advance(long owner,double delta)
@@ -80,8 +98,21 @@ public partial class WenshuUnityVisuals:Node
     }
     public bool Retire(long owner)
     {if(!Live||owner!=_owner||!_active)return false;Clear();Diagnostic="retired";return true;}
+    private void UnbindOwnerExit()
+    {
+        var callback=_ownerExit;_ownerExit=null;if(callback is null)return;
+        if(_caster is not null&&GodotObject.IsInstanceValid(_caster))_caster.TreeExiting-=callback;
+        if(_target is not null&&GodotObject.IsInstanceValid(_target))_target.TreeExiting-=callback;
+    }
+    private void StopSound()
+    {
+        if(_sound is not null&&GodotObject.IsInstanceValid(_sound))
+        {_sound.Stop();if(!_sound.IsQueuedForDeletion())_sound.QueueFree();}
+        _sound=null;
+    }
     private void Clear()
     {
+        UnbindOwnerExit();StopSound();
         _animation?.Stop();_animation=null;
         if(_impact is not null&&GodotObject.IsInstanceValid(_impact)){_impact.Retire(_owner);if(!_impact.IsQueuedForDeletion())_impact.QueueFree();}
         _impact=null;_active=false;_animationLease=0;_caster=null;_target=null;_casterParent=null;_targetParent=null;

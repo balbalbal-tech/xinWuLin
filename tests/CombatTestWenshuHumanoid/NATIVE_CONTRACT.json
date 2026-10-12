@@ -1,0 +1,247 @@
+{
+  "schema": "wenshu-humanoid-qa-contract-v1",
+  "producerSchema": "wenshu-humanoid-native-v1",
+  "candidateSourceSha256": "2da14c693811dda2533c6b2356eb24b9558102d699880675fd96e9c9dd9de9d4",
+  "probeSha256": "2d3f3fa9f8893e3e13949c61fd3adb2aebc6b33a54ae1f833ab878d3f17b845d",
+  "modes": {
+    "main": {
+      "groups": [
+        "human_nonlethal",
+        "human_lethal",
+        "human_miss",
+        "three_humanoids",
+        "replay_retirement",
+        "anchor_negative",
+        "female_negative"
+      ],
+      "orderedLabels": [
+        "actual_26_pages_1245_book_source_triplet",
+        "original_complete_context_only",
+        "human_own_hit1_0642_before_cast",
+        "nonlethal_strict_saved_layers_started",
+        "own_123_tracks_and_human_original_socket_root",
+        "own_wscyt_stream_started_once",
+        "natural_caster_and_weighted_hurt_pose_change_with_text",
+        "all_four_layers_and_exact_natural_tails_observed",
+        "natural_audio_visual_text_retire",
+        "lethal_real_death_without_overwritten_hurt",
+        "lethal_own_sound_once",
+        "death_pose_moves_impact_survives_death",
+        "lethal_impact_finishes_naturally_once",
+        "miss_cast_and_miss_text_only",
+        "miss_has_no_hit_nodes_or_borrowed_sound",
+        "miss_natural_retirement",
+        "field40_and_36_humanoid_actual_instances",
+        "three_humanoids_independent_animation_and_skeleton",
+        "selected_humanoid_only_pose_changes",
+        "impact_parent_and_other_instances_untouched",
+        "single_target_hp_and_feedback_among_forty",
+        "forty_scene_selected_effect_natural_tail",
+        "original_adventure_field40_snapshot_applies",
+        "original_adventure_39_death_keeps_impact_and_sound",
+        "original_adventure_pre_respawn_own_sound_live",
+        "original_adventure_respawn_snapshot_applies",
+        "original_adventure_replaces_only_new_life_actor",
+        "original_adventure_generation_retirement_stops_sound_immediately",
+        "original_adventure_old_life_nodes_freed",
+        "original_adventure_new_generation_39_starts_once",
+        "replay_receipt_does_not_reenter_adapter",
+        "duplicate_wrong_generation_and_epoch_have_no_layers",
+        "retire_target_stops_sound_impact_and_unbinds",
+        "new_generation_has_new_actor_and_new_sound",
+        "old_target_callback_cannot_stop_new_owner",
+        "same_frame_target_exit_readd_stops_exact_owner",
+        "target_exit_no_next_frame_residue",
+        "target_group_cleanup_unbinds_and_stops",
+        "old_caster_callback_cannot_stop_new_owner",
+        "same_frame_caster_exit_readd_stops_exact_owner",
+        "caster_exit_no_next_frame_residue",
+        "caster_group_cleanup_unbinds_and_stops",
+        "wrapper_exit_unbinds_owner_and_stops_all_layers",
+        "wrapper_exit_has_no_residual_nodes",
+        "other_model_no_borrowed_human_impact_keeps_feedback",
+        "rabbit_offset_rejects_fx_keeps_feedback",
+        "rabbit_offset_one_attempt_no_retry",
+        "missing_socket_rejects_fx_keeps_feedback",
+        "missing_socket_one_attempt_no_retry",
+        "reparented_socket_rejects_fx_keeps_feedback",
+        "reparented_socket_one_attempt_no_retry",
+        "scaled_target_rejects_fx_keeps_feedback",
+        "scaled_target_one_attempt_no_retry",
+        "changed_projection_rejects_fx_keeps_feedback",
+        "changed_projection_one_attempt_no_retry",
+        "loaded_wrong_dependency_path_rejected_without_digest_gate",
+        "wrong_dependency_no_sound_or_partial_effect",
+        "female_actual_model_unbound_no_male_clip",
+        "female_saved_target_feedback_without_borrowed_layers",
+        "female_unbound_feedback_natural_tail",
+        "all_owned_stage_roots_released"
+      ],
+      "expectedCount": 61
+    },
+    "sound-missing": {
+      "groups": [
+        "sound_negative"
+      ],
+      "orderedLabels": [
+        "actual_26_pages_1245_book_source_triplet",
+        "original_complete_context_only",
+        "sound_variant_exact_missing_or_invalid_input",
+        "bad_sound_rejects_partial_fx_keeps_saved_feedback",
+        "bad_sound_no_half_created_hit_or_audio",
+        "bad_sound_attempt_watermark_blocks_retry",
+        "bad_sound_replay_does_not_repeat_feedback_or_borrow",
+        "bad_sound_cast_and_text_retire_naturally",
+        "all_owned_stage_roots_released"
+      ],
+      "expectedCount": 9
+    },
+    "sound-invalid": {
+      "groups": [
+        "sound_negative"
+      ],
+      "orderedLabels": [
+        "actual_26_pages_1245_book_source_triplet",
+        "original_complete_context_only",
+        "sound_variant_exact_missing_or_invalid_input",
+        "bad_sound_rejects_partial_fx_keeps_saved_feedback",
+        "bad_sound_no_half_created_hit_or_audio",
+        "bad_sound_attempt_watermark_blocks_retry",
+        "bad_sound_replay_does_not_repeat_feedback_or_borrow",
+        "bad_sound_cast_and_text_retire_naturally",
+        "all_owned_stage_roots_released"
+      ],
+      "expectedCount": 9
+    }
+  },
+  "groups": {
+    "human_nonlethal": [
+      "human_own_hit1_0642_before_cast",
+      "nonlethal_strict_saved_layers_started",
+      "own_123_tracks_and_human_original_socket_root",
+      "own_wscyt_stream_started_once",
+      "natural_caster_and_weighted_hurt_pose_change_with_text",
+      "all_four_layers_and_exact_natural_tails_observed",
+      "natural_audio_visual_text_retire"
+    ],
+    "human_lethal": [
+      "lethal_real_death_without_overwritten_hurt",
+      "lethal_own_sound_once",
+      "death_pose_moves_impact_survives_death",
+      "lethal_impact_finishes_naturally_once"
+    ],
+    "human_miss": [
+      "miss_cast_and_miss_text_only",
+      "miss_has_no_hit_nodes_or_borrowed_sound",
+      "miss_natural_retirement"
+    ],
+    "three_humanoids": [
+      "field40_and_36_humanoid_actual_instances",
+      "three_humanoids_independent_animation_and_skeleton",
+      "selected_humanoid_only_pose_changes",
+      "impact_parent_and_other_instances_untouched",
+      "single_target_hp_and_feedback_among_forty",
+      "forty_scene_selected_effect_natural_tail",
+      "original_adventure_field40_snapshot_applies",
+      "original_adventure_39_death_keeps_impact_and_sound",
+      "original_adventure_pre_respawn_own_sound_live",
+      "original_adventure_respawn_snapshot_applies",
+      "original_adventure_replaces_only_new_life_actor",
+      "original_adventure_generation_retirement_stops_sound_immediately",
+      "original_adventure_old_life_nodes_freed",
+      "original_adventure_new_generation_39_starts_once"
+    ],
+    "replay_retirement": [
+      "replay_receipt_does_not_reenter_adapter",
+      "duplicate_wrong_generation_and_epoch_have_no_layers",
+      "retire_target_stops_sound_impact_and_unbinds",
+      "new_generation_has_new_actor_and_new_sound",
+      "old_target_callback_cannot_stop_new_owner",
+      "same_frame_target_exit_readd_stops_exact_owner",
+      "target_exit_no_next_frame_residue",
+      "target_group_cleanup_unbinds_and_stops",
+      "old_caster_callback_cannot_stop_new_owner",
+      "same_frame_caster_exit_readd_stops_exact_owner",
+      "caster_exit_no_next_frame_residue",
+      "caster_group_cleanup_unbinds_and_stops",
+      "wrapper_exit_unbinds_owner_and_stops_all_layers",
+      "wrapper_exit_has_no_residual_nodes"
+    ],
+    "anchor_negative": [
+      "other_model_no_borrowed_human_impact_keeps_feedback",
+      "rabbit_offset_rejects_fx_keeps_feedback",
+      "rabbit_offset_one_attempt_no_retry",
+      "missing_socket_rejects_fx_keeps_feedback",
+      "missing_socket_one_attempt_no_retry",
+      "reparented_socket_rejects_fx_keeps_feedback",
+      "reparented_socket_one_attempt_no_retry",
+      "scaled_target_rejects_fx_keeps_feedback",
+      "scaled_target_one_attempt_no_retry",
+      "changed_projection_rejects_fx_keeps_feedback",
+      "changed_projection_one_attempt_no_retry",
+      "loaded_wrong_dependency_path_rejected_without_digest_gate",
+      "wrong_dependency_no_sound_or_partial_effect"
+    ],
+    "female_negative": [
+      "female_actual_model_unbound_no_male_clip",
+      "female_saved_target_feedback_without_borrowed_layers",
+      "female_unbound_feedback_natural_tail"
+    ],
+    "sound_negative": [
+      "sound_variant_exact_missing_or_invalid_input",
+      "bad_sound_rejects_partial_fx_keeps_saved_feedback",
+      "bad_sound_no_half_created_hit_or_audio",
+      "bad_sound_attempt_watermark_blocks_retry",
+      "bad_sound_replay_does_not_repeat_feedback_or_borrow",
+      "bad_sound_cast_and_text_retire_naturally"
+    ]
+  },
+  "requiredRuntimeModes": [
+    "main",
+    "sound-missing",
+    "sound-invalid"
+  ],
+  "requiredAdditionalRegression": {
+    "scene": "res://QA/CombatSourceIdentityProbe.tscn",
+    "orderedContract": "combat-skill-source-identity-fix-r3-20261012/NATIVE_CONTRACT.json",
+    "count": 30,
+    "sameClientShaAndMvid": true
+  },
+  "input": {
+    "schema": "combat-skill-source-pages-v1",
+    "pages": 26,
+    "skills": 1245,
+    "exactSha256": "05039a2d66ee01847c21ca6b7d1f913d22ae449338b6d07b374730cf7362dcb5"
+  },
+  "variants": {
+    "main": {
+      "asset": "client/assets/audio/wscyt.ogg",
+      "sha256": "b101ef7cef2b916295576fe2ecf15dbe0f675762285bf4612d65d1c0ffe94d53"
+    },
+    "sound-missing": {
+      "assetAbsent": "client/assets/audio/wscyt.ogg"
+    },
+    "sound-invalid": {
+      "asset": "client/assets/audio/wscyt.ogg",
+      "exactHex": "6e6f742d616e2d6f67670a"
+    }
+  },
+  "outputByteLimit": 4194304,
+  "checkpointByteLimit": 4194304,
+  "scope": {
+    "headlessNodes": true,
+    "syntheticSavedCasts": true,
+    "syntheticField40AndGenerations": true,
+    "actualHostServicePages": true,
+    "fullTCP": false,
+    "pixels": false,
+    "audibility": false,
+    "femaleCastSupported": false
+  },
+  "parentRequired": [
+    "fresh outputs and per-mode isolated resource trees; no frozen runtime mutation",
+    "new Client/Shared build includes exact four production R3, this QA and inventory v4 projection",
+    "all runtime mode Client SHA+MVID identical; PDB actual project Compile bidirectional; full resource SHA pre/post outside client",
+    "all four native results consumed: three here plus original30; no partial aggregate pass"
+  ]
+}

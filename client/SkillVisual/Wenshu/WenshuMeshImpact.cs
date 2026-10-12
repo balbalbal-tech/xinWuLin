@@ -57,12 +57,10 @@ public partial class WenshuMeshImpact:Node3D
     {
         if(_exited||_initialized||_initializing||owner<=0||!GodotObject.IsInstanceValid(this)||!IsInsideTree())throw new InvalidOperationException("wenshu_impact_initialize_once");
         _target=target;_data=data;_owner=owner;
-        if(!Valid(target)||target.ModelPath!="res://assets/characters/monster_10025.gltf")throw new InvalidDataException("wenshu_target_scope_not_verified");
+        if(!Valid(target)||!WenshuImpactTargets.Supports(target.ModelPath))throw new InvalidDataException("wenshu_target_scope_not_verified");
         _socket=target.ResolveSourceSocket(WenshuSourceData.HitSocket)??throw new InvalidDataException("wenshu_hit1_missing");
         ValidateTarget();
-        NoviceHuntingAssets.VerifyLoaded(target,false);
-        bool ExactRoot(Node n)=>n is Node3D model&&SourceModelLoader.HasExactLoadedSource(model,NoviceHuntingAssets.Model,NoviceHuntingAssets.Files)&&model.IsAncestorOf(_socket)&&model.GetParent()?.Name=="Facing"||n.GetChildren().Any(ExactRoot);
-        if(!ExactRoot(target))throw new InvalidDataException("wenshu_original_socket_asset_closure");
+        WenshuImpactTargets.VerifyLoadedPaths(target,_socket);
         _initializing=true;
         try
         {
@@ -104,17 +102,7 @@ public partial class WenshuMeshImpact:Node3D
     {
         var target=_target??throw new InvalidDataException("wenshutarget_missing");
         var socket=_socket??throw new InvalidDataException("wenshusocket_missing");
-        if(!Valid(target)||!Valid(socket)||!target.IsAncestorOf(socket)||target.ModelPath!="res://assets/characters/monster_10025.gltf"||
-            !ReferenceEquals(target.ResolveSourceSocket(WenshuSourceData.HitSocket),socket)||socket.GetParent() is not Node3D parent||parent.Name!="$hit"||socket.Name!="1"||
-            socket.Position.DistanceTo(new Vector3(0,.0394f,0))>.00001f||!socket.GlobalTransform.IsFinite()||socket.GlobalBasis.Scale.DistanceTo(Vector3.One)>.0001f||Math.Abs(target.SourceModelScale-1)>.0001f)
-            throw new InvalidDataException("wenshu_original_rabbit_hit1_changed");
-        var projection=target.GetNodeOrNull<Node3D>("SourceProjectionPose");
-        var facing=projection?.GetNodeOrNull<Node3D>("Facing");
-        bool Unit(Basis b)=>b.Scale.DistanceTo(Vector3.One)<.0001f&&Math.Abs(b.Determinant()-1)<.0001f&&b.IsEqualApprox(b.Orthonormalized());
-        if(!target.GlobalTransform.IsFinite()||!target.GlobalBasis.IsEqualApprox(Basis.Identity)||parent.Position.DistanceTo(Vector3.Zero)>.00001f||!parent.Basis.IsEqualApprox(Basis.Identity)||
-            projection is null||projection.GetParent()!=target||projection.Position!=Vector3.Zero||!projection.Basis.IsEqualApprox(new Basis(Vector3.Right,-Mathf.Pi/3))||
-            facing is null||facing.GetParent()!=projection||!facing.IsAncestorOf(socket)||facing.Position!=Vector3.Zero||!Unit(facing.Basis)||facing.Basis.Y.DistanceTo(Vector3.Up)>.0001f)
-            throw new InvalidDataException("wenshu_rabbit_original_ancestor_changed");
+        WenshuImpactTargets.Validate(target,socket);
     }
     private static bool Valid(Node? n)=>n is not null&&GodotObject.IsInstanceValid(n)&&!n.IsQueuedForDeletion()&&n.IsInsideTree();
     public override void _Process(double delta){if(AutomaticAdvance)Advance(_owner,delta);}

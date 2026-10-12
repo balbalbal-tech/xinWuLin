@@ -1,0 +1,150 @@
+{
+  "schema": "wenshu-humanoid-reviewed-native-result-v1",
+  "passed": true,
+  "publicationBase": "22a8e34defd2a0c0758752872a7e9643a1dc2929",
+  "actualReleaseSha256": "2b1240f0836aafbd47ad8d9f6e14692521df936010e759155058655973eada72",
+  "releasedUtc": "2026-10-12T15:12:31.284337+00:00",
+  "stages": [
+    {
+      "step": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:05:20.972429+00:00",
+      "releasedUtc": "2026-10-12T15:09:15.783487+00:00",
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "checks": 0
+    },
+    {
+      "step": "human-main",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:09:46.955792+00:00",
+      "releasedUtc": "2026-10-12T15:10:05.291633+00:00",
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "checks": 61
+    },
+    {
+      "step": "sound-missing",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:10:36.014301+00:00",
+      "releasedUtc": "2026-10-12T15:10:45.468767+00:00",
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "checks": 9
+    },
+    {
+      "step": "sound-invalid",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:11:17.340417+00:00",
+      "releasedUtc": "2026-10-12T15:11:27.528629+00:00",
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "checks": 9
+    },
+    {
+      "step": "source-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:11:57.273982+00:00",
+      "releasedUtc": "2026-10-12T15:12:15.616253+00:00",
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "checks": 30
+    }
+  ],
+  "checksByScope": {
+    "main": 61,
+    "missingOriginalSound": 9,
+    "malformedOriginalSound": 9,
+    "originalSourceRegression": 30,
+    "consumerPythonMethods": 49,
+    "executionPythonMethods": 108
+  },
+  "categories": 8,
+  "client": {
+    "Sha256": "a7041bd53513a4e665f2f28717916bdada7e1fa8261282918f8438c87e4cdd1d",
+    "Mvid": "b8bd7a67-1ba8-460c-900e-356829f36520",
+    "DiskMvid": "b8bd7a67-1ba8-460c-900e-356829f36520",
+    "LoadKind": "godot-byte-loaded-mvid-verified"
+  },
+  "compiledIdentitySummary": {
+    "physicalPairs": 5,
+    "uniqueMvids": 2,
+    "actualCompileProjects": 2,
+    "actualCompileItems": 545,
+    "nonGeneratedPdbDocuments": 539,
+    "sharedCopies": 3
+  },
+  "checkpointCounts": {
+    "main": 43,
+    "soundMissing": 3,
+    "soundInvalid": 3,
+    "originalRegression": 13
+  },
+  "resultSha256": {
+    "human-main": "5f28fb9c05ac0b7362fc1d3a72bdecca218ac0c063bbfbaebc05e533482ca307",
+    "sound-missing": "e633e3377a1f295b671b53731b03e30480050ee654eca6e6c555886c2b91e7c6",
+    "sound-invalid": "306e4d566fe0dab28f76f94f0314e31b05f81a138412c4cef6ee49f72432e439",
+    "source-regression": "21575ef4a7a5aa0d3976879f3bc57ca5ae4f871f11681179dfd9a8cd87d618ef"
+  },
+  "actualServiceInput": {
+    "manifestSha256": "05039a2d66ee01847c21ca6b7d1f913d22ae449338b6d07b374730cf7362dcb5",
+    "checks": 49,
+    "pageCount": 26,
+    "learnedSkillCount": 1245,
+    "newServiceRun": false
+  },
+  "newScope": {
+    "gsSkillId": 39,
+    "sourceClientSkillId": 11073,
+    "casterModel": "player_unity_1011",
+    "targetModel": "monster_10019",
+    "hitSocket": "$hit/1",
+    "hitSocketLocalPosition": [
+      0,
+      0.642,
+      0
+    ],
+    "soundPath": "assets/audio/wscyt.ogg",
+    "castDurationSeconds": 1,
+    "impactDurationSeconds": 1.5,
+    "originalAnimationTracks": 123,
+    "originalImpactLayers": 4,
+    "fieldInstances": 40,
+    "humanModelInstances": 36,
+    "oldCallbackIsolation": true,
+    "sameFrameExitRetirement": true,
+    "originalAdventureGenerationReplacement": true
+  },
+  "scope": {
+    "headlessNodes": true,
+    "actualBoneMotion": true,
+    "decodedOriginalAudioStreamLifecycle": true,
+    "audibleSoundVerified": false,
+    "renderedPixelsVerified": false,
+    "realHostCast": false,
+    "fullTcp": false,
+    "syntheticSavedCasts": true,
+    "syntheticFieldAndGenerationEvents": true,
+    "femaleOriginalCasterSupported": false,
+    "newSkillCoverageCountAdded": 0
+  },
+  "regressionOnly": "35/36/39 original source and white-rabbit component regression; no new35/36 humanoid scope",
+  "priorFailure": {
+    "releaseSha256": "a96fbfff9568b0beb240dd89ade80dc9a0bdb302c34f9489314e0c633b667f78",
+    "success": false,
+    "mainChecks": 50,
+    "mainRequiredChecks": 61,
+    "reason": "QA mixed generations in legacy seven baseline, correctly rejected. QA-only whole-generation repair then full rerun."
+  },
+  "timingNote": "Monotonic wait from reap >=30s. releasedUtc recorded later. Last recorded UTCgap29.745353s; no overlap."
+}

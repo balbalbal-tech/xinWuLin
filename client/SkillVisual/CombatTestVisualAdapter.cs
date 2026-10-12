@@ -42,14 +42,14 @@ internal partial class CombatTestVisualAdapter : Node
     internal int MissTextCount => _targetFeedback?.MissTextCount ?? 0;
     internal int ActiveFeedbackTextCount => _targetFeedback?.ActiveTextCount ?? 0;
     internal int CasterDeathRetireCount { get; private set; }
-    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0);
+    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0) + (_wenshu?.HitSoundCount ?? 0);
     internal bool AutomaticAdvance { get; set; } = true;
     internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0);
 
     internal static bool KnownImpactTarget(string modelPath) => modelPath is
         "res://assets/characters/monster_10025.gltf" or "res://assets/characters/monster_10001.gltf";
     private static bool KnownImpactTargetForSkill(int skillId, string modelPath) =>
-        skillId == 39 ? modelPath == "res://assets/characters/monster_10025.gltf" : KnownImpactTarget(modelPath);
+        skillId == 39 ? WenshuImpactTargets.Supports(modelPath) : KnownImpactTarget(modelPath);
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
         skillId is not (35 or 36 or 39) ? "original_skill_unbound" :
         casterModel != TrainingAssets.Model ? "original_caster_unbound" :
