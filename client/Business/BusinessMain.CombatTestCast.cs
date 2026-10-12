@@ -24,7 +24,13 @@ public partial class BusinessMain
             ClearCombatTestTargetInput();
         if(input is InputEventMouseButton{Pressed:true} mouse&&
             (mouse.ButtonIndex==MouseButton.Right||SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position)))
+        {
             CancelCombatTestClickAttack("explicit_other_pointer_action");
+            // NEW desktop gesture for the original ResetTargetNew cancellation.
+            // UI clicks (including skill HUD casts) retain the selected target.
+            if(mouse.ButtonIndex==MouseButton.Right&&CombatTestOwner&&AdventureGameplayReady&&
+                !SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position))_adventure.SelectCombatTestTarget(null);
+        }
     }
     private void CompleteCombatTestTargetPointer(InputEventMouseButton mouse)
     {

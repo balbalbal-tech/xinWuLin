@@ -67,6 +67,7 @@ internal partial class AdventureView
     }
     private void ReleaseCombatNativeActors()
     {
+        ClearCombatTargetSelection();
         if (_combatRoot is not null) ReleaseScene(_combatRoot);
         _combatRoot = null; _combatActors.Clear(); _combatModelClosures = null;
     }
@@ -125,6 +126,7 @@ internal partial class AdventureView
                 SetCombatMonsterLabel(monster, shown.Label);
             }
             _combatRoot!.Name = "ServerCombatTestMonsters"; _combatRoot.Visible = true; CombatTestDiagnostic = "ready";
+            SyncCombatTargetSelection();
         }
         catch (Exception error)
         {
@@ -217,6 +219,7 @@ internal partial class AdventureView
     {
         if (!CombatTestActorsReady || CurrentCombatViewBinding() is not { } current || !_combatProjection.Select(current, target)) return false;
         foreach (var monster in _combatProjection.Frame!.Monsters) SetCombatMonsterLabel(monster, _combatActors[monster.EntityId].Label);
+        SyncCombatTargetSelection();
         return true;
     }
     // NEW screen-space hit testing of the original mesh and the actual shaped
