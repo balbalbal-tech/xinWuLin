@@ -1,0 +1,325 @@
+{
+  "schema": "weituo-final-candidate-source-index-v1",
+  "executionStatus": "PASS_R8_and_exact_prior_R5_R6_evidence",
+  "sourceBindingsSha256": "9f0193774b53be3ca1aa882f647fae879c81c4305db20d69e5947e218d4d9ed6",
+  "runnerSha256": "cb031b38d1db181b4c8b90376411112b472875cb4abdecd098717e04df72f47e",
+  "changes": [
+    {
+      "path": "client/Business/AdventureView.ZhanmoPresentation.cs",
+      "status": "changed",
+      "baselineSha256": "18c604c34adce76944ba82c2b3fafe5926605e8019939fb8bf87621335ff9c26",
+      "sha256": "988f3395b8a7069fa39b5538937f4a139e9a81cb8eb42e6ba741468998428d86",
+      "bytes": 1837,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/QA/BusinessMain.WeituoLiveProbe.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "b270c2e5f45d059acfb159bdcfceea59c673dbbf09d239fcfbda1ea457912f8c",
+      "bytes": 58520,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/QA/WeituoCombatNodesProbe.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "70c23c45799f8725f3df2800229837a8f2c4b8a980a6c7efa09ff05c5ac54f6d",
+      "bytes": 1303,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/QA/WeituoCombatNodesProbe.tscn",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "0bc8d7e198b385f5e4de8f13093331f0765b80bb59fd3a4444b706ccaa617653",
+      "bytes": 188,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/QA/WeituoLiveProbe.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "ebd2a5acb8dab15f695066c454799a31300cba016b43c794d42246cfb172a455",
+      "bytes": 2657,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/QA/WeituoLiveProbe.tscn",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "fa773d9f73a952f90bc5aa4c7849f99bb35a430f4ff67657ffda922f7459553f",
+      "bytes": 172,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/QA/WeituoLiveWitness.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "4cfe925c3152bfa964f161616e44dcd489472b0e02775abd2739a7caa9327b9b",
+      "bytes": 10993,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/QA/WeituoSchedulingChecks.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "3d12801c8ea2402a20bebb58cad8a0128ebfc48d80066fdf52c9d42ecf6aa824",
+      "bytes": 19632,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.ActiveSkill.cs",
+      "status": "changed",
+      "baselineSha256": "a6d797525151c484736c78bde8b6c553678acdb45a3ec91f3ef073db7227fcb2",
+      "sha256": "8bdea702026d4f76fd44f9157f81e5877e93390c5960d41e90ed27efcb1c16b3",
+      "bytes": 1815,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.SkillVisual.cs",
+      "status": "changed",
+      "baselineSha256": "0777fd7fbedccba5f95d44b59b8df1fe77d0fce809120646da9161daa09184a3",
+      "sha256": "af053dc7985c4aea51fc44ac7538330c2fc18cdff92aef77407b4b9f0625c160",
+      "bytes": 3088,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.Weituo.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "5769e13aeb5f63699d93bded52c00cd38b45ed611ddd55a9ff4280405bd6387d",
+      "bytes": 3691,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.Wenshu.cs",
+      "status": "changed",
+      "baselineSha256": "57f79ab0774b1602db3f71d3fd46f5f6d05747f619aa12b22e004b5423edb875",
+      "sha256": "947a0ac4bf1a2052ae95b860a1b352cf3e5f6277085ed069c26ae9b7ec170793",
+      "bytes": 3507,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.Zhanmo.cs",
+      "status": "changed",
+      "baselineSha256": "c208aa958f502e6602a908a53328fc849ed9f57a0fafcf757c85cf08ab06d3fe",
+      "sha256": "81deddd6826513f040b2160906b3aae5faaa7d514b53f02bec977d9195c4b234",
+      "bytes": 4326,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/CombatTestVisualAdapter.Weituo.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "26b285a5d306b9584494a8192343e2824b8ff6a2c4ed08a2567a51e864f40e3d",
+      "bytes": 7659,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/CombatTestVisualAdapter.cs",
+      "status": "changed",
+      "baselineSha256": "8cb7266a3b69a027144976d2bd07c32b450c91c6794ab469cacc1322cb59a478",
+      "sha256": "cc6a633c0784a792b18f90d867bb3d63de7f3d33c4ff878ab02f768ef649d740",
+      "bytes": 18170,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/LIVE_INTEGRATION.md",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "85528dad41cd2a42c04ef859b69c3a3735dd213f6ea1f900b97beebabeed84d2",
+      "bytes": 5172,
+      "role": "documentation",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/WeituoEffectAssets.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "5b3cde7fb6237fa18a7af1207738d91ae4f8451d90da76298d0c8617529b3ab3",
+      "bytes": 2881,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/WeituoImpactTargets.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "c90bb2b24918f18da8c16c2925a77f8e2e4f571a048532800d2afecb4c9158b6",
+      "bytes": 3147,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/WeituoMeshImpact.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "4ef49a16f33567dd1111886920b4bd7f85eac2891938e5bbcf63c2b22ec54943",
+      "bytes": 8780,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/WeituoPresentationClock.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "9454aa84fccbff77d389fc55ed62309f59a0fcb63b9f4a7d5a14073f90f8acba",
+      "bytes": 979,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/WeituoReadyEffect.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "df90ad74f9e3596326d83d524d92cf91ecccb62cfb0c88b944190c95f6a9d37b",
+      "bytes": 5753,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/WeituoSourceAnimation.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "d70efc16025373514fd1605df06fbffb623f079f7aee67df728f460b5e08dab6",
+      "bytes": 9376,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Weituo/WeituoUnityVisuals.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "30d9dc9f6a35b8267c3aded3d09d28fc39ef0329d54d067f57a188758aa90a2d",
+      "bytes": 10874,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs",
+      "status": "changed",
+      "baselineSha256": "898297e41d5de0c1f04e53f0a824b68a1e526ecbe91f54b74e8d5f8243b49bee",
+      "sha256": "5876017ebbbb260c57bfc8a93ca15f3f791da158d892aa3c3d553d5bac74691b",
+      "bytes": 9267,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/SkillVisual/Zhanmo/ZhanmoUnityVisuals.cs",
+      "status": "changed",
+      "baselineSha256": "eb4b48b3e4efc67479c1e4d58506c7436d22c50a402b17d6214f4f416a7452c9",
+      "sha256": "ddc02031865221caaf0cc41e57cc43f880e359256dc01d808a36fa780504b477",
+      "bytes": 7136,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "client/assets/audio/wtq.ogg",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "86d1c6e3f2330c602945e1a6d5775051b7638f6668fb70e4b89d571568417a18",
+      "bytes": 8072,
+      "role": "existing-formal-resource-reference",
+      "futureGitAction": "none-already-formal75d625"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "status": "changed",
+      "baselineSha256": "c948a265d0f004839516352b0fda2f5b92b55338ad92639a31cbb9571b711a32",
+      "sha256": "d0526f4ccf019296aa1782967c24ca2629b00161eed1e662178bdd6ee33a81cb",
+      "bytes": 6492,
+      "role": "production",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "tests/CombatTestSourceIdentityHost/EXPECTED_ASSERTIONS.json",
+      "status": "changed",
+      "baselineSha256": "acc4826894385964d8dcbb9f5ce28693a729c593ab1db76636d50de02b569e1f",
+      "sha256": "dc748ef4ab806a861cc0d62f48dc41d97da89f39341756f0846ca4fe7f9444b8",
+      "bytes": 2333,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "tests/CombatTestSourceIdentityHost/Program.cs",
+      "status": "changed",
+      "baselineSha256": "2245f177887579008a4fd10aae300b006e6591bd93f53b2bfe93f2426f37c20f",
+      "sha256": "e0b7e643369f083d1f2ae3f7d8bb6111095713d441961af93b4a5c42095a9c19",
+      "bytes": 10577,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "tests/CombatTestVisualReceipts/Program.cs",
+      "status": "changed",
+      "baselineSha256": "b19a65386610b9c39e1d9b3b90d72d128225c4b4e0aa51c172053a942a6279c2",
+      "sha256": "6418e71cb83469de197499135bfcfcd0f0b881e1666daf67d25ce15019e63328",
+      "bytes": 19167,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "tests/WeituoLiveHost/Program.cs",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "8c60f4d1d9528650666a7fa5c8f979ad12ba88b2f9ffcc4dba7987049be43353",
+      "bytes": 10307,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "tests/WeituoLiveHost/README.md",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "cb8f27ec6354f1512dea287aa71a222284511b7caba872bf6db23e3987cd3476",
+      "bytes": 4278,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "tests/WeituoLiveHost/WeituoLiveHost.csproj",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315",
+      "bytes": 517,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    },
+    {
+      "path": "tests/WeituoLiveHost/run_WeituoLive.py",
+      "status": "added",
+      "baselineSha256": null,
+      "sha256": "3200175330086caabfbeb9ab2f3df18e7f7d35aa790879b935f68a66df1b7b37",
+      "bytes": 6338,
+      "role": "QA",
+      "futureGitAction": "pending-root-reviewed-publish"
+    }
+  ],
+  "productionSourceCount": 18,
+  "fileCount": 34,
+  "candidateCodeDocumentationFiles": 33,
+  "existingResourceReferences": 1,
+  "externalWritesPerformed": false,
+  "existingFormalResources": "All seven original Weituo resources including wtq.ogg already match formal75d625; reference identity only, no new asset upload.",
+  "finalReleaseSha256": "c1a86ea3832f294d201be1c74826ab5d956c1227180b7000e58d96ff7b82e2f7",
+  "finalReleasedUtc": "2026-10-12T22:16:08.202397+00:00",
+  "baselineEvidence": "Original UI/GS24 tested baseline",
+  "actualSourceEvidence": "R8/SOURCE_BINDINGS.json",
+  "evidenceRoot": "Execution evidence is retained separately; relative evidence names below are labels paired with SHA256, not Git paths."
+}

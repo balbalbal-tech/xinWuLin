@@ -1,0 +1,225 @@
+{
+  "schema": "weituo-delivery-acceptance-v1",
+  "status": "PASS",
+  "sourceBindingsSha256": "9f0193774b53be3ca1aa882f647fae879c81c4305db20d69e5947e218d4d9ed6",
+  "runnerSha256": "cb031b38d1db181b4c8b90376411112b472875cb4abdecd098717e04df72f47e",
+  "resultSha256": "c1a86ea3832f294d201be1c74826ab5d956c1227180b7000e58d96ff7b82e2f7",
+  "releaseSha256": "c1a86ea3832f294d201be1c74826ab5d956c1227180b7000e58d96ff7b82e2f7",
+  "releasedUtc": "2026-10-12T22:16:08.202397+00:00",
+  "naturalRelease": true,
+  "kernelECHILD": true,
+  "matchingLiveIdentities": [],
+  "testOrigins": [
+    {
+      "stage": "ready-pure",
+      "checks": 642,
+      "sha256": "a855219923ebfc504e2c4d93819b984f3b7a9fe4f38fd7c724cd53f03a08ece6",
+      "origin": "weituo-combat-live-r5-20261012",
+      "evidence": "R5/ready-pure-stage-result.json"
+    },
+    {
+      "stage": "hit-pure",
+      "checks": 138,
+      "sha256": "ff1a78414b66de9832794407d8f129b43dbcac953645dc88ab732c929cf47155",
+      "origin": "weituo-combat-live-r5-20261012",
+      "evidence": "R5/hit-pure-stage-result.json"
+    },
+    {
+      "stage": "receipt-pure",
+      "checks": 132,
+      "sha256": "46a1c5792b69b81434d77f5d9863aebe066cd467a1947bbb7b7bde7731419517",
+      "origin": "weituo-combat-live-r6-20261012",
+      "evidence": "R6/receipt-pure-stage-result.json"
+    },
+    {
+      "stage": "source-pages",
+      "checks": 52,
+      "sha256": "5426d076347b27717c3271ab605df56196573ddcea0706d558f8731c20f4cef9",
+      "origin": "weituo-combat-live-r6-20261012",
+      "evidence": "R6/source-pages-stage-result.json"
+    },
+    {
+      "stage": "weituo-native",
+      "checks": 160,
+      "sha256": "4fa5717c8063baca92f6c956df8e198f8091ad139bbb62790185ba23baa8b384",
+      "origin": "weituo-combat-live-r8-20261012",
+      "evidence": "R8/weituo-native-stage-result.json"
+    },
+    {
+      "stage": "gs24-regression",
+      "checks": 85,
+      "sha256": "1e034aa6324006531913a959964c66e56bf77bf83a9c8d35a100b1f858c34cd1",
+      "origin": "weituo-combat-live-r8-20261012",
+      "evidence": "R8/gs24-regression-stage-result.json"
+    },
+    {
+      "stage": "weituo-real-ui-tcp",
+      "checks": 218,
+      "sha256": "57ae9cab38e25b63c1a301b330a611bb0fe5bd8dd7d119b1896ba6cb112dc0dc",
+      "origin": "weituo-combat-live-r8-20261012",
+      "evidence": "R8/weituo-real-ui-tcp-stage-result.json"
+    }
+  ],
+  "realUi": {
+    "checks": 218,
+    "hitCasts": 1,
+    "missCasts": 0,
+    "actualMissBranchObserved": false,
+    "targetEntityId": 105004,
+    "targetHpBefore": 144,
+    "targetHpAfter": 0,
+    "eventKinds": [
+      "Cast",
+      "Damage",
+      "Hurt",
+      "Death",
+      "Completed"
+    ],
+    "damage": 144,
+    "operations": [
+      "level-60",
+      "learn-all-skills",
+      "grant-equipment",
+      "equip",
+      "travel-out",
+      "cast-skill",
+      "travel-return"
+    ],
+    "groundMoves": 1,
+    "popup": {
+      "kind": "test_career_browser_pointer",
+      "page": 1,
+      "careerId": 3,
+      "careerIndex": 2,
+      "hoverSteps": 30,
+      "point": [
+        202,
+        171
+      ],
+      "physicalDownCount": 1,
+      "physicalUpCount": 1,
+      "itemSelectedSignals": 1
+    },
+    "witness": {
+      "complete": true,
+      "Failure": null,
+      "PreCastObserved": true,
+      "NoEarlyFeedback": true,
+      "CanonicalBeforeFeedback": true,
+      "ReadyBeforeCast": true,
+      "Animation123BeforeCast": true,
+      "FeedbackDueObserved": true,
+      "HitStartedAfterCast": true,
+      "HitLayers": 7,
+      "SoundStarts": 1,
+      "animationNatural": true,
+      "readyNatural": true,
+      "hitNatural": true,
+      "soundFinished": true,
+      "events": [
+        {
+          "kind": "module_added",
+          "ticks": 53384,
+          "frame": 1057,
+          "moduleAge": 0,
+          "details": null
+        },
+        {
+          "kind": "original_animation_added",
+          "ticks": 53443,
+          "frame": 1057,
+          "moduleAge": 0,
+          "details": null
+        },
+        {
+          "kind": "original_ready_added",
+          "ticks": 53466,
+          "frame": 1057,
+          "moduleAge": 0,
+          "details": null
+        },
+        {
+          "kind": "original_hit_added",
+          "ticks": 53620,
+          "frame": 1059,
+          "moduleAge": 0.17383466666666603,
+          "details": null
+        },
+        {
+          "kind": "wtq_node_added",
+          "ticks": 53649,
+          "frame": 1059,
+          "moduleAge": 0.17383466666666603,
+          "details": null
+        },
+        {
+          "kind": "wtq_finished",
+          "ticks": 53936,
+          "frame": 1073,
+          "moduleAge": 0.5423531851851845,
+          "details": null
+        },
+        {
+          "kind": "animation_exit",
+          "ticks": 54409,
+          "frame": 1093,
+          "moduleAge": 1.0088693333333334,
+          "details": {
+            "Age": 1,
+            "Completed": true
+          }
+        },
+        {
+          "kind": "ready_exit",
+          "ticks": 54898,
+          "frame": 1120,
+          "moduleAge": 1.507449,
+          "details": {
+            "Age": 1.5,
+            "Finished": true
+          }
+        },
+        {
+          "kind": "hit_exit",
+          "ticks": 55175,
+          "frame": 1128,
+          "moduleAge": 1.72042,
+          "details": {
+            "Age": 1.5,
+            "Finished": true
+          }
+        }
+      ],
+      "manualAdvance": false,
+      "pixelsReviewed": false,
+      "audibilityTested": false
+    },
+    "returned": true,
+    "loggedOut": true,
+    "cleanupComplete": true,
+    "hostColdConstructorValidated": true,
+    "hostColdBytesUnchanged": true
+  },
+  "limitations": {
+    "actualPixels": false,
+    "audibleOutput": false,
+    "goAliasBound": false,
+    "femaleAnimationBound": false,
+    "serverOriginalFormulaClaimed": false,
+    "newPresentationClockMs": 166,
+    "defaultRngUnchanged": true
+  },
+  "preservedFailures": {
+    "R3": "missing QA Business namespace; retained original failed run",
+    "R4": "missing production World namespace; retained original failed run",
+    "R5": "receipt CLI omitted repository root; retained original failed run",
+    "R6": "QA confused career3 and auxiliary page3; original UI stopped before cast",
+    "R7": "QA popup motion omitted Relative/Velocity; original UI stopped before cast"
+  },
+  "codeDocumentationFiles": 33,
+  "productionCSharpFiles": 18,
+  "originalResourceFilesToUpload": 0,
+  "externalPublishingAuthorizedHere": false,
+  "candidateSourceCount": 34,
+  "sourceEvidence": "R8/SOURCE_BINDINGS.json"
+}

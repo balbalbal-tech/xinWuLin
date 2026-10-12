@@ -115,7 +115,7 @@ try
     Check(decodedPages.All(r=>r is {Accepted:true,Saved:true,WasReplay:false}&&r.State!.CharacterId==caller.CharacterId&&
         r.State.Generation==caller.Generation&&r.State.LearnedSkillsSha256==first.LearnedSkillsSha256&&
         r.State.SkillCatalogSha256==first.SkillCatalogSha256),"encoded_page_owner_hash_continuity");
-    foreach(var pair in new[]{(Gs:35,Client:11069),(Gs:36,Client:11070),(Gs:39,Client:11073)})
+    foreach(var pair in new[]{(Gs:35,Client:11069),(Gs:36,Client:11070),(Gs:38,Client:11072),(Gs:39,Client:11073)})
     {
         var skill=all.Single(s=>s.SkillId==pair.Gs);
         Check(skill.SourceClientSkillId==pair.Client,"real_production_source_mapping_"+pair.Gs+"_"+pair.Client);
@@ -124,6 +124,7 @@ try
     Check(all.Single(s=>s.SkillId==39).VisualCoverage=="unbound","39_legacy_coverage_label_not_used_as_admission");
     Check(all.Single(s=>s.SkillId==35).VisualCoverage=="original-main-stage-only"&&
           all.Single(s=>s.SkillId==36).VisualCoverage=="original-main-stage-only","35_36_coverage_unchanged");
+    Check(all.Single(s=>s.SkillId==38).VisualCoverage=="original-chant-ready-hit-damage-sound-go-unbound","38_male_source_coverage_go_explicitly_unbound");
     BusinessStore.Validate(store.State); store.ValidateCombatTestExtra!(store.State);
     Check(!service.Faulted&&service.IsSaved,"actual_store_validation_and_saved_service");
     passed=true;

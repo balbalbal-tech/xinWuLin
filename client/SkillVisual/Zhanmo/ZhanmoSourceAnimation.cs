@@ -17,6 +17,7 @@ public partial class ZhanmoSourceAnimation : Node
     public ZhanmoSourceData? Data { get; private set; }
     public double Age { get; private set; }
     public bool Finished { get; private set; }
+    public bool Completed { get; private set; }
     public int BoundTrackCount => _bindings.Count;
     public bool AutomaticAdvance { get; set; } = true;
     public Pose? ReadBoundPose(string sourcePath)
@@ -95,7 +96,7 @@ public partial class ZhanmoSourceAnimation : Node
         // NEW baseline playback is 1x source seconds. Both clips really key through 1s.
         // Do not time-warp to the database's nominal 999ms stage total, infer hit time,
         // or invent original Unit field12/castSpeed. Receipt/owner/death can retire sooner.
-        if (Age >= ZhanmoSourceData.SerializedClipStopTime) Stop();
+        if (!Finished && Age >= ZhanmoSourceData.SerializedClipStopTime) { Completed = true; Stop(); }
     }
     internal void Sample(double time)
     {

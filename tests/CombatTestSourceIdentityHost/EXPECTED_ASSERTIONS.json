@@ -1,7 +1,7 @@
 {
   "schema": "combat-skill-source-pages-v1",
   "status": "EXPECTED_ONLY_NOT_EXECUTED",
-  "checks": 49,
+  "checks": 52,
   "assertions": [
     "fresh_canonical_character_created_by_store",
     "real_menu_level-60",
@@ -47,10 +47,13 @@
     "real_execution_weapon_level_35",
     "real_production_source_mapping_36_11070",
     "real_execution_weapon_level_36",
+    "real_production_source_mapping_38_11072",
+    "real_execution_weapon_level_38",
     "real_production_source_mapping_39_11073",
     "real_execution_weapon_level_39",
     "39_legacy_coverage_label_not_used_as_admission",
     "35_36_coverage_unchanged",
+    "38_male_source_coverage_go_explicitly_unbound",
     "actual_store_validation_and_saved_service"
   ],
   "actualServiceCommands": [

@@ -36,7 +36,7 @@ public partial class ActorView
         if(!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion()||!IsInsideTree()||
             !WenshuNativeRigAvailable||_mounted||Dead||ModelPath!="res://assets/characters/player_unity_1011.gltf"||!TrainingAssets.IsExactLoadedAvatar(_model!))return false;
         owner.Bind(_anim!,data); // No actor state changes until all original123 tracks bind.
-        _wenshuSkillAnimation?.Stop();_sourceSkillAnimation?.Stop();_jiayeSkillAnimation?.Stop();
+        _wenshuSkillAnimation?.Stop();_sourceSkillAnimation?.Stop();_jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
         _wenshuOwnerHighWater=token;_wenshuSkillAnimation=owner;
         _trainingPlayback=false;_actionTime=0;_playing=WenshuSourceData.ClipName;
         _anim!.Stop();owner.Sample(0);return true;

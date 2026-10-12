@@ -1,0 +1,2694 @@
+--- a/client/Business/AdventureView.ZhanmoPresentation.cs
++++ b/client/Business/AdventureView.ZhanmoPresentation.cs
+@@ -14,7 +14,7 @@
+         return _combatProjection.Frame is { } frame && frame.Binding == CurrentCombatViewBinding() &&
+             _combatTestVisual is { } adapter && GodotObject.IsInstanceValid(adapter) &&
+             !adapter.IsQueuedForDeletion() && adapter.GetParent() == _combatRoot &&
+-            adapter.HoldsZhanmoLife(frame, monster, actor);
++            (adapter.HoldsZhanmoLife(frame, monster, actor) || adapter.HoldsWeituoLife(frame, monster, actor));
+     }
+     private void AttachZhanmoPresentationCallbacks(CombatTestVisualAdapter adapter)
+     {
+--- /dev/null
++++ b/client/QA/BusinessMain.WeituoLiveProbe.cs
+@@ -0,0 +1,638 @@
++using Godot;
++using Jianxia2.Shared;
++using Jianxia2.Client.World;
++using Jianxia2.Client.UI;
++using Jianxia2.Client.QA;
++using Jianxia2.Client.SkillVisual;
++using Jianxia2.Client.SkillVisual.Weituo;
++using System.Security.Cryptography;
++using RandomNumberGenerator = System.Security.Cryptography.RandomNumberGenerator;
++using System.Text.Json;
++namespace Jianxia2.Client.Business;
++
++// Real normal controls and TCP. The pointer/navigation helpers preserve the
++// existing ZhanmoWireLiveProbe path. No fixture setters or synthesized receipts.
++public partial class BusinessMain
++{
++    private Action? _weituoLiveDispatch;
++    internal void ObserveWeituoLiveDispatch()=>_weituoLiveDispatch?.Invoke();
++    internal async Task<int> RunWeituoLiveProbe()
++    {
++        string output=OS.GetEnvironment("WEITUO_LIVE_OUTPUT");
++        var checks=new List<string>();var operations=new List<object>();var stages=new List<object>();
++        var savedRows=new List<object>();var movementRows=new List<object>();var selectionRows=new List<object>();var evidence=new List<object>();
++        var explicitActions=new List<CombatTestActionRequest>();var allMoves=new List<AdventureMoveRequest>();
++        var inputDiagnostics=new List<object>();var inputGestures=new List<object>();
++        var castEvidence=new List<object>();string phase="initializing";string? error=null,observerFailure=null;int exit=1;
++        uint owner=0;int generation=0;bool returned=false,loggedOut=false,nativeTown=false,nativeField=false;
++        int hitCasts=0,missCasts=0;long diagnosticItem=0;ulong lastInputDiagnostic=0;int diagnosticAttempt=0;bool diagnosticDownStarted=false;
++        WeituoLiveWitness? witness=null;Action<AdventureMoveRequest>? previousMoveObserver=AdventureMoveRequestedForQa;
++        void FlushRaw()=>File.WriteAllText(Path.Combine(output,"observations.json"),JsonSerializer.Serialize(new{phase,stages,operations,savedRows,movementRows,selectionRows,evidence,inputDiagnostics,inputGestures}));
++        void Stage(string name,object? detail=null){stages.Add(new{ordinal=stages.Count,name,ticks=Time.GetTicksMsec(),detail});FlushRaw();}
++        void Check(bool value,string label){if(!value){phase=label;throw new InvalidOperationException(label);}checks.Add(label);GD.Print("PASS WEITUO_LIVE "+label);}
++        async Task Frames(int count=1){for(int i=0;i<count;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);ObserveWeituoLiveDispatch();if(observerFailure is not null)throw new InvalidOperationException(observerFailure);}
++        async Task Until(Func<bool> condition,string label,double seconds=30)
++        {phase=label;ulong start=Time.GetTicksMsec();while(!condition()){if(Time.GetTicksMsec()-start>=seconds*1000)throw new TimeoutException(label);await Frames();}}
++        IEnumerable<Node> Nodes(Node node)
++        {if(!GodotObject.IsInstanceValid(node)||node.IsQueuedForDeletion())yield break;yield return node;foreach(var child in node.GetChildren())foreach(var nested in Nodes(child))yield return nested;}
++        Button[] NamedButtons(string name)=>Nodes(_ui).OfType<Button>().Where(b=>b.Name==name&&b.IsVisibleInTree()).ToArray();
++        T Named<T>(string name) where T:Control=>Nodes(_ui).OfType<T>().Single(c=>c.Name==name&&c.IsVisibleInTree());
++        bool ButtonsReady(string name)=>NamedButtons(name).Any(b=>!b.Disabled);
++        void ObserveCommand(CombatTestActionRequest q)
++        {
++            if(explicitActions.Any(x=>x.RequestId==q.RequestId))return;
++            explicitActions.Add(q);
++            Check(explicitActions.Count<=9,"bounded_normal_operations");
++            Check(q.Action is "level-60" or "learn-all-skills" or "grant-equipment" or "equip" or "travel-out" or "cast-skill" or "travel-return","normal_operation_kind");
++            if(q.Action=="cast-skill")Check(q.SkillId==38&&q.SkillLevel==1,"only_gs38_level1_cast");
++            operations.Add(new{q.Action,q.OperationId,q.ExpectedActorRevision,q.ExpectedPlayerRevision,q.ExpectedTestRevision,q.TargetMap,q.SkillId,q.SkillLevel,q.TargetId,q.TargetGeneration,q.ExpectedTargetRevision,q.ItemInstanceId,q.ItemGeneration,q.EquipmentSlot});
++        }
++        bool FreshCombatReadWindow()=>_pendingCombatTest is null&&_combatTestNextRead>Time.GetTicksMsec()+150;
++        void RecordInput(string moment,string label,Button[] candidates,bool? suppliedGate)
++        {
++            if(inputDiagnostics.Count>=128||output.Length==0)return;
++            bool current=CombatTestSnapshotCurrent(out _);
++            inputDiagnostics.Add(new
++            {
++                moment,label,ticks=Time.GetTicksMsec(),pointerAttempt=diagnosticAttempt,downStarted=diagnosticDownStarted,suppliedGate,snapshotCurrent=current,
++                pendingOpcode=_combatTestRequest is{} pending?(int?)pending.Opcode:null,
++                pendingTest=_pendingCombatTest is not null,foreignMutation=CombatTestForeignMutation,
++                gameplayReady=AdventureGameplayReady,movementSaved=_adventureMovement?.Saved==true,movementMoving=_adventureMovement?.Moving==true,
++                ownerMatches=_authenticated&&_selected!=0&&_cachedBusinessState?.CharacterId==_selected&&
++                    _combatTestState is{} stateOwner&&stateOwner.CharacterId==_selected&&stateOwner.Generation==_cachedBusinessState?.Generation,
++                freshReadWindow=FreshCombatReadWindow(),nextReadInMs=(long)_combatTestNextRead-(long)Time.GetTicksMsec(),
++                candidates=candidates.Take(8).Select(b=>new{name=b.Name.ToString(),visible=b.IsVisibleInTree(),disabled=b.Disabled}).ToArray(),
++                item=diagnosticItem>0?_ui.C2LiveBagDiagnostics(diagnosticItem):null
++            });
++        }
++        void FlushInputDiagnostics()
++        {
++            if(output.Length==0)return;
++            File.WriteAllText(Path.Combine(output,"input-candidate-diagnostics.json"),JsonSerializer.Serialize(inputDiagnostics,new JsonSerializerOptions{WriteIndented=true}));
++            File.WriteAllText(Path.Combine(output,"input-gesture-counts.json"),JsonSerializer.Serialize(inputGestures,new JsonSerializerOptions{WriteIndented=true}));
++        }
++        async Task<Button> HoverButton(Func<Button[]> candidates,string label,Func<bool>? gate=null,ulong? sharedDeadline=null)
++        {
++            ulong hoverDeadline=sharedDeadline??(Time.GetTicksMsec()+8000);
++            async Task HoverFrame(int count=1)
++            {
++                for(int i=0;i<count;i++)
++                {
++                    if(Time.GetTicksMsec()>=hoverDeadline)throw new TimeoutException(label+"_hover_deadline");
++                    await Frames();
++                }
++            }
++            while(Time.GetTicksMsec()<hoverDeadline)
++            {
++            phase=label+"_enabled";
++            while(!candidates().Any(b=>!b.Disabled&&b.IsVisibleInTree())||!(gate?.Invoke()??true))
++            {
++                if(Time.GetTicksMsec()-lastInputDiagnostic>=250)
++                {lastInputDiagnostic=Time.GetTicksMsec();RecordInput("waiting_for_enabled_candidate",label,candidates(),gate?.Invoke());}
++                await HoverFrame();
++            }
++            foreach(var b in candidates().Where(b=>!b.Disabled&&b.IsVisibleInTree()).Reverse())
++            {
++                for(Node? ancestor=b.GetParent();ancestor is not null;ancestor=ancestor.GetParent())
++                {
++                    if(ancestor is not SourceScrollRegion scroll)continue;
++                    int wheels=0;
++                    while(true)
++                    {
++                        Vector2 local=scroll.GetGlobalTransformWithCanvas().AffineInverse()*(b.GetGlobalTransformWithCanvas()*(b.Size/2));
++                        if(new Rect2(Vector2.Zero,scroll.Size).Grow(-2).HasPoint(local))break;
++                        if(++wheels>64)throw new InvalidOperationException(label+"_scroll_not_reachable");
++                        Vector2 wheelPoint=scroll.GetGlobalTransformWithCanvas()*(scroll.Size/2);
++                        GetViewport().GuiReleaseFocus();
++                        using(var move=new InputEventMouseMotion{Position=wheelPoint,GlobalPosition=wheelPoint})GetViewport().PushInput(move,true);
++                        var direction=local.Y<0?MouseButton.WheelUp:MouseButton.WheelDown;
++                        using(var down=new InputEventMouseButton{Position=wheelPoint,GlobalPosition=wheelPoint,ButtonIndex=direction,Pressed=true})GetViewport().PushInput(down,true);
++                        using(var up=new InputEventMouseButton{Position=wheelPoint,GlobalPosition=wheelPoint,ButtonIndex=direction,Pressed=false})GetViewport().PushInput(up,true);
++                        await HoverFrame(2);
++                    }
++                }
++                Vector2 point=b.GetGlobalTransformWithCanvas()*(b.Size/2);
++                if(!GetViewport().GetVisibleRect().HasPoint(point))continue;
++                GetViewport().GuiReleaseFocus();
++                using(var move=new InputEventMouseMotion{Position=point,GlobalPosition=point})GetViewport().PushInput(move,true);
++                await HoverFrame();
++                if(GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&!b.Disabled&&(gate?.Invoke()??true)&&ReferenceEquals(GetViewport().GuiGetHoveredControl(),b))
++                {RecordInput("actual_hover_receiver",label,candidates(),gate?.Invoke());return b;}
++            }
++            await HoverFrame();
++            }
++            throw new InvalidOperationException(label+"_no_real_gui_hit");
++        }
++        async Task<CombatTestActionRequest?> Pointer(Button b,Vector2 point,string label,Func<bool>? beforeDown=null,Action? observeDown=null)
++        {
++            if(beforeDown is not null&&!beforeDown())return null;
++            bool enabled=GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&b.IsVisibleInTree()&&!b.Disabled;
++            bool inside=GetViewport().GetVisibleRect().HasPoint(point);
++            if(!enabled||!inside)
++            {
++                if(beforeDown is not null)return null;
++                Check(enabled,label+"_enabled_native_control");Check(inside,label+"_inside_viewport");
++            }
++            ulong identity=b.GetInstanceId();Transform2D transform=b.GetGlobalTransformWithCanvas();Vector2 size=b.Size;int pressed=0;
++            void Count()=>pressed++;b.Pressed+=Count;
++            CombatTestActionRequest? dispatched=null;
++            try
++            {
++                GetViewport().GuiReleaseFocus();
++                using(var move=new InputEventMouseMotion{Position=point,GlobalPosition=point})GetViewport().PushInput(move,true);
++                using(var down=new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,ButtonMask=MouseButtonMask.Left,Pressed=true})
++                {
++                    // The final read-only pre-down gate has no await, logging or
++                    // diagnostic serialization before the first physical edge.
++                    if(beforeDown is not null&&!beforeDown())return null;
++                    observeDown?.Invoke();GetViewport().PushInput(down,true);
++                }
++                await Frames();
++                bool sameControl=GodotObject.IsInstanceValid(b)&&!b.IsQueuedForDeletion()&&b.GetInstanceId()==identity&&b.GetGlobalTransformWithCanvas()==transform&&b.Size==size;
++                if(!sameControl)Check(false,label+"_same_control_across_held_frame");
++                using(var up=new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,Pressed=false})GetViewport().PushInput(up,true);
++                ObserveWeituoLiveDispatch();
++                if(_combatTestRequest?.Request is CombatTestActionRequest sent){dispatched=sent;ObserveCommand(sent);}
++                Check(enabled,label+"_enabled_native_control");Check(inside,label+"_inside_viewport");
++                Check(sameControl,label+"_same_control_across_held_frame");
++                Check(pressed==1,label+"_one_actual_pressed");
++            }
++            finally{if(GodotObject.IsInstanceValid(b))b.Pressed-=Count;}
++            await Frames(2);return dispatched;
++        }
++        async Task<(Button Button,CombatTestActionRequest? Request)> ClickCandidates(Func<Button[]> candidates,string label,Func<bool>? gate=null)
++        {
++            
++            ulong deadline=Time.GetTicksMsec()+8000,started=Time.GetTicksMsec();int attempts=0,physicalDowns=0;
++            diagnosticAttempt=0;diagnosticDownStarted=false;
++            long downWindowMs=0,downElapsedMs=-1;bool returned=false;
++            try
++            {
++                while(Time.GetTicksMsec()<deadline)
++                {
++                    attempts++;diagnosticAttempt=attempts;
++                    var button=await HoverButton(candidates,label,gate,deadline);
++                    bool finalGateObserved=false;
++                    bool Current()
++                    {
++                        finalGateObserved=Time.GetTicksMsec()<deadline&&GodotObject.IsInstanceValid(button)&&!button.IsQueuedForDeletion()&&
++                            button.IsVisibleInTree()&&!button.Disabled&&candidates().Contains(button)&&(gate?.Invoke()??true);
++                        return finalGateObserved;
++                    }
++                    var request=await Pointer(button,button.GetGlobalTransformWithCanvas()*(button.Size/2),label,Current,()=>
++                    {physicalDowns++;diagnosticDownStarted=true;downWindowMs=(long)_combatTestNextRead-(long)Time.GetTicksMsec();downElapsedMs=(long)(Time.GetTicksMsec()-started);});
++                    if(physicalDowns>0)
++                    {
++                        // A null command after an actual click is not a reason
++                        // to click again. The caller owns its normal failure.
++                        Check(physicalDowns==1,label+"_exactly_one_physical_down");
++                        Check(finalGateObserved,label+"_before_down_gate");returned=true;return(button,request);
++                    }
++                    RecordInput("known_unsent_pre_down_window_closed",label,candidates(),gate?.Invoke());
++                    await Frames();
++                }
++                throw new TimeoutException(label+"_shared_pointer_deadline");
++            }
++            finally
++            {
++                if(inputGestures.Count>=256)throw new InvalidDataException("gesture_budget");inputGestures.Add(new{label,attempts,physicalDownCount=physicalDowns,downStarted=physicalDowns>0,
++                    downWindowMs,downElapsedMs,returned,elapsedMs=Time.GetTicksMsec()-started,deadlineMs=8000});
++            }
++        }
++        async Task<CombatTestActionRequest?> Click(string name,Func<bool>? gate=null)
++        {var result=await ClickCandidates(()=>NamedButtons(name),name,gate);return result.Request;}
++        bool StableOwner(int map)=>_authenticated&&_selected==owner&&_cachedBusinessState?.Generation==generation&&
++            _adventureMovement is{Saved:true,Moving:false} movement&&movement.GsMap==map&&_pendingAdventureMovement is null&&
++            AdventureGameplayReady&&_combatTestSaved&&_combatTestState?.Map==map&&CombatTestSnapshotCurrent(out _);
++        async Task<CombatTestActionRequest> NpcAction(string action)
++        {
++            await Until(()=>StableOwner(100)&&CombatTestContactCurrent&&_pendingCombatTest is null&&_ui.CombatTestNpcOpen&&
++                ReferenceEquals(_ui.C1LiveNpcSnapshot,_combatTestState)&&ButtonsReady("CombatTestNpc_"+action),action+"_current_visible_menu",60);
++            var before=_combatTestState!;var q=await Click("CombatTestNpc_"+action,()=>StableOwner(100)&&CombatTestContactCurrent&&FreshCombatReadWindow()&&ReferenceEquals(_ui.C1LiveNpcSnapshot,_combatTestState))??throw new InvalidOperationException(action+"_command_not_sent");
++            Check(q is not null&&q.Action==action&&q.ExpectedTestRevision==before.Revision,action+"_single_explicit_command");
++            if(action!="travel-out")
++            {
++                await Until(()=>_pendingCombatTest is null&&_combatTestSaved&&_combatTestState is{} current&&current.Revision>q!.ExpectedTestRevision&&
++                    current.ActorRevision>q.ExpectedActorRevision&&current.PlayerRevision>q.ExpectedPlayerRevision,action+"_saved_canonical_result",8);
++                Check(_authenticated&&_combatTestState!.Map==100,action+"_saved_same_owner_town");
++            }
++            return q!;
++        }
++        async Task<CombatTestActionRequest> ItemAction(CombatTestItemSnapshot item,string action)
++        {
++            diagnosticItem=item.InstanceId;
++            await Until(()=>StableOwner(100)&&FreshCombatReadWindow()&&_ui.CombatTestItemsOpen&&
++                ReferenceEquals(_ui.C2LiveItemsSnapshot,_combatTestState),"item_menu_current_"+action,8);
++            bool worn=item.EquipmentSlot>0;
++            Button[] Receivers()=>worn?Nodes(_ui).OfType<Button>().Where(b=>b.IsVisibleInTree() &&
++                (b.Name=="CombatTestEquippedItem_"+item.InstanceId || b.Name.ToString().StartsWith("CombatTestEquippedItem_"+item.InstanceId+"_Icon",StringComparison.Ordinal))).ToArray():_ui.C2LiveBagItemReceivers(item.InstanceId);
++            Check(worn?Receivers().Length>0:Receivers().Length==1,"current_original_item_receiver_"+action);
++            string itemLabel="CombatTestBagItem_"+item.InstanceId;
++            bool ItemGate()=>StableOwner(100)&&FreshCombatReadWindow()&&ReferenceEquals(_ui.C2LiveItemsSnapshot,_combatTestState);
++            RecordInput("before_item_hover",itemLabel,_ui.C2LiveBagItemAliases(item.InstanceId),ItemGate());
++            var selected=await ClickCandidates(Receivers,itemLabel,ItemGate);
++            Check(Receivers().Contains(selected.Button),"original_receiver_still_bound_to_current_item_"+action);
++            Check(_ui.C2LiveItemTipOpen,"original_item_tip_is_visible_"+action);
++            var q=await Click("CombatTestItemAction_"+item.InstanceId,()=>StableOwner(100)&&FreshCombatReadWindow()&&
++                ReferenceEquals(_ui.C2LiveItemsSnapshot,_combatTestState))??throw new InvalidOperationException("item_command_not_sent");
++            Check(q.Action==action&&q.ItemInstanceId==item.InstanceId&&q.ItemGeneration==item.Generation&&q.EquipmentSlot==(action=="equip"?item.AllowedEquipmentSlot:action=="unequip"?item.EquipmentSlot:0),"single_original_item_action_"+action);
++            await Until(()=>_pendingCombatTest is null&&_combatTestSaved&&_combatTestState is{} saved&&
++                saved.ActorRevision>q.ExpectedActorRevision&&saved.PlayerRevision>q.ExpectedPlayerRevision&&saved.Revision>q.ExpectedTestRevision,"saved_item_result_"+action,8);
++            Check(!_ui.C2LiveItemTipOpen,"saved_item_action_retires_original_tip_"+action);
++            FlushInputDiagnostics();
++            diagnosticItem=0;
++            return q;
++        }
++        async Task CloseItemBag(string label)
++        {
++            uint character=_selected;int map=_adventureMovement!.GsMap;string session=_adventureMovement.Session;
++            Check(_ui.CombatTestItemsOpen,"original_item_bag_current_"+label);
++            GetViewport().GuiReleaseFocus();
++            using(var down=new InputEventKey{Keycode=Key.Escape,PhysicalKeycode=Key.Escape,Pressed=true})GetViewport().PushInput(down,true);
++            Check(GetViewport().IsInputHandled(),"item_bag_escape_handled_"+label);
++            using(var up=new InputEventKey{Keycode=Key.Escape,PhysicalKeycode=Key.Escape,Pressed=false})GetViewport().PushInput(up,true);
++            await Frames(2);
++            Check(!_ui.CombatTestItemsOpen&&!_ui.C2LiveItemTipOpen&&!_ui.ModalOpen,"original_item_bag_and_tip_closed_"+label);
++            Check(_selected==character&&_adventureMovement.GsMap==map&&_adventureMovement.Session==session,"item_bag_escape_keeps_owner_map_session_"+label);
++        }
++        async Task OpenTestNpc()
++        {
++            await Until(()=>StableOwner(100)&&!_ui.ModalOpen&&_pendingStarterStory is null&&!NpcApproachMutationBusy&&FreshCombatReadWindow(),"npc_pointer_production_gates_ready");
++            var npc=_adventureWorld!.Npcs.Single(n=>n.Key==CombatTestContract.NpcKey);
++            Vector2 npcPoint=_adventure.ScreenPoint(npc.Position)??throw new InvalidOperationException("npc_projection_missing");
++            Check(_adventure.TryStarterNpc(npcPoint,out string key)&&key==CombatTestContract.NpcKey&&!SourceClickGesture.IsPointerOverGui(GetViewport(),npcPoint),"real_test_npc_projection_and_hit");
++            GetViewport().GuiReleaseFocus();
++            using(var move=new InputEventMouseMotion{Position=npcPoint,GlobalPosition=npcPoint})GetViewport().PushInput(move,true);
++            using(var down=new InputEventMouseButton{Position=npcPoint,GlobalPosition=npcPoint,ButtonIndex=MouseButton.Left,ButtonMask=MouseButtonMask.Left,Pressed=true})GetViewport().PushInput(down,true);
++            await Frames();
++            using(var up=new InputEventMouseButton{Position=npcPoint,GlobalPosition=npcPoint,ButtonIndex=MouseButton.Left,Pressed=false})GetViewport().PushInput(up,true);
++            Check(_combatTestRequest?.Opcode==CombatTestOp.Open||_npcApproach is not null,"single_world_pointer_enters_normal_npc_controller");
++            await Until(()=>_ui.CombatTestNpcOpen&&_combatTestSaved&&_pendingCombatTest is null,"actual_npc_menu_open",30);
++        }
++        async Task<CombatTestActionRequest> ClickOriginalHud(int skillId,int slotIndex,string label)
++        {
++            
++            ulong deadline=Time.GetTicksMsec()+8000,started=Time.GetTicksMsec();int attempts=0,physicalDowns=0;bool returned=false;
++            long downElapsedMs=-1,downWindowMs=0;
++            try
++            {
++                while(Time.GetTicksMsec()<deadline)
++                {
++                    attempts++;
++                    if(!CanCastCombatTestSkill(skillId,1,out _)||!FreshCombatReadWindow()){await Frames();continue;}
++                    var root=_ui.SkillUiProbeRootButton(slotIndex);var aliases=_ui.SkillUiProbeAliases(slotIndex);
++                    if(root.Disabled){await Frames();continue;}
++                    var points=new[]{new Vector2(.5f,.02f),new Vector2(.5f,.98f),new Vector2(.02f,.5f),new Vector2(.98f,.5f)}
++                        .Select(v=>root.GetGlobalTransformWithCanvas()*(root.Size*v)).Where(p=>GetViewport().GetVisibleRect().HasPoint(p)&&
++                            aliases.Where(a=>!ReferenceEquals(a,root)&&a.IsVisibleInTree()).All(a=>!new Rect2(Vector2.Zero,a.Size).HasPoint(a.GetGlobalTransformWithCanvas().AffineInverse()*p))).ToArray();
++                    if(points.Length==0)throw new InvalidOperationException(label+"_uncovered_original_hud_point_missing");
++                    var point=points[0];GetViewport().GuiReleaseFocus();
++                    using(var motion=new InputEventMouseMotion{Position=point,GlobalPosition=point})GetViewport().PushInput(motion,true);
++                    await Frames();
++                    bool Current()=>Time.GetTicksMsec()<deadline&&GodotObject.IsInstanceValid(root)&&!root.IsQueuedForDeletion()&&
++                        root.IsVisibleInTree()&&!root.Disabled&&ReferenceEquals(root,_ui.SkillUiProbeRootButton(slotIndex))&&
++                        ReferenceEquals(GetViewport().GuiGetHoveredControl(),root)&&CanCastCombatTestSkill(skillId,1,out _)&&FreshCombatReadWindow();
++                    if(!Current())continue;
++                    var request=await Pointer(root,point,label,Current,()=>
++                    {physicalDowns++;witness?.MarkPhysicalDown();downElapsedMs=(long)(Time.GetTicksMsec()-started);downWindowMs=(long)_combatTestNextRead-(long)Time.GetTicksMsec();});
++                    if(physicalDowns==0)continue;
++                    Check(physicalDowns==1,label+"_exactly_one_physical_down");
++                    // Once a physical click happened, a null dispatch is failure,
++                    // never a retry. A real Miss also completes this single intent.
++                    returned=true;return request??throw new InvalidOperationException(label+"_command_not_sent");
++                }
++                throw new TimeoutException(label+"_shared_pointer_deadline");
++            }
++            finally
++            {
++                inputGestures.Add(new{label,attempts,physicalDownCount=physicalDowns,downStarted=physicalDowns>0,
++                    downElapsedMs,downWindowMs,returned,elapsedMs=Time.GetTicksMsec()-started,deadlineMs=8000});
++            }
++        }
++        async Task KeyInput(Key key)
++        {
++            GetViewport().GuiReleaseFocus();
++            using(var down=new InputEventKey{Keycode=key,PhysicalKeycode=key,Pressed=true})GetViewport().PushInput(down,true);
++            using(var up=new InputEventKey{Keycode=key,PhysicalKeycode=key,Pressed=false})GetViewport().PushInput(up,true);
++            await Frames(2);
++        }
++        async Task BindOriginalSkill()
++        {
++            await Until(()=>StableOwner(105)&&_combatTestSkillSaved&&_combatTestSkillPages.Complete?.Count==1245&&_ui.CombatTestSkillsAvailable&&FreshCombatReadWindow(),"complete_real1245_book_before_binding",90);
++            var skill=FindCombatTestLearnedSkill(38);
++            evidence.Add(new{kind="skill_identity",skill});FlushRaw();
++            Check(skill is{Supported:true,Level:1,MaximumExecutableLevel:>=1,WeaponRequirementMask:1,SourceClientSkillId:11072},"gs38_exact_server_skill_and_new11072_mapping");
++            Check(CombatTestSkillIcons.TryResolve(skill,out var sourceIcon)&&sourceIcon is{FamilyIcon:false},"gs38_original_exact_row_icon_resolves");
++            var expectedIcon=CombatTestSkillIcons.Get(skill);Check(expectedIcon is not null,"gs38_original_icon_resource_exists");
++            await Click("OrdinarySkillsOpen");await Until(()=>_ui.CombatTestSkillsOpen,"original_skill_panel_open");
++            Check(_ui.SkillUiProbeBook.PageCount is>0 and<=256,"bounded_original_book_pages");
++            await Click("OriginalSkillPage1");
++            Check(_ui.OriginalSkillProbePage==1,"original_advanced_page_selected");
++            // Explicit test-character browser. Its native popup is operated only
++            // through physical pointer edges, never Select/EmitSignal/state writes.
++            var careerPicker=_ui.OriginalSkillProbePicker;
++            int careerIndex=Enumerable.Range(0,careerPicker.ItemCount).Single(i=>careerPicker.GetItemId(i)==3);
++            Check(careerPicker.ItemCount is>0 and<=32&&careerPicker.IsVisibleInTree()&&!careerPicker.Disabled,
++                "test_only_career_browser_available_for_saved_faction0");
++            int careerSelections=0;long selectedCareerIndex=-1;
++            void CareerSelected(long index){careerSelections++;selectedCareerIndex=index;}
++            careerPicker.ItemSelected+=CareerSelected;
++            try
++            {
++                await Click("TestOnlyCareerPicker");
++                var popup=careerPicker.GetPopup();
++                await Until(()=>popup.Visible,"career_popup_open_from_real_pointer");
++                Check(popup.IsEmbedded()&&popup.GetItemId(careerIndex)==3&&!popup.IsItemDisabled(careerIndex),
++                    "career_popup_live_embedded_item3");
++                Vector2? careerPoint=null;int hoverSteps=0;
++                Vector2 lastCareerPoint=careerPicker.GetGlobalTransformWithCanvas()*(careerPicker.Size/2);
++                for(int y=2;y<popup.Size.Y-2&&hoverSteps<512;y+=2)
++                {
++                    var point=new Vector2(popup.Position.X+popup.Size.X/2f,popup.Position.Y+y);
++                    if(!GetViewport().GetVisibleRect().HasPoint(point))throw new InvalidDataException("career_popup_hover_outside_viewport");
++                    using(var move=new InputEventMouseMotion{Position=point,GlobalPosition=point,Relative=point-lastCareerPoint,Velocity=(point-lastCareerPoint)*60f})GetViewport().PushInput(move,true);
++                    lastCareerPoint=point;hoverSteps++;await Frames();
++                    if(popup.GetFocusedItem()==careerIndex){careerPoint=point;break;}
++                }
++                Check(careerPoint.HasValue&&popup.Visible&&popup.GetFocusedItem()==careerIndex,
++                    "career3_item_resolved_by_actual_popup_hover");
++                Vector2 itemPoint=careerPoint!.Value;
++                using(var down=new InputEventMouseButton{Position=itemPoint,GlobalPosition=itemPoint,ButtonIndex=MouseButton.Left,ButtonMask=MouseButtonMask.Left,Pressed=true})GetViewport().PushInput(down,true);
++                await Frames();
++                using(var up=new InputEventMouseButton{Position=itemPoint,GlobalPosition=itemPoint,ButtonIndex=MouseButton.Left,Pressed=false})GetViewport().PushInput(up,true);
++                await Until(()=>!popup.Visible&&careerPicker.GetSelectedId()==3&&_ui.OriginalSkillProbeCareer==3,
++                    "career3_selected_by_one_native_popup_click");
++                Check(careerSelections==1&&selectedCareerIndex==careerIndex,"career3_one_actual_item_selected_signal");
++                evidence.Add(new{kind="test_career_browser_pointer",page=_ui.OriginalSkillProbePage,careerId=careerPicker.GetSelectedId(),careerIndex,
++                    hoverSteps,point=new[]{itemPoint.X,itemPoint.Y},physicalDownCount=1,physicalUpCount=1,itemSelectedSignals=careerSelections});FlushRaw();
++            }
++            finally{careerPicker.ItemSelected-=CareerSelected;}
++            await Until(()=>ButtonsReady("OriginalStudy306"),"original_shaolin_study306_visible");
++            var originalStudyButton=Nodes(_ui.SkillUiProbePanel).OfType<Button>().Single(b=>b.Name=="OriginalStudy306"&&b.IsVisibleInTree());
++            SourcePrefabImage? originalStudyIcon=null;
++            for(Node? owner=originalStudyButton.GetParent();owner is Control originalRow;owner=owner.GetParent())
++                if(SourcePrefabView.ChildComponent<Label>(originalRow,"$level") is not null)
++                {originalStudyIcon=SourcePrefabView.ChildComponent<SourcePrefabImage>(originalRow,"$Icon");break;}
++            Check(originalStudyIcon is not null&&originalStudyIcon.IsVisibleInTree()&&ReferenceEquals(originalStudyIcon.Texture,expectedIcon),"gs38_original_learned_row_icon_identity");
++            await Click("OriginalStudy306");
++            var selectedIcon=SourcePrefabView.ChildComponent<SourcePrefabImage>(_ui.SkillUiProbeChoice,"$icon");
++            Check(selectedIcon is not null&&selectedIcon.IsVisibleInTree()&&ReferenceEquals(selectedIcon.Texture,expectedIcon),"gs38_selected_original_icon_identity");
++            await Click("CombatTestSkillLevel1");await Click("CombatTestBindSlot8");
++            Check(_ui.CombatTestSkillBindings[7] is{SkillId:38,Level:1},"gs38_level1_real_slot8_bound");
++            await KeyInput(Key.Escape);if(_ui.CombatTestSkillsOpen)await KeyInput(Key.Escape);
++            Check(!_ui.ModalOpen&&!_ui.CombatTestSkillsOpen&&ReferenceEquals(_ui.SkillBatchHudIcon(7)?.Texture,expectedIcon),"gs38_real_hud_original_icon_visible");
++        }
++        async Task MoveNear(CombatTestMonsterSnapshot target)
++        {
++            await Until(()=>StableOwner(105)&&FreshCombatReadWindow()&&!_ui.ModalOpen,"ground_current_owner");
++            // Ground Move uses the same source-native FindPath kernel as the server's
++            // CombatTestMapProfile.TryPlan. A direct line is not a production prerequisite.
++            byte[] navigationBytes=Godot.FileAccess.GetFileAsBytes("res://assets/maps/10008_quanzhoufuxi/navigation.json.gz");
++            string navigationSha=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(navigationBytes)).ToLowerInvariant();
++            Check(navigationSha==_adventureMovement!.NavigationSha256&&_adventureMovement.GsMap==105&&_adventureMovement.ClientMap==10008,"ground_original_navigation_matches_authority");
++            using var navigationDocument=JsonDocument.Parse(Jianxia2.Shared.NavigationMesh.DecodePayload(navigationBytes,true));
++            var movementNavigation=Jianxia2.Shared.NavigationMesh.FromJson(navigationDocument.RootElement.GetProperty("navigation"));
++            Check(movementNavigation.IsNative&&movementNavigation.PolygonCount==1225,"ground_original_native_navigation_domain");
++            List<Vec3>? selectedPath=null;double selectedPathLength=0;Vec3 selectedPathOrigin=new(),selectedPathDestination=new();
++            bool Plan(Vec3 requested)
++            {
++                selectedPath=null;selectedPathLength=0;
++                // Exact existing map105 Q16 destination quantization; client never supplies an origin.
++                const double anchorX=43.047934,anchorZ=50.666993,scaleX=.32,scaleZ=-.16,one=65536;
++                double gx=1000+(requested.X-anchorX)/scaleX,gz=1000+(requested.Z-anchorZ)/scaleZ;
++                if(!double.IsFinite(gx)||!double.IsFinite(gz)||gx is <1 or >100000||gz is <1 or >100000)return false;
++                long x=(long)Math.Round(gx*one,MidpointRounding.AwayFromZero),z=(long)Math.Round(gz*one,MidpointRounding.AwayFromZero);
++                Vec3 destination=new((float)(anchorX+scaleX*(x/one-1000)),0,(float)(anchorZ+scaleZ*(z/one-1000)));
++                Vec3 origin=_adventureMovement!.Position;
++                if(!movementNavigation.Contains(origin.X,origin.Z)||!movementNavigation.Contains(destination.X,destination.Z))return false;
++                var path=movementNavigation.FindPath(origin,destination);
++                if(path is null||path.Count is <1 or >256)return false;
++                Vec3 current=origin;double length=0;
++                foreach(var waypoint in path)
++                {
++                    if(!waypoint.IsFinite||waypoint.Y!=0||!movementNavigation.ContainsSegment(current,waypoint))return false;
++                    length+=Math.Sqrt((double)(current.X-waypoint.X)*(current.X-waypoint.X)+(double)(current.Z-waypoint.Z)*(current.Z-waypoint.Z));if(length>256)return false;current=waypoint;
++                }
++                selectedPath=path;selectedPathLength=length;selectedPathOrigin=origin;selectedPathDestination=destination;return true;
++            }
++            // QA candidate search only: source target LOS, range and actual UI hit gates stay required.
++            var offsets=new List<Vector2>{new(1,0),new(-1,0),new(0,1),new(0,-1),new(.7f,.7f),new(-.7f,.7f),new(.7f,-.7f),new(-.7f,-.7f)};
++            foreach(float radius in new[]{.55f,.7f,.8f})
++                for(int i=0;i<32;i++){float angle=i*Mathf.Tau/32;offsets.Add(new(Mathf.Cos(angle)*radius,Mathf.Sin(angle)*radius));}
++            int candidatePasses=0;
++            Vector2? Pick(out Vec3 endpoint)
++            {
++                endpoint=new();var candidates=new List<object>();Vector2? selected=null;
++                foreach(var o in offsets)
++                {
++                    var p=new Vec3(target.Position.X+o.X,0,target.Position.Z+o.Y);string reason="";Vector2? screen=null;Vec3? destination=null;
++                    if(Vec3.Distance(p,_adventureMovement!.Position)<.2)reason="too_close_to_current_position";
++                    else if(!_adventure.Map!.IsWalkable(new(p.X,p.Z)))reason="endpoint_not_walkable";
++                    else if(!_adventure.Map.IsWalkableSegment(new(p.X,p.Z),new(target.Position.X,target.Position.Z)))reason="endpoint_target_los_blocked";
++                    else if(!Plan(p))reason="approach_original_path_rejected";
++                    else if(!CombatTestAttackPlanner.KeepsTargetCenterClear(_adventureMovement.Position,p,target.Position))reason="approach_crosses_target_center";
++                    else if(_adventure.ScreenPoint(p) is not{} projected)reason="screen_projection_missing";
++                    else
++                    {
++                        screen=projected;
++                        if(!GetViewport().GetVisibleRect().Grow(-2).HasPoint(projected))reason="outside_visible_viewport";
++                        else if(SourceClickGesture.IsPointerOverGui(GetViewport(),projected))reason="gui_occluded";
++                        else if(_adventure.TryHitCombatTest(projected,out _))reason="would_hit_combat_actor";
++                        else if(_adventure.TryStarterNpc(projected,out _))reason="would_hit_npc";
++                        else if(!_adventure.TryDestination(projected,out var clicked))reason="ground_projection_missing";
++                        else
++                        {
++                            destination=clicked;
++                            if(Vec3.Distance(clicked,target.Position)>=.86||Vec3.Distance(clicked,target.Position)<=.15)reason="projected_endpoint_outside_approach_ring";
++                            else if(!CombatTestAttackPlanner.KeepsTargetCenterClear(_adventureMovement.Position,clicked,target.Position))reason="projected_approach_crosses_target_center";
++                            else if(!Plan(clicked))reason="projected_original_path_rejected";
++                            else{reason="accepted";selected=projected;endpoint=clicked;}
++                        }
++                    }
++                    candidates.Add(new{offsetX=o.X,offsetZ=o.Y,proposed=p,screen,destination,reason,path=selectedPath,pathLength=selectedPathLength});
++                    if(selected is not null)break;
++                }
++                if(candidatePasses++<128)
++                {
++                    evidence.Add(new{kind="ground_candidates",pass=candidatePasses,ticks=Time.GetTicksMsec(),
++                        currentPosition=_adventureMovement?.Position,targetPosition=target.Position,
++                        viewport=GetViewport().GetVisibleRect().ToString(),accepted=selected is not null,candidates});
++                    FlushRaw();
++                }
++                return selected;
++            }
++            ulong start=Time.GetTicksMsec(),deadline=start+8000;int attempts=0,downs=0;bool released=false;
++            int commands=explicitActions.Count,moves=allMoves.Count;long previousSequence=_adventureMovement!.LastSequence;Vec3 chosen=new();
++            var selectedBefore=_adventure.SelectedCombatTestTarget;
++            try
++            {
++                while(Time.GetTicksMsec()<deadline)
++                {
++                    attempts++;if(!StableOwner(105)||!FreshCombatReadWindow()||_ui.ModalOpen){await Frames();continue;}
++                    if(Pick(out _) is not{} point){phase="ground_visible_navigable_endpoint_missing";throw new InvalidDataException(phase);}
++                    GetViewport().GuiReleaseFocus();using(var motion=new InputEventMouseMotion{Position=point,GlobalPosition=point})GetViewport().PushInput(motion,true);await Frames();
++                    bool Current()=>Time.GetTicksMsec()<deadline&&StableOwner(105)&&FreshCombatReadWindow()&&!_ui.ModalOpen&&Pick(out chosen) is{} p&&p.IsEqualApprox(point);
++                    using(var down=new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,ButtonMask=MouseButtonMask.Left,Pressed=true})
++                    {if(!Current())continue;downs++;GetViewport().PushInput(down,true);ObserveWeituoLiveDispatch();}
++                    await Frames();
++                    using(var up=new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,Pressed=false})GetViewport().PushInput(up,true);
++                    released=true;ObserveWeituoLiveDispatch();await Frames();break;
++                }
++                movementRows.Add(new{moment="original_navigation_plan",navigationSha,origin=selectedPathOrigin,destination=selectedPathDestination,path=selectedPath,pathLength=selectedPathLength,maximumWaypoints=256,maximumPathLength=256});FlushRaw();
++                movementRows.Add(new{moment="after_ground_release",downs,released,commandsBefore=commands,commandsAfter=explicitActions.Count,movesBefore=moves,movesAfter=allMoves.Count,chosen});FlushRaw();
++                Check(downs==1&&released&&allMoves.Count==moves+1&&explicitActions.Count==commands,"one_real_ground_movement_no_cast");
++                var request=allMoves.Last();
++                Check(request.Sequence>previousSequence&&Vec3.Distance(new((float)request.TargetX,0,(float)request.TargetZ),chosen)<.02,"ground_request_matches_clicked_endpoint");
++                await Until(()=>StableOwner(105)&&_adventureMovement!.LastSequence==request.Sequence&&Vec3.Distance(_adventureMovement.Position,chosen)<.02,"actual_saved_stopped_movement",45);
++                var current=_combatTestState!.Combat!.Monsters.Single(m=>m.EntityId==target.EntityId);
++                movementRows.Add(new{moment="saved_stop",sequence=request.Sequence,position=_adventureMovement!.Position,destination=_adventureMovement.Destination,
++                    _adventureMovement.Saved,_adventureMovement.Moving,_adventureMovement.PositionRevision,distance=Vec3.Distance(_adventureMovement.Position,target.Position),
++                    targetEntity=target.EntityId,targetGeneration=target.Generation,targetRevision=current.Revision,targetHp=current.Hp});FlushRaw();
++                Check(Vec3.Distance(_adventureMovement!.Position,target.Position)<.96&&current.Generation==target.Generation&&current.Revision==target.Revision&&current.Hp==target.Hp&&
++                    Equals(selectedBefore,_adventure.SelectedCombatTestTarget)&&!_combatTestClickAttack.PendingAttack,"saved_stop_source_range_target_unchanged_unselected");
++            }
++            finally{inputGestures.Add(new{label="ground_move",attempts,physicalDownCount=downs,downStarted=downs>0,returned=released,elapsedMs=Time.GetTicksMsec()-start,deadlineMs=8000});}
++        }
++        async Task SelectTarget(CombatTestMonsterSnapshot target)
++        {
++            ulong start=Time.GetTicksMsec(),deadline=start+8000;int attempts=0,downs=0;bool released=false;
++            int commands=explicitActions.Count,moves=allMoves.Count;
++            try
++            {
++                while(Time.GetTicksMsec()<deadline)
++                {
++                    attempts++;if(!StableOwner(105)||!FreshCombatReadWindow()||_ui.ModalOpen){await Frames();continue;}
++                    if(_adventure.CombatTestTargetScreenPoint(target.EntityId) is not{} point)throw new InvalidDataException("target_projection_missing");
++                    GetViewport().GuiReleaseFocus();using(var motion=new InputEventMouseMotion{Position=point,GlobalPosition=point})GetViewport().PushInput(motion,true);await Frames();
++                    bool Current()=>Time.GetTicksMsec()<deadline&&StableOwner(105)&&FreshCombatReadWindow()&&!_ui.ModalOpen&&
++                        GetViewport().GetVisibleRect().Grow(-2).HasPoint(point)&&!SourceClickGesture.IsPointerOverGui(GetViewport(),point)&&
++                        _adventure.TryHitCombatTest(point,out var hit)&&hit.EntityId==target.EntityId&&hit.TargetGeneration==target.Generation&&CombatTestTargetCurrent(hit,out _);
++                    using(var down=new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,ButtonMask=MouseButtonMask.Left,Pressed=true})
++                    {if(!Current())continue;downs++;GetViewport().PushInput(down,true);ObserveWeituoLiveDispatch();}
++                    Check(_combatTestTargetPointerOwned,"target_down_normal_controller_owns_release");await Frames();
++                    using(var up=new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,Pressed=false})GetViewport().PushInput(up,true);
++                    released=true;ObserveWeituoLiveDispatch();await Frames();break;
++                }
++                var selected=_adventure.SelectedCombatTestTarget;
++                selectionRows.Add(new{target.EntityId,target.Generation,target.Revision,selectedEntity=selected?.EntityId,selectedGeneration=selected?.TargetGeneration,selectedRevision=selected?.TargetRevision,
++                    downs,released,pendingAttack=_combatTestClickAttack.PendingAttack,pointerOwned=_combatTestTargetPointerOwned,commandsBefore=commands,commandsAfter=explicitActions.Count,movesBefore=moves,movesAfter=allMoves.Count});FlushRaw();
++                Check(downs==1&&released&&!_combatTestTargetPointerOwned&&!_combatTestClickAttack.PendingAttack&&selected?.EntityId==target.EntityId&&selected.TargetGeneration==target.Generation&&
++                    explicitActions.Count==commands&&allMoves.Count==moves,"single_world_selection_no_default_attack_or_movement");
++            }
++            finally{inputGestures.Add(new{label="target_selection",attempts,physicalDownCount=downs,downStarted=downs>0,returned=released,elapsedMs=Time.GetTicksMsec()-start,deadlineMs=8000});}
++        }
++        try
++        {
++            Check(!_connection.Connected&&!_authenticated&&!WantedEnvelopeProbeOnly&&_ui.AdventureUiEnabled,"normal_controller_before_registration");
++            _weituoLiveDispatch=()=>{try{if(_combatTestRequest?.Request is CombatTestActionRequest q)ObserveCommand(q);}catch(Exception e){observerFailure??=e.GetType().Name;}};
++            AdventureMoveRequestedForQa=q=>{previousMoveObserver?.Invoke(q);allMoves.Add(q);};
++            GetTree().Root.Size=new(1440,900);GetTree().Root.ContentScaleSize=new(1440,900);await Frames(3);
++            // Ephemeral test credentials remain only in the registration controls/memory.
++            string user="wt"+Convert.ToHexString(RandomNumberGenerator.GetBytes(6)).ToLowerInvariant(),password=Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
++            await Click("RegisterButton");Named<LineEdit>("RegistrationUsername").Text=user;Named<LineEdit>("RegistrationPassword").Text=password;await Click("RegisterConfirmButton");
++            await Until(()=>_authenticated&&!_authPending&&_pendingAdventureCatalog is null&&_adventureCatalog is{Enabled:true,CanCreate:true}&&ButtonsReady("CreateCharacterButton"),"real_registration_saved");
++            Named<LineEdit>("CharacterName").Text="验"+Convert.ToHexString(RandomNumberGenerator.GetBytes(5)).ToLowerInvariant();await Click("CreateCharacterButton");
++            await Until(()=>_pendingAdventureCreate is null&&_pendingAdventureCatalog is null&&ButtonsReady("EnterSelectedCharacter"),"real_character_created");
++            await Frames(3);await Click("EnterSelectedCharacter");
++            await Until(()=>_inAdventure&&_selected!=0&&_cachedBusinessState is{Adventure:{}}&&AdventureGameplayReady&&_combatTestSaved&&_combatTestState is{Map:100},"real_town_ready",90);
++            owner=_selected;generation=_cachedBusinessState!.Generation;nativeTown=true;
++            Check(_adventure.Player is{ModelPath:TrainingAssets.Model,NativePresentation:true},"normal_male1011_exact_native_model");
++            Check(_combatTestState!.Level==1&&_combatTestState.LearnedSkillCount==0,"fresh_profile_not_preseeded");
++            Stage("fresh_town");
++            await OpenTestNpc();await NpcAction("level-60");Check(_combatTestState!.Level==60,"saved_level60");
++            await NpcAction("learn-all-skills");Check(_combatTestState!.LearnedSkillCount==1245,"saved_learn_all1245");
++            await NpcAction("grant-equipment");Check(_combatTestState!.Items.Count(i=>i.Genre==0)==19,"saved_original19_equipment");
++            await Click("CombatTestNpc_close");await Click("StarterOpenInventory");await Until(()=>_ui.CombatTestItemsOpen,"original_inventory_open",8);
++            var glove=_combatTestState!.Items.Single(i=>i.Genre==0&&i.Detail==0&&i.Particular==4219);
++            Check(glove is{WeaponType:0,RequiredLevel:60,AllowedEquipmentSlot:2,CanEquip:true},"original_level60_glove4219");
++            await ItemAction(glove,"equip");
++            Check(_combatTestState!.EquippedWeaponType==0&&_combatTestState.Items.Single(i=>i.InstanceId==glove.InstanceId).EquipmentSlot==2,"saved_glove_weapontype0_equipped");
++            await CloseItemBag("weituo");Stage("original_glove_equipped");
++            await OpenTestNpc();await NpcAction("travel-out");
++            await Until(()=>StableOwner(105)&&_adventure.CombatTestActorsReady&&_combatTestState!.Combat is{DeploymentId:CombatTestDeployment.HumanoidField,Monsters.Count:40},"real105_humanoid40_ready",90);nativeField=true;
++            Check(_adventure.QaCombatActorReferences().All(a=>a.NativePresentation&&a.SourceMeshCount>0),"forty_original_native_actors");
++            await BindOriginalSkill();Stage("gs38_original_slot8_bound");
++            var target=_combatTestState!.Combat!.Monsters.Where(m=>m.Hp>0&&m.Lifecycle=="alive"&&m.ModelResource=="monster_10019")
++                .OrderBy(m=>Vec3.Distance(_adventureMovement!.Position,m.Position)).ThenBy(m=>m.EntityId).First();
++            await MoveNear(target);await SelectTarget(target);Stage("normal_ground_move_and_selection");
++            // One physical HUD click per intent. A genuine random Miss may be
++            // followed by at most two NEW normal casts after every normal gate.
++            // There is no seed override, repeat of a saved receipt, or +200ms hit.
++            for(int castNumber=1;castNumber<=3;castNumber++)
++            {
++                if(castNumber>1)
++                {
++                    target=_combatTestState!.Combat!.Monsters.Single(m=>m.EntityId==target.EntityId);
++                    Check(target.Hp>0&&target.Lifecycle=="alive"&&_combatTestState.Hp>0,"retry_after_miss_has_living_eligible_owners");
++                    await SelectTarget(target);
++                }
++                await Until(()=>StableOwner(105)&&FreshCombatReadWindow()&&CanCastCombatTestSkill(38,1,out _)&&!_ui.SkillUiProbeRootButton(7).Disabled,"normal_gs38_cooldown_range_target_gate",30);
++                var before=_combatTestState!;target=before.Combat!.Monsters.Single(m=>m.EntityId==target.EntityId);
++                int commandsBefore=explicitActions.Count,movesBefore=allMoves.Count;long capturesBefore=CombatVisualCaptureCount;
++                witness=new WeituoLiveWitness();GetParent().AddChild(witness);
++                witness.Begin(_adventure,_adventure.Player!,_adventure.QaVisualTarget(target.EntityId),()=>
++                    _combatTestSaved&&_combatTestState?.Combat?.Monsters.SingleOrDefault(m=>m.EntityId==target.EntityId)?.Revision==target.Revision+1);
++                var cast=await ClickOriginalHud(38,7,"gs38_original_hud_"+castNumber);
++                Check(explicitActions.Count==commandsBefore+1&&allMoves.Count==movesBefore&&cast.Action=="cast-skill"&&cast.TargetId==target.EntityId&&cast.TargetGeneration==target.Generation&&cast.ExpectedTargetRevision==target.Revision,"one_hud_cast_no_extra_command_or_move");
++                await Until(()=>_pendingCombatTest is null&&_combatTestSaved&&_combatTestState?.Combat?.Events.Any(e=>e.OperationId==cast.OperationId&&e.Kind=="Completed")==true,"real_saved_completed_gs38",8);
++                var after=_combatTestState!;var events=after.Combat!.Events.Where(e=>e.OperationId==cast.OperationId).ToArray();
++                var afterTarget=after.Combat.Monsters.Single(m=>m.EntityId==target.EntityId);
++                var impact=events.Single(e=>e.Kind is"Damage" or"Miss");bool missed=impact.Kind=="Miss";
++                var expectedKinds=new List<string>{"Cast",impact.Kind};if(!missed)expectedKinds.Add("Hurt");
++                if(afterTarget.Hp==0)expectedKinds.Add("Death");else expectedKinds.Add(after.Hp==0?"PlayerDeath":"Retaliation");expectedKinds.Add("Completed");
++                Check(events.Select(e=>e.Kind).SequenceEqual(expectedKinds)&&events.Select((e,i)=>e.EventId==before.Combat.LastEventId+1+i&&e.OperationId==cast.OperationId&&e.SkillId==38&&e.SkillLevel==1&&e.TargetId==target.EntityId&&e.TargetGeneration==target.Generation).All(x=>x),"one_authoritative_ordered_gs38_event_group");
++                Check(after.ActorRevision>cast.ExpectedActorRevision&&after.PlayerRevision>cast.ExpectedPlayerRevision&&after.Revision>cast.ExpectedTestRevision&&afterTarget.Generation==target.Generation&&afterTarget.Revision==target.Revision+1,"real_saved_cas_fences_advanced");
++                Check(impact.HpBefore==target.Hp&&impact.HpAfter==target.Hp-impact.Damage&&afterTarget.Hp==impact.HpAfter&&(missed?impact.Damage==0&&!events.Any(e=>e.Kind is"Hurt" or"Death"):impact.Damage>0&&events.Any(e=>e.Kind=="Hurt")),"authoritative_hit_or_miss_no_invented_second_hit");
++                Check(after.Mana==before.Mana-before.CombatManaCost&&after.Stamina==before.Stamina-before.CombatStaminaCost,"one_resource_debit_for_one_cast");
++                Check(CombatVisualCaptureCount==capturesBefore+1&&LastCombatVisualCaptureSkillId==38&&LastCombatVisualCaptureReason=="context_captured","normal_main_saved_context_capture");
++                Check(_adventure.LastCombatCastVisualSkillId==38&&_adventure.LastCombatTestVisualResult?.Receipt.OperationId==cast.OperationId&&_adventure.LastCombatTestVisualResult.Receipt.SourceClientSkillId==11072,"normal_five_argument_receipt_chain_source11072");
++                savedRows.Add(new{castNumber,cast.OperationId,cast.SkillId,cast.SkillLevel,cast.TargetId,cast.TargetGeneration,cast.ExpectedTargetRevision,
++                    before=new{before.ActorRevision,before.PlayerRevision,before.Revision,before.Mana,before.Stamina,targetHp=target.Hp},
++                    after=new{after.ActorRevision,after.PlayerRevision,after.Revision,after.Mana,after.Stamina,targetHp=afterTarget.Hp},events,
++                    sourceClientSkillId=_adventure.LastCombatTestVisualResult?.Receipt.SourceClientSkillId,
++                    captureReason=LastCombatVisualCaptureReason,captureSkill=LastCombatVisualCaptureSkillId});
++                witness.Capture("saved_observed");
++                await Until(()=>witness.Failure is not null||witness.Complete,"natural_ready_animation_hit_sound_finish",8);
++                Check(witness.Failure is null&&witness.Complete,"native_visuals_natural_completion");
++                Check(witness.PreCastObserved&&witness.NoEarlyFeedback&&witness.CanonicalBeforeFeedback&&witness.ReadyBeforeCast&&witness.Animation123BeforeCast&&witness.FeedbackDueObserved,"NEW166ms_defers_feedback_after_real_ready_and123_tracks");
++                Check(missed?witness.HitLayers==0&&witness.SoundStarts==0:witness.HitLayers==7&&witness.SoundStarts==1&&witness.HitStartedAfterCast,"real_damage_hurt_seven_hit_layers_and_wtq_once_or_miss_neither");
++                var adapter=_adventure.QaVisualAdapter!;var visual=_adventure.LastCombatTestVisualResult!;
++                if(missed)missCasts++;else hitCasts++;
++                Check(adapter.ChantCount==castNumber&&adapter.ImpactCount==hitCasts&&adapter.HitSoundCount==hitCasts&&adapter.MissTextCount==missCasts&&adapter.DamageTextCount==hitCasts&&adapter.ActiveVisualCount==0&&!adapter.WeituoFeedbackPending,"cumulative_once_only_visual_feedback_counts");
++                Check(visual.CastPlayed&&visual.ImpactPlayed==!missed&&!visual.FeedbackDeferred&&visual.MissTextShown==missed&&visual.DamageTextShown==!missed&&
++                    visual.TargetReactionPlayed==(!missed&&afterTarget.Hp>0)&&visual.TargetDeathPlayed==(afterTarget.Hp==0)&&_adventure.QaVisualTarget(target.EntityId).Dead==(afterTarget.Hp==0),"actual_final_feedback_matches_saved_hit_or_miss");
++                // Poll after all native timelines settle, not a replay of the command.
++                ulong nextRead=_combatTestNextRead;await Until(()=>StableOwner(105)&&_pendingCombatTest is null&&_combatTestNextRead>nextRead,"fresh_actual_saved_poll",8);
++                Check(ReferenceEquals(visual,_adventure.LastCombatTestVisualResult)&&_adventure.QaVisualWatermark==after.Combat.LastEventId&&_combatTestState!.Combat!.LastEventId==after.Combat.LastEventId&&_combatTestState.Mana==after.Mana&&_combatTestState.Stamina==after.Stamina&&
++                    adapter.ChantCount==castNumber&&adapter.ImpactCount==hitCasts&&adapter.HitSoundCount==hitCasts&&explicitActions.Count==commandsBefore+1&&adapter.ActiveVisualCount==0,"real_poll_no_replay_no_second_debit");
++                castEvidence.Add(witness.Evidence());witness.Detach();witness.QueueFree();witness=null;
++                Stage(missed?"genuine_random_miss":"genuine_random_hit",new{castNumber,impact.Damage});
++                if(!missed)break;
++            }
++            await Until(()=>CanReturnCombatTest(out _)&&ButtonsReady("CombatTestReturn")&&FreshCombatReadWindow(),"normal_return_gate");
++            var returning=await Click("CombatTestReturn",()=>CanReturnCombatTest(out _)&&FreshCombatReadWindow());
++            Check(returning is{Action:"travel-return",TargetMap:100},"normal_return_request");await Until(()=>StableOwner(100),"real_returned_town",90);returned=true;
++            Check(_adventure.QaVisualAdapter is null,"return_retires_visual_adapter");
++            await Click("AdventureMenu");await Click("AdventureReturn");await Until(()=>_selected==0&&!_leaving&&_ui.Page=="characters"&&ButtonsReady("CharacterLogoutButton"),"normal_character_exit");
++            await Click("CharacterLogoutButton");await Until(()=>!_logoutPending&&!_authenticated&&_ui.Page=="login"&&_ui.BusinessStatus=="已退出登录","normal_logout");loggedOut=true;
++            Check(!_connection.Connected,"logout_connection_retired");
++            var expectedActions=new[]{"level-60","learn-all-skills","grant-equipment","equip","travel-out"}.Concat(Enumerable.Repeat("cast-skill",hitCasts+missCasts)).Append("travel-return");
++            Check(explicitActions.Select(q=>q.Action).SequenceEqual(expectedActions)&&explicitActions.Select(q=>q.OperationId).Distinct().Count()==explicitActions.Count&&allMoves.Count==1,"exact_normal_operation_sequence_and_one_ground_move");
++            await Until(()=>_adventure.ActiveLoads==0,"native_loads_settled",30);exit=0;
++        }
++        catch(Exception e){error=e.GetType().Name+":"+phase;}
++        finally
++        {
++            _weituoLiveDispatch=null;AdventureMoveRequestedForQa=previousMoveObserver;
++            if(witness is not null){castEvidence.Add(witness.Evidence());witness.Detach();witness.QueueFree();}
++            FlushRaw();
++            File.WriteAllText(Path.Combine(output,"RESULT.json"),JsonSerializer.Serialize(new{schema="gs38-live-result-v1",status=exit==0?(hitCasts>0?"PASS":"PASS_MISS_ONLY"):"FAIL",error,phase,
++                checks=checks.Count,assertions=checks,nativeTown,nativeField,returned,loggedOut,hitCasts,missCasts,castLimit=3,
++                hitBranch=hitCasts>0?"observed":"unobserved",missBranch=missCasts>0?"observed":"unobserved",operations,savedRows,castEvidence,
++                scope=new{actualHostTcp=true,normalMain=true,oneContinuousClient=true,syntheticSaved=false,directAdapterPlay=false,manualSourceClock=false,
++                    defaultRandomHit=true,forcedHit=false,inventedSecondImpact=false,pixelsReviewed=false,audibilityTested=false,sourceClientSkillId=11072,newCastDelayMs=166,
++                    originalFormulaClaimed=false,goAddressableResolved=false}},new JsonSerializerOptions{WriteIndented=true}));
++        }
++        return exit;
++    }
++}
+--- /dev/null
++++ b/client/QA/WeituoCombatNodesProbe.cs
+@@ -0,0 +1,26 @@
++using Godot;
++using System.Text.Json;
++using Jianxia2.Client.World;
++namespace Jianxia2.Client.QA;
++
++public partial class WeituoCombatNodesProbe : Node3D
++{
++    public override async void _Ready()
++    {
++        var assertions = new List<string>(); string? error = null; bool passed = false;
++        try
++        {
++            assertions.AddRange(WeituoSchedulingChecks.Run(this));
++            for (int i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
++            passed = true;
++        }
++        catch (Exception e) { error = e.ToString(); GD.PushError(error); }
++        var report = new { passed, assertions, checks = assertions.Count, error,
++            scope = "real-native-actor-synthetic-saved-receipt-lifecycle-negatives", actualTcp = false,
++            actualPixels = false, audibleOutput = false, defaultVisualClockMs = 166, goBound = false };
++        string json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
++        string output = OS.GetEnvironment("WEITUO_NODES_RESULT"); if (!string.IsNullOrWhiteSpace(output)) File.WriteAllText(output, json);
++        GD.Print("WEITUO_COMBAT_NODES " + (passed ? "PASS" : "FAIL") + " checks=" + assertions.Count);
++        SourceModelLoader.Clear(); GetTree().Quit(passed ? 0 : 1);
++    }
++}
+--- /dev/null
++++ b/client/QA/WeituoCombatNodesProbe.tscn
+@@ -0,0 +1,4 @@
++[gd_scene load_steps=2 format=3]
++[ext_resource type="Script" path="res://QA/WeituoCombatNodesProbe.cs" id="1"]
++[node name="WeituoCombatNodesProbe" type="Node3D"]
++script = ExtResource("1")
+--- /dev/null
++++ b/client/QA/WeituoLiveProbe.cs
+@@ -0,0 +1,50 @@
++using Godot;
++using Jianxia2.Client.Business;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++namespace Jianxia2.Client.QA;
++
++// Only this explicit QA scene drives the real normal BusinessMain controller.
++public partial class WeituoLiveProbe : Node
++{
++    private BusinessMain? _main;
++    public override void _Process(double delta)=>_main?.ObserveWeituoLiveDispatch();
++    public override async void _Ready()
++    {
++        ProcessPriority=-1000;
++        string output=OS.GetEnvironment("WEITUO_LIVE_OUTPUT"),hostOutput=OS.GetEnvironment("COMBAT_TEST_LIVE_HOST_OUTPUT");
++        bool owned=false;int exit=1;
++        try
++        {
++            if(!Path.IsPathFullyQualified(output)||!Path.IsPathFullyQualified(hostOutput)||!File.Exists(Path.Combine(hostOutput,"ready.json")))
++                throw new InvalidDataException("absolute_output_and_live_host_required");
++            Directory.CreateDirectory(output);if(Directory.EnumerateFileSystemEntries(output).Any())throw new InvalidDataException("fresh_output_required");owned=true;
++            _main=new BusinessMain();AddChild(_main);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
++            exit=await _main.RunWeituoLiveProbe();
++        }
++        catch(Exception e)
++        {
++            if(owned&&!File.Exists(Path.Combine(output,"RESULT.json")))File.WriteAllText(Path.Combine(output,"RESULT.json"),JsonSerializer.Serialize(new{schema="gs38-live-result-v1",status="FAIL",error=e.GetType().Name,phase="entry"}));
++        }
++        finally
++        {
++            SkillBatchOwnedCleanup.Evidence? cleanup=null;
++            if(_main is not null){var main=_main;_main=null;cleanup=await SkillBatchOwnedCleanup.Run(this,main);if(!cleanup.Passed)exit=1;}
++            if(owned)
++            {
++                try
++                {
++                    string file=Path.Combine(output,"RESULT.json");var result=JsonNode.Parse(File.ReadAllText(file))!.AsObject();
++                    if(exit!=0)result["status"]="FAIL";
++                    result["cleanupComplete"]=cleanup?.Passed==true;result["cleanupEvidence"]=JsonSerializer.SerializeToNode(cleanup);
++                    File.WriteAllText(file,result.ToJsonString(new JsonSerializerOptions{WriteIndented=true}));
++                    // The host cold-validation is only requested after successful
++                    // normal return/logout plus complete native-owner cleanup.
++                    if(exit==0)File.WriteAllText(Path.Combine(hostOutput,"stop.request"),"complete\n");
++                }
++                catch{exit=1;}
++            }
++            GD.Print("WEITUO_LIVE "+(exit==0?"PASS":"FAIL"));GetTree().Quit(exit);
++        }
++    }
++}
+--- /dev/null
++++ b/client/QA/WeituoLiveProbe.tscn
+@@ -0,0 +1,4 @@
++[gd_scene load_steps=2 format=3]
++[ext_resource type="Script" path="res://QA/WeituoLiveProbe.cs" id="1"]
++[node name="WeituoLiveProbe" type="Node"]
++script = ExtResource("1")
+--- /dev/null
++++ b/client/QA/WeituoLiveWitness.cs
+@@ -0,0 +1,153 @@
++using Godot;
++using Jianxia2.Client.Business;
++using Jianxia2.Client.World;
++using Jianxia2.Client.SkillVisual;
++using Jianxia2.Client.SkillVisual.Weituo;
++namespace Jianxia2.Client.QA;
++
++// Read-only observations on the actual receipt-owned production nodes. Never
++// calls Begin/Play/Advance/Retire on any visual, actor, receipt or saved state.
++internal partial class WeituoLiveWitness : Node
++{
++    private AdventureView _view=null!;private ActorView _caster=null!,_target=null!;
++    private Func<bool> _canonicalChanged=null!;
++    private WeituoUnityVisuals? _module;private WeituoSourceAnimation? _animation;
++    private WeituoReadyEffect? _ready;private WeituoMeshImpact? _hit;private AudioStreamPlayer? _sound;
++    private readonly List<object> _frames=[],_events=[];private readonly List<Action> _detach=[];
++    private readonly HashSet<ulong> _playingSounds=[];
++    private long _priorOwner;private bool _started,_detached,_downStarted,_animationNatural,_readyNatural,_hitNatural,_soundFinished;
++    private ulong _downTicks;
++    private int _baseImpact,_baseHurt,_baseDeath,_baseDamageText,_baseMissText,_baseSound;
++    internal string? Failure {get;private set;}
++    internal bool PreCastObserved {get;private set;}
++    internal bool NoEarlyFeedback {get;private set;}=true;
++    internal bool CanonicalBeforeFeedback {get;private set;}=true;
++    internal bool ReadyBeforeCast {get;private set;}
++    internal bool Animation123BeforeCast {get;private set;}
++    internal bool FeedbackDueObserved {get;private set;}
++    internal bool HitStartedAfterCast {get;private set;}
++    internal int HitLayers {get;private set;}
++    internal int SoundStarts=>_playingSounds.Count;
++    internal bool Complete=>Failure is null&&Valid(_module)&&_module!.CastOwner>_priorOwner&&
++        !_module.Active&&_module.ActiveNodeCount==0&&_animationNatural&&_readyNatural&&
++        FeedbackDueObserved&&(_hit is null||_hitNatural&&_soundFinished);
++    private static bool Exists(GodotObject? n)=>n is not null&&GodotObject.IsInstanceValid(n);
++    private static bool Valid(Node? n)=>Exists(n)&&!n!.IsQueuedForDeletion()&&n.IsInsideTree();
++    private static IEnumerable<Node> Nodes(Node n){yield return n;foreach(var c in n.GetChildren())foreach(var x in Nodes(c))yield return x;}
++    private static Vector3 V(System.Numerics.Vector3 v)=>new(v.X,v.Y,v.Z);
++    private static Quaternion Q(System.Numerics.Quaternion q)=>new(q.X,q.Y,q.Z,q.W);
++    internal void Begin(AdventureView view,ActorView caster,ActorView target,Func<bool> canonicalChanged)
++    {
++        if(_started||!IsInsideTree()||!Valid(view)||!Valid(caster)||!Valid(target))throw new InvalidDataException("weituo_observer_context");
++        _view=view;_caster=caster;_target=target;_canonicalChanged=canonicalChanged;_started=true;
++        var adapter=view.QaVisualAdapter;
++        if(adapter is not null)
++        {
++            _module=Nodes(adapter).OfType<WeituoUnityVisuals>().SingleOrDefault();_priorOwner=_module?.CastOwner??0;
++            _baseImpact=adapter.ImpactCount;_baseHurt=adapter.HurtCount;_baseDeath=adapter.DeathCount;
++            _baseDamageText=adapter.DamageTextCount;_baseMissText=adapter.MissTextCount;_baseSound=adapter.HitSoundCount;
++        }
++        ProcessPriority=100;GetTree().NodeAdded+=NodeAdded;SetProcess(true);
++    }
++    internal void MarkPhysicalDown()
++    {if(_downStarted)throw new InvalidOperationException("weituo_second_down_same_cast");_downStarted=true;_downTicks=Time.GetTicksMsec();}
++    private void Event(string kind,object? details=null)
++    {
++        if(_events.Count>=32){Failure??="weituo_event_observation_limit";return;}
++        _events.Add(new{kind,ticks=Time.GetTicksMsec(),frame=Engine.GetProcessFrames(),moduleAge=Valid(_module)?_module!.Age:(double?)null,details});
++    }
++    private void NodeAdded(Node node)
++    {
++        if(!_started||_detached||!_downStarted)return;
++        try
++        {
++            if(node is WeituoUnityVisuals module&&node.GetParent() is CombatTestVisualAdapter adapter&&ReferenceEquals(adapter,_view.QaVisualAdapter))
++            {_module=module;Event("module_added");}
++            if(node is WeituoSourceAnimation animation&&ReferenceEquals(node.GetParent(),_caster))
++            {
++                if(_animation is not null){Failure??="second_sampler_one_cast";return;}_animation=animation;
++                Action exit=()=>{_animationNatural=animation.Completed&&animation.Age==1;Event("animation_exit",new{animation.Age,animation.Completed});};
++                animation.TreeExiting+=exit;_detach.Add(()=>{if(Exists(animation))animation.TreeExiting-=exit;});
++                Event("original_animation_added");
++            }
++            if(node is WeituoReadyEffect ready&&ReferenceEquals(node.GetParent(),_module))
++            {
++                if(_ready is not null){Failure??="second_ready_one_cast";return;}_ready=ready;
++                Action exit=()=>{_readyNatural=ready.Finished&&ready.Age>=1.5;Event("ready_exit",new{ready.Age,ready.Finished});};
++                ready.TreeExiting+=exit;_detach.Add(()=>{if(Exists(ready))ready.TreeExiting-=exit;});Event("original_ready_added");
++            }
++            if(node is WeituoMeshImpact hit&&(ReferenceEquals(node.GetParent(),_module)||_target.IsAncestorOf(hit)))
++            {
++                if(ReferenceEquals(_hit,hit))return;
++                if(_hit is not null){Failure??="second_hit_one_cast";return;}_hit=hit;
++                HitStartedAfterCast=Valid(_module)&&_module!.CastDue&&_module.Age>=.166-1e-12;
++                Action exit=()=>{if(!hit.Finished)return;_hitNatural=hit.Age>=1.5;Event("hit_exit",new{hit.Age,hit.Finished});};
++                hit.TreeExiting+=exit;_detach.Add(()=>{if(Exists(hit))hit.TreeExiting-=exit;});Event("original_hit_added");
++            }
++            if(node is AudioStreamPlayer sound&&ReferenceEquals(node.GetParent(),_module))
++            {
++                if(_sound is not null){Failure??="second_wtq_one_cast";return;}_sound=sound;
++                Action finished=()=>{_soundFinished=true;Event("wtq_finished");};sound.Finished+=finished;
++                _detach.Add(()=>{if(Exists(sound))sound.Finished-=finished;});Event("wtq_node_added");
++            }
++        }
++        catch(Exception e){Failure??="node_observation_"+e.GetType().Name;}
++    }
++    public override void _Process(double delta)
++    {
++        if(!_started||_detached||!_downStarted||Failure is not null)return;
++        Capture("frame");if(Time.GetTicksMsec()-_downTicks>8000&&!Complete)Failure??="natural_observation_timeout8s";
++    }
++    internal void Capture(string moment)
++    {
++        if(!_started||_detached||!_downStarted)return;
++        if(_frames.Count>=2048){Failure??="frame_observation_limit";return;}
++        try
++        {
++            var adapter=_view.QaVisualAdapter;var module=_module;
++            if(!Valid(module)||module!.CastOwner<=_priorOwner)return;
++            double age=module.Age;bool pending=adapter?.WeituoFeedbackPending==true;
++            bool originalPose=false;double maxPosition=0,maxRotation=0,maxScale=0;int paths=0;
++            if(Valid(_animation)&&_animation!.Data is{} data&&!_animation.Finished)
++            {
++                double time=Math.Min(_animation.Age,WeituoSourceData.KeyExtent);originalPose=_animation.BoundTrackCount==123;
++                foreach(var group in data.Tracks.GroupBy(t=>t.Path))
++                {
++                    var pose=_animation.ReadBoundPose(group.Key);if(pose is null){originalPose=false;continue;}paths++;
++                    maxPosition=Math.Max(maxPosition,pose.Position.DistanceTo(V(WeituoSourceData.Reflect(group.Single(t=>t.Kind=="Position").Vector(time)))));
++                    maxRotation=Math.Max(maxRotation,1-Math.Abs(pose.Rotation.Dot(Q(group.Single(t=>t.Kind=="Rotation").Rotation(time)))));
++                    maxScale=Math.Max(maxScale,pose.Scale.DistanceTo(V(group.Single(t=>t.Kind=="Scale").Vector(time))));
++                }
++                originalPose&=paths==41&&maxPosition<.0001&&maxRotation<.0001&&maxScale<.0001;
++            }
++            bool readyMesh=Valid(_ready)&&_ready!.ParticleVisible&&_ready.ParticleForInspection?.Mesh is ArrayMesh mesh&&mesh.GetSurfaceCount()==1&&mesh.SurfaceGetArrayLen(0)==48&&mesh.SurfaceGetArrayIndexLen(0)==117;
++            if(age<.166&&pending)
++            {
++                PreCastObserved=true;CanonicalBeforeFeedback&=_canonicalChanged();ReadyBeforeCast|=readyMesh;Animation123BeforeCast|=originalPose;
++                NoEarlyFeedback&=adapter!.ImpactCount==_baseImpact&&adapter.HurtCount==_baseHurt&&adapter.DeathCount==_baseDeath&&
++                    adapter.DamageTextCount==_baseDamageText&&adapter.MissTextCount==_baseMissText&&adapter.HitSoundCount==_baseSound&&_hit is null&&_sound is null;
++            }
++            if(age>=.166-1e-12&&module.CastDue&&!pending)FeedbackDueObserved=true;
++            if(Valid(_hit))
++            {
++                var displays=_hit!.DisplaysForInspection.ToArray();
++                if(_hit.AllocatedParticleCount==7&&displays.Select(d=>d.Layer).Order().SequenceEqual(Enumerable.Range(1,7))&&
++                    displays.All(d=>Valid(d.Node)&&d.Node.Mesh is ArrayMesh&&d.Node.MaterialOverride==d.Material))HitLayers=7;
++            }
++            if(Valid(_sound)&&_sound!.Playing&&_sound.Stream is AudioStreamOggVorbis)_playingSounds.Add(_sound.GetInstanceId());
++            _frames.Add(new{moment,frame=Engine.GetProcessFrames(),ticks=Time.GetTicksMsec(),age,module.CastDue,module.Active,module.ActiveNodeCount,pending,
++                canonicalChanged=_canonicalChanged(),originalPose,paths,maxPosition,maxRotation,maxScale,readyMesh,
++                animationAge=Exists(_animation)?_animation!.Age:(double?)null,readyAge=Exists(_ready)?_ready!.Age:(double?)null,
++                hitAge=Exists(_hit)?_hit!.Age:(double?)null,hitLayers=HitLayers,hitVisible=Valid(_hit)?_hit!.VisibleCount:0,
++                impact=adapter!.ImpactCount-_baseImpact,hurt=adapter.HurtCount-_baseHurt,death=adapter.DeathCount-_baseDeath,
++                damageText=adapter.DamageTextCount-_baseDamageText,missText=adapter.MissTextCount-_baseMissText,
++                sounds=adapter.HitSoundCount-_baseSound,soundPlaying=Valid(_sound)&&_sound!.Playing,module.Diagnostic});
++        }
++        catch(Exception e){Failure??="frame_observation_"+e.GetType().Name;}
++    }
++    internal object Evidence()=>new{complete=Complete,Failure,PreCastObserved,NoEarlyFeedback,CanonicalBeforeFeedback,ReadyBeforeCast,Animation123BeforeCast,
++        FeedbackDueObserved,HitStartedAfterCast,HitLayers,SoundStarts,animationNatural=_animationNatural,readyNatural=_readyNatural,hitNatural=_hitNatural,soundFinished=_soundFinished,
++        frames=_frames,events=_events,manualAdvance=false,pixelsReviewed=false,audibilityTested=false};
++    internal void Detach(){if(_detached)return;_detached=true;SetProcess(false);if(_started)GetTree().NodeAdded-=NodeAdded;foreach(var detach in _detach)detach();_detach.Clear();}
++    public override void _ExitTree()=>Detach();
++}
+--- /dev/null
++++ b/client/QA/WeituoSchedulingChecks.cs
+@@ -0,0 +1,261 @@
++using Godot;
++using System.Security.Cryptography;
++using System.Text;
++using Jianxia2.Shared;
++using Jianxia2.Client.Business;
++using Jianxia2.Client.SkillVisual;
++using Jianxia2.Client.SkillVisual.Weituo;
++using Jianxia2.Client.SkillVisual.Zhanmo;
++using Jianxia2.Client.World;
++
++namespace Jianxia2.Client.QA;
++
++// Explicitly synthetic protocol negatives, separate from the real TCP/UI probe.
++// All receipts enter the production five-argument learned-context consumer.
++internal static class WeituoSchedulingChecks
++{
++    internal static IReadOnlyList<string> Run(Node3D root)
++    {
++        var checks = new List<string>();
++        void Check(bool yes, string label) { if (!yes) throw new InvalidDataException("weituo_schedule:" + label); checks.Add(label); GD.Print("PASS WEITUO_SCHEDULE " + label); }
++        static IEnumerable<Node> Nodes(Node node) { yield return node; foreach (var child in node.GetChildren()) foreach (var n in Nodes(child)) yield return n; }
++        static Vector3 V(System.Numerics.Vector3 v) => new(v.X, v.Y, v.Z);
++        static Quaternion Q(System.Numerics.Quaternion q) => new(q.X, q.Y, q.Z, q.W);
++        foreach (long id in new long[] { 105001, 105004 })
++        {
++            var f = new Fixture(root);
++            try
++            {
++                var (q, r, b) = f.Receipt(id, lethal: true);
++                var target = f.Target(id);
++                var result = f.Adapter.Play(b, f.Caster, 1, target, 1); f.Apply(r.State!);
++                Check(result.CastPlayed && result.FeedbackDeferred && b.SourceClientSkillId == 11072, id + "_learned_saved_source38_to11072");
++                Check(Nodes(f.Scene).OfType<ActorView>().Count() == 3, id + "_uses_existing_actor_instances_no_preview_clone");
++                var animation = Nodes(f.Caster).OfType<WeituoSourceAnimation>().Single(x => !x.Finished);
++                var ready = Nodes(f.Adapter).OfType<WeituoReadyEffect>().Single(x => !x.Finished);
++                Check(animation.BoundTrackCount == 123 && animation.Data!.Tracks.Select(t => t.Path).Distinct().Count() == 41 &&
++                    ready.ParticleForInspection?.Mesh is ArrayMesh rm && rm.SurfaceGetArrayLen(0) == 48 && rm.SurfaceGetArrayIndexLen(0) == 117,
++                    id + "_real123tracks41bones_ready48vertices117indices");
++                Check(f.Held(id) && !target.Dead && f.State.Combat!.Monsters.Single(x => x.EntityId == id).Hp == 0, id + "_canonical_death_saved_native_pose_held");
++                Check(f.Adapter.ImpactCount == 0 && f.Adapter.HitSoundCount == 0 && f.Adapter.DeathCount == 0, id + "_ready_does_not_invent_hit_or_sound");
++                Check(!f.Adapter.Play(b, f.Caster, 1, target, 1).CastPlayed && f.Adapter.WeituoFeedbackPending, id + "_duplicate_does_not_retire_pending_owner");
++                f.Adapter.Advance(.165);
++                Check(f.Completed.Count == 0 && f.Held(id) && !target.Dead, id + "_no_feedback_before166ms");
++                foreach (var tracks in animation.Data!.Tracks.GroupBy(t => t.Path))
++                {
++                    var pose = animation.ReadBoundPose(tracks.Key) ?? throw new InvalidDataException("weituo_pose_missing");
++                    Check(pose.Position.DistanceTo(V(WeituoSourceData.Reflect(tracks.Single(t => t.Kind == "Position").Vector(.165)))) < .0001f &&
++                        pose.Scale.DistanceTo(V(tracks.Single(t => t.Kind == "Scale").Vector(.165))) < .0001f &&
++                        Math.Abs(pose.Rotation.Dot(Q(tracks.Single(t => t.Kind == "Rotation").Rotation(.165)))) > .9999,
++                        id + "_original_hermite_pose_" + tracks.Key);
++                }
++                Check(ready.GlobalBasis.IsEqualApprox(Basis.Identity) && ready.ParticleVisible, id + "_ready_world_identity_before_cast");
++                f.Adapter.Advance(.001);
++                Check(f.Completed.Count == 1 && !f.Completed[0].FeedbackDeferred && f.Completed[0].ImpactPlayed, id + "_single_damage_hurt_at166ms");
++                Check(f.Adapter.ImpactCount == 1 && f.Adapter.HitSoundCount == 1 && f.Adapter.DeathCount == 1 && target.Dead && !f.Held(id), id + "_one_hit_wtq_and_death_after_anchor_binding");
++                var hit = Nodes(target).OfType<WeituoMeshImpact>().Single(x => !x.Finished);
++                var socket = target.ResolveSourceSocket(WeituoHitSourceData.HitSocket)!;
++                Check(hit.AllocatedParticleCount == 7 && ReferenceEquals(hit.SocketForInspection, socket) &&
++                    hit.GetParent() == socket && hit.Position == Vector3.Zero && hit.GlobalBasis.IsEqualApprox(Basis.Identity) &&
++                    socket.Position.DistanceTo(id == 105004 ? Vector3.Zero : new Vector3(0, .0076f, -.0255f)) < .00001f,
++                    id + "_seven_real_hit_layers_exact_original_anchor_world_identity");
++                Check(hit.DisplaysForInspection.All(p => p.Node.Mesh is ArrayMesh m && m.GetSurfaceCount() == 1 &&
++                    new[] { 16, 24, 66 }.Contains(m.SurfaceGetArrayLen(0))) &&
++                    Nodes(f.Adapter).OfType<AudioStreamPlayer>().Any(a => a.Playing && a.Stream is AudioStreamOggVorbis && a.Stream.GetLength() > 0),
++                    id + "_original_hit_meshes_and_decoded_wtq_playback_node");
++                f.Adapter.Advance(.2);
++                Check(f.Adapter.ImpactCount == 1 && f.Adapter.HitSoundCount == 1 && f.Completed.Count == 1, id + "_no_invented200ms_second_hit");
++                f.Adapter.Advance(2);
++                Check(f.Adapter.ActiveVisualCount == 0 && f.Adapter.ChantCount == 1, id + "_original_visual_tail_finishes");
++                Check(!f.Consumer.TryConsume(f.Binding, r with { WasReplay = true }, q, f.Context(q.SkillId), out _), id + "_saved_replay_never_replays");
++            }
++            finally { f.Dispose(); }
++        }
++        foreach (string kind in new[] { "miss", "unsaved", "replay", "unlearned", "old-generation", "wrong-source", "female", "already-dead" })
++        {
++            var f = new Fixture(root, female: kind == "female");
++            try
++            {
++                var (q, r) = f.Reply(105004, miss: kind == "miss");
++                var context = f.Context(38);
++                if (kind == "unsaved") r = r with { Saved = false };
++                if (kind == "replay") r = r with { WasReplay = true };
++                if (kind == "unlearned") context = null;
++                if (kind == "old-generation") q = q with { TargetGeneration = 2 };
++                if (kind == "already-dead")
++                {
++                    f.Caster.UpdateState(Vector3.Zero, false, true, true);
++                    f.Target(105004).PlayActiveSkillReaction("death");
++                }
++                bool admitted = f.Consumer.TryConsume(f.Binding, r, q, context, out var b);
++                if (kind is "unsaved" or "replay" or "unlearned" or "old-generation")
++                { Check(!admitted, kind + "_strict_receipt_rejected"); continue; }
++                Check(admitted, kind + "_saved_receipt_identity_admitted");
++                if (kind == "wrong-source") b = b with { SourceClientSkillId = 11073 };
++                var v = f.Adapter.Play(b, f.Caster, 1, f.Target(105004), 1);
++                if (kind == "miss")
++                {
++                    Check(v.CastPlayed && v.FeedbackDeferred, "miss_chant_ready_still_presented");
++                    f.Adapter.Advance(.166);
++                    Check(f.Completed.Count == 1 && !f.Completed[0].ImpactPlayed && f.Adapter.ImpactCount == 0 && f.Adapter.HitSoundCount == 0 && f.Adapter.HurtCount == 0 && f.Adapter.DeathCount == 0, "miss_never_fabricates_hit_hurt_or_wtq");
++                }
++                else Check(!v.CastPlayed && !v.ImpactPlayed && f.Adapter.HitSoundCount == 0, kind + "_source_visual_fails_closed");
++            }
++            finally { f.Dispose(); }
++        }
++        {
++            var f = new Fixture(root);
++            try
++            {
++                var (q, r) = f.Reply(105004, playerDeath: true);
++                Check(f.Consumer.TryConsume(f.Binding, r, q, f.Context(38), out var b), "terminal_caster_strict_saved_receipt");
++                var v = f.Adapter.Play(b, f.Caster, 1, f.Target(105004), 1);
++                Check(v.CastPlayed && v.CasterCastRetired && !v.FeedbackDeferred && f.Adapter.CasterDeathRetireCount == 1 &&
++                    !f.Adapter.WeituoFeedbackPending && f.Adapter.ActiveVisualCount == 0 && f.Adapter.HurtCount == 1,
++                    "same_receipt_player_death_retires_chant_ready_and_reconciles_target");
++                f.Adapter.Advance(2);
++                Check(f.Adapter.ImpactCount == 0 && f.Adapter.HitSoundCount == 0, "terminal_caster_does_not_emit_late_hit");
++            }
++            finally { f.Dispose(); }
++        }
++        foreach (string kind in new[] { "new-cast", "target-generation", "post-hit-generation", "map-retirement", "caster-death", "target-exit" })
++        {
++            var f = new Fixture(root);
++            try
++            {
++                var (_, r1, b1) = f.Receipt(105004, lethal: true);
++                f.Adapter.Play(b1, f.Caster, 1, f.Target(105004), 1); f.Apply(r1.State!);
++                Check(f.Held(105004), kind + "_pending_life_hold_started");
++                if (kind == "new-cast")
++                {
++                    var (_, r2, b2) = f.Receipt(105001, lethal: true);
++                    f.Adapter.Play(b2, f.Caster, 1, f.Target(105001), 1); f.Apply(r2.State!);
++                    Check(f.Cancelled == 1 && f.Completed.Count == 0 && f.Target(105004).Dead && f.Held(105001), "supersession_reconciles_old_death_without_early_impact");
++                    f.Adapter.Advance(.166);
++                    Check(f.Completed.Count == 1 && f.Completed[0].Receipt.TargetId == 105001 && f.Adapter.ImpactCount == 1 && f.Adapter.HitSoundCount == 1, "only_new_owner_emits_one_actual_hit");
++                }
++                else
++                {
++                    if (kind == "post-hit-generation") f.Adapter.Advance(.166);
++                    int impact = f.Adapter.ImpactCount, sound = f.Adapter.HitSoundCount;
++                    if (kind is "target-generation" or "post-hit-generation") f.Adapter.RetireTarget(105004, 1);
++                    else if (kind == "map-retirement") f.Adapter.Invalidate();
++                    else if (kind == "caster-death") { f.Caster.PlayActiveSkillReaction("death"); f.Adapter.Advance(0); }
++                    else { var target = f.Target(105004); f.Scene.RemoveChild(target); f.Scene.AddChild(target); }
++                    Check(!f.Adapter.WeituoFeedbackPending && f.Adapter.ActiveVisualCount == 0, kind + "_clears_ready_hit_audio_and_pending");
++                    f.Adapter.Advance(2);
++                    Check(f.Adapter.ImpactCount == impact && f.Adapter.HitSoundCount == sound, kind + "_retired_owner_never_emits_late_hit");
++                }
++            }
++            finally { f.Dispose(); }
++        }
++        // Independent controllers share the same actual actor, not the adapter's
++        // usual Flush shortcut. Replaced sampler ownership must cancel old clocks.
++        foreach (bool zhanmoFirst in new[] { true, false })
++        {
++            var f = new Fixture(root);
++            var z = new ZhanmoUnityVisuals(); var w = new WeituoUnityVisuals();
++            f.Scene.AddChild(z); f.Scene.AddChild(w);
++            string prefix = zhanmoFirst ? "cross_wrapper24_to38" : "cross_wrapper38_to24";
++            int oldCast = 0, retired = 0, nextCast = 0;
++            try
++            {
++                Check(zhanmoFirst ? z.Begin(1, f.Caster, f.Target(105004), _ => oldCast++, _ => retired++) :
++                    w.Begin(1, f.Caster, f.Target(105004), _ => oldCast++, _ => retired++), prefix + "_first_owner_started");
++                if (zhanmoFirst) z.Advance(1, .1); else w.Advance(1, .1);
++                Check(zhanmoFirst ? w.Begin(1, f.Caster, f.Target(105004), _ => nextCast++, _ => { }) :
++                    z.Begin(1, f.Caster, f.Target(105004), _ => nextCast++, _ => { }), prefix + "_new_controller_takes_same_actor_lease");
++                if (zhanmoFirst) { z.Advance(1, .7); z.Advance(1, 2); } else { w.Advance(1, .7); w.Advance(1, 2); }
++                Check(retired == 1 && oldCast == 0 && (zhanmoFirst ? !z.Active && z.ActiveNodeCount == 0 : !w.Active && w.ActiveNodeCount == 0),
++                    prefix + "_retired_once_without_old_cast_callback");
++                if (zhanmoFirst) w.Advance(1, .166); else z.Advance(1, .666);
++                Check(nextCast == 1 && oldCast == 0, prefix + "_only_new_controller_reaches_own_cast");
++            }
++            finally { z.Retire(1); w.Retire(1); f.Dispose(); }
++        }
++        foreach (bool zhanmo in new[] { true, false })
++        {
++            var f = new Fixture(root);
++            var z = new ZhanmoUnityVisuals(); var w = new WeituoUnityVisuals();
++            f.Scene.AddChild(z); f.Scene.AddChild(w);
++            string prefix = zhanmo ? "coarse_natural24" : "coarse_natural38";
++            int casts = 0, retired = 0;
++            try
++            {
++                Check(zhanmo ? z.Begin(1, f.Caster, f.Target(105004), _ => casts++, _ => retired++) :
++                    w.Begin(1, f.Caster, f.Target(105004), _ => casts++, _ => retired++), prefix + "_owner_started");
++                if (zhanmo) z.Advance(1, 1.1); else w.Advance(1, 1.1);
++                Check(casts == 1 && retired == 0 && (zhanmo ? z.CastDue : w.CastDue), prefix + "_crosses_cast_and_natural_clip_end_without_cancellation");
++                if (zhanmo) z.Advance(1, .1); else w.Advance(1, .1);
++                Check(casts == 1 && retired == 0, prefix + "_natural_tail_does_not_replay_or_retire_early");
++            }
++            finally { z.Retire(1); w.Retire(1); f.Dispose(); }
++        }
++        return checks;
++    }
++
++    private sealed class Fixture : IDisposable
++    {
++        internal readonly CombatTestViewBinding Binding = WenshuReceiptFixture.binding;
++        internal readonly CombatTestVisualReceipts Consumer = new();
++        private readonly CombatTestMonsterProjection _projection = new();
++        internal readonly Node3D Scene = new();
++        internal readonly CombatTestVisualAdapter Adapter = new() { AutomaticAdvance = false };
++        internal readonly ActorView Caster;
++        private readonly Dictionary<long, ActorView> _targets = new();
++        internal readonly List<CombatTestVisualResult> Completed = [];
++        internal int Cancelled;
++        private int _operation;
++        internal CombatTestState State;
++        private readonly CombatTestLearnedExecutionSkill[] _skills = [new(38, 1, 1, true, false, "test-proxy-single-impact", 1, 11072)];
++        internal Fixture(Node3D root, bool female = false)
++        {
++            root.AddChild(Scene);
++            State = WenshuReceiptFixture.baseline with {
++                EquippedWeaponType = 0, LearnedSkillCount = 1, SkillCatalogSha256 = new string('d', 64),
++                LearnedSkillsSha256 = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("38:1"))).ToLowerInvariant() };
++            if (!Consumer.Bind(Binding) || !Consumer.ObserveSnapshot(Binding, State) || !_projection.Bind(Binding) || !_projection.TryApply(Binding, State))
++                throw new InvalidDataException("weituo_fixture_baseline");
++            ActorView Actor(uint id, string model)
++            { var a = new ActorView(); Scene.AddChild(a); a.Initialize(id, "", model, Colors.White, true); a.UpdateState(Vector3.Zero, false, false, true); return a; }
++            Caster = Actor(Binding.CharacterId, female ? "res://assets/characters/player_unity_10212.gltf" : TrainingAssets.Model);
++            foreach (var m in State.Combat!.Monsters.Where(m => m.EntityId is 105001 or 105004))
++                _targets.Add(m.EntityId, Actor((uint)m.EntityId, "res://assets/characters/" + m.ModelResource + ".gltf"));
++            Scene.AddChild(Adapter);
++            if (!Adapter.Activate(Binding, State.Combat.Epoch)) throw new InvalidDataException("weituo_fixture_adapter");
++            Adapter.DeferredPresentationCompleted += r => { if (r.Diagnostic.StartsWith("weituo_new_default_cast_point;", StringComparison.Ordinal)) Completed.Add(r); else Cancelled++; };
++            Adapter.PresentationHoldChanged += () => {
++                foreach (var (id, actor) in _targets)
++                { var m = _projection.Frame!.Monsters.Single(x => x.EntityId == id); if (!Adapter.HoldsWeituoLife(_projection.Frame, m, actor) && actor.IsInsideTree()) actor.ReconcileActiveSkillLife(!m.Alive); }
++            };
++        }
++        internal ActorView Target(long id) => _targets[id];
++        internal bool Held(long id) => Adapter.HoldsWeituoLife(_projection.Frame!, _projection.Frame!.Monsters.Single(m => m.EntityId == id), Target(id));
++        internal void Apply(CombatTestState state) { State = state; if (!_projection.TryApply(Binding, state)) throw new InvalidDataException("weituo_fixture_projection"); }
++        internal CombatTestLearnedExecutionContext? Context(int id) => CombatTestLearnedExecutionContext.Capture(State, Binding.MovementSession, _skills, id);
++        internal (CombatTestActionRequest, CombatTestReply, CombatTestVisualBatch) Receipt(long id, bool lethal = false)
++        { var (q, r) = Reply(id, lethal: lethal); if (!Consumer.TryConsume(Binding, r, q, Context(38), out var b)) throw new InvalidDataException("weituo_fixture_receipt:" + Consumer.Diagnostic); return (q, r, b); }
++        internal (CombatTestActionRequest, CombatTestReply) Reply(long id, bool lethal = false, bool miss = false, bool playerDeath = false)
++        {
++            var old = State; var target = old.Combat!.Monsters.Single(m => m.EntityId == id);
++            string op = (++_operation).ToString("x32");
++            var q = WenshuReceiptFixture.Command(38) with { RequestId = op, OperationId = op, TargetId = id,
++                ExpectedActorRevision = old.ActorRevision, ExpectedPlayerRevision = old.PlayerRevision, ExpectedTestRevision = old.Revision, ExpectedTargetRevision = target.Revision };
++            int hp = miss ? target.Hp : lethal ? 0 : Math.Max(1, target.Hp - 25);
++            int playerHp = playerDeath ? 0 : old.Hp;
++            var ev = new List<CombatTestCombatEvent>();
++            void Add(string kind, int damage, int before, int after) => ev.Add(new(old.Combat.LastEventId + ev.Count + 1,
++                op, kind, 38, 1, id, target.Generation, damage, before, after, old.Hp, old.Hp, old.Mana, old.Mana - 1, 1000));
++            Add("Cast", 0, target.Hp, target.Hp); Add(miss ? "Miss" : "Damage", target.Hp - hp, target.Hp, hp);
++            if (!miss) Add("Hurt", 0, hp, hp); if (hp == 0) Add("Death", 0, 0, 0);
++            if (playerDeath) ev.Add(new(old.Combat.LastEventId + ev.Count + 1, op, "PlayerDeath", 38, 1, id, target.Generation,
++                old.Hp, hp, hp, old.Hp, 0, old.Mana, old.Mana - 1, 1000));
++            ev.Add(new(old.Combat.LastEventId + ev.Count + 1, op, "Completed", 38, 1, id, target.Generation,
++                0, hp, hp, playerHp, playerHp, old.Mana, old.Mana - 1, 1000));
++            var after = old with { Revision = old.Revision + 1, ActorRevision = old.ActorRevision + 1, PlayerRevision = old.PlayerRevision + 1, Mana = old.Mana - 1, Hp = playerHp,
++                Combat = old.Combat with { Monsters = old.Combat.Monsters.Select(m => m.EntityId == id ? m with { Hp = hp, Revision = m.Revision + 1, Lifecycle = hp == 0 ? "dead" : "alive" } : m).ToArray(), Events = ev, LastEventId = ev[^1].EventId } };
++            return (q, new CombatTestReply { RequestId = op, RequestOpcode = CombatTestOp.Command, Accepted = true, Saved = true, State = after });
++        }
++        public void Dispose() { Adapter.Invalidate(); Scene.QueueFree(); }
++    }
++}
+--- a/client/SkillVisual/ActorView.ActiveSkill.cs
++++ b/client/SkillVisual/ActorView.ActiveSkill.cs
+@@ -11,7 +11,7 @@
+         if (!dead) { if (Dead) UpdateState(DesiredPosition, false, false); return; }
+         string actual = TrainingClip("death");
+         double length = TrainingClipLength("death");
+-        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _trainingPlayback = false;
++        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop(); _trainingPlayback = false;
+         Dead = true; _moving = false; _actionTime = 999; _playing = "death";
+         _anim!.GetAnimation(actual).LoopMode = Animation.LoopModeEnum.None;
+         _anim.Stop(); _anim.Play(actual, 0); _anim.Advance(0); _anim.Seek(length, true); _anim.Pause();
+@@ -24,7 +24,7 @@
+         if (Dead && kind != "death") throw new InvalidDataException("active_skill_reaction_after_death");
+         double duration = TrainingClipLength(kind);
+         string actual = TrainingClip(kind);
+-        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop();
++        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
+         _trainingPlayback = false;
+         Dead = kind == "death";
+         _moving = false; _actionTime = Dead ? 999 : duration; _playing = kind;
+--- a/client/SkillVisual/ActorView.SkillVisual.cs
++++ b/client/SkillVisual/ActorView.SkillVisual.cs
+@@ -8,13 +8,13 @@
+ {
+     private LuohanSourceAnimation? _sourceSkillAnimation;
+     private JiayeSourceAnimation? _jiayeSkillAnimation;
+-    private bool SourceSkillHoldsAnimation => _sourceSkillAnimation is { Finished: false } && _playing == LuohanSourceData.ClipName || _jiayeSkillAnimation is { Finished: false } && _playing == JiayeSourceData.ClipName || WenshuHoldsAnimation || ZhanmoHoldsAnimation;
++    private bool SourceSkillHoldsAnimation => _sourceSkillAnimation is { Finished: false } && _playing == LuohanSourceData.ClipName || _jiayeSkillAnimation is { Finished: false } && _playing == JiayeSourceData.ClipName || WenshuHoldsAnimation || ZhanmoHoldsAnimation || WeituoHoldsAnimation;
+     internal bool BeginLuohanAnimation(LuohanSourceAnimation owner, LuohanSourceData data)
+     {
+         if (_anim is null || _model is null || _mounted || Dead || ModelPath != "res://assets/characters/player_unity_1011.gltf") return false;
+         if (!TrainingAssets.IsExactLoadedAvatar(_model)) return false;
+         owner.Bind(_anim, data); // Validate all 123 tracks before changing the existing animation.
+-        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop();
++        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
+         _sourceSkillAnimation = owner;
+         // New Chant takes ownership from any older training replay, but keeps its own hold.
+         // Later training playback may independently set _trainingPlayback; old Chant never clears it.
+@@ -34,7 +34,7 @@
+         if (_anim is null || _model is null || _mounted || Dead || ModelPath != "res://assets/characters/player_unity_1011.gltf") return false;
+         if (!TrainingAssets.IsExactLoadedAvatar(_model)) return false;
+         owner.Bind(_anim, data); // Validate all 123 tracks before changing the existing animation.
+-        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop();
++        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
+         _jiayeSkillAnimation = owner;
+         // New Chant takes ownership from any older training replay, but keeps its own hold.
+         // Later training playback may independently set _trainingPlayback; old Chant never clears it.
+--- /dev/null
++++ b/client/SkillVisual/ActorView.Weituo.cs
+@@ -0,0 +1,57 @@
++using Godot;
++using Jianxia2.Client.Business;
++using Jianxia2.Client.SkillVisual.Weituo;
++
++namespace Jianxia2.Client.World;
++
++public partial class ActorView
++{
++    private WeituoSourceAnimation? _weituoSkillAnimation;
++    private long _weituoOwnerHighWater, _weituoAllocatedOwnerHighWater, _weituoAttemptedOwnerHighWater;
++    private bool WeituoHoldsAnimation => _weituoSkillAnimation is { Finished: false } &&
++        _playing == WeituoSourceData.ClipName && !Dead;
++    private bool WeituoNativeRigAvailable => _anim is not null && GodotObject.IsInstanceValid(_anim) &&
++        !_anim.IsQueuedForDeletion() && _anim.IsInsideTree() && _model is not null && GodotObject.IsInstanceValid(_model) &&
++        !_model.IsQueuedForDeletion() && _model.IsInsideTree() && _model.GetParent() == _facing &&
++        IsAncestorOf(_model) && _model.IsAncestorOf(_anim);
++    private bool WeituoModelAvailable => GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion() && IsInsideTree() &&
++        NativePresentation && WeituoNativeRigAvailable && !_mounted && !Dead && ModelPath == TrainingAssets.Model &&
++        TrainingAssets.IsExactLoadedAvatar(_model!);
++
++    internal Node3D? ResolveWeituoReadyRoot() => WeituoModelAvailable ? _model : null;
++    // Lease ordinals belong to the actual native actor, never a restarted receipt/controller.
++    // A failed attempt is consumed; neither an older caller nor a detached sampler can revive it.
++    internal bool TryReserveWeituoAnimationOwner(out long token)
++    {
++        token = 0;
++        if (!WeituoModelAvailable) return false;
++        long latest = Math.Max(_weituoOwnerHighWater, _weituoAllocatedOwnerHighWater);
++        if (latest == long.MaxValue) return false;
++        token = latest + 1; _weituoAllocatedOwnerHighWater = token; return true;
++    }
++    internal bool OwnsWeituoAnimation(WeituoSourceAnimation owner, long token) =>
++        token == _weituoOwnerHighWater && ReferenceEquals(_weituoSkillAnimation, owner) &&
++        GodotObject.IsInstanceValid(owner) && !owner.IsQueuedForDeletion() && owner.IsInsideTree() && IsAncestorOf(owner) &&
++        !owner.Finished && WeituoModelAvailable && _playing == WeituoSourceData.ClipName;
++    internal bool BeginWeituoAnimation(WeituoSourceAnimation owner, WeituoSourceData data, long token)
++    {
++        if (token != _weituoAllocatedOwnerHighWater || token <= _weituoOwnerHighWater || token <= _weituoAttemptedOwnerHighWater) return false;
++        _weituoAttemptedOwnerHighWater = token;
++        if (!WeituoModelAvailable || !ReferenceEquals(owner.Data, data) || owner.Finished ||
++            !GodotObject.IsInstanceValid(owner) || owner.IsQueuedForDeletion() || !owner.IsInsideTree() || !IsAncestorOf(owner)) return false;
++        owner.Bind(_anim!, data); // All original123 channels validate before touching actor playback.
++        _weituoSkillAnimation?.Stop(); _zhanmoSkillAnimation?.Stop(); _wenshuSkillAnimation?.Stop();
++        _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop();
++        _weituoOwnerHighWater = token; _weituoSkillAnimation = owner;
++        _trainingPlayback = false; _actionTime = 0; _playing = WeituoSourceData.ClipName;
++        _anim!.Stop(); owner.Sample(0); return true;
++    }
++    internal void EndWeituoAnimation(WeituoSourceAnimation owner, long token)
++    {
++        if (token != _weituoOwnerHighWater || !ReferenceEquals(_weituoSkillAnimation, owner)) return;
++        _weituoSkillAnimation = null;
++        if (!GodotObject.IsInstanceValid(this) || IsQueuedForDeletion() || !IsInsideTree() || !WeituoNativeRigAvailable ||
++            _playing != WeituoSourceData.ClipName) return;
++        _playing = ""; Play(Dead ? "death" : _moving ? "run" : "idle");
++    }
++}
+--- a/client/SkillVisual/ActorView.Wenshu.cs
++++ b/client/SkillVisual/ActorView.Wenshu.cs
+@@ -36,7 +36,7 @@
+         if(!GodotObject.IsInstanceValid(this)||IsQueuedForDeletion()||!IsInsideTree()||
+             !WenshuNativeRigAvailable||_mounted||Dead||ModelPath!="res://assets/characters/player_unity_1011.gltf"||!TrainingAssets.IsExactLoadedAvatar(_model!))return false;
+         owner.Bind(_anim!,data); // No actor state changes until all original123 tracks bind.
+-        _wenshuSkillAnimation?.Stop();_sourceSkillAnimation?.Stop();_jiayeSkillAnimation?.Stop();
++        _wenshuSkillAnimation?.Stop();_sourceSkillAnimation?.Stop();_jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
+         _wenshuOwnerHighWater=token;_wenshuSkillAnimation=owner;
+         _trainingPlayback=false;_actionTime=0;_playing=WenshuSourceData.ClipName;
+         _anim!.Stop();owner.Sample(0);return true;
+--- a/client/SkillVisual/ActorView.Zhanmo.cs
++++ b/client/SkillVisual/ActorView.Zhanmo.cs
+@@ -62,7 +62,7 @@
+         if (!ZhanmoModelAvailable || ModelPath != data.ModelPath || !ReferenceEquals(owner.Data, data) || owner.Finished ||
+             !GodotObject.IsInstanceValid(owner) || owner.IsQueuedForDeletion() || !owner.IsInsideTree() || !IsAncestorOf(owner)) return false;
+         owner.Bind(_anim!, data); // All original123 channels validate before actor state changes.
+-        _zhanmoSkillAnimation?.Stop(); _wenshuSkillAnimation?.Stop(); _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop();
++        _zhanmoSkillAnimation?.Stop(); _wenshuSkillAnimation?.Stop(); _sourceSkillAnimation?.Stop(); _jiayeSkillAnimation?.Stop(); _weituoSkillAnimation?.Stop();
+         _zhanmoOwnerHighWater = token; _zhanmoSkillAnimation = owner;
+         _trainingPlayback = false; _actionTime = 0; _playing = data.ClipName;
+         _anim!.Stop(); owner.Sample(0);
+--- /dev/null
++++ b/client/SkillVisual/CombatTestVisualAdapter.Weituo.cs
+@@ -0,0 +1,121 @@
++using Godot;
++using Jianxia2.Client.Business;
++using Jianxia2.Client.World;
++using Jianxia2.Client.SkillVisual.Weituo;
++
++namespace Jianxia2.Client.SkillVisual;
++
++// NEW GS38 -> client11072 presentation join. The server remains an immediate
++// single-impact proxy; 166ms is the original table default used as a visual clock,
++// not an original network stage or proof of the original two-hit/chain rules.
++internal partial class CombatTestVisualAdapter
++{
++    private WeituoUnityVisuals? _weituo;
++    private PendingWeituo? _pendingWeituo;
++    private (long Id, int Generation)? _weituoTarget;
++    private sealed record PendingWeituo(long Owner, CombatTestVisualBatch Batch, ActorView Caster,
++        ActorView Target, int TargetGeneration, Node TargetParent, CombatTestVisualResult Initial);
++    internal bool WeituoFeedbackPending => _pendingWeituo is not null;
++    internal const string WeituoCoverage = "original_weituo_chant_ready_hit_damage_sound_go_unbound";
++
++    internal bool HoldsWeituoLife(CombatTestMonsterFrame frame, CombatTestMonsterPresentation monster, ActorView actor)
++    {
++        var p = _pendingWeituo;
++        return p is not null && p.Batch.TargetDied && !monster.Alive &&
++            _binding == frame.Binding && p.Batch.Binding == frame.Binding &&
++            _combatEpoch == frame.CombatEpoch && p.Batch.CombatEpoch == frame.CombatEpoch &&
++            frame.LastEventId >= p.Batch.LastEventId && p.Batch.TargetId == monster.EntityId &&
++            p.TargetGeneration == monster.Generation && ReferenceEquals(p.Target, actor) &&
++            actor.EntityId == monster.EntityId && actor.ModelPath == monster.ModelPath &&
++            Valid(actor) && actor.GetParent() == p.TargetParent && _weituo is { Active: true, CastDue: false } &&
++            _weituo.CastOwner == p.Owner;
++    }
++    private CombatTestVisualResult PlayWeituo(CombatTestVisualBatch batch, ActorView caster, ActorView target, int generation)
++    {
++        if (batch.SourceClientSkillId != 11072 || batch.ExecutionKind != "test-proxy-single-impact")
++            return new(batch, false, false, false, false, "original_source_mapping_unbound", "original_gs_client_skill_mapping_mismatch");
++        if (!WeituoUnityVisuals.Supports(caster.ModelPath) || caster.Dead || target.Dead)
++            return new(batch, false, false, false, false, "original_caster_unbound", "original_cast_actor_unavailable");
++        _weituo ??= new WeituoUnityVisuals();
++        if (!GodotObject.IsInstanceValid(_weituo) || _weituo.IsQueuedForDeletion())
++            return new(batch, false, false, false, false, WeituoCoverage, "weituo_layer_retired");
++        if (_weituo.GetParent() is null) AddChild(_weituo);
++        long owner = checked(++_localCast);
++        caster.FacePoint(target.Position);
++        if (!_weituo.Begin(owner, caster, target, CompleteWeituoCastPoint, RetiredWeituo))
++            return new(batch, false, false, false, false, WeituoCoverage, _weituo.Diagnostic);
++        _weituoTarget = (batch.TargetId, generation); ChantCount++;
++        if (batch.Events.Any(e => e.Kind == "PlayerDeath" && e.PlayerHpAfter == 0))
++        {
++            // An authoritative caster death cannot be postponed by an FX clock.
++            _weituo.Retire(owner); _weituoTarget = null; CasterDeathRetireCount++;
++            return new(batch, true, false, false, false, WeituoCoverage, "weituo_terminal_caster_feedback_immediate")
++                { CasterCastRetired = true, PresentationOwner = owner };
++        }
++        var result = new CombatTestVisualResult(batch, true, false, false, false, WeituoCoverage, _weituo.Diagnostic)
++            { FeedbackDeferred = true, PresentationOwner = owner };
++        _pendingWeituo = new(owner, batch, caster, target, generation, target.GetParent(), result);
++        return result;
++    }
++    private void CompleteWeituoCastPoint(long owner)
++    {
++        if (_pendingWeituo is not { } pending || pending.Owner != owner) return;
++        _pendingWeituo = null; // once, including unavailable/retired resources
++        CombatTestTargetFeedbackResult? feedback = null;
++        bool impact = false;
++        string why = "weituo_target_retired_before_cast_point";
++        if (_binding == pending.Batch.Binding && _combatEpoch == pending.Batch.CombatEpoch &&
++            Valid(pending.Caster) && !pending.Caster.Dead && Valid(pending.Target) && !pending.Target.Dead &&
++            pending.Target.GetParent() == pending.TargetParent &&
++            _targets.TryGetValue((pending.Batch.TargetId, pending.TargetGeneration), out var current) && ReferenceEquals(current, pending.Target))
++        {
++            try
++            {
++                // HealthComponent uses nonzero Damage, and the strict receipt
++                // has already matched this same operation/skill/target Hurt.
++                var damage = pending.Batch.Events.SingleOrDefault(e => e.Kind == "Damage");
++                var hurt = pending.Batch.Events.SingleOrDefault(e => e.Kind == "Hurt");
++                if (damage is { Damage: > 0 } && hurt is not null &&
++                    damage.OperationId == pending.Batch.OperationId && hurt.OperationId == damage.OperationId &&
++                    damage.SkillId == 38 && hurt.SkillId == 38 && damage.TargetId == pending.Batch.TargetId &&
++                    hurt.TargetId == damage.TargetId && damage.TargetGeneration == pending.TargetGeneration &&
++                    hurt.TargetGeneration == damage.TargetGeneration)
++                    impact = _weituo?.ShowImpact(owner) == true;
++                why = _weituo?.Diagnostic ?? "weituo_layer_unavailable";
++            }
++            catch (Exception error) { why = "weituo_impact_failed:" + error.GetType().Name; }
++            // Target feedback is independent of optional asset support and must
++            // run after Hit binds to the exact still-living target anchor.
++            try { feedback = _targetFeedback?.Play(pending.Batch, pending.Target, pending.TargetGeneration); }
++            catch (Exception error) { why += ";target_feedback_failed:" + error.GetType().Name; }
++        }
++        if (impact) ImpactCount++;
++        if (feedback?.HurtPlayed == true) HurtCount++;
++        if (feedback?.DeathPlayed == true) DeathCount++;
++        var result = pending.Initial with {
++            ImpactPlayed = impact, TargetReactionPlayed = feedback?.HurtPlayed ?? false,
++            TargetDeathPlayed = feedback?.DeathPlayed ?? false, DamageTextShown = feedback?.DamageTextShown ?? false,
++            MissTextShown = feedback?.MissTextShown ?? false, TargetFeedbackDiagnostic = feedback?.Diagnostic ?? why,
++            FeedbackDeferred = false, Diagnostic = "weituo_new_default_cast_point;go_addressable_unbound;" + why };
++        Diagnostic = result.Diagnostic;
++        DeferredPresentationCompleted?.Invoke(result);
++        PresentationHoldChanged?.Invoke();
++    }
++    private void RetiredWeituo(long owner)
++    {
++        _weituoTarget = null;
++        if (_pendingWeituo is not { } pending || pending.Owner != owner) return;
++        _pendingWeituo = null;
++        Diagnostic = "weituo_owner_retired_before_default_cast";
++        DeferredPresentationCompleted?.Invoke(pending.Initial with { FeedbackDeferred = false,
++            Diagnostic = Diagnostic, TargetFeedbackDiagnostic = "presentation_cancelled_canonical_retained" });
++        PresentationHoldChanged?.Invoke();
++    }
++    private void FlushWeituo()
++    { if (_weituo is { Active: true }) _weituo.Retire(_weituo.CastOwner); }
++    private void RetireWeituoTarget(long id, int generation)
++    {
++        // Includes post-impact tail: a new generation must not inherit old Hit.
++        if (_weituoTarget == (id, generation)) FlushWeituo();
++    }
++}
+--- a/client/SkillVisual/CombatTestVisualAdapter.cs
++++ b/client/SkillVisual/CombatTestVisualAdapter.cs
+@@ -44,9 +44,9 @@
+     internal int MissTextCount => _targetFeedback?.MissTextCount ?? 0;
+     internal int ActiveFeedbackTextCount => _targetFeedback?.ActiveTextCount ?? 0;
+     internal int CasterDeathRetireCount { get; private set; }
+-    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0) + (_wenshu?.HitSoundCount ?? 0) + (_zhanmo?.SoundCount ?? 0);
++    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0) + (_wenshu?.HitSoundCount ?? 0) + (_zhanmo?.SoundCount ?? 0) + (_weituo?.HitSoundCount ?? 0);
+     internal bool AutomaticAdvance { get; set; } = true;
+-    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0) + (_zhanmo?.ActiveNodeCount ?? 0);
++    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0) + (_zhanmo?.ActiveNodeCount ?? 0) + (_weituo?.ActiveNodeCount ?? 0);
+ 
+     internal static bool KnownImpactTarget(string modelPath) => modelPath is
+         "res://assets/characters/monster_10025.gltf" or "res://assets/characters/monster_10001.gltf";
+@@ -54,6 +54,7 @@
+         skillId == 39 ? WenshuImpactTargets.Supports(modelPath) :
+         KnownImpactTarget(modelPath) || (skillId is 35 or 36) && modelPath == HumanoidImpactTargets.Model;
+     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
++        skillId == 38 ? (Weituo.WeituoUnityVisuals.Supports(casterModel) ? WeituoCoverage : "original_caster_unbound") :
+         skillId == 24 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel) ? "original_zhanmo_chant_ready_channel_go_hit_unbound" : "original_caster_unbound") :
+         skillId is not (35 or 36 or 39) ? "original_skill_unbound" :
+         casterModel != TrainingAssets.Model ? "original_caster_unbound" :
+@@ -140,7 +141,8 @@
+             return Finish(false, false, false, false, none, "same_generation_actor_replaced");
+         _caster = caster; _targets[(batch.TargetId, targetGeneration)] = target;
+         admitted = true; // common identity/once gates passed before any skill-specific capability
+-        FlushPendingZhanmo();
++        FlushPendingZhanmo(); FlushWeituo();
++        if (batch.SkillId == 38) return PlayWeituo(batch, caster, target, targetGeneration);
+         if (batch.SkillId == 24) return PlayZhanmo(batch, caster, target, targetGeneration);
+         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
+         int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
+@@ -241,7 +243,7 @@
+     }
+     internal void RetireTarget(long id, int generation)
+     {
+-        RetireZhanmoTarget(id, generation);
++        RetireZhanmoTarget(id, generation); RetireWeituoTarget(id, generation);
+         _targetFeedback?.RetireTarget(id, generation);
+         if (!_targets.Remove((id, generation), out var target)) return;
+         _luohan?.Despawn(target); _jiaye?.Despawn(target);
+@@ -250,7 +252,7 @@
+     }
+     internal void Invalidate()
+     {
+-        _pendingZhanmo = null;
++        _pendingZhanmo = null; _pendingWeituo = null; FlushWeituo(); _weituoTarget = null;
+         if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
+         _targetFeedback?.Invalidate();
+         _luohan?.Invalidate(); _jiaye?.Invalidate(); _binding = null; _combatEpoch = "";
+@@ -264,7 +266,7 @@
+     {
+         if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
+         if (_binding is null) return;
+-        try { if (_zhanmo is { Active: true }) _zhanmo.Advance(_zhanmo.CastOwner, delta); _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
++        try { if (_weituo is { Active: true }) _weituo.Advance(_weituo.CastOwner, delta); if (_zhanmo is { Active: true }) _zhanmo.Advance(_zhanmo.CastOwner, delta); _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
+         catch (Exception error)
+         {
+             // An original FX failure retires that presentation layer only.
+@@ -275,6 +277,7 @@
+             if (_wenshu is not null && GodotObject.IsInstanceValid(_wenshu)) _wenshu.Retire(_wenshuOrdinal);
+             _wenshuOrdinal=0; _wenshuTarget=null;
+             if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
++            FlushWeituo();
+             Diagnostic = "original_visual_tick_retired:" + error.GetType().Name + ":" + error.Message;
+         }
+     }
+--- /dev/null
++++ b/client/SkillVisual/Weituo/LIVE_INTEGRATION.md
+@@ -0,0 +1,37 @@
++# GS38 / client11072 live source layers
++
++This addition attaches source presentation to existing `ActorView` instances. It never instantiates either standalone preview, another player, or another target. The original Ready/Hit profiles and four PNGs are unchanged.
++
++## Controller API
++
++`WeituoUnityVisuals` is a thin, manually advanced `Node`.
++
++- `Begin(long owner, ActorView caster, ActorView target, Action<long> castPoint, Action<long> retired)` admits a strictly newer owner on exact loaded native male1011. The actor issues a separate monotonically increasing animation lease.
++- `Advance(owner, delta)` samples all123 original curves, advances Ready, and invokes Cast once at the NEW166ms table-default presentation point. A frame crossing that point advances a newly created Hit only by the remainder after166ms.
++- `ShowImpact(owner)` is one attempt per owner, only after Cast is due. The caller must already have verified this Saved receipt's nonzero Damage and matching Hurt. The method does not inspect HP, invent hits, execute a second attack, or authorize gameplay.
++- `Retire(owner)` cancels the exact current owner, hides geometry synchronously, stops audio, and releases the callback once. Actor tree exit, caster death, changed actor parent, interrupted animation lease, or the final1.666s presentation endpoint also retire it.
++- `Active`, `CastOwner`, `CastDue`, `Age`, `ActiveNodeCount`, `HitSoundCount`, and `Diagnostic` are read-only. Counts of Chant/Ready/Impact and narrow inspection properties support native verification.
++
++The receipt adapter must retire on a superseding cast, session/map/combat epoch change, or target generation replacement. Generation is not an `ActorView` property. Target death after the confirmed impact is allowed through the original Hit root's1.5s lifetime; it must not be mistaken for an actor/generation replacement.
++
++## Original layers and explicit compatibility choices
++
++- Animation: original `skill_sl_3008_m1`,123 source channels; Hermite source curves and reflected quaternion conversion. Source key extent0.6s, serialized stop1s. Playback1x is NEW; no generic attack alias or m1-to-female relabeling.
++- Ready: `sfx_sl_skr3008_sf`, original mesh, emitter, size curve,0.3s particle and1.5s root. It follows the verified caster model origin with world identity root rotation, matching source self/follow and default noRotation semantics.
++- Go: `sfx_sl_skr3008` remains unbound. There is no proved Addressables alias; neither `_sf` nor `_hit` substitutes for it.
++- Hit: `sfx_sl_skr3008_hit`, exactly seven capacity-one particle nodes plus the unchanged zero-capacity definition. Original three meshes, three materials, three textures and source timelines are reused. Slot1 is a disabled trail material, not an extra pass.
++- Targets: exact loaded monster10019 raw `$hit/0` at local zero, and exact loaded monster10025 raw `$hit/0` at `(0,.0076,-.0255)`. World-identity reset follows recovered HealthComponent. No monster10001 or body/foot correction is used.
++- Sound: original8072-byte `assets/audio/wtq.ogg`, SHA256 `86d1c6e3f2330c602945e1a6d5775051b7638f6668fb70e4b89d571568417a18`; original Git blob `b96a31b1668edf34ff6f243315ef852ea2bc9363`. Trigger is once at the confirmed damage presentation point. Master-bus playback/mixing is NEW compatibility; no source AudioController category or loudness equivalence claim.
++- Scheduling: NEW table-default166ms point from `[0,166,300,0]`, not original phase packets or Lua stage overrides. Server remains the existing immediate single-impact proxy.
++- Particle randomness: unchanged `NEW-preview-hash-annulus-v1` timeline, fixed explicit presentation seed11072; no owner/frame/gameplay RNG. Shape rotation uses the existing declared NEW ZXY convention. Original mesh/material/texture data do not establish Unity-native particle PRNG equivalence.
++- Material conversion: the previews' existing texture/ST/tint, reflected UV and generated-mipmap conversion is shared by the live Ready/Hit helper. Godot mip/filtering and world compositor remain compatibility choices. Renderer source order0/1 for Ready and layer0/orders8 or1 for Hit are retained; native pixel verification is separate.
++
++## Shared actor insertion points
++
++The live layer itself only adds `ActorView.Weituo.cs`. Shared code must include `WeituoHoldsAnimation` in `SourceSkillHoldsAnimation`, and stop `_weituoSkillAnimation` in successful Luohan/Jiaye/Wenshu/Zhanmo handoffs and canonical hurt/death handoffs. Stop is lease-safe and cannot clear a newer action's playback.
++
++## Verification boundary
++
++The implementation worker checked unchanged profile/texture identities,123 animation tracks,48/117 Ready mesh geometry and seven nonzero Hit layers, and performed static API/lifecycle review. It did not start SDK, Godot, Host or TCP, so this file makes no build, native rendering or live-combat pass claim. Integration/native/TCP evidence belongs to the coordinating test run.
++
++Runtime resource loading uses the fixed source paths, bounded reads and decoder success; original byte counts/digests are offline provenance/QA, not new runtime file-integrity gates. Existing pure profile parsers are reused unchanged.
+--- /dev/null
++++ b/client/SkillVisual/Weituo/WeituoEffectAssets.cs
+@@ -0,0 +1,48 @@
++using Godot;
++using Jianxia2.Client.World;
++using NVector = System.Numerics.Vector3;
++
++namespace Jianxia2.Client.SkillVisual.Weituo;
++
++// Narrow shared Ready/Hit conversion extracted from the existing source previews.
++// Pure profiles/timelines remain unchanged. No preview node or replacement actor is instantiated.
++internal static class WeituoEffectAssets
++{
++    internal static Vector3 V(NVector value) => new(value.X, value.Y, value.Z);
++    internal static Quaternion Q(System.Numerics.Quaternion value) => new(value.X, value.Y, value.Z, value.W);
++    internal static bool Valid(Node? node) => node is not null && GodotObject.IsInstanceValid(node) &&
++        !node.IsQueuedForDeletion() && node.IsInsideTree();
++    // Matches the original source-preview material conversion, including source UV ST and tint.
++    // Mip generation/filtering remains NEW compatibility behavior, not Unity importer pixel parity.
++    internal const string ShaderCode = """
++        shader_type spatial;
++        render_mode unshaded,cull_disabled,fog_disabled,blend_mix,depth_draw_never;
++        uniform sampler2D original_texture : source_color,filter_linear_mipmap,repeat_enable;
++        uniform vec4 original_texture_st=vec4(1.0,1.0,0.0,0.0);
++        uniform vec4 original_tint : source_color=vec4(1.0);
++        void fragment(){vec2 uv=UV*original_texture_st.xy+original_texture_st.zw;
++            vec4 c=texture(original_texture,vec2(uv.x,1.0-uv.y))*original_tint;ALBEDO=c.rgb;ALPHA=c.a;}
++        """;
++    internal static ArrayMesh CreateMesh(IEnumerable<NVector> vertices, IEnumerable<NVector> normals,
++        IEnumerable<System.Numerics.Vector2> uvs, IEnumerable<int> indices)
++    {
++        using var arrays = new Godot.Collections.Array(); arrays.Resize((int)Mesh.ArrayType.Max);
++        arrays[(int)Mesh.ArrayType.Vertex] = vertices.Select(V).ToArray();
++        arrays[(int)Mesh.ArrayType.Normal] = normals.Select(V).ToArray();
++        arrays[(int)Mesh.ArrayType.TexUV] = uvs.Select(v => new Vector2(v.X, v.Y)).ToArray();
++        arrays[(int)Mesh.ArrayType.Index] = indices.ToArray();
++        var mesh = new ArrayMesh();
++        try { mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays); return mesh; }
++        catch { mesh.Dispose(); throw; }
++    }
++    internal static ImageTexture LoadTexture(string name)
++    {
++        byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), WeituoSourceData.Root + name, default, 1_500_000);
++        using var image = new Image();
++        // Provenance digests belong to offline QA; runtime uses the fixed original
++        // path, bounded read and actual decoder, consistent with existing clients.
++        if (image.LoadPngFromBuffer(bytes) != Error.Ok || image.GenerateMipmaps() != Error.Ok)
++            throw new InvalidDataException("weituo_original_texture_decode");
++        return ImageTexture.CreateFromImage(image);
++    }
++}
+--- /dev/null
++++ b/client/SkillVisual/Weituo/WeituoImpactTargets.cs
+@@ -0,0 +1,43 @@
++using Godot;
++using Jianxia2.Client.Business;
++using Jianxia2.Client.World;
++using static Jianxia2.Client.SkillVisual.Weituo.WeituoEffectAssets;
++
++namespace Jianxia2.Client.SkillVisual.Weituo;
++
++// Exact existing source anchors only. In particular no monster10001 substitute,
++// rabbit body offset or inferred all-monster support is admitted by this class.
++internal static class WeituoImpactTargets
++{
++    internal static bool Supports(string model) => model is HumanoidImpactTargets.Model or NoviceHuntingAssets.Model;
++    internal static void VerifyLoaded(ActorView target, Node3D socket)
++    {
++        if (target.ModelPath == HumanoidImpactTargets.Model) { HumanoidImpactTargets.VerifyLoaded(target, socket); return; }
++        if (target.ModelPath != NoviceHuntingAssets.Model) throw new InvalidDataException("weituo_target_scope_unbound");
++        bool ExactRoot(Node node) => node is Node3D model &&
++            SourceModelLoader.HasExactLoadedSource(model, NoviceHuntingAssets.Model, NoviceHuntingAssets.Files) &&
++            model.IsAncestorOf(socket) && model.GetParent()?.Name == "Facing" || node.GetChildren().Any(ExactRoot);
++        if (!ExactRoot(target)) throw new InvalidDataException("weituo_original10025_socket_closure");
++    }
++    internal static void Validate(ActorView target, Node3D socket)
++    {
++        if (target.ModelPath == HumanoidImpactTargets.Model) { HumanoidImpactTargets.Validate(target, socket, WeituoHitSourceData.HitSocket); return; }
++        if (target.ModelPath != NoviceHuntingAssets.Model || !Valid(target) || !Valid(socket) ||
++            !target.IsAncestorOf(socket) || !ReferenceEquals(target.ResolveSourceSocket(WeituoHitSourceData.HitSocket), socket) ||
++            socket.GetParent() is not Node3D parent || parent.Name != "$hit" || socket.Name != "0" ||
++            socket.Position.DistanceTo(new Vector3(0, .0076f, -.0255f)) > .00001f || !socket.GlobalTransform.IsFinite() ||
++            !Unit(socket.GlobalBasis) || Math.Abs(target.SourceModelScale - 1) > .0001f)
++            throw new InvalidDataException("weituo_original10025_hit0_changed");
++        var projection = target.GetNodeOrNull<Node3D>("SourceProjectionPose");
++        var facing = projection?.GetNodeOrNull<Node3D>("Facing");
++        if (!target.GlobalTransform.IsFinite() || !target.GlobalBasis.IsEqualApprox(Basis.Identity) ||
++            parent.Position.DistanceTo(Vector3.Zero) > .00001f || !parent.Basis.IsEqualApprox(Basis.Identity) ||
++            projection is null || projection.GetParent() != target || projection.Position != Vector3.Zero ||
++            !projection.Basis.IsEqualApprox(new Basis(Vector3.Right, -Mathf.Pi / 3)) ||
++            facing is null || facing.GetParent() != projection || !facing.IsAncestorOf(socket) ||
++            facing.Position != Vector3.Zero || !Unit(facing.Basis) || facing.Basis.Y.DistanceTo(Vector3.Up) > .0001f)
++            throw new InvalidDataException("weituo_original10025_ancestor_changed");
++    }
++    private static bool Unit(Basis basis) => basis.Scale.DistanceTo(Vector3.One) < .0001f &&
++        Math.Abs(basis.Determinant() - 1) < .0001f && basis.IsEqualApprox(basis.Orthonormalized());
++}
+--- /dev/null
++++ b/client/SkillVisual/Weituo/WeituoMeshImpact.cs
+@@ -0,0 +1,129 @@
++using Godot;
++using Jianxia2.Client.World;
++using static Jianxia2.Client.SkillVisual.Weituo.WeituoEffectAssets;
++
++namespace Jianxia2.Client.SkillVisual.Weituo;
++
++// Original seven live mesh layers on the existing defender's raw $hit/0.
++// Uses the unchanged source clock/shape policy, never creates a target or interprets HP.
++public partial class WeituoMeshImpact : Node3D
++{
++    private sealed record Particle(int Layer, Node3D Emitter, MeshInstance3D Node, ShaderMaterial Material);
++    private readonly WeituoHitTimeline _timeline = new();
++    private readonly List<Particle> _particles = new();
++    private readonly Dictionary<string, ArrayMesh> _meshes = new();
++    private readonly Dictionary<string, ImageTexture> _textures = new();
++    private readonly List<ShaderMaterial> _materials = new();
++    private readonly List<(Node Node, Node? Parent)> _anchors = new();
++    private WeituoHitSourceData? _data;
++    private ActorView? _target;
++    private Node3D? _socket;
++    private Node? _targetParent;
++    private Shader? _shader;
++    private long _owner;
++    private bool _initialized, _initializing, _exited;
++    public double Age => _timeline.Age;
++    public bool Finished { get; private set; }
++    public int AllocatedParticleCount => _particles.Count;
++    public int VisibleCount => _particles.Count(p => Valid(p.Node) && p.Node.Visible);
++    public string Diagnostic { get; private set; } = "not_initialized";
++    internal Node3D? SocketForInspection => _socket;
++    internal IReadOnlyList<WeituoHitTimeline.Sample> Samples => _timeline.Samples;
++    internal IEnumerable<(int Layer, MeshInstance3D Node, ShaderMaterial Material)> DisplaysForInspection =>
++        _particles.Select(p => (p.Layer, p.Node, p.Material));
++    public void Initialize(WeituoHitSourceData data, ActorView target, long owner, uint presentationSeed)
++    {
++        if (_initialized || _exited || Finished || owner <= 0 || !Valid(this)) throw new InvalidOperationException("weituo_hit_initialize_once");
++        _initialized = true; _owner = owner; _data = data; _target = target; _targetParent = target.GetParent();
++        try
++        {
++            if (!Valid(target) || !WeituoImpactTargets.Supports(target.ModelPath)) throw new InvalidDataException("weituo_hit_target_scope_unbound");
++            _socket = target.ResolveSourceSocket(WeituoHitSourceData.HitSocket) ?? throw new InvalidDataException("weituo_original_hit0_missing");
++            WeituoImpactTargets.Validate(target, _socket); WeituoImpactTargets.VerifyLoaded(target, _socket);
++            _initializing = true;
++            // HealthComponent's literal '|0' resets this exact child and effect world rotation.
++            // Translation is the source socket itself, with no body/foot compensation.
++            _socket.GlobalBasis = Basis.Identity;
++            Reparent(_socket, false); Transform = Transform3D.Identity; GlobalBasis = Basis.Identity;
++            _initializing = false;
++            for (Node? n = _socket; n is not null && n != target; n = n.GetParent()) _anchors.Add((n, n.GetParent()));
++            _shader = new Shader { Code = ShaderCode };
++            foreach (var mesh in data.Meshes) _meshes.Add(mesh.Guid, CreateMesh(mesh.Vertices, mesh.Normals, mesh.Uvs, mesh.Indices));
++            foreach (var texture in data.Textures)
++                _textures.Add(texture.Guid, LoadTexture(texture.Name));
++            for (int i = 0; i < data.Layers.Count; i++)
++            {
++                var layer = data.Layers[i]; if (layer.Clock.Capacity == 0) continue;
++                var emitter = new Node3D { Name = "WeituoOriginalHitEmitter_" + layer.Id,
++                    Transform = new(new Basis(Q(layer.Rotation)) * Basis.Identity.Scaled(V(layer.Scale)), V(layer.Position)) }; AddChild(emitter);
++                var source = data.Materials.Single(m => m.Guid == layer.MaterialGuid);
++                var material = new ShaderMaterial { Shader = _shader }; _materials.Add(material);
++                material.SetShaderParameter("original_texture", _textures[source.TextureGuid]);
++                material.SetShaderParameter("original_texture_st", new Vector4(source.UvScale.X, source.UvScale.Y, source.UvOffset.X, source.UvOffset.Y));
++                material.SetShaderParameter("original_tint", new Color(source.Tint.X, source.Tint.Y, source.Tint.Z, source.Tint.W));
++                var particle = new MeshInstance3D { Name = "WeituoOriginalHitParticle_" + i, Mesh = _meshes[layer.MeshGuid],
++                    MaterialOverride = material, TopLevel = true, Visible = false, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
++                emitter.AddChild(particle); _particles.Add(new(i, emitter, particle, material));
++                // Exact profile RawRenderer order: layers1..3 = 8, layers4..7 = 1, all layer0.
++                // Slot1 is the disabled TrailModule material, never a second particle pass.
++                SourceRenderOrder.Track(particle, 0, i <= 3 ? 8 : 1, 3000, -emitter.GlobalPosition.Z, boundsCenter: true);
++            }
++            if (_particles.Count != 7 || !_timeline.Begin(owner, data.Layers.Select(l => l.Clock), presentationSeed))
++                throw new InvalidDataException("weituo_original_seven_layers_or_clock");
++            Apply(); Diagnostic = "original_hit0_seven_layers;" + WeituoHitTimeline.RandomPolicy + ";NEW_ZXY_mips";
++        }
++        catch { _initializing = false; Retire(owner); throw; }
++    }
++    public bool Advance(long owner, double delta)
++    {
++        if (_exited || Finished || !_initialized || owner != _owner || !double.IsFinite(delta) || delta < 0 || delta > 60) return false;
++        try
++        {
++            // Dead is deliberately not an invalid target: the confirmed effect can finish
++            // its original1.5s lifetime after this receipt's terminal death pose starts.
++            if (!Valid(_target) || !Valid(_socket) || _target!.GetParent() != _targetParent) throw new InvalidDataException("weituo_hit_target_retired");
++            WeituoImpactTargets.Validate(_target, _socket!);
++            if (!Valid(this) || GetParent() != _socket || Position != Vector3.Zero || !GlobalTransform.IsFinite() ||
++                !GlobalBasis.IsEqualApprox(Basis.Identity) || _anchors.Any(a => !Valid(a.Node) || a.Node.GetParent() != a.Parent) ||
++                _particles.Any(p => !Valid(p.Emitter) || !Valid(p.Node) || p.Emitter.GetParent() != this || p.Node.GetParent() != p.Emitter))
++                throw new InvalidDataException("weituo_hit_owned_context_retired");
++            if (!_timeline.Advance(owner, delta)) return false;
++            if (!_timeline.Active) { Retire(owner); return true; }
++            Apply(); return true;
++        }
++        catch (InvalidDataException error) { Diagnostic = "retired:" + error.Message; Retire(owner); return false; }
++    }
++    private void Apply()
++    {
++        foreach (var particle in _particles)
++        {
++            var sample = _timeline.Samples[particle.Layer]; particle.Node.Visible = sample.Visible; if (!sample.Visible) continue;
++            var layer = _data!.Layers[particle.Layer]; float size = (float)layer.Size!.Sample(sample.ParticleAge / layer.Clock.Lifetime);
++            var orientation = Q(WeituoHitSourceData.ReflectQ(WeituoHitSourceData.EulerZxy(sample.RotationRadians)));
++            var shape = new Basis(Q(layer.ShapeRotation)) * (V(WeituoHitSourceData.Reflect(sample.ShapePosition)) * V(layer.ShapeScale)) + V(layer.ShapePosition);
++            particle.Node.GlobalTransform = new(particle.Emitter.GlobalBasis.Orthonormalized() * new Basis(orientation) *
++                Basis.Identity.Scaled(V(layer.Scale * layer.StartSize) * size), particle.Emitter.ToGlobal(shape));
++        }
++    }
++    public bool Retire(long owner)
++    {
++        if (_exited || Finished || owner != _owner) return false;
++        Finished = true; _timeline.Exit(); Release();
++        if (GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion()) QueueFree(); return true;
++    }
++    private void Release()
++    {
++        foreach (var p in _particles) if (GodotObject.IsInstanceValid(p.Node))
++        { p.Node.Visible = false; SourceRenderOrder.Forget(p.Node); p.Node.Mesh = null; p.Node.MaterialOverride = null; }
++        _particles.Clear(); foreach (var material in _materials) material.Dispose(); _materials.Clear();
++        foreach (var mesh in _meshes.Values) mesh.Dispose(); _meshes.Clear();
++        foreach (var texture in _textures.Values) texture.Dispose(); _textures.Clear();
++        _shader?.Dispose(); _shader = null; _data = null; _anchors.Clear();
++    }
++    public override void _ExitTree()
++    {
++        if (_initializing) return;
++        _exited = true; Finished = true; _timeline.Exit(); Release(); _target = null; _socket = null;
++        if (!IsQueuedForDeletion()) QueueFree();
++    }
++}
+--- /dev/null
++++ b/client/SkillVisual/Weituo/WeituoPresentationClock.cs
+@@ -0,0 +1,22 @@
++namespace Jianxia2.Client.SkillVisual.Weituo;
++
++// Original11072 default stageTime [0,166,300,0]ms. NEW table-default presentation
++// clock only: no original phase packet, Lua override, combo or second damage event.
++internal sealed class WeituoPresentationClock
++{
++    internal const double CastStartSeconds = .166;
++    internal const double DefaultEndSeconds = .466;
++    internal double Age { get; private set; }
++    internal bool CastDue { get; private set; }
++    internal bool Cancelled { get; private set; }
++    private double _compensation;
++    internal bool Advance(double delta)
++    {
++        if (Cancelled || !double.IsFinite(delta) || delta < 0 || delta > 60) return false;
++        double corrected = delta - _compensation, next = Age + corrected;
++        _compensation = (next - Age) - corrected; Age = next;
++        if (CastDue || Age < CastStartSeconds - 1e-12) return false;
++        CastDue = true; return true;
++    }
++    internal void Cancel() => Cancelled = true;
++}
+--- /dev/null
++++ b/client/SkillVisual/Weituo/WeituoReadyEffect.cs
+@@ -0,0 +1,103 @@
++using Godot;
++using Jianxia2.Client.World;
++using static Jianxia2.Client.SkillVisual.Weituo.WeituoEffectAssets;
++
++namespace Jianxia2.Client.SkillVisual.Weituo;
++
++// The original self/follow Ready effect, attached to the existing actor's model origin.
++// ParserCache default noRotation=true: world identity root, never the caster's facing.
++public partial class WeituoReadyEffect : Node3D
++{
++    private readonly WeituoReadyTimeline _timeline = new();
++    private WeituoSourceData? _data;
++    private ActorView? _caster;
++    private Node3D? _root, _emitter;
++    private Node? _casterParent, _rootParent;
++    private MeshInstance3D? _particle;
++    private ArrayMesh? _mesh;
++    private Shader? _shader;
++    private ShaderMaterial? _material;
++    private ImageTexture? _texture;
++    private long _owner;
++    private bool _initialized, _exited;
++    public double Age => _timeline.Age;
++    public bool Finished { get; private set; }
++    public bool ParticleVisible => Valid(_particle) && _particle!.Visible;
++    public string Diagnostic { get; private set; } = "not_initialized";
++    internal MeshInstance3D? ParticleForInspection => _particle;
++    internal Node3D? EmitterForInspection => _emitter;
++    internal ShaderMaterial? MaterialForInspection => _material;
++    public void Initialize(ActorView caster, WeituoSourceData data, long owner)
++    {
++        if (_initialized || _exited || Finished || !Valid(this) || owner <= 0) throw new InvalidOperationException("weituo_ready_initialize_once");
++        _initialized = true; _caster = caster; _data = data; _owner = owner;
++        _root = caster.ResolveWeituoReadyRoot(); _casterParent = caster.GetParent(); _rootParent = _root?.GetParent();
++        try
++        {
++            ValidateOwner();
++            if (!_timeline.Begin(owner)) throw new InvalidOperationException("weituo_ready_owner");
++            TopLevel = true;
++            _emitter = new Node3D { Name = "WeituoOriginalEmitter1129352648806390",
++                Transform = new(new Basis(Q(data.EmitterRotation)), V(data.EmitterPosition)) }; AddChild(_emitter);
++            _mesh = CreateMesh(data.Vertices, data.Normals, data.Uvs, data.Indices);
++            _texture = LoadTexture("韦陀拳B.png");
++            _shader = new Shader { Code = ShaderCode }; _material = new ShaderMaterial { Shader = _shader };
++            _material.SetShaderParameter("original_texture", _texture);
++            _particle = new MeshInstance3D { Name = "WeituoOriginalReadyMesh131", Mesh = _mesh, MaterialOverride = _material,
++                TopLevel = true, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off }; _emitter.AddChild(_particle);
++            // Recovered prefab renderer layer0/order1; sorting is the existing port compositor.
++            SourceRenderOrder.Track(_particle, 0, 1, 3000, -_root!.GlobalPosition.Z, boundsCenter: true);
++            Apply(); Diagnostic = "original_ready_self_follow_NEW_mips";
++        }
++        catch { Retire(owner); throw; }
++    }
++    private void ValidateOwner()
++    {
++        if (!Valid(_caster) || !Valid(_root) || _caster!.GetParent() != _casterParent || _root!.GetParent() != _rootParent ||
++            !ReferenceEquals(_caster.ResolveWeituoReadyRoot(), _root) || !_caster.IsAncestorOf(_root) ||
++            !_caster.GlobalTransform.IsFinite() || !_root.GlobalTransform.IsFinite() ||
++            _caster.GlobalBasis.Scale.DistanceTo(Vector3.One) > .0001f || _root.GlobalBasis.Scale.DistanceTo(Vector3.One) > .0001f)
++            throw new InvalidDataException("weituo_ready_actor_origin_retired");
++    }
++    public bool Advance(long owner, double delta)
++    {
++        if (_exited || Finished || !_initialized || owner != _owner || !double.IsFinite(delta) || delta < 0 || delta > 60) return false;
++        try
++        {
++            ValidateOwner();
++            if (!Valid(this) || !Valid(_emitter) || !Valid(_particle) || _emitter!.GetParent() != this || _particle!.GetParent() != _emitter)
++                throw new InvalidDataException("weituo_ready_owned_nodes_retired");
++            if (!_timeline.Advance(owner, delta)) return false;
++            if (!_timeline.Active) { Retire(owner); return true; }
++            Apply(); return true;
++        }
++        catch (InvalidDataException error) { Diagnostic = "retired:" + error.Message; Retire(owner); return false; }
++    }
++    private void Apply()
++    {
++        GlobalTransform = new(Basis.Identity, _root!.GlobalPosition);
++        _particle!.Visible = _timeline.ParticleVisible;
++        if (!_particle.Visible) return;
++        float size = (float)_data!.SizeCurve.Sample(Age / WeituoSourceData.ParticleLifetime);
++        var roll = new Basis(Vector3.Back, (float)_timeline.RotationRadians);
++        _particle.GlobalTransform = new(_emitter!.GlobalBasis.Orthonormalized() * roll * Basis.Identity.Scaled(V(_data.StartSize) * size), _emitter.GlobalPosition);
++    }
++    public bool Retire(long owner)
++    {
++        if (_exited || Finished || owner != _owner) return false;
++        Finished = true; _timeline.Exit(); Release();
++        if (GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion()) QueueFree(); return true;
++    }
++    private void Release()
++    {
++        if (GodotObject.IsInstanceValid(_particle)) { _particle!.Visible = false; SourceRenderOrder.Forget(_particle); _particle.Mesh = null; _particle.MaterialOverride = null; }
++        _particle = null; _emitter = null;
++        _material?.Dispose(); _material = null; _shader?.Dispose(); _shader = null;
++        _mesh?.Dispose(); _mesh = null; _texture?.Dispose(); _texture = null; _data = null;
++    }
++    public override void _ExitTree()
++    {
++        _exited = true; Finished = true; _timeline.Exit(); Release(); _caster = null; _root = null;
++        if (!IsQueuedForDeletion()) QueueFree();
++    }
++}
+--- /dev/null
++++ b/client/SkillVisual/Weituo/WeituoSourceAnimation.cs
+@@ -0,0 +1,140 @@
++using Godot;
++using Jianxia2.Client.World;
++
++namespace Jianxia2.Client.SkillVisual.Weituo;
++
++/// <summary>Original 123 transform curves, sampled only on the verified male1011 skeleton.
++/// Sampling uses original tangents; it does not rename attack or bake a substitute clip.</summary>
++public partial class WeituoSourceAnimation : Node
++{
++    public sealed record Pose(Vector3 Position, Quaternion Rotation, Vector3 Scale);
++    private sealed record Binding(WeituoSourceData.Track Track, Node3D Node, int Bone);
++    private readonly List<Binding> _bindings = new();
++    private ActorView? _actor;
++    private long _owner;
++    private bool _initialized;
++    private bool _exited;
++    public WeituoSourceData? Data { get; private set; }
++    public double Age { get; private set; }
++    public bool Finished { get; private set; }
++    public bool Completed { get; private set; }
++    public int BoundTrackCount => _bindings.Count;
++    public bool AutomaticAdvance { get; set; } = true;
++    public Pose? ReadBoundPose(string sourcePath)
++    {
++        var binding = _bindings.FirstOrDefault(b => b.Track.Path == sourcePath);
++        if (_exited || Finished || _actor is null || !GodotObject.IsInstanceValid(_actor) || !_actor.OwnsWeituoAnimation(this, _owner) ||
++            binding is null || !GodotObject.IsInstanceValid(binding.Node) || binding.Node.IsQueuedForDeletion() || !binding.Node.IsInsideTree()) return null;
++        if (binding.Node is Skeleton3D skeleton && binding.Bone >= 0)
++            return new Pose(skeleton.GetBonePosePosition(binding.Bone), skeleton.GetBonePoseRotation(binding.Bone), skeleton.GetBonePoseScale(binding.Bone));
++        return new Pose(binding.Node.Position, binding.Node.Quaternion, binding.Node.Scale);
++    }
++    public bool Initialize(ActorView actor, WeituoSourceData data, long owner)
++    {
++        if (_initialized || _exited || Finished || owner <= 0 || !GodotObject.IsInstanceValid(this) || IsQueuedForDeletion() || !IsInsideTree())
++            throw new InvalidOperationException("weituo_animation_initialize_once_in_tree");
++        ArgumentNullException.ThrowIfNull(actor); ArgumentNullException.ThrowIfNull(data);
++        if (!GodotObject.IsInstanceValid(actor) || !actor.IsAncestorOf(this)) throw new InvalidOperationException("weituo_sampler_must_belong_to_caster");
++        _initialized = true; _actor = actor; _owner = owner; Data = data; ProcessPriority = 20;
++        try
++        {
++            if (actor.BeginWeituoAnimation(this, data, owner)) return true;
++            Stop(); return false;
++        }
++        catch { Stop(); throw; }
++    }
++    internal void Bind(AnimationPlayer animation, WeituoSourceData data)
++    {
++        if (_bindings.Count != 0 || _exited || Finished || !ReferenceEquals(Data, data)) throw new InvalidOperationException("weituo_bind_once");
++        // Build the entire binding transaction first. A missing or ambiguous original
++        // path must not take the actor away from its currently playing animation.
++        var pending = new List<Binding>();
++        string idle = animation.GetAnimationList().FirstOrDefault(n => n == "idle" || n.EndsWith("/idle", StringComparison.Ordinal))
++            ?? throw new InvalidDataException("weituo_template_idle_missing");
++        var template = animation.GetAnimation(idle); var root = animation.GetNode(animation.RootNode);
++        var source = data.Tracks.ToDictionary(t => (t.BoneName, t.Kind));
++        for (int i = 0; i < template.GetTrackCount(); i++)
++        {
++            string kind = template.TrackGetType(i) switch { Animation.TrackType.Position3D => "Position", Animation.TrackType.Rotation3D => "Rotation", Animation.TrackType.Scale3D => "Scale", _ => "" };
++            if (kind.Length == 0) continue;
++            var path = template.TrackGetPath(i);
++            var node = root.GetNodeOrNull<Node3D>(new NodePath(path.GetConcatenatedNames()));
++            if (node is null) throw new InvalidDataException("weituo_template_node_missing_" + path);
++            string name = path.GetSubNameCount() > 0 ? path.GetSubName(0).ToString() : node.Name.ToString();
++            if (!source.Remove((name, kind), out var track)) throw new InvalidDataException("weituo_template_ambiguous_track_" + name + "_" + kind);
++            int bone = node is Skeleton3D skeleton ? skeleton.FindBone(name) : -1;
++            if (path.GetSubNameCount() > 0 && bone < 0) throw new InvalidDataException("weituo_template_bone_missing_" + name);
++            pending.Add(new Binding(track, node, bone));
++        }
++        // Runtime glTF import removes constant channels from idle. Their original skill curves
++        // still bind to the same real bones/nodes; never omit them or substitute idle motion.
++        var nodes = Descendants(root).OfType<Node3D>().ToArray();
++        foreach (var track in source.Values)
++        {
++            var existing = pending.FirstOrDefault(b => b.Track.Path == track.Path);
++            if (existing is not null) { pending.Add(new Binding(track, existing.Node, existing.Bone)); continue; }
++            var bones = nodes.OfType<Skeleton3D>().Select(s => (Node: s, Bone: s.FindBone(track.BoneName))).Where(b => b.Bone >= 0).ToArray();
++            if (bones.Length == 1) { pending.Add(new Binding(track, bones[0].Node, bones[0].Bone)); continue; }
++            var matches = nodes.Where(n => n.Name.ToString() == track.BoneName && n is not BoneAttachment3D).ToArray();
++            if (bones.Length != 0 || matches.Length != 1) throw new InvalidDataException("weituo_original_path_missing_or_ambiguous_" + track.Path);
++            pending.Add(new Binding(track, matches[0], -1));
++        }
++        if (pending.Count != data.Tracks.Count || pending.Select(b => (b.Node.GetInstanceId(), b.Bone, b.Track.Kind)).Distinct().Count() != data.Tracks.Count)
++            throw new InvalidDataException("weituo_template_track_coverage");
++        _bindings.AddRange(pending);
++    }
++    private static IEnumerable<Node> Descendants(Node node)
++    { yield return node; foreach (Node child in node.GetChildren()) foreach (var descendant in Descendants(child)) yield return descendant; }
++    public override void _Process(double delta) { if (AutomaticAdvance) Advance(delta); }
++    public void Advance(double delta)
++    {
++        if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
++        if (_exited || Finished || _actor is null) return;
++        if (!GodotObject.IsInstanceValid(_actor) || !_actor.IsInsideTree() || _actor.Dead || !_actor.OwnsWeituoAnimation(this, _owner)) { Stop(); return; }
++        Age = Math.Min(WeituoSourceData.SerializedStopTime, Age + delta);
++        Sample(Math.Min(Age, WeituoSourceData.KeyExtent));
++        // NEW 1x playback: source keys end at .6s, serialized stop at 1s.
++        // The separate 166ms presentation clock does not time-warp these original curves.
++        if (!Finished && Age >= WeituoSourceData.SerializedStopTime) { Completed = true; Stop(); }
++    }
++    internal void Sample(double time)
++    {
++        if (!double.IsFinite(time) || time < 0 || time > WeituoSourceData.KeyExtent) throw new ArgumentOutOfRangeException(nameof(time));
++        if (_exited || Finished || _actor is null || !GodotObject.IsInstanceValid(_actor) || !_actor.OwnsWeituoAnimation(this, _owner)) return;
++        if (_bindings.Any(b => !GodotObject.IsInstanceValid(b.Node) || b.Node.IsQueuedForDeletion() || !b.Node.IsInsideTree() ||
++            !_actor.IsAncestorOf(b.Node) || b.Node is Skeleton3D skeleton && b.Bone >= skeleton.GetBoneCount())) { Stop(); return; }
++        foreach (var binding in _bindings)
++        {
++            var track = binding.Track;
++            if (binding.Node is Skeleton3D skeleton && binding.Bone >= 0)
++            {
++                switch (track.Kind)
++                {
++                    case "Position": skeleton.SetBonePosePosition(binding.Bone, V(WeituoSourceData.Reflect(track.Vector(time)))); break;
++                    case "Rotation": skeleton.SetBonePoseRotation(binding.Bone, Q(track.Rotation(time))); break;
++                    case "Scale": skeleton.SetBonePoseScale(binding.Bone, V(track.Vector(time))); break;
++                }
++            }
++            else switch (track.Kind)
++            {
++                case "Position": binding.Node.Position = V(WeituoSourceData.Reflect(track.Vector(time))); break;
++                case "Rotation": binding.Node.Quaternion = Q(track.Rotation(time)); break;
++                case "Scale": binding.Node.Scale = V(track.Vector(time)); break;
++            }
++        }
++    }
++    private static Vector3 V(System.Numerics.Vector3 value) => new(value.X, value.Y, value.Z);
++    private static Quaternion Q(System.Numerics.Quaternion value) => new(value.X, value.Y, value.Z, value.W);
++    public void Stop()
++    {
++        if (_exited || Finished) return; Finished = true;
++        if (_actor is not null && GodotObject.IsInstanceValid(_actor)) _actor.EndWeituoAnimation(this, _owner);
++        if (GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion()) QueueFree();
++    }
++    public override void _ExitTree()
++    {
++        if (!Finished && _actor is not null && GodotObject.IsInstanceValid(_actor)) _actor.EndWeituoAnimation(this, _owner);
++        _exited = true; Finished = true; _bindings.Clear();
++        if (!IsQueuedForDeletion()) QueueFree(); // A detached/re-added caster must not retain finished sampler nodes.
++    }
++}
+--- /dev/null
++++ b/client/SkillVisual/Weituo/WeituoUnityVisuals.cs
+@@ -0,0 +1,181 @@
++using Godot;
++using Jianxia2.Client.Business;
++using Jianxia2.Client.World;
++using static Jianxia2.Client.SkillVisual.Weituo.WeituoEffectAssets;
++
++namespace Jianxia2.Client.SkillVisual.Weituo;
++
++// Thin presentation owner for actual actors. Its caller supplies a validated Saved
++// receipt and is solely responsible for Damage+Hurt admission and generation changes.
++// Missing sfx_sl_skr3008 has no proved alias: neither Ready nor Hit substitutes for Go.
++internal partial class WeituoUnityVisuals : Node
++{
++    private ActorView? _caster, _target;
++    private Node? _casterParent, _targetParent;
++    private WeituoSourceData? _data;
++    private WeituoHitSourceData? _hitData;
++    private WeituoSourceAnimation? _animation;
++    private WeituoReadyEffect? _ready;
++    private WeituoMeshImpact? _impact;
++    private AudioStreamPlayer? _sound;
++    private WeituoPresentationClock? _clock;
++    private Action? _ownerExit;
++    private Action<long>? _castPoint, _retired;
++    private long _owner, _highWater, _animationLease;
++    private bool _exited, _impactAttempted;
++    private string _layers = "";
++    internal const string HitSoundPath = "assets/audio/wtq.ogg";
++    internal const string HitSoundSha256 = "86d1c6e3f2330c602945e1a6d5775051b7638f6668fb70e4b89d571568417a18";
++    // Explicit fixed port seed, not gameplay RNG, Unity PRNG or invented per-hit authority.
++    internal const uint PresentationSeed = 11072;
++    internal long CastOwner => _owner;
++    internal bool Active { get; private set; }
++    internal bool CastDue => _clock?.CastDue == true;
++    internal double Age => _clock?.Age ?? 0;
++    internal int ChantCount { get; private set; }
++    internal int ReadyCount { get; private set; }
++    internal int ImpactCount { get; private set; }
++    internal int HitSoundCount { get; private set; }
++    internal string Diagnostic { get; private set; } = "inactive";
++    internal bool HitSoundPlaying => Valid(_sound) && _sound!.Playing;
++    internal AudioStreamPlayer? SoundForInspection => _sound;
++    internal WeituoSourceAnimation? AnimationForInspection => _animation;
++    internal WeituoReadyEffect? ReadyForInspection => _ready;
++    internal WeituoMeshImpact? ImpactForInspection => _impact;
++    internal long AnimationLeaseForInspection => _animationLease;
++    internal int ActiveNodeCount => !Active ? 0 :
++        (Valid(_animation) && !_animation!.Finished ? 1 : 0) +
++        (Valid(_ready) && !_ready!.Finished ? 1 : 0) + (Valid(_impact) && !_impact!.Finished ? 1 : 0);
++    internal static bool Supports(string model) => model == TrainingAssets.Model;
++    private bool Live => !_exited && Valid(this);
++    private bool BindingValid => Valid(_caster) && Valid(_target) &&
++        _caster!.GetParent() == _casterParent && _target!.GetParent() == _targetParent;
++
++    internal bool Begin(long owner, ActorView caster, ActorView target, Action<long> castPoint, Action<long> retired)
++    {
++        if (!Live || owner <= _highWater || !Valid(caster) || !Valid(target) || caster.Dead || target.Dead ||
++            ReferenceEquals(caster, target) || !Supports(caster.ModelPath) || castPoint is null || retired is null)
++            return Reject("weituo_actor_or_owner_unavailable");
++        Clear(true); _owner = _highWater = owner;
++        _caster = caster; _target = target; _casterParent = caster.GetParent(); _targetParent = target.GetParent();
++        _castPoint = castPoint; _retired = retired; _clock = new(); _impactAttempted = false;
++        try
++        {
++            _data ??= WeituoSourceData.Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),
++                WeituoSourceData.Root + "weituo-ready-source.json", default, 1_500_000));
++            if (!caster.TryReserveWeituoAnimationOwner(out _animationLease)) throw new InvalidOperationException("source_actor_lease_unavailable");
++            _animation = new WeituoSourceAnimation { AutomaticAdvance = false }; caster.AddChild(_animation);
++            if (!_animation.Initialize(caster, _data, _animationLease)) throw new InvalidOperationException("source_animation_binding");
++            Active = true; ChantCount++;
++            _ownerExit = () => { if (Active && _owner == owner && ReferenceEquals(_caster, caster) && ReferenceEquals(_target, target)) Clear(true); };
++            caster.TreeExiting += _ownerExit; target.TreeExiting += _ownerExit;
++            _layers = "original_male1011_123_tracks";
++            try
++            {
++                _ready = new WeituoReadyEffect(); AddChild(_ready); _ready.Initialize(caster, _data, owner);
++                ReadyCount++; _layers += ";original_ready_once";
++            }
++            catch (Exception error) { StopReady(); _layers += ";ready_unavailable:" + error.GetType().Name + ":" + error.Message; }
++            Describe(); return true;
++        }
++        catch (Exception error) { Clear(false); return Reject("weituo_source_failed:" + error.GetType().Name + ":" + error.Message); }
++    }
++    // Called once only by the real receipt adapter at its NEW166ms point, after
++    // it has matched nonzero Damage and Hurt for this exact operation/skill/target.
++    internal bool ShowImpact(long owner)
++    {
++        if (!Live || !Active || owner != _owner || !CastDue || _impactAttempted || !BindingValid || _caster!.Dead || _target!.Dead)
++            return Reject("weituo_stale_early_duplicate_or_retired_impact");
++        _impactAttempted = true; // including failed resource admission; never auto-replay
++        bool shown = false;
++        try
++        {
++            _hitData ??= WeituoHitSourceData.Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"),
++                WeituoHitSourceData.Root + "weituo-hit-source.json", default, 1_500_000));
++            _impact = new WeituoMeshImpact(); AddChild(_impact); _impact.Initialize(_hitData, _target, owner, PresentationSeed);
++            ImpactCount++; shown = true; _layers += ";original_hit0_seven_layers_once;" + WeituoHitTimeline.RandomPolicy;
++        }
++        catch (Exception error) { StopImpact(); _layers += ";hit_unavailable:" + error.GetType().Name + ":" + error.Message; }
++        // HealthComponent's damage-catalog audio is independent of optional mesh
++        // conversion, but never starts at Chant, on Miss or on a replay.
++        try
++        {
++            byte[] bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), HitSoundPath, default, 32_768);
++            var stream = AudioStreamOggVorbis.LoadFromBuffer(bytes) ?? throw new InvalidDataException("weituo_wtq_decode");
++            _sound = new AudioStreamPlayer { Name = "WeituoOriginalWtq", Stream = stream, Bus = "Master" }; AddChild(_sound);
++            var sound = _sound;
++            sound.Finished += () => {
++                if (ReferenceEquals(_sound, sound)) _sound = null;
++                if (GodotObject.IsInstanceValid(sound) && !sound.IsQueuedForDeletion()) sound.QueueFree();
++            };
++            sound.Play(); HitSoundCount++; _layers += ";original_wtq_once_NEW_Master_mix";
++        }
++        catch (Exception error) { StopSound(); _layers += ";wtq_unavailable:" + error.GetType().Name + ":" + error.Message; }
++        Describe(); return shown;
++    }
++    internal void Advance(long owner, double delta)
++    {
++        if (!Live || !Active || owner != _owner || !double.IsFinite(delta) || delta < 0 || delta > 60) return;
++        if (!BindingValid || _caster!.Dead) { Clear(true); return; }
++        // A newer action owns the same actor immediately. A naturally completed1s
++        // source clip is different from an interrupted/stolen animation lease.
++        if (_animation is null || !GodotObject.IsInstanceValid(_animation) && !_animation.Completed ||
++            _animation.Finished && !_animation.Completed) { Clear(true); return; }
++        if (!_animation.Finished) _animation.Advance(delta);
++        if (!_animation.Completed && _animation.Finished) { Clear(true); return; }
++        if (Valid(_ready) && !_ready!.Finished) _ready.Advance(owner, delta);
++        var existingImpact = _impact;
++        if (Valid(existingImpact) && !existingImpact!.Finished) existingImpact.Advance(owner, delta);
++        bool castNow = _clock!.Advance(delta);
++        if (castNow)
++        {
++            var callback = _castPoint; _castPoint = null; // once, even if callback retires/replaces us
++            callback?.Invoke(owner);
++            if (!Active || _owner != owner) return;
++            // A coarse frame crosses166ms midway. Only its remainder ages the new Hit;
++            // the Ready/animation keep the full frame, preserving partition invariance.
++            if (_impact is not null && !ReferenceEquals(existingImpact, _impact) && Valid(_impact) && !_impact.Finished)
++                _impact.Advance(owner, Math.Max(0, Age - WeituoPresentationClock.CastStartSeconds));
++        }
++        if (Age >= WeituoPresentationClock.CastStartSeconds + WeituoHitTimeline.RootDuration - 1e-12) Clear(true);
++    }
++    internal void Retire(long owner) { if (Active && owner == _owner) Clear(true); }
++    private void Describe() => Diagnostic = _layers + ";NEW_table_default_presentation_clock_166ms;go_sfx_sl_skr3008_alias_unbound";
++    private void StopReady()
++    {
++        if (_ready is not null && GodotObject.IsInstanceValid(_ready)) { _ready.Retire(_owner); if (!_ready.IsQueuedForDeletion()) _ready.QueueFree(); }
++        _ready = null;
++    }
++    private void StopImpact()
++    {
++        if (_impact is not null && GodotObject.IsInstanceValid(_impact)) { _impact.Retire(_owner); if (!_impact.IsQueuedForDeletion()) _impact.QueueFree(); }
++        _impact = null;
++    }
++    private void StopSound()
++    {
++        if (_sound is not null && GodotObject.IsInstanceValid(_sound)) { _sound.Stop(); if (!_sound.IsQueuedForDeletion()) _sound.QueueFree(); }
++        _sound = null;
++    }
++    private void Clear(bool notify)
++    {
++        var retired = _retired; long owner = _owner;
++        _castPoint = null; _retired = null; Active = false; _clock?.Cancel();
++        var exit = _ownerExit; _ownerExit = null;
++        if (exit is not null)
++        {
++            if (_caster is not null && GodotObject.IsInstanceValid(_caster)) _caster.TreeExiting -= exit;
++            if (_target is not null && GodotObject.IsInstanceValid(_target)) _target.TreeExiting -= exit;
++        }
++        if (_animation is not null && GodotObject.IsInstanceValid(_animation)) _animation.Stop();
++        _animation = null; StopReady(); StopImpact(); StopSound();
++        _caster = null; _target = null; _casterParent = null; _targetParent = null; _animationLease = 0;
++        Diagnostic = "weituo_owner_retired;go_sfx_sl_skr3008_alias_unbound";
++        if (notify) retired?.Invoke(owner);
++    }
++    private bool Reject(string why) { Diagnostic = why; return false; }
++    public override void _ExitTree()
++    {
++        _exited = true; Clear(true); _data = null; _hitData = null;
++        if (!IsQueuedForDeletion()) QueueFree();
++    }
++}
+--- a/client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs
++++ b/client/SkillVisual/Zhanmo/ZhanmoSourceAnimation.cs
+@@ -17,6 +17,7 @@
+     public ZhanmoSourceData? Data { get; private set; }
+     public double Age { get; private set; }
+     public bool Finished { get; private set; }
++    public bool Completed { get; private set; }
+     public int BoundTrackCount => _bindings.Count;
+     public bool AutomaticAdvance { get; set; } = true;
+     public Pose? ReadBoundPose(string sourcePath)
+@@ -95,7 +96,7 @@
+         // NEW baseline playback is 1x source seconds. Both clips really key through 1s.
+         // Do not time-warp to the database's nominal 999ms stage total, infer hit time,
+         // or invent original Unit field12/castSpeed. Receipt/owner/death can retire sooner.
+-        if (Age >= ZhanmoSourceData.SerializedClipStopTime) Stop();
++        if (!Finished && Age >= ZhanmoSourceData.SerializedClipStopTime) { Completed = true; Stop(); }
+     }
+     internal void Sample(double time)
+     {
+--- a/client/SkillVisual/Zhanmo/ZhanmoUnityVisuals.cs
++++ b/client/SkillVisual/Zhanmo/ZhanmoUnityVisuals.cs
+@@ -80,7 +80,13 @@
+     {
+         if (!Active || owner != _owner || !double.IsFinite(delta) || delta < 0 || delta > 60) return;
+         if (!BindingValid || _caster!.Dead) { Clear(true); return; }
+-        _animation?.Advance(delta);
++        // A separate controller can replace this actor's source-animation lease.
++        // Its old visual clock must retire, not emit a delayed Cast for that owner.
++        // A naturally completed1s sampler still allows a coarse frame to cross666ms.
++        if (_animation is null || !GodotObject.IsInstanceValid(_animation) && !_animation.Completed ||
++            _animation.Finished && !_animation.Completed) { Clear(true); return; }
++        if (!_animation.Finished) _animation.Advance(delta);
++        if (!_animation.Completed && _animation.Finished) { Clear(true); return; }
+         _trail?.Advance(delta);
+         if (_clock!.Advance(delta)) _castPoint?.Invoke(owner);
+     }
+--- a/server-business/Online/BusinessServer.CombatTestIntegration.cs
++++ b/server-business/Online/BusinessServer.CombatTestIntegration.cs
+@@ -60,8 +60,8 @@
+         var source=CombatTestCatalog.Definitions.Single(s=>s.SkillId==view.SkillId);
+         bool supported=CombatTestCombatService.Executable(source);
+         return view with{Executable=supported,UnavailableCode=CombatTestCombatService.UnsupportedCode(source),CooldownMs=supported?rules.CooldownMs:null,
+-            ExecutionKind=supported?"test-proxy-single-impact":"unsupported",VisualCoverage=supported&&view.SkillId==24&&((state.AdventurePlayers[id].AppearanceId==1011&&state.AdventurePlayers[id].Gender=="male")||(state.AdventurePlayers[id].AppearanceId==10212&&state.AdventurePlayers[id].Gender=="female"))?"original-chant-ready-channel-go-hit-unbound":supported&&view.SkillId is 35 or 36&&state.AdventurePlayers[id].AppearanceId==AdventureInitialPolicy.AppearanceId&&state.AdventurePlayers[id].Gender=="male"?"original-main-stage-only":"unbound",
+-            SourceClientSkillId=view.SkillId==24?11036:view.SkillId==35?11069:view.SkillId==36?11070:view.SkillId==39?11073:null};
++            ExecutionKind=supported?"test-proxy-single-impact":"unsupported",VisualCoverage=supported&&view.SkillId==38&&state.AdventurePlayers[id].AppearanceId==1011&&state.AdventurePlayers[id].Gender=="male"?"original-chant-ready-hit-damage-sound-go-unbound":supported&&view.SkillId==24&&((state.AdventurePlayers[id].AppearanceId==1011&&state.AdventurePlayers[id].Gender=="male")||(state.AdventurePlayers[id].AppearanceId==10212&&state.AdventurePlayers[id].Gender=="female"))?"original-chant-ready-channel-go-hit-unbound":supported&&view.SkillId is 35 or 36&&state.AdventurePlayers[id].AppearanceId==AdventureInitialPolicy.AppearanceId&&state.AdventurePlayers[id].Gender=="male"?"original-main-stage-only":"unbound",
++            SourceClientSkillId=view.SkillId==24?11036:view.SkillId==35?11069:view.SkillId==36?11070:view.SkillId==38?11072:view.SkillId==39?11073:null};
+     }
+     private void CombatTestCommitted(Peer peer,uint id,int oldMap,long oldRevision)
+     {
+--- a/tests/CombatTestSourceIdentityHost/EXPECTED_ASSERTIONS.json
++++ b/tests/CombatTestSourceIdentityHost/EXPECTED_ASSERTIONS.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "combat-skill-source-pages-v1",
+   "status": "EXPECTED_ONLY_NOT_EXECUTED",
+-  "checks": 49,
++  "checks": 52,
+   "assertions": [
+     "fresh_canonical_character_created_by_store",
+     "real_menu_level-60",
+@@ -47,10 +47,13 @@
+     "real_execution_weapon_level_35",
+     "real_production_source_mapping_36_11070",
+     "real_execution_weapon_level_36",
++    "real_production_source_mapping_38_11072",
++    "real_execution_weapon_level_38",
+     "real_production_source_mapping_39_11073",
+     "real_execution_weapon_level_39",
+     "39_legacy_coverage_label_not_used_as_admission",
+     "35_36_coverage_unchanged",
++    "38_male_source_coverage_go_explicitly_unbound",
+     "actual_store_validation_and_saved_service"
+   ],
+   "actualServiceCommands": [
+--- a/tests/CombatTestSourceIdentityHost/Program.cs
++++ b/tests/CombatTestSourceIdentityHost/Program.cs
+@@ -115,7 +115,7 @@
+     Check(decodedPages.All(r=>r is {Accepted:true,Saved:true,WasReplay:false}&&r.State!.CharacterId==caller.CharacterId&&
+         r.State.Generation==caller.Generation&&r.State.LearnedSkillsSha256==first.LearnedSkillsSha256&&
+         r.State.SkillCatalogSha256==first.SkillCatalogSha256),"encoded_page_owner_hash_continuity");
+-    foreach(var pair in new[]{(Gs:35,Client:11069),(Gs:36,Client:11070),(Gs:39,Client:11073)})
++    foreach(var pair in new[]{(Gs:35,Client:11069),(Gs:36,Client:11070),(Gs:38,Client:11072),(Gs:39,Client:11073)})
+     {
+         var skill=all.Single(s=>s.SkillId==pair.Gs);
+         Check(skill.SourceClientSkillId==pair.Client,"real_production_source_mapping_"+pair.Gs+"_"+pair.Client);
+@@ -124,6 +124,7 @@
+     Check(all.Single(s=>s.SkillId==39).VisualCoverage=="unbound","39_legacy_coverage_label_not_used_as_admission");
+     Check(all.Single(s=>s.SkillId==35).VisualCoverage=="original-main-stage-only"&&
+           all.Single(s=>s.SkillId==36).VisualCoverage=="original-main-stage-only","35_36_coverage_unchanged");
++    Check(all.Single(s=>s.SkillId==38).VisualCoverage=="original-chant-ready-hit-damage-sound-go-unbound","38_male_source_coverage_go_explicitly_unbound");
+     BusinessStore.Validate(store.State); store.ValidateCombatTestExtra!(store.State);
+     Check(!service.Faulted&&service.IsSaved,"actual_store_validation_and_saved_service");
+     passed=true;
+--- a/tests/CombatTestVisualReceipts/Program.cs
++++ b/tests/CombatTestVisualReceipts/Program.cs
+@@ -273,6 +273,15 @@
+     Require(r.TryConsume(binding,GeneralReply(39),command with{SkillId=39},ctx,out var batch));
+     Require(batch.SourceClientSkillId==client&&batch.ExecutionKind==skill.ExecutionKind);
+ });
++Check("production_weituo38_learned_source_identity11072",()=>
++{
++    var skill=Known(38) with{SourceClientSkillId=11072,WeaponRequirementMask=1};
++    var before=Learned(baseline,[skill]) with{EquippedWeaponType=0};var r=GeneralFresh(before);
++    var ctx=CombatTestLearnedExecutionContext.Capture(before,"movement",[skill],38);Require(ctx is not null);
++    var reply=GeneralReply(38);reply=reply with{State=reply.State! with{EquippedWeaponType=0}};
++    Require(r.TryConsume(binding,reply,command with{SkillId=38},ctx,out var batch));
++    Require(batch.SkillId==38&&batch.SourceClientSkillId==11072&&batch.ExecutionKind=="test-proxy-single-impact");
++});
+ Console.WriteLine($"Passed {passed} pure receipt checks. No Godot, source asset loading, pixels, audio, or Host execution is covered.");
+ 
+ Console.WriteLine("COMBAT_TEST_VISUAL_RECEIPTS_PASS " + passed);
+--- /dev/null
++++ b/tests/WeituoLiveHost/Program.cs
+@@ -0,0 +1,177 @@
++using System.Text.Json;
++using Jianxia2.BusinessHost;
++using Jianxia2.BusinessHost.CombatTest;
++
++return await WeituoLiveHost.Run(args);
++
++// Test launcher only. Every account, actor and gameplay change must arrive from
++// the normal Client HUD through the production Host's own TCP request handlers.
++internal static class WeituoLiveHost
++{
++    private const string Schema = "weituo-live-host-v1";
++    private static readonly JsonSerializerOptions ReportJson = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
++
++    internal static async Task<int> Run(string[] args)
++    {
++        string? ownedOutput = null;
++        string phase = "arguments";
++        try
++        {
++            var input = Inputs.Parse(args);
++            phase = "claim-output";
++            Directory.CreateDirectory(input.Output);
++            using var lease = new FileStream(Path.Combine(input.Output, "launcher.lock"), FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
++            ownedOutput = input.Output;
++            string save = Path.Combine(input.Output, "private-save");
++            string disk = Path.Combine(save, "business-world.json");
++            var options = new BusinessServerOptions(
++                Path.Combine(input.Root, "server-business", "ModernLua", "data", "npc-learning"),
++                save, input.Maps, 0,
++                AdventureNavigationPath: Resource(input.Root, "Adventure", "quanzhou-navigation.json.gz"),
++                CombatTestEnabled: true,
++                CombatTestMapRoot: Resource(input.Root, "CombatTestMap"),
++                CombatTestItemRoot: Resource(input.Root, "CombatTestItems"));
++            // Load the exact default type used by InitializeCombatTest. No custom
++            // rules path, clock, seed, profile injection or RPC client exists here.
++            var rules = CombatTestCombatRules.Load(null);
++            var skill = CombatTestCatalog.Definitions.Single(s => s.SkillId == 38);
++            var policy = new PolicyReport(rules.PolicyId, rules.HitPercent, rules.CooldownMs,
++                rules.SourceRangeScale, .5, 12, skill.UseRange,
++                Math.Clamp(skill.UseRange * rules.SourceRangeScale, .5, 12),
++                rules.ManaCost, rules.StaminaCost, rules.MonsterRetaliates);
++            phase = "live-construct";
++            await using (var host = new BusinessServer(options))
++            {
++                phase = "live-start";
++                await host.StartAsync();
++                if (host.Port is < 1 or > 65535) throw new InvalidOperationException("bound_port_required");
++                WriteReport(input.Output, "ready.json", new ReadyReport(Schema, "ready", host.Port, "system", true, policy));
++                phase = "await-stop";
++                // Parent owns the 480-second guard. Only the fixture writes this
++                // after observing the normal Client's successful logout.
++                while (!File.Exists(Path.Combine(input.Output, "stop.request"))) await Task.Delay(100);
++                phase = "live-dispose";
++            }
++            // Live Host is fully disposed: no timer, listener or writer owns the
++            // private save. Cold construction validates the complete real ledger.
++            phase = "read-final-save";
++            byte[] before = ReadSave(disk);
++            CountsReport counts;
++            phase = "cold-construct";
++            await using (var cold = new BusinessServer(options))
++            {
++                // Deliberately do not StartAsync: no listener or lifecycle tick.
++                if (!before.SequenceEqual(ReadSave(disk))) throw new InvalidDataException("cold_constructor_changed_save");
++                phase = "count-validated-save";
++                counts = Count(cold.Store.State);
++                phase = "cold-dispose";
++            }
++            phase = "compare-cold-save";
++            byte[] after = ReadSave(disk);
++            if (!before.SequenceEqual(after)) throw new InvalidDataException("cold_disposal_changed_save");
++            phase = "completed-report";
++            WriteReport(input.Output, "completed.json", new CompletedReport(Schema,
++                "host-stopped-and-cold-validated", true, true, true, true, before.Length, counts, policy));
++            Console.WriteLine("WEITUO_LIVE_HOST_COMPLETED");
++            return 0;
++        }
++        catch (Exception error)
++        {
++            // Never publish exception messages, account data, tokens, absolute
++            // private paths, raw save bytes or arbitrary object serialization.
++            if (ownedOutput is not null)
++            {
++                try { WriteReport(ownedOutput, "failed.json", new FailedReport(Schema, "failed", phase, FailureKind(error))); }
++                catch { /* Exit status and fixed stderr remain authoritative. */ }
++            }
++            Console.Error.WriteLine("WEITUO_LIVE_HOST_FAILED");
++            return 1;
++        }
++    }
++
++    private static string Resource(string root, string domain, string? file = null)
++    {
++        string directory = Path.Combine(root, "server-business", "Online", domain, "Resources");
++        return file is null ? directory : Path.Combine(directory, file);
++    }
++    private static byte[] ReadSave(string file)
++    {
++        var info = new FileInfo(file);
++        if (!info.Exists || info.Length is < 1 or > 8 * 1024 * 1024) throw new InvalidDataException("private_save_size");
++        return File.ReadAllBytes(file);
++    }
++    private static CountsReport Count(OnlineState state)
++    {
++        var world = state.CombatTestWorld ?? throw new InvalidDataException("combat_test_world_required");
++        var players = world.Players.Values.ToArray();
++        var combats = players.Where(p => p.Combat is not null).Select(p => p.Combat!).ToArray();
++        return new CountsReport(state.Accounts.Count, state.Characters.Count, state.AdventurePlayers.Count,
++            players.Length, combats.Length, players.Sum(p => p.Receipts.Count),
++            combats.Sum(c => c.Resolutions.Count),
++            combats.Sum(c => c.Resolutions.Count(r => r.Intent.Action == "cast-skill" && r.Intent.SkillId == 38)),
++            combats.Sum(c => c.Events.Count),
++            combats.Sum(c => c.Events.Count(e => e.SkillId == 38 && e.Kind == "Damage")),
++            combats.Sum(c => c.Events.Count(e => e.SkillId == 38 && e.Kind == "Miss")),
++            combats.Sum(c => c.Events.Count(e => e.SkillId == 38 && e.Kind == "Completed")),
++            combats.Sum(c => c.Respawns?.Count ?? 0));
++    }
++    private static string FailureKind(Exception error) => error switch
++    {
++        ArgumentException => "arguments",
++        InvalidDataException => "invalid-data",
++        UnauthorizedAccessException => "access",
++        IOException => "io",
++        AggregateException => "aggregate",
++        InvalidOperationException => "invalid-operation",
++        _ => "other"
++    };
++    private static void WriteReport<T>(string output, string name, T value)
++    {
++        byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(value, ReportJson);
++        if (bytes.Length > 4096) throw new InvalidDataException("report_size");
++        string temporary = Path.Combine(output, name + ".tmp");
++        using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
++        { stream.Write(bytes); stream.Flush(true); }
++        File.Move(temporary, Path.Combine(output, name), false);
++    }
++
++    private sealed record Inputs(string Root, string Maps, string Output)
++    {
++        internal static Inputs Parse(string[] args)
++        {
++            if (args.Length != 6 || args[0] != "--source-root" || args[2] != "--maps" || args[4] != "--output")
++                throw new ArgumentException("expected_source_root_maps_fresh_output");
++            string root = Absolute(args[1]), maps = Absolute(args[3]), output = Absolute(args[5]);
++            if (!Directory.Exists(root) || !File.Exists(maps) ||
++                !File.Exists(Path.Combine(root, "server-business", "Online", "Jianxia2.BusinessHost.csproj")) ||
++                !Directory.Exists(Path.Combine(root, "server-business", "ModernLua", "data", "npc-learning")) ||
++                !File.Exists(Resource(root, "Adventure", "quanzhou-navigation.json.gz")) ||
++                !Directory.Exists(Resource(root, "CombatTestMap")) || !Directory.Exists(Resource(root, "CombatTestItems")))
++                throw new ArgumentException("source_resources_and_maps_required");
++            if (Directory.Exists(output) || File.Exists(output) || !Directory.Exists(Path.GetDirectoryName(output)))
++                throw new ArgumentException("fresh_output_with_existing_parent_required");
++            return new(root, maps, output);
++        }
++        private static string Absolute(string value)
++        {
++            if (string.IsNullOrWhiteSpace(value) || !Path.IsPathFullyQualified(value) || value.IndexOf('\0') >= 0)
++                throw new ArgumentException("absolute_path_required");
++            string normalized = Path.TrimEndingDirectorySeparator(Path.GetFullPath(value));
++            if (!string.Equals(normalized, Path.TrimEndingDirectorySeparator(value), StringComparison.Ordinal))
++                throw new ArgumentException("canonical_path_required");
++            return normalized;
++        }
++    }
++
++    private sealed record PolicyReport(string PolicyId, int HitPercent, int CooldownMs,
++        double SourceRangeScale, double MinimumRange, double MaximumRange, int Gs38SourceRange,
++        double Gs38EffectiveRange, int ManaCost, int StaminaCost, bool MonsterRetaliates);
++    private sealed record CountsReport(int Accounts, int Characters, int AdventurePlayers,
++        int CombatTestPlayers, int CombatProfiles, int Receipts, int Resolutions, int Gs38CastResolutions,
++        int RetainedEvents, int Gs38RetainedDamage, int Gs38RetainedMiss, int Gs38RetainedCompleted, int RespawnRows);
++    private sealed record ReadyReport(string Schema, string Status, int Port, string Clock, bool TestMode, PolicyReport Policy);
++    private sealed record CompletedReport(string Schema, string Status, bool StopObserved,
++        bool LiveDisposed, bool ColdConstructorValidated, bool ColdBytesUnchanged,
++        int SaveBytes, CountsReport Counts, PolicyReport Policy);
++    private sealed record FailedReport(string Schema, string Status, string Phase, string ErrorKind);
++}
+--- /dev/null
++++ b/tests/WeituoLiveHost/README.md
+@@ -0,0 +1,54 @@
++# GS38 韦陀拳：正常客户端 UI / TCP 入口
++
++这是显式 QA 场景，复用现有正常 BusinessMain、真实 Host TCP handler、原控件及 Saved 消费链。不改变生产入口、不预置账号/存档、不写注册密码，不调用 adapter.Play，不合成 Saved，不修改命中随机数。
++
++## 构建与运行
++
++由持有项目独占执行租约的调用方构建客户端及测试 Host，本目录准备过程不启动 SDK、Godot 或 Host。使用已验证的 .NET 8 SDK / Godot 4.6.3 Mono 和项目要求的原生库环境。
++
++1. 构建 client/Jianxia2.Client.csproj。
++2. 构建 tests/WeituoLiveHost/WeituoLiveHost.csproj，取得输出的 Jianxia2.BusinessHost.Tests.dll。
++3. 调用小运行器，路径必须绝对且 output 不存在，其父目录已存在：
++
++```sh
++python3 tests/WeituoLiveHost/run_WeituoLive.py \
++  --source-root /absolute/project/tree \
++  --maps /absolute/maps.json \
++  --dotnet /absolute/dotnet \
++  --host-dll /absolute/WeituoLiveHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll \
++  --godot /absolute/Godot_v4.6.3-stable_mono_linux.x86_64 \
++  --output /absolute/fresh-weituo-run \
++  --lease-granted
++```
++
++可加 --headless 做结构/流程验收，不能据此声称像素已检查。音频使用 Dummy，验证原 wtq 的真实节点、播放启动和自然结束，不声称实际听到声音。运行器不构建、不下载、不启用新权限，继承调用方已验证的显示/原生库环境；总观察保护为480秒。
++
++单独启动时：
++
++- Host：dotnet Jianxia2.BusinessHost.Tests.dll --source-root ABS_TREE --maps ABS_MAPS --output ABS_FRESH_HOST
++- 读取 Host ready.json 的 port。
++- Godot：设置 WEITUO_LIVE_OUTPUT=ABS_FRESH_CLIENT、COMBAT_TEST_LIVE_HOST_OUTPUT=ABS_HOST，再执行 --path ABS_TREE/client res://QA/WeituoLiveProbe.tscn -- --business-port PORT。
++
++## 实际路径与检查
++
++- 正常注册、创建默认男1011、进入泉州、真实世界测试 NPC。
++- NPC升级60、学习1245、授予原19件装备；原包裹/物品提示装备 detail0/particular4219/WeaponType0 拳套。
++- 正常外出地图105的40人形部署；原 SpellStudy 第3页 OriginalStudy306 选择38级1，绑定原HUD第8格。
++- 一次原导航地面移动进入38默认0.96米范围，再正常目标选择。
++- 原 HUD 根控件真实鼠标按下/释放，一次施38；读取真实 Saved 的完整同operation有序 Cast、Damage或Miss、Hurt（命中）、反馈、Completed，核对资源及CAS推进、Main采集和五参数receipt消费结果11072。
++- 每帧只读观察原123曲线采样和48顶点/117索引Ready，在NEW166ms前没有命中、Hurt/Death或伤害/Miss文字；Saved已更新而显示反馈延后。
++- Damage>0且Hurt后，检查七层原Hit与一次wtq；Miss则不出现Hit或wtq；等待全部自然结束，再取真实poll确认不重播、不再次扣费。
++- 默认命中规则原样保留。首个Miss会记录，允许最多三次独立正常新cast；每次重新正常选目标、等待完整CanCast冷却/目标/范围/资源门禁。真Hit即停止，没有+200ms第二击，没有改seed或公式。
++- 正常返回泉州、离开角色、退出登录、原生加载静止、释放所有拥有的节点；之后请求Host停止，冷构造验证完整真实存档且字节不变。
++
++## 输出含义
++
++- RESULT.json：运行器汇总和真实Host冷验证结果。
++- client/RESULT.json：实际断言、每次Saved、只读逐帧观察、清理结果。
++- client/observations.json：输入手势/正常操作/移动诊断，没有注册控制内容。
++- host/ready.json、host/completed.json：真实默认策略、Host停止及冷验证。
++- host/private-save：正常账号产生的私有存档，勿作为报告附件公开；不包含明文注册密码。
++
++PASS：至少一次真Hit且正常流程及冷验证通过。PASS_MISS_ONLY：最多三次均真实Miss，Miss流程通过，但Hit/七层/wtq分支未证明。未发生的分支明确标记unobserved。FAIL表示任一实际断言或清理/冷验证失败；不会把未运行或失败写成通过。
++
++尚未声称：原版伤害公式、原二段/组合链、未解析的Go Addressable别名、Unity粒子随机流完全一致、像素相同、真实音频可听。166ms为原表默认值用于NEW显示时钟。
+--- /dev/null
++++ b/tests/WeituoLiveHost/WeituoLiveHost.csproj
+@@ -0,0 +1,9 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <PropertyGroup>
++    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
++    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
++    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
++    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
++  </PropertyGroup>
++  <ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
++</Project>
+--- /dev/null
++++ b/tests/WeituoLiveHost/run_WeituoLive.py
+@@ -0,0 +1,116 @@
++"""Run prebuilt Host + explicit normal UI/TCP GS38 acceptance; never build or alter RNG.
++
++The caller supplies verified binaries and owns the project execution lease.
++Fresh per-run output contains a private, normally earned Host save. Do not publish it.
++"""
++import argparse
++import json
++import os
++from pathlib import Path
++import subprocess
++import time
++
++
++def stop(process):
++    if process is not None and process.poll() is None:
++        process.terminate()
++        try:
++            process.wait(timeout=10)
++        except subprocess.TimeoutExpired:
++            process.kill()
++            process.wait(timeout=5)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--source-root", required=True, type=Path)
++    parser.add_argument("--maps", required=True, type=Path)
++    parser.add_argument("--dotnet", required=True, type=Path)
++    parser.add_argument("--host-dll", required=True, type=Path)
++    parser.add_argument("--godot", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    parser.add_argument("--headless", action="store_true")
++    parser.add_argument("--lease-granted", action="store_true")
++    args = parser.parse_args()
++    if not args.lease_granted:
++        parser.error("the caller must hold the exclusive project execution lease")
++    for field in ("source_root", "maps", "dotnet", "host_dll", "godot", "output"):
++        value = getattr(args, field)
++        if not value.is_absolute():
++            parser.error(field + " must be absolute")
++    for field in ("maps", "dotnet", "host_dll", "godot"):
++        if not getattr(args, field).is_file():
++            parser.error(field + " is missing")
++    if not (args.source_root / "client/QA/WeituoLiveProbe.tscn").is_file():
++        parser.error("source-root has no WeituoLiveProbe scene")
++    args.output.mkdir(mode=0o700, parents=False, exist_ok=False)
++    host_output = args.output / "host"
++    client_output = args.output / "client"
++    env = os.environ.copy()
++    env.update(WEITUO_LIVE_OUTPUT=str(client_output), COMBAT_TEST_LIVE_HOST_OUTPUT=str(host_output))
++    env.setdefault("DOTNET_PROCESSOR_COUNT", "2")
++    # Honor caller-provided engine/native library paths and display settings.
++    host = client = None
++    phase = "host-start"
++    summary = {"status": "FAIL", "actualHostTcp": True, "defaultRandomHit": True,
++               "manualSourceClock": False, "forcedHit": False, "syntheticSaved": False,
++               "pixelsReviewed": False, "audibilityTested": False}
++    try:
++        with (args.output / "host.log").open("w") as host_log, (args.output / "client.log").open("w") as client_log:
++            host = subprocess.Popen([str(args.dotnet), str(args.host_dll), "--source-root", str(args.source_root),
++                                     "--maps", str(args.maps), "--output", str(host_output)], env=env,
++                                    cwd=args.source_root, stdout=host_log, stderr=subprocess.STDOUT)
++            deadline = time.monotonic() + 480
++            ready_file = host_output / "ready.json"
++            while not ready_file.is_file():
++                if host.poll() is not None:
++                    raise RuntimeError("host_exited_before_ready")
++                if time.monotonic() >= deadline:
++                    raise TimeoutError("host_ready_timeout")
++                time.sleep(0.05)
++            ready = json.loads(ready_file.read_text())
++            if ready.get("schema") != "weituo-live-host-v1" or not 1 <= ready.get("port", 0) <= 65535:
++                raise RuntimeError("unexpected_host_ready")
++            summary["policy"] = ready["policy"]
++            phase = "normal-client-ui"
++            command = [str(args.godot), "--path", str(args.source_root / "client"), "--audio-driver", "Dummy"]
++            if args.headless:
++                command.append("--headless")
++            command += ["res://QA/WeituoLiveProbe.tscn", "--", "--business-port", str(ready["port"])]
++            client = subprocess.Popen(command, env=env, cwd=args.source_root, stdout=client_log, stderr=subprocess.STDOUT)
++            while client.poll() is None:
++                if host.poll() is not None:
++                    stopped = host_output / "stop.request"
++                    if host.returncode != 0 or not stopped.is_file() or stopped.read_text() != "complete\n":
++                        raise RuntimeError("host_exited_during_client")
++                if time.monotonic() >= deadline:
++                    raise TimeoutError("normal_client_ui_timeout480s")
++                time.sleep(0.1)
++            report = json.loads((client_output / "RESULT.json").read_text())
++            if client.returncode != 0 or report.get("status") not in ("PASS", "PASS_MISS_ONLY") or not report.get("cleanupComplete"):
++                raise RuntimeError("client_acceptance_failed")
++            phase = "host-cold-save-validation"
++            host.wait(timeout=max(1, deadline - time.monotonic()))
++            completed = json.loads((host_output / "completed.json").read_text())
++            if host.returncode != 0 or not completed.get("coldConstructorValidated") or not completed.get("coldBytesUnchanged"):
++                raise RuntimeError("cold_save_validation_failed")
++            counts = completed["counts"]
++            casts = report["hitCasts"] + report["missCasts"]
++            if counts["gs38CastResolutions"] != casts or counts["gs38RetainedCompleted"] != casts or \
++                    counts["gs38RetainedDamage"] != report["hitCasts"] or counts["gs38RetainedMiss"] != report["missCasts"]:
++                raise RuntimeError("cold_save_gs38_count_mismatch")
++            summary.update(status=report["status"], hitCasts=report["hitCasts"], missCasts=report["missCasts"],
++                           hitBranch=report["hitBranch"], missBranch=report["missBranch"],
++                           clientResult="client/RESULT.json", coldSaveValidated=True, counts=counts)
++    except Exception as error:
++        summary.update(error=type(error).__name__, phase=phase)
++    finally:
++        stop(client)
++        stop(host)
++        (args.output / "RESULT.json").write_text(json.dumps(summary, indent=2) + "\n")
++    print("WEITUO_LIVE_RUNNER " + summary["status"])
++    return 0 if summary["status"] in ("PASS", "PASS_MISS_ONLY") else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

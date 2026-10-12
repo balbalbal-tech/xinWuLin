@@ -60,8 +60,8 @@ public sealed partial class BusinessServer
         var source=CombatTestCatalog.Definitions.Single(s=>s.SkillId==view.SkillId);
         bool supported=CombatTestCombatService.Executable(source);
         return view with{Executable=supported,UnavailableCode=CombatTestCombatService.UnsupportedCode(source),CooldownMs=supported?rules.CooldownMs:null,
-            ExecutionKind=supported?"test-proxy-single-impact":"unsupported",VisualCoverage=supported&&view.SkillId==24&&((state.AdventurePlayers[id].AppearanceId==1011&&state.AdventurePlayers[id].Gender=="male")||(state.AdventurePlayers[id].AppearanceId==10212&&state.AdventurePlayers[id].Gender=="female"))?"original-chant-ready-channel-go-hit-unbound":supported&&view.SkillId is 35 or 36&&state.AdventurePlayers[id].AppearanceId==AdventureInitialPolicy.AppearanceId&&state.AdventurePlayers[id].Gender=="male"?"original-main-stage-only":"unbound",
-            SourceClientSkillId=view.SkillId==24?11036:view.SkillId==35?11069:view.SkillId==36?11070:view.SkillId==39?11073:null};
+            ExecutionKind=supported?"test-proxy-single-impact":"unsupported",VisualCoverage=supported&&view.SkillId==38&&state.AdventurePlayers[id].AppearanceId==1011&&state.AdventurePlayers[id].Gender=="male"?"original-chant-ready-hit-damage-sound-go-unbound":supported&&view.SkillId==24&&((state.AdventurePlayers[id].AppearanceId==1011&&state.AdventurePlayers[id].Gender=="male")||(state.AdventurePlayers[id].AppearanceId==10212&&state.AdventurePlayers[id].Gender=="female"))?"original-chant-ready-channel-go-hit-unbound":supported&&view.SkillId is 35 or 36&&state.AdventurePlayers[id].AppearanceId==AdventureInitialPolicy.AppearanceId&&state.AdventurePlayers[id].Gender=="male"?"original-main-stage-only":"unbound",
+            SourceClientSkillId=view.SkillId==24?11036:view.SkillId==35?11069:view.SkillId==36?11070:view.SkillId==38?11072:view.SkillId==39?11073:null};
     }
     private void CombatTestCommitted(Peer peer,uint id,int oldMap,long oldRevision)
     {

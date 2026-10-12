@@ -80,7 +80,13 @@ internal partial class ZhanmoUnityVisuals : Node
     {
         if (!Active || owner != _owner || !double.IsFinite(delta) || delta < 0 || delta > 60) return;
         if (!BindingValid || _caster!.Dead) { Clear(true); return; }
-        _animation?.Advance(delta);
+        // A separate controller can replace this actor's source-animation lease.
+        // Its old visual clock must retire, not emit a delayed Cast for that owner.
+        // A naturally completed1s sampler still allows a coarse frame to cross666ms.
+        if (_animation is null || !GodotObject.IsInstanceValid(_animation) && !_animation.Completed ||
+            _animation.Finished && !_animation.Completed) { Clear(true); return; }
+        if (!_animation.Finished) _animation.Advance(delta);
+        if (!_animation.Completed && _animation.Finished) { Clear(true); return; }
         _trail?.Advance(delta);
         if (_clock!.Advance(delta)) _castPoint?.Invoke(owner);
     }
