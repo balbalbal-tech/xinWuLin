@@ -82,7 +82,10 @@ internal sealed partial class CombatTestService
             Skills = skills, MenuToken = menuValid ? menu!.Token : "", MenuExpiresUnixMs = menuValid ? menu!.Expires : 0,
             Menu = [new("level-60", "提升到60级", ready && a.Level < 60, a.Level >= 60 ? "combat_test_already_level60" : denied),
                 new("learn-all-skills", "学习所有门派技能（1级）", ready && count == 0, count > 0 ? "combat_test_already_learned" : denied),
-                new("grant-equipment", "领取测试装备", ready), new("grant-potions", "补满测试药品", ready), new("travel-out", "前往野外测试区", ready)],
+                new("grant-equipment", "领取测试装备", ready), new("grant-potions", "补满测试药品", ready),
+                new("grant-appearance-weapons", "领取外观测试武器", ready && row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") != true,
+                    row?.Items?.Grants.Any(g => g.Action == "grant-appearance-weapons") == true ? "combat_test_appearance_weapons_already_owned" : denied),
+                new("travel-out", "前往野外测试区", ready)],
             InventoryFreeCells = p.Inventory.FreeCells, InventoryWeight = p.Inventory.CurrentWeight, InventoryMaximumWeight = p.Inventory.MaximumWeight };
         return DecorateState?.Invoke(state, caller.CharacterId, view) ?? view;
     }
@@ -174,10 +177,13 @@ internal sealed partial class CombatTestService
         }
         finally { executing = false; }
     }
-    internal static bool RequiresNpc(string action) => action is "level-60" or "learn-all-skills" or "grant-equipment" or "grant-potions" or "travel-out";
-    internal static bool KnownAction(string action) => action is "level-60" or "learn-all-skills" or "grant-equipment" or "grant-potions" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
+    internal static bool RequiresNpc(string action) => action is "level-60" or "learn-all-skills" or "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "travel-out";
+    internal static bool KnownAction(string action) => action is "level-60" or "learn-all-skills" or "grant-equipment" or "grant-potions" or "grant-appearance-weapons" or "equip" or "unequip" or "use-potion" or "travel-out" or "travel-return" or "cast-skill" or "reset-monsters";
     private string? ApplyCore(OnlineState next, uint id, CombatTestActionRequest request)
     {
+        if (request.Action == "grant-appearance-weapons" && (request.TargetMap != 0 || request.SkillId != 0 ||
+            request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != ""))
+            return "combat_test_extraneous_fields";
         if (request.Action is not ("level-60" or "learn-all-skills")) return null;
         if (request.ItemInstanceId != 0 || request.ItemGeneration != 0 || request.EquipmentSlot != 0 || request.TargetMap != 0 || request.SkillId != 0 ||
             request.TargetId != 0 || request.TargetGeneration != 0 || request.ExpectedTargetRevision != 0 || request.SkillLevel != 0 || request.CombatEpoch != "") return "combat_test_extraneous_fields";

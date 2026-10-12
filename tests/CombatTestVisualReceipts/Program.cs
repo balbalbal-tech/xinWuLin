@@ -153,6 +153,126 @@ Check("malformed_live_sequence_is_consumed_without_retry", () =>
     var receipts = Fresh(); Require(!receipts.TryConsume(binding, Events(Reply(), e => { e[2] = e[2] with { Kind = "Fake" }; return e; }), command, out _));
     Require(receipts.Watermark == 4); Require(!receipts.TryConsume(binding, Reply(), command, out _));
 });
+// NEW general target-feedback admission. These are synthetic envelope tests,
+// not native animation, image or real gameplay evidence.
+CombatTestLearnedExecutionSkill Known(int id=78)=>new(id,1,1,true,false,"test-proxy-single-impact",4,11000+id);
+CombatTestState Learned(CombatTestState state,IReadOnlyList<CombatTestLearnedExecutionSkill> skills,int weapon=2)
+{
+    string text=string.Join("\n",skills.OrderBy(s=>s.SkillId).Select(s=>s.SkillId.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+s.Level.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+    return state with{LearnedSkillCount=skills.Count,SkillCatalogSha256=new string('e',64),
+        LearnedSkillsSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text))).ToLowerInvariant(),EquippedWeaponType=weapon};
+}
+CombatTestLearnedExecutionContext? Context(CombatTestLearnedExecutionSkill skill)=>
+    CombatTestLearnedExecutionContext.Capture(Learned(baseline,[skill]),"movement",[skill],skill.SkillId);
+CombatTestVisualReceipts GeneralFresh(CombatTestState? seed=null)
+{
+    var r=new CombatTestVisualReceipts();Require(r.Bind(binding));Require(r.ObserveSnapshot(binding,seed??Learned(baseline,[Known()])));return r;
+}
+CombatTestReply GeneralReply(int id=78,bool miss=false,bool lethal=false)
+{
+    var reply=Reply(miss:miss,lethal:lethal,skill:id);
+    return reply with{State=Learned(reply.State!,[Known(id)])};
+}
+foreach(int id in new[]{24,78,46,136,2148,131,39})
+foreach(var outcome in new[]{"hit","miss","death"})
+Check($"learned_skill_{id}_{outcome}_target_feedback_independent_of_fx_catalog",()=>
+{
+    var skill=Known(id);var r=GeneralFresh(Learned(baseline,[skill]));var ctx=Context(skill);Require(ctx is not null);
+    Require(r.TryConsume(binding,GeneralReply(id,outcome=="miss",outcome=="death"),command with{SkillId=id},ctx,out var batch),r.Diagnostic);
+    Require(batch.SkillId==id&&batch.TargetDied==(outcome=="death"));
+});
+foreach(int index in Enumerable.Range(0,5))
+Check($"current_original_target_{index}_receives_general_feedback_batch",()=>
+{
+    var reply=GeneralReply();long target=105001+index;
+    var combat=reply.State!.Combat!;
+    var changed=monsters.Select((m,i)=>i==index?m with{Hp=75,Revision=2}:m).ToArray();
+    reply=reply with{State=reply.State with{Combat=combat with{Monsters=changed,Events=combat.Events.Select(e=>e with{TargetId=target}).ToArray()}}};
+    var r=GeneralFresh();Require(r.TryConsume(binding,reply,command with{SkillId=78,TargetId=target},Context(Known()),out var batch),r.Diagnostic);
+    Require(batch.TargetId==target&&batch.TargetModelPath.EndsWith(changed[index].ModelResource+".gltf",StringComparison.Ordinal));
+});
+foreach(var id in new[]{35,36,39,78})Check($"production_missing_context_{id}_rejected",()=>
+{
+    var r=GeneralFresh();Require(!r.TryConsume(binding,GeneralReply(id),command with{SkillId=id},null,out _));
+    Require(r.Watermark==4);
+});
+foreach(var (name,skill) in new[]{
+    ("passive",Known() with{Passive=true}), ("unsupported",Known() with{Supported=false}),
+    ("unknown_execution",Known() with{ExecutionKind="other"}), ("wrong_weapon",Known() with{WeaponRequirementMask=8}),
+    ("zero_mask",Known() with{WeaponRequirementMask=0}), ("no_level",Known() with{Level=0}),
+    ("too_many_levels",Known() with{Level=256}), ("max_exceeds_learned",Known() with{MaximumExecutableLevel=2}),
+    ("max_zero",Known() with{MaximumExecutableLevel=0})})
+Check("context_rejects_"+name,()=>Require(Context(skill) is null));
+Check("context_rejects_partial_skill_pages",()=>Require(CombatTestLearnedExecutionContext.Capture(
+    Learned(baseline,[Known(),Known(79)]),"movement",[Known()],78) is null));
+Check("context_rejects_duplicate_skill_ids",()=>Require(CombatTestLearnedExecutionContext.Capture(
+    Learned(baseline,[Known(),Known()]),"movement",[Known(),Known()],78) is null));
+Check("context_rejects_learned_hash_mismatch",()=>Require(CombatTestLearnedExecutionContext.Capture(
+    Learned(baseline,[Known()]) with{LearnedSkillsSha256=new string('f',64)},"movement",[Known()],78) is null));
+Check("context_rejects_unknown_requested_skill",()=>Require(CombatTestLearnedExecutionContext.Capture(
+    Learned(baseline,[Known()]),"movement",[Known()],79) is null));
+Check("context_rejects_disabled_state",()=>Require(CombatTestLearnedExecutionContext.Capture(
+    Learned(baseline,[Known()]) with{Enabled=false},"movement",[Known()],78) is null));
+Check("context_rejects_foreign_policy",()=>Require(CombatTestLearnedExecutionContext.Capture(
+    Learned(baseline,[Known()]) with{PolicyId="other"},"movement",[Known()],78) is null));
+Check("context_rejects_empty_session",()=>Require(CombatTestLearnedExecutionContext.Capture(
+    Learned(baseline,[Known()]),"",[Known()],78) is null));
+Check("context_owns_immutable_skill_after_collection_change",()=>
+{
+    var skills=new[]{Known()};var ctx=CombatTestLearnedExecutionContext.Capture(Learned(baseline,skills),"movement",skills,78);
+    skills[0]=Known() with{Supported=false};Require(ctx?.Skill.Supported==true);
+});
+foreach(var (name,change) in new (string,Func<CombatTestState,CombatTestState>)[]{
+    ("catalog",s=>s with{SkillCatalogSha256=new string('f',64)}),
+    ("learned_hash",s=>s with{LearnedSkillsSha256=new string('f',64)}),
+    ("weapon",s=>s with{EquippedWeaponType=3}),
+    ("learned_count",s=>s with{LearnedSkillCount=2})})
+Check("production_context_rejects_changed_"+name,()=>
+{
+    var r=GeneralFresh();var reply=GeneralReply();reply=reply with{State=change(reply.State!)};
+    Require(!r.TryConsume(binding,reply,command with{SkillId=78},Context(Known()),out _));Require(r.Watermark==4);
+});
+Check("production_context_rejects_different_owned_skill",()=>Require(!GeneralFresh().TryConsume(binding,
+    GeneralReply(79),command with{SkillId=79},Context(Known()),out _)));
+Check("production_context_rejects_excess_level",()=>Require(!GeneralFresh().TryConsume(binding,
+    GeneralReply(),command with{SkillId=78,SkillLevel=2},Context(Known()),out _)));
+Check("production_context_missing_then_present_never_replays",()=>
+{
+    var r=GeneralFresh();var reply=GeneralReply();var cmd=command with{SkillId=78};
+    Require(!r.TryConsume(binding,reply,cmd,null,out _));Require(!r.TryConsume(binding,reply,cmd,Context(Known()),out _));
+});
+Check("production_generic_saved_reply_repeated_never_replays",()=>
+{
+    var r=GeneralFresh();var reply=GeneralReply();var cmd=command with{SkillId=78};var ctx=Context(Known());
+    Require(r.TryConsume(binding,reply,cmd,ctx,out _));Require(!r.TryConsume(binding,reply,cmd,ctx,out _));
+});
+Check("production_context_rejects_wrong_owner",()=>
+{
+    var ctx=CombatTestLearnedExecutionContext.Capture(Learned(baseline,[Known()]) with{CharacterId=20},"movement",[Known()],78);
+    Require(!GeneralFresh().TryConsume(binding,GeneralReply(),command with{SkillId=78},ctx,out _));
+});
+Check("production_context_rejects_wrong_before_revision",()=>
+{
+    var ctx=CombatTestLearnedExecutionContext.Capture(Learned(baseline,[Known()]) with{Revision=0},"movement",[Known()],78);
+    Require(!GeneralFresh().TryConsume(binding,GeneralReply(),command with{SkillId=78},ctx,out _));
+});
+
+// Source identity is an explicit carried value; missing/wrong art identity
+// remains eligible for target feedback, but may not borrow a caster FX binding.
+foreach(var (gs,client) in new[]{(35,11069),(36,11070),(39,11073)})
+Check($"legacy_fixture_explicit_source_identity_{gs}",()=>
+{
+    var r=Fresh();Require(r.TryConsume(binding,Reply(skill:gs),command with{SkillId=gs},out var batch));
+    Require(batch.SourceClientSkillId==client&&batch.ExecutionKind=="test-proxy-single-impact");
+});
+foreach(int client in new[]{0,11073,11070})
+Check($"production_source_identity_{client}_carried_without_guessing",()=>
+{
+    var skill=Known(39) with{SourceClientSkillId=client};var r=GeneralFresh(Learned(baseline,[skill]));
+    var ctx=Context(skill);Require(ctx is not null);
+    Require(r.TryConsume(binding,GeneralReply(39),command with{SkillId=39},ctx,out var batch));
+    Require(batch.SourceClientSkillId==client&&batch.ExecutionKind==skill.ExecutionKind);
+});
 Console.WriteLine($"Passed {passed} pure receipt checks. No Godot, source asset loading, pixels, audio, or Host execution is covered.");
 
 Console.WriteLine("COMBAT_TEST_VISUAL_RECEIPTS_PASS " + passed);

@@ -6,6 +6,7 @@ namespace Jianxia2.BusinessHost.CombatTest;
 internal sealed class StoredCombatTestCombat
 {
     [JsonRequired] public string PolicyId { get; set; } = CombatTestCombatService.PolicyId;
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? DeploymentId { get; set; }
     [JsonRequired] public string Epoch { get; set; } = "";
     [JsonRequired] public string RulesSha256 { get; set; } = "";
     [JsonRequired] public string SourceCatalogSha256 { get; set; } = "";
@@ -41,6 +42,9 @@ internal sealed record CombatTestMonsterSeed(string SourceKey,string TemplateKey
 
 internal sealed class StoredCombatTestResolution
 {
+    // Only actual travel-out/reset commits record deployment. Missing historical
+    // records replay the five original instances; reading never upgrades them.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? DeploymentId { get; set; }
     [JsonRequired] public CombatTestActionRequest Intent { get; set; } = new();
     [JsonRequired] public long UnixMs { get; set; }
     [JsonRequired] public AdventurePosition Position { get; set; }

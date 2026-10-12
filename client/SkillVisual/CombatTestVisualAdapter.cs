@@ -11,6 +11,9 @@ internal sealed record CombatTestVisualResult(CombatTestVisualBatch Receipt, boo
     // CastPlayed means the exact sampler was started, not that its full duration
     // was shown. This distinguishes a same-receipt terminal caster interruption.
     internal bool CasterCastRetired { get; init; }
+    internal bool DamageTextShown { get; init; }
+    internal bool MissTextShown { get; init; }
+    internal string TargetFeedbackDiagnostic { get; init; } = "not_consumed";
 }
 
 /// <summary>NEW instantaneous test-result presentation. The lower-level original
@@ -27,6 +30,7 @@ internal partial class CombatTestVisualAdapter : Node
     private LuohanUnityVisuals? _luohan;
     private JiayeUnityVisuals? _jiaye;
     private WenshuUnityVisuals? _wenshu;
+    private CombatTestTargetFeedback? _targetFeedback;
     private long _wenshuOrdinal;
     private ActorView? _wenshuTarget;
     internal string Diagnostic { get; private set; } = "inactive";
@@ -34,6 +38,9 @@ internal partial class CombatTestVisualAdapter : Node
     internal int ImpactCount { get; private set; }
     internal int HurtCount { get; private set; }
     internal int DeathCount { get; private set; }
+    internal int DamageTextCount => _targetFeedback?.DamageTextCount ?? 0;
+    internal int MissTextCount => _targetFeedback?.MissTextCount ?? 0;
+    internal int ActiveFeedbackTextCount => _targetFeedback?.ActiveTextCount ?? 0;
     internal int CasterDeathRetireCount { get; private set; }
     internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0);
     internal bool AutomaticAdvance { get; set; } = true;
@@ -58,13 +65,9 @@ internal partial class CombatTestVisualAdapter : Node
         if (_binding is not null) return Reject("visual_context_requires_retirement");
         _binding = binding; _combatEpoch = combatEpoch;
         _fence = new(binding.CharacterId, checked(++_localEpoch), binding.CharacterGeneration);
-        _luohan ??= new LuohanUnityVisuals { AutomaticAdvance = false, ApplyWorldOrderCompatibility = true };
-        _jiaye ??= new JiayeUnityVisuals { AutomaticAdvance = false, ApplyWorldOrderCompatibility = true, ApplyRabbitAnchorCompatibility = true };
-        if (_luohan.GetParent() is null) AddChild(_luohan);
-        if (_jiaye.GetParent() is null) AddChild(_jiaye);
-        if (!_luohan.Activate(_fence) || !_jiaye.Activate(_fence)) { Invalidate(); return Reject("original_visual_activation_failed"); }
-        _wenshu ??= new WenshuUnityVisuals { AutomaticAdvance = false };
-        if (_wenshu.GetParent() is null) AddChild(_wenshu);
+        _targetFeedback ??= new CombatTestTargetFeedback();
+        if (_targetFeedback.GetParent() is null) AddChild(_targetFeedback);
+        if (!_targetFeedback.Activate(binding, combatEpoch)) { Invalidate(); return Reject("target_feedback_activation_failed"); }
         Diagnostic = "ready"; return true;
     }
 
@@ -74,6 +77,46 @@ internal partial class CombatTestVisualAdapter : Node
     internal CombatTestVisualResult Play(CombatTestVisualBatch batch, ActorView caster, int casterGeneration,
         ActorView target, int targetGeneration)
     {
+        CombatTestVisualResult? visual = null;
+        CombatTestTargetFeedbackResult? feedback = null;
+        bool admitted = false;
+        string feedbackFailure = "not_consumed";
+        try { visual = PlayOriginal(batch, caster, casterGeneration, target, targetGeneration, out admitted); }
+        catch (Exception error)
+        {
+            // Presentation capability is not authority for target feedback.
+            visual = new(batch, false, false, false, false, "original_visual_failed",
+                "original_visual_failed:" + error.GetType().Name + ":" + error.Message);
+        }
+        finally
+        {
+            // Impact attaches while the current target is still alive. Only
+            // afterward may the independent target event select its death clip.
+            // Missing/throwing caster assets must not suppress this Saved result.
+            if (admitted)
+            {
+                try { feedback = _targetFeedback?.Play(batch, target, targetGeneration); }
+                catch (Exception error) { feedbackFailure = "target_feedback_failed:" + error.GetType().Name; }
+            }
+        }
+        if (feedback is not null)
+        {
+            if (feedback.HurtPlayed) HurtCount++;
+            if (feedback.DeathPlayed) DeathCount++;
+        }
+        var result = visual! with {
+            TargetReactionPlayed = feedback?.HurtPlayed ?? false,
+            TargetDeathPlayed = feedback?.DeathPlayed ?? false,
+            DamageTextShown = feedback?.DamageTextShown ?? false,
+            MissTextShown = feedback?.MissTextShown ?? false,
+            TargetFeedbackDiagnostic = feedback?.Diagnostic ?? feedbackFailure };
+        Diagnostic = result.Diagnostic;
+        return result;
+    }
+    private CombatTestVisualResult PlayOriginal(CombatTestVisualBatch batch, ActorView caster, int casterGeneration,
+        ActorView target, int targetGeneration, out bool admitted)
+    {
+        admitted = false;
         CombatTestVisualResult Finish(bool cast, bool impact, bool hurt, bool death, string coverage, string diagnostic)
         { Diagnostic = diagnostic; return new(batch, cast, impact, hurt, death, coverage, diagnostic)
             { CasterCastRetired = cast && batch.Events.Any(e => e.Kind == "PlayerDeath" && e.PlayerHpAfter == 0) }; }
@@ -92,7 +135,11 @@ internal partial class CombatTestVisualAdapter : Node
             _targets.TryGetValue((batch.TargetId, targetGeneration), out var old) && old != target)
             return Finish(false, false, false, false, none, "same_generation_actor_replaced");
         _caster = caster; _targets[(batch.TargetId, targetGeneration)] = target;
+        admitted = true; // common identity/once gates passed before any skill-specific capability
         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
+        int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
+        if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || batch.ExecutionKind != "test-proxy-single-impact"))
+            return Finish(false, false, false, false, "original_source_mapping_unbound", "original_gs_client_skill_mapping_mismatch");
         if (caster.Dead || target.Dead || coverage is "original_skill_unbound" or "original_caster_unbound")
             return Finish(false, false, false, false, coverage, "original_cast_actor_unavailable");
         long ordinal = checked(++_localCast); bool chant = false, impact = false, hurt = false, death = false;
@@ -100,6 +147,8 @@ internal partial class CombatTestVisualAdapter : Node
         {
             // These adapters preserve exact original clip bindings, named $hit
             // children, source textures and sounds. No placeholder is created.
+            if (!EnsureOriginalLayer(batch.SkillId))
+                return Finish(false, false, false, false, coverage, "original_skill_layer_unavailable");
             caster.FacePoint(target.Position);
             if (batch.SkillId == 39)
             {
@@ -118,7 +167,7 @@ internal partial class CombatTestVisualAdapter : Node
                 // Only the exact original sampler just started belongs to this
                 // receipt. Keep the real target impact; canonical player Dead
                 // still comes from the later server World/actor observation.
-                _luohan!.RetireChant(ordinal); _jiaye!.RetireChant(ordinal);
+                _luohan?.RetireChant(ordinal); _jiaye?.RetireChant(ordinal);
                 if (batch.SkillId == 39) _wenshu!.RetireChant(ordinal);
                 CasterDeathRetireCount++;
             }
@@ -126,7 +175,6 @@ internal partial class CombatTestVisualAdapter : Node
             if (receivedHurt is null) return Finish(true, false, false, false, coverage, "original_cast_server_miss");
             if (!KnownImpactTargetForSkill(batch.SkillId,target.ModelPath))
                 return Finish(true, false, false, false, coverage, "original_target_impact_unbound");
-            target.TrainingClipLength("hurt"); target.TrainingClipLength("death");
             if (batch.SkillId == 35)
             {
                 // No model10001 body translation is applied to another model.
@@ -139,8 +187,6 @@ internal partial class CombatTestVisualAdapter : Node
             if (!impact) return Finish(true, false, false, false, "original_cast_only_impact_failed",
                 batch.SkillId == 39 ? _wenshu!.Diagnostic : batch.SkillId == 35 ? _luohan!.Diagnostic : _jiaye!.Diagnostic);
             ImpactCount++;
-            target.PlayActiveSkillReaction("hurt"); hurt = true; HurtCount++;
-            if (batch.TargetDied) { target.PlayActiveSkillReaction("death"); death = true; DeathCount++; }
             // Server Completed is not an animation-end event. Let the source
             // sampler and 1.5s original effect lifetime finish independently.
             // Retaliation/player HP is display-only here; no AI attack is invented.
@@ -154,8 +200,36 @@ internal partial class CombatTestVisualAdapter : Node
                 "original_visual_asset_or_binding_failed:" + error.Message);
         }
     }
+    // Load/activate only the exact requested skill layer. A different layer's
+    // initialization failure is never a prerequisite for current target feedback.
+    private bool EnsureOriginalLayer(int skill)
+    {
+        if (skill == 35)
+        {
+            _luohan ??= new LuohanUnityVisuals { AutomaticAdvance=false, ApplyWorldOrderCompatibility=true };
+            if (!GodotObject.IsInstanceValid(_luohan) || _luohan.IsQueuedForDeletion()) return false;
+            if (_luohan.GetParent() is null) AddChild(_luohan);
+            return _luohan.Activate(_fence);
+        }
+        if (skill == 36)
+        {
+            _jiaye ??= new JiayeUnityVisuals { AutomaticAdvance=false, ApplyWorldOrderCompatibility=true, ApplyRabbitAnchorCompatibility=true };
+            if (!GodotObject.IsInstanceValid(_jiaye) || _jiaye.IsQueuedForDeletion()) return false;
+            if (_jiaye.GetParent() is null) AddChild(_jiaye);
+            return _jiaye.Activate(_fence);
+        }
+        if (skill == 39)
+        {
+            _wenshu ??= new WenshuUnityVisuals { AutomaticAdvance=false };
+            if (!GodotObject.IsInstanceValid(_wenshu) || _wenshu.IsQueuedForDeletion()) return false;
+            if (_wenshu.GetParent() is null) AddChild(_wenshu);
+            return true;
+        }
+        return false;
+    }
     internal void RetireTarget(long id, int generation)
     {
+        _targetFeedback?.RetireTarget(id, generation);
         if (!_targets.Remove((id, generation), out var target)) return;
         _luohan?.Despawn(target); _jiaye?.Despawn(target);
         if (ReferenceEquals(target,_wenshuTarget))
@@ -163,6 +237,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void Invalidate()
     {
+        _targetFeedback?.Invalidate();
         _luohan?.Invalidate(); _jiaye?.Invalidate(); _binding = null; _combatEpoch = "";
         _wenshu?.Retire(_wenshuOrdinal); _wenshuOrdinal=0; _wenshuTarget=null;
         _targets.Clear(); _caster = null; _lastEvent = 0; Diagnostic = "retired_visual_context";
@@ -177,7 +252,13 @@ internal partial class CombatTestVisualAdapter : Node
         try { _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
         catch (Exception error)
         {
-            Invalidate();
+            // An original FX failure retires that presentation layer only.
+            // Keep the identity/watermark and target feedback alive for later
+            // valid receipts; snapshots must never replay the failed effect.
+            if (_luohan is not null && GodotObject.IsInstanceValid(_luohan)) _luohan.Invalidate();
+            if (_jiaye is not null && GodotObject.IsInstanceValid(_jiaye)) _jiaye.Invalidate();
+            if (_wenshu is not null && GodotObject.IsInstanceValid(_wenshu)) _wenshu.Retire(_wenshuOrdinal);
+            _wenshuOrdinal=0; _wenshuTarget=null;
             Diagnostic = "original_visual_tick_retired:" + error.GetType().Name + ":" + error.Message;
         }
     }

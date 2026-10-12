@@ -19,7 +19,8 @@ internal sealed record CombatTestMonsterSpawn(int Id, int Generation, CombatTest
     int SourcePointIndex, CombatTestSourcePoint SourcePoint, AdventurePosition Position, Vec3 PresentationPosition);
 
 // Source bytes, not a copied worlddb or client fixture, initialize every monster.
-// NEW bounded deployment uses all five source sorts, one each, with complete original visuals.
+// Legacy deployment uses all five source sorts, one each. The explicit new
+// deployment adds two instances of the same original humanoid template.
 // Original population limits and raw points remain separate provenance. Effective combat
 // formulas, loot and respawn are deliberately owned by the separate test runtime.
 internal sealed class CombatTestMapCatalog
@@ -32,9 +33,27 @@ internal sealed class CombatTestMapCatalog
     internal CombatTestMapProfile Navigation { get; }
     internal IReadOnlyList<CombatTestMonsterDefinition> Definitions { get; }
     private readonly ReadOnlyCollection<CombatTestMonsterSpawn> spawns;
+    private readonly ReadOnlyCollection<CombatTestMonsterSpawn> humanoidSpawns;
     private CombatTestMapCatalog(CombatTestMapProfile navigation, CombatTestMonsterDefinition[] definitions, CombatTestMonsterSpawn[] spawns)
-    { Navigation = navigation; Definitions = Array.AsReadOnly(definitions); this.spawns = Array.AsReadOnly(spawns); }
-    internal IReadOnlyList<CombatTestMonsterSpawn> GetSpawnPlan() => spawns;
+    {
+        Navigation = navigation; Definitions = Array.AsReadOnly(definitions); this.spawns = Array.AsReadOnly(spawns);
+        var expanded=spawns.ToList();var source=spawns.Single(s=>s.Definition.Template=="无赖");
+        // NEW placement of two instances of the same original GS template.
+        // NEW polygon-interior placements on original mesh polygons 736/738; admission below
+        // still uses the real profile, Q16 projection and complete path checks.
+        (double X,double Z)[] extra=[(38.511112213134766,51.1000010172526),(40.616668701171875,55.25000508626302)];
+        for(int i=0;i<extra.Length;i++)
+        {
+            var at=extra[i];
+            if(!CombatTestMapProfile.TryQuantize(at.X,at.Z,out var position)||!navigation.Contains(position)||
+                !navigation.TryPlan(CombatTestMapProfile.Arrival,at.X,at.Z,out _,out _)||expanded.Any(s=>s.Position==position))
+                throw new InvalidDataException("combat_test_extra_humanoid_not_reachable");
+            expanded.Add(source with{Id=105006+i,Position=position,PresentationPosition=CombatTestMapProfile.Project(position)});
+        }
+        humanoidSpawns=Array.AsReadOnly(expanded.ToArray());
+    }
+    internal IReadOnlyList<CombatTestMonsterSpawn> GetSpawnPlan(string? deploymentId=null) => deploymentId switch
+    { null=>spawns,CombatTestDeployment.HumanoidSeven=>humanoidSpawns,_=>throw new InvalidDataException("combat_test_deployment_unknown") };
     private static Encoding MakeEncoding()
     { Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); return Encoding.GetEncoding(936, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback); }
     internal static byte[] ReadVerified(string path, int length, string sha256)

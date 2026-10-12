@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+<AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+<TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+<LegacySeed Condition="'$(LegacySeed)' == ''">false</LegacySeed>
+<DefineConstants Condition="'$(LegacySeed)' == 'true'">$(DefineConstants);LEGACY_SEED</DefineConstants>
+</PropertyGroup>
+<Target Name="RequireSourceRoot" BeforeTargets="PrepareForBuild"><Error Condition="'$(ProductionRoot)' == ''" Text="Explicit ProductionRoot required; seed uses exact unchanged base, upgrade uses composed candidate." /></Target>
+<ItemGroup>
+<ProjectReference Include="$(ProductionRoot)/server-business/Online/Jianxia2.BusinessHost.csproj" />
+<Compile Include="$(ProductionRoot)/tests/CombatTestNpc/QaEnvironment.cs" Link="Regression/QaEnvironment.cs" />
+</ItemGroup>
+<ItemGroup Condition="'$(LegacySeed)' != 'true'">
+<Compile Include="$(ProductionRoot)/client/Business/CombatTestEnvelope.cs" Link="Production/CombatTestEnvelope.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/CombatTestWorldContract.cs" Link="Production/CombatTestWorldContract.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/AdventureEnvelope.cs" Link="Production/AdventureEnvelope.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/AdventureNpcAssets.cs" Link="Production/AdventureNpcAssets.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/AdventureMapProfiles.cs" Link="Production/AdventureMapProfiles.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/CityTourNpcAssets.cs" Link="Production/CityTourNpcAssets.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/StarterTownNpcAssets.cs" Link="Production/StarterTownNpcAssets.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/CombatTestMapAssets.cs" Link="Production/CombatTestMapAssets.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/FactionTravelAssets.cs" Link="Production/FactionTravelAssets.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/StationAssets.cs" Link="Production/StationAssets.cs" />
+<Compile Include="$(ProductionRoot)/client/World/SourceGroundSampler.cs" Link="Production/SourceGroundSampler.cs" />
+<Compile Include="$(ProductionRoot)/client/World/AssetFile.cs" Link="Production/AssetFile.cs" />
+<Compile Include="$(ProductionRoot)/client/Business/CombatTestMonsterProjection.cs" Link="Production/CombatTestMonsterProjection.cs" />
+</ItemGroup>
+</Project>

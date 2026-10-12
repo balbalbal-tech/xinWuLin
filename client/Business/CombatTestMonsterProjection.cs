@@ -26,7 +26,10 @@ internal sealed record CombatTestMonsterPresentation(long EntityId, int Generati
 
 internal sealed record CombatTestMonsterFrame(CombatTestViewBinding Binding, string CombatEpoch,
     long StateRevision, long ActorRevision, long PlayerRevision, long LastEventId,
-    string RulesSha256, string SourceCatalogSha256, IReadOnlyList<CombatTestMonsterPresentation> Monsters);
+    string RulesSha256, string SourceCatalogSha256, IReadOnlyList<CombatTestMonsterPresentation> Monsters)
+{
+    internal string? DeploymentId { get; init; }
+}
 
 internal sealed class CombatTestMonsterProjection
 {
@@ -71,24 +74,27 @@ internal sealed class CombatTestMonsterProjection
             state.Map != GsMap || combat.GsMap != GsMap || combat.ClientMap != ClientMap || combat.PolicyId != CombatPolicy ||
             state.Revision < 0 || state.ActorRevision < 1 || state.PlayerRevision < 1 || combat.LastEventId < 0 ||
             !Hex(combat.Epoch, 32) || !Hex(combat.RulesSha256, 64) || !Hex(combat.SourceCatalogSha256, 64) ||
-            combat.Monsters is null || combat.Monsters.Count != 5) return Reject("invalid_server_projection_header");
+            !CombatTestDeployment.Known(combat.DeploymentId)||combat.Monsters is null ||
+            combat.Monsters.Count != CombatTestDeployment.Count(combat.DeploymentId)) return Reject("invalid_server_projection_header");
         var ids = new HashSet<long>(); var sources = new HashSet<string>(StringComparer.Ordinal);
-        var models = new HashSet<string>(StringComparer.Ordinal); var rows = new List<CombatTestMonsterPresentation>(5);
+        var rows = new List<CombatTestMonsterPresentation>(CombatTestDeployment.Count(combat.DeploymentId));
         foreach (var m in combat.Monsters)
         {
-            if (m is null || m.EntityId is < 105001 or > 105005 || !ids.Add(m.EntityId) || m.Generation < 1 || m.Revision < 1 ||
+            if (m is null || !CombatTestDeployment.TryBinding(combat.DeploymentId,m.EntityId,out var template,out var source,out var expectedModel)||
+                m.TemplateKey!=template||m.SourceKey!=source||!ids.Add(m.EntityId) || m.Generation < 1 || m.Revision < 1 ||
                 !Text(m.SourceKey, 64) || !sources.Add(m.SourceKey) || !Text(m.Name, 256) || !m.Position.IsFinite ||
                 m.Position.Y != 0 || m.Level < 1 || m.MaxHp < 1 || m.Hp < 0 || m.Hp > m.MaxHp ||
                 (m.Hp > 0 ? m.Lifecycle != "alive" : m.Lifecycle != "dead") ||
-                ModelForTemplate(m.TemplateKey) is not { } model || m.ModelResource != model || !models.Add(model))
+                ModelForTemplate(m.TemplateKey) is not { } model || m.ModelResource != model || model!=expectedModel)
                 return Reject("invalid_server_monster_projection");
             rows.Add(new(m.EntityId, m.Generation, m.Revision, m.TemplateKey, m.SourceKey, m.Name,
                 m.ModelResource, m.Position, m.Level, m.Hp, m.MaxHp, m.Lifecycle));
         }
         rows.Sort((a, b) => a.EntityId.CompareTo(b.EntityId));
+        if(rows.Select(m=>m.Generation).Distinct().Count()!=1)return Reject("mixed_spawn_generation");
         var next = new CombatTestMonsterFrame(_binding, combat.Epoch, state.Revision, state.ActorRevision,
             state.PlayerRevision, combat.LastEventId, combat.RulesSha256, combat.SourceCatalogSha256,
-            new ReadOnlyCollection<CombatTestMonsterPresentation>(rows));
+            new ReadOnlyCollection<CombatTestMonsterPresentation>(rows)){DeploymentId=combat.DeploymentId};
         if (Frame is { } old)
         {
             // Travel establishes a fresh movement/map/view binding before a new
@@ -99,9 +105,13 @@ internal sealed class CombatTestMonsterProjection
             if (next.StateRevision < old.StateRevision || next.ActorRevision < old.ActorRevision ||
                 next.PlayerRevision < old.PlayerRevision || next.LastEventId < old.LastEventId)
                 return Reject("server_revision_regression");
-            for (int i = 0; i < rows.Count; i++)
+            if(next.DeploymentId!=old.DeploymentId&&
+                (old.DeploymentId is not null||next.DeploymentId!=CombatTestDeployment.HumanoidSeven||
+                 next.StateRevision<=old.StateRevision||rows[0].Generation<=old.Monsters[0].Generation))
+                return Reject("deployment_requires_explicit_new_spawn");
+            foreach(var before in old.Monsters)
             {
-                var before = old.Monsters[i]; var after = rows[i];
+                var after=rows.Single(m=>m.EntityId==before.EntityId);
                 // Server reset increments Generation and deliberately restarts
                 // target Revision at 1. Revisions are monotonic within a life.
                 if (after.EntityId != before.EntityId || after.Generation < before.Generation ||

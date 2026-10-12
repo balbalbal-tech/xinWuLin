@@ -25,6 +25,8 @@ internal sealed class StoredCombatTestItemGrant
     [JsonRequired] public string OperationId { get; set; } = "";
     [JsonRequired] public string Action { get; set; } = "";
     [JsonRequired] public long AcceptedUnixMs { get; set; }
+    // Optional on legacy grants; mandatory and pinned for the additive appearance grant.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? CatalogSha256 { get; set; }
     [JsonRequired] public List<StoredCombatTestItemDelta> Deltas { get; set; } = [];
 }
 internal sealed class StoredCombatTestItemUse

@@ -102,7 +102,7 @@ public partial class WenshuSavedAdapterProbe : Node3D
             Check(!ReferenceEquals(adapter,oldAdapter)&&freshModule.LogicalOwner==1&&freshModule.AnimationLeaseForInspection>oldLease,"replacement_production_adapter_ordinal1_gets_new_actor_lease");
             sampler.Stop();sampler.Advance(.1);
             Check(caster.CurrentClip==WenshuSourceData.ClipName&&freshModule.AnimationForInspection is{Finished:false},"old_adapter_sampler_cannot_override_new_adapter39");
-            Check(view.LastCombatTestVisualResult is{CastPlayed:true,ImpactPlayed:true,TargetReactionPlayed:true,TargetDeathPlayed:true}&&target.Dead&&target.CurrentClip=="death","same_saved39_hurt_then_canonical_original_death");
+            Check(view.LastCombatTestVisualResult is{CastPlayed:true,ImpactPlayed:true,TargetReactionPlayed:false,TargetDeathPlayed:true}&&target.Dead&&target.CurrentClip=="death","same_saved39_original_death_without_overwritten_hurt");
             var anim=Descendants(target).OfType<AnimationPlayer>().Single();
             Check(anim.IsPlaying()&&anim.CurrentAnimationPosition<.01,"canonical_apply_does_not_seek_over_new_death_transition");
             var retired=adapter;view.QaClearCombatVisual();await Frames();

@@ -1,4 +1,28 @@
+using System.Text.Json.Serialization;
 namespace Jianxia2.Shared;
+
+// Deployment is separate from the unchanged single-impact combat formula.
+// Absence is the original five-instance deployment, including historical saves.
+public static class CombatTestDeployment
+{
+    public const string HumanoidSeven = "new-combat-test-gs105-seven-instances-v3";
+    public static bool Known(string? value) => value is null or HumanoidSeven;
+    public static int Count(string? value) => value is null ? 5 : value == HumanoidSeven ? 7 : 0;
+    public static bool TryBinding(string? deployment,long id,out string template,out string sourceKey,out string model)
+    {
+        template=sourceKey=model="";
+        if(!Known(deployment)||id<105001||id>105000+Count(deployment))return false;
+        (template,model)=id switch
+        {
+            105001=>("小白兔","monster_10025"),105002=>("小灰兔","monster_10026"),
+            105003=>("小黑兔","monster_10027"),105004 or 105006 or 105007=>("无赖","monster_10019"),
+            105005=>("小野猪","monster_10023"),_=>("","")
+        };
+        sourceKey=id<=105005?"sort"+(id-105001).ToString(System.Globalization.CultureInfo.InvariantCulture):
+            id==105006?"sort3-extra1":"sort3-extra2";
+        return true;
+    }
+}
 
 // NEW bounded test-world authority. Damage, HP, RNG and deadlines are outputs only.
 public sealed record CombatTestMonsterSnapshot
@@ -22,6 +46,8 @@ public sealed record CombatTestCombatEvent(long EventId,string OperationId,strin
 public sealed record CombatTestCombatSnapshot
 {
     public string PolicyId { get; init; } = "new-source-monster-single-impact-five-models-v2";
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)]
+    public string? DeploymentId { get; init; }
     public string Epoch { get; init; } = "";
     public string RulesSha256 { get; init; } = "";
     public string SourceCatalogSha256 { get; init; } = "";

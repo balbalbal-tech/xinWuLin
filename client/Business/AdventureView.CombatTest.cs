@@ -222,6 +222,9 @@ internal partial class AdventureView
         {
             if (!allowed.Contains(monster.ModelPath)) throw new InvalidDataException("combat_monster_original_manifest_entry_missing");
             string relative = "assets/characters/", name = monster.ModelResource;
+            // Several authenticated server entities may share one immutable
+            // model closure. Actor instances remain separate per EntityId.
+            if(result.ContainsKey(name))continue;
             byte[] gltf = AssetFile.Read(project, relative + name + ".gltf", CancellationToken.None);
             byte[] binary = AssetFile.Read(project, relative + name + ".bin", CancellationToken.None);
             using var document = JsonDocument.Parse(gltf); var root = document.RootElement;

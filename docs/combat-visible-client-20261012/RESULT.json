@@ -1,0 +1,215 @@
+{
+  "schema": "combat-visible-client-component-evidence-v1",
+  "dateUtc": "2026-10-12",
+  "baseCommit": "e4ef5b68c6c6623fd80e4a8105d6d96aa7befd9d",
+  "claim": "Built production repair, strict pure tests and same-binary headless engine node/animation tests.",
+  "componentVerificationPassed": true,
+  "renderedPixelsVerified": false,
+  "newLiveHostGameplayVerified": false,
+  "client": {
+    "sha256": "8285420363cf29745d7fa342bef1af285c1628ad165ac09694e76d3d5b092ec0",
+    "mvid": "d08f78d8-2bc3-4f47-8caf-110da3502c7b"
+  },
+  "compositionSha256": "fdf786f07163785bdb8e1de42434fd8f876a5ec2ae5e93b6956d6df36a487756",
+  "runs": [
+    {
+      "kind": "rebuild-and-pure",
+      "resultAndReleaseSha256": "2e131b53de101bfcea57115d86a5590e53bf9f65946cc51cb0837b96ece5b280",
+      "releasedUtc": "2026-10-12T10:42:56.734543+00:00",
+      "success": true,
+      "stages": [
+        {
+          "name": "host-build",
+          "status": "PASS",
+          "checks": 0,
+          "exitCode": 0
+        },
+        {
+          "name": "client-build",
+          "status": "PASS",
+          "checks": 0,
+          "exitCode": 0
+        },
+        {
+          "name": "equipment-pure",
+          "status": "PASS",
+          "checks": 40,
+          "exitCode": 0
+        },
+        {
+          "name": "receipt-pure",
+          "status": "PASS",
+          "checks": 131,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "kind": "rendered-native-attempt",
+      "resultAndReleaseSha256": "936af634757b4be47653b7c647c9abd95c99546752d9df1b3648d8367887302c",
+      "releasedUtc": "2026-10-12T11:04:09.478609+00:00",
+      "success": false,
+      "firstStage": "visible-loop-native",
+      "reason": "Display server initialization failed; environment denies AF_UNIX socket creation. No rendered frames or scene assertions obtained.",
+      "subsequentEquipmentStageStarted": false
+    },
+    {
+      "kind": "same-binary-headless-nodes",
+      "resultAndReleaseSha256": "29c3be4a13094152aa40bfb894cec4247a7fe01f799d5229253050432a76beae",
+      "releasedUtc": "2026-10-12T11:19:07.402934+00:00",
+      "success": true,
+      "stages": [
+        {
+          "name": "visible-loop-nodes",
+          "status": "PASS",
+          "checks": 41,
+          "exitCode": 0
+        },
+        {
+          "name": "equipment-nodes",
+          "status": "PASS",
+          "checks": 47,
+          "exitCode": 0
+        }
+      ],
+      "recompiled": false,
+      "frames": 0,
+      "syntheticSavedReplies": true
+    }
+  ],
+  "identityVerification": {
+    "physicalPairs": 60,
+    "uniqueMvids": 16,
+    "actualCompileProjects": 16,
+    "actualCompileItems": 793,
+    "nonGeneratedPdbDocuments": 745,
+    "sharedCopies": 6,
+    "origin": "previous actual compile root",
+    "newClientCopiesExact": true,
+    "compiledAgain": false
+  },
+  "originalSkill39": {
+    "sourceClientSkillId": 11073,
+    "sourceTracks": 123,
+    "impactLayers": 4,
+    "naturalChantSeconds": 1,
+    "naturalImpactSeconds": 1.5,
+    "actualObservation": {
+      "skill": 39,
+      "chantAge": 1,
+      "impactAge": 1.5,
+      "chantFinished": true,
+      "impactFinished": true,
+      "maxVisible": 4,
+      "wallMs": 1901
+    }
+  },
+  "generalFeedbackSample": {
+    "skillId": 78,
+    "originalCasterFxVerified": false,
+    "targetModel": 10019,
+    "weightedBone": "Bip001 L UpperArm",
+    "actualCpuPoseObservations": [
+      {
+        "model": 10019,
+        "clip": "hurt",
+        "bone": "Bip001 L UpperArm",
+        "first": [
+          0.043051846,
+          -0.049399976,
+          0.30196002,
+          0.9510659
+        ],
+        "middle": [
+          0.06166227,
+          0.4692677,
+          0.1684159,
+          0.8646512
+        ],
+        "position": 0.31445088888888867
+      },
+      {
+        "model": 10019,
+        "clip": "death",
+        "bone": "Bip001 L UpperArm",
+        "first": [
+          0.043051846,
+          -0.049399976,
+          0.30196002,
+          0.9510659
+        ],
+        "middle": [
+          -0.09485472,
+          0.2327845,
+          0.14450093,
+          0.95704424
+        ],
+        "position": 0.20678944444444447
+      }
+    ],
+    "independentHurtDeathDamageAndMiss": true,
+    "wrongEpochGenerationReplayRejected": true,
+    "missingOrFailedFxDoesNotSuppressFeedback": true
+  },
+  "humanoidInstances": {
+    "deployment": "new-combat-test-gs105-seven-instances-v3",
+    "entityIds": [
+      105004,
+      105006,
+      105007
+    ],
+    "distinctActorAnimationSkeletonLabelInstances": true,
+    "sharedOriginalMeshResource": true,
+    "singleTargetIsolationPassed": true
+  },
+  "equipmentNodes": {
+    "avatars": [
+      1011,
+      10212
+    ],
+    "sequencePerAvatar": [
+      "wea_knife_5",
+      "wea_spear_10",
+      "wea_knife_5",
+      "unarmed"
+    ],
+    "originalSocket": "right hand",
+    "mappedGsItems": [
+      {
+        "genre": 0,
+        "detail": 3,
+        "particular": 53,
+        "clientModel": 3009
+      },
+      {
+        "genre": 0,
+        "detail": 8,
+        "particular": 86,
+        "clientModel": 4229
+      }
+    ],
+    "duplicateEquipDoesNotReload": true,
+    "unmappedItemsDoNotBorrowOrKeepPreviousWeapon": true,
+    "actualPixelsVerified": false
+  },
+  "limits": [
+    "The node probe uses synthetic complete Saved replies with production components; it does not issue live Host commands.",
+    "Only the source-bound skill 39 caster/FX path is exercised here; general skill 78 verifies target feedback without borrowing a caster effect.",
+    "No frame image was rendered or visually reviewed. CPU bone changes and scene-node visibility are not pixel evidence.",
+    "High-grade weapon IDs 2219 and 3219 remain unmapped visually. The two mapped test weapons are GS particulars 53 and 86.",
+    "Existing proxy skill coverage counts are unchanged. Pure, native and independent review counts are separate."
+  ],
+  "independentReviews": [
+    {
+      "scope": "receipt-pure",
+      "sha256": "786c929a19cfb9ba0b560b0ee10231e6a005b202c6985ed36fb6a1d27cc6e51b",
+      "countsCombinedWithTests": false
+    },
+    {
+      "scope": "actual-headless-receipt-bones-and-instance-isolation",
+      "sha256": "c44697742e559cbaa84f41aa637670fbbec395efbdef6a2ea90693f0fab9860d",
+      "reviewChecks": 155,
+      "countsCombinedWithTests": false
+    }
+  ]
+}

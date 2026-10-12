@@ -106,7 +106,7 @@ internal partial class AdventureView : Node3D
             stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
             _held = candidate; candidate = null; _map = map; _player = player; _camera = camera;
             MountStaticTransfers(mapAssets.Transfers, key.GsMap, key.ClientMap);
-            _held.Name = "AdventureMap" + key.ClientMap; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors(); SyncStarterTraining(); SyncNoviceHunting(); SyncCombatTestActors();
+            _held.Name = "AdventureMap" + key.ClientMap; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors(); SyncStarterTraining(); SyncNoviceHunting(); SyncCombatTestActors(); SyncCombatTestEquipment();
             Changed?.Invoke(Phase, profile.Name + " · 点击地面寻路行走；Esc 返回角色列表");
         }
         catch (OperationCanceledException) { }
@@ -218,6 +218,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        ClearCombatTestEquipment();
         ClearCombatTestVisual();
         ClearCombatTestActors();
         _npcAudio?.StopNpcInteraction();

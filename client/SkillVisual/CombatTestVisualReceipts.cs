@@ -1,8 +1,61 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
 using Jianxia2.Client.Business;
 using Jianxia2.Shared;
 
 namespace Jianxia2.Client.SkillVisual;
+
+// Values copied from the controller's complete, saved server skill pages. This
+// is presentation admission, never an alternative way to learn/cast a skill.
+internal sealed record CombatTestLearnedExecutionSkill(int SkillId, int Level,
+    int MaximumExecutableLevel, bool Supported, bool Passive, string ExecutionKind,
+    int WeaponRequirementMask, int SourceClientSkillId);
+
+internal sealed class CombatTestLearnedExecutionContext
+{
+    private readonly uint _character;
+    private readonly int _generation, _weapon, _learnedCount;
+    private readonly string _session, _catalog, _learned;
+    private readonly long _revision;
+    internal CombatTestLearnedExecutionSkill Skill { get; }
+    private CombatTestLearnedExecutionContext(CombatTestState state, string session, CombatTestLearnedExecutionSkill skill)
+    { _character=state.CharacterId; _generation=state.Generation; _weapon=state.EquippedWeaponType; _learnedCount=state.LearnedSkillCount;
+      _session=session; _catalog=state.SkillCatalogSha256; _learned=state.LearnedSkillsSha256;
+      _revision=state.Revision; Skill=skill; }
+
+    internal static CombatTestLearnedExecutionContext? Capture(CombatTestState? beforeState,
+        string movementSession, IReadOnlyList<CombatTestLearnedExecutionSkill>? completeSkills, int skillId)
+    {
+        if (beforeState is not { Enabled:true, Map:105, PolicyId:CombatTestContract.Policy } state || state.CharacterId==0 || state.Generation<=0 ||
+            state.Revision<0 || string.IsNullOrWhiteSpace(movementSession) ||
+            !Hash(state.SkillCatalogSha256) || !Hash(state.LearnedSkillsSha256) ||
+            completeSkills is null || completeSkills.Count is <1 or >4096 ||
+            completeSkills.Count!=state.LearnedSkillCount ||
+            completeSkills.Any(s=>s is null || s.SkillId<=0 || s.Level is <1 or >255) ||
+            completeSkills.Select(s=>s.SkillId).Distinct().Count()!=completeSkills.Count) return null;
+        var copied=completeSkills.ToArray();
+        string canonical=string.Join("\n",copied.OrderBy(s=>s.SkillId).Select(s=>
+            s.SkillId.ToString(CultureInfo.InvariantCulture)+":"+s.Level.ToString(CultureInfo.InvariantCulture)));
+        if (Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical))).ToLowerInvariant()!=state.LearnedSkillsSha256)
+            return null;
+        var skill=copied.SingleOrDefault(s=>s.SkillId==skillId);
+        if (skill is not { Supported:true, Passive:false, ExecutionKind:"test-proxy-single-impact" } ||
+            skill.MaximumExecutableLevel<1 || skill.MaximumExecutableLevel>skill.Level ||
+            !WeaponMatches(skill.WeaponRequirementMask,state.EquippedWeaponType)) return null;
+        return new(state,movementSession,skill);
+    }
+    internal bool Matches(CombatTestViewBinding binding, CombatTestState after, CombatTestActionRequest command) =>
+        binding.CharacterId==_character && binding.CharacterGeneration==_generation && binding.MovementSession==_session &&
+        after.CharacterId==_character && after.Generation==_generation && after.SkillCatalogSha256==_catalog &&
+        after.LearnedSkillsSha256==_learned && after.LearnedSkillCount==_learnedCount && after.EquippedWeaponType==_weapon &&
+        command.MovementSession==_session && command.Generation==_generation && command.ExpectedTestRevision==_revision &&
+        command.SkillId==Skill.SkillId && command.SkillLevel>=1 && command.SkillLevel<=Skill.MaximumExecutableLevel;
+    private static bool Hash(string? value)=>value is {Length:64}&&value.All(char.IsAsciiHexDigit);
+    private static bool WeaponMatches(int mask,int type)=> mask==-1 ||
+        type is >=0 and <=14 && (mask&(1<<type))!=0 || type==-1 && (mask&(1<<15))!=0;
+}
 
 // NEW test-world visual receipt policy. It is deliberately separate from the
 // ActiveSkill Whole/Ordinary contracts and never creates a gameplay event.
@@ -10,6 +63,10 @@ internal sealed record CombatTestVisualBatch(CombatTestViewBinding Binding, stri
     string OperationId, int SkillId, int SkillLevel, long TargetId, int TargetGeneration,
     long TargetRevision, string TargetModelPath, IReadOnlyList<CombatTestCombatEvent> Events)
 {
+    // Explicit identity copied from the validated learned page, never guessed
+    // from a UI name, icon family or another skill's available effect.
+    internal int SourceClientSkillId { get; init; }
+    internal string ExecutionKind { get; init; } = "";
     internal long FirstEventId => Events[0].EventId;
     internal long LastEventId => Events[^1].EventId;
     internal bool TargetDied => Events.Any(e => e.Kind == "Death");
@@ -44,6 +101,16 @@ internal sealed class CombatTestVisualReceipts
 
     internal bool TryConsume(CombatTestViewBinding captured, CombatTestReply reply,
         CombatTestActionRequest? command, out CombatTestVisualBatch batch)
+        => TryConsumeCore(captured,reply,command,null,true,out batch);
+
+    // Production general-skill path: missing/stale learned context fails closed,
+    // even for one of the historical three fixture skills.
+    internal bool TryConsume(CombatTestViewBinding captured, CombatTestReply reply,
+        CombatTestActionRequest? command, CombatTestLearnedExecutionContext? learned, out CombatTestVisualBatch batch)
+        => TryConsumeCore(captured,reply,command,learned,false,out batch);
+
+    private bool TryConsumeCore(CombatTestViewBinding captured, CombatTestReply reply,
+        CombatTestActionRequest? command, CombatTestLearnedExecutionContext? learned, bool legacyFixture, out CombatTestVisualBatch batch)
     {
         batch = null!;
         LastSnapshotAccepted = false;
@@ -60,7 +127,8 @@ internal sealed class CombatTestVisualReceipts
         if (before.Binding != captured || command.Generation != captured.CharacterGeneration ||
             command.MovementSession != captured.MovementSession || command.CombatEpoch != before.CombatEpoch ||
             command.ExpectedActorRevision < before.ActorRevision || command.ExpectedPlayerRevision < before.PlayerRevision ||
-            command.ExpectedTestRevision != before.StateRevision || command.SkillId is not (35 or 36 or 39) || command.SkillLevel < 1)
+            command.ExpectedTestRevision != before.StateRevision || command.SkillLevel < 1 ||
+            (legacyFixture ? command.SkillId is not (35 or 36 or 39) : learned is null || !learned.Matches(captured,state,command)))
             return Reject("visual_command_baseline_mismatch");
         var oldTarget = before.Monsters.SingleOrDefault(m => m.EntityId == command.TargetId);
         var combat = state.Combat!;
@@ -90,7 +158,11 @@ internal sealed class CombatTestVisualReceipts
             return Reject("invalid_single_impact_visual_sequence");
         batch = new(captured, combat.Epoch, command.OperationId, command.SkillId, command.SkillLevel,
             target.EntityId, target.Generation, target.Revision, oldTarget.ModelPath,
-            new ReadOnlyCollection<CombatTestCombatEvent>(events));
+            new ReadOnlyCollection<CombatTestCombatEvent>(events))
+        {
+            SourceClientSkillId = legacyFixture ? command.SkillId switch {35=>11069,36=>11070,39=>11073,_=>0} : learned!.Skill.SourceClientSkillId,
+            ExecutionKind = legacyFixture ? "test-proxy-single-impact" : learned!.Skill.ExecutionKind
+        };
         Diagnostic = "current_saved_command_visual_batch"; return true;
     }
 

@@ -1,0 +1,90 @@
+using System.Collections.ObjectModel;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+// Presentation-only, exact GS itemCatalog -> Unity item/model/hand binding.
+// Source: server/data/unity_items.json (existing export); never infer a model
+// from a weapon class, item name, sprite icon or a similar resource filename.
+internal sealed record CombatTestWeaponAppearance(int Genre, int Detail, int Particular,
+    string Name, uint UnityItem, uint Model, int HandType, string Resource)
+{
+    internal string Path => "res://assets/characters/" + Resource + ".gltf";
+    internal string Identity => $"gs:{Genre}/{Detail}/{Particular}:unity:{UnityItem}:model:{Model}:hand:{HandType}";
+}
+internal static class CombatTestEquipmentAppearance
+{
+    internal const string WeaponSourceSha256 = "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e";
+    internal static readonly CombatTestWeaponAppearance Blade = new(0,3,53,"戒刀",1001,3009,2,"wea_knife_5");
+    internal static readonly CombatTestWeaponAppearance Staff = new(0,8,86,"锡杖",1010,4229,2,"wea_spear_10");
+    internal static CombatTestWeaponAppearance? Find(CombatTestItemSnapshot? item)
+    {
+        if(item is not { Genre:0, AllowedEquipmentSlot:2, Quantity:1 } || item.SourceCatalogSha256 != WeaponSourceSha256)
+            return null;
+        var binding = (item.Genre,item.Detail,item.Particular) switch
+        { (0,3,53) => Blade, (0,8,86) => Staff, _ => null };
+        return binding is not null && item.Name == binding.Name && item.WeaponType == binding.Detail ? binding : null;
+    }
+    internal static string DisplayName(CombatTestItemSnapshot item) => Find(item) is null ? item.Name : item.Name + " [外观测试]";
+    internal static string Description(CombatTestItemSnapshot item)
+    {
+        if(Find(item) is { } exact)
+            return $"NEW 外观测试武器；原模型 {exact.Resource}，原右手挂点\n服务器确认装备后刷新场景角色；卸下恢复。背包角色预览未接入";
+        if(item.Genre != 0) return "";
+        if(item.AllowedEquipmentSlot == 5) return "该饰品没有已验证的角色模型，保留基础外观";
+        return item.AllowedEquipmentSlot == 2
+            ? "原武器外观尚未对应；装备时不显示武器，避免沿用上一把模型"
+            : "原衣帽部件尚未对应；保留基础衣帽外观，不使用替代部件";
+    }
+}
+
+internal sealed record CombatTestEquipmentBinding(long Authentication, long View, uint Character,
+    int Generation, string Session, string MapEpoch, int GsMap, int ClientMap);
+internal sealed record CombatTestEquipmentFrame(CombatTestEquipmentBinding Binding, long Revision,
+    long ActorRevision, long PlayerRevision, IReadOnlyList<CombatTestItemSnapshot> Equipped,
+    CombatTestWeaponAppearance? Weapon, string Diagnostic);
+
+// Holds an immutable admitted equipment projection even while map geometry is
+// loading. Requests carry captured context; a late reply cannot bind a new view.
+internal sealed class CombatTestEquipmentProjection
+{
+    private CombatTestEquipmentBinding? _binding;
+    internal CombatTestEquipmentFrame? Frame { get; private set; }
+    internal string Diagnostic { get; private set; } = "inactive";
+    internal static bool ValidBinding(CombatTestEquipmentBinding? b) => b is not null && b.Authentication > 0 && b.View > 0 &&
+        b.Character > 0 && b.Generation > 0 && !string.IsNullOrEmpty(b.Session) && !string.IsNullOrEmpty(b.MapEpoch) &&
+        (b.GsMap,b.ClientMap) is (100,10025) or (105,10008);
+    internal bool Bind(CombatTestEquipmentBinding binding)
+    {
+        if(!ValidBinding(binding)){Retire();return Reject("invalid_equipment_view_binding");}
+        if(_binding == binding)return true;
+        Retire();_binding=binding;Diagnostic="awaiting_equipment_snapshot";return true;
+    }
+    internal void Retire(){_binding=null;Frame=null;Diagnostic="inactive";}
+    private bool Reject(string reason){Diagnostic=reason;return false;}
+    internal bool TryApply(CombatTestEquipmentBinding captured, CombatTestState? state, bool saved)
+    {
+        if(!saved)return Reject("unsaved_equipment_snapshot");
+        if(_binding is null || captured != _binding)return Reject("retired_or_mismatched_equipment_binding");
+        if(state is null || !CombatTestItemGate.ValidInventory(state) || state.CharacterId != _binding.Character ||
+            state.Generation != _binding.Generation || state.Map != _binding.GsMap || state.Revision < 0 ||
+            state.ActorRevision < 1 || state.PlayerRevision < 1)return Reject("invalid_equipment_snapshot");
+        var equipped = state.Items.Where(i=>i.EquipmentSlot>0).OrderBy(i=>i.EquipmentSlot).ToArray();
+        var weapon = equipped.SingleOrDefault(i=>i.EquipmentSlot==2);
+        if(state.EquippedWeaponType != (weapon?.WeaponType ?? -1) || weapon is not null &&
+            (weapon.Genre != 0 || weapon.Detail is <0 or >14 || weapon.WeaponType != weapon.Detail))
+            return Reject("equipment_weapon_type_conflict");
+        if(Frame is { } old)
+        {
+            if(state.Revision < old.Revision || state.ActorRevision < old.ActorRevision || state.PlayerRevision < old.PlayerRevision)
+                return Reject("equipment_revision_regression");
+            if((state.Revision == old.Revision || state.PlayerRevision == old.PlayerRevision) && !equipped.SequenceEqual(old.Equipped))
+                return Reject("equipment_same_revision_conflict");
+        }
+        var exact=CombatTestEquipmentAppearance.Find(weapon);
+        string diagnostic=weapon is null?"unarmed":exact is null?"unmapped_weapon:"+$"{weapon.Genre}/{weapon.Detail}/{weapon.Particular}":"exact_weapon:"+exact.Resource;
+        if(equipped.Any(i=>i.EquipmentSlot is 1 or 3 or 4))diagnostic+=";unmapped_clothing_using_base";
+        Frame = new(_binding,state.Revision,state.ActorRevision,state.PlayerRevision,
+            new ReadOnlyCollection<CombatTestItemSnapshot>(equipped),exact,diagnostic);
+        Diagnostic=diagnostic;return true;
+    }
+}

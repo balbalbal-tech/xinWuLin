@@ -10,7 +10,7 @@ internal static class WenshuReceiptFixture
 {
     internal static readonly CombatTestViewBinding binding=new CombatTestViewBinding(1,1,10,1,"movement","map",105,10008);
     internal static readonly CombatTestMonsterSnapshot[] monsters=new[]{"小白兔","小灰兔","小黑兔","无赖","小野猪"}.Select((name,index)=>new CombatTestMonsterSnapshot
-    {EntityId=105001+index,Generation=1,Revision=1,TemplateKey=name,Name=name,SourceKey="source"+index,ModelResource=CombatTestMonsterProjection.ModelForTemplate(name)!,Position=new Vec3{X=index,Y=0,Z=0},Level=1,Hp=100,MaxHp=100}).ToArray();
+    {EntityId=105001+index,Generation=1,Revision=1,TemplateKey=name,Name=name,SourceKey="sort"+index,ModelResource=CombatTestMonsterProjection.ModelForTemplate(name)!,Position=new Vec3{X=index,Y=0,Z=0},Level=1,Hp=100,MaxHp=100}).ToArray();
     internal static readonly CombatTestState baseline=new CombatTestState{CharacterId=10,Generation=1,ActorRevision=1,PlayerRevision=1,Revision=1,Enabled=true,Map=105,Hp=100,MaxHp=100,Mana=100,
         Combat=new CombatTestCombatSnapshot{Epoch=new string('c',32),RulesSha256=new string('a',64),SourceCatalogSha256=new string('b',64),GsMap=105,ClientMap=10008,Monsters=monsters,ServerTimeMs=1000}};
     internal static CombatTestActionRequest Command(int skill=39)=>new(){RequestId=new string('a',32),OperationId=new string('b',32),Action="cast-skill",Generation=1,ExpectedActorRevision=1,ExpectedPlayerRevision=1,ExpectedTestRevision=1,MovementSession="movement",CombatEpoch=baseline.Combat!.Epoch,SkillId=skill,SkillLevel=1,TargetId=105001,TargetGeneration=1,ExpectedTargetRevision=1};

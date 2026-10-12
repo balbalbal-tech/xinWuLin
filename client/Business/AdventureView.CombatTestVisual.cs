@@ -16,9 +16,10 @@ internal partial class AdventureView
     // BEFORE ApplyCombatTest. A consumed Death selects the original transition;
     // following snapshot reconciliation sees Dead already matching the server.
     internal void ObserveCombatTestVisualReply(CombatTestReply reply, CombatTestActionRequest? action,
-        AdventureMovementState movement, long authentication, string mapEpoch, long viewEpoch)
+        AdventureMovementState movement, long authentication, string mapEpoch, long viewEpoch,
+        CombatTestLearnedExecutionContext? learned)
     {
-        try { ObserveCombatTestVisualReplyCore(reply, action, movement, authentication, mapEpoch, viewEpoch); }
+        try { ObserveCombatTestVisualReplyCore(reply, action, movement, authentication, mapEpoch, viewEpoch, learned); }
         catch (Exception error)
         {
             // A source/engine failure cannot block the caller's next, canonical
@@ -34,7 +35,8 @@ internal partial class AdventureView
         }
     }
     private void ObserveCombatTestVisualReplyCore(CombatTestReply reply, CombatTestActionRequest? action,
-        AdventureMovementState movement, long authentication, string mapEpoch, long viewEpoch)
+        AdventureMovementState movement, long authentication, string mapEpoch, long viewEpoch,
+        CombatTestLearnedExecutionContext? learned)
     {
         var current = CurrentCombatViewBinding();
         if (current is null || _binding is not { } b || viewEpoch != _epoch ||
@@ -49,7 +51,7 @@ internal partial class AdventureView
             if (!_combatVisualReceipts.Bind(current)) { CombatTestVisualDiagnostic = _combatVisualReceipts.Diagnostic; return; }
             _combatVisualBinding = current;
         }
-        bool playable = _combatVisualReceipts.TryConsume(current, reply, action, out var batch);
+        bool playable = _combatVisualReceipts.TryConsume(current, reply, action, learned, out var batch);
         CombatTestVisualDiagnostic = _combatVisualReceipts.Diagnostic;
         if (!playable) return;
         // Loading/missing actors consumes the receipt without deferring/replaying it.

@@ -38,11 +38,14 @@ internal static class CombatTestEnvelope
             if(state.ValueKind!=JsonValueKind.Null)
             {
                 if(!Object(state,StateFields)||!Array(state.GetProperty("skills"),SkillFields,CombatTestContract.PageSize)||
-                    !Array(state.GetProperty("menu"),MenuFields,5)||!Array(state.GetProperty("items"),ItemFields,512))return false;
+                    !Array(state.GetProperty("menu"),MenuFields,TownActions.Length)||!Array(state.GetProperty("items"),ItemFields,512))return false;
                 var combat=state.GetProperty("combat");
                 if(combat.ValueKind!=JsonValueKind.Null)
                 {
-                    if(!Object(combat,CombatFields)||!Array(combat.GetProperty("monsters"),MonsterFields,5)||!Array(combat.GetProperty("events"),EventFields,128))return false;
+                    bool hasDeployment=combat.TryGetProperty("deploymentId",out var deployment);
+                    if(hasDeployment&&(deployment.ValueKind!=JsonValueKind.String||deployment.GetString()!=CombatTestDeployment.HumanoidSeven))return false;
+                    if(!Object(combat,CombatFields+(hasDeployment?" deploymentId":""))||
+                        !Array(combat.GetProperty("monsters"),MonsterFields,7)||!Array(combat.GetProperty("events"),EventFields,128))return false;
                     foreach(var monster in combat.GetProperty("monsters").EnumerateArray())
                     {
                         var position=monster.GetProperty("position");
@@ -70,7 +73,7 @@ internal static class CombatTestEnvelope
             s.SkillPage<0||s.SkillPage>=s.SkillPageCount||!Hex(s.SkillCatalogSha256,64)||!Hex(s.LearnedSkillsSha256,64)||
             s.Skills is null||s.Skills.Count!=Math.Min(CombatTestContract.PageSize,Math.Max(0,s.LearnedSkillCount-s.SkillPage*CombatTestContract.PageSize))||
             s.Skills.Any(x=>!Skill(x))||s.Skills.Select(x=>x.SkillId).Distinct().Count()!=s.Skills.Count||
-            s.Menu is null||s.Menu.Count!=(s.Map==100?5:2)||s.Menu.Any(m=>m is null||!Text(m.Label,256,false)||!Text(m.Code))||
+            s.Menu is null||s.Menu.Count!=(s.Map==100?TownActions.Length:FieldActions.Length)||s.Menu.Any(m=>m is null||!Text(m.Label,256,false)||!Text(m.Code))||
             !s.Menu.Select(m=>m.Action).ToHashSet(StringComparer.Ordinal).SetEquals(s.Map==100?TownActions:FieldActions)||
             s.Items is null||s.Items.Count>512||s.Items.Any(i=>!Item(i))||s.Items.Select(i=>i.InstanceId).Distinct().Count()!=s.Items.Count||
             s.EquippedWeaponType is <-1 or >14||s.InventoryFreeCells is <0 or >512||s.InventoryWeight<0||s.InventoryMaximumWeight<0||
@@ -78,7 +81,7 @@ internal static class CombatTestEnvelope
         if(s.Map==105&&s.Combat is null)return false;
         return s.Combat is null||Combat(s.Combat,s.Map);
     }
-    internal static readonly string[] TownActions=["level-60","learn-all-skills","grant-equipment","grant-potions","travel-out"];
+    internal static readonly string[] TownActions=["level-60","learn-all-skills","grant-equipment","grant-potions","grant-appearance-weapons","travel-out"];
     private static readonly string[] FieldActions=["travel-return","reset-monsters"];
     private static bool Skill(CombatTestSkillSnapshot? s) => s is not null&&s.SkillId>0&&Text(s.Name,256,false)&&s.Faction>=0&&s.Route>=0&&
         s.Level>0&&s.MaxLevel>=s.Level&&s.MaxLevel<=10000&&s.Type>=0&&Text(s.Classification)&&Text(s.ExecutionKind,128,false)&&
@@ -90,10 +93,11 @@ internal static class CombatTestEnvelope
         Text(i.UnavailableCode)&&i.HpRestorePercent is >=0 and <=100&&i.ManaRestorePercent is >=0 and <=100&&i.CooldownUntilUnixMs>=0&&Hex(i.SourceCatalogSha256,64);
     private static bool Combat(CombatTestCombatSnapshot c,int map)
     {
-        if(c.PolicyId!="new-source-monster-single-impact-five-models-v2"||!Hex(c.Epoch,32)||!Hex(c.RulesSha256,64)||!Hex(c.SourceCatalogSha256,64)||
+        if(c.PolicyId!="new-source-monster-single-impact-five-models-v2"||!CombatTestDeployment.Known(c.DeploymentId)||!Hex(c.Epoch,32)||!Hex(c.RulesSha256,64)||!Hex(c.SourceCatalogSha256,64)||
             c.GsMap!=map||c.ClientMap!=(map==100?10025:10008)||c.ServerTimeMs<0||c.CooldownUntilMs<0||c.LastEventId<0||
-            !Text(c.Differences,4096,false)||c.Monsters is null||c.Monsters.Count!=(map==100?0:5)||c.Events is null||c.Events.Count>128||
-            c.Monsters.Any(m=>m is null||m.EntityId is <105001 or >105005||m.Generation<=0||!Revision(m.Revision)||!Text(m.TemplateKey,256,false)||
+            !Text(c.Differences,4096,false)||c.Monsters is null||c.Monsters.Count!=(map==100?0:CombatTestDeployment.Count(c.DeploymentId))||c.Events is null||c.Events.Count>128||
+            c.Monsters.Any(m=>m is null||!CombatTestDeployment.TryBinding(c.DeploymentId,m.EntityId,out var template,out var source,out var model)||
+                m.TemplateKey!=template||m.SourceKey!=source||m.ModelResource!=model||m.Generation<=0||!Revision(m.Revision)||!Text(m.TemplateKey,256,false)||
                 !Text(m.SourceKey,64,false)||!Text(m.Name,256,false)||!Text(m.ModelResource,64,false)||!m.Position.IsFinite||m.Level<0||
                 !Resource(m.Hp,m.MaxHp)||m.MaxHp==0||m.Lifecycle!=(m.Hp==0?"dead":"alive"))||
             c.Monsters.Select(m=>m.EntityId).Distinct().Count()!=c.Monsters.Count)return false;

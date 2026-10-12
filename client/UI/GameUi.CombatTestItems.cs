@@ -97,7 +97,7 @@ public partial class GameUi
         foreach(var button in CombatItemButtons(slot))
         {
             button.Name=prefix+item.InstanceId+(alias++==0?"":"_Icon");button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;
-            button.TooltipText=$"{item.Name}\nGS {item.Genre}/{item.Detail}/{item.Particular} · 实例 {item.InstanceId}/{item.Generation}"+
+            button.TooltipText=$"{CombatTestEquipmentAppearance.DisplayName(item)}\nGS {item.Genre}/{item.Detail}/{item.Particular} · 实例 {item.InstanceId}/{item.Generation}"+
                 (item.EquipmentSlot==3?"\nNEW 测试鞋位复用原裤位控件":"");
             button.Pressed+=()=>{if(!_combatItemsBusy&&CombatItemUiCurrent(panel,epoch))OpenCombatTestItem(panel,item,epoch);};
             _combatItemsButtons.Add(button);
@@ -106,7 +106,7 @@ public partial class GameUi
         // direct authored collider rectangle without moving or resizing it.
         var authored=slot.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Size.X>0&&b.Size.Y>0)
             ??throw new InvalidDataException("combat_test_original_item_rectangle_missing");
-        var label=new Label{Name="CombatTestOwnedItemName",Text=item.Name,MouseFilter=MouseFilterEnum.Ignore,
+        var label=new Label{Name="CombatTestOwnedItemName",Text=CombatTestEquipmentAppearance.DisplayName(item),MouseFilter=MouseFilterEnum.Ignore,
             HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,AutowrapMode=TextServer.AutowrapMode.Arbitrary,
             ClipText=true,MaxLinesVisible=3,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,ZAsRelative=false,
             ZIndex=Math.Min(4000,Tree(slot).OfType<CanvasItem>().Select(c=>c.ZIndex).DefaultIfEmpty(0).Max()+1)};
@@ -120,11 +120,11 @@ public partial class GameUi
         _combatItemsTipButtons.Clear();_combatItemsTipItem=item;
         var tip=SourcePrefabView.Create(_modal,"LegacyItemTips",exclusiveTextureLifetime:true);_sourceItemTip=tip;
         tip.ShowRoot();tip.SetLegacyLayerOffset(1500);tip.MouseFilter=MouseFilterEnum.Stop;
-        tip.SetText("$itemName",item.Name);tip.SetText("$itemClass",item.Genre==0?"测试装备":"测试药品");
+        tip.SetText("$itemName",CombatTestEquipmentAppearance.DisplayName(item));tip.SetText("$itemClass",item.Genre==0?"测试装备":"测试药品");
         tip.SetText("$itemDurable","—");tip.SetText("$itemCount_Bag",item.BagCell>=0?item.Quantity.ToString():"0");tip.SetText("$itemCount_Bank","—");tip.SetText("$itemStack",item.Quantity.ToString());
         tip.SetText("$itemFlagInfo",item.EquipmentSlot>0?$"NEW 服务器装备槽 {item.EquipmentSlot}":"服务器背包");
         tip.SetText("$itemDes",$"GS {item.Genre}/{item.Detail}/{item.Particular}\n需要等级 {item.RequiredLevel} · 负重 {item.Weight}\n"+
-            (item.Genre==1?$"恢复最大气血 {item.HpRestorePercent}% / 内力 {item.ManaRestorePercent}%\nNEW 测试药，服务器判定冷却与消耗":"NEW 测试装备；原 Unity 图标和外观映射未确认"));
+            (item.Genre==1?$"恢复最大气血 {item.HpRestorePercent}% / 内力 {item.ManaRestorePercent}%\nNEW 测试药，服务器判定冷却与消耗":CombatTestEquipmentAppearance.Description(item)));
         foreach(string name in new[]{"$gold","$sliver","$coin"})tip.SetText(name,"—");
         foreach(string name in new[]{"$itemIcon","$miJiAttr","$LinshiEquipInfo"})tip.SetVisible(name,false);
         var grid=tip.Object("$btnGrid?")??throw new InvalidDataException("combat_test_original_item_actions_missing");

@@ -1,0 +1,61 @@
+using Jianxia2.Client.Business;
+using Jianxia2.Shared;
+using System.Text.Json;
+int checks=0;
+void Check(bool value,string name){if(!value)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}
+CombatTestItemSnapshot Item(int detail=3,int particular=53,string name="戒刀") => new()
+{
+ InstanceId=1,Generation=1,Genre=0,Detail=detail,Particular=particular,Name=name,Quantity=1,MaximumStack=1,
+ Weight=30,RequiredLevel=1,BagCell=-1,EquipmentSlot=2,AllowedEquipmentSlot=2,WeaponType=detail,
+ SourceCatalogSha256=CombatTestEquipmentAppearance.WeaponSourceSha256,CanUnequip=true
+};
+var binding=new CombatTestEquipmentBinding(1,1,1,1,"session-one","map-one",100,10025);
+CombatTestState State(CombatTestItemSnapshot? item,long revision=1) => new()
+{
+ Enabled=true,CharacterId=1,Generation=1,Revision=revision,ActorRevision=revision,PlayerRevision=revision,Map=100,
+ EquippedWeaponType=item?.WeaponType??-1,InventoryFreeCells=64,Items=item is null?[]:[item]
+};
+var p=new CombatTestEquipmentProjection();
+Check(p.Bind(binding),"town_binding");
+Check(!p.TryApply(binding,State(Item()),false),"unsaved_rejected");
+Check(p.Frame is null,"unsaved_no_projection");
+Check(!p.TryApply(binding,State(Item()) with{Enabled=false},true),"disabled_policy_rejected");
+Check(!p.TryApply(binding,State(Item()) with{PolicyId="unrelated-policy"},true),"foreign_policy_rejected");
+Check(p.TryApply(binding,State(Item()),true),"blade_saved_projection");
+Check(p.Frame!.Weapon==CombatTestEquipmentAppearance.Blade,"blade_exact_gs_to_unity_binding");
+Check(p.Frame.Weapon!.HandType==2&&p.Frame.Weapon.Model==3009&&p.Frame.Weapon.Resource=="wea_knife_5","blade_original_hand_model");
+Check(CombatTestEquipmentAppearance.DisplayName(Item()).Contains("外观测试"),"label_separate_from_source_name");
+Check(Item().Name=="戒刀","source_name_unmodified");
+Check(p.TryApply(binding,State(Item()),true),"identical_snapshot_idempotent");
+Check(!p.TryApply(binding,State(Item(8,86,"锡杖")),true),"same_revision_conflict_rejected");
+Check(p.Frame!.Weapon==CombatTestEquipmentAppearance.Blade,"conflict_preserves_admitted_state");
+Check(p.TryApply(binding,State(Item(8,86,"锡杖"),2),true),"staff_switch_new_revision");
+Check(p.Frame!.Weapon==CombatTestEquipmentAppearance.Staff&&p.Frame.Weapon.Model==4229,"staff_original_model4229");
+Check(!p.TryApply(binding,State(Item(),1),true),"older_reply_rejected");
+Check(!p.TryApply(binding with{Session="old"},State(Item(),3),true),"old_session_rejected");
+Check(!p.TryApply(binding with{View=2},State(Item(),3),true),"different_view_rejected");
+Check(!p.TryApply(binding with{MapEpoch="old"},State(Item(),3),true),"old_map_epoch_rejected");
+Check(!p.TryApply(binding,State(Item(),3) with{CharacterId=2},true),"wrong_character_rejected");
+Check(!p.TryApply(binding,State(Item(),3) with{Generation=2},true),"wrong_character_generation_rejected");
+Check(!p.TryApply(binding,State(Item(),3) with{EquippedWeaponType=8},true),"weapon_type_disagreement_rejected");
+Check(p.TryApply(binding,State(Item(8,3219,"传经法师之禅静杖"),3),true),"unsupported_high_staff_admitted_without_substitution");
+Check(p.Frame!.Weapon is null&&p.Frame.Diagnostic.StartsWith("unmapped_weapon:"),"unsupported_high_staff_clears_visual");
+Check(CombatTestEquipmentAppearance.Find(Item(3,2219,"伏魔金刚之战意刀")) is null,"unsupported_high_blade_not_borrowed");
+Check(CombatTestEquipmentAppearance.Find(Item() with{SourceCatalogSha256=new string('0',64)}) is null,"wrong_source_not_mapped");
+Check(CombatTestEquipmentAppearance.Find(Item() with{Name="fake"}) is null,"wrong_source_name_not_mapped");
+Check(CombatTestEquipmentAppearance.Find(Item() with{Quantity=2}) is null,"stack_not_mapped");
+Check(CombatTestEquipmentAppearance.Find(Item() with{AllowedEquipmentSlot=1}) is null,"wrong_allowed_slot_not_mapped");
+Check(p.TryApply(binding,State(null,4),true)&&p.Frame!.Weapon is null&&p.Frame.Equipped.Count==0,"unequip_restores_unarmed");
+var clothing=Item(100,13,"蓝鲸皮甲") with{EquipmentSlot=1,AllowedEquipmentSlot=1,WeaponType=-1};
+Check(p.TryApply(binding,State(null,5) with{Items=[clothing]},true),"unknown_clothing_admitted");
+Check(p.Frame!.Diagnostic.Contains("unmapped_clothing_using_base"),"unknown_clothing_base_fallback_explicit");
+Check(!p.TryApply(binding,State(Item(),6) with{Items=[Item(),Item() with{InstanceId=2}]},true),"duplicate_weapon_slot_rejected");
+Check(p.Bind(binding with{Session="session-two",View=2}),"reconnect_new_binding");
+Check(p.Frame is null,"reconnect_clears_old_equipment");
+Check(!p.TryApply(binding,State(Item(),7),true),"late_old_reply_after_reconnect_rejected");
+var field=binding with{Session="field",View=3,MapEpoch="field-map",GsMap=105,ClientMap=10008};
+Check(p.Bind(field),"field_binding");
+Check(p.TryApply(field,State(Item(),1) with{Map=105},true),"field_restores_equipped_snapshot");
+p.Retire();Check(p.Frame is null&&!p.TryApply(field,State(Item(),2) with{Map=105},true),"retired_no_resurrection");
+Check(!p.Bind(binding with{GsMap=204,ClientMap=10011}),"outside_test_scope_rejected");
+Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks,scope="Actual production pure projection; no engine claim"}));

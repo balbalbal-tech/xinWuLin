@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_NOT_RUN",
+  "successRequires": "Exact source/PDB/runtime identities, natural zero exit, passed true, stdout PASS list == JSON labels == orderedLabels, checks == count, immutable actual original seed files before/after. No reused result claims.",
+  "modes": {
+    "legacy-seed": {
+      "checks": 4,
+      "orderedLabels": [
+        "legacy_original_host_five_instances",
+        "legacy_actual_spawn_cast_return_history",
+        "legacy_original_serialization_has_no_deployment_field",
+        "legacy_original_host_cold_replay"
+      ]
+    },
+    "upgrade": {
+      "checks": 47,
+      "orderedLabels": [
+        "legacy_input_actual_sha_bound",
+        "legacy_input_has_no_added_field",
+        "new_host_reads_legacy_five_without_upgrading",
+        "legacy_roundtrip_and_queries_byte_unchanged",
+        "legacy_saved_departure_replay_does_not_upgrade",
+        "explicit_upgrade_pre_replace_is_atomic",
+        "explicit_reset_upgrade_saved_once",
+        "explicit_reset_new_seven_deployment",
+        "historical_spawn_versions_not_rewritten",
+        "original_monster_source_retained_105001",
+        "original_monster_source_retained_105002",
+        "original_monster_source_retained_105003",
+        "original_monster_source_retained_105004",
+        "original_monster_source_retained_105005",
+        "extra_wulai_exact_original_fields_105006",
+        "extra_wulai_actual_navigation_path_105006",
+        "extra_wulai_exact_original_fields_105007",
+        "extra_wulai_actual_navigation_path_105007",
+        "saved_reset_nonce_replay_zero_mutation",
+        "new_target_original_executor_damage_is_per_instance",
+        "fresh_reset_keeps_exact_seven_new_generation",
+        "seven_deployment_return_preserves_safe_return",
+        "next_explicit_departure_uses_seven",
+        "mixed_legacy_and_new_history_complete_cold_replay",
+        "legacy_return_does_not_redeploy",
+        "legacy_next_departure_explicitly_deploys_seven",
+        "legacy_return_departure_cold_replay",
+        "upgrade_unknown_preserves_old_live_and_new_disk_without_retry",
+        "upgrade_unknown_cold_reads_actual_durable_seven",
+        "unknown_deployment_rejected",
+        "missing_extra_instance_rejected",
+        "extra_instance_attribute_tamper_rejected",
+        "extra_instance_source_key_tamper_rejected",
+        "history_current_version_mismatch_rejected",
+        "nonspawn_deployment_metadata_rejected",
+        "new_target_in_legacy_generation_rejected",
+        "new_history_cannot_downgrade_to_legacy",
+        "client_legacy_five_projection",
+        "client_upgrade_requires_real_new_generation",
+        "client_explicit_new_generation_seven_projection",
+        "three_entities_share_one_original_model_binding",
+        "client_deployment_downgrade_rejected",
+        "client_duplicate_source_key_rejected",
+        "legacy_wire_without_deployment_still_admitted",
+        "new_wire_deployment_exact_shape",
+        "wire_explicit_null_deployment_rejected",
+        "original_seed_input_preserved"
+      ]
+    }
+  },
+  "nativeRequiredSeparately": [
+    "actual three independent actor nodes sharing original model cache/closure identity",
+    "original navigation actual TryPlan success",
+    "actual humanoid hurt/death weighted bones and rendered pixels",
+    "single-target feedback does not animate or alter either other humanoid"
+  ],
+  "scope": "in-process actual Host Store/service/executor/cold; original-source pure Client admission; explicit fixture auth/contact/canonical placement; no TCP or native claim"
+}

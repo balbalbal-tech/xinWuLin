@@ -162,7 +162,7 @@ public partial class CombatTestVisualProbe : Node3D
             var lethal = Cast(state, movement, 36, lethal: true);
             view.QaCombatVisualReply(lethal.Reply, lethal.Request, movement, 1, mapEpoch, epoch); state = lethal.Reply.State!;
             var deadTarget = view.QaVisualTarget(105001); var animation = Descendants(deadTarget).OfType<AnimationPlayer>().Single();
-            Check(view.LastCombatTestVisualResult is { TargetReactionPlayed: true, TargetDeathPlayed: true } && deadTarget.Dead && deadTarget.CurrentClip == "death", "same_receipt_hurt_then_original_death");
+            Check(view.LastCombatTestVisualResult is { TargetReactionPlayed: false, TargetDeathPlayed: true } && deadTarget.Dead && deadTarget.CurrentClip == "death", "same_receipt_original_death_without_overwritten_hurt");
             Check(animation.IsPlaying() && animation.CurrentAnimationPosition < .01, "canonical_snapshot_does_not_seek_over_new_death_transition");
             view.QaVisualAdapter!.Advance(2); await Frames();
             // A new fixture is a new scene/generation context, not a client revive.

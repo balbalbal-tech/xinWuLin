@@ -20,7 +20,7 @@ internal sealed partial class CombatTestCombatService
         void Require(bool okay){if(!okay)throw new InvalidDataException("combat_test_resolution_replay_mismatch");}
         foreach(var receipt in test.Receipts)
         {
-            if(receipt.Action is "grant-equipment" or "grant-potions")
+            if(receipt.Action is "grant-equipment" or "grant-potions" or "grant-appearance-weapons")
             {
                 var grant=test.Items?.Grants.SingleOrDefault(g=>g.OperationId==receipt.OperationId);Require(grant is not null);
                 foreach(var delta in grant!.Deltas)issuedBefore.Add(delta.InstanceId);continue;
@@ -38,10 +38,14 @@ internal sealed partial class CombatTestCombatService
             Require(q.RequestId==""&&q.MenuToken==""&&q.MovementSession==""&&q.Action==receipt.Action&&q.Generation==test.Generation&&
                 q.ExpectedTestRevision==receipt.TestRevision-1&&q.ExpectedPlayerRevision==receipt.PlayerRevision-1&&q.ExpectedActorRevision==receipt.ActorRevision-1&&
                 row.UnixMs==receipt.AcceptedUnixMs&&AdventureInitialPolicy.Digest(JsonSerializer.Serialize(q,BusinessStore.Json))==receipt.IntentSha256&&row.Position.Map==currentMap);
+            Require(CombatTestDeployment.Known(row.DeploymentId)&&
+                (q.Action is "travel-out" or "reset-monsters"||row.DeploymentId is null));
             if(q.Action=="travel-out")
             {
                 Require(currentMap==100&&level==60&&learned&&hp>0&&q.TargetMap==105&&AdventureInitialPolicy.PositionDomain(row.Position));
+                Require(projection.DeploymentId is null||row.DeploymentId==CombatTestDeployment.HumanoidSeven);
                 projection.SpawnGeneration=hasCombat?projection.SpawnGeneration+1:1;hasCombat=true;projection.Epoch=q.OperationId;
+                projection.DeploymentId=row.DeploymentId;
                 projection.ReturnPosition=row.Position;projection.CooldownUntilMs=0;projection.RandomSeed=unchecked(id*2654435761u+(uint)projection.SpawnGeneration);
                 if(projection.RandomSeed==0)projection.RandomSeed=1;Spawn(projection);currentMap=105;continue;
             }
@@ -49,7 +53,9 @@ internal sealed partial class CombatTestCombatService
             if(q.Action=="travel-return")
             {Require(q.TargetMap==100);currentMap=100;hp=maxHp;mana=maxMana;stamina=maxStamina;projection.Epoch=q.OperationId;projection.CooldownUntilMs=0;continue;}
             if(q.Action=="reset-monsters")
-            {Require(hp>0&&row.UnixMs>=projection.CooldownUntilMs);projection.SpawnGeneration++;Spawn(projection);continue;}
+            {Require(hp>0&&row.UnixMs>=projection.CooldownUntilMs&&
+                (projection.DeploymentId is null||row.DeploymentId==CombatTestDeployment.HumanoidSeven));
+                projection.SpawnGeneration++;projection.DeploymentId=row.DeploymentId;Spawn(projection);continue;}
             Require(hp>0&&learned&&q.CombatEpoch==projection.Epoch&&row.UnixMs>=projection.CooldownUntilMs&&
                 mana>=rules.ManaCost&&stamina>=rules.StaminaCost&&CombatTestCatalog.TryGet(q.SkillId,out _));
             var skill=CombatTestCatalog.Definitions.Single(s=>s.SkillId==q.SkillId);
@@ -79,7 +85,7 @@ internal sealed partial class CombatTestCombatService
         Require(resolutionCount==resolutions.Count&&currentMap==player.Position.Map&&hp==player.Hp&&maxHp==player.MaxHp&&mana==test.Resources.Mana&&
             maxMana==test.Resources.MaxMana&&stamina==test.Resources.Stamina&&maxStamina==test.Resources.MaxStamina&&hasCombat==(actual is not null));
         if(actual is null)return;
-        Require(actual.Epoch==projection.Epoch&&actual.ReturnPosition==projection.ReturnPosition&&actual.SpawnGeneration==projection.SpawnGeneration&&
+        Require(actual.DeploymentId==projection.DeploymentId&&actual.Epoch==projection.Epoch&&actual.ReturnPosition==projection.ReturnPosition&&actual.SpawnGeneration==projection.SpawnGeneration&&
             actual.RandomSeed==projection.RandomSeed&&actual.CooldownUntilMs==projection.CooldownUntilMs&&actual.LastEventId==projection.LastEventId&&
             actual.Events.SequenceEqual(projection.Events)&&actual.Monsters.Count==projection.Monsters.Count);
         foreach(var (key,m) in projection.Monsters)
@@ -92,7 +98,7 @@ internal sealed partial class CombatTestCombatService
         foreach(var (slot,id) in equipment)
         {
             if(!issuedBefore.Contains(id)||test.Items?.Issued.TryGetValue(id,out var issue)!=true||issue is null||
-                CombatTestItemPins.Items.SingleOrDefault(d=>d.Key==issue.ItemKey) is not{} item||
+                CombatTestItemPolicy.Definition(issue.ItemKey) is not{} item||
                 item.IsPotion||item.EquipmentSlot!=slot)throw new InvalidDataException("combat_test_historical_equipment_source");
             if(item.IsWeapon){weapon=item.Detail;pmin=item.PhysicalMin;pmax=item.PhysicalMax;mmin=item.MagicMin;mmax=item.MagicMax;}
             outer=checked(outer+item.OuterDefense);inner=checked(inner+item.InnerDefense);

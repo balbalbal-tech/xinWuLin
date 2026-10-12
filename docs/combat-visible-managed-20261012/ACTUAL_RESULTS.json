@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "releasedUtc": "2026-10-12T11:26:17.658149+00:00",
+  "resultAndReleaseSha256": "764e349f06e2f5e2949eda66fd4c855b8ba3fbc3a8698f4b5ee862ac524c968e",
+  "sourceBindingsSha256": "eb07680b4fcd9fb4bb720a08b62384c3f98f3a7f23bef5fc457b5edd274c9e9a",
+  "runnerSha256": "8843e35960e672994a36027f04831dd54a2004f36f175da347ce754da7848005",
+  "baselineCommit": "e4ef5b68c6c6623fd80e4a8105d6d96aa7befd9d",
+  "newHostDllSha256": "c91620c037916483bc0c0ae12c56697da0b0559a4a748daf62ea11e3c9dc1fc9",
+  "newHostPdbSha256": "20fe869fba6eb94cfd079857c375d2e6fdfe69eb2897c427b743dfcf1ab49598",
+  "stages": [
+    {
+      "name": "legacy-build",
+      "exitCode": 0,
+      "naturalRelease": true,
+      "forcedCleanup": false,
+      "checks": 0,
+      "identity": {
+        "physicalPairs": 66,
+        "uniqueMvids": 14,
+        "actualCompileProjects": 14,
+        "actualCompileItems": 299,
+        "nonGeneratedPdbDocuments": 257,
+        "sharedCopies": 4
+      }
+    },
+    {
+      "name": "legacy-seed",
+      "exitCode": 0,
+      "naturalRelease": true,
+      "forcedCleanup": false,
+      "checks": 4,
+      "identity": {
+        "physicalPairs": 66,
+        "uniqueMvids": 14,
+        "actualCompileProjects": 14,
+        "actualCompileItems": 299,
+        "nonGeneratedPdbDocuments": 257,
+        "sharedCopies": 4
+      }
+    },
+    {
+      "name": "upgrade-build",
+      "exitCode": 0,
+      "naturalRelease": true,
+      "forcedCleanup": false,
+      "checks": 0,
+      "identity": {
+        "physicalPairs": 66,
+        "uniqueMvids": 14,
+        "newCompileProjects": 1,
+        "newFixtureSourceDocuments": 16,
+        "inheritedAssemblies": 13
+      }
+    },
+    {
+      "name": "upgrade",
+      "exitCode": 0,
+      "naturalRelease": true,
+      "forcedCleanup": false,
+      "checks": 47,
+      "identity": {
+        "physicalPairs": 66,
+        "uniqueMvids": 14,
+        "newCompileProjects": 1,
+        "newFixtureSourceDocuments": 16,
+        "inheritedAssemblies": 13
+      }
+    },
+    {
+      "name": "appearance-build",
+      "exitCode": 0,
+      "naturalRelease": true,
+      "forcedCleanup": false,
+      "checks": 0,
+      "identity": {
+        "physicalPairs": 66,
+        "uniqueMvids": 14,
+        "newCompileProjects": 1,
+        "newFixtureSourceDocuments": 4,
+        "inheritedAssemblies": 13
+      }
+    },
+    {
+      "name": "appearance",
+      "exitCode": 0,
+      "naturalRelease": true,
+      "forcedCleanup": false,
+      "checks": 129,
+      "identity": {
+        "physicalPairs": 66,
+        "uniqueMvids": 14,
+        "newCompileProjects": 1,
+        "newFixtureSourceDocuments": 4,
+        "inheritedAssemblies": 13
+      }
+    }
+  ],
+  "actualChecks": {
+    "originalHostSeed": 4,
+    "deploymentUpgrade": 47,
+    "appearanceGrant": 129
+  },
+  "appearanceOrderedLabelsDistinct": 99,
+  "appearanceOriginalSaves": {
+    "accepted": 6,
+    "intentionalNegative": 4
+  },
+  "privateSaveContentsIncluded": false,
+  "savedFileDigests": [
+    {
+      "group": "legacy-seed",
+      "case": "save",
+      "bytes": 85677,
+      "sha256": "2839668d22f278513228908bed2fe404f90b8e0b34421686a78df47a35a46153",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "upgrade",
+      "case": "after-replace",
+      "bytes": 88687,
+      "sha256": "c2ee21b1f7a82b770f654ad8dfd3e725e18b8a4fc8fca1363e3e9285418f944e",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "upgrade",
+      "case": "legacy-return",
+      "bytes": 90236,
+      "sha256": "ef0bf86885fc5317d16f229110588404f83f74a51fa7c7a71b8d4ca618577b7f",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-extra_instance_attribute_tamper_rejected",
+      "bytes": 88687,
+      "sha256": "602a9e576fee6e35b32ca12ba4b62a016c646fb3648e780d4387b9cfbcf66f9f",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-extra_instance_source_key_tamper_rejected",
+      "bytes": 88680,
+      "sha256": "3cf08f286e9108dbe0cd1cdbb30f714c532410d82f1ed6d9458f9aacf9c9e437",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-history_current_version_mismatch_rejected",
+      "bytes": 88613,
+      "sha256": "c8cca7b3811421c939523a6bf634bf464cd24d84da198e1ba433b2a57c126c01",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-missing_extra_instance_rejected",
+      "bytes": 88031,
+      "sha256": "8a9b910378a2b248637540c0227a3549f85e81bec6b4e43657499f3861b43ab8",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-new_history_cannot_downgrade_to_legacy",
+      "bytes": 88761,
+      "sha256": "18223672a156dcf5fc9904b9dd449f4e6cc7263068a514586fc38418e77f7c1a",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-new_target_in_legacy_generation_rejected",
+      "bytes": 88687,
+      "sha256": "4ab8848d8fc4aced78c4b436143d3cc676f7734026154e63adc2929b94de5029",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-nonspawn_deployment_metadata_rejected",
+      "bytes": 88761,
+      "sha256": "815a574c882b3018fea2fca8ac3f4b0b49ac3459fb24930d5dbf73f1ee52217f",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "negative-unknown_deployment_rejected",
+      "bytes": 88654,
+      "sha256": "70a7cba1b06eb669ccabb3b86186f2695061df1ad20c659518a46d97725b70f5",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "upgrade",
+      "case": "save",
+      "bytes": 97839,
+      "sha256": "91feeefcc33b4cb8b1dc3f2538e816e83d0d1024b60375d9d325a31da059400f",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "appearance",
+      "case": "atomic-fault",
+      "bytes": 8287,
+      "sha256": "08f8bbae560adb71090f97fe48518442f7b36bf21b2a9cc6e7f931ba8f1971bb",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "appearance",
+      "case": "equipped-combat-3",
+      "bytes": 62036,
+      "sha256": "024d2d078e5b09c283029be0f2b92df2a13dc05c34ba0a978342e621264e66f9",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "appearance",
+      "case": "equipped-combat-8",
+      "bytes": 62031,
+      "sha256": "99061991edb8816067475666fae8b5cca6418742ed802db103a3268365efdae1",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "appearance",
+      "case": "grant-fences",
+      "bytes": 8282,
+      "sha256": "fc75347281f7c05f145270eab4c17d3ac81d82210dbff89bc8fc40a83fdefc90",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "appearance",
+      "case": "legacy-before-additive",
+      "bytes": 45278,
+      "sha256": "9231553ee6e762ca96ba4484081c2fa43c8d9aa99c5f9759c0819f6a708d3579",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "appearance",
+      "case": "legacy-to-additive",
+      "bytes": 73358,
+      "sha256": "a39b77a6676d4466eed3a0ed16d023b7edfdf5953528401e1231b86a1ab592c4",
+      "purpose": "accepted-history-or-recovery"
+    },
+    {
+      "group": "appearance",
+      "case": "missing-new-catalog",
+      "bytes": 47360,
+      "sha256": "5fd54dc91375272384cd8c2cdc3f21e295fce0c3153f7befea3964841b6f513f",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "appearance",
+      "case": "wrong-grant-group",
+      "bytes": 47747,
+      "sha256": "48ced3b6ccc9b427b13b6f5bbc9433ad5aa3a4587dbf0c43471551ce61c15d37",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "appearance",
+      "case": "wrong-new-catalog",
+      "bytes": 47459,
+      "sha256": "f716a95974a1aabd6a3dca363585af2f01aaf7ac78aba498c5fa060112e81d9a",
+      "purpose": "intentional-cold-rejection"
+    },
+    {
+      "group": "appearance",
+      "case": "wrong-new-source-name",
+      "bytes": 47471,
+      "sha256": "5c42fec42ed1ec3fa56d2f9bc66dc27469eabb9d2df5108b05de0fa78ded3b89",
+      "purpose": "intentional-cold-rejection"
+    }
+  ],
+  "scope": "Managed production Host, original executor, atomic file save and cold replay; explicit fixture auth/contact/placement and HitPercent100. No TCP or rendering test in this producer.",
+  "priorFailedRun": {
+    "sha256": "72902f86ec482850b36a5eee345be0c9b19a12dd9a2cbd0c8be97eba9ef87edd",
+    "cause": "QA CS0411 unsigned dictionary key; fixed in independent R2 by 1 -> 1u; failed result remains false"
+  },
+  "independentReviews": {
+    "artifactAndExecutionReview": {
+      "sha256": "94019d26f4004e208ba0335ec8b4a7aeca5ee854b15f4e880b387d3396ab4dd7",
+      "checks": 9462
+    },
+    "originalSavedFieldReview": {
+      "sha256": "bf8727fb7371870fde2cabaea497b7b7befba3398153a105a4014105827deeaf",
+      "checks": 119
+    }
+  },
+  "independentChecksAddedToGameplayCount": false,
+  "newTargetDamage": {
+    "targetId": 105006,
+    "skillId": 78,
+    "damage": 144,
+    "otherNewTargetId": 105007,
+    "otherNewTargetDamaged": false
+  }
+}

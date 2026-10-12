@@ -44,7 +44,7 @@ public partial class BusinessMain
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestState=null;_combatTestStateSession=_combatTestStateMapEpoch="";_combatTestStateViewEpoch=0;
         _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=0;
         if(CombatTestUiAlive){_ui.ResetCombatTestNpcMenu();_ui.ResetCombatTestReturn();_ui.ResetCombatTestStatus();}
-        ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi();
+        ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestEquipment();_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi();
     }
     // Called only after the full World decoder and current owner/session/map/
     // sequence/revision controller gates accept this World.
@@ -147,12 +147,15 @@ public partial class BusinessMain
         }
         if(state is not null)
         {
+            // Capture the prior complete Saved skill book before replacing its state.
+            var visualLearned=CaptureCombatTestVisualExecution(pending.Request as CombatTestActionRequest,pending.Movement);
             _combatTestState=state;_combatTestStateSession=pending.Session;_combatTestStateMapEpoch=pending.MapEpoch;_combatTestStateViewEpoch=pending.ViewEpoch;_combatTestSaved=reply.Saved;
             if(reply.Saved&&!WantedEnvelopeProbeOnly)
             {
                 _adventure.ObserveCombatTestVisualReply(reply,pending.Request as CombatTestActionRequest,
-                    pending.Movement,pending.Authentication,pending.MapEpoch,pending.ViewEpoch);
+                    pending.Movement,pending.Authentication,pending.MapEpoch,pending.ViewEpoch,visualLearned);
                 _adventure.ApplyCombatTest(state,pending.Movement,pending.Authentication,pending.MapEpoch,pending.ViewEpoch);
+                _adventure.ObserveCombatTestEquipment(state,pending.Movement,pending.Authentication,pending.MapEpoch,pending.ViewEpoch);
             }
             _ui.ObserveCombatTestStatus(state,reply.Saved);
             ObserveCombatTestAdditionalState(state,reply.Saved,_combatTestIntentResolved);

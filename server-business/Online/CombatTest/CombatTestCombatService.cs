@@ -35,7 +35,8 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         };
         if(code==""&&test.Combat is{} combat)
         {
-            var row=new StoredCombatTestResolution{Intent=request with{RequestId="",MenuToken="",MovementSession=""},UnixMs=now,Position=position,Equipment=equipment};
+            var row=new StoredCombatTestResolution{Intent=request with{RequestId="",MenuToken="",MovementSession=""},UnixMs=now,Position=position,Equipment=equipment,
+                DeploymentId=request.Action is "travel-out" or "reset-monsters"?combat.DeploymentId:null};
             if(request.Action=="travel-return"&&System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(row,BusinessStore.Json).Length>4096)
                 throw new InvalidDataException("combat_test_return_resolution_budget");
             combat.Resolutions.Add(row);
@@ -50,6 +51,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         int generation=checked((test.Combat?.SpawnGeneration??0)+1);
         var history=test.Combat;
         test.Combat=new(){Epoch=request.OperationId,RulesSha256=rules.Sha256,SourceCatalogSha256=CombatTestMapCatalog.SourceNpcSha256,
+            DeploymentId=CombatTestDeployment.HumanoidSeven,
             ReturnPosition=p.Position,RandomSeed=unchecked(id*2654435761u+(uint)generation),SpawnGeneration=generation,
             Resolutions=history?.Resolutions??[],Events=history?.Events??[],LastEventId=history?.LastEventId??0};
         if(test.Combat.RandomSeed==0)test.Combat.RandomSeed=1;
@@ -74,21 +76,28 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         if(p.Position.Map!=CombatTestMapProfile.GsMap||test.Combat is not{} combat||p.Hp<=0)return "combat_test_field_required";
         if(now<combat.CooldownUntilMs)return "combat_test_cooldown";
         if(combat.SpawnGeneration>=1_000_000)return "combat_test_history_capacity";
-        combat.SpawnGeneration++;Spawn(combat);return "";
+        combat.SpawnGeneration++;combat.DeploymentId=CombatTestDeployment.HumanoidSeven;Spawn(combat);return "";
     }
     private static void SetPosition(StoredAdventurePlayer p,Jianxia2.BusinessScripts.LearningActor a,AdventurePosition destination,string profile,int revision,int fight)
     {p.Position=destination;p.MovementProfileId=profile;p.MovementProfileRevision=revision;a.Map=destination.Map;a.X=destination.ScriptX;a.Y=destination.ScriptY;a.Travel!.FightState=fight;}
     private void Spawn(StoredCombatTestCombat combat)
     {
-        var spawns=map.GetSpawnPlan();
+        var spawns=map.GetSpawnPlan(combat.DeploymentId);
         if(spawns.Count>rules.MaximumTargets)throw new InvalidDataException("combat_test_spawn_budget");
         combat.Monsters=spawns.ToDictionary(s=>(long)s.Id,s=>new StoredCombatTestMonster
         {
-            EntityId=s.Id,Generation=combat.SpawnGeneration,SourceKey=$"sort{s.Definition.SortIndex}",TemplateKey=s.Definition.Template,
+            EntityId=s.Id,Generation=combat.SpawnGeneration,SourceKey=SpawnSourceKey(s,combat.DeploymentId),TemplateKey=s.Definition.Template,
             Name=s.Definition.Name,ModelResource=VisualResource(s.Definition),Position=s.Position,Level=s.Definition.TemplateLevel,
             Hp=s.Definition.MaxHp,MaxHp=s.Definition.MaxHp,PhysicalMin=s.Definition.PhysicalBonusMin,PhysicalMax=s.Definition.PhysicalBonusMax,
             OuterDefense=s.Definition.PhysicalDefense,InnerDefense=s.Definition.InnerDefense
         });
+    }
+    private static string SpawnSourceKey(CombatTestMonsterSpawn spawn,string? deploymentId)
+    {
+        if(!CombatTestDeployment.TryBinding(deploymentId,spawn.Id,out var template,out var source,out var model)||
+            template!=spawn.Definition.Template||model!=VisualResource(spawn.Definition))
+            throw new InvalidDataException("combat_test_deployment_source_binding");
+        return source;
     }
     // Exact GS template identity remains in the wire. Client-side model mappings
     // must be verified separately; an absent mapping is never a fake monster.
@@ -154,7 +163,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
     {
         if(state.CombatTestWorld?.Players.GetValueOrDefault(id)?.Combat is not{} combat)return null;
         bool away=state.AdventurePlayers[id].Position.Map==CombatTestMapProfile.GsMap;
-        return new(){Epoch=combat.Epoch,RulesSha256=combat.RulesSha256,SourceCatalogSha256=combat.SourceCatalogSha256,
+        return new(){Epoch=combat.Epoch,RulesSha256=combat.RulesSha256,SourceCatalogSha256=combat.SourceCatalogSha256,DeploymentId=combat.DeploymentId,
             GsMap=away?CombatTestMapProfile.GsMap:100,ClientMap=away?CombatTestMapProfile.ClientMap:10025,ServerTimeMs=now,
             CooldownUntilMs=combat.CooldownUntilMs,LastEventId=combat.LastEventId,Events=combat.Events.ToArray(),
             Monsters=away?combat.Monsters.Values.OrderBy(m=>m.EntityId).Select(m=>new CombatTestMonsterSnapshot
@@ -166,16 +175,16 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         var p=state.AdventurePlayers[id];var test=state.CombatTestWorld!.Players[id];
         ValidateLedger(state,id);
         if(test.Combat is not{} combat){if(p.Position.Map!=100)throw new InvalidDataException("combat_test_missing_travel");return;}
-        if(combat.PolicyId!=PolicyId||combat.Epoch.Length!=32||!combat.Epoch.All(char.IsAsciiHexDigit)||combat.RandomSeed==0||
+        if(combat.PolicyId!=PolicyId||!CombatTestDeployment.Known(combat.DeploymentId)||combat.Epoch.Length!=32||!combat.Epoch.All(char.IsAsciiHexDigit)||combat.RandomSeed==0||
             combat.RulesSha256!=rules.Sha256||combat.SourceCatalogSha256!=CombatTestMapCatalog.SourceNpcSha256||
             !AdventureInitialPolicy.PositionDomain(combat.ReturnPosition)||combat.SpawnGeneration is <1 or >1_000_000||
             combat.Events.Count>rules.RetainedEvents||combat.LastEventId<0||combat.CooldownUntilMs<0||
-            combat.Monsters.Count!=map.GetSpawnPlan().Count)throw new InvalidDataException("combat_test_combat_header");
-        foreach(var spawn in map.GetSpawnPlan())
+            combat.Monsters.Count!=map.GetSpawnPlan(combat.DeploymentId).Count)throw new InvalidDataException("combat_test_combat_header");
+        foreach(var spawn in map.GetSpawnPlan(combat.DeploymentId))
         {
             var d=spawn.Definition;
             if(!combat.Monsters.TryGetValue(spawn.Id,out var m)||m.EntityId!=spawn.Id||m.Generation!=combat.SpawnGeneration||m.Revision<1||
-                m.TemplateKey!=d.Template||m.SourceKey!=$"sort{d.SortIndex}"||m.Name!=d.Name||m.ModelResource!=VisualResource(d)||
+                m.TemplateKey!=d.Template||m.SourceKey!=SpawnSourceKey(spawn,combat.DeploymentId)||m.Name!=d.Name||m.ModelResource!=VisualResource(d)||
                 m.Position!=spawn.Position||m.Level!=d.TemplateLevel||m.MaxHp!=d.MaxHp||m.Hp<0||m.Hp>m.MaxHp||
                 m.PhysicalMin!=d.PhysicalBonusMin||m.PhysicalMax!=d.PhysicalBonusMax||m.OuterDefense!=d.PhysicalDefense||m.InnerDefense!=d.InnerDefense)
                 throw new InvalidDataException("combat_test_monster_source_mismatch");
