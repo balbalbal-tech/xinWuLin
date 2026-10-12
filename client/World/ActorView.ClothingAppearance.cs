@@ -49,12 +49,13 @@ public partial class ActorView
                 // Preserve original inverse bind poses and vertex joint indices; only skeleton indices change.
                 remapped.AddBind(targetBone,originalSkin.GetBindPose(index));
             }
-            // Move the actual imported original mesh. Its original transform relative to asset root is preserved.
-            Transform3D local=mesh.Transform;
-            for(Node? n=mesh.GetParent();n is not null && n!=source;n=n.GetParent())
-                if(n is Node3D spatial)local=spatial.Transform*local;
+            // Imported skin vertices and inverse binds already use the skeleton's space.
+            // Folding the source Bip001 ancestor into the mesh applies that pose twice
+            // after rebinding, displacing the whole upper body (observed 0.72-0.81 m).
+            // Match the target's original body meshes: direct skeleton child, identity local.
+            mesh.Owner=null;
             mesh.GetParent().RemoveChild(mesh);replacement=mesh;
-            _model.AddChild(mesh);mesh.Transform=local;mesh.Skin=remapped;mesh.Skeleton=mesh.GetPathTo(target);
+            target.AddChild(mesh);mesh.Transform=Transform3D.Identity;mesh.Skin=remapped;mesh.Skeleton=mesh.GetPathTo(target);
             RegisterSourceModel(mesh);_equippedUpperBody=mesh;replacement=null;
             _baseUpperBody.Visible=false;
             EquippedClothingResource=exact.Resource;EquippedClothingDiagnostic="exact_clothing:"+exact.Resource;

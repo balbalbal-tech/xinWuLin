@@ -1,0 +1,122 @@
+{
+  "date": "2026-10-12",
+  "productionFile": "client/World/ActorView.ClothingAppearance.cs",
+  "productionSha256": "b3fb95ab042ac49a318f1a82425119fdede920b7133d4bd9834e63415d341ed0",
+  "baselinePublishedCommit": "838cdcf5eea3f37e1b1ae51ccc0b77b81cbc14ab",
+  "scope": "Actual Godot-imported CPU weighted geometry, not GPU bake/pixels/live UI/TCP",
+  "before": {
+    "captureSha256": "b0b0295d07c6250e1e48942fcea662e38da5456b123d2893a40dcf6da2778bbc",
+    "geometryPassed": 159,
+    "geometryFailed": 18,
+    "sourcePreservationPassed": 52,
+    "centroidDistanceMeters": [
+      0.7245249219206529,
+      0.8089505568025439
+    ]
+  },
+  "after": {
+    "captureSha256": "8cf93dc5598da665271eb33a05296823b42f5a87666677826eed4d10bc468175",
+    "consumerSha256": "27e828863aa87bd12d9938af970d4d5d7eea621b18bcada9dd517f180883a708",
+    "geometryAndSourceChecks": 229,
+    "passed": true,
+    "errors": [],
+    "metrics": [
+      {
+        "phase": "sword_idle",
+        "time": 0.03333333333333333,
+        "socketHandDistance": 0.055286977726594
+      },
+      {
+        "phase": "sword_blue_idle",
+        "time": 0.05,
+        "centroidDistance": 0.004986931153004683
+      },
+      {
+        "phase": "sword_blue_idle",
+        "time": 0.05,
+        "socketHandDistance": 0.05527928074661703
+      },
+      {
+        "phase": "sword_blue_idle",
+        "time": 0.13333333333333333,
+        "centroidDistance": 0.0049857562506506565
+      },
+      {
+        "phase": "sword_blue_idle",
+        "time": 0.13333333333333333,
+        "socketHandDistance": 0.05526078220937887
+      },
+      {
+        "phase": "sword_blue_idle",
+        "time": 0.4666666666666666,
+        "centroidDistance": 0.004979391963967562
+      },
+      {
+        "phase": "sword_blue_idle",
+        "time": 0.4666666666666666,
+        "socketHandDistance": 0.05523171352088939
+      },
+      {
+        "phase": "sword_blue_run",
+        "time": 0,
+        "centroidDistance": 0.004979071612281467
+      },
+      {
+        "phase": "sword_blue_run",
+        "time": 0,
+        "socketHandDistance": 0.055230798165424484
+      },
+      {
+        "phase": "sword_blue_run",
+        "time": 0.08333333333333333,
+        "centroidDistance": 0.005513648936671123
+      },
+      {
+        "phase": "sword_blue_run",
+        "time": 0.08333333333333333,
+        "socketHandDistance": 0.05689749450260681
+      },
+      {
+        "phase": "sword_blue_run",
+        "time": 0.41666666666666663,
+        "centroidDistance": 0.005788525017191491
+      },
+      {
+        "phase": "sword_blue_run",
+        "time": 0.41666666666666663,
+        "socketHandDistance": 0.034784484393482015
+      },
+      {
+        "phase": "sword_base_run",
+        "time": 0.4666666666666666,
+        "socketHandDistance": 0.034589154968934534
+      }
+    ],
+    "originalWeaponNodeChecks": 83,
+    "originalClothingNodeChecks": 14,
+    "nativeWarnings": 0,
+    "nativeErrors": 0
+  },
+  "actualClient": {
+    "dllSha256": "b0b984b5a3ddf40e80f41211465a981ce0161835b376dfeb3d5f696e50d77fb4",
+    "pdbSha256": "adf10d02c67d4a2a2b5b4add4948c31c66adad176a0e88dcd0672c2801c1e0ce"
+  },
+  "actualRelease": {
+    "sha256": "fd8295f7d6398a2ce87f84254db3bd34f50819cafdf2fc34760b3a05d6133da7",
+    "releasedUtc": "2026-10-12T14:39:40.299212+00:00",
+    "naturalStages": 4,
+    "kernelECHILD": true,
+    "matchingLiveIdentities": []
+  },
+  "runtime": {
+    "engine": "Godot 4.6.3 Mono",
+    "fixedFpsForGeometry": 60,
+    "originalReferenceIsRealCapture": true
+  },
+  "logSha256": {
+    "client-build": "e2077a6975d987e5a6fb9dd22d0af54541ab654fdb7efd3d532116942ae6cf3f",
+    "deformation-capture": "335232b6ce7ce664a9cdea1eb7ac12b4168920555beb5655c8efed9b574dc169",
+    "weapon-nodes": "74820a71cbbd974b5a5bca90f6420b1a69becbd4c078cc6e5e1d29718334cdb4",
+    "clothing-nodes": "a91e48d4220cc6f01b8f09452da86b7fd520350c40314618757da07d7f5e3b90"
+  }
+}
