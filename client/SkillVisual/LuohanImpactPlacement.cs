@@ -11,6 +11,8 @@ public sealed record LuohanImpactPlacement(string Id, Vector3 Offset)
     public const string RawId = "raw-source-v1";
     public const string FixedId = "new-monster10001-body-anchor-v1";
     public const string RabbitId = "new-monster10025-hit-anchor-v1";
+    public const string HumanoidId = "gs35-monster10019-original-hit0-v1";
+    public static readonly LuohanImpactPlacement Humanoid = new(HumanoidId, Vector3.Zero);
     public const string Setting = "jianxia/presentation/luohan_impact_mode";
     public static readonly LuohanImpactPlacement Raw = new(RawId, Vector3.Zero);
     private static readonly Vector3 ExpectedParentDelta = new(0, .328f, -.56811266f);
@@ -70,7 +72,7 @@ public sealed record LuohanImpactPlacement(string Id, Vector3 Offset)
     private void ValidateValue()
     {
         if (!Offset.IsFinite() || Offset.Length() > 2
-            || (Id != FixedId && Id != RawId && Id != RabbitId) || (Id == RawId && Offset != Vector3.Zero)
+            || (Id != FixedId && Id != RawId && Id != RabbitId && Id != HumanoidId) || ((Id == RawId || Id == HumanoidId) && Offset != Vector3.Zero)
             || (Id == RabbitId && Offset.DistanceTo(RabbitOffset) > .0000001f))
             throw new InvalidDataException("luohan_placement_config_bounds_or_mode");
     }
@@ -78,6 +80,11 @@ public sealed record LuohanImpactPlacement(string Id, Vector3 Offset)
     public void ValidateTarget(ActorView target, Node3D socket)
     {
         ValidateValue();
+        if (Id == HumanoidId)
+        {
+            HumanoidImpactTargets.Validate(target, socket, LuohanSourceData.HitSocket);
+            return;
+        }
         if (Id == RawId) return;
         if (Id == RabbitId)
         {

@@ -1,0 +1,291 @@
+{
+  "schema": "luohan-jiaye-humanoid-qa-contract-v1",
+  "producerSchema": "luohan-jiaye-humanoid-native-v1",
+  "probeSha256": "2d698bae929fe9e2680639132d535319c0f708ab01cf1e08f7d9170fb995ef10",
+  "groups": {
+    "gs35_human_nonlethal": [
+      "gs35_human_nonlethal.actual_male_human_original_socket",
+      "gs35_human_nonlethal.strict_saved_layers_started",
+      "gs35_human_nonlethal.own_123_tracks_original_socket_zero_offset",
+      "gs35_human_nonlethal.original_ogg_started_once",
+      "gs35_human_nonlethal.actual_weighted_poses_move_and_impact_survives",
+      "gs35_human_nonlethal.natural_original_tails_and_feedback_retire"
+    ],
+    "gs35_human_lethal": [
+      "gs35_human_lethal.actual_male_human_original_socket",
+      "gs35_human_lethal.strict_saved_layers_started",
+      "gs35_human_lethal.own_123_tracks_original_socket_zero_offset",
+      "gs35_human_lethal.original_ogg_started_once",
+      "gs35_human_lethal.actual_weighted_poses_move_and_impact_survives",
+      "gs35_human_lethal.natural_original_tails_and_feedback_retire"
+    ],
+    "gs35_human_miss": [
+      "gs35_human_miss.cast_and_miss_text_only",
+      "gs35_human_miss.no_impact_or_audio",
+      "gs35_human_miss.miss_natural_retirement"
+    ],
+    "gs35_generation_retirement": [
+      "gs35_generation_retirement.replay_and_duplicate_cannot_repeat",
+      "gs35_generation_retirement.retire_gen1_stops_owned_audio_fx_immediately",
+      "gs35_generation_retirement.old_actor_audio_fx_freed",
+      "gs35_generation_retirement.synthetic_gen2_snapshot_accepted_by_original_projection",
+      "gs35_generation_retirement.new_actor_gen2_new_receipt_plays_once",
+      "gs35_generation_retirement.retired_owner_callback_cannot_stop_new_cast"
+    ],
+    "gs35_wrong_socket_position": [
+      "gs35_wrong_socket_position.rejects_effect_preserves_hurt_and_number",
+      "gs35_wrong_socket_position.no_partial_impact_or_audio",
+      "gs35_wrong_socket_position.feedback_and_cast_retire"
+    ],
+    "gs35_wrong_socket_parent": [
+      "gs35_wrong_socket_parent.rejects_effect_preserves_hurt_and_number",
+      "gs35_wrong_socket_parent.no_partial_impact_or_audio",
+      "gs35_wrong_socket_parent.feedback_and_cast_retire"
+    ],
+    "gs35_rabbit_regression": [
+      "gs35_rabbit_regression.real_rabbit_original_adapter_hit",
+      "gs35_rabbit_regression.independent_original_rabbit_placement_preserved",
+      "gs35_rabbit_regression.original_ogg_started_once",
+      "gs35_rabbit_regression.rabbit_natural_retirement"
+    ],
+    "gs35_female_boundary": [
+      "gs35_female_boundary.actual_female_unbound_no_male_cast",
+      "gs35_female_boundary.saved_feedback_without_borrowed_male_layers",
+      "gs35_female_boundary.female_boundary_feedback_retires"
+    ],
+    "gs35_target_same_frame_exit": [
+      "gs35_target_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+      "gs35_target_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+      "gs35_target_same_frame_exit.no_next_frame_audio_fx_residue",
+      "gs35_target_same_frame_exit.cleanup_unbinds_idempotently",
+      "gs35_target_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+      "gs35_target_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+      "gs35_target_same_frame_exit.late_exit_has_no_residual_nodes",
+      "gs35_target_same_frame_exit.late_cleanup_is_idempotent"
+    ],
+    "gs35_caster_same_frame_exit": [
+      "gs35_caster_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+      "gs35_caster_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+      "gs35_caster_same_frame_exit.no_next_frame_audio_fx_residue",
+      "gs35_caster_same_frame_exit.cleanup_unbinds_idempotently",
+      "gs35_caster_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+      "gs35_caster_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+      "gs35_caster_same_frame_exit.late_exit_has_no_residual_nodes",
+      "gs35_caster_same_frame_exit.late_cleanup_is_idempotent"
+    ],
+    "gs36_human_nonlethal": [
+      "gs36_human_nonlethal.actual_male_human_original_socket",
+      "gs36_human_nonlethal.strict_saved_layers_started",
+      "gs36_human_nonlethal.own_123_tracks_original_socket_zero_offset",
+      "gs36_human_nonlethal.original_ogg_started_once",
+      "gs36_human_nonlethal.actual_weighted_poses_move_and_impact_survives",
+      "gs36_human_nonlethal.natural_original_tails_and_feedback_retire"
+    ],
+    "gs36_human_lethal": [
+      "gs36_human_lethal.actual_male_human_original_socket",
+      "gs36_human_lethal.strict_saved_layers_started",
+      "gs36_human_lethal.own_123_tracks_original_socket_zero_offset",
+      "gs36_human_lethal.original_ogg_started_once",
+      "gs36_human_lethal.actual_weighted_poses_move_and_impact_survives",
+      "gs36_human_lethal.natural_original_tails_and_feedback_retire"
+    ],
+    "gs36_human_miss": [
+      "gs36_human_miss.cast_and_miss_text_only",
+      "gs36_human_miss.no_impact_or_audio",
+      "gs36_human_miss.miss_natural_retirement"
+    ],
+    "gs36_generation_retirement": [
+      "gs36_generation_retirement.replay_and_duplicate_cannot_repeat",
+      "gs36_generation_retirement.retire_gen1_stops_owned_audio_fx_immediately",
+      "gs36_generation_retirement.old_actor_audio_fx_freed",
+      "gs36_generation_retirement.synthetic_gen2_snapshot_accepted_by_original_projection",
+      "gs36_generation_retirement.new_actor_gen2_new_receipt_plays_once",
+      "gs36_generation_retirement.retired_owner_callback_cannot_stop_new_cast"
+    ],
+    "gs36_wrong_socket_position": [
+      "gs36_wrong_socket_position.rejects_effect_preserves_hurt_and_number",
+      "gs36_wrong_socket_position.no_partial_impact_or_audio",
+      "gs36_wrong_socket_position.feedback_and_cast_retire"
+    ],
+    "gs36_wrong_socket_parent": [
+      "gs36_wrong_socket_parent.rejects_effect_preserves_hurt_and_number",
+      "gs36_wrong_socket_parent.no_partial_impact_or_audio",
+      "gs36_wrong_socket_parent.feedback_and_cast_retire"
+    ],
+    "gs36_rabbit_regression": [
+      "gs36_rabbit_regression.real_rabbit_original_adapter_hit",
+      "gs36_rabbit_regression.independent_original_rabbit_placement_preserved",
+      "gs36_rabbit_regression.original_ogg_started_once",
+      "gs36_rabbit_regression.rabbit_natural_retirement"
+    ],
+    "gs36_female_boundary": [
+      "gs36_female_boundary.actual_female_unbound_no_male_cast",
+      "gs36_female_boundary.saved_feedback_without_borrowed_male_layers",
+      "gs36_female_boundary.female_boundary_feedback_retires"
+    ],
+    "gs36_target_same_frame_exit": [
+      "gs36_target_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+      "gs36_target_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+      "gs36_target_same_frame_exit.no_next_frame_audio_fx_residue",
+      "gs36_target_same_frame_exit.cleanup_unbinds_idempotently",
+      "gs36_target_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+      "gs36_target_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+      "gs36_target_same_frame_exit.late_exit_has_no_residual_nodes",
+      "gs36_target_same_frame_exit.late_cleanup_is_idempotent"
+    ],
+    "gs36_caster_same_frame_exit": [
+      "gs36_caster_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+      "gs36_caster_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+      "gs36_caster_same_frame_exit.no_next_frame_audio_fx_residue",
+      "gs36_caster_same_frame_exit.cleanup_unbinds_idempotently",
+      "gs36_caster_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+      "gs36_caster_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+      "gs36_caster_same_frame_exit.late_exit_has_no_residual_nodes",
+      "gs36_caster_same_frame_exit.late_cleanup_is_idempotent"
+    ]
+  },
+  "inputLabels": [
+    "input.actual_26_pages_1245_original_book_mapping",
+    "input.both_original_complete_contexts_only",
+    "input.actual_gen1_human_and_rabbit_baselines"
+  ],
+  "orderedLabels": [
+    "input.actual_26_pages_1245_original_book_mapping",
+    "input.both_original_complete_contexts_only",
+    "input.actual_gen1_human_and_rabbit_baselines",
+    "gs35_human_nonlethal.actual_male_human_original_socket",
+    "gs35_human_nonlethal.strict_saved_layers_started",
+    "gs35_human_nonlethal.own_123_tracks_original_socket_zero_offset",
+    "gs35_human_nonlethal.original_ogg_started_once",
+    "gs35_human_nonlethal.actual_weighted_poses_move_and_impact_survives",
+    "gs35_human_nonlethal.natural_original_tails_and_feedback_retire",
+    "gs35_human_lethal.actual_male_human_original_socket",
+    "gs35_human_lethal.strict_saved_layers_started",
+    "gs35_human_lethal.own_123_tracks_original_socket_zero_offset",
+    "gs35_human_lethal.original_ogg_started_once",
+    "gs35_human_lethal.actual_weighted_poses_move_and_impact_survives",
+    "gs35_human_lethal.natural_original_tails_and_feedback_retire",
+    "gs35_human_miss.cast_and_miss_text_only",
+    "gs35_human_miss.no_impact_or_audio",
+    "gs35_human_miss.miss_natural_retirement",
+    "gs35_generation_retirement.replay_and_duplicate_cannot_repeat",
+    "gs35_generation_retirement.retire_gen1_stops_owned_audio_fx_immediately",
+    "gs35_generation_retirement.old_actor_audio_fx_freed",
+    "gs35_generation_retirement.synthetic_gen2_snapshot_accepted_by_original_projection",
+    "gs35_generation_retirement.new_actor_gen2_new_receipt_plays_once",
+    "gs35_generation_retirement.retired_owner_callback_cannot_stop_new_cast",
+    "gs35_wrong_socket_position.rejects_effect_preserves_hurt_and_number",
+    "gs35_wrong_socket_position.no_partial_impact_or_audio",
+    "gs35_wrong_socket_position.feedback_and_cast_retire",
+    "gs35_wrong_socket_parent.rejects_effect_preserves_hurt_and_number",
+    "gs35_wrong_socket_parent.no_partial_impact_or_audio",
+    "gs35_wrong_socket_parent.feedback_and_cast_retire",
+    "gs35_rabbit_regression.real_rabbit_original_adapter_hit",
+    "gs35_rabbit_regression.independent_original_rabbit_placement_preserved",
+    "gs35_rabbit_regression.original_ogg_started_once",
+    "gs35_rabbit_regression.rabbit_natural_retirement",
+    "gs35_female_boundary.actual_female_unbound_no_male_cast",
+    "gs35_female_boundary.saved_feedback_without_borrowed_male_layers",
+    "gs35_female_boundary.female_boundary_feedback_retires",
+    "gs35_target_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+    "gs35_target_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+    "gs35_target_same_frame_exit.no_next_frame_audio_fx_residue",
+    "gs35_target_same_frame_exit.cleanup_unbinds_idempotently",
+    "gs35_target_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+    "gs35_target_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+    "gs35_target_same_frame_exit.late_exit_has_no_residual_nodes",
+    "gs35_target_same_frame_exit.late_cleanup_is_idempotent",
+    "gs35_caster_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+    "gs35_caster_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+    "gs35_caster_same_frame_exit.no_next_frame_audio_fx_residue",
+    "gs35_caster_same_frame_exit.cleanup_unbinds_idempotently",
+    "gs35_caster_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+    "gs35_caster_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+    "gs35_caster_same_frame_exit.late_exit_has_no_residual_nodes",
+    "gs35_caster_same_frame_exit.late_cleanup_is_idempotent",
+    "gs36_human_nonlethal.actual_male_human_original_socket",
+    "gs36_human_nonlethal.strict_saved_layers_started",
+    "gs36_human_nonlethal.own_123_tracks_original_socket_zero_offset",
+    "gs36_human_nonlethal.original_ogg_started_once",
+    "gs36_human_nonlethal.actual_weighted_poses_move_and_impact_survives",
+    "gs36_human_nonlethal.natural_original_tails_and_feedback_retire",
+    "gs36_human_lethal.actual_male_human_original_socket",
+    "gs36_human_lethal.strict_saved_layers_started",
+    "gs36_human_lethal.own_123_tracks_original_socket_zero_offset",
+    "gs36_human_lethal.original_ogg_started_once",
+    "gs36_human_lethal.actual_weighted_poses_move_and_impact_survives",
+    "gs36_human_lethal.natural_original_tails_and_feedback_retire",
+    "gs36_human_miss.cast_and_miss_text_only",
+    "gs36_human_miss.no_impact_or_audio",
+    "gs36_human_miss.miss_natural_retirement",
+    "gs36_generation_retirement.replay_and_duplicate_cannot_repeat",
+    "gs36_generation_retirement.retire_gen1_stops_owned_audio_fx_immediately",
+    "gs36_generation_retirement.old_actor_audio_fx_freed",
+    "gs36_generation_retirement.synthetic_gen2_snapshot_accepted_by_original_projection",
+    "gs36_generation_retirement.new_actor_gen2_new_receipt_plays_once",
+    "gs36_generation_retirement.retired_owner_callback_cannot_stop_new_cast",
+    "gs36_wrong_socket_position.rejects_effect_preserves_hurt_and_number",
+    "gs36_wrong_socket_position.no_partial_impact_or_audio",
+    "gs36_wrong_socket_position.feedback_and_cast_retire",
+    "gs36_wrong_socket_parent.rejects_effect_preserves_hurt_and_number",
+    "gs36_wrong_socket_parent.no_partial_impact_or_audio",
+    "gs36_wrong_socket_parent.feedback_and_cast_retire",
+    "gs36_rabbit_regression.real_rabbit_original_adapter_hit",
+    "gs36_rabbit_regression.independent_original_rabbit_placement_preserved",
+    "gs36_rabbit_regression.original_ogg_started_once",
+    "gs36_rabbit_regression.rabbit_natural_retirement",
+    "gs36_female_boundary.actual_female_unbound_no_male_cast",
+    "gs36_female_boundary.saved_feedback_without_borrowed_male_layers",
+    "gs36_female_boundary.female_boundary_feedback_retires",
+    "gs36_target_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+    "gs36_target_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+    "gs36_target_same_frame_exit.no_next_frame_audio_fx_residue",
+    "gs36_target_same_frame_exit.cleanup_unbinds_idempotently",
+    "gs36_target_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+    "gs36_target_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+    "gs36_target_same_frame_exit.late_exit_has_no_residual_nodes",
+    "gs36_target_same_frame_exit.late_cleanup_is_idempotent",
+    "gs36_caster_same_frame_exit.original_hit_has_one_owner_exit_subscription",
+    "gs36_caster_same_frame_exit.same_frame_remove_readd_stops_all_owned_layers",
+    "gs36_caster_same_frame_exit.no_next_frame_audio_fx_residue",
+    "gs36_caster_same_frame_exit.cleanup_unbinds_idempotently",
+    "gs36_caster_same_frame_exit.natural_audio_end_keeps_impact_owner_subscription",
+    "gs36_caster_same_frame_exit.late_same_frame_exit_retires_remaining_impact",
+    "gs36_caster_same_frame_exit.late_exit_has_no_residual_nodes",
+    "gs36_caster_same_frame_exit.late_cleanup_is_idempotent",
+    "cleanup.all_owned_stage_roots_released"
+  ],
+  "expectedCount": 104,
+  "expectedGroups": 20,
+  "scene": "res://QA/LuohanJiayeHumanoidProbe.tscn",
+  "environmentPrefix": "JIANXIA_LUOHAN_JIAYE_HUMANOID_",
+  "input": {
+    "schema": "combat-skill-source-pages-v1",
+    "pages": 26,
+    "skills": 1245,
+    "parentMustSupplyVerifiedRawSha256": true
+  },
+  "sourceBinding": {
+    "baseSourceSha256": "2da14c693811dda2533c6b2356eb24b9558102d699880675fd96e9c9dd9de9d4",
+    "productionIndexSha256": "ec2147372b202c4d74b3b1e2d3ebfdf97623775406f286c7b6812c1f97463a4c"
+  },
+  "resultByteLimit": 4194304,
+  "scope": {
+    "actualHostServicePages": true,
+    "actualOriginalFieldAndMovement": true,
+    "syntheticSavedCasts": true,
+    "syntheticGenerationSnapshots": true,
+    "practice10001RuntimeVerified": false,
+    "fullServerConstructor": false,
+    "tcp": false,
+    "renderedPixelsCaptured": false,
+    "audibilityVerified": false
+  },
+  "parentRequired": [
+    "Exact reviewed production overlay and this QA in the same fresh Client build.",
+    "Supply externally verified actual Host raw-page SHA and externally inspected loaded Client producer identity.",
+    "Prove Compile/PDB/source binding and resource closure outside this consumer.",
+    "10001 is source-only regression, never a skipped runtime pass.",
+    "Run existing GS39/source-identity regressions separately. These 104 checks do not substitute for them."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "luohan-jiaye-humanoid-published-evidence-v1",
+  "passed": true,
+  "releaseSha256": "9cf60b0ba2c36bea580c396b7f5c4ff332055b96d3c72b202efd6befcb365c5d",
+  "releasedUtc": "2026-10-12T15:47:58.411123+00:00",
+  "sourceBindingsSha256": "b629938c8eb08e91eb4e20da7e10de01312f2e3900aa307c8d8e1a46ddbc853f",
+  "runnerSha256": "521580c1135af0b956d6e2cae8b47747fe709f71a2b6add0670e3e3816ce9eb3",
+  "formalBaseCommit": "8f2860b2ea7c3bc91f71a677a291b21679e2bf3b",
+  "stages": [
+    {
+      "step": "client-build",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:40:20.754809+00:00",
+      "releasedUtc": "2026-10-12T15:44:38.450565+00:00",
+      "seconds": 257.6958095070004,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "checks": 0
+    },
+    {
+      "step": "luohan-jiaye",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:45:18.423728+00:00",
+      "releasedUtc": "2026-10-12T15:45:49.937544+00:00",
+      "seconds": 31.5138473420011,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "checks": 104
+    },
+    {
+      "step": "human-main",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:46:27.807215+00:00",
+      "releasedUtc": "2026-10-12T15:46:49.421684+00:00",
+      "seconds": 21.614493981000123,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "checks": 61
+    },
+    {
+      "step": "source-regression",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedUtc": "2026-10-12T15:47:27.347569+00:00",
+      "releasedUtc": "2026-10-12T15:47:44.610261+00:00",
+      "seconds": 17.26271616699887,
+      "naturalReleaseBeforeCleanup": true,
+      "guardForcedStop": false,
+      "kernelECHILD": true,
+      "matchingLiveIdentities": [],
+      "checks": 30
+    }
+  ],
+  "aggregate": {
+    "passed": true,
+    "luohanJiayeChecks": 104,
+    "wenshuHumanRegressionChecks": 61,
+    "originalSourceRegressionChecks": 30,
+    "newClientSha256": "53008f00f07de400fc43190c6d688d43ba7b6e7269273fbc6fde40d494614a44",
+    "mvid": "a4ba189a-97da-4f0f-bcc0-683a1dd86eb6",
+    "hostInputSha256": "05039a2d66ee01847c21ca6b7d1f913d22ae449338b6d07b374730cf7362dcb5",
+    "syntheticSavedCasts": true,
+    "hostStarted": false,
+    "tcp": false,
+    "pixels": false,
+    "audibility": false
+  },
+  "physicalIdentity": {
+    "physicalPairs": 5,
+    "uniqueMvids": 2,
+    "actualCompileProjects": 2,
+    "actualCompileItems": 547,
+    "nonGeneratedPdbDocuments": 541,
+    "sharedCopies": 3
+  },
+  "newNative": {
+    "checks": 104,
+    "groups": 20,
+    "observations": 62,
+    "checkpoints": 82,
+    "resultSha256": "3537f116d6bb46842b4362a1e4baee7d868f333fa05a5c1cfba971d6b39ad88d"
+  },
+  "reviewSha256": {
+    "combat-luohan-jiaye-humanoid-writer-actual-review-20261012/ACTUAL_REVIEW.json": "538d57d89d33b39256bb26f39a55ac51d65bc6d566e6d3e7560bc27f43fe17ee",
+    "combat-luohan-jiaye-humanoid-inventory-review-20261012/ACTUAL_REVIEW.json": "43ea69b2f745e29f63e2964213022070e4cf99ba986d4c9082c4a20b40f17006"
+  },
+  "limitations": {
+    "practice10001RuntimeVerified": false,
+    "femaleCastAnimationAdapted": false,
+    "newHostOrTcpRun": false,
+    "pixelsCaptured": false,
+    "humanAudibilityVerified": false,
+    "syntheticSavedCasts": true,
+    "syntheticGenerationSnapshots": true
+  },
+  "countsNotAddedToSkillCoverage": true
+}

@@ -49,7 +49,8 @@ internal partial class CombatTestVisualAdapter : Node
     internal static bool KnownImpactTarget(string modelPath) => modelPath is
         "res://assets/characters/monster_10025.gltf" or "res://assets/characters/monster_10001.gltf";
     private static bool KnownImpactTargetForSkill(int skillId, string modelPath) =>
-        skillId == 39 ? WenshuImpactTargets.Supports(modelPath) : KnownImpactTarget(modelPath);
+        skillId == 39 ? WenshuImpactTargets.Supports(modelPath) :
+        KnownImpactTarget(modelPath) || (skillId is 35 or 36) && modelPath == HumanoidImpactTargets.Model;
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
         skillId is not (35 or 36 or 39) ? "original_skill_unbound" :
         casterModel != TrainingAssets.Model ? "original_caster_unbound" :
@@ -179,11 +180,17 @@ internal partial class CombatTestVisualAdapter : Node
             {
                 // No model10001 body translation is applied to another model.
                 _luohan!.ImpactPlacement = target.ModelPath == NoviceHuntingAssets.Model ?
-                    LuohanImpactPlacement.ForRabbit() : LuohanImpactPlacement.FromProject();
+                    LuohanImpactPlacement.ForRabbit() : target.ModelPath == HumanoidImpactTargets.Model ?
+                    LuohanImpactPlacement.Humanoid : LuohanImpactPlacement.FromProject();
                 impact = _luohan.PlayImpact(_fence, ordinal, receivedHurt.EventId, caster, target);
             }
             else if (batch.SkillId == 39) impact = _wenshu!.ShowImpact(ordinal);
-            else impact = _jiaye!.PlayImpact(_fence, ordinal, receivedHurt.EventId, caster, target);
+            else
+            {
+                _jiaye!.ImpactPlacement = target.ModelPath == HumanoidImpactTargets.Model ?
+                    JiayeImpactPlacement.Humanoid : JiayeImpactPlacement.Raw;
+                impact = _jiaye.PlayImpact(_fence, ordinal, receivedHurt.EventId, caster, target);
+            }
             if (!impact) return Finish(true, false, false, false, "original_cast_only_impact_failed",
                 batch.SkillId == 39 ? _wenshu!.Diagnostic : batch.SkillId == 35 ? _luohan!.Diagnostic : _jiaye!.Diagnostic);
             ImpactCount++;

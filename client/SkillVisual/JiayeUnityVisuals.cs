@@ -10,7 +10,8 @@ namespace Jianxia2.Client.SkillVisual;
 /// The caller owns authority validation and supplies a monotonic local selection epoch.</summary>
 public partial class JiayeUnityVisuals : Node
 {
-    private sealed record Active(long Cast, ActorView Caster, ActorView? Target, Node Node);
+    private sealed record Active(long Cast, ActorView Caster, ActorView? Target, Node Node)
+    { public Action? OwnerExit { get; set; } }
     private readonly List<Active> _active = new();
     private readonly HashSet<(long Cast, long Event, uint Actor, string Phase)> _seen = new();
     private readonly HashSet<long> _cancelled = new();
@@ -81,8 +82,19 @@ public partial class JiayeUnityVisuals : Node
             var finishedSound = sound;
             sound.Finished += () => finishedSound.QueueFree();
             sound.Play();
-            _active.Add(new Active(castId, caster, target, impact));
-            _active.Add(new Active(castId,caster,target,sound));HitSoundCount++;
+            // Watch the full impact lifetime, not the shorter original sound.
+            // A stale callback cannot cancel another context or replacement record.
+            Active? impactOwner = null;
+            Action ownerExit = () =>
+            {
+                if (_fence == fence && _active.Any(item => ReferenceEquals(item, impactOwner))) CancelCast(castId);
+            };
+            impactOwner = new Active(castId, caster, target, impact) { OwnerExit = ownerExit };
+            _active.Add(impactOwner);
+            _active.Add(new Active(castId, caster, target, sound));
+            caster.TreeExiting += ownerExit;
+            if (target != caster) target.TreeExiting += ownerExit;
+            HitSoundCount++;
             _seen.Add((castId, eventId, target.EntityId, "Hurt")); Diagnostic = "original_unity_hurt_playing"; return true;
         }
         catch (Exception error)
@@ -122,13 +134,13 @@ public partial class JiayeUnityVisuals : Node
         if (castId <= 0) return;
         if (_cancelled.Count >= MaximumEventsPerContext) { Invalidate(); return; }
         _cancelled.Add(castId);
-        foreach (var item in _active.Where(a => a.Cast == castId).ToArray()) Stop(item.Node);
+        foreach (var item in _active.Where(a => a.Cast == castId).ToArray()) Stop(item);
         Prune();
     }
     // Same exact-cast retirement as Luohan; never changes canonical life state.
     internal void RetireChant(long castId)
     {
-        foreach (var item in _active.Where(a => a.Cast == castId && a.Node is JiayeSourceAnimation).ToArray()) Stop(item.Node);
+        foreach (var item in _active.Where(a => a.Cast == castId && a.Node is JiayeSourceAnimation).ToArray()) Stop(item);
         Prune();
     }
     public void Despawn(ActorView actor)
@@ -138,16 +150,29 @@ public partial class JiayeUnityVisuals : Node
     /// <summary>Logout, disconnect, menu replacement, profile change or actor generation retirement.
     /// Reactivation requires a strictly newer selection epoch; an old Changed cannot unlock it.</summary>
     public void Invalidate() { ClearActive(); _enabled = false; Diagnostic = "retired_context"; }
-    private void ClearActive() { foreach (var item in _active) Stop(item.Node); _active.Clear(); }
-    private static void Stop(Node node)
+    private void ClearActive() { foreach (var item in _active) Stop(item); _active.Clear(); }
+    private static void Unwatch(Active item)
     {
+        if (item.OwnerExit is not { } exit) return;
+        item.OwnerExit = null;
+        if (GodotObject.IsInstanceValid(item.Caster)) item.Caster.TreeExiting -= exit;
+        if (item.Target is { } target && target != item.Caster && GodotObject.IsInstanceValid(target)) target.TreeExiting -= exit;
+    }
+    private static void Stop(Active item)
+    {
+        Unwatch(item);
+        var node = item.Node;
         if (!GodotObject.IsInstanceValid(node)) return;
         if (node is AudioStreamPlayer audio) { audio.Stop(); audio.QueueFree(); }
         if (node is JiayeMeshImpact impact) impact.Stop();
         if (node is JiayeSourceAnimation animation) animation.Stop();
     }
-    private void Prune() => _active.RemoveAll(a => !GodotObject.IsInstanceValid(a.Node) || a.Node.IsQueuedForDeletion()
-        || a.Node is JiayeMeshImpact { Finished: true } || a.Node is JiayeSourceAnimation { Finished: true });
+    private void Prune()
+    {
+        foreach (var item in _active.Where(a => !GodotObject.IsInstanceValid(a.Node) || a.Node.IsQueuedForDeletion()
+            || a.Node is JiayeMeshImpact { Finished: true } || a.Node is JiayeSourceAnimation { Finished: true }).ToArray())
+        { Unwatch(item); _active.Remove(item); }
+    }
     private static bool Valid(ActorView actor) => GodotObject.IsInstanceValid(actor) && actor.IsInsideTree() && !actor.IsQueuedForDeletion();
     private bool Reject(string reason) { Diagnostic = reason; return false; }
     public override void _ExitTree() { Invalidate(); _data = null; }

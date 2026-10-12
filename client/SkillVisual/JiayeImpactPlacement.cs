@@ -11,6 +11,8 @@ public sealed record JiayeImpactPlacement(string Id,Vector3 Offset)
 {
     public const string RawId="jiaye-raw-source-hit1-v1";
     public const string RabbitId="new-gs36-rabbit-hit1-anchor-v1";
+    public const string HumanoidId="gs36-monster10019-original-hit1-v1";
+    public static readonly JiayeImpactPlacement Humanoid=new(HumanoidId,Vector3.Zero);
     private static readonly Vector3 RabbitOffset=new(0,-.30000004f,.208f);
     private static readonly Vector3 ProjectionUp=new(0,.5f,-.8660254f);
     public static readonly JiayeImpactPlacement Raw=new(RawId,Vector3.Zero);
@@ -35,6 +37,12 @@ public sealed record JiayeImpactPlacement(string Id,Vector3 Offset)
     }
     public void ValidateTarget(ActorView target,Node3D socket)
     {
+        if(Id==HumanoidId)
+        {
+            if(Offset!=Vector3.Zero)throw new InvalidDataException("jiaye_humanoid_root_translation");
+            HumanoidImpactTargets.Validate(target,socket,JiayeSourceData.HitSocket);
+            return;
+        }
         Vector3 expected=target.ModelPath switch {
             "res://assets/characters/monster_10025.gltf"=>new(0,.0394f,0),
             "res://assets/characters/monster_10001.gltf"=>new(0,-.065f,0),
@@ -67,7 +75,11 @@ public sealed record JiayeImpactPlacement(string Id,Vector3 Offset)
     internal void ValidateLoadedTarget(ActorView target, Node3D socket)
     {
         ValidateTarget(target, socket);
-        if (target.ModelPath == NoviceHuntingAssets.Model)
+        if (Id == HumanoidId)
+        {
+            HumanoidImpactTargets.VerifyLoaded(target,socket);
+        }
+        else if (target.ModelPath == NoviceHuntingAssets.Model)
         {
             NoviceHuntingAssets.VerifyLoaded(target, false);
             bool ExactRoot(Node node)=>node is Node3D model&&SourceModelLoader.HasExactLoadedSource(model,NoviceHuntingAssets.Model,NoviceHuntingAssets.Files)&&

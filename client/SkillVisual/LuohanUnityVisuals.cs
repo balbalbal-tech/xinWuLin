@@ -83,10 +83,16 @@ public partial class LuohanUnityVisuals : Node
             var finishedSound = sound;
             sound.Finished += () => finishedSound.QueueFree();
             sound.Play();
-            _active.Add(new Active(castId, caster, target, impact));
-            // Tree exit must retire audio even when an actor is re-added in the same frame.
-            Action ownerExit = () => CancelCast(castId);
-            _active.Add(new Active(castId, caster, target, sound) { OwnerExit = ownerExit });
+            // Watch the full impact lifetime, not the shorter original sound.
+            // A stale callback cannot cancel another context or replacement record.
+            Active? impactOwner = null;
+            Action ownerExit = () =>
+            {
+                if (_fence == fence && _active.Any(item => ReferenceEquals(item, impactOwner))) CancelCast(castId);
+            };
+            impactOwner = new Active(castId, caster, target, impact) { OwnerExit = ownerExit };
+            _active.Add(impactOwner);
+            _active.Add(new Active(castId, caster, target, sound));
             caster.TreeExiting += ownerExit;
             if (target != caster) target.TreeExiting += ownerExit;
             HitSoundCount++;

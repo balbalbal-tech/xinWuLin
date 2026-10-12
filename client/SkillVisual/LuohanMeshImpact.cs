@@ -30,6 +30,7 @@ public partial class LuohanMeshImpact : Node3D
         if (_initialized || !IsInsideTree()) throw new InvalidOperationException("luohan_impact_initialize_once_in_tree");
         _socket = target.ResolveSourceSocket(LuohanSourceData.HitSocket) ?? throw new InvalidDataException("luohan_original_hit_socket_missing");
         Placement.ValidateTarget(target, _socket);
+        if (Placement.Id == LuohanImpactPlacement.HumanoidId) HumanoidImpactTargets.VerifyLoaded(target, _socket);
         _placementTarget = target;
         // Source HealthComponent resets this exact child and the instantiated effect to world identity.
         _socket.GlobalBasis = Basis.Identity.Scaled(_socket.GlobalBasis.Scale);
@@ -96,6 +97,9 @@ public partial class LuohanMeshImpact : Node3D
             try { Placement.ValidateTarget(_placementTarget!, _socket); }
             catch (InvalidDataException error) { PlacementDiagnostic = "retired:" + error.Message; Stop(); return; }
         }
+        if (Placement.Id == LuohanImpactPlacement.HumanoidId &&
+            (GetParent() != _socket || Position != Vector3.Zero || !GlobalTransform.IsFinite() || !GlobalBasis.IsEqualApprox(Basis.Identity)))
+        { PlacementDiagnostic = "retired:luohan_humanoid_root_changed"; Stop(); return; }
         Age += delta;
         // Pinned original jian2Code GoLifeTime invokes callback then destroys at this timer.
         // Godot QueueFree replaces original Addressables pooling; duration remains source1.5s.
