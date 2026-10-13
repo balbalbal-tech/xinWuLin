@@ -1,0 +1,26 @@
+{
+  "result": "INTERIM_PASS_NEGATIVES_PENDING",
+  "scope": "Read-only final source/consumer review and independent comparison of actual port traces/final state to pre-production frozen oracle. No SDK/original ELF execution by reviewer; no Host/network equivalence claim.",
+  "reviewed_sources": [
+    {
+      "path": "server/GS/Slot2AttributeCaller/Recovered_Slot2AttributeCaller.cs",
+      "sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad"
+    },
+    {
+      "path": "tests/GsSlot2AttributeCaller/Program.cs",
+      "sha256": "6da696ab38b28bcb6f92cff965b075b248e5daeee218fd17ce658ebea1a58251"
+    }
+  ],
+  "frozen_files_byte_identical": 26,
+  "unchanged_dependency_files": 11,
+  "scalar_helper_sha256": "ce7c0340bd2ea66307c73fc12a5f2dce14f8843578eb1e33b82ada38b88e7574",
+  "source_scenarios": 223,
+  "linked_two_call_sequences": 16,
+  "actual_port_events_compared": 2381,
+  "new_guards": 19,
+  "candidate_assertions": 3709,
+  "actual_results_sha256": "d45ebc208b1cc4d8176c37de2d29d65e65d49c23892991ce484d9a5914d29e8f",
+  "verified_offline_assets": 6,
+  "compiled_semantic_mutants_rejected": null,
+  "missing_empty_fixture_fail_closed": false
+}

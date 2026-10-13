@@ -1,0 +1,15 @@
+REJECTED drop-inner-flag
+REJECTED omit-unused-owner-resolver
+REJECTED gate-on-owner-result
+REJECTED reject-owner-index-zero
+REJECTED unsigned-pool-count
+REJECTED negative-index-before-pool-loads
+REJECTED drop-reread-stage1
+REJECTED recompare-second-value
+REJECTED narrow-cache-word
+REJECTED eager-capacity-return
+REJECTED sorted-attribute-order
+REJECTED cache-load-after-getter
+REJECTED omit-last-stage
+REJECTED omit-alias-guards
+PASS: 223 frozen source scenarios, 16 two-call linked scenarios, 19 NEW storage/null-boundary cases, 3709 assertions; no original GS execution.

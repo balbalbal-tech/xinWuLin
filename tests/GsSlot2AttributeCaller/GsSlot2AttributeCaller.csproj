@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/slot2-caller/obj/tests/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/slot2-caller/bin/tests/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server/GS/Slot2AttributeCaller/GsFoundation.Slot2AttributeCaller.csproj" />
+    <None Include="../../docs/gs-slot2-caller-core-20261013/source/oracle/linked_scenarios.json" Link="LINKED_FIXTURES.json" CopyToOutputDirectory="Always" />
+    <None Include="../../docs/gs-slot2-caller-core-20261013/source/oracle/source_scenarios.json" Link="FROZEN_FIXTURES.json" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

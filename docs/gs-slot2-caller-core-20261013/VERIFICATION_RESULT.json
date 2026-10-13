@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "scope": "Isolated managed slot2 caller only, no original GS execution/emulation, Host integration, NEW32/36 change, Git or Library upload",
+  "source_scenarios": 223,
+  "linked_two_call_scenarios": 16,
+  "new_guard_cases": 19,
+  "slot2_assertions": 3709,
+  "semantic_negative_tests": 14,
+  "missing_fixture_negative_tests": 2,
+  "empty_fixture_negative_tests": 2,
+  "restored_source_sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad",
+  "scalar_pair_regression": {
+    "groups": 11,
+    "helper_calls": 14079507,
+    "assertions": 50094729
+  },
+  "attribute_packets_regression": {
+    "groups": 14,
+    "assertions": 1179894
+  },
+  "builds": 3,
+  "warnings": 0,
+  "errors": 0,
+  "sdk": "existing 8.0.425; exclusive .sdk-owner.lock and no existing dotnet process",
+  "asset_files": 6,
+  "package_sources": [],
+  "package_count": 0,
+  "oracle_manifest_sha256": "76151fc9b4a2c9dc9710fc4e06e03e0e5914ce3aa9a870a2fd222e0d6aae606f",
+  "full_actual_trace_sha256": "d45ebc208b1cc4d8176c37de2d29d65e65d49c23892991ce484d9a5914d29e8f",
+  "full_actual_trace_bytes": 4442601
+}

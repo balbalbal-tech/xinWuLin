@@ -1,0 +1,147 @@
+{
+  "result": "PASS",
+  "semantic_mutations": 14,
+  "missing_fixtures": 2,
+  "empty_fixtures": 2,
+  "all_mutants_compiled": true,
+  "source_restored_sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad",
+  "final_test": "PASS: 223 frozen source scenarios, 16 two-call linked scenarios, 19 NEW storage/null-boundary cases, 3709 assertions; no original GS execution.",
+  "results": [
+    {
+      "name": "drop-inner-flag",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "2a27c213324b705791e3615cafacd55ec712f2bb1c169be32c6b9565fcfd1948"
+    },
+    {
+      "name": "omit-unused-owner-resolver",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "cc9de08082096a6cc503243f1c364040e6767b2d9fdc4e046447ca6ac3650f72"
+    },
+    {
+      "name": "gate-on-owner-result",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "48377244df9af31d42c8f34f453923ed17d578e7fda96958bcb633bbdcd1103b"
+    },
+    {
+      "name": "reject-owner-index-zero",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: zero_valid observable reads",
+      "mutated_sha256": "8b18f46b0e26f611b1c41141b602aa9a6d5e5264e17f160b5fe30dbc3239b9a6"
+    },
+    {
+      "name": "unsigned-pool-count",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: negative_count observable reads",
+      "mutated_sha256": "969999dc46516fe78ec1d9bb775ba4fca37218880a9c689dd1c3966815f1d749"
+    },
+    {
+      "name": "negative-index-before-pool-loads",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: negative_index observable reads",
+      "mutated_sha256": "8759db5d68a8ee2e0caea3cecde2fcc8c5d7be69872dee3ec9880c09b17d6606"
+    },
+    {
+      "name": "drop-reread-stage1",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage1_dirty_count0 observable reads",
+      "mutated_sha256": "0f9d2cff7c6db5ae1585b2b6630ac263aa1b8d010152fa653bc34574863665f8"
+    },
+    {
+      "name": "recompare-second-value",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_second_returns_old observable reads",
+      "mutated_sha256": "96c25485c0c4c5ef8b0f79c4d9194ac1c05991e97d2f9e233bb143797a3cd4c1"
+    },
+    {
+      "name": "narrow-cache-word",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage3_widecache_00011234_second observable reads",
+      "mutated_sha256": "e12745a361dadf92e54b4ef544334f80f831e954b1edf56577339ba335b7363f"
+    },
+    {
+      "name": "eager-capacity-return",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count5 observable reads",
+      "mutated_sha256": "d9dcc181995303f4832cd93c538b168faa802e2525807a3a3a488ced1b646c62"
+    },
+    {
+      "name": "sorted-attribute-order",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "8bdb4c355ed5b6a104255bb6f8841b4ea5b2abc62f6b7273ebd3825353ed1746"
+    },
+    {
+      "name": "cache-load-after-getter",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_cache_before_getter_different observable reads",
+      "mutated_sha256": "852200198571265b195d486cb625dbf5a35963656f31b85291e27a9cc24954e6"
+    },
+    {
+      "name": "omit-last-stage",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "2a457c0267ee99003ec2277fdc0c665578efcad277fb210ff1cb553d88a70852"
+    },
+    {
+      "name": "omit-alias-guards",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: cache-pairs overlap exception",
+      "mutated_sha256": "4e9cee8dafd24af52d1c2381a735165166839d9ddcef2f2834c333d61df02ab6"
+    },
+    {
+      "name": "missing-FROZEN_FIXTURES.json",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/slot2-caller/bin/tests/Release/net8.0/FROZEN_FIXTURES.json'."
+    },
+    {
+      "name": "empty-FROZEN_FIXTURES.json",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen source fixtures must not be empty"
+    },
+    {
+      "name": "missing-LINKED_FIXTURES.json",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/slot2-caller/bin/tests/Release/net8.0/LINKED_FIXTURES.json'."
+    },
+    {
+      "name": "empty-LINKED_FIXTURES.json",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen linked fixtures must not be empty"
+    }
+  ]
+}

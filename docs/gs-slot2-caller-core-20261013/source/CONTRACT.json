@@ -1,0 +1,295 @@
+{
+  "scope": "Static, raw source contract. No production implementation, host wiring, original ELF execution or emulation.",
+  "caller": "0x52ff94",
+  "symbol_body_end_exclusive": "0x5302f7",
+  "capture_end_exclusive": "0x5302f8",
+  "abi_return": "No stable caller return contract; use void. Append helper0x532334 returns int0/1; flag0x4b9eee returns0/0x200, attribute getter raw32, owner resolver a nullable pointer.",
+  "normal_domain": {
+    "checker": "valid initialized storage, nonnegative signed-byte count0..5, serialized nonreentrant access; unchanged object identity through this call",
+    "npc": "nullable; if non-null valid readable pointer and attributes; owner pool chain readable when traversed",
+    "value_bits": 32,
+    "not_claimed": [
+      "business enum names/ranges",
+      "general concurrent-object lifetime safety",
+      "corrupt count safety",
+      "network delivery",
+      "Host identity mappings"
+    ]
+  },
+  "entry": {
+    "npc_null_cmp": "0x52ffa5",
+    "npc_null_branch": "0x52ffaa",
+    "null_exit": "0x5302f0",
+    "null_effects": "no source/helper reads or checker writes",
+    "outer_flag_call": "0x52ffbf",
+    "raw_flag_offset": "0x138",
+    "mask": "0x200",
+    "outer_false": "skip resolver, continue all attribute stages",
+    "resolver_call": "0x52ffd4",
+    "resolver_target": "0x5ffb94",
+    "resolver_inner_flag_call": "0x5ffba7",
+    "owner_index_load": "0x5ffbb9",
+    "owner_index_offset": "0x13c",
+    "owner_index_bits": 32,
+    "global_got_load": "0x5ffbbf",
+    "global_got_va": "0x1e8e4c8",
+    "global_symbol_value": "0x1f67ea0",
+    "pool_pointer_load": "0x5ffbc6",
+    "pool_global_offset": "0x12a9e0",
+    "pool_lookup_call": "0x5ffbd2",
+    "pool_lookup_target": "0x4d4f3c",
+    "pool_gate": "index >= 0 and index < signed32(pool.count@+8); index0 accepted",
+    "pool_reads": "pool pointer is loaded before index gate; negative index avoids pool.count; valid index reads pool.array_base@+0 then entry[index] as64bit",
+    "owner_local_store": "0x52ffd9",
+    "owner_result_use": "none after storing local rbp-0x18; do not invent owner gate or owner-field reads",
+    "checker_owner_use": "checker+0x1a0 is never loaded by this caller",
+    "inner_false": "0x5ffbb3 jumps to0x5ffbd9 and returns null; skip owner index, GOT/global address, pool pointer and all pool field reads; caller proceeds to stage1"
+  },
+  "stages": [
+    {
+      "ordinal": 1,
+      "attribute_index": "0x1",
+      "npc_source_offset": "0x1c4",
+      "cache_offset": "0xc4",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x52ffe1",
+      "compare_getter_call_va": "0x52fff9",
+      "value_getter_call_va": "0x530019",
+      "comparison_va": "0x52fffe",
+      "helper_call_va": "0x53002c",
+      "helper_target": "0x532334",
+      "selector": "0x11",
+      "wire_types": [
+        "0x10",
+        "0x11"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2
+      ],
+      "helper_failure_exit_va": "0x5302dd",
+      "exit_rule": "helper result 0 stops this slot; nonzero continues",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "high type16, high value16, count+1, cache32, low type16, low value16, count+1"
+    },
+    {
+      "ordinal": 2,
+      "attribute_index": "0xe",
+      "npc_source_offset": "0x1f8",
+      "cache_offset": "0xc8",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x530042",
+      "compare_getter_call_va": "0x53005a",
+      "value_getter_call_va": "0x53007a",
+      "comparison_va": "0x53005f",
+      "helper_call_va": "0x53008d",
+      "helper_target": "0x532334",
+      "selector": "0x15",
+      "wire_types": [
+        "0x14",
+        "0x15"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2
+      ],
+      "helper_failure_exit_va": "0x5302e0",
+      "exit_rule": "helper result 0 stops this slot; nonzero continues",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "high type16, high value16, count+1, cache32, low type16, low value16, count+1"
+    },
+    {
+      "ordinal": 3,
+      "attribute_index": "0x10",
+      "npc_source_offset": "0x200",
+      "cache_offset": "0xcc",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x5300a3",
+      "compare_getter_call_va": "0x5300bb",
+      "value_getter_call_va": "0x5300db",
+      "comparison_va": "0x5300c0",
+      "helper_call_va": "0x5300ee",
+      "helper_target": "0x532334",
+      "selector": "0x18",
+      "wire_types": [
+        "0x18"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "helper_failure_exit_va": "0x5302e3",
+      "exit_rule": "helper result 0 stops this slot; nonzero continues",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "cache32, type16, value16, count+1"
+    },
+    {
+      "ordinal": 4,
+      "attribute_index": "0x11",
+      "npc_source_offset": "0x204",
+      "cache_offset": "0xd0",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x530104",
+      "compare_getter_call_va": "0x53011c",
+      "value_getter_call_va": "0x53013c",
+      "comparison_va": "0x530121",
+      "helper_call_va": "0x53014f",
+      "helper_target": "0x532334",
+      "selector": "0x19",
+      "wire_types": [
+        "0x19"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "helper_failure_exit_va": "0x5302e6",
+      "exit_rule": "helper result 0 stops this slot; nonzero continues",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "cache32, type16, value16, count+1"
+    },
+    {
+      "ordinal": 5,
+      "attribute_index": "0x1f",
+      "npc_source_offset": "0x23c",
+      "cache_offset": "0xd4",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x530165",
+      "compare_getter_call_va": "0x53017d",
+      "value_getter_call_va": "0x53019d",
+      "comparison_va": "0x530182",
+      "helper_call_va": "0x5301b0",
+      "helper_target": "0x532334",
+      "selector": "0x25",
+      "wire_types": [
+        "0x24",
+        "0x25"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2
+      ],
+      "helper_failure_exit_va": "0x5302e9",
+      "exit_rule": "helper result 0 stops this slot; nonzero continues",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "high type16, high value16, count+1, cache32, low type16, low value16, count+1"
+    },
+    {
+      "ordinal": 6,
+      "attribute_index": "0x1e",
+      "npc_source_offset": "0x238",
+      "cache_offset": "0xd8",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x5301c6",
+      "compare_getter_call_va": "0x5301de",
+      "value_getter_call_va": "0x5301fe",
+      "comparison_va": "0x5301e3",
+      "helper_call_va": "0x530211",
+      "helper_target": "0x532334",
+      "selector": "0x27",
+      "wire_types": [
+        "0x26",
+        "0x27"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2
+      ],
+      "helper_failure_exit_va": "0x5302ec",
+      "exit_rule": "helper result 0 stops this slot; nonzero continues",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "high type16, high value16, count+1, cache32, low type16, low value16, count+1"
+    },
+    {
+      "ordinal": 7,
+      "attribute_index": "0x21",
+      "npc_source_offset": "0x244",
+      "cache_offset": "0xdc",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x530227",
+      "compare_getter_call_va": "0x53023f",
+      "value_getter_call_va": "0x53025f",
+      "comparison_va": "0x530244",
+      "helper_call_va": "0x530272",
+      "helper_target": "0x532334",
+      "selector": "0x29",
+      "wire_types": [
+        "0x28",
+        "0x29"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2
+      ],
+      "helper_failure_exit_va": "0x5302ef",
+      "exit_rule": "helper result 0 stops this slot; nonzero continues",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "high type16, high value16, count+1, cache32, low type16, low value16, count+1"
+    },
+    {
+      "ordinal": 8,
+      "attribute_index": "0x20",
+      "npc_source_offset": "0x240",
+      "cache_offset": "0xe0",
+      "cache_bits": 32,
+      "comparison": "full raw32 equality; no signed/unsigned relational comparison or narrowing",
+      "cache_read_va": "0x530284",
+      "compare_getter_call_va": "0x53029c",
+      "value_getter_call_va": "0x5302bc",
+      "comparison_va": "0x5302a1",
+      "helper_call_va": "0x5302cf",
+      "helper_target": "0x532334",
+      "selector": "0x2b",
+      "wire_types": [
+        "0x2a",
+        "0x2b"
+      ],
+      "accepted_normal_counts": [
+        0,
+        1,
+        2
+      ],
+      "helper_failure_exit_va": null,
+      "exit_rule": "last stage exits unconditionally, irrespective of helper result",
+      "reload_rule": "after first comparison differs, always call getter again; pass second raw32 value without a second equality test",
+      "helper_write_order": "high type16, high value16, count+1, cache32, low type16, low value16, count+1"
+    }
+  ],
+  "shared": {
+    "attribute_getter": "0x4d483a returns raw DWORD[base + signext32(index)*4]; base=npc+0x1c0, no validation/clamp",
+    "read_order": "cache32 load first, compare getter next, optional value getter, helper attempt. No all-field snapshot or capacity precheck.",
+    "helper_capacity": "signed BYTE count at+0x1bc. Common count<=4 gate; dual extra strict 5-count>2. No writes on valid-domain rejection.",
+    "success_cache": "all eight cache entries retain full raw32 including types18/19, whose wire retains low16 only",
+    "failure": "stop at first helper0; preserve preceding successful writes; no rollback/drain/retry or saved per-field cursor",
+    "later_visit": "restart first stage; external scheduler, not this caller, owns slot/count drain",
+    "untouched": "slot+0xa0, checker owner+0x1a0, unrelated caches, pending entries beyond appended prefix",
+    "capacity_full_equal": "count5 with all fields equal still traverses every source read; count and physical pairs unchanged",
+    "initialization": "prior complete reset initializes c4/c8/cc/d0/d4/d8/dc/e0 DWORD0. Notify0e partial reset also zeroes them, without slot/pending changes",
+    "pending_layout": {
+      "count_offset": "0x1bc",
+      "count_bits": 8,
+      "count_comparison": "signed",
+      "physical_pair_capacity": 5,
+      "type16_offset_formula": "0x1a8 + 4*n",
+      "value16_offset_formula": "0x1aa + 4*n"
+    }
+  }
+}

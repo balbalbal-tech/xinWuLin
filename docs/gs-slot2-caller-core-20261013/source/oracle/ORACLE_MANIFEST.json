@@ -1,0 +1,60 @@
+{
+  "freeze_utc": "2026-10-13T17:42:00Z",
+  "production_source_read_before_freeze": false,
+  "elf_executed_or_emulated": false,
+  "production_tests_run": false,
+  "fixture_scenarios": 223,
+  "linked_sequences": 16,
+  "files": [
+    {
+      "path": "oracle_model.py",
+      "bytes": 4129,
+      "sha256": "2a5a416d26ffaefd4fe6540bc8cc5411c5d63a4673d1052ea0d93ccb2d7a4908"
+    },
+    {
+      "path": "build_fixtures.py",
+      "bytes": 8393,
+      "sha256": "8706bf963b5496614de65ca70faf62feaa748a12c5175180720eddeaa88d8a4c"
+    },
+    {
+      "path": "verify_oracle.py",
+      "bytes": 7565,
+      "sha256": "84b24b174caefb1690a75de4179713b57f6d1b7b78539cb615b6a10b9d9ef021"
+    },
+    {
+      "path": "FORMAT.md",
+      "bytes": 4701,
+      "sha256": "9e0f0c371f10b11e62b586490b5408a1632580505a33c684088f641820e9d3d6"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 1611,
+      "sha256": "193d9e0e5c8b5805324be048a61c0b43ffd9b61714cd2ac69816db1c3f8dc5b9"
+    },
+    {
+      "path": "source_inputs.json",
+      "bytes": 763728,
+      "sha256": "0543775ecedf0df41703d9040125b83b622be298218b930ab2c036954b674969"
+    },
+    {
+      "path": "source_scenarios.json",
+      "bytes": 4752538,
+      "sha256": "22a29f590d1c19b218f54f019bf75ccdc36dc15cc82c44788d189a8da23cf17c"
+    },
+    {
+      "path": "linked_scenarios.json",
+      "bytes": 669429,
+      "sha256": "3439079008f41a01621c90542ddd096fc07abcc844e03fc65a51c813c53473c5"
+    },
+    {
+      "path": "SAMPLE.json",
+      "bytes": 59543,
+      "sha256": "696293882a9e90b4aa9ab3ca47ffa3bea708dee8aa8338c9aa9bea7c85583a0d"
+    },
+    {
+      "path": "VERIFICATION_RESULT.json",
+      "bytes": 942,
+      "sha256": "ca12c1ad1daa6991c6a1761949238a996e73b89b43f87af0b2202b403e526e19"
+    }
+  ]
+}

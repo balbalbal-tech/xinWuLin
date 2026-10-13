@@ -1,0 +1,136 @@
+{
+  "created_utc": "2026-10-13T17:42:00Z",
+  "scope": "Static source readiness and independently frozen oracle. No production/SDK/ELF execution.",
+  "files": [
+    {
+      "path": "CONTRACT.json",
+      "bytes": 11787,
+      "sha256": "c9517ad9865ab264533bad76db7790e0224e923e2e13084f3b98344af748a673"
+    },
+    {
+      "path": "DIRECT_CALLS.json",
+      "bytes": 3227,
+      "sha256": "7cbc4b582e04f4fff25901ef06b9d545388eb37646e5e2cb9e98db367c2f4ae9"
+    },
+    {
+      "path": "EVIDENCE.json",
+      "bytes": 11723,
+      "sha256": "786eef84b514c9660416d171b4fc07d0b4b383ef8b15fccbdc9e48cbbd17d32c"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.md",
+      "bytes": 2269,
+      "sha256": "9ce6f10ea2873e8ed11e0817b837c0680e23b5565f4c37cf01d876a881de6c8c"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 1106,
+      "sha256": "3d6531cca8c6dd3a9084e7840cc7e827551f85a90eae969e13826a9e5cdb05f7"
+    },
+    {
+      "path": "ORACLE_DESIGN.md",
+      "bytes": 8727,
+      "sha256": "c70c97f86614f7179e01638bd23e2509606457bf67427f8a96e6579fa15161ca"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 13340,
+      "sha256": "49ad6219b8e9bb0402f812087fb096ddc6bc59748765cd9af0fab1db637cb0c9"
+    },
+    {
+      "path": "VERIFICATION_RESULT.json",
+      "bytes": 614,
+      "sha256": "f41cc6e7743268ac8447e1c8e0ad388f55afbcb8922caa8f5d04270508187ab6"
+    },
+    {
+      "path": "asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf"
+    },
+    {
+      "path": "asm/helper532334.asm",
+      "bytes": 27220,
+      "sha256": "765632f94a40b29f02727da1725ad1cbfdfd3fb7be5386597655dbe8baa2d4bd"
+    },
+    {
+      "path": "asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11"
+    },
+    {
+      "path": "asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b"
+    },
+    {
+      "path": "asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7"
+    },
+    {
+      "path": "asm/slot2.asm",
+      "bytes": 21073,
+      "sha256": "1bd31a9cbb7bd2c6fd6175fcddf7d6f0f50ad94208ed94aaf68707a83d79d2ab"
+    },
+    {
+      "path": "oracle/FORMAT.md",
+      "bytes": 4701,
+      "sha256": "9e0f0c371f10b11e62b586490b5408a1632580505a33c684088f641820e9d3d6"
+    },
+    {
+      "path": "oracle/ORACLE_MANIFEST.json",
+      "bytes": 1755,
+      "sha256": "76151fc9b4a2c9dc9710fc4e06e03e0e5914ce3aa9a870a2fd222e0d6aae606f"
+    },
+    {
+      "path": "oracle/PROVENANCE.md",
+      "bytes": 1611,
+      "sha256": "193d9e0e5c8b5805324be048a61c0b43ffd9b61714cd2ac69816db1c3f8dc5b9"
+    },
+    {
+      "path": "oracle/SAMPLE.json",
+      "bytes": 59543,
+      "sha256": "696293882a9e90b4aa9ab3ca47ffa3bea708dee8aa8338c9aa9bea7c85583a0d"
+    },
+    {
+      "path": "oracle/VERIFICATION_RESULT.json",
+      "bytes": 942,
+      "sha256": "ca12c1ad1daa6991c6a1761949238a996e73b89b43f87af0b2202b403e526e19"
+    },
+    {
+      "path": "oracle/build_fixtures.py",
+      "bytes": 8393,
+      "sha256": "8706bf963b5496614de65ca70faf62feaa748a12c5175180720eddeaa88d8a4c"
+    },
+    {
+      "path": "oracle/linked_scenarios.json",
+      "bytes": 669429,
+      "sha256": "3439079008f41a01621c90542ddd096fc07abcc844e03fc65a51c813c53473c5"
+    },
+    {
+      "path": "oracle/oracle_model.py",
+      "bytes": 4129,
+      "sha256": "2a5a416d26ffaefd4fe6540bc8cc5411c5d63a4673d1052ea0d93ccb2d7a4908"
+    },
+    {
+      "path": "oracle/source_inputs.json",
+      "bytes": 763728,
+      "sha256": "0543775ecedf0df41703d9040125b83b622be298218b930ab2c036954b674969"
+    },
+    {
+      "path": "oracle/source_scenarios.json",
+      "bytes": 4752538,
+      "sha256": "22a29f590d1c19b218f54f019bf75ccdc36dc15cc82c44788d189a8da23cf17c"
+    },
+    {
+      "path": "oracle/verify_oracle.py",
+      "bytes": 7565,
+      "sha256": "84b24b174caefb1690a75de4179713b57f6d1b7b78539cb615b6a10b9d9ef021"
+    },
+    {
+      "path": "verify_static.py",
+      "bytes": 11942,
+      "sha256": "1289c0a168bc296f311b79efa562a95081d7ddc14c0cf9b441889d439fa2b7a7"
+    }
+  ]
+}

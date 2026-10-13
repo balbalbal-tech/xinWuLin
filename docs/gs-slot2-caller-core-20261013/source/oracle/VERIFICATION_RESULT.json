@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "scope": "Independent specification self-consistency plus source-derived manual invariant checks. No production caller executed; not original ELF execution/emulation.",
+  "scenarios": 223,
+  "linked_two_call_sequences": 16,
+  "categories": {
+    "null_npc": 6,
+    "all_equal_capacity": 6,
+    "individual_capacity_matrix": 48,
+    "conditional_flags": 4,
+    "signed_pool_boundary": 11,
+    "second_value_no_recompare": 8,
+    "equal_avoids_second_read": 8,
+    "raw32_patterns": 72,
+    "cache_read_before_getter": 16,
+    "early_exit_prefix": 12,
+    "widecache_recurrence_first": 8,
+    "widecache_recurrence_second": 8,
+    "capacity_retry_first": 8,
+    "capacity_retry_second": 8
+  },
+  "manual_invariant_groups_checked": 121,
+  "fixture_sha256": "22a29f590d1c19b218f54f019bf75ccdc36dc15cc82c44788d189a8da23cf17c",
+  "linked_fixture_sha256": "3439079008f41a01621c90542ddd096fc07abcc844e03fc65a51c813c53473c5"
+}

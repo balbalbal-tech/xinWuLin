@@ -1,0 +1,82 @@
+START 2026-10-13T17:43:16Z
+8.0.425
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsSlot2AttributeCaller/GsSlot2AttributeCaller.csproj --configfile /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj (in 127 ms).
+  Restored /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/server/GS/Slot2AttributeCaller/GsFoundation.Slot2AttributeCaller.csproj (in 4 ms).
+  Restored /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsSlot2AttributeCaller/GsSlot2AttributeCaller.csproj (in 2 ms).
+  Restored /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/server/GS/AttributePackets/GsFoundation.AttributePackets.csproj (in 1 ms).
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsSlot2AttributeCaller/GsSlot2AttributeCaller.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.AttributePackets -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/attribute-packets/bin/module/Release/net8.0/GsFoundation.AttributePackets.dll
+  GsFoundation.ScalarPairAttributeHelpers -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/scalar-pair-helpers/bin/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll
+  GsFoundation.Slot2AttributeCaller -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/slot2-caller/bin/module/Release/net8.0/GsFoundation.Slot2AttributeCaller.dll
+  GsSlot2AttributeCaller -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/slot2-caller/bin/tests/Release/net8.0/GsSlot2AttributeCaller.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:18.21
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsSlot2AttributeCaller/GsSlot2AttributeCaller.csproj --configuration Release --no-build --no-restore
+PASS: 223 frozen source scenarios, 16 two-call linked scenarios, 19 NEW storage/null-boundary cases, 3709 assertions; no original GS execution.
++ set +x
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj --configfile /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj (in 103 ms).
+  2 of 3 projects are up-to-date for restore.
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.AttributePackets -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/attribute-packets/bin/module/Release/net8.0/GsFoundation.AttributePackets.dll
+  GsFoundation.ScalarPairAttributeHelpers -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/scalar-pair-helpers/bin/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll
+  GsScalarPairAttributeHelpers -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/scalar-pair-helpers/bin/tests/Release/net8.0/GsScalarPairAttributeHelpers.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.51
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj --configuration Release --no-build --no-restore
+PASS independent 59-row oracle schema and six family totals
+PASS 59 literal cache/pair goldens x all count0..5, complete guarded state
+PASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits
+PASS each case: exhaustive low16 and high16 value subdomains
+PASS six helpers: every low-WORD selector x all count0..5
+PASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes
+PASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens
+PASS same-value append, scalar overflow boundary, double spare boundary
+PASS old/new 0x0f helpers remain distinct; pure encoder composition
+PASS NEW corrupt count and storage lengths preserve full state
+PASS NEW all pairwise alias guards preserve shared storage
+PASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration.
++ set +x
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsAttributePackets/GsAttributePackets.csproj --configfile /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsAttributePackets/GsAttributePackets.csproj (in 113 ms).
+  1 of 2 projects are up-to-date for restore.
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsAttributePackets/GsAttributePackets.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.AttributePackets -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/attribute-packets/bin/module/Release/net8.0/GsFoundation.AttributePackets.dll
+  GsAttributePackets -> /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/runtime/gs-foundation/attribute-packets/bin/tests/Release/net8.0/GsAttributePackets.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.63
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /workspace/scratch/82170c2f696a/gs-slot2-caller-core-candidate-20261013/verification-tree/tests/GsAttributePackets/GsAttributePackets.csproj --configuration Release --no-build --no-restore
+PASS literal ordinary N=1..5 goldens and immutable input
+PASS ordinary N=0 and N=6..19 safely unsupported
+PASS raw NPC ID bit patterns remain exact
+PASS capacity 0..5, original strict spare boundary, full-state failure preservation
+PASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors
+PASS raw64 split edge vectors
+PASS high16-only cache change updates full64 and repeats same low48
+PASS direct helper does not deduplicate equal cache
+PASS second append capacity rejection preserves successful first state
+PASS helper to application-message literal golden
+PASS fixed eighteen cache index order literal 81-byte golden
+PASS old and initial-zero cache copied without reading live values
+PASS full18 exact input domain and immutable cache
+PASS NEW corrupt count/storage guards preserve all supplied state
+PASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed.
++ set +x
+PASS: six asset files; empty sources; package count 0; installed net8 BCL only
+END 2026-10-13T17:44:10Z

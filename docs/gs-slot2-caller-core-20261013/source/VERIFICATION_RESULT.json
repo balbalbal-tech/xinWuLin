@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "scope": "Static bytes and selected control-flow/contract anchors only. Complete semantic interpretation is manually reviewed, not automatically proved. No original GS execution/emulation, production implementation tests or SDK.",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "complete_function_ranges": 6,
+  "source_bytes_including_two_alignment_bytes": 2358,
+  "caller_direct_calls": 26,
+  "getter_calls_in_caller": 16,
+  "helper_calls_in_caller": 8,
+  "switch_table_entries": 27,
+  "verified_relocations": 2,
+  "verified_upstream_inputs": true
+}
