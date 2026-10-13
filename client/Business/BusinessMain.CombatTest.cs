@@ -14,7 +14,8 @@ public partial class BusinessMain
     private long _combatTestStateViewEpoch;
     private bool _combatTestMode,_combatTestSaved,_combatTestNpcWanted,_combatTestIntentResolved;
     private long _combatTestNpcNavigation;
-    private ulong _combatTestNextRead;
+    private ulong _combatTestNextRead,_combatTestNextStateRead;
+    private const ulong CombatTestStateReadIntervalMs=50;
     private sealed record CombatTestPending(string Id,ushort Opcode,Versioned Request,long Connection,long Authentication,
         uint Character,int Generation,string Session,int Map,string MapEpoch,AdventureMovementState Movement,long ViewEpoch,long Navigation,ulong Sent);
     private static bool IsCombatTestRequest(ushort opcode)=>opcode is CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command;
@@ -42,7 +43,7 @@ public partial class BusinessMain
     {
         if(_pendingCombatTest is{} id)_pending.Remove(id);
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestState=null;_combatTestStateSession=_combatTestStateMapEpoch="";_combatTestStateViewEpoch=0;
-        _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=0;
+        _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=_combatTestNextStateRead=0;
         if(CombatTestUiAlive){_ui.ResetCombatTestNpcMenu();_ui.ResetCombatTestReturn();_ui.ResetCombatTestStatus();}
         ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestEquipment();_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi();
     }
@@ -83,7 +84,11 @@ public partial class BusinessMain
     {
         // Read-only state remains available before native Ready, so a failed
         // resource load can still expose the server's field-return operation.
-        if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||page<0||page>255)return;
+        // The dense field needs 78 pages. Fast clients previously requested a
+        // missing page each frame and exhausted the Host's 60-request/s limit.
+        // Share one monotonic read gate across page assembly and normal polls:
+        // at most 20 reads/s leaves room for movement, heartbeats and commands.
+        if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||page<0||page>255||Time.GetTicksMsec()<_combatTestNextStateRead)return;
         DispatchCombatTest(CombatTestOp.StateRequest,new CombatTestStateRequest{SkillPage=page});
     }
     private void DispatchCombatTest(ushort opcode,Versioned request)
@@ -93,6 +98,7 @@ public partial class BusinessMain
         _combatTestRequest=new(request.RequestId,opcode,request,_connectionGeneration,_authenticationGeneration,_selected,
             movement.CharacterGeneration,movement.Session,movement.GsMap,_travelState!.MapEpoch,movement,_adventure.LoadEpoch,_ui.CombatTestNavigationRevision,Time.GetTicksMsec());
         _pendingCombatTest=request.RequestId;
+        if(opcode==CombatTestOp.StateRequest)_combatTestNextStateRead=Time.GetTicksMsec()+CombatTestStateReadIntervalMs;
         _pending.Add(request.RequestId,new(opcode,_connectionGeneration,_authenticationGeneration,_selected));
         _ui.SetCombatTestNpcBusy(true);
         _=_connection.SendAsync(opcode,request);
