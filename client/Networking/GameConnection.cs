@@ -10,60 +10,96 @@ public sealed class GameConnection : IDisposable
     private CancellationTokenSource? _cancel;
     private readonly SemaphoreSlim _sendLock=new(1,1);
     private int _generation;
+    private readonly object _lifecycleGate = new();
+    private long _lastSentMs = -1, _lastReceivedMs = -1;
+    private int _receiveQueuePeak;
+    private string _closeReason = "not_connected";
+    public long LastSentMs => Interlocked.Read(ref _lastSentMs);
+    public long LastReceivedMs => Interlocked.Read(ref _lastReceivedMs);
+    public int ReceiveQueuePeak => Volatile.Read(ref _receiveQueuePeak);
+    public string CloseReason => Volatile.Read(ref _closeReason);
     public readonly ConcurrentQueue<Packet> Incoming=new();
     public readonly ConcurrentQueue<string> Notices=new();
     public bool Connected=>_client?.Connected==true && _cancel is {IsCancellationRequested:false};
     public async Task<bool> ConnectAsync(string host,int port)
     {
-        Disconnect(false);
-        var generation=Interlocked.Increment(ref _generation);
-        var client=new TcpClient {NoDelay=true};
-        var cancel=new CancellationTokenSource();
-        _client=client;_cancel=cancel;
+        int generation;TcpClient client;CancellationTokenSource cancel;
+        lock(_lifecycleGate)
+        {
+            Disconnect(false);generation=Interlocked.Increment(ref _generation);
+            client=new TcpClient {NoDelay=true};cancel=new CancellationTokenSource();
+            _client=client;_cancel=cancel;
+            while(Notices.TryDequeue(out _)){}
+            Interlocked.Exchange(ref _lastSentMs,-1);Interlocked.Exchange(ref _lastReceivedMs,-1);
+            Volatile.Write(ref _receiveQueuePeak,0);Volatile.Write(ref _closeReason,"connecting");
+        }
         try
         {
             await client.ConnectAsync(host,port,cancel.Token).AsTask().WaitAsync(TimeSpan.FromSeconds(8),cancel.Token);
-            if(generation!=_generation){client.Dispose();return false;}
+            lock(_lifecycleGate)
+            {
+                if(generation!=_generation){client.Dispose();return false;}
+                Volatile.Write(ref _closeReason,"connected");
+            }
             _=ReadLoopAsync(client,cancel,generation);
             return true;
         }
         catch(Exception e) when(e is SocketException or IOException or OperationCanceledException or TimeoutException)
         {
-            if(generation==_generation){Notices.Enqueue("连接失败，请确认本地服务端已启动");Disconnect(false);}
+            CloseGeneration(generation,e is TimeoutException?"connect_timeout":"connect_failed","连接失败，请确认本地服务端已启动");
             return false;
         }
     }
     private async Task ReadLoopAsync(TcpClient client,CancellationTokenSource cancel,int generation)
     {
+        string reason="peer_closed";
         try
         {
             while(!cancel.IsCancellationRequested)
             {
                 var packet=await FrameCodec.ReadAsync(client.GetStream(),cancel.Token);
                 if(packet is null)break;
-                if(generation==_generation){if(Incoming.Count>=512)throw new InvalidDataException("receive_queue_full");Incoming.Enqueue(packet);}
+                lock(_lifecycleGate)
+                {
+                    if(generation!=_generation)return;
+                    Interlocked.Exchange(ref _lastReceivedMs,Environment.TickCount64);
+                    if(Incoming.Count>=512){reason="receive_queue_full";throw new InvalidDataException(reason);}
+                    Incoming.Enqueue(packet);int depth=Incoming.Count;
+                    if(depth>_receiveQueuePeak)Volatile.Write(ref _receiveQueuePeak,depth);
+                }
             }
         }
-        catch(Exception e) when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException or InvalidDataException) { }
+        catch(Exception e) when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException or InvalidDataException)
+        { if(reason!="receive_queue_full")reason=e is InvalidDataException?"invalid_frame":e is OperationCanceledException?"receive_cancelled":"receive_io_error"; }
         finally
         {
             client.Dispose();
-            if(generation==_generation && !cancel.IsCancellationRequested)
-            {cancel.Cancel();Notices.Enqueue("连接已断开，角色进度已由服务端保存");}
+            lock(_lifecycleGate)
+            {
+                if(generation==_generation && !cancel.IsCancellationRequested)
+                {Volatile.Write(ref _closeReason,reason);cancel.Cancel();Notices.Enqueue("连接已断开，状态与保存结果需重新向服务器确认");}
+            }
         }
     }
     public async Task SendAsync<T>(ushort opcode,T value)
     {
-        var client=_client;var cancel=_cancel;
+        TcpClient? client;CancellationTokenSource? cancel;int generation;
+        lock(_lifecycleGate){client=_client;cancel=_cancel;generation=_generation;}
         if(client is null || cancel is null || cancel.IsCancellationRequested)return;
         try
         {
             await _sendLock.WaitAsync(cancel.Token);
-            try {object? outgoing=value;if(value is Versioned v && string.IsNullOrEmpty(v.RequestId))outgoing=v with{RequestId=Guid.NewGuid().ToString("N")};await FrameCodec.WriteJsonAsync(client.GetStream(),opcode,outgoing,cancel.Token);}
+            try
+            {
+                if(generation!=_generation||cancel.IsCancellationRequested)return;
+                object? outgoing=value;if(value is Versioned v && string.IsNullOrEmpty(v.RequestId))outgoing=v with{RequestId=Guid.NewGuid().ToString("N")};
+                await FrameCodec.WriteJsonAsync(client.GetStream(),opcode,outgoing,cancel.Token);
+                MarkSent(generation);
+            }
             finally {_sendLock.Release();}
         }
         catch(Exception e) when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
-        {if(!cancel.IsCancellationRequested){Notices.Enqueue("发送失败，连接已关闭");Disconnect(false);}}
+        {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"send_io_error","发送失败，连接已关闭");}
     }
     private readonly object _pathOrder=new();
     private Task _pathTail=Task.CompletedTask;
@@ -73,7 +109,8 @@ public sealed class GameConnection : IDisposable
     public Task SendPathAsync(PathWireMessage message)
     {
         var packet=PathMovementCodec.Encode(message);
-        var client=_client;var cancel=_cancel;int generation=_generation;
+        TcpClient? client;CancellationTokenSource? cancel;int generation;
+        lock(_lifecycleGate){client=_client;cancel=_cancel;generation=_generation;}
         if(client is null||cancel is null||cancel.IsCancellationRequested)return Task.CompletedTask;
         lock(_pathOrder)return _pathTail=SendPathAfterAsync(_pathTail.IsCompletedSuccessfully?Task.CompletedTask:_pathTail,client,cancel,generation,packet);
     }
@@ -87,19 +124,44 @@ public sealed class GameConnection : IDisposable
             try
             {
                 if(generation==_generation&&!cancel.IsCancellationRequested)
+                {
                     await FrameCodec.WriteAsync(client.GetStream(),packet.Opcode,packet.Payload,cancel.Token);
+                    MarkSent(generation);
+                }
             }
             finally{_sendLock.Release();}
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
-        {if(generation==_generation&&!cancel.IsCancellationRequested){Notices.Enqueue("路径发送失败，连接已关闭");Disconnect(false);}}
+        {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"path_send_io_error","路径发送失败，连接已关闭");}
+    }
+    private void MarkSent(int generation)
+    { lock(_lifecycleGate)if(generation==_generation)Interlocked.Exchange(ref _lastSentMs,Environment.TickCount64); }
+    // Checking and closing share the same narrow gate as reconnect. An old send
+    // fault cannot pass its check and then close a newly assigned socket.
+    private void CloseGeneration(int generation,string reason,string notice)
+    {
+        lock(_lifecycleGate)
+        {
+            if(generation!=_generation)return;
+            Volatile.Write(ref _closeReason,reason);Notices.Enqueue(notice);Disconnect(false);
+        }
     }
     public void Disconnect(bool notify=true)
     {
-        Interlocked.Increment(ref _generation);
-        _cancel?.Cancel();_client?.Dispose();_cancel=null;_client=null;
-        while(Incoming.TryDequeue(out _)){}
-        if(notify)Notices.Enqueue("已退出服务器");
+        lock(_lifecycleGate)
+        {
+            Interlocked.Increment(ref _generation);
+            _cancel?.Cancel();_client?.Dispose();_cancel=null;_client=null;
+            while(Incoming.TryDequeue(out _)){}
+            if(notify){Volatile.Write(ref _closeReason,"local_disconnect");Notices.Enqueue("已退出服务器");}
+        }
     }
-    public void Dispose(){Disconnect(false);_sendLock.Dispose();}
+    public void Dispose()
+    {
+        Disconnect(false);
+        // SemaphoreSlim.Dispose is unsafe while cancelled WaitAsync/Release
+        // continuations are still unwinding. This private semaphore never opens
+        // AvailableWaitHandle, so it owns no OS handle. Retired send tasks finish
+        // against their captured cancelled connection, then GC reclaims it.
+    }
 }

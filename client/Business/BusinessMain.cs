@@ -52,7 +52,7 @@ public partial class BusinessMain : Node
     // enqueue a late frame into the current connection's queue.
     private void RetireConnection()
     {
-        _connectionGeneration++; _authenticationGeneration++;
+        _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire();
         RetireAdventure();
         RetireWanted();
         RetireTraining(clearBusinessState: true);
@@ -176,20 +176,25 @@ public partial class BusinessMain : Node
         RetireAdventure();
         RetireWanted();
         RetireTraining(clearBusinessState: true);
-        _authenticationGeneration++; _pending.Clear(); _authPending = _authenticated = _leaving = false;
+        _authenticationGeneration++; _keepalive.Retire(); _pending.Clear(); _authPending = _authenticated = _leaving = false;
         _station.Clear(false); _stationClick.Cancel();
         _pendingDialogue = _pendingSelection = _pendingEvents = null; _selected = 0; _eventCursor = 0;
         _logoutPending = true; _ui.ResetBusinessUi(); _ui.ShowBusinessLogin("正在退出登录…");
         Send(Op.Logout, new EmptyRequest());
     }
     private void ConnectionLost(string message = "连接已断开。请重新登录；状态与保存结果需重新向服务器确认。")
-    { if (TryFactionTravelConnectionLost()) return; CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message); }
+    {
+        if (!_connection.Connected && _connection.CloseReason is not ("not_connected" or "connecting")) RecordConnectionDiagnostic(_connection.CloseReason);
+        if (TryFactionTravelConnectionLost()) return;
+        CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message);
+    }
 
     public override void _Process(double delta)
     {
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
+        if (!ProcessConnectionKeepalive()) return;
         ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283(); ProcessCombatTest();
         ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
@@ -197,6 +202,7 @@ public partial class BusinessMain : Node
     }
     private void Handle(Packet packet)
     {
+        if (HandleConnectionKeepalive(packet)) return;
         if (HandleQuest283ConnectionFailure(packet)) return;
         if (HandleOrdinarySkillWaitBeforePacket(packet)) return;
         if (HandleFactionTravelConnectionFailure(packet)) return;
@@ -423,5 +429,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
+    public override void _ExitTree() { CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
 }
