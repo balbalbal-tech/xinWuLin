@@ -80,8 +80,8 @@ public partial class GameUi
         var next=panel.Bind("$pageNext",()=>Page(1),"CombatTestBagNext");if(next is not null)next.Disabled=_combatItemsPage>=1;
         var previous=panel.Bind("$pagePervious",()=>Page(0),"CombatTestBagPrevious");if(previous is not null)previous.Disabled=_combatItemsPage<=0;
         // NEW GS test slots are explicitly projected onto the original controls.
-        // Slot3 shoes uses the authored trousers control; no original Unity item
-        // identity/model/icon is asserted for any of these GS items.
+        // Slot3 shoes uses the authored trousers control. Verified original icon
+        // presentation is separate from server item identity and actor models.
         if(panel.Object("$EquipGrid?") is{} equipment)foreach(var slot in equipment.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_name")))
         {
             int id=slot.GetMeta("unity_name").AsString() switch{"kuijia"=>1,"wuqi"=>2,"kuzi"=>3,"toukui"=>4,"jiezi"=>5,_=>0};
@@ -93,20 +93,23 @@ public partial class GameUi
     }
     private void BindCombatTestItem(SourcePrefabView panel,Control slot,CombatTestItemSnapshot item,long epoch,string prefix)
     {
+        var icon=CombatTestItemIcons.Get(item,out var iconDiagnostic);
+        SpriteIn(slot,"$icon",icon);VisibleIn(slot,"$icon",icon is not null);
         int alias=0;
         foreach(var button in CombatItemButtons(slot))
         {
             button.Name=prefix+item.InstanceId+(alias++==0?"":"_Icon");button.Disabled=false;button.MouseFilter=MouseFilterEnum.Stop;button.FocusMode=FocusModeEnum.None;
             button.TooltipText=$"{CombatTestEquipmentAppearance.DisplayName(item)}\nGS {item.Genre}/{item.Detail}/{item.Particular} · 实例 {item.InstanceId}/{item.Generation}"+
-                (item.EquipmentSlot==3?"\nNEW 测试鞋位复用原裤位控件":"");
+                (item.EquipmentSlot==3?"\nNEW 测试鞋位复用原裤位控件":"")+"\n"+iconDiagnostic;
             button.Pressed+=()=>{if(!_combatItemsBusy&&CombatItemUiCurrent(panel,epoch))OpenCombatTestItem(panel,item,epoch);};
             _combatItemsButtons.Add(button);
         }
+        if(icon is not null)return; // Keep the authored icon clear; name stays in tooltip and details.
         // Legacy slot parents intentionally have zero size. Bind to the actual
         // direct authored collider rectangle without moving or resizing it.
         var authored=slot.GetChildren().OfType<Button>().FirstOrDefault(b=>b.Size.X>0&&b.Size.Y>0)
             ??throw new InvalidDataException("combat_test_original_item_rectangle_missing");
-        var label=new Label{Name="CombatTestOwnedItemName",Text=CombatTestEquipmentAppearance.DisplayName(item),MouseFilter=MouseFilterEnum.Ignore,
+        var label=new Label{Name="CombatTestOwnedItemName",Text=CombatTestEquipmentAppearance.DisplayName(item)+"\n缺图",MouseFilter=MouseFilterEnum.Ignore,
             HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,AutowrapMode=TextServer.AutowrapMode.Arbitrary,
             ClipText=true,MaxLinesVisible=3,TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis,ZAsRelative=false,
             ZIndex=Math.Min(4000,Tree(slot).OfType<CanvasItem>().Select(c=>c.ZIndex).DefaultIfEmpty(0).Max()+1)};
@@ -126,7 +129,11 @@ public partial class GameUi
         tip.SetText("$itemDes",$"GS {item.Genre}/{item.Detail}/{item.Particular}\n需要等级 {item.RequiredLevel} · 负重 {item.Weight}\n"+
             (item.Genre==1?$"恢复最大气血 {item.HpRestorePercent}% / 内力 {item.ManaRestorePercent}%\nNEW 测试药，服务器判定冷却与消耗":CombatTestEquipmentAppearance.Description(item)));
         foreach(string name in new[]{"$gold","$sliver","$coin"})tip.SetText(name,"—");
-        foreach(string name in new[]{"$itemIcon","$miJiAttr","$LinshiEquipInfo"})tip.SetVisible(name,false);
+        foreach(string name in new[]{"$miJiAttr","$LinshiEquipInfo"})tip.SetVisible(name,false);
+        var icon=CombatTestItemIcons.Get(item,out var iconDiagnostic);
+        SpriteIn(tip,"$itemIcon",icon);tip.SetVisible("$itemIcon",icon is not null);
+        if(SourcePrefabView.ChildComponent<SourcePrefabImage>(tip,"$itemIcon") is{} image)image.TooltipText=iconDiagnostic;
+        if(icon is null)tip.SetText("$itemFlagInfo",(item.EquipmentSlot>0?$"NEW 服务器装备槽 {item.EquipmentSlot}":"服务器背包")+" · "+iconDiagnostic);
         var grid=tip.Object("$btnGrid?")??throw new InvalidDataException("combat_test_original_item_actions_missing");
         var template=tip.GridTemplate(grid)??grid.GetChildren().OfType<Control>().First(c=>c.HasMeta("unity_name"));template.Visible=false;
         string action=CombatTestItemGate.Action(item);if(action.Length==0)return;
@@ -149,3 +156,4 @@ public partial class GameUi
         }
     }
 }
+

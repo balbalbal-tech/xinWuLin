@@ -1,0 +1,1486 @@
+{
+  "sourceClientCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sourceAssetCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "sourceGsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "coordinates": "NGUI top-left pixel rectangle, original left/top/right/bottom padding",
+  "rule": "Display-only original itemIconId -> ResourceTexture.strFile -> IconSet exact sprite -> atlas material GUID -> texture GUID. No server identity/stat changes.",
+  "sourceFiles": [
+    {
+      "path": "Assets/Resources/UI_Item.prefab",
+      "gitBlob": "58b2c69f57062b4e54a21c35d76ae95659783bff",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item.prefab",
+      "localEvidence": "UI_Item.prefab"
+    },
+    {
+      "path": "Assets/Resources/UI_Item_1.prefab",
+      "gitBlob": "b23c0e9335b5006023487549b5291c177858a644",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item_1.prefab",
+      "localEvidence": "UI_Item_1.prefab"
+    },
+    {
+      "path": "Assets/Resources/UI_Item_2.prefab",
+      "gitBlob": "dd1171e6d69c410bb702d08b8120f8e9a1ebb39e",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item_2.prefab",
+      "localEvidence": "UI_Item_2.prefab"
+    },
+    {
+      "path": "Assets/Resources/UI_Item_3.prefab",
+      "gitBlob": "31a9a2dfd80bb5b4cee639f1df6d1ce8349df9fe",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item_3.prefab",
+      "localEvidence": "UI_Item_3.prefab"
+    },
+    {
+      "path": "Assets/Resources/UI_Item_4.prefab",
+      "gitBlob": "a116445a6622e48ce6fd94127ab16f173044ab61",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item_4.prefab",
+      "localEvidence": "UI_Item_4.prefab"
+    },
+    {
+      "path": "Assets/Resources/UI_Item_5.prefab",
+      "gitBlob": "146b5d8d0a6b6e6889a52606e1acd18810315c8d",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item_5.prefab",
+      "localEvidence": "UI_Item_5.prefab"
+    },
+    {
+      "path": "IconSet.cs",
+      "gitBlob": "64ff35d60550d0f5bc6d60fe2a9817cd019a5f06",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/IconSet.cs",
+      "localEvidence": "IconSet.cs.txt"
+    }
+  ],
+  "records": [
+    {
+      "gsTuple": [
+        0,
+        0,
+        4219
+      ],
+      "name": "护法罗汉之斗气手",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 379,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_han_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_han_014a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2183,
+        2225
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_han_014a1.spr",
+          "\\image\\item\\weapon\\wea_han_014a0.spr",
+          "空手",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            0,
+            421
+          ],
+          [
+            0,
+            0,
+            1121
+          ]
+        ]
+      },
+      "iconId": 32808,
+      "sprite": "wea_han_014a0",
+      "atlas": "UI_Item_5",
+      "texture": "res://assets/ui/source/UI_Item_5_original.png",
+      "textureSha256": null,
+      "textureGuid": "2ee6cda85bc23554d9447b2653fac493",
+      "textureSize": null,
+      "rect": [
+        1425,
+        579,
+        107,
+        118
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "missing_original_texture"
+    },
+    {
+      "gsTuple": [
+        0,
+        1,
+        6219
+      ],
+      "name": "秘毒刺客之隐秘针",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 393,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_dar_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_dar_014a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2189
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_dar_014a1.spr",
+          "\\image\\item\\weapon\\wea_dar_014a0.spr",
+          "暗器",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            1,
+            621
+          ]
+        ]
+      },
+      "iconId": 32802,
+      "sprite": "wea_dar_014a0",
+      "atlas": "UI_Item_5",
+      "texture": "res://assets/ui/source/UI_Item_5_original.png",
+      "textureSha256": null,
+      "textureGuid": "2ee6cda85bc23554d9447b2653fac493",
+      "textureSize": null,
+      "rect": [
+        482,
+        978,
+        91,
+        113
+      ],
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "missing_original_texture"
+    },
+    {
+      "gsTuple": [
+        0,
+        2,
+        14219
+      ],
+      "name": "无我道人之四象法剑",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 457,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_swd_023a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_swd_023a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2249,
+        2325
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "2",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_swd_023a1.spr",
+          "\\image\\item\\weapon\\wea_swd_023a0.spr",
+          "长剑7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            2,
+            1421
+          ],
+          [
+            0,
+            2,
+            23121
+          ]
+        ]
+      },
+      "iconId": 32595,
+      "sprite": "wea_swd_023a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1080,
+        246,
+        120,
+        118
+      ],
+      "padding": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        3,
+        2219
+      ],
+      "name": "伏魔金刚之战意刀",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 355,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_bla_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_bla_014a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2171,
+        2337
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "3",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_bla_014a1.spr",
+          "\\image\\item\\weapon\\wea_bla_014a0.spr",
+          "单刀7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            3,
+            221
+          ],
+          [
+            0,
+            3,
+            25121
+          ]
+        ]
+      },
+      "iconId": 32578,
+      "sprite": "wea_bla_014a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        834,
+        950,
+        120,
+        108
+      ],
+      "padding": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        4,
+        18219
+      ],
+      "name": "奋威将军之穿甲弓",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 505,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_gon_012a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_gon_012a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2285
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "4",
+          "1",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_gon_012a1.spr",
+          "\\image\\item\\weapon\\wea_gon_012a0.spr",
+          "弓7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            4,
+            1821
+          ]
+        ]
+      },
+      "iconId": 32697,
+      "sprite": "wea_gon_012a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        490,
+        827,
+        98,
+        118
+      ],
+      "padding": [
+        14,
+        0,
+        8,
+        2
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        5,
+        2219
+      ],
+      "name": "伏魔金刚之战意棍",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 363,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_sta_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_sta_014a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2237
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "5",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_sta_014a1.spr",
+          "\\image\\item\\weapon\\wea_sta_014a0.spr",
+          "棍7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            5,
+            1221
+          ]
+        ]
+      },
+      "iconId": 32700,
+      "sprite": "wea_sta_014a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1541,
+        1250,
+        112,
+        116
+      ],
+      "padding": [
+        5,
+        4,
+        3,
+        0
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        6,
+        17219
+      ],
+      "name": "奋武将军之透甲枪",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 489,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_qan_012a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_qan_012a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2273
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "6",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_qan_012a1.spr",
+          "\\image\\item\\weapon\\wea_qan_012a0.spr",
+          "枪7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            6,
+            1721
+          ]
+        ]
+      },
+      "iconId": 32698,
+      "sprite": "wea_qan_012a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1417,
+        1378,
+        110,
+        112
+      ],
+      "padding": [
+        10,
+        8,
+        0,
+        0
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        7,
+        20219
+      ],
+      "name": "黑无常之猛毒刀",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 521,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_ddao_012a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_ddao_012a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2297
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "7",
+          "2",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_ddao_012a1.spr",
+          "\\image\\item\\weapon\\wea_ddao_012a0.spr",
+          "双刀7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            7,
+            2021
+          ]
+        ]
+      },
+      "iconId": 32696,
+      "sprite": "wea_ddao_012a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1761,
+        1420,
+        106,
+        102
+      ],
+      "padding": [
+        4,
+        7,
+        10,
+        11
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        8,
+        3219
+      ],
+      "name": "传经法师之禅静杖",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 371,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_can_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_can_014a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2177
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "8",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_can_014a1.spr",
+          "\\image\\item\\weapon\\wea_can_014a0.spr",
+          "锡杖7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            8,
+            321
+          ]
+        ]
+      },
+      "iconId": 32694,
+      "sprite": "wea_can_014a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        706,
+        1384,
+        114,
+        114
+      ],
+      "padding": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        9,
+        15219
+      ],
+      "name": "闲云侠道之灵风刺",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 473,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_bru_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_bru_014a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2261,
+        2349
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "9",
+          "0",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_bru_014a1.spr",
+          "\\image\\item\\weapon\\wea_bru_014a0.spr",
+          "笔7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            9,
+            1521
+          ],
+          [
+            0,
+            9,
+            26121
+          ]
+        ]
+      },
+      "iconId": 32692,
+      "sprite": "wea_bru_014a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1414,
+        1492,
+        108,
+        110
+      ],
+      "padding": [
+        5,
+        5,
+        7,
+        5
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        10,
+        9219
+      ],
+      "name": "海月使之法音琴",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 411,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_qin_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_qin_014a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2219
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "10",
+          "1",
+          "2",
+          "3",
+          "\\image\\item\\weapon\\wea_qin_014a1.spr",
+          "\\image\\item\\weapon\\wea_qin_014a0.spr",
+          "琴7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            10,
+            921
+          ]
+        ]
+      },
+      "iconId": 32699,
+      "sprite": "wea_qin_014a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        348,
+        1950,
+        118,
+        96
+      ],
+      "padding": [
+        1,
+        16,
+        1,
+        8
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        11,
+        21219
+      ],
+      "name": "白无常之诡毒爪",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 537,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_zhua_012a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_zhua_012a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        2309,
+        2361
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          8,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "11",
+          "2",
+          "1",
+          "1",
+          "\\image\\item\\weapon\\wea_zhua_012a1.spr",
+          "\\image\\item\\weapon\\wea_zhua_012a0.spr",
+          "爪7a",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            11,
+            2121
+          ],
+          [
+            0,
+            11,
+            27121
+          ]
+        ]
+      },
+      "iconId": 32598,
+      "sprite": "wea_zhua_012a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1150,
+        1702,
+        102,
+        116
+      ],
+      "padding": [
+        8,
+        4,
+        10,
+        0
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        12,
+        9
+      ],
+      "name": "悬虹",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 218,
+      "gsSmallIcon": "\\image\\item\\weapon\\Wea_di_009a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\Wea_di_009a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [],
+      "equivalenceWitness": null,
+      "status": "no_original_itemCatalog_or_source_equivalence"
+    },
+    {
+      "gsTuple": [
+        0,
+        13,
+        9
+      ],
+      "name": "销魂",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 232,
+      "gsSmallIcon": "\\image\\item\\weapon\\Wea_lingzhi_014a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\Wea_lingzhi_014a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [],
+      "equivalenceWitness": null,
+      "status": "no_original_itemCatalog_or_source_equivalence"
+    },
+    {
+      "gsTuple": [
+        0,
+        14,
+        10011
+      ],
+      "name": "匕首11",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 1079,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_dagger_08a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_dagger_08a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [],
+      "equivalenceWitness": null,
+      "status": "no_original_itemCatalog_or_source_equivalence"
+    },
+    {
+      "gsTuple": [
+        0,
+        100,
+        13
+      ],
+      "name": "蓝鲸皮甲",
+      "slot": 1,
+      "sourceSha256": "250634074a3038d672782c4a73cacfa8c9276a2018e63a82203a3bbc001c48e6",
+      "sourceFile": "cloth.txt",
+      "sourceLine": 14,
+      "gsSmallIcon": "\\image\\item\\cloth\\man1_arm_013a1.spr",
+      "gsLargeIcon": "\\image\\item\\cloth\\man1_arm_013a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [
+        7595
+      ],
+      "equivalenceWitness": null,
+      "iconId": 32872,
+      "sprite": "man1_arm_013a0",
+      "atlas": "UI_Item_5",
+      "texture": "res://assets/ui/source/UI_Item_5_original.png",
+      "textureSha256": null,
+      "textureGuid": "2ee6cda85bc23554d9447b2653fac493",
+      "textureSize": null,
+      "rect": [
+        457,
+        1816,
+        94,
+        112
+      ],
+      "padding": [
+        10,
+        4,
+        16,
+        4
+      ],
+      "status": "missing_original_texture"
+    },
+    {
+      "gsTuple": [
+        0,
+        101,
+        2219
+      ],
+      "name": "伏魔金刚之战意装",
+      "slot": 3,
+      "sourceSha256": "f1bd4d219cf326435500f25c9c7a113adab293912f73457dc9dbd9b1cf75baea",
+      "sourceFile": "shoe.txt",
+      "sourceLine": 196,
+      "gsSmallIcon": "\\image\\item\\shoe\\man1_tro_017a1.spr",
+      "gsLargeIcon": "\\image\\item\\shoe\\man1_tro_017a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        11253,
+        11255,
+        11261,
+        11263,
+        11269,
+        11271,
+        11277,
+        11281,
+        11321,
+        11333,
+        11345,
+        11357,
+        11369,
+        11381,
+        11393,
+        11405,
+        11503
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "101",
+          "1",
+          "1",
+          "\\image\\item\\shoe\\man1_tro_017a1.spr",
+          "\\image\\item\\shoe\\man1_tro_017a0.spr",
+          "标准男下身018",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            101,
+            221
+          ],
+          [
+            0,
+            101,
+            321
+          ],
+          [
+            0,
+            101,
+            421
+          ],
+          [
+            0,
+            101,
+            621
+          ],
+          [
+            0,
+            101,
+            1121
+          ],
+          [
+            0,
+            101,
+            1221
+          ],
+          [
+            0,
+            101,
+            1421
+          ],
+          [
+            0,
+            101,
+            1521
+          ],
+          [
+            0,
+            101,
+            1721
+          ],
+          [
+            0,
+            101,
+            1821
+          ],
+          [
+            0,
+            101,
+            2021
+          ],
+          [
+            0,
+            101,
+            2121
+          ],
+          [
+            0,
+            101,
+            2231
+          ]
+        ]
+      },
+      "iconId": 32686,
+      "sprite": "man1_tro_017a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1934,
+        488,
+        112,
+        118
+      ],
+      "padding": [
+        7,
+        2,
+        1,
+        0
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        103,
+        2219
+      ],
+      "name": "伏魔金刚之战意头盔",
+      "slot": 4,
+      "sourceSha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "sourceFile": "cap.txt",
+      "sourceLine": 196,
+      "gsSmallIcon": "\\image\\item\\cap\\man1_cap_017a1.spr",
+      "gsLargeIcon": "\\image\\item\\cap\\man1_cap_017a0.spr",
+      "bridge": "NEW_exact_source_appearance_fields_equivalence",
+      "unityItemWitnesses": [
+        15265,
+        15267,
+        15273,
+        15275,
+        15281,
+        15283,
+        15289,
+        15293,
+        15333,
+        15345,
+        15357,
+        15369,
+        15381,
+        15393,
+        15405,
+        15417,
+        15515
+      ],
+      "equivalenceWitness": {
+        "fields": [
+          1,
+          2,
+          15,
+          16,
+          18,
+          19,
+          21,
+          22
+        ],
+        "values": [
+          "0",
+          "103",
+          "1",
+          "1",
+          "\\image\\item\\cap\\man1_cap_017a1.spr",
+          "\\image\\item\\cap\\man1_cap_017a0.spr",
+          "标准男头部018",
+          "已绑定装备"
+        ],
+        "gsTuples": [
+          [
+            0,
+            103,
+            221
+          ],
+          [
+            0,
+            103,
+            321
+          ],
+          [
+            0,
+            103,
+            421
+          ],
+          [
+            0,
+            103,
+            621
+          ],
+          [
+            0,
+            103,
+            1121
+          ],
+          [
+            0,
+            103,
+            1221
+          ],
+          [
+            0,
+            103,
+            1421
+          ],
+          [
+            0,
+            103,
+            1521
+          ],
+          [
+            0,
+            103,
+            1721
+          ],
+          [
+            0,
+            103,
+            1821
+          ],
+          [
+            0,
+            103,
+            2021
+          ],
+          [
+            0,
+            103,
+            2121
+          ],
+          [
+            0,
+            103,
+            2231
+          ]
+        ]
+      },
+      "iconId": 32576,
+      "sprite": "man1_cap_017a0",
+      "atlas": "UI_Item_4",
+      "texture": "res://assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "textureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+      "textureGuid": "3c20b322a7efa164983d156279d15ae0",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1686,
+        720,
+        118,
+        114
+      ],
+      "padding": [
+        1,
+        2,
+        1,
+        4
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        102,
+        10
+      ],
+      "name": "墨玉玉佩",
+      "slot": 5,
+      "sourceSha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "sourceFile": "ring.txt",
+      "sourceLine": 11,
+      "gsSmallIcon": "\\image\\item\\ring\\ring_010a1.spr",
+      "gsLargeIcon": "\\image\\item\\ring\\ring_010a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [],
+      "equivalenceWitness": null,
+      "status": "no_original_itemCatalog_or_source_equivalence"
+    },
+    {
+      "gsTuple": [
+        1,
+        0,
+        42
+      ],
+      "name": "续命丹",
+      "slot": 0,
+      "sourceSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "sourceFile": "usable.txt",
+      "sourceLine": 120,
+      "gsSmallIcon": "\\image\\item\\usable\\续命丹a1.spr",
+      "gsLargeIcon": "\\image\\item\\usable\\续命丹a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [],
+      "equivalenceWitness": null,
+      "status": "no_original_itemCatalog_or_source_equivalence"
+    },
+    {
+      "gsTuple": [
+        1,
+        0,
+        45
+      ],
+      "name": "无常散",
+      "slot": 0,
+      "sourceSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "sourceFile": "usable.txt",
+      "sourceLine": 123,
+      "gsSmallIcon": "\\image\\item\\usable\\无常散a1.spr",
+      "gsLargeIcon": "\\image\\item\\usable\\无常散a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [],
+      "equivalenceWitness": null,
+      "status": "no_original_itemCatalog_or_source_equivalence"
+    },
+    {
+      "gsTuple": [
+        1,
+        0,
+        48
+      ],
+      "name": "百花灵丹",
+      "slot": 0,
+      "sourceSha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "sourceFile": "usable.txt",
+      "sourceLine": 126,
+      "gsSmallIcon": "\\image\\item\\usable\\百花灵丹a1.spr",
+      "gsLargeIcon": "\\image\\item\\usable\\百花灵丹a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [],
+      "equivalenceWitness": null,
+      "status": "no_original_itemCatalog_or_source_equivalence"
+    },
+    {
+      "gsTuple": [
+        0,
+        3,
+        53
+      ],
+      "name": "戒刀",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 98,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_bla_003a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_bla_003a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [
+        1001,
+        1080,
+        1820
+      ],
+      "equivalenceWitness": null,
+      "iconId": 10001,
+      "sprite": "wea_bla_003a0",
+      "atlas": "UI_Item",
+      "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+      "textureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "textureGuid": "fd8bc3c4cd6c80740b9947b560f468d5",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        1523,
+        2,
+        104,
+        112
+      ],
+      "padding": [
+        9,
+        4,
+        7,
+        4
+      ],
+      "status": "ready"
+    },
+    {
+      "gsTuple": [
+        0,
+        8,
+        86
+      ],
+      "name": "锡杖",
+      "slot": 2,
+      "sourceSha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "sourceFile": "weapon.txt",
+      "sourceLine": 140,
+      "gsSmallIcon": "\\image\\item\\weapon\\wea_can_003a1.spr",
+      "gsLargeIcon": "\\image\\item\\weapon\\wea_can_003a0.spr",
+      "bridge": "exact_itemCatalog",
+      "unityItemWitnesses": [
+        1010,
+        1086
+      ],
+      "equivalenceWitness": null,
+      "iconId": 30597,
+      "sprite": "wea_can_003a0",
+      "atlas": "UI_Item",
+      "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+      "textureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+      "textureGuid": "fd8bc3c4cd6c80740b9947b560f468d5",
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "rect": [
+        364,
+        363,
+        118,
+        118
+      ],
+      "padding": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "status": "ready"
+    }
+  ]
+}
