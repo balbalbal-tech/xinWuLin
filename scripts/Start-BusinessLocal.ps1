@@ -20,10 +20,71 @@ function Get-LocalFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     Write-Host "The path is stored only in $ConfigPath (ignored by Git)."
     $path = Resolve-LocalFile (Read-Host $Label) $Label
     $Config[$Key] = $path
+    Save-LocalConfig
+    return $path
+}
+
+function Save-LocalConfig {
     $directory = Split-Path $ConfigPath -Parent
     if (-not (Test-Path -LiteralPath $directory)) { $null = New-Item -ItemType Directory -Path $directory }
     $Config | ConvertTo-Json | Set-Content -LiteralPath $ConfigPath -Encoding UTF8
-    return $path
+}
+function Resolve-SavePath([string]$Value) {
+    $Value = $Value.Trim().Trim('"')
+    if ([string]::IsNullOrWhiteSpace($Value)) { throw 'Save selection cancelled.' }
+    if (-not [IO.Path]::IsPathRooted($Value)) { $Value = Join-Path $Root $Value }
+    return [IO.Path]::GetFullPath($Value)
+}
+function Test-CombatSave([string]$Directory) {
+    $marker = Join-Path $Directory 'windows-business-playtest.json'
+    if (-not (Test-Path -LiteralPath $Directory -PathType Container) -or -not (Test-Path -LiteralPath $marker -PathType Leaf)) { return $false }
+    try {
+        $text = Get-Content -LiteralPath $marker -Raw
+        if (-not $text.TrimStart().StartsWith('{')) { return $false }
+        $value = $text | ConvertFrom-Json
+        return ($value.PSObject.Properties['schema'] -and $value.PSObject.Properties['mode'] -and
+            $value.schema -is [string] -and $value.mode -is [string] -and
+            $value.schema -eq 'windows-business-playtest-v2' -and $value.mode -eq 'combat-test')
+    } catch { return $false }
+}
+function Select-CombatSave {
+    if ($Config.ContainsKey('SaveDirectory')) {
+        $path = Resolve-SavePath $Config['SaveDirectory']
+        if (-not (Test-CombatSave $path)) {
+            throw "Configured combat-test save is missing or has an incompatible marker: $path. Restore the original directory or remove only SaveDirectory from $ConfigPath to select again. Do not edit the save marker/world."
+        }
+        return @{ Path=$path; Resume=$true }
+    }
+    $runtime = Join-Path $Root 'runtime'
+    $choices = @()
+    if (Test-Path -LiteralPath $runtime -PathType Container) {
+        $choices = @(Get-ChildItem -LiteralPath $runtime -Directory | Sort-Object Name | Where-Object { Test-CombatSave $_.FullName })
+    }
+    if ($choices.Count -eq 1) {
+        return @{ Path=$choices[0].FullName; Resume=$true }
+    }
+    Write-Host 'Ordinary/legacy saves cannot be resumed in combat-test mode. They will be left unchanged.'
+    Write-Host 'Choose an existing combat-test save. No newest-save guessing or ordinary-save migration is performed.'
+    for ($i = 0; $i -lt $choices.Count; $i++) { Write-Host "$($i + 1): $($choices[$i].FullName)" }
+    $newPath = Join-Path $runtime 'combat-test-save-01'
+    Write-Host 'E: Enter another EXISTING combat-test directory'
+    Write-Host "N: Create a NEW separate combat-test save at $newPath (new test account/character; ordinary progress is not copied)"
+    Write-Host 'Q or Enter: Cancel'
+    $answer = (Read-Host 'Selection').Trim()
+    if ($answer -eq 'E') {
+        $path = Resolve-SavePath (Read-Host 'Existing combat-test save directory')
+        if (-not (Test-CombatSave $path)) { throw "Not a recognized existing combat-test save: $path. No save was changed." }
+        return @{ Path=$path; Resume=$true }
+    }
+    if ($answer -eq 'N') {
+        if (Test-Path -LiteralPath $newPath) { throw "New save destination already exists: $newPath. Nothing was overwritten. Select an existing valid combat-test save instead." }
+        return @{ Path=$newPath; Resume=$false }
+    }
+    $index = 0
+    if ([int]::TryParse($answer, [ref]$index) -and $index -ge 1 -and $index -le $choices.Count) {
+        return @{ Path=$choices[$index - 1].FullName; Resume=$true }
+    }
+    throw 'Save selection cancelled; no save was created or changed.'
 }
 
 try {
@@ -34,17 +95,16 @@ try {
         if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
         $saved = $json | ConvertFrom-Json
         foreach ($property in $saved.PSObject.Properties) {
-            if ($property.Name -notin @('Maps','Godot') -or $property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) {
-                throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Only Maps and Godot file paths are supported."
+            if ($property.Name -notin @('Maps','Godot','SaveDirectory') -or $property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) {
+                throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Only Maps, Godot and SaveDirectory paths are supported."
             }
             $Config[$property.Name] = $property.Value
         }
     }
     Write-Host "xinWuLin $Target | repository: $Root | port: 9001"
     if ($Target -eq 'Server') {
-        $save = Join-Path $Root 'runtime/playtest-save-01'
-        # Always resume. A missing/ordinary/incompatible save is never replaced.
-        if (-not (Test-Path -LiteralPath $save -PathType Container)) { throw "Existing combat-test save not found: $save. Restore the original save; this launcher never creates a new one." }
+        $selection = Select-CombatSave
+        $save = $selection.Path
         $native = Resolve-LocalFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library'
         if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw 'x64 Python (python on PATH) is required for the native ABI probe.' }
         $maps = Get-LocalFile 'Maps' 'maps_s.pak' @(
@@ -52,8 +112,21 @@ try {
             (Join-Path $Root 'runtime/maps_s.pak'),
             (Join-Path $Root 'runtime/native-win64-business-01/maps_s.pak')
         )
-        Write-Host "Resuming combat-test save: $save"
-        & (Join-Path $PSScriptRoot 'Run-BusinessServer.ps1') -Maps $maps -NativeLibrary $native -SaveDirectory $save -Port 9001 -Resume -EnableCombatTest
+        if ($selection.Resume) {
+            $Config['SaveDirectory'] = $save
+            Save-LocalConfig
+            Write-Host "Resuming combat-test save: $save"
+        } else { Write-Host "Creating explicitly selected separate combat-test save: $save" }
+        try {
+            & (Join-Path $PSScriptRoot 'Run-BusinessServer.ps1') -Maps $maps -NativeLibrary $native -SaveDirectory $save -Port 9001 -Resume:$selection.Resume -EnableCombatTest
+        } finally {
+            # The official launcher alone creates the marker/save. Remember only
+            # a directory it actually created, never a failed pending new path.
+            if (-not $selection.Resume -and (Test-CombatSave $save)) {
+                $Config['SaveDirectory'] = $save
+                Save-LocalConfig
+            }
+        }
     } else {
         $godotDirectory = 'Godot_v4.6.3-stable_mono_win64'
         $godotExe = 'Godot_v4.6.3-stable_mono_win64_console.exe'
