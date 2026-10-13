@@ -42,6 +42,7 @@ public sealed class ZhanmoSourceData
     public bool IsShanbeng { get; }
     public bool IsFengmo { get; }
     public bool IsDaxumi { get; }
+    public bool IsShiduren { get; }
     public int CastOffsetMilliseconds { get; }
     public Shixue.ShixuePresentationProfile? Presentation { get; }
     public double SourceKeyExtent { get; }
@@ -113,6 +114,31 @@ public sealed class ZhanmoSourceData
         Tracks = curves.Tracks; OriginalClipSettings = curves.OriginalClipSettings;
     }
 
+    // GS2429 only: original 136 curves preserved in JSON; exactly 8 non-skeleton mesh
+    // channels remain explicitly unbound, as on the original merged SkeletonObj.
+    internal static ZhanmoSourceData ParseShiduren(byte[] bytes)
+    {
+        if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("shiduren_profile_bytes");
+        using var doc = JsonDocument.Parse(bytes);
+        return new ZhanmoSourceData(doc.RootElement, new Shiduren.ShidurenPresentationProfile());
+    }
+    private ZhanmoSourceData(JsonElement root, Shiduren.ShidurenPresentationProfile profile)
+    {
+        profile.Validate(root);
+        IsShiduren = true; CastOffsetMilliseconds = 600;
+        SourceKeyExtent = PlaybackDurationSeconds = 1.5000001;
+        AppearanceId = 1011; UnitySizeId = 1; Gender = "male";
+        ClipName = "skill_5d_01_m1"; ModelPath = MaleModelPath; SkeletonName = "skeleton_m1";
+        OriginalClipSettings = root.GetProperty("OriginalClipSettings").Clone();
+        Tracks = root.GetProperty("Tracks").EnumerateArray()
+            .Where(t => !t.GetProperty("Path").GetString()!.StartsWith("mod_m1_1004_", StringComparison.Ordinal))
+            .Select(ReadTrack).ToArray();
+        if (Tracks.Count != 128 || Tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != 128 ||
+            Tracks.Select(t => t.Path).Distinct().Count() != 46 ||
+            Tracks.Sum(t => t.Original.GetProperty("Keys").GetArrayLength()) != 2297)
+            throw new InvalidDataException("shiduren_exact_skeleton_tracks");
+    }
+
     private Track ReadTrack(JsonElement value)
     {
         string path = value.GetProperty("Path").GetString() ?? "", kind = value.GetProperty("Kind").GetString() ?? "";
@@ -126,7 +152,7 @@ public sealed class ZhanmoSourceData
         var components = Enumerable.Range(0, dimensions).Select(i => new UnitySourceCurve(keys.Select(k =>
             new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble(),
                 k[4].GetInt32(), k[5][i].GetDouble(), k[6][i].GetDouble())),
-                maximumKeyTime: IsRanmu || IsTumo || IsYangyan || IsShanbeng || IsFengmo || IsDaxumi ? SourceKeyExtent : 1.00001)).ToArray();
+                maximumKeyTime: IsShiduren || IsRanmu || IsTumo || IsYangyan || IsShanbeng || IsFengmo || IsDaxumi ? SourceKeyExtent : 1.00001)).ToArray();
         return new Track(path, kind, components, value.Clone());
     }
 

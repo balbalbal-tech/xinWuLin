@@ -1,0 +1,203 @@
+{
+  "rank": 2,
+  "gsId": 2429,
+  "name": "尸毒刃",
+  "sourceClientSkillId": 11019,
+  "originalLevelId": 11019,
+  "originalCastId": 11019,
+  "originalCastName": "尸毒刃",
+  "joinKind": "existing explicit GS/client root display identity; original client level-to-cast relation; NOT original GS network equivalence",
+  "priorityReason": "No direct root FX, sound or missile row. Basic UI route. New exact clip required.",
+  "sourceStatus": "m1_128_skeleton_tracks_closed_8_original_mesh_tracks_unbound",
+  "originalUi": {
+    "studyId": 898,
+    "career": 8,
+    "fence": 98,
+    "page": "basic",
+    "basicZeroBasedRow": 1,
+    "sourceReachabilityOnly": true
+  },
+  "gsAdmission": {
+    "type": 1,
+    "targetType": 2,
+    "damageType": 0,
+    "range": 144,
+    "weaponMask": 128,
+    "currentExecutorWeaponTypes": [
+      7
+    ],
+    "derivedIds": [
+      2432
+    ]
+  },
+  "originalCastFields": {
+    "id": 11019,
+    "castName": "尸毒刃",
+    "casterType": 0,
+    "animIdChant": "skill_5d_01",
+    "animIdGo": null,
+    "sfxReady": null,
+    "sfxGo": null,
+    "sfxMissile": null,
+    "sfxMissileSpeed": 0,
+    "sfxMissileType": 0,
+    "sfxMissileHit": null,
+    "targetType": 0,
+    "readyTime": 0,
+    "chantTime": 0,
+    "channelTime": 0,
+    "goTime": 1566,
+    "soundGo": null,
+    "missileSoundGo": null,
+    "spellHintType": 0,
+    "spellHintRange": 0,
+    "spellHintSfx": null,
+    "spellHurtSfx": null,
+    "spellSoundCatalog": null,
+    "spellNameSfx": null,
+    "UiSfxMisse": null,
+    "UiSfxAction": null,
+    "UiSpecial": null,
+    "UiXianJin": null,
+    "shadowSign": 0,
+    "ProgressStage": 0
+  },
+  "stage": {
+    "order": [
+      "Chant",
+      "Channel",
+      "Cast",
+      "Cleanup"
+    ],
+    "durationsMs": [
+      0,
+      600,
+      666,
+      0
+    ],
+    "channelOffsetMs": 0,
+    "castOffsetMs": 600,
+    "cleanupOffsetMs": 1266,
+    "nominalEndMs": 1266,
+    "autoCastGoTimeMsSeparate": 1566,
+    "runtimeLuaOrNetworkOverridesVerified": false
+  },
+  "animationVariants": {
+    "m1": {
+      "sourcePath": "Assets/Resources/skill_5d_01_m1.anim",
+      "gitBlob": "bc96db32fbf88810eaffe9c617c706933bc60e1c",
+      "bytes": 1061245,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": true,
+      "skeletonClosureVerified": false,
+      "sha256": "d9485ca5765aec1c7aa20ab60c76b42a7719b1bc2effa6ef18cde3e8b600821a",
+      "tracks": 136,
+      "paths": 50,
+      "boundTracks": 128,
+      "unboundTracks": 8,
+      "originalKeys": 2313,
+      "keyExtentSeconds": 1.5000001,
+      "serializedStopSeconds": 1,
+      "modelSha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa"
+    },
+    "m2": {
+      "sourcePath": "Assets/Resources/skill_5d_01_m2.anim",
+      "gitBlob": "e068fdf6b5e524e292ebaa26ab2962e71bba6da2",
+      "bytes": 798659,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": false,
+      "skeletonClosureVerified": false
+    },
+    "w1": {
+      "sourcePath": "Assets/Resources/skill_5d_01_w1.anim",
+      "gitBlob": "970f506889f17d6e7dec16b515e7ea8b2b56c5e1",
+      "bytes": 1100143,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": false,
+      "skeletonClosureVerified": false
+    },
+    "w2": {
+      "sourcePath": "Assets/Resources/skill_5d_01_w2.anim",
+      "gitBlob": "631f727acc9f571c4dba86cdc9231ca4cec40ff2",
+      "bytes": 705105,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": false,
+      "skeletonClosureVerified": false
+    }
+  },
+  "channelAudio": null,
+  "hitAudio": null,
+  "readyGoHitEffectMeshDependency": "none referenced by root cast/effect/missile tables; does not prove downstream Lua/script gameplay or inherited effects",
+  "originalEffectCues": [
+    {
+      "effectId": 20,
+      "stage": "Cast",
+      "defaultStageStartMs": 600,
+      "delayMs": 0,
+      "type": 2,
+      "args": "1,",
+      "sfx": null,
+      "isMissile": false
+    }
+  ],
+  "originalMissileRows": [],
+  "scopeToImplement": [
+    "Chant animation"
+  ],
+  "integrationBoundaries": [
+    "Original rectangle/sector selection and GS derived2432 remain outside the single-target proxy.",
+    "Original auto cast goTime1566ms differs from stage total1266ms; do not use goTime as automatic lifecycle length."
+  ],
+  "verification": {
+    "offlineTableDecoded": true,
+    "rawCurveAndSkeletonRechecked": false,
+    "newRuntimeAdapterImplemented": false,
+    "nativeRun": false,
+    "actualUiTcpRun": false,
+    "pixelsReviewed": false,
+    "audibilityReviewed": false,
+    "wholeOriginalGameplayRestored": false
+  },
+  "initialBodyExistingGltfClipAbsent": true,
+  "sourceBoundary": "Original FashionComponet loads body part assets without instantiation, merges shared meshes into SkeletonObj; AnimationComponent plays SkeletonObj Animation. Original skeleton and reconstructed1011 lack four mod_m1_1004_* mesh transforms. Preserve all136 source tracks; bind128 skeleton tracks only. Never transplant the180degree pants rotation to other equipment.",
+  "playbackTreeEvidence": {
+    "models": [
+      {
+        "path": "original/mod_m1_1010_0.prefab",
+        "blob": "7e70bb5c323e9d4b0b02d20794d763ac9c7e5abb",
+        "absent1004": true
+      },
+      {
+        "path": "original/mod_m1_1010_1.prefab",
+        "blob": "1be1df5602a7654ec927c2a6ba10b94242fc1bcf",
+        "absent1004": true
+      },
+      {
+        "path": "original/mod_m1_1010_2.prefab",
+        "blob": "88c3ea2967d5be9e2ed17c9ceed0fa884a4954e5",
+        "absent1004": true
+      },
+      {
+        "path": "original/mod_m1_1010_3.prefab",
+        "blob": "7b00d85286a8f0f5dfc685be167ad53b203d41c7",
+        "absent1004": true
+      },
+      {
+        "path": "audit-basic-2458-20261012/original/skeleton_m1.prefab",
+        "blob": "69852c0877f796f22f9ab085cc84516752f75243",
+        "absent1004": true
+      }
+    ],
+    "fashionCode": "original/FashionComponet.cs",
+    "fashionBlob": "c468805685acb55a4adebc0e884b287ced580d1d",
+    "fashionLines": "45-95,249-269,369-410,466-524",
+    "animationCode": "skill-visual-event-recovery-20261012/original/AnimationComponent.cs:168",
+    "bodySelection": "skill-visual-event-recovery-20261012/original/SpellExhibitionMgr.cs:281-309",
+    "modelMeshNames": [
+      "mod_m1_1010_0_mesh",
+      "mod_m1_1010_1_mesh",
+      "mod_m1_1010_2_mesh",
+      "mod_m1_1010_3_mesh"
+    ]
+  }
+}
