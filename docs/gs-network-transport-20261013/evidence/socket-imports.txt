@@ -1,0 +1,5 @@
+ELF PLT and dynamic relocation evidence (readelf/objdump):
+0x44afc8: ff25ba36a401 -> GOT 0x1e8e688, R_X86_64_JUMP_SLOT setsockopt@GLIBC_2.2.5
+0x44b118: ff251236a401 -> GOT 0x1e8e730, R_X86_64_JUMP_SLOT close@GLIBC_2.2.5
+Linux asm-generic/socket.h: SOL_SOCKET=1; SO_LINGER=13.
+0x4a7091 initializes l_onoff=1; 0x4a7098 initializes l_linger=0; 0x4a70bb calls setsockopt with optlen=8; 0x4a70c5 calls close.

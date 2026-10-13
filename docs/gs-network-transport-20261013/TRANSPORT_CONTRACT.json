@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "binary": "SO2GameSvrD.unpacked.elf",
+    "format": "ELF64 little-endian x86-64",
+    "unpackedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "scope": "This exact unpacked binary; not a statement about every original release."
+  },
+  "status": "static_contract_frozen_phase_01",
+  "verifiedAt": "2026-10-13",
+  "playerListener": {
+    "status": "proven_for_observed_initialization_chain",
+    "chain": [
+      "0x485fd8",
+      "0x4ab2f8",
+      "0x4ab78a",
+      "0x4ab4e6",
+      "0x4aa182",
+      "0x4aa2ca"
+    ],
+    "receiveCapacityBytes": 8192,
+    "requestedSocketSendBufferBytes": 1048576,
+    "payloadCodecMode": 0,
+    "identifyMode": 2,
+    "identifyDirection": "client_to_server_only",
+    "initialFrameLengthBytes": 4,
+    "lengthMutationCaveat": "Virtual +0x68 can select a different length width. No mutation found on the captured player acceptance/registration chain; unexamined callers or runtime mutation remain unknown."
+  },
+  "framing": {
+    "status": "proven",
+    "byteOrder": "little",
+    "lengthIncludesHeader": true,
+    "supportedLengthBytes": [
+      2,
+      4
+    ],
+    "effectiveHeaderBytes": "lengthBytes + (identify callback for direction present ? 1 : 0)",
+    "normalObservedPlayerServerToClientHeaderBytes": 4,
+    "normalObservedPlayerClientToServerHeaderBytes": 5,
+    "payload": "one transport body; outgoing body may aggregate multiple application messages",
+    "outgoingPayloadLimitCheckBytes": 262144,
+    "inboundPlayerMaxTotalFrameBytes": 8192,
+    "inboundPlayerMaxPayloadBytesAtInitialMode": 8187,
+    "minimumTotalLength": "strictly greater than effective header in async receiver",
+    "evidence": [
+      "0x4aa6cc",
+      "0x4aab84",
+      "0x4a82d6",
+      "0x4a85aa"
+    ],
+    "warning": "Generic LE16 sender casts total length to 16 bits but only checks payload <= 262144. Do not copy this missing width-specific limit into a reconstruction."
+  },
+  "reassembly": {
+    "status": "proven",
+    "function": "0x4aab84",
+    "bufferFields": {
+      "data": "+0x68",
+      "readOffset": "+0x70",
+      "writeOffset": "+0x74",
+      "capacity": "+0x60"
+    },
+    "behavior": [
+      "Wait for complete effective header before reading total length.",
+      "Validate headerBytes < totalLength <= capacity.",
+      "Wait for complete frame; append recv results and preserve incomplete bytes across EAGAIN.",
+      "Compact unread suffix with memmove when tail reaches capacity.",
+      "Copy exactly one payload into returned buffer and advance readOffset; retain later coalesced frames for subsequent calls.",
+      "Validate Identify before optional payload decoder."
+    ],
+    "returns": {
+      "1": "one decoded payload available",
+      "-2": "EAGAIN/EWOULDBLOCK; no full frame available",
+      "-3": "Identify mismatch",
+      "-1": "EOF, malformed length, allocation/decoder failure, or non-retriable transport failure in observed paths"
+    },
+    "evidence": [
+      "0x4aac96..0x4aade8",
+      "0x4aae06..0x4aaf2c",
+      "0x4aaf87..0x4ab21e",
+      "0x4a7043",
+      "0x4a7059"
+    ]
+  },
+  "payloadCodec": {
+    "status": "proven_for_exact_source_only",
+    "selectedMode": 0,
+    "selectedEncode": "KSG_EncodeBuf@0x4ad166",
+    "selectedDecode": "KSG_DecodeBuf@0x4ad130",
+    "observedEffect": "Both selected functions leave payload/key unchanged and return input length in RAX; their five-byte transform call positions are NOPs. Nonempty payload therefore passes the caller success check.",
+    "nopWitnesses": [
+      "0x4ad15f:9090909090",
+      "0x4ad195:9090909090"
+    ],
+    "otherSupportedModes": {
+      "-1": "no callbacks",
+      "0": "KSG_EncodeBuf/KSG_DecodeBuf",
+      "1": "Encrypt/Decrypt",
+      "2": "KSG_EncodeBufSimple/KSG_DecodeBufSimple",
+      "3": "KSG_EncodeDynamic/KSG_DecodeDynamic"
+    },
+    "compression": "No compression stage is present on the captured selected player send/receive chain; binary-wide or application-level compression is not excluded.",
+    "warning": "Do not label this exact artifact as an unmodified encrypted retail protocol. Why the calls are NOPs is unknown."
+  },
+  "identify": {
+    "status": "proven",
+    "generate": "0x4ad30c",
+    "verify": "0x4ad3a6",
+    "formula": "x = (key * 53 + 5) & 255; identify = (x ^ (-3*x - 99)) & 255",
+    "keyAdvance": "key = (key * 0x0098920d + 0x08088405) & 0xffffffff",
+    "verifyReturn": {
+      "0": "matches; advance key",
+      "1": "null argument",
+      "2": "mismatch; do not advance key"
+    },
+    "wirePlacement": "immediately after length word/dword",
+    "securityNote": "Rolling one-byte identification, not a cryptographic MAC."
+  },
+  "initialHandshake": {
+    "status": "proven_for_mode_0",
+    "build": "0x4a75cb",
+    "send": "0x4a77fe",
+    "totalBytes": 44,
+    "lengthBytes": 2,
+    "lengthLE": 44,
+    "bodyBytes": 42,
+    "bodyFields": [
+      {
+        "offset": 0,
+        "bytes": 1,
+        "value": 32
+      },
+      {
+        "offset": 1,
+        "bytes": 1,
+        "value": 0
+      },
+      {
+        "offset": 8,
+        "bytes": 4,
+        "value": "obfuscated server receive seed, LE32"
+      },
+      {
+        "offset": 17,
+        "bytes": 4,
+        "value": "obfuscated server send seed, LE32"
+      }
+    ],
+    "seedObfuscation": "swapOuter(k) = ((k >> 24) | (k << 24) | (k & 0x00ffff00)) & 0xffffffff; stored = (((~swapOuter(k) + 0x2e6d2399) & 0xffffffff) ^ 0x2e6d23cf)",
+    "unknownBytes": "All other body offsets are not assigned by this builder. Do not assert zero padding without allocator validation.",
+    "boundary": "Handshake precedes Async stream setup and uses LE16 length even though ordinary accepted stream begins in LE32 mode. Handshake opcode 0x20 is context-distinct from application ping."
+  },
+  "heartbeat": {
+    "status": "proven",
+    "dispatch": "0x486aae..0x486ad2",
+    "handler": "0x487eb6",
+    "request": {
+      "direction": "client_to_server",
+      "applicationBytes": 5,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "value": 32
+        },
+        {
+          "offset": 1,
+          "bytes": 4,
+          "meaning": "opaque echoed DWORD; timestamp interpretation not established"
+        }
+      ]
+    },
+    "response": {
+      "direction": "server_to_client",
+      "applicationBytes": 9,
+      "fields": [
+        {
+          "offset": 0,
+          "bytes": 1,
+          "value": 32
+        },
+        {
+          "offset": 1,
+          "bytes": 4,
+          "meaning": "byte-for-byte echoed request DWORD"
+        },
+        {
+          "offset": 5,
+          "bytes": 4,
+          "value": 0
+        }
+      ]
+    },
+    "eligibility": "Response and keepalive update require attached player index in 1..1799 on the observed branch. Correct-size request otherwise returns success without response.",
+    "lastPingUpdate": "0x49bd7a writes time(NULL) to connection+0x40 and current engine frame to +0x38.",
+    "timeout": {
+      "function": "0x453f28",
+      "condition": "PlayerPlaying(3), attached player index 1..1799, signed(currentFrame-lastPingFrame)>2160",
+      "scan": "One connection slot selected by currentFrame % maxConnections per call.",
+      "seconds": "unknown; tick-to-seconds conversion not established here",
+      "consequence": "If connection counter +0x50 <= 0: mark +0x58=1, invoke disconnect. Otherwise log missing-disconnection and reset connection counters."
+    },
+    "invalidRequestLength": "Mark connection+0x58=1 and disconnect through 0x4863e4.",
+    "evidence": [
+      "0x487eb6",
+      "0x49bd7a",
+      "0x49bb12",
+      "0x453f28"
+    ]
+  },
+  "flush": {
+    "status": "proven",
+    "applicationAggregation": [
+      "0x485df4",
+      "0x49b88e",
+      "0x4a6906"
+    ],
+    "trigger": [
+      "buffer insufficient: 0x4a6a76",
+      "explicit one/all connection flush: 0x48643c -> 0x49b95e",
+      "periodic odd-frame all-connection flush: 0x453e10..0x453e2b",
+      "login completion already evidenced upstream: 0x488b38"
+    ],
+    "send": "0x4a6c74 resizes aggregate to tail-start and calls stream virtual +0x28; resets tail only on return == 1.",
+    "allConnections": "Negative or out-of-range index to 0x49b95e iterates all non-null connections. All-mode ignores individual flush return values.",
+    "partialWrite": "0x4aa6cc loops send, advances data pointer by bytes sent, and decrements remaining count. EINTR retries; EAGAIN handling has configured retry count with 10-unit sleep, initially zero. Does not maintain a separate durable unsent suffix queue.",
+    "warning": "If failure occurs after a partial socket send, the aggregate is not reset. Blindly re-flushing the full buffer can duplicate a prefix; use safe bounded backpressure/retry design in new implementation."
+  },
+  "disconnect": {
+    "status": "proven",
+    "generic": "0x4863e4 -> 0x49c00e detaches connection, logs state, resets aggregate/counters and returns stream; caller releases virtual +0x10.",
+    "receiveFailure": "0x48645e: -2 ends current drain; -1 calls disconnect; -3 sends application bytes 32 20 00 00 00 00, explicitly flushes, then disconnects.",
+    "invalidApplicationOpcode": "0x486894 disconnects when protocol validator 0x67b834 rejects the application body; invalid-protocol log at 0x486a4d, disconnect at 0x486a73.",
+    "socketFinalRelease": "Async virtual +0x10 at 0x4aa144 decrements reference count; final release 0x4aa62c invokes 0x4aa50e, whose close helper is 0x4a7086. Not runtime-tested.",
+    "semanticsBoundary": "Normal disconnect does not prove all gameplay cleanup/save/transfer behavior; those branches call application handlers outside this transport contract.",
+    "closePolicy": {
+      "function": "0x4a7086",
+      "operation": "setsockopt(fd, SOL_SOCKET=1, SO_LINGER=13, {l_onoff:1,l_linger:0}, 8), then close(fd)",
+      "setsockoptResultChecked": false,
+      "interpretation": "Requests abortive close; actual result is not runtime-verified. Explicit flush before close does not prove peer received queued notice bytes."
+    }
+  },
+  "unknowns": [
+    "Runtime wire capture or successful interoperability with an original client has not been performed.",
+    "All alternate codec algorithms and why mode-0 calls were replaced by NOPs.",
+    "Any later virtual frame-width mutation beyond the captured player acceptance chain.",
+    "Client-side heartbeat schedule and exact meaning of its echoed DWORD.",
+    "Seconds per engine frame, timeout scheduling jitter, and all transfer/login-state timeout policies.",
+    "Compression in unrelated application protocols or other endpoints.",
+    "Full 42-byte handshake filler contents without allocator analysis."
+  ],
+  "validation": "Run python3 verify_evidence.py /path/to/SO2GameSvrD.unpacked.elf. Verifies source SHA256, each selected code-range SHA256, vtables/switch bytes, and instruction witnesses. This never executes the old binary."
+}

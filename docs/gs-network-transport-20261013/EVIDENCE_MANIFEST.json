@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "mode": "static byte verification only; never execute the source binary",
+  "source": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "binary": "SO2GameSvrD.unpacked.elf",
+    "format": "ELF64 little-endian x86-64",
+    "unpackedSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "scope": "This exact unpacked binary; not a statement about every original release."
+  },
+  "functions": [
+    {
+      "start": "0x453868",
+      "endExclusive": "0x453f28",
+      "codeSha256": "634ac7c933362cc2a085eaca5e67ae67dd9ee8785295e246d88af6095c825c21",
+      "disassembly": "evidence/453868.asm"
+    },
+    {
+      "start": "0x453f28",
+      "endExclusive": "0x454149",
+      "codeSha256": "8d9ad171e5b5512e6dd6e0c42d609d97e3be2af84d37f2979b8247f918b45250",
+      "disassembly": "evidence/453f28.asm"
+    },
+    {
+      "start": "0x4772f6",
+      "endExclusive": "0x477307",
+      "codeSha256": "be0aca5d41f829c82f7fa67f3b5006a14a97b14d4780ef1d7147509d134c2abe",
+      "disassembly": "evidence/4772f6.asm"
+    },
+    {
+      "start": "0x485fd8",
+      "endExclusive": "0x4862f1",
+      "codeSha256": "0547f8bf037c175d33b7fca360d781cfa218022d12a106b0869761025e8feb31",
+      "disassembly": "evidence/485fd8.asm"
+    },
+    {
+      "start": "0x4863e4",
+      "endExclusive": "0x48643c",
+      "codeSha256": "07c3bd794e45d517eb61f019eb87525c8d2cbfa7c2ad036440ebc07e94f3e188",
+      "disassembly": "evidence/4863e4.asm"
+    },
+    {
+      "start": "0x48645e",
+      "endExclusive": "0x486893",
+      "codeSha256": "24fc059d33365f71bfcca79ce13553a8d26215e59bbd5807ac0293586e65b6fc",
+      "disassembly": "evidence/48645e.asm"
+    },
+    {
+      "start": "0x486894",
+      "endExclusive": "0x4874d5",
+      "codeSha256": "f98cbfd4c1f65d50e8e83aec9722cd43db8b374ca9ce57480b94cb569832da0b",
+      "disassembly": "evidence/486894.asm"
+    },
+    {
+      "start": "0x487eb6",
+      "endExclusive": "0x488068",
+      "codeSha256": "d8f0f7f6955ce25e24c77ecb4cf42b914f15f79b0f378fce2abf477d3b2efbb6",
+      "disassembly": "evidence/487eb6.asm"
+    },
+    {
+      "start": "0x49b88e",
+      "endExclusive": "0x49b95e",
+      "codeSha256": "5a64609042ba31ac5bd76ef17bb53b0d235267dda26f6dc039b476c56df0797e",
+      "disassembly": "evidence/49b88e.asm"
+    },
+    {
+      "start": "0x49b95e",
+      "endExclusive": "0x49bab5",
+      "codeSha256": "75746dc42f532c88c596bb5289c84d6a8bff3a88e68c5c86bcc384b8aaf93f7b",
+      "disassembly": "evidence/49b95e.asm"
+    },
+    {
+      "start": "0x49bb12",
+      "endExclusive": "0x49bb40",
+      "codeSha256": "936bd37c470fddffb31c35fceb977613faf906662225a6a2fa26108e5b304b99",
+      "disassembly": "evidence/49bb12.asm"
+    },
+    {
+      "start": "0x49bce0",
+      "endExclusive": "0x49bd13",
+      "codeSha256": "6fdda6b379961c27946a38c86821f2278e07f95659816f8261af78abfb2f622f",
+      "disassembly": "evidence/49bce0.asm"
+    },
+    {
+      "start": "0x49bd7a",
+      "endExclusive": "0x49bde8",
+      "codeSha256": "021c1a3ece65ea3117b5d05aed2a9e0e1fe6a93d7098836a50dd849d86d2b6c6",
+      "disassembly": "evidence/49bd7a.asm"
+    },
+    {
+      "start": "0x49c00e",
+      "endExclusive": "0x49c281",
+      "codeSha256": "b59aa92325ffbb9bd87e60e7cd2cbff2f25d225d1c82db0c5c14e35386e61180",
+      "disassembly": "evidence/49c00e.asm"
+    },
+    {
+      "start": "0x49c282",
+      "endExclusive": "0x49c551",
+      "codeSha256": "e8017e272fb6cf9566614f86e65841eb449bf74ac1cd512db0cef7d94ffd5c88",
+      "disassembly": "evidence/49c282.asm"
+    },
+    {
+      "start": "0x4a6906",
+      "endExclusive": "0x4a6c74",
+      "codeSha256": "50cdb811db20d4b7cb5b7fa2d81a1bd845700a14b654fe545cab6df556057149",
+      "disassembly": "evidence/4a6906.asm"
+    },
+    {
+      "start": "0x4a6c74",
+      "endExclusive": "0x4a6d4d",
+      "codeSha256": "cd6ed6e666efe49333c8314d8f0e70f55cc042de15aaf75e3454f78b68ea5aee",
+      "disassembly": "evidence/4a6c74.asm"
+    },
+    {
+      "start": "0x4a6d4e",
+      "endExclusive": "0x4a6db9",
+      "codeSha256": "0868baab0e459859188526286eef1cc59c6afe45e63c57626705017399d583c3",
+      "disassembly": "evidence/4a6d4e.asm"
+    },
+    {
+      "start": "0x4a7043",
+      "endExclusive": "0x4a7059",
+      "codeSha256": "881fd87d22649bf47df0f4ce692d1789d13915c9beb51980708dbbc2c604b5e9",
+      "disassembly": "evidence/4a7043.asm"
+    },
+    {
+      "start": "0x4a7059",
+      "endExclusive": "0x4a7086",
+      "codeSha256": "bc8c0a6170a9613f1459971857e2a3c31c42d36ef7245f0860cddcfcc5b53c6c",
+      "disassembly": "evidence/4a7059.asm"
+    },
+    {
+      "start": "0x4a7244",
+      "endExclusive": "0x4a73f6",
+      "codeSha256": "c91200712dd091ca5eb6a23918a23afc6315d0c138a4d642b8c78159e03725d7",
+      "disassembly": "evidence/4a7244.asm"
+    },
+    {
+      "start": "0x4a73f6",
+      "endExclusive": "0x4a74fb",
+      "codeSha256": "5d5e1ce4fe64817797eb4e60d286c4132ddde487c3be9d83df133095a6c9b291",
+      "disassembly": "evidence/4a73f6.asm"
+    },
+    {
+      "start": "0x4a74fb",
+      "endExclusive": "0x4a75cb",
+      "codeSha256": "c1c389d2464173346509025439f22e71618257860773f957e4fb5000f746ea3e",
+      "disassembly": "evidence/4a74fb.asm"
+    },
+    {
+      "start": "0x4a75cb",
+      "endExclusive": "0x4a77fe",
+      "codeSha256": "a01fd08353c2ff4bba26881b14840d995cf674576da8a0f8faccd068d2b26505",
+      "disassembly": "evidence/4a75cb.asm"
+    },
+    {
+      "start": "0x4a77fe",
+      "endExclusive": "0x4a793c",
+      "codeSha256": "2a3a18ca1bad69f42f53acbb713519cea33ee052a5d3cdb70042ffc96e40ddae",
+      "disassembly": "evidence/4a77fe.asm"
+    },
+    {
+      "start": "0x4a82d6",
+      "endExclusive": "0x4a8581",
+      "codeSha256": "9fea43e87eee208a99a99ecfa1de51c79b81dbe63569d66ab9586cd1a3422624",
+      "disassembly": "evidence/4a82d6.asm"
+    },
+    {
+      "start": "0x4a85aa",
+      "endExclusive": "0x4a8960",
+      "codeSha256": "1177616e085fe6bab694354e4a957f8840cdaf5eeca6df44ea17ecdbf78adf1c",
+      "disassembly": "evidence/4a85aa.asm"
+    },
+    {
+      "start": "0x4aa182",
+      "endExclusive": "0x4aa2ad",
+      "codeSha256": "21ddd105c779673d4636016a3075736744daf57092ed5822534b54b09af00e6b",
+      "disassembly": "evidence/4aa182.asm"
+    },
+    {
+      "start": "0x4aa2ca",
+      "endExclusive": "0x4aa50e",
+      "codeSha256": "873933af8f4f5a7c9abfa4f3e5090d66dc9c87e069f59a31c829642e47171fb6",
+      "disassembly": "evidence/4aa2ca.asm"
+    },
+    {
+      "start": "0x4aa50e",
+      "endExclusive": "0x4aa62b",
+      "codeSha256": "10c660ab2c1fe3fe8a12dd278e8a1958bd9a39d6ff0c3f6a5a93690206c9de62",
+      "disassembly": "evidence/4aa50e.asm"
+    },
+    {
+      "start": "0x4aa6cc",
+      "endExclusive": "0x4aab83",
+      "codeSha256": "b62603b2bc30b59c5f88d9c0dd3788d46c10deb921e9713650dd78746ac78349",
+      "disassembly": "evidence/4aa6cc.asm"
+    },
+    {
+      "start": "0x4aab84",
+      "endExclusive": "0x4ab22f",
+      "codeSha256": "8c6f3a1a4f074aa3b6024807f5332bb2676b3c1b5073c474e917fec431a81b0d",
+      "disassembly": "evidence/4aab84.asm"
+    },
+    {
+      "start": "0x4ab2f8",
+      "endExclusive": "0x4ab471",
+      "codeSha256": "3eaa290347399be4bd01ecf439bb6f19bd9c999c9dfb4fc6150569d249f30708",
+      "disassembly": "evidence/4ab2f8.asm"
+    },
+    {
+      "start": "0x4ab4e6",
+      "endExclusive": "0x4ab78a",
+      "codeSha256": "15ff8731f9c2c64f5dcf860220c2078fadc38ac05eae14805f0d7dd25a51dde0",
+      "disassembly": "evidence/4ab4e6.asm"
+    },
+    {
+      "start": "0x4ab78a",
+      "endExclusive": "0x4ab9ce",
+      "codeSha256": "a681f5a179dcae798d6d4f84e43daa502abea8bec231aa04ac3581ff9084bd5f",
+      "disassembly": "evidence/4ab78a.asm"
+    },
+    {
+      "start": "0x4abcb2",
+      "endExclusive": "0x4abce9",
+      "codeSha256": "afec3642dc464daaedce696d6e762ce743de74d874ea34b5c3eb0af77368f34b",
+      "disassembly": "evidence/4abcb2.asm"
+    },
+    {
+      "start": "0x4ac070",
+      "endExclusive": "0x4ac08d",
+      "codeSha256": "678755f950413f86eef3a0e3a026263d28334f1aea5af40abbd3a602f9c0f8ed",
+      "disassembly": "evidence/4ac070.asm"
+    },
+    {
+      "start": "0x4ad130",
+      "endExclusive": "0x4ad166",
+      "codeSha256": "1d4d3d0c49f26bd15afc4d11e1b842295e9ab244dcd8d7a59ca33dc114d07373",
+      "disassembly": "evidence/4ad130.asm"
+    },
+    {
+      "start": "0x4ad166",
+      "endExclusive": "0x4ad19c",
+      "codeSha256": "1d4d3d0c49f26bd15afc4d11e1b842295e9ab244dcd8d7a59ca33dc114d07373",
+      "disassembly": "evidence/4ad166.asm"
+    },
+    {
+      "start": "0x4ad30c",
+      "endExclusive": "0x4ad3a6",
+      "codeSha256": "363fbb03db4fab6f30f6d5c30e74c59b7883fbf29cb3bc39d79516e20b34b18a",
+      "disassembly": "evidence/4ad30c.asm"
+    },
+    {
+      "start": "0x4ad3a6",
+      "endExclusive": "0x4ad44b",
+      "codeSha256": "64e6a40114b40b842a75f8d001adc02468e49f10b02c4defa95d537d83fe8eaf",
+      "disassembly": "evidence/4ad3a6.asm"
+    },
+    {
+      "start": "0x4aa144",
+      "endExclusive": "0x4aa181",
+      "codeSha256": "6129ce0822aef65ad0d0e1947056c51c2c2df9c494dd5eaeb100d122a47646a9",
+      "disassembly": "evidence/4aa144.asm"
+    },
+    {
+      "start": "0x4aa62c",
+      "endExclusive": "0x4aa67b",
+      "codeSha256": "efe3a6df92870e47c931a33b9fc0ed533941a15e70a62456e6ad78541684aeff",
+      "disassembly": "evidence/4aa62c.asm"
+    },
+    {
+      "start": "0x4a7086",
+      "endExclusive": "0x4a70cc",
+      "codeSha256": "98f3314b8f7e8a6f09e26af9b25d7b7732cf52a1712f87e8c0190f774ec6ab61",
+      "disassembly": "evidence/4a7086.asm"
+    }
+  ],
+  "byteWitnesses": [
+    {
+      "address": "0x486086",
+      "hex": "c744240802000000",
+      "meaning": "Player acceptor Identify mode 2"
+    },
+    {
+      "address": "0x48608e",
+      "hex": "c7042400000000",
+      "meaning": "Player payload codec mode 0"
+    },
+    {
+      "address": "0x48609b",
+      "hex": "41b800200000",
+      "meaning": "Player receive capacity 8192"
+    },
+    {
+      "address": "0x4aa2a0",
+      "hex": "48c7809000000004000000",
+      "meaning": "Async frame-length width defaults to four"
+    },
+    {
+      "address": "0x4aa8c5",
+      "hex": "8910",
+      "meaning": "Write LE32 total frame length"
+    },
+    {
+      "address": "0x4aa92d",
+      "hex": "668910",
+      "meaning": "Alternate LE16 frame length"
+    },
+    {
+      "address": "0x4aad1e",
+      "hex": "0fb700",
+      "meaning": "Read alternate LE16 frame length"
+    },
+    {
+      "address": "0x4aaceb",
+      "hex": "8b00",
+      "meaning": "Read LE32 frame length"
+    },
+    {
+      "address": "0x4aad65",
+      "hex": "7236",
+      "meaning": "Require total length strictly greater than effective header"
+    },
+    {
+      "address": "0x4aadaa",
+      "hex": "7336",
+      "meaning": "Require total length no larger than receive capacity"
+    },
+    {
+      "address": "0x4aaf06",
+      "hex": "c745b8feffffff",
+      "meaning": "Would-block returns -2"
+    },
+    {
+      "address": "0x4ab0d8",
+      "hex": "c745b8fdffffff",
+      "meaning": "Identify error returns -3"
+    },
+    {
+      "address": "0x4ad15f",
+      "hex": "9090909090",
+      "meaning": "DecodeBuf transform call absent: five NOPs"
+    },
+    {
+      "address": "0x4ad195",
+      "hex": "9090909090",
+      "meaning": "EncodeBuf transform call absent: five NOPs"
+    },
+    {
+      "address": "0x4a78da",
+      "hex": "668910",
+      "meaning": "Handshake uses LE16 total length"
+    },
+    {
+      "address": "0x4a7662",
+      "hex": "bf2a000000",
+      "meaning": "Mode 0 handshake body is 42 bytes"
+    },
+    {
+      "address": "0x487ecd",
+      "hex": "48837da005",
+      "meaning": "Ping request requires five application bytes"
+    },
+    {
+      "address": "0x487f5e",
+      "hex": "c645e020",
+      "meaning": "Ping response opcode 0x20"
+    },
+    {
+      "address": "0x487f66",
+      "hex": "8b4001",
+      "meaning": "Ping echoes input DWORD at +1"
+    },
+    {
+      "address": "0x487f6c",
+      "hex": "c745e500000000",
+      "meaning": "Ping response DWORD at +5 is zero"
+    },
+    {
+      "address": "0x487f7a",
+      "hex": "ba09000000",
+      "meaning": "Ping response is nine application bytes"
+    },
+    {
+      "address": "0x453fb2",
+      "hex": "3d70080000",
+      "meaning": "Idle threshold 2160 frame units"
+    },
+    {
+      "address": "0x453e1a",
+      "hex": "83e001",
+      "meaning": "Periodic flush on odd frame"
+    },
+    {
+      "address": "0x453e21",
+      "hex": "beffffffff",
+      "meaning": "Flush all connection sentinel -1"
+    },
+    {
+      "address": "0x486702",
+      "hex": "c645a032",
+      "meaning": "Identify-failure notice opcode 0x32"
+    },
+    {
+      "address": "0x486706",
+      "hex": "c645a120",
+      "meaning": "Identify-failure notice subtype 0x20"
+    },
+    {
+      "address": "0x48670a",
+      "hex": "c745a200000000",
+      "meaning": "Identify-failure notice zero DWORD"
+    },
+    {
+      "address": "0x49bdb2",
+      "hex": "48894340",
+      "meaning": "Save last ping time"
+    },
+    {
+      "address": "0x49bdde",
+      "hex": "894338",
+      "meaning": "Save last ping frame"
+    },
+    {
+      "address": "0x44afc8",
+      "hex": "ff25ba36a401",
+      "meaning": "setsockopt PLT to relocation-backed GOT"
+    },
+    {
+      "address": "0x44b118",
+      "hex": "ff251236a401",
+      "meaning": "close PLT to relocation-backed GOT"
+    },
+    {
+      "address": "0x4a7091",
+      "hex": "c745f001000000c745f400000000",
+      "meaning": "linger onoff=1, timeout=0"
+    }
+  ],
+  "tables": [
+    {
+      "address": "0x135cfb4",
+      "hex": "b1a414ffc3a414ffdba414fff3a414ff0ba514ff",
+      "meaning": "payload_codec_selector_relative_switch"
+    },
+    {
+      "address": "0x135cfc8",
+      "hex": "dda714ff92a614ff5da714ff92a614ff92a614ff",
+      "meaning": "handshake_builder_relative_switch"
+    },
+    {
+      "address": "0x1c20780",
+      "hex": "0000000000000000000ac20100000000e0bf4a0000000000f8bf4a000000000044a14a00000000007ca64a000000000016c04a0000000000cca64a00000000002ac04a000000000084ab4a000000000030b24a000000000098b24a00000000003ec04a00000000005ec04a00000000008ec04a000000000070c04a0000000000",
+      "meaning": "KG_AsyncSocketStream_vtable"
+    },
+    {
+      "address": "0x1c20900",
+      "hex": "0000000000000000400ac2010000000008bd4a000000000020bd4a0000000000fc814a00000000005e824a0000000000ae824a0000000000d6824a000000000082854a0000000000aa854a000000000034814a00000000009c814a00000000003ebd4a00000000005ebd4a00000000008abd4a000000000070bd4a0000000000",
+      "meaning": "KG_SocketStream_vtable"
+    },
+    {
+      "address": "0x1c20880",
+      "hex": "0000000000000000200ac201000000009cbd4a0000000000b4bd4a0000000000448a4a0000000000d2bd4a00000000001ebe4a0000000000ba8a4a00000000006abe4a0000000000768c4a0000000000b6be4a0000000000f8be4a000000000052bf4a00000000009ebf4a0000000000eabc4a0000000000fabc4a0000000000",
+      "meaning": "KG_SecuritySocketStream_vtable"
+    }
+  ]
+}
