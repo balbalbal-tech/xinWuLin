@@ -1,0 +1,857 @@
+{
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scan": "GNU objdump -d all SHF_EXECINSTR sections; direct call/jump targets parsed on decoded instruction boundaries, exact and interior targets included; LE64 and LE32 raw candidates in all file-backed PT_LOAD segments are not proof of executable references. SQLite used only as secondary index and function bounds.",
+  "decoded_instruction_lines": 3888026,
+  "targets": {
+    "0x52f1e4": {
+      "function": {
+        "start": "0x52f1e4",
+        "end": "0x52f381",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x4d914c",
+          "caller": "0x4d9010",
+          "target": "0x52f1e4",
+          "asm": "4d914c:\te8 93 60 05 00                                  \tcall   52f1e4 <_ZN15KPlayerEventManD1Ev@@Base+0x1f18e>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 0,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x52f3a2": {
+      "function": {
+        "start": "0x52f3a2",
+        "end": "0x52f74e",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x4dafa4",
+          "caller": "0x4dacd6",
+          "target": "0x52f3a2",
+          "asm": "4dafa4:\te8 f9 43 05 00                                  \tcall   52f3a2 <_ZN15KPlayerEventManD1Ev@@Base+0x1f34c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x52f211",
+          "caller": "0x52f1e4",
+          "target": "0x52f3a2",
+          "asm": "52f211:\te8 8c 01 00 00                                  \tcall   52f3a2 <_ZN15KPlayerEventManD1Ev@@Base+0x1f34c>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 0,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x52f74e": {
+      "function": {
+        "start": "0x52f74e",
+        "end": "0x52f963",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x4dc7f3",
+          "caller": "0x4dc0c2",
+          "target": "0x52f74e",
+          "asm": "4dc7f3:\te8 56 2f 05 00                                  \tcall   52f74e <_ZN15KPlayerEventManD1Ev@@Base+0x1f6f8>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 10,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x52fab2": {
+      "function": {
+        "start": "0x52fab2",
+        "end": "0x52fc68",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x664f77",
+          "caller": "0x6648f8",
+          "target": "0x52fab2",
+          "asm": "664f77:\te8 36 ab ec ff                                  \tcall   52fab2 <_ZN15KPlayerEventManD1Ev@@Base+0x1fa5c>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 0,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x4d9010": {
+      "function": {
+        "start": "0x4d9010",
+        "end": "0x4da29c",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x4bbc36",
+          "caller": "0x4bbbaa",
+          "target": "0x4d9010",
+          "asm": "4bbc36:\te8 d5 d3 01 00                                  \tcall   4d9010 <_ZN12KNpcTemplateD1Ev@@Base+0x866>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x64a137",
+          "caller": "0x64a10a",
+          "target": "0x4d9010",
+          "asm": "64a137:\te8 d4 ee e8 ff                                  \tcall   4d9010 <_ZN12KNpcTemplateD1Ev@@Base+0x866>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 47,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x4dacd6": {
+      "function": {
+        "start": "0x4dacd6",
+        "end": "0x4db5dd",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x4cb372",
+          "caller": "0x4cb2f2",
+          "target": "0x4dacd6",
+          "asm": "4cb372:\te8 5f f9 00 00                                  \tcall   4dacd6 <_ZN12KNpcTemplateD1Ev@@Base+0x252c>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 4,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x531ff6": {
+      "function": {
+        "start": "0x531ff6",
+        "end": "0x532334",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x52fd44",
+          "caller": "0x52fc68",
+          "target": "0x531ff6",
+          "asm": "52fd44:\te8 ad 22 00 00                                  \tcall   531ff6 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x728>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x52fda5",
+          "caller": "0x52fc68",
+          "target": "0x531ff6",
+          "asm": "52fda5:\te8 4c 22 00 00                                  \tcall   531ff6 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x728>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x52fdec",
+          "caller": "0x52fc68",
+          "target": "0x531ff6",
+          "asm": "52fdec:\te8 05 22 00 00                                  \tcall   531ff6 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x728>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x52fea9",
+          "caller": "0x52fc68",
+          "target": "0x531ff6",
+          "asm": "52fea9:\te8 48 21 00 00                                  \tcall   531ff6 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x728>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x52ff0e",
+          "caller": "0x52fc68",
+          "target": "0x531ff6",
+          "asm": "52ff0e:\te8 e3 20 00 00                                  \tcall   531ff6 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x728>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x52ff6f",
+          "caller": "0x52fc68",
+          "target": "0x531ff6",
+          "asm": "52ff6f:\te8 82 20 00 00                                  \tcall   531ff6 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x728>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 17,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x532334": {
+      "function": {
+        "start": "0x532334",
+        "end": "0x532849",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x53002c",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "53002c:\te8 03 23 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x53008d",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "53008d:\te8 a2 22 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5300ee",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "5300ee:\te8 41 22 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x53014f",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "53014f:\te8 e0 21 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5301b0",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "5301b0:\te8 7f 21 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530211",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "530211:\te8 1e 21 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530272",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "530272:\te8 bd 20 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5302cf",
+          "caller": "0x52ff94",
+          "target": "0x532334",
+          "asm": "5302cf:\te8 60 20 00 00                                  \tcall   532334 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xa66>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 24,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x53284a": {
+      "function": {
+        "start": "0x53284a",
+        "end": "0x5329b1",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x530373",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "530373:\te8 d2 24 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5303ba",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "5303ba:\te8 8b 24 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5303fe",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "5303fe:\te8 47 24 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530445",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "530445:\te8 00 24 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x53048c",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "53048c:\te8 b9 23 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5304f1",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "5304f1:\te8 54 23 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530556",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "530556:\te8 ef 22 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5305b7",
+          "caller": "0x5302f8",
+          "target": "0x53284a",
+          "asm": "5305b7:\te8 8e 22 00 00                                  \tcall   53284a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xf7c>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 12,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x5329b2": {
+      "function": {
+        "start": "0x5329b2",
+        "end": "0x532b2e",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x530673",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "530673:\te8 3a 23 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5306d8",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "5306d8:\te8 d5 22 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x53073d",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "53073d:\te8 70 22 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5307a2",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "5307a2:\te8 0b 22 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530807",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "530807:\te8 a6 21 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5308ab",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "5308ab:\te8 02 21 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530910",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "530910:\te8 9d 20 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530975",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "530975:\te8 38 20 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5309d6",
+          "caller": "0x5305e0",
+          "target": "0x5329b2",
+          "asm": "5309d6:\te8 d7 1f 00 00                                  \tcall   5329b2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10e4>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 13,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x532b2e": {
+      "function": {
+        "start": "0x532b2e",
+        "end": "0x532e00",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x530a7b",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530a7b:\te8 ae 20 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530ac7",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530ac7:\te8 62 20 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530b11",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530b11:\te8 18 20 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530b51",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530b51:\te8 d8 1f 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530b9d",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530b9d:\te8 8c 1f 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530be9",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530be9:\te8 40 1f 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530c35",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530c35:\te8 f4 1e 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530c81",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530c81:\te8 a8 1e 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530ccd",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530ccd:\te8 5c 1e 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530d19",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530d19:\te8 10 1e 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530d65",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530d65:\te8 c4 1d 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530db1",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530db1:\te8 78 1d 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530dfd",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530dfd:\te8 2c 1d 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530e49",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530e49:\te8 e0 1c 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530e95",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530e95:\te8 94 1c 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530ee1",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530ee1:\te8 48 1c 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530f2d",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530f2d:\te8 fc 1b 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x530f75",
+          "caller": "0x530a04",
+          "target": "0x532b2e",
+          "asm": "530f75:\te8 b4 1b 00 00                                  \tcall   532b2e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1260>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 24,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x532e00": {
+      "function": {
+        "start": "0x532e00",
+        "end": "0x5330b1",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x53102c",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "53102c:\te8 cf 1d 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x53106c",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "53106c:\te8 8f 1d 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5310b6",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "5310b6:\te8 45 1d 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531104",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "531104:\te8 f7 1c 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531157",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "531157:\te8 a4 1c 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5311ae",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "5311ae:\te8 4d 1c 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531219",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "531219:\te8 e2 1b 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x53125b",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "53125b:\te8 a0 1b 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5312a1",
+          "caller": "0x530fb6",
+          "target": "0x532e00",
+          "asm": "5312a1:\te8 5a 1b 00 00                                  \tcall   532e00 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x1532>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 17,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x5330b2": {
+      "function": {
+        "start": "0x5330b2",
+        "end": "0x5330c7",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 0,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x5330c8": {
+      "function": {
+        "start": "0x5330c8",
+        "end": "0x5331aa",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x53189d",
+          "caller": "0x5317d4",
+          "target": "0x5330c8",
+          "asm": "53189d:\te8 26 18 00 00                                  \tcall   5330c8 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x17fa>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 5,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    },
+    "0x5331aa": {
+      "function": {
+        "start": "0x5331aa",
+        "end": "0x53326c",
+        "origin": "eh_frame",
+        "names": "[]"
+      },
+      "sqlite_refs": [],
+      "embedded_le64_candidates": [],
+      "embedded_le32_candidates": [],
+      "exact_entry_direct_branches": [
+        {
+          "site": "0x531958",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531958:\te8 4d 18 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5319a4",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "5319a4:\te8 01 18 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x5319f0",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "5319f0:\te8 b5 17 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531a5b",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531a5b:\te8 4a 17 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531ab2",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531ab2:\te8 f3 16 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531afe",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531afe:\te8 a7 16 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531b4a",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531b4a:\te8 5b 16 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531bee",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531bee:\te8 b7 15 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531c54",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531c54:\te8 51 15 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531cb9",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531cb9:\te8 ec 14 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531d1e",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531d1e:\te8 87 14 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531d89",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531d89:\te8 1c 14 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531dea",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531dea:\te8 bb 13 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531e4f",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531e4f:\te8 56 13 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531eb7",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531eb7:\te8 ee 12 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531f1f",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531f1f:\te8 86 12 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531f68",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531f68:\te8 3d 12 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        },
+        {
+          "site": "0x531fad",
+          "caller": "0x5318ce",
+          "target": "0x5331aa",
+          "asm": "531fad:\te8 f8 11 00 00                                  \tcall   5331aa <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x18dc>",
+          "exact_entry": true
+        }
+      ],
+      "cross_function_interior_branches": [],
+      "own_function_interior_branch_count": 2,
+      "sqlite_calls_agree_with_exact_direct_calls": true
+    }
+  },
+  "exact_inline_player_checker_offset_operands": [
+    "4d9143:\t48 05 f0 5c 00 00                               \tadd    rax,0x5cf0",
+    "4da0d6:\t48 05 f0 5c 00 00                               \tadd    rax,0x5cf0",
+    "4da9e9:\t48 05 f0 5c 00 00                               \tadd    rax,0x5cf0",
+    "4daa03:\t48 05 f0 5c 00 00                               \tadd    rax,0x5cf0",
+    "4daf93:\t48 8d 90 f0 5c 00 00                            \tlea    rdx,[rax+0x5cf0]",
+    "4dc7ea:\t48 05 f0 5c 00 00                               \tadd    rax,0x5cf0",
+    "664c0c:\t48 8d 90 f0 5c 00 00                            \tlea    rdx,[rax+0x5cf0]",
+    "664cd7:\t48 8d 90 f0 5c 00 00                            \tlea    rdx,[rax+0x5cf0]",
+    "664f6e:\t48 05 f0 5c 00 00                               \tadd    rax,0x5cf0",
+    "e55d67:\t48 8d 90 f0 5c 00 00                            \tlea    rdx,[rax+0x5cf0]",
+    "e55d95:\t48 8d 90 f0 5c 00 00                            \tlea    rdx,[rax+0x5cf0]",
+    "e61b1a:\t48 8d 88 f0 5c 00 00                            \tlea    rcx,[rax+0x5cf0]",
+    "e61c67:\t48 8d 88 f0 5c 00 00                            \tlea    rcx,[rax+0x5cf0]"
+  ],
+  "interpretation": "No decoded direct branches from another indexed function to an interior address of constructor/reset/partial-reset; no exact LE32/LE64 entry-point constants for queried targets in file-backed PT_LOAD. This does not rule out computed or relative-table indirect calls, dynamically constructed pointers, alternate instruction decoding, self-modification, or writes through aliases."
+}

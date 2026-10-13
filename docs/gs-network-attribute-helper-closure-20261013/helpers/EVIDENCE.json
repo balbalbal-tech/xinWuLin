@@ -1,0 +1,1627 @@
+{
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Static byte/table/call-site checks only; no execution, emulation, SDK, network, or runtime edits",
+  "functions": [
+    {
+      "file": "asm/52fc68.asm",
+      "start": "0x52fc68",
+      "end_exclusive": "0x52ff94",
+      "bytes": 812,
+      "source_sha256": "fc38d79a5e9df199ce350d6098323b837a4633cbb54c9ae20f137475d8b1e720",
+      "asm_sha256": "96cda9b6be24142e695b9af658ee892d06e1edc37a6a1c62b7f3f75a37c9921e"
+    },
+    {
+      "file": "asm/52ff94.asm",
+      "start": "0x52ff94",
+      "end_exclusive": "0x5302f7",
+      "bytes": 867,
+      "source_sha256": "f830c485f593eaf46f6a47063426a43f944ae6c2b554a7672e37f56f33fc33a3",
+      "asm_sha256": "74fe5280ecc3bc0ed9641cecd833e991d051162f67e04761ea63c32dfcdecdcd"
+    },
+    {
+      "file": "asm/5302f8.asm",
+      "start": "0x5302f8",
+      "end_exclusive": "0x5305df",
+      "bytes": 743,
+      "source_sha256": "f71c8288fae823553c4a0c5fe497f00494302d54a743cf79c0ce4c6c9065a1a1",
+      "asm_sha256": "867e4a2078c47dc8ad156885e7cba11778cf13e678943af15e5f1fa4347a1353"
+    },
+    {
+      "file": "asm/5305e0.asm",
+      "start": "0x5305e0",
+      "end_exclusive": "0x530a03",
+      "bytes": 1059,
+      "source_sha256": "4b93dc4cf91d6920c9d0102ef93d6b6a191d454a811923f95cc07368f39db948",
+      "asm_sha256": "4fec069e15e2e17084f2db095ee57cd185b64cac04f431e205ce24039f600dbc"
+    },
+    {
+      "file": "asm/530a04.asm",
+      "start": "0x530a04",
+      "end_exclusive": "0x530fb6",
+      "bytes": 1458,
+      "source_sha256": "5cb96cf6c8a3caff196f741cf938403fb36cff8af88818530f66261570631a5e",
+      "asm_sha256": "79d40cffa8cdd4e2e15b01bd37dafff56e8d71a773853503998cebff16ae66b0"
+    },
+    {
+      "file": "asm/530fb6.asm",
+      "start": "0x530fb6",
+      "end_exclusive": "0x5312c7",
+      "bytes": 785,
+      "source_sha256": "e38b3dd7acfa2b4b9d6f629f100ddc75d3af177259944db09ebcd5fa3822f1f8",
+      "asm_sha256": "85472c93563fb884235eaeee978b71962c70b3d86c69f270cbd0ac38f0a31518"
+    },
+    {
+      "file": "asm/5317d4.asm",
+      "start": "0x5317d4",
+      "end_exclusive": "0x5318cd",
+      "bytes": 249,
+      "source_sha256": "3a703bb738bcf4547ff24c3a7f0db07238842c065c1df2e9884b4031803a3011",
+      "asm_sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b"
+    },
+    {
+      "file": "asm/5318ce.asm",
+      "start": "0x5318ce",
+      "end_exclusive": "0x531ff5",
+      "bytes": 1831,
+      "source_sha256": "d165bfc279b5590e9dabb16308a9e1c40f7736c18be8b6bcb570807fbf29fe73",
+      "asm_sha256": "f790ac740bdd57430e135fd93b13f322be386056ece79092f605c9bd1a89a56d"
+    },
+    {
+      "file": "asm/531ff6.asm",
+      "start": "0x531ff6",
+      "end_exclusive": "0x532334",
+      "bytes": 830,
+      "source_sha256": "8016b8ae3444b694c9526a2da9871be4dc0a1ed12845fbbbad7cbfec80600378",
+      "asm_sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762"
+    },
+    {
+      "file": "asm/532334.asm",
+      "start": "0x532334",
+      "end_exclusive": "0x532849",
+      "bytes": 1301,
+      "source_sha256": "4a30ad83ddb51cac8175c80ad57b7485c669625b16e3f203aaf71f51b07f8bba",
+      "asm_sha256": "a59974c86bce0aee3927b9ec58ce20adaccf4a564fae66752af82b44ddf8b8aa"
+    },
+    {
+      "file": "asm/53284a.asm",
+      "start": "0x53284a",
+      "end_exclusive": "0x5329b1",
+      "bytes": 359,
+      "source_sha256": "b0d60cd87627f799a3657364732dea4daa4922d43918de5865c2e2f1688bd0f2",
+      "asm_sha256": "6cb330a789d364eb1f4c7dca1438488967b9d4f1044efc9710d750cce0c8200c"
+    },
+    {
+      "file": "asm/5329b2.asm",
+      "start": "0x5329b2",
+      "end_exclusive": "0x532b2e",
+      "bytes": 380,
+      "source_sha256": "fe16faf0c3fbf46931c6de0e2c15cfbb87f069d9e816c8ff1bacd0bec94c9f32",
+      "asm_sha256": "95b5910f3cad4ffbcdff76e51ba2e3b8be8ffacb0cb0b7801126acffcb105bbe"
+    },
+    {
+      "file": "asm/532b2e.asm",
+      "start": "0x532b2e",
+      "end_exclusive": "0x532e00",
+      "bytes": 722,
+      "source_sha256": "27e0bc5f08521b97a0bcf542570719e7858fee0e9ad3755c7809b94bff4122a9",
+      "asm_sha256": "ee0aa8bbc7efc6eba2bc0f36a47bae839521eaf34db070aca4f4443452ec358e"
+    },
+    {
+      "file": "asm/532e00.asm",
+      "start": "0x532e00",
+      "end_exclusive": "0x5330b1",
+      "bytes": 689,
+      "source_sha256": "2dacee6685439963d8281583924e0e1f3bce3c1de8681111bc72ed161700e4b3",
+      "asm_sha256": "63a5e9d9c0d2455dae1c195505585974a7607c82d6285ec5194b308b9a11666d"
+    },
+    {
+      "file": "asm/5330b2.asm",
+      "start": "0x5330b2",
+      "end_exclusive": "0x5330c7",
+      "bytes": 21,
+      "source_sha256": "bd350fba570579f38416fc7691376ec9d283f918ce7a376ce8e4debea9f46e85",
+      "asm_sha256": "8451126a34b81dd90f582bd201909724c02567e64725db8c1b2dac686a82f270"
+    },
+    {
+      "file": "asm/5330c8.asm",
+      "start": "0x5330c8",
+      "end_exclusive": "0x5331aa",
+      "bytes": 226,
+      "source_sha256": "cde6f06ad461dbcb90d886b79e3ec9696301f9b5cb2d9beb4683b2d43ba89138",
+      "asm_sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8"
+    },
+    {
+      "file": "asm/5331aa.asm",
+      "start": "0x5331aa",
+      "end_exclusive": "0x53326c",
+      "bytes": 194,
+      "source_sha256": "0ab9a509ad47de50ecb0ad6efda59a36950ee3186f07e079ede829390f8d7e1f",
+      "asm_sha256": "28eb9c6a26e7d609e12b3f0505ab8835c52413f39023cfab819ab1ae9b994d5d"
+    }
+  ],
+  "switch_tables": [
+    {
+      "function": "0x531ff6",
+      "table_va": "0x136d8b8",
+      "selector_base": "0xf",
+      "count": 51,
+      "default_target": "0x5322ba",
+      "common_tail": "0x5322c1",
+      "source_hex": "98471cff024a1cff024a1cff024a1cff4d481cff024a1cff024a1cff024a1cfffe481cff024a1cff024a1cffac491cffbb491cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cffde491cfff0491cff",
+      "source_sha256": "2b6f0cd75588c9c73dad54b3a104fab0def47ebe12f89f596458945b0f876c0f",
+      "entries": [
+        {
+          "selector": "0xf",
+          "target": "0x532050",
+          "default": false
+        },
+        {
+          "selector": "0x10",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x11",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x12",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x13",
+          "target": "0x532105",
+          "default": false
+        },
+        {
+          "selector": "0x14",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x15",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x16",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x17",
+          "target": "0x5321b6",
+          "default": false
+        },
+        {
+          "selector": "0x18",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x19",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1a",
+          "target": "0x532264",
+          "default": false
+        },
+        {
+          "selector": "0x1b",
+          "target": "0x532273",
+          "default": false
+        },
+        {
+          "selector": "0x1c",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1d",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1e",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1f",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x20",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x21",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x22",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x23",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x24",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x25",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x26",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x27",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x28",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x29",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2a",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2b",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2c",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2d",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2e",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2f",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x30",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x31",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x32",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x33",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x34",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x35",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x36",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x37",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x38",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x39",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3c",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3d",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3e",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3f",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x40",
+          "target": "0x532296",
+          "default": false
+        },
+        {
+          "selector": "0x41",
+          "target": "0x5322a8",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x532334",
+      "table_va": "0x136d984",
+      "selector_base": "0x11",
+      "count": 27,
+      "default_target": "0x5327cf",
+      "common_tail": "0x5327d6",
+      "source_hex": "0a4a1cff4b4e1cff4b4e1cff4b4e1cffbb4a1cff4b4e1cff4b4e1cff2d4e1cff3c4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff6c4b1cff4b4e1cff1d4c1cff4b4e1cffce4c1cff4b4e1cff7f4d1cff",
+      "source_sha256": "74854d2518ec65ed2efb62d773eef7fec7b7efac56d48d1af9a1c3ad7563c355",
+      "entries": [
+        {
+          "selector": "0x11",
+          "target": "0x53238e",
+          "default": false
+        },
+        {
+          "selector": "0x12",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x13",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x14",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x15",
+          "target": "0x53243f",
+          "default": false
+        },
+        {
+          "selector": "0x16",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x17",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x18",
+          "target": "0x5327b1",
+          "default": false
+        },
+        {
+          "selector": "0x19",
+          "target": "0x5327c0",
+          "default": false
+        },
+        {
+          "selector": "0x1a",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1b",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1c",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1d",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1e",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1f",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x20",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x21",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x22",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x23",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x24",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x25",
+          "target": "0x5324f0",
+          "default": false
+        },
+        {
+          "selector": "0x26",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x27",
+          "target": "0x5325a1",
+          "default": false
+        },
+        {
+          "selector": "0x28",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x29",
+          "target": "0x532652",
+          "default": false
+        },
+        {
+          "selector": "0x2a",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x2b",
+          "target": "0x532703",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x53284a",
+      "table_va": "0x136d9f0",
+      "selector_base": "0x2f",
+      "count": 13,
+      "default_target": "0x532937",
+      "common_tail": "0x53293e",
+      "source_hex": "b44e1cffc94e1cffdb4e1cffed4e1cffff4e1cff474f1cff474f1cff474f1cff474f1cff474f1cff114f1cff234f1cff354f1cff",
+      "source_sha256": "247d8ba10f2dd657b315533fdfca4e0a7288f215c5ea86b97cb5e30d4aa83217",
+      "entries": [
+        {
+          "selector": "0x2f",
+          "target": "0x5328a4",
+          "default": false
+        },
+        {
+          "selector": "0x30",
+          "target": "0x5328b9",
+          "default": false
+        },
+        {
+          "selector": "0x31",
+          "target": "0x5328cb",
+          "default": false
+        },
+        {
+          "selector": "0x32",
+          "target": "0x5328dd",
+          "default": false
+        },
+        {
+          "selector": "0x33",
+          "target": "0x5328ef",
+          "default": false
+        },
+        {
+          "selector": "0x34",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x35",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x36",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x37",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x38",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x39",
+          "target": "0x532901",
+          "default": false
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x532913",
+          "default": false
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x532925",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x5329b2",
+      "table_va": "0x136da24",
+      "selector_base": "0x34",
+      "count": 28,
+      "default_target": "0x532ab4",
+      "common_tail": "0x532abb",
+      "source_hex": "e84f1cfffd4f1cff12501cff24501cff36501cff90501cff90501cff90501cff90501cff48501cff5a501cff6c501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff7e501cff",
+      "source_sha256": "ce6b3391c890ca185c6c505c2c1dbb1f6d880f11fac3f6c2d01fb5a308ff2a4b",
+      "entries": [
+        {
+          "selector": "0x34",
+          "target": "0x532a0c",
+          "default": false
+        },
+        {
+          "selector": "0x35",
+          "target": "0x532a21",
+          "default": false
+        },
+        {
+          "selector": "0x36",
+          "target": "0x532a36",
+          "default": false
+        },
+        {
+          "selector": "0x37",
+          "target": "0x532a48",
+          "default": false
+        },
+        {
+          "selector": "0x38",
+          "target": "0x532a5a",
+          "default": false
+        },
+        {
+          "selector": "0x39",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3c",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3d",
+          "target": "0x532a6c",
+          "default": false
+        },
+        {
+          "selector": "0x3e",
+          "target": "0x532a7e",
+          "default": false
+        },
+        {
+          "selector": "0x3f",
+          "target": "0x532a90",
+          "default": false
+        },
+        {
+          "selector": "0x40",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x41",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x42",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x43",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x44",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x45",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x46",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x47",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x48",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x49",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4a",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4b",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4c",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4d",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4e",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4f",
+          "target": "0x532aa2",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x532b2e",
+      "table_va": "0x136da94",
+      "selector_base": "0x42",
+      "count": 73,
+      "default_target": "0x532d86",
+      "common_tail": "0x532d8d",
+      "source_hex": "f4501cff09511cff1e511cfff2521cfff2521cff30511cffe1511cfff2521cfff6511cff0b521cfff2521cff20521cff35521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cff4a521cff5f521cff74521cff86521cff98521cffaa521cffbc521cffce521cffe0521cff",
+      "source_sha256": "bef8780906386ea58e01cfc3ef4f0f80526bddbd622831fe7a3d8f676bfd544a",
+      "entries": [
+        {
+          "selector": "0x42",
+          "target": "0x532b88",
+          "default": false
+        },
+        {
+          "selector": "0x43",
+          "target": "0x532b9d",
+          "default": false
+        },
+        {
+          "selector": "0x44",
+          "target": "0x532bb2",
+          "default": false
+        },
+        {
+          "selector": "0x45",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x46",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x47",
+          "target": "0x532bc4",
+          "default": false
+        },
+        {
+          "selector": "0x48",
+          "target": "0x532c75",
+          "default": false
+        },
+        {
+          "selector": "0x49",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x4a",
+          "target": "0x532c8a",
+          "default": false
+        },
+        {
+          "selector": "0x4b",
+          "target": "0x532c9f",
+          "default": false
+        },
+        {
+          "selector": "0x4c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x4d",
+          "target": "0x532cb4",
+          "default": false
+        },
+        {
+          "selector": "0x4e",
+          "target": "0x532cc9",
+          "default": false
+        },
+        {
+          "selector": "0x4f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x50",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x51",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x52",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x53",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x54",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x55",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x56",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x57",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x58",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x59",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5a",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5b",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5d",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5e",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x60",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x61",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x62",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x63",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x64",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x65",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x66",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x67",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x68",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x69",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6a",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6b",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6d",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6e",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x70",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x71",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x72",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x73",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x74",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x75",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x76",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x77",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x78",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x79",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7a",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7b",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7d",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7e",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x80",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x81",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x82",
+          "target": "0x532cde",
+          "default": false
+        },
+        {
+          "selector": "0x83",
+          "target": "0x532cf3",
+          "default": false
+        },
+        {
+          "selector": "0x84",
+          "target": "0x532d08",
+          "default": false
+        },
+        {
+          "selector": "0x85",
+          "target": "0x532d1a",
+          "default": false
+        },
+        {
+          "selector": "0x86",
+          "target": "0x532d2c",
+          "default": false
+        },
+        {
+          "selector": "0x87",
+          "target": "0x532d3e",
+          "default": false
+        },
+        {
+          "selector": "0x88",
+          "target": "0x532d50",
+          "default": false
+        },
+        {
+          "selector": "0x89",
+          "target": "0x532d62",
+          "default": false
+        },
+        {
+          "selector": "0x8a",
+          "target": "0x532d74",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x532e00",
+      "table_va": "0x136dbb8",
+      "selector_base": "0x1c",
+      "count": 85,
+      "default_target": "0x533037",
+      "common_tail": "0x53303e",
+      "source_hex": "a2521cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff04541cff16541cff28541cff3a541cff7f541cff7f541cff7f541cff53531cff4c541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff5e541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff70541cff",
+      "source_sha256": "921c00eaf8e17fc726290cd9f1ad7e843e67b946fb12635644b4cef57cca4ce5",
+      "entries": [
+        {
+          "selector": "0x1c",
+          "target": "0x532e5a",
+          "default": false
+        },
+        {
+          "selector": "0x1d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x1e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x1f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x20",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x21",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x22",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x23",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x24",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x25",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x26",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x27",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x28",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x29",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x30",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x31",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x32",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x33",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x34",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x35",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x36",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x37",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x38",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x39",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x40",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x41",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x42",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x43",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x44",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x45",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x46",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x47",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x48",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x49",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x50",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x51",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x52",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x53",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x54",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x55",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x56",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x57",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x58",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x59",
+          "target": "0x532fbc",
+          "default": false
+        },
+        {
+          "selector": "0x5a",
+          "target": "0x532fce",
+          "default": false
+        },
+        {
+          "selector": "0x5b",
+          "target": "0x532fe0",
+          "default": false
+        },
+        {
+          "selector": "0x5c",
+          "target": "0x532ff2",
+          "default": false
+        },
+        {
+          "selector": "0x5d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x5e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x5f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x60",
+          "target": "0x532f0b",
+          "default": false
+        },
+        {
+          "selector": "0x61",
+          "target": "0x533004",
+          "default": false
+        },
+        {
+          "selector": "0x62",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x63",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x64",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x65",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x66",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x67",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x68",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x69",
+          "target": "0x533016",
+          "default": false
+        },
+        {
+          "selector": "0x6a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x70",
+          "target": "0x533028",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "va": "0x1e95560",
+      "bytes": 96,
+      "source_hex": "1e0000001f0000002c00000020000000210000002200000023000000500000003c000000540000005500000045000000520000006400000066000000670000008000000081000000720000000a0000009101000091010000720000000a000000",
+      "source_sha256": "543c52e7c0ed4f25ced5258572d3f02f9dfe8203e0358c2e864bbb8f4b750f2f"
+    },
+    {
+      "va": "0x1e8d988",
+      "bytes": 8,
+      "source_hex": "0000000000000000",
+      "source_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    }
+  ],
+  "got_relocation": [
+    {
+      "target": "0x1e8d988",
+      "kind": 6,
+      "resolved": "0x1e95560",
+      "relocation_bytes": "88d9e8010000000006000000a80500000000000000000000",
+      "symbol_bytes": "9dc40100110020006055e901000000004800000000000000"
+    }
+  ],
+  "case_witnesses_checked": 201,
+  "direct_call_sites_checked": 77,
+  "contract_sha256": "c4dd32114deb7138c452b8ac9154b6bb28daa5d7a06151a958c491010ac530a5"
+}

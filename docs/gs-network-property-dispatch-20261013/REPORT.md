@@ -21,9 +21,9 @@
 这里的 diff 是 getter 当前值 != cache 的比较，不是已恢复的全局 dirty bit 集合。多数检查先读一次比较、不同再读一次传 helper，故不是统一时刻的原子快照。
 
 1. 通常 helper 先用有符号 byte count 检查 `count>4` 则失败。
-2. 成功 helper 先/同时更新 cache，再写 pending pair 并加 count。失败不更新该项 cache，slot 立即退出余下属性检查。
+2. 正常调用域内，单 pair 先更新 cache 再追加；双 pair 先写高 pair 并加 count，再更新 cache、写低 pair 并加 count；0x53326c 三 pair 先更新 cache 再逐对追加。容量拒绝不改 cache/pending，slot 结束本轮余下检查。完整顺序与边界见[helper 细化报告](../gs-network-attribute-helper-closure-20261013/helpers/REPORT.md)。
 3. 下一次访问同 slot 从第一项重新比较，不保留“上次处理到第几项”的游标。未被容纳的项在仍与 cache 不同时再尝试；期间变化可合并/消失，不是事件队列，也没有已证防饥饿机制。
-4. `0x531ff6` 的双 pair 分支及 `0x532334` 的双 pair 分支要求 `5-count>2`，即正常 count 至多2才接收；尽管实际仅写2对，恰好只余2个位置仍拒绝。
+4. `0x531ff6`、`0x532334`、`0x532b2e/selector0x47`及`0x532e00/selector0x1c,0x60`中的双 pair 分支均要求 `5-count>2`，即正常 count 至多2才接收；尽管实际仅写2对，恰好只余2个位置仍拒绝。
 5. `0x53326c` 要求 `5-count>3`，即 count至多1才接收；实际写3对。
 6. 例：slot1 第一项 NPC+0x1800 变化会写3对，随后 HP 双 pair 因仅余2位置而失败，HP/cache保持旧值，下轮再试。若第一项每轮都变化，后续项可持续被推迟。
 
@@ -40,8 +40,8 @@
 |2|0x52ff94|本人上限/体力及其它值；pending 0x34|
 |3|0x5302f8|本人标量；helper 0x53284a|
 |4|0x5305e0|本人标量；helper 0x5329b2|
-|5|0x530a04|本人标量；helper 0x532b2e|
-|6|0x530fb6|本人标量；helper 0x532e00|
+|5|0x530a04|本人单/双 pair；helper 0x532b2e，selector0x47为双 pair|
+|6|0x530fb6|本人单/双 pair；helper 0x532e00，selector0x1c/0x60为双 pair|
 |7|0x53159a|关系检查自身直发 S2C 0x88/13B，不经pending|
 |8|0x5317c6|空函数|
 |9|0x5317d4|attr[0x191+i], i=0..9 → type0x72+i；cache+0x168+2i；pending|
