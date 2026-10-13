@@ -1,0 +1,969 @@
+{
+  "source": {
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "repository": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c"
+  },
+  "method": "Read-only static ELF and direct-call index. No target execution. No runtime or protocol edits.",
+  "functions": [
+    {
+      "start": "0x4b9eee",
+      "end": "0x4b9f07",
+      "exact_names": [],
+      "code_sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "asm": "asm/4b9eee.asm",
+      "asm_sha256": "ab5a021c40d74705c1879bfecd7c8c6433be72782b0e010504972a1211fffc05",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x4c16d0",
+      "end": "0x4c1715",
+      "exact_names": [],
+      "code_sha256": "e4e9e6d7ba99cdf03c0d673f469e98be77fd07b00e32ef671286c4f5d7fd7077",
+      "asm": "asm/4c16d0.asm",
+      "asm_sha256": "a548f5cb4daa4f4d8d14c6897851786687fd978601c98d2a471f03f626e4c61a",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x4d48e2",
+      "end": "0x4d4906",
+      "exact_names": [],
+      "code_sha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca",
+      "asm": "asm/4d48e2.asm",
+      "asm_sha256": "b8ce47a10d36ad3be1d7cd58a5ee60f24adc45db22a780268ae82de13bf6b8bd",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x4d4906",
+      "end": "0x4d492a",
+      "exact_names": [],
+      "code_sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344",
+      "asm": "asm/4d4906.asm",
+      "asm_sha256": "ec5893e8e266645effcf4512d64c344dad260f043c7b590b6d16e742cdebbad3",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x4e694c",
+      "end": "0x4e6991",
+      "exact_names": [],
+      "code_sha256": "ff6bb74ce4fa61abea862b1cdad8a9f7ef27765e6f8e562e20f188a536189cd0",
+      "asm": "asm/4e694c.asm",
+      "asm_sha256": "fd190c9b3002978a74719e4779faedf4cdf160e7d358ea63ea8ca77f42ac830a",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x516d81",
+      "end": "0x516edb",
+      "exact_names": [],
+      "code_sha256": "e547d8665e9f1f2fa1cc459003f88d49fc45b5f56ab5de6ca8f5008bc1ba26ec",
+      "asm": "asm/516d81.asm",
+      "asm_sha256": "2514d238951cd88653c71371acf37691b4397e421b1fc8ca3554f8801e0d138e",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x516edb",
+      "end": "0x516f09",
+      "exact_names": [],
+      "code_sha256": "bbcc50e0c1878a89cfe83ca7b76d052367905e8542a4c9d8284b42c0e35b1738",
+      "asm": "asm/516edb.asm",
+      "asm_sha256": "fea6dfff602df302805c5c3537aff2e7b3de017d3ad9f967be6a5e430d994542",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5a9398",
+      "end": "0x5a94c2",
+      "exact_names": [],
+      "code_sha256": "4f7f2d15947645eb101c619c0f5de2227b2e1939d8e4bdee47b60af284424ecc",
+      "asm": "asm/5a9398.asm",
+      "asm_sha256": "16f8b08d604e63d897368db2c9634f096932247e224c5ed04c58f27d87917c75",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5aa094",
+      "end": "0x5aaec5",
+      "exact_names": [],
+      "code_sha256": "5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b",
+      "asm": "asm/5aa094.asm",
+      "asm_sha256": "97466e0bda8cb0e5ae12b36d458321391182ce56a44bdfd21d2d8e8fa6fd08b8",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5aaec6",
+      "end": "0x5ab1af",
+      "exact_names": [],
+      "code_sha256": "8ee84ffd999dd1e49d6f9ae9dcf64c64ee264a08f353f03947922a940c903fc2",
+      "asm": "asm/5aaec6.asm",
+      "asm_sha256": "52149ac42f7857b615e34b9237021c30064da98b11d87b46c8828b0bd0f149b6",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ab1b0",
+      "end": "0x5aca52",
+      "exact_names": [],
+      "code_sha256": "cf6e8bfd6eaecd94cfe790b54027030e813c6eef55d78112fabb55530b1cb69c",
+      "asm": "asm/5ab1b0.asm",
+      "asm_sha256": "b8b90ce742771b34c08bcc5269ee5ab2c165b76136ed4f910fc12c0b8a6174a0",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5aca52",
+      "end": "0x5acce2",
+      "exact_names": [],
+      "code_sha256": "721a7fa1430049e125f537f71ff8f7c25deeec5f7974210da06d29e6de0d4858",
+      "asm": "asm/5aca52.asm",
+      "asm_sha256": "501e1756b5b0f9d43fc6bd2bfbf373e0578fedb8a053d938e1d162d22052d6d6",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5acce2",
+      "end": "0x5ad3f6",
+      "exact_names": [],
+      "code_sha256": "75b30480248760e5354485427a6b24c4e6ee8f55225339adb2db61f2f5028208",
+      "asm": "asm/5acce2.asm",
+      "asm_sha256": "9378f276c4ef5e275c1a63deae3f6e43bcc6df494e05af52e5d4fe53dc061d5c",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ae43e",
+      "end": "0x5ae881",
+      "exact_names": [],
+      "code_sha256": "a085d96ccbdd901c600c13f56d0d4689941b3ff0318baeab0f97952cd4871127",
+      "asm": "asm/5ae43e.asm",
+      "asm_sha256": "17851c3f38acbac6203a920365f06a459761d5c1d140a8ca25fa979bdf9e3053",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ae9ee",
+      "end": "0x5af3cc",
+      "exact_names": [],
+      "code_sha256": "f5aedcd0bf9146cb9912e76cbaac35165d5227f2355965888291bcfd32dec098",
+      "asm": "asm/5ae9ee.asm",
+      "asm_sha256": "bb5d029f17c7e6fb1f4cb69973d382caa2d0567216cdc7acd18528f7af6d3d44",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5af3cc",
+      "end": "0x5afb19",
+      "exact_names": [],
+      "code_sha256": "4f104e2e86b74b56f219bb0e6f5512342e078a649b70ab922766ae38fbea5758",
+      "asm": "asm/5af3cc.asm",
+      "asm_sha256": "a154674c3b93bfb85f73f4561418360dedbbbb579945581054603504b66b8c6f",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5b6276",
+      "end": "0x5b63df",
+      "exact_names": [],
+      "code_sha256": "82febf89b5285c6a47169839a9175b860edd7ff3594910ae53cd1138f408440b",
+      "asm": "asm/5b6276.asm",
+      "asm_sha256": "f92474bb52116b4416afda6d8c09baee1f36fff0443e31cd49a9a18ee3e67760",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5b63e0",
+      "end": "0x5b69e0",
+      "exact_names": [],
+      "code_sha256": "12ceb073aa9b09b9c07f83cf7359ad51f1caa9e5f021b35728e0c44fa21a5bb4",
+      "asm": "asm/5b63e0.asm",
+      "asm_sha256": "6df6d2e7bcfe5e733af9b634f503e24fc4500430f8b27187cc24caa0e180781b",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ba534",
+      "end": "0x5baadb",
+      "exact_names": [],
+      "code_sha256": "822868bfd188e17fcec287bbd1ff35e5c19e7fe4b230fed0fd31b1a91011aee2",
+      "asm": "asm/5ba534.asm",
+      "asm_sha256": "0e211410d7861347eed9cd16c56830efc3d4677df24b56de927a6baa8482bb22",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5bb898",
+      "end": "0x5bb93f",
+      "exact_names": [],
+      "code_sha256": "80544bfc2494a9fc7d94f7117ac0dd426f6fd0c1c4d3e90c294f56ed1017ad65",
+      "asm": "asm/5bb898.asm",
+      "asm_sha256": "e2fd357f0d2ddaba98a2b3881ca9d8aee3f0b1d9c32c8c92c25cbeb79310d57a",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5bb940",
+      "end": "0x5bba09",
+      "exact_names": [],
+      "code_sha256": "bf8b7c4ea903a40612a438eea54d0b26c1a5959fb8008a2dab842e80259da4d7",
+      "asm": "asm/5bb940.asm",
+      "asm_sha256": "efb9ab131b49801c3a8f1a4bcb38ecab2b24571082ce1ced913ecc42eefaa335",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5bbd96",
+      "end": "0x5bc02b",
+      "exact_names": [],
+      "code_sha256": "8adf166f8148d7461c83b4f5f3b4e46888fe7d4a01198048453699ade39a6304",
+      "asm": "asm/5bbd96.asm",
+      "asm_sha256": "b7592c7c922cd0a9e8c665b1343b50ff528f6fbf4e89f4781a5b0c6191bf688c",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5bcb1e",
+      "end": "0x5bce03",
+      "exact_names": [],
+      "code_sha256": "503264a3183469b2b8c4567f451ef004729529d852f3cb7bc8070dcb60bc1d9d",
+      "asm": "asm/5bcb1e.asm",
+      "asm_sha256": "55c9a69b9cc917d53acb93b9762723f359aafa927581b12f362ead0fd5d7a8b0",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5d6eda",
+      "end": "0x5d6eef",
+      "exact_names": [],
+      "code_sha256": "7d65a1a53beea05ea164897f142c7733a0ff9d6fa250a171a2e2fd5231514f50",
+      "asm": "asm/5d6eda.asm",
+      "asm_sha256": "b6bee449b3a58152406e4a0ea2ffb9c151ccfce0689db318086ad400fa5bbca6",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5d7854",
+      "end": "0x5d787e",
+      "exact_names": [],
+      "code_sha256": "656b8eeda72ae398277421d11b2e5426a69516a83b59f33a0f070dd69908d28d",
+      "asm": "asm/5d7854.asm",
+      "asm_sha256": "7e462f6dbab64d1321be7ccf6dc55c2d2e947a13d11710a0918a5fbc41eea6d7",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5d787e",
+      "end": "0x5d78a8",
+      "exact_names": [],
+      "code_sha256": "091d70249e50b7a030068aad2ee1a2ad7d6f627d9a63a7b7a35ab1a6a7f86621",
+      "asm": "asm/5d787e.asm",
+      "asm_sha256": "69eb06441c8c7670464c991d72d5fefb4f25471d3ffa6104c6884ab6fb44d65b",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5daa0c",
+      "end": "0x5daa8e",
+      "exact_names": [],
+      "code_sha256": "8a0922ce805da48fd0e31e6a8804d88b78ee172f2cf5eb7bf506275ed1daa6af",
+      "asm": "asm/5daa0c.asm",
+      "asm_sha256": "64c5546890fac51db442938c5440303089813cebdcb276826168e5c7da2f195f",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5daa8e",
+      "end": "0x5daacc",
+      "exact_names": [],
+      "code_sha256": "eb474d33615540af85f9862c3e433057ef4b5224bc32c51bec6dbf64f78eef87",
+      "asm": "asm/5daa8e.asm",
+      "asm_sha256": "6dcf6fb0b9d57d7dc478b5b23293350d4a53c0a3886039ab667296705c752f68",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5daacc",
+      "end": "0x5dab2a",
+      "exact_names": [],
+      "code_sha256": "e2738f7d192e5990c976635eaa80e2e05941798b314250ae40e3a3769d371574",
+      "asm": "asm/5daacc.asm",
+      "asm_sha256": "0d4faa6823e63869f8c2117010421275bc367ca9df22198afa751cc557bc02ca",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5dab2a",
+      "end": "0x5dab44",
+      "exact_names": [],
+      "code_sha256": "ca3ce7063a33796698057a5a3c6a6df7c2b26d5c3f35c90fdfafd1121ef3a9c8",
+      "asm": "asm/5dab2a.asm",
+      "asm_sha256": "298bcd259b968957a036fe53c0a57c63f81a5d08811aec2068549318990da355",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5dab44",
+      "end": "0x5dab92",
+      "exact_names": [],
+      "code_sha256": "e5d9c74731c22cb1a28248fda536fb1c55831f5da187f9db56c3b6d61d644dd5",
+      "asm": "asm/5dab44.asm",
+      "asm_sha256": "25070177411e8bfdb891855b6ae43524da0c54b7aa8fd48c6edc956d36f80a8b",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5e9ea4",
+      "end": "0x5ea5c2",
+      "exact_names": [],
+      "code_sha256": "e6cf8b251f3075c3defdbacae56e5cf9124684405385455fcef6a53fbd431f0c",
+      "asm": "asm/5e9ea4.asm",
+      "asm_sha256": "ba6d5e2b6d1bc1611223fbcf1ee5089780b153fa558868b39183aed9361b904a",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ea5f0",
+      "end": "0x5ea652",
+      "exact_names": [],
+      "code_sha256": "80976233bbf1c4aaeb3b097d44328e058a5f0a8d8ce02cbd6d3fc9c9773e6bd0",
+      "asm": "asm/5ea5f0.asm",
+      "asm_sha256": "d2ac15f5f95b8cb35f33fae04efc324b76c6a10556627857f5884ea610e629d1",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ea652",
+      "end": "0x5ea6dd",
+      "exact_names": [],
+      "code_sha256": "b65e31305c8ba34696a5a5f056a58c9ce5a7584864daa43086201f5b068e59f6",
+      "asm": "asm/5ea652.asm",
+      "asm_sha256": "97ab832f06e2ebae9beee9d70a2b7fc8e3d2cdbe6dfc93c4a0b193a4f880b0ae",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ffc8a",
+      "end": "0x5ffd12",
+      "exact_names": [],
+      "code_sha256": "27a400349fcc3b45a3b2ae532c37f426bc2638e9a43f950ae888628176e24717",
+      "asm": "asm/5ffc8a.asm",
+      "asm_sha256": "45730238a8bbe4a44531e6f5693945f26fc2e24974ca7c778fe3e0906d812a15",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ffd12",
+      "end": "0x5ffd93",
+      "exact_names": [],
+      "code_sha256": "af6bb89d1f06fa59f2e2cb4da6dcd725cc01660e90742ce857ebfd239622bddb",
+      "asm": "asm/5ffd12.asm",
+      "asm_sha256": "2039aaa83912675e75165bf2736db3a5f1865547894d74ddcd7094c9d3c973a9",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x5ffd94",
+      "end": "0x600595",
+      "exact_names": [],
+      "code_sha256": "9438c9d0000a01e0a6be05cc3536b91c73cfd1ce8979284127d68e8a5519b688",
+      "asm": "asm/5ffd94.asm",
+      "asm_sha256": "adc96acfab4977786f58f8785864d962fc5a07c3e3f878f07d43308cc521fdb1",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x64844a",
+      "end": "0x64863a",
+      "exact_names": [],
+      "code_sha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038",
+      "asm": "asm/64844a.asm",
+      "asm_sha256": "92b468c8691bfa04fb6c23664e5a250d587b4e115023bd0b4da5dff6336303ed",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x64935a",
+      "end": "0x6494af",
+      "exact_names": [],
+      "code_sha256": "746a93c6d9b0abec0ef7729b2f4ebb0c03bf0a6e90db5b41259b0a91c1932bbf",
+      "asm": "asm/64935a.asm",
+      "asm_sha256": "b8bab9e9f10caa7afcccadbafeb251eff72eb7084d0cf822211a48de76e53862",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x6494b0",
+      "end": "0x64959f",
+      "exact_names": [],
+      "code_sha256": "b1708b0c4df7ecc325cb09440de9e14d3ae5ced2e588f24725d498d6b00d3f3b",
+      "asm": "asm/6494b0.asm",
+      "asm_sha256": "02e4dbc6841791555bc6397359cba84903190b45977b00c2986dde7173efdee0",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x650380",
+      "end": "0x650457",
+      "exact_names": [],
+      "code_sha256": "bacf01b4bca889fbfea3aa9c68c798bb0ea7ef01fbde6d2fa7d63f0988af98e6",
+      "asm": "asm/650380.asm",
+      "asm_sha256": "724311d263b17a295c3b216fdca943dfe42bf09fdced176953e113b181628aef",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x663bd4",
+      "end": "0x663d07",
+      "exact_names": [
+        "KProtocolProcess::C2S_NpcCommandSync(int, unsigned char*, int)"
+      ],
+      "code_sha256": "709343ac20e834977bfdfd335ca9967a5e226e6ab44810b569eb8c456f6defb9",
+      "asm": "asm/663bd4.asm",
+      "asm_sha256": "f9d41a754d81cd8b690caad88cfd3c9fb846c48cc0ff66c3c6f69513ac3c6e8a",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x663d08",
+      "end": "0x663dce",
+      "exact_names": [
+        "KProtocolProcess::C2S_NpcImmedCommandSync(int, unsigned char*, int)"
+      ],
+      "code_sha256": "a3e6f5e00873ad9118a93a3d537f87d21f820a4d6f0987cd7cd06774505b26af",
+      "asm": "asm/663d08.asm",
+      "asm_sha256": "a9b137ab4ffa0417dc86305e85eea2125ad1152dc1d05a8bd69af32a94887a1a",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x66a298",
+      "end": "0x66a327",
+      "exact_names": [
+        "KProtocolProcess::C2S_GamePlugAnti(int, unsigned char*, int)"
+      ],
+      "code_sha256": "bbb00b165a99a4cdcdeb9c31605b7de4e48e5420be8bd2896b46001b3f70daf0",
+      "asm": "asm/66a298.asm",
+      "asm_sha256": "ea52a81c5cdc9b162db5663d0773bd5bccb01ee5b8bbc5052576717654ccaefb",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x66be72",
+      "end": "0x66bf75",
+      "exact_names": [
+        "KProtocolProcess::C2S_Sync_Require(int, unsigned char*, int)"
+      ],
+      "code_sha256": "04ba78b5cdd5cdd9dc19f8eee7b64a5ec8f46766311a1a5aae3876a3991c9e50",
+      "asm": "asm/66be72.asm",
+      "asm_sha256": "1295e76e4634a18cdba5e23854bafa184c412d734db0623cf2051cc336388557",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x6d1478",
+      "end": "0x6d16a4",
+      "exact_names": [],
+      "code_sha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5",
+      "asm": "asm/6d1478.asm",
+      "asm_sha256": "d2f679db55ce441ebf731b57c67b3c40654ad3ee308b539f48967eb97786fb10",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x6d99d0",
+      "end": "0x6d9a8b",
+      "exact_names": [],
+      "code_sha256": "2d3bbc2736ff08315274f536eb8614eda02389d778df2f907654a9b4d1bc6494",
+      "asm": "asm/6d99d0.asm",
+      "asm_sha256": "6432534b00c7bb03d36a689fd393fbb30f23b5044d7c24800f74fea5032b1357",
+      "coverage": "locally inspected; not all transitive callees closed"
+    },
+    {
+      "start": "0x6d9ade",
+      "end": "0x6d9c9d",
+      "exact_names": [],
+      "code_sha256": "d7faa10f0ef3f98286928506de51db03c9dc4ce4e1a65b1d9adb961eaf2677f7",
+      "asm": "asm/6d9ade.asm",
+      "asm_sha256": "7f7f4dc1f3bc0036034a85a7912dfa00c25cc193bb86588ca2fde2db399763a1",
+      "coverage": "locally inspected; not all transitive callees closed"
+    }
+  ],
+  "witnesses": [
+    {
+      "address": "0x663cab",
+      "bytes": "25ffff0000",
+      "instruction": "and    eax,0xffff",
+      "label": "C2S command2 strips high16"
+    },
+    {
+      "address": "0x5daa1c",
+      "bytes": "3c04",
+      "instruction": "cmp    al,0x4",
+      "label": "queue full bound 4"
+    },
+    {
+      "address": "0x5daa68",
+      "bytes": "885078",
+      "instruction": "mov    BYTE PTR [rax+0x78],dl",
+      "label": "increment count"
+    },
+    {
+      "address": "0x5daabf",
+      "bytes": "488d0401",
+      "instruction": "lea    rax,[rcx+rax*1]",
+      "label": "24-byte queue stride"
+    },
+    {
+      "address": "0x5dab25",
+      "bytes": "885078",
+      "instruction": "mov    BYTE PTR [rax+0x78],dl",
+      "label": "decrement count"
+    },
+    {
+      "address": "0x5b63fa",
+      "bytes": "83f812",
+      "instruction": "cmp    eax,0x12",
+      "label": "command18 queue filter exemption"
+    },
+    {
+      "address": "0x5b6409",
+      "bytes": "83f818",
+      "instruction": "cmp    eax,0x18",
+      "label": "command24 exemption"
+    },
+    {
+      "address": "0x5b6420",
+      "bytes": "83f801",
+      "instruction": "cmp    eax,0x1",
+      "label": "remaining count<=1"
+    },
+    {
+      "address": "0x5b6435",
+      "bytes": "b800000000",
+      "instruction": "mov    eax,0x0",
+      "label": "command setup rejected"
+    },
+    {
+      "address": "0x5af456",
+      "bytes": "e871b60200",
+      "instruction": "call   5daacc",
+      "label": "dequeue before command execution"
+    },
+    {
+      "address": "0x5af494",
+      "bytes": "e8a5efffff",
+      "instruction": "call   5ae43e",
+      "label": "execute command"
+    },
+    {
+      "address": "0x5af4a0",
+      "bytes": "0f8465060000",
+      "instruction": "je     5afb0b",
+      "label": "suppress normal tail after failure"
+    },
+    {
+      "address": "0x5aaa6a",
+      "bytes": "e85d490000",
+      "instruction": "call   5af3cc",
+      "label": "consume before action callback"
+    },
+    {
+      "address": "0x5aaad8",
+      "bytes": "ffd0",
+      "instruction": "call   rax",
+      "label": "action callback"
+    },
+    {
+      "address": "0x5b698e",
+      "bytes": "e811350300",
+      "instruction": "call   5e9ea4",
+      "label": "probe target direction"
+    },
+    {
+      "address": "0x5b6993",
+      "bytes": "8b55b4",
+      "instruction": "mov    edx,DWORD PTR [rbp-0x4c]",
+      "label": "probe return not checked"
+    },
+    {
+      "address": "0x5b69cc",
+      "bytes": "e8f544ffff",
+      "instruction": "call   5aaec6",
+      "label": "set action1"
+    },
+    {
+      "address": "0x5e9ec7",
+      "bytes": "c1fe0a",
+      "instruction": "sar    esi,0xa",
+      "label": "current Y fixedpoint>>10"
+    },
+    {
+      "address": "0x5e9ecf",
+      "bytes": "c1fb0a",
+      "instruction": "sar    ebx,0xa",
+      "label": "current X fixedpoint>>10"
+    },
+    {
+      "address": "0x5e9edc",
+      "bytes": "41b910000000",
+      "instruction": "mov    r9d,0x10",
+      "label": "arrival radius 16"
+    },
+    {
+      "address": "0x5e9eee",
+      "bytes": "e8fd060000",
+      "instruction": "call   5ea5f0",
+      "label": "distance helper"
+    },
+    {
+      "address": "0x5ea647",
+      "bytes": "39c2",
+      "instruction": "cmp    edx,eax",
+      "label": "distance comparison"
+    },
+    {
+      "address": "0x5ea649",
+      "bytes": "0f9dc0",
+      "instruction": "setge  al",
+      "label": "signed >= radius squared"
+    },
+    {
+      "address": "0x5ffeb6",
+      "bytes": "837dd001",
+      "instruction": "cmp    DWORD PTR [rbp-0x30],0x1",
+      "label": "only move on path return1"
+    },
+    {
+      "address": "0x5bbee5",
+      "bytes": "e88ca3ffff",
+      "instruction": "call   5b6276",
+      "label": "failed full substep stops"
+    },
+    {
+      "address": "0x5bbfe5",
+      "bytes": "e88ca2ffff",
+      "instruction": "call   5b6276",
+      "label": "failed remainder stops"
+    },
+    {
+      "address": "0x5b63ce",
+      "bytes": "e8f34affff",
+      "instruction": "call   5aaec6",
+      "label": "stop sets action0"
+    },
+    {
+      "address": "0x5bcd97",
+      "bytes": "c1e810",
+      "instruction": "shr    eax,0x10",
+      "label": "speed high16"
+    },
+    {
+      "address": "0x5bbe04",
+      "bytes": "837dd420",
+      "instruction": "cmp    DWORD PTR [rbp-0x2c],0x20",
+      "label": "speed clamp uses >32"
+    },
+    {
+      "address": "0x5bbe1a",
+      "bytes": "c745d41f000000",
+      "instruction": "mov    DWORD PTR [rbp-0x2c],0x1f",
+      "label": "speed clamp to31"
+    },
+    {
+      "address": "0x5ffdaa",
+      "bytes": "837da400",
+      "instruction": "cmp    DWORD PTR [rbp-0x5c],0x0",
+      "label": "reject nonpositive step"
+    },
+    {
+      "address": "0x5ffdba",
+      "bytes": "837da41f",
+      "instruction": "cmp    DWORD PTR [rbp-0x5c],0x1f",
+      "label": "single step31 maximum"
+    },
+    {
+      "address": "0x6d9a56",
+      "bytes": "c1e005",
+      "instruction": "shl    eax,0x5",
+      "label": "grid size32 X"
+    },
+    {
+      "address": "0x6d9a5f",
+      "bytes": "c1e005",
+      "instruction": "shl    eax,0x5",
+      "label": "grid size32 Y"
+    },
+    {
+      "address": "0x6d9a68",
+      "bytes": "c1f80a",
+      "instruction": "sar    eax,0xa",
+      "label": "fixed X scale1024"
+    },
+    {
+      "address": "0x6d9a71",
+      "bytes": "c1f80a",
+      "instruction": "sar    eax,0xa",
+      "label": "fixed Y scale1024"
+    },
+    {
+      "address": "0x6d9c79",
+      "bytes": "c1e20a",
+      "instruction": "shl    edx,0xa",
+      "label": "inverse fixed X scale1024"
+    },
+    {
+      "address": "0x6d9c92",
+      "bytes": "c1e20a",
+      "instruction": "shl    edx,0xa",
+      "label": "inverse fixed Y scale1024"
+    },
+    {
+      "address": "0x60003d",
+      "bytes": "3d00800000",
+      "instruction": "cmp    eax,0x8000",
+      "label": "X boundary0x8000"
+    },
+    {
+      "address": "0x600042",
+      "bytes": "7e31",
+      "instruction": "jle    600075",
+      "label": "X equality does not cross"
+    },
+    {
+      "address": "0x6000c0",
+      "bytes": "3d00800000",
+      "instruction": "cmp    eax,0x8000",
+      "label": "Y boundary0x8000"
+    },
+    {
+      "address": "0x6000c5",
+      "bytes": "7e31",
+      "instruction": "jle    6000f8",
+      "label": "Y equality does not cross"
+    },
+    {
+      "address": "0x649494",
+      "bytes": "41b864000000",
+      "instruction": "mov    r8d,0x64",
+      "label": "0x26 AOI shared budget100"
+    },
+    {
+      "address": "0x6d1525",
+      "bytes": "483b4598",
+      "instruction": "cmp    rax,QWORD PTR [rbp-0x68]",
+      "label": "self NPC compare"
+    },
+    {
+      "address": "0x6d1529",
+      "bytes": "7507",
+      "instruction": "jne    6d1532",
+      "label": "self passes gate"
+    },
+    {
+      "address": "0x6d159c",
+      "bytes": "8910",
+      "instruction": "mov    DWORD PTR [rax],edx",
+      "label": "budget decrement includes skips"
+    },
+    {
+      "address": "0x6d15bb",
+      "bytes": "85c0",
+      "instruction": "test   eax,eax",
+      "label": "budget >0 loop condition"
+    },
+    {
+      "address": "0x6d158d",
+      "bytes": "ffd0",
+      "instruction": "call   rax",
+      "label": "callback send"
+    },
+    {
+      "address": "0x5ab2f0",
+      "bytes": "c78518ffffff00",
+      "instruction": "mov    DWORD PTR [rbp-0xe8],0x0",
+      "label": "initial immediate broadcast marker0"
+    },
+    {
+      "address": "0x5abdf8",
+      "bytes": "e879a40000",
+      "instruction": "call   5b6276",
+      "label": "immediate13 stop"
+    },
+    {
+      "address": "0x5abdfd",
+      "bytes": "e9ec0b0000",
+      "instruction": "jmp    5ac9ee",
+      "label": "immediate13 skips marker write"
+    },
+    {
+      "address": "0x5ab423",
+      "bytes": "c78518ffffff01",
+      "instruction": "mov    DWORD PTR [rbp-0xe8],0x1",
+      "label": "immediate1 broadcasts"
+    },
+    {
+      "address": "0x5ac9f5",
+      "bytes": "7447",
+      "instruction": "je     5aca3e",
+      "label": "skip broadcast if marker0"
+    },
+    {
+      "address": "0x5ba701",
+      "bytes": "e884550400",
+      "instruction": "call   5ffc8a",
+      "label": "save server position read"
+    },
+    {
+      "address": "0x5ba71e",
+      "bytes": "8990ac130000",
+      "instruction": "mov    DWORD PTR [rax+0x13ac],edx",
+      "label": "save server X"
+    },
+    {
+      "address": "0x5ba72b",
+      "bytes": "8990b0130000",
+      "instruction": "mov    DWORD PTR [rax+0x13b0],edx",
+      "label": "save server Y"
+    },
+    {
+      "address": "0x5ba8e4",
+      "bytes": "8990bc130000",
+      "instruction": "mov    DWORD PTR [rax+0x13bc],edx",
+      "label": "save deadline"
+    },
+    {
+      "address": "0x5aac78",
+      "bytes": "e873550900",
+      "instruction": "call   6401f0",
+      "label": "tick relocate to saved server position"
+    },
+    {
+      "address": "0x66bf33",
+      "bytes": "ffd0",
+      "instruction": "call   rax",
+      "label": "SyncRequire polymorphic payload consumer"
+    },
+    {
+      "address": "0x66bf63",
+      "bytes": "ffd0",
+      "instruction": "call   rax",
+      "label": "SyncRequire second polymorphic consumer"
+    },
+    {
+      "address": "0x66a2e1",
+      "bytes": "8b4004",
+      "instruction": "mov    eax,DWORD PTR [rax+0x4]",
+      "label": "GamePlugAnti packed u32"
+    }
+  ],
+  "tables": [
+    {
+      "address": "0x1387714",
+      "length": 124,
+      "kind": "queued-command rel32 table",
+      "bytes": "107122ffa46d22ffb86d22ffcc6d22ff336f22ff476f22ffc16f22ffd96f22ff5f6f22fff16f22ff027022ff1a7022ff107122ff107122ff327022ff467022ff107122ff6e7022ffb86d22ff827022ff967022ffaa7022ffbb7022ffcc7022ffb86d22ffcc6d22ffdd7022ffff7022ff107122ff5a7022ffee7022ff",
+      "targets": [
+        "0x5ae824",
+        "0x5ae4b8",
+        "0x5ae4cc",
+        "0x5ae4e0",
+        "0x5ae647",
+        "0x5ae65b",
+        "0x5ae6d5",
+        "0x5ae6ed",
+        "0x5ae673",
+        "0x5ae705",
+        "0x5ae716",
+        "0x5ae72e",
+        "0x5ae824",
+        "0x5ae824",
+        "0x5ae746",
+        "0x5ae75a",
+        "0x5ae824",
+        "0x5ae782",
+        "0x5ae4cc",
+        "0x5ae796",
+        "0x5ae7aa",
+        "0x5ae7be",
+        "0x5ae7cf",
+        "0x5ae7e0",
+        "0x5ae4cc",
+        "0x5ae4e0",
+        "0x5ae7f1",
+        "0x5ae813",
+        "0x5ae824",
+        "0x5ae76e",
+        "0x5ae802"
+      ]
+    },
+    {
+      "address": "0x1387790",
+      "length": 88,
+      "kind": "readiness action rel32 table",
+      "bytes": "517b22ff517b22ff8a7522ff517b22ff517b22ff517b22ff517b22ff417622ff377622ffaa7522ffaa7522ffaa7522ff517b22ff517b22ffaa7522ffaa7522ffaa7522ff517b22ff517b22ff517b22ff517b22ffb47522ff",
+      "targets": [
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5aed1a",
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5aedd1",
+        "0x5aedc7",
+        "0x5aed3a",
+        "0x5aed3a",
+        "0x5aed3a",
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5aed3a",
+        "0x5aed3a",
+        "0x5aed3a",
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5af2e1",
+        "0x5aed44"
+      ]
+    },
+    {
+      "address": "0x138760c",
+      "length": 84,
+      "kind": "immediate-command rel32 table",
+      "bytes": "e25322ff483d22ff263e22ffbe4122ff294222ff944222ffb34222ffd24222ff0e4322ff524622ffa64722ffb54722ffd34722ffe24722fff64722ff3a4822ff054b22ff924c22ffc44722ff7d4122ff0d4e22ff",
+      "targets": [
+        "0x5ac9ee",
+        "0x5ab354",
+        "0x5ab432",
+        "0x5ab7ca",
+        "0x5ab835",
+        "0x5ab8a0",
+        "0x5ab8bf",
+        "0x5ab8de",
+        "0x5ab91a",
+        "0x5abc5e",
+        "0x5abdb2",
+        "0x5abdc1",
+        "0x5abddf",
+        "0x5abdee",
+        "0x5abe02",
+        "0x5abe46",
+        "0x5ac111",
+        "0x5ac29e",
+        "0x5abdd0",
+        "0x5ab789",
+        "0x5ac419"
+      ]
+    },
+    {
+      "address": "0x1c225c0",
+      "length": 32,
+      "kind": "action0/1 member pointers",
+      "bytes": "5ec85b000000000000000000000000001ecb5b00000000000000000000000000"
+    },
+    {
+      "address": "0x1e94dc0",
+      "length": 16,
+      "kind": "g_nSin/g_nCos stored pointers",
+      "bytes": "c04be90100000000c04ce90100000000"
+    },
+    {
+      "address": "0x1e94bc0",
+      "length": 256,
+      "kind": "Y 64-direction int32 table",
+      "bytes": "00040000fb030000ec030000d3030000b2030000870300005303000017030000d40200008902000038020000e20100008701000029010000c700000064000000000000009cffffff39ffffffd7feffff79feffff1efeffffc8fdffff77fdffff2cfdffffe9fcffffadfcffff79fcffff4efcffff2dfcffff14fcffff05fcffff00fcffff05fcffff14fcffff2dfcffff4efcffff79fcffffadfcffffe9fcffff2cfdffff77fdffffc8fdffff1efeffff79feffffd7feffff39ffffff9cffffff0000000064000000c70000002901000087010000e20100003802000089020000d4020000170300005303000087030000b2030000d3030000ec030000fb030000"
+    },
+    {
+      "address": "0x1e94cc0",
+      "length": 256,
+      "kind": "X 64-direction int32 table",
+      "bytes": "000000009cffffff39ffffffd7feffff79feffff1efeffffc8fdffff77fdffff2cfdffffe9fcffffadfcffff79fcffff4efcffff2dfcffff14fcffff05fcffff00fcffff05fcffff14fcffff2dfcffff4efcffff79fcffffadfcffffe9fcffff2cfdffff77fdffffc8fdffff1efeffff79feffffd7feffff39ffffff9cffffff0000000064000000c70000002901000087010000e20100003802000089020000d4020000170300005303000087030000b2030000d3030000ec030000fb03000000040000fb030000ec030000d3030000b2030000870300005303000017030000d40200008902000038020000e20100008701000029010000c700000064000000"
+    }
+  ],
+  "registered_scan_sha256": "ebc5fb339d55a901f54a35f5c09843433894a10bf91736fa04d1674f309a8e2b",
+  "scope_limits": [
+    "Direct-call graph depth3 is navigation, not semantic reachability proof.",
+    "Indirect and script calls incomplete; Sync_Require unresolved.",
+    "Functions retained include gated skill/action branches; no complete all-program correction proof."
+  ],
+  "provenance_references": [
+    {
+      "label": "GS world sync phase2 source report",
+      "repository": "balbalbal-tech/xinWuLin",
+      "ref": "4b6197b2f23c0e84c9f6b45764c7485cc48728c5",
+      "path": "docs/gs-network/GS_WORLD_SYNC_PHASE2.md",
+      "sha256": "c78cb5e8eb8abdbf27c62dea847a4f7c4c973a2855034c6f430eca3be251f011"
+    },
+    {
+      "label": "Earlier bounded GS position-correction research",
+      "sha256": "2cd9c739d12637525f6980ae04c7d68c5e0b33573f62f4f66dc65715545755ec"
+    },
+    {
+      "label": "GS ordinary C2S catalog",
+      "repository": "balbalbal-tech/xinWuLin",
+      "path": "docs/gs-network-directory-20261013/ordinary-c2s-catalog.json",
+      "sha256": "835650168b2534b48ab531b360ec79090b0a8d096d82cf1ee1e1d6dcbdd125f8"
+    }
+  ],
+  "provenance_policy": "Historical source references only, not runtime verifier dependencies. Required evidence is bundled beside this manifest; only the supplied ELF is external.",
+  "registered_roots_sha256": "d72df11cbbb7b92ce15283ae0c75361e54afb56bc02cadcddff41f6bff5eeb5d"
+}

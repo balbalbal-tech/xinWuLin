@@ -1,0 +1,1777 @@
+{
+  "scope": "71 registered ordinary C2S; direct calls <=3 edges; not semantic execution proof; excludes indirect calls",
+  "results": [
+    {
+      "opcode": "0x23",
+      "handler": "KProtocolProcess::C2S_NpcCommandSync(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x663bd4",
+              "0x663cf8",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663bd4",
+              "0x663cf8",
+              "0x5aca52"
+            ],
+            [
+              "0x5aca52",
+              "0x5acab1",
+              "0x5acce2"
+            ],
+            [
+              "0x5acce2",
+              "0x5ad175",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x64935a",
+          "path": [
+            [
+              "0x663bd4",
+              "0x663cf8",
+              "0x5aca52"
+            ],
+            [
+              "0x5aca52",
+              "0x5acc19",
+              "0x5bb940"
+            ],
+            [
+              "0x5bb940",
+              "0x5bb9f8",
+              "0x64935a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x24",
+      "handler": "KProtocolProcess::C2S_NpcImmedCommandSync(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x6401f0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5abe3c",
+              "0x6401f0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac041",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac716",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac75d",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x6494b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5aca39",
+              "0x6494b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ab41e",
+              "0x5b6276"
+            ],
+            [
+              "0x5b6276",
+              "0x5b638d",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ab756",
+              "0x5bfcb6"
+            ],
+            [
+              "0x5bfcb6",
+              "0x5c0b62",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ab756",
+              "0x5bfcb6"
+            ],
+            [
+              "0x5bfcb6",
+              "0x5c0b7f",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ab756",
+              "0x5bfcb6"
+            ],
+            [
+              "0x5bfcb6",
+              "0x5c0d6c",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ab756",
+              "0x5bfcb6"
+            ],
+            [
+              "0x5bfcb6",
+              "0x5c0f49",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ab7ba",
+              "0x5ce984"
+            ],
+            [
+              "0x5ce984",
+              "0x5ce9d3",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ab8af",
+              "0x5ae882"
+            ],
+            [
+              "0x5ae882",
+              "0x5ae9e2",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x6d9ade",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5abe3c",
+              "0x6401f0"
+            ],
+            [
+              "0x6401f0",
+              "0x640299",
+              "0x6d9ade"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5abe3c",
+              "0x6401f0"
+            ],
+            [
+              "0x6401f0",
+              "0x6405cd",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac0a5",
+              "0x5b880c"
+            ],
+            [
+              "0x5b880c",
+              "0x5b8df7",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac0a5",
+              "0x5b880c"
+            ],
+            [
+              "0x5b880c",
+              "0x5b8ee4",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac0a5",
+              "0x5b880c"
+            ],
+            [
+              "0x5b880c",
+              "0x5b8fa7",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac0a5",
+              "0x5b880c"
+            ],
+            [
+              "0x5b880c",
+              "0x5b9a2a",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac0a5",
+              "0x5b880c"
+            ],
+            [
+              "0x5b880c",
+              "0x5b9a7a",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x6d9ade",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac652",
+              "0x6a0776"
+            ],
+            [
+              "0x6a0776",
+              "0x6a0a38",
+              "0x6d9ade"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac652",
+              "0x6a0776"
+            ],
+            [
+              "0x6a0776",
+              "0x6a121e",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac652",
+              "0x6a0776"
+            ],
+            [
+              "0x6a0776",
+              "0x6a1310",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac652",
+              "0x6a0776"
+            ],
+            [
+              "0x6a0776",
+              "0x6a1330",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac652",
+              "0x6a0776"
+            ],
+            [
+              "0x6a0776",
+              "0x6a1ee6",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac652",
+              "0x6a0776"
+            ],
+            [
+              "0x6a0776",
+              "0x6a23e1",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x663d08",
+              "0x663dc2",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac652",
+              "0x6a0776"
+            ],
+            [
+              "0x6a0776",
+              "0x6a247e",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x26",
+      "handler": "KProtocolProcess::C2S_Notify(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x764f72",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x765ccb",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x765d17",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e87",
+              "0x4dd584"
+            ],
+            [
+              "0x4dd584",
+              "0x4dd798",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664f49",
+              "0x4e1696"
+            ],
+            [
+              "0x4e1696",
+              "0x4e188c",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664f49",
+              "0x4e1696"
+            ],
+            [
+              "0x4e1696",
+              "0x4e18c8",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x6648f8",
+              "0x665821",
+              "0x4e571e"
+            ],
+            [
+              "0x4e571e",
+              "0x4e594c",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x6648f8",
+              "0x665858",
+              "0x4e5976"
+            ],
+            [
+              "0x4e5976",
+              "0x4e5bfc",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x6648f8",
+              "0x66596d",
+              "0x4e64d6"
+            ],
+            [
+              "0x4e64d6",
+              "0x4e65f9",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x6648f8",
+              "0x66596d",
+              "0x4e64d6"
+            ],
+            [
+              "0x4e64d6",
+              "0x4e6642",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x6648f8",
+              "0x6671f3",
+              "0xab8006"
+            ],
+            [
+              "0xab8006",
+              "0xab80de",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664dd1",
+              "0x4ddb5c"
+            ],
+            [
+              "0x4ddb5c",
+              "0x4ddc55",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7637dd",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664dd1",
+              "0x4ddb5c"
+            ],
+            [
+              "0x4ddb5c",
+              "0x4ddc55",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7638df",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664dd1",
+              "0x4ddb5c"
+            ],
+            [
+              "0x4ddb5c",
+              "0x4ddcef",
+              "0x779e18"
+            ],
+            [
+              "0x779e18",
+              "0x77a05f",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x6401f0",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x764f72",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5abe3c",
+              "0x6401f0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x764f72",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac041",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x764f72",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac716",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x764f72",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac75d",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x6494b0",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e18",
+              "0x764e3e"
+            ],
+            [
+              "0x764e3e",
+              "0x764f72",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5aca39",
+              "0x6494b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x664e87",
+              "0x4dd584"
+            ],
+            [
+              "0x4dd584",
+              "0x4dd98b",
+              "0x76278e"
+            ],
+            [
+              "0x76278e",
+              "0x762abc",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6648f8",
+              "0x667853",
+              "0xb8e228"
+            ],
+            [
+              "0xb8e228",
+              "0xb8e4ca",
+              "0x4e2548"
+            ],
+            [
+              "0x4e2548",
+              "0x4e269e",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x27",
+      "handler": "KProtocolProcess::C2S_PlayerBuyCmd(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x668140",
+              "0x6681cc",
+              "0x6fd142"
+            ],
+            [
+              "0x6fd142",
+              "0x6fd8d7",
+              "0x779e18"
+            ],
+            [
+              "0x779e18",
+              "0x77a05f",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x31",
+      "handler": "KProtocolProcess::C2S_CleanEnhance2Room(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66923a",
+              "0x6692c6",
+              "0xc0aaec"
+            ],
+            [
+              "0xc0aaec",
+              "0xc0abc2",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7637dd",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66923a",
+              "0x6692c6",
+              "0xc0aaec"
+            ],
+            [
+              "0xc0aaec",
+              "0xc0abc2",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7638df",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x32",
+      "handler": "KProtocolProcess::C2S_StoneEpurate(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x6694ca",
+              "0x669514",
+              "0x7ce1b8"
+            ],
+            [
+              "0x7ce1b8",
+              "0x7ce5c5",
+              "0x779e18"
+            ],
+            [
+              "0x779e18",
+              "0x77a05f",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x33",
+      "handler": "KProtocolProcess::C2S_StuffEpurate(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x669520",
+              "0x669576",
+              "0x7ce68a"
+            ],
+            [
+              "0x7ce68a",
+              "0x7ceaae",
+              "0x779e18"
+            ],
+            [
+              "0x779e18",
+              "0x77a05f",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x3d",
+      "handler": "KProtocolProcess::C2S_InteractiveApply(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x669e22",
+              "0x669e88",
+              "0x510162"
+            ],
+            [
+              "0x510162",
+              "0x5102b5",
+              "0x5aca52"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x3e",
+      "handler": "KProtocolProcess::C2S_InteractiveReply(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510964",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510981",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510a1a",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510a5d",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510b9a",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510bb7",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510c50",
+              "0x5aca52"
+            ]
+          ]
+        },
+        {
+          "target": "0x5aca52",
+          "path": [
+            [
+              "0x669e90",
+              "0x669ef6",
+              "0x51046e"
+            ],
+            [
+              "0x51046e",
+              "0x510c93",
+              "0x5aca52"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x43",
+      "handler": "KProtocolProcess::C2S_StallSetSellState(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0de",
+              "0xdf5cfa"
+            ],
+            [
+              "0xdf5cfa",
+              "0xdf608a",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0de",
+              "0xdf5cfa"
+            ],
+            [
+              "0xdf5cfa",
+              "0xdf6136",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0ea",
+              "0xdf6206"
+            ],
+            [
+              "0xdf6206",
+              "0xdf62e4",
+              "0x5ab1b0"
+            ]
+          ]
+        },
+        {
+          "target": "0x6401f0",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0de",
+              "0xdf5cfa"
+            ],
+            [
+              "0xdf5cfa",
+              "0xdf608a",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5abe3c",
+              "0x6401f0"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0de",
+              "0xdf5cfa"
+            ],
+            [
+              "0xdf5cfa",
+              "0xdf608a",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac041",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0de",
+              "0xdf5cfa"
+            ],
+            [
+              "0xdf5cfa",
+              "0xdf608a",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac716",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0de",
+              "0xdf5cfa"
+            ],
+            [
+              "0xdf5cfa",
+              "0xdf608a",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5ac75d",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x6494b0",
+          "path": [
+            [
+              "0x66a0b0",
+              "0x66a0de",
+              "0xdf5cfa"
+            ],
+            [
+              "0xdf5cfa",
+              "0xdf608a",
+              "0x5ab1b0"
+            ],
+            [
+              "0x5ab1b0",
+              "0x5aca39",
+              "0x6494b0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x45",
+      "handler": "KProtocolProcess::C2S_StallBuy(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a12c",
+              "0x66a179",
+              "0xdf6588"
+            ],
+            [
+              "0xdf6588",
+              "0xdf6b25",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7637dd",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a12c",
+              "0x66a179",
+              "0xdf6588"
+            ],
+            [
+              "0xdf6588",
+              "0xdf6b25",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7638df",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a12c",
+              "0x66a179",
+              "0xdf6588"
+            ],
+            [
+              "0xdf6588",
+              "0xdf6c3c",
+              "0x76278e"
+            ],
+            [
+              "0x76278e",
+              "0x762abc",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ab1b0",
+          "path": [
+            [
+              "0x66a12c",
+              "0x66a179",
+              "0xdf6588"
+            ],
+            [
+              "0xdf6588",
+              "0xdf6fa6",
+              "0xdf6206"
+            ],
+            [
+              "0xdf6206",
+              "0xdf62e4",
+              "0x5ab1b0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x50",
+      "handler": "KProtocolProcess::C2S_LingShiCompose(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a328",
+              "0x66a3b1",
+              "0x9f3d2a"
+            ],
+            [
+              "0x9f3d2a",
+              "0x9f4382",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7637dd",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a328",
+              "0x66a3b1",
+              "0x9f3d2a"
+            ],
+            [
+              "0x9f3d2a",
+              "0x9f4382",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7638df",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a328",
+              "0x66a3b1",
+              "0x9f3d2a"
+            ],
+            [
+              "0x9f3d2a",
+              "0x9f43b1",
+              "0x779e18"
+            ],
+            [
+              "0x779e18",
+              "0x77a05f",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66a328",
+              "0x66a3b1",
+              "0x9f3d2a"
+            ],
+            [
+              "0x9f3d2a",
+              "0x9f4618",
+              "0x76278e"
+            ],
+            [
+              "0x76278e",
+              "0x762abc",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x58",
+      "handler": "KProtocolProcess::C2S_BaGuaSuit(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b57a",
+              "0x66b62d",
+              "0xa95790"
+            ],
+            [
+              "0xa95790",
+              "0xa95a55",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7637dd",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b57a",
+              "0x66b62d",
+              "0xa95790"
+            ],
+            [
+              "0xa95790",
+              "0xa95a55",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7638df",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b57a",
+              "0x66b62d",
+              "0xa95790"
+            ],
+            [
+              "0xa95790",
+              "0xa95d90",
+              "0x76278e"
+            ],
+            [
+              "0x76278e",
+              "0x762abc",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b57a",
+              "0x66b6e1",
+              "0xa96004"
+            ],
+            [
+              "0xa96004",
+              "0xa96302",
+              "0x779e18"
+            ],
+            [
+              "0x779e18",
+              "0x77a05f",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x59",
+      "handler": "KProtocolProcess::C2S_UpgradeSwordCollectorEquipmentUpgrade(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b712",
+              "0x66b76b",
+              "0xb4d1f2"
+            ],
+            [
+              "0xb4d1f2",
+              "0xb4d640",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7637dd",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b712",
+              "0x66b76b",
+              "0xb4d1f2"
+            ],
+            [
+              "0xb4d1f2",
+              "0xb4d640",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7638df",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x5f",
+      "handler": "KProtocolProcess::C2S_QueryPlayerPos(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b948",
+              "0x66b9ca",
+              "0x62416a"
+            ],
+            [
+              "0x62416a",
+              "0x624250",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x65",
+      "handler": "KProtocolProcess::C2S_PlayerSelectResult(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x6d9ade",
+          "path": [
+            [
+              "0x66bd94",
+              "0x66be1f",
+              "0xbcd576"
+            ],
+            [
+              "0xbcd576",
+              "0xbcd7f9",
+              "0x6d9ade"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "opcode": "0x69",
+      "handler": "KProtocolProcess::C2S_Mail_Operation(int, unsigned char*, int)",
+      "paths": [
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b9d2",
+              "0x66baa5",
+              "0xc30802"
+            ],
+            [
+              "0xc30802",
+              "0xc30d8b",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7637dd",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b9d2",
+              "0x66baa5",
+              "0xc30802"
+            ],
+            [
+              "0xc30802",
+              "0xc30d8b",
+              "0x763654"
+            ],
+            [
+              "0x763654",
+              "0x7638df",
+              "0x5ffc8a"
+            ]
+          ]
+        },
+        {
+          "target": "0x5ffc8a",
+          "path": [
+            [
+              "0x66b9d2",
+              "0x66baa5",
+              "0xc30802"
+            ],
+            [
+              "0xc30802",
+              "0xc30db7",
+              "0x779e18"
+            ],
+            [
+              "0x779e18",
+              "0x77a05f",
+              "0x5ffc8a"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
