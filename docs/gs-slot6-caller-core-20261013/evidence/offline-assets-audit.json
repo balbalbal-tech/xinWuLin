@@ -1,0 +1,77 @@
+[
+  {
+    "path": "runtime/gs-foundation/attribute-packets/obj/module/project.assets.json",
+    "sha256": "3c536019e0516bcceb10fd14fe3a3ca1e0edec4810e30410cfd5cb6aeb62c916",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {}
+  },
+  {
+    "path": "runtime/gs-foundation/attribute-packets/obj/tests/project.assets.json",
+    "sha256": "fd938e08a1cc08cd9989a65f1415a3b12ffd67ea76b8d78e066c92284ff195d8",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/project.assets.json",
+    "sha256": "8f49083d5cb9c2a176d135edba56951f14ffa735c37d950d78806ad0ae70258e",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/scalar-pair-helpers/obj/tests/project.assets.json",
+    "sha256": "58d288407beb1460690c9754cea7889e8b18e868ac4edd59e1cf74084c8436ed",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/cache-reset/obj/module/project.assets.json",
+    "sha256": "1fdc0baf3cd410bf1f848887a41ea8616bf622aec03ef84965e6f30a40e41592",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {}
+  },
+  {
+    "path": "runtime/gs-foundation/cache-reset/obj/tests/project.assets.json",
+    "sha256": "d391c00d13178b7dbe3b7ebdf3d2aaaed37dde79e093715b10696f6a075f3922",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.CacheReset/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/slot6-caller/obj/module/project.assets.json",
+    "sha256": "1a09c35c716ba67412280731337ed5491d9f01510778b8b5fad34a4ec696070b",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/slot6-caller/obj/tests/project.assets.json",
+    "sha256": "8cfede494a83d6f191d15f8e8aa5baa978db2e9f6182f47509bd3b6a9be733b2",
+    "sources": {},
+    "package_count": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.CacheReset/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project",
+      "GsFoundation.Slot6AttributeCaller/1.0.0": "project"
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "status": "implemented_source_oracle_not_production_test",
+  "standalone": 260,
+  "linked_two_calls": 67,
+  "four_call_chains": 1,
+  "reset_two_calls": 8,
+  "caller_invocations": 414,
+  "categories": {
+    "all_equal": 6,
+    "capacity_matrix": 54,
+    "prefix_capacity": 6,
+    "read_count": 9,
+    "second_no_recompare": 14,
+    "bit_patterns": 90,
+    "cache_source_order": 18,
+    "owner_gate": 15,
+    "independent_halves": 6,
+    "arithmetic_goldens": 41,
+    "full_cache_single_pair": 1
+  },
+  "normal_count_domain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "excluded": [
+    "null NPC as safe native return",
+    "raw count 0x80..0xff as safe native rejection",
+    "unreadable actual memory",
+    "real NEW identity/producer proof"
+  ],
+  "source_event_format": "oracle/FORMAT.md"
+}

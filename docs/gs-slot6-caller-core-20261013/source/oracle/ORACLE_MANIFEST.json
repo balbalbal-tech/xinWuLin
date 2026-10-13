@@ -1,0 +1,91 @@
+{
+  "scope": "Frozen source-only oracle; independent of slot6 candidate implementation",
+  "frozen_before_reading_slot6_production": true,
+  "files": [
+    {
+      "path": "FORMAT.md",
+      "bytes": 7457,
+      "sha256": "4de71860a63302765f50638c9b09e26aed895f9e080a04004eeb6bcaafff8dc3"
+    },
+    {
+      "path": "PROVENANCE.json",
+      "bytes": 657,
+      "sha256": "a81986f2f602223952303625ba7a7a97f1ffbdd8ceb9e20f3e2a2c2ab234aee9"
+    },
+    {
+      "path": "RESET_SPEC.json",
+      "bytes": 10566,
+      "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+    },
+    {
+      "path": "SAMPLE.json",
+      "bytes": 94305,
+      "sha256": "690f7401cac16c42fe18f32c04ae3c2ddb7959030019a0b12b0933bebbd99401"
+    },
+    {
+      "path": "build_fixtures.py",
+      "bytes": 8186,
+      "sha256": "a0c4c8a53c70968c0673c36911d539d099e6a6cc6bed1b9d6caca3e6b1e5a1a4"
+    },
+    {
+      "path": "build_reset_fixtures.py",
+      "bytes": 1918,
+      "sha256": "9b6738fa9d565a12096cebb916f8f6afa94e978f4f468ebeb57e6fe03bfd8b07"
+    },
+    {
+      "path": "chained_scenarios.json.gz",
+      "bytes": 4147,
+      "sha256": "f943786069063c840bfb9f4f03acc1f28e18ee12e6e6ac75dc74739a276c1655",
+      "uncompressed_bytes": 128033,
+      "uncompressed_sha256": "a70c1668aa65e4beeff8a8063b9ae33ec52036aafd455150da9f915a26749de7"
+    },
+    {
+      "path": "linked_scenarios.json.gz",
+      "bytes": 55044,
+      "sha256": "817f5a130c280f5b7cdd57d9a3073df836a0f1a4956b7e8aa0b3d52bbdebf729",
+      "uncompressed_bytes": 4086945,
+      "uncompressed_sha256": "790768aaf227a1db2e7bd3f3feaa2f390311144eeb3e6ebbe98652de508600ff"
+    },
+    {
+      "path": "oracle_model.py",
+      "bytes": 4356,
+      "sha256": "8532ec9df31c8532d13eab9b410dffc893c78943ffffa13952b33b5db55c8e3b"
+    },
+    {
+      "path": "reset_model.py",
+      "bytes": 945,
+      "sha256": "704e17e964a62db4506f73d5c5f6bad733b91dae1b3b8d9596b4148b52c8253b"
+    },
+    {
+      "path": "reset_scenarios.json.gz",
+      "bytes": 8098,
+      "sha256": "91a9a1399d9c5aa706c4126adcac667a787a06d8e24c9d5f70898165f5e37515",
+      "uncompressed_bytes": 338020,
+      "uncompressed_sha256": "1d3061d5b999787d57a1d2c70e97fd5f2b4f038c9ea5065004589f897bbb0871"
+    },
+    {
+      "path": "source_inputs.json.gz",
+      "bytes": 7034,
+      "sha256": "84372a0919c31759387a2364cbad3e518695f80cb9973aeb9a14200b415d4724",
+      "uncompressed_bytes": 562760,
+      "uncompressed_sha256": "93ca4d7b331014e1ad3343ec0c32d4ec415887f890541f15fcd18b9564d03085"
+    },
+    {
+      "path": "source_scenarios.json.gz",
+      "bytes": 90362,
+      "sha256": "a987ac1519982c4bbeda2432b292964fdd6e47212b71a8ded4b552ce607fe4e0",
+      "uncompressed_bytes": 7704004,
+      "uncompressed_sha256": "a6ce216871c49072a71a468ab1550fab303b1022b10d85683e7cc0bda3445f3f"
+    },
+    {
+      "path": "verify_oracle.py",
+      "bytes": 8636,
+      "sha256": "4ff6ee85bc0bf1ca8c956ed6d1461ffdbcac68adab81c2a319780b603be99202"
+    }
+  ],
+  "excludes": [
+    "ORACLE_MANIFEST.json",
+    "VERIFICATION_RESULT.json",
+    "__pycache__/"
+  ]
+}

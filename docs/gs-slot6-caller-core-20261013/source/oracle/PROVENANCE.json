@@ -1,0 +1,14 @@
+{
+  "independence": "Written from frozen source, before any slot6 production read. No original ELF execution/emulation or SDK. Independent replay uses distinct signed division and write expressions.",
+  "source_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "prior_source_only_reset_reuse": [
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/RESET_SPEC.json",
+      "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/reset_model.py",
+      "sha256": "704e17e964a62db4506f73d5c5f6bad733b91dae1b3b8d9596b4148b52c8253b"
+    }
+  ]
+}

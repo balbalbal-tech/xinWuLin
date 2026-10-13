@@ -1,0 +1,421 @@
+{
+  "result": "PASS",
+  "semantic_mutations": 37,
+  "missing_fixtures": 4,
+  "empty_fixtures": 4,
+  "truncated_fixtures": 4,
+  "all_mutants_compiled": true,
+  "restored_sha256": {
+    "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs": "1869638fb747562bcc49d4e5beb50297fa2c8b15583f68bd4fb51b5433e1d221",
+    "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs": "ce7c0340bd2ea66307c73fc12a5f2dce14f8843578eb1e33b82ada38b88e7574",
+    "server/GS/CacheReset/Recovered_CheckerDataReset.cs": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+  },
+  "final_test": "PASS: 260 frozen source scenarios, 67 two-call drain scenarios, 1 four-call chains, 8 real reset sequences, 20 NEW guard cases, 9038 assertions; no original GS execution.",
+  "results": [
+    {
+      "name": "omit-inner-flag-read",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "64a30c38f8e45b22ff0ad3e3c1be9f88a539421417499083ffca5892b5ec5422"
+    },
+    {
+      "name": "omit-owner-null-gate",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: outer_clear observable reads: independent expected and actual differ",
+      "mutated_sha256": "accb24e7a0defb73eb37f446b637fa701ae82b5c782f37a2cddc526c2c5f8e82"
+    },
+    {
+      "name": "reject-index-zero",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "529176a51f1026b7d6f9c2fa95353ae4817db015121b5056587a73f1a08d1b0c"
+    },
+    {
+      "name": "unsigned-pool-count",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: pool_negative observable reads: independent expected and actual differ",
+      "mutated_sha256": "ee2c3542351db8fe3f6fdd07cd3ced8627ae82b89d604cf3afe9a280184363f3"
+    },
+    {
+      "name": "negative-index-before-global-pool-loads",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: index_negative observable reads: independent expected and actual differ",
+      "mutated_sha256": "8eda0a2bd365f3c0186c0fae83e7002635ae4f8e85ea67208fb32c36debc0f6d"
+    },
+    {
+      "name": "invent-owner-identity",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "597ef283694fbfdcef2e19d17caec451308555ca5dbd8c61bc9c6f65cad13502"
+    },
+    {
+      "name": "eager-capacity-return",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count5 observable reads: independent expected and actual differ",
+      "mutated_sha256": "254a8056f8726f4ad1ea8e7d2df6961d42bff1e9bd1b2e09957ac17e52691bc1"
+    },
+    {
+      "name": "erase-success-prefix",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_dirty_count0 final state: independent expected and actual differ",
+      "mutated_sha256": "035c95ce1b072c62db40d994f9fbe2cbf1b84850b600b24012d2759521965580"
+    },
+    {
+      "name": "no-reread-stage1",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_dirty_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "13b74f1926735889df68a9e4211d63a8a2850d9071c79b28a890890ef8ff1619"
+    },
+    {
+      "name": "recompare-second-stage1",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_second_returns_old_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "2320cbe1feccee0120930fcada2d4874c98415659d16be86bfc9cf8eec42aea1"
+    },
+    {
+      "name": "signed-unsigned16-caches",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage3_stable_00008000_second observable reads: independent expected and actual differ",
+      "mutated_sha256": "a4841e25f89f958c7b27fd8159d793066d39ee5d7b548eeb5b87d5ea67b57916"
+    },
+    {
+      "name": "unsigned-signed16-caches",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage7_stable_ffff8000_second observable reads: independent expected and actual differ",
+      "mutated_sha256": "80d4500acc733bc45ff4c71793180f2b6fc4dcafccab3e3bc7991f790371c1b6"
+    },
+    {
+      "name": "negative-floor-division",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage7_raw_ffff8000 observable reads: independent expected and actual differ",
+      "mutated_sha256": "7ab67dac3df4f24b548166d7deb3a5bc06bcb7c40c803e22243deee4f56056cc"
+    },
+    {
+      "name": "unsigned-division",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage7_raw_ffff8000 observable reads: independent expected and actual differ",
+      "mutated_sha256": "d2b6b7134b80a2e1958404311f9dd8a06e319b204cea17cca7f8ec69d550c170"
+    },
+    {
+      "name": "lower-clamp-negative-to-zero",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage7_raw_ffff8000 observable reads: independent expected and actual differ",
+      "mutated_sha256": "7863b920bbd344a977c330aff6a65102ba5846f694bf348618278d8fcfb8d67d"
+    },
+    {
+      "name": "omit-upper-clamp",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage7_raw_12345678 observable reads: independent expected and actual differ",
+      "mutated_sha256": "5f1c6de3fa9ee180433008cbe9dab21dcfb2df3b6ed232824d9d84b0a7119563"
+    },
+    {
+      "name": "reverse-source-cache-order-stage1",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "d9fa0c12bc857874d4232da10e74ec1476228e8752115c81b48aca00d310c510"
+    },
+    {
+      "name": "reverse-source-cache-order-stage2",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage2_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "2be9963a3ac01eb1b358720d9d0e2db9c00e880500a1fc160ad0d2f1b865adc5"
+    },
+    {
+      "name": "reverse-source-cache-order-stage3",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage3_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "cb8898eb4298ae0a20e633c6ff1a861250b275337268c202d029114f5abc3510"
+    },
+    {
+      "name": "reverse-source-cache-order-stage4",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage4_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "b07fd7982550874cc589fe026873a86b971179fc74e1412624a0ef376acd81cb"
+    },
+    {
+      "name": "reverse-source-cache-order-stage5",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage5_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "c44e241bfae1c275f5caf04f34d6f120c409aea552eb51034590804aa16e351f"
+    },
+    {
+      "name": "reverse-source-cache-order-stage6",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage6_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "9d7b640917f478a3f0fe937eb141b31462bd27f3e6fa5b1a078134a3b6067308"
+    },
+    {
+      "name": "reverse-source-cache-order-stage7",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage7_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "7f4550bff61a48c10acf7da66324b6fa80b7156527e66009fd10c4eef3c87217"
+    },
+    {
+      "name": "reverse-source-cache-order-stage8",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage8_mutation_first0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "a206d2fa480105c6a4c83e987597c0cbb03f77acf9167651c98928ce39fc3960"
+    },
+    {
+      "name": "reverse-source-cache-order-stage9",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage9_mutation_first0 final state: independent expected and actual differ",
+      "mutated_sha256": "c1a0d957feea23b84e8f9a4adc4ad69ae03bda44350d07e89ec9ea4ca3b4ce74"
+    },
+    {
+      "name": "snapshot-low-high-6828",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "780ad13387a3ff1eed36838a973eb8a4ac4dafe43776b43ee3e75ae8cd639866"
+    },
+    {
+      "name": "snapshot-low-high-682c",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "b692ca0949f945350c0594df0a94fa70cd3eaa8a5b6f46110d579061d302b95f"
+    },
+    {
+      "name": "extra-reread-stage7",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage7_dirty_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "57bf88e9bf4ceb5ce86780ddb33cf15cc5349cd530f8012a4bd145ca489011cc"
+    },
+    {
+      "name": "extra-reread-stage9",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage9_dirty_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "b075bc3ff9ae3c6d4855c7ebb9aafd45928e05b519f17b26dee8888ade81e4de"
+    },
+    {
+      "name": "strict-dual-capacity-weakened",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_dirty_count1 observable reads: independent expected and actual differ",
+      "mutated_sha256": "29e90dbdfda7301840b931ba0a5c928ea7595c594241c7f21dfef09a62f1b90b"
+    },
+    {
+      "name": "type70-cache-word",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage9_raw_00000000 final state: independent expected and actual differ",
+      "mutated_sha256": "1ca57ead8a2cb49c39369a9037d5df1fdd2b34a7ef56cfc10d301faae4392144"
+    },
+    {
+      "name": "type1c-high-pair-order",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_dirty_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "7ba5d5c5b1f826afec6b89f66b621434c0c8334a4f5f6a86bb253c12156e35ea"
+    },
+    {
+      "name": "type60-high-pair-order",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage2_dirty_count0 observable reads: independent expected and actual differ",
+      "mutated_sha256": "f9a101716764e28ccf96e87dc0631854ff5a773c9882ea52f13ef49ca9d9874a"
+    },
+    {
+      "name": "full-reset-146-zero",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: original_full_reset_boundary_all_dirty real reset full checker boundary: independent expected and actual differ",
+      "mutated_sha256": "d0ecf6a2adab00f9c3011952dff93c9b836b793e3852149209a43dda6db58877"
+    },
+    {
+      "name": "partial-reset-clears-slot6",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: original_partial_reset_boundary_all_dirty real reset full checker boundary: independent expected and actual differ",
+      "mutated_sha256": "0bf00fe5fb801768781444eb59d7c0d4de71e0ed6dbb8954773ddf92a4c2eace"
+    },
+    {
+      "name": "null-npc-silent-return",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: NEW null NPC exception before shape validation",
+      "mutated_sha256": "ba3e1cd26d7b6d4a7127abaa3ed4344ada8a028716fdee4ec3f87183301c3407"
+    },
+    {
+      "name": "omit-alias-guards",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: cache-pairs overlap exception",
+      "mutated_sha256": "2d511af16599d6918c9ccce29df9206b80ebf917d12e941b26428f8734cac3fe"
+    },
+    {
+      "name": "missing-source_scenarios.json.gz",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot6-caller-core-candidate-20261013/logs/negative-tests/bad-source_scenarios.json.gz/source_scenarios.json.gz'."
+    },
+    {
+      "name": "empty-source_scenarios.json.gz",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity source_scenarios.json.gz"
+    },
+    {
+      "name": "truncated-source_scenarios.json.gz",
+      "kind": "truncated-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity source_scenarios.json.gz"
+    },
+    {
+      "name": "missing-linked_scenarios.json.gz",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot6-caller-core-candidate-20261013/logs/negative-tests/bad-linked_scenarios.json.gz/linked_scenarios.json.gz'."
+    },
+    {
+      "name": "empty-linked_scenarios.json.gz",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity linked_scenarios.json.gz"
+    },
+    {
+      "name": "truncated-linked_scenarios.json.gz",
+      "kind": "truncated-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity linked_scenarios.json.gz"
+    },
+    {
+      "name": "missing-chained_scenarios.json.gz",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot6-caller-core-candidate-20261013/logs/negative-tests/bad-chained_scenarios.json.gz/chained_scenarios.json.gz'."
+    },
+    {
+      "name": "empty-chained_scenarios.json.gz",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity chained_scenarios.json.gz"
+    },
+    {
+      "name": "truncated-chained_scenarios.json.gz",
+      "kind": "truncated-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity chained_scenarios.json.gz"
+    },
+    {
+      "name": "missing-reset_scenarios.json.gz",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot6-caller-core-candidate-20261013/logs/negative-tests/bad-reset_scenarios.json.gz/reset_scenarios.json.gz'."
+    },
+    {
+      "name": "empty-reset_scenarios.json.gz",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity reset_scenarios.json.gz"
+    },
+    {
+      "name": "truncated-reset_scenarios.json.gz",
+      "kind": "truncated-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen compressed fixture identity reset_scenarios.json.gz"
+    }
+  ]
+}

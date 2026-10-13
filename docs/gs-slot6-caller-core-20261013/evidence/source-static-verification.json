@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "scope": "Static bytes, full FDE boundaries, complete switch and selected semantic anchors; not a general formal proof or runtime test.",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "complete_function_ranges": 10,
+  "source_bytes_including_alignment": 3475,
+  "caller_direct_calls": 16,
+  "owner_packed_getter_calls_in_caller": 4,
+  "attribute_getter_calls_in_caller": 1,
+  "helper_calls_in_caller": 9,
+  "switch_table_entries": 85,
+  "verified_relocations": 2,
+  "semantic_anchors": 91,
+  "full_reset_slot6_stores": 9,
+  "partial_reset_slot6_stores": 0,
+  "verified_upstream_inputs": true
+}
