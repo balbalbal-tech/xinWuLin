@@ -1,0 +1,441 @@
+{
+  "result": "PASS",
+  "semantic_mutations": 48,
+  "all_mutants_compiled": true,
+  "restored_sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+  "final_test": "PASS slot7: 219 scenarios / 401 calls; 1280 hashes / 121 pair keys; 11 extra probes; 7 NEW guards; 3003 assertions.",
+  "results": [
+    {
+      "name": "hash-unsigned-byte",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: name_bytes_76be8b528d00: expected {\"entries_after\":[{\"cache\":2,\"left\":\"80\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88435f3492e6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"80\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,2452905795],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88435f3492e6adcbed02000000\"],[\"sender_normal_r",
+      "mutated_sha256": "063909be82511b0cadb7aa34979725d4f9902927c0fac2707a16505f9de35aff"
+    },
+    {
+      "name": "hash-signed-threshold",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "da1263917ce475ce135827adffd018d37364b13e32d1a9ce1d5bc729c38fec09"
+    },
+    {
+      "name": "hash-omit-reduction",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: name_bytes_76be8b528d00: expected {\"entries_after\":[{\"cache\":2,\"left\":\"80\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88435f3492e6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"80\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,2452905795],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88435f3492e6adcbed02000000\"],[\"sender_normal_r",
+      "mutated_sha256": "57418e58a43c3bd965c02890355c45edce3b8fc3fed591fdf5a393304d4c9c85"
+    },
+    {
+      "name": "hash-wrong-multiply",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "1675e796427a089fc2e364bc533aac376d4bb7c9ecfc176648022a2ba5d2bcf5"
+    },
+    {
+      "name": "hash-missing-xor",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "205dbf80c4c431e419abc4d031f6c5178e1ea02b91a5962e5e409e5cc4619e13"
+    },
+    {
+      "name": "hash-continues-after-nul",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "fd2a3bdf67bf7ebd6c4fb434145ce0ebcf0c93ebfcf516951db24b692f8b56f6"
+    },
+    {
+      "name": "hash-casefold",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: case_sensitive_name_miss: expected {\"entries_after\":[{\"cache\":1,\"left\":\"61\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88f7afcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"61\"],[\"name_not_found\",\"61\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989549047],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88f7afcbede6adcbed01000000\"],[\"sender_normal_return\",1],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_after\":{\"count\":5,\"physical_hex\":\"07001100220033004400550066007700880099",
+      "mutated_sha256": "fd88154ecee3caf4e993f75edd402b7de7b038d212cd2e574bccd04d3ad97925"
+    },
+    {
+      "name": "pair-unsigned-sort",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: signed_order_of_pair_ids: expected {\"entries_after\":[{\"cache\":7,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed07000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",4294967295],[\"read_record_key\",\"right\",2],[\"lookup_override\",131071],[\"read_expiry\",0],[\"read_override_value\",7],[\"read_cache_compare\",0,0],[\"write_cache\",0,7],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,7],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed0700000",
+      "mutated_sha256": "ddeeb78b44aa4631638a251d9e68601ad5912db8e475c887d0b9640cf3a0be54"
+    },
+    {
+      "name": "pair-masks-both-low16",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: signed_order_of_pair_ids: expected {\"entries_after\":[{\"cache\":7,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed07000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",4294967295],[\"read_record_key\",\"right\",2],[\"lookup_override\",131071],[\"read_expiry\",0],[\"read_override_value\",7],[\"read_cache_compare\",0,0],[\"write_cache\",0,7],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,7],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed0700000",
+      "mutated_sha256": "ba7be48cae017a22d97e76712c08293f5d5843f9b404e84512382429a4afe0ab"
+    },
+    {
+      "name": "pair-or-instead-of-add",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: signed_order_of_pair_ids: expected {\"entries_after\":[{\"cache\":7,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed07000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",4294967295],[\"read_record_key\",\"right\",2],[\"lookup_override\",131071],[\"read_expiry\",0],[\"read_override_value\",7],[\"read_cache_compare\",0,0],[\"write_cache\",0,7],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,7],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed0700000",
+      "mutated_sha256": "f6ab5d93c9c39143d3a965e92603d1dfacbc202084ad43059784f36e5aa729dc"
+    },
+    {
+      "name": "pair-keeps-left-right-order",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "11621ac429676c86ca8ded8df07b14c01f1be798b22c8b0a37a3ca858742e1ff"
+    },
+    {
+      "name": "names-keyed-by-wire-hash",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "4aa9868eca1cb764d9a60d3f8adbb0076ccee23cbcd95e3581fc0d4af33c3257"
+    },
+    {
+      "name": "names-casefold",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: case_sensitive_name_miss: expected {\"entries_after\":[{\"cache\":1,\"left\":\"61\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88f7afcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"61\"],[\"name_not_found\",\"61\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989549047],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88f7afcbede6adcbed01000000\"],[\"sender_normal_return\",1],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_after\":{\"count\":5,\"physical_hex\":\"07001100220033004400550066007700880099",
+      "mutated_sha256": "b80ec424aba99e3066f2dcc6baa8abb635e87e617b22f8a5ba863b820bc15c9c"
+    },
+    {
+      "name": "pool-omits-negative-gate",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')",
+      "mutated_sha256": "33c3f8a933dff105c3bf154062293455890cdd7feeff571c40222ba6272ce5fe"
+    },
+    {
+      "name": "pool-inclusive-upper-bound",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: NEW: valid pool index has no physical storage.",
+      "mutated_sha256": "e18187c58b9a0a02e88353b926a3ebac4603bee4c99a438fcfb9e6da561de7b8"
+    },
+    {
+      "name": "pool-unsigned-limit",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: pool_limit_negative: expected {\"entries_after\":[{\"cache\":1,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",-1],[\"pool_index_outside\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",-1],[\"pool_index_outside\"],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed01000000\"],[\"sender_normal_return\",1],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_after\":{\"count\":5,\"physical_hex\":\"0700",
+      "mutated_sha256": "88163007a0aececdff5eb1f22896cdf283118a784c8afab04d0f96efcb09b644"
+    },
+    {
+      "name": "record-field-equality-as-identity",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: distinct_records_same_key_field: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",1],[\"lookup_override\",65537],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_n",
+      "mutated_sha256": "77c8b2c5f80a54908289d8700d9d46a7f811063e19146967bbac835055d32deb"
+    },
+    {
+      "name": "same-identity-returns-one",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: same_record_alias_names: expected {\"entries_after\":[{\"cache\":4,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed04000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"left\"],[\"evaluate\",\"left\",\"left\"],[\"same_record\",4],[\"read_cache_compare\",0,0],[\"write_cache\",0,4],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,4],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed04000000\"],[\"sender_normal_return\",1],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_af",
+      "mutated_sha256": "22389007eb386b13a6d09552dbdf744455cf355969647f4ee2bef2ecbe263503"
+    },
+    {
+      "name": "same-identity-still-evaluates",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: same_record_alias_names: expected {\"entries_after\":[{\"cache\":4,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed04000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"left\"],[\"evaluate\",\"left\",\"left\"],[\"same_record\",4],[\"read_cache_compare\",0,0],[\"write_cache\",0,4],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,4],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed04000000\"],[\"sender_normal_return\",1],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_af",
+      "mutated_sha256": "176029cd5c7d0347858676bcfc4d2644b03d3c1db9b8783dd11a075b7ed8e932"
+    },
+    {
+      "name": "expiry-equal-still-active",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: override_0000000000000064_00000000: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_expiry\",100],[\"reread_expiry\",100],[\"read_clock\",100],[\"erase_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_ow",
+      "mutated_sha256": "d257d99e1381e2edf446110a311d8b8fc6eb1eafba1b52376baa6dcc59a9dcd0"
+    },
+    {
+      "name": "expiry-unsigned64",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: override_8000000000000000_00000000: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_expiry\",-9223372036854775808],[\"reread_expiry\",-9223372036854775808],[\"read_clock\",100],[\"erase_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[",
+      "mutated_sha256": "b8f6b657bb7df908ae9621a938c068759ceffcc322594c5dbfa62e5a94ad8c87"
+    },
+    {
+      "name": "expiry-zero-still-reads-clock",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: override_0000000000000000_00000000: expected {\"entries_after\":[{\"cache\":1,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_expiry\",0],[\"read_override_value\",0],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d",
+      "mutated_sha256": "f4efe56caa8e1ebb4fad1bfca4c2f267c5b8acd141d98d4fe89b308063c8b7f0"
+    },
+    {
+      "name": "expiry-omits-reread",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: nonzero expiry is reread before clock",
+      "mutated_sha256": "cce4314f65b583581a97477c8a02d8bedda231cd3fdf8011af1d5213ae4c9f88"
+    },
+    {
+      "name": "expiry-not-erased",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: override_0000000000000063_00000000: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_expiry\",99],[\"reread_expiry\",99],[\"read_clock\",100],[\"erase_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owne",
+      "mutated_sha256": "d40fae66e45bcba2948f86668fb7a0e10f97148601b4fdc4623a4c10c96dc1a8"
+    },
+    {
+      "name": "erase-after-fallback",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: erase physically precedes fallback read",
+      "mutated_sha256": "f21654dc0346650ce2fb58477a9f8dcff9586f847db7fec93adf2126138666c5"
+    },
+    {
+      "name": "fallback-from-right",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "3af86ceef99b68e97d36dcd1b32718119fe50615004eb70daf5cba42002290e6"
+    },
+    {
+      "name": "insert-unrelated-override",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: slot7 may erase overrides but may never insert any key",
+      "mutated_sha256": "cae847e95434e22d86eda0027b5d769650547d2f18da81a99e24bc564cfffca1"
+    },
+    {
+      "name": "caller-missing-record-is-zero",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: missing_left: expected {\"entries_after\":[{\"cache\":1,\"left\":\"43\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88f5adcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"43\"],[\"name_not_found\",\"43\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989548533],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88f5adcbede6adcbed01000000\"],[\"sender_normal_return\",1],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_after\":{\"count\":5,\"physical_hex\":\"0700110022003300440055006600770088009900\"},\"slot_a",
+      "mutated_sha256": "59f28e9d78a5ec6f3dd71e9eb455649bc2ca06997a3b2900512b210f6b4efacc"
+    },
+    {
+      "name": "caller-zero-relation-not-normalized",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_00000000: expected {\"entries_after\":[{\"cache\":1,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",0],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed01000000\"],[\"s",
+      "mutated_sha256": "011a80a14f19b86fb3327171617af51770494aba29b435ff97cd1275240637d9"
+    },
+    {
+      "name": "caller-negative-relation-clamped",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_80000000: expected {\"entries_after\":[{\"cache\":2147483648,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed00000080\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2147483648],[\"read_cache_compare\",0,0],[\"write_cache\",0,2147483648],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2147483648],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbe",
+      "mutated_sha256": "bb96a052a8c74fda5938de655761818a16d7c9974280e10ae30c6d35849d3436"
+    },
+    {
+      "name": "caller-negative-cache-still-lookup",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: cache_80000000: expected {\"entries_after\":[{\"cache\":2147483648,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,2147483648],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]},{\"packets\":[],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,2147483648],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_after\":{\"count\":5,\"physical_hex\":\"0700110022003300440055006600770088009900\"},\"slot_after\":7} actual {\"epochs\":[{\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,2147483648],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_po",
+      "mutated_sha256": "5b2814ec01ed9260a0d99eaf2a1df57337e779b54e7012e63c2c3351f2162936"
+    },
+    {
+      "name": "caller-left-miss-short-circuits-right",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: missing_left: expected {\"entries_after\":[{\"cache\":1,\"left\":\"43\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88f5adcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"43\"],[\"name_not_found\",\"43\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989548533],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88f5adcbede6adcbed01000000\"],[\"sender_normal_return\",1],[\"advance_entry\",1],[\"read_vector_end\",1],[\"return_slot\"]]}],\"overrides_after\":[],\"pending_after\":{\"count\":5,\"physical_hex\":\"0700110022003300440055006600770088009900\"},\"slot_a",
+      "mutated_sha256": "b53a7bbd86e1b671f098f238381cdadfa5e097195c331517fc3e50650fa701b3"
+    },
+    {
+      "name": "caller-low16-cache-compare",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_00010000: expected {\"entries_after\":[{\"cache\":65536,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed00000100\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",65536],[\"read_cache_compare\",0,0],[\"write_cache\",0,65536],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,65536],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed00000100\"],[\"sender",
+      "mutated_sha256": "705a8691889339ebc53b59798367e13f95e7f2c5cf26178bc76f94143f062270"
+    },
+    {
+      "name": "caller-equal-cache-skips-evaluator",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: cache_00000000: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",1]",
+      "mutated_sha256": "7f02d8ce1d5fc4f19a60fe76a08bea8d8c1315604e90b505165b87662b1d37d9"
+    },
+    {
+      "name": "caller-five-packet-limit",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: seven_sends_continue_after_return_zero: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"},{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"},{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"},{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"},{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"},{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"},{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",7],[\"read_cache_",
+      "mutated_sha256": "9222be2f22ddd7b87519169b4dbb151dcb053ea784ce2dd472325b1fc0ceab66"
+    },
+    {
+      "name": "caller-send-zero-rolls-back",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: send_returns_0: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",0]",
+      "mutated_sha256": "225b3c9333acd519617e2741ba4e4f66e12e7355ae0962a2c25ec9f9a157bbc6"
+    },
+    {
+      "name": "caller-send-zero-stops-loop",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: send_returns_0: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",0]",
+      "mutated_sha256": "9a8ddfefdacb4896885db5cd932ab72a1f669ea417e1a6f83091f889d49774a9"
+    },
+    {
+      "name": "caller-cache-commit-after-send",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "dcea7afcc853792f542b071670db7d5eb277492029345155d80008e0e5693760"
+    },
+    {
+      "name": "caller-left-right-hash-swapped",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "5d9efbfea3819a93fca9099eb2d642b17bacadaea452079488508b8d8d08f335"
+    },
+    {
+      "name": "caller-stale-packet-cache",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: packet cache reread after hashes",
+      "mutated_sha256": "f66d022eb34de138321acfe500daa537d09685296b4aa6e57a79a6605dc31280"
+    },
+    {
+      "name": "caller-cached-route-sender",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: actual route invocations match trace",
+      "mutated_sha256": "7974e7a051ac0632ba52a838daeffcea723c49699723cc7c6c7baedb8ae4c94c"
+    },
+    {
+      "name": "caller-cached-route-owner",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: actual route invocations match trace",
+      "mutated_sha256": "a111513fa05e1485b20c53520fdb895ceff650c89a82cdaa13ff8776c3d5d4d3"
+    },
+    {
+      "name": "caller-writes-pending",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "5d1e793aa9add6aecad4724c3f06d10855abae0ef63515f6bb5be33dedd1d0b9"
+    },
+    {
+      "name": "caller-advances-slot",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "32e8374b26ed4cf3b1d1d833e4648e9357426208efc4a8d63f8bbf441ec36bc9"
+    },
+    {
+      "name": "packet-padded14",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "2acee6588282a7f1a3e762b4a38c2da47413b2a9137f936b9ca612b6e0be6d5f"
+    },
+    {
+      "name": "packet-big-endian",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "aff2f92662438b5178ae6891ae3cfd5c75dbe5d65298895e7c9da778af65d985"
+    },
+    {
+      "name": "entry-swaps-name-storage",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: entry copies exact 64B left/right name storage",
+      "mutated_sha256": "a571f3c00a9e7e3fef03a1f84a08b8305580042795f0a1af69d8a1bd64c44d43"
+    },
+    {
+      "name": "encoder-truncates-relation",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: encoder13 exact endian/full32",
+      "mutated_sha256": "b157a6e92f99d2064da43a33c7dbbead48f445cf0ac11e8bedea275aa3c60036"
+    }
+  ]
+}

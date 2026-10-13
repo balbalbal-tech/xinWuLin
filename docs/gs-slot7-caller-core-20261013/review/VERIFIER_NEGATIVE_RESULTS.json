@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "mutants_rejected": 10,
+  "scope": "Independent reviewer actual-output verifier; no SDK or production mutation.",
+  "results": [
+    {
+      "mutation": "missing_tail_case",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError"
+    },
+    {
+      "mutation": "duplicate_case_id",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError"
+    },
+    {
+      "mutation": "wrong_packet_bytes",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: case.default_fallback.epochs[0].packets[0].packet_hex: actual '00000000000000000000000000' != expected '88d7adcbede6adcbed02000000'"
+    },
+    {
+      "mutation": "wrong_sender_committed_cache",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: actual sender observations default_fallback[0].cache[0]: actual 0 != expected 2"
+    },
+    {
+      "mutation": "missing_actual_route_call",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: actual route calls default_fallback: length 3 != 4"
+    },
+    {
+      "mutation": "missing_tail_hash_vector",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError"
+    },
+    {
+      "mutation": "wrong_pair_key",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: pair.120.key: actual 0 != expected 4294901759"
+    },
+    {
+      "mutation": "erase_lost_from_final_state",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: case.expired_without_packet_still_erases.overrides_after: length 1 != 0"
+    },
+    {
+      "mutation": "hidden_extra_override_in_real_state",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: all actual override rows default_fallback: length 1 != 0"
+    },
+    {
+      "mutation": "hidden_corrupted_real_name_storage",
+      "result": "REJECTED",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: actual 64-byte names default_fallback[0][0]: actual '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000' != expected '41000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'"
+    }
+  ]
+}

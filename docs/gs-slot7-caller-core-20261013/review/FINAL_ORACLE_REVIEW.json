@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "scope": "Production actual output independently compared against frozen source-derived oracle; original GS not run.",
+  "actual_file": "gs-slot7-caller-core-candidate-20261013/logs/actual-slot7-results.json.gz",
+  "actual_sha256": "0efc2bd73abcc95041a3ce4efb2123a29c955294e99d3aa4772737e694179e9c",
+  "frozen_manifest_sha256": "8558b92edbcfa19c5b41acff81f1bbb57fea8a33d4b3d930c14d161f15c0881b",
+  "cases": 219,
+  "epochs": 401,
+  "hash_vectors": 1280,
+  "pair_key_vectors": 121,
+  "actual_sender_snapshots": 192,
+  "oracle_compressed_sha256": "b77aa0b50d1414913be1223d2b13b31d2718d2238d432cf9eb3244e8ee6df834",
+  "oracle_uncompressed_sha256": "9c5d6f93e0a7d248a1e05899d87c1e695e17901b5b9635a871ced6c4ebb9f93b"
+}

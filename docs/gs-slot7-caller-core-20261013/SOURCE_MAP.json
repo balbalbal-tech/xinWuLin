@@ -1,0 +1,121 @@
+{
+  "production": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+  "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+  "readiness_manifest_sha256": "8558b92edbcfa19c5b41acff81f1bbb57fea8a33d4b3d930c14d161f15c0881b",
+  "normal_domain": "stable valid serial logical state and normally returning boundaries; no std::map topology/allocator or native identity mapping equivalence",
+  "mapping": [
+    {
+      "subject": "Entry layout and NUL byte-name identity",
+      "lines": [
+        28,
+        98
+      ],
+      "source_addresses": [
+        "0x5391ba",
+        "0x96324c",
+        "0x96921e"
+      ],
+      "meaning": "Copied 64B name fields, exact first-NUL prefix identity; native descending tree topology deliberately replaced by collision-free exact-key map."
+    },
+    {
+      "subject": "Name lookup and signed pool bounds",
+      "lines": [
+        125,
+        144
+      ],
+      "source_addresses": [
+        "0x96324c",
+        "0x96322a",
+        "0x9693c0"
+      ],
+      "meaning": "Name miss=>null; negative index=>null before reading signed limit; >=limit=>null; preserve nullable opaque pool token."
+    },
+    {
+      "subject": "Pair key",
+      "lines": [
+        146,
+        155
+      ],
+      "source_addresses": [
+        "0x96a6e6"
+      ],
+      "meaning": "signed32 order then unchecked32 ((high<<16)+low), no 16bit mask or OR."
+    },
+    {
+      "subject": "Evaluator and real override erasure",
+      "lines": [
+        157,
+        188
+      ],
+      "source_addresses": [
+        "0x96a358",
+        "0x4b9edc",
+        "0x95d242",
+        "0x970560",
+        "0x97073a"
+      ],
+      "meaning": "Null=>0, identity=>4 without lookup; left/right field order; unsigned exact key, expiry0 skips clock; signed64 strict >; erase before left fallback."
+    },
+    {
+      "subject": "Name hash",
+      "lines": [
+        190,
+        206
+      ],
+      "source_addresses": [
+        "0xf566e9"
+      ],
+      "meaning": "signed8 weighted sum; uint32 ring; unsigned threshold once; -17 multiplication; final XOR; stop first NUL."
+    },
+    {
+      "subject": "Standalone 13B encoder",
+      "lines": [
+        208,
+        216
+      ],
+      "source_addresses": [
+        "0x5316fa",
+        "0x531712",
+        "0x53172d",
+        "0x531742"
+      ],
+      "meaning": "Exact source stack store layout; caller itself uses ordered field stores to preserve interleaving."
+    },
+    {
+      "subject": "Caller gate order and iterator",
+      "lines": [
+        220,
+        246
+      ],
+      "source_addresses": [
+        "0x53159a",
+        "0x5315b9",
+        "0x5315d2",
+        "0x5315e9",
+        "0x539342",
+        "0x5392dc"
+      ],
+      "meaning": "owner/link/sender gates; finish reread; signed-cache gate; both lookups even left miss; raw32 normalize and compare."
+    },
+    {
+      "subject": "Synchronous commit/build/send",
+      "lines": [
+        248,
+        268
+      ],
+      "source_addresses": [
+        "0x5316f4",
+        "0x53170d",
+        "0x531728",
+        "0x53173c",
+        "0x53174c",
+        "0x531757",
+        "0x53175e",
+        "0x531772",
+        "0x531774"
+      ],
+      "meaning": "commit first; opcode; left/right hashes; cache reread; sender/owner/link reread; sender normal return ignored; advance afterward. No pending/slot modification."
+    }
+  ],
+  "formal_source_range_rule": "Only source/EVIDENCE.json ranges are formal full ranges. Auxiliary frozen asm/record_getters.asm and asm/record_type_getter.asm are preserved historical captures, not part of its 31 formal ranges."
+}

@@ -1,0 +1,149 @@
+{
+  "status": "READY_FOR_ISOLATED_LOGICAL_IMPLEMENTATION_NOT_HOST_OR_COMPLETE_RELATION_SYSTEM",
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "slot": 7,
+  "caller": "0x53159a",
+  "npc_argument_used": false,
+  "entry_domain": {
+    "stride": 132,
+    "left_name_offset": 0,
+    "right_name_offset": 64,
+    "name_storage_bytes_each": 64,
+    "normal_max_non_nul_bytes_each": 63,
+    "cache_offset": 128,
+    "cache_width_bits": 32,
+    "cache_signed_eligibility": "cache>=0",
+    "iteration": "begin to current finish, != comparison, +132 each iteration; finish reread"
+  },
+  "gates_in_order": [
+    "optional owner exists",
+    "signed32 owner.link >= 0",
+    "sender exists"
+  ],
+  "gate_failure_effects": "No lookup, cache mutation, expiry erasure, sends, slot/pending modification.",
+  "lookup": {
+    "manager_global_offset": "0x172cf0",
+    "name_index_offset": "0x28",
+    "comparator": "strcmp(lhs,rhs)>0 (unsigned-byte lexicographic descending)",
+    "mapped_value": "signed32 pool index",
+    "pool": "index<0 or index>=signed32 manager+8 yields null; else qword pool[index]",
+    "name_identity": "exact NUL-prefix bytes, not hash32"
+  },
+  "evaluator": {
+    "manager_global_offset": "0x1a2fb0",
+    "nullable_record_result": 0,
+    "same_pointer_result": 4,
+    "pair_fields": "record+0x0c raw32 left then right",
+    "pair_sort": "signed32",
+    "pair_key": "uint32((uint32(signed_max)<<16)+uint32(signed_min)); no 16bit mask",
+    "override_map_offset": 8,
+    "override_key_comparator": "uint32 less-than",
+    "mapped_value_offset": 8,
+    "mapped_expiry_offset": 16,
+    "clock_offset": 0,
+    "clock_type": "signed64, unit and producer unknown",
+    "active": "expiry==0 || signed64(expiry)>signed64(clock)",
+    "inactive": "erase one matched override then read left fallback",
+    "fallback": "left record+0x78 raw32",
+    "state_side_effect": "Expired override removed even if final cache unchanged; same-pointer branch skips map and cleanup"
+  },
+  "caller_normalization": "Either record missing OR evaluator raw32==0 =>1; otherwise unchanged raw32.",
+  "send": {
+    "opcode": 136,
+    "length": 13,
+    "fields": [
+      {
+        "offset": 0,
+        "width": 1,
+        "value": "0x88"
+      },
+      {
+        "offset": 1,
+        "width": 4,
+        "encoding": "little-endian",
+        "value": "hash(left entry name)"
+      },
+      {
+        "offset": 5,
+        "width": 4,
+        "encoding": "little-endian",
+        "value": "hash(right entry name)"
+      },
+      {
+        "offset": 9,
+        "width": 4,
+        "encoding": "little-endian",
+        "value": "entry cache reread after both hashes"
+      }
+    ],
+    "order": [
+      "write_cache",
+      "write_opcode",
+      "hash_and_store_left",
+      "hash_and_store_right",
+      "reread_cache_and_store",
+      "reread_sender",
+      "reread_owner",
+      "reread_owner_link",
+      "sender(link,packet,13)",
+      "on_normal_return_increment_iterator"
+    ],
+    "return_value_used": false,
+    "rollback": false,
+    "retry": false,
+    "route": "Direct checker-owner link; no self/AOI branch in this caller. Actual sender unresolved external boundary."
+  },
+  "hash": {
+    "source": "0xf566e9",
+    "input": "raw bytes through first NUL exclusive",
+    "byte_signedness": "int8",
+    "formula": [
+      "h=0",
+      "s=uint32(h+int8(byte)*(i+1))",
+      "if unsigned s>=0x8000000b: s-=0x8000000b",
+      "h=uint32(-17*s)",
+      "return h xor 0x12345678"
+    ],
+    "empty": 305419896
+  },
+  "unchanged_by_slot7": [
+    "slot",
+    "pending count",
+    "all physical pending pair bytes",
+    "entry names",
+    "name index",
+    "pool",
+    "record fields"
+  ],
+  "minimal_module_operations": [
+    "ResolveRecordByName",
+    "EvaluateRelation (mutates expired override)",
+    "HashNameBytes",
+    "Encode88",
+    "CheckSlot7 synchronous ordered orchestrator with sender boundary"
+  ],
+  "forbidden_substitutions": [
+    "precomputed relation stub",
+    "hash32-keyed name identity",
+    "all-slots-return-pairs wrapper",
+    "send-result cache rollback",
+    "batching/deferred 0x88 after scheduler advance/drain",
+    "unproven Host/client identity or encoding mapping"
+  ],
+  "open_boundaries": [
+    "complete record field producers/lifecycle",
+    "override writers and clock maintenance/units",
+    "entry subscription upstream and name encoding",
+    "NEW identity and GS-client translation",
+    "actual sender installation/transport/delivery",
+    "invalid pointers/malformed structures/concurrency/reentrancy/abnormal exit/allocator implementation"
+  ],
+  "normal_domain": "Valid stable serial logical state; only normal external/library returns. Public validation protections must be separately labeled NEW differences.",
+  "oracle": {
+    "cases": 219,
+    "epochs": 401,
+    "hash_vectors": 1280,
+    "pair_key_vectors": 121,
+    "provenance": "Static-derived not original GS execution; includes no placeholder relationship values."
+  }
+}

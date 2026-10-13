@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "final_restored_source_and_test_match_overlay": true,
+  "inputs": {
+    "server/GS/Slot7RelationCaller/GsFoundation.Slot7RelationCaller.csproj": {
+      "bytes": 754,
+      "sha256": "94e401b11a942946b32ac8e27d8fd0e9109e35e52978678f051854fe193d3d44"
+    },
+    "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs": {
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d"
+    },
+    "tests/GsSlot7RelationCaller/GsSlot7RelationCaller.csproj": {
+      "bytes": 882,
+      "sha256": "7d15920446cd27f36407532e77b1676c4f73c35190a961eb7aae8c6fbd1a5d24"
+    },
+    "tests/GsSlot7RelationCaller/Program.cs": {
+      "bytes": 23170,
+      "sha256": "4ac2651940c5ffec15442fc2882da89a37d1b730ee9c131d4aedae1c48d33b14"
+    },
+    "docs/gs-slot7-caller-core-20261013/source/MANIFEST.json": {
+      "bytes": 8518,
+      "sha256": "8558b92edbcfa19c5b41acff81f1bbb57fea8a33d4b3d930c14d161f15c0881b"
+    },
+    "docs/gs-slot7-caller-core-20261013/source/CONTRACT.json": {
+      "bytes": 4999,
+      "sha256": "288f7b558a6d61f805a4aa83e9f1347f5eac7a96a50fc45616e78ce010dda438"
+    },
+    "docs/gs-slot7-caller-core-20261013/source/oracle/expected.json.gz": {
+      "bytes": 32604,
+      "sha256": "b77aa0b50d1414913be1223d2b13b31d2718d2238d432cf9eb3244e8ee6df834"
+    },
+    "docs/gs-slot7-caller-core-20261013/source/oracle/scenarios.json": {
+      "bytes": 216263,
+      "sha256": "daf1981616c3ab03877f94afef3a35c7ee6c8a016ddd478f0f3e82fc168918ec"
+    },
+    "docs/gs-slot7-caller-core-20261013/source/oracle/source_model.py": {
+      "bytes": 5656,
+      "sha256": "af90192b4a66c0cab54fd72d072c2848a2266b21a0b327abb6e5cae57b91caa7"
+    },
+    "docs/gs-slot7-caller-core-20261013/source/oracle/verify_oracle.py": {
+      "bytes": 6056,
+      "sha256": "7781dcca28a1f3cf15f82c2e162ed6cc4860ebf01633b9f6c973a1e2ef272194"
+    }
+  },
+  "tested_binaries_not_packaged": {
+    "runtime/gs-foundation/slot7-caller/bin/module/Release/net8.0/GsFoundation.Slot7RelationCaller.dll": {
+      "bytes": 16384,
+      "sha256": "3e33b3fc6d71adfc6ae97860f229073ad9f9219f5f63dd8b94cc76163fd13547"
+    },
+    "runtime/gs-foundation/slot7-caller/bin/tests/Release/net8.0/GsSlot7RelationCaller.dll": {
+      "bytes": 34304,
+      "sha256": "e3585cd26bce9a53204cdf92610d4902fe3c0702e8cfa9e7462aa12647d562f6"
+    }
+  },
+  "sdk": {
+    "version": "8.0.425",
+    "existing_executable": "recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+    "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+    "exclusive_flock": true,
+    "no_other_dotnet_before_execution": true,
+    "network_downloads": false,
+    "nuget_sources": [],
+    "package_count": 0,
+    "build_no_restore": true
+  },
+  "actual_compressed": {
+    "bytes": 43321,
+    "sha256": "0efc2bd73abcc95041a3ce4efb2123a29c955294e99d3aa4772737e694179e9c"
+  },
+  "actual_uncompressed": {
+    "bytes": 594276,
+    "sha256": "fa3170a655d0bd7f730ff88d36ae5b13a4aaffed410448592f9ffa705a9bd883"
+  },
+  "final_assertions": 3005,
+  "note": "Baseline 48 mutations used runner with 11 probes/3003 assertions; subsequent 8 wrap/order mutants and fixture probes used final runner with additional explicit finish-reread probe, 12 probes/3005 assertions. Production source never changed across these tests."
+}

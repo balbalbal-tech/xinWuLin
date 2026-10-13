@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "scope": "Static source-byte verification, not original GS execution or runtime equivalence.",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": 31,
+  "bytes_verified": 3833,
+  "instructions": 1197,
+  "witnesses": 59,
+  "direct_calls": 100,
+  "outside_captured_calls": [
+    "0x13543c0",
+    "0x44b828",
+    "rax"
+  ],
+  "input_files_verified": 9
+}

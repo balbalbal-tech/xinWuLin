@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "readiness": "Independent logical slot7 caller+lookup+evaluator+hash+encoder implementation; not complete upstream relation system or Host/client wiring.",
+  "static": {
+    "result": "PASS",
+    "scope": "Static source-byte verification, not original GS execution or runtime equivalence.",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "ranges": 31,
+    "bytes_verified": 3833,
+    "instructions": 1197,
+    "witnesses": 59,
+    "direct_calls": 100,
+    "outside_captured_calls": [
+      "0x13543c0",
+      "0x44b828",
+      "rax"
+    ],
+    "input_files_verified": 9
+  },
+  "oracle": {
+    "result": "PASS",
+    "scope": "Static-derived source model, independent arithmetic/outcome reference and sequence assertions; not original-GS differential.",
+    "cases": 219,
+    "epochs": 401,
+    "hash_vectors": 1280,
+    "pair_key_vectors": 121,
+    "reference_checks": 1620,
+    "compressed_sha256": "b77aa0b50d1414913be1223d2b13b31d2718d2238d432cf9eb3244e8ee6df834",
+    "uncompressed_sha256": "9c5d6f93e0a7d248a1e05899d87c1e695e17901b5b9635a871ced6c4ebb9f93b"
+  },
+  "independent_review_sha256": "76ffc3f4bc9e192f9bd5bed832914864546ef129794ffc0c81467e36f0d9a371",
+  "production_modified": false,
+  "sdk_used": false,
+  "original_gs_executed_or_emulated": false,
+  "uploaded_or_pushed": false
+}

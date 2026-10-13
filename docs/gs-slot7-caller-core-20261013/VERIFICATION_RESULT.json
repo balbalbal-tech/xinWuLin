@@ -1,0 +1,84 @@
+{
+  "result": "PASS",
+  "scope": "Independent GS slot7 logical core only; no Host/client translation or original GS runtime claim",
+  "source_static": {
+    "result": "PASS",
+    "scope": "Static source-byte verification, not original GS execution or runtime equivalence.",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "ranges": 31,
+    "bytes_verified": 3833,
+    "instructions": 1197,
+    "witnesses": 59,
+    "direct_calls": 100,
+    "outside_captured_calls": [
+      "0x13543c0",
+      "0x44b828",
+      "rax"
+    ],
+    "input_files_verified": 9
+  },
+  "frozen_oracle": {
+    "result": "PASS",
+    "scope": "Static-derived source model, independent arithmetic/outcome reference and sequence assertions; not original-GS differential.",
+    "cases": 219,
+    "epochs": 401,
+    "hash_vectors": 1280,
+    "pair_key_vectors": 121,
+    "reference_checks": 1620,
+    "compressed_sha256": "b77aa0b50d1414913be1223d2b13b31d2718d2238d432cf9eb3244e8ee6df834",
+    "uncompressed_sha256": "9c5d6f93e0a7d248a1e05899d87c1e695e17901b5b9635a871ced6c4ebb9f93b"
+  },
+  "compiled_production_suite": {
+    "case_count": 219,
+    "epoch_count": 401,
+    "hash_vectors": 1280,
+    "pair_key_vectors": 121,
+    "extra_probes": 12,
+    "new_guard_probes": 7,
+    "assertions": 3005,
+    "real_sender_snapshots": 192,
+    "build_errors": 0,
+    "build_warnings": 0
+  },
+  "semantic_mutations": {
+    "total": 56,
+    "primary": 48,
+    "order_and_wrap": 8,
+    "all_compiled": true,
+    "all_rejected": true,
+    "canonical_production_restored": true
+  },
+  "fixture_faults": {
+    "healthy_real_copy_control_passed": true,
+    "missing": 2,
+    "empty": 2,
+    "truncated": 2,
+    "all_failures_identify_target": true,
+    "restored_suite_passed": true,
+    "superseded_attempt": "Earlier symlink-copy probe failed on unrelated file identity; discarded and rerun using real byte copies and a healthy-copy control."
+  },
+  "offline": {
+    "sdk": "8.0.425",
+    "serialized_flock": true,
+    "project_assets_count": 2,
+    "nuget_sources": [],
+    "package_count": 0,
+    "build_no_restore": true
+  },
+  "constraints": {
+    "original_gs_executed": false,
+    "elf_copied": false,
+    "host_wiring_changed": false,
+    "frozen_new32_36_changed": false,
+    "original_source_changed": false,
+    "git_or_library_upload": false
+  },
+  "production_sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+  "actual_gzip_sha256": "0efc2bd73abcc95041a3ce4efb2123a29c955294e99d3aa4772737e694179e9c",
+  "independent_review": {
+    "result": "PASS",
+    "path": "review/FINAL_REVIEW_RESULT.json",
+    "sha256": "602fae02443e1bcb3102f563989222bfee2fa7a4550697c2691b6343c10cf3ce",
+    "actual_output_damage_tests": 10
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "result": "PASS",
+  "copy_method": "real bytes, no symlinks",
+  "healthy_copy_control": {
+    "exit": 0,
+    "test": "PASS slot7: 219 scenarios / 401 calls; 1280 hashes / 121 pair keys; 12 extra probes; 7 NEW guards; 3005 assertions."
+  },
+  "missing": 2,
+  "empty": 2,
+  "truncated": 2,
+  "rows": [
+    {
+      "file": "oracle/scenarios.json",
+      "mode": "missing",
+      "exit": -6,
+      "target_path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/missing-scenarios.json/oracle/scenarios.json",
+      "failure_matches_target": true,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/missing-scenarios.json/oracle/scenarios.json'."
+    },
+    {
+      "file": "oracle/scenarios.json",
+      "mode": "empty",
+      "exit": -6,
+      "target_path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/empty-scenarios.json/oracle/scenarios.json",
+      "failure_matches_target": true,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen source/oracle identity /workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/empty-scenarios.json/oracle/scenarios.json"
+    },
+    {
+      "file": "oracle/scenarios.json",
+      "mode": "truncated",
+      "exit": -6,
+      "target_path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/truncated-scenarios.json/oracle/scenarios.json",
+      "failure_matches_target": true,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen source/oracle identity /workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/truncated-scenarios.json/oracle/scenarios.json"
+    },
+    {
+      "file": "oracle/expected.json.gz",
+      "mode": "missing",
+      "exit": -6,
+      "target_path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/missing-expected.json.gz/oracle/expected.json.gz",
+      "failure_matches_target": true,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/missing-expected.json.gz/oracle/expected.json.gz'."
+    },
+    {
+      "file": "oracle/expected.json.gz",
+      "mode": "empty",
+      "exit": -6,
+      "target_path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/empty-expected.json.gz/oracle/expected.json.gz",
+      "failure_matches_target": true,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen source/oracle identity /workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/empty-expected.json.gz/oracle/expected.json.gz"
+    },
+    {
+      "file": "oracle/expected.json.gz",
+      "mode": "truncated",
+      "exit": -6,
+      "target_path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/truncated-expected.json.gz/oracle/expected.json.gz",
+      "failure_matches_target": true,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen source/oracle identity /workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/fixture-probes-6xbnk8xd/truncated-expected.json.gz/oracle/expected.json.gz"
+    }
+  ],
+  "restored_final_test": "PASS slot7: 219 scenarios / 401 calls; 1280 hashes / 121 pair keys; 12 extra probes; 7 NEW guards; 3005 assertions.",
+  "restored_actual_sha256": "fa3170a655d0bd7f730ff88d36ae5b13a4aaffed410448592f9ffa705a9bd883"
+}

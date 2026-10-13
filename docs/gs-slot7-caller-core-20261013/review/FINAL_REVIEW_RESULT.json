@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "scope": "Independent production source review and real C# actual comparison against immutable static-derived logical-state oracle; not original GS execution, complete relation system, or Host/client integration.",
+  "production_sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+  "frozen_readiness_manifest_sha256": "8558b92edbcfa19c5b41acff81f1bbb57fea8a33d4b3d930c14d161f15c0881b",
+  "actual": {
+    "result": "PASS",
+    "scope": "Production actual output independently compared against frozen source-derived oracle; original GS not run.",
+    "actual_file": "gs-slot7-caller-core-candidate-20261013/logs/actual-slot7-results.json.gz",
+    "actual_sha256": "0efc2bd73abcc95041a3ce4efb2123a29c955294e99d3aa4772737e694179e9c",
+    "frozen_manifest_sha256": "8558b92edbcfa19c5b41acff81f1bbb57fea8a33d4b3d930c14d161f15c0881b",
+    "cases": 219,
+    "epochs": 401,
+    "hash_vectors": 1280,
+    "pair_key_vectors": 121,
+    "actual_sender_snapshots": 192,
+    "oracle_compressed_sha256": "b77aa0b50d1414913be1223d2b13b31d2718d2238d432cf9eb3244e8ee6df834",
+    "oracle_uncompressed_sha256": "9c5d6f93e0a7d248a1e05899d87c1e695e17901b5b9635a871ced6c4ebb9f93b"
+  },
+  "semantic_negative": {
+    "result": "PASS",
+    "semantic_mutations": 56,
+    "groups": [
+      48,
+      8
+    ],
+    "all_compile_succeeded_test_failed": true,
+    "all_build_and_failure_logs_crosschecked": true,
+    "final_restore_source_sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+    "source_sha256_matches_formal_overlay": true,
+    "note": "Reviewer read all logs/source; SDK executions performed by implementation worker. Some order/reread probes are explicitly NEW diagnostics outside stable-domain equivalence."
+  },
+  "fixture_rejection": {
+    "result": "PASS",
+    "copy_control": "Healthy real-byte copied source passes before poisoning.",
+    "targeted_faults": 6,
+    "each_failure_identifies_correct_target": true,
+    "false_positive_initial_run_excluded": true,
+    "restored_final_test": "PASS slot7: 219 scenarios / 401 calls; 1280 hashes / 121 pair keys; 12 extra probes; 7 NEW guards; 3005 assertions.",
+    "restored_actual_raw_sha256": "fa3170a655d0bd7f730ff88d36ae5b13a4aaffed410448592f9ffa705a9bd883"
+  },
+  "reviewer_verifier_corruptions_rejected": 10,
+  "csharp_assertions": 3005,
+  "extra_probes": 12,
+  "new_guard_tests": 7,
+  "reviewer_sdk_used": false,
+  "frozen_source_or_oracle_changed": false,
+  "sdk_worker_log_reviewed": true,
+  "production_modified_by_reviewer": false
+}

@@ -1,0 +1,73 @@
+{
+  "result": "PASS",
+  "semantic_mutations": 8,
+  "all_mutants_compiled": true,
+  "restored_sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+  "final_test": "PASS slot7: 219 scenarios / 401 calls; 1280 hashes / 121 pair keys; 12 extra probes; 7 NEW guards; 3005 assertions.",
+  "results": [
+    {
+      "name": "pair-loss-of-ring-wrap",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.OverflowException: Arithmetic operation resulted in an overflow.",
+      "mutated_sha256": "b2ec9f69a351934be8f636738d5328c34da87572d6f76aa455d6dd140351d067"
+    },
+    {
+      "name": "hash-loss-of-sum-wrap",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.OverflowException: Arithmetic operation resulted in an overflow.",
+      "mutated_sha256": "2c732a79c8ecdc68302fc6f0dd06ae618b29d3af631a129e703a359ee9c4ae5f"
+    },
+    {
+      "name": "hash-loss-of-multiply-wrap",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.OverflowException: Arithmetic operation resulted in an overflow.",
+      "mutated_sha256": "df4d374539dc92720f1abdcbab4356bfd747ef311f926197a9a354b1403596f9"
+    },
+    {
+      "name": "caller-precommits-future-entries",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: entry_order_multiple: expected {\"entries_after\":[{\"cache\":3,\"left\":\"42\",\"right\":\"41\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"},{\"cache\":4294967295,\"left\":\"41\",\"right\":\"42\"},{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88e6adcbedd7adcbed03000000\"},{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",4],[\"read_cache_gate\",0,0],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"evaluate\",\"right\",\"left\"],[\"read_record_key\",\"right\",2],[\"read_record_key\",\"left\",1],[\"lookup_override\",131073],[\"read_record_default\",\"right\",3],[\"read_cache_compare\",0,0],[\"write_cache\",0,3],[\"write_opcode\",136],[\"hash_left\",0,3989548518],[\"ha",
+      "mutated_sha256": "9bc0c5f316e02442adc2075b257b8a178b44f366dca0c76e23891212465f504e"
+    },
+    {
+      "name": "override-key-truncated16",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: override_0000000000000000_00000000: expected {\"entries_after\":[{\"cache\":1,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed01000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_expiry\",0],[\"read_override_value\",0],[\"normalize_to_one\"],[\"read_cache_compare\",0,0],[\"write_cache\",0,1],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,1],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d",
+      "mutated_sha256": "e737cd29dad193ef16094d083f306d9df80e4c2fb3bf31a85e77b856530adc2c"
+    },
+    {
+      "name": "record-read-right-before-left",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: expected {\"entries_after\":[{\"cache\":2,\"left\":\"41\",\"right\":\"42\"}],\"epochs\":[{\"packets\":[{\"length\":13,\"link\":9,\"packet_hex\":\"88d7adcbede6adcbed02000000\"}],\"trace\":[[\"read_owner_gate\",true],[\"read_link_gate\",9],[\"read_sender_gate\",true],[\"read_vector_begin\",0],[\"read_vector_end\",1],[\"read_cache_gate\",0,0],[\"lookup_name\",\"41\"],[\"read_pool_index\",0],[\"read_pool_limit\",2],[\"read_pool_item\",0,\"left\"],[\"lookup_name\",\"42\"],[\"read_pool_index\",1],[\"read_pool_limit\",2],[\"read_pool_item\",1,\"right\"],[\"evaluate\",\"left\",\"right\"],[\"read_record_key\",\"left\",1],[\"read_record_key\",\"right\",2],[\"lookup_override\",131073],[\"read_record_default\",\"left\",2],[\"read_cache_compare\",0,0],[\"write_cache\",0,2],[\"write_opcode\",136],[\"hash_left\",0,3989548503],[\"hash_right\",0,3989548518],[\"read_cache_packet\",0,2],[\"read_sender_send\",true],[\"read_owner_send\",true],[\"read_link_send\",9],[\"send13\",0,9,\"88d7adcbede6adcbed02000000\"],[\"sender_normal_return\",",
+      "mutated_sha256": "efe300b7fcdb68522ad5b4a02dd19f94e348b9fdec9ca24d3bf7ef977592988c"
+    },
+    {
+      "name": "sender-read-before-owner-gate",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: default_fallback: actual route invocations match trace",
+      "mutated_sha256": "7827f172c824c3b274d5b280a4ceda1876bd1c441246f88c592d109839f6575b"
+    },
+    {
+      "name": "vector-finish-read-once",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: finish is actually reread after first send",
+      "mutated_sha256": "bcee874a3f45dcb8860673481ffdd6687e6e8e73f1522c0b016b8483d8d8f994"
+    }
+  ]
+}
