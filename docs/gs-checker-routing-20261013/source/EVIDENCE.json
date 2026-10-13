@@ -1,0 +1,180 @@
+{
+  "schema": "gs-checker-routing-evidence-v1",
+  "source_elf": {
+    "path": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "asm_origins": [
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/checker_tick.asm",
+        "bytes": 8190,
+        "sha256": "dbb98f9d0f7b1875a6176e686fa7bb6898d07a1cea5afb759bbcf3d77ff67f93"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/checker_tick.asm",
+        "bytes": 8190,
+        "sha256": "dbb98f9d0f7b1875a6176e686fa7bb6898d07a1cea5afb759bbcf3d77ff67f93"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/npc_pool_resolver.asm",
+        "bytes": 1447,
+        "sha256": "44b367dcd919a3578c3e75a8d2e9f8e6a012712f9f2614ff292a6aa7af9317d8"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/npc_pool_resolver.asm",
+        "bytes": 1447,
+        "sha256": "44b367dcd919a3578c3e75a8d2e9f8e6a012712f9f2614ff292a6aa7af9317d8"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/s2c34_builder_dispatch.asm",
+        "bytes": 6645,
+        "sha256": "978620cbb5c90310db391e4afc72c2c96e362c2d4e0fbdd0decaac5abf8c98f9"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/s2c34_builder_dispatch.asm",
+        "bytes": 6645,
+        "sha256": "978620cbb5c90310db391e4afc72c2c96e362c2d4e0fbdd0decaac5abf8c98f9"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/npc_player_flag.asm",
+        "bytes": 558,
+        "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/npc_player_flag.asm",
+        "bytes": 558,
+        "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/player_pool_resolver.asm",
+        "bytes": 1371,
+        "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/player_pool_resolver.asm",
+        "bytes": 1371,
+        "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/slot8_empty.asm",
+        "bytes": 475,
+        "sha256": "5c57cd62c5c11dfd521240836c9835d0579d23d70021f1f876ac1eef742e7a2f"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/slot8_empty.asm",
+        "bytes": 475,
+        "sha256": "5c57cd62c5c11dfd521240836c9835d0579d23d70021f1f876ac1eef742e7a2f"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/attribute_getter.asm",
+        "bytes": 704,
+        "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/attribute_getter.asm",
+        "bytes": 704,
+        "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/npc_owner_resolver.asm",
+        "bytes": 1501,
+        "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922"
+      },
+      "original": {
+        "path": "gs-checker-drain-core-candidate-20261013/overlay/docs/gs-checker-drain-core-20261013/asm/npc_owner_resolver.asm",
+        "bytes": 1501,
+        "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/npc_raw_id.asm",
+        "bytes": 516,
+        "sha256": "e747c7d2192f414939bf286ef4db0c8250b3ca6daf4af5b707765276a165b5fa"
+      },
+      "original": {
+        "path": "gs-first-world-sync-20261013/asm/4b9eca.asm",
+        "bytes": 516,
+        "sha256": "e747c7d2192f414939bf286ef4db0c8250b3ca6daf4af5b707765276a165b5fa"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/slot9_caller.asm",
+        "bytes": 4722,
+        "sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b"
+      },
+      "original": {
+        "path": "gs-slot9-readiness-20261013/asm/slot9_caller.asm",
+        "bytes": 4722,
+        "sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b"
+      }
+    },
+    {
+      "local": {
+        "path": "gs-checker-routing-readiness-20261013/asm/indexed_helper.asm",
+        "bytes": 3969,
+        "sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8"
+      },
+      "original": {
+        "path": "gs-slot9-readiness-20261013/asm/indexed_helper.asm",
+        "bytes": 3969,
+        "sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8"
+      }
+    }
+  ],
+  "context_inputs": [
+    {
+      "path": "gs-checker-composition-readiness-20261013/REPORT.md",
+      "bytes": 27855,
+      "sha256": "e57a2ec3bc510fda80fd446d1d6fe313fa9e6c5abc0a67481708d758eacb88bc"
+    },
+    {
+      "path": "gs-checker-drain-core-candidate-20261013/overlay/server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+    },
+    {
+      "path": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/CONTRACT.json",
+      "bytes": 2678,
+      "sha256": "4c30c576f079933ac2eed5adf2e4b021f89a6c6a8b07bdf4cf504b2ae7ab29ea"
+    }
+  ],
+  "static_result": {
+    "path": "gs-checker-routing-readiness-20261013/STATIC_VERIFICATION.json",
+    "bytes": 5306,
+    "sha256": "872ee175a83dd54586b87b5480a0293f9b7aa04238cc364d7403c0129f8e7d3f"
+  },
+  "oracle_freeze": {
+    "path": "gs-checker-routing-readiness-20261013/ORACLE_FREEZE.json",
+    "bytes": 703,
+    "sha256": "5195fe3e9dfb0c81d92ced962de62b3f1ea58deb219b7d11fece5431659560ec"
+  },
+  "split_freeze": {
+    "path": "gs-checker-routing-readiness-20261013/SPLIT_FREEZE.json",
+    "bytes": 492,
+    "sha256": "0f44a2c9c102553dd4f355a58c18625f2714544ef7ddad3092cdd42ab3215c45"
+  },
+  "native_executed_or_emulated": false
+}

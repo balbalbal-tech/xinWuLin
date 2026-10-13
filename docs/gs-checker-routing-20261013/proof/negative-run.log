@@ -1,0 +1,23 @@
+KILLED mask_accepts_any_flag target whole_flag_00000001
+KILLED negative_index_skips_got target whole_index_-1
+KILLED pool_count_unsigned target outer_pool_signed_count_-1
+KILLED pool_index_zero_rejected target outer_npc_zero_index_is_valid
+KILLED slot9_owner_stubbed_null target slot9_all_equal_count0
+KILLED first_owner_nonpositive_gate target self_first_owner178_-1
+KILLED second_owner_reuses_first target builder_self_count1
+KILLED first_owner_used_for_link target self_second_resolver_different_owner_and_negative_link
+KILLED negative_link_skips_sender target self_second_link_-1
+KILLED sender_capture_after_second_owner target builder_self_count1
+KILLED globalfunction_precaptured target dispatch34_fresh_globalfunction
+KILLED aoi_budget_wrong target builder_aoi_count1
+KILLED rawid_changed target builder_rawid_80000000
+KILLED pair_snapshot_before_rawid target raw_id_read_before_active_pair_copy
+KILLED self_gate_before_packet target self_outer_flag_00000000
+KILLED aoi_applies_self_gate target aoi_ignores_zero_player_flag_and_owner
+KILLED second_null_owner_early_return target self_second_pool_null_has_no_second_gate
+KILLED bound_owner_snapshot target outer_rereads_bound_owner
+CSC GsFoundation.CheckerRouting
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+{"result": "PASS", "compiled_mutants": 18, "fixture_fail_closed": 4}

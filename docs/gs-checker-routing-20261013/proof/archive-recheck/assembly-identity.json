@@ -1,0 +1,84 @@
+[
+  {
+    "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+    "assembly": "GsFoundation.CheckerRouting, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/archive-recheck-build/GsFoundation.CheckerRouting.dll",
+    "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerDrain, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.AttributePackets, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot9AttributeCaller, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot0AttributeCaller, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory",
+    "assembly": "GsFoundation.InplaceAttributeCallers, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/archive-recheck-build/GsFoundation.InplaceAttributeCallers.dll",
+    "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.AttributePackets, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.ScalarPairAttributeHelpers, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.InplaceAttributeCallers.Recovered_InplaceAttributeCallers",
+    "assembly": "GsFoundation.InplaceAttributeCallers, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/archive-recheck-build/GsFoundation.InplaceAttributeCallers.dll",
+    "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.AttributePackets, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.ScalarPairAttributeHelpers, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.CheckerDrain.Recovered_CheckerDrain\u00601",
+    "assembly": "GsFoundation.CheckerDrain, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/archive-recheck-build/GsFoundation.CheckerDrain.dll",
+    "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Slot0AttributeCaller.Recovered_Slot0AttributeCaller",
+    "assembly": "GsFoundation.Slot0AttributeCaller, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/archive-recheck-build/GsFoundation.Slot0AttributeCaller.dll",
+    "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.IndexedAttributeHelpers, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Slot9AttributeCaller.Recovered_Slot9AttributeCaller",
+    "assembly": "GsFoundation.Slot9AttributeCaller, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/archive-recheck-build/GsFoundation.Slot9AttributeCaller.dll",
+    "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.IndexedAttributeHelpers, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder",
+    "assembly": "GsFoundation.AttributePackets, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/archive-recheck-build/GsFoundation.AttributePackets.dll",
+    "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  }
+]

@@ -1,0 +1,1168 @@
+[
+  {
+    "id": "outer_link_-2147483648",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_link_-1",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_link_0",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_link_1",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_link_2147483647",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_index_-2147483648",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 4,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_index_-1",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 4,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_index_0",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_index_1",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_index_2",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_index_3",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_index_2147483647",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_pool_signed_count_-2147483648",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_pool_signed_count_-1",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_pool_signed_count_0",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_pool_signed_count_1",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_pool_signed_count_2",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_pool_signed_count_2147483647",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_zero_entry",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_npc_zero_index_is_valid",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_negative_index_does_not_deref_zero_pool",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 4,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_bound_same_as_resolved_owner",
+    "class": "normal-stable",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_rereads_bound_owner",
+    "class": "read-tape-probe",
+    "operation": "outer_gate",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_negative_link_keeps_invalid_slot_count",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "outer_missing_npc_keeps_invalid_slot_count",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_flag_00000000",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_flag_00000001",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_flag_00000100",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_flag_00000200",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_flag_00000201",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_flag_ffffffff",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_index_-2147483648",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 4,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_index_-1",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 4,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_index_0",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_index_1",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_index_2",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_index_3",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_index_2147483647",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_count_-1",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_count_0",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 5,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_count_1",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_count_2",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_count_2147483647",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_negative_index_does_not_deref_zero_pool",
+    "class": "normal-stable",
+    "operation": "whole_owner",
+    "raw_reads": 4,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "whole_null_npc_has_no_invented_gate",
+    "class": "new-boundary-probe",
+    "operation": "whole_owner",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": "NEW_UNMAPPED_READ"
+  },
+  {
+    "id": "builder_self_count1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_self_count2",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_self_count3",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_self_count4",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_self_count5",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_aoi_count1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_aoi_count2",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_aoi_count3",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_aoi_count4",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_aoi_count5",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_rawid_00000000",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_rawid_00000001",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_rawid_7fffffff",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_rawid_80000000",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_rawid_ffffffff",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_first_owner178_0",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 10,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_first_owner178_-1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_first_owner178_-2147483648",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_first_owner178_1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_first_owner178_2147483647",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_second_link_-2147483648",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_second_link_-1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_second_link_0",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_second_link_2147483647",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_outer_flag_00000000",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 2,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_outer_flag_00000001",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 2,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_outer_flag_00000400",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 2,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_first_owner_null_index-1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 6,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_first_owner_null_index2",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 9,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_first_owner_null_index3",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_sender_return_0",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_sender_return_-1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_sender_return_1",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_sender_return_2147483647",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "aoi_whole_boundary_mutable_packet",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "aoi_ignores_zero_player_flag_and_owner",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "aoi_ignores_self_bound_owner_link",
+    "class": "normal-stable",
+    "operation": "builder34",
+    "raw_reads": 1,
+    "boundaries": [
+      "aoi64844a"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_flag_disappears_at_first_whole",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 3,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "self_flag_disappears_at_second_whole_no_null_gate",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 14,
+    "boundaries": [],
+    "error": "NEW_UNMAPPED_READ"
+  },
+  {
+    "id": "self_second_resolver_different_owner_and_negative_link",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_second_pool_null_has_no_second_gate",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [],
+    "error": "NEW_UNMAPPED_READ"
+  },
+  {
+    "id": "self_first_and_second_pool_entries_differ",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "self_sender_captured_before_second_global_changes",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "raw_id_read_before_active_pair_copy",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "same_npc_kept_when_checker_owner_changes_during_builder",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "active_pairs_copied_before_self_gate",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "builder_uses_count_argument_not_live_byte",
+    "class": "read-tape-probe",
+    "operation": "builder34",
+    "raw_reads": 20,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "dispatch34_fresh_globalfunction",
+    "class": "normal-stable",
+    "operation": "dispatch34",
+    "raw_reads": 21,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "dispatch34_globalfunction_fault_keeps_count",
+    "class": "new-boundary-probe",
+    "operation": "dispatch34",
+    "raw_reads": 1,
+    "boundaries": [],
+    "error": "NEW_INJECTED_READ_FAULT"
+  },
+  {
+    "id": "dispatch34_direct_throw_keeps_count",
+    "class": "new-boundary-probe",
+    "operation": "dispatch34",
+    "raw_reads": 21,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": "NEW_BOUNDARY_THROW"
+  },
+  {
+    "id": "tick_empty8_fresh_globalfunction",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick_empty8_globalfunction_fault_keeps_count",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 8,
+    "boundaries": [],
+    "error": "NEW_INJECTED_READ_FAULT"
+  },
+  {
+    "id": "tick_empty8_direct_throw_keeps_count",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": "NEW_BOUNDARY_THROW"
+  },
+  {
+    "id": "tick8_signed_count_raw0",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw1",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw2",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw3",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw4",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw5",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw6",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 7,
+    "boundaries": [
+      "excess_pending"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw127",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 7,
+    "boundaries": [
+      "excess_pending"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw128",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "tick8_signed_count_raw255",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 7,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "tick8_filtered_builder_normal_return_clears_count",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 10,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "tick8_sender_minus1_still_clears_count",
+    "class": "normal-stable",
+    "operation": "tick_empty8",
+    "raw_reads": 28,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "tick8_diagnostic_throw_keeps_count",
+    "class": "new-boundary-probe",
+    "operation": "tick_empty8",
+    "raw_reads": 7,
+    "boundaries": [
+      "excess_pending"
+    ],
+    "error": "NEW_BOUNDARY_THROW"
+  },
+  {
+    "id": "slot9_all_equal_count0",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_equal_count1",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_equal_count2",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_equal_count3",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_equal_count4",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_equal_count5",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_null_npc_no_reads",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 0,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_whole_null_result_ignored_index-1",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 15,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_whole_null_result_ignored_index2",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_whole_null_result_ignored_index3",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 16,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_dirty_count0",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 20,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_dirty_count1",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_dirty_count4",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 12,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_all_dirty_count5",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 10,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_signed_cache_compare_0000ffff",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 19,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_signed_cache_compare_ffffffff",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 18,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_signed_cache_compare_00010000",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 19,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_signed_cache_compare_80000000",
+    "class": "normal-stable",
+    "operation": "slot9",
+    "raw_reads": 19,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_dirty_second_read_reverts_still_appends",
+    "class": "read-tape-probe",
+    "operation": "slot9",
+    "raw_reads": 19,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "slot9_whole_rechecks_flag_then_loop_continues",
+    "class": "read-tape-probe",
+    "operation": "slot9",
+    "raw_reads": 12,
+    "boundaries": [],
+    "error": null
+  },
+  {
+    "id": "tick9_real_dirty_prefix_wrap0_self",
+    "class": "normal-stable",
+    "operation": "tick_slot9",
+    "raw_reads": 48,
+    "boundaries": [
+      "direct130b20"
+    ],
+    "error": null
+  },
+  {
+    "id": "slot9_source_fault_after_two_commits",
+    "class": "new-boundary-probe",
+    "operation": "slot9",
+    "raw_reads": 13,
+    "boundaries": [],
+    "error": "NEW_INJECTED_READ_FAULT"
+  }
+]

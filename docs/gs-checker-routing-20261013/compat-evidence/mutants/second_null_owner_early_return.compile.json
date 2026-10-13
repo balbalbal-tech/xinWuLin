@@ -1,0 +1,113 @@
+{
+  "route": "Explicit offline Roslyn csc with separate real module assemblies and one raw-interface type owner; standard csproj/MSBuild NOT verified.",
+  "orchestrator": {
+    "path": "/tmp/jianxia-network-repack/routing-compat/repository/docs/gs-checker-routing-20261013/compat_reproduce.py",
+    "bytes": 6605,
+    "sha256": "6347c33dc204685a91cf041669705cbee6fc3b22990f53e02c9f20f351f485ec"
+  },
+  "sdk": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+    "bytes": 68424,
+    "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931"
+  },
+  "compiler": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+    "bytes": 122880,
+    "sha256": "fc7ffc9a9c6a9b124644fd79011d00c3be95b736f7c857fc610005c19f5d7005"
+  },
+  "referenceManifest": {
+    "path": "/tmp/jianxia-network-repack/routing-compat/repository/docs/gs-checker-routing-20261013/SDK_REFERENCES.json",
+    "bytes": 59952,
+    "sha256": "8a2a7c2d6783827ec1c9ffdbe21d9a74eef086d2e28681e9aec8f60e06af95ae"
+  },
+  "dependencyManifest": {
+    "path": "/tmp/jianxia-network-repack/routing-compat/repository/docs/gs-checker-routing-20261013/COMPAT_DEPENDENCIES.json",
+    "bytes": 8110,
+    "sha256": "9c4d2f7c650ce0d533dd1e5cc229f6aa018d61d27532b927dd2ebc128605abe4"
+  },
+  "oracleRunner": {
+    "path": "/tmp/jianxia-network-repack/routing-compat/repository/docs/gs-checker-routing-20261013/run_oracle.py",
+    "bytes": 1434,
+    "sha256": "1d98fdf73e73fc8e782237386c27864506a38cc310438f13057ef5dd65f0b540"
+  },
+  "oracleComparator": {
+    "path": "/tmp/jianxia-network-repack/routing-compat/repository/docs/gs-checker-routing-20261013/compare_actual.py",
+    "bytes": 1576,
+    "sha256": "4bc3afa13df9f3a1ed452b6b474804143ffe4268a1086dd6dca7b8d856010ac6"
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.CheckerRouting.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.CheckerRouting.rsp",
+        "bytes": 28698,
+        "sha256": "30c5626b3c0243aff91bcd6e465989d0a3fadc0c52cfccc80646d9aa4b33a066"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/logs/mutants/second_null_owner_early_return.cs",
+          "bytes": 10914,
+          "sha256": "f4205488976627cb818331dbd0efd689a543b65c65ce961cbcf7c0defae1a55a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.CacheReset.dll",
+          "bytes": 5632,
+          "sha256": "e4a62ad2a93e784df6825adce4264c64a90ebe94b2894fa278e1f519c344cc37"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/routing-compat/runtime/GsFoundation.CheckerRouting.dll",
+        "bytes": 8704,
+        "sha256": "bf043f2546cd757bb2aadbff9a3fe30cc6c39a4fbda766b07567e9ed02b84614"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "scope": "Same-repository 42 current file identities, both original slot0 gzip/decoded identities, all 39 original logical prerequisites, and unchanged historical archival verifier. No SDK or candidate execution.",
+  "current_prerequisites": 42,
+  "logical_original_prerequisites": 39,
+  "slot0_transport": [
+    {
+      "file": "oracle-fixtures.json.gz",
+      "gzip_bytes": 1127158,
+      "gzip_sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+      "uncompressed_bytes": 59837410,
+      "uncompressed_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78",
+      "transport_parts": 2
+    },
+    {
+      "file": "oracle-chains.json.gz",
+      "gzip_bytes": 25007,
+      "gzip_sha256": "0d30fa4e3a6ad71b30356b2fc35899698a6bb27d1f15d2e372d7eab5c92b5f8f",
+      "uncompressed_bytes": 1285490,
+      "uncompressed_sha256": "538eb52d6f41458a16f62ed320826807cb826ea280085b227f233db54d686350",
+      "transport_parts": 1
+    }
+  ],
+  "historical_result": {
+    "result": "PASS",
+    "scope": "Portable archival source/fixture/actual/response/PE/mutation recheck only; not another independent review or SDK run",
+    "canonical_prerequisites": 39,
+    "source_case_count": 133,
+    "build_receipts": 16,
+    "framework_reference_files": "NOT_REHASHED_WITHOUT_EXPLICIT_SDK",
+    "routing_dll_sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+    "actual_sha256": "05295c113df63cd0d091dfde675463f428a168f0ed88ca5504e7d1a993ea578c",
+    "independent_review_result_sha256": "bb219925d1b0ec4fbc5d7ce80d6d26111caf4893b90e908d05a7b1d2473883ba",
+    "portable_recheck_script_sha256": "dc7659c1b76d0de06fe77049913a84e00e007b110b7987e2a536b99f84b1759d",
+    "sdk_or_candidate_executed": false
+  },
+  "current_verifier_sha256": "462aeb906c35be254001d5f7927377676ecfe84a0946cc363385a8a19354c0af"
+}

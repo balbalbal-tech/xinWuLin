@@ -1,0 +1,150 @@
+{
+  "result": "PASS",
+  "output_safety": [
+    {
+      "case": "output-is-repository",
+      "result": "REJECTED",
+      "error": "runtime output must be disjoint from repository"
+    },
+    {
+      "case": "output-inside-repository",
+      "result": "REJECTED",
+      "error": "runtime output must be disjoint from repository"
+    },
+    {
+      "case": "output-ancestor-of-repository",
+      "result": "REJECTED",
+      "error": "runtime output must be disjoint from repository"
+    },
+    {
+      "case": "existing-unowned-directory",
+      "result": "REJECTED",
+      "error": "refuse unowned existing runtime output"
+    },
+    {
+      "case": "symbolic-output",
+      "result": "REJECTED",
+      "error": "symbolic runtime output path"
+    },
+    {
+      "case": "symbolic-parent-component",
+      "result": "REJECTED",
+      "error": "symbolic runtime output path"
+    },
+    {
+      "case": "wrong-runtime-source-owner",
+      "result": "REJECTED",
+      "error": "runtime output owner or dependency identity mismatch"
+    },
+    {
+      "case": "wrong-runtime-dependency-identity",
+      "result": "REJECTED",
+      "error": "runtime output owner or dependency identity mismatch"
+    },
+    {
+      "case": "symbolic-entry-in-owned-runtime",
+      "result": "REJECTED",
+      "error": "symbolic entry in existing runtime output"
+    },
+    {
+      "case": "prewarmed-runtime-does-not-mask-missing-or-corrupt-current-source",
+      "result": "PASS"
+    }
+  ],
+  "test_sha256": "aec95b34a62dce3cc49b6b1752765138bd3ae214d4d5eeff3951b8b0299ca07a",
+  "source_only_generation": {
+    "result": "PASS",
+    "products": [
+      {
+        "path": "oracle-fixtures.json.gz",
+        "bytes": 28075,
+        "sha256": "33a51d0ce26e7bffe25d0ff7497f907ea948d177d63cea4b20d7940b6b1a5d73"
+      },
+      {
+        "path": "source.inputs.jsonl.gz",
+        "bytes": 5151,
+        "sha256": "d91de126c4ae3cdf051ca597ad58946ff9a0faa175f0632eefedf6aa5363c7db"
+      },
+      {
+        "path": "source.expected.jsonl.gz",
+        "bytes": 17384,
+        "sha256": "4942f20d683bb460d9ec21fd29572105a37a84c887d622c9098f83315d609a91"
+      }
+    ],
+    "checks": {
+      "status": "PASS",
+      "cases": 133,
+      "checks": 389,
+      "hand_asserted_source_landmarks": 44,
+      "scope": "Source-spec regeneration/freeze and manually selected branch/read-order/packet-byte checks. NOT a C# candidate run or native GS execution.",
+      "native_executed_or_emulated": false,
+      "sdk_used": false,
+      "production_changed": false
+    }
+  },
+  "restored_portable_pass": true,
+  "transport_preflight": [
+    {
+      "case": "missing-part",
+      "result": "REJECTED_BEFORE_SDK",
+      "exit": 1,
+      "named_target": "docs/gs-slot0-caller-core-20261013/source/oracle-fixtures.json.gz.part001",
+      "prewarmed_runtime_unchanged": true
+    },
+    {
+      "case": "bad-part",
+      "result": "REJECTED_BEFORE_SDK",
+      "exit": 1,
+      "named_target": "docs/gs-slot0-caller-core-20261013/source/oracle-fixtures.json.gz.part000",
+      "prewarmed_runtime_unchanged": true
+    },
+    {
+      "case": "missing-decoder",
+      "result": "REJECTED_BEFORE_SDK",
+      "exit": 1,
+      "named_target": "docs/gs-slot0-caller-core-20261013/fixture_transport.py",
+      "prewarmed_runtime_unchanged": true
+    },
+    {
+      "case": "bad-descriptor",
+      "result": "REJECTED_BEFORE_SDK",
+      "exit": 1,
+      "named_target": "docs/gs-slot0-caller-core-20261013/source/oracle-fixtures.json.gz.parts.json",
+      "prewarmed_runtime_unchanged": true
+    }
+  ],
+  "portable_original_faults": [
+    {
+      "case": "missing-source-inputs",
+      "result": "REJECTED",
+      "exit": 1,
+      "target_named_in_failure": true
+    },
+    {
+      "case": "corrupted-source-expected",
+      "result": "REJECTED",
+      "exit": 1,
+      "target_named_in_failure": true
+    },
+    {
+      "case": "changed-routing-pe",
+      "result": "REJECTED",
+      "exit": 1,
+      "target_named_in_failure": true
+    },
+    {
+      "case": "changed-raw-interface",
+      "result": "REJECTED",
+      "exit": 1,
+      "target_named_in_failure": true
+    },
+    {
+      "case": "changed-response-file",
+      "result": "REJECTED",
+      "exit": 1,
+      "target_named_in_failure": true
+    }
+  ],
+  "sdk_or_candidate_executed": false,
+  "cleanup_performed": false
+}

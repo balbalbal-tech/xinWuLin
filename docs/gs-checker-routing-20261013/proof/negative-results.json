@@ -1,0 +1,214 @@
+{
+  "result": "PASS",
+  "source_sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+  "compiled_mutants": [
+    {
+      "name": "mask_accepts_any_flag",
+      "target": "whole_flag_00000001",
+      "result": "KILLED",
+      "mutation_sha256": "fe6ba876f73816b759bfe0c65813934b6df6f0f81ff39e4fa08f83278d80f87c",
+      "candidate_assembly_sha256": "9d4e3a84fa5e56186f22c0a0c31a31de147667f09d5b27cbe8a3e4edc7773177",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "negative_index_skips_got",
+      "target": "whole_index_-1",
+      "result": "KILLED",
+      "mutation_sha256": "a1ca94c688487343582027b8716d7cd795b4ac51ed9f5f1f6bf0c6430bc495a4",
+      "candidate_assembly_sha256": "83a819bde55761517cc811a294a8e77db34887796a5f9d537b15e4ddd18be77d",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "pool_count_unsigned",
+      "target": "outer_pool_signed_count_-1",
+      "result": "KILLED",
+      "mutation_sha256": "bf7ace6369a73853100d0f20e2d2cb2ca7794a8d9e9e19f9182c10f2574cb9d2",
+      "candidate_assembly_sha256": "650ee0581da202f0ae70122436a9969b75be980693a03091159c6730da818f84",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "pool_index_zero_rejected",
+      "target": "outer_npc_zero_index_is_valid",
+      "result": "KILLED",
+      "mutation_sha256": "09add37c6a75cd3691ddebc112784842fdc3fe656e3eaf251613a7dfa5dca8ca",
+      "candidate_assembly_sha256": "afc5990a7bf9fd60438c7f0339fb019577e029d7aecc02c8dfe174da9cf02afc",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "slot9_owner_stubbed_null",
+      "target": "slot9_all_equal_count0",
+      "result": "KILLED",
+      "mutation_sha256": "255123554f72ce3350b2b60b25d61281570d7991a74657b97626571d9de97e93",
+      "candidate_assembly_sha256": "6eac5d5726c4ac60ecae05a0180c457f8d832e23b23d19a7cdc6e4af0076278c",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "first_owner_nonpositive_gate",
+      "target": "self_first_owner178_-1",
+      "result": "KILLED",
+      "mutation_sha256": "774a016246f9f055a66424cb1ff6b932aa1e99abafa36ff397ae2ff02393e4ca",
+      "candidate_assembly_sha256": "7c93b3f57492a45e086b340186f15544d063b0a8096b2e6e6c9a6b321545e16b",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "second_owner_reuses_first",
+      "target": "builder_self_count1",
+      "result": "KILLED",
+      "mutation_sha256": "7f8a68ae3f1a0f4430246a5aa169fe0ca2a1465f22644e21623ed4d98bde2042",
+      "candidate_assembly_sha256": "42910f108dcaedc6edbdb016d1bd8aa483f2830bc29617cabce85484a5848187",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "first_owner_used_for_link",
+      "target": "self_second_resolver_different_owner_and_negative_link",
+      "result": "KILLED",
+      "mutation_sha256": "33a4c3128b492b5f73b42cbe6de86c1ee840b22209b5e4b0af1a7860e74daf30",
+      "candidate_assembly_sha256": "26f1f17574a83568b6fda1416d6e17a69ca42a14c006c3f3ce19451ab68b6041",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "negative_link_skips_sender",
+      "target": "self_second_link_-1",
+      "result": "KILLED",
+      "mutation_sha256": "9489483ede36dba1804c87816ea5b152d400746d59b91b9ec53600c3537827a2",
+      "candidate_assembly_sha256": "ee69c5c95e2ced175a36268bce68d4f53fa08df8693b57a1ee1e77f6f8cd69bc",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "sender_capture_after_second_owner",
+      "target": "builder_self_count1",
+      "result": "KILLED",
+      "mutation_sha256": "e687cb4ad35be28ae592ab8830f8dd87ef24dce353f2b05facadc0365b525163",
+      "candidate_assembly_sha256": "a75d06a71fc65b75b6fab5d70b5868715c6c41339a32d52ce699dde989675b3d",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "globalfunction_precaptured",
+      "target": "dispatch34_fresh_globalfunction",
+      "result": "KILLED",
+      "mutation_sha256": "725600c09fd20b534d81ce7b4e121bb785c578cadd7da7388dc8bc8470b3d24b",
+      "candidate_assembly_sha256": "20ca79d8bf3f5d33151ca60e1c5062905cc686bc95a229dff31b0f5796dbd59d",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "aoi_budget_wrong",
+      "target": "builder_aoi_count1",
+      "result": "KILLED",
+      "mutation_sha256": "e37a98397d4bbe08b1337d52a1c2689d73003d39f029c1ceb647c05255770d0a",
+      "candidate_assembly_sha256": "a0fe68d8356547c94c0d4cd609345d23ab0a459638d76d18de69373051c995e0",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "rawid_changed",
+      "target": "builder_rawid_80000000",
+      "result": "KILLED",
+      "mutation_sha256": "7243effea04b633c0138111a84af81cc8ad0411f8eb942445c518b58af73cf8f",
+      "candidate_assembly_sha256": "7af7fe0fef8a3c1dbbf80bbd29c9d78e588ee72c073c6eb9409f9af97c66ecda",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "pair_snapshot_before_rawid",
+      "target": "raw_id_read_before_active_pair_copy",
+      "result": "KILLED",
+      "mutation_sha256": "5635c12f1d9f5e93d850419cb1665e21cb85317b95646ddba6d6dc48f480c484",
+      "candidate_assembly_sha256": "997849c45f7ce92756576d48dc3aa10130c682b633a5d9f6ec927c11caf13e76",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "self_gate_before_packet",
+      "target": "self_outer_flag_00000000",
+      "result": "KILLED",
+      "mutation_sha256": "74506159202b1ec94ab3587ce101da471daedfa2bb2c99ce36223af1762581a2",
+      "candidate_assembly_sha256": "e95e739b22a2ea9b668fd57fe326a3cfce39cc81b6de28e5779f5961ee1ea6b9",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "aoi_applies_self_gate",
+      "target": "aoi_ignores_zero_player_flag_and_owner",
+      "result": "KILLED",
+      "mutation_sha256": "6bbf264c8890c0958154342d7cc81552d844d878c42e13ce7162b9bc1461b0ec",
+      "candidate_assembly_sha256": "f5098a36d8c5844201cfed2125744ba1f015d524bfa66409be9d5b1465d39901",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "second_null_owner_early_return",
+      "target": "self_second_pool_null_has_no_second_gate",
+      "result": "KILLED",
+      "mutation_sha256": "f4205488976627cb818331dbd0efd689a543b65c65ce961cbcf7c0defae1a55a",
+      "candidate_assembly_sha256": "bf043f2546cd757bb2aadbff9a3fe30cc6c39a4fbda766b07567e9ed02b84614",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    },
+    {
+      "name": "bound_owner_snapshot",
+      "target": "outer_rereads_bound_owner",
+      "result": "KILLED",
+      "mutation_sha256": "a16cc425458ae85c54c2df68e2e54939a97b29671500cf7fd5c899085f4fccca",
+      "candidate_assembly_sha256": "3996b1e35b18299983f5714b6b8f2f505531a745024443257050f941c2e8a117",
+      "build_exit": 0,
+      "run_exit": 0,
+      "failure": "actual source trace/state/packet mismatch"
+    }
+  ],
+  "fixture_fail_closed": [
+    {
+      "name": "missing",
+      "result": "REJECTED",
+      "exit": 1,
+      "verified_signature": "FileNotFoundException"
+    },
+    {
+      "name": "corrupted",
+      "result": "REJECTED",
+      "exit": 1,
+      "verified_signature": "frozen input hash mismatch"
+    },
+    {
+      "name": "empty",
+      "result": "REJECTED",
+      "exit": 1,
+      "verified_signature": "empty fixture must fail closed"
+    },
+    {
+      "name": "duplicate",
+      "result": "REJECTED",
+      "exit": 1,
+      "verified_signature": "duplicate input id"
+    }
+  ],
+  "restored_assembly_sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+  "required_next_step": "full unchanged production compile and all suites after negatives"
+}

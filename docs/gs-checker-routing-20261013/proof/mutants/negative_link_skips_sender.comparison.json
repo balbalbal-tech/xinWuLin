@@ -1,0 +1,22 @@
+{
+  "result": "FAIL",
+  "rows": 1,
+  "raw_reads": 20,
+  "direct_boundaries": 0,
+  "aoi_boundaries": 0,
+  "expected_sha256": "5222fe0c367c5e847a42c9c9da8176ccc3883233b7c58aaea45e555a9cf08f68",
+  "actual_sha256": "a71abfe2163a813f2a21b1104ba8afe4f6d7842c13b12c4c8c48543da0bc509e",
+  "differences": [
+    {
+      "row": 0,
+      "id": "self_second_link_-1",
+      "keys": [
+        "events"
+      ],
+      "first_event_difference": {
+        "expected_count": 21,
+        "actual_count": 20
+      }
+    }
+  ]
+}

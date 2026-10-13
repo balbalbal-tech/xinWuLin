@@ -1,0 +1,22 @@
+{
+  "result": "FAIL",
+  "rows": 1,
+  "raw_reads": 10,
+  "direct_boundaries": 0,
+  "aoi_boundaries": 0,
+  "expected_sha256": "a624e256d20cff0701da6a030e768625e2eccd275ca95ea46cc71f9547f20dac",
+  "actual_sha256": "dedfde0b5a1a481e8102a645b1f46207c01570db445ade044ff768283620abb8",
+  "differences": [
+    {
+      "row": 0,
+      "id": "self_first_owner178_-1",
+      "keys": [
+        "events"
+      ],
+      "first_event_difference": {
+        "expected_count": 21,
+        "actual_count": 10
+      }
+    }
+  ]
+}

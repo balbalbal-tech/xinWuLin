@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "scope": "ELF file identity, instruction bytes, GOT relocation identities and original slot9 default-global snapshot only",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "asm_files": 11,
+  "instruction_rows": 459,
+  "machine_bytes": 1701,
+  "sources": [
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/attribute_getter.asm",
+      "asm_sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc",
+      "range_start": "0x4d483a",
+      "range_end_exclusive": "0x4d4854",
+      "instruction_rows": 10,
+      "machine_bytes": 26,
+      "machine_sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/checker_tick.asm",
+      "asm_sha256": "dbb98f9d0f7b1875a6176e686fa7bb6898d07a1cea5afb759bbcf3d77ff67f93",
+      "range_start": "0x52f74e",
+      "range_end_exclusive": "0x52f963",
+      "instruction_rows": 131,
+      "machine_bytes": 533,
+      "machine_sha256": "5fcda887cbdb86737b7fc5ab854b8972d9690d1a20c944e510d28b240364b8e8"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/indexed_helper.asm",
+      "asm_sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8",
+      "range_start": "0x5330c8",
+      "range_end_exclusive": "0x5331aa",
+      "instruction_rows": 60,
+      "machine_bytes": 226,
+      "machine_sha256": "cde6f06ad461dbcb90d886b79e3ec9696301f9b5cb2d9beb4683b2d43ba89138"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_owner_resolver.asm",
+      "asm_sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922",
+      "range_start": "0x5ffb94",
+      "range_end_exclusive": "0x5ffbe0",
+      "instruction_rows": 22,
+      "machine_bytes": 76,
+      "machine_sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_player_flag.asm",
+      "asm_sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7",
+      "range_start": "0x4b9eee",
+      "range_end_exclusive": "0x4b9f07",
+      "instruction_rows": 8,
+      "machine_bytes": 25,
+      "machine_sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_pool_resolver.asm",
+      "asm_sha256": "44b367dcd919a3578c3e75a8d2e9f8e6a012712f9f2614ff292a6aa7af9317d8",
+      "range_start": "0x4bb42e",
+      "range_end_exclusive": "0x4bb46b",
+      "instruction_rows": 21,
+      "machine_bytes": 61,
+      "machine_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_raw_id.asm",
+      "asm_sha256": "e747c7d2192f414939bf286ef4db0c8250b3ca6daf4af5b707765276a165b5fa",
+      "range_start": "0x4b9eca",
+      "range_end_exclusive": "0x4b9edb",
+      "instruction_rows": 7,
+      "machine_bytes": 17,
+      "machine_sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/player_pool_resolver.asm",
+      "asm_sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472",
+      "range_start": "0x4d4f3c",
+      "range_end_exclusive": "0x4d4f79",
+      "instruction_rows": 21,
+      "machine_bytes": 61,
+      "machine_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/s2c34_builder_dispatch.asm",
+      "asm_sha256": "978620cbb5c90310db391e4afc72c2c96e362c2d4e0fbdd0decaac5abf8c98f9",
+      "range_start": "0x64c262",
+      "range_end_exclusive": "0x64c3ff",
+      "instruction_rows": 103,
+      "machine_bytes": 413,
+      "machine_sha256": "1b26c75a8f91e078e544d2bbd0bbaa720dcf985f051575ca9edbc85c8eda0bbd"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/slot8_empty.asm",
+      "asm_sha256": "5c57cd62c5c11dfd521240836c9835d0579d23d70021f1f876ac1eef742e7a2f",
+      "range_start": "0x5317c6",
+      "range_end_exclusive": "0x5317d4",
+      "instruction_rows": 6,
+      "machine_bytes": 14,
+      "machine_sha256": "5141bc6b0b06c7332f019cb68642f2b47bded5d3540b9bb0170ce569e3579682"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/slot9_caller.asm",
+      "asm_sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b",
+      "range_start": "0x5317d4",
+      "range_end_exclusive": "0x5318cd",
+      "instruction_rows": 70,
+      "machine_bytes": 249,
+      "machine_sha256": "3a703bb738bcf4547ff24c3a7f0db07238842c065c1df2e9884b4031803a3011"
+    }
+  ],
+  "got_relocations": [
+    {
+      "got_va": "0x1e8c9e8",
+      "type": 6,
+      "symbol": "g_GlobalFunction",
+      "symbol_value": "0x210aec0",
+      "addend": 0
+    },
+    {
+      "got_va": "0x1e8e4c8",
+      "type": 6,
+      "symbol": "g_GlobalVariable",
+      "symbol_value": "0x1f67ea0",
+      "addend": 0
+    }
+  ],
+  "slot9_default_globals": {
+    "0x1e955a8": 114,
+    "0x1e955ac": 10,
+    "0x1e955b4": 401,
+    "0x1e955b8": 114,
+    "0x1e955bc": 10
+  },
+  "production_changed": false,
+  "sdk_used": false,
+  "native_executed_or_emulated": false
+}

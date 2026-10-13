@@ -1,0 +1,23 @@
+{
+  "result": "FAIL",
+  "rows": 1,
+  "raw_reads": 7,
+  "direct_boundaries": 0,
+  "aoi_boundaries": 0,
+  "expected_sha256": "b2266a01b7faa1baeec61250d10c7958dbb23e18fedbb131f03b587f73e14542",
+  "actual_sha256": "23d7bf6e97e7cd1dc6d58718ab1c709e1a77ae0fcb97a77ef281a7f47bea7b64",
+  "differences": [
+    {
+      "row": 0,
+      "id": "whole_flag_00000001",
+      "keys": [
+        "events",
+        "return"
+      ],
+      "first_event_difference": {
+        "expected_count": 1,
+        "actual_count": 7
+      }
+    }
+  ]
+}

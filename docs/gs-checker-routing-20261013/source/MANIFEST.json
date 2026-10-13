@@ -1,0 +1,145 @@
+{
+  "phase": "SOURCE_ORACLE_FROZEN_BEFORE_IMPLEMENTATION_REVIEW",
+  "files": [
+    {
+      "path": "CASE_INDEX.json",
+      "bytes": 24178,
+      "sha256": "fef3fa922d00fb3529033288899aada8768c5284940cacdc55ceaf424e7f6998"
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 6125,
+      "sha256": "71b9ed684c57f29426a3f75ba76261cf8a5b2d5cbfbc44b5c4b147876d40aed8"
+    },
+    {
+      "path": "EVIDENCE.json",
+      "bytes": 6986,
+      "sha256": "9ba8c7188c35121289b5be7930eca2c5e24c2b3f4fcd4cf055da3fba8a7bf020"
+    },
+    {
+      "path": "FORMAT.md",
+      "bytes": 5261,
+      "sha256": "1a0efb22fe09ecea2aae46bab1b3bec6e2dc5cbfe4f1cdc6f595563fec175be9"
+    },
+    {
+      "path": "ORACLE_FREEZE.json",
+      "bytes": 703,
+      "sha256": "5195fe3e9dfb0c81d92ced962de62b3f1ea58deb219b7d11fece5431659560ec"
+    },
+    {
+      "path": "ORACLE_VERIFICATION.json",
+      "bytes": 341,
+      "sha256": "41c7ab0e9e8adfd8b1cd2ee82918265260a045992ee99eef71b33c9efc041d85"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 8054,
+      "sha256": "521e067bdfcd86c819f66b27c559272001830f2abab6583c1bc8b835c772f3c3"
+    },
+    {
+      "path": "SPLIT_FREEZE.json",
+      "bytes": 492,
+      "sha256": "0f44a2c9c102553dd4f355a58c18625f2714544ef7ddad3092cdd42ab3215c45"
+    },
+    {
+      "path": "STATIC_VERIFICATION.json",
+      "bytes": 5306,
+      "sha256": "872ee175a83dd54586b87b5480a0293f9b7aa04238cc364d7403c0129f8e7d3f"
+    },
+    {
+      "path": "asm/attribute_getter.asm",
+      "bytes": 704,
+      "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc"
+    },
+    {
+      "path": "asm/checker_tick.asm",
+      "bytes": 8190,
+      "sha256": "dbb98f9d0f7b1875a6176e686fa7bb6898d07a1cea5afb759bbcf3d77ff67f93"
+    },
+    {
+      "path": "asm/indexed_helper.asm",
+      "bytes": 3969,
+      "sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8"
+    },
+    {
+      "path": "asm/npc_owner_resolver.asm",
+      "bytes": 1501,
+      "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922"
+    },
+    {
+      "path": "asm/npc_player_flag.asm",
+      "bytes": 558,
+      "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7"
+    },
+    {
+      "path": "asm/npc_pool_resolver.asm",
+      "bytes": 1447,
+      "sha256": "44b367dcd919a3578c3e75a8d2e9f8e6a012712f9f2614ff292a6aa7af9317d8"
+    },
+    {
+      "path": "asm/npc_raw_id.asm",
+      "bytes": 516,
+      "sha256": "e747c7d2192f414939bf286ef4db0c8250b3ca6daf4af5b707765276a165b5fa"
+    },
+    {
+      "path": "asm/player_pool_resolver.asm",
+      "bytes": 1371,
+      "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472"
+    },
+    {
+      "path": "asm/s2c34_builder_dispatch.asm",
+      "bytes": 6645,
+      "sha256": "978620cbb5c90310db391e4afc72c2c96e362c2d4e0fbdd0decaac5abf8c98f9"
+    },
+    {
+      "path": "asm/slot8_empty.asm",
+      "bytes": 475,
+      "sha256": "5c57cd62c5c11dfd521240836c9835d0579d23d70021f1f876ac1eef742e7a2f"
+    },
+    {
+      "path": "asm/slot9_caller.asm",
+      "bytes": 4722,
+      "sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b"
+    },
+    {
+      "path": "build_fixtures.py",
+      "bytes": 11417,
+      "sha256": "8eb141b1b205279e8c7b148ceb36842abf5c3eb10f87259c207aa4a9113efc5d"
+    },
+    {
+      "path": "oracle-fixtures.json.gz",
+      "bytes": 28075,
+      "sha256": "33a51d0ce26e7bffe25d0ff7497f907ea948d177d63cea4b20d7940b6b1a5d73"
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 17384,
+      "sha256": "4942f20d683bb460d9ec21fd29572105a37a84c887d622c9098f83315d609a91"
+    },
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 5151,
+      "sha256": "d91de126c4ae3cdf051ca597ad58946ff9a0faa175f0632eefedf6aa5363c7db"
+    },
+    {
+      "path": "spec_oracle.py",
+      "bytes": 9114,
+      "sha256": "0b04b505383f6a090960280793d53b0454bab8f6223c7d31db90c5d9ff3bf452"
+    },
+    {
+      "path": "split_fixtures.py",
+      "bytes": 1079,
+      "sha256": "b707cbe5c37f58986f1876fcad594e068fe7a4fe37fd67fdfd8e0471310c73a0"
+    },
+    {
+      "path": "verify_oracle.py",
+      "bytes": 7382,
+      "sha256": "7b1460428b485a830c118b13220d7761d033a7fbba2b11eef2f00c96d058ba36"
+    },
+    {
+      "path": "verify_static.py",
+      "bytes": 3438,
+      "sha256": "6c67c8148f0cd917054a72d4981f7e94afb3f0189d8e6be7fdd81e236279a57e"
+    }
+  ]
+}

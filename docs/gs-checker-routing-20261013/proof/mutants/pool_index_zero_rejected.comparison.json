@@ -1,0 +1,23 @@
+{
+  "result": "FAIL",
+  "rows": 1,
+  "raw_reads": 4,
+  "direct_boundaries": 0,
+  "aoi_boundaries": 0,
+  "expected_sha256": "56f7b6d42f9dd300f48410d30a6bb593a8c4dc53d4ab4fecc7a0ffe7d1f1f656",
+  "actual_sha256": "9d500a8e7a42cb5d8599309113c89556f38f5c1d7cebaa31e807a2e4ce222b21",
+  "differences": [
+    {
+      "row": 0,
+      "id": "outer_npc_zero_index_is_valid",
+      "keys": [
+        "events",
+        "return"
+      ],
+      "first_event_difference": {
+        "expected_count": 7,
+        "actual_count": 4
+      }
+    }
+  ]
+}

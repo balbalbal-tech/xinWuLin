@@ -1,0 +1,3319 @@
+{
+  "path": "/workspace/scratch/82170c2f696a/gs-checker-routing-candidate-20261013/local-build/GsFoundation.CheckerRouting.dll",
+  "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+  "mvid": "97240830-b4e3-4bc7-9b92-e6885b201291",
+  "assembly_refs": {
+    "1": "System.Runtime",
+    "2": "GsFoundation.InplaceAttributeCallers",
+    "3": "GsFoundation.CheckerDrain",
+    "4": "GsFoundation.AttributePackets",
+    "5": "GsFoundation.Slot9AttributeCaller",
+    "6": "GsFoundation.Slot0AttributeCaller",
+    "7": "System.Memory"
+  },
+  "type_refs": {
+    "1": {
+      "name": "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "2": {
+      "name": "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "3": {
+      "name": "System.Diagnostics.DebuggableAttribute",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "4": {
+      "name": "DebuggingModes",
+      "scope_table": 1,
+      "scope_row": 3
+    },
+    "5": {
+      "name": "System.Runtime.CompilerServices.RefSafetyRulesAttribute",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "6": {
+      "name": "System.Object",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "7": {
+      "name": "System.Runtime.CompilerServices.CompilerGeneratedAttribute",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "8": {
+      "name": "System.ReadOnlySpan`1",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "9": {
+      "name": "System.Span`1",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "10": {
+      "name": "System.Runtime.CompilerServices.NullableAttribute",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "11": {
+      "name": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory",
+      "scope_table": 35,
+      "scope_row": 2
+    },
+    "12": {
+      "name": "System.Runtime.CompilerServices.NullableContextAttribute",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "13": {
+      "name": "Jianxia2.Server.GS.CheckerDrain.CheckerDrainRoute",
+      "scope_table": 35,
+      "scope_row": 3
+    },
+    "14": {
+      "name": "Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair",
+      "scope_table": 35,
+      "scope_row": 4
+    },
+    "15": {
+      "name": "Jianxia2.Server.GS.Slot9AttributeCaller.IExternalSlot9NpcReadPort",
+      "scope_table": 35,
+      "scope_row": 5
+    },
+    "16": {
+      "name": "Jianxia2.Server.GS.Slot0AttributeCaller.IRecovered_Slot0Memory",
+      "scope_table": 35,
+      "scope_row": 6
+    },
+    "17": {
+      "name": "System.ArgumentOutOfRangeException",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "18": {
+      "name": "System.ArgumentNullException",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "19": {
+      "name": "System.Buffers.Binary.BinaryPrimitives",
+      "scope_table": 35,
+      "scope_row": 7
+    },
+    "20": {
+      "name": "Jianxia2.Server.GS.Slot9AttributeCaller.Recovered_Slot9AttributeCaller",
+      "scope_table": 35,
+      "scope_row": 5
+    },
+    "21": {
+      "name": "System.ArgumentException",
+      "scope_table": 35,
+      "scope_row": 1
+    },
+    "22": {
+      "name": "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder",
+      "scope_table": 35,
+      "scope_row": 4
+    },
+    "23": {
+      "name": "System.UInt64",
+      "scope_table": 35,
+      "scope_row": 1
+    }
+  },
+  "type_defs": [
+    {
+      "name": "<Module>",
+      "method_start": 1
+    },
+    {
+      "name": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc",
+      "method_start": 1
+    },
+    {
+      "name": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries",
+      "method_start": 3
+    },
+    {
+      "name": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "method_start": 5
+    },
+    {
+      "name": "Jianxia2.Server.GS.CheckerRouting.Recovered_Slot0RawMemoryAdapter",
+      "method_start": 16
+    },
+    {
+      "name": "Slot9ReadPort",
+      "method_start": 20
+    }
+  ],
+  "methods": [
+    {
+      "token": 100663297,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc",
+      "name": "get_Address",
+      "rva": 8272,
+      "il_bytes": 7,
+      "il_sha256": "a42b33234bad279ec5d573c04257ab8869486dcf80efe867031389346376ebbe",
+      "calls": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "01000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663298,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc",
+      "name": ".ctor",
+      "rva": 8280,
+      "il_bytes": 33,
+      "il_sha256": "91aa0c7a28780c45f47c4bd93480a2530170fbe6e23a3e75a769214c37687ca7",
+      "calls": [
+        {
+          "offset": 1,
+          "opcode": "28",
+          "target": "System.Object::.ctor"
+        },
+        {
+          "offset": 19,
+          "opcode": "73",
+          "target": "System.ArgumentOutOfRangeException::.ctor"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "28",
+          "operand_hex": "0800000a"
+        },
+        {
+          "offset": 6,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "2d",
+          "operand_hex": "10"
+        },
+        {
+          "offset": 9,
+          "opcode": "72",
+          "operand_hex": "01000070"
+        },
+        {
+          "offset": 14,
+          "opcode": "72",
+          "operand_hex": "11000070"
+        },
+        {
+          "offset": 19,
+          "opcode": "73",
+          "operand_hex": "0900000a"
+        },
+        {
+          "offset": 24,
+          "opcode": "7a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 25,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 26,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 27,
+          "opcode": "7d",
+          "operand_hex": "01000004"
+        },
+        {
+          "offset": 32,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663299,
+      "type": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries",
+      "name": "DirectSender130b20",
+      "rva": 0,
+      "il_bytes": 0,
+      "il_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": [],
+      "instructions": []
+    },
+    {
+      "token": 100663300,
+      "type": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries",
+      "name": "Aoi64844a",
+      "rva": 0,
+      "il_bytes": 0,
+      "il_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": [],
+      "instructions": []
+    },
+    {
+      "token": 100663301,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": ".ctor",
+      "rva": 8314,
+      "il_bytes": 51,
+      "il_sha256": "740d0167c5c5c975d91a1a6f1a154aef8ee2ee02f6d1f4d79aa118de0b2062a0",
+      "calls": [
+        {
+          "offset": 1,
+          "opcode": "28",
+          "target": "System.Object::.ctor"
+        },
+        {
+          "offset": 17,
+          "opcode": "73",
+          "target": "System.ArgumentNullException::.ctor"
+        },
+        {
+          "offset": 39,
+          "opcode": "73",
+          "target": "System.ArgumentNullException::.ctor"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "28",
+          "operand_hex": "0800000a"
+        },
+        {
+          "offset": 6,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "25",
+          "operand_hex": ""
+        },
+        {
+          "offset": 9,
+          "opcode": "2d",
+          "operand_hex": "0c"
+        },
+        {
+          "offset": 11,
+          "opcode": "26",
+          "operand_hex": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "72",
+          "operand_hex": "71000070"
+        },
+        {
+          "offset": 17,
+          "opcode": "73",
+          "operand_hex": "0a00000a"
+        },
+        {
+          "offset": 22,
+          "opcode": "7a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 23,
+          "opcode": "7d",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 28,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 29,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "25",
+          "operand_hex": ""
+        },
+        {
+          "offset": 31,
+          "opcode": "2d",
+          "operand_hex": "0c"
+        },
+        {
+          "offset": 33,
+          "opcode": "26",
+          "operand_hex": ""
+        },
+        {
+          "offset": 34,
+          "opcode": "72",
+          "operand_hex": "7f000070"
+        },
+        {
+          "offset": 39,
+          "opcode": "73",
+          "operand_hex": "0a00000a"
+        },
+        {
+          "offset": 44,
+          "opcode": "7a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 45,
+          "opcode": "7d",
+          "operand_hex": "06000004"
+        },
+        {
+          "offset": 50,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663302,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_ReadCheckerOwnerLink",
+      "rva": 8368,
+      "il_bytes": 62,
+      "il_sha256": "b08357b029390a9e32c3c6164ae0b287228d7bc34bef400dd959fd4e727123f3",
+      "calls": [
+        {
+          "offset": 1,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_ValidateChecker"
+        },
+        {
+          "offset": 16,
+          "opcode": "28",
+          "target": "table27:row1::get_Length"
+        },
+        {
+          "offset": 27,
+          "opcode": "28",
+          "target": "table27:row1::Slice"
+        },
+        {
+          "offset": 32,
+          "opcode": "28",
+          "target": "System.Buffers.Binary.BinaryPrimitives::ReadUInt64LittleEndian"
+        },
+        {
+          "offset": 51,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 56,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "28",
+          "operand_hex": "0f000006"
+        },
+        {
+          "offset": 6,
+          "opcode": "f",
+          "operand_hex": "01"
+        },
+        {
+          "offset": 8,
+          "opcode": "b",
+          "operand_hex": ""
+        },
+        {
+          "offset": 9,
+          "opcode": "7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 10,
+          "opcode": "20",
+          "operand_hex": "a0010000"
+        },
+        {
+          "offset": 15,
+          "opcode": "7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "28",
+          "operand_hex": "0b00000a"
+        },
+        {
+          "offset": 21,
+          "opcode": "20",
+          "operand_hex": "a0010000"
+        },
+        {
+          "offset": 26,
+          "opcode": "59",
+          "operand_hex": ""
+        },
+        {
+          "offset": 27,
+          "opcode": "28",
+          "operand_hex": "0c00000a"
+        },
+        {
+          "offset": 32,
+          "opcode": "28",
+          "operand_hex": "0d00000a"
+        },
+        {
+          "offset": 37,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 38,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 39,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 44,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 45,
+          "opcode": "20",
+          "operand_hex": "fc020000"
+        },
+        {
+          "offset": 50,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 51,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 56,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 61,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663303,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_ResolveCheckerNpc",
+      "rva": 8444,
+      "il_bytes": 131,
+      "il_sha256": "336c4e7f8cd4884fe8db4ddb1429b5e7c05115b37829f081b97a4414dd490606",
+      "calls": [
+        {
+          "offset": 1,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_ValidateChecker"
+        },
+        {
+          "offset": 19,
+          "opcode": "28",
+          "target": "table27:row1::get_Length"
+        },
+        {
+          "offset": 30,
+          "opcode": "28",
+          "target": "table27:row1::Slice"
+        },
+        {
+          "offset": 35,
+          "opcode": "28",
+          "target": "System.Buffers.Binary.BinaryPrimitives::ReadUInt64LittleEndian"
+        },
+        {
+          "offset": 54,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 59,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        },
+        {
+          "offset": 77,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 96,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 101,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 110,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ResolvePoolLeaf"
+        },
+        {
+          "offset": 123,
+          "opcode": "73",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::.ctor"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "28",
+          "operand_hex": "0f000006"
+        },
+        {
+          "offset": 6,
+          "opcode": "f",
+          "operand_hex": "01"
+        },
+        {
+          "offset": 8,
+          "opcode": "13",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 10,
+          "opcode": "11",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 12,
+          "opcode": "20",
+          "operand_hex": "a0010000"
+        },
+        {
+          "offset": 17,
+          "opcode": "11",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 19,
+          "opcode": "28",
+          "operand_hex": "0b00000a"
+        },
+        {
+          "offset": 24,
+          "opcode": "20",
+          "operand_hex": "a0010000"
+        },
+        {
+          "offset": 29,
+          "opcode": "59",
+          "operand_hex": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "28",
+          "operand_hex": "0c00000a"
+        },
+        {
+          "offset": 35,
+          "opcode": "28",
+          "operand_hex": "0d00000a"
+        },
+        {
+          "offset": 40,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 41,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 42,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 47,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 48,
+          "opcode": "20",
+          "operand_hex": "78010000"
+        },
+        {
+          "offset": 53,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 54,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 59,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 64,
+          "opcode": "b",
+          "operand_hex": ""
+        },
+        {
+          "offset": 65,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 66,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 71,
+          "opcode": "20",
+          "operand_hex": "c8e4e801"
+        },
+        {
+          "offset": 76,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 77,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 82,
+          "opcode": "c",
+          "operand_hex": ""
+        },
+        {
+          "offset": 83,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 84,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 89,
+          "opcode": "8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 90,
+          "opcode": "20",
+          "operand_hex": "e8a91200"
+        },
+        {
+          "offset": 95,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 96,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 101,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 106,
+          "opcode": "d",
+          "operand_hex": ""
+        },
+        {
+          "offset": 107,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 108,
+          "opcode": "9",
+          "operand_hex": ""
+        },
+        {
+          "offset": 109,
+          "opcode": "7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 110,
+          "opcode": "28",
+          "operand_hex": "0d000006"
+        },
+        {
+          "offset": 115,
+          "opcode": "13",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 117,
+          "opcode": "11",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 119,
+          "opcode": "2c",
+          "operand_hex": "08"
+        },
+        {
+          "offset": 121,
+          "opcode": "11",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 123,
+          "opcode": "73",
+          "operand_hex": "02000006"
+        },
+        {
+          "offset": 128,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 129,
+          "opcode": "14",
+          "operand_hex": ""
+        },
+        {
+          "offset": 130,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663304,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_ResolveOwner5ffb94",
+      "rva": 8588,
+      "il_bytes": 87,
+      "il_sha256": "aa8a344909a062c4834445ab6b990bbe58252a942e20f31022345ec7997759af",
+      "calls": [
+        {
+          "offset": 2,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ReadPlayerMask4b9eee"
+        },
+        {
+          "offset": 25,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 30,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        },
+        {
+          "offset": 48,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 67,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 72,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 81,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ResolvePoolLeaf"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 2,
+          "opcode": "28",
+          "operand_hex": "09000006"
+        },
+        {
+          "offset": 7,
+          "opcode": "2d",
+          "operand_hex": "03"
+        },
+        {
+          "offset": 9,
+          "opcode": "16",
+          "operand_hex": ""
+        },
+        {
+          "offset": 10,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 11,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 13,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 18,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 19,
+          "opcode": "20",
+          "operand_hex": "3c010000"
+        },
+        {
+          "offset": 24,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 25,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 30,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 35,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 36,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 37,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 42,
+          "opcode": "20",
+          "operand_hex": "c8e4e801"
+        },
+        {
+          "offset": 47,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 48,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 53,
+          "opcode": "b",
+          "operand_hex": ""
+        },
+        {
+          "offset": 54,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 55,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 60,
+          "opcode": "7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 61,
+          "opcode": "20",
+          "operand_hex": "e0a91200"
+        },
+        {
+          "offset": 66,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 67,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 72,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 77,
+          "opcode": "c",
+          "operand_hex": ""
+        },
+        {
+          "offset": 78,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 79,
+          "opcode": "8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 80,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 81,
+          "opcode": "28",
+          "operand_hex": "0d000006"
+        },
+        {
+          "offset": 86,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663305,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_ReadPlayerMask4b9eee",
+      "rva": 8687,
+      "il_bytes": 30,
+      "il_sha256": "7a30e18411a848e7cdf5467d541bea516ce9ac6da0de007d021331ca614a3b22",
+      "calls": [
+        {
+          "offset": 13,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 18,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "20",
+          "operand_hex": "38010000"
+        },
+        {
+          "offset": 12,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 13,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 18,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 23,
+          "opcode": "20",
+          "operand_hex": "00020000"
+        },
+        {
+          "offset": 28,
+          "opcode": "5f",
+          "operand_hex": ""
+        },
+        {
+          "offset": 29,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663306,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_RunSlot9",
+      "rva": 8718,
+      "il_bytes": 25,
+      "il_sha256": "e89b82e2e29128a199988ab80b1920e22225cc51b57bce1e3e74dc53b57a7f5d",
+      "calls": [
+        {
+          "offset": 6,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::get_Address"
+        },
+        {
+          "offset": 11,
+          "opcode": "73",
+          "target": "Slot9ReadPort::.ctor"
+        },
+        {
+          "offset": 19,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.Slot9AttributeCaller.Recovered_Slot9AttributeCaller::Recovered_Check5317d4DefaultGlobals"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 2,
+          "opcode": "2c",
+          "operand_hex": "0e"
+        },
+        {
+          "offset": 4,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 5,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "6f",
+          "operand_hex": "01000006"
+        },
+        {
+          "offset": 11,
+          "opcode": "73",
+          "operand_hex": "14000006"
+        },
+        {
+          "offset": 16,
+          "opcode": "2b",
+          "operand_hex": "01"
+        },
+        {
+          "offset": 18,
+          "opcode": "14",
+          "operand_hex": ""
+        },
+        {
+          "offset": 19,
+          "opcode": "28",
+          "operand_hex": "1000000a"
+        },
+        {
+          "offset": 24,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663307,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_Dispatch34FromChecker",
+      "rva": 8744,
+      "il_bytes": 38,
+      "il_sha256": "33ebb20bb2f78607ded12e9297b2b49f8d36b0c01b2d9cd440e10450280f026d",
+      "calls": [
+        {
+          "offset": 12,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 32,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_BuildAndRoute34"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "20",
+          "operand_hex": "e8c9e801"
+        },
+        {
+          "offset": 11,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 17,
+          "opcode": "20",
+          "operand_hex": "50290000"
+        },
+        {
+          "offset": 22,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 23,
+          "opcode": "d7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 24,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 25,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 26,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 27,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 29,
+          "opcode": "5",
+          "operand_hex": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "e",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 32,
+          "opcode": "28",
+          "operand_hex": "0c000006"
+        },
+        {
+          "offset": 37,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663308,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_BuildAndRoute34",
+      "rva": 8796,
+      "il_bytes": 454,
+      "il_sha256": "a7d4e24d46c425617329086edcd5d4b2a0ce51ef4316b88631e2ec34b96ddeb5",
+      "calls": [
+        {
+          "offset": 6,
+          "opcode": "28",
+          "target": "System.ArgumentNullException::ThrowIfNull"
+        },
+        {
+          "offset": 33,
+          "opcode": "28",
+          "target": "table27:row1::get_Length"
+        },
+        {
+          "offset": 53,
+          "opcode": "73",
+          "target": "System.ArgumentException::.ctor"
+        },
+        {
+          "offset": 78,
+          "opcode": "73",
+          "target": "System.ArgumentOutOfRangeException::.ctor"
+        },
+        {
+          "offset": 91,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::get_Address"
+        },
+        {
+          "offset": 98,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 103,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        },
+        {
+          "offset": 126,
+          "opcode": "73",
+          "target": "table27:row2::.ctor"
+        },
+        {
+          "offset": 141,
+          "opcode": "28",
+          "target": "table27:row2::get_Item"
+        },
+        {
+          "offset": 162,
+          "opcode": "28",
+          "target": "table27:row1::get_Length"
+        },
+        {
+          "offset": 170,
+          "opcode": "28",
+          "target": "table27:row1::Slice"
+        },
+        {
+          "offset": 175,
+          "opcode": "28",
+          "target": "System.Buffers.Binary.BinaryPrimitives::ReadUInt16LittleEndian"
+        },
+        {
+          "offset": 198,
+          "opcode": "28",
+          "target": "table27:row1::get_Length"
+        },
+        {
+          "offset": 206,
+          "opcode": "28",
+          "target": "table27:row1::Slice"
+        },
+        {
+          "offset": 211,
+          "opcode": "28",
+          "target": "System.Buffers.Binary.BinaryPrimitives::ReadUInt16LittleEndian"
+        },
+        {
+          "offset": 216,
+          "opcode": "73",
+          "target": "Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair::.ctor"
+        },
+        {
+          "offset": 239,
+          "opcode": "28",
+          "target": "table27:row2::op_Implicit"
+        },
+        {
+          "offset": 244,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder::Recovered_EncodePending"
+        },
+        {
+          "offset": 263,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::get_Address"
+        },
+        {
+          "offset": 269,
+          "opcode": "28",
+          "target": "table27:row3::op_Implicit"
+        },
+        {
+          "offset": 279,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries::Aoi64844a"
+        },
+        {
+          "offset": 287,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::get_Address"
+        },
+        {
+          "offset": 292,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ReadPlayerMask4b9eee"
+        },
+        {
+          "offset": 302,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::get_Address"
+        },
+        {
+          "offset": 307,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ResolveOwner5ffb94"
+        },
+        {
+          "offset": 330,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 335,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        },
+        {
+          "offset": 355,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 376,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 381,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 390,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::get_Address"
+        },
+        {
+          "offset": 395,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ResolveOwner5ffb94"
+        },
+        {
+          "offset": 416,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 421,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        },
+        {
+          "offset": 439,
+          "opcode": "28",
+          "target": "table27:row1::op_Implicit"
+        },
+        {
+          "offset": 447,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries::DirectSender130b20"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "72",
+          "operand_hex": "95000070"
+        },
+        {
+          "offset": 6,
+          "opcode": "28",
+          "operand_hex": "1100000a"
+        },
+        {
+          "offset": 11,
+          "opcode": "5",
+          "operand_hex": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "17",
+          "operand_hex": ""
+        },
+        {
+          "offset": 13,
+          "opcode": "32",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 15,
+          "opcode": "5",
+          "operand_hex": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "1b",
+          "operand_hex": ""
+        },
+        {
+          "offset": 17,
+          "opcode": "31",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 19,
+          "opcode": "17",
+          "operand_hex": ""
+        },
+        {
+          "offset": 20,
+          "opcode": "13",
+          "operand_hex": "08"
+        },
+        {
+          "offset": 22,
+          "opcode": "2b",
+          "operand_hex": "03"
+        },
+        {
+          "offset": 24,
+          "opcode": "16",
+          "operand_hex": ""
+        },
+        {
+          "offset": 25,
+          "opcode": "13",
+          "operand_hex": "08"
+        },
+        {
+          "offset": 27,
+          "opcode": "11",
+          "operand_hex": "08"
+        },
+        {
+          "offset": 29,
+          "opcode": "2d",
+          "operand_hex": "0c"
+        },
+        {
+          "offset": 31,
+          "opcode": "f",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 33,
+          "opcode": "28",
+          "operand_hex": "0b00000a"
+        },
+        {
+          "offset": 38,
+          "opcode": "1a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 39,
+          "opcode": "5",
+          "operand_hex": ""
+        },
+        {
+          "offset": 40,
+          "opcode": "d8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 41,
+          "opcode": "2e",
+          "operand_hex": "10"
+        },
+        {
+          "offset": 43,
+          "opcode": "72",
+          "operand_hex": "9d000070"
+        },
+        {
+          "offset": 48,
+          "opcode": "72",
+          "operand_hex": "1b010070"
+        },
+        {
+          "offset": 53,
+          "opcode": "73",
+          "operand_hex": "1200000a"
+        },
+        {
+          "offset": 58,
+          "opcode": "7a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 59,
+          "opcode": "e",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 61,
+          "opcode": "2c",
+          "operand_hex": "15"
+        },
+        {
+          "offset": 63,
+          "opcode": "e",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 65,
+          "opcode": "17",
+          "operand_hex": ""
+        },
+        {
+          "offset": 66,
+          "opcode": "2e",
+          "operand_hex": "10"
+        },
+        {
+          "offset": 68,
+          "opcode": "72",
+          "operand_hex": "3b010070"
+        },
+        {
+          "offset": 73,
+          "opcode": "72",
+          "operand_hex": "47010070"
+        },
+        {
+          "offset": 78,
+          "opcode": "73",
+          "operand_hex": "0900000a"
+        },
+        {
+          "offset": 83,
+          "opcode": "7a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 84,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 85,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 90,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 91,
+          "opcode": "6f",
+          "operand_hex": "01000006"
+        },
+        {
+          "offset": 96,
+          "opcode": "1e",
+          "operand_hex": ""
+        },
+        {
+          "offset": 97,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 98,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 103,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 108,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 109,
+          "opcode": "5",
+          "operand_hex": ""
+        },
+        {
+          "offset": 110,
+          "opcode": "13",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 112,
+          "opcode": "11",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 114,
+          "opcode": "e0",
+          "operand_hex": ""
+        },
+        {
+          "offset": 115,
+          "opcode": "fe1c",
+          "operand_hex": "0e000001"
+        },
+        {
+          "offset": 121,
+          "opcode": "d9",
+          "operand_hex": ""
+        },
+        {
+          "offset": 122,
+          "opcode": "fe0f",
+          "operand_hex": ""
+        },
+        {
+          "offset": 124,
+          "opcode": "11",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 126,
+          "opcode": "73",
+          "operand_hex": "1300000a"
+        },
+        {
+          "offset": 131,
+          "opcode": "b",
+          "operand_hex": ""
+        },
+        {
+          "offset": 132,
+          "opcode": "16",
+          "operand_hex": ""
+        },
+        {
+          "offset": 133,
+          "opcode": "13",
+          "operand_hex": "0a"
+        },
+        {
+          "offset": 135,
+          "opcode": "2b",
+          "operand_hex": "5f"
+        },
+        {
+          "offset": 137,
+          "opcode": "12",
+          "operand_hex": "01"
+        },
+        {
+          "offset": 139,
+          "opcode": "11",
+          "operand_hex": "0a"
+        },
+        {
+          "offset": 141,
+          "opcode": "28",
+          "operand_hex": "1400000a"
+        },
+        {
+          "offset": 146,
+          "opcode": "f",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 148,
+          "opcode": "13",
+          "operand_hex": "0b"
+        },
+        {
+          "offset": 150,
+          "opcode": "1a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 151,
+          "opcode": "11",
+          "operand_hex": "0a"
+        },
+        {
+          "offset": 153,
+          "opcode": "d8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 154,
+          "opcode": "13",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 156,
+          "opcode": "11",
+          "operand_hex": "0b"
+        },
+        {
+          "offset": 158,
+          "opcode": "11",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 160,
+          "opcode": "11",
+          "operand_hex": "0b"
+        },
+        {
+          "offset": 162,
+          "opcode": "28",
+          "operand_hex": "0b00000a"
+        },
+        {
+          "offset": 167,
+          "opcode": "11",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 169,
+          "opcode": "59",
+          "operand_hex": ""
+        },
+        {
+          "offset": 170,
+          "opcode": "28",
+          "operand_hex": "0c00000a"
+        },
+        {
+          "offset": 175,
+          "opcode": "28",
+          "operand_hex": "1500000a"
+        },
+        {
+          "offset": 180,
+          "opcode": "f",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 182,
+          "opcode": "13",
+          "operand_hex": "0b"
+        },
+        {
+          "offset": 184,
+          "opcode": "1a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 185,
+          "opcode": "11",
+          "operand_hex": "0a"
+        },
+        {
+          "offset": 187,
+          "opcode": "d8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 188,
+          "opcode": "18",
+          "operand_hex": ""
+        },
+        {
+          "offset": 189,
+          "opcode": "d6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 190,
+          "opcode": "13",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 192,
+          "opcode": "11",
+          "operand_hex": "0b"
+        },
+        {
+          "offset": 194,
+          "opcode": "11",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 196,
+          "opcode": "11",
+          "operand_hex": "0b"
+        },
+        {
+          "offset": 198,
+          "opcode": "28",
+          "operand_hex": "0b00000a"
+        },
+        {
+          "offset": 203,
+          "opcode": "11",
+          "operand_hex": "09"
+        },
+        {
+          "offset": 205,
+          "opcode": "59",
+          "operand_hex": ""
+        },
+        {
+          "offset": 206,
+          "opcode": "28",
+          "operand_hex": "0c00000a"
+        },
+        {
+          "offset": 211,
+          "opcode": "28",
+          "operand_hex": "1500000a"
+        },
+        {
+          "offset": 216,
+          "opcode": "73",
+          "operand_hex": "1600000a"
+        },
+        {
+          "offset": 221,
+          "opcode": "81",
+          "operand_hex": "0e000001"
+        },
+        {
+          "offset": 226,
+          "opcode": "11",
+          "operand_hex": "0a"
+        },
+        {
+          "offset": 228,
+          "opcode": "17",
+          "operand_hex": ""
+        },
+        {
+          "offset": 229,
+          "opcode": "d6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 230,
+          "opcode": "13",
+          "operand_hex": "0a"
+        },
+        {
+          "offset": 232,
+          "opcode": "11",
+          "operand_hex": "0a"
+        },
+        {
+          "offset": 234,
+          "opcode": "5",
+          "operand_hex": ""
+        },
+        {
+          "offset": 235,
+          "opcode": "32",
+          "operand_hex": "9c"
+        },
+        {
+          "offset": 237,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 238,
+          "opcode": "7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 239,
+          "opcode": "28",
+          "operand_hex": "1700000a"
+        },
+        {
+          "offset": 244,
+          "opcode": "28",
+          "operand_hex": "1800000a"
+        },
+        {
+          "offset": 249,
+          "opcode": "c",
+          "operand_hex": ""
+        },
+        {
+          "offset": 250,
+          "opcode": "e",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 252,
+          "opcode": "17",
+          "operand_hex": ""
+        },
+        {
+          "offset": 253,
+          "opcode": "33",
+          "operand_hex": "1e"
+        },
+        {
+          "offset": 255,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 256,
+          "opcode": "7b",
+          "operand_hex": "06000004"
+        },
+        {
+          "offset": 261,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 262,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 263,
+          "opcode": "6f",
+          "operand_hex": "01000006"
+        },
+        {
+          "offset": 268,
+          "opcode": "8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 269,
+          "opcode": "28",
+          "operand_hex": "1900000a"
+        },
+        {
+          "offset": 274,
+          "opcode": "8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 275,
+          "opcode": "8e",
+          "operand_hex": ""
+        },
+        {
+          "offset": 276,
+          "opcode": "69",
+          "operand_hex": ""
+        },
+        {
+          "offset": 277,
+          "opcode": "1f",
+          "operand_hex": "64"
+        },
+        {
+          "offset": 279,
+          "opcode": "6f",
+          "operand_hex": "04000006"
+        },
+        {
+          "offset": 284,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 285,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 286,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 287,
+          "opcode": "6f",
+          "operand_hex": "01000006"
+        },
+        {
+          "offset": 292,
+          "opcode": "28",
+          "operand_hex": "09000006"
+        },
+        {
+          "offset": 297,
+          "opcode": "2d",
+          "operand_hex": "01"
+        },
+        {
+          "offset": 299,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 300,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 301,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 302,
+          "opcode": "6f",
+          "operand_hex": "01000006"
+        },
+        {
+          "offset": 307,
+          "opcode": "28",
+          "operand_hex": "08000006"
+        },
+        {
+          "offset": 312,
+          "opcode": "d",
+          "operand_hex": ""
+        },
+        {
+          "offset": 313,
+          "opcode": "9",
+          "operand_hex": ""
+        },
+        {
+          "offset": 314,
+          "opcode": "2d",
+          "operand_hex": "01"
+        },
+        {
+          "offset": 316,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 317,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 318,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 323,
+          "opcode": "9",
+          "operand_hex": ""
+        },
+        {
+          "offset": 324,
+          "opcode": "20",
+          "operand_hex": "78010000"
+        },
+        {
+          "offset": 329,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 330,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 335,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 340,
+          "opcode": "2d",
+          "operand_hex": "01"
+        },
+        {
+          "offset": 342,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 343,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 344,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 349,
+          "opcode": "20",
+          "operand_hex": "c8e4e801"
+        },
+        {
+          "offset": 354,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 355,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 360,
+          "opcode": "13",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 362,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 363,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 368,
+          "opcode": "11",
+          "operand_hex": "04"
+        },
+        {
+          "offset": 370,
+          "opcode": "20",
+          "operand_hex": "200b1300"
+        },
+        {
+          "offset": 375,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 376,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 381,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 386,
+          "opcode": "13",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 388,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 389,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 390,
+          "opcode": "6f",
+          "operand_hex": "01000006"
+        },
+        {
+          "offset": 395,
+          "opcode": "28",
+          "operand_hex": "08000006"
+        },
+        {
+          "offset": 400,
+          "opcode": "13",
+          "operand_hex": "06"
+        },
+        {
+          "offset": 402,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 403,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 408,
+          "opcode": "11",
+          "operand_hex": "06"
+        },
+        {
+          "offset": 410,
+          "opcode": "20",
+          "operand_hex": "fc020000"
+        },
+        {
+          "offset": 415,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 416,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 421,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 426,
+          "opcode": "13",
+          "operand_hex": "07"
+        },
+        {
+          "offset": 428,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 429,
+          "opcode": "7b",
+          "operand_hex": "06000004"
+        },
+        {
+          "offset": 434,
+          "opcode": "11",
+          "operand_hex": "05"
+        },
+        {
+          "offset": 436,
+          "opcode": "11",
+          "operand_hex": "07"
+        },
+        {
+          "offset": 438,
+          "opcode": "8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 439,
+          "opcode": "28",
+          "operand_hex": "1a00000a"
+        },
+        {
+          "offset": 444,
+          "opcode": "8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 445,
+          "opcode": "8e",
+          "operand_hex": ""
+        },
+        {
+          "offset": 446,
+          "opcode": "69",
+          "operand_hex": ""
+        },
+        {
+          "offset": 447,
+          "opcode": "6f",
+          "operand_hex": "03000006"
+        },
+        {
+          "offset": 452,
+          "opcode": "26",
+          "operand_hex": ""
+        },
+        {
+          "offset": 453,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663309,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "Recovered_ResolvePoolLeaf",
+      "rva": 9264,
+      "il_bytes": 77,
+      "il_sha256": "c78a0431eac0076821b84823a75758d3228b232309bcb4f6548cd7cef74565a2",
+      "calls": [
+        {
+          "offset": 16,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 21,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        },
+        {
+          "offset": 43,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 48,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        },
+        {
+          "offset": 66,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 71,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "16",
+          "operand_hex": ""
+        },
+        {
+          "offset": 2,
+          "opcode": "2f",
+          "operand_hex": "03"
+        },
+        {
+          "offset": 4,
+          "opcode": "16",
+          "operand_hex": ""
+        },
+        {
+          "offset": 5,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 13,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "1e",
+          "operand_hex": ""
+        },
+        {
+          "offset": 15,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 16,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 21,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 26,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 27,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 29,
+          "opcode": "32",
+          "operand_hex": "03"
+        },
+        {
+          "offset": 31,
+          "opcode": "16",
+          "operand_hex": ""
+        },
+        {
+          "offset": 32,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 33,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 34,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 35,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 40,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 41,
+          "opcode": "16",
+          "operand_hex": ""
+        },
+        {
+          "offset": 42,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 43,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 48,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 53,
+          "opcode": "b",
+          "operand_hex": ""
+        },
+        {
+          "offset": 54,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 55,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 60,
+          "opcode": "7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 61,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 62,
+          "opcode": "ba",
+          "operand_hex": ""
+        },
+        {
+          "offset": 63,
+          "opcode": "1e",
+          "operand_hex": ""
+        },
+        {
+          "offset": 64,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 65,
+          "opcode": "d9",
+          "operand_hex": ""
+        },
+        {
+          "offset": 66,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 71,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 76,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663310,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "New_Address",
+      "rva": 9353,
+      "il_bytes": 4,
+      "il_sha256": "72c8569442b887e941c8a4fee125ee44cd7c2796e0981b3703b6c12eba43d8d0",
+      "calls": [],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 2,
+          "opcode": "d7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 3,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663311,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+      "name": "New_ValidateChecker",
+      "rva": 9358,
+      "il_bytes": 31,
+      "il_sha256": "c4717ddbfbc1f56c92ba42edfe66e827dcc8f5685e096d41249a5a4a07e9edfb",
+      "calls": [
+        {
+          "offset": 2,
+          "opcode": "28",
+          "target": "table27:row1::get_Length"
+        },
+        {
+          "offset": 24,
+          "opcode": "73",
+          "target": "System.ArgumentException::.ctor"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "f",
+          "operand_hex": "00"
+        },
+        {
+          "offset": 2,
+          "opcode": "28",
+          "operand_hex": "0b00000a"
+        },
+        {
+          "offset": 7,
+          "opcode": "20",
+          "operand_hex": "c0010000"
+        },
+        {
+          "offset": 12,
+          "opcode": "2e",
+          "operand_hex": "10"
+        },
+        {
+          "offset": 14,
+          "opcode": "72",
+          "operand_hex": "7f010070"
+        },
+        {
+          "offset": 19,
+          "opcode": "72",
+          "operand_hex": "d9010070"
+        },
+        {
+          "offset": 24,
+          "opcode": "73",
+          "operand_hex": "1200000a"
+        },
+        {
+          "offset": 29,
+          "opcode": "7a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 30,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663312,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_Slot0RawMemoryAdapter",
+      "name": ".ctor",
+      "rva": 9390,
+      "il_bytes": 29,
+      "il_sha256": "4656973f02f37f95100314a6fe24aaddd0b24f7524544bad243ca359b91a4a75",
+      "calls": [
+        {
+          "offset": 1,
+          "opcode": "28",
+          "target": "System.Object::.ctor"
+        },
+        {
+          "offset": 17,
+          "opcode": "73",
+          "target": "System.ArgumentNullException::.ctor"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "28",
+          "operand_hex": "0800000a"
+        },
+        {
+          "offset": 6,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "25",
+          "operand_hex": ""
+        },
+        {
+          "offset": 9,
+          "opcode": "2d",
+          "operand_hex": "0c"
+        },
+        {
+          "offset": 11,
+          "opcode": "26",
+          "operand_hex": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "72",
+          "operand_hex": "71000070"
+        },
+        {
+          "offset": 17,
+          "opcode": "73",
+          "operand_hex": "0a00000a"
+        },
+        {
+          "offset": 22,
+          "opcode": "7a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 23,
+          "opcode": "7d",
+          "operand_hex": "07000004"
+        },
+        {
+          "offset": 28,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663313,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_Slot0RawMemoryAdapter",
+      "name": "ReadByte",
+      "rva": 9420,
+      "il_bytes": 13,
+      "il_sha256": "5f9aa599447f213e243b4897fa5a720bcfab545c2353e1a9f1f858139f5e4de7",
+      "calls": [
+        {
+          "offset": 7,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read8"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "07000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "6f",
+          "operand_hex": "1b00000a"
+        },
+        {
+          "offset": 12,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663314,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_Slot0RawMemoryAdapter",
+      "name": "ReadUInt32",
+      "rva": 9434,
+      "il_bytes": 13,
+      "il_sha256": "147323f77161d4c0b027967af67c51d8c44f35252d713504774ee5132bae6ccc",
+      "calls": [
+        {
+          "offset": 7,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "07000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 12,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663315,
+      "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_Slot0RawMemoryAdapter",
+      "name": "ReadUInt64",
+      "rva": 9448,
+      "il_bytes": 13,
+      "il_sha256": "017cd50e4e87e24edadb3da2e351690f562926e82c86af38b0328677c247c89a",
+      "calls": [
+        {
+          "offset": 7,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "07000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "6f",
+          "operand_hex": "0f00000a"
+        },
+        {
+          "offset": 12,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663316,
+      "type": "Slot9ReadPort",
+      "name": ".ctor",
+      "rva": 9464,
+      "il_bytes": 25,
+      "il_sha256": "e9d70ae7b2d97b7256360120766b719706a54e58cc1ed4a6487ae1c0bd1de15d",
+      "calls": [
+        {
+          "offset": 1,
+          "opcode": "28",
+          "target": "System.Object::.ctor"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "28",
+          "operand_hex": "0800000a"
+        },
+        {
+          "offset": 6,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "4",
+          "operand_hex": ""
+        },
+        {
+          "offset": 9,
+          "opcode": "b",
+          "operand_hex": ""
+        },
+        {
+          "offset": 10,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 11,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "7d",
+          "operand_hex": "08000004"
+        },
+        {
+          "offset": 17,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "7",
+          "operand_hex": ""
+        },
+        {
+          "offset": 19,
+          "opcode": "7d",
+          "operand_hex": "09000004"
+        },
+        {
+          "offset": 24,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663317,
+      "type": "Slot9ReadPort",
+      "name": "ReadPlayerMask4b9eee",
+      "rva": 9501,
+      "il_bytes": 18,
+      "il_sha256": "bee831acded53827df22f4195089d3b7328fac3c8dc3ac24e96a7de27c1b9558",
+      "calls": [
+        {
+          "offset": 12,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ReadPlayerMask4b9eee"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "08000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "7b",
+          "operand_hex": "09000004"
+        },
+        {
+          "offset": 12,
+          "opcode": "6f",
+          "operand_hex": "09000006"
+        },
+        {
+          "offset": 17,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663318,
+      "type": "Slot9ReadPort",
+      "name": "ResolveOwner5ffb94",
+      "rva": 9520,
+      "il_bytes": 30,
+      "il_sha256": "72ed61711971f7f3be4d5126501064d080e8a118fc010994d0789cc7a3b9dc72",
+      "calls": [
+        {
+          "offset": 12,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_ResolveOwner5ffb94"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 1,
+          "opcode": "7b",
+          "operand_hex": "08000004"
+        },
+        {
+          "offset": 6,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "7b",
+          "operand_hex": "09000004"
+        },
+        {
+          "offset": 12,
+          "opcode": "6f",
+          "operand_hex": "08000006"
+        },
+        {
+          "offset": 17,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 18,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 19,
+          "opcode": "2c",
+          "operand_hex": "07"
+        },
+        {
+          "offset": 21,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 22,
+          "opcode": "8c",
+          "operand_hex": "17000001"
+        },
+        {
+          "offset": 27,
+          "opcode": "2a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 28,
+          "opcode": "14",
+          "operand_hex": ""
+        },
+        {
+          "offset": 29,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    },
+    {
+      "token": 100663319,
+      "type": "Slot9ReadPort",
+      "name": "ReadAttribute4d483a",
+      "rva": 9564,
+      "il_bytes": 43,
+      "il_sha256": "bdb85c3059cc5e86954a4cf98f4990d5e8327de506d605bd2571cad712ea2dc9",
+      "calls": [
+        {
+          "offset": 32,
+          "opcode": "28",
+          "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::New_Address"
+        },
+        {
+          "offset": 37,
+          "opcode": "6f",
+          "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+        }
+      ],
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "20",
+          "operand_hex": "c0010000"
+        },
+        {
+          "offset": 5,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 6,
+          "opcode": "1a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 7,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 8,
+          "opcode": "3",
+          "operand_hex": ""
+        },
+        {
+          "offset": 9,
+          "opcode": "6a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 10,
+          "opcode": "d8",
+          "operand_hex": ""
+        },
+        {
+          "offset": 11,
+          "opcode": "d6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 12,
+          "opcode": "ba",
+          "operand_hex": ""
+        },
+        {
+          "offset": 13,
+          "opcode": "a",
+          "operand_hex": ""
+        },
+        {
+          "offset": 14,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 15,
+          "opcode": "7b",
+          "operand_hex": "08000004"
+        },
+        {
+          "offset": 20,
+          "opcode": "7b",
+          "operand_hex": "05000004"
+        },
+        {
+          "offset": 25,
+          "opcode": "2",
+          "operand_hex": ""
+        },
+        {
+          "offset": 26,
+          "opcode": "7b",
+          "operand_hex": "09000004"
+        },
+        {
+          "offset": 31,
+          "opcode": "6",
+          "operand_hex": ""
+        },
+        {
+          "offset": 32,
+          "opcode": "28",
+          "operand_hex": "0e000006"
+        },
+        {
+          "offset": 37,
+          "opcode": "6f",
+          "operand_hex": "0e00000a"
+        },
+        {
+          "offset": 42,
+          "opcode": "2a",
+          "operand_hex": ""
+        }
+      ]
+    }
+  ]
+}

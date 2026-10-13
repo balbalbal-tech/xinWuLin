@@ -1,0 +1,30 @@
+{
+  "result": "PASS_SCOPED_SOURCE_ROUTING_ADAPTERS",
+  "production_source_sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+  "production_dll_sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+  "raw_interface_type_owner": "GsFoundation.InplaceAttributeCallers",
+  "source_oracle_cases": 133,
+  "raw_reads": 1514,
+  "direct_boundaries": 35,
+  "whole_aoi_boundaries": 13,
+  "compiled_mutants_killed": 18,
+  "fixture_fail_closed": 4,
+  "new_guard_checks": 17,
+  "legacy_suites_passed": [
+    "AttributePackets",
+    "IndexedAttributeHelpers",
+    "CacheReset",
+    "CheckerDrain",
+    "Slot0AttributeCaller",
+    "Slot9AttributeCaller"
+  ],
+  "independent_actual_source_pe_review": "PASS",
+  "archive_canonical_repository_layout_recheck": "PASS",
+  "standard_csproj_build": "NOT_RUN",
+  "ten_slot_dispatcher": false,
+  "whole_aoi_internals": false,
+  "network_delivery": false,
+  "original_gs_executed_or_emulated": false,
+  "host_or_new_32_36_modified": false,
+  "previous_production_sources_modified": false
+}

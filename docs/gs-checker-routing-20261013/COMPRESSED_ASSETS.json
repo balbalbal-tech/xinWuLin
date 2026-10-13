@@ -1,0 +1,458 @@
+{
+  "files": [
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/archive-recheck/source.actual.jsonl.gz",
+      "bytes": 17390,
+      "sha256": "05295c113df63cd0d091dfde675463f428a168f0ed88ca5504e7d1a993ea578c",
+      "raw_bytes": 1725230,
+      "raw_sha256": "a7ea8f694f0fa642bb9a2289dcfcace6f84922ddcb54b09ce4f000c75d04a138"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/legacy-slot0.actual.json.gz",
+      "bytes": 111209,
+      "sha256": "4efbcbc62f596bbcee69f953f128655e1dd9897143d488baedc6b992da19caf2",
+      "raw_bytes": 561928,
+      "raw_sha256": "ec3fff395f265ecdf428887948bfe72a9b6467becbaad1b78d83209d8835eb38"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/aoi_applies_self_gate.actual.jsonl.gz",
+      "bytes": 549,
+      "sha256": "957f323a58708bebef4981fbd7c3294f10a872468b65fb556b115e2aa880211c",
+      "raw_bytes": 3017,
+      "raw_sha256": "54714d4cdb6174812687807e17564b2666ea540b39a20389f20170e7c4fb985c"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/aoi_applies_self_gate.expected.jsonl.gz",
+      "bytes": 644,
+      "sha256": "30799a9f0f7587d07ec4d5c15e30943af773d05b4cae62da0d6a70527cf5aea2",
+      "raw_bytes": 3084,
+      "raw_sha256": "012b03a95f4ae84421e30dd88a7a996f97d2e4541bcf82bebbe28a45a3c43059"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/aoi_applies_self_gate.input.jsonl.gz",
+      "bytes": 750,
+      "sha256": "afb20cbd9e49b56953c4082364dcf6a5ff8a49e7377456cf1f48daa21fbde654",
+      "raw_bytes": 2532,
+      "raw_sha256": "553e9b259a3e24d3609c8ebd9fa721125dc1eaad3219f3bc1f9d511d56844921"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/aoi_budget_wrong.actual.jsonl.gz",
+      "bytes": 592,
+      "sha256": "4ddcdc2f865851bc1dd6b74f2ae65d676b437777bf4b74d51fb5d7416649726c",
+      "raw_bytes": 3047,
+      "raw_sha256": "0af4222495f9614c15d4ebce99d41cf0a7dcfae398dbe74dc57348c54ad13496"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/aoi_budget_wrong.expected.jsonl.gz",
+      "bytes": 618,
+      "sha256": "e54de2547a26bcfd98795db90ad924fef76538ed981e6682db463807b943ade7",
+      "raw_bytes": 3048,
+      "raw_sha256": "fe6735b9d14db2465a33ad08f654e04b529f495b9fdac21e2d1eff2ddfaae549"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/aoi_budget_wrong.input.jsonl.gz",
+      "bytes": 728,
+      "sha256": "bf5c5b618b3ae6ce30a82960d5da63b65d16098861e222b6c67888ac87c62da4",
+      "raw_bytes": 2512,
+      "raw_sha256": "7d849cd26d066e679abe002c11f1759de0255f65591d2738dd94fef5f1e4cf97"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/bound_owner_snapshot.actual.jsonl.gz",
+      "bytes": 694,
+      "sha256": "f4bca5b24fe1c5673672329f6fcc5e69fe9936ce29084d24a60ade1f1df57db8",
+      "raw_bytes": 9055,
+      "raw_sha256": "913cace527a0811515df8669a687afd08023a78bbc105e14bc64b99cf47837aa"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/bound_owner_snapshot.expected.jsonl.gz",
+      "bytes": 722,
+      "sha256": "fd9f3b54cd86ac2a2a9f4703d0922526ef0ec2e1509a99d62fd654e10cdd51db",
+      "raw_bytes": 9055,
+      "raw_sha256": "3a3897ba56d8667ffa9c202cf178e31b0280c81f39f6ab8d787c96d7a467b570"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/bound_owner_snapshot.input.jsonl.gz",
+      "bytes": 799,
+      "sha256": "6e699ee0ddca42ac9cf7cff25db7f873fc3abd4dba463eafda99f7cca3a98279",
+      "raw_bytes": 2661,
+      "raw_sha256": "8ef2ca965dcb9e6490173a12ff67e61700528883219b6bf7b997ecdb1387197f"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/corrupted.input.jsonl.gz",
+      "bytes": 5151,
+      "sha256": "b24ac8f010e384afec656c87f9bff8a94417d5673f651675b800176659eee867",
+      "intentional_negative_fixture": "Deliberate CRC corruption used to verify fail-closed input hash rejection; not a valid source oracle archive."
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/duplicate.actual.jsonl.gz",
+      "bytes": 539,
+      "sha256": "f5e123aa1fadc59b19254f4622d49022ea99d3746ea792919bf37c5a09b923fb",
+      "raw_bytes": 2025,
+      "raw_sha256": "e9c5ab830599d6e93587c7689a8b25890718588d93d4b952279952c1c9047377"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/duplicate.input.jsonl.gz",
+      "bytes": 757,
+      "sha256": "2fd72e73b857c42ac54d5c8d619c25045523c58db63a4ac9f6091165d8f0a3dc",
+      "raw_bytes": 5036,
+      "raw_sha256": "98d7511a972f7dc4956fe0f72450eb66a395f0d1b02b8b4a7e0ee0cba03024dd"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/empty.actual.jsonl.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/empty.input.jsonl.gz",
+      "bytes": 38,
+      "sha256": "46d4d4e949599dc9a5a716ec77a812c7dbe2b2b7d0cd3b2b8e8d4050b8b39094",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/first_owner_nonpositive_gate.actual.jsonl.gz",
+      "bytes": 674,
+      "sha256": "dedfde0b5a1a481e8102a645b1f46207c01570db445ade044ff768283620abb8",
+      "raw_bytes": 11106,
+      "raw_sha256": "98656b3ecaa3234ccf93c12322311dec2d20058940c61a8da77fb47b417ec5a6"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/first_owner_nonpositive_gate.expected.jsonl.gz",
+      "bytes": 906,
+      "sha256": "a624e256d20cff0701da6a030e768625e2eccd275ca95ea46cc71f9547f20dac",
+      "raw_bytes": 22318,
+      "raw_sha256": "5a836e6397fdcbd3d60576714d1a75a86f83ee015204d001d9ca9f0d284402e6"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/first_owner_nonpositive_gate.input.jsonl.gz",
+      "bytes": 753,
+      "sha256": "bd85f024d486a2611915cf007fc095c66c0f80892f04c914768241a17c7f84d4",
+      "raw_bytes": 2517,
+      "raw_sha256": "acaf4836106ca3fc51d188fbba9b41440278d189ab74b77f3930cedb63a0fbd0"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/first_owner_used_for_link.actual.jsonl.gz",
+      "bytes": 891,
+      "sha256": "8c4f02504adcba982980da7d886522494bc0e59852173c79d3d8a3274e9055b8",
+      "raw_bytes": 22350,
+      "raw_sha256": "a5738bf8904ec77494af32e9c2ea3a88bd3898c11638ebc9cf721e435bc5c134"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/first_owner_used_for_link.expected.jsonl.gz",
+      "bytes": 930,
+      "sha256": "64f4b65e95483a58bbf4b496cbdd69d2f14e2a0bf50beda29e0b16c5ae7793c3",
+      "raw_bytes": 22350,
+      "raw_sha256": "8a1d5d5b7db76522172eb598e76f64f3378ad618e15b106c0e0f3474d6c9e2f0"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/first_owner_used_for_link.input.jsonl.gz",
+      "bytes": 813,
+      "sha256": "aae1e45df7ad8213039440d16b7b06236cc3a538dedb462b439655dd0de82ccc",
+      "raw_bytes": 2647,
+      "raw_sha256": "c64e154f021865245ab7a7ddf8d4cd90f1787b3b97f4547fd12cdca34485900c"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/globalfunction_precaptured.actual.jsonl.gz",
+      "bytes": 869,
+      "sha256": "2dc9373e881aa3b259cf28dba0dbdd34ef62e93f2ebc2525fa2ec3c9344ad03e",
+      "raw_bytes": 22327,
+      "raw_sha256": "53cb4bb9054f549033fdd3725487615a90689a2357b433ee1e48868fe339a4e2"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/globalfunction_precaptured.expected.jsonl.gz",
+      "bytes": 929,
+      "sha256": "d76cab8d6abc8cf69db7ab6bd36d48ff7ccd64325ddf4cd4378bd2cd403682ad",
+      "raw_bytes": 23345,
+      "raw_sha256": "8835207f523376fb1fc6d4344f76de8eef8e7086d809de53ff8983bb9f298e15"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/globalfunction_precaptured.input.jsonl.gz",
+      "bytes": 747,
+      "sha256": "8c9f606dbe78ba97d68d7d246b0162f8214be15dc7e80aba7c5e8b11eb94cf95",
+      "raw_bytes": 2527,
+      "raw_sha256": "adb851398f93621ac28a9a7e4ae24b8be09b21a6cc20d81fb27d38201f3d4434"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/mask_accepts_any_flag.actual.jsonl.gz",
+      "bytes": 623,
+      "sha256": "23d7bf6e97e7cd1dc6d58718ab1c709e1a77ae0fcb97a77ef281a7f47bea7b64",
+      "raw_bytes": 8091,
+      "raw_sha256": "6aaf2f0f4f618a1884b7dd974d212a8f53ea30a4b0ceef406990cdb222d5352b"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/mask_accepts_any_flag.expected.jsonl.gz",
+      "bytes": 536,
+      "sha256": "b2266a01b7faa1baeec61250d10c7958dbb23e18fedbb131f03b587f73e14542",
+      "raw_bytes": 2005,
+      "raw_sha256": "e905c7c2c78610afa80b8f879fb101ef249be251b05331d5475972742d52adfb"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/mask_accepts_any_flag.input.jsonl.gz",
+      "bytes": 735,
+      "sha256": "502f308b491248d5127c14df457852583a785ec9638b512bd78a8432aac33986",
+      "raw_bytes": 2516,
+      "raw_sha256": "6974faf431dea1127d59f629c85189c595371c0db317a3550ee84409fc2b8132"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/negative_index_skips_got.actual.jsonl.gz",
+      "bytes": 525,
+      "sha256": "a61e32dacfae8f90366bcd2d2cb6f2f2322498b8296b62c583359eebfda373d9",
+      "raw_bytes": 3009,
+      "raw_sha256": "d9aade5f343c6f78ee3d4045cf61993166ba4be41d78610c7b5a020e23a95721"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/negative_index_skips_got.expected.jsonl.gz",
+      "bytes": 610,
+      "sha256": "d84de452e30acaaa565973cc669e94f49ae671f7bf63b33ad8b307ca49bcc4ac",
+      "raw_bytes": 5043,
+      "raw_sha256": "e4d1a95eecff67eddfd0d8c68cce5f20b91ea540c14b9e54af7d2ac56254c5df"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/negative_index_skips_got.input.jsonl.gz",
+      "bytes": 739,
+      "sha256": "d5890b7856f7b3ecbb79a4aaf8600d2da4822e9acb36e5d7f414761971b62573",
+      "raw_bytes": 2511,
+      "raw_sha256": "468968ac3f3b2faa4387c491aea56f0686f69b109d8ddc7fbedced2dbe140483"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/negative_link_skips_sender.actual.jsonl.gz",
+      "bytes": 787,
+      "sha256": "a71abfe2163a813f2a21b1104ba8afe4f6d7842c13b12c4c8c48543da0bc509e",
+      "raw_bytes": 21251,
+      "raw_sha256": "f117b5e6eea11abcc65416deebead3edde5810b88d436039762f374d4fd3761a"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/negative_link_skips_sender.expected.jsonl.gz",
+      "bytes": 898,
+      "sha256": "5222fe0c367c5e847a42c9c9da8176ccc3883233b7c58aaea45e555a9cf08f68",
+      "raw_bytes": 22314,
+      "raw_sha256": "5f2da3fcae83cbbf023d449f26a855514b7267353fecbc87b4d26322c01c4c5d"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/negative_link_skips_sender.input.jsonl.gz",
+      "bytes": 745,
+      "sha256": "f967f10fd4b5101bf3545aff4ce3b9b397315b4ad7f372a6c89f0a62389df9cc",
+      "raw_bytes": 2514,
+      "raw_sha256": "41f1013684605160f535ee98325417f38f3d6929c951dd14c6131c1590bf810e"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pair_snapshot_before_rawid.actual.jsonl.gz",
+      "bytes": 910,
+      "sha256": "1a86ac2fe754d375c9d8ed4d67d022a98e24fbc1423aa79352ff1445b5897365",
+      "raw_bytes": 23260,
+      "raw_sha256": "ed0aa4f7f2740e11f41a8048918edc94c3ea963c6f133e6321a159ebe71009b1"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pair_snapshot_before_rawid.expected.jsonl.gz",
+      "bytes": 945,
+      "sha256": "b39e2646fa4ee0fa4d13440f9e6b7fd77e667927b23099b648af9595270a55c7",
+      "raw_bytes": 23260,
+      "raw_sha256": "013f48ad97b1668017d2de5fdcdc687e907382c13655b0a7123c7e505d113675"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pair_snapshot_before_rawid.input.jsonl.gz",
+      "bytes": 824,
+      "sha256": "717384e88ad7137f01d4ced3d6e18e17ccc09a44161f0ac6b5b2e0ee8a6c9141",
+      "raw_bytes": 2686,
+      "raw_sha256": "454156e3a4a0bfc2a3bc90a92e2bf76c824951b76aed28f8ee0b662b13c175d7"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pool_count_unsigned.actual.jsonl.gz",
+      "bytes": 667,
+      "sha256": "0722fba61c8971447fe5e309d5a92606843fd5fc672057a736dffec72b54195a",
+      "raw_bytes": 8127,
+      "raw_sha256": "a70bccd7615567fba7539924d7f040f64f3967654272ff55bba728262e264de3"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pool_count_unsigned.expected.jsonl.gz",
+      "bytes": 659,
+      "sha256": "86a928428c41ec731d952f5fd05b4ffd93cbdfba862f4619575732e8cf815515",
+      "raw_bytes": 6079,
+      "raw_sha256": "79ed20a8b1e2a03a8f788b235920f282d58b9fffc77da0d42ae6892ddd07e3c3"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pool_count_unsigned.input.jsonl.gz",
+      "bytes": 744,
+      "sha256": "e121d83ec6f76d51caf2f89a30309bf13172624337743519aa54334d9e7745af",
+      "raw_bytes": 2522,
+      "raw_sha256": "ad04b41a0cd66ca6d709a91608e3fd1ae9446b9913b014c99f82e47e9fb2c95a"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pool_index_zero_rejected.actual.jsonl.gz",
+      "bytes": 610,
+      "sha256": "9d500a8e7a42cb5d8599309113c89556f38f5c1d7cebaa31e807a2e4ce222b21",
+      "raw_bytes": 5073,
+      "raw_sha256": "da5a5eab576fee36a8ffcb96aee0f97393c7d8b174df8b001f4b6a6b2a6667e0"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pool_index_zero_rejected.expected.jsonl.gz",
+      "bytes": 692,
+      "sha256": "56f7b6d42f9dd300f48410d30a6bb593a8c4dc53d4ab4fecc7a0ffe7d1f1f656",
+      "raw_bytes": 8130,
+      "raw_sha256": "b2adab5adc3c9b762a7c63fdd5b53036842a1029c8dcad9fb25ea1bc80b3e479"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/pool_index_zero_rejected.input.jsonl.gz",
+      "bytes": 747,
+      "sha256": "9be5c51080d692e208cf83da94cd3f8e911b2a7f4b98e52005440cb4c90b796d",
+      "raw_bytes": 2525,
+      "raw_sha256": "90a8fec8a26f9c05ba0413e0fe5d2de54ae74f029072222962aea21145322bd4"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/rawid_changed.actual.jsonl.gz",
+      "bytes": 588,
+      "sha256": "74dd6c0bea1ab1ab84d6d4213ab6783d18441afa874ad7084c62c775e2a6354b",
+      "raw_bytes": 3068,
+      "raw_sha256": "7b8addc5abfeca45be825f4cbd351aea4627596d14745625b64223ff949166b9"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/rawid_changed.expected.jsonl.gz",
+      "bytes": 610,
+      "sha256": "4a139da2204c82d85ac222c4a3e51a6573cd5ad91cfaccd691fb3e4fc3e087fb",
+      "raw_bytes": 3068,
+      "raw_sha256": "f262b9da0e19ba926780f199f21449b276d6cd714910c794f8539ca041b64fc6"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/rawid_changed.input.jsonl.gz",
+      "bytes": 717,
+      "sha256": "b1602c0c8cac71b91b821e812bf4f69b35425785d7c36f17546f7ffc573081b1",
+      "raw_bytes": 2516,
+      "raw_sha256": "f3659ea98e9ab287ba3113210a585408886d3d5e5a6b0729c249b4d219688fc4"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/second_null_owner_early_return.actual.jsonl.gz",
+      "bytes": 785,
+      "sha256": "b70703991c1f95296701182fdb56a46bf23779743b657e3165a81e8498dfaebb",
+      "raw_bytes": 20262,
+      "raw_sha256": "1ff9f2bd7c650f95b1a8e3bb900757bb578b4a7514882e5ca5bbca89242cfc62"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/second_null_owner_early_return.expected.jsonl.gz",
+      "bytes": 877,
+      "sha256": "53e79d3fd1640ea1a8f6a7d24cec43ea76156b6868f683eb5b48434626639636",
+      "raw_bytes": 21292,
+      "raw_sha256": "2a05d0211a62637355e7e747d954e6078007f1554cdc8471f3e0f67fb3d5cd18"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/second_null_owner_early_return.input.jsonl.gz",
+      "bytes": 804,
+      "sha256": "db63111e70ad3e39bfec3ed953b87861921aff4f56fbe214ab9602037602b437",
+      "raw_bytes": 2641,
+      "raw_sha256": "bc236915d7dd922554a2b84aa0939f07e5e49a1091470a10ef53b04e3e606565"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/second_owner_reuses_first.actual.jsonl.gz",
+      "bytes": 792,
+      "sha256": "002b22141d12fa23fb370fea0f5a8403fc17aa9cf90edfb5805dbde0fd8a8cec",
+      "raw_bytes": 15197,
+      "raw_sha256": "035ee75813be86c58f49443b168f4351618d8b6651c5783e8b3ccea3733ee037"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/second_owner_reuses_first.expected.jsonl.gz",
+      "bytes": 895,
+      "sha256": "846dc41afd98c72fe97e8af43aac1648ba37e91acfe5e94b229f8bdecb0b3f26",
+      "raw_bytes": 22299,
+      "raw_sha256": "2018dee053e05445eee7ec354c9569e2471000e4538a01bcfb4adc1469d0db34"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/second_owner_reuses_first.input.jsonl.gz",
+      "bytes": 739,
+      "sha256": "0be1404a809aa01f26bc4707c9e054894f6eab577ed47853f3de6f068ccbd5ad",
+      "raw_bytes": 2514,
+      "raw_sha256": "9f8c410730685162f910ff6daeeab9c752d3645ababf4d29f15fec6cfcae4921"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/self_gate_before_packet.actual.jsonl.gz",
+      "bytes": 506,
+      "sha256": "881aeae5336b82e35dfae81429f6a0368196e1fe482b7710d52be09dbc258324",
+      "raw_bytes": 1994,
+      "raw_sha256": "3afc8c6090ef99eadde8efc355dcef4bb21640551050c5bf8431240f028de84b"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/self_gate_before_packet.expected.jsonl.gz",
+      "bytes": 563,
+      "sha256": "3c628dbf72bd8bf7256d474b4545169e63e3fe3c30bce2faeaefbbc6fbc69b52",
+      "raw_bytes": 3003,
+      "raw_sha256": "ec1030b5e8313c56432cf393e744e4bd6d6451e57c36a679622afab28d454d1c"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/self_gate_before_packet.input.jsonl.gz",
+      "bytes": 736,
+      "sha256": "46a48c46440be001ab0d04f41f4c09192b650ec5f35a2c215bc985ffbccb69fa",
+      "raw_bytes": 2519,
+      "raw_sha256": "0a089c1540ff875ad2f688683f279ae70386d47f968ba81fcbfaa595ec03fb2f"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/sender_capture_after_second_owner.actual.jsonl.gz",
+      "bytes": 863,
+      "sha256": "c503d0037756d19fabee909ce84a3297495dd28989275bdaea500c67c5fbf9fd",
+      "raw_bytes": 22299,
+      "raw_sha256": "45c19221da5f0bce2b28cae247035812f887c8b21320d8c29ae7082c41d8b4a6"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/sender_capture_after_second_owner.expected.jsonl.gz",
+      "bytes": 903,
+      "sha256": "eb1ac03ca06546f9c99456ef283722f6d3f3b6cdc3fdb0e17d561ff8ddda2cca",
+      "raw_bytes": 22299,
+      "raw_sha256": "2018dee053e05445eee7ec354c9569e2471000e4538a01bcfb4adc1469d0db34"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/sender_capture_after_second_owner.input.jsonl.gz",
+      "bytes": 747,
+      "sha256": "7ce6e5276363f6ca83a46b6feaff46a61dacc53a3a5bbc6cc060c473739e3dc5",
+      "raw_bytes": 2514,
+      "raw_sha256": "9f8c410730685162f910ff6daeeab9c752d3645ababf4d29f15fec6cfcae4921"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/slot9_owner_stubbed_null.actual.jsonl.gz",
+      "bytes": 644,
+      "sha256": "f1dde25c2c5113317bbf148299d9e6472c531581375b1fc910984c01f8e82129",
+      "raw_bytes": 12084,
+      "raw_sha256": "9657268ccef1546d60aa82a513f005165646567bb83ec85554783c55f0eaea12"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/slot9_owner_stubbed_null.expected.jsonl.gz",
+      "bytes": 792,
+      "sha256": "fd2f1e459dfe84b779145497f2cf06cce0e8b70b2ff48433de44b2ccdea732d2",
+      "raw_bytes": 19186,
+      "raw_sha256": "634b6b70539c1c6305795b8fcb0974652075514bde4ed16c5d1cd8814fa4b472"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/mutants/slot9_owner_stubbed_null.input.jsonl.gz",
+      "bytes": 740,
+      "sha256": "543e969d256afdd9e3c6c15367ac669c6d20a9cc886a8f61d9e86328228b98c3",
+      "raw_bytes": 2513,
+      "raw_sha256": "242ffc31ade236896f5616540585a65bcb47953f0564519da43c306418a7d4f1"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/proof/source.actual.jsonl.gz",
+      "bytes": 17390,
+      "sha256": "05295c113df63cd0d091dfde675463f428a168f0ed88ca5504e7d1a993ea578c",
+      "raw_bytes": 1725230,
+      "raw_sha256": "a7ea8f694f0fa642bb9a2289dcfcace6f84922ddcb54b09ce4f000c75d04a138"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/source/oracle-fixtures.json.gz",
+      "bytes": 28075,
+      "sha256": "33a51d0ce26e7bffe25d0ff7497f907ea948d177d63cea4b20d7940b6b1a5d73",
+      "raw_bytes": 2088823,
+      "raw_sha256": "e762a991ffb1cdba5936cd086ac9f122e73a8f297786cd3c8287dabdceeb2915"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/source/source.expected.jsonl.gz",
+      "bytes": 17384,
+      "sha256": "4942f20d683bb460d9ec21fd29572105a37a84c887d622c9098f83315d609a91",
+      "raw_bytes": 1725230,
+      "raw_sha256": "a7ea8f694f0fa642bb9a2289dcfcace6f84922ddcb54b09ce4f000c75d04a138"
+    },
+    {
+      "path": "docs/gs-checker-routing-20261013/source/source.inputs.jsonl.gz",
+      "bytes": 5151,
+      "sha256": "d91de126c4ae3cdf051ca597ad58946ff9a0faa175f0632eefedf6aa5363c7db",
+      "raw_bytes": 337670,
+      "raw_sha256": "542b74e4026ce0ab04bc088c9fb60eafb0166145ec56f678f82f967621f6a6ee"
+    }
+  ]
+}

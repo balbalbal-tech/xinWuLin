@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "source_only_generators_unchanged": true,
+  "sdk_used": false,
+  "byte_identical_products": [
+    {
+      "path": "oracle-fixtures.json.gz",
+      "bytes": 28075,
+      "sha256": "33a51d0ce26e7bffe25d0ff7497f907ea948d177d63cea4b20d7940b6b1a5d73",
+      "decoded_sha256": "e762a991ffb1cdba5936cd086ac9f122e73a8f297786cd3c8287dabdceeb2915"
+    },
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 5151,
+      "sha256": "d91de126c4ae3cdf051ca597ad58946ff9a0faa175f0632eefedf6aa5363c7db",
+      "decoded_sha256": "542b74e4026ce0ab04bc088c9fb60eafb0166145ec56f678f82f967621f6a6ee"
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 17384,
+      "sha256": "4942f20d683bb460d9ec21fd29572105a37a84c887d622c9098f83315d609a91",
+      "decoded_sha256": "a7ea8f694f0fa642bb9a2289dcfcace6f84922ddcb54b09ce4f000c75d04a138"
+    }
+  ],
+  "oracle_verification": {
+    "status": "PASS",
+    "cases": 133,
+    "checks": 389,
+    "hand_asserted_source_landmarks": 44,
+    "scope": "Source-spec regeneration/freeze and manually selected branch/read-order/packet-byte checks. NOT a C# candidate run or native GS execution.",
+    "native_executed_or_emulated": false,
+    "sdk_used": false,
+    "production_changed": false
+  }
+}

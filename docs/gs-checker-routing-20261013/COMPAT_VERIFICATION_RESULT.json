@@ -1,0 +1,32 @@
+{
+  "result": "PASS_SEGMENTED_SLOT0_COMPATIBILITY",
+  "scope": "Packaging and current entry repair only. No production/test C# or source fixture/expected changes.",
+  "current_prerequisites": 42,
+  "logical_original_prerequisites": 39,
+  "source_cases": 133,
+  "raw_reads": 1514,
+  "new_guards": 17,
+  "legacy_suites_rerun": [
+    "GsAttributePackets",
+    "GsIndexedAttributeHelpers",
+    "GsCacheReset",
+    "GsCheckerDrain",
+    "GsSlot0AttributeCaller",
+    "GsSlot9AttributeCaller"
+  ],
+  "compiled_mutants_killed": 18,
+  "fixture_fail_closed": 4,
+  "portable_original_faults": 5,
+  "transport_before_sdk_faults": 4,
+  "output_safety_checks": 10,
+  "source_only_checks": 389,
+  "assemblies_byte_identical_to_original": 16,
+  "actual_sha256": "05295c113df63cd0d091dfde675463f428a168f0ed88ca5504e7d1a993ea578c",
+  "standard_csproj_build": "NOT_RUN; unchanged original explicit offline Roslyn route, no restore/MSBuild/NuGet",
+  "sdk_lock_released": true,
+  "old_routing_manifest_sha256": "2d429d5b86277f9127144f08e4d2f2fb6aa64401dfd34faafcca01a2a8548cbd",
+  "slot0_release_manifest_sha256": "a31ff0de24a651f7dd9f8513119090b8beea149c80269f53352c83380bff520f",
+  "original_gs_executed_or_emulated": false,
+  "host_or_new32_36_changed": false,
+  "git_or_library_used": false
+}

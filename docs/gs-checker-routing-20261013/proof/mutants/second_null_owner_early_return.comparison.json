@@ -1,0 +1,23 @@
+{
+  "result": "FAIL",
+  "rows": 1,
+  "raw_reads": 19,
+  "direct_boundaries": 0,
+  "aoi_boundaries": 0,
+  "expected_sha256": "53e79d3fd1640ea1a8f6a7d24cec43ea76156b6868f683eb5b48434626639636",
+  "actual_sha256": "b70703991c1f95296701182fdb56a46bf23779743b657e3165a81e8498dfaebb",
+  "differences": [
+    {
+      "row": 0,
+      "id": "self_second_pool_null_has_no_second_gate",
+      "keys": [
+        "error",
+        "events"
+      ],
+      "first_event_difference": {
+        "expected_count": 20,
+        "actual_count": 19
+      }
+    }
+  ]
+}

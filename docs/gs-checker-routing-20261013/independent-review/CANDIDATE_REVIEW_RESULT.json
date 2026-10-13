@@ -1,0 +1,124 @@
+{
+  "result": "PASS",
+  "scope": "Independent post-freeze source/actual/build/PE read-only review; no SDK or candidate execution by reviewer",
+  "frozen_source_manifest_sha256": "3bcb7a469f8bffbc7100ed7b90aa54816a10da9cbf10b27bad1d0e45b7eb69a6",
+  "source_sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+  "harness_sha256": "5484f7a595fb812ba177ec363cb3569ff98076a523e4c7a4ec1b20e54d6facd7",
+  "compile_receipt_sha256": "b20169157eabc542e5622c1191636737e9d4bb1de6cc2a68757397b9ed5428e4",
+  "actual_sha256": "05295c113df63cd0d091dfde675463f428a168f0ed88ca5504e7d1a993ea578c",
+  "expected_sha256": "4942f20d683bb460d9ec21fd29572105a37a84c887d622c9098f83315d609a91",
+  "cases": 133,
+  "reads": 1514,
+  "direct": 35,
+  "aoi": 13,
+  "framework_refs": 163,
+  "build_commands": [
+    {
+      "output": "GsFoundation.AttributePackets.dll",
+      "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34",
+      "sources": 4,
+      "assembly_refs": 0
+    },
+    {
+      "output": "GsFoundation.ScalarPairAttributeHelpers.dll",
+      "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c",
+      "sources": 2,
+      "assembly_refs": 1
+    },
+    {
+      "output": "GsFoundation.IndexedAttributeHelpers.dll",
+      "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7",
+      "sources": 2,
+      "assembly_refs": 2
+    },
+    {
+      "output": "GsFoundation.CacheReset.dll",
+      "sha256": "e4a62ad2a93e784df6825adce4264c64a90ebe94b2894fa278e1f519c344cc37",
+      "sources": 2,
+      "assembly_refs": 3
+    },
+    {
+      "output": "GsFoundation.CheckerDrain.dll",
+      "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3",
+      "sources": 2,
+      "assembly_refs": 4
+    },
+    {
+      "output": "GsFoundation.Slot0AttributeCaller.dll",
+      "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4",
+      "sources": 2,
+      "assembly_refs": 5
+    },
+    {
+      "output": "GsFoundation.Slot9AttributeCaller.dll",
+      "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f",
+      "sources": 2,
+      "assembly_refs": 6
+    },
+    {
+      "output": "GsFoundation.InplaceAttributeCallers.dll",
+      "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d",
+      "sources": 3,
+      "assembly_refs": 7
+    },
+    {
+      "output": "GsFoundation.CheckerRouting.dll",
+      "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+      "sources": 2,
+      "assembly_refs": 8
+    },
+    {
+      "output": "GsCheckerRouting.dll",
+      "sha256": "bd6082a1e314c37ca2876f18ad1e5ebbf261da3ea356171afbc060472d78f454",
+      "sources": 3,
+      "assembly_refs": 9
+    },
+    {
+      "output": "GsAttributePackets.dll",
+      "sha256": "fe02696a8c33e9e3d04a1899d7c871b211aea7960d2b1d3616cf00e8b7f47312",
+      "sources": 2,
+      "assembly_refs": 8
+    },
+    {
+      "output": "GsIndexedAttributeHelpers.dll",
+      "sha256": "9f347cc95271972c844d8ea41b37c25f703def2f2c6e9ee09eff14d93c7f024f",
+      "sources": 2,
+      "assembly_refs": 8
+    },
+    {
+      "output": "GsCacheReset.dll",
+      "sha256": "0e5c56bcafc5dc8172a5dcde7273a0d8a4e7d9ba022d9b374d7b6d1a125febc1",
+      "sources": 2,
+      "assembly_refs": 8
+    },
+    {
+      "output": "GsCheckerDrain.dll",
+      "sha256": "5ba5e7ce7ab7b6004d7c3d0d8af9eeb9270e7e950b8b26d5d0e9aef24b197f83",
+      "sources": 3,
+      "assembly_refs": 8
+    },
+    {
+      "output": "GsSlot0AttributeCaller.dll",
+      "sha256": "256b0c52b28af83c313562e2236f42e34e722290f6bf01791ef171f9787478a6",
+      "sources": 5,
+      "assembly_refs": 8
+    },
+    {
+      "output": "GsSlot9AttributeCaller.dll",
+      "sha256": "1628f1594eee8c2e89b1ef05b3e281907913730e4a8f788746faf244431ac253",
+      "sources": 2,
+      "assembly_refs": 8
+    }
+  ],
+  "raw_interface_unique_owner": "GsFoundation.InplaceAttributeCallers",
+  "routing_assembly_sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+  "routing_mvid": "97240830-b4e3-4bc7-9b92-e6885b201291",
+  "routing_methoddefs": 23,
+  "compiled_mutants_killed": 18,
+  "fail_closed_fixtures": 4,
+  "normal_source_order_review": "PASS",
+  "actual_observer_review": "PASS",
+  "standard_csproj_build_verified": false,
+  "all_slots_composed": false,
+  "network_recipients_restored": false
+}

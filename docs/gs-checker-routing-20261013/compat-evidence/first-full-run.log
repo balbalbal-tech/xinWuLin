@@ -1,0 +1,110 @@
+CSC GsFoundation.AttributePackets
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.ScalarPairAttributeHelpers
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.IndexedAttributeHelpers
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.CacheReset
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.CheckerDrain
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.Slot0AttributeCaller
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.Slot9AttributeCaller
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.InplaceAttributeCallers
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsFoundation.CheckerRouting
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsCheckerRouting
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsAttributePackets
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsIndexedAttributeHelpers
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsCacheReset
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsCheckerDrain
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsSlot0AttributeCaller
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+CSC GsSlot9AttributeCaller
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PASS literal ordinary N=1..5 goldens and immutable input
+PASS ordinary N=0 and N=6..19 safely unsupported
+PASS raw NPC ID bit patterns remain exact
+PASS capacity 0..5, original strict spare boundary, full-state failure preservation
+PASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors
+PASS raw64 split edge vectors
+PASS high16-only cache change updates full64 and repeats same low48
+PASS direct helper does not deduplicate equal cache
+PASS second append capacity rejection preserves successful first state
+PASS helper to application-message literal golden
+PASS fixed eighteen cache index order literal 81-byte golden
+PASS old and initial-zero cache copied without reading live values
+PASS full18 exact input domain and immutable cache
+PASS NEW corrupt count/storage guards preserve all supplied state
+PASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed.
+
+PASS all 29 ELF-derived mappings x counts0..5 x value bit patterns x sentinel rotations
+PASS full WORD selector domain, high WORD non-aliases and wrapped signed32 boundaries
+PASS all eighteen broadcast indices in caller order, table order and cache order
+PASS no dedup; all five slots; slot9 index10 aliases broadcast0 exactly
+PASS NEW view/count/index guards: every corrupt byte count and state preservation
+PASS independent literal ordinary/cached18 0x34 goldens and source-state preservation
+PASS unmodified three-pair/scalar/reset cores composed with indexed view
+PASS 7 groups; 76,559,389 assertions. GS was not executed. No Host/client/scheduler/network integration.
+
+PASS normal full reset: every byte, all slots/counts, 255 nonzero sentinel rotations
+PASS partial reset: 31 distinct stores / 84 bytes, every preserved byte
+PASS fresh data initializer: exact data subset, no method table
+PASS repeated full/partial reset and rebinding
+PASS opaque vector words: finish=begin, begin/capacity retained
+PASS NEW length guards: no mutation on every rejected length
+PASS all 59 scalar cases then partial/full reset
+PASS three-pair, scalar, reset and 0x34 encoding sequences
+PASS 8 groups; 17,588,317 assertions. GS was not executed. No native/Host/client integration.
+
+Independent oracle: 232 source-control-flow scenarios + 10 NEW exception/guard scenarios PASS.
+{"result":"PASS","cases":697,"assertions":11106,"oracleCases":232,"newPolicyCases":10,"scope":"Isolated managed scheduler and test-only adapters; no original GS execution, Host, socket or client integration."}
+
+PASS slot0 caller: 1093 frozen single-run cases, 1115 caller invocations, 57587 raw reads, 15 NEW guards, 348237 assertions; full448B and exact raw-read/state trace compared.
+
+{"result":"PASS","cases":3329,"assertions":1778332,"oracleCases":12,"scope":"Isolated managed slot9 caller, unchanged Indexed helper and test-only CheckerDrain composition; original GS never executed or emulated; no Host, model, packet or socket integration."}
+
+{"result":"PASS","checks":17,"scope":"NEW managed guards and exact-width slot0 raw-provider bridge; not native abnormal-memory equivalence"}
+
+Recorded 133 real routing cases; expected data was not provided to executable.
+{"result": "PASS", "rows": 133, "raw_reads": 1514, "direct_boundaries": 35, "aoi_boundaries": 13, "expected_sha256": "4942f20d683bb460d9ec21fd29572105a37a84c887d622c9098f83315d609a91", "actual_sha256": "05295c113df63cd0d091dfde675463f428a168f0ed88ca5504e7d1a993ea578c"}
