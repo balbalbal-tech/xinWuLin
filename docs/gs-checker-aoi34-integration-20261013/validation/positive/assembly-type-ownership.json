@@ -1,0 +1,253 @@
+[
+  {
+    "type": "Program",
+    "assembly": "GsCheckerAoi34Integration, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsCheckerAoi34Integration.dll",
+    "sha256": "0b83b5f09c1d433445e430a52330f176e332c42b823b524dc5d9ba08d2cbb687",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Text.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "System.IO.Compression, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerRouting, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.RelationVectorBinding, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerComposition, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Aoi34Fanout, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerDrain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot0AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot9AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.ScalarPairAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.IndexedAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Linq, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Security.Cryptography, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Console, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+    "assembly": "GsFoundation.Aoi34Fanout, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "sha256": "cf121d414342e4e977bbc594d602195b1f9f5011adab95b69ea5e294d97510cd",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerRouting, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34RoutingAdapter",
+    "assembly": "GsFoundation.Aoi34Fanout, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "sha256": "cf121d414342e4e977bbc594d602195b1f9f5011adab95b69ea5e294d97510cd",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerRouting, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException",
+    "assembly": "GsFoundation.Aoi34Fanout, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "sha256": "cf121d414342e4e977bbc594d602195b1f9f5011adab95b69ea5e294d97510cd",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerRouting, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries",
+    "assembly": "GsFoundation.CheckerRouting, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.CheckerRouting.dll",
+    "sha256": "16cff9b4b38c90624a127c0ddfe7846ee9d87b5b2a0908701f9d1e35db527e8c",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerDrain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot9AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot0AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.CheckerComposition.Recovered_CheckerComposition",
+    "assembly": "GsFoundation.CheckerComposition, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.CheckerComposition.dll",
+    "sha256": "dae3381a92985d534d6ccbb3903796804be571aecb2c6f47119de03f303457fb",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerRouting, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.RelationVectorBinding, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerDrain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot0AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+    "assembly": "GsFoundation.CheckerRouting, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.CheckerRouting.dll",
+    "sha256": "16cff9b4b38c90624a127c0ddfe7846ee9d87b5b2a0908701f9d1e35db527e8c",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.CheckerDrain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot9AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.Slot0AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.CheckerDrain.Recovered_CheckerDrain\u00601",
+    "assembly": "GsFoundation.CheckerDrain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+    "sha256": "f120e45af078e1102313bb519472a2a400b66f0912642027c031d08a1882cb0c",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory",
+    "assembly": "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+    "sha256": "00422d0e191a8727cb2ae5640806ab0445a6a58972325b7c4780a05f90dbcfeb",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.ScalarPairAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.InplaceAttributeCallers.Recovered_InplaceAttributeCallers",
+    "assembly": "GsFoundation.InplaceAttributeCallers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+    "sha256": "00422d0e191a8727cb2ae5640806ab0445a6a58972325b7c4780a05f90dbcfeb",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "GsFoundation.ScalarPairAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Slot0AttributeCaller.Recovered_Slot0AttributeCaller",
+    "assembly": "GsFoundation.Slot0AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+    "sha256": "1e43e6fcee4553f2d3842eaf945434462c3e3e9b2c867c0a20e43d69733b3634",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.IndexedAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Slot9AttributeCaller.Recovered_Slot9AttributeCaller",
+    "assembly": "GsFoundation.Slot9AttributeCaller, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+    "sha256": "1773f50e3697d7da0ce43fbe8c849d893cae8cf8264d55f28150e0236e27a491",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "GsFoundation.IndexedAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.RelationVectorBinding.Recovered_BoundSlot7RelationCaller",
+    "assembly": "GsFoundation.RelationVectorBinding, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+    "sha256": "e8eb34e7693ee5fa4efd0414d1f5ceb45c49d6a4092fcec6b136dfc16dd941d8",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.RelationVectorBinding.New_CheckerRelationBinding",
+    "assembly": "GsFoundation.RelationVectorBinding, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+    "sha256": "e8eb34e7693ee5fa4efd0414d1f5ceb45c49d6a4092fcec6b136dfc16dd941d8",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.Slot7RelationCaller.Recovered_Slot7RelationCaller",
+    "assembly": "GsFoundation.RelationVectorBinding, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+    "sha256": "e8eb34e7693ee5fa4efd0414d1f5ceb45c49d6a4092fcec6b136dfc16dd941d8",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset",
+    "assembly": "GsFoundation.RelationVectorBinding, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+    "sha256": "e8eb34e7693ee5fa4efd0414d1f5ceb45c49d6a4092fcec6b136dfc16dd941d8",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.AttributePackets.Recovered_ThreePairAttributeHelper",
+    "assembly": "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.AttributePackets.dll",
+    "sha256": "0b702cdf803f84c7259f73b2c992fdeab827452e65f0f7e2f0dd757f6d2c8709",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers",
+    "assembly": "GsFoundation.ScalarPairAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+    "sha256": "8687dddc5e88797ca3aae4f88c44e5ff30f16af400bd41791547cc1bb8ec8aa7",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder",
+    "assembly": "GsFoundation.AttributePackets, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.AttributePackets.dll",
+    "sha256": "0b702cdf803f84c7259f73b2c992fdeab827452e65f0f7e2f0dd757f6d2c8709",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Collections, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  },
+  {
+    "type": "Jianxia2.Server.GS.IndexedAttributeHelpers.Recovered_IndexedAttributeHelpers",
+    "assembly": "GsFoundation.IndexedAttributeHelpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "path": "/tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+    "sha256": "3025390b7541af15b8321ef03833f1e949c5f798f8a683f6a7e82dadd1cfd418",
+    "references": [
+      "System.Runtime, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a",
+      "System.Memory, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51"
+    ]
+  }
+]

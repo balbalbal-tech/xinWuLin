@@ -1,0 +1,20 @@
+PASS null source then packet; present empty is NEW
+PASS empty dual sentinel lists and all eight neighbor reads
+PASS non-KNpc virtual target is NEW after two reads
+PASS negative region returns after saved world and region
+PASS signed negative world is arithmetic, no fabricated bounds gate
+PASS filtered players consume budget; secondary still gets head
+PASS self negative link and self flag4 exceptions use identity
+PASS secondary gates short circuit; no modifiers
+PASS zero and negative budget still traverse heads and neighbors
+PASS all eight duplicate neighbors revisit region; sender return ignored
+PASS sender reload and post-capture link reread; fixed original length
+PASS null method reads no adjustment; null NPC lookup is not dereferenced
+PASS invalid player pool result faults at original dereference, no skip
+PASS invalid secondary pool result faults at original dereference
+PASS nonnull modifier NEW rejects mid-fanout and preserves sent prefix
+PASS changed declared constructor owner rejects before table read
+PASS different opcode rejects; packet reread detects later opcode mutation
+PASS sender exception propagates without next or cleanup
+PASS real routing builder composes into raw fanout and same sender interface
+PASS 19 NEW/domain and raw-arena focused cases; scripted mutation cases are observation probes, not concurrency guarantees.

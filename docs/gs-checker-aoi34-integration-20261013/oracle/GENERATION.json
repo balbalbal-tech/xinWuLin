@@ -1,0 +1,44 @@
+{
+  "cases": 27,
+  "class_counts": {
+    "new-boundary-probe": 9,
+    "normal-stable": 15,
+    "read-tape-probe": 3
+  },
+  "ticks": 124,
+  "reads": 14011,
+  "aoi_entries": 31,
+  "aoi_returns": 23,
+  "aoi_sends": 319,
+  "self34": 68,
+  "direct88": 12,
+  "errors": {
+    "NEW_nonnull_modifier_retains_sent_prefix": [
+      "NEW_NON_NULL_MODIFIER34"
+    ],
+    "NEW_changed_global_owner_retains_prefix": [
+      "NEW_CONSTRUCTOR_OWNER_CHANGED"
+    ],
+    "NEW_source_virtual_target_false_kind": [
+      "NEW_UNSUPPORTED_SOURCE_VIRTUAL_TARGET"
+    ],
+    "NEW_source_virtual_target_unproven": [
+      "NEW_UNSUPPORTED_SOURCE_VIRTUAL_TARGET"
+    ],
+    "NEW_sender_throw_after_one_aoi_send": [
+      "NEW_BOUNDARY_THROW"
+    ],
+    "NEW_read_fault_after_one_aoi_send": [
+      "NEW_INJECTED_READ_FAULT"
+    ],
+    "NEW_slot7_sender_throw_before_advance": [
+      "NEW_BOUNDARY_THROW"
+    ],
+    "NEW_player_pool_null_is_not_skip": [
+      "NEW_UNMAPPED_READ"
+    ],
+    "NEW_budget_zero_later_head_fault": [
+      "NEW_INJECTED_READ_FAULT"
+    ]
+  }
+}

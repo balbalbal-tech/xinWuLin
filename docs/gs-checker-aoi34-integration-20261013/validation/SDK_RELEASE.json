@@ -1,0 +1,13 @@
+{
+  "state": "released",
+  "released_at_utc": "2026-10-13T21:44:29.794097+00:00",
+  "exclusive_flock_acquired": true,
+  "no_dotnet_process": true,
+  "all_requested_sdk_checks_complete": true,
+  "positive": "27 exact cases",
+  "mutants": "10 compiled semantic kills",
+  "failclosed": "27 rejected controls",
+  "aoi_regression": "12 raw trace cases and 19 focused NEW/domain tests",
+  "portable": "27 exact cases and type ownership; gzip actual bytes identical",
+  "no_further_dotnet_without_new_root_transfer": true
+}

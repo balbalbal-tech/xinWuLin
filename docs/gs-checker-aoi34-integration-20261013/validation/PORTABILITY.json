@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "formal_source_files": 37,
+  "outputs": [
+    {
+      "group": "source",
+      "identical_compressed_bytes": true,
+      "sha256": "1b6bd5bfe4a77d85c6d2c63bbaebb240ce3dc7dc82251c20ce28323bb119ea5d",
+      "bytes": 293171
+    },
+    {
+      "group": "instrumentation",
+      "identical_compressed_bytes": true,
+      "sha256": "cd7d1c992fd4228fac489a9bf9017bb6444a2a3819f955ea88e72134d0402456",
+      "bytes": 92350
+    }
+  ],
+  "initial_and_relocated_standard_builds": "PASS",
+  "frozen_oracle_sha256": "38f07ff20c97afb1e5b8f8aa0ac9ac7dc4a0d04623d114d50215cc78074557a7"
+}

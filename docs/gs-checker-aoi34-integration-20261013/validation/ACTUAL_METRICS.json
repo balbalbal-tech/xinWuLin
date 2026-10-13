@@ -1,0 +1,492 @@
+{
+  "case_count": 27,
+  "totals": {
+    "steps": 139,
+    "ticks": 124,
+    "reads": 14011,
+    "aoi_entries": 31,
+    "aoi_returns": 23,
+    "aoi_sender_calls": 319,
+    "same_backing_checks": 319,
+    "direct88": 12,
+    "self34": 68
+  },
+  "cases": [
+    {
+      "id": "all10_three_cycles_real_aoi",
+      "group": "source",
+      "steps": 30,
+      "ticks": 30,
+      "reads": 2441,
+      "aoi_entries": 3,
+      "aoi_returns": 3,
+      "aoi_sender_calls": 54,
+      "same_backing_checks": 54,
+      "direct88": 2,
+      "self34": 18,
+      "packet_lengths": [
+        13,
+        21,
+        25,
+        29
+      ],
+      "errors": []
+    },
+    {
+      "id": "every_nonzero_slot_routes_pending_to_self",
+      "group": "source",
+      "steps": 17,
+      "ticks": 9,
+      "reads": 388,
+      "aoi_entries": 0,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 2,
+      "self34": 9,
+      "packet_lengths": [
+        13
+      ],
+      "errors": []
+    },
+    {
+      "id": "slot0_all_five_packet_lengths",
+      "group": "source",
+      "steps": 9,
+      "ticks": 5,
+      "reads": 1065,
+      "aoi_entries": 5,
+      "aoi_returns": 5,
+      "aoi_sender_calls": 10,
+      "same_backing_checks": 10,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        13,
+        17,
+        21,
+        25,
+        29
+      ],
+      "errors": []
+    },
+    {
+      "id": "slot7_direct88_then_self34_then_aoi",
+      "group": "source",
+      "steps": 4,
+      "ticks": 4,
+      "reads": 575,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 18,
+      "same_backing_checks": 18,
+      "direct88": 2,
+      "self34": 2,
+      "packet_lengths": [
+        13,
+        21,
+        29
+      ],
+      "errors": []
+    },
+    {
+      "id": "resets_preserve_same_checker_arena",
+      "group": "source",
+      "steps": 43,
+      "ticks": 40,
+      "reads": 2133,
+      "aoi_entries": 4,
+      "aoi_returns": 4,
+      "aoi_sender_calls": 8,
+      "same_backing_checks": 8,
+      "direct88": 3,
+      "self34": 28,
+      "packet_lengths": [
+        13,
+        21,
+        25,
+        29
+      ],
+      "errors": []
+    },
+    {
+      "id": "two_checkers_share_arena_and_raw_aoi",
+      "group": "source",
+      "steps": 15,
+      "ticks": 15,
+      "reads": 817,
+      "aoi_entries": 2,
+      "aoi_returns": 2,
+      "aoi_sender_calls": 4,
+      "same_backing_checks": 4,
+      "direct88": 2,
+      "self34": 10,
+      "packet_lengths": [
+        13,
+        17,
+        21,
+        29
+      ],
+      "errors": []
+    },
+    {
+      "id": "budget100_filtered_body_prefix_later_heads",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 2108,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 96,
+      "same_backing_checks": 96,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        29
+      ],
+      "errors": []
+    },
+    {
+      "id": "aoi_self_identity_and_secondary_gates",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 316,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 4,
+      "same_backing_checks": 4,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        17
+      ],
+      "errors": []
+    },
+    {
+      "id": "neighbors_repeat_zero_and_negative",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 376,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 12,
+      "same_backing_checks": 12,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        13
+      ],
+      "errors": []
+    },
+    {
+      "id": "empty_lists_and_nonzero_world_offset",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 175,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": []
+    },
+    {
+      "id": "aoi_negative_region_still_normal_drain",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 78,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": []
+    },
+    {
+      "id": "outer_negative_link_no_aoi",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 1,
+      "aoi_entries": 0,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": []
+    },
+    {
+      "id": "outer_missing_npc_no_aoi",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 4,
+      "aoi_entries": 0,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": []
+    },
+    {
+      "id": "self_filtered_never_touches_aoi",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 10,
+      "aoi_entries": 0,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": []
+    },
+    {
+      "id": "self_negative_link_remains_accepted",
+      "group": "source",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 46,
+      "aoi_entries": 0,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 1,
+      "packet_lengths": [
+        21
+      ],
+      "errors": []
+    },
+    {
+      "id": "capture_sender_then_link_reread_both_lists",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 236,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 3,
+      "same_backing_checks": 3,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        17
+      ],
+      "errors": []
+    },
+    {
+      "id": "aoi_ignores_command_and_rereads_function",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 198,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 1,
+      "same_backing_checks": 1,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        13
+      ],
+      "errors": []
+    },
+    {
+      "id": "neighbors_second_index_read_controls_target",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 188,
+      "aoi_entries": 1,
+      "aoi_returns": 1,
+      "aoi_sender_calls": 4,
+      "same_backing_checks": 4,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        13
+      ],
+      "errors": []
+    },
+    {
+      "id": "NEW_nonnull_modifier_retains_sent_prefix",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 124,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 1,
+      "same_backing_checks": 1,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        21
+      ],
+      "errors": [
+        "NEW_NON_NULL_MODIFIER34"
+      ]
+    },
+    {
+      "id": "NEW_changed_global_owner_retains_prefix",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 123,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 1,
+      "same_backing_checks": 1,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        21
+      ],
+      "errors": [
+        "NEW_CONSTRUCTOR_OWNER_CHANGED"
+      ]
+    },
+    {
+      "id": "NEW_source_virtual_target_false_kind",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 76,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": [
+        "NEW_UNSUPPORTED_SOURCE_VIRTUAL_TARGET"
+      ]
+    },
+    {
+      "id": "NEW_source_virtual_target_unproven",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 76,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": [
+        "NEW_UNSUPPORTED_SOURCE_VIRTUAL_TARGET"
+      ]
+    },
+    {
+      "id": "NEW_sender_throw_after_one_aoi_send",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 127,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 2,
+      "same_backing_checks": 2,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        25
+      ],
+      "errors": [
+        "NEW_BOUNDARY_THROW"
+      ]
+    },
+    {
+      "id": "NEW_read_fault_after_one_aoi_send",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 109,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 1,
+      "same_backing_checks": 1,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        25
+      ],
+      "errors": [
+        "NEW_INJECTED_READ_FAULT"
+      ]
+    },
+    {
+      "id": "NEW_slot7_sender_throw_before_advance",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 13,
+      "aoi_entries": 0,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 1,
+      "self34": 0,
+      "packet_lengths": [
+        13
+      ],
+      "errors": [
+        "NEW_BOUNDARY_THROW"
+      ]
+    },
+    {
+      "id": "NEW_player_pool_null_is_not_skip",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 89,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 0,
+      "same_backing_checks": 0,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [],
+      "errors": [
+        "NEW_UNMAPPED_READ"
+      ]
+    },
+    {
+      "id": "NEW_budget_zero_later_head_fault",
+      "group": "instrumentation",
+      "steps": 1,
+      "ticks": 1,
+      "reads": 2119,
+      "aoi_entries": 1,
+      "aoi_returns": 0,
+      "aoi_sender_calls": 100,
+      "same_backing_checks": 100,
+      "direct88": 0,
+      "self34": 0,
+      "packet_lengths": [
+        29
+      ],
+      "errors": [
+        "NEW_INJECTED_READ_FAULT"
+      ]
+    }
+  ]
+}

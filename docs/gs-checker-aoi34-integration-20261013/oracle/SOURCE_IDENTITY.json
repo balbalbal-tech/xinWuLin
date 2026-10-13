@@ -1,0 +1,1784 @@
+{
+  "schema": "checker-aoi-source-identity-v1",
+  "original_elf": {
+    "path": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "static_machine_bytes": {
+    "status": "PASS",
+    "asm_files": 180,
+    "instruction_rows": 11434,
+    "bytes": 44743
+  },
+  "existing_reviewed_production_read_for_api": true,
+  "new_integration_production_read": false,
+  "new_integration_actual_read": false,
+  "sdk_used": false,
+  "elf_executed_or_cpu_emulated": false,
+  "expected_inputs": "original static evidence and frozen independent Python source models only",
+  "api_owners": {
+    "GsFoundation.CheckerComposition": [
+      "gs-checker-composition-candidate-20261013/overlay/server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "gs-checker-composition-candidate-20261013/overlay/server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj"
+    ],
+    "GsFoundation.Aoi34Fanout": [
+      "gs-aoi34-fanout-candidate-20261013/overlay/server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "gs-aoi34-fanout-candidate-20261013/overlay/server/GS/Aoi34Fanout/GsFoundation.Aoi34Fanout.csproj"
+    ]
+  },
+  "dependencies": [
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/CONTRACT.json",
+      "bytes": 2603,
+      "sha256": "94fcec8e7af2584e4503c2ec808cbddc754488957c76c72a9d7cddf9c91c9da3",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/EVIDENCE.json",
+      "bytes": 10390,
+      "sha256": "ff9644ab80a7b152d0f449d74787a30ba81c44d30f61ae5be08e30beea555a37",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/EXPECTED_RAW_TRACES.json",
+      "bytes": 428411,
+      "sha256": "9a9b0d343251809d37cb154df4f49e39683acde6d0deb6aa56fff3051af3d9c7",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/INPUTS.json",
+      "bytes": 93723,
+      "sha256": "f609e2100216c167995c212297bfea3ab375be348e1543ce4bebb688d635488c",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/ORACLE_FREEZE.json",
+      "bytes": 1333,
+      "sha256": "352fa68c068a90d80ea7076420e72c0f4d87b245819fed80e626e5c73df5a42d",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/RAW_MEMORY_CONTRACT.md",
+      "bytes": 5855,
+      "sha256": "b7ed5b168a844dd9ee53f9bdd92ea68f07ec6c0aad808425c012041a1b4fb6f5",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/REPORT.md",
+      "bytes": 19541,
+      "sha256": "6e3cbeab74c264d622f3edcc07f16c690c04f0cc8128206d923e18b171049ed6",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/SOURCE_DEPENDENCIES.json",
+      "bytes": 2778,
+      "sha256": "5ef06df1f4ccd6646a82b3af7b080e615fedcff177d9b30cdcde8187df526d46",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/aoi_dispatch.asm",
+      "bytes": 7821,
+      "sha256": "4626eb8c6db7b90c2f6a753bb27e3e56b4adc066fd66809a9a0ff15d89043b5b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/global_constructor_binding.asm",
+      "bytes": 740,
+      "sha256": "3cb4a9c784b60861154acdf4278d80d24077a22d2a644ab9f696d449f72a576e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/global_functions_constructor.asm",
+      "bytes": 2358,
+      "sha256": "7deae135e772cd4edcfd55d1b29a3be92a3afeda96a364b0b27709bd13346bf5",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/list_head.asm",
+      "bytes": 594,
+      "sha256": "40487640436536b5e2340cf83849fcfd43efd88392f6e8cd1993c3284116228d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/list_next.asm",
+      "bytes": 1110,
+      "sha256": "4554afc2fd35c0abc7b977002d4f23787b01afe3de102ceab3e98a83eab16050",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/modifier_25.asm",
+      "bytes": 3923,
+      "sha256": "c98bd893855f2736db5a8f852d601a1d3108d43ac9400d2da5310e67edce35da",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/modifier_6d.asm",
+      "bytes": 2289,
+      "sha256": "55b476bfe2a72e2aa9b694de4be2dbaf9fadd083bc53d8e1c02d2afded3c0cb3",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/modifier_constructor.asm",
+      "bytes": 1420,
+      "sha256": "aa85e63c6fabf66b7525aa215fa3b0d5c748a6067f0086fa0397d8374a259d39",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/modifier_dispatch.asm",
+      "bytes": 3680,
+      "sha256": "10e0e125e18ef30f88fcd7f048d4efb955d5260991a5cc09525ee014093804f3",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/npc_kind_false.asm",
+      "bytes": 437,
+      "sha256": "273046cf82dc34ea061f7b66ec0754ae3dba35fdeeb5b59a2282f28644916327",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/npc_kind_true.asm",
+      "bytes": 437,
+      "sha256": "ed940e87553cd0883534e657b349ea3dc3b2a5303eb3533114517c652154f05b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/npc_pool.asm",
+      "bytes": 1275,
+      "sha256": "02ce1ec6a1d4125d3f2730f83d500eb6286192eacdc2dad8941ac549c7f150eb",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/player_flag4.asm",
+      "bytes": 828,
+      "sha256": "f740d3f4819b9a15c0e367a01d617311cf3775110a57d743f41b14b27e233134",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/player_kind_true.asm",
+      "bytes": 437,
+      "sha256": "a1911663e91485aeeb69250c64857fcc338266c1189bfc892a82f8a6ed68ee4f",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/player_pool.asm",
+      "bytes": 1275,
+      "sha256": "afdd04084de4234a2929ea0b106f767d87931f55ba72adf324e183d05ea41241",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/region_fanout.asm",
+      "bytes": 8432,
+      "sha256": "5af93ad06d17fb00f1c1749f0c8e65e6e22233a2f68a11b90803de7f8690ee2b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/s2c34_builder.asm",
+      "bytes": 5800,
+      "sha256": "ac1db33ba7e58eca7e7b72fececbba3a8f24dc214796d91a6edbb981217ca0a0",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/secondary_pool.asm",
+      "bytes": 1275,
+      "sha256": "42afaf75f1b90709ed93f5adab5e5bc40e1c782f444e193f4ee2944e176ea520",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/sender_binding_prefix.asm",
+      "bytes": 1214,
+      "sha256": "481bafa2e95160f341cb9cc980cb14f704edf2e0955c663e4b062bf5219d4a52",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/static_initializer_gate.asm",
+      "bytes": 849,
+      "sha256": "fb69ccb38fbacb3e08cd73c58994a64f1a78c823e6c8efbd90bd594042fd7236",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/asm/static_initializer_wrapper.asm",
+      "bytes": 470,
+      "sha256": "dab557a60f6aebe42881fba5c26d981d33bb9066ee74bcaf2ced6f6c28d9e7b1",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-aoi-modifier-readiness-20261013/prepare_raw_oracle.py",
+      "bytes": 9569,
+      "sha256": "fd07f511f226945f657d020e5339d240134109f523897ddc88995be000c929d0",
+      "role": "frozen_independent_aoi_source"
+    },
+    {
+      "path": "gs-aoi34-fanout-candidate-20261013/overlay/server/GS/Aoi34Fanout/GsFoundation.Aoi34Fanout.csproj",
+      "bytes": 912,
+      "sha256": "b9a5ed04c01a9253739d5cea910357b51d77cfa742f989ecfe34d58d25b1e8b9",
+      "role": "already_reviewed_api_only",
+      "assembly_owner": "GsFoundation.Aoi34Fanout"
+    },
+    {
+      "path": "gs-aoi34-fanout-candidate-20261013/overlay/server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "bytes": 11591,
+      "sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "role": "already_reviewed_api_only",
+      "assembly_owner": "GsFoundation.Aoi34Fanout"
+    },
+    {
+      "path": "gs-attribute-core-candidate-20261013/overlay/docs/gs-attribute-packet-core-20261013/evidence/53326c.asm",
+      "bytes": 6863,
+      "sha256": "b82c5ae20f0ba73b321ae70872062158fb2a1265ca91aceea742d289f16b7823",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "bytes": 381,
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.AttributePackets"
+    },
+    {
+      "path": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.AttributePackets"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/CONTRACT.json",
+      "bytes": 63308,
+      "sha256": "c4dd32114deb7138c452b8ac9154b6bb28daa5d7a06151a958c491010ac530a5",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/EVIDENCE.json",
+      "bytes": 40903,
+      "sha256": "665492f21b78a2d3dea1f738c42f505b6c559a6594cff851d00a0f0f9a041306",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/52fc68.asm",
+      "bytes": 13828,
+      "sha256": "96cda9b6be24142e695b9af658ee892d06e1edc37a6a1c62b7f3f75a37c9921e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/52ff94.asm",
+      "bytes": 14614,
+      "sha256": "74fe5280ecc3bc0ed9641cecd833e991d051162f67e04761ea63c32dfcdecdcd",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5302f8.asm",
+      "bytes": 12605,
+      "sha256": "867e4a2078c47dc8ad156885e7cba11778cf13e678943af15e5f1fa4347a1353",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5305e0.asm",
+      "bytes": 17463,
+      "sha256": "4fec069e15e2e17084f2db095ee57cd185b64cac04f431e205ce24039f600dbc",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/530a04.asm",
+      "bytes": 26157,
+      "sha256": "79d40cffa8cdd4e2e15b01bd37dafff56e8d71a773853503998cebff16ae66b0",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/530fb6.asm",
+      "bytes": 14120,
+      "sha256": "85472c93563fb884235eaeee978b71962c70b3d86c69f270cbd0ac38f0a31518",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5317d4.asm",
+      "bytes": 4722,
+      "sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5318ce.asm",
+      "bytes": 31651,
+      "sha256": "f790ac740bdd57430e135fd93b13f322be386056ece79092f605c9bd1a89a56d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/531ff6.asm",
+      "bytes": 12533,
+      "sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532334.asm",
+      "bytes": 18844,
+      "sha256": "a59974c86bce0aee3927b9ec58ce20adaccf4a564fae66752af82b44ddf8b8aa",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/53284a.asm",
+      "bytes": 6266,
+      "sha256": "6cb330a789d364eb1f4c7dca1438488967b9d4f1044efc9710d750cce0c8200c",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5329b2.asm",
+      "bytes": 6618,
+      "sha256": "95b5910f3cad4ffbcdff76e51ba2e3b8be8ffacb0cb0b7801126acffcb105bbe",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532b2e.asm",
+      "bytes": 11817,
+      "sha256": "ee0aa8bbc7efc6eba2bc0f36a47bae839521eaf34db070aca4f4443452ec358e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532e00.asm",
+      "bytes": 10809,
+      "sha256": "63a5e9d9c0d2455dae1c195505585974a7607c82d6285ec5194b308b9a11666d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5330b2.asm",
+      "bytes": 596,
+      "sha256": "8451126a34b81dd90f582bd201909724c02567e64725db8c1b2dac686a82f270",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5330c8.asm",
+      "bytes": 3969,
+      "sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5331aa.asm",
+      "bytes": 3164,
+      "sha256": "28eb9c6a26e7d609e12b3f0505ab8835c52413f39023cfab819ab1ae9b994d5d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/INIT_CONTRACT.json",
+      "bytes": 13286,
+      "sha256": "89886a63735146b5da4f8d8f333aab7dadf0aa992169d80a779af86759aad80f",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/4bbbf3-4bbc51.asm",
+      "bytes": 2296,
+      "sha256": "bf0e854c0054c24866247587a47c13a8fff0d1613b00fcdd86ca9398b2e39b38",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/4cb30d-4cb383.asm",
+      "bytes": 2722,
+      "sha256": "0bcce39322ba09a86ec1bc5375a3803c5a568bf6edc7bcf05c26fdae82ea0d2b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/4cb452-4cb477.asm",
+      "bytes": 915,
+      "sha256": "1ffc34a6584b40c081ab4a0b4c7e259f6e765e573483c97f0c4e29f66620bec1",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/4d9010-4d9041.asm",
+      "bytes": 1417,
+      "sha256": "42f7d81e41125082cc8e1d51ddc6f097f9e5d52d0f05443e7afc0bf8120f2b93",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/4d913f-4d9163.asm",
+      "bytes": 883,
+      "sha256": "cf1dd66e5cd175fdd9f226d65c4dd6876d87d2e435efe0d54bcd5b2177591803",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/4daf8f-4dafa9.asm",
+      "bytes": 695,
+      "sha256": "c7ec75b4d8553833947851e132cd923c19bf33677a43c761fc39ff36eea95f17",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/4dc7e6-4dc7f8.asm",
+      "bytes": 524,
+      "sha256": "5b53d10461e7eccf8fe1e586ed1ebea49cf0841ed16c9a341b82725e7ae8201d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/52f1e4.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/52f382.asm",
+      "bytes": 986,
+      "sha256": "1a50345d19a9ff1a98692a1ead8d073d5c4ab4a8bbd3867b3b362ebcb5076925",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/52f3a2.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/52f74e.asm",
+      "bytes": 11718,
+      "sha256": "97126d809f238b6c0f2ad06659d2f4455869f6488a9e3ece741f4aa01ff1ef43",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/52f964.asm",
+      "bytes": 7055,
+      "sha256": "f82398b3c00cac0eb610587513dec51f4fad0784b4d695ffea0e91f3e0550b16",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/52fab2.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/5312c8.asm",
+      "bytes": 10012,
+      "sha256": "769a64544a523f90ca72ed36a5604250b1977536dcc13fd092f4a0a88fff8b3a",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/5314a4.asm",
+      "bytes": 6460,
+      "sha256": "b97aa5f491e1ba5d74ba377335125f62faa4c839562d4cdcb3786933b4fb2c16",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/53920a.asm",
+      "bytes": 933,
+      "sha256": "feda245acd6cf67a313e8fec472fe6d349ffca17a5441b2e3938745f3b8e24ec",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/539292.asm",
+      "bytes": 1183,
+      "sha256": "1781ce281d8e0f174f881101fd9f47c766abeb768519a53c779256b8fa252526",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/53942e.asm",
+      "bytes": 933,
+      "sha256": "945ab35fb7ad3ec68959409a647b531a8f33479dbfeb2316d88107caf547e348",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/5394d6.asm",
+      "bytes": 647,
+      "sha256": "264d282c7f725e94b46cfdebfd4db6836f4dfc59ad73a7f098c633f9ade33c17",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/5394e4.asm",
+      "bytes": 1280,
+      "sha256": "b4e89d62e4b082b71d8f990824900306268393eaca094f7a680b1cfb003090ab",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/53950e.asm",
+      "bytes": 1925,
+      "sha256": "528a623736a43b836da9461c18503a79cd92e696a469bec68edcf4190b35601e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/539a78.asm",
+      "bytes": 1470,
+      "sha256": "f69391d73df450efa78254f1f61936ca21062ded41921c54a6c531d2663cc6e5",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/539b04.asm",
+      "bytes": 1189,
+      "sha256": "bbc419eff5f093bbd33505f282f01c943d47ecd6d7a167b68c720e0f2bf91b26",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/539d2e.asm",
+      "bytes": 933,
+      "sha256": "4fba0c00faf0be9d04f20316e310524c1d9a81dd832d6b98df6338f4024d289e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/539d74.asm",
+      "bytes": 648,
+      "sha256": "5a260b06776643629b49a5ca2668bda2d241815c745dd770efb1ea114de6034b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/539eca.asm",
+      "bytes": 557,
+      "sha256": "e7e8c49915a22b8cff83e43d1ab363331c36cdbaa060245884c15762e6c81980",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/64a10a.asm",
+      "bytes": 3345,
+      "sha256": "27b18e22e0d6d425bfd50d556cf3366258c0cf022e1d69ecb52e72968016b7f2",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/6648f8-664a05.asm",
+      "bytes": 5343,
+      "sha256": "2c810da4e4b1c93dc8c112afdc669c1b789ca25fea6df502527bbfb0bf5af89d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/664f67-664f81.asm",
+      "bytes": 668,
+      "sha256": "540105cfc9f2c55bf49f13ada97c3dc2508c2e1cf55e2378170cdedba7686389",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/e61b16-e61b34.asm",
+      "bytes": 819,
+      "sha256": "1e91877c303c36cd4f1ba54b54d300bcfb37abc8ba86c17d4fad819c38a43919",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/init/evidence/e61c63-e61c81.asm",
+      "bytes": 819,
+      "sha256": "79f22215154b16c3571566ab1918cd961505fb07e32aa389ac234079f56b2226",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-byte-count-helper-review-20261013/FINAL_REVIEW_MANIFEST.json",
+      "bytes": 2761,
+      "sha256": "61c91a4d3d4af6f5e405ed01504dbdeb76d0b7740c713513125e2d0cb2899cc1",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-byte-count-helper-review-20261013/FREEZE.json",
+      "bytes": 1370,
+      "sha256": "954428333f20ab0102e09f5b90d161bad0dd860bb864950f7cb7c785ba399d42",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-byte-count-helper-review-20261013/IL_REVIEW.json",
+      "bytes": 18188,
+      "sha256": "9e407003da87aef82af4d7f248e0124d8b0a9dc3db538933fa32aaaec4e3ce61",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-byte-count-helper-review-20261013/SOURCE_CONTRACT.json",
+      "bytes": 8642,
+      "sha256": "737266491b548a35a9e4b10458a5057ec2e9eb62121833485929b7a1b43e094e",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-byte-count-helpers-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "bytes": 4635,
+      "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.AttributePackets"
+    },
+    {
+      "path": "gs-byte-count-helpers-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "bytes": 16425,
+      "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.ScalarPairAttributeHelpers"
+    },
+    {
+      "path": "gs-cache-reset-core-candidate-20261013/overlay/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "bytes": 8828,
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.RelationVectorBinding"
+    },
+    {
+      "path": "gs-checker-composition-candidate-20261013/overlay/server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj",
+      "bytes": 818,
+      "sha256": "6a7ef29118686945a7d568077218e51b6e8042f9bb6150165bbcfb116937dbc5",
+      "role": "already_reviewed_api_only",
+      "assembly_owner": "GsFoundation.CheckerComposition"
+    },
+    {
+      "path": "gs-checker-composition-candidate-20261013/overlay/server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "bytes": 6366,
+      "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6",
+      "role": "already_reviewed_api_only",
+      "assembly_owner": "GsFoundation.CheckerComposition"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/CONTRACT.md",
+      "bytes": 10700,
+      "sha256": "f15dd34750c147d4cd32f6e6d84ddabdd2ab4b30aee12474e74ebbb0efa5c71b",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/FORMAT.md",
+      "bytes": 8844,
+      "sha256": "f1e4ef4f334bfa2a3faed5f23602573bab2605b9a9b777f3610561fea32de980",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/FREEZE.json",
+      "bytes": 4059,
+      "sha256": "9bd4ca88e05693cc8b23ae768a2d60c990fb84468d83c85878fda5e38090d20d",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/MINIMAL_API.md",
+      "bytes": 5445,
+      "sha256": "28be3af29d1084f2b53e5801412018a47d202fed4c44b6b2d024c701525bd761",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/REPORT.md",
+      "bytes": 4242,
+      "sha256": "191ebcce482595b42c66d7e2a6e7054887785f27014f7fb13de1d3927abcfd83",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/SOURCE_IDENTITY.json",
+      "bytes": 62981,
+      "sha256": "f61f826c0381889653033e60295f56d1d6d31150e0e9bc4e6990d3476123bffa",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/build_fixtures.py",
+      "bytes": 15590,
+      "sha256": "520cd7833986d35a21f511018729fcf1ab9613b73fe4ef5820dcc9d580a6fa9e",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-oracle-20261013/source_model.py",
+      "bytes": 15704,
+      "sha256": "8fb4686751ebaca1b08648e519aeebf4ba2d1ace93888c2f68f300f93329dbcd",
+      "role": "frozen_independent_composition_source"
+    },
+    {
+      "path": "gs-checker-composition-readiness-20261013/ADAPTER_SOURCE_MATRIX.json",
+      "bytes": 98900,
+      "sha256": "934221732a4bcc98e1bd259c976cb74814d66d2fc85a93709934fe63f078f9a8",
+      "role": "composition_source_readiness"
+    },
+    {
+      "path": "gs-checker-composition-readiness-20261013/DEPENDENCIES.json",
+      "bytes": 67198,
+      "sha256": "9b129b6359600f1e7cd3510db67db5fee25b0548d2503e2f3989ae1788b2813b",
+      "role": "composition_source_readiness"
+    },
+    {
+      "path": "gs-checker-composition-readiness-20261013/REPORT.md",
+      "bytes": 27855,
+      "sha256": "e57a2ec3bc510fda80fd446d1d6fe313fa9e6c5abc0a67481708d758eacb88bc",
+      "role": "composition_source_readiness"
+    },
+    {
+      "path": "gs-checker-composition-readiness-20261013/STATIC_VERIFICATION.json",
+      "bytes": 5236,
+      "sha256": "92869a821fa3dd93ec80edb82977ffb7f0e34a65846a2526f205dc0b99b36865",
+      "role": "composition_source_readiness"
+    },
+    {
+      "path": "gs-checker-composition-readiness-20261013/TEST_MATRIX.json",
+      "bytes": 10928,
+      "sha256": "839a9e7f86391ae3a624d9a9cb2921c7b5553250827c04f80bb477ef87b2a42d",
+      "role": "composition_source_readiness"
+    },
+    {
+      "path": "gs-checker-drain-core-candidate-20261013/overlay/server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.CheckerDrain"
+    },
+    {
+      "path": "gs-checker-routing-candidate-20261013/overlay/server/GS/CheckerRouting/GsFoundation.CheckerRouting.csproj",
+      "bytes": 1206,
+      "sha256": "90eb4e78587ce0d23d9f130b5bbc5e40216c65fd7c8ae583e211657a9ff90b1f",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.CheckerRouting"
+    },
+    {
+      "path": "gs-checker-routing-candidate-20261013/overlay/server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+      "bytes": 10884,
+      "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.CheckerRouting"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/CONTRACT.json",
+      "bytes": 6125,
+      "sha256": "71b9ed684c57f29426a3f75ba76261cf8a5b2d5cbfbc44b5c4b147876d40aed8",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/EVIDENCE.json",
+      "bytes": 6986,
+      "sha256": "9ba8c7188c35121289b5be7930eca2c5e24c2b3f4fcd4cf055da3fba8a7bf020",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/MANIFEST.json",
+      "bytes": 4407,
+      "sha256": "3bcb7a469f8bffbc7100ed7b90aa54816a10da9cbf10b27bad1d0e45b7eb69a6",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/ORACLE_FREEZE.json",
+      "bytes": 703,
+      "sha256": "5195fe3e9dfb0c81d92ced962de62b3f1ea58deb219b7d11fece5431659560ec",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/SPLIT_FREEZE.json",
+      "bytes": 492,
+      "sha256": "0f44a2c9c102553dd4f355a58c18625f2714544ef7ddad3092cdd42ab3215c45",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 704,
+      "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/checker_tick.asm",
+      "bytes": 8190,
+      "sha256": "dbb98f9d0f7b1875a6176e686fa7bb6898d07a1cea5afb759bbcf3d77ff67f93",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/indexed_helper.asm",
+      "bytes": 3969,
+      "sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 1501,
+      "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 558,
+      "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_pool_resolver.asm",
+      "bytes": 1447,
+      "sha256": "44b367dcd919a3578c3e75a8d2e9f8e6a012712f9f2614ff292a6aa7af9317d8",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/npc_raw_id.asm",
+      "bytes": 516,
+      "sha256": "e747c7d2192f414939bf286ef4db0c8250b3ca6daf4af5b707765276a165b5fa",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1371,
+      "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/s2c34_builder_dispatch.asm",
+      "bytes": 6645,
+      "sha256": "978620cbb5c90310db391e4afc72c2c96e362c2d4e0fbdd0decaac5abf8c98f9",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/slot8_empty.asm",
+      "bytes": 475,
+      "sha256": "5c57cd62c5c11dfd521240836c9835d0579d23d70021f1f876ac1eef742e7a2f",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/asm/slot9_caller.asm",
+      "bytes": 4722,
+      "sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/oracle-fixtures.json.gz",
+      "bytes": 28075,
+      "sha256": "33a51d0ce26e7bffe25d0ff7497f907ea948d177d63cea4b20d7940b6b1a5d73",
+      "role": "frozen_component_source_proof",
+      "raw_bytes": 2088823,
+      "raw_sha256": "e762a991ffb1cdba5936cd086ac9f122e73a8f297786cd3c8287dabdceeb2915"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/review/CANDIDATE_REVIEW_RESULT.json",
+      "bytes": 4380,
+      "sha256": "bb219925d1b0ec4fbc5d7ce80d6d26111caf4893b90e908d05a7b1d2473883ba",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-checker-routing-readiness-20261013/spec_oracle.py",
+      "bytes": 9114,
+      "sha256": "0b04b505383f6a090960280793d53b0454bab8f6223c7d31db90c5d9ff3bf452",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-checker-tick-contract-20261013/evidence/52f1e4-checker-constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-checker-tick-contract-20261013/evidence/5317c6-slot8-empty.asm",
+      "bytes": 637,
+      "sha256": "1c867898b6b7eb31760934996247876403cb3abc71dd8551804e1a310bfa5836",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-indexed-attribute-core-candidate-20261013/overlay/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "bytes": 4756,
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.IndexedAttributeHelpers"
+    },
+    {
+      "path": "gs-inplace-caller-review-20261013/FREEZE.json",
+      "bytes": 2518,
+      "sha256": "85d6ed76afe1e19607692da676b946615475e9037ff714a92d2dfd452c8d13fc",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-inplace-caller-review-20261013/SOURCE_INPUTS.json",
+      "bytes": 28498,
+      "sha256": "85ec2f51c5cd9df991bade436f9b3e178543b02ff5250f7aaa71cd352b4d22b9",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-inplace-caller-review-20261013/VERIFICATION_RESULT.json",
+      "bytes": 709,
+      "sha256": "cf2bccfedb4cf5fc7c8c017e5ef212efc123f012cdd63f9e6b473f04637a595d",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-inplace-caller-review-20261013/source.expected.jsonl.gz",
+      "bytes": 2758923,
+      "sha256": "1c7a8ede58e95c46afc89bb8f2e0ae71651ef295e5d8dddc6580976b32e7e368",
+      "role": "frozen_component_source_proof",
+      "raw_bytes": 294664083,
+      "raw_sha256": "5b1cdf91a4b6b20cc79b242017ef048fe578a2bbcb809a2c94c6b3e6ffbfdf1f"
+    },
+    {
+      "path": "gs-inplace-caller-review-20261013/source.inputs.jsonl.gz",
+      "bytes": 235456,
+      "sha256": "12ef55e3fbc7fa8c4b58415894775bfbe3e7649ddd3f91c43fe54fd88d14ca6d",
+      "role": "frozen_component_source_proof",
+      "raw_bytes": 24778057,
+      "raw_sha256": "c0ebe6c5386d4bb235c5faeec98287a9bd47688f19afef876ae38d014fa36aea"
+    },
+    {
+      "path": "gs-inplace-callers-candidate-20261013/overlay/server/GS/InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+      "bytes": 978,
+      "sha256": "f64f461ffe10e2ff38e0f9ee4871ccb039ad83afff56afcc13fb1a7b66b3d3c8",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.InplaceAttributeCallers"
+    },
+    {
+      "path": "gs-inplace-callers-candidate-20261013/overlay/server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "bytes": 611,
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.InplaceAttributeCallers"
+    },
+    {
+      "path": "gs-inplace-callers-candidate-20261013/overlay/server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+      "bytes": 36130,
+      "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.InplaceAttributeCallers"
+    },
+    {
+      "path": "gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj",
+      "bytes": 1095,
+      "sha256": "ef6d3faf9ab4f2f26e6722e4ceeeffbc672a965e8ad5719b12d4466be7166a8f",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.RelationVectorBinding"
+    },
+    {
+      "path": "gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+      "bytes": 6533,
+      "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.RelationVectorBinding"
+    },
+    {
+      "path": "gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+      "bytes": 5028,
+      "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.RelationVectorBinding"
+    },
+    {
+      "path": "gs-relation-vector-binding-review-20261013/ORACLE_FREEZE.json",
+      "bytes": 1809,
+      "sha256": "f74e93ca4cc8b719cdad310dd379b93f6515aee99eb1645a27b211def393f00f",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-relation-vector-binding-review-20261013/VERIFICATION_RESULT.json",
+      "bytes": 1511,
+      "sha256": "90db0b3f14d9c6d276cc05a0e8ad5102cc9e0441b38cbca92e3ebd50b71d6718",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-relation-vector-binding-review-20261013/oracle/binding_cases.json",
+      "bytes": 545291,
+      "sha256": "9e8249f5fa69bf4f5853b629c253aec1e49d531483542710d0dd1620a5fa6f36",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-relation-vector-binding-review-20261013/oracle/binding_expected.json",
+      "bytes": 2280069,
+      "sha256": "d98763a5c8aab408b46a5631a68ba066507f721696d42567e4c18d8c7a15e7f0",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-relation-vector-binding-review-20261013/oracle/reset-source-contract.json",
+      "bytes": 11676,
+      "sha256": "12be157aef5d5f6a87e4f7dc79716ab5031524f8f396cc076a02e13d0b0dec4b",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-relation-vector-binding-review-20261013/oracle/source_binding_model.py",
+      "bytes": 5782,
+      "sha256": "03567946e7e04056c8f19b340b95af40a304146b4ac6fddea76f509bb9a59a0c",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-slot0-caller-core-candidate-20261013/overlay/server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "bytes": 15910,
+      "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.Slot0AttributeCaller"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/CONTRACT.json",
+      "bytes": 19338,
+      "sha256": "2db3288e2b0c17c4a582f906351f9d50ae99fa03a8f7a71cc584590c0a3403b6",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/ORACLE_FREEZE.json",
+      "bytes": 1610,
+      "sha256": "9de364848e9b3892559dd37977365b491cba144c80097f48d3e19e710746447b",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/REPORT.md",
+      "bytes": 13593,
+      "sha256": "620ba435be4c5c440fbd4c5db73f1258942db118fcd6c978fb45d909edad0831",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/4b9eee.asm",
+      "bytes": 558,
+      "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/4bb42e.asm",
+      "bytes": 1447,
+      "sha256": "44b367dcd919a3578c3e75a8d2e9f8e6a012712f9f2614ff292a6aa7af9317d8",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/4d483a.asm",
+      "bytes": 704,
+      "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/4d4854.asm",
+      "bytes": 529,
+      "sha256": "2a1c1ced8608de5ec083f80c2d60da1fbfc237e4e6b2e73bdab51bf1b623a02f",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/4d48e2.asm",
+      "bytes": 840,
+      "sha256": "db1edb3887f9b75f6e2fa1d71d860e061e9962b0c966010bb3044cc35a26b798",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/4d4f3c.asm",
+      "bytes": 1371,
+      "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/4e3452.asm",
+      "bytes": 1612,
+      "sha256": "31f686892533dc83eb95301f01c26e74cdefa2332e41938439be2988eb34b8e0",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/5175e6.asm",
+      "bytes": 524,
+      "sha256": "faaceeace14f91724eea09fb3d25145faca5f58ba814849db230cd33a7a48a49",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/5188ba.asm",
+      "bytes": 525,
+      "sha256": "bdc4b7b9c65356f637546a503008be4b51228f34078d389d0ff726f127273456",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/5ffb94.asm",
+      "bytes": 1501,
+      "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/d13e9e.asm",
+      "bytes": 1422,
+      "sha256": "e7c3f7e9d16042a741599f73cfadcaf7294028f1197983af39332e45dfc39a7b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/asm/d13ee4.asm",
+      "bytes": 1422,
+      "sha256": "0561c0b57aa70233366d96d9529dc0adf77d88145115f225279ce774d6fcbf3c",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/oracle-fixtures.json.gz",
+      "bytes": 1127158,
+      "sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+      "role": "frozen_component_source_proof",
+      "raw_bytes": 59837410,
+      "raw_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78"
+    },
+    {
+      "path": "gs-slot0-readiness-20261013/spec_oracle.py",
+      "bytes": 7114,
+      "sha256": "1b0931346abd3bbcccc9f84097d6471fc99db4107e1a93e3f2bef1d689e0d2c3",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/CONTRACT.json",
+      "bytes": 7638,
+      "sha256": "0919b07b967f7610dd5a66b3100e7357ef936dcdd7295ecfc99142f3e63b6be5",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/EVIDENCE.json",
+      "bytes": 2383,
+      "sha256": "222de2c430d6a13cf3184fe0c2a9ffc89b30c36ffe326781db0498ca77bc4791",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/REPORT.md",
+      "bytes": 10717,
+      "sha256": "3a41bfde5d457efd2f5373a35d4aa81de2a82f84d4e191c5d98ce224dd67354f",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 704,
+      "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/helper531ff6.asm",
+      "bytes": 12533,
+      "sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/helper53326c.asm",
+      "bytes": 6865,
+      "sha256": "17c22a0f24fe910d2ec9246574b58e394e0f2a32ffe378b7e3c6cb539fb3f887",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/owner_resolver.asm",
+      "bytes": 1501,
+      "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/player_flag.asm",
+      "bytes": 558,
+      "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1371,
+      "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/slot1.asm",
+      "bytes": 13828,
+      "sha256": "96cda9b6be24142e695b9af658ee892d06e1edc37a6a1c62b7f3f75a37c9921e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 17307,
+      "sha256": "a81fe23525d4af57b935e40a852af47da4e5cc36cd75b10f82e945dc6498d5ab",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/CONTRACT.json",
+      "bytes": 11787,
+      "sha256": "c9517ad9865ab264533bad76db7790e0224e923e2e13084f3b98344af748a673",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/EVIDENCE.json",
+      "bytes": 11723,
+      "sha256": "786eef84b514c9660416d171b4fc07d0b4b383ef8b15fccbdc9e48cbbd17d32c",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/REPORT.md",
+      "bytes": 13340,
+      "sha256": "49ad6219b8e9bb0402f812087fb096ddc6bc59748765cd9af0fab1db637cb0c9",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/helper532334.asm",
+      "bytes": 27220,
+      "sha256": "765632f94a40b29f02727da1725ad1cbfdfd3fb7be5386597655dbe8baa2d4bd",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/slot2.asm",
+      "bytes": 21073,
+      "sha256": "1bd31a9cbb7bd2c6fd6175fcddf7d6f0f50ad94208ed94aaf68707a83d79d2ab",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4129,
+      "sha256": "2a5a416d26ffaefd4fe6540bc8cc5411c5d63a4673d1052ea0d93ccb2d7a4908",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/CONTRACT.json",
+      "bytes": 14779,
+      "sha256": "0c49e950c997c86d67b2d904b090d96ef34abafa2393a93e6118ad2954ff6665",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/EVIDENCE.json",
+      "bytes": 13506,
+      "sha256": "2ee4fb17e644c793cf7e1a38dc901f3348777d23ceefed462eb4410a10bad016",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/REPORT.md",
+      "bytes": 12578,
+      "sha256": "63800d78a60d8e6e9bd7a7701d83624b0e6859edd6392ca836ebe44539280efe",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/helper53284a.asm",
+      "bytes": 8864,
+      "sha256": "fc0aac677df3dec3d76ef89d1fc076a89a0eb006225dd62f4f0ead122ff206ee",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/slot3.asm",
+      "bytes": 18065,
+      "sha256": "13246c3b44766213131e16ac96497054a8ffabb31020e7b48a806b52395119ba",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4357,
+      "sha256": "20498eee139072fbd44deb5fa1622373e421a1f71e88c29d7e75a212d58eaf72",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/CONTRACT.json",
+      "bytes": 13516,
+      "sha256": "1dbf4e4b1a6efe9d81b9bbc3978d526d2f12fdaff74e34364908db1112f772b9",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/EVIDENCE.json",
+      "bytes": 16634,
+      "sha256": "bbb49b041e93689b865f5c2113b9afdc0ac1b145821ec7df48f6f52dfe99f742",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/REPORT.md",
+      "bytes": 11795,
+      "sha256": "017d889ef0f06f3a4d73a08d29c363e14ced20d6fb3c38f7fe87a7162132a79f",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/helper5329b2.asm",
+      "bytes": 9288,
+      "sha256": "a14224c0988f91114bb236ea7257712700519dd7fef16dacc29b6b90d0083eb5",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/slot4.asm",
+      "bytes": 25299,
+      "sha256": "12ff3b16c781301968b3b6d4d2d876b72d784ff1e5b8d79d0454ff77e7a84c3c",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/RESET_SPEC.json",
+      "bytes": 10566,
+      "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095",
+      "role": "frozen_component_source_proof"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4122,
+      "sha256": "cbeb9be5ded082ccd6de9093334d1e42557bcd7ddc9ab682d61eb12e0f8a4c10",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/CONTRACT.json",
+      "bytes": 27900,
+      "sha256": "3aedfc5ea94fe874458f8b98c61de2214acad0fb3e6d31ff3c110d15a390e03b",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/EVIDENCE.json",
+      "bytes": 18635,
+      "sha256": "9b37d96f5bc61dd3208359f256b2f144168147a5956f00fed5605e0a92615a13",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/REPORT.md",
+      "bytes": 13738,
+      "sha256": "3316b8b59ab49d48351b2b53a2a4da8637f719f2eba9b01247cceb4e0b8f5e45",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/helper532b2e.asm",
+      "bytes": 16647,
+      "sha256": "60ac0161f2640c2838a4b2ccd5bdc4fb2c9433f0bccfbe504c1688676bbbf41d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/slot5.asm",
+      "bytes": 37143,
+      "sha256": "1cc84d2361553d65b58e9b01094f24bb63698f5bcbc42576b68b5db1e464ee1d",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 8765,
+      "sha256": "58037d22d59c5fee8cb62ed127f30a42a8403745fc8d7bdc767bdc57d699e7d3",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/CONTRACT.json",
+      "bytes": 13006,
+      "sha256": "0d640496514f1c7bf7cbef8a77ea93cb3656a8a8424ebdb0fab93a57b4365c75",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/EVIDENCE.json",
+      "bytes": 29107,
+      "sha256": "dea52f5ecc6c684831fb02e8ee34ab95a8362e6c68e54088f7f8973b8ceace84",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/REPORT.md",
+      "bytes": 14688,
+      "sha256": "19e68843c34574898a5bb1c2b0a21abaef4d601b851ff7b63caa44e9fc9baebb",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/helper532e00.asm",
+      "bytes": 15459,
+      "sha256": "a5671fafc8422f9538d1c92a905e20aa7afe4d791d270882a2b6ff5a4119d914",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/owner_packed_getter.asm",
+      "bytes": 713,
+      "sha256": "8e78ea5b9106958913f07402a4feab40a6908211e7a12a021cbee69bf6a952b5",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/slot6.asm",
+      "bytes": 20201,
+      "sha256": "82ffbb21ab73607db5cd1482331ce0c45a6c7c7e7f41fbc362341bc8e845cac1",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4356,
+      "sha256": "8532ec9df31c8532d13eab9b410dffc893c78943ffffa13952b33b5db55c8e3b",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot7-caller-core-candidate-20261013/overlay/server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.RelationVectorBinding"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/CONTRACT.json",
+      "bytes": 4999,
+      "sha256": "288f7b558a6d61f805a4aa83e9f1347f5eac7a96a50fc45616e78ce010dda438",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/EVIDENCE.json",
+      "bytes": 31144,
+      "sha256": "9446311b114cf34f631ac159f3c7f7afb7ebf5ab0e8dcaeb4c20f80616cd880d",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/REPORT.md",
+      "bytes": 16634,
+      "sha256": "aa10e88c32485e4a5dbb4e2a063a732a7adcacea7e94680b19e827b3fc1ee898",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/entry_constructor.asm",
+      "bytes": 1467,
+      "sha256": "bd308d646f7cfd55ad3977c0386ac0c71f768c76f969252035726269abc0a3b9",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/entry_vector_iterator_helpers.asm",
+      "bytes": 1021,
+      "sha256": "363802e5af558b417682bac2ed84dc3e6350c522f927eb4b402d12c4034e9df2",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/entry_vector_iterators.asm",
+      "bytes": 4230,
+      "sha256": "4bee920d09204cb853b205e6642e84a53e361f73034acb3de14538fdfc2670ba",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/evaluator_wrappers.asm",
+      "bytes": 3212,
+      "sha256": "d0c2e1c406ce5a93bb070b28b8d3699988579492939d89b5428dbc2cfb9e3759",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/import_strcmp.asm",
+      "bytes": 361,
+      "sha256": "c0c8cf3d36b57992b401b7c3c8c6ede58bb77fcdeaabaf8170a2700919c27728",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/import_strcpy.asm",
+      "bytes": 361,
+      "sha256": "e9c34d282b47994c10bf194b272f5f5afea289b3097fb7aa6f34f37d0742895c",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/import_tree_erase.asm",
+      "bytes": 469,
+      "sha256": "2fd2fe711aaa1a15dd962a594bdc7fb649532904bdaa7131c0b16dfcd2c90e7b",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/lookup_wrappers.asm",
+      "bytes": 2493,
+      "sha256": "072b55cb2bd6c1085b8fe08936e366d3ca207f1fed0ae3f2192c917c254a4d75",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/name_hash.asm",
+      "bytes": 2529,
+      "sha256": "c855a3eeee918e0ec59e7d1f17326363a227d98a48c73d481c612d58aaa1b8ef",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_allocator_destroy.asm",
+      "bytes": 3219,
+      "sha256": "68ad56bb1d1ee40b0a7d413eb88d1b6bd9aa534b8b7f4c54e4cdbd752cc9f3d1",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_allocator_destroy_helpers.asm",
+      "bytes": 1807,
+      "sha256": "1b579985293f70e434478dfaa430d3ac644a62ee304bd96ffff9e34a6f9afa71",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_allocator_noop.asm",
+      "bytes": 402,
+      "sha256": "f950bd14237e7e9d1ba3067b6c825e4e62f8ed5bda8e4274cd8f09f4fc4e7531",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_children_destroy.asm",
+      "bytes": 3187,
+      "sha256": "f57c603d196efe690acc428f378b0c558b5641ae6c1cb246057571bf01537d10",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_comparator.asm",
+      "bytes": 887,
+      "sha256": "668232300603c80f8a35337dcc39c3193c9a0ba2cc1d7aafe10627a8e61ae8b3",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_find_end_erase.asm",
+      "bytes": 5939,
+      "sha256": "b273fddfcfca34dbc70cfb098e99e0223e16344d6f462ad3d1a439e78d2b2427",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_lower_bound_helpers.asm",
+      "bytes": 5906,
+      "sha256": "d5c511f3692e459241f3c7ac6ffa2c4cbdff603084889d16dc9fd4c22c613654",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_root.asm",
+      "bytes": 529,
+      "sha256": "a9a0dd29e78dda5c251ee03bb1a88d4750ba50cb3e90c422943b65c89de6e6a3",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/override_value_helpers.asm",
+      "bytes": 884,
+      "sha256": "71c50bd0e837746ed90b83b5cd9196f170069c188d42c4bf86cdcdaf6f6f2fa5",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_default_relation.asm",
+      "bytes": 598,
+      "sha256": "918d60b9621bc977d5eafb9906db1be6d1cb28d809d0237cac8e40402a5c7013",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_getters.asm",
+      "bytes": 1718,
+      "sha256": "634e2045c0e644aa55607de2c133d4624be9311098aebc9ffa839264c1125e97",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_index_children.asm",
+      "bytes": 883,
+      "sha256": "3efeedddcb65c5d845b075b7aca7dd2619560f9940e4df4d0b77df24c8166ba2",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_index_find.asm",
+      "bytes": 4682,
+      "sha256": "435eaef652f9e1b60ed64d516ac3fefbb5eac2133d8028c0eb484069ebda54ce",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_index_lower_bound_helpers.asm",
+      "bytes": 6205,
+      "sha256": "8c621b9f1dff5e48e6bb74e9eac5078ae2ab50cf478443a30265f464ad6b5ba9",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_index_root.asm",
+      "bytes": 529,
+      "sha256": "240b0ad9ea6dee36b9bec4833067ad44953c2ad52689888020a97e88866886cc",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_index_value_helpers.asm",
+      "bytes": 884,
+      "sha256": "f9e786754b05210c6da8654875311ba0009549babc216cacc92563a4aa4c5c8a",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_key_field.asm",
+      "bytes": 543,
+      "sha256": "ef4e024361414ca00474b6bf486929aef1e4143abb547d27f21f0e4562b50723",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_name_comparator.asm",
+      "bytes": 981,
+      "sha256": "992b62c104dca46effdd7c3da09fc4c5b5b2974c331dc3cbbc3f9d0feaa21086",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_pool_lookup.asm",
+      "bytes": 1587,
+      "sha256": "285502d030661ace3f65c192ba6622d98ad3e990198c3709d70b81bcb37d4a39",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/record_type_getter.asm",
+      "bytes": 543,
+      "sha256": "ef4e024361414ca00474b6bf486929aef1e4143abb547d27f21f0e4562b50723",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/relation_evaluator.asm",
+      "bytes": 6324,
+      "sha256": "45941803a1f2bea98896fd76e61995d230e395721fa3f3f46a195276b7b3eb57",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/relation_pair_key.asm",
+      "bytes": 2007,
+      "sha256": "5343f07422a1e026de171e63e3c49c1c5099d6104364dcb7db5b862e17c5a763",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/relation_record_lookup.asm",
+      "bytes": 3281,
+      "sha256": "af2082b551a82ba8a86601d95182502d6f73a4844fcb58bf18ba74f5423a2192",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/asm/slot7_relation.asm",
+      "bytes": 9678,
+      "sha256": "84f9da9b58bb7e9e42c90d2ac092ff9e90fa6be3442b5553a608237f29dd33a3",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot7-readiness-20261013/oracle/source_model.py",
+      "bytes": 5656,
+      "sha256": "af90192b4a66c0cab54fd72d072c2848a2266b21a0b327abb6e5cae57b91caa7",
+      "role": "independent_source_model"
+    },
+    {
+      "path": "gs-slot9-caller-core-candidate-20261013/overlay/server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+      "bytes": 3910,
+      "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6",
+      "role": "reviewed_component_api_and_source_identity",
+      "assembly_owner": "GsFoundation.Slot9AttributeCaller"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/CONTRACT.json",
+      "bytes": 2678,
+      "sha256": "4c30c576f079933ac2eed5adf2e4b021f89a6c6a8b07bdf4cf504b2ae7ab29ea",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/EVIDENCE.json",
+      "bytes": 23784,
+      "sha256": "32739972e852566ffeaae52d14af792a774813acc040810e1ef8f47131e7c944",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/REPORT.md",
+      "bytes": 10317,
+      "sha256": "68ac51bd52ae1934eae02a56aa0a8d92ecf4382f5354431d1db6ec377fe54cda",
+      "role": "original_source_contract"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 704,
+      "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/asm/indexed_helper.asm",
+      "bytes": 3969,
+      "sha256": "7bf79d72c4ee1d3ee89a52ed47623290abc460a46dad3fd5258be43f630e70a8",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 1501,
+      "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 558,
+      "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7",
+      "role": "original_machine_bytes"
+    },
+    {
+      "path": "gs-slot9-readiness-20261013/asm/slot9_caller.asm",
+      "bytes": 4722,
+      "sha256": "ed6768ae424da34ac039c210f9c6bbc1799b49f96f537d1208754fbbdbe0b30b",
+      "role": "original_machine_bytes"
+    }
+  ]
+}

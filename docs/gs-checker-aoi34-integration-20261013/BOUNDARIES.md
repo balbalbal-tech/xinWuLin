@@ -1,0 +1,11 @@
+# Scope and boundaries
+
+The new test entry constructs one persistent Recovered_CheckerComposition for each 448-byte borrowed checker. Its existing routing boundary is an observation-only wrapper around the existing New_Aoi34RoutingAdapter. That adapter invokes the existing Recovered_Aoi34Fanout, sharing the same raw reader and final direct sender. The terminal provider's whole-AOI method always throws an unexpected tripwire; successful output cannot be manufactured by a final whole-AOI stub.
+
+Every raw load is observed at its actual exact-width API call. Every direct send records the actual sender identity, signed link, packet bytes, original length and current full state. Every event observes all checker bytes, full arena-capacity bytes and logical record/pool/override state. The arena is never reconstructed between ticks. Guards around each borrowed checker detect out-of-slice writes.
+
+The entry observer pins the actual encoder span during one synchronous adapter call. Each AOI sender call measures first-byte address equality with that same live pinned span. It records the measured Boolean. Its finally block clears only observer bookkeeping, never checker, packet, arena or relation state. A successful adapter return is observed before the drain clears pending. Exceptions preserve the real committed prefix and do not synthesize a return event or rollback.
+
+The recovered scope is constructed KNpc, opcode 0x34 and constructor-owned null modifier34. Constructor ownership remains an explicit attestation. Unsupported virtual targets, changed table ownership, nonzero modifiers, sparse-memory faults and injected sender faults are NEW diagnostics/probes, not claims about original native exception behavior. Read tapes are deliberate test instrumentation and not a concurrency promise.
+
+The final DirectSender130b20 and raw source-memory access remain external. There is no socket, Host installation, original GS execution, CPU emulation, real-player delivery, GS-to-Unity bridge, NEW32/36 change, scheduler/cadence recovery, retry, ACK or generic native member-pointer execution. One tick invokes the original one slot; multi-tick fixtures exercise all ten slots without inventing an all-slots-per-tick algorithm.

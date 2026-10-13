@@ -1,0 +1,150 @@
+{
+  "result": "PASS",
+  "route": "standard offline dotnet restore/build and input-only executable, no production algorithm changes",
+  "project": "tests/GsCheckerAoi34Integration/GsCheckerAoi34Integration.csproj",
+  "dependency_manifest_sha256": "b6fd96d482eae7c1344abe5d3d995fb21007a6711e72cd634965a8d51532ef96",
+  "oracle_freeze_sha256": "38f07ff20c97afb1e5b8f8aa0ac9ac7dc4a0d04623d114d50215cc78074557a7",
+  "sdk_sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "third_party_packages": 0,
+  "assets": [
+    {
+      "path": "runtime/gs-foundation/aoi34-fanout/obj/module/project.assets.json",
+      "sha256": "7417f0a557faff0f484ecb092f9dc7397ab604105fc6d6c8c4f01bbb8c994a86",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/attribute-packets/obj/module/project.assets.json",
+      "sha256": "4ab3d52e8a0176f5324598f6abf57e540c59e420979c3fd803c9937a5c6ba92a",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/checker-drain/obj/module/project.assets.json",
+      "sha256": "869d93b4e3794f156b3ff7ef12a3980c6d1d3cff2fde1211ce71ea78a1d4f3b6",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/checker-routing/obj/module/project.assets.json",
+      "sha256": "ec3aad727cb6cfc7626d75d9111d9979f9bad2648a174cc51fb19e7b3d4bcd18",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/project.assets.json",
+      "sha256": "cd4727cf0d7092d6a19e87a19a05bd7fc805c15bfb681bcd8bf24c1156b2ec76",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/inplace-callers/obj/module/project.assets.json",
+      "sha256": "bc98afb3d8165b4e5ae3e72b47365f9ff40b46e4e82dc0f63df216e91cd32cb6",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/relation-binding/obj/module/project.assets.json",
+      "sha256": "7fb6e10bb8b6b02e9768426f9cad1a7f88d7f9192d4c744e5444e07086e1d004",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/project.assets.json",
+      "sha256": "6aeb6da1e1aaf3785ae8865f7ef4ab03fc3cfdb8431820458cf2f9bdb93821ca",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/slot0-caller/obj/module/project.assets.json",
+      "sha256": "6f7af16400eaa828e33e3f6df21ad4908bbcda5c531b04a5baff4f9ae681723f",
+      "packages": 0
+    },
+    {
+      "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/project.assets.json",
+      "sha256": "757fd40b917a3e36cc7dd4a7d769c7cb8ecf52053d6b05428f695d6b0dce3cbe",
+      "packages": 0
+    },
+    {
+      "path": "server/GS/CheckerComposition/obj/project.assets.json",
+      "sha256": "230fdcdc7c3b3cddee4d3543be051254fb67843218917e41163c263db8b9285f",
+      "packages": 0
+    },
+    {
+      "path": "tests/GsCheckerAoi34Integration/obj/project.assets.json",
+      "sha256": "c05c0b2e2ad80390fea7415afa15dc031d6fd682c5973fc3053cf59a6fc6719f",
+      "packages": 0
+    }
+  ],
+  "commands": [
+    {
+      "label": "restore",
+      "args": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "restore",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/repository/tests/GsCheckerAoi34Integration/GsCheckerAoi34Integration.csproj",
+        "--configfile",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/offline.NuGet.Config",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "build",
+      "args": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "build",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/repository/tests/GsCheckerAoi34Integration/GsCheckerAoi34Integration.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "-p:UseSharedCompilation=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "actual-source",
+      "args": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsCheckerAoi34Integration.dll",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/repository/docs/gs-checker-aoi34-integration-20261013/oracle/source.inputs.jsonl.gz",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/source.actual.jsonl.gz",
+        "02bfcbb261554c1bdc4d80b443d8f2362911ec38c85f9289e9959df21e4c8430"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "actual-instrumentation",
+      "args": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsCheckerAoi34Integration.dll",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/repository/docs/gs-checker-aoi34-integration-20261013/oracle/instrumentation.inputs.jsonl.gz",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/instrumentation.actual.jsonl.gz",
+        "100ef12cf73137e9f311e225ecff1bffa0c9a2d259f38f5b5566ad4927faedf5"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "compare",
+      "args": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/repository/docs/gs-checker-aoi34-integration-20261013/oracle/verify_oracle.py",
+        "--fixtures-only",
+        "--actual-source",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/source.actual.jsonl.gz",
+        "--actual-instrumentation",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/instrumentation.actual.jsonl.gz"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "ownership",
+      "args": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/repository/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsCheckerAoi34Integration.dll",
+        "--identity",
+        "/tmp/jianxia-network-integration/aoi-implementation/portable-recheck/positive/assembly-type-ownership.json"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

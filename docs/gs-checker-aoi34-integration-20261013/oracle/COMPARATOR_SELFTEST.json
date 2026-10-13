@@ -1,0 +1,17 @@
+{
+  "status": "PASS_SYNTHETIC_CONTROLS_ONLY",
+  "controls": {
+    "healthy_synthetic_control": "PASS",
+    "empty": "REJECTED",
+    "truncated_rows": "REJECTED",
+    "extra": "REJECTED",
+    "duplicate": "REJECTED",
+    "reordered": "REJECTED",
+    "changed_full_state": "REJECTED",
+    "boolean_not_integer": "REJECTED",
+    "truncated_json": "REJECTED",
+    "empty_row": "REJECTED",
+    "missing": "REJECTED"
+  },
+  "production_actual_tested": false
+}

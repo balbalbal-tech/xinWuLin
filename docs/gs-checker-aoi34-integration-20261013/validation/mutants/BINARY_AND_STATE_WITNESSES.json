@@ -1,0 +1,94 @@
+[
+  {
+    "mutant": "bypass_real_aoi",
+    "module_binary": "mutants/bypass_real_aoi/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "module_binary_sha256": "b08ddccfcc23981e2b33fc37a016f4922d8721aca0757437a0bf56a5733a9241",
+    "harness_binary_sha256": "5602c9e13c777185c4df34925649f36531b5ef4255cf81c93c7f94dfa381faea",
+    "actual_sha256": "c113d91e11835bdc18d15f1b1e77d2c8dd78426f6f2f9ae91b9d4ceefd06ef28",
+    "state_changes": []
+  },
+  {
+    "mutant": "wrong_advanced_slot_route",
+    "module_binary": "mutants/wrong_advanced_slot_route/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+    "module_binary_sha256": "dd4c4e9fe73181f7f0c6b1e2b1c89dabd7d4507679dd3b9b10a9903ab2f307b4",
+    "harness_binary_sha256": "898d41a7e7a9ed5facc629e7ea52da37910cb20d156ed76af1acd6fa5c1ee128",
+    "actual_sha256": "9fb32565485173c5aaac0439ba8401014d2c77f1b1dfbc848f51e05e0556586e",
+    "state_changes": []
+  },
+  {
+    "mutant": "clone_each_recipient",
+    "module_binary": "mutants/clone_each_recipient/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "module_binary_sha256": "68829b0ec90e87421c3dc00b73f84e85d1ec0e17e44aa67ed7b3ac58cd1842e3",
+    "harness_binary_sha256": "a657dd29fa937c4476782ddb08f84e327c1cc54d13c8fabbd97d2af9586785fd",
+    "actual_sha256": "15d949986857570da73b5ecb368e951cff13fb7b5c7b1d3e2adea8bfd5118b79",
+    "state_changes": []
+  },
+  {
+    "mutant": "reset_budget_each_region",
+    "module_binary": "mutants/reset_budget_each_region/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "module_binary_sha256": "01c63a993e9f6d5299580c5e3de9572153c7d05e379a0db51f66ec72a8215928",
+    "harness_binary_sha256": "e7ced898745c93ee22170c2edc69545a7d57ad64ab7d76da0be88aba9d1a7cf2",
+    "actual_sha256": "912951e45866577f1e22377ab409f8d036c010358d2aa91084d384196021f77b",
+    "state_changes": []
+  },
+  {
+    "mutant": "reset_budget_second_list",
+    "module_binary": "mutants/reset_budget_second_list/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "module_binary_sha256": "44cfc16c2d056d06eaaf0fec47fdbb0e6b996d24fbaae958bbcc160b08f8326b",
+    "harness_binary_sha256": "e735331a5208cd8702030cce810a9fc9627ce68fd5dc203d63794fa199997450",
+    "actual_sha256": "912951e45866577f1e22377ab409f8d036c010358d2aa91084d384196021f77b",
+    "state_changes": []
+  },
+  {
+    "mutant": "filtered_body_free_budget",
+    "module_binary": "mutants/filtered_body_free_budget/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "module_binary_sha256": "a629b04e5a960801075c512a20abe40666c5dc0c05bdd9c9ea7d5baa87e5caf1",
+    "harness_binary_sha256": "f66c1efcce4dddd98132b54135de9197a0c917375914b4c30e70b81a37b1b2c0",
+    "actual_sha256": "f1c5cea200e38f49506aa6c5c801fc40938f60014fa7ed0f5243beefd62d5bfb",
+    "state_changes": []
+  },
+  {
+    "mutant": "skip_heads_at_zero_budget",
+    "module_binary": "mutants/skip_heads_at_zero_budget/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "module_binary_sha256": "adf8c450103f4761d555769b061636ffde5c2d4dd288943995caa223cca6a92e",
+    "harness_binary_sha256": "986ebaecb9c684d98dc1a843144d19a97ca1b01aaa1f3ff9a6cc763a17fc71cb",
+    "actual_sha256": "655c1d802308e1712b0974b7df384079c6ea339b03b624961371d1d6c799526e",
+    "state_changes": []
+  },
+  {
+    "mutant": "miss_recipient_link_reread",
+    "module_binary": "mutants/miss_recipient_link_reread/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.Aoi34Fanout.dll",
+    "module_binary_sha256": "d40805c34b211f06f737e5a8fb6a16eef43ff138e68908af27592a896e408c61",
+    "harness_binary_sha256": "63696f98646f1978992cf817fd76e66b2a01f62ea69ab8f94d1806c341d72f8e",
+    "actual_sha256": "e1ee323edc5eafce71a375f7f9bb6c1b1236ade8edf6b1a312b1b4da903d0b68",
+    "state_changes": []
+  },
+  {
+    "mutant": "clear_pending_in_finally",
+    "module_binary": "mutants/clear_pending_in_finally/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+    "module_binary_sha256": "8c7cce2f39f3763c553b2e5a682ee9393a2a1750fee06effac273ae7ac32ede3",
+    "harness_binary_sha256": "af2ad681b73e1cb65fcaa9ab79013eeca21c4908f770e2645e7fb779e81b1a33",
+    "actual_sha256": "ac27401810925c9df0919dd0c1d0ba3726861287cc304128ee3d4a9d7f893c37",
+    "state_changes": [
+      {
+        "step": 0,
+        "checker": "A",
+        "changed_offsets": [
+          "0x1bc"
+        ],
+        "baseline_pending": 3,
+        "mutant_pending": 0,
+        "baseline_slot": 1,
+        "mutant_slot": 1
+      }
+    ]
+  },
+  {
+    "mutant": "defer_immediate88",
+    "module_binary": "mutants/defer_immediate88/tests/GsCheckerAoi34Integration/bin/Release/net8.0/GsFoundation.CheckerComposition.dll",
+    "module_binary_sha256": "0c99f77bdd6c83afdd45121c92c21abc06b379debc0232df94b6398444dbe6df",
+    "harness_binary_sha256": "c29f612aea042846f77cf54969e90e388ee144af9926f032c1d6efffdcd39061",
+    "actual_sha256": "5e2695884f3caec1fa6fb0b47dec08d64a154df79682d0e98e6bc479da6593d7",
+    "state_changes": []
+  }
+]

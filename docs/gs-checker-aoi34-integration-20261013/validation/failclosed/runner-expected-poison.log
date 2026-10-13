@@ -1,0 +1,4 @@
+System.InvalidOperationException: expected data prohibited in actual input
+   at Program.Require(Boolean value, String message) in /tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/Program.cs:line 26
+   at Program.Recorder..ctor(JsonElement input) in /tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/Program.cs:line 73
+   at Program.Main(String[] args) in /tmp/jianxia-network-integration/aoi-implementation/positive/repository/tests/GsCheckerAoi34Integration/Program.cs:line 285

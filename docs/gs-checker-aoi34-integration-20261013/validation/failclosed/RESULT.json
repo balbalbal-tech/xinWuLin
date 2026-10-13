@@ -1,0 +1,139 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "verify-missing-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "standard-preflight-missing-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "verify-corrupt-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "standard-preflight-corrupt-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "verify-truncated-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "standard-preflight-truncated-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "verify-empty-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "standard-preflight-empty-input",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "verify-missing-expected",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "standard-preflight-missing-expected",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "verify-corrupt-expected",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "standard-preflight-corrupt-expected",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "runner-empty",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "runner-duplicate",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "runner-expected-poison",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "runner-wrong-hash",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "runner-missing",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "runner-truncated-hash-valid",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "comparator-empty",
+      "rejected": true,
+      "reason": "row count mismatch"
+    },
+    {
+      "name": "comparator-missing-row",
+      "rejected": true,
+      "reason": "row count mismatch"
+    },
+    {
+      "name": "comparator-extra-row",
+      "rejected": true,
+      "reason": "row count mismatch"
+    },
+    {
+      "name": "comparator-duplicate-row",
+      "rejected": true,
+      "reason": "every_nonzero_slot_routes_pending_to_self: $.id: every_nonzero_slot_routes_pending_to_self != all10_three_cycles_real_aoi"
+    },
+    {
+      "name": "comparator-reordered",
+      "rejected": true,
+      "reason": "all10_three_cycles_real_aoi: $.id: all10_three_cycles_real_aoi != every_nonzero_slot_routes_pending_to_self"
+    },
+    {
+      "name": "comparator-changed-state",
+      "rejected": true,
+      "reason": "all10_three_cycles_real_aoi: $.steps[0].after.checkers.A: 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb802 != 00"
+    },
+    {
+      "name": "comparator-wrong-type",
+      "rejected": true,
+      "reason": "all10_three_cycles_real_aoi: $.steps[0].index: type int != bool"
+    },
+    {
+      "name": "comparator-extra-field",
+      "rejected": true,
+      "reason": "all10_three_cycles_real_aoi: $: keys differ"
+    },
+    {
+      "name": "comparator-missing-file",
+      "rejected": true
+    }
+  ]
+}

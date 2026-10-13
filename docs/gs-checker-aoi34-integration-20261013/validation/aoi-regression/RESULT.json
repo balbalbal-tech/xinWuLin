@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "production_unchanged": true,
+  "commands": [
+    {
+      "label": "restore",
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "restore",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/repository/tests/GsAoi34Fanout/GsAoi34Fanout.csproj",
+        "--configfile",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/offline.NuGet.Config",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "build",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/repository/tests/GsAoi34Fanout/GsAoi34Fanout.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "-p:UseSharedCompilation=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "actual",
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/repository/runtime/gs-foundation/aoi34-fanout/bin/test/Release/net8.0/GsAoi34Fanout.dll",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/repository/docs/gs-aoi34-fanout-20261013/source/INPUTS.json",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/actual.json",
+        "f609e2100216c167995c212297bfea3ab375be348e1543ce4bebb688d635488c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "compare",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/repository/docs/gs-aoi34-fanout-20261013/source/compare_actual.py",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/actual.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "new-guards",
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-integration/aoi-implementation/aoi-regression/repository/runtime/gs-foundation/aoi34-fanout/bin/test/Release/net8.0/GsAoi34Fanout.dll",
+        "--self-test"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

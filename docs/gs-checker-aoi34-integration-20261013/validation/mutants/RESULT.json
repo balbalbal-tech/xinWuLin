@@ -1,0 +1,235 @@
+{
+  "result": "PASS",
+  "mutants": [
+    {
+      "mutant": "bypass_real_aoi",
+      "case": "all10_three_cycles_real_aoi",
+      "source": "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "original_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "mutant_sha256": "d9b959aec59f355f3765a06415a8ea9ed16265477b870cbe72ce3c1d1b5fa2e3",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events: length 503 != 42",
+      "killed": true
+    },
+    {
+      "mutant": "wrong_advanced_slot_route",
+      "case": "all10_three_cycles_real_aoi",
+      "source": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "original_sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+      "mutant_sha256": "ccc922e727ff94481de8e916d02c118ccca7a54d3a59a7356a7a06e1a385a895",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events: length 503 != 60",
+      "killed": true
+    },
+    {
+      "mutant": "clone_each_recipient",
+      "case": "aoi_self_identity_and_secondary_gates",
+      "source": "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "original_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "mutant_sha256": "f78c9fe353d9437300537ce00a20b95f1999b3852290f5b8a66dffba409e4419",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events[104].same_aoi_backing: True != False",
+      "killed": true
+    },
+    {
+      "mutant": "reset_budget_each_region",
+      "case": "budget100_filtered_body_prefix_later_heads",
+      "source": "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "original_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "mutant_sha256": "74363ab265624df3ed3a2aa0e49a79ca2a0e18396fea88b791f19dc62a9d89bf",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events: length 2206 != 2531",
+      "killed": true
+    },
+    {
+      "mutant": "reset_budget_second_list",
+      "case": "budget100_filtered_body_prefix_later_heads",
+      "source": "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "original_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "mutant_sha256": "fbff2189d5acc1ec0eaf7978679e770fba9c148890645fb3c76fe6d9c833ee56",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events: length 2206 != 2531",
+      "killed": true
+    },
+    {
+      "mutant": "filtered_body_free_budget",
+      "case": "budget100_filtered_body_prefix_later_heads",
+      "source": "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "original_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "mutant_sha256": "6bd3c96b3e5cf0343f4bfebc241b837b8f0b2b073f1a34e3cd5f6895c5641e84",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events: length 2206 != 2238",
+      "killed": true
+    },
+    {
+      "mutant": "skip_heads_at_zero_budget",
+      "case": "budget100_filtered_body_prefix_later_heads",
+      "source": "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "original_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "mutant_sha256": "72c217ac3b8404a2afc17593a337561582c7990775d471704983dbba9424bb43",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events: length 2206 != 2198",
+      "killed": true
+    },
+    {
+      "mutant": "miss_recipient_link_reread",
+      "case": "aoi_self_identity_and_secondary_gates",
+      "source": "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+      "original_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+      "mutant_sha256": "dbd43f7cfb0eb51ef001db9e50c69e67509e42cc9eb37e5baa66f212f2f49615",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events: length 322 != 318",
+      "killed": true
+    },
+    {
+      "mutant": "clear_pending_in_finally",
+      "case": "NEW_nonnull_modifier_retains_sent_prefix",
+      "source": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "original_sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+      "mutant_sha256": "c7eb29f275d8b798acb6042da85519eaa22e0c0dd5fb84a37637bca43212f0fb",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].after.checkers.A: 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb802 != 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb802",
+      "killed": true
+    },
+    {
+      "mutant": "defer_immediate88",
+      "case": "slot7_direct88_then_self34_then_aoi",
+      "source": "server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "original_sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6",
+      "mutant_sha256": "a81c37cc9d400f3d62b59790f6fdb0c1a5ce00d155b5a8790dfcaa7efd4b7c5e",
+      "commands": [
+        {
+          "label": "restore",
+          "exit_code": 0
+        },
+        {
+          "label": "build",
+          "exit_code": 0
+        },
+        {
+          "label": "actual",
+          "exit_code": 0
+        }
+      ],
+      "semantic_mismatch": "$.steps[0].events[45]: keys differ",
+      "killed": true
+    }
+  ]
+}

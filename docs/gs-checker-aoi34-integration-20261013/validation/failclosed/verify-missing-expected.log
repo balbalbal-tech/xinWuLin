@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/jianxia-network-integration/aoi-implementation/failclosed/missing-expected/oracle/verify_oracle.py", line 104, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/jianxia-network-integration/aoi-implementation/failclosed/missing-expected/oracle/verify_oracle.py", line 85, in main
+    for r in freeze['files']:check(H,r)
+                             ^^^^^^^^^^
+  File "/tmp/jianxia-network-integration/aoi-implementation/failclosed/missing-expected/oracle/verify_oracle.py", line 15, in check
+    p=root/r['path'];assert p.is_file(),f'missing {p}'
+                            ^^^^^^^^^^^
+AssertionError: missing /tmp/jianxia-network-integration/aoi-implementation/failclosed/missing-expected/oracle/source.expected.jsonl.gz

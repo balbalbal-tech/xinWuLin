@@ -1,0 +1,226 @@
+{
+  "schema": "checker-aoi-integration-freeze-v1",
+  "status": "FROZEN_SOURCE_FIRST_PRE_ACTUAL",
+  "frozen_at_utc": "2026-10-13T21:21:14Z",
+  "revision": 1,
+  "existing_reviewed_production_read_for_api": true,
+  "new_integration_production_read": false,
+  "new_integration_actual_read": false,
+  "sdk_used": false,
+  "original_elf_executed_or_cpu_emulated": false,
+  "expected_source": "original static evidence plus pinned independent source specs; no actual result input",
+  "files": [
+    {
+      "path": "CASE_INDEX.json",
+      "bytes": 6868,
+      "sha256": "dfe0c7fe3a602c16227251c7134182d18e621836d69cbfc2d93eba4e32c0d49c"
+    },
+    {
+      "path": "COMPARATOR_SELFTEST.json",
+      "bytes": 454,
+      "sha256": "9a4c54384a37c4e9297ad02ac3910dc23fd404bce4ff3f8293b27986f5c59a5a"
+    },
+    {
+      "path": "CONTRACT.md",
+      "bytes": 7797,
+      "sha256": "c03fac60f95527682f00e591c6e4013ba58ca81ab2715a132b1e7eac7bcacda6"
+    },
+    {
+      "path": "FORMAT.md",
+      "bytes": 6189,
+      "sha256": "3705a77ed02433538e5f8c5987e6e5c1fabbe7362dfdcc801788c1714f3a3f15"
+    },
+    {
+      "path": "GENERATION.json",
+      "bytes": 1047,
+      "sha256": "9ac5d3daa483a6819b3a970b363fe04d47dadddcecbdc793aac81cf17447375f"
+    },
+    {
+      "path": "PORTABLE_SOURCES.json",
+      "bytes": 3441,
+      "sha256": "ca649a66f952995a87d689726fa1b9100031410ff3f95745818f5fb901f3ece2"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4718,
+      "sha256": "b3022664282efdac180f5c00eff45399a9195bcac852b0cb8f1dbbacde966f4e"
+    },
+    {
+      "path": "SCOPE_GOLDENS.json",
+      "bytes": 522,
+      "sha256": "aff7358e5afe75f50adffe21e85072f217b13e1bd0230d60ba648b77a2610a0c"
+    },
+    {
+      "path": "SOURCE_CROSSCHECK.json",
+      "bytes": 200,
+      "sha256": "c3d42a0cf52baf404321b9045857fdf00f1cabb3575ed640573b6b4b05ae928e"
+    },
+    {
+      "path": "SOURCE_IDENTITY.json",
+      "bytes": 70896,
+      "sha256": "5901ab7a7780065274ca0f5f1e906f9342861f218a5900e5f6d714c0a23b3eaa"
+    },
+    {
+      "path": "build_inputs.py",
+      "bytes": 8955,
+      "sha256": "cd41dc47bd0dd97ba3fe899afeb24f8fa7762f5933ad70cc28ecc1b53e706b41"
+    },
+    {
+      "path": "check_golden_scope.py",
+      "bytes": 2886,
+      "sha256": "71197e0c3c025fd25e170bbb8852f65dd2bd9a62cb19d35396556fdbb80790bb"
+    },
+    {
+      "path": "crosscheck_source.py",
+      "bytes": 3173,
+      "sha256": "9b1f58d82c0f09f9b3a808891b94ecf210d3c5aad9b7850e2ca520f5b84a338b"
+    },
+    {
+      "path": "freeze_oracle.py",
+      "bytes": 1441,
+      "sha256": "c2b191f535baeb692d26b9e3db7318676f404fcca1d4c089b9da134565e0bd47"
+    },
+    {
+      "path": "freeze_sources.py",
+      "bytes": 3941,
+      "sha256": "df28e61b04378ba3db4649b4871e1e20195b8782ed73d7aeca8d1be69f6172c6"
+    },
+    {
+      "path": "generate_expected.py",
+      "bytes": 1976,
+      "sha256": "e73983d42968bb9571d80ca654eaad2695d000cd8b69490dcc640c7673573643"
+    },
+    {
+      "path": "instrumentation.expected.jsonl.gz",
+      "bytes": 91158,
+      "sha256": "9e9c61bfe9f6ac3a28d60fcbd7d736b99676c96f288514a61894b4f6cd13c900",
+      "raw_bytes": 8188695,
+      "raw_sha256": "db01e724c0521be318b849df691398d4a74510847c8123f05b917f51a1fbe761",
+      "rows": 12
+    },
+    {
+      "path": "instrumentation.inputs.jsonl.gz",
+      "bytes": 8927,
+      "sha256": "100ef12cf73137e9f311e225ecff1bffa0c9a2d259f38f5b5566ad4927faedf5",
+      "raw_bytes": 175236,
+      "raw_sha256": "32d6eda19c481ec59e35d975ef88edac9ec23c7c019a4d48b76114ab64f6cc5b",
+      "rows": 12
+    },
+    {
+      "path": "integration_spec.py",
+      "bytes": 5044,
+      "sha256": "1af7c23dd0745478f33385f016e284f1fa1d255b715185ecea8c9b891b13ba37"
+    },
+    {
+      "path": "selftest_comparator.py",
+      "bytes": 2212,
+      "sha256": "0ae3662ba258e8de97f0ffcae9ee0fe579bb278187e578482352207d18c3686d"
+    },
+    {
+      "path": "source-root/gs-aoi-modifier-readiness-20261013/EXPECTED_RAW_TRACES.json",
+      "bytes": 428411,
+      "sha256": "9a9b0d343251809d37cb154df4f49e39683acde6d0deb6aa56fff3051af3d9c7"
+    },
+    {
+      "path": "source-root/gs-aoi-modifier-readiness-20261013/INPUTS.json",
+      "bytes": 93723,
+      "sha256": "f609e2100216c167995c212297bfea3ab375be348e1543ce4bebb688d635488c"
+    },
+    {
+      "path": "source-root/gs-byte-count-helper-review-20261013/SOURCE_CONTRACT.json",
+      "bytes": 8642,
+      "sha256": "737266491b548a35a9e4b10458a5057ec2e9eb62121833485929b7a1b43e094e"
+    },
+    {
+      "path": "source-root/gs-checker-composition-oracle-20261013/build_fixtures.py",
+      "bytes": 15590,
+      "sha256": "520cd7833986d35a21f511018729fcf1ab9613b73fe4ef5820dcc9d580a6fa9e"
+    },
+    {
+      "path": "source-root/gs-checker-composition-oracle-20261013/source_model.py",
+      "bytes": 15704,
+      "sha256": "8fb4686751ebaca1b08648e519aeebf4ba2d1ace93888c2f68f300f93329dbcd"
+    },
+    {
+      "path": "source-root/gs-checker-routing-readiness-20261013/spec_oracle.py",
+      "bytes": 9114,
+      "sha256": "0b04b505383f6a090960280793d53b0454bab8f6223c7d31db90c5d9ff3bf452"
+    },
+    {
+      "path": "source-root/gs-relation-vector-binding-review-20261013/oracle/reset-source-contract.json",
+      "bytes": 11676,
+      "sha256": "12be157aef5d5f6a87e4f7dc79716ab5031524f8f396cc076a02e13d0b0dec4b"
+    },
+    {
+      "path": "source-root/gs-relation-vector-binding-review-20261013/oracle/source_binding_model.py",
+      "bytes": 5782,
+      "sha256": "03567946e7e04056c8f19b340b95af40a304146b4ac6fddea76f509bb9a59a0c"
+    },
+    {
+      "path": "source-root/gs-slot0-readiness-20261013/spec_oracle.py",
+      "bytes": 7114,
+      "sha256": "1b0931346abd3bbcccc9f84097d6471fc99db4107e1a93e3f2bef1d689e0d2c3"
+    },
+    {
+      "path": "source-root/gs-slot1-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 17307,
+      "sha256": "a81fe23525d4af57b935e40a852af47da4e5cc36cd75b10f82e945dc6498d5ab"
+    },
+    {
+      "path": "source-root/gs-slot2-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4129,
+      "sha256": "2a5a416d26ffaefd4fe6540bc8cc5411c5d63a4673d1052ea0d93ccb2d7a4908"
+    },
+    {
+      "path": "source-root/gs-slot3-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4357,
+      "sha256": "20498eee139072fbd44deb5fa1622373e421a1f71e88c29d7e75a212d58eaf72"
+    },
+    {
+      "path": "source-root/gs-slot4-readiness-20261013/oracle/RESET_SPEC.json",
+      "bytes": 10566,
+      "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+    },
+    {
+      "path": "source-root/gs-slot4-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4122,
+      "sha256": "cbeb9be5ded082ccd6de9093334d1e42557bcd7ddc9ab682d61eb12e0f8a4c10"
+    },
+    {
+      "path": "source-root/gs-slot5-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 8765,
+      "sha256": "58037d22d59c5fee8cb62ed127f30a42a8403745fc8d7bdc767bdc57d699e7d3"
+    },
+    {
+      "path": "source-root/gs-slot6-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4356,
+      "sha256": "8532ec9df31c8532d13eab9b410dffc893c78943ffffa13952b33b5db55c8e3b"
+    },
+    {
+      "path": "source-root/gs-slot7-readiness-20261013/oracle/source_model.py",
+      "bytes": 5656,
+      "sha256": "af90192b4a66c0cab54fd72d072c2848a2266b21a0b327abb6e5cae57b91caa7"
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 289172,
+      "sha256": "ccb81c784f18734e0a51b3f530fecf158c0d1cf34ef0306ae270ef3405a53af5",
+      "raw_bytes": 26767009,
+      "raw_sha256": "3b5e926957468997547b1f28fd2524352ad62b640d183d8c098dceb9c1adcb3d",
+      "rows": 15
+    },
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 11331,
+      "sha256": "02bfcbb261554c1bdc4d80b443d8f2362911ec38c85f9289e9959df21e4c8430",
+      "raw_bytes": 235578,
+      "raw_sha256": "1fd55f864e3e6d99e3a04370ea63b1a933d17bb55b044d2aefc722a92a3cbaeb",
+      "rows": 15
+    },
+    {
+      "path": "verify_oracle.py",
+      "bytes": 5869,
+      "sha256": "86e0c6502befafe16d5918bfa96620ecc176557105c2643b42ff0de3ad835736"
+    }
+  ]
+}

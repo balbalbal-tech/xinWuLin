@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/jianxia-network-integration/aoi-implementation/failclosed/truncated-input/oracle/verify_oracle.py", line 104, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/jianxia-network-integration/aoi-implementation/failclosed/truncated-input/oracle/verify_oracle.py", line 85, in main
+    for r in freeze['files']:check(H,r)
+                             ^^^^^^^^^^
+  File "/tmp/jianxia-network-integration/aoi-implementation/failclosed/truncated-input/oracle/verify_oracle.py", line 16, in check
+    assert digest(p)==(r['bytes'],r['sha256']),f'identity changed {p}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: identity changed /tmp/jianxia-network-integration/aoi-implementation/failclosed/truncated-input/oracle/source.inputs.jsonl.gz
