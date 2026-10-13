@@ -57,6 +57,9 @@ try
     var travel=await Ready("city");
     var legacy=await wire.Ask<CombatTestReply>(CombatTestOp.StateRequest,new CombatTestStateRequest{RequestId="legacy"},CombatTestOp.Reply);
     Check(!legacy.SkillsDetached&&!JsonDocument.Parse(WireJson.Encode(legacy)).RootElement.TryGetProperty("skillsDetached",out _),"legacy_marker_omitted_before_query");
+    Check(legacy.WorldSync is null && !JsonDocument.Parse(WireJson.Encode(legacy)).RootElement.TryGetProperty("worldSync",out _),"world_legacy_metadata_omitted");
+    var premature=await wire.Ask<CombatTestReply>(CombatTestOp.StateRequest,new CombatTestStateRequest{RequestId="premature_world",WorldSync=new()},CombatTestOp.Reply);
+    Check(!premature.Accepted&&premature.WorldSync is null&&premature.Code=="combat_test_world_sync_request_invalid","world_requires_skill_detachment");
     var wrong=await wire.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,new CombatTestSkillSyncRequest{RequestId="wrong",CatalogSha256=new string('0',64)},CombatTestSkillSyncOp.Reply);
     Check(!wrong.Accepted&&wrong.CharacterId==0&&wrong.Data.Length==0&&wrong.Code=="combat_test_skill_catalog_mismatch","catalog_failure_actor_free");
     var query=new CombatTestSkillSyncRequest{RequestId="first",CatalogSha256=CombatTestCatalog.Sha256};
@@ -64,6 +67,31 @@ try
     Check(first is{Accepted:true,Saved:true,Revision:1,Count:0,Mode:"snapshot",BaseRevision:0}&&first.BaseHash==""&&CombatTestSkillSyncCodec.IsSession(first.SkillSession),"one_empty_snapshot_negotiates_revision_one");
     var detached=await wire.Ask<CombatTestReply>(CombatTestOp.StateRequest,new CombatTestStateRequest{RequestId="detached"},CombatTestOp.Reply);
     Check(detached.SkillsDetached&&detached.State is{SkillPage:0,SkillPageCount:1,LearnedSkillCount:0}&&detached.State.Skills.Count==0,"world_explicit_detached_shape");
+    async Task<CombatTestReply> World(string id,CombatTestWorldSyncRequest? cursor=null) =>
+        await wire.Ask<CombatTestReply>(CombatTestOp.StateRequest,new CombatTestStateRequest{RequestId=id,WorldSync=cursor??new()},CombatTestOp.Reply);
+    CombatTestWorldSyncRequest Cursor(CombatTestReply reply) => new(){KnownCombatEpoch=reply.State!.Combat?.Epoch??"",
+        InventoryHash=reply.WorldSync!.Inventory.Hash,MonsterHash=reply.WorldSync.Monsters.Hash};
+    var initialWorld=await World("world_initial");
+    Check(initialWorld is{Accepted:true,Saved:true}&&initialWorld.WorldSync is{Inventory.Mode:"snapshot",Monsters.Mode:"snapshot"},"world_first_full_snapshot");
+    var cityCursor=Cursor(initialWorld);
+    var idleWorld=await World("world_idle",cityCursor);
+    Check(idleWorld.WorldSync is{Inventory.Mode:"unchanged",Monsters.Mode:"unchanged"}&&idleWorld.State!.Items.Count==0,"world_town_idle_both_unchanged");
+    var unknownWorld=await World("world_unknown",cityCursor with{Version=2});
+    Check(!unknownWorld.Accepted&&unknownWorld.WorldSync is null&&unknownWorld.Code=="combat_test_world_sync_request_invalid","world_unknown_version_refused_full");
+    var badHash=await World("world_bad_hash",cityCursor with{InventoryHash="not-a-hash"});
+    Check(!badHash.Accepted&&badHash.WorldSync is null,"world_malformed_hash_refused");
+    // Handle recursively rejects duplicate JSON keys before ID/auth dispatch;
+    // strict DTO decoding separately rejects unknown members and numeric strings.
+    foreach(var malformed in new[]{
+        ("duplicate_version", "{\"version\":1,\"version\":1}", "duplicate_json_key"),
+        ("duplicate_hash", "{\"inventoryHash\":\"\",\"inventoryHash\":\"\"}", "duplicate_json_key"),
+        ("unknown_member", "{\"version\":1,\"extra\":0}", "malformed_payload"),
+        ("numeric_string", "{\"version\":\"1\"}", "malformed_payload")})
+    {
+        string raw="{\"version\":1,\"requestId\":\"world_shape_"+malformed.Item1+"\",\"skillPage\":0,\"worldSync\":"+malformed.Item2+"}";
+        var refusal=await wire.AskRawResult(CombatTestOp.StateRequest,raw);
+        Check(!refusal.Success&&refusal.Error==malformed.Item3,"world_strict_transport_"+malformed.Item1);
+    }
     int actionSequence=0;CombatTestActionRequest? lastAction=null;
     async Task<CombatTestReply> Act(string action,bool shouldSave=true)
     {
@@ -86,6 +114,7 @@ try
     int mark=wire.Frames.Count;
     var failed=await Act("learn-all-skills",false);
     Check(!failed.Accepted&&!failed.Saved&&wire.Frames.Skip(mark).All(p=>p.Opcode!=CombatTestSkillSyncOp.Changed),"save_failure_emits_no_changed");
+    Check(failed.WorldSync is null,"world_save_failure_has_no_cursor");
     var known=new CombatTestSkillSyncRequest{RequestId="known_empty",CatalogSha256=CombatTestCatalog.Sha256,KnownSession=first.SkillSession,KnownRevision=first.Revision,KnownHash=first.ContentSha256};
     var afterFailure=await wire.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,known,CombatTestSkillSyncOp.Reply);
     Check(afterFailure.Mode=="unchanged"&&afterFailure.Revision==1&&afterFailure.BaseHash==first.ContentSha256&&afterFailure.Data.Length==0,"save_failure_keeps_skill_revision_and_hash");
@@ -99,6 +128,8 @@ try
     mark=wire.Frames.Count;
     var badNonce=await wire.Ask<CombatTestReply>(CombatTestOp.Command,lastAction! with{RequestId="bad_nonce",OperationId="bad"},CombatTestOp.Reply);
     Check(!badNonce.Accepted&&wire.Frames.Skip(mark).All(p=>p.Opcode!=CombatTestSkillSyncOp.Changed),"bad_nonce_does_not_publish_skills");
+    Check(learned.WorldSync is{Inventory.Mode:"snapshot",Monsters.Mode:"snapshot"}&&replayed.WorldSync is{Inventory.Mode:"snapshot",Monsters.Mode:"snapshot"},"world_commands_and_replays_always_snapshot");
+    Check(badNonce.WorldSync is{Inventory.Mode:"snapshot",Monsters.Mode:"snapshot"},"world_saved_command_rejection_full_snapshot");
     var full=CombatTestSkillSyncCodec.Apply(first.Data,pushes[0].Data);
     Check(CombatTestSkillSyncCodec.Hash(full)==pushes[0].ContentSha256,"tcp_delta_reconstructs_canonical_digest");
     var snapshot=await wire.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,query,CombatTestSkillSyncOp.Reply);
@@ -109,20 +140,41 @@ try
     mark=wire.Frames.Count;
     for(int i=0;i<3;i++){await Task.Delay(500);await wire.Ask<CombatTestReply>(CombatTestOp.StateRequest,new CombatTestStateRequest{RequestId="poll"+i},CombatTestOp.Reply);}
     Check(wire.Frames.Skip(mark).All(p=>p.Opcode!=CombatTestSkillSyncOp.Changed),"normal_500ms_world_polls_do_not_resend_skills");
+    Check((await Act("grant-equipment")).Accepted,"world_real_grant_equipment");
+    Check((await Act("grant-potions")).Accepted,"world_real_grant_potions");
+    Check((await Act("grant-appearance-weapons")).Accepted,"world_real_grant_appearance");
+    var inventorySkills=await wire.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,query with{RequestId="post_equipment_skills"},CombatTestSkillSyncOp.Reply);
+    learnedKnown=learnedKnown with{KnownSession=inventorySkills.SkillSession,KnownRevision=inventorySkills.Revision,KnownHash=inventorySkills.ContentSha256};
+    var inventoryWorld=await World("world_inventory_full");
+    Check(inventoryWorld.State!.Items.Count==51&&inventoryWorld.WorldSync!.Inventory.Count==51,"world_real_saved_51_inventory");
+    var inventoryCursor=Cursor(inventoryWorld);
+    var inventoryIdle=await World("world_inventory_idle",inventoryCursor);
+    Check(inventoryIdle.WorldSync!.Inventory.Mode=="unchanged"&&inventoryIdle.State!.Items.Count==0,"world_real_inventory_rows_omitted");
+    var openWorld=await wire.Ask<CombatTestReply>(CombatTestOp.Open,new CombatTestOpenRequest{RequestId="world_open_full",MovementSession=travel.MovementSession},CombatTestOp.Reply);
+    Check(openWorld.State!.Items.Count==51&&openWorld.WorldSync is{Inventory.Mode:"snapshot",Monsters.Mode:"snapshot"},"world_open_full_with_51_rows");
     Check((await Act("travel-out")).Accepted,"real_travel_out");travel=await Ready("field");
+    var fieldWorld=await World("world_field_old_cursor",inventoryCursor);
+    Check(fieldWorld.WorldSync is{Inventory.Mode:"snapshot",Monsters.Mode:"snapshot"}&&fieldWorld.State!.Items.Count==51&&fieldWorld.State.Combat!.Monsters.Count>0,"world_map_scope_forces_full_preserves_inventory");
+    var fieldIdle=await World("world_field_idle",Cursor(fieldWorld));
+    Check(fieldIdle.WorldSync is{Inventory.Mode:"unchanged",Monsters.Mode:"unchanged"}&&fieldIdle.State!.Items.Count==0&&fieldIdle.State.Combat!.Monsters.Count==0,"world_field_both_arrays_omitted");
+    Check(fieldIdle.State!.Combat!.ServerTimeMs>=fieldWorld.State!.Combat!.ServerTimeMs,"world_realtime_clock_survives_omission");
     var field=await wire.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,learnedKnown with{RequestId="field_skills"},CombatTestSkillSyncOp.Reply);
-    Check(field.Mode=="unchanged"&&field.SkillSession==snapshot.SkillSession&&field.Revision==2,"same_role_map_change_keeps_skill_session");
-    Check((await Act("reset-monsters")).Accepted,"real_world_reset_command");
+    Check(field.Mode=="unchanged"&&field.SkillSession==snapshot.SkillSession&&field.Revision==learnedKnown.KnownRevision,"same_role_map_change_keeps_skill_session");
+    var resetWorld=await Act("reset-monsters");
+    Check(resetWorld.Accepted,"real_world_reset_command");
+    Check(resetWorld.WorldSync is{Inventory.Mode:"snapshot",Monsters.Mode:"snapshot"}&&resetWorld.State!.Combat!.Monsters.Count>0,"world_reset_command_full");
+    var postReset=await World("world_reset_old_cursor",Cursor(fieldWorld));
+    Check(postReset.WorldSync!.Monsters.Mode=="snapshot","world_reset_old_monster_hash_forces_full");
     Check((await Act("travel-return")).Accepted,"real_travel_return");travel=await Ready("city_again");
     var returned=await wire.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,learnedKnown with{RequestId="returned_skills"},CombatTestSkillSyncOp.Reply);
-    Check(returned.Mode=="unchanged"&&returned.SkillSession==snapshot.SkillSession&&returned.Revision==2,"roundtrip_does_not_repaginate_or_revise_skills");
-    // Pause the exact queued 2706 immediately before writer authority check. A
+    Check(returned.Mode=="unchanged"&&returned.SkillSession==snapshot.SkillSession&&returned.Revision==learnedKnown.KnownRevision,"roundtrip_does_not_repaginate_or_revise_skills");
+    // Pause the exact queued optimized world reply immediately before writer authority check. A
     // second authenticated socket revokes that same ticket without reselecting.
     var blocked=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
     var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-    host.BeforeOutboundWriteForTest=async(op,ct)=>{if(op==CombatTestSkillSyncOp.Reply){blocked.TrySetResult();await release.Task.WaitAsync(ct);}};
+    host.BeforeOutboundWriteForTest=async(op,ct)=>{if(op==CombatTestOp.Reply){blocked.TrySetResult();await release.Task.WaitAsync(ct);}};
     mark=wire.Frames.Count;
-    await wire.Send(CombatTestSkillSyncOp.Query,query with{RequestId="fenced_snapshot"});
+    await wire.Send(CombatTestOp.StateRequest,new CombatTestStateRequest{RequestId="fenced_snapshot",WorldSync=cityCursor});
     await blocked.Task.WaitAsync(TimeSpan.FromSeconds(10));
     using(var revoker=await Wire.Connect(host.Port))
     {
@@ -134,7 +186,7 @@ try
     // Read to actual EOF (not timeout or a blanket exception catch), retaining
     // every intervening frame so the no-leak assertion covers the full boundary.
     await wire.ReadUntilClosed();
-    Check(wire.Frames.Skip(mark).All(p=>p.Opcode!=CombatTestSkillSyncOp.Reply||p.Json<CombatTestSkillSyncReply>().RequestId!="fenced_snapshot"),"queued_snapshot_exact_ticket_write_fence_drops_old_data");
+    Check(wire.Frames.Skip(mark).All(p=>p.Opcode!=CombatTestOp.Reply||p.Json<CombatTestReply>().RequestId!="fenced_snapshot"),"queued_snapshot_exact_ticket_write_fence_drops_old_data");
     Check(true,"revoked_queued_ticket_closes_original_tcp_peer");
     using var reconnected=await Wire.Connect(host.Port);
     var deniedReplay=await reconnected.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,query,CombatTestSkillSyncOp.Reply);
@@ -142,6 +194,8 @@ try
     auth=await reconnected.Ask<AuthResult>(Op.AuthLogin,new AuthRequest{RequestId="relogin",Username=account,Password=password},Op.AuthResult);
     Check(auth.Success,"reauthentication_succeeds");
     await reconnected.Ask<ActionResult>(Op.CharacterSelect,new CharacterSelectRequest{RequestId="reselect",CharacterId=cid},Op.Result);
+    var reconnectWorld=await reconnected.Ask<CombatTestReply>(CombatTestOp.StateRequest,new CombatTestStateRequest{RequestId="world_reconnect_legacy"},CombatTestOp.Reply);
+    Check(reconnectWorld.WorldSync is null&&reconnectWorld.State!.Items.Count==51,"world_reconnect_retires_negotiation_and_keeps_full");
     var newSession=await reconnected.Ask<CombatTestSkillSyncReply>(CombatTestSkillSyncOp.Query,query with{RequestId="fresh_after_auth"},CombatTestSkillSyncOp.Reply);
     Check(newSession.Accepted&&newSession.Count==1245&&newSession.Revision==1&&newSession.SkillSession!=snapshot.SkillSession,"reauthentication_selection_creates_new_skill_session");
     // Pure producer fixtures: single upgrade/delete, capability/appearance bytes,
@@ -195,6 +249,16 @@ internal sealed class Wire:IDisposable
         {
             var packet=await FrameCodec.ReadAsync(stream,timeout.Token)??throw new IOException("tcp_closed");Frames.Add(packet);
             if(packet.Opcode==reply&&packet.Json<Versioned>().RequestId==request.RequestId)return packet.Json<T>();
+        }
+    }
+    internal async Task<ActionResult> AskRawResult(ushort op,string json)
+    {
+        await Task.Delay(25);await FrameCodec.WriteAsync(stream,op,System.Text.Encoding.UTF8.GetBytes(json));
+        using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        while(true)
+        {
+            var packet=await FrameCodec.ReadAsync(stream,timeout.Token)??throw new IOException("tcp_closed");Frames.Add(packet);
+            if(packet.Opcode==Op.Result&&packet.Json<ActionResult>().RequestOpcode==op)return packet.Json<ActionResult>();
         }
     }
     internal async Task ReadUntilClosed()

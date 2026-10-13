@@ -14,7 +14,12 @@ public static class CombatTestContract
     // payload space without dropping any learned skill or changing frame limits.
     public static int PageSizeFor(string? deployment) => deployment==CombatTestDeployment.HumanoidDense?DensePageSize:PageSize;
 }
-public sealed record CombatTestStateRequest : Versioned { public int SkillPage { get; init; } }
+public sealed record CombatTestStateRequest : Versioned
+{
+    public int SkillPage { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public CombatTestWorldSyncRequest? WorldSync { get; init; }
+}
 public sealed record CombatTestOpenRequest : Versioned { public string NpcKey { get; init; } = CombatTestContract.NpcKey; public string MovementSession { get; init; } = ""; }
 public sealed record CombatTestActionRequest : Versioned
 {
@@ -99,6 +104,8 @@ public sealed record CombatTestState
 }
 public sealed record CombatTestReply : Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public CombatTestWorldSyncReply? WorldSync { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public bool SkillsDetached { get; init; }
     public ushort RequestOpcode { get; init; }

@@ -14,7 +14,7 @@ internal static class WireAndPages
     private static CombatTestReply Reply(CombatTestState s,bool wide)=>new(){RequestId=Token,RequestOpcode=CombatTestOp.StateRequest,Accepted=!wide,Saved=!wide,WasReplay=false,Code=wide?new string('错',256):"",State=s};
     internal static void Run(Fixture f,Action<bool,string> check,string output)
     {
-        var first=f.View();int total=CombatTestCatalog.Definitions.Count;
+        var first=f.View();WorldSyncWireBudget.Run(first,Widen(first),check,output);int total=CombatTestCatalog.Definitions.Count;
         // Source-closed bound: 19 original one-time equipment + 2 one-time appearance
         // weapons + three 990-stock potion types, max stack99 and refill existing first.
         // The 64 bag cells alone are not a reachable authorization to mint extra items.

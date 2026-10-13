@@ -517,7 +517,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
-        p.SkillSync = null;
+        p.SkillSync = null; p.WorldSyncSkillSession = null; p.WorldSyncScope = null;
         p.RevokeQuest283PublicationAuthority();
         if(ObserveUnpublishedRecovery()){DetachPeerForRecovery(p);return;}
         if(p.TravelTerminal){DetachTravelPeer(p);PublishAdventureWorlds();return;}
@@ -589,6 +589,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow)
     {
         internal long WholeSelectionEpoch;
+        internal string? WorldSyncSkillSession;
+        internal CombatTestWorldScope? WorldSyncScope;
         internal global::Jianxia2.BusinessHost.CombatTest.CombatTestSkillStream? SkillSync;
         internal List<byte[]>? Quest283PublicationFrames;
         private sealed record Quest283SendAuthority(object SelectionStamp,Ticket Ticket);

@@ -36,7 +36,7 @@ public partial class BusinessMain
     {
         var pressed=_combatTestPressedTarget;_combatTestPressedTarget=null;_combatTestTargetPointerOwned=false;
         bool click=_combatTestClick.TryRelease(mouse);
-        if(click&&pressed is not null&&CombatTestOwner&&AdventureGameplayReady&&CombatTestUiAlive&&!_ui.ModalOpen&&
+        if(!_combatTestWorldSync.Recovering&&!_combatTestWorldSync.Failed&&click&&pressed is not null&&CombatTestOwner&&AdventureGameplayReady&&CombatTestUiAlive&&!_ui.ModalOpen&&
             !CombatTestMutationPending&&!SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position)&&
             _adventure.TryHitCombatTest(mouse.Position,out var released)&&released==pressed)
             SelectOrAttackCombatTestTarget(released);
@@ -44,6 +44,7 @@ public partial class BusinessMain
     }
     private bool CombatTestTargetInput(InputEvent input)
     {
+        if(_combatTestWorldSync.Recovering||_combatTestWorldSync.Failed)return false;
         if(input is not InputEventMouseButton{ButtonIndex:MouseButton.Left} mouse)return false;
         if(!mouse.Pressed&&_combatTestTargetPointerOwned){CompleteCombatTestTargetPointer(mouse);return true;}
         if(!mouse.Pressed||!CombatTestOwner||_combatTestState is not{Map:105}||!AdventureGameplayReady||!CombatTestUiAlive||_ui.ModalOpen||

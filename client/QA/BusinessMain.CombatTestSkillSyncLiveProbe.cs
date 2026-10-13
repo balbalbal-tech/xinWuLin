@@ -32,6 +32,16 @@ public partial class BusinessMain
             Button("EnterSelectedCharacter")!.EmitSignal(BaseButton.SignalName.Pressed);
             await Until(()=>Stable(100)&&IndependentSkillSyncReady,"town_negotiated");
             Check(_skillSyncQueries==1&&_skillSyncSnapshots==1&&_combatTestSkillSync.Skills?.Count==0,"initial_single_query_empty_snapshot");
+            Check(_worldSyncSnapshots>0,"world_initial_snapshot");
+            await Until(()=>Stable(100)&&_worldSyncUnchanged>0,"world_idle_unchanged");
+            long recoveries=_worldSyncRecoveries;
+            CancelCombatTestRead();_combatTestNextStateRead=0;RequestCombatTestState();
+            Check(_combatTestRequest?.Request is CombatTestStateRequest {WorldSync:{InventoryHash.Length:64,MonsterHash.Length:64}},"world_request_uses_applied_hashes");
+            _combatTestWorldSync.DropCachedRows();
+            await Until(()=>_worldSyncRecoveries>recoveries,"lost_cache_starts_one_full_recovery");
+            Check(!CombatTestSnapshotCurrent(out _),"world_recovery_closes_interactions");
+            await Until(()=>Stable(100)&&!_combatTestWorldSync.Recovering,"world_full_recovery_applied");
+            Check(_worldSyncRecoveries==recoveries+1,"world_exactly_one_recovery");
             string session=_combatTestSkillSync.Session;
             ApproachStarterNpc(CombatTestContract.NpcKey);
             await Until(()=>_ui.CombatTestNpcOpen&&Stable(100),"npc_approached");
@@ -40,8 +50,26 @@ public partial class BusinessMain
             Check(_skillSyncChanges==1,"learn_all_one_changed");
             int bind=_combatTestLearnedById.Values.First(s=>s.Supported&&!s.Passive).SkillId;
             Check(_ui.SkillSyncQaBind(bind),"real_ui_book_shortcut_bound");
+            await NpcAction("grant-equipment");
+            Check(_combatTestState!.Items.Count>0&&CombatTestItemGate.ValidInventory(_combatTestState),"world_inventory_full_saved");
+            var weapon=_combatTestState.Items.First(i=>i.CanEquip&&i.AllowedEquipmentSlot==2);
+            Check(CombatTestItemGate.TryIntent(_combatTestState,weapon.InstanceId,weapon.Generation,"equip",DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),out var equip,out _)&&SendCombatTestAction(equip),"world_equipment_command_dispatched");
+            await Until(()=>Stable(100)&&_combatTestState!.Items.Any(i=>i.InstanceId==weapon.InstanceId&&i.EquipmentSlot==2),"world_equipment_saved");
+            Check(_combatTestState!.EquippedWeaponType==weapon.WeaponType,"world_equipment_scalar_matches_saved_rows");
+            long beforeTravelSnapshots=_worldSyncSnapshots;
             await NpcAction("travel-out"); await Until(()=>Stable(105)&&_ui.CombatTestSkillsAvailable,"field_new_world_skill_gates_sampled");
             Check(_combatTestSkillSync.Session==session&&_ui.CombatTestSkillBindings[0]?.SkillId==bind&&_ui.SkillSyncQaCount==1245,"field_preserves_skill_session_and_shortcut");
+            Check(_worldSyncSnapshots>beforeTravelSnapshots,"world_map_travel_new_snapshot");
+            await Until(()=>Stable(105)&&_adventure.CombatTestActorsReady,"world_real_monster_projection_ready");
+            var monster=_combatTestState!.Combat!.Monsters.First(m=>m.Hp>0);
+            var binding=CurrentWorldSyncOwner().View;
+            var target=new CombatTestTargetRef(binding.CharacterId,binding.CharacterGeneration,binding.MovementSession,binding.MapEpoch,
+                _combatTestState.Combat.Epoch,monster.EntityId,monster.Generation,monster.Revision,binding.AuthenticationEpoch,binding.ViewEpoch);
+            Check(_adventure.SelectCombatTestTarget(target),"world_real_projection_target_selected");
+            long idleField=_worldSyncUnchanged;
+            await Until(()=>Stable(105)&&_worldSyncUnchanged>idleField,"field_monsters_inventory_unchanged");
+            Check(_adventure.SelectedCombatTestTarget is{} selectedTarget&&selectedTarget.EntityId==monster.EntityId&&selectedTarget.TargetGeneration==monster.Generation,"world_unchanged_keeps_selection_identity");
+            Check(_combatTestState!.Combat!.Monsters.Count==CombatTestDeployment.Count(_combatTestState.Combat.DeploymentId),"world_unchanged_retains_full_monsters");
             Check(_skillSyncMapSuspensions==1&&_skillSyncMapGatesClosed,"outward_old_world_cast_gate_closed");
             await Until(()=>Stable(105)&&CanReturnCombatTest(out _),"return_ready");ReturnCombatTestToTown();
             Check(_combatTestRequest?.Request is CombatTestActionRequest {Action:"travel-return"},"return_dispatched");
@@ -54,7 +82,7 @@ public partial class BusinessMain
             Logout();await Until(()=>!_authenticated&&!_logoutPending,"logged_out");exit=0;
         }
         catch(Exception e){error=e.GetType().Name+":"+e.Message;GD.PushError(error);}
-        if(!string.IsNullOrWhiteSpace(output))File.WriteAllText(Path.Combine(output,"RESULT.json"),JsonSerializer.Serialize(new {status=exit==0?"PASS":"FAIL",checks=checks.Count,assertions=checks,error,queries=_skillSyncQueries,snapshots=_skillSyncSnapshots,changed=_skillSyncChanges,nonzeroPages=_skillSyncNonzeroPages,mapSuspensions=_skillSyncMapSuspensions,realHost=true,realUiBook=true,physicalMouseEvidence=false},new JsonSerializerOptions{WriteIndented=true}));
+        if(!string.IsNullOrWhiteSpace(output))File.WriteAllText(Path.Combine(output,"RESULT.json"),JsonSerializer.Serialize(new {status=exit==0?"PASS":"FAIL",checks=checks.Count,assertions=checks,error,queries=_skillSyncQueries,snapshots=_skillSyncSnapshots,changed=_skillSyncChanges,nonzeroPages=_skillSyncNonzeroPages,mapSuspensions=_skillSyncMapSuspensions,worldSnapshots=_worldSyncSnapshots,worldUnchanged=_worldSyncUnchanged,worldRecoveries=_worldSyncRecoveries,realHost=true,realUiBook=true,physicalMouseEvidence=false},new JsonSerializerOptions{WriteIndented=true}));
         return exit;
     }
 }

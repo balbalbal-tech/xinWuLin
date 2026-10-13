@@ -21,6 +21,7 @@ public sealed partial class BusinessServer
     private bool TravelEnabledFor(Adventure.StoredAdventurePlayer p)=>_combatTest?.Enabled==true||_factionTravelEnabled||FactionTravelPolicy.Away(p);
     private void BindTravelSelection(Peer peer,uint id)
     {
+        peer.WorldSyncScope = null; // Map retirement does not retire the independent skill stream.
         if(!_store.State.AdventurePlayers.TryGetValue(id,out var p)||_adventureMovement?.State(id,peer.Id) is not{} movement)return;
         bool enabled=TravelEnabledFor(p);
         _travelSelections[peer.Id]=new(p.CharacterGeneration,movement.Session,(_combatTest?.Enabled==true?CombatTestTravelEpoch(p):FactionTravelPolicy.Last(p)?.Sha256??"initial"),enabled?TravelToken():"",p.Position,enabled);

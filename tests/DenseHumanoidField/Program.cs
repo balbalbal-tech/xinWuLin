@@ -68,7 +68,10 @@ try
         {
             Check(cold.Combat.Monsters.Count==80&&cold.Combat.PopulationUpgrade is not null,label+"_cold_complete_mixed_history_replay");
             long revision=cold.View().Revision;Check(!cold.Service.TickRespawns(cold.Caller,executor,()=>true).Accepted&&cold.View().Revision==revision,label+"_restart_does_not_remigrate");
+            string aliveHash=CombatTestWorldSyncCodec.MonsterHash(cold.View());
             cold.Cast(105080);Check(cold.Combat.Monsters[105080].Hp==0,label+"_new_last_target_real_death");
+            string deadHash=CombatTestWorldSyncCodec.MonsterHash(cold.View());
+            Check(deadHash!=aliveHash&&deadHash==CombatTestWorldSyncCodec.MonsterHash(cold.View()),label+"_world_monster_death_digest_and_idle");
             long due=cold.Combat.Monsters[105080].RespawnDueUnixMs!.Value;int generation=cold.Combat.Monsters[105080].Generation;long targetRevision=cold.Combat.Monsters[105080].Revision;
             Check(due==cold.Combat.Resolutions[^1].UnixMs+10000,label+"_exact_10second_deadline");
             string offline=Path.Combine(output,label+"-offline-death");Directory.CreateDirectory(offline);File.WriteAllBytes(Path.Combine(offline,"business-world.json"),File.ReadAllBytes(cold.File));
@@ -82,6 +85,7 @@ try
             cold.Clock.Set(due-1);Check(!cold.Service.TickRespawns(cold.Caller,executor,()=>true).Accepted,label+"_not_early");
             cold.Clock.Set(due);Check(cold.Service.TickRespawns(cold.Caller,executor,()=>true) is{Accepted:true,Saved:true},label+"_respawn_durable_at_deadline");
             Check(cold.Combat.Monsters[105080] is{Hp:144,RespawnDueUnixMs:null}&&cold.Combat.Monsters[105080].Generation==generation+1&&cold.Combat.Monsters[105080].Revision==targetRevision+1,label+"_respawn_one_new_life");
+            Check(CombatTestWorldSyncCodec.MonsterHash(cold.View())!=deadHash,label+"_world_respawn_new_generation_digest");
             Check(cold.Combat.Monsters.Where(k=>k.Key!=105080).All(k=>k.Value.Generation==generation),label+"_other79_generations_untouched");
             cold.Act("reset-monsters");cold.Act("travel-return");Check(cold.View().Combat!.Monsters.Count==0,label+"_safe_town_return");cold.Act("travel-out");
             Check(cold.Combat.Monsters.Count==80&&cold.Combat.PopulationUpgrade is not null,label+"_redepart_retains_journal_and80");Validate(cold.Store.State);
@@ -112,7 +116,7 @@ try
     {
         foreach(string action in new[]{"level-60","learn-all-skills","grant-equipment","grant-potions","grant-appearance-weapons","travel-out"})fresh.Act(action);
         Check(fresh.Combat.Monsters.Count==80&&fresh.Combat.PopulationUpgrade is null,"fresh_native80_without_legacy_migration");
-        WireAndPages.Run(fresh,Check,output);Validate(fresh.Store.State);
+        WireAndPages.Run(fresh,Check,output);WorldSyncLifecycle.Run(fresh,Check,output);Validate(fresh.Store.State);
     }
     passed=true;
 }

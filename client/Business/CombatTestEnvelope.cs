@@ -7,6 +7,7 @@ namespace Jianxia2.Client.Business;
 // must still be checked by the controller before a state or result is applied.
 internal static class CombatTestEnvelope
 {
+    private static readonly JsonSerializerOptions StrictOptions=new(WireJson.Options){NumberHandling=System.Text.Json.Serialization.JsonNumberHandling.Strict};
     private const long MaximumRevision = 1_000_000_000;
     private static bool Text(string? s,int maximum=256,bool empty=true) => s is not null && s.Length <= maximum && (empty || s.Length > 0);
     private static bool Hex(string? s,int count) => s is not null && s.Length == count && s.All(char.IsAsciiHexDigit);
@@ -28,6 +29,15 @@ internal static class CombatTestEnvelope
     private const string EventFields = "eventId operationId kind skillId skillLevel targetId targetGeneration damage hpBefore hpAfter playerHpBefore playerHpAfter manaBefore manaAfter serverTimeMs";
     internal static bool TryReply(Packet packet,out CombatTestReply reply)
     {
+        if(!TryTransportReply(packet,out reply)||(reply.State is{} state&&!Valid(state,reply.SkillsDetached)))return false;
+        if(reply.WorldSync is not{} metadata)return true;
+        return reply.State is{} full&&CombatTestWorldSyncCodec.ValidMetadata(metadata)&&
+            metadata.Inventory.Mode=="snapshot"&&metadata.Monsters.Mode=="snapshot"&&
+            metadata.Inventory.Count==full.Items.Count&&metadata.Monsters.Count==(full.Combat?.Monsters.Count??0)&&
+            metadata.Inventory.Hash==CombatTestWorldSyncCodec.InventoryHash(full)&&metadata.Monsters.Hash==CombatTestWorldSyncCodec.MonsterHash(full);
+    }
+    internal static bool TryTransportReply(Packet packet,out CombatTestReply reply)
+    {
         reply=null!;
         if(packet.Opcode!=CombatTestOp.Reply || packet.Payload.Length>65531)return false;
         try
@@ -35,7 +45,11 @@ internal static class CombatTestEnvelope
             using var doc=JsonDocument.Parse(packet.Payload,new JsonDocumentOptions{MaxDepth=16});var root=doc.RootElement;
             bool hasDetached=root.TryGetProperty("skillsDetached",out var detached);
             if(hasDetached&&detached.ValueKind is not (JsonValueKind.True or JsonValueKind.False))return false;
-            if(!Object(root,"version requestId requestOpcode accepted saved wasReplay code state"+(hasDetached?" skillsDetached":"")))return false;
+            bool hasWorld=root.TryGetProperty("worldSync",out var world);
+            if(hasWorld && (!Object(world,"version inventory monsters") ||
+                !Object(world.GetProperty("inventory"),"mode hash count") || !Object(world.GetProperty("monsters"),"mode hash count") ||
+                System.Text.Encoding.UTF8.GetByteCount(world.GetRawText())>CombatTestWorldSyncCodec.MaximumMetadataBytes))return false;
+            if(!Object(root,"version requestId requestOpcode accepted saved wasReplay code state"+(hasDetached?" skillsDetached":"")+(hasWorld?" worldSync":"")))return false;
             var state=root.GetProperty("state");
             if(state.ValueKind!=JsonValueKind.Null)
             {
@@ -56,14 +70,26 @@ internal static class CombatTestEnvelope
                     }
                 }
             }
-            var parsed=packet.Json<CombatTestReply>();
+            var parsed=JsonSerializer.Deserialize<CombatTestReply>(packet.Payload,StrictOptions);
             if(parsed is null||parsed.Version!=1||!Hex(parsed.RequestId,32)||parsed.RequestOpcode is not(CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command)||
-                !Text(parsed.Code)||parsed.State is {} view&&!Valid(view,parsed.SkillsDetached))return false;
+                !Text(parsed.Code))return false;
             // Accepted/null or Accepted/unsaved is retained as a matched result
             // so the controller can enter recovery rather than invent success.
             reply=parsed;return true;
         }
         catch(Exception e) when(e is JsonException or InvalidOperationException or FormatException or OverflowException or ArgumentException){return false;}
+    }
+    // Header-only attribution of an otherwise malformed response never admits
+    // data. It only bounds recovery to the exact outstanding request.
+    internal static bool MatchesIdentity(Packet packet,string id,ushort opcode)
+    {
+        try
+        {
+            using var doc=JsonDocument.Parse(packet.Payload,new JsonDocumentOptions{MaxDepth=16});var root=doc.RootElement;
+            return root.ValueKind==JsonValueKind.Object&&root.EnumerateObject().Count(x=>x.Name=="requestId")==1&&
+                root.EnumerateObject().Count(x=>x.Name=="requestOpcode")==1&&root.GetProperty("requestId").GetString()==id&&root.GetProperty("requestOpcode").GetUInt16()==opcode;
+        }
+        catch(Exception e) when(e is JsonException or InvalidOperationException or FormatException or KeyNotFoundException or OverflowException){return false;}
     }
     internal static bool Valid(CombatTestState? state,bool detached=false)
     {

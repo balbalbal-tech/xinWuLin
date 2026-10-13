@@ -26,7 +26,7 @@ public partial class BusinessMain
         _adventureMovement is{} movement&&movement.CharacterId==_selected&&movement.CharacterGeneration==actor.Generation&&movement.GsMap==actor.GsMap;
     private bool CombatTestMapScopeCurrent=>CombatTestOwner&&_travelState is{} travel&&TravelStateCurrent(travel);
     private bool CombatTestPendingCurrent(CombatTestPending p)=>CombatTestMapScopeCurrent&&p.Connection==_connectionGeneration&&p.Authentication==_authenticationGeneration&&
-        p.Character==_selected&&p.Generation==_cachedBusinessState!.Generation&&p.Session==_adventureMovement!.Session&&p.Map==_adventureMovement.GsMap&&p.MapEpoch==_travelState!.MapEpoch;
+        p.Character==_selected&&p.Generation==_cachedBusinessState!.Generation&&p.Session==_adventureMovement!.Session&&p.Map==_adventureMovement.GsMap&&p.MapEpoch==_travelState!.MapEpoch&&p.ViewEpoch==_adventure.LoadEpoch;
     partial void InitializeCombatTestAdditionalUi();
     partial void ObserveCombatTestAdditionalState(CombatTestState state,bool saved,bool intentResolved);
     partial void RetireCombatTestAdditionalUi(bool preserveSkills);
@@ -35,6 +35,7 @@ public partial class BusinessMain
     partial void CombatTestAdditionalInput(InputEvent input,ref bool handled);
     private void InitializeCombatTest()
     {
+        CombatTestLegacyWorldSync=OS.GetCmdlineUserArgs().Contains("--combat-test-legacy-world-sync",StringComparer.Ordinal);
         _ui.CombatTestNpcActionRequested+=CombatTestNpcAction;
         _ui.CombatTestNpcCloseRequested+=CancelCombatTestNpc;
         InitializeCombatTestAdditionalUi();InitializeCombatTestTravel();
@@ -43,6 +44,7 @@ public partial class BusinessMain
     {
         if(_pendingCombatTest is{} id)_pending.Remove(id);
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestState=null;_combatTestStateSession=_combatTestStateMapEpoch="";_combatTestStateViewEpoch=0;
+        _combatTestWorldSync.Clear();
         _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=_combatTestNextStateRead=0;
         if(CombatTestUiAlive){_ui.ResetCombatTestNpcMenu();_ui.ResetCombatTestReturn();_ui.ResetCombatTestStatus();}
         ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestEquipment();_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi(preserveSkills);
@@ -73,7 +75,7 @@ public partial class BusinessMain
         _pathClient is{} path&&PathOwnsInput&&(path.Phase!=PathClientPhase.Active||path.LastInputSequence!=path.AuthorityInputSequence);
     private void OpenCombatTestNpc()
     {
-        if(!CombatTestContactCurrent||!AdventureGameplayReady||CombatTestForeignMutation||CombatTestMutationPending)return;
+        if(_combatTestWorldSync.Recovering||_combatTestWorldSync.Failed||!CombatTestContactCurrent||!AdventureGameplayReady||CombatTestForeignMutation||CombatTestMutationPending)return;
         CancelCombatTestRead();if(_pendingCombatTest is not null)return;
         CancelFactionTravelNavigation();CloseStarterStory();CloseActiveSkills();CloseCombatSkills();
         _ui.CloseModal();_combatTestNpcWanted=true;_combatTestNpcNavigation=_ui.CombatTestNavigationRevision;
@@ -89,8 +91,8 @@ public partial class BusinessMain
         // Share one monotonic read gate across page assembly and normal polls:
         // at most 20 reads/s leaves room for movement, heartbeats and commands.
         if(!CombatTestLegacySkillSync && (!_skillSyncNegotiated || page != 0))return;
-        if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||page<0||page>255||Time.GetTicksMsec()<_combatTestNextStateRead)return;
-        DispatchCombatTest(CombatTestOp.StateRequest,new CombatTestStateRequest{SkillPage=page});
+        if(_combatTestWorldSync.Failed||!CombatTestMapScopeCurrent||_pendingCombatTest is not null||page<0||page>255||Time.GetTicksMsec()<_combatTestNextStateRead)return;
+        DispatchCombatTest(CombatTestOp.StateRequest,new CombatTestStateRequest{SkillPage=page,WorldSync=WorldSyncEnabled?_combatTestWorldSync.Request(CurrentWorldSyncOwner()):null});
     }
     private void DispatchCombatTest(ushort opcode,Versioned request)
     {
@@ -131,9 +133,19 @@ public partial class BusinessMain
     }
     private void HandleCombatTestPacket(Packet packet)
     {
-        if(!CombatTestEnvelope.TryReply(packet,out var reply)||_combatTestRequest is not{} pending||!CombatTestPendingCurrent(pending)||
+        if(!CombatTestEnvelope.TryTransportReply(packet,out var reply))
+        {
+            if(WorldSyncEnabled&&_combatTestRequest is{} malformed&&CombatTestPendingCurrent(malformed)&&
+                CombatTestEnvelope.MatchesIdentity(packet,malformed.Id,malformed.Opcode))RecoverCombatTestWorld("world_sync_transport_invalid");
+            return;
+        }
+        if(_combatTestRequest is not{} pending||!CombatTestPendingCurrent(pending)||
             pending.Id!=reply.RequestId||pending.Opcode!=reply.RequestOpcode||!Match(reply.RequestId,reply.RequestOpcode,out var owner)||owner.Character!=_selected)return;
+        if(reply.Code=="combat_test_world_sync_request_invalid")
+        {ConnectionLost("世界同步请求或协议版本不匹配，请使用配套客户端与服务端，或显式启用兼容模式后重新连接");return;}
         var state=reply.State;
+        if(_combatTestWorldSync.Recovering&&(!reply.Accepted||!reply.Saved||state is null))
+        {ConnectionLost("世界同步完整恢复未成功，请重新登录");return;}
         if(reply.SkillsDetached != !CombatTestLegacySkillSync) { if(!CombatTestLegacySkillSync)FailIndependentSkills("skill_sync_negotiation_required"); return; }
         if(state is not null&&(state.CharacterId!=pending.Character||state.Generation!=pending.Generation))return;
         if(state is not null&&state.SkillPage!=(pending.Request is CombatTestStateRequest pageRequest?pageRequest.SkillPage:0))return;
@@ -144,7 +156,28 @@ public partial class BusinessMain
             pending.Request is not CombatTestActionRequest{Action:"travel-out" or "travel-return"} travel||state.Map!=travel.TargetMap))return;
         if(reply.Accepted&&!reply.WasReplay&&pending.Request is CombatTestActionRequest command&&state is{} saved&&
             (saved.ActorRevision<=command.ExpectedActorRevision||saved.PlayerRevision<=command.ExpectedPlayerRevision||saved.Revision<=command.ExpectedTestRevision))return;
-        if(state is not null&&_combatTestState is{} previous&&(state.Revision<previous.Revision||state.ActorRevision<previous.ActorRevision||state.PlayerRevision<previous.PlayerRevision))return;
+        if(state is not null&&_combatTestState is{} previous&&(state.Revision<previous.Revision||state.ActorRevision<previous.ActorRevision||state.PlayerRevision<previous.PlayerRevision)){if(WorldSyncEnabled)RecoverCombatTestWorld("world_sync_revision_regression");return;}
+        CombatTestWorldSyncBuffer.Candidate? worldCandidate=null;
+        bool traveling=state is not null&&state.Map!=pending.Map;
+        if(!WorldSyncEnabled && reply.WorldSync is not null){ConnectionLost("世界同步版本不匹配，请重新连接配套服务端");return;}
+        if(WorldSyncEnabled&&reply.Saved&&state is not null&&!traveling)
+        {
+            var transport=reply;
+            // A normal business refusal remains a full legacy-shaped reply.
+            // Validate it as a snapshot, but do not advertise a negotiated cursor.
+            if(!reply.Accepted&&reply.WorldSync is null&&CombatTestEnvelope.Valid(state,reply.SkillsDetached)&&CombatTestItemGate.ValidInventory(state))
+                transport=reply with{WorldSync=CombatTestWorldSyncCodec.Snapshot(state)};
+            if(!_combatTestWorldSync.TryPrepare(WorldSyncOwner(pending),transport,out var prepared))
+            {RecoverCombatTestWorld("world_sync_candidate_invalid");return;}
+            worldCandidate=prepared;state=prepared.State;reply=reply with{State=state};
+        }
+        else if(reply.WorldSync is{} metadata&&(!reply.Saved||state is null||
+            !CombatTestWorldSyncCodec.ValidMetadata(metadata)||metadata.Inventory.Mode!="snapshot"||metadata.Monsters.Mode!="snapshot"||
+            !CombatTestEnvelope.Valid(state,reply.SkillsDetached)||metadata.Inventory.Hash!=CombatTestWorldSyncCodec.InventoryHash(state)||
+            metadata.Monsters.Hash!=CombatTestWorldSyncCodec.MonsterHash(state)||metadata.Inventory.Count!=state.Items.Count||metadata.Monsters.Count!=(state.Combat?.Monsters.Count??0)))
+        {RecoverCombatTestWorld("world_sync_full_metadata_invalid");return;}
+        else if(state is not null&&(!CombatTestEnvelope.Valid(state,reply.SkillsDetached)||WorldSyncEnabled&&!CombatTestItemGate.ValidInventory(state)))
+        {if(WorldSyncEnabled)RecoverCombatTestWorld("world_sync_full_invalid");return;}
         _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_ui.SetCombatTestNpcBusy(false);
         if(pending.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
         _combatTestNextRead=Time.GetTicksMsec()+500;
@@ -159,6 +192,12 @@ public partial class BusinessMain
         {
             // Capture the prior complete Saved skill book before replacing its state.
             var visualLearned=CaptureCombatTestVisualExecution(pending.Request as CombatTestActionRequest,pending.Movement);
+            if(worldCandidate is not null)
+            {
+                _combatTestWorldSync.Commit(worldCandidate,reply.WorldSync is not null);
+                if(reply.WorldSync is {Inventory.Mode:"unchanged",Monsters.Mode:"unchanged"})_worldSyncUnchanged++;
+                else _worldSyncSnapshots++;
+            }
             _combatTestState=state;_combatTestStateSession=pending.Session;_combatTestStateMapEpoch=pending.MapEpoch;_combatTestStateViewEpoch=pending.ViewEpoch;_combatTestSaved=reply.Saved;
             if(reply.Saved&&!WantedEnvelopeProbeOnly)
             {
@@ -185,6 +224,10 @@ public partial class BusinessMain
     private bool CombatTestActionFailure(ActionResult result)
     {
         if(!IsCombatTestRequest(result.RequestOpcode)||!CombatTestActionMatches(result))return false;
+        if(_combatTestRequest?.Request is CombatTestStateRequest {WorldSync:not null})
+        {ConnectionLost("世界同步请求被服务端拒绝，请使用配套客户端与服务端，或显式启用兼容模式后重新连接："+result.Error);return true;}
+        if(_combatTestWorldSync.Recovering)
+        {ConnectionLost("世界同步完整恢复被服务端拒绝，请重新登录："+result.Error);return true;}
         if(result.Success||result.Error is "business_cold_reload_required" or "combat_test_recovery_required")
         {ConnectionLost("测试操作结果需要重新登录核对存档");return true;}
         if(_combatTestRequest!.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
@@ -199,6 +242,7 @@ public partial class BusinessMain
         if(_combatTestNpcWanted&&_ui.CombatTestNavigationRevision!=_combatTestNpcNavigation){_combatTestNpcWanted=false;_ui.ResetCombatTestNpcMenu();}
         if(_combatTestRequest is{} pending&&Time.GetTicksMsec()-pending.Sent>=5000)
         {
+            if(_combatTestWorldSync.Recovering){ConnectionLost("世界同步完整恢复超时，请重新登录");return;}
             if(pending.Opcode==CombatTestOp.Command){ConnectionLost("未收到测试操作确认，请重新登录核对服务器存档");return;}
             _pending.Remove(pending.Id);_pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;
             if(pending.Opcode==CombatTestOp.Open)CancelCombatTestNpc();
@@ -223,7 +267,7 @@ public partial class BusinessMain
     private bool CombatTestSnapshotCurrent(out string reason)
     {
         reason="测试状态正在同步，请稍候";
-        if(!CombatTestMapScopeCurrent||_combatTestStateMapEpoch!=_travelState!.MapEpoch||!_combatTestSaved||_combatTestState is not{Enabled:true} s||
+        if(_combatTestWorldSync.Recovering||_combatTestWorldSync.Failed||!CombatTestMapScopeCurrent||_combatTestStateMapEpoch!=_travelState!.MapEpoch||!_combatTestSaved||_combatTestState is not{Enabled:true} s||
             _cachedBusinessState is not{Adventure:{} player} actor||_adventureMovement is not{} movement||
             s.CharacterId!=_selected||s.Generation!=actor.Generation||s.Map!=actor.GsMap||
             movement.CharacterId!=_selected||movement.CharacterGeneration!=actor.Generation||movement.GsMap!=s.Map||

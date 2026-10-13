@@ -54,15 +54,21 @@ public sealed partial class BusinessServer
         var caller = CombatTestCallerFor(peer);
         if (_combatTest is null || !_combatTest.Enabled || caller is null || CombatTestAuthority(caller, false) is not null)
         { Result(peer, packet.Opcode, requestId, false, _combatTest?.Enabled == true ? "combat_test_owner_required" : "combat_test_disabled"); return; }
-        int page = 0; CombatTestResult result;
+        int page = 0; CombatTestResult result; CombatTestWorldSyncRequest? worldRequest = null;
+        CombatTestState? queriedState = null;
         string previous = _combatTestMovementSession;
         try
         {
             if (packet.Opcode == CombatTestOp.StateRequest)
             {
-                page = Read<CombatTestStateRequest>(packet).SkillPage;
-                bool validPage=page>=0&&_combatTest.View(caller,page,CombatTestSkillsDetached(peer,caller)) is not null;
-                result=new(validPage,AllBusinessSaved,validPage?"":"combat_test_page_invalid");
+                var stateRequest = Read<CombatTestStateRequest>(packet);
+                page = stateRequest.SkillPage; worldRequest = stateRequest.WorldSync;
+                bool detached = CombatTestSkillsDetached(peer, caller);
+                queriedState = page >= 0 ? _combatTest.View(caller, page, detached) : null;
+                bool validWorld = worldRequest is null || CombatTestWorldSyncCodec.ValidRequest(worldRequest) && detached;
+                bool validPage = queriedState is not null;
+                result = new(validWorld && validPage, AllBusinessSaved,
+                    !validWorld ? "combat_test_world_sync_request_invalid" : validPage ? "" : "combat_test_page_invalid");
             }
             else if (packet.Opcode == CombatTestOp.Open)
             {
@@ -93,10 +99,10 @@ public sealed partial class BusinessServer
             if (peer.TokenHash is null || !_tickets.TryGetValue(peer.TokenHash, out var ticket) || ticket.Revoked || ticket.Expires <= Now) return;
             peer.AuthorizeQuest283Publication(ticket);
             if (result.Saved && AllBusinessSaved) PublishCombatTestSkillChanges(peer, caller);
-            Send(peer, CombatTestOp.Reply, new CombatTestReply { RequestId = requestId, RequestOpcode = packet.Opcode,
+            SendCombatTestWorldReply(peer, caller, new CombatTestReply { RequestId = requestId, RequestOpcode = packet.Opcode,
                 Accepted = result.Accepted, Saved = result.Saved && AllBusinessSaved, WasReplay = result.WasReplay, Code = result.Code,
                 SkillsDetached = CombatTestSkillsDetached(peer, caller),
-                State = _combatTest.View(caller, page, CombatTestSkillsDetached(peer, caller)) });
+                State = packet.Opcode == CombatTestOp.StateRequest ? queriedState : _combatTest.View(caller, page, CombatTestSkillsDetached(peer, caller)) }, worldRequest);
             if (packet.Opcode == CombatTestOp.Command && result.Accepted && !result.WasReplay)
             {
                 var capture = peer.Capture; peer.Capture = null;
@@ -129,7 +135,7 @@ public sealed partial class BusinessServer
         }
         if(peer.TokenHash is null||!_tickets.TryGetValue(peer.TokenHash,out var ticket)||ticket.Revoked||ticket.Expires<=Now)return true;
         peer.AuthorizeQuest283Publication(ticket);
-        Send(peer,CombatTestOp.Reply,new CombatTestReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=accepted,
+        SendCombatTestWorldReply(peer,caller,new CombatTestReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=accepted,
             Saved=AllBusinessSaved,WasReplay=true,Code=code,SkillsDetached=CombatTestSkillsDetached(peer,caller),State=state});return true;
     }
 }
