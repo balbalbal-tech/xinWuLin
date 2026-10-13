@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "provenance": "Derived solely from matching ELF/asm and prior source reports before reading production C#. No GS execution/emulation.",
+  "scope": "NEW managed boundary policy, not original exception/invalid-slot equivalence",
+  "storage_template_hex": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d86cf1861aaf33c85ce1760a9f23b84cd165fa8f13a83cc155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418a",
+  "storage_overlay_offsets": {
+    "slot_i32le": "0xa0",
+    "cache_marker_8bytes": "0xa8",
+    "pairs_20bytes": "0x1a8",
+    "count_u8_raw": "0x1bc"
+  },
+  "event_vocabulary": [
+    "AdvanceSlot",
+    "Dispatch34",
+    "ExecuteSlot",
+    "InjectedNewException",
+    "ReadOwnerLink",
+    "ReadOwnerLinkEntered",
+    "ReportExcessPending",
+    "ResolveNpc",
+    "ResolveNpcEntered",
+    "SlotReturned"
+  ],
+  "scenarios": [
+    {
+      "id": "new_read_link_throw",
+      "category": "NEW_exception_policy",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 2,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {},
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "ReadOwnerLink",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLinkEntered"
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "ReadOwnerLink",
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 2,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_resolve_npc_throw",
+      "category": "NEW_exception_policy",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 2,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {},
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "ResolveNpc",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "ResolveNpcEntered"
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "ResolveNpc",
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 2,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_executor_throw_before_writes",
+      "category": "NEW_exception_policy",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 2,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {},
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "ExecuteSlotBeforeWrites",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "ExecuteSlot",
+            "selected_slot": 2,
+            "npc_identity": "test-npc-A",
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "ExecuteSlotBeforeWrites",
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 2,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_executor_throw_after_writes",
+      "category": "NEW_exception_policy",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 2,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {
+          "slot_after_return": 4,
+          "count_raw_after_return": 5,
+          "pairs_hex_after_return": "0020201001202110022022100320231004202410",
+          "cache_marker_after_return": "f0debc9a78563412"
+        },
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "ExecuteSlotAfterWrites",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "ExecuteSlot",
+            "selected_slot": 2,
+            "npc_identity": "test-npc-A",
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "ExecuteSlotAfterWrites",
+            "state": {
+              "slot": 4,
+              "count_raw": 5,
+              "pairs_hex": "0020201001202110022022100320231004202410",
+              "cache_marker": "f0debc9a78563412",
+              "signed_count": 5,
+              "storage_sha256": "77e760d1aabee730a6edd08c6b43af0898d7d729eca2f7226576bbbdeeef37dd"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 4,
+          "count_raw": 5,
+          "pairs_hex": "0020201001202110022022100320231004202410",
+          "cache_marker": "f0debc9a78563412",
+          "signed_count": 5,
+          "storage_sha256": "77e760d1aabee730a6edd08c6b43af0898d7d729eca2f7226576bbbdeeef37dd"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_dispatch_throw_preserves_count_after_advance",
+      "category": "NEW_exception_policy",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 0,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {},
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "Dispatch34",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 0,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "bcd3327cafa8238bca0ae95926c6c8e56ddcb395fd4ee6a9cd6e323bbf371018"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "ExecuteSlot",
+            "selected_slot": 0,
+            "npc_identity": "test-npc-A",
+            "state": {
+              "slot": 0,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "bcd3327cafa8238bca0ae95926c6c8e56ddcb395fd4ee6a9cd6e323bbf371018"
+            }
+          },
+          {
+            "event": "SlotReturned",
+            "ignored_raw_return_code": 1,
+            "state": {
+              "slot": 0,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "bcd3327cafa8238bca0ae95926c6c8e56ddcb395fd4ee6a9cd6e323bbf371018"
+            }
+          },
+          {
+            "event": "AdvanceSlot",
+            "read_slot_after_return": 0,
+            "next_slot": 1,
+            "state": {
+              "slot": 1,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "237d14ab698ae8e84554452f4bd55f6ec155959e761c541433b26f5a9b29b349"
+            }
+          },
+          {
+            "event": "Dispatch34",
+            "npc_identity": "test-npc-A",
+            "count": 3,
+            "route": "AOI",
+            "active_pairs_hex": "001010800110118002101280",
+            "state": {
+              "slot": 1,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "237d14ab698ae8e84554452f4bd55f6ec155959e761c541433b26f5a9b29b349"
+            }
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "Dispatch34",
+            "state": {
+              "slot": 1,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "237d14ab698ae8e84554452f4bd55f6ec155959e761c541433b26f5a9b29b349"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 1,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "237d14ab698ae8e84554452f4bd55f6ec155959e761c541433b26f5a9b29b349"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_logger_throw_preserves_invalid_positive_count_after_advance",
+      "category": "NEW_exception_policy",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 8,
+        "count_raw": 6,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {},
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "ReportExcessPending",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 8,
+              "count_raw": 6,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 6,
+              "storage_sha256": "b531752c25375d00f1f29bd827f07127fd73b209107a4d07e5b9dad1d0ab6b61"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "ExecuteSlot",
+            "selected_slot": 8,
+            "npc_identity": "test-npc-A",
+            "state": {
+              "slot": 8,
+              "count_raw": 6,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 6,
+              "storage_sha256": "b531752c25375d00f1f29bd827f07127fd73b209107a4d07e5b9dad1d0ab6b61"
+            }
+          },
+          {
+            "event": "SlotReturned",
+            "ignored_raw_return_code": 1,
+            "state": {
+              "slot": 8,
+              "count_raw": 6,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 6,
+              "storage_sha256": "b531752c25375d00f1f29bd827f07127fd73b209107a4d07e5b9dad1d0ab6b61"
+            }
+          },
+          {
+            "event": "AdvanceSlot",
+            "read_slot_after_return": 8,
+            "next_slot": 9,
+            "state": {
+              "slot": 9,
+              "count_raw": 6,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 6,
+              "storage_sha256": "3a453b890c8e90549d3ab3251a1fa5fdc3112fb0fcb66057dc89a129c81b5ad3"
+            }
+          },
+          {
+            "event": "ReportExcessPending",
+            "signed_count": 6,
+            "state": {
+              "slot": 9,
+              "count_raw": 6,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 6,
+              "storage_sha256": "3a453b890c8e90549d3ab3251a1fa5fdc3112fb0fcb66057dc89a129c81b5ad3"
+            }
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "ReportExcessPending",
+            "state": {
+              "slot": 9,
+              "count_raw": 6,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 6,
+              "storage_sha256": "3a453b890c8e90549d3ab3251a1fa5fdc3112fb0fcb66057dc89a129c81b5ad3"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 9,
+          "count_raw": 6,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 6,
+          "storage_sha256": "3a453b890c8e90549d3ab3251a1fa5fdc3112fb0fcb66057dc89a129c81b5ad3"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_entry_slot_guard_-1",
+      "category": "NEW_slot_guard",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": -1,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {},
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "EntrySlotValidation",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": -1,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "4940fabcca5f7088c14e23cd32baa87efeb992cfa887d657cfa87a6d2a992582"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "EntrySlotValidation",
+            "state": {
+              "slot": -1,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "4940fabcca5f7088c14e23cd32baa87efeb992cfa887d657cfa87a6d2a992582"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": -1,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "4940fabcca5f7088c14e23cd32baa87efeb992cfa887d657cfa87a6d2a992582"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_returned_slot_guard_-1",
+      "category": "NEW_slot_guard",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 2,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {
+          "slot_after_return": -1
+        },
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "ReturnedSlotValidation",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "ExecuteSlot",
+            "selected_slot": 2,
+            "npc_identity": "test-npc-A",
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "SlotReturned",
+            "ignored_raw_return_code": 1,
+            "state": {
+              "slot": -1,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "4940fabcca5f7088c14e23cd32baa87efeb992cfa887d657cfa87a6d2a992582"
+            }
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "ReturnedSlotValidation",
+            "state": {
+              "slot": -1,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "4940fabcca5f7088c14e23cd32baa87efeb992cfa887d657cfa87a6d2a992582"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": -1,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "4940fabcca5f7088c14e23cd32baa87efeb992cfa887d657cfa87a6d2a992582"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_entry_slot_guard_10",
+      "category": "NEW_slot_guard",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 10,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {},
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "EntrySlotValidation",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 10,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "0e43793baf925249731359f02a58dfc86dfb0c582d5a55bb91542620357f6cd9"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "EntrySlotValidation",
+            "state": {
+              "slot": 10,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "0e43793baf925249731359f02a58dfc86dfb0c582d5a55bb91542620357f6cd9"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 10,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "0e43793baf925249731359f02a58dfc86dfb0c582d5a55bb91542620357f6cd9"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    },
+    {
+      "id": "new_returned_slot_guard_10",
+      "category": "NEW_slot_guard",
+      "equivalence_scope": "NEW policy only; original C++ exception or corrupt-slot safety is not claimed",
+      "state_before": {
+        "slot": 2,
+        "count_raw": 3,
+        "pairs_hex": "0010108001101180021012800310138004101480",
+        "cache_marker": "8877665544332211"
+      },
+      "boundary_input": {
+        "owner_link": 7,
+        "npc_resolves": true,
+        "injected_slot_effects": {
+          "slot_after_return": 10
+        },
+        "dispatch_raw_return_code": 1,
+        "all_slot_effects_are_test_injections": true
+      },
+      "new_failure_injection": "ReturnedSlotValidation",
+      "expected": {
+        "events": [
+          {
+            "event": "ReadOwnerLink",
+            "value": 7,
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "ResolveNpc",
+            "resolves": true,
+            "npc_identity": "test-npc-A"
+          },
+          {
+            "event": "ExecuteSlot",
+            "selected_slot": 2,
+            "npc_identity": "test-npc-A",
+            "state": {
+              "slot": 2,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "c3619c64c1dd71ac8710229844236f54e583ba8871fd412e7f9dfca8b8e270b0"
+            }
+          },
+          {
+            "event": "SlotReturned",
+            "ignored_raw_return_code": 1,
+            "state": {
+              "slot": 10,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "0e43793baf925249731359f02a58dfc86dfb0c582d5a55bb91542620357f6cd9"
+            }
+          },
+          {
+            "event": "InjectedNewException",
+            "boundary": "ReturnedSlotValidation",
+            "state": {
+              "slot": 10,
+              "count_raw": 3,
+              "pairs_hex": "0010108001101180021012800310138004101480",
+              "cache_marker": "8877665544332211",
+              "signed_count": 3,
+              "storage_sha256": "0e43793baf925249731359f02a58dfc86dfb0c582d5a55bb91542620357f6cd9"
+            }
+          }
+        ],
+        "state_after": {
+          "slot": 10,
+          "count_raw": 3,
+          "pairs_hex": "0010108001101180021012800310138004101480",
+          "cache_marker": "8877665544332211",
+          "signed_count": 3,
+          "storage_sha256": "0e43793baf925249731359f02a58dfc86dfb0c582d5a55bb91542620357f6cd9"
+        },
+        "completion": "new_exception_propagates_without_extra_mutation",
+        "gs_exception_equivalence_claim": false
+      }
+    }
+  ]
+}

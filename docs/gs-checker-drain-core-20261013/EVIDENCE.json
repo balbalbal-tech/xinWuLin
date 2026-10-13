@@ -1,0 +1,97 @@
+{
+  "elf_path": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Static ELF reads and objdump only. Original GS was never loaded, executed or emulated.",
+  "ranges": [
+    {
+      "name": "checker_tick",
+      "path": "asm/checker_tick.asm",
+      "start": "0x52f74e",
+      "end_exclusive": "0x52f963",
+      "bytes": 533,
+      "source_sha256": "5fcda887cbdb86737b7fc5ab854b8972d9690d1a20c944e510d28b240364b8e8",
+      "asm_sha256": "dbb98f9d0f7b1875a6176e686fa7bb6898d07a1cea5afb759bbcf3d77ff67f93"
+    },
+    {
+      "name": "s2c34_builder_dispatch",
+      "path": "asm/s2c34_builder_dispatch.asm",
+      "start": "0x64c262",
+      "end_exclusive": "0x64c3ff",
+      "bytes": 413,
+      "source_sha256": "1b26c75a8f91e078e544d2bbd0bbaa720dcf985f051575ca9edbc85c8eda0bbd",
+      "asm_sha256": "978620cbb5c90310db391e4afc72c2c96e362c2d4e0fbdd0decaac5abf8c98f9"
+    },
+    {
+      "name": "connection_flush",
+      "path": "asm/connection_flush.asm",
+      "start": "0x4a6c74",
+      "end_exclusive": "0x4a6d4d",
+      "bytes": 217,
+      "source_sha256": "cd6ed6e666efe49333c8314d8f0e70f55cc042de15aaf75e3454f78b68ea5aee",
+      "asm_sha256": "e3b1116fa2413872694c237cf94416a0c5b0269c6efdf2887a960f4efcbbd350"
+    },
+    {
+      "name": "attribute_getter",
+      "path": "asm/attribute_getter.asm",
+      "start": "0x4d483a",
+      "end_exclusive": "0x4d4854",
+      "bytes": 26,
+      "source_sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+      "asm_sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc"
+    },
+    {
+      "name": "npc_pool_resolver",
+      "path": "asm/npc_pool_resolver.asm",
+      "start": "0x4bb42e",
+      "end_exclusive": "0x4bb46b",
+      "bytes": 61,
+      "source_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asm_sha256": "44b367dcd919a3578c3e75a8d2e9f8e6a012712f9f2614ff292a6aa7af9317d8"
+    },
+    {
+      "name": "player_pool_resolver",
+      "path": "asm/player_pool_resolver.asm",
+      "start": "0x4d4f3c",
+      "end_exclusive": "0x4d4f79",
+      "bytes": 61,
+      "source_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asm_sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472"
+    },
+    {
+      "name": "npc_owner_resolver",
+      "path": "asm/npc_owner_resolver.asm",
+      "start": "0x5ffb94",
+      "end_exclusive": "0x5ffbe0",
+      "bytes": 76,
+      "source_sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29",
+      "asm_sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922"
+    },
+    {
+      "name": "npc_player_flag",
+      "path": "asm/npc_player_flag.asm",
+      "start": "0x4b9eee",
+      "end_exclusive": "0x4b9f07",
+      "bytes": 25,
+      "source_sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "asm_sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7"
+    },
+    {
+      "name": "slot7_relation",
+      "path": "asm/slot7_relation.asm",
+      "start": "0x53159a",
+      "end_exclusive": "0x5317c6",
+      "bytes": 556,
+      "source_sha256": "25a2e98c6c4a7b65d4c411f3f95e9d2f028c796b86403b7ed4032fe55e702158",
+      "asm_sha256": "84f9da9b58bb7e9e42c90d2ac092ff9e90fa6be3442b5553a608237f29dd33a3"
+    },
+    {
+      "name": "slot8_empty",
+      "path": "asm/slot8_empty.asm",
+      "start": "0x5317c6",
+      "end_exclusive": "0x5317d4",
+      "bytes": 14,
+      "source_sha256": "5141bc6b0b06c7332f019cb68642f2b47bded5d3540b9bb0170ce569e3579682",
+      "asm_sha256": "5c57cd62c5c11dfd521240836c9835d0579d23d70021f1f876ac1eef742e7a2f"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "scope": "Standalone checker scheduling and property drain decisions only; no production implementation, real slot executor, identity adapter or socket flush.",
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "normal_domain": {
+    "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pending_counts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pending_physical_pairs": 5,
+    "owner": "valid bound non-null owner required; original tick does not check null",
+    "execution": "serial, no alias mutation/reentrancy, normal call returns; original initialized member-pointer table"
+  },
+  "state": {
+    "owner": "checker+0x1a0",
+    "slot": "checker+0xa0 DWORD",
+    "count": "checker+0x1bc signed BYTE",
+    "pairs": "checker+0x1a8, 5 x (type16,value16)"
+  },
+  "entry_order": [
+    "read owner.link32",
+    "if link<0 return preserving all checker state",
+    "resolve owner.NPCIndex through NPC pool",
+    "if NPC null return preserving all checker state",
+    "select existing current-slot method and execute once"
+  ],
+  "after_slot_normal_return": [
+    "reread slot",
+    "increment slot",
+    "if result>9 set slot=0",
+    "if signed count1..5 call builder0x64c262 once with broadcast=(newSlot==1)",
+    "if signed count>5 log",
+    "set count=0 when control reaches0x52f952"
+  ],
+  "slots": [
+    {
+      "slot": 0,
+      "function": "0x5318ce",
+      "pending_drain_route": "AOI",
+      "native_slot_output": "pending"
+    },
+    {
+      "slot": 1,
+      "function": "0x52fc68",
+      "pending_drain_route": "self",
+      "native_slot_output": "pending"
+    },
+    {
+      "slot": 2,
+      "function": "0x52ff94",
+      "pending_drain_route": "self",
+      "native_slot_output": "pending"
+    },
+    {
+      "slot": 3,
+      "function": "0x5302f8",
+      "pending_drain_route": "self",
+      "native_slot_output": "pending"
+    },
+    {
+      "slot": 4,
+      "function": "0x5305e0",
+      "pending_drain_route": "self",
+      "native_slot_output": "pending"
+    },
+    {
+      "slot": 5,
+      "function": "0x530a04",
+      "pending_drain_route": "self",
+      "native_slot_output": "pending"
+    },
+    {
+      "slot": 6,
+      "function": "0x530fb6",
+      "pending_drain_route": "self",
+      "native_slot_output": "pending"
+    },
+    {
+      "slot": 7,
+      "function": "0x53159a",
+      "pending_drain_route": "self",
+      "native_slot_output": "direct S2C0x88 before slot advancement; no pending append"
+    },
+    {
+      "slot": 8,
+      "function": "0x5317c6",
+      "pending_drain_route": "self",
+      "native_slot_output": "no-op; still advances and generic drain still applies"
+    },
+    {
+      "slot": 9,
+      "function": "0x5317d4",
+      "pending_drain_route": "self",
+      "native_slot_output": "pending"
+    }
+  ],
+  "capacity_accepts": {
+    "one_pair": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "two_pair": [
+      0,
+      1,
+      2
+    ],
+    "three_pair": [
+      0,
+      1
+    ]
+  },
+  "pending_clear": {
+    "site": "0x52f952",
+    "normal_return_required": true,
+    "requires_dispatch_success": false,
+    "erases_physical_pairs": false,
+    "rolls_back_cache": false,
+    "early_entry_return_clears": false,
+    "exception_fault_nonreturn_behavior": "not proven; no finally/catch/retry semantics recovered"
+  },
+  "cache_order": {
+    "relative_to_dispatch": "successful helper writes precede property builder call",
+    "scalar_indexed": "cache then pair then count",
+    "dual_pair": "high pair then count then cache then low pair then count",
+    "reject": "no writes by rejected helper; caller exits remaining slot checks"
+  },
+  "socket_flush_excluded": {
+    "function": "0x4a6c74",
+    "stream_send_site": "0x4a6d21",
+    "reset_site": "0x4a6d33",
+    "reset_entered_only_after_stream_return": 1,
+    "not_equivalent_to_property_count_clear": true
+  },
+  "candidate_pure_boundaries": [
+    "SelectSlot(state, externally observed ordered GateOutcome)",
+    "AdvanceAfterSlotNormalReturn(stateAfterSlot) -> nextSlot + optional DrainIntent without clear",
+    "CompleteDrainNormalReturn or CompleteNoDrain -> count=0 only"
+  ],
+  "blocked_integration_dependencies": [
+    "NEW owner/NPC/player/link/NPCID identity mappings",
+    "real per-slot compare/re-read/append implementations",
+    "special getter and relation-chain implementations",
+    "self/AOI sender and socket adapter",
+    "original GS to jian2Code translation"
+  ],
+  "must_not_add": [
+    "ACK/revision/generation",
+    "retry-after-send policy",
+    "timer or network frequency guarantee",
+    "synthetic getters or Host vitals as original sources",
+    "production NEW32/36 or combat/UI wiring"
+  ]
+}

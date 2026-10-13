@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "original_gs_executed_or_emulated": false,
+  "production_code_read_or_imported": false,
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "source_ranges": 10,
+  "source_bytes_checked": 1982,
+  "source_instruction_anchors": 27,
+  "normal_return_scenarios": 232,
+  "new_policy_only_scenarios": 10,
+  "signed_byte_derived_branch_checks": 256,
+  "categories": {
+    "normal_slot_count_matrix": 60,
+    "negative_link_matrix": 60,
+    "missing_npc_matrix": 60,
+    "signed_count_branches": 12,
+    "slot_reread": 12,
+    "injected_slot_state_writes": 6,
+    "ignored_slot_result": 4,
+    "ignored_dispatch_result": 8,
+    "slot7_direct_send_order": 2,
+    "link_boundary": 2,
+    "early_gate_precedes_slot_access": 6
+  }
+}

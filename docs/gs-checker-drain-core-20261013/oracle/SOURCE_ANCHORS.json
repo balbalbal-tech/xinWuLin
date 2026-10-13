@@ -1,0 +1,194 @@
+{
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "anchors": [
+    {
+      "va": "0x52f766",
+      "source_hex": "8b80fc020000",
+      "instruction": "mov    eax,DWORD PTR [rax+0x2fc]",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "read bound owner link, no owner null guard"
+    },
+    {
+      "va": "0x52f76e",
+      "source_hex": "0f88e7010000",
+      "instruction": "js     52f95b",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "negative signed link skips before NPC resolution or slot access"
+    },
+    {
+      "va": "0x52f798",
+      "source_hex": "e891bcf8ff",
+      "instruction": "call   4bb42e",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "NPC resolution after link gate"
+    },
+    {
+      "va": "0x52f7a6",
+      "source_hex": "0f84b0010000",
+      "instruction": "je     52f95c",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "missing NPC skips before slot access"
+    },
+    {
+      "va": "0x52f880",
+      "source_hex": "ffd0",
+      "instruction": "call   rax",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "execute current slot once"
+    },
+    {
+      "va": "0x52f886",
+      "source_hex": "8b80a0000000",
+      "instruction": "mov    eax,DWORD PTR [rax+0xa0]",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "reload slot after slot normal return"
+    },
+    {
+      "va": "0x52f88c",
+      "source_hex": "8d5001",
+      "instruction": "lea    edx,[rax+0x1]",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "increment reloaded slot"
+    },
+    {
+      "va": "0x52f893",
+      "source_hex": "8990a0000000",
+      "instruction": "mov    DWORD PTR [rax+0xa0],edx",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "commit increment"
+    },
+    {
+      "va": "0x52f8a3",
+      "source_hex": "83f809",
+      "instruction": "cmp    eax,0x9",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "compare incremented slot against9"
+    },
+    {
+      "va": "0x52f8a6",
+      "source_hex": "7e0e",
+      "instruction": "jle    52f8b6",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "keep slot when <=9"
+    },
+    {
+      "va": "0x52f8ac",
+      "source_hex": "c780a000000000000000",
+      "instruction": "mov    DWORD PTR [rax+0xa0],0x0",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "otherwise reset0"
+    },
+    {
+      "va": "0x52f8ba",
+      "source_hex": "0fb680bc010000",
+      "instruction": "movzx  eax,BYTE PTR [rax+0x1bc]",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "load raw count byte"
+    },
+    {
+      "va": "0x52f8c3",
+      "source_hex": "7e5d",
+      "instruction": "jle    52f922",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "signed count <=0 skips builder"
+    },
+    {
+      "va": "0x52f8d0",
+      "source_hex": "3c05",
+      "instruction": "cmp    al,0x5",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "compare count against5"
+    },
+    {
+      "va": "0x52f8d2",
+      "source_hex": "7f4e",
+      "instruction": "jg     52f922",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "signed count >5 skips builder"
+    },
+    {
+      "va": "0x52f8de",
+      "source_hex": "83f801",
+      "instruction": "cmp    eax,0x1",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "route computed from incremented slot==1"
+    },
+    {
+      "va": "0x52f8f2",
+      "source_hex": "0fbec0",
+      "instruction": "movsx  eax,al",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "sign extend count byte"
+    },
+    {
+      "va": "0x52f91d",
+      "source_hex": "e840c91100",
+      "instruction": "call   64c262",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "call builder; no result branch follows"
+    },
+    {
+      "va": "0x52f926",
+      "source_hex": "0fb680bc010000",
+      "instruction": "movzx  eax,BYTE PTR [rax+0x1bc]",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "reload count after builder return"
+    },
+    {
+      "va": "0x52f92f",
+      "source_hex": "7e1d",
+      "instruction": "jle    52f94e",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "signed count<=5 skips logger"
+    },
+    {
+      "va": "0x52f949",
+      "source_hex": "e84e09a300",
+      "instruction": "call   f6029c",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "excess-count logger before clear"
+    },
+    {
+      "va": "0x52f952",
+      "source_hex": "c680bc01000000",
+      "instruction": "mov    BYTE PTR [rax+0x1bc],0x0",
+      "asm": "asm/checker_tick.asm",
+      "constraint": "clear only raw count byte"
+    },
+    {
+      "va": "0x5316f4",
+      "source_hex": "899080000000",
+      "instruction": "mov    DWORD PTR [rax+0x80],edx",
+      "asm": "asm/slot7_relation.asm",
+      "constraint": "slot7 updates relation entry cache before direct send"
+    },
+    {
+      "va": "0x531772",
+      "source_hex": "ffd0",
+      "instruction": "call   rax",
+      "asm": "asm/slot7_relation.asm",
+      "constraint": "slot7 direct0x88 sender inside executor"
+    },
+    {
+      "va": "0x5317d3",
+      "source_hex": "c3",
+      "instruction": "ret",
+      "asm": "asm/slot8_empty.asm",
+      "constraint": "slot8 no-op normal return"
+    },
+    {
+      "va": "0x64c3f3",
+      "source_hex": "ffd3",
+      "instruction": "call   rbx",
+      "asm": "asm/s2c34_builder_dispatch.asm",
+      "constraint": "sender indirect call"
+    },
+    {
+      "va": "0x64c3f5",
+      "source_hex": "4881c4f8000000",
+      "instruction": "add    rsp,0xf8",
+      "asm": "asm/s2c34_builder_dispatch.asm",
+      "constraint": "builder epilogue immediately after sender; ignores raw result"
+    }
+  ]
+}

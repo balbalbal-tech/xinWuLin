@@ -1,0 +1,165 @@
+{
+  "result": "PASS",
+  "updated_utc": "2026-10-13T16:48:02.640922+00:00",
+  "scope": "Final isolated managed code + static source + independent fixture validation only.",
+  "build": {
+    "sdk": "8.0.425",
+    "command_mode": "build --no-restore; direct test DLL; local audited assets",
+    "warnings": 0,
+    "errors": 0,
+    "single_process_msbuild": true,
+    "lock": ".sdk-owner.lock",
+    "no_existing_dotnet_checked": true,
+    "no_packages_or_software_downloaded": true
+  },
+  "managed_tests": {
+    "cases": 697,
+    "assertions": 11106,
+    "oracleCases": 232,
+    "newPolicyCases": 10,
+    "test_only_dependency": "unchanged GsFoundation.IndexedAttributeHelpers",
+    "missing_fixture_negative": "exit1 FileNotFoundException, no PASS; restored exact fixture and reran PASS"
+  },
+  "static_source": {
+    "result": "PASS",
+    "scope": "Read-only source bytes, contiguous disassembly and branch witnesses; no GS execution/emulation or production implementation tests.",
+    "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "ranges": 10,
+    "bytes_verified": 1982,
+    "instruction_rows": 520,
+    "branch_and_operation_witnesses": 42
+  },
+  "independent_oracle": {
+    "result": "PASS",
+    "original_gs_executed_or_emulated": false,
+    "production_code_read_or_imported": false,
+    "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "source_ranges": 10,
+    "source_bytes_checked": 1982,
+    "source_instruction_anchors": 27,
+    "normal_return_scenarios": 232,
+    "new_policy_only_scenarios": 10,
+    "signed_byte_derived_branch_checks": 256,
+    "categories": {
+      "normal_slot_count_matrix": 60,
+      "negative_link_matrix": 60,
+      "missing_npc_matrix": 60,
+      "signed_count_branches": 12,
+      "slot_reread": 12,
+      "injected_slot_state_writes": 6,
+      "ignored_slot_result": 4,
+      "ignored_dispatch_result": 8,
+      "slot7_direct_send_order": 2,
+      "link_boundary": 2,
+      "early_gate_precedes_slot_access": 6
+    }
+  },
+  "prior_runs": [
+    {
+      "run": "01",
+      "result": "BLOCKED",
+      "detail": "Reviewer stopped restore/build chain after detecting api.nuget.org access; reason inside SDK not established. No download allowed or network restriction bypassed."
+    },
+    {
+      "run": "02",
+      "result": "COMPILE_FAIL",
+      "detail": "Test-only single underscore lambda parameter mistaken for discard, CS0029; corrected."
+    },
+    {
+      "run": "03",
+      "result": "PASS_PRE_FINAL",
+      "cases": 697,
+      "assertions": 11054,
+      "detail": "Not final: subsequently made oracle bridge compile-time required and added borrowed-span assertion."
+    },
+    {
+      "run": "04",
+      "result": "PASS_FINAL",
+      "cases": 697,
+      "assertions": 11106,
+      "oracleCases": 232,
+      "newPolicyCases": 10
+    }
+  ],
+  "not_run": [
+    "original GS execution/emulation/differential",
+    "native faults/nonreturn",
+    "full Host build",
+    "socket/client interoperability",
+    "timing/performance",
+    "concurrent/reentrant operation",
+    "production NEW32/36 integration"
+  ],
+  "publication": {
+    "integrated": false,
+    "uploaded": false,
+    "pushed": false
+  },
+  "local_logs_not_submission_files": [
+    {
+      "path": "logs/build-and-test-01.log",
+      "sha256": "6691dd7e26f6fb259518bf6859da995ee64797a615ed017a8f6a20a9cb6a0548"
+    },
+    {
+      "path": "logs/build-and-test-02.log",
+      "sha256": "e8b4f38646d9bc32555cb8223f18cec7e7aaa184af7752ed4ddf7447e555ceff"
+    },
+    {
+      "path": "logs/build-and-test-03.log",
+      "sha256": "4b8e56f3f1dc8f4e4401b8ebf574b7dcab6df80144155ad2c57513520db8ddf8"
+    },
+    {
+      "path": "logs/build-and-test-04.log",
+      "sha256": "c063f81084a4e88fb954db026b08929e4c8aa3c92d482da06baea6f6b1b75c49"
+    },
+    {
+      "path": "logs/offline-assets-audit.json",
+      "sha256": "0a3c160639a16f44302fe778d163364a51ee094200980d9636e21f4660a67ea5"
+    },
+    {
+      "path": "logs/negative-and-recheck-01.log",
+      "sha256": "2725f095a47969e099a97f425f80f3e2decc48925e6c74562e1eee6a2f82edf8"
+    },
+    {
+      "path": "logs/static-negative-tests.json",
+      "sha256": "44e967b2a3cdf791d32f4e6c3d39b37fd1b1d21b8720767b118b7e04edc5d956"
+    },
+    {
+      "path": "logs/final-source-identity.json",
+      "sha256": "37e3b797edc24967fe03f07915123fd7ce3ee2fa89891664154288ea6ebb7270"
+    }
+  ],
+  "independent_semantic_review": {
+    "result": "PASS",
+    "scope": "Isolated synchronous scheduling/drain only",
+    "path": "ORACLE_REVIEW.md",
+    "sha256": "ce6188c71645cc33ec98502e4e8e3d862cf592777235e0eb7d216de77b30eadc"
+  },
+  "packaging_identity": {
+    "result": "PASS",
+    "frozen_preexisting_overlay_files": 49,
+    "overlay_equals_tested_tree": [
+      "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "server/GS/CheckerDrain/GsFoundation.CheckerDrain.csproj",
+      "tests/GsCheckerDrain/OracleBridge.cs",
+      "tests/GsCheckerDrain/Program.cs",
+      "tests/GsCheckerDrain/new_exception_boundary_cases.json",
+      "tests/GsCheckerDrain/GsCheckerDrain.csproj",
+      "tests/GsCheckerDrain/scenarios.json"
+    ],
+    "independent_fixtures_match": true,
+    "frozen_oracle_files_verified": 8
+  },
+  "static_negative_tests": [
+    {
+      "case": "modified_source_asm_byte",
+      "result": "PASS_REJECTED",
+      "process_exit": 1
+    },
+    {
+      "case": "modified_independent_fixture_expectation",
+      "result": "PASS_REJECTED",
+      "process_exit": 1
+    }
+  ]
+}

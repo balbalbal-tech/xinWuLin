@@ -1,0 +1,123 @@
+{
+  "scope": "Synchronous checker scheduling/data-state subset only; explicit external boundaries remain unimplemented.",
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "source_range": [
+    "0x52f74e",
+    "0x52f963"
+  ],
+  "production_path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+  "view": {
+    "bytes": 448,
+    "slot_dword_offset": "0xa0",
+    "owner_opaque_qword_offset": "0x1a0",
+    "pairs_offset": "0x1a8",
+    "pairs_bytes": 20,
+    "count_signed_byte_offset": "0x1bc"
+  },
+  "normal_domain": {
+    "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "count": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "valid_bound_owner": true,
+    "serial_normal_returns_no_alias_mutation_reentrancy": true
+  },
+  "source_steps": [
+    {
+      "sites": [
+        "0x52f75f",
+        "0x52f766",
+        "0x52f76e"
+      ],
+      "implemented": "Read bound owner link; signed negative early return leaves all view bytes unchanged; no NPC resolution."
+    },
+    {
+      "sites": [
+        "0x52f77f",
+        "0x52f798",
+        "0x52f7a6"
+      ],
+      "implemented": "Resolve NPC only after nonnegative link; null early return; same opaque NPC instance retained."
+    },
+    {
+      "sites": [
+        "0x52f7b0",
+        "0x52f880"
+      ],
+      "implemented": "Execute one selected old slot; external delegate must support full original slot action, not pair-only output."
+    },
+    {
+      "sites": [
+        "0x52f886",
+        "0x52f893",
+        "0x52f8ac"
+      ],
+      "implemented": "Reread slot after normal executor return, increment and write; wrap >9 to 0."
+    },
+    {
+      "sites": [
+        "0x52f8c3",
+        "0x52f8d2",
+        "0x52f8de",
+        "0x52f91d"
+      ],
+      "implemented": "Count signed1..5 invokes void Dispatch34 with same NPC and borrowed active storage; AOI only when new slot equals1."
+    },
+    {
+      "sites": [
+        "0x52f926",
+        "0x52f92f",
+        "0x52f949",
+        "0x52f952"
+      ],
+      "implemented": "Reread signed count after normal builder return; >5 diagnostic; on normal continuation clear only count."
+    }
+  ],
+  "external_boundaries": [
+    "ReadCheckerOwnerLink",
+    "ResolveCheckerNpc<TNpc>",
+    "ExecuteCheckerSlot<TNpc>",
+    "DispatchChecker34<TNpc>",
+    "ReportCheckerExcessPending"
+  ],
+  "new_differences": [
+    "Managed class/delegates and opaque TNpc reference; no native owner or member-pointer mapping.",
+    "Null delegates rejected on construction and non-448-byte views before boundary calls.",
+    "Slot0..9 guard after link/NPC gates and again after normal slot callback return; unsafe native invalid-slot behavior not emulated.",
+    "Diagnostic receives signed count as managed observation, not original logger ABI signature.",
+    "Managed exceptions propagate with prior writes intact; no C++ exception/fault/nonreturn equivalence claim."
+  ],
+  "signed_count_extension": "All byte patterns follow isolated signed branch decisions; not safe upstream native helper behavior on damaged objects.",
+  "exclusions": [
+    "full owner/NPC pool identity",
+    "full slot/getter/caller/relation",
+    "actual 0x34/0x88 packet generation",
+    "self/AOI filtering/sending",
+    "connection/socket flush",
+    "ACK/retry/timing",
+    "production Host/NEW32/36",
+    "GS execution or emulation"
+  ],
+  "frozen_oracle_manifest_sha256": "ffb8708da0bff4c93873b422b61d226d13c5da9cca59821a12fe8278eb6bfd95",
+  "source_file_identity": {
+    "production_sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+    "tests_sha256": "3330d9e2de64b69ce2e9e4c03a3e02a7cce28901388378fd87eeb932f776661d",
+    "oracle_bridge_sha256": "ed9fa7ac2c996b7bbf5304933be994e07a9a2beb8ef105aff1ff5a11ec13f842"
+  }
+}
