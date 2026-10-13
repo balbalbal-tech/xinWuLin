@@ -4,7 +4,7 @@ using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
-/// <summary>Exact original act_j2 body clips and skill_mj_1003 body clips; male-only skill_sl_1009/skill_sl_1005 profiles.
+/// <summary>Exact original act_j2 body clips and skill_mj_1003 body clips; male-only skill_sl_1009/skill_sl_1005/skill_gb_01 profiles.
 /// The shared parser/sampler never substitutes one skill or body for another. Database stage defaults are evidence,
 /// not an authority for GS damage, network arrivals, Lua overrides, or cast speed.</summary>
 public sealed class ZhanmoSourceData
@@ -39,6 +39,7 @@ public sealed class ZhanmoSourceData
     public bool IsRanmu { get; }
     public bool IsTumo { get; }
     public bool IsYangyan { get; }
+    public bool IsShanbeng { get; }
     public int CastOffsetMilliseconds { get; }
     public double SourceKeyExtent { get; }
     public double PlaybackDurationSeconds { get; }
@@ -55,31 +56,31 @@ public sealed class ZhanmoSourceData
     public static string ModelPathFor(int appearanceId) => appearanceId switch
     { 1011 => MaleModelPath, 10212 => FemaleModelPath, _ => throw new ArgumentOutOfRangeException(nameof(appearanceId)) };
 
-    private ZhanmoSourceData(JsonElement root, int appearanceId, bool ranmu = false, bool tumo = false, bool yangyan = false)
+    private ZhanmoSourceData(JsonElement root, int appearanceId, bool ranmu = false, bool tumo = false, bool yangyan = false, bool shanbeng = false)
     {
-        if (!SupportsAppearance(appearanceId) || (ranmu || tumo) && appearanceId != 1011 || (ranmu && tumo || yangyan && (ranmu || tumo))) throw new ArgumentOutOfRangeException(nameof(appearanceId));
-        IsRanmu = ranmu; IsTumo = tumo; IsYangyan = yangyan;
-        CastOffsetMilliseconds = yangyan ? Yangyan.YangyanPresentationProfile.DefaultCastOffsetMilliseconds : DefaultNominalCastOffsetMs;
-        SourceKeyExtent = yangyan ? Yangyan.YangyanPresentationProfile.KeyExtent : tumo ? Tumo.TumoPresentationProfile.KeyExtent : ranmu ? Ranmu.RanmuPresentationProfile.KeyExtent : KeyExtent;
-        PlaybackDurationSeconds = yangyan ? Yangyan.YangyanPresentationProfile.PlaybackDurationSeconds : tumo ? Tumo.TumoPresentationProfile.PlaybackDurationSeconds : ranmu ? SourceKeyExtent : SerializedClipStopTime;
+        if (!SupportsAppearance(appearanceId) || (ranmu || tumo || shanbeng) && appearanceId != 1011 || (ranmu && tumo || yangyan && (ranmu || tumo) || shanbeng && (ranmu || tumo || yangyan))) throw new ArgumentOutOfRangeException(nameof(appearanceId));
+        IsRanmu = ranmu; IsTumo = tumo; IsYangyan = yangyan; IsShanbeng = shanbeng;
+        CastOffsetMilliseconds = shanbeng ? Shanbeng.ShanbengPresentationProfile.DefaultCastOffsetMilliseconds : yangyan ? Yangyan.YangyanPresentationProfile.DefaultCastOffsetMilliseconds : DefaultNominalCastOffsetMs;
+        SourceKeyExtent = shanbeng ? Shanbeng.ShanbengPresentationProfile.KeyExtent : yangyan ? Yangyan.YangyanPresentationProfile.KeyExtent : tumo ? Tumo.TumoPresentationProfile.KeyExtent : ranmu ? Ranmu.RanmuPresentationProfile.KeyExtent : KeyExtent;
+        PlaybackDurationSeconds = shanbeng ? Shanbeng.ShanbengPresentationProfile.PlaybackDurationSeconds : yangyan ? Yangyan.YangyanPresentationProfile.PlaybackDurationSeconds : tumo ? Tumo.TumoPresentationProfile.PlaybackDurationSeconds : ranmu ? SourceKeyExtent : SerializedClipStopTime;
         AppearanceId = appearanceId;
         UnitySizeId = appearanceId == 1011 ? 1 : 2;
         Gender = appearanceId == 1011 ? "male" : "female";
-        ClipName = yangyan ? Yangyan.YangyanPresentationProfile.ClipNameFor(appearanceId) : tumo ? Tumo.TumoPresentationProfile.ClipName : ranmu ? Ranmu.RanmuPresentationProfile.ClipName : appearanceId == 1011 ? MaleClipName : FemaleClipName;
+        ClipName = shanbeng ? Shanbeng.ShanbengPresentationProfile.ClipName : yangyan ? Yangyan.YangyanPresentationProfile.ClipNameFor(appearanceId) : tumo ? Tumo.TumoPresentationProfile.ClipName : ranmu ? Ranmu.RanmuPresentationProfile.ClipName : appearanceId == 1011 ? MaleClipName : FemaleClipName;
         ModelPath = ModelPathFor(appearanceId);
         SkeletonName = appearanceId == 1011 ? "skeleton_m1" : "skeleton_w1";
-        if (root.GetProperty("Version").GetInt32() != 1 || root.GetProperty("UnitySpellId").GetInt32() != (yangyan ? 11926 : tumo ? 1038 : ranmu ? 11037 : SourceSpellId) ||
-            root.GetProperty("GsRootId").GetInt32() != (yangyan ? 2458 : tumo ? 2359 : ranmu ? 27 : GsRootId) || root.GetProperty("AppearanceId").GetInt32() != AppearanceId ||
+        if (root.GetProperty("Version").GetInt32() != 1 || root.GetProperty("UnitySpellId").GetInt32() != (shanbeng ? 11022 : yangyan ? 11926 : tumo ? 1038 : ranmu ? 11037 : SourceSpellId) ||
+            root.GetProperty("GsRootId").GetInt32() != (shanbeng ? 2329 : yangyan ? 2458 : tumo ? 2359 : ranmu ? 27 : GsRootId) || root.GetProperty("AppearanceId").GetInt32() != AppearanceId ||
             root.GetProperty("UnitySizeId").GetInt32() != UnitySizeId || root.GetProperty("Gender").GetString() != Gender ||
             root.GetProperty("Clip").GetString() != ClipName || root.GetProperty("ModelPath").GetString() != ModelPath ||
             root.GetProperty("SkeletonName").GetString() != SkeletonName || root.GetProperty("ClipKeyExtent").GetDouble() != SourceKeyExtent ||
             root.GetProperty("SerializedClipStopTime").GetDouble() != SerializedClipStopTime || root.GetProperty("RuntimeStageOverrideVerified").GetBoolean())
             throw new InvalidDataException("zhanmo_profile_identity");
-        if ((ranmu || tumo || yangyan) && root.GetProperty("PlaybackDurationSeconds").GetDouble() != PlaybackDurationSeconds)
+        if ((ranmu || tumo || yangyan || shanbeng) && root.GetProperty("PlaybackDurationSeconds").GetDouble() != PlaybackDurationSeconds)
             throw new InvalidDataException("ranmu_full_key_extent_playback");
-        if (!root.GetProperty("DefaultStageDurationsMs").EnumerateArray().Select(v => v.GetInt32()).SequenceEqual(yangyan ? new[] { 0, 633, 366, 0 } : tumo ? new[] { 0, 666, 266, 0 } : new[] { 0, 666, 333, 0 }) ||
+        if (!root.GetProperty("DefaultStageDurationsMs").EnumerateArray().Select(v => v.GetInt32()).SequenceEqual(shanbeng ? new[] { 0, 500, 567, 0 } : yangyan ? new[] { 0, 633, 366, 0 } : tumo ? new[] { 0, 666, 266, 0 } : new[] { 0, 666, 333, 0 }) ||
             root.GetProperty("DefaultNominalCastOffsetMs").GetInt32() != CastOffsetMilliseconds ||
-            root.GetProperty("DefaultNominalEndMs").GetInt32() != (tumo ? 932 : DefaultNominalEndMs))
+            root.GetProperty("DefaultNominalEndMs").GetInt32() != (shanbeng ? 1067 : tumo ? 932 : DefaultNominalEndMs))
             throw new InvalidDataException("zhanmo_default_stage_evidence");
         OriginalClipSettings = root.GetProperty("OriginalClipSettings").Clone();
         if (OriginalClipSettings.GetProperty("m_StartTime").GetDouble() != 0 ||
@@ -108,7 +109,7 @@ public sealed class ZhanmoSourceData
         var components = Enumerable.Range(0, dimensions).Select(i => new UnitySourceCurve(keys.Select(k =>
             new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble(),
                 k[4].GetInt32(), k[5][i].GetDouble(), k[6][i].GetDouble())),
-                maximumKeyTime: IsRanmu || IsTumo || IsYangyan ? SourceKeyExtent : 1.00001)).ToArray();
+                maximumKeyTime: IsRanmu || IsTumo || IsYangyan || IsShanbeng ? SourceKeyExtent : 1.00001)).ToArray();
         return new Track(path, kind, components, value.Clone());
     }
 
@@ -138,6 +139,13 @@ public sealed class ZhanmoSourceData
         if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("yangyan_profile_bytes");
         using var document = JsonDocument.Parse(bytes);
         return new ZhanmoSourceData(document.RootElement, appearanceId, yangyan: true);
+    }
+
+    internal static ZhanmoSourceData ParseShanbeng(byte[] bytes)
+    {
+        if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("shanbeng_profile_bytes");
+        using var document = JsonDocument.Parse(bytes);
+        return new ZhanmoSourceData(document.RootElement, 1011, shanbeng: true);
     }
 
     public static ZhanmoSourceData Load(int appearanceId = 1011)
