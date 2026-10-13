@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-13",
+  "scope": "Static research documentation only. Original GS was not executed. No runtime implementation or passing-test count is added.",
+  "content_file_count": 10,
+  "content_total_bytes": 191116,
+  "count_scope": "Content files only; MANIFEST.json excludes itself to avoid a circular hash. The complete docs directory contains content_file_count + 1 files.",
+  "original_sources": [
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/REPORT.md",
+      "bytes": 12320,
+      "sha256": "3b10afa2e345b7a180ac289ac6de28da20de1aefb4570ab140400e7ab0d05683"
+    },
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/audit.json",
+      "bytes": 69501,
+      "sha256": "df672ee3ac6826a548f92118264d86dbb05debb288a059be634a606357e2bbf3"
+    },
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/source-rows.json",
+      "bytes": 73691,
+      "sha256": "dc3b50afb20c902bc710b2bdf57daa2b359026ee5469f3f133e3e39f0a56af67"
+    },
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/gs-source-rows.json",
+      "bytes": 18938,
+      "sha256": "89881dc729e4193ff2edde9de22bc3bdaae0123a45a3469be75fa46aeced3286"
+    },
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/manifest.json",
+      "bytes": 1847,
+      "sha256": "c2b977d8f9df41ab33f2f6cad4fc5705eb44fd8291ac5250363003b02e18a628"
+    },
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/main-readback.json",
+      "bytes": 674,
+      "sha256": "a0e0b1596c7b4c8eb6de31aec4cfebd9e23d0683e39b90e8cc466a12de78b9e5"
+    },
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/script-search.json",
+      "bytes": 5951,
+      "sha256": "24f62637f65f1f91cbfbbc24042af602f39f7f546671e61e4f7a81619a4090bb"
+    },
+    {
+      "research_artifact": "next-skill-semantics-audit-20261013/decode_source.py",
+      "bytes": 1704,
+      "sha256": "502bb78720df072061e85353a487f53451699e84ea1ba2916bac68eae29268f0"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/REPORT.md",
+      "bytes": 4618,
+      "sha256": "73579c3eb8a9e92b8c7fa42b68256bd78356a728434799e55a6129a222e441a4"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/CLIENT_FINDINGS.md",
+      "bytes": 6137,
+      "sha256": "3925f6cd3734b9395e788a04cff414e2d6cff432bafde093b39e8e76604127ba"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/MANIFEST.json",
+      "bytes": 6460,
+      "sha256": "8006fe63cb83327c3c5b7c9afb5259c2eab702b91abd45b3c8c570724e2b065f"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/three-skill-source-rows.json",
+      "bytes": 31872,
+      "sha256": "e8cfb5fe449d4219f02c2f93382d33587c29d4f7276ffbffb1532ff4a4123a56"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/client/source-manifest.json",
+      "bytes": 3841,
+      "sha256": "1d843b13c7cc8ecc4edfa94f4c7c7ebfd762d5abc0b444fceee8b07a37b4c799"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/client-evidence-hashes.json",
+      "bytes": 3547,
+      "sha256": "d9a3479c92d41a20ec30b116dbd406f3a22ad42ce32f87d92b4202b9947392db"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/gs-static/REPORT.md",
+      "bytes": 8136,
+      "sha256": "e40036d0cd46fc746b6c32305adb7ac641605de73e1487d900b8b87e82fc9424"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/gs-static/MANIFEST.json",
+      "bytes": 3453,
+      "sha256": "cb77ae0f2e90143365859a9c516a3ac81ff12cca3923a5191987df6e345aa918"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/gs-static/evidence.json",
+      "bytes": 17322,
+      "sha256": "9a9ad2c331ab7534a4ff85ee4b51b9c9214e08023813e77fb6a2df678193c7bd"
+    },
+    {
+      "research_artifact": "worlddb-original-recovery-20261012/VERIFIED_ORIGINAL.json",
+      "bytes": 491,
+      "sha256": "c7f78f9a345a3d882a7494b4e1f6d0ba6a0e74bf15bfe5435c492a6042597c7e"
+    },
+    {
+      "research_artifact": "combat-gender-target-source-audit-20261012/RESOURCES_TREE.json",
+      "bytes": 3101416,
+      "sha256": "887e337d92e07908c5bf95c7ab8a088aec404bdf73df0fb53c91181a8d0f4e90"
+    },
+    {
+      "research_artifact": "combat-zhanmo-source-20261012/OTHERASSETS_TREE.json",
+      "bytes": 442090,
+      "sha256": "843051204b5d41aa554a34c5f4d7c56dcf915b640d640fd4f44966bdc3330049"
+    },
+    {
+      "research_artifact": "area-skill-geometry-audit-20261013/client/recursive-tree.json",
+      "bytes": 501373,
+      "sha256": "670ef02f3e76a97a7931188252174192eef6d3b479b54e946ab0ab7ee9a20580"
+    },
+    {
+      "research_artifact": "combat-zhanmo-source-20261012/original/jian2Code/SpellLevelArgs.cs",
+      "bytes": 14269,
+      "sha256": "811de4f0a9dc9005bd450433ad2ba8b0275051efe5db1d2383bf98400cd1c9ee"
+    },
+    {
+      "research_artifact": "combat-zhanmo-source-20261012/original/jian2Code/SpellDef.cs",
+      "bytes": 2476,
+      "sha256": "fb17d510f93ec2a8b7d3280de6a901064f1957fccf71fc0a93fd6ad82c0c7a0e"
+    },
+    {
+      "research_artifact": "combat-zhanmo-source-20261012/original/jian2Code/SpellSelectType.cs",
+      "bytes": 258,
+      "sha256": "a6a2654c988ab7e1938836d6e577a0427c760c3f3e2985c54b56981934f2cf71"
+    },
+    {
+      "research_artifact": "combat-zhanmo-source-20261012/original/jian2Code/SpellSelectMode.cs",
+      "bytes": 79,
+      "sha256": "8d146407c9d142a57c2d7777038340ed0ca209ca37d04047c2b0dd53d67a2121"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3837,
+      "sha256": "ce862bea8912896002ee86687ab4254a5160fd2cee4dd401ddcbe774e53646b8",
+      "derived_from": [
+        "next-skill-semantics-audit-20261013/REPORT.md",
+        "area-skill-geometry-audit-20261013/REPORT.md",
+        "area-skill-geometry-audit-20261013/CLIENT_FINDINGS.md",
+        "area-skill-geometry-audit-20261013/gs-static/REPORT.md"
+      ],
+      "transformation": "New package guide; chronological boundary clarified without adding implementation claims."
+    },
+    {
+      "path": "area-geometry.md",
+      "bytes": 4937,
+      "sha256": "a95504cef83481ec9fd05da719271484f086126c4526ac9fb0fda05e8b920f4e",
+      "derived_from": [
+        "area-skill-geometry-audit-20261013/REPORT.md"
+      ],
+      "transformation": "Remove operational bookkeeping; replace original artifact inventory with included-file references and explicitly excluded source artifacts."
+    },
+    {
+      "path": "client-evidence.md",
+      "bytes": 6671,
+      "sha256": "161adab702640548c08e9795d50b021bd7e681dbe5cff333e43c069193c044db",
+      "derived_from": [
+        "area-skill-geometry-audit-20261013/CLIENT_FINDINGS.md"
+      ],
+      "transformation": "Remove operational bookkeeping; replace package-only source paths with fixed repository references and clarify excluded tree inventory."
+    },
+    {
+      "path": "gs-address-evidence.json",
+      "bytes": 11117,
+      "sha256": "2518e07a3fde6605577ea5e4eb96cab11de253f29a467b6f99a88412e367577d",
+      "derived_from": [
+        "area-skill-geometry-audit-20261013/gs-static/evidence.json",
+        "area-skill-geometry-audit-20261013/gs-static/MANIFEST.json"
+      ],
+      "transformation": "Remove duplicated three GS row bodies; link included GS rows; retain address metadata and only five report-relevant attribute entries. Keep 16 function intervals with source asm hashes and excluded status. Remove local ELF prefix."
+    },
+    {
+      "path": "gs-skill-rows.json",
+      "bytes": 19253,
+      "sha256": "54bf33e289adc308555e020053b30a5857406829d1c31e18902a8faf35e47653",
+      "derived_from": [
+        "next-skill-semantics-audit-20261013/gs-source-rows.json"
+      ],
+      "transformation": "Preserve all 11 original row objects exactly; replace acquisition-local table location with hash-verified fixed repository origin and declare original gb18030 decode."
+    },
+    {
+      "path": "gs-static-evidence.md",
+      "bytes": 8812,
+      "sha256": "f8433b81b2d9b0e246b8720aa6dd20e5b441bc4917187287abebfbb93ec210b7",
+      "derived_from": [
+        "area-skill-geometry-audit-20261013/gs-static/REPORT.md"
+      ],
+      "transformation": "Remove acquisition-local locations and operational bookkeeping; preserve addresses and meaning; identify original asm/scripts as not included."
+    },
+    {
+      "path": "resource-evidence.json",
+      "bytes": 24575,
+      "sha256": "4016b3e631eb2b4a0978596d9d9b7a642f64577ac6c19fdb9f1a98d9a461b11a",
+      "derived_from": [
+        "next-skill-semantics-audit-20261013/audit.json",
+        "combat-gender-target-source-audit-20261012/RESOURCES_TREE.json",
+        "combat-zhanmo-source-20261012/OTHERASSETS_TREE.json"
+      ],
+      "transformation": "Preserve resource identities, original flags and boundaries; replace local archive/member locations with matching immutable repository origins."
+    },
+    {
+      "path": "seven-skill-semantics.md",
+      "bytes": 13104,
+      "sha256": "1b803eb13dd47c44e08497aa0a84dcae6f1c737d79b787d83d9707edf562b7bb",
+      "derived_from": [
+        "next-skill-semantics-audit-20261013/REPORT.md"
+      ],
+      "transformation": "Remove operational environment/bookkeeping; add historical-status notice, exact fixed source link and valid package references; preserve technical meaning."
+    },
+    {
+      "path": "skill-parameters.json",
+      "bytes": 82671,
+      "sha256": "6c60645c56ebcf77bad4ea336ada6b11bf8701cba57ece7213bb20bb540d6b41",
+      "derived_from": [
+        "next-skill-semantics-audit-20261013/audit.json",
+        "next-skill-semantics-audit-20261013/source-rows.json",
+        "area-skill-geometry-audit-20261013/three-skill-source-rows.json"
+      ],
+      "transformation": "Keep complete seven root Unity/UI records; deduplicate matching decoded root rows; retain every supplementary selected row and all six table-validation records. Existing audit annotations remain explicitly labeled. GS and resource records moved to dedicated files."
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 16139,
+      "sha256": "1cecc4c35d180263e32cebcc403b2a801a44baa7bdd7a8e1c34e0e7afc91a8ed",
+      "derived_from": [
+        "area-skill-geometry-audit-20261013/client/source-manifest.json",
+        "area-skill-geometry-audit-20261013/client-evidence-hashes.json",
+        "area-skill-geometry-audit-20261013/client/recursive-tree.json",
+        "next-skill-semantics-audit-20261013/main-readback.json",
+        "next-skill-semantics-audit-20261013/script-search.json",
+        "next-skill-semantics-audit-20261013/decode_source.py",
+        "area-skill-geometry-audit-20261013/gs-static/MANIFEST.json",
+        "worlddb-original-recovery-20261012/VERIFIED_ORIGINAL.json",
+        "combat-zhanmo-source-20261012/original/jian2Code/SpellLevelArgs.cs",
+        "combat-zhanmo-source-20261012/original/jian2Code/SpellDef.cs",
+        "combat-zhanmo-source-20261012/original/jian2Code/SpellSelectType.cs",
+        "combat-zhanmo-source-20261012/original/jian2Code/SpellSelectMode.cs"
+      ],
+      "transformation": "Combine exact fixed source identities and bounded-search scope; omit private IDs/paths and detailed work logs. Reconstruct CRLF source bytes to verify all 16 client blobs, retaining original and normalized hashes separately; do not distribute code or binary sources."
+    }
+  ]
+}

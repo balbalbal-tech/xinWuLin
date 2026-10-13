@@ -1,0 +1,467 @@
+{
+  "elf": {
+    "path": "SO2GameSvrD.unpacked.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "included": false
+  },
+  "string_xrefs": [
+    {
+      "address": "0x13b4197",
+      "text": "TargetType",
+      "references": [
+        {
+          "site": "0x6a5c64",
+          "caller": "0x6a59b6",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13d940a",
+      "text": "TargetType",
+      "references": [
+        {
+          "site": "0x72d731",
+          "caller": "0x72d408",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b41d7",
+      "text": "NextSkillID",
+      "references": [
+        {
+          "site": "0x6a5dae",
+          "caller": "0x6a59b6",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13c1e5d",
+      "text": "NextSkillID",
+      "references": [
+        {
+          "site": "0x6bf622",
+          "caller": "0x6bed0e",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b4375",
+      "text": "NextSkillWaitTime",
+      "references": [
+        {
+          "site": "0x6a64f3",
+          "caller": "0x6a6200",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b4225",
+      "text": "SubSkill1ID",
+      "references": [
+        {
+          "site": "0x6a5e8a",
+          "caller": "0x6a59b6",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13c1e45",
+      "text": "SubSkill1ID",
+      "references": [
+        {
+          "site": "0x6bf58e",
+          "caller": "0x6bed0e",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b4231",
+      "text": "SubSkill2ID",
+      "references": [
+        {
+          "site": "0x6a5ec1",
+          "caller": "0x6a59b6",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13c1e51",
+      "text": "SubSkill2ID",
+      "references": [
+        {
+          "site": "0x6bf5d8",
+          "caller": "0x6bed0e",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b41e3",
+      "text": "FollowingSkillID",
+      "references": [
+        {
+          "site": "0x6a5de5",
+          "caller": "0x6a59b6",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13c1e69",
+      "text": "FollowingSkillID",
+      "references": [
+        {
+          "site": "0x6bf66c",
+          "caller": "0x6bed0e",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b420c",
+      "text": "FollowingSkillTargetType",
+      "references": [
+        {
+          "site": "0x6a5e53",
+          "caller": "0x6a59b6",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b4330",
+      "text": "ValidObject",
+      "references": [
+        {
+          "site": "0x6a628f",
+          "caller": "0x6a6200",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b433c",
+      "text": "UseRange",
+      "references": [
+        {
+          "site": "0x6a62f5",
+          "caller": "0x6a6200",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b43bf",
+      "text": "EffectRadius",
+      "references": [
+        {
+          "site": "0x6a673e",
+          "caller": "0x6a6200",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b43ed",
+      "text": "LvlSetScript",
+      "references": [
+        {
+          "site": "0x6a6c57",
+          "caller": "0x6a6200",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x13b43fe",
+      "text": "GetSkillLevelData",
+      "references": [
+        {
+          "site": "0x6a6d56",
+          "caller": "0x6a6200",
+          "kind": "rip_relative"
+        }
+      ]
+    },
+    {
+      "address": "0x1467606",
+      "text": "DoSkill2Target",
+      "references": []
+    },
+    {
+      "address": "0x14675fa",
+      "text": "DoSkill2Pos",
+      "references": []
+    }
+  ],
+  "KSkill_vtable": [
+    {
+      "slot_address": "0x1c228a0",
+      "value": "0x0"
+    },
+    {
+      "slot_address": "0x1c228a8",
+      "value": "0x1c22950"
+    },
+    {
+      "slot_address": "0x1c228b0",
+      "value": "0x69c17e"
+    },
+    {
+      "slot_address": "0x1c228b8",
+      "value": "0x69c1fc"
+    },
+    {
+      "slot_address": "0x1c228c0",
+      "value": "0x6b13e4"
+    },
+    {
+      "slot_address": "0x1c228c8",
+      "value": "0x6b1400"
+    },
+    {
+      "slot_address": "0x1c228d0",
+      "value": "0x6ab57e"
+    },
+    {
+      "slot_address": "0x1c228d8",
+      "value": "0x6aa77e"
+    },
+    {
+      "slot_address": "0x1c228e0",
+      "value": "0x6b1442"
+    }
+  ],
+  "base_attributes": [
+    {
+      "index": 1,
+      "string_address": "0x13b4a40",
+      "name": "skill_valid_object",
+      "level_storage": "KSkill + 0x9c + level*0x160"
+    },
+    {
+      "index": 3,
+      "string_address": "0x13b4a80",
+      "name": "skill_use_range",
+      "level_storage": "KSkill + 0xa4 + level*0x160"
+    },
+    {
+      "index": 4,
+      "string_address": "0x13b4aa0",
+      "name": "skill_effect_radius",
+      "level_storage": "KSkill + 0xa8 + level*0x160"
+    },
+    {
+      "index": 5,
+      "string_address": "0x13b4ac0",
+      "name": "skill_effect_void_radius",
+      "level_storage": "KSkill + 0xac + level*0x160"
+    },
+    {
+      "index": 21,
+      "string_address": "0x13b4cc0",
+      "name": "skill_nextskill_wait_time",
+      "level_storage": "KSkill + 0xec + level*0x160"
+    }
+  ],
+  "effect_radius_delimiter": {
+    "address": "0x13b43cc",
+    "bytes": "2c00",
+    "text": ","
+  },
+  "script_registration": [
+    {
+      "name_pointer_address": "0x1e97990",
+      "name_address": "0x14675fa",
+      "name": "DoSkill2Pos",
+      "function_address": "0x9dda0a"
+    },
+    {
+      "name_pointer_address": "0x1e979a0",
+      "name_address": "0x1467606",
+      "name": "DoSkill2Target",
+      "function_address": "0x9ddc14"
+    }
+  ],
+  "source_rows": {
+    "included_file": "gs-skill-rows.json",
+    "row_ids": [
+      "2438",
+      "2439",
+      "2440"
+    ],
+    "original_table_sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+  },
+  "functions": [
+    {
+      "start": "0x5aca52",
+      "end": "0x5acce2",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "5aca52.asm",
+      "included": false,
+      "bytes": 7852,
+      "sha256": "f0210a504eda45d24bd0a34e3173455f9f9279376eef4987997a16c47965d1b6"
+    },
+    {
+      "start": "0x5acce2",
+      "end": "0x5ad3f6",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "5acce2.asm",
+      "included": false,
+      "bytes": 22451,
+      "sha256": "d2934aaae3c55799f4d32c60484488391d950c0b3b5176268777786717633e9e"
+    },
+    {
+      "start": "0x5cdf62",
+      "end": "0x5cdf80",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "5cdf62.asm",
+      "included": false,
+      "bytes": 524,
+      "sha256": "bdaac5135c49b869faa2d06cf9024e5cfdf7ec545e8a98b02d054c8f06e9a923"
+    },
+    {
+      "start": "0x6a59b6",
+      "end": "0x6a6200",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6a59b6.asm",
+      "included": false,
+      "bytes": 20087,
+      "sha256": "410a8a76125ca8bad407db94c5a821d14531bca0c8168054cec1d9d9aef61a47"
+    },
+    {
+      "start": "0x6a6200",
+      "end": "0x6a7145",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6a6200.asm",
+      "included": false,
+      "bytes": 32886,
+      "sha256": "dc70e371be507a8e9f3bba78da16500031a87ab1d9b3515e78276e8b3f2025b4"
+    },
+    {
+      "start": "0x6a7146",
+      "end": "0x6a7396",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6a7146.asm",
+      "included": false,
+      "bytes": 6483,
+      "sha256": "731ea57bbe089e47bfc409310cde0c5f6593f384ba3fb5e2bc24906c9201ab9a"
+    },
+    {
+      "start": "0x6aa77e",
+      "end": "0x6aa83b",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6aa77e.asm",
+      "included": false,
+      "bytes": 2088,
+      "sha256": "df3ad4c8ad2197b2ce049c3f8f1a68396531aa3e6d165c17a30ceba3c4a321d4"
+    },
+    {
+      "start": "0x6ab57e",
+      "end": "0x6ab5f7",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6ab57e.asm",
+      "included": false,
+      "bytes": 1559,
+      "sha256": "95f9a5f7e6755946763aa34920a234178e90f8c386271cf070594e251ad8de73"
+    },
+    {
+      "start": "0x6b13e4",
+      "end": "0x6b13ff",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6b13e4.asm",
+      "included": false,
+      "bytes": 515,
+      "sha256": "97d90d293cfc92b9a11c44fed65085f959b7ef43f3426718abfdf2da4d455c85"
+    },
+    {
+      "start": "0x6b1400",
+      "end": "0x6b1441",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6b1400.asm",
+      "included": false,
+      "bytes": 875,
+      "sha256": "2a2894f3d14e2bf9142d92915d4c273337f92edee45c7f11d2a94e095a466938"
+    },
+    {
+      "start": "0x6b1442",
+      "end": "0x6b145c",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6b1442.asm",
+      "included": false,
+      "bytes": 478,
+      "sha256": "46b183c929f6d98b1fa8b244854c7c19182081e671abffe7da52210c46923bc3"
+    },
+    {
+      "start": "0x6bed0e",
+      "end": "0x6c013f",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "6bed0e.asm",
+      "included": false,
+      "bytes": 50522,
+      "sha256": "4635849c5e3cac65bad96f7a90a140201731a3ed8c062b6f468f7d0fc3e4fdbd"
+    },
+    {
+      "start": "0x9dda0a",
+      "end": "0x9ddc14",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "9dda0a.asm",
+      "included": false,
+      "bytes": 6011,
+      "sha256": "952f62e33d2af8438f4f1bd15b8fc4bc4f7b69071e204dcd5537ecd91aa5208e"
+    },
+    {
+      "start": "0x9ddc14",
+      "end": "0x9dde5e",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "9ddc14.asm",
+      "included": false,
+      "bytes": 6767,
+      "sha256": "2a7af2766f9eea7f5a197883420307ad00e786826921e12a44a5d1755aee96b2"
+    },
+    {
+      "start": "0xb277f8",
+      "end": "0xb27d66",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "b277f8.asm",
+      "included": false,
+      "bytes": 13996,
+      "sha256": "d33a239cb382fc5be9fe266c93f4612229afc385769d158d678c432357ffbcce"
+    },
+    {
+      "start": "0xb8f1c6",
+      "end": "0xb8f3c9",
+      "origin": "eh_frame",
+      "names": [],
+      "original_research_artifact": "b8f1c6.asm",
+      "included": false,
+      "bytes": 5614,
+      "sha256": "709a02128fed350cc8a1e73ab000968d80ebba6af611ac7999570e33883375ea"
+    }
+  ],
+  "boundary": "Static-only address metadata. No original GS execution; function endpoints and symbols do not prove skill-specific runtime behavior."
+}
