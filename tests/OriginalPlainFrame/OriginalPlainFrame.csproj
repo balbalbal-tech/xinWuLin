@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="ControlledReadStream.cs" />
+    <Compile Include="../../shared/FrameCodec.cs" Link="Production/FrameCodec.cs" />
+    <Compile Include="../../shared/Protocol.cs" Link="Production/Protocol.cs" />
+    <Compile Include="../../shared/AdventureProtocol.cs" Link="Production/AdventureProtocol.cs" />
+    <Compile Include="../../shared/AdventureMovementProtocol.cs" Link="Production/AdventureMovementProtocol.cs" />
+    <Compile Include="../../shared/RuntimeConfigurationProtocol.cs" Link="Production/RuntimeConfigurationProtocol.cs" />
+    <Compile Include="../../shared/NativeCombatProtocol.cs" Link="Production/NativeCombatProtocol.cs" />
+    <Compile Include="../../shared/ProgressionProtocol.cs" Link="Production/ProgressionProtocol.cs" />
+    <None Include="source-golden.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
