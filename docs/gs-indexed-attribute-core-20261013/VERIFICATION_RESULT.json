@@ -1,0 +1,93 @@
+{
+  "status": "PASS for candidate-worker verification; final frozen manifest awaits root independent review before publication",
+  "sdk": "8.0.425",
+  "build_started_utc": "2026-10-13T16:19:31Z",
+  "build_finished_and_sdk_released_utc": "2026-10-13T16:20:25Z",
+  "build_exit_code": 0,
+  "warnings": 0,
+  "errors": 0,
+  "actual_test_results": {
+    "GsIndexedAttributeHelpers": {
+      "groups": 7,
+      "assertions": 76559389
+    },
+    "GsCacheReset": {
+      "groups": 8,
+      "assertions": 17588317
+    },
+    "GsScalarPairAttributeHelpers": {
+      "groups": 11,
+      "helper_calls": 14079507,
+      "assertions": 50094729
+    },
+    "GsAttributePackets": {
+      "groups": 14,
+      "assertions": 1179894
+    }
+  },
+  "total_test_groups": 40,
+  "total_assertions": 145422329,
+  "authoritative_build_log": {
+    "path": "logs/build-and-test-01.log",
+    "sha256": "b29ed5462bf31902a1e7a4164bee0d33cf90efa003961b05e54e4496e41e5099"
+  },
+  "static_source_verification": {
+    "result": "PASS",
+    "mode": "static source bytes, fresh disassembly, table projection; no GS execution/emulation",
+    "primary_functions": 4,
+    "primary_source_bytes": 2500,
+    "packet_reference_functions": 2,
+    "packet_reference_source_bytes": 746,
+    "instructions_checked": 862,
+    "helper_branch_or_return_instructions": 9,
+    "semantic_witnesses": 96,
+    "caller_helper_call_sites": 19,
+    "type_table_dwords": 18,
+    "oracle_rows": 29,
+    "golden_lengths": [
+      29,
+      81
+    ]
+  },
+  "source_log": {
+    "path": "logs/source-verification-01.log",
+    "sha256": "0f1ed28d1c6bd7bcbf95a0fba39c016560c5adc4f0c834e4e0dae1d9e90e5e09"
+  },
+  "frozen_input_identity": {
+    "result": "PASS",
+    "files_checked": 13613,
+    "changed_or_added_or_removed": 0,
+    "tested_dependency_copies": 15,
+    "new_tested_source_files": 6,
+    "log": "logs/frozen-input-and-test-identity.json",
+    "sha256": "540ef334018c03321c5ca3871001a73d5c71a2152710d20bf22601b4ca710076"
+  },
+  "production_dependencies": 0,
+  "new_supported_domain_guards": [
+    "exactly 0x1c0 bytes",
+    "raw count BYTE must be0..5",
+    "broadcast signed index must be0..17; NEW guard precedes native capacity rejection"
+  ],
+  "snapshot_scope": [
+    "5330c8 original ELF default globals base0x72/inclusive limit10 only; caller defaults restrict0..9",
+    "5331aa original ELF eighteen-DWORD type table only; no runtime table/global immutability claim"
+  ],
+  "not_performed": [
+    "original GS execution or instruction emulation",
+    "Host/client/scheduler integration",
+    "SDK installation or additional package download",
+    "upload/publication"
+  ],
+  "sdk_lock_release_verified": true,
+  "dotnet_processes_after_release": 0,
+  "evidence_isolation_and_negative_tests": {
+    "result": "PASS",
+    "valid_isolated_runs": 2,
+    "rejected_corruptions": 4,
+    "log": {
+      "path": "logs/evidence-isolation-and-negative-tests.json",
+      "bytes": 4720,
+      "sha256": "fe134d7ce5679532617d1de7f82d2edb9932452a05b265e035c52ac2bd1d8561"
+    }
+  }
+}
