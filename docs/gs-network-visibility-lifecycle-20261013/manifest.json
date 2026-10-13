@@ -1,0 +1,426 @@
+{
+  "source": {
+    "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "repository": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "packedBlob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc"
+  },
+  "functions": [
+    {
+      "start": "0x4b9eee",
+      "endExclusive": "0x4b9f07",
+      "label": "NPC player flag predicate",
+      "symbols": [],
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8"
+    },
+    {
+      "start": "0x4ca324",
+      "endExclusive": "0x4ca520",
+      "label": "NPC release",
+      "symbols": [],
+      "sha256": "60f0b30fb11ed129589d17880ecfe5d139e4576b653134fafee77c827fdd910d"
+    },
+    {
+      "start": "0x4ca520",
+      "endExclusive": "0x4ca7ee",
+      "label": "Player removal wrapper",
+      "symbols": [],
+      "sha256": "313af3055cd5f9a8467014434f9216bcf2c0350eff0ba00be347425cbf5bc67e"
+    },
+    {
+      "start": "0x4d4770",
+      "endExclusive": "0x4d47db",
+      "label": "Insert node before tail sentinel",
+      "symbols": [],
+      "sha256": "0c7159c799240ba18706d0e0bf7f14baad2101b0514254276acf5bd7229eb049"
+    },
+    {
+      "start": "0x4d4810",
+      "endExclusive": "0x4d4839",
+      "label": "List insertion wrapper",
+      "symbols": [],
+      "sha256": "a35a8ad0d3397018a6b08c6fd2f06a4c07fb01e67ad3468360e6d583f0d30ef0"
+    },
+    {
+      "start": "0x4d4906",
+      "endExclusive": "0x4d492a",
+      "label": "NPC action-state equality predicate",
+      "symbols": [],
+      "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344"
+    },
+    {
+      "start": "0x4f230c",
+      "endExclusive": "0x4f2343",
+      "label": "Next node",
+      "symbols": [],
+      "sha256": "92669cb43cfa4e098a90922c0d44abe6ad78df07dc189e86e0359002b89dacaa"
+    },
+    {
+      "start": "0x4f23a8",
+      "endExclusive": "0x4f23c2",
+      "label": "First node",
+      "symbols": [],
+      "sha256": "87b7a142968746b6e172d0738c2b26b39952f66c6384c5c63d89a4e5520a523d"
+    },
+    {
+      "start": "0x52c52c",
+      "endExclusive": "0x52c576",
+      "label": "Count list nodes",
+      "symbols": [],
+      "sha256": "1ca06b41b82da92221c614d6a837a4ee99ed4f90d3706de9de33094c6275c8b0"
+    },
+    {
+      "start": "0x5aa094",
+      "endExclusive": "0x5aaec5",
+      "label": "NPC once-per-global-tick update guard",
+      "symbols": [],
+      "sha256": "5da3bc77a4cc01f1dc6d8477fda86ee3d2b77644895f50b07108309cd96a999b"
+    },
+    {
+      "start": "0x5ab1b0",
+      "endExclusive": "0x5aca52",
+      "label": "Immediate command dispatcher; command13 no-broadcast branch",
+      "symbols": [],
+      "sha256": "cf6e8bfd6eaecd94cfe790b54027030e813c6eef55d78112fabb55530b1cb69c"
+    },
+    {
+      "start": "0x5b6276",
+      "endExclusive": "0x5b63df",
+      "label": "Internal action0 reset",
+      "symbols": [],
+      "sha256": "82febf89b5285c6a47169839a9175b860edd7ff3594910ae53cd1138f408440b"
+    },
+    {
+      "start": "0x5d6e20",
+      "endExclusive": "0x5d6e60",
+      "label": "Increment or rearm region active counter",
+      "symbols": [],
+      "sha256": "5320878d25f9e6965fba608cf2390dc08b090dfe83eea498f29363854850efff"
+    },
+    {
+      "start": "0x5d6e60",
+      "endExclusive": "0x5d6ebd",
+      "label": "Decrease held-active count",
+      "symbols": [],
+      "sha256": "137fe1946ba7a4497519c56e297073873d9f79326c93ee035ad321188a19eb6f"
+    },
+    {
+      "start": "0x5ffd94",
+      "endExclusive": "0x600595",
+      "label": "Ordinary movement step",
+      "symbols": [],
+      "sha256": "9438c9d0000a01e0a6be05cc3536b91c73cfd1ce8979284127d68e8a5519b688"
+    },
+    {
+      "start": "0x6401f0",
+      "endExclusive": "0x6405ff",
+      "label": "Same-world relocation",
+      "symbols": [],
+      "sha256": "b4b2e6a52d99d6795ff03d96cfff01431679c60466256e3a7177bcbf73044cec"
+    },
+    {
+      "start": "0x6406da",
+      "endExclusive": "0x641006",
+      "label": "World-ID relocation dispatch",
+      "symbols": [],
+      "sha256": "6ce461b42ed19085ff3ff9cb6c26d44f8af12a4132d0b6cd4e96e109ddc5e445"
+    },
+    {
+      "start": "0x64844a",
+      "endExclusive": "0x64863a",
+      "label": "Source region plus eight neighbor fan-out",
+      "symbols": [],
+      "sha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038"
+    },
+    {
+      "start": "0x64a1ae",
+      "endExclusive": "0x64a69f",
+      "label": "Position-bearing minimum 0x25 builder",
+      "symbols": [],
+      "sha256": "9c9bc768313369fe9654d6eea378c71d8a5d586fb55ed58121688e7cc7dad4d4"
+    },
+    {
+      "start": "0x64a6a0",
+      "endExclusive": "0x64a78f",
+      "label": "0x25 per-recipient modifier",
+      "symbols": [
+        "KNetCommand::NpcSyncMinModifier(char*, KNpc*, KNpc*)"
+      ],
+      "sha256": "75490d2ce43400558b773f157e43fa039b1fa297dc4e09ce0c5e3d4df82238fe"
+    },
+    {
+      "start": "0x64a790",
+      "endExclusive": "0x64ab20",
+      "label": "Minimum without position 0x6d builder",
+      "symbols": [],
+      "sha256": "a06bed338b336e2892bd46777db0e600723ab7f9be90418a1979dfeaaffcc52e"
+    },
+    {
+      "start": "0x64ab20",
+      "endExclusive": "0x64abab",
+      "label": "0x6d per-recipient modifier",
+      "symbols": [
+        "KNetCommand::NpcSyncMinWitoutPosModifier(char*, KNpc*, KNpc*)"
+      ],
+      "sha256": "ae38502bb23560ef1785f7a54d7829ab4542cd0c019b9f32684e9a20ca3f61ad"
+    },
+    {
+      "start": "0x650380",
+      "endExclusive": "0x650457",
+      "label": "Opcode modifier dispatch",
+      "symbols": [],
+      "sha256": "bacf01b4bca889fbfea3aa9c68c798bb0ea7ef01fbde6d2fa7d63f0988af98e6"
+    },
+    {
+      "start": "0x69b9ec",
+      "endExclusive": "0x69ba00",
+      "label": "Read region active counter",
+      "symbols": [],
+      "sha256": "0ff3334e9be3cd24e2cd6518341232dea0012076c81657edb1de1d2853469588"
+    },
+    {
+      "start": "0x6ce6a4",
+      "endExclusive": "0x6ceffb",
+      "label": "Region object polling and update",
+      "symbols": [],
+      "sha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b"
+    },
+    {
+      "start": "0x6ceffc",
+      "endExclusive": "0x6cf0d2",
+      "label": "Region NPC-list insertion",
+      "symbols": [],
+      "sha256": "5bf4150c6d86018724ff0d2f270a3b4739c36f45f044d1a5a287b71e49669b37"
+    },
+    {
+      "start": "0x6cf0d2",
+      "endExclusive": "0x6cf16b",
+      "label": "Region NPC-list removal",
+      "symbols": [],
+      "sha256": "c7849ff062a210c117506e1b7ebce1cc7f77c6376d84b0d07f9c48bafc93601a"
+    },
+    {
+      "start": "0x6d0e58",
+      "endExclusive": "0x6d0ee3",
+      "label": "Region ordinary-player receiver insertion",
+      "symbols": [],
+      "sha256": "c086b5e7c9ffa8f25fc7fbdd047f9c00eb047caee28acf14c2864cc608259256"
+    },
+    {
+      "start": "0x6d0ee4",
+      "endExclusive": "0x6d0f61",
+      "label": "Region ordinary-player receiver removal",
+      "symbols": [],
+      "sha256": "c6a2c18799994d7b35ad76b1000bb11ceb8eed62f9ebc1b844c49765c4c517f7"
+    },
+    {
+      "start": "0x6d1478",
+      "endExclusive": "0x6d16a4",
+      "label": "Region receiver enumeration, filter, modifier and shared budget",
+      "symbols": [],
+      "sha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5"
+    },
+    {
+      "start": "0x6d8590",
+      "endExclusive": "0x6d85ab",
+      "label": "Increment node membership",
+      "symbols": [],
+      "sha256": "ed5e0ddf43d68b9a010301b342c6d80a92ccdde3f9a8e7f569fe419f8a1898ce"
+    },
+    {
+      "start": "0x6d85ac",
+      "endExclusive": "0x6d85c7",
+      "label": "Decrement node membership",
+      "symbols": [],
+      "sha256": "06406dad3570472dc2a1c64aa7a2c2ae1d926cdb918ec0e21bfa261ac70a69fe"
+    },
+    {
+      "start": "0x6d8688",
+      "endExclusive": "0x6d869d",
+      "label": "NPC activation byte",
+      "symbols": [],
+      "sha256": "04a4780e924b1402f79f42c1fcdbe904220829422f6a9c0e19244c85ee692dce"
+    },
+    {
+      "start": "0x6d9762",
+      "endExclusive": "0x6d9964",
+      "label": "Active-region iteration",
+      "symbols": [],
+      "sha256": "1deaf3e4e2b9c464feff1a195508a807ca0fce9a19e9959504df95ba2916bbd4"
+    },
+    {
+      "start": "0x6dd0de",
+      "endExclusive": "0x6dd280",
+      "label": "Migrate NPC region membership",
+      "symbols": [],
+      "sha256": "229b3e4a32c711a4b61d1b60eaf146b582285c1ae0736e1cef73a1faed3a42b9"
+    },
+    {
+      "start": "0x6dd502",
+      "endExclusive": "0x6dd5d4",
+      "label": "Migrate ordinary player receiver",
+      "symbols": [],
+      "sha256": "505dadef88ce9059ad08877838d59a02d94aec4c04f50e9948bd471d031bfa0c"
+    },
+    {
+      "start": "0x6dd9c4",
+      "endExclusive": "0x6ddb00",
+      "label": "Add receiver and activate current plus eight neighbors",
+      "symbols": [],
+      "sha256": "fc4636d85987b339d139d536007c59c498b4ca457d46e6695a2ba1995e60901f"
+    },
+    {
+      "start": "0x6ddb00",
+      "endExclusive": "0x6ddc11",
+      "label": "Remove receiver and decrease current plus eight neighbors",
+      "symbols": [],
+      "sha256": "8d33def1643bed4ef8f8bad370fd92162dbba2b9cfe51777dd3039bfd614c687"
+    },
+    {
+      "start": "0x728ba6",
+      "endExclusive": "0x728d64",
+      "label": "KSpecialAttribute::IllusionLatent",
+      "symbols": [
+        "KSpecialAttribute::IllusionLatent(int, KNpc*, int)"
+      ],
+      "sha256": "60dbf76b60d964af99ede7a1a50c20a842c57a40cac7914f0caa003f3d933af1"
+    },
+    {
+      "start": "0xdf6206",
+      "endExclusive": "0xdf634d",
+      "label": "Only indexed direct 0x6d caller",
+      "symbols": [],
+      "sha256": "379c134aa1d94872d2d9eeba5447f7720c8dee424eaabbcd6b5a92027ed51a8d"
+    }
+  ],
+  "byteWitnesses": {
+    "0x5ab2f0": "c78518ffffff00000000",
+    "0x5abdee": "488b8578feffff4889c7e879a40000e9ec0b0000",
+    "0x5ac9ee": "83bd18ffffff007447",
+    "0x1387640": "e24722ff",
+    "0x6cf05f": "83f8047520",
+    "0x6cf073": "4883c038",
+    "0x6cf093": "4883c008",
+    "0x6cf0bb": "e8c8950000",
+    "0x6d8694": "0fb68024190000",
+    "0x4b9efa": "8b80380100002500020000",
+    "0x4d4915": "8b804001000089c28b45f439c20f94c0",
+    "0x6ce88f": "8b80701f000089c2c1ea1f8d0402d1f83b45a40f85e3000000",
+    "0x6ce8ac": "8b80701f000083e00184c00f84ce000000",
+    "0x6ce8d4": "83e00285c0755d",
+    "0x6ce91f": "85c07f15",
+    "0x6ce92d": "85c07f07",
+    "0x6ce94b": "83f80e751c",
+    "0x6ce965": "e880c3f7ff",
+    "0x6ce986": "e823b8f7ff",
+    "0x6ce9df": "e848dbe5ff01c039c30f9dc084c0740e",
+    "0x6cee7e": "85c00f8e6e010000488b45888b80801f000083f8120f8f5b010000",
+    "0x6ceea3": "8d50ff488b45888990801f0000488b45888b80801f000085c00f853201",
+    "0x69b9f8": "8b80801f0000",
+    "0x6d97ca": "e81d22fcff85c00f95c084c0743f488b45d8",
+    "0x6d97fd": "e8a24effff",
+    "0x5d6e32": "83f8127f10488b45f8c780801f000013000000",
+    "0x5d6e76": "83f8127e19",
+    "0x6d0e99": "8b80645f000085c07539",
+    "0x6d0eb2": "4805c8000000",
+    "0x6dda25": "e82e34ffff",
+    "0x6dda52": "e8c993efff",
+    "0x6ddaaa": "e87193efff",
+    "0x6ddb4b": "e89433ffff",
+    "0x6ddb78": "e8e392efff",
+    "0x6ddbd0": "e88b92efff",
+    "0x6dd548": "e8b3050000",
+    "0x6dd5bc": "e803040000",
+    "0x64857e": "e8f58e0800",
+    "0x64860c": "e8678e0800",
+    "0x648618": "837dec070f9ec084c00f8568ffff",
+    "0x6d1502": "8b80fc02000085c07815488b45d0be040000004889c7e89b34e0ff85c0740a488b45c8483b45987507",
+    "0x6d158d": "ffd0488b45a08b008d50ff488b45a08910",
+    "0x6d15b5": "488b45a08b0085c07e07",
+    "0x6d15d7": "4805f8000000",
+    "0x6d1657": "ffd0488b45a08b008d50ff488b45a08910",
+    "0x64a5e9": "837dac00796a488b45d88b803c13000083f80a0f8493000000",
+    "0x64a61d": "41b800040000b911000000",
+    "0x64a641": "41b864000000b911000000",
+    "0x4ca39c": "837dc0000f841d010000",
+    "0x4ca3a6": "c645d029",
+    "0x4ca3dd": "e868e01700",
+    "0x4ca41f": "e8ae4c2000",
+    "0x4ca4f3": "e894f40d00",
+    "0x6403d7": "837da400743cc645c029",
+    "0x640414": "e831800000",
+    "0x640420": "89507c",
+    "0x6404a3": "8b45dc3945ec0f848b000000",
+    "0x6404e5": "e8f4cb0900",
+    "0x640535": "e8c8cf0900",
+    "0x6405cd": "e8deabf6ff",
+    "0x6409b7": "488b45c88b40703b458c0f8585000000",
+    "0x6409e7": "e804f8ffff",
+    "0x640a33": "e80ecc0900",
+    "0x640a38": "b801000000e9bb050000",
+    "0x640b75": "e858e50800",
+    "0x640bea": "c645a029",
+    "0x640c21": "e824780000",
+    "0x640c41": "895074",
+    "0x640d15": "e8e2e20800",
+    "0x640ded": "e8bea3f6ff",
+    "0x640e48": "e8b3cc0900",
+    "0x640e7e": "e841cb0900",
+    "0x640eba": "e887c70900",
+    "0x600457": "e882cc0d00",
+    "0x600537": "e8c6cf0d00",
+    "0x728c32": "83e2f9",
+    "0x728c6b": "e83e15f2ff",
+    "0x728cf0": "83ca02",
+    "0x728d0f": "c645e029",
+    "0x728d46": "e8fff6f1ff",
+    "0xdf632a": "e8614485ff",
+    "0x5aa0ba": "0f84df0d0000",
+    "0x5aa0ce": "8990e8180000"
+  },
+  "directCalls": {
+    "0x6cf09d": "0x4d4810",
+    "0x6cf0cb": "0x5d6e20",
+    "0x6cf130": "0x4f2344",
+    "0x6cf15e": "0x5d6e60",
+    "0x6dda25": "0x6d0e58",
+    "0x6dda52": "0x5d6e20",
+    "0x6ddaaa": "0x5d6e20",
+    "0x6ddb4b": "0x6d0ee4",
+    "0x6ddb78": "0x5d6e60",
+    "0x6ddbd0": "0x5d6e60",
+    "0x6dd548": "0x6ddb00",
+    "0x6dd5bc": "0x6dd9c4",
+    "0x6d97fd": "0x6ce6a4",
+    "0x6ce986": "0x64a1ae",
+    "0x64857e": "0x6d1478",
+    "0x64860c": "0x6d1478",
+    "0x6d1564": "0x650380",
+    "0x640414": "0x64844a",
+    "0x6404e5": "0x6dd0de",
+    "0x640535": "0x6dd502",
+    "0x6405cd": "0x5ab1b0",
+    "0x6409e7": "0x6401f0",
+    "0x640a33": "0x6dd646",
+    "0x640b75": "0x6cf0d2",
+    "0x640c21": "0x64844a",
+    "0x640d15": "0x6ceffc",
+    "0x640ded": "0x5ab1b0",
+    "0x640e48": "0x6ddb00",
+    "0x640e7e": "0x6dd9c4",
+    "0x640eba": "0x6dd646",
+    "0x600457": "0x6dd0de",
+    "0x600537": "0x6dd502",
+    "0x728c6b": "0x64a1ae",
+    "0x728d46": "0x64844a",
+    "0xdf632a": "0x64a790"
+  },
+  "directBranches": {
+    "0x6409c1": "0x640a4c",
+    "0x640a3d": "0x640ffd",
+    "0x6403db": "0x640419",
+    "0x6404a9": "0x64053a",
+    "0x4ca3a0": "0x4ca4c3",
+    "0x6d15bd": "0x6d15c6"
+  }
+}
