@@ -1,0 +1,66 @@
+{
+  "source": {
+    "repo": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "original_sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "ranges": [
+    {
+      "start": "0x648bae",
+      "end": "0x64921c",
+      "code_sha256": "689104f04fcb1cec5004479efa74351b945a0877841b3992e71c1660b5f7cb91",
+      "disassembly": "evidence/648bae.asm"
+    },
+    {
+      "start": "0x51ed2c",
+      "end": "0x51efec",
+      "code_sha256": "4cf4b79030c40ef32a6655f0b13006f343a47d1bf552fa1503d85514624fa2e2",
+      "disassembly": "evidence/51ed2c.asm"
+    },
+    {
+      "start": "0x4d483a",
+      "end": "0x4d4854",
+      "code_sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+      "disassembly": "evidence/4d483a.asm"
+    },
+    {
+      "start": "0x5cdc3a",
+      "end": "0x5cdc8b",
+      "code_sha256": "1616ca27f8fbcdc2d689bc36824f74e047c5d198662828039d0eb8fd154f9ac3",
+      "disassembly": "evidence/5cdc3a.asm"
+    },
+    {
+      "start": "0x4b9eca",
+      "end": "0x4b9edb",
+      "code_sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+      "disassembly": "evidence/4b9eca.asm"
+    },
+    {
+      "start": "0x713d2c",
+      "end": "0x713f58",
+      "code_sha256": "801a721eb930a1e6a63a4dc4e099d37b3f35c5aa1170cdaa44eb44a7df7cf5da",
+      "disassembly": "evidence/713d2c.asm"
+    }
+  ],
+  "byte_witnesses": {
+    "0x648c07": "c685a0feffff23",
+    "0x649206": "ba11010000",
+    "0x649210": "ffd0",
+    "0x648c49": "8985d5feffff",
+    "0x648c5c": "8985d5feffff",
+    "0x51eeaa": "e83da41200",
+    "0x51eecb": "e8de9c1200",
+    "0x648e08": "8985a3feffff",
+    "0x648e76": "8985bffeffff",
+    "0x648e93": "8985c3feffff",
+    "0x713d6e": "be01000000",
+    "0x713d87": "be02000000",
+    "0x713dc0": "be02000000"
+  },
+  "named_symbol": {
+    "address": "0x713d2c",
+    "name": "KSpecialAttribute::AddLifePoint(int, KNpc*, int)",
+    "source": "ELF dynamic symbol table"
+  }
+}

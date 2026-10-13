@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "original_sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "direction": "server_to_client",
+  "layer": "application_message",
+  "opcode": 35,
+  "opcode_hex": "0x23",
+  "function": "0x648bae",
+  "function_end": "0x64921c",
+  "name": "self_character_initial_state [behavior attribution]",
+  "status": "all_byte_regions_accounted_with_explicit_unknowns_not_fully_named",
+  "application_bytes": 273,
+  "length_evidence": "0x649206:mov edx,0x111;0x649210:call send_callback",
+  "routing": {
+    "kind": "unicast",
+    "connection": "player+0x2fc",
+    "guard": "skip when connection == -1",
+    "evidence": "0x648bcf..0x648bd8/0x6491f9..0x649210"
+  },
+  "fields": [
+    {
+      "offset": 0,
+      "width": 1,
+      "name": "opcode",
+      "source": "constant0x23",
+      "evidence": "0x648c07",
+      "status": "verified_source_mapping",
+      "type": "u8"
+    },
+    {
+      "offset": 1,
+      "width": 2,
+      "name": "unwritten_region",
+      "source": "no store found in builder",
+      "evidence": "whole function0x648bae..0x64921b",
+      "status": "unknown_not_initialized_in_this_builder",
+      "type": "unknown"
+    },
+    {
+      "offset": 3,
+      "width": 4,
+      "name": "npc_id",
+      "source": "npc+8 via0x4b9eca",
+      "evidence": "0x648e03..0x648e08",
+      "status": "verified_source_mapping",
+      "type": "u32_le"
+    },
+    {
+      "offset": 7,
+      "width": 1,
+      "name": "unnamed_npc_field",
+      "source": "npc+0xd1",
+      "evidence": "0x648e9d..0x648ea4",
+      "status": "verified_source_mapping",
+      "type": "raw8_le"
+    },
+    {
+      "offset": 8,
+      "width": 1,
+      "name": "unnamed_npc_field",
+      "source": "npc+0xd0",
+      "evidence": "0x648e12..0x648e19",
+      "status": "verified_source_mapping",
+      "type": "raw8_le"
+    },
+    {
+      "offset": 9,
+      "width": 1,
+      "name": "unnamed_npc_field",
+      "source": "low8(npc+0xd6 u16)",
+      "evidence": "0x648f42..0x648f49",
+      "status": "verified_source_mapping",
+      "type": "raw8_le"
+    },
+    {
+      "offset": 10,
+      "width": 1,
+      "name": "unnamed_npc_field",
+      "source": "npc+0xd2",
+      "evidence": "0x648f53..0x648f5a",
+      "status": "verified_source_mapping",
+      "type": "raw8_le"
+    },
+    {
+      "offset": 11,
+      "width": 1,
+      "name": "unwritten_region",
+      "source": "no store found in builder",
+      "evidence": "whole function0x648bae..0x64921b",
+      "status": "unknown_not_initialized_in_this_builder",
+      "type": "unknown"
+    },
+    {
+      "offset": 12,
+      "width": 1,
+      "name": "unnamed_player_field",
+      "source": "low8(0x5188ba(player+0x5fd0))",
+      "evidence": "0x648f70..0x648f75",
+      "status": "verified_source_mapping",
+      "type": "raw8_le"
+    },
+    {
+      "offset": 13,
+      "width": 8,
+      "name": "unnamed_npc_value64",
+      "source": "npc+0x1800",
+      "evidence": "0x648f7f..0x648f86",
+      "status": "verified_source_mapping",
+      "type": "raw64_le"
+    },
+    {
+      "offset": 21,
+      "width": 2,
+      "name": "npc_attribute_18",
+      "source": "low16(npc.attr[18])",
+      "evidence": "0x648f9f..0x648fa4",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 23,
+      "width": 2,
+      "name": "npc_attribute_19",
+      "source": "low16(npc.attr[19])",
+      "evidence": "0x648fbd..0x648fc2",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 25,
+      "width": 2,
+      "name": "npc_attribute_20",
+      "source": "low16(npc.attr[20])",
+      "evidence": "0x648fdb..0x648fe0",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 27,
+      "width": 2,
+      "name": "npc_attribute_21",
+      "source": "low16(npc.attr[21])",
+      "evidence": "0x648ff9..0x648ffe",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 29,
+      "width": 2,
+      "name": "npc_attribute_22",
+      "source": "low16(npc.attr[22])",
+      "evidence": "0x649017..0x64901c",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 31,
+      "width": 4,
+      "name": "maximum_life",
+      "source": "npc.attr[1]",
+      "evidence": "0x648e71..0x648e76",
+      "status": "verified_source_mapping_high_confidence_semantics",
+      "type": "raw32_le",
+      "note": "Wire width is32 bits; signed business arithmetic exists, so no unsigned gameplay-range assumption.",
+      "semantic_evidence": "KSpecialAttribute::AddLifePoint@0x713d2c, non-state6 branch: reads attr1/attr2; clamps addition to attr1-attr2; updates attr2. Mapping from named symbol plus arithmetic."
+    },
+    {
+      "offset": 35,
+      "width": 4,
+      "name": "current_life",
+      "source": "npc.attr[2]",
+      "evidence": "0x648e8e..0x648e93",
+      "status": "verified_source_mapping_high_confidence_semantics",
+      "type": "raw32_le",
+      "note": "Wire width is32 bits; signed business arithmetic exists, so no unsigned gameplay-range assumption.",
+      "semantic_evidence": "KSpecialAttribute::AddLifePoint@0x713d2c, non-state6 branch: reads attr1/attr2; clamps addition to attr1-attr2; updates attr2. Mapping from named symbol plus arithmetic."
+    },
+    {
+      "offset": 39,
+      "width": 4,
+      "name": "npc_attribute_14",
+      "source": "npc.attr[14]",
+      "evidence": "0x648ebc..0x648ec1",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Business name not established in this report; no inferred HP/MP labels."
+    },
+    {
+      "offset": 43,
+      "width": 4,
+      "name": "npc_attribute_15",
+      "source": "npc.attr[15]",
+      "evidence": "0x648ed9..0x648ede",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Business name not established in this report; no inferred HP/MP labels."
+    },
+    {
+      "offset": 47,
+      "width": 2,
+      "name": "npc_attribute_16",
+      "source": "low16(npc.attr[16])",
+      "evidence": "0x648ef6..0x648efb",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 49,
+      "width": 2,
+      "name": "npc_attribute_17",
+      "source": "low16(npc.attr[17])",
+      "evidence": "0x648f14..0x648f19",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 51,
+      "width": 2,
+      "name": "npc_attribute_23",
+      "source": "low16(npc.attr[23])",
+      "evidence": "0x648f32..0x648f37",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 53,
+      "width": 4,
+      "name": "world_coordinate_x_when_valid_subworld",
+      "source": "output X of0x640600 when npc+0x74>=0",
+      "evidence": "0x648c68..0x648c8f",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Negative-subworld branch overwrites this slot twice: player+0x87148 then player+0x8714c; cannot treat as clean fallback XY."
+    },
+    {
+      "offset": 57,
+      "width": 4,
+      "name": "world_coordinate_y_when_valid_subworld",
+      "source": "output Y of0x640600 when npc+0x74>=0",
+      "evidence": "0x648c68..0x648c8f",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Negative-subworld branch has no corresponding write."
+    },
+    {
+      "offset": 61,
+      "width": 2,
+      "name": "computed_flags16",
+      "source": "0x64e624(npc)",
+      "evidence": "0x649075..0x64907a",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 63,
+      "width": 4,
+      "name": "player_attribute_2",
+      "source": "0x4d4984(player+0x3a8,2)",
+      "evidence": "0x648e34..0x648e39",
+      "status": "verified_source_mapping",
+      "type": "raw32_le"
+    },
+    {
+      "offset": 67,
+      "width": 4,
+      "name": "player_attribute_3",
+      "source": "0x4d4984(player+0x3a8,3)",
+      "evidence": "0x648e54..0x648e59",
+      "status": "verified_source_mapping",
+      "type": "raw32_le"
+    },
+    {
+      "offset": 71,
+      "width": 32,
+      "name": "string_region_A",
+      "source": "strncpy32(0x52c91e(player+0x1a0));last byte zero",
+      "evidence": "0x648cf7..0x648d20",
+      "status": "verified_source_mapping",
+      "type": "bytes[32]",
+      "note": "Encoding and business label unknown."
+    },
+    {
+      "offset": 103,
+      "width": 32,
+      "name": "string_region_B",
+      "source": "strncpy32(0x658eac(player+0x1a0)) or fallback;last byte zero",
+      "evidence": "0x648d56..0x648dbf",
+      "status": "verified_source_mapping",
+      "type": "bytes[32]",
+      "note": "Encoding and business label unknown."
+    },
+    {
+      "offset": 135,
+      "width": 4,
+      "name": "unnamed_player_value",
+      "source": "0x658e64(player+0x1a0)",
+      "evidence": "0x648dd6..0x648ddb",
+      "status": "verified_source_mapping",
+      "type": "raw32_le"
+    },
+    {
+      "offset": 139,
+      "width": 1,
+      "name": "unnamed_player_value",
+      "source": "low8(0x658e52(player+0x1a0))",
+      "evidence": "0x648df1..0x648df6",
+      "status": "verified_source_mapping",
+      "type": "raw8_le"
+    },
+    {
+      "offset": 140,
+      "width": 32,
+      "name": "string_region_C",
+      "source": "0x63137e(player+0xc0,temp32);strncpy32 thenlast bytezero",
+      "evidence": "0x648c94..0x648ce9",
+      "status": "verified_source_mapping",
+      "type": "bytes[32]",
+      "note": "Encoding and business label unknown."
+    },
+    {
+      "offset": 172,
+      "width": 32,
+      "name": "npc_name_storage_region",
+      "source": "strcpy from npc+0xac",
+      "evidence": "0x648c0e..0x648c2c",
+      "status": "partial_variable_write_within_nominal_region",
+      "type": "nul_terminated_bytes",
+      "note": "No explicit32-byte bound or region clear in this builder; trailing bytes after NUL are not established constants. Encoding unknown."
+    },
+    {
+      "offset": 204,
+      "width": 32,
+      "name": "npc_string_region",
+      "source": "strncpy32(npc+0x174);last bytezero via0x5cdc3a",
+      "evidence": "0x6490c2..0x6490df/0x5cdc3a",
+      "status": "verified_source_mapping",
+      "type": "bytes[32]",
+      "note": "Business label and encoding unknown."
+    },
+    {
+      "offset": 236,
+      "width": 2,
+      "name": "server_feature_flags",
+      "source": "bits0..7 from g_GlobalVariable+0x1309c9,ca,cb,cc,cd,da,e0,e4",
+      "evidence": "0x6490e4..0x6491cd",
+      "status": "verified_source_mapping",
+      "type": "u16_le"
+    },
+    {
+      "offset": 238,
+      "width": 2,
+      "name": "unnamed_player_value",
+      "source": "low16(player+0x87184)",
+      "evidence": "0x649088..0x64908e",
+      "status": "verified_source_mapping",
+      "type": "raw16_le"
+    },
+    {
+      "offset": 240,
+      "width": 1,
+      "name": "unnamed_player_value",
+      "source": "low8(player+0x6838)",
+      "evidence": "0x649099..0x64909f",
+      "status": "verified_source_mapping",
+      "type": "raw8_le"
+    },
+    {
+      "offset": 241,
+      "width": 4,
+      "name": "unnamed_player_value",
+      "source": "player+0x683c",
+      "evidence": "0x6490a9..0x6490af",
+      "status": "verified_source_mapping",
+      "type": "raw32_le"
+    },
+    {
+      "offset": 245,
+      "width": 4,
+      "name": "unnamed_player_value",
+      "source": "player+0x6840",
+      "evidence": "0x6490b9..0x6490bf",
+      "status": "verified_source_mapping",
+      "type": "raw32_le"
+    },
+    {
+      "offset": 249,
+      "width": 4,
+      "name": "unnamed_npc_value",
+      "source": "npc+0x182c",
+      "evidence": "0x649027..0x64902d",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Repeated source loads preserved; do not assume adjacent source fields."
+    },
+    {
+      "offset": 253,
+      "width": 4,
+      "name": "unnamed_npc_value",
+      "source": "npc+0x1834",
+      "evidence": "0x649034..0x64903a",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Repeated source loads preserved; do not assume adjacent source fields."
+    },
+    {
+      "offset": 257,
+      "width": 4,
+      "name": "unnamed_npc_value",
+      "source": "npc+0x1834",
+      "evidence": "0x649041..0x649047",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Repeated source loads preserved; do not assume adjacent source fields."
+    },
+    {
+      "offset": 261,
+      "width": 4,
+      "name": "unnamed_npc_value",
+      "source": "npc+0x1838",
+      "evidence": "0x64904e..0x649054",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Repeated source loads preserved; do not assume adjacent source fields."
+    },
+    {
+      "offset": 265,
+      "width": 4,
+      "name": "unnamed_npc_value",
+      "source": "npc+0x1838",
+      "evidence": "0x64905b..0x649061",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Repeated source loads preserved; do not assume adjacent source fields."
+    },
+    {
+      "offset": 269,
+      "width": 4,
+      "name": "derived_string_A_value",
+      "source": "0xf566e9(message+71) when nonempty, else0",
+      "evidence": "0x648d27..0x648d4c",
+      "status": "verified_source_mapping",
+      "type": "raw32_le",
+      "note": "Function purpose not established; not labelled hash without separate proof."
+    }
+  ],
+  "timing": {
+    "verified_login_trigger": "DB stage0 of0x51ed2c, after0x51f870 returns1 and NPC/subworld/region validity checks",
+    "order": [
+      "0x51eeaa:call0x6492ec map infoS2C0x22",
+      "0x51eecb:call0x648bae self stateS2C0x23",
+      "later DB stages, SyncEnd and clientReady barrier"
+    ],
+    "evidence": "0x51ed86..0x51eed8",
+    "note": "Initial map/self state are sent before the standard SyncEnd/clientReady exchange, not only after Ready."
+  },
+  "direct_callers": [
+    {
+      "site": "0x51eecb",
+      "caller": "0x51ed2c",
+      "status": "login_stage0_verified"
+    },
+    {
+      "site": "0x5bf877",
+      "caller": "0x5bf1e6",
+      "status": "trigger_business_semantics_unknown"
+    },
+    {
+      "site": "0x67d655",
+      "caller": "0x67d52c",
+      "status": "trigger_business_semantics_unknown"
+    },
+    {
+      "site": "0x77d812",
+      "caller": "0x77d5b8",
+      "status": "trigger_business_semantics_unknown"
+    },
+    {
+      "site": "0xe49bd3",
+      "caller": "0xe497be",
+      "status": "trigger_business_semantics_unknown"
+    },
+    {
+      "site": "0xe49d92",
+      "caller": "0xe497be",
+      "status": "trigger_business_semantics_unknown"
+    },
+    {
+      "site": "0xe4a0ee",
+      "caller": "0xe49db7",
+      "status": "trigger_business_semantics_unknown"
+    },
+    {
+      "site": "0xe4af42",
+      "caller": "0xe4ac65",
+      "status": "trigger_business_semantics_unknown"
+    }
+  ],
+  "sample_risks": [
+    "message+1..2 and+11 are not written in this builder; no whole-message zeroing observed",
+    "negative-subworld branch writes+53 twice and leaves+57 unwritten",
+    "name uses strcpy; unfilled nominal name region bytes not constant",
+    "sample behavior is evidence, not permission to reproduce unsafe memory handling"
+  ],
+  "unknowns": [
+    "business names for most numeric attrs/strings",
+    "native client exact consumer and version compatibility",
+    "all callers complete semantics",
+    "whether unwritten bytes have downstream compatibility requirements"
+  ],
+  "native_execution": false
+}
