@@ -48,7 +48,7 @@ internal partial class CombatTestVisualAdapter : Node
     internal int DaxumiHitSoundCount => _zhanmo?.DaxumiHitSoundCount ?? 0;
     internal int SourceChannelSoundCount => _zhanmo?.SoundCount ?? 0;
     internal bool AutomaticAdvance { get; set; } = true;
-    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0) + (_zhanmo?.ActiveNodeCount ?? 0) + (_weituo?.ActiveNodeCount ?? 0);
+    internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0) + (_zhanmo?.ActiveNodeCount ?? 0) + (_weituo?.ActiveNodeCount ?? 0) + WubuHitVisibleCount;
 
     internal static bool KnownImpactTarget(string modelPath) => modelPath is
         "res://assets/characters/monster_10025.gltf" or "res://assets/characters/monster_10001.gltf";
@@ -57,6 +57,7 @@ internal partial class CombatTestVisualAdapter : Node
         KnownImpactTarget(modelPath) || (skillId is 35 or 36) && modelPath == HumanoidImpactTargets.Model;
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
         skillId == 38 ? (Weituo.WeituoUnityVisuals.Supports(casterModel) ? WeituoCoverage : "original_caster_unbound") :
+        skillId == 2360 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2360) ? Wubu.WubuPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2440 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2440) ? Taying.TayingPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2438 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2438) ? Yangu.YanguPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2429 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2429) ? Shiduren.ShidurenPresentationProfile.Coverage : "original_caster_unbound") :
@@ -155,7 +156,7 @@ internal partial class CombatTestVisualAdapter : Node
         admitted = true; // common identity/once gates passed before any skill-specific capability
         FlushPendingZhanmo(); FlushWeituo();
         if (batch.SkillId == 38) return PlayWeituo(batch, caster, target, targetGeneration);
-        if (batch.SkillId is 24 or 25 or 27 or 41 or 2359 or 2458 or 2329 or 2452 or 2429 or 2438 or 2440) return PlayZhanmo(batch, caster, target, targetGeneration);
+        if (batch.SkillId is 24 or 25 or 27 or 41 or 2359 or 2458 or 2329 or 2452 or 2429 or 2438 or 2440 or 2360) return PlayZhanmo(batch, caster, target, targetGeneration);
         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
         int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
         if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || batch.ExecutionKind != "test-proxy-single-impact"))
@@ -255,7 +256,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void RetireTarget(long id, int generation)
     {
-        RetireZhanmoTarget(id, generation); RetireWeituoTarget(id, generation); RetireAreaTarget(id, generation);
+        RetireWubuHitTarget(id, generation); RetireZhanmoTarget(id, generation); RetireWeituoTarget(id, generation); RetireAreaTarget(id, generation);
         _targetFeedback?.RetireTarget(id, generation);
         if (!_targets.Remove((id, generation), out var target)) return;
         _luohan?.Despawn(target); _jiaye?.Despawn(target);
@@ -264,7 +265,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void Invalidate()
     {
-        _pendingArea = null; _pendingZhanmo = null; _pendingWeituo = null; FlushWeituo(); _weituoTarget = null;
+        FlushWubuHit(); _pendingArea = null; _pendingZhanmo = null; _pendingWeituo = null; FlushWeituo(); _weituoTarget = null;
         if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
         _targetFeedback?.Invalidate();
         _luohan?.Invalidate(); _jiaye?.Invalidate(); _binding = null; _combatEpoch = "";
@@ -278,7 +279,7 @@ internal partial class CombatTestVisualAdapter : Node
     {
         if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
         if (_binding is null) return;
-        try { if (_weituo is { Active: true }) _weituo.Advance(_weituo.CastOwner, delta); if (_zhanmo is { Active: true }) _zhanmo.Advance(_zhanmo.CastOwner, delta); _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
+        try { AdvanceWubuHit(delta); if (_weituo is { Active: true }) _weituo.Advance(_weituo.CastOwner, delta); if (_zhanmo is { Active: true }) _zhanmo.Advance(_zhanmo.CastOwner, delta); _luohan?.Advance(delta); _jiaye?.Advance(delta); if (_wenshuOrdinal>0) _wenshu?.Advance(_wenshuOrdinal,delta); }
         catch (Exception error)
         {
             // An original FX failure retires that presentation layer only.
@@ -289,7 +290,7 @@ internal partial class CombatTestVisualAdapter : Node
             if (_wenshu is not null && GodotObject.IsInstanceValid(_wenshu)) _wenshu.Retire(_wenshuOrdinal);
             _wenshuOrdinal=0; _wenshuTarget=null;
             if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
-            FlushWeituo();
+            FlushWeituo(); FlushWubuHit();
             Diagnostic = "original_visual_tick_retired:" + error.GetType().Name + ":" + error.Message;
         }
     }
