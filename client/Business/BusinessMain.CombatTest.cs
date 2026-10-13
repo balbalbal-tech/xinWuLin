@@ -105,7 +105,9 @@ public partial class BusinessMain
         _pendingCombatTest=request.RequestId;
         if(opcode==CombatTestOp.StateRequest)_combatTestNextStateRead=Time.GetTicksMsec()+(CombatTestLegacySkillSync?CombatTestStateReadIntervalMs:500);
         _pending.Add(request.RequestId,new(opcode,_connectionGeneration,_authenticationGeneration,_selected));
-        _ui.SetCombatTestNpcBusy(true);
+        // A read-only poll must not cancel Godot's held button. Mutations and
+        // genuinely stale snapshots still lock the menu until authority returns.
+        _ui.SetCombatTestNpcBusy(opcode!=CombatTestOp.StateRequest||!CombatTestSnapshotCurrent(out _));
         _=_connection.SendAsync(opcode,request);
     }
     private void CombatTestNpcAction(CombatTestState shown,string action)
@@ -114,7 +116,15 @@ public partial class BusinessMain
             _ui.CombatTestNavigationRevision!=_combatTestNpcNavigation||!CombatTestEnvelope.TownActions.Contains(action,StringComparer.Ordinal)||
             shown.Menu.SingleOrDefault(x=>x.Action==action) is not{Enabled:true}||!CombatTestContactCurrent)return;
         if(action=="travel-out"&&AdventureMapProfiles.Find(105,10008) is null){_ui.SetAdventureNotice("野外地图客户端接线尚未就绪");return;}
-        SendCombatTestAction(new CombatTestActionRequest{Action=action,TargetMap=action=="travel-out"?105:0});
+        // The explicit user command takes priority over an outstanding read.
+        // Retire only its client owner; its late reply cannot match the command.
+        // Existing snapshot/CAS/menu-token checks remain mandatory below.
+        if(_combatTestRequest?.Opcode==CombatTestOp.StateRequest)CancelCombatTestRead();
+        if(!SendCombatTestAction(new CombatTestActionRequest{Action=action,TargetMap=action=="travel-out"?105:0}))
+        {
+            _ui.SetCombatTestNpcBusy(!CombatTestSnapshotCurrent(out _));
+            _ui.SetCombatTestNpcNotice("状态正在同步，操作尚未提交，请稍后重试。");_combatTestNextRead=0;
+        }
     }
     private bool SendCombatTestAction(CombatTestActionRequest intent)
     {
@@ -214,7 +224,9 @@ public partial class BusinessMain
         if(_combatTestNpcWanted&&_ui.CombatTestNavigationRevision==_combatTestNpcNavigation&&state is{Map:100}&&
             reply.Saved&&CombatTestContactCurrent&&state.MenuToken.Length>0&&state.MenuExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
         {
-            _ui.ShowCombatTestNpcMenu(state,_cachedBusinessState!.Name,false,reply.Accepted?"":"操作未完成："+CombatTestTrainingPresentation.Explain(reply.Code,state),AdventureMapProfiles.Find(105,10008) is not null);
+            string notice=!reply.Accepted?"操作未完成："+CombatTestTrainingPresentation.Explain(reply.Code,state):
+                pending.Request is CombatTestActionRequest completed?"已确认并保存：“"+(state.Menu.SingleOrDefault(m=>m.Action==completed.Action)?.Label??completed.Action)+"”。":"";
+            _ui.ShowCombatTestNpcMenu(state,_cachedBusinessState!.Name,false,notice,AdventureMapProfiles.Find(105,10008) is not null);
             _combatTestNpcNavigation=_ui.CombatTestNavigationRevision;
         }
         if(!reply.Accepted)_ui.SetAdventureNotice("测试操作未完成："+CombatTestTrainingPresentation.Explain(reply.Code,state),true);
@@ -232,7 +244,7 @@ public partial class BusinessMain
         {ConnectionLost("测试操作结果需要重新登录核对存档");return true;}
         if(_combatTestRequest!.Opcode==CombatTestOp.Command)_combatTestIntentResolved=true;
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestSaved=false;_combatTestNextRead=0;
-        _ui.SetCombatTestNpcBusy(true);_ui.SetAdventureNotice("测试操作未完成："+CombatTestTrainingPresentation.Explain(result.Error,null),true);return true;
+        _ui.SetCombatTestNpcBusy(true);_ui.SetCombatTestNpcNotice("操作未完成："+CombatTestTrainingPresentation.Explain(result.Error,null));_ui.SetAdventureNotice("测试操作未完成："+CombatTestTrainingPresentation.Explain(result.Error,null),true);return true;
     }
     private void ProcessCombatTest()
     {
@@ -250,7 +262,7 @@ public partial class BusinessMain
         ProcessCombatTestAdditionalUi();
         ProcessCombatTestClickAttack();
         if(_pendingCombatTest is null&&Time.GetTicksMsec()>=_combatTestNextRead)RequestCombatTestState();
-        if(_ui.CombatTestNpcOpen)_ui.SetCombatTestNpcBusy(_pendingCombatTest is not null||!CombatTestSnapshotCurrent(out _));
+        if(_ui.CombatTestNpcOpen)_ui.SetCombatTestNpcBusy(_combatTestRequest is {Opcode:not CombatTestOp.StateRequest}||!CombatTestSnapshotCurrent(out _));
     }
     private bool CombatTestInput(InputEvent input)
     {

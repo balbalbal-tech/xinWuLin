@@ -1,0 +1,226 @@
+{
+  "baselineInterpretation": "Three failed behavior assertions reproduce pre-fix defects. The historical baseline runner status PASS means execution finished, NOT fixed.",
+  "baseline": {
+    "status": "PASS",
+    "baseline": true,
+    "checks": [
+      {
+        "label": "loopback_connected",
+        "passed": true
+      },
+      {
+        "label": "description_does_not_overlap_option_list",
+        "passed": false
+      },
+      {
+        "label": "original_full_width_row_hit_area_retained",
+        "passed": true
+      },
+      {
+        "label": "option_pointer_is_gui",
+        "passed": true
+      },
+      {
+        "label": "background_read_does_not_disable_held_option",
+        "passed": false
+      },
+      {
+        "label": "press_read_release_produces_command_once",
+        "passed": false
+      }
+    ],
+    "error": null,
+    "realGodotNodes": true,
+    "realPointerEvents": true,
+    "syntheticOwner": true,
+    "syntheticWire": true,
+    "realTcpLoopback": true,
+    "realHost": false,
+    "rendered": false
+  },
+  "final": {
+    "status": "PASS",
+    "baseline": false,
+    "checks": [
+      {
+        "label": "loopback_connected",
+        "passed": true
+      },
+      {
+        "label": "synthetic_1245_skill_page_is_well_shaped",
+        "passed": true
+      },
+      {
+        "label": "description_does_not_overlap_option_list",
+        "passed": true
+      },
+      {
+        "label": "original_full_width_row_hit_area_retained",
+        "passed": true
+      },
+      {
+        "label": "option_pointer_is_gui",
+        "passed": true
+      },
+      {
+        "label": "background_read_does_not_disable_held_option",
+        "passed": true
+      },
+      {
+        "label": "press_read_release_produces_command_once",
+        "passed": true
+      },
+      {
+        "label": "one_actual_pointer_gesture_sends_one_level_command",
+        "passed": true
+      },
+      {
+        "label": "submitting_feedback_visible_inside_menu",
+        "passed": true
+      },
+      {
+        "label": "late_retired_read_cannot_retire_command",
+        "passed": true
+      },
+      {
+        "label": "option_pointer_is_gui",
+        "passed": true
+      },
+      {
+        "label": "repeated_click_while_saving_sends_no_duplicate",
+        "passed": true
+      },
+      {
+        "label": "saved_reply_reenables_same_option",
+        "passed": true
+      },
+      {
+        "label": "already_level60_still_has_explicit_saved_feedback",
+        "passed": true
+      },
+      {
+        "label": "poll_and_reply_retain_real_button_identity",
+        "passed": true
+      },
+      {
+        "label": "background_refresh_preserves_saved_feedback",
+        "passed": true
+      },
+      {
+        "label": "option_pointer_is_gui",
+        "passed": true
+      },
+      {
+        "label": "full_row_edge_click_learn_0",
+        "passed": true
+      },
+      {
+        "label": "repeat_learn_saved_feedback_0",
+        "passed": true
+      },
+      {
+        "label": "option_pointer_is_gui",
+        "passed": true
+      },
+      {
+        "label": "full_row_edge_click_learn_1",
+        "passed": true
+      },
+      {
+        "label": "repeat_learn_saved_feedback_1",
+        "passed": true
+      },
+      {
+        "label": "exactly_three_explicit_completed_mutations",
+        "passed": true
+      },
+      {
+        "label": "host_completed_flags_are_disabled_and_explicitly_labeled",
+        "passed": true
+      },
+      {
+        "label": "other_disabled_reason_is_not_mislabeled_completed",
+        "passed": true
+      },
+      {
+        "label": "option_pointer_is_gui",
+        "passed": true
+      },
+      {
+        "label": "completed_learn_click_never_sends_or_overrides_server_gate",
+        "passed": true
+      },
+      {
+        "label": "wheel_over_option_scrolls_list",
+        "passed": true
+      },
+      {
+        "label": "visible_scrollbar_tracks_wheel",
+        "passed": true
+      },
+      {
+        "label": "state_refresh_preserves_scroll_offset",
+        "passed": true
+      },
+      {
+        "label": "native_scrollbar_click_is_not_eaten_by_background",
+        "passed": true
+      },
+      {
+        "label": "all_options_reachable_by_mouse_wheel",
+        "passed": true
+      },
+      {
+        "label": "last_leave_row_fully_inside_clip_at_bottom",
+        "passed": true
+      },
+      {
+        "label": "option_pointer_is_gui",
+        "passed": true
+      },
+      {
+        "label": "visible_leave_closes_without_gameplay_command",
+        "passed": true
+      },
+      {
+        "label": "reopen_resets_to_first_option",
+        "passed": true
+      }
+    ],
+    "error": null,
+    "producer": {
+      "Path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "Sha256": "53a38e8e9561c48526ec8d34b8d660b8c899b7e565c9c0f4ff027b1a25a53229",
+      "Mvid": "5401fe71-81d7-4939-b394-948db2fba262",
+      "DiskMvid": "5401fe71-81d7-4939-b394-948db2fba262",
+      "LoadKind": "godot-byte-loaded-mvid-verified"
+    },
+    "realGodotNodes": true,
+    "realPointerEvents": true,
+    "syntheticOwner": true,
+    "syntheticWire": true,
+    "realTcpLoopback": true,
+    "realHost": false,
+    "rendered": false
+  },
+  "build": {
+    "result": "PASS",
+    "warnings": 0,
+    "errors": 0
+  },
+  "frozenBaseMain": "e5264125852acc09ad03a9ff770b369af0a130d5",
+  "kuanglei12FilesUnchanged": {
+    "client/QA/KuangleiNodesProbe.cs": true,
+    "client/QA/KuangleiNodesProbe.tscn": true,
+    "client/QA/MiehunNodesProbe.cs": true,
+    "client/QA/SourceSingleNodesProbe.cs": true,
+    "client/SkillVisual/SourceSingle/Source/kuanglei-m1.json": true,
+    "client/SkillVisual/SourceSingle/Source/yjpfqB.ogg": true,
+    "client/SkillVisual/SourceSingle/SourceSinglePresentationRegistry.cs": true,
+    "client/UI/GameUi.CombatTestSkills.cs": true,
+    "docs/kuanglei-2423-source-single-20261013.md": true,
+    "server-business/Online/BusinessServer.CombatTestIntegration.cs": true,
+    "tests/KuangleiPresentationHost/KuangleiPresentationHost.csproj": true,
+    "tests/KuangleiPresentationHost/Program.cs": true
+  }
+}
