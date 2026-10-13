@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-13",
+  "scope": "Documentation-only publication preparation of existing static research; no game/runtime implementation.",
+  "hashAlgorithm": "SHA256",
+  "pathBase": "This directory; source paths are relative audit-source mappings, not local filesystem locators.",
+  "selfExclusion": "This manifest does not list or hash itself.",
+  "filesExcludingManifest": 20,
+  "bytesExcludingManifest": 143347,
+  "transforms": {
+    "unchanged": "Byte-identical copy of the original input.",
+    "objdump_header_v1": {
+      "operation": "Replace only complete line 2, preserving every other byte. Original line is its input locator followed by the format suffix shown below; the private original locator is intentionally omitted.",
+      "originalLineSuffix": ":     file format elf64-x86-64\n",
+      "replacementLine": "SO2GameSvrD.unpacked.elf:     file format elf64-x86-64\n",
+      "preserved": "All assembly, machine-code, addresses, blank lines and whitespace other than line 2."
+    },
+    "publication_links_and_scope": "Relocate reports without name collisions; repair provenance/crosslinks; mark omitted source evidence, historical NEW observations and static-only boundaries; no technical finding removed or upgraded.",
+    "explicit_input_static_capture": "Explicit ELF/database/output CLI paths, read-only database, canonical objdump header and explicit errors; original 14 function selections/range lookup, 2 extra helper snippets, jump-table/byte checks and evidence manifest preserved.",
+    "new_publication_readme": "New navigation, exclusions, provenance and recapture instructions; no additional research claims."
+  },
+  "validation": {
+    "scriptSyntax": "PASS",
+    "scriptHelp": "PASS",
+    "staticRecapture": "PASS: supplied original ELF and database read statically with GNU objdump; all 14 published ASM files and EVIDENCE_MANIFEST.json match recaptured outputs byte-for-byte.",
+    "assemblyBodyIdentity": "PASS: each published ASM differs from its source on line 2 only.",
+    "inputELFSHA256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "localLinks": "PASS: every relative Markdown file link resolves inside this payload.",
+    "localLocatorScan": "PASS: no absolute workspace, home or temporary-directory locator, private file URL or binary artifact in payload.",
+    "nativeGameExecution": false,
+    "sdkExecution": false,
+    "gitWrites": false,
+    "libraryWrites": false,
+    "runtimeAcceptance": "Not performed; original protocol interoperability and unproven NPC boundaries remain unresolved."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3927,
+      "publishedSHA256": "3281f58d0c8d4a8e4bb817158028a05664d7b3e58761159b8af782528cc6bf31",
+      "source": null,
+      "transform": "new_publication_readme"
+    },
+    {
+      "path": "gs/485df4.asm",
+      "bytes": 847,
+      "publishedSHA256": "f67ece7ed304e7d0b60a5af5eb2ec23b9cf66b467d37f35111b59bcf63bd9d10",
+      "source": "gs-sync-static-20261013/485df4.asm",
+      "originalBytes": 903,
+      "originalSHA256": "ad92a8545cfab122cb722d106474ff87e7a9897a94d02a0dce49d97cc5325233",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/48643c.asm",
+      "bytes": 711,
+      "publishedSHA256": "9b2e572d15595bd4b6c6754f954d6e105df53b13d86467f052800c569ebb093c",
+      "source": "gs-sync-static-20261013/48643c.asm",
+      "originalBytes": 767,
+      "originalSHA256": "696de5311bfca2df7ad155b97a67187f371894c3ba9e9013297ee6338ca603e1",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/4889ec.asm",
+      "bytes": 7171,
+      "publishedSHA256": "79db0130f803755defe66d1528c10db77c8f2cedae667b9e9b441dff14baf77a",
+      "source": "gs-sync-static-20261013/4889ec.asm",
+      "originalBytes": 7227,
+      "originalSHA256": "feb2f23ab5ab2638e4263f04c3a28577d82df3e1fe793feaafd91c3ff74cc476",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/49b88e.asm",
+      "bytes": 3356,
+      "publishedSHA256": "1d206503518f59c05d42f40dd33bd1c7b8300c37bcb3adb5c152ae0ecdb0dde4",
+      "source": "gs-sync-static-20261013/49b88e.asm",
+      "originalBytes": 3412,
+      "originalSHA256": "5498a09263fc69a91ce468925df1f7393da9d72ce69050899d70e0126a3f265f",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/49b95e.asm",
+      "bytes": 5381,
+      "publishedSHA256": "814ebe095351ffcfc6132199f2738230d51efca66c027192607e717c66be0204",
+      "source": "gs-sync-static-20261013/49b95e.asm",
+      "originalBytes": 5437,
+      "originalSHA256": "9591a9738c7f5e4d1f58ab5a6a7c0d363ab24c1cd61aa66d0f23c4e761b0f0bb",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/4a6906.asm",
+      "bytes": 13094,
+      "publishedSHA256": "e84c3365062be8494aaae08eb9026da0558eabc7a8759c9ec02e034b515035ca",
+      "source": "gs-sync-static-20261013/4a6906.asm",
+      "originalBytes": 13150,
+      "originalSHA256": "c07b45537777490ea6cb77834639001b26a17ec98da8e1c22eb803c40dab1050",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/4a6c74.asm",
+      "bytes": 3518,
+      "publishedSHA256": "3a02ddc6f53105408e727f88f44152a10a526d3c4b30fc8093482e23b3fe23cc",
+      "source": "gs-sync-static-20261013/4a6c74.asm",
+      "originalBytes": 3574,
+      "originalSHA256": "45aba135c28439ca5a7e20d3d45384a52cebf05aa919e9d604d06d58f11c1132",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/51ed2c.asm",
+      "bytes": 33747,
+      "publishedSHA256": "ada7f21c893ae1f66a4e219b893c16c94970a483d78f5e88f609b7a89794615b",
+      "source": "gs-sync-static-20261013/51ed2c.asm",
+      "originalBytes": 33803,
+      "originalSHA256": "9bbc6caaadecb006d3735a2ad4767344362e66ef79deca002de980ba1daea296",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/52111a.asm",
+      "bytes": 7213,
+      "publishedSHA256": "958b30d9362a5ee0e7692a1402acbf839a38129efaa01538a561faf061907a2d",
+      "source": "gs-sync-static-20261013/52111a.asm",
+      "originalBytes": 7269,
+      "originalSHA256": "53c63ffecf43fc16ff2fe67efad8e94960acb288f25ff73393640138e6ea9cbd",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/64c6ea.asm",
+      "bytes": 1544,
+      "publishedSHA256": "4586aa08cdeffd3807c1e2eb63dd2ef23d2a563cbbc4313101adc33b7f77357e",
+      "source": "gs-sync-static-20261013/64c6ea.asm",
+      "originalBytes": 1600,
+      "originalSHA256": "aaa86ce53cd8518ef10a14625696a5eb9fd513bbdaa02a23e93d382acc5d5fb0",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/674478.asm",
+      "bytes": 4746,
+      "publishedSHA256": "62290a2b150b25b5622bb72b7a81a9d5327b8c558685431541ef7cfd8fa87b8e",
+      "source": "gs-sync-static-20261013/674478.asm",
+      "originalBytes": 4802,
+      "originalSHA256": "00a2700ef11192e054284e87907da56008acfea70935440e0c64e93956f6e263",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/67b1c8.asm",
+      "bytes": 3283,
+      "publishedSHA256": "b747e71491ac16fb08ced0c9cd10e710c504433e25eeef78544794b8945125fe",
+      "source": "gs-sync-static-20261013/67b1c8.asm",
+      "originalBytes": 3339,
+      "originalSHA256": "d8652377f86a7b08a0e58b18073b1535f67ea1acc55db268d3a231125fdacd30",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/6b4dd0.asm",
+      "bytes": 10373,
+      "publishedSHA256": "fc43a6587bc52149c543f8f20ee9b3868890222b6b7e4b5ac4bb0e84d9d83d75",
+      "source": "gs-sync-static-20261013/6b4dd0.asm",
+      "originalBytes": 10429,
+      "originalSHA256": "0f2d48e38bf4eac7ca9c2c86e2bc737bfcbabd418f122d6f0dd63f09107352ea",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/EVIDENCE_MANIFEST.json",
+      "bytes": 3364,
+      "publishedSHA256": "3083b5ba38e2a36fa754fb968f4b6dbab2e6b9c93e052578450df5ea8748f66d",
+      "source": "gs-sync-static-20261013/EVIDENCE_MANIFEST.json",
+      "originalBytes": 3364,
+      "originalSHA256": "3083b5ba38e2a36fa754fb968f4b6dbab2e6b9c93e052578450df5ea8748f66d",
+      "transform": "unchanged"
+    },
+    {
+      "path": "gs/REPORT.md",
+      "bytes": 6777,
+      "publishedSHA256": "5b88843914ca451c56730a01ed8074f3c582887aad8c32dd32c5f6f8c035c0ed",
+      "source": "gs-sync-static-20261013/REPORT.md",
+      "originalBytes": 6318,
+      "originalSHA256": "85a8d04f22d8000b777e3b9dd89ca478c3172037ae6a0cbed8dc2a2045355465",
+      "transform": "publication_links_and_scope"
+    },
+    {
+      "path": "gs/capture_evidence.py",
+      "bytes": 5416,
+      "publishedSHA256": "b2e3f7465be297d84e9a2fa330af343240f2dc6e76e5ca68a1207abfcd8279d4",
+      "source": "gs-sync-static-20261013/capture_evidence.py",
+      "originalBytes": 2291,
+      "originalSHA256": "ec5e8662f1db9c079bc8e122bfa9464596959f9e204643ff259cbb969b472e1c",
+      "transform": "explicit_input_static_capture"
+    },
+    {
+      "path": "gs/e63883.asm",
+      "bytes": 8361,
+      "publishedSHA256": "bc5ac1cba7daa043d93775084cadfa5e6a8035a81edc15a18362fd99c040a7fa",
+      "source": "gs-sync-static-20261013/e63883.asm",
+      "originalBytes": 8417,
+      "originalSHA256": "fc6a959ec3015c3792a7461754b44653d4c2023ee04e8a086912abef9dc6d788",
+      "transform": "objdump_header_v1"
+    },
+    {
+      "path": "gs/npc-sync-findings.md",
+      "bytes": 7970,
+      "publishedSHA256": "76b38d5e1ed7a10ee03fd08881ada34076c83ed9149136f0bfc0231cc06dd6de",
+      "source": "gs-sync-static-20261013/npc-sync-findings.md",
+      "originalBytes": 7565,
+      "originalSHA256": "09b770d3e4bb040df03e9e922ee4809083ca823533f40f7a2ea5dc3126951a74",
+      "transform": "publication_links_and_scope"
+    },
+    {
+      "path": "unity-client/REPORT.md",
+      "bytes": 12548,
+      "publishedSHA256": "c62727c006176b2e05f51508c3761f426c29a4765dc191158b7f4cda401f6085",
+      "source": "original-client-sync-audit-20261013/REPORT.md",
+      "originalBytes": 12021,
+      "originalSHA256": "ae596d52fbf0d92c96cdc312979215c294af3cf89a5dd60f61d480b0bb7b6636",
+      "transform": "publication_links_and_scope"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "start": "0x4889ec",
+      "end": "0x488bed",
+      "codeSha256": "82e322e40468cf37dca84e525c2d99b169543a5ccc794395ba378d95a724796d",
+      "disassembly": "4889ec.asm"
+    },
+    {
+      "start": "0x674478",
+      "end": "0x6745d5",
+      "codeSha256": "131f878c5da72ebeaa7bcc15aa4aa3339d0d20e3fb17890698ff38df6adc402d",
+      "disassembly": "674478.asm"
+    },
+    {
+      "start": "0x51ed2c",
+      "end": "0x51f643",
+      "codeSha256": "2db1dc198e550f75609918185af78347390b61f2ae72db8bf9b9256889bd8517",
+      "disassembly": "51ed2c.asm"
+    },
+    {
+      "start": "0x52111a",
+      "end": "0x521301",
+      "codeSha256": "aff47b6762731233129c0fd6bfa07dd5196fd05e28f351228d19abdaad2c75f3",
+      "disassembly": "52111a.asm"
+    },
+    {
+      "start": "0x64c6ea",
+      "end": "0x64c73e",
+      "codeSha256": "838ae434b6d7e9dfa5dd3a77ace7af3fd7bcdd81ff0e86accfb71530367654bb",
+      "disassembly": "64c6ea.asm"
+    },
+    {
+      "start": "0xe63883",
+      "end": "0xe63aee",
+      "codeSha256": "50db0ebf4bd277cd18862d686f968205d8a1d7886c9048b3fecb75d6dcc8c19c",
+      "disassembly": "e63883.asm"
+    },
+    {
+      "start": "0x6b4dd0",
+      "end": "0x6b50aa",
+      "codeSha256": "7130d2e5f50e915b6383286822c342fe23f2dc84183df1eeb8d2e02cb956c6cf",
+      "disassembly": "6b4dd0.asm"
+    },
+    {
+      "start": "0x485df4",
+      "end": "0x485e1e",
+      "codeSha256": "73ae77579e2a67801bf3b558d33465621186d14c93a65865cd0bdbc38c7274c5",
+      "disassembly": "485df4.asm"
+    },
+    {
+      "start": "0x48643c",
+      "end": "0x48645e",
+      "codeSha256": "676b9b50983d7a892f58e7e6915e8d8c54406b2de7023e461171e21e184562ba",
+      "disassembly": "48643c.asm"
+    },
+    {
+      "start": "0x49b88e",
+      "end": "0x49b95e",
+      "codeSha256": "5a64609042ba31ac5bd76ef17bb53b0d235267dda26f6dc039b476c56df0797e",
+      "disassembly": "49b88e.asm"
+    },
+    {
+      "start": "0x49b95e",
+      "end": "0x49bab5",
+      "codeSha256": "75746dc42f532c88c596bb5289c84d6a8bff3a88e68c5c86bcc384b8aaf93f7b",
+      "disassembly": "49b95e.asm"
+    },
+    {
+      "start": "0x4a6906",
+      "end": "0x4a6c74",
+      "codeSha256": "50cdb811db20d4b7cb5b7fa2d81a1bd845700a14b654fe545cab6df556057149",
+      "disassembly": "4a6906.asm"
+    },
+    {
+      "start": "0x4a6c74",
+      "end": "0x4a6d4d",
+      "codeSha256": "cd6ed6e666efe49333c8314d8f0e70f55cc042de15aaf75e3454f78b68ea5aee",
+      "disassembly": "4a6c74.asm"
+    },
+    {
+      "start": "0x67b1c8",
+      "end": "0x67b2b0",
+      "codeSha256": "b90d33017145260249d16b2028ae9db5b33aa7ff7136a9489f1eb673afa141b9",
+      "disassembly": "67b1c8.asm"
+    }
+  ],
+  "dbStageTargets": [
+    "0x51ed86",
+    "0x51efec",
+    "0x51f066",
+    "0x51f0e0",
+    "0x51f15a",
+    "0x51f2ef",
+    "0x51f36a",
+    "0x51f3e5",
+    "0x51f460",
+    "0x51f4fc",
+    "0x51f577"
+  ],
+  "sendRegistrationType1Target": "0x676ab6",
+  "byteWitnesses": {
+    "0x64c700": "c645e032",
+    "0x64c704": "c645e103",
+    "0x64c70b": "668945e2",
+    "0x64c712": "668945e4",
+    "0x64c72b": "ba06000000",
+    "0x5212df": "488345c004",
+    "0x5212e7": "3b45bc",
+    "0x5212ea": "0f9cc0",
+    "0x521270": "0fbfd0",
+    "0x52127a": "0fbfd8"
+  },
+  "verified": true,
+  "mode": "static byte and objdump analysis only; no native execution"
+}
