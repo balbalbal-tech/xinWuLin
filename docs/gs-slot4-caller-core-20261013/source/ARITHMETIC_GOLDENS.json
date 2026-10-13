@@ -1,0 +1,102 @@
+{
+  "scope": "Mathematical source-derived vectors, not GS execution or production tests.",
+  "expression": "((raw32(9e) * 256) + raw32(9d)) modulo 2^32",
+  "vectors": [
+    {
+      "read_9e": "0x00000000",
+      "read_9d": "0x00000000",
+      "computed_raw32": "0x00000000",
+      "cache_wire16": "0x0000",
+      "cache_sign_extended_raw32": "0x00000000",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00000001",
+      "read_9d": "0x00000100",
+      "computed_raw32": "0x00000200",
+      "cache_wire16": "0x0200",
+      "cache_sign_extended_raw32": "0x00000200",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00000001",
+      "read_9d": "0xffffffff",
+      "computed_raw32": "0x000000ff",
+      "cache_wire16": "0x00ff",
+      "cache_sign_extended_raw32": "0x000000ff",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00000100",
+      "read_9d": "0x00000000",
+      "computed_raw32": "0x00010000",
+      "cache_wire16": "0x0000",
+      "cache_sign_extended_raw32": "0x00000000",
+      "stable_after_success": false
+    },
+    {
+      "read_9e": "0x01000000",
+      "read_9d": "0x00000000",
+      "computed_raw32": "0x00000000",
+      "cache_wire16": "0x0000",
+      "cache_sign_extended_raw32": "0x00000000",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00ffffff",
+      "read_9d": "0x000000ff",
+      "computed_raw32": "0xffffffff",
+      "cache_wire16": "0xffff",
+      "cache_sign_extended_raw32": "0xffffffff",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00800000",
+      "read_9d": "0x00000000",
+      "computed_raw32": "0x80000000",
+      "cache_wire16": "0x0000",
+      "cache_sign_extended_raw32": "0x00000000",
+      "stable_after_success": false
+    },
+    {
+      "read_9e": "0xffffffff",
+      "read_9d": "0x00000001",
+      "computed_raw32": "0xffffff01",
+      "cache_wire16": "0xff01",
+      "cache_sign_extended_raw32": "0xffffff01",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00000080",
+      "read_9d": "0x00000000",
+      "computed_raw32": "0x00008000",
+      "cache_wire16": "0x8000",
+      "cache_sign_extended_raw32": "0xffff8000",
+      "stable_after_success": false
+    },
+    {
+      "read_9e": "0x00ffff80",
+      "read_9d": "0x00000000",
+      "computed_raw32": "0xffff8000",
+      "cache_wire16": "0x8000",
+      "cache_sign_extended_raw32": "0xffff8000",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00000001",
+      "read_9d": "0x00000002",
+      "computed_raw32": "0x00000102",
+      "cache_wire16": "0x0102",
+      "cache_sign_extended_raw32": "0x00000102",
+      "stable_after_success": true
+    },
+    {
+      "read_9e": "0x00000002",
+      "read_9d": "0x00000003",
+      "computed_raw32": "0x00000203",
+      "cache_wire16": "0x0203",
+      "cache_sign_extended_raw32": "0x00000203",
+      "stable_after_success": true
+    }
+  ]
+}

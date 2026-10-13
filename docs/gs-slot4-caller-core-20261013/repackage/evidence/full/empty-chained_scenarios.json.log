@@ -1,0 +1,4 @@
+Unhandled exception. System.InvalidOperationException: frozen fixture identity chained_scenarios.json
+   at Program.Assert(Boolean condition, String message)
+   at Program.LoadFixtures(String folder, String file, Int32 count)
+   at Program.Main()

@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "scope": "Readonly source/recording review and independent actual trace-hash, full-state-hash, count/consumption checks. No SDK or executable rerun by reviewer. Not Host integration.",
+  "preproduction_oracle_manifest_sha256": "8f1bc0256c6a9c777b3fd55915e87f21118e2b444615f547dad97a59c8817504",
+  "caller_invocations_verified": 545,
+  "actual_reset_boundaries_verified": 8,
+  "new_guard_cases": 20,
+  "negative_test_summary": {
+    "semantic_mutations": 25,
+    "including_true_two_sided_swaps": 2,
+    "missing_fixtures": 4,
+    "empty_fixtures": 4,
+    "all_builds_succeeded": true,
+    "all_negative_runs_failed": true,
+    "sources_restored": true,
+    "unchanged_reuse_files": 15
+  },
+  "reviewed_inputs": [
+    {
+      "path": "overlay/server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+      "bytes": 9206,
+      "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+    },
+    {
+      "path": "overlay/tests/GsSlot4AttributeCaller/Program.cs",
+      "bytes": 18517,
+      "sha256": "7047fd1a4acbb7813761ea71bd1df7d20753b8c3e7bff627bd6d58fc255b3034"
+    },
+    {
+      "path": "overlay/tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+      "bytes": 749,
+      "sha256": "2a2ad65e647d392b330332423f909ec7a30c28b5afcba247ed26e81a88615dcb"
+    },
+    {
+      "path": "logs/actual-slot4-results.json",
+      "bytes": 345740,
+      "sha256": "25b2457331a3ec2e931e271e79a5aeef760e58165c4caf34dd743c29cddcaebb"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "Deterministic gzip transport only; decoded frozen oracle and production semantics unchanged",
+  "historical_candidate_manifest_sha256": "267dec5bfb6816f9af9727cb535b452598092b7b4e145e6c7bebbece28abc663",
+  "historical_oracle_manifest_sha256": "8f1bc0256c6a9c777b3fd55915e87f21118e2b444615f547dad97a59c8817504",
+  "files": [
+    {
+      "logical_path": "docs/gs-slot4-caller-core-20261013/source/oracle/linked_scenarios.json",
+      "stored_path": "docs/gs-slot4-caller-core-20261013/source/oracle/linked_scenarios.json.gz",
+      "stored_bytes": 61030,
+      "stored_sha256": "5c9971b872d41e3ad594a84d58f792999002e189088890c38aa8d65b5653e9d2",
+      "decoded_bytes": 4389084,
+      "decoded_sha256": "ace7efd8f8f99ec39f3bcc5f7774a85e9593cde1466fa34def52d8325a5372c7",
+      "gzip": {
+        "mtime": 0,
+        "filename": "",
+        "compression_level": 9
+      }
+    },
+    {
+      "logical_path": "docs/gs-slot4-caller-core-20261013/source/oracle/source_scenarios.json",
+      "stored_path": "docs/gs-slot4-caller-core-20261013/source/oracle/source_scenarios.json.gz",
+      "stored_bytes": 114890,
+      "stored_sha256": "5c8c3b010ad05be548c922653e34b175c9a0c4cac997ee2f72a4fa2827c79f12",
+      "decoded_bytes": 9182128,
+      "decoded_sha256": "fb2b1e115f745d9ae3e27b5536dbc0663ceb6bc31cd93fe46f0000ddb5cb84d2",
+      "gzip": {
+        "mtime": 0,
+        "filename": "",
+        "compression_level": 9
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Unhandled exception. System.InvalidOperationException: cache-pairs overlap exception
+   at Program.Assert(Boolean condition, String message)
+   at Program.Guard(Span`1 cache, Span`1 pairs, Int32& count, Type type, String name)
+   at Program.NewGuardTests()
+   at Program.Main()

@@ -1,0 +1,111 @@
+{
+  "scope": "Pre-production source-only oracle freeze",
+  "source_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "files": [
+    {
+      "path": "ARITHMETIC_GOLDENS.json",
+      "bytes": 2925,
+      "sha256": "88059a8e88792dca64b6d7203dfb194adeae2e3280d2615c83db3b03c4977792"
+    },
+    {
+      "path": "DESIGN_INPUT_PLAN.json",
+      "bytes": 55427,
+      "sha256": "cdd1310a08134dbd8a043fbfafb8c7ff23c51e9866634417477b39bfc4353953"
+    },
+    {
+      "path": "FORMAT.md",
+      "bytes": 6269,
+      "sha256": "3b5d4c547a455e71b3cafcfef8b1ee37abbc4733fb69baf880882ae13ac2e9be"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 1095,
+      "sha256": "8a72ddf7bc0e37e85104f813448f33189b99dc0813ece052810fd9a2334ddff7"
+    },
+    {
+      "path": "RESET_RELATION_EVIDENCE.json",
+      "bytes": 3734,
+      "sha256": "149e5ae76b866f1c0147089ed975f9c0069967fbf587afb9c01ee38cea938876"
+    },
+    {
+      "path": "RESET_SPEC.json",
+      "bytes": 10566,
+      "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+    },
+    {
+      "path": "SAMPLE.json",
+      "bytes": 93006,
+      "sha256": "05fa0afd366ed6ad72569a5396f0ac711a394fd0cdc7b2d6ac9a7038f4f1db71"
+    },
+    {
+      "path": "VERIFICATION_RESULT.json",
+      "bytes": 727,
+      "sha256": "54bd7a79550541ecbac56f082bcf58e75d342600ec17651bc204799d9d8f7bf9"
+    },
+    {
+      "path": "build_fixtures.py",
+      "bytes": 9420,
+      "sha256": "ad77d97a655aceccdc89c80e44295aa04a28d98f1e46b41003399c6ed65f38a5"
+    },
+    {
+      "path": "build_reset_fixtures.py",
+      "bytes": 2714,
+      "sha256": "3ad039fb035c870f5077f8a1a6e6df8d062be6679198ab4c2e3013c36366adfb"
+    },
+    {
+      "path": "chained_scenarios.json",
+      "bytes": 189068,
+      "sha256": "2ed35c89ff14d57af53f8b5fd7977e67e91bb4a4aebc2e0e7abebba61bf0af76"
+    },
+    {
+      "path": "linked_scenarios.json",
+      "bytes": 4389084,
+      "sha256": "ace7efd8f8f99ec39f3bcc5f7774a85e9593cde1466fa34def52d8325a5372c7"
+    },
+    {
+      "path": "oracle_model.py",
+      "bytes": 4122,
+      "sha256": "cbeb9be5ded082ccd6de9093334d1e42557bcd7ddc9ab682d61eb12e0f8a4c10"
+    },
+    {
+      "path": "reset_model.py",
+      "bytes": 945,
+      "sha256": "704e17e964a62db4506f73d5c5f6bad733b91dae1b3b8d9596b4148b52c8253b"
+    },
+    {
+      "path": "reset_scenarios.json",
+      "bytes": 423714,
+      "sha256": "73f8fa5a344278d3f9665a4932b1de23acfbdcf6b8fc4a546934730a1d4a5b53"
+    },
+    {
+      "path": "reset_source/FUNCTION_EVIDENCE.json",
+      "bytes": 4089,
+      "sha256": "c6435ae624ec422a5caec0e0d74a732e36e9615c2c064ef794ec90a7d7db8e8a"
+    },
+    {
+      "path": "reset_source/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba"
+    },
+    {
+      "path": "reset_source/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e"
+    },
+    {
+      "path": "source_inputs.json",
+      "bytes": 1341856,
+      "sha256": "2df516a6365661ae402b03b9970c929e2cf69d646e161e2ec3c32451c85b112b"
+    },
+    {
+      "path": "source_scenarios.json",
+      "bytes": 9182128,
+      "sha256": "fb2b1e115f745d9ae3e27b5536dbc0663ceb6bc31cd93fe46f0000ddb5cb84d2"
+    },
+    {
+      "path": "verify_oracle.py",
+      "bytes": 10358,
+      "sha256": "f7ca8dcb50b372f5f865fa0ed9bdee9e6ec020f6235de60fb03b841b499fa2ae"
+    }
+  ]
+}

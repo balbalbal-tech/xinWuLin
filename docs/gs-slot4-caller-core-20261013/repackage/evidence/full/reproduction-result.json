@@ -1,0 +1,332 @@
+{
+  "result": "PASS",
+  "repository": "/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree",
+  "positive_suites": [
+    {
+      "suite": "GsSlot4AttributeCaller",
+      "exit": 0,
+      "stdout": "PASS: 355 frozen source scenarios, 84 two-call drain scenarios, 2 three-call chains, 8 real reset sequences, 20 NEW guard cases, 9355 assertions; no original GS execution."
+    },
+    {
+      "suite": "GsScalarPairAttributeHelpers",
+      "exit": 0,
+      "stdout": "PASS independent 59-row oracle schema and six family totals\nPASS 59 literal cache/pair goldens x all count0..5, complete guarded state\nPASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits\nPASS each case: exhaustive low16 and high16 value subdomains\nPASS six helpers: every low-WORD selector x all count0..5\nPASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes\nPASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens\nPASS same-value append, scalar overflow boundary, double spare boundary\nPASS old/new 0x0f helpers remain distinct; pure encoder composition\nPASS NEW corrupt count and storage lengths preserve full state\nPASS NEW all pairwise alias guards preserve shared storage\nPASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration."
+    },
+    {
+      "suite": "GsAttributePackets",
+      "exit": 0,
+      "stdout": "PASS literal ordinary N=1..5 goldens and immutable input\nPASS ordinary N=0 and N=6..19 safely unsupported\nPASS raw NPC ID bit patterns remain exact\nPASS capacity 0..5, original strict spare boundary, full-state failure preservation\nPASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors\nPASS raw64 split edge vectors\nPASS high16-only cache change updates full64 and repeats same low48\nPASS direct helper does not deduplicate equal cache\nPASS second append capacity rejection preserves successful first state\nPASS helper to application-message literal golden\nPASS fixed eighteen cache index order literal 81-byte golden\nPASS old and initial-zero cache copied without reading live values\nPASS full18 exact input domain and immutable cache\nPASS NEW corrupt count/storage guards preserve all supplied state\nPASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed."
+    },
+    {
+      "suite": "GsCacheReset",
+      "exit": 0,
+      "stdout": "PASS normal full reset: every byte, all slots/counts, 255 nonzero sentinel rotations\nPASS partial reset: 31 distinct stores / 84 bytes, every preserved byte\nPASS fresh data initializer: exact data subset, no method table\nPASS repeated full/partial reset and rebinding\nPASS opaque vector words: finish=begin, begin/capacity retained\nPASS NEW length guards: no mutation on every rejected length\nPASS all 59 scalar cases then partial/full reset\nPASS three-pair, scalar, reset and 0x34 encoding sequences\nPASS 8 groups; 17,588,317 assertions. GS was not executed. No native/Host/client integration."
+    }
+  ],
+  "compiled_mutations": 25,
+  "negative_results": [
+    {
+      "name": "drop-inner-flag",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "bc9a612b675969f42e946f350ec85c23680e4d6aeed88b462096f4b7580cc05c"
+    },
+    {
+      "name": "omit-unused-owner-resolver",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "c4cd30847296ab25fad97ab3b3e5c82fe360b83dda6baf815f5720fe48d605d1"
+    },
+    {
+      "name": "gate-on-owner-result",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "7ba0e0cb8b016c67970b96da46b9795ae8a5c7d859b2f566c5fc84373bfac124"
+    },
+    {
+      "name": "reject-owner-index-zero",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: zero_valid observable reads",
+      "mutated_sha256": "de918634158d9b734541c7c398ac62a304077aa8f5077699be6adc1fd4d1f0c4"
+    },
+    {
+      "name": "unsigned-pool-count",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: negative_count observable reads",
+      "mutated_sha256": "29a7e8531c7a99fb3d13ec1b7eccf10c8e058ef58a55539ff4da9ffd1d8d9fbb"
+    },
+    {
+      "name": "negative-index-before-pool-loads",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: negative_index observable reads",
+      "mutated_sha256": "5e0a7e808faf78a1b7312caed4eb88376d7bfc5b20b69ae739258a379a09c4fa"
+    },
+    {
+      "name": "drop-reread-stage1",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage1_dirty_count0 observable reads",
+      "mutated_sha256": "ddc437ce45b1424adc4b6c667cd19437be7c4cd7b7cfb1e02551b3ec012c189d"
+    },
+    {
+      "name": "recompare-second-value",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_second_returns_old observable reads",
+      "mutated_sha256": "24e0da1b1bc0f036c78d059b93a72b1b8850dd219fc6063d225a4871f45cf3ba"
+    },
+    {
+      "name": "unsigned-word-cache",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_cached_00008000 observable reads",
+      "mutated_sha256": "1ac237394fd5064e9c3a036e2bde54fb7145c9e3c5051a525e31c4fdf47e4fe2"
+    },
+    {
+      "name": "eager-capacity-return",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count5 observable reads",
+      "mutated_sha256": "403cce23cc998c575ff605cf35c9bd0cfccf46f2fdd0ba2c401f88a20aee808b"
+    },
+    {
+      "name": "swap-composite-read-order",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "d285d7896bac23b3348bef5fc6b3e876b1bd196da97822f60e59115c42556d2c"
+    },
+    {
+      "name": "add-to-or",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: composite_golden01_new observable reads",
+      "mutated_sha256": "47e5ddf25bda698245388519cf1ab03df316f6bef3d6b8800cd8d7ef5237b404"
+    },
+    {
+      "name": "mask-composite-first-byte",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: composite_golden03_cached observable reads",
+      "mutated_sha256": "13045bddf142c386b71a3f054cf9360a57b9acc9677d4f6c3a2b3cef0f7c1b47"
+    },
+    {
+      "name": "mask-composite-second-byte",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage6_dirty_count0 observable reads",
+      "mutated_sha256": "78b051c7775727ecbbfa9b66f11304364938432992b2edbba5471146dfa5eb39"
+    },
+    {
+      "name": "checked-composite-add",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.OverflowException: Arithmetic operation resulted in an overflow.",
+      "mutated_sha256": "6d14ab55e11ed4031f8d00d9ae40a3492d419aa2d3894f2281d94be0322256da"
+    },
+    {
+      "name": "reuse-comparison-composite",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage6_dirty_count0 observable reads",
+      "mutated_sha256": "d4ee5366ff450dfc14d3e9c08b48bf0286e0aeb1a45fc3b2b74cc8aa7018b20f"
+    },
+    {
+      "name": "sorted-tail-order",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "d04d10cc028eafa2b927dd157acad1d82206f2250230d2848cd696a69a81b8e4"
+    },
+    {
+      "name": "cache-load-after-getter",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_cache_before_getter_different observable reads",
+      "mutated_sha256": "6633e2de6fc3e4e47dbcab4c07040d10d92d479d237a41d6da0fa8f5580350a6"
+    },
+    {
+      "name": "erase-success-prefix-count",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage1_dirty_count5 final state",
+      "mutated_sha256": "0bc6f78eb41039e0e2f61ffc71afca115e13def5687550a8cd98e39ebada539d"
+    },
+    {
+      "name": "omit-last-stage",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "cd18aa69196cee989502b92425a7e27472ca40fff350e921c2da0b2e3b73d9a3"
+    },
+    {
+      "name": "null-npc-silent-return",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: NEW null NPC exception before shape validation",
+      "mutated_sha256": "c670c2f149cc8440d78cfb989e868633521d8c40befd969868a0bb3d1151e594"
+    },
+    {
+      "name": "omit-alias-guards",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: cache-pairs overlap exception",
+      "mutated_sha256": "8af0f691f41ec5f1997b6cf3589fca29c878ba14e61e47ac4d252204f44176a4"
+    },
+    {
+      "name": "partial-reset-incorrectly-clears-104",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: partial_preserves_last_equal real reset full checker boundary",
+      "mutated_sha256": "19fba522520aaf29916933af6ff597d352f28c936f7de7d82db0241c30b8f294"
+    },
+    {
+      "name": "true-composite-read-order-swap",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "f9e6fc8dd83bcbe78b289c31c2d645ae622d5ae93d46222995e711311b98be85"
+    },
+    {
+      "name": "true-tail-read-order-swap",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "57c78451b5d520e5ab8b5c828169408e89e8f3a7edd962dc7ff31533e6b550ad"
+    },
+    {
+      "name": "missing-source_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "FileNotFoundException",
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/runtime/gs-slot4-compressed/fixture-negatives/missing-source_scenarios.json.gz/source_scenarios.json.gz'."
+    },
+    {
+      "name": "empty-source_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity source_scenarios.json"
+    },
+    {
+      "name": "truncated-source_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity source_scenarios.json"
+    },
+    {
+      "name": "corrupt-source_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity source_scenarios.json"
+    },
+    {
+      "name": "corrupt-target-source_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity source_scenarios.json"
+    },
+    {
+      "name": "missing-linked_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "FileNotFoundException",
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/runtime/gs-slot4-compressed/fixture-negatives/missing-linked_scenarios.json.gz/linked_scenarios.json.gz'."
+    },
+    {
+      "name": "empty-linked_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity linked_scenarios.json"
+    },
+    {
+      "name": "truncated-linked_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity linked_scenarios.json"
+    },
+    {
+      "name": "corrupt-linked_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity linked_scenarios.json"
+    },
+    {
+      "name": "corrupt-target-linked_scenarios.json.gz",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen gzip identity",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: frozen gzip identity linked_scenarios.json"
+    },
+    {
+      "name": "missing-chained_scenarios.json",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "FileNotFoundException",
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/runtime/gs-slot4-compressed/fixture-negatives/missing-chained_scenarios.json/chained_scenarios.json'."
+    },
+    {
+      "name": "empty-chained_scenarios.json",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen fixture identity",
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen fixture identity chained_scenarios.json"
+    },
+    {
+      "name": "missing-reset_scenarios.json",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "FileNotFoundException",
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/runtime/gs-slot4-compressed/fixture-negatives/missing-reset_scenarios.json/reset_scenarios.json'."
+    },
+    {
+      "name": "empty-reset_scenarios.json",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "frozen fixture identity",
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen fixture identity reset_scenarios.json"
+    }
+  ],
+  "actual_sha256": "25b2457331a3ec2e931e271e79a5aeef760e58165c4caf34dd743c29cddcaebb",
+  "source_sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace",
+  "test_sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612",
+  "standard_csproj_build": "NOT_RUN_FOR_COMPRESSED_REPACK",
+  "fixture_discovery": "No SLOT4_ORACLE_DIRECTORY for healthy/final runs; canonical compressed fixtures discovered in same-repository ancestry."
+}

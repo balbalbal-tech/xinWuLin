@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/docs/gs-slot4-caller-core-20261013/repackage/run-portable.py", line 123, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/docs/gs-slot4-caller-core-20261013/repackage/run-portable.py", line 48, in main
+    for entry in graph:compile_one(entry,'build-'+entry[0])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/docs/gs-slot4-caller-core-20261013/repackage/run-portable.py", line 42, in compile_one
+    result=command([sdk,csc,'/noconfig','@'+str(response)],label);assert result.returncode==0,(label,result.stdout)
+                                                                         ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('build-GsCacheReset', "tests/GsCacheReset/Program.cs(2,26): error CS0234: The type or namespace name 'AttributePackets' does not exist in the namespace 'Jianxia2.Server.GS' (are you missing an assembly reference?)\ntests/GsCacheReset/Program.cs(3,26): error CS0234: The type or namespace name 'ScalarPairAttributeHelpers' does not exist in the namespace 'Jianxia2.Server.GS' (are you missing an assembly reference?)\ntests/GsCacheReset/Program.cs(237,20): error CS0246: The type or namespace name 'Recovered_RawAttributePair' could not be found (are you missing a using directive or an assembly reference?)\ntests/GsCacheReset/Program.cs(244,53): error CS0246: The type or namespace name 'Recovered_RawAttributePair' could not be found (are you missing a using directive or an assembly reference?)\ntests/GsCacheReset/Program.cs(12,14): error CS0246: The type or namespace name 'Recovered_RawAttributePair' could not be found (are you missing a using directive or an assembly reference?)\n")

@@ -1,0 +1,767 @@
+{
+  "result": "PASS",
+  "recovered_runner_setup_failure": "Initial pure-Roslyn CacheReset test compilation lacked transitive AttributePackets/ScalarPair references; only runner reference graph corrected, failed logs retained, then complete run restarted.",
+  "scope": "Compressed transport-only repack current execution, not independent review or Host integration",
+  "historical_candidate_manifest_sha256": "267dec5bfb6816f9af9727cb535b452598092b7b4e145e6c7bebbece28abc663",
+  "production_unchanged_sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace",
+  "current_program_sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612",
+  "current_frozen_inputs_sha256": "6f97b3a2d1e0a9fa4d2763cd66162c3ada4efd18444a5b5907ef67bd6374b742",
+  "current_actual_sha256": "25b2457331a3ec2e931e271e79a5aeef760e58165c4caf34dd743c29cddcaebb",
+  "historical_actual_identical": true,
+  "single_scenarios": 355,
+  "double_scenarios": 84,
+  "triple_scenarios": 2,
+  "reset_sequences": 8,
+  "caller_invocations": 545,
+  "guards": 20,
+  "assertions": 9355,
+  "compiled_semantic_mutants": 25,
+  "fixture_rejections": 14,
+  "restored_final_caller": "PASS",
+  "same_repository_relocated_four_full_positive_suites": "PASS",
+  "production_method_il": "PASS same-compiler frozen-source baseline; see evidence/full/production-il-identity.json",
+  "standard_csproj_build": "NOT_RUN_FOR_COMPRESSED_REPACK",
+  "build_method": "Pure local Roslyn /nostdlib+ explicit installed net8 refs; no NuGet/restore/download; exclusive flock; no other dotnet process at entry",
+  "current_log_files": [
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/actual-slot4-results.json.gz",
+      "bytes": 39953,
+      "sha256": "c771cb807bf3470e126e25d1379b85be3054ed997894fc38ad5e1a6c235f610f"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/actual-storage-identity.json",
+      "bytes": 415,
+      "sha256": "93b3f2e7efd2b6ea3511fd3d1e040c4336efbed9e8907741057b4892d7a928a8"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/add-to-or-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/add-to-or-test.log",
+      "bytes": 41370,
+      "sha256": "034a6e3e74d8192b1548e8c39d05495b1f3d4507267cdab7a0fddf5b72036fd2"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsAttributePackets.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsCacheReset.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsFoundation.AttributePackets.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsFoundation.CacheReset.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsFoundation.ScalarPairAttributeHelpers.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsFoundation.Slot4AttributeCaller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsScalarPairAttributeHelpers.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-GsSlot4AttributeCaller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/build-il-inspector.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/cache-load-after-getter-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/cache-load-after-getter-test.log",
+      "bytes": 39650,
+      "sha256": "7dc9d4d9536b4f0ed2aa41d2f7c32ab2a7d28a40651a758ebc118f4b972c77bc"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/checked-composite-add-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/checked-composite-add-test.log",
+      "bytes": 371,
+      "sha256": "b0aff2b67547ceafe2db3ef45df032ff3904da27c11ee7c7d1f86f1b1cdc3bd7"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/compile-evidence.json",
+      "bytes": 46146,
+      "sha256": "06368a2ef0b2514c7d356d8d0e9383e5e99348c5d6de1f10d475c4fad1fa8d66"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/corrupt-linked_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "c08c222ad9ac16bca4142416ebcbc879fcb11a7b83dad8b6cfa230ea2a799dc6"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/corrupt-source_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "2fa93a4b23ea0e24a362e86b62e6ccfe18d62992e3496b8724a43782af531453"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/corrupt-target-linked_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "c08c222ad9ac16bca4142416ebcbc879fcb11a7b83dad8b6cfa230ea2a799dc6"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/corrupt-target-source_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "2fa93a4b23ea0e24a362e86b62e6ccfe18d62992e3496b8724a43782af531453"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/drop-inner-flag-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/drop-inner-flag-test.log",
+      "bytes": 52567,
+      "sha256": "9ee78ab2d6a47e35f35411e438d633964a72bb13eb17c1c412bf1df4b3f84d0b"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/drop-reread-stage1-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/drop-reread-stage1-test.log",
+      "bytes": 36628,
+      "sha256": "3ddd4ee352550c76844ac0860e9d6f1db5139edc19e9cc7f09dc79babc7546f8"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/eager-capacity-return-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/eager-capacity-return-test.log",
+      "bytes": 17674,
+      "sha256": "f239d5f4ce4ccf02dcdbdc59ce6e8f093f3a62f4d1dba024695f89160b9e868f"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/empty-chained_scenarios.json.log",
+      "bytes": 247,
+      "sha256": "ed2cead0c56499641ebd69049407d03f380c7f1bde94b57e45502f932ab3d1e5"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/empty-linked_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "c08c222ad9ac16bca4142416ebcbc879fcb11a7b83dad8b6cfa230ea2a799dc6"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/empty-reset_scenarios.json.log",
+      "bytes": 245,
+      "sha256": "21ab8b4ab837d7de991fd64e7d3a3e51416d5a36dc87a35d0554386f876591cb"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/empty-source_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "2fa93a4b23ea0e24a362e86b62e6ccfe18d62992e3496b8724a43782af531453"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/erase-success-prefix-count-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/erase-success-prefix-count-test.log",
+      "bytes": 3191,
+      "sha256": "31deff7d2d795fb5f1d2a25ac2cc3caf79e9e3aaa646cbb74bb49df0352ac424"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/gate-on-owner-result-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/gate-on-owner-result-test.log",
+      "bytes": 25520,
+      "sha256": "734e84f59ad3d5601ce7e8631792700f310240d05be87214e73514ba82ec2c59"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/healthy-GsAttributePackets.log",
+      "bytes": 914,
+      "sha256": "cfc9fc3d93309627f4ce0ae2acbb63d7c063235c01c9a4d8ea02d2992c6744f9"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/healthy-GsCacheReset.log",
+      "bytes": 595,
+      "sha256": "8a92d8ee23c4805258e735fdd8be45d6709e13ee79c924ae862b6cc351725e22"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/healthy-GsScalarPairAttributeHelpers.log",
+      "bytes": 884,
+      "sha256": "b9b2f8c6410b0dd018ee5b50ed608561170b6904badda1d619c663c22aef35f2"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/healthy-GsSlot4AttributeCaller.log",
+      "bytes": 172,
+      "sha256": "df700bc08842de9516707543e49a9a99bd72794a3ff0e50339f074f068d04a2d"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/mask-composite-first-byte-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/mask-composite-first-byte-test.log",
+      "bytes": 38211,
+      "sha256": "43f5e7b1e7842ebff131939598ee99c423d6e68fceb9402e5644d136cdd94f69"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/mask-composite-second-byte-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/mask-composite-second-byte-test.log",
+      "bytes": 41372,
+      "sha256": "7b3c2211f57df8b5c529414b8982c7fc9ed7839c24be9f485d66a7d247884978"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/missing-chained_scenarios.json.log",
+      "bytes": 1345,
+      "sha256": "d3bf3b6e075953469296c9d221184b2c093ccdcf90b48122ff177a32dd72f86b"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/missing-linked_scenarios.json.gz.log",
+      "bytes": 1398,
+      "sha256": "2483123d89dbd4836072754fa544c699765a5ec7966ddd3ee06a6043afae734e"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/missing-reset_scenarios.json.log",
+      "bytes": 1337,
+      "sha256": "75ccf3682b4cd2587cf7f1b7a11c4f828d0851f156e6697121280db6a5e2588a"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/missing-source_scenarios.json.gz.log",
+      "bytes": 1398,
+      "sha256": "14359f871f5589ba59e122e818c1510ece016032787e8fee90f00391e96c3a90"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/negative-index-before-pool-loads-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/negative-index-before-pool-loads-test.log",
+      "bytes": 50826,
+      "sha256": "458dbfea2c5ec68cb13182d79e65ad50d349812384486622b76a63f0a5c8c829"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/new-production-method-il.log",
+      "bytes": 50290,
+      "sha256": "860e63e67fb6514a0ebd53b6e669ca282baa4ea03b398a1c3bafc8a8dba73f23"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/null-npc-silent-return-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/null-npc-silent-return-test.log",
+      "bytes": 209,
+      "sha256": "7f2334af47d8ba5abadfad195528714d718aba04be50c7f623fdcd1199174321"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/old-source-baseline-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/old-source-production-method-il.log",
+      "bytes": 50290,
+      "sha256": "860e63e67fb6514a0ebd53b6e669ca282baa4ea03b398a1c3bafc8a8dba73f23"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/omit-alias-guards-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/omit-alias-guards-test.log",
+      "bytes": 278,
+      "sha256": "027f6d2f186512fbd839b0060426d341ce2315524ada963834d869aa28ccf775"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/omit-last-stage-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/omit-last-stage-test.log",
+      "bytes": 33459,
+      "sha256": "47a01624050f29d650d490a85134b50a00171a6086329a0309c1ee4f78fd8b3f"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/omit-unused-owner-resolver-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/omit-unused-owner-resolver-test.log",
+      "bytes": 42922,
+      "sha256": "20ba98b04900c57ca608e439780bc72591e29de116359c5cb319edd66a336b29"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/partial-reset-incorrectly-clears-104-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/partial-reset-incorrectly-clears-104-test.log",
+      "bytes": 3169,
+      "sha256": "6c97293e654ffa93b4fc781d633fb9608df1cf90a10cd0b384b2cf02aebebe02"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/production-il-identity.json",
+      "bytes": 1700,
+      "sha256": "b0dbe089d64f41e3428e72e7772dbb9137d96b6177a6c7af9ab4aaf511dfa889"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/recompare-second-value-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/recompare-second-value-test.log",
+      "bytes": 23986,
+      "sha256": "1e152c64d7b26bc4e0fbd011c604b9b129e21d1494371b1f0016f15aac8ec816"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/regenerate_fixtures.py.log",
+      "bytes": 1581,
+      "sha256": "a06c4792add368d2263d054786054636bad429bdc74714654f8fd0aeefe536a2"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/reject-owner-index-zero-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/reject-owner-index-zero-test.log",
+      "bytes": 58897,
+      "sha256": "451d5926c2c20d9c389f860ba4c378ebef6c924df5ffbed1005c36a285107823"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/reproduction-result.json",
+      "bytes": 17281,
+      "sha256": "5f926a9f2c874c66a421218df7a0cf8b96e5b9b46e1a270dac75963e3912a988"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsAttributePackets.rsp",
+      "bytes": 28267,
+      "sha256": "0962f1c19ea7f5b0ec3589550c97637727c706635218e1f2185b1fec86f881ab"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsCacheReset.rsp",
+      "bytes": 28625,
+      "sha256": "e95e7f9ca533ec2f66dec6b74eb8012a05a05caf3fee50a837036388f5645e09"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsFoundation.AttributePackets.rsp",
+      "bytes": 28436,
+      "sha256": "b74ec26a5a637f90d8c2c0b2a6ca66e81238ef423e7a487dcb2c7e340a9bdd38"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsFoundation.CacheReset.rsp",
+      "bytes": 28108,
+      "sha256": "2067d01d685b664b7abc860feddd961d1914b5403c2b62fbe770da888bb9ecf7"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsFoundation.ScalarPairAttributeHelpers.rsp",
+      "bytes": 28333,
+      "sha256": "91ef1a2655628a202d6ace12717a9cf214c6890d9cda6b030d11062715cdf857"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsFoundation.Slot4AttributeCaller.rsp",
+      "bytes": 28562,
+      "sha256": "8ce735e8f25504592d272617d98db0c0261e06a7d2ec96ad9ee16adfc2bd4fd2"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsScalarPairAttributeHelpers.rsp",
+      "bytes": 28480,
+      "sha256": "255f54f0e809e4cf13f59d680dc822fcb25f8dead3e88f875b1be42bdcd9defb"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/GsSlot4AttributeCaller.rsp",
+      "bytes": 28976,
+      "sha256": "c6a6ad50b19af01f09aab284090f0c249c332f74253dcf8876fb70cc4174e98e"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/response-files/InspectSlot4Il.rsp",
+      "bytes": 28107,
+      "sha256": "471fefaecba82780668372609e14d0dee74f9f23c68c227ea886bd0c7db73688"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/restored-caller-before-reset-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/restored-caller-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/restored-final-slot4.log",
+      "bytes": 172,
+      "sha256": "df700bc08842de9516707543e49a9a99bd72794a3ff0e50339f074f068d04a2d"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/restored-reset-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/reuse-comparison-composite-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/reuse-comparison-composite-test.log",
+      "bytes": 38210,
+      "sha256": "3ff479d6b2103c538aa62b60821ea9201f56699e36aa90fa8d471e8d6d737cf0"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/same-repository-relocation.log",
+      "bytes": 2609,
+      "sha256": "b5b0bc30360b6e18c4e97530d088d56d92be82c6402216e804993915b135f052"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/sdk-version.log",
+      "bytes": 8,
+      "sha256": "02001ed6d93a3044be97ce543dc812ae0bd32c45046a71286cd34798bfed45ca"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/sorted-tail-order-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/sorted-tail-order-test.log",
+      "bytes": 35040,
+      "sha256": "40010408bb73c3d10685cc36aaebf38a73d12c2705c81db72b4522abbf06d73b"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/swap-composite-read-order-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/swap-composite-read-order-test.log",
+      "bytes": 35040,
+      "sha256": "0ce5c00132ee68f66f7099cbaa9f8a046d29b5dfdeaca3a708e34b4397437872"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/true-composite-read-order-swap-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/true-composite-read-order-swap-test.log",
+      "bytes": 35040,
+      "sha256": "68cdcf3f1f58c4d1a1050f5b1a59dcfebe146fee7534722f08fa78f29e6c7943"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/true-tail-read-order-swap-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/true-tail-read-order-swap-test.log",
+      "bytes": 35040,
+      "sha256": "7997c5fae7d2525e98c90123aa974804c661c5ad3612547fcbbe6a4303bab2c0"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/truncated-linked_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "c08c222ad9ac16bca4142416ebcbc879fcb11a7b83dad8b6cfa230ea2a799dc6"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/truncated-source_scenarios.json.gz.log",
+      "bytes": 185,
+      "sha256": "2fa93a4b23ea0e24a362e86b62e6ccfe18d62992e3496b8724a43782af531453"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/unsigned-pool-count-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/unsigned-pool-count-test.log",
+      "bytes": 60516,
+      "sha256": "5eb691a269796ee0c7134e6af080592c64d7df9538b52c4823eed59910b86e97"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/unsigned-word-cache-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/unsigned-word-cache-test.log",
+      "bytes": 36626,
+      "sha256": "550d1edd21c585ad5783d7db91ef27a4a03435d180b2e04c037113182910a453"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/verify-current-actual.log",
+      "bytes": 455,
+      "sha256": "8fe9e96f4891a6b2a740e9bfe500627c39d2ca7f6fad4e3f71848eff898922e3"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/verify_arithmetic.py.log",
+      "bytes": 293,
+      "sha256": "aaf606722c36873454d07d5034769b353336f57bf62bc1c18046ad4a05b0c6ee"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/full/verify_source.py.log",
+      "bytes": 727,
+      "sha256": "54bd7a79550541ecbac56f082bcf58e75d342600ec17651bc204799d9d8f7bf9"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/initial-GsCacheReset-missing-test-reference.log",
+      "bytes": 961,
+      "sha256": "5ca0db71f1ebd2203baffecb22acd53c07af7095e37d32e01e638c120538bd3e"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/initial-run-missing-test-reference.log",
+      "bytes": 2011,
+      "sha256": "b0a4980881b75648267cfbb95974f039fa30f6d89423f02f0468f438ecc4f6e0"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/actual-slot4-results.json.gz",
+      "bytes": 39953,
+      "sha256": "c771cb807bf3470e126e25d1379b85be3054ed997894fc38ad5e1a6c235f610f"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/actual-storage-identity.json",
+      "bytes": 415,
+      "sha256": "93b3f2e7efd2b6ea3511fd3d1e040c4336efbed9e8907741057b4892d7a928a8"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsAttributePackets.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsCacheReset.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsFoundation.AttributePackets.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsFoundation.CacheReset.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsFoundation.ScalarPairAttributeHelpers.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsFoundation.Slot4AttributeCaller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsScalarPairAttributeHelpers.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-GsSlot4AttributeCaller.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/build-il-inspector.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/compile-evidence.json",
+      "bytes": 32088,
+      "sha256": "27a784ba121c7ad03edcf5e198b59579ea29e2099f48495bc07b813cab2b6314"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/healthy-GsAttributePackets.log",
+      "bytes": 914,
+      "sha256": "cfc9fc3d93309627f4ce0ae2acbb63d7c063235c01c9a4d8ea02d2992c6744f9"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/healthy-GsCacheReset.log",
+      "bytes": 595,
+      "sha256": "8a92d8ee23c4805258e735fdd8be45d6709e13ee79c924ae862b6cc351725e22"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/healthy-GsScalarPairAttributeHelpers.log",
+      "bytes": 884,
+      "sha256": "b9b2f8c6410b0dd018ee5b50ed608561170b6904badda1d619c663c22aef35f2"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/healthy-GsSlot4AttributeCaller.log",
+      "bytes": 172,
+      "sha256": "df700bc08842de9516707543e49a9a99bd72794a3ff0e50339f074f068d04a2d"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/new-production-method-il.log",
+      "bytes": 50290,
+      "sha256": "860e63e67fb6514a0ebd53b6e669ca282baa4ea03b398a1c3bafc8a8dba73f23"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/old-source-baseline-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/old-source-production-method-il.log",
+      "bytes": 50290,
+      "sha256": "860e63e67fb6514a0ebd53b6e669ca282baa4ea03b398a1c3bafc8a8dba73f23"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/production-il-identity.json",
+      "bytes": 1700,
+      "sha256": "b0dbe089d64f41e3428e72e7772dbb9137d96b6177a6c7af9ab4aaf511dfa889"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/regenerate_fixtures.py.log",
+      "bytes": 1581,
+      "sha256": "a06c4792add368d2263d054786054636bad429bdc74714654f8fd0aeefe536a2"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/reproduction-result.json",
+      "bytes": 3632,
+      "sha256": "0f5b6401b93b82d1a0c3ef8aaed6d8062d441ab12288205571d99eadf19eeee4"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsAttributePackets.rsp",
+      "bytes": 28275,
+      "sha256": "6c40ae416d55c355eb95ed5a727e4c31ac906959e4eb8816ff88da32cc34b3ac"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsCacheReset.rsp",
+      "bytes": 28637,
+      "sha256": "b0b1088a4339a030635894e8302982e2ff5632ca52722bfce834e53b6ef0dfb5"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsFoundation.AttributePackets.rsp",
+      "bytes": 28446,
+      "sha256": "35b91906244ad1d9fecb110745fee7ae25d5e097e75a4cf420d184f0f3e7df7e"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsFoundation.CacheReset.rsp",
+      "bytes": 28114,
+      "sha256": "bd821fb6cd864b24de7303b105433ab755bc9508fc414823c740185aaf004e71"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsFoundation.ScalarPairAttributeHelpers.rsp",
+      "bytes": 28341,
+      "sha256": "1378a34a8c6f32685f04ac1ca97b21ee60bbc995d7db13127f5791f77434e643"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsFoundation.Slot4AttributeCaller.rsp",
+      "bytes": 28572,
+      "sha256": "9caaeac960b4113b19e1ec194bcda01503eb82b5211c130419ea7f7d52019c5c"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsScalarPairAttributeHelpers.rsp",
+      "bytes": 28490,
+      "sha256": "dac38b0684977bac284aa4021db0518e07d9e7a8476b77b97de03c24d98682eb"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/GsSlot4AttributeCaller.rsp",
+      "bytes": 28992,
+      "sha256": "c3543b0b760e94695a7fc036f97982711f97bf8d6b42d773d52fb242e4337472"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/response-files/InspectSlot4Il.rsp",
+      "bytes": 28113,
+      "sha256": "eaae335397cfca68070ccbb7d50dcefa1245f2ea5b06be9d5d07f260ccef33a5"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/sdk-version.log",
+      "bytes": 8,
+      "sha256": "02001ed6d93a3044be97ce543dc812ae0bd32c45046a71286cd34798bfed45ca"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/verify-current-actual.log",
+      "bytes": 455,
+      "sha256": "8fe9e96f4891a6b2a740e9bfe500627c39d2ca7f6fad4e3f71848eff898922e3"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/verify_arithmetic.py.log",
+      "bytes": 293,
+      "sha256": "aaf606722c36873454d07d5034769b353336f57bf62bc1c18046ad4a05b0c6ee"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/portable/verify_source.py.log",
+      "bytes": 727,
+      "sha256": "54bd7a79550541ecbac56f082bcf58e75d342600ec17651bc204799d9d8f7bf9"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/regeneration.log",
+      "bytes": 1581,
+      "sha256": "a06c4792add368d2263d054786054636bad429bdc74714654f8fd0aeefe536a2"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/run-complete.log",
+      "bytes": 4243,
+      "sha256": "5ca94d1df220a6d66c4a640f449c5cef1d3efabc24ff55945d186e1c963322ef"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/source-arithmetic-verification.log",
+      "bytes": 293,
+      "sha256": "aaf606722c36873454d07d5034769b353336f57bf62bc1c18046ad4a05b0c6ee"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/source-static-verification.log",
+      "bytes": 587,
+      "sha256": "fdd6798b1047e8af2bcd7ea57cc75cfa9fca0b715b895f3fb243c80219db6dcf"
+    },
+    {
+      "path": "docs/gs-slot4-caller-core-20261013/repackage/evidence/source-verification.log",
+      "bytes": 727,
+      "sha256": "54bd7a79550541ecbac56f082bcf58e75d342600ec17651bc204799d9d8f7bf9"
+    }
+  ]
+}

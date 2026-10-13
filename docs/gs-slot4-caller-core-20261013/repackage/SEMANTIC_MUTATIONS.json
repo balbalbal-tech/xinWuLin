@@ -1,0 +1,112 @@
+[
+  [
+    "drop-inner-flag",
+    "if ((npc.ReadRawFlags138() & 0x200u) == 0) return 0;",
+    "// mutation removes second flag read"
+  ],
+  [
+    "omit-unused-owner-resolver",
+    "_ = Recovered_ResolveOwner(npc, ownerMemory);",
+    "_ = ownerMemory;"
+  ],
+  [
+    "gate-on-owner-result",
+    "_ = Recovered_ResolveOwner(npc, ownerMemory);",
+    "if (Recovered_ResolveOwner(npc, ownerMemory) == 0) return;"
+  ],
+  [
+    "reject-owner-index-zero",
+    "if (index < 0) return 0;",
+    "if (index <= 0) return 0;"
+  ],
+  [
+    "unsigned-pool-count",
+    "if (index >= memory.ReadPoolCount8(poolAddress)) return 0;",
+    "if (unchecked((uint)index) >= unchecked((uint)memory.ReadPoolCount8(poolAddress))) return 0;"
+  ],
+  [
+    "negative-index-before-pool-loads",
+    "int index = npc.ReadOwnerIndex13c();",
+    "int index = npc.ReadOwnerIndex13c();\n        if (index < 0) return 0;"
+  ],
+  [
+    "drop-reread-stage1",
+    "uint value = npc.ReadAttribute32(0x12);",
+    "uint value = cached;"
+  ],
+  [
+    "recompare-second-value",
+    "uint value = npc.ReadAttribute32(0x12);",
+    "uint value = npc.ReadAttribute32(0x12);\n            if (value == cached) return;"
+  ],
+  [
+    "unsigned-word-cache",
+    "BinaryPrimitives.ReadInt16LittleEndian",
+    "BinaryPrimitives.ReadUInt16LittleEndian"
+  ],
+  [
+    "eager-capacity-return",
+    "New_ValidateStorage(cacheAtA8, pendingSlots, ref count);",
+    "New_ValidateStorage(cacheAtA8, pendingSlots, ref count);\n        if (count == 5) return;"
+  ],
+  [
+    "swap-composite-read-order",
+    "ReadAttribute32(0x9e)",
+    "ReadAttribute32(0x9d)"
+  ],
+  [
+    "add-to-or",
+    "shifted + npc.ReadAttribute32(0x9d)",
+    "shifted | npc.ReadAttribute32(0x9d)"
+  ],
+  [
+    "mask-composite-first-byte",
+    "npc.ReadAttribute32(0x9e) << 8",
+    "(npc.ReadAttribute32(0x9e) & 0xffu) << 8"
+  ],
+  [
+    "mask-composite-second-byte",
+    "shifted + npc.ReadAttribute32(0x9d)",
+    "shifted + (npc.ReadAttribute32(0x9d) & 0xffu)"
+  ],
+  [
+    "checked-composite-add",
+    "unchecked(shifted + npc.ReadAttribute32(0x9d))",
+    "checked(shifted + npc.ReadAttribute32(0x9d))"
+  ],
+  [
+    "reuse-comparison-composite",
+    "            shifted = unchecked(npc.ReadAttribute32(0x9e) << 8);\n            uint value = unchecked(shifted + npc.ReadAttribute32(0x9d));",
+    "            uint value = comparison;"
+  ],
+  [
+    "sorted-tail-order",
+    "ReadAttribute32(0x1b)",
+    "ReadAttribute32(0x1a)"
+  ],
+  [
+    "cache-load-after-getter",
+    "uint cached = unchecked((uint)(int)BinaryPrimitives.ReadInt16LittleEndian(cacheAtA8[(0xf4 - CacheWindowBase)..]));\n        if (cached != npc.ReadAttribute32(0x12))",
+    "uint cached = 0;\n        if (npc.ReadAttribute32(0x12) != (cached = unchecked((uint)(int)BinaryPrimitives.ReadInt16LittleEndian(cacheAtA8[(0xf4 - CacheWindowBase)..]))))"
+  ],
+  [
+    "erase-success-prefix-count",
+    "== 0) return;",
+    "== 0) { count = 0; return; }"
+  ],
+  [
+    "omit-last-stage",
+    "        cached = unchecked((uint)(int)BinaryPrimitives.ReadInt16LittleEndian(cacheAtA8[(0x104 - CacheWindowBase)..]));",
+    null
+  ],
+  [
+    "null-npc-silent-return",
+    "ArgumentNullException.ThrowIfNull(npc);",
+    "if (npc is null) return;"
+  ],
+  [
+    "omit-alias-guards",
+    "cache.Overlaps(pairBytes) || cache.Overlaps(countBytes) || pairBytes.Overlaps(countBytes)",
+    "cache.Length == -1"
+  ]
+]

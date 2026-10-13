@@ -1,0 +1,2000 @@
+[
+  {
+    "method": "Void New_ValidateStorage(System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "InitLocals": true,
+    "MaxStackSize": 2,
+    "locals": [
+      {
+        "type": "System.Span\u00601[System.Byte]",
+        "IsPinned": false
+      },
+      {
+        "type": "System.Span\u00601[System.Byte]",
+        "IsPinned": false
+      },
+      {
+        "type": "System.Int32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.Boolean",
+        "IsPinned": false
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 2,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 7,
+        "opcode": "ldc.i4",
+        "operand": "A4000000"
+      },
+      {
+        "offset": 12,
+        "opcode": "beq.s",
+        "operand": "10"
+      },
+      {
+        "offset": 14,
+        "opcode": "ldstr",
+        "operand": "NEW: cache must be exactly the 0xa4-byte window at \u002B0xa8."
+      },
+      {
+        "offset": 19,
+        "opcode": "ldstr",
+        "operand": "cache"
+      },
+      {
+        "offset": 24,
+        "opcode": "newobj",
+        "operand": "System.ArgumentException::Void .ctor(System.String, System.String)"
+      },
+      {
+        "offset": 29,
+        "opcode": "throw",
+        "operand": ""
+      },
+      {
+        "offset": 30,
+        "opcode": "ldarga.s",
+        "operand": "01"
+      },
+      {
+        "offset": 32,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair, GsFoundation.AttributePackets, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]::Int32 get_Length()"
+      },
+      {
+        "offset": 37,
+        "opcode": "ldc.i4.5",
+        "operand": ""
+      },
+      {
+        "offset": 38,
+        "opcode": "beq.s",
+        "operand": "10"
+      },
+      {
+        "offset": 40,
+        "opcode": "ldstr",
+        "operand": "NEW: exactly five physical pending slots are required."
+      },
+      {
+        "offset": 45,
+        "opcode": "ldstr",
+        "operand": "pairs"
+      },
+      {
+        "offset": 50,
+        "opcode": "newobj",
+        "operand": "System.ArgumentException::Void .ctor(System.String, System.String)"
+      },
+      {
+        "offset": 55,
+        "opcode": "throw",
+        "operand": ""
+      },
+      {
+        "offset": 56,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 57,
+        "opcode": "ldind.i4",
+        "operand": ""
+      },
+      {
+        "offset": 58,
+        "opcode": "stloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 59,
+        "opcode": "ldloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 60,
+        "opcode": "ldc.i4.0",
+        "operand": ""
+      },
+      {
+        "offset": 61,
+        "opcode": "blt.s",
+        "operand": "04"
+      },
+      {
+        "offset": 63,
+        "opcode": "ldloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 64,
+        "opcode": "ldc.i4.5",
+        "operand": ""
+      },
+      {
+        "offset": 65,
+        "opcode": "ble.s",
+        "operand": "04"
+      },
+      {
+        "offset": 67,
+        "opcode": "ldc.i4.1",
+        "operand": ""
+      },
+      {
+        "offset": 68,
+        "opcode": "stloc.3",
+        "operand": ""
+      },
+      {
+        "offset": 69,
+        "opcode": "br.s",
+        "operand": "02"
+      },
+      {
+        "offset": 71,
+        "opcode": "ldc.i4.0",
+        "operand": ""
+      },
+      {
+        "offset": 72,
+        "opcode": "stloc.3",
+        "operand": ""
+      },
+      {
+        "offset": 73,
+        "opcode": "ldloc.3",
+        "operand": ""
+      },
+      {
+        "offset": 74,
+        "opcode": "brfalse.s",
+        "operand": "0B"
+      },
+      {
+        "offset": 76,
+        "opcode": "ldstr",
+        "operand": "NEW: pending count must be in 0..5."
+      },
+      {
+        "offset": 81,
+        "opcode": "newobj",
+        "operand": "System.InvalidOperationException::Void .ctor(System.String)"
+      },
+      {
+        "offset": 86,
+        "opcode": "throw",
+        "operand": ""
+      },
+      {
+        "offset": 87,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 88,
+        "opcode": "call",
+        "operand": "System.Runtime.InteropServices.MemoryMarshal::System.Span\u00601[System.Byte] AsBytes[Recovered_RawAttributePair](System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair])"
+      },
+      {
+        "offset": 93,
+        "opcode": "stloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 94,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 95,
+        "opcode": "ldc.i4.1",
+        "operand": ""
+      },
+      {
+        "offset": 96,
+        "opcode": "call",
+        "operand": "System.Runtime.InteropServices.MemoryMarshal::System.Span\u00601[System.Int32] CreateSpan[Int32](Int32 ByRef, Int32)"
+      },
+      {
+        "offset": 101,
+        "opcode": "call",
+        "operand": "System.Runtime.InteropServices.MemoryMarshal::System.Span\u00601[System.Byte] AsBytes[Int32](System.Span\u00601[System.Int32])"
+      },
+      {
+        "offset": 106,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 107,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 108,
+        "opcode": "ldloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 109,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 114,
+        "opcode": "call",
+        "operand": "System.MemoryExtensions::Boolean Overlaps[Byte](System.Span\u00601[System.Byte], System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 119,
+        "opcode": "brtrue.s",
+        "operand": "1C"
+      },
+      {
+        "offset": 121,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 122,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 123,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 128,
+        "opcode": "call",
+        "operand": "System.MemoryExtensions::Boolean Overlaps[Byte](System.Span\u00601[System.Byte], System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 133,
+        "opcode": "brtrue.s",
+        "operand": "0E"
+      },
+      {
+        "offset": 135,
+        "opcode": "ldloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 136,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 137,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 142,
+        "opcode": "call",
+        "operand": "System.MemoryExtensions::Boolean Overlaps[Byte](System.Span\u00601[System.Byte], System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 147,
+        "opcode": "brfalse.s",
+        "operand": "0B"
+      },
+      {
+        "offset": 149,
+        "opcode": "ldstr",
+        "operand": "NEW: cache, pending slots and count must not overlap."
+      },
+      {
+        "offset": 154,
+        "opcode": "newobj",
+        "operand": "System.ArgumentException::Void .ctor(System.String)"
+      },
+      {
+        "offset": 159,
+        "opcode": "throw",
+        "operand": ""
+      },
+      {
+        "offset": 160,
+        "opcode": "ret",
+        "operand": ""
+      }
+    ]
+  },
+  {
+    "method": "UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory)",
+    "InitLocals": true,
+    "MaxStackSize": 3,
+    "locals": [
+      {
+        "type": "System.Int32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt64",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt64",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt64",
+        "IsPinned": false
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 1,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadRawFlags138()"
+      },
+      {
+        "offset": 6,
+        "opcode": "ldc.i4",
+        "operand": "00020000"
+      },
+      {
+        "offset": 11,
+        "opcode": "and",
+        "operand": ""
+      },
+      {
+        "offset": 12,
+        "opcode": "brtrue.s",
+        "operand": "03"
+      },
+      {
+        "offset": 14,
+        "opcode": "ldc.i4.0",
+        "operand": ""
+      },
+      {
+        "offset": 15,
+        "opcode": "conv.i8",
+        "operand": ""
+      },
+      {
+        "offset": 16,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 17,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 18,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::Int32 ReadOwnerIndex13c()"
+      },
+      {
+        "offset": 23,
+        "opcode": "stloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 24,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 25,
+        "opcode": "ldstr",
+        "operand": "memory"
+      },
+      {
+        "offset": 30,
+        "opcode": "call",
+        "operand": "System.ArgumentNullException::Void ThrowIfNull(System.Object, System.String)"
+      },
+      {
+        "offset": 35,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 36,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory::UInt64 ReadGlobalAddress1e8e4c8()"
+      },
+      {
+        "offset": 41,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 42,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 43,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 44,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory::UInt64 ReadPoolPointer12a9e0(UInt64)"
+      },
+      {
+        "offset": 49,
+        "opcode": "stloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 50,
+        "opcode": "ldloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 51,
+        "opcode": "ldc.i4.0",
+        "operand": ""
+      },
+      {
+        "offset": 52,
+        "opcode": "bge.s",
+        "operand": "03"
+      },
+      {
+        "offset": 54,
+        "opcode": "ldc.i4.0",
+        "operand": ""
+      },
+      {
+        "offset": 55,
+        "opcode": "conv.i8",
+        "operand": ""
+      },
+      {
+        "offset": 56,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 57,
+        "opcode": "ldloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 58,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 59,
+        "opcode": "ldloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 60,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory::Int32 ReadPoolCount8(UInt64)"
+      },
+      {
+        "offset": 65,
+        "opcode": "blt.s",
+        "operand": "03"
+      },
+      {
+        "offset": 67,
+        "opcode": "ldc.i4.0",
+        "operand": ""
+      },
+      {
+        "offset": 68,
+        "opcode": "conv.i8",
+        "operand": ""
+      },
+      {
+        "offset": 69,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 70,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 71,
+        "opcode": "ldloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 72,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory::UInt64 ReadPoolArray0(UInt64)"
+      },
+      {
+        "offset": 77,
+        "opcode": "stloc.3",
+        "operand": ""
+      },
+      {
+        "offset": 78,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 79,
+        "opcode": "ldloc.3",
+        "operand": ""
+      },
+      {
+        "offset": 80,
+        "opcode": "ldloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 81,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory::UInt64 ReadPoolEntry64(UInt64, Int32)"
+      },
+      {
+        "offset": 86,
+        "opcode": "ret",
+        "operand": ""
+      }
+    ]
+  },
+  {
+    "method": "Void Recovered_Run(System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory)",
+    "InitLocals": true,
+    "MaxStackSize": 5,
+    "locals": [
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.Span\u00601[System.Byte]\u0026",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      },
+      {
+        "type": "System.UInt32",
+        "IsPinned": false
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 1,
+        "opcode": "ldstr",
+        "operand": "npc"
+      },
+      {
+        "offset": 6,
+        "opcode": "call",
+        "operand": "System.ArgumentNullException::Void ThrowIfNull(System.Object, System.String)"
+      },
+      {
+        "offset": 11,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 12,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 13,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 14,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.Recovered_Slot4AttributeCaller::Void New_ValidateStorage(System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 19,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 20,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadRawFlags138()"
+      },
+      {
+        "offset": 25,
+        "opcode": "ldc.i4",
+        "operand": "00020000"
+      },
+      {
+        "offset": 30,
+        "opcode": "and",
+        "operand": ""
+      },
+      {
+        "offset": 31,
+        "opcode": "brfalse.s",
+        "operand": "09"
+      },
+      {
+        "offset": 33,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 34,
+        "opcode": "ldarg.s",
+        "operand": "04"
+      },
+      {
+        "offset": 36,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.Recovered_Slot4AttributeCaller::UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory)"
+      },
+      {
+        "offset": 41,
+        "opcode": "pop",
+        "operand": ""
+      },
+      {
+        "offset": 42,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 44,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 45,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 46,
+        "opcode": "ldc.i4.s",
+        "operand": "4C"
+      },
+      {
+        "offset": 48,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 49,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 54,
+        "opcode": "ldc.i4.s",
+        "operand": "4C"
+      },
+      {
+        "offset": 56,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 57,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 62,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 67,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 72,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 73,
+        "opcode": "ldc.i4.s",
+        "operand": "12"
+      },
+      {
+        "offset": 75,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 80,
+        "opcode": "beq.s",
+        "operand": "17"
+      },
+      {
+        "offset": 82,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 83,
+        "opcode": "ldc.i4.s",
+        "operand": "12"
+      },
+      {
+        "offset": 85,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 90,
+        "opcode": "stloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 91,
+        "opcode": "ldc.i4.s",
+        "operand": "34"
+      },
+      {
+        "offset": 93,
+        "opcode": "ldloc.2",
+        "operand": ""
+      },
+      {
+        "offset": 94,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 95,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 96,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 97,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 102,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 104,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 105,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 107,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 108,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 109,
+        "opcode": "ldc.i4.s",
+        "operand": "4E"
+      },
+      {
+        "offset": 111,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 112,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 117,
+        "opcode": "ldc.i4.s",
+        "operand": "4E"
+      },
+      {
+        "offset": 119,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 120,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 125,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 130,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 135,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 136,
+        "opcode": "ldc.i4.s",
+        "operand": "13"
+      },
+      {
+        "offset": 138,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 143,
+        "opcode": "beq.s",
+        "operand": "17"
+      },
+      {
+        "offset": 145,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 146,
+        "opcode": "ldc.i4.s",
+        "operand": "13"
+      },
+      {
+        "offset": 148,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 153,
+        "opcode": "stloc.3",
+        "operand": ""
+      },
+      {
+        "offset": 154,
+        "opcode": "ldc.i4.s",
+        "operand": "35"
+      },
+      {
+        "offset": 156,
+        "opcode": "ldloc.3",
+        "operand": ""
+      },
+      {
+        "offset": 157,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 158,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 159,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 160,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 165,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 167,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 168,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 170,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 171,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 172,
+        "opcode": "ldc.i4.s",
+        "operand": "50"
+      },
+      {
+        "offset": 174,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 175,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 180,
+        "opcode": "ldc.i4.s",
+        "operand": "50"
+      },
+      {
+        "offset": 182,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 183,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 188,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 193,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 198,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 199,
+        "opcode": "ldc.i4.s",
+        "operand": "14"
+      },
+      {
+        "offset": 201,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 206,
+        "opcode": "beq.s",
+        "operand": "19"
+      },
+      {
+        "offset": 208,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 209,
+        "opcode": "ldc.i4.s",
+        "operand": "14"
+      },
+      {
+        "offset": 211,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 216,
+        "opcode": "stloc.s",
+        "operand": "04"
+      },
+      {
+        "offset": 218,
+        "opcode": "ldc.i4.s",
+        "operand": "36"
+      },
+      {
+        "offset": 220,
+        "opcode": "ldloc.s",
+        "operand": "04"
+      },
+      {
+        "offset": 222,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 223,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 224,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 225,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 230,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 232,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 233,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 235,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 236,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 237,
+        "opcode": "ldc.i4.s",
+        "operand": "52"
+      },
+      {
+        "offset": 239,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 240,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 245,
+        "opcode": "ldc.i4.s",
+        "operand": "52"
+      },
+      {
+        "offset": 247,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 248,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 253,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 258,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 263,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 264,
+        "opcode": "ldc.i4.s",
+        "operand": "15"
+      },
+      {
+        "offset": 266,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 271,
+        "opcode": "beq.s",
+        "operand": "19"
+      },
+      {
+        "offset": 273,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 274,
+        "opcode": "ldc.i4.s",
+        "operand": "15"
+      },
+      {
+        "offset": 276,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 281,
+        "opcode": "stloc.s",
+        "operand": "05"
+      },
+      {
+        "offset": 283,
+        "opcode": "ldc.i4.s",
+        "operand": "37"
+      },
+      {
+        "offset": 285,
+        "opcode": "ldloc.s",
+        "operand": "05"
+      },
+      {
+        "offset": 287,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 288,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 289,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 290,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 295,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 297,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 298,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 300,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 301,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 302,
+        "opcode": "ldc.i4.s",
+        "operand": "54"
+      },
+      {
+        "offset": 304,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 305,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 310,
+        "opcode": "ldc.i4.s",
+        "operand": "54"
+      },
+      {
+        "offset": 312,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 313,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 318,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 323,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 328,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 329,
+        "opcode": "ldc.i4.s",
+        "operand": "16"
+      },
+      {
+        "offset": 331,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 336,
+        "opcode": "beq.s",
+        "operand": "19"
+      },
+      {
+        "offset": 338,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 339,
+        "opcode": "ldc.i4.s",
+        "operand": "16"
+      },
+      {
+        "offset": 341,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 346,
+        "opcode": "stloc.s",
+        "operand": "06"
+      },
+      {
+        "offset": 348,
+        "opcode": "ldc.i4.s",
+        "operand": "38"
+      },
+      {
+        "offset": 350,
+        "opcode": "ldloc.s",
+        "operand": "06"
+      },
+      {
+        "offset": 352,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 353,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 354,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 355,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 360,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 362,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 363,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 365,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 366,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 367,
+        "opcode": "ldc.i4.s",
+        "operand": "56"
+      },
+      {
+        "offset": 369,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 370,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 375,
+        "opcode": "ldc.i4.s",
+        "operand": "56"
+      },
+      {
+        "offset": 377,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 378,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 383,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 388,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 393,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 394,
+        "opcode": "ldc.i4",
+        "operand": "9E000000"
+      },
+      {
+        "offset": 399,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 404,
+        "opcode": "ldc.i4.8",
+        "operand": ""
+      },
+      {
+        "offset": 405,
+        "opcode": "shl",
+        "operand": ""
+      },
+      {
+        "offset": 406,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 407,
+        "opcode": "ldc.i4",
+        "operand": "9D000000"
+      },
+      {
+        "offset": 412,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 417,
+        "opcode": "add",
+        "operand": ""
+      },
+      {
+        "offset": 418,
+        "opcode": "stloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 419,
+        "opcode": "ldloc.0",
+        "operand": ""
+      },
+      {
+        "offset": 420,
+        "opcode": "beq.s",
+        "operand": "2A"
+      },
+      {
+        "offset": 422,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 423,
+        "opcode": "ldc.i4",
+        "operand": "9E000000"
+      },
+      {
+        "offset": 428,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 433,
+        "opcode": "ldc.i4.8",
+        "operand": ""
+      },
+      {
+        "offset": 434,
+        "opcode": "shl",
+        "operand": ""
+      },
+      {
+        "offset": 435,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 436,
+        "opcode": "ldc.i4",
+        "operand": "9D000000"
+      },
+      {
+        "offset": 441,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 446,
+        "opcode": "add",
+        "operand": ""
+      },
+      {
+        "offset": 447,
+        "opcode": "stloc.s",
+        "operand": "07"
+      },
+      {
+        "offset": 449,
+        "opcode": "ldc.i4.s",
+        "operand": "3D"
+      },
+      {
+        "offset": 451,
+        "opcode": "ldloc.s",
+        "operand": "07"
+      },
+      {
+        "offset": 453,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 454,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 455,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 456,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 461,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 463,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 464,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 466,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 467,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 468,
+        "opcode": "ldc.i4.s",
+        "operand": "58"
+      },
+      {
+        "offset": 470,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 471,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 476,
+        "opcode": "ldc.i4.s",
+        "operand": "58"
+      },
+      {
+        "offset": 478,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 479,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 484,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 489,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 494,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 495,
+        "opcode": "ldc.i4.s",
+        "operand": "1B"
+      },
+      {
+        "offset": 497,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 502,
+        "opcode": "beq.s",
+        "operand": "19"
+      },
+      {
+        "offset": 504,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 505,
+        "opcode": "ldc.i4.s",
+        "operand": "1B"
+      },
+      {
+        "offset": 507,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 512,
+        "opcode": "stloc.s",
+        "operand": "08"
+      },
+      {
+        "offset": 514,
+        "opcode": "ldc.i4.s",
+        "operand": "3E"
+      },
+      {
+        "offset": 516,
+        "opcode": "ldloc.s",
+        "operand": "08"
+      },
+      {
+        "offset": 518,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 519,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 520,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 521,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 526,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 528,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 529,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 531,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 532,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 533,
+        "opcode": "ldc.i4.s",
+        "operand": "5A"
+      },
+      {
+        "offset": 535,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 536,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 541,
+        "opcode": "ldc.i4.s",
+        "operand": "5A"
+      },
+      {
+        "offset": 543,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 544,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 549,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 554,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 559,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 560,
+        "opcode": "ldc.i4.s",
+        "operand": "1A"
+      },
+      {
+        "offset": 562,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 567,
+        "opcode": "beq.s",
+        "operand": "19"
+      },
+      {
+        "offset": 569,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 570,
+        "opcode": "ldc.i4.s",
+        "operand": "1A"
+      },
+      {
+        "offset": 572,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 577,
+        "opcode": "stloc.s",
+        "operand": "09"
+      },
+      {
+        "offset": 579,
+        "opcode": "ldc.i4.s",
+        "operand": "3F"
+      },
+      {
+        "offset": 581,
+        "opcode": "ldloc.s",
+        "operand": "09"
+      },
+      {
+        "offset": 583,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 584,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 585,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 586,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 591,
+        "opcode": "brtrue.s",
+        "operand": "01"
+      },
+      {
+        "offset": 593,
+        "opcode": "ret",
+        "operand": ""
+      },
+      {
+        "offset": 594,
+        "opcode": "ldarga.s",
+        "operand": "00"
+      },
+      {
+        "offset": 596,
+        "opcode": "stloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 597,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 598,
+        "opcode": "ldc.i4.s",
+        "operand": "5C"
+      },
+      {
+        "offset": 600,
+        "opcode": "ldloc.1",
+        "operand": ""
+      },
+      {
+        "offset": 601,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::Int32 get_Length()"
+      },
+      {
+        "offset": 606,
+        "opcode": "ldc.i4.s",
+        "operand": "5C"
+      },
+      {
+        "offset": 608,
+        "opcode": "sub",
+        "operand": ""
+      },
+      {
+        "offset": 609,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.Span\u00601[System.Byte] Slice(Int32, Int32)"
+      },
+      {
+        "offset": 614,
+        "opcode": "call",
+        "operand": "System.Span\u00601[[System.Byte, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]::System.ReadOnlySpan\u00601[System.Byte] op_Implicit(System.Span\u00601[System.Byte])"
+      },
+      {
+        "offset": 619,
+        "opcode": "call",
+        "operand": "System.Buffers.Binary.BinaryPrimitives::Int16 ReadInt16LittleEndian(System.ReadOnlySpan\u00601[System.Byte])"
+      },
+      {
+        "offset": 624,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 625,
+        "opcode": "ldc.i4",
+        "operand": "E4000000"
+      },
+      {
+        "offset": 630,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 635,
+        "opcode": "beq.s",
+        "operand": "1A"
+      },
+      {
+        "offset": 637,
+        "opcode": "ldarg.3",
+        "operand": ""
+      },
+      {
+        "offset": 638,
+        "opcode": "ldc.i4",
+        "operand": "E4000000"
+      },
+      {
+        "offset": 643,
+        "opcode": "callvirt",
+        "operand": "Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc::UInt32 ReadAttribute32(Int32)"
+      },
+      {
+        "offset": 648,
+        "opcode": "stloc.s",
+        "operand": "0A"
+      },
+      {
+        "offset": 650,
+        "opcode": "ldc.i4.s",
+        "operand": "4F"
+      },
+      {
+        "offset": 652,
+        "opcode": "ldloc.s",
+        "operand": "0A"
+      },
+      {
+        "offset": 654,
+        "opcode": "ldarg.0",
+        "operand": ""
+      },
+      {
+        "offset": 655,
+        "opcode": "ldarg.1",
+        "operand": ""
+      },
+      {
+        "offset": 656,
+        "opcode": "ldarg.2",
+        "operand": ""
+      },
+      {
+        "offset": 657,
+        "opcode": "call",
+        "operand": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span\u00601[System.Byte], System.Span\u00601[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+      },
+      {
+        "offset": 662,
+        "opcode": "pop",
+        "operand": ""
+      },
+      {
+        "offset": 663,
+        "opcode": "ret",
+        "operand": ""
+      }
+    ]
+  }
+]

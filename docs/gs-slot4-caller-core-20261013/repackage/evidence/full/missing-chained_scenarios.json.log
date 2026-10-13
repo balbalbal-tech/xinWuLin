@@ -1,0 +1,9 @@
+Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/runtime/gs-slot4-compressed/fixture-negatives/missing-chained_scenarios.json/chained_scenarios.json'.
+File name: '/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/verification-tree/runtime/gs-slot4-compressed/fixture-negatives/missing-chained_scenarios.json/chained_scenarios.json'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.ReadAllBytes(String path)
+   at Program.LoadFixtures(String folder, String file, Int32 count)
+   at Program.Main()

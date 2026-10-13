@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "baseline": "Fresh recompile of unchanged frozen old source under same current Roslyn/reference parameters; not historical MSBuild artifact",
+  "methods": [
+    {
+      "method": "Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+      "normalized_sha256": "b792868a9b058ac6f07866cd201b984241f25b24b7437901e44775c974c02136"
+    },
+    {
+      "method": "UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory)",
+      "normalized_sha256": "360d09fed5d24db18a543a03715a760de4c40874d1f9000520bbd8f78c43dab1"
+    },
+    {
+      "method": "Void Recovered_Run(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory)",
+      "normalized_sha256": "db5684a6ebbb69b26c78f844096b52e4b4c4b82c11a9dc41ed25531408ba683d"
+    }
+  ],
+  "normalization": "Resolve metadata member/string tokens; retain opcodes, offsets, branch bytes, local types, max stack and init-locals. No native GS execution.",
+  "old_source_baseline_assembly_sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51",
+  "new_assembly_sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51",
+  "normalized_old_il_sha256": "860e63e67fb6514a0ebd53b6e669ca282baa4ea03b398a1c3bafc8a8dba73f23",
+  "normalized_new_il_sha256": "860e63e67fb6514a0ebd53b6e669ca282baa4ea03b398a1c3bafc8a8dba73f23"
+}

@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "repository": "/workspace/scratch/82170c2f696a/gs-slot4-compressed-release-candidate-20261013/portable-repository",
+  "positive_suites": [
+    {
+      "suite": "GsSlot4AttributeCaller",
+      "exit": 0,
+      "stdout": "PASS: 355 frozen source scenarios, 84 two-call drain scenarios, 2 three-call chains, 8 real reset sequences, 20 NEW guard cases, 9355 assertions; no original GS execution."
+    },
+    {
+      "suite": "GsScalarPairAttributeHelpers",
+      "exit": 0,
+      "stdout": "PASS independent 59-row oracle schema and six family totals\nPASS 59 literal cache/pair goldens x all count0..5, complete guarded state\nPASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits\nPASS each case: exhaustive low16 and high16 value subdomains\nPASS six helpers: every low-WORD selector x all count0..5\nPASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes\nPASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens\nPASS same-value append, scalar overflow boundary, double spare boundary\nPASS old/new 0x0f helpers remain distinct; pure encoder composition\nPASS NEW corrupt count and storage lengths preserve full state\nPASS NEW all pairwise alias guards preserve shared storage\nPASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration."
+    },
+    {
+      "suite": "GsAttributePackets",
+      "exit": 0,
+      "stdout": "PASS literal ordinary N=1..5 goldens and immutable input\nPASS ordinary N=0 and N=6..19 safely unsupported\nPASS raw NPC ID bit patterns remain exact\nPASS capacity 0..5, original strict spare boundary, full-state failure preservation\nPASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors\nPASS raw64 split edge vectors\nPASS high16-only cache change updates full64 and repeats same low48\nPASS direct helper does not deduplicate equal cache\nPASS second append capacity rejection preserves successful first state\nPASS helper to application-message literal golden\nPASS fixed eighteen cache index order literal 81-byte golden\nPASS old and initial-zero cache copied without reading live values\nPASS full18 exact input domain and immutable cache\nPASS NEW corrupt count/storage guards preserve all supplied state\nPASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed."
+    },
+    {
+      "suite": "GsCacheReset",
+      "exit": 0,
+      "stdout": "PASS normal full reset: every byte, all slots/counts, 255 nonzero sentinel rotations\nPASS partial reset: 31 distinct stores / 84 bytes, every preserved byte\nPASS fresh data initializer: exact data subset, no method table\nPASS repeated full/partial reset and rebinding\nPASS opaque vector words: finish=begin, begin/capacity retained\nPASS NEW length guards: no mutation on every rejected length\nPASS all 59 scalar cases then partial/full reset\nPASS three-pair, scalar, reset and 0x34 encoding sequences\nPASS 8 groups; 17,588,317 assertions. GS was not executed. No native/Host/client integration."
+    }
+  ],
+  "compiled_mutations": 0,
+  "negative_results": [],
+  "actual_sha256": "25b2457331a3ec2e931e271e79a5aeef760e58165c4caf34dd743c29cddcaebb",
+  "source_sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace",
+  "test_sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612",
+  "standard_csproj_build": "NOT_RUN_FOR_COMPRESSED_REPACK",
+  "fixture_discovery": "No SLOT4_ORACLE_DIRECTORY for healthy/final runs; canonical compressed fixtures discovered in same-repository ancestry."
+}

@@ -1,0 +1,46 @@
+{
+  "single_cases": 355,
+  "linked_two_call_cases": 84,
+  "three_call_chains": 2
+}
+reset linked scenarios 8
+{
+  "result": "PASS",
+  "scope": "Unchanged source generators, all six generated fixtures byte-identical; output hashed and gzip-compressed as streams without expanded disk files",
+  "files": [
+    {
+      "path": "source_inputs.json",
+      "decoded_bytes": 1341856,
+      "decoded_sha256": "2df516a6365661ae402b03b9970c929e2cf69d646e161e2ec3c32451c85b112b"
+    },
+    {
+      "path": "source_scenarios.json",
+      "decoded_bytes": 9182128,
+      "decoded_sha256": "fb2b1e115f745d9ae3e27b5536dbc0663ceb6bc31cd93fe46f0000ddb5cb84d2",
+      "stored_bytes": 114890,
+      "stored_sha256": "5c8c3b010ad05be548c922653e34b175c9a0c4cac997ee2f72a4fa2827c79f12"
+    },
+    {
+      "path": "SAMPLE.json",
+      "decoded_bytes": 93006,
+      "decoded_sha256": "05fa0afd366ed6ad72569a5396f0ac711a394fd0cdc7b2d6ac9a7038f4f1db71"
+    },
+    {
+      "path": "linked_scenarios.json",
+      "decoded_bytes": 4389084,
+      "decoded_sha256": "ace7efd8f8f99ec39f3bcc5f7774a85e9593cde1466fa34def52d8325a5372c7",
+      "stored_bytes": 61030,
+      "stored_sha256": "5c9971b872d41e3ad594a84d58f792999002e189088890c38aa8d65b5653e9d2"
+    },
+    {
+      "path": "chained_scenarios.json",
+      "decoded_bytes": 189068,
+      "decoded_sha256": "2ed35c89ff14d57af53f8b5fd7977e67e91bb4a4aebc2e0e7abebba61bf0af76"
+    },
+    {
+      "path": "reset_scenarios.json",
+      "decoded_bytes": 423714,
+      "decoded_sha256": "73f8fa5a344278d3f9665a4932b1de23acfbdcf6b8fc4a546934730a1d4a5b53"
+    }
+  ]
+}
