@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "rows": 8810,
+  "steps": 29457,
+  "sourceReads": 238945,
+  "mismatchedRows": 0,
+  "firstFailures": [],
+  "expected": {
+    "path": "/tmp/jianxia-network-repack/integrated/inplace/standard-final-owned-view/transport-docs/independent/source.expected.jsonl.gz",
+    "sha256": "1c7a8ede58e95c46afc89bb8f2e0ae71651ef295e5d8dddc6580976b32e7e368"
+  },
+  "actual": {
+    "path": "/tmp/jianxia-network-repack/integrated/inplace/standard-final-owned-view/source.actual.jsonl.gz",
+    "sha256": "c26e37455f9d273e15ee4cfa26419a11f50f6420c9b77ada7c53da28e9966ce8"
+  }
+}

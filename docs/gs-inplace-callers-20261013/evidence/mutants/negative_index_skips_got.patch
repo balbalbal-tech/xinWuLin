@@ -1,0 +1,14 @@
+--- production.cs
++++ negative_index_skips_got.cs
+@@ -658,10 +658,10 @@
+     {
+         if ((memory.Read32(New_Address(npcAddress, 0x138)) & 0x200u) == 0) return 0;
+         int index = unchecked((int)memory.Read32(New_Address(npcAddress, 0x13c)));
++        if (index < 0) return 0;
+         ulong globalAddress = memory.Read64(0x1e8e4c8);
+         ulong poolAddress = memory.Read64(New_Address(globalAddress, 0x12a9e0));
+         // GOT and pool-pointer loads occur even for a negative index.
+-        if (index < 0) return 0;
+         if (index >= unchecked((int)memory.Read32(New_Address(poolAddress, 8)))) return 0;
+         ulong arrayAddress = memory.Read64(New_Address(poolAddress, 0));
+         return memory.Read64(New_Address(arrayAddress, checked((ulong)index * 8)));

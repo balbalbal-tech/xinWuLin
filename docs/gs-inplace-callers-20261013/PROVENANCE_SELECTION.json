@@ -1,0 +1,226 @@
+{
+  "originalIndependentManifestSha256": "977904d000a85a118e3d63b321538a8d7a5dbce3a5de5ff0336ab2b18b4163a4",
+  "files": [
+    {
+      "source": "BUILD_IDENTITY_REVIEW.json",
+      "archive": "independent/BUILD_IDENTITY_REVIEW.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "COVERAGE.json",
+      "archive": "independent/COVERAGE.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "FREEZE.json",
+      "archive": "independent/FREEZE.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "FREEZE_v1.json",
+      "archive": "independent/FREEZE_v1.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "HELPER_ARCHIVE_RECOVERY.json",
+      "archive": "independent/HELPER_ARCHIVE_RECOVERY.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "LEGACY_API_REVIEW.json",
+      "archive": "independent/LEGACY_API_REVIEW.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "NEGATIVE_REVIEW.json",
+      "archive": "independent/NEGATIVE_REVIEW.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "NEW_GUARDS_ACTUAL_REVIEW.json",
+      "archive": "independent/NEW_GUARDS_ACTUAL_REVIEW.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "REPORT.md",
+      "archive": "independent/REPORT.md",
+      "encoding": "identity"
+    },
+    {
+      "source": "REVISION_DIFF.json",
+      "archive": "independent/REVISION_DIFF.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "SCHEMA.md",
+      "archive": "independent/SCHEMA.md",
+      "encoding": "identity"
+    },
+    {
+      "source": "SOURCE_ACTUAL_REVIEW.json",
+      "archive": "independent/SOURCE_ACTUAL_REVIEW.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "SOURCE_INPUTS.json",
+      "archive": "independent/SOURCE_INPUTS.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "VERIFICATION_RESULT.json",
+      "archive": "independent/VERIFICATION_RESULT.json",
+      "encoding": "identity"
+    },
+    {
+      "source": "build_oracle.py",
+      "archive": "independent/build_oracle.py",
+      "encoding": "identity"
+    },
+    {
+      "source": "build_oracle_v1.py",
+      "archive": "independent/build_oracle_v1.py",
+      "encoding": "identity"
+    },
+    {
+      "source": "final-guards.log",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "final-identity.log",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "final-legacy.log",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "final-negatives.log",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "final-source.log",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "new_guards.expected.jsonl.gz",
+      "archive": "independent/new_guards.expected.jsonl.gz",
+      "encoding": "identity"
+    },
+    {
+      "source": "new_guards.inputs.jsonl.gz",
+      "archive": "independent/new_guards.inputs.jsonl.gz",
+      "encoding": "identity"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/deferred_count32_copyback.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/deferred_count32_copyback.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/deferred_full_copyback.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/deferred_full_copyback.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/early_full_capacity.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/early_full_capacity.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/negative_index_skips_got.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/negative_index_skips_got.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot1_qword_uses_scalar.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot1_qword_uses_scalar.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot3_word_reads_dword.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot3_word_reads_dword.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot4_add_replaced_or.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot4_add_replaced_or.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot4_skips_group_reread.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot4_skips_group_reread.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot5_attribute_extra_reread.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot5_attribute_extra_reread.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot5_null_owner_early_return.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot5_null_owner_early_return.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot6_null_owner_reads_tail.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot6_null_owner_reads_tail.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "reconstructed_mutant_response_files/slot6_packed_snapshot.rsp",
+      "archive": "independent/reconstructed_mutant_response_files/slot6_packed_snapshot.rsp.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "recovered_helper.production.dll",
+      "archive": "independent/recovered_helper.production.dll.gz",
+      "encoding": "gzip"
+    },
+    {
+      "source": "source.expected.jsonl.gz",
+      "archive": "independent/source.expected.jsonl.gz",
+      "encoding": "identity"
+    },
+    {
+      "source": "source.inputs.jsonl.gz",
+      "archive": "independent/source.inputs.jsonl.gz",
+      "encoding": "identity"
+    },
+    {
+      "source": "v1_fixtures/new_guards.expected.jsonl.gz",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "v1_fixtures/new_guards.inputs.jsonl.gz",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "v1_fixtures/source.expected.jsonl.gz",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "v1_fixtures/source.inputs.jsonl.gz",
+      "omitted": "Historical v1 duplicate fixture or transient log; original SHA preserved in independent/MANIFEST.json, v1 freeze and REVISION_DIFF retained."
+    },
+    {
+      "source": "verify_actual.py",
+      "archive": "independent/verify_actual.py",
+      "encoding": "identity"
+    },
+    {
+      "source": "verify_identity.py",
+      "archive": "independent/verify_identity.py",
+      "encoding": "identity"
+    },
+    {
+      "source": "verify_legacy.py",
+      "archive": "independent/verify_legacy.py",
+      "encoding": "identity"
+    },
+    {
+      "source": "verify_negatives.py",
+      "archive": "independent/verify_negatives.py",
+      "encoding": "identity"
+    }
+  ]
+}

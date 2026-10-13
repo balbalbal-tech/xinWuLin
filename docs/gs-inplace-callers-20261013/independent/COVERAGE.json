@@ -1,0 +1,565 @@
+{
+  "legacy_recomputed": {
+    "1": 185,
+    "2": 223,
+    "3": 1713,
+    "4": 355,
+    "5": 309,
+    "6": 260
+  },
+  "normal_seed_counts": {
+    "1": 177,
+    "2": 207,
+    "3": 1697,
+    "4": 337,
+    "5": 279,
+    "6": 242
+  },
+  "excluded": [
+    {
+      "slot": 1,
+      "id": "probe_qword_cache_captured_before_read",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 1,
+      "id": "probe_hp_cache_captured_before_read",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 1,
+      "id": "probe_mana_cache_captured_before_read",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 1,
+      "id": "probe_owner_cache_captured_before_read",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 1,
+      "id": "probe_word40_cache_captured_before_read",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 1,
+      "id": "probe_word41_cache_captured_before_read",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 1,
+      "id": "probe_combo_high_cache_read_after_sources",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 1,
+      "id": "probe_combo_low_cache_read_after_sources",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage1_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage1_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage2_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage2_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage3_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage3_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage4_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage4_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage5_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage5_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage6_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage6_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage7_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage7_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage8_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 2,
+      "id": "stage8_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage1_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage1_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage2_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage2_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage3_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage3_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage4_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage4_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage5_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage5_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage6_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage6_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage7_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage7_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage8_cache_before_source_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 3,
+      "id": "stage8_cache_before_source_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage1_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage1_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage2_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage2_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage3_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage3_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage4_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage4_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage5_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage5_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage6_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage6_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage7_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage7_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage8_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage8_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage9_cache_before_getter_different",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 4,
+      "id": "stage9_cache_before_getter_equal",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_01",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_02",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_03",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_05",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_06",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_07",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_08",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_09",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_10",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_11",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_12",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_13",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_14",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_15",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_16",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_17",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "attribute_source_before_cache_18",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "owner_cache_before_source",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 5,
+      "id": "outer_flag_zero_reach_stage4",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "outer_flag_zero_prefix_committed",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "inner_flag_zero_reach_stage4",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "inner_flag_zero_prefix_committed",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "negative_index_reach_stage4",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "negative_index_prefix_committed",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "index_equal_count_reach_stage4",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "index_equal_count_prefix_committed",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "signed_negative_pool_count_reach_stage4",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "signed_negative_pool_count_prefix_committed",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "null_owner_entry_reach_stage4",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "null_owner_entry_prefix_committed",
+      "reason": "invalid_source_precondition"
+    },
+    {
+      "slot": 5,
+      "id": "resets_owner_drift_10_POISON",
+      "reason": "Extended reset reaches old named-port poison: [{'kind': 'invalid_source_read', 'stage': 4, 'source': 'owner_92a90', 'ordinal': 2, 'reason': 'POISON'}]"
+    },
+    {
+      "slot": 6,
+      "id": "stage1_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage1_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage2_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage2_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage3_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage3_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage4_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage4_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage5_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage5_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage6_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage6_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage7_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage7_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage8_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage8_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage9_mutation_first0",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    },
+    {
+      "slot": 6,
+      "id": "stage9_mutation_first1",
+      "reason": "OLD explicit alias-writing probe; new API normal domain is read-only observation"
+    }
+  ],
+  "source": {
+    "cases": 8810,
+    "steps": 29457,
+    "source_reads": 238945
+  },
+  "new_guards": {
+    "cases": 15418,
+    "steps": 15460,
+    "source_reads": 120313
+  }
+}

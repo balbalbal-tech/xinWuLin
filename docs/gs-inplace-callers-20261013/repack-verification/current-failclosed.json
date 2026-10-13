@@ -1,0 +1,73 @@
+{
+  "result": "PASS",
+  "failClosedCases": 5,
+  "harnessSha256": "0a3431eb6a3f2f2a5dd5ed1c82c0a36acdcbed066b20dc3247aa0f638809ec14",
+  "candidateSha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194",
+  "cases": [
+    {
+      "name": "missing",
+      "exitCode": 1,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/GsInplaceAttributeCallers.dll",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/missing.inputs.jsonl.gz",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/missing.actual.jsonl.gz",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "firstError": "System.IO.FileNotFoundException: Could not find file '/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/missing.inputs.jsonl.gz'.",
+      "inputSha256": null
+    },
+    {
+      "name": "hash-mismatch",
+      "exitCode": 1,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/GsInplaceAttributeCallers.dll",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/hash-mismatch.inputs.jsonl.gz",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/hash-mismatch.actual.jsonl.gz",
+        "0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "firstError": "System.IO.InvalidDataException: Frozen input SHA256 mismatch.",
+      "inputSha256": "9e15fbb9e33c2eeafa74c11dc50ffffee43fa1676be4e95d3ffbc42010025710"
+    },
+    {
+      "name": "empty",
+      "exitCode": 1,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/GsInplaceAttributeCallers.dll",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/empty.inputs.jsonl.gz",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/empty.actual.jsonl.gz",
+        "c225c94d48060831fe3ee89e4643eaf90a4588217fb9f647f26face1851a6be3"
+      ],
+      "firstError": "System.IO.InvalidDataException: Empty fixture is not a pass.",
+      "inputSha256": "c225c94d48060831fe3ee89e4643eaf90a4588217fb9f647f26face1851a6be3"
+    },
+    {
+      "name": "duplicate",
+      "exitCode": 1,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/GsInplaceAttributeCallers.dll",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/duplicate.inputs.jsonl.gz",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/duplicate.actual.jsonl.gz",
+        "b37515997788ea00298d33f7788c3dc8b89f0e86374f1ef94534399032d45bbc"
+      ],
+      "firstError": "System.IO.InvalidDataException: Duplicate/empty fixture.",
+      "inputSha256": "b37515997788ea00298d33f7788c3dc8b89f0e86374f1ef94534399032d45bbc"
+    },
+    {
+      "name": "unknown-op",
+      "exitCode": 1,
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/GsInplaceAttributeCallers.dll",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/unknown-op.inputs.jsonl.gz",
+        "/tmp/jianxia-network-repack/integrated/inplace/build/logs/failclosed/unknown-op.actual.jsonl.gz",
+        "2136803c849ee1a6fd3cc15d0819b42775b8f21c3bcf9d3e7ce759285ebcceb5"
+      ],
+      "firstError": "System.IO.InvalidDataException: Unknown operation.",
+      "inputSha256": "2136803c849ee1a6fd3cc15d0819b42775b8f21c3bcf9d3e7ce759285ebcceb5"
+    }
+  ]
+}

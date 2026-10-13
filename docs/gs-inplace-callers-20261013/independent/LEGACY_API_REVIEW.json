@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "source_calls": 3593,
+  "raw_reads": 42948,
+  "slots": [
+    {
+      "slot": 1,
+      "actual_sha256": "7a9e05650ab52be1f4456c610726f029b38d5b7e8857d4a8b0b64ae193aa382c",
+      "actual_raw_sha256": "39a734f373aa3f7c8311a3c65c9af5601a7f23e1a8474124d2560765cbc05af1",
+      "source_calls": 185,
+      "raw_reads": 1596,
+      "full_result_matches_previous_independently_accepted_actual": true
+    },
+    {
+      "slot": 2,
+      "actual_sha256": "e03503dd6b18b49a2257882580519110b8465c896fc583bdd9fa5ec09839556e",
+      "actual_raw_sha256": "d45ebc208b1cc4d8176c37de2d29d65e65d49c23892991ce484d9a5914d29e8f",
+      "source_calls": 255,
+      "raw_reads": 2381,
+      "full_result_matches_previous_independently_accepted_actual": true
+    },
+    {
+      "slot": 3,
+      "actual_sha256": "aa4f42b6dc366785852ce672a156c1ee7ed182539e50c25a07d77ebb8c3410dc",
+      "actual_raw_sha256": "0e41024c2914efbf562603159a90441f3149aadc2b81eafeb53d8d25ab647029",
+      "source_calls": 1861,
+      "raw_reads": 17722,
+      "full_result_matches_previous_independently_accepted_actual": true
+    },
+    {
+      "slot": 4,
+      "actual_sha256": "96038d6c14a0f60cef13b0c21fc24b4ec9c88959321e6502d5b8825a8a58e17a",
+      "actual_raw_sha256": "25b2457331a3ec2e931e271e79a5aeef760e58165c4caf34dd743c29cddcaebb",
+      "source_calls": 545,
+      "raw_reads": 6454,
+      "full_result_matches_previous_independently_accepted_actual": true
+    },
+    {
+      "slot": 5,
+      "actual_sha256": "7da2980ba7bc94a49d747d4114c3bdce8ebc226af3af7e9e52a791de66e826c1",
+      "actual_raw_sha256": "7c09139b55d79f826e3ef6e9b53faf2c96e6fcc843a6969ebdd02185f2514d03",
+      "source_calls": 333,
+      "raw_reads": 7992,
+      "full_result_matches_previous_independently_accepted_actual": true
+    },
+    {
+      "slot": 6,
+      "actual_sha256": "553a0fddd6a796c29740984041bcba6fb4eef80d0316898ecf7313c126d1a214",
+      "actual_raw_sha256": "acd93a519395887ac70e4644bf1b2bd16c498fefe36e13f40dfa06b82f531b78",
+      "source_calls": 414,
+      "raw_reads": 6803,
+      "full_result_matches_previous_independently_accepted_actual": true
+    }
+  ],
+  "note": "Legacy actual DTOs are unchanged. Slots1/2 retain full event states; slots3..6 compact hashes recomputed from complete frozen expected read events. All six complete reports also structurally equal previous independently accepted originals. New inplace full-view observations are checked separately."
+}

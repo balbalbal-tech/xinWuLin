@@ -1,0 +1,67 @@
+{
+  "result": "FAIL",
+  "rows": 337,
+  "steps": 337,
+  "sourceReads": 3754,
+  "mismatchedRows": 65,
+  "firstFailures": [
+    {
+      "line": 7,
+      "id": "s4_only_stage6_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 13 actual 9 firstEvent 8 fields address,before"
+    },
+    {
+      "line": 17,
+      "id": "s4_only_stage6_dirty_count1",
+      "issue": "step 0: after,events,exit events expected 13 actual 9 firstEvent 8 fields address,before"
+    },
+    {
+      "line": 27,
+      "id": "s4_only_stage6_dirty_count2",
+      "issue": "step 0: after,events,exit events expected 13 actual 9 firstEvent 8 fields address,before"
+    },
+    {
+      "line": 37,
+      "id": "s4_only_stage6_dirty_count3",
+      "issue": "step 0: after,events,exit events expected 13 actual 9 firstEvent 8 fields address,before"
+    },
+    {
+      "line": 47,
+      "id": "s4_only_stage6_dirty_count4",
+      "issue": "step 0: after,events,exit events expected 13 actual 9 firstEvent 8 fields address,before"
+    },
+    {
+      "line": 57,
+      "id": "s4_only_stage6_dirty_count5",
+      "issue": "step 0: events,exit events expected 10 actual 8"
+    },
+    {
+      "line": 61,
+      "id": "s4_outer_clear",
+      "issue": "step 0: events,exit events expected 13 actual 9 firstEvent 8 fields address,before"
+    },
+    {
+      "line": 62,
+      "id": "s4_outer_high_without_bit",
+      "issue": "step 0: events,exit events expected 13 actual 9 firstEvent 8 fields address,before"
+    },
+    {
+      "line": 63,
+      "id": "s4_inner_clear",
+      "issue": "step 0: events,exit events expected 14 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 64,
+      "id": "s4_inner_high_without_bit",
+      "issue": "step 0: events,exit events expected 14 actual 10 firstEvent 9 fields address,before"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot4.expected.jsonl.gz",
+    "sha256": "675b4e41ab9bd46cdf8156ce92d11e1de338b8b0e2b4576f2523fd017aec1884"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot4_skips_group_reread.actual.jsonl.gz",
+    "sha256": "80abd612b3b60f2c2e435fb0fe6fb381ceda4794b1905c579817702331b1445c"
+  }
+}

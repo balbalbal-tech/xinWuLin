@@ -1,0 +1,22 @@
+--- production.cs
++++ deferred_full_copyback.cs
+@@ -175,6 +175,10 @@
+         IRecovered_CheckerRawMemory memory)
+     {
+         if (npcAddress == 0) return; // Native early return before checker access.
++        Span<byte> original = checker;
++        checker = checker.ToArray();
++        try
++        {
+         New_ValidateChecker(checker);
+         ArgumentNullException.ThrowIfNull(memory);
+ 
+@@ -254,6 +258,8 @@
+                 0x3b, value, checker);
+         }
+ 
++        }
++        finally { checker.CopyTo(original); }
+     }
+ 
+     /// <summary>Original slot4 caller; exact-width source reads and immediate BYTE-count commits.</summary>

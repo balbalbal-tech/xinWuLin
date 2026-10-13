@@ -1,0 +1,8 @@
+System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/missing.inputs.jsonl.gz'.
+File name: '/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/missing.inputs.jsonl.gz'
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.File.OpenHandle(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize)
+   at System.IO.File.ReadAllBytes(String path)
+   at Program.Main(String[] args)

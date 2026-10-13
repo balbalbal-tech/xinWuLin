@@ -1,0 +1,57 @@
+{
+  "result": "FAIL",
+  "rows": 177,
+  "steps": 177,
+  "sourceReads": 1615,
+  "mismatchedRows": 8,
+  "firstFailures": [
+    {
+      "line": 42,
+      "id": "s1_only_qword_dirty_count0",
+      "issue": "step 0: after,events events expected 9 actual 9 firstEvent 3 fields before"
+    },
+    {
+      "line": 43,
+      "id": "s1_only_qword_dirty_count1",
+      "issue": "step 0: after,events events expected 9 actual 9 firstEvent 3 fields before"
+    },
+    {
+      "line": 44,
+      "id": "s1_only_qword_dirty_count2",
+      "issue": "step 0: after,events,exit events expected 3 actual 4"
+    },
+    {
+      "line": 84,
+      "id": "s1_qword_second_read_returns_old_cache",
+      "issue": "step 0: after,events events expected 9 actual 9 firstEvent 3 fields before"
+    },
+    {
+      "line": 104,
+      "id": "s1_qword_ffffffffffffffff",
+      "issue": "step 0: after,events events expected 9 actual 9 firstEvent 3 fields before"
+    },
+    {
+      "line": 105,
+      "id": "s1_qword_abcd123456789abc",
+      "issue": "step 0: after,events events expected 9 actual 9 firstEvent 3 fields before"
+    },
+    {
+      "line": 106,
+      "id": "s1_qword_high16_only_change",
+      "issue": "step 0: after,events events expected 9 actual 9 firstEvent 3 fields before"
+    },
+    {
+      "line": 174,
+      "id": "s1_qword_three_then_hp_strict_reject",
+      "issue": "step 0: after,events,exit events expected 5 actual 6 firstEvent 3 fields before"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot1.expected.jsonl.gz",
+    "sha256": "5c305659a5edcc944ff7e0315b0872ba8a5ccb25543c73a9fd0c6d3b0f78ca5b"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot1_qword_uses_scalar.actual.jsonl.gz",
+    "sha256": "d987008e02703cbc8d11ffe1ad3d6955bbe7b645c7c891e5321331f587ee24dd"
+  }
+}

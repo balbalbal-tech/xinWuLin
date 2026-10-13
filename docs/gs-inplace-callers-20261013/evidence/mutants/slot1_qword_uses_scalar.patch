@@ -1,0 +1,11 @@
+--- production.cs
++++ slot1_qword_uses_scalar.cs
+@@ -31,7 +31,7 @@
+         if (cache64 != memory.Read64(New_Address(npcAddress, 0x1800)))
+         {
+             ulong value = memory.Read64(New_Address(npcAddress, 0x1800)); // Difference uses a SECOND source value.
+-            if (Recovered_ThreePairAttributeHelper.Recovered_Append(0x0f, value,
++            if (Recovered_ScalarPairAttributeHelpers.Recovered_Append531ff6(0x0f, unchecked((uint)value),
+                     checker) == 0) return;
+         }
+ 

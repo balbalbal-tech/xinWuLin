@@ -1,0 +1,67 @@
+{
+  "result": "FAIL",
+  "rows": 242,
+  "steps": 242,
+  "sourceReads": 3968,
+  "mismatchedRows": 12,
+  "firstFailures": [
+    {
+      "line": 180,
+      "id": "s6_outer_clear",
+      "issue": "step 0: events,exit events expected 1 actual 2"
+    },
+    {
+      "line": 181,
+      "id": "s6_outer_other_bits",
+      "issue": "step 0: events,exit events expected 1 actual 2"
+    },
+    {
+      "line": 182,
+      "id": "s6_inner_clear",
+      "issue": "step 0: events,exit events expected 2 actual 3"
+    },
+    {
+      "line": 183,
+      "id": "s6_inner_other_bits",
+      "issue": "step 0: events,exit events expected 2 actual 3"
+    },
+    {
+      "line": 184,
+      "id": "s6_index_negative",
+      "issue": "step 0: events,exit events expected 5 actual 6"
+    },
+    {
+      "line": 185,
+      "id": "s6_index_min",
+      "issue": "step 0: events,exit events expected 5 actual 6"
+    },
+    {
+      "line": 187,
+      "id": "s6_entry_null",
+      "issue": "step 0: events,exit events expected 8 actual 9"
+    },
+    {
+      "line": 189,
+      "id": "s6_index_eq_count",
+      "issue": "step 0: events,exit events expected 6 actual 7"
+    },
+    {
+      "line": 190,
+      "id": "s6_index_gt_count",
+      "issue": "step 0: events,exit events expected 6 actual 7"
+    },
+    {
+      "line": 191,
+      "id": "s6_pool_empty",
+      "issue": "step 0: events,exit events expected 6 actual 7"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot6.expected.jsonl.gz",
+    "sha256": "40983057bb071b1a6418b038a44a11f3c3f0200d6942ae10b5120d9924c13952"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot6_null_owner_reads_tail.actual.jsonl.gz",
+    "sha256": "f613ed1bdcd39a6be06cfcc26e2341006ff680bd4f2408e203f7320248c6db06"
+  }
+}

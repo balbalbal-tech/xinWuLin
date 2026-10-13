@@ -1,0 +1,27 @@
+{
+  "result": "FAIL",
+  "rows": 177,
+  "steps": 177,
+  "sourceReads": 1597,
+  "mismatchedRows": 2,
+  "firstFailures": [
+    {
+      "line": 32,
+      "id": "s1_pool_index-1_count1_presentTrue",
+      "issue": "step 0: events,exit events expected 12 actual 4 firstEvent 3 fields address"
+    },
+    {
+      "line": 33,
+      "id": "s1_pool_index-2147483648_count1_presentTrue",
+      "issue": "step 0: events,exit events expected 12 actual 4 firstEvent 3 fields address"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot1.expected.jsonl.gz",
+    "sha256": "5c305659a5edcc944ff7e0315b0872ba8a5ccb25543c73a9fd0c6d3b0f78ca5b"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/negative_index_skips_got.actual.jsonl.gz",
+    "sha256": "adcce9a570e7408af091108f160c9fa9a15dc4ba083de66c21742b3a05fddf4a"
+  }
+}

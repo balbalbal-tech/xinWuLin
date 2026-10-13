@@ -1,0 +1,90 @@
+--- production.cs
++++ deferred_count32_copyback.cs
+@@ -100,6 +100,9 @@
+         New_ValidateChecker(checker);
+         ArgumentNullException.ThrowIfNull(memory);
+ 
++        int count = checker[0x1bc];
++        try
++        {
+         if ((memory.Read32(New_Address(npcAddress, 0x138)) & 0x200u) != 0)
+             _ = Recovered_ResolveOwner(memory, npcAddress); // Unused result, required read chain.
+ 
+@@ -108,7 +111,7 @@
+         {
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x01); // Required second read, even if it returns cached.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                    0x11, value, checker) == 0) return;
++                    0x11, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count) == 0) return;
+         }
+ 
+         cached = BinaryPrimitives.ReadUInt32LittleEndian(checker[0xc8..]);
+@@ -116,7 +119,7 @@
+         {
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x0e); // Required second read, even if it returns cached.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                    0x15, value, checker) == 0) return;
++                    0x15, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count) == 0) return;
+         }
+ 
+         cached = BinaryPrimitives.ReadUInt32LittleEndian(checker[0xcc..]);
+@@ -124,7 +127,7 @@
+         {
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x10); // Required second read, even if it returns cached.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                    0x18, value, checker) == 0) return;
++                    0x18, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count) == 0) return;
+         }
+ 
+         cached = BinaryPrimitives.ReadUInt32LittleEndian(checker[0xd0..]);
+@@ -132,7 +135,7 @@
+         {
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x11); // Required second read, even if it returns cached.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                    0x19, value, checker) == 0) return;
++                    0x19, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count) == 0) return;
+         }
+ 
+         cached = BinaryPrimitives.ReadUInt32LittleEndian(checker[0xd4..]);
+@@ -140,7 +143,7 @@
+         {
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x1f); // Required second read, even if it returns cached.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                    0x25, value, checker) == 0) return;
++                    0x25, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count) == 0) return;
+         }
+ 
+         cached = BinaryPrimitives.ReadUInt32LittleEndian(checker[0xd8..]);
+@@ -148,7 +151,7 @@
+         {
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x1e); // Required second read, even if it returns cached.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                    0x27, value, checker) == 0) return;
++                    0x27, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count) == 0) return;
+         }
+ 
+         cached = BinaryPrimitives.ReadUInt32LittleEndian(checker[0xdc..]);
+@@ -156,7 +159,7 @@
+         {
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x21); // Required second read, even if it returns cached.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                    0x29, value, checker) == 0) return;
++                    0x29, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count) == 0) return;
+         }
+ 
+         cached = BinaryPrimitives.ReadUInt32LittleEndian(checker[0xe0..]);
+@@ -165,9 +168,11 @@
+             uint value = Recovered_ReadAttribute32(memory, npcAddress, 0x20); // Required second read, even if it returns cached.
+             // Original final stage exits regardless of helper result.
+             _ = Recovered_ScalarPairAttributeHelpers.Recovered_Append532334(
+-                0x2b, value, checker);
+-        }
+-
++                0x2b, value, checker.Slice(0xa8, 0xa4), System.Runtime.InteropServices.MemoryMarshal.Cast<byte, Recovered_RawAttributePair>(checker.Slice(0x1a8,20)), ref count);
++        }
++
++        }
++        finally { checker[0x1bc] = checked((byte)count); }
+     }
+ 
+     /// <summary>Original slot3 caller; exact-width source reads and immediate BYTE-count commits.</summary>

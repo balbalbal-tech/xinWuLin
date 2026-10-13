@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "gzipAssets": 120,
+  "realPEBindings": [
+    {
+      "assembly": "Candidate",
+      "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194",
+      "methodBodiesBound": 63
+    },
+    {
+      "assembly": "Baseline",
+      "sha256": "9b43b6a67dbc9231fc7dd095c509ad48373cfdfebe9a1291c639f8d3c0eae771",
+      "methodBodiesBound": 52
+    }
+  ],
+  "independentSourceAndNewGuards": "PASS",
+  "oldMethods": "PASS",
+  "compiledMutantsRechecked": 12,
+  "largeGzipExpandedOnDisk": false,
+  "sdkUsed": false
+}

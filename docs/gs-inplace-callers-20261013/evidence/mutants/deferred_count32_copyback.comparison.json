@@ -1,0 +1,67 @@
+{
+  "result": "FAIL",
+  "rows": 207,
+  "steps": 207,
+  "sourceReads": 1945,
+  "mismatchedRows": 135,
+  "firstFailures": [
+    {
+      "line": 3,
+      "id": "s2_only_stage1_dirty_count0",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 3 fields before"
+    },
+    {
+      "line": 4,
+      "id": "s2_only_stage2_dirty_count0",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 4 fields before"
+    },
+    {
+      "line": 5,
+      "id": "s2_only_stage3_dirty_count0",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 5 fields before"
+    },
+    {
+      "line": 6,
+      "id": "s2_only_stage4_dirty_count0",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 6 fields before"
+    },
+    {
+      "line": 7,
+      "id": "s2_only_stage5_dirty_count0",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 7 fields before"
+    },
+    {
+      "line": 8,
+      "id": "s2_only_stage6_dirty_count0",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 8 fields before"
+    },
+    {
+      "line": 9,
+      "id": "s2_only_stage7_dirty_count0",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 9 fields before"
+    },
+    {
+      "line": 13,
+      "id": "s2_only_stage1_dirty_count1",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 3 fields before"
+    },
+    {
+      "line": 14,
+      "id": "s2_only_stage2_dirty_count1",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 4 fields before"
+    },
+    {
+      "line": 15,
+      "id": "s2_only_stage3_dirty_count1",
+      "issue": "step 0: events events expected 10 actual 10 firstEvent 5 fields before"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot2.expected.jsonl.gz",
+    "sha256": "2a02a5f9b06f2a7aaa0ca03c807e9ebcd29799db8c79772d071732514ee86030"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/deferred_count32_copyback.actual.jsonl.gz",
+    "sha256": "f84902bd4c85a181a1fd1213c2037c04dc56dd36303f55475c29573cf7e73984"
+  }
+}

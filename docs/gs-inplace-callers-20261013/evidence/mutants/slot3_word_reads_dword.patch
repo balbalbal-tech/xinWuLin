@@ -1,0 +1,15 @@
+--- production.cs
++++ slot3_word_reads_dword.cs
+@@ -192,9 +192,9 @@
+ 
+         // Stage 2: raw WORD equality; second WORD is sign-extended to the helper.
+         cached = BinaryPrimitives.ReadUInt16LittleEndian(checker[0xe6..]);
+-        if (cached != memory.Read16(New_Address(npcAddress, 0x1818)))
+-        {
+-            uint value = unchecked((uint)(int)(short)memory.Read16(New_Address(npcAddress, 0x1818))); // Required second read; never recompare.
++        if (cached != unchecked((ushort)memory.Read32(New_Address(npcAddress, 0x1818))))
++        {
++            uint value = unchecked((uint)(int)(short)unchecked((ushort)memory.Read32(New_Address(npcAddress, 0x1818)))); // Required second read; never recompare.
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append53284a(
+                     0x30, value, checker) == 0) return;
+         }

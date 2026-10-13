@@ -1,0 +1,67 @@
+{
+  "result": "FAIL",
+  "rows": 207,
+  "steps": 207,
+  "sourceReads": 1829,
+  "mismatchedRows": 18,
+  "firstFailures": [
+    {
+      "line": 52,
+      "id": "s2_all_equal_count5",
+      "issue": "step 0: events,exit events expected 9 actual 0"
+    },
+    {
+      "line": 53,
+      "id": "s2_only_stage1_dirty_count5",
+      "issue": "step 0: events,exit events expected 3 actual 0"
+    },
+    {
+      "line": 54,
+      "id": "s2_only_stage2_dirty_count5",
+      "issue": "step 0: events,exit events expected 4 actual 0"
+    },
+    {
+      "line": 55,
+      "id": "s2_only_stage3_dirty_count5",
+      "issue": "step 0: events,exit events expected 5 actual 0"
+    },
+    {
+      "line": 56,
+      "id": "s2_only_stage4_dirty_count5",
+      "issue": "step 0: events,exit events expected 6 actual 0"
+    },
+    {
+      "line": 57,
+      "id": "s2_only_stage5_dirty_count5",
+      "issue": "step 0: events,exit events expected 7 actual 0"
+    },
+    {
+      "line": 58,
+      "id": "s2_only_stage6_dirty_count5",
+      "issue": "step 0: events,exit events expected 8 actual 0"
+    },
+    {
+      "line": 59,
+      "id": "s2_only_stage7_dirty_count5",
+      "issue": "step 0: events,exit events expected 9 actual 0"
+    },
+    {
+      "line": 60,
+      "id": "s2_only_stage8_dirty_count5",
+      "issue": "step 0: events,exit events expected 10 actual 0"
+    },
+    {
+      "line": 171,
+      "id": "s2_all_dirty_count5",
+      "issue": "step 0: events,exit events expected 3 actual 0"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot2.expected.jsonl.gz",
+    "sha256": "2a02a5f9b06f2a7aaa0ca03c807e9ebcd29799db8c79772d071732514ee86030"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/early_full_capacity.actual.jsonl.gz",
+    "sha256": "495fa67a5b479ea82fc05fe7d387b1da4dfbf9d59158ae7b8466638eef824ad8"
+  }
+}

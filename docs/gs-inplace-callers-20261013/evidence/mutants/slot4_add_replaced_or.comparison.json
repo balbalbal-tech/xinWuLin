@@ -1,0 +1,37 @@
+{
+  "result": "FAIL",
+  "rows": 337,
+  "steps": 337,
+  "sourceReads": 4005,
+  "mismatchedRows": 4,
+  "firstFailures": [
+    {
+      "line": 291,
+      "id": "s4_composite_golden01_new",
+      "issue": "step 0: after,events events expected 13 actual 13 firstEvent 10 fields before"
+    },
+    {
+      "line": 292,
+      "id": "s4_composite_golden01_cached",
+      "issue": "step 0: events,exit events expected 11 actual 9 firstEvent 8 fields address"
+    },
+    {
+      "line": 293,
+      "id": "s4_composite_golden02_new",
+      "issue": "step 0: after,events events expected 13 actual 13 firstEvent 10 fields before"
+    },
+    {
+      "line": 294,
+      "id": "s4_composite_golden02_cached",
+      "issue": "step 0: events,exit events expected 11 actual 9 firstEvent 8 fields address"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot4.expected.jsonl.gz",
+    "sha256": "675b4e41ab9bd46cdf8156ce92d11e1de338b8b0e2b4576f2523fd017aec1884"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot4_add_replaced_or.actual.jsonl.gz",
+    "sha256": "78785dfb778a2ffd0ef5b24cf6de19beba796f047a59e562ea5e0aa6ef0e526c"
+  }
+}

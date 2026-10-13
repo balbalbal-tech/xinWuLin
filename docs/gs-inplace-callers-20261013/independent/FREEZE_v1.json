@@ -1,0 +1,65 @@
+{
+  "frozen_at_utc": "2026-10-13T19:33:15.695243+00:00",
+  "production_read_before_freeze": false,
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "source_proof": {
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "asm_instructions": 4047,
+    "asm_bytes": 17011,
+    "oracle_models_verified_against_original_freezes": 6
+  },
+  "files": [
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 235982,
+      "sha256": "e439f2feb2081052c02c678adf9ced2df723634f6b33b0c03903e2760c20d144",
+      "raw_bytes": 24812513,
+      "raw_sha256": "e0492ca9a1ec661ff4c7b24784294e38ccca3043c51b02b906f12c1a6d685fce",
+      "rows": 8823
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 2762942,
+      "sha256": "b543ce2da84d3c7fd5f0f809e42bff5fa18cfd335e2e8d43e765385c0598a7aa",
+      "raw_bytes": 295069865,
+      "raw_sha256": "94a6e91a8db8f6066f5192a791be840ff56f59c659a2b87b116494ea45bfe467",
+      "rows": 8823
+    },
+    {
+      "path": "new_guards.inputs.jsonl.gz",
+      "bytes": 219445,
+      "sha256": "ccf9cb2b8e343462df56666604b6ae615644d0771940d83677f31b7457dffe29",
+      "raw_bytes": 23801869,
+      "raw_sha256": "e0be6a7581859f6463618e437808012c696462a0bc94a5784360d11af7d78be7",
+      "rows": 15406
+    },
+    {
+      "path": "new_guards.expected.jsonl.gz",
+      "bytes": 1148868,
+      "sha256": "ab7e78a2a769454ad3019fcf650866edd3aac1047fc1e2cc9c71880e25b28ea1",
+      "raw_bytes": 159899685,
+      "raw_sha256": "1d089944eee41c16bfce654086b2819db35b81dd6292a134216fa45f735866ad",
+      "rows": 15406
+    },
+    {
+      "path": "build_oracle.py",
+      "bytes": 14801,
+      "sha256": "3f2539fe329d7038e8492b1fb6ba2517ca28fb9197d95391d48dab80e7e6c1fb"
+    },
+    {
+      "path": "SOURCE_INPUTS.json",
+      "bytes": 28498,
+      "sha256": "85ec2f51c5cd9df991bade436f9b3e178543b02ff5250f7aaa71cd352b4d22b9"
+    },
+    {
+      "path": "COVERAGE.json",
+      "bytes": 18519,
+      "sha256": "c0f1ffcdf380618762738d6413fba6ea9efb0812ca087c8804d33af813faeda5"
+    },
+    {
+      "path": "SCHEMA.md",
+      "bytes": 2607,
+      "sha256": "cb1dcca147acc9b3634731ee206dc62bfcd861b000221ee528b38751f86b97cf"
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "orchestrator": {
+    "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/docs/gs-inplace-callers-20261013/reproduce.py",
+    "bytes": 7330,
+    "sha256": "03876e43446884adee5439ef0550ffd2a43675898d6f41c4404057910ce8e353"
+  },
+  "harnessSource": {
+    "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsInplaceAttributeCallers/Program.cs",
+    "bytes": 11918,
+    "sha256": "e465204102b71d7c9e3a53f5c8db7384d803ff60c7e4f56b03d47121f30cb567"
+  },
+  "route": "Explicit offline Roslyn, not standard csproj/MSBuild build",
+  "sdk": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+    "bytes": 68424,
+    "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931"
+  },
+  "compiler": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+    "bytes": 122880,
+    "sha256": "fc7ffc9a9c6a9b124644fd79011d00c3be95b736f7c857fc610005c19f5d7005"
+  },
+  "referencesManifest": {
+    "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/transport-docs/SDK_REFERENCES.json",
+    "bytes": 59952,
+    "sha256": "8a2a7c2d6783827ec1c9ffdbe21d9a74eef086d2e28681e9aec8f60e06af95ae"
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.rsp",
+        "bytes": 29566,
+        "sha256": "f9627d324f10197d445c0cb34363f7b81bb0ff732a01b8be2151256b01aceacd"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+          "bytes": 381,
+          "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+          "bytes": 4123,
+          "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+          "bytes": 4635,
+          "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+          "bytes": 16425,
+          "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+          "bytes": 8828,
+          "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot1AttributeCaller/Recovered_Slot1AttributeCaller.cs",
+          "bytes": 8203,
+          "sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot2AttributeCaller/Recovered_Slot2AttributeCaller.cs",
+          "bytes": 8188,
+          "sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+          "bytes": 9161,
+          "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+          "bytes": 9206,
+          "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot5AttributeCaller/Recovered_Slot5AttributeCaller.cs",
+          "bytes": 14004,
+          "sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+          "bytes": 10995,
+          "sha256": "1869638fb747562bcc49d4e5beb50297fa2c8b15583f68bd4fb51b5433e1d221"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+          "bytes": 611,
+          "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+          "bytes": 36130,
+          "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+        "bytes": 35840,
+        "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Baseline.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Baseline.rsp",
+        "bytes": 29289,
+        "sha256": "322643f2784fe5531185e6161888c3ed373d2761c84e53a7c29430febee73b86"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+          "bytes": 381,
+          "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+          "bytes": 4123,
+          "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+          "bytes": 4635,
+          "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+          "bytes": 16425,
+          "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+          "bytes": 8828,
+          "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot1AttributeCaller/Recovered_Slot1AttributeCaller.cs",
+          "bytes": 8203,
+          "sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot2AttributeCaller/Recovered_Slot2AttributeCaller.cs",
+          "bytes": 8188,
+          "sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+          "bytes": 9161,
+          "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+          "bytes": 9206,
+          "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot5AttributeCaller/Recovered_Slot5AttributeCaller.cs",
+          "bytes": 14004,
+          "sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+          "bytes": 10995,
+          "sha256": "1869638fb747562bcc49d4e5beb50297fa2c8b15583f68bd4fb51b5433e1d221"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Baseline.dll",
+        "bytes": 29696,
+        "sha256": "9b43b6a67dbc9231fc7dd095c509ad48373cfdfebe9a1291c639f8d3c0eae771"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceAttributeCallers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceAttributeCallers.rsp",
+        "bytes": 28048,
+        "sha256": "4d736fc29b1502f5741cdd7d78a1f6d931c40412feee0256d9e95be69ba06223"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsInplaceAttributeCallers/Program.cs",
+          "bytes": 11918,
+          "sha256": "e465204102b71d7c9e3a53f5c8db7384d803ff60c7e4f56b03d47121f30cb567"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+          "bytes": 35840,
+          "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceAttributeCallers.dll",
+        "bytes": 30208,
+        "sha256": "0a3431eb6a3f2f2a5dd5ed1c82c0a36acdcbed066b20dc3247aa0f638809ec14"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot1AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot1AttributeCaller.rsp",
+        "bytes": 28273,
+        "sha256": "2ace731dee548afb158490874bf5f4627aaaac7c2ceee875e27d688bef5447c0"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot1AttributeCaller/NewBoundaries.cs",
+          "bytes": 8227,
+          "sha256": "bb1dba56fce305a2a0ea17fe148be6e6cc65262dbaac52732397c87b251c4c1d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot1AttributeCaller/Program.cs",
+          "bytes": 14288,
+          "sha256": "c1bb49708e113dcb8adf83eb4d29cd8e08e3f8abc8610be87760e20324bed49b"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot1AttributeCaller/FrozenOracle.cs",
+          "bytes": 8441,
+          "sha256": "e23c533e6364dd36872af7a595c3dc5b74317e05025b3447cd8248e8de998e59"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+          "bytes": 35840,
+          "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot1AttributeCaller.dll",
+        "bytes": 46080,
+        "sha256": "703a34f794348dbb5244cb8719ba0621527899592e64e361d58389afe3073715"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot2AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot2AttributeCaller.rsp",
+        "bytes": 28042,
+        "sha256": "2607b35fcacbac8598b9fdb78e8ebf50ab836a0c53c9b9d7462ce08a026e73de"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot2AttributeCaller/Program.cs",
+          "bytes": 14490,
+          "sha256": "6da696ab38b28bcb6f92cff965b075b248e5daeee218fd17ce658ebea1a58251"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+          "bytes": 35840,
+          "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot2AttributeCaller.dll",
+        "bytes": 17408,
+        "sha256": "361fd0e5c3f7222f7b89990ae301f6fd6481f786440e515bce5455b3cb34007d"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot3AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot3AttributeCaller.rsp",
+        "bytes": 28042,
+        "sha256": "599aea2d076af69460ff79e5d4b077836b6b262837b49d4c9ddf2a81365415be"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot3AttributeCaller/Program.cs",
+          "bytes": 24739,
+          "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+          "bytes": 35840,
+          "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot3AttributeCaller.dll",
+        "bytes": 27136,
+        "sha256": "c08540bc49ff60f627635eebf1089258558732a9f69f6d1b272a674f2ceb6c6f"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot4AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot4AttributeCaller.rsp",
+        "bytes": 28157,
+        "sha256": "a9cf024629af163dc16e86a40d289258419fe0af5fc5216419205629d9cee14b"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot4AttributeCaller/Program.cs",
+          "bytes": 20554,
+          "sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+          "bytes": 1261,
+          "sha256": "6f97b3a2d1e0a9fa4d2763cd66162c3ada4efd18444a5b5907ef67bd6374b742"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+          "bytes": 35840,
+          "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot4AttributeCaller.dll",
+        "bytes": 23552,
+        "sha256": "3372080ad7a1bc16dfe5af252c058379eae244f63613585b4474bae47e75021e"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot5AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot5AttributeCaller.rsp",
+        "bytes": 28157,
+        "sha256": "ccfa64ce47e0ab39f4d6a7b8de53f34066173840e950d6ad69357d302b7933a2"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot5AttributeCaller/Program.cs",
+          "bytes": 15221,
+          "sha256": "0cc3d3997ec84227e60a60bc51fd239d7d33e2fa547e599bdf6da8ce19f434d1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot5AttributeCaller/FrozenInputs.cs",
+          "bytes": 403,
+          "sha256": "77bf1e5a43531134eeeb710bf5d90ee73b69d7c3ff0a7e86c878b90e38e6d8cc"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+          "bytes": 35840,
+          "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot5AttributeCaller.dll",
+        "bytes": 19968,
+        "sha256": "2e63b96ae740b06df89fcd6bbe62519837c093c9a6ce82d38d68ab484b0973da"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot6AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot6AttributeCaller.rsp",
+        "bytes": 28157,
+        "sha256": "d91ed8a02d777c17534130a8eba8a124fd8f664dbc4d1525bd73fe919330d610"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot6AttributeCaller/Program.cs",
+          "bytes": 20018,
+          "sha256": "6bbd916eef7f7a4e7f49335c009ae0d345e97f9d28fdf1ab1d58b9857a05ed57"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/tests/GsSlot6AttributeCaller/FrozenInputs.cs",
+          "bytes": 1286,
+          "sha256": "63ac6d8d822997107aeff5ec5029e985576b4920db70b50e91d0d01e25ab112c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsInplaceCallers.Candidate.dll",
+          "bytes": 35840,
+          "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/inplace/final-portable/roslyn/GsSlot6AttributeCaller.dll",
+        "bytes": 24064,
+        "sha256": "1eb73347c25f7a868c5510ae9075b9a60ab3f1bbeaeacaebffdd020751762fde"
+      }
+    }
+  ]
+}

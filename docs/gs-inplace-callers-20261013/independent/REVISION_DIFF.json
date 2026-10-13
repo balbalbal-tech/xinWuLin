@@ -1,0 +1,192 @@
+{
+  "v1_fixture_hashes_reproduced_exactly": true,
+  "changes": [
+    {
+      "id": "s5_same_state_drain_outer_flag_zero_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_same_state_drain_inner_flag_zero_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_same_state_drain_negative_index_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_same_state_drain_index_equal_count_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_same_state_drain_signed_negative_pool_count_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_same_state_drain_null_owner_entry_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_resets_owner_drift_10_POISON",
+      "action": "exclude_extended_sequence_only",
+      "reason": "Generated full-reset continuation reaches second owner read with old POISON marker; no raw data exists for this counterfactual extension",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_resets_outer_flag_zero_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_resets_inner_flag_zero_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_resets_negative_index_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_resets_index_equal_count_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_resets_signed_negative_pool_count_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    },
+    {
+      "id": "s5_resets_null_owner_entry_early_refused",
+      "action": "reclassify_to_NEW",
+      "reason": "Generated continuation reaches original slot5 null-owner dereference at stage4, categorized as NEW managed guard",
+      "v1_expected_exit": [
+        "return",
+        "return",
+        "return",
+        "return",
+        "guard"
+      ]
+    }
+  ],
+  "expectations_revised_from_actual": false,
+  "production_source_read_between_v1_v2": true,
+  "note": "V2 corrects fixture domain/classification from old independent model events. Original per-case raw value and expected full snapshots are unchanged for every retained case. All v1 gzip fixtures and freeze remain preserved.",
+  "v1_files": [
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 235982,
+      "sha256": "e439f2feb2081052c02c678adf9ced2df723634f6b33b0c03903e2760c20d144",
+      "raw_bytes": 24812513,
+      "raw_sha256": "e0492ca9a1ec661ff4c7b24784294e38ccca3043c51b02b906f12c1a6d685fce",
+      "rows": 8823
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 2762942,
+      "sha256": "b543ce2da84d3c7fd5f0f809e42bff5fa18cfd335e2e8d43e765385c0598a7aa",
+      "raw_bytes": 295069865,
+      "raw_sha256": "94a6e91a8db8f6066f5192a791be840ff56f59c659a2b87b116494ea45bfe467",
+      "rows": 8823
+    },
+    {
+      "path": "new_guards.inputs.jsonl.gz",
+      "bytes": 219445,
+      "sha256": "ccf9cb2b8e343462df56666604b6ae615644d0771940d83677f31b7457dffe29",
+      "raw_bytes": 23801869,
+      "raw_sha256": "e0be6a7581859f6463618e437808012c696462a0bc94a5784360d11af7d78be7",
+      "rows": 15406
+    },
+    {
+      "path": "new_guards.expected.jsonl.gz",
+      "bytes": 1148868,
+      "sha256": "ab7e78a2a769454ad3019fcf650866edd3aac1047fc1e2cc9c71880e25b28ea1",
+      "raw_bytes": 159899685,
+      "raw_sha256": "1d089944eee41c16bfce654086b2819db35b81dd6292a134216fa45f735866ad",
+      "rows": 15406
+    }
+  ]
+}

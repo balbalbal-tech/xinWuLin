@@ -1,0 +1,67 @@
+{
+  "result": "FAIL",
+  "rows": 291,
+  "steps": 291,
+  "sourceReads": 6961,
+  "mismatchedRows": 18,
+  "firstFailures": [
+    {
+      "line": 272,
+      "id": "s5_outer_flag_zero_early_refused",
+      "issue": "step 0: events,exit events expected 2 actual 1"
+    },
+    {
+      "line": 273,
+      "id": "s5_inner_flag_zero_early_refused",
+      "issue": "step 0: events,exit events expected 3 actual 2"
+    },
+    {
+      "line": 274,
+      "id": "s5_negative_index_early_refused",
+      "issue": "step 0: events,exit events expected 6 actual 5"
+    },
+    {
+      "line": 275,
+      "id": "s5_index_equal_count_early_refused",
+      "issue": "step 0: events,exit events expected 7 actual 6"
+    },
+    {
+      "line": 276,
+      "id": "s5_signed_negative_pool_count_early_refused",
+      "issue": "step 0: events,exit events expected 7 actual 6"
+    },
+    {
+      "line": 277,
+      "id": "s5_null_owner_entry_early_refused",
+      "issue": "step 0: events,exit events expected 9 actual 8"
+    },
+    {
+      "line": 280,
+      "id": "s5_owner_null_outer_flag_zero_reach_stage4",
+      "issue": "step 0: events,exit events expected 4 actual 1"
+    },
+    {
+      "line": 281,
+      "id": "s5_owner_null_outer_flag_zero_prefix_committed",
+      "issue": "step 0: after,events,exit events expected 4 actual 1"
+    },
+    {
+      "line": 282,
+      "id": "s5_owner_null_inner_flag_zero_reach_stage4",
+      "issue": "step 0: events,exit events expected 5 actual 2"
+    },
+    {
+      "line": 283,
+      "id": "s5_owner_null_inner_flag_zero_prefix_committed",
+      "issue": "step 0: after,events,exit events expected 5 actual 2"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot5.expected.jsonl.gz",
+    "sha256": "59be7b3813116bf4b4b998b0804db7e2a148c4d962176d7c307118ec93323439"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot5_null_owner_early_return.actual.jsonl.gz",
+    "sha256": "6a22744a6bf2812c9ed50786c6f1b4e5a446fb85d7c1f33303c21da6927dd347"
+  }
+}

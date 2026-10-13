@@ -1,0 +1,358 @@
+{
+  "result": "PASS",
+  "route": "Explicit offline Roslyn, not standard csproj/MSBuild build",
+  "standard_csproj_build_verified": false,
+  "framework_ref_files": 163,
+  "commands": [
+    {
+      "output": "GsInplaceCallers.Candidate.dll",
+      "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194",
+      "source_count": 14
+    },
+    {
+      "output": "GsInplaceCallers.Baseline.dll",
+      "sha256": "9b43b6a67dbc9231fc7dd095c509ad48373cfdfebe9a1291c639f8d3c0eae771",
+      "source_count": 12
+    },
+    {
+      "output": "GsInplaceAttributeCallers.dll",
+      "sha256": "0a3431eb6a3f2f2a5dd5ed1c82c0a36acdcbed066b20dc3247aa0f638809ec14",
+      "source_count": 2
+    },
+    {
+      "output": "GsSlot1AttributeCaller.dll",
+      "sha256": "703a34f794348dbb5244cb8719ba0621527899592e64e361d58389afe3073715",
+      "source_count": 4
+    },
+    {
+      "output": "GsSlot2AttributeCaller.dll",
+      "sha256": "361fd0e5c3f7222f7b89990ae301f6fd6481f786440e515bce5455b3cb34007d",
+      "source_count": 2
+    },
+    {
+      "output": "GsSlot3AttributeCaller.dll",
+      "sha256": "4d4bcd6b1e06be109e8751be9c37e59a517a62f56ba969039c44e1cc49cea6c7",
+      "source_count": 2
+    },
+    {
+      "output": "GsSlot4AttributeCaller.dll",
+      "sha256": "85659a96819c3a15f31e88046dc1e4f97e759b5343fb8d0b90e1e9311d5c251c",
+      "source_count": 3
+    },
+    {
+      "output": "GsSlot5AttributeCaller.dll",
+      "sha256": "2e63b96ae740b06df89fcd6bbe62519837c093c9a6ce82d38d68ab484b0973da",
+      "source_count": 3
+    },
+    {
+      "output": "GsSlot6AttributeCaller.dll",
+      "sha256": "1eb73347c25f7a868c5510ae9075b9a60ab3f1bbeaeacaebffdd020751762fde",
+      "source_count": 3
+    }
+  ],
+  "dependency_files": 67,
+  "legacy_static_methods_identical": 52,
+  "helper_methods_identical": 20,
+  "new_methods_pe_bound": 11,
+  "new_caller_helper_calls": [
+    {
+      "caller": "Void Recovered_RunSlot1",
+      "target": "Jianxia2.Server.GS.AttributePackets.Recovered_ThreePairAttributeHelper::Int32 Recovered_Append(Int32, UInt64, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot1",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot1",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot1",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot1",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot1",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot1",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot2",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot3",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot4",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot5",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    },
+    {
+      "caller": "Void Recovered_RunSlot6",
+      "target": "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])"
+    }
+  ],
+  "candidate": {
+    "sha256": "544dcfbb473dde1d22fbada5d048603094ce5692ee9c1b899bf0d1ee04a29194",
+    "mvid": "c2a3f9f6-b5de-4cdb-a251-c320a39a9a24"
+  },
+  "helper": {
+    "sha256": "61a2d69020acff890341e5ac29c6005f2af11d5b7252c2beed31ecca35939a3a",
+    "mvid": "e29db0a0-4f3f-41e2-98ce-3a535683f2a1"
+  },
+  "raw_token_resolution": "Reviewed deterministic reflection dumper; every offset/opcode/immediate/branch and method byte bound independently from real PE",
+  "legacy_methods": [
+    "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder::System.ReadOnlySpan`1[System.UInt16] get_CachedSubsetTypes()",
+    "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder::Byte[] Recovered_EncodePending(UInt32, System.ReadOnlySpan`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair])",
+    "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder::Byte[] Recovered_EncodeCachedSubset18(UInt32, System.ReadOnlySpan`1[System.UInt16])",
+    "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder::Byte[] New_AllocateHeader(UInt32, Int32)",
+    "Jianxia2.Server.GS.AttributePackets.Recovered_S2C34Encoder::Void Recovered_WritePair(System.Span`1[System.Byte], UInt16, UInt16)",
+    "Jianxia2.Server.GS.AttributePackets.Recovered_ThreePairAttributeHelper::Int32 Recovered_Append(Int32, UInt64, UInt64 ByRef, System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.AttributePackets.Recovered_ThreePairAttributeHelper::Int32 Recovered_Append(Int32, UInt64, System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.AttributePackets.Recovered_ThreePairAttributeHelper::Void Recovered_WritePendingPair(System.Span`1[System.Byte], UInt16, UInt16)",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset::Void Recovered_InitializeDataState(System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset::Void Recovered_ResetDataState(System.Span`1[System.Byte], UInt64)",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset::Void Recovered_ResetNotify0eCache(System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset::Void Write16(System.Span`1[System.Byte], Int32, UInt16)",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset::Void Write32(System.Span`1[System.Byte], Int32, UInt32)",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset::Void Write64(System.Span`1[System.Byte], Int32, UInt64)",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset::Void New_ValidateView(System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Mapping)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Int32 Recovered_AppendByteCount(Int32, UInt32, System.Span`1[System.Byte], Mapping)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Void Recovered_WritePendingPair(System.Span`1[System.Byte], UInt16, UInt16)",
+    "Jianxia2.Server.GS.ScalarPairAttributeHelpers.Recovered_ScalarPairAttributeHelpers::Void New_ValidateChecker(System.Span`1[System.Byte])",
+    "Jianxia2.Server.GS.Slot1AttributeCaller.Recovered_Slot1AttributeCaller::Void Recovered_Run(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot1AttributeCaller.IRecovered_Slot1Npc, Jianxia2.Server.GS.Slot1AttributeCaller.IRecovered_Slot1PlayerPool)",
+    "Jianxia2.Server.GS.Slot1AttributeCaller.Recovered_Slot1AttributeCaller::Int32 Recovered_Quantize12000(UInt32)",
+    "Jianxia2.Server.GS.Slot1AttributeCaller.Recovered_Slot1AttributeCaller::Jianxia2.Server.GS.Slot1AttributeCaller.IRecovered_Slot1Owner Recovered_ResolveOwner(Jianxia2.Server.GS.Slot1AttributeCaller.IRecovered_Slot1Npc, Jianxia2.Server.GS.Slot1AttributeCaller.IRecovered_Slot1PlayerPool)",
+    "Jianxia2.Server.GS.Slot1AttributeCaller.Recovered_Slot1AttributeCaller::Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.Slot2AttributeCaller.Recovered_Slot2AttributeCaller::Void Recovered_Run(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot2AttributeCaller.IRecovered_Slot2Npc, Jianxia2.Server.GS.Slot2AttributeCaller.IRecovered_Slot2OwnerMemory)",
+    "Jianxia2.Server.GS.Slot2AttributeCaller.Recovered_Slot2AttributeCaller::UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot2AttributeCaller.IRecovered_Slot2Npc, Jianxia2.Server.GS.Slot2AttributeCaller.IRecovered_Slot2OwnerMemory)",
+    "Jianxia2.Server.GS.Slot2AttributeCaller.Recovered_Slot2AttributeCaller::Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.Slot3AttributeCaller.Recovered_Slot3AttributeCaller::Void Recovered_Run(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot3AttributeCaller.IRecovered_Slot3Npc, Jianxia2.Server.GS.Slot3AttributeCaller.IRecovered_Slot3OwnerMemory)",
+    "Jianxia2.Server.GS.Slot3AttributeCaller.Recovered_Slot3AttributeCaller::UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot3AttributeCaller.IRecovered_Slot3Npc, Jianxia2.Server.GS.Slot3AttributeCaller.IRecovered_Slot3OwnerMemory)",
+    "Jianxia2.Server.GS.Slot3AttributeCaller.Recovered_Slot3AttributeCaller::Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.Slot4AttributeCaller.Recovered_Slot4AttributeCaller::Void Recovered_Run(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory)",
+    "Jianxia2.Server.GS.Slot4AttributeCaller.Recovered_Slot4AttributeCaller::UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4Npc, Jianxia2.Server.GS.Slot4AttributeCaller.IRecovered_Slot4OwnerMemory)",
+    "Jianxia2.Server.GS.Slot4AttributeCaller.Recovered_Slot4AttributeCaller::Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.Slot5AttributeCaller.Recovered_Slot5AttributeCaller::Void Recovered_Run(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot5AttributeCaller.IRecovered_Slot5Npc, Jianxia2.Server.GS.Slot5AttributeCaller.IRecovered_Slot5OwnerMemory)",
+    "Jianxia2.Server.GS.Slot5AttributeCaller.Recovered_Slot5AttributeCaller::UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot5AttributeCaller.IRecovered_Slot5Npc, Jianxia2.Server.GS.Slot5AttributeCaller.IRecovered_Slot5OwnerMemory)",
+    "Jianxia2.Server.GS.Slot5AttributeCaller.Recovered_Slot5AttributeCaller::UInt32 New_ReadOwnerDword(Jianxia2.Server.GS.Slot5AttributeCaller.IRecovered_Slot5OwnerMemory, UInt64)",
+    "Jianxia2.Server.GS.Slot5AttributeCaller.Recovered_Slot5AttributeCaller::Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Jianxia2.Server.GS.Slot6AttributeCaller.Recovered_Slot6AttributeCaller::Void Recovered_Run(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Jianxia2.Server.GS.Slot6AttributeCaller.IRecovered_Slot6Npc, Jianxia2.Server.GS.Slot6AttributeCaller.IRecovered_Slot6OwnerMemory)",
+    "Jianxia2.Server.GS.Slot6AttributeCaller.Recovered_Slot6AttributeCaller::UInt64 Recovered_ResolveOwner(Jianxia2.Server.GS.Slot6AttributeCaller.IRecovered_Slot6Npc, Jianxia2.Server.GS.Slot6AttributeCaller.IRecovered_Slot6OwnerMemory)",
+    "Jianxia2.Server.GS.Slot6AttributeCaller.Recovered_Slot6AttributeCaller::Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+  ]
+}

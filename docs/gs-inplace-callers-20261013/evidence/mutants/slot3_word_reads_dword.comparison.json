@@ -1,0 +1,67 @@
+{
+  "result": "FAIL",
+  "rows": 191,
+  "steps": 191,
+  "sourceReads": 642,
+  "mismatchedRows": 180,
+  "firstFailures": [
+    {
+      "line": 2,
+      "id": "s3_all_equal_count0",
+      "issue": "step 0: events,exit events expected 9 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 3,
+      "id": "s3_only_stage1_dirty_count0",
+      "issue": "step 0: events,exit events expected 10 actual 4 firstEvent 3 fields width"
+    },
+    {
+      "line": 4,
+      "id": "s3_only_stage2_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 10 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 5,
+      "id": "s3_only_stage3_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 10 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 6,
+      "id": "s3_only_stage4_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 10 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 7,
+      "id": "s3_only_stage5_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 10 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 8,
+      "id": "s3_only_stage6_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 10 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 9,
+      "id": "s3_only_stage7_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 10 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 10,
+      "id": "s3_only_stage8_dirty_count0",
+      "issue": "step 0: after,events,exit events expected 10 actual 3 firstEvent 2 fields width"
+    },
+    {
+      "line": 11,
+      "id": "s3_mask00_count0",
+      "issue": "step 0: events,exit events expected 9 actual 3 firstEvent 2 fields width"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot3.expected.jsonl.gz",
+    "sha256": "621ea60849e6088d3be7f731def6762e4b255ff2569ec44daf25826a796f092d"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot3_word_reads_dword.actual.jsonl.gz",
+    "sha256": "d2c42ceafec6f067592b2944efbebe5431301f6ae463b77ec7146552f1a91608"
+  }
+}

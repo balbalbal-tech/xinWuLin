@@ -1,0 +1,11 @@
+--- production.cs
++++ slot5_attribute_extra_reread.cs
+@@ -366,7 +366,7 @@
+         if (cached != value)
+         {
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532b2e(
+-                    0x42, value, checker) == 0) return;
++                    0x42, Recovered_ReadAttribute32(memory, npcAddress, 0x92), checker) == 0) return;
+         }
+ 
+         // Stage 2: source 0x530a9f, cache 0x108, helper 0x530ac7.

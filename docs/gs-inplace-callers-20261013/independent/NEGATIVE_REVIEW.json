@@ -1,0 +1,260 @@
+{
+  "result": "PASS",
+  "real_compiled_mutants": 12,
+  "mutants": [
+    {
+      "name": "deferred_full_copyback",
+      "result": "KILLED",
+      "cases": 191,
+      "mismatched_rows": 124,
+      "final_state_mismatches": 0,
+      "intermediate_event_mismatches": 124,
+      "first_failure": {
+        "id": "s3_only_stage1_dirty_count0",
+        "difference": ".steps[0].events[3].before: hex offset 0xe4, expected 466b90b5da65000000000000000000, actual 466b90b5da00000000000000000000"
+      },
+      "dll_sha256": "5c022ec7e202e322a015960ee3b1468994f76647182c5f123bde766335e0e32f",
+      "mvid": "e92719df-5c8d-46e8-b335-61708b9f43db",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot3"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "deferred_count32_copyback",
+      "result": "KILLED",
+      "cases": 207,
+      "mismatched_rows": 135,
+      "final_state_mismatches": 0,
+      "intermediate_event_mismatches": 135,
+      "first_failure": {
+        "id": "s2_only_stage1_dirty_count0",
+        "difference": ".steps[0].events[3].before: hex offset 0x1bc, expected 004700490025c81a6, actual 004700490005c81a6"
+      },
+      "dll_sha256": "38038700e3e8aafb82bfedae203f98172371f2173a3e6377a48143e860bcfd20",
+      "mvid": "8a396e41-2a12-461e-b0bf-bd4b199434f5",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot2"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "early_full_capacity",
+      "result": "KILLED",
+      "cases": 207,
+      "mismatched_rows": 18,
+      "final_state_mismatches": 0,
+      "intermediate_event_mismatches": 18,
+      "first_failure": {
+        "id": "s2_all_equal_count5",
+        "difference": ".steps[0].events: lengths (9, 0)"
+      },
+      "dll_sha256": "159ea4247a00d91a53f80edaeac25205e83cb51d40258bad3ce0ce1586d2f46b",
+      "mvid": "fa5a5f84-69dd-491a-81d2-dd77df073d41",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot2"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "negative_index_skips_got",
+      "result": "KILLED",
+      "cases": 177,
+      "mismatched_rows": 2,
+      "final_state_mismatches": 0,
+      "intermediate_event_mismatches": 2,
+      "first_failure": {
+        "id": "s1_pool_index-1_count1_presentTrue",
+        "difference": ".steps[0].events: lengths (12, 4)"
+      },
+      "dll_sha256": "e04bf6d29bd6d5551c82e98ed9546920c3fa68177d46c8a08964b91c59bf17ee",
+      "mvid": "2356396b-d8e5-4d62-8867-5e8912df938d",
+      "changed_real_method_bodies": [
+        "Recovered_ResolveOwner"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot1_qword_uses_scalar",
+      "result": "KILLED",
+      "cases": 177,
+      "mismatched_rows": 8,
+      "final_state_mismatches": 8,
+      "intermediate_event_mismatches": 8,
+      "first_failure": {
+        "id": "s1_only_qword_dirty_count0",
+        "difference": ".after: hex offset 0x1a8, expected abfe4092e0a0000000e0000000f000, actual abfe4092e0e0000000f00020002700"
+      },
+      "dll_sha256": "23facfe41aa36f54f136891e9c133b720257c303c2b2fcd869117f16e2b2847a",
+      "mvid": "1931bba6-1da6-4374-b89d-19d9ff7e7244",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot1"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot3_word_reads_dword",
+      "result": "KILLED",
+      "cases": 191,
+      "mismatched_rows": 180,
+      "final_state_mismatches": 128,
+      "intermediate_event_mismatches": 180,
+      "first_failure": {
+        "id": "s3_all_equal_count0",
+        "difference": ".steps[0].events: lengths (9, 3)"
+      },
+      "dll_sha256": "5c036372d83cf709918fdafea7fd46d67f67ac987664323453980266a7c8a5c9",
+      "mvid": "17d5e57f-526c-4d47-8ee6-0ce96200112c",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot3"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot4_add_replaced_or",
+      "result": "KILLED",
+      "cases": 337,
+      "mismatched_rows": 4,
+      "final_state_mismatches": 2,
+      "intermediate_event_mismatches": 4,
+      "first_failure": {
+        "id": "s4_composite_golden01_new",
+        "difference": ".after: hex offset 0xff, expected 00000000002000000000000e90e335, actual 00000000001000000000000e90e335"
+      },
+      "dll_sha256": "0a09aa6f8202e0f01beab91538e17f920e0d53de8e959d847136ca9679462e51",
+      "mvid": "18b7d5f7-7424-4db9-a724-dbfc25669d9c",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot4"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot4_skips_group_reread",
+      "result": "KILLED",
+      "cases": 337,
+      "mismatched_rows": 65,
+      "final_state_mismatches": 14,
+      "intermediate_event_mismatches": 65,
+      "first_failure": {
+        "id": "s4_only_stage6_dirty_count0",
+        "difference": ".after: hex offset 0xfe, expected 0000000000e9cd000000000000e90e, actual 00000000004630000000000000e90e"
+      },
+      "dll_sha256": "9a669f9f2a3d459ffda1ba5032001f75e3e2f8decffcf420683734d427eeb375",
+      "mvid": "5372bf13-7368-4d02-8627-9da6c0159996",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot4"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot5_null_owner_early_return",
+      "result": "KILLED",
+      "cases": 291,
+      "mismatched_rows": 18,
+      "final_state_mismatches": 6,
+      "intermediate_event_mismatches": 18,
+      "first_failure": {
+        "id": "s5_outer_flag_zero_early_refused",
+        "difference": ".steps[0].events: lengths (2, 1)"
+      },
+      "dll_sha256": "7d4a33e6062afe1149d62690f47c5ef9384311cd6a47d28f53098e48dd3f10e7",
+      "mvid": "3f1e75ff-9f1f-4000-9d84-243724a228cb",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot5"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot5_attribute_extra_reread",
+      "result": "KILLED",
+      "cases": 291,
+      "mismatched_rows": 23,
+      "final_state_mismatches": 16,
+      "intermediate_event_mismatches": 23,
+      "first_failure": {
+        "id": "s5_changed_01_count_0",
+        "difference": ".after: hex offset 0x106, expected a5a5a5a5a578560000a5a500000000, actual a5a5a5a5a500000000a5a500000000"
+      },
+      "dll_sha256": "4839b72e0bc55e8d9d0d7b3694fd27e4939d23e8d1e8d21429e6e6118e220eaa",
+      "mvid": "3b9bb268-29a2-4cee-941c-76b369ab82ba",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot5"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot6_packed_snapshot",
+      "result": "KILLED",
+      "cases": 242,
+      "mismatched_rows": 217,
+      "final_state_mismatches": 146,
+      "intermediate_event_mismatches": 217,
+      "first_failure": {
+        "id": "s6_all_equal_count0",
+        "difference": ".steps[0].events: lengths (17, 12)"
+      },
+      "dll_sha256": "e0370544e8634d29858cb6eec1bea82738c9950aef13b4aefc7754edc8025779",
+      "mvid": "09811fed-69a5-4107-a963-078bb247f865",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot6"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    },
+    {
+      "name": "slot6_null_owner_reads_tail",
+      "result": "KILLED",
+      "cases": 242,
+      "mismatched_rows": 12,
+      "final_state_mismatches": 0,
+      "intermediate_event_mismatches": 12,
+      "first_failure": {
+        "id": "s6_outer_clear",
+        "difference": ".steps[0].events: lengths (1, 2)"
+      },
+      "dll_sha256": "575445e2e8dc6bce37d7ae1af3fc82f833292552e4a49151ae84a2d1bd2c8963",
+      "mvid": "db17cfa6-e1b7-49c4-9393-2a9b8e66fbc6",
+      "changed_real_method_bodies": [
+        "Recovered_RunSlot6"
+      ],
+      "response_file_original_hash_reconstructed_and_verified": true
+    }
+  ],
+  "fail_closed": [
+    {
+      "name": "missing",
+      "exit_code": 1,
+      "verified_target": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/missing.inputs.jsonl.gz",
+      "actual_error": "System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/missing.inputs.jsonl.gz'.",
+      "no_symlink_false_positive": true
+    },
+    {
+      "name": "hash-mismatch",
+      "exit_code": 1,
+      "verified_target": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/hash-mismatch.inputs.jsonl.gz",
+      "actual_error": "System.IO.InvalidDataException: Frozen input SHA256 mismatch.",
+      "no_symlink_false_positive": true
+    },
+    {
+      "name": "empty",
+      "exit_code": 1,
+      "verified_target": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/empty.inputs.jsonl.gz",
+      "actual_error": "System.IO.InvalidDataException: Empty fixture is not a pass.",
+      "no_symlink_false_positive": true
+    },
+    {
+      "name": "duplicate",
+      "exit_code": 1,
+      "verified_target": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/duplicate.inputs.jsonl.gz",
+      "actual_error": "System.IO.InvalidDataException: Duplicate/empty fixture.",
+      "no_symlink_false_positive": true
+    },
+    {
+      "name": "unknown-op",
+      "exit_code": 1,
+      "verified_target": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/failclosed/unknown-op.inputs.jsonl.gz",
+      "actual_error": "System.IO.InvalidDataException: Unknown operation.",
+      "no_symlink_false_positive": true
+    }
+  ],
+  "scope": "Independent source patch/PE body/command-source hash/archived DLL check; original frozen subset rows unchanged. RSP was overwritten by the shared build path, so independent reconstruction must match its original captured hash. No SDK invoked by reviewer."
+}

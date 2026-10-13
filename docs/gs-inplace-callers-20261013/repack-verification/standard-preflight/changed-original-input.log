@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/jianxia-network-repack/integrated/inplace/relocated-repository/docs/gs-inplace-callers-20261013/reproduce-standard.py", line 24, in <module>
+    fixture=F/frozen['path'];assert fixture.stat().st_size==frozen['bytes'] and sha(fixture)==frozen['sha256'],('original independent freeze changed',fixture)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('original independent freeze changed', PosixPath('/tmp/jianxia-network-repack/integrated/inplace/standard-preflight/changed-original-input/transport-docs/independent/source.inputs.jsonl.gz'))

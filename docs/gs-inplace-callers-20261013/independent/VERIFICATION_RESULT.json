@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "completed_at_utc": "2026-10-13T19:45:58.644628+00:00",
+  "checks": {
+    "SOURCE_ACTUAL_REVIEW": "PASS",
+    "NEW_GUARDS_ACTUAL_REVIEW": "PASS",
+    "BUILD_IDENTITY_REVIEW": "PASS",
+    "LEGACY_API_REVIEW": "PASS",
+    "NEGATIVE_REVIEW": "PASS"
+  },
+  "normal_cases": 8810,
+  "new_guard_cases": 15418,
+  "normal_source_reads": 238945,
+  "new_source_reads": 120313,
+  "full_snapshot_bytes_compared": 201182464,
+  "legacy_calls": 3593,
+  "legacy_reads": 42948,
+  "compiled_mutants_killed": 12,
+  "fail_closed_cases": 5,
+  "standard_csproj_build_verified": false,
+  "no_sdk_used_by_reviewer": true,
+  "report_sha256": "0a4a6f8d1b3f897f5fe30bd8b8403fabf3f38e5e96ede224b49139b14dce6c1e"
+}

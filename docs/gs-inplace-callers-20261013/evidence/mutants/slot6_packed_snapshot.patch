@@ -1,0 +1,33 @@
+--- production.cs
++++ slot6_packed_snapshot.cs
+@@ -563,13 +563,14 @@
+             }
+         }
+ 
++        uint packed = memory.Read32(New_Address(owner, 0x6828));
+         // Stage 3, selector 0x59. Source is read before the cache.
+         {
+-            uint comparison = (memory.Read32(New_Address(owner, 0x6828)) & 0xffffu);
++            uint comparison = (packed & 0xffffu);
+             uint cached = BinaryPrimitives.ReadUInt16LittleEndian(checker[0x138..]);
+             if (cached != comparison)
+             {
+-                uint value = (memory.Read32(New_Address(owner, 0x6828)) & 0xffffu); // Required independent mismatch reread; no recompare.
++                uint value = (packed & 0xffffu); // Required independent mismatch reread; no recompare.
+                 if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532e00(
+                     0x59, value, checker) == 0) return;
+             }
+@@ -577,11 +578,11 @@
+ 
+         // Stage 4, selector 0x5a. Source is read before the cache.
+         {
+-            uint comparison = (memory.Read32(New_Address(owner, 0x6828)) >> 16);
++            uint comparison = (packed >> 16);
+             uint cached = BinaryPrimitives.ReadUInt16LittleEndian(checker[0x13a..]);
+             if (cached != comparison)
+             {
+-                uint value = (memory.Read32(New_Address(owner, 0x6828)) >> 16); // Required independent mismatch reread; no recompare.
++                uint value = (packed >> 16); // Required independent mismatch reread; no recompare.
+                 if (Recovered_ScalarPairAttributeHelpers.Recovered_Append532e00(
+                     0x5a, value, checker) == 0) return;
+             }

@@ -1,0 +1,10 @@
+--- production.cs
++++ slot5_null_owner_early_return.cs
+@@ -359,6 +359,7 @@
+         if ((memory.Read32(New_Address(npcAddress, 0x138)) & 0x200u) != 0)
+             owner = Recovered_ResolveOwner(memory, npcAddress);
+ 
++        if (owner == 0) return;
+         uint value, cached;
+         // Stage 1: source 0x530a53, cache 0x106, helper 0x530a7b.
+         value = Recovered_ReadAttribute32(memory, npcAddress, 0x92); // Read once, retain the complete raw32.

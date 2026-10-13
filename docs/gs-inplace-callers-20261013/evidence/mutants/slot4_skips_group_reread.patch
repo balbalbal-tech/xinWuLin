@@ -1,0 +1,12 @@
+--- production.cs
++++ slot4_skips_group_reread.cs
+@@ -315,8 +315,7 @@
+         if (cached != comparison)
+         {
+             // Recompute the entire group on mismatch, without masks or OR.
+-            shifted = unchecked(Recovered_ReadAttribute32(memory, npcAddress, 0x9e) << 8);
+-            uint value = unchecked(shifted + Recovered_ReadAttribute32(memory, npcAddress, 0x9d));
++            uint value = comparison;
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append5329b2(
+                     0x3d, value, checker) == 0) return;
+         }

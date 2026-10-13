@@ -1,0 +1,17 @@
+--- production.cs
++++ slot4_add_replaced_or.cs
+@@ -311,12 +311,12 @@
+         // 0x530839/0x530857: raw 9e first, SHL32 8, then raw 9d ADD32.
+         // The explicit temporary preserves the shift-before-second-read boundary.
+         uint shifted = unchecked(Recovered_ReadAttribute32(memory, npcAddress, 0x9e) << 8);
+-        uint comparison = unchecked(shifted + Recovered_ReadAttribute32(memory, npcAddress, 0x9d));
++        uint comparison = unchecked(shifted | Recovered_ReadAttribute32(memory, npcAddress, 0x9d));
+         if (cached != comparison)
+         {
+             // Recompute the entire group on mismatch, without masks or OR.
+             shifted = unchecked(Recovered_ReadAttribute32(memory, npcAddress, 0x9e) << 8);
+-            uint value = unchecked(shifted + Recovered_ReadAttribute32(memory, npcAddress, 0x9d));
++            uint value = unchecked(shifted | Recovered_ReadAttribute32(memory, npcAddress, 0x9d));
+             if (Recovered_ScalarPairAttributeHelpers.Recovered_Append5329b2(
+                     0x3d, value, checker) == 0) return;
+         }

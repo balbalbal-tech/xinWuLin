@@ -1,0 +1,40 @@
+{
+  "status": "PASS_SCOPED_SIX_INPLACE_CALLERS_ONLY",
+  "sourceCases": 8810,
+  "newGuardCases": 15418,
+  "sourceReads": 238945,
+  "newGuardSourceReads": 120313,
+  "fullSnapshotBytesCompared": 201182464,
+  "legacySourceCalls": 3593,
+  "legacySourceReads": 42948,
+  "oldStaticMethodsUnchanged": 52,
+  "compiledSemanticMutantsKilled": 12,
+  "failClosedCases": 5,
+  "standardCsprojBuild": "NOT_RUN",
+  "directLocalCscTests": "PASS",
+  "actualReproduceScriptRun": "PASS",
+  "archiveRecheck": "PASS",
+  "independentReviewSha256": "cf2bccfedb4cf5fc7c8c017e5ef212efc123f012cdd63f9e6b473f04637a595d",
+  "production": [
+    {
+      "path": "server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "bytes": 611,
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+      "bytes": 36130,
+      "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3"
+    }
+  ],
+  "excluded": [
+    "ten-slot dispatcher",
+    "0x34 route",
+    "relation binding",
+    "Host",
+    "NEW32/36",
+    "original GS execution/emulation",
+    "Git",
+    "Library"
+  ]
+}

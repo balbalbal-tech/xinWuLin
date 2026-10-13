@@ -1,0 +1,67 @@
+{
+  "result": "FAIL",
+  "rows": 291,
+  "steps": 291,
+  "sourceReads": 6857,
+  "mismatchedRows": 23,
+  "firstFailures": [
+    {
+      "line": 1,
+      "id": "s5_changed_01_count_0",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 2,
+      "id": "s5_changed_01_count_1",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 3,
+      "id": "s5_changed_01_count_2",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 4,
+      "id": "s5_changed_01_count_3",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 5,
+      "id": "s5_changed_01_count_4",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 6,
+      "id": "s5_changed_01_count_5",
+      "issue": "step 0: events,exit events expected 9 actual 10"
+    },
+    {
+      "line": 120,
+      "id": "s5_word_stable_01_00008000",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 121,
+      "id": "s5_word_stable_01_0000ffff",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 122,
+      "id": "s5_word_stable_01_00010000",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    },
+    {
+      "line": 123,
+      "id": "s5_word_stable_01_80000000",
+      "issue": "step 0: after,events,exit events expected 26 actual 10 firstEvent 9 fields address,before"
+    }
+  ],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot5.expected.jsonl.gz",
+    "sha256": "59be7b3813116bf4b4b998b0804db7e2a148c4d962176d7c307118ec93323439"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/mutants/slot5_attribute_extra_reread.actual.jsonl.gz",
+    "sha256": "17919ed8eb63f4c8b0013152dbc037219048e42e2a629e69dcbcb87476bdeea6"
+  }
+}

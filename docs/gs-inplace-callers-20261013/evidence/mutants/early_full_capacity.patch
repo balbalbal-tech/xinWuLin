@@ -1,0 +1,10 @@
+--- production.cs
++++ early_full_capacity.cs
+@@ -99,6 +99,7 @@
+         if (npcAddress == 0) return; // Native early return before checker access.
+         New_ValidateChecker(checker);
+         ArgumentNullException.ThrowIfNull(memory);
++        if (checker[0x1bc] == 5) return;
+ 
+         if ((memory.Read32(New_Address(npcAddress, 0x138)) & 0x200u) != 0)
+             _ = Recovered_ResolveOwner(memory, npcAddress); // Unused result, required read chain.

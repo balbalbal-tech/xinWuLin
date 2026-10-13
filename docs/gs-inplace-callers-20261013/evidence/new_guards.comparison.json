@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "rows": 15418,
+  "steps": 15460,
+  "sourceReads": 120313,
+  "mismatchedRows": 0,
+  "firstFailures": [],
+  "expected": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-caller-review-20261013/new_guards.expected.jsonl.gz",
+    "sha256": "07a10d34f0a8c461eb799ede749d06aa3d054a1a76462bdd3431c6b2369abbb5"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-inplace-callers-candidate-20261013/local-build/logs/new_guards.actual.jsonl.gz",
+    "sha256": "5dda3bfd9573acbe8ca8f7c97119d96d86ee5aaf1145dae5801c1ef41a31e30b"
+  }
+}
