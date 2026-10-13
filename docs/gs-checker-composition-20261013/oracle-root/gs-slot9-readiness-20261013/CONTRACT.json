@@ -1,0 +1,60 @@
+{
+  "schema": "gs-slot9-readiness-v1",
+  "status": "READY for isolated default-globals normal-domain caller; static research only",
+  "entry": "0x5317d4",
+  "range_end_exclusive": "0x5318cd",
+  "return": "void suggested; do not invent native success status",
+  "prolog": [
+    "null NPC returns before checker read",
+    "ReadPlayerMask4b9eee once",
+    "if nonzero, execute entire ObserveOwnerResolver5ffb94 once; result ignored"
+  ],
+  "loop": {
+    "initial_index": 0,
+    "default_exclusive_limit": 10,
+    "cache": "signextend16(checker[0x168+2*i]) to raw32",
+    "getter_compare_index": "0x191+i",
+    "compare": "full32 equality; no low16 truncation",
+    "on_equal": "i++",
+    "on_different": [
+      "read same getter again, with a fresh call",
+      "Append5330c8DefaultGlobals(0x72+i, second raw32, checker)",
+      "helper return0 => normal caller return; retain earlier successful mutations",
+      "otherwise i++"
+    ]
+  },
+  "source_globals": {
+    "0x1e955b4": "0x191 getter base",
+    "0x1e955b8": "0x72 selector base",
+    "0x1e955bc": "10 exclusive caller limit",
+    "0x1e955a8": "0x72 helper base",
+    "0x1e955ac": "10 inclusive helper limit"
+  },
+  "snapshot_boundary": "Original ELF initial values only; native code re-reads globals and no immutability proof exists",
+  "required_ports": [
+    "ReadPlayerMask4b9eee(): uint",
+    "ObserveOwnerResolver5ffb94(): void (whole original call; ignored result)",
+    "ReadAttribute4d483a(int rawSignedIndex): uint (one fresh DWORD read per invocation)"
+  ],
+  "reuse_helper": "Existing Recovered_Append5330c8DefaultGlobals; never replace with arbitrary injected append-success flag",
+  "state": "Same caller-owned 0x1c0 checker as indexed core/CheckerDrain; count0..5; serial, nonreentrant, no external checker writes",
+  "new_guards": "Non-null NPC exact-length/count guard may be added before callbacks; invalid-state behavior must be labeled NEW; recommended preserve null-before-validation",
+  "does_not_do": [
+    "slot advance",
+    "count reset",
+    "packet construction",
+    "network send",
+    "internal cursor",
+    "auto retry",
+    "Host mapping",
+    "snapshot all attributes",
+    "fairness/starvation fix"
+  ],
+  "composition": "Slot9 normal return, including helper capacity rejection, permits CheckerDrain advance9->0/self drain/normal count-only clear; later slot9 visit restarts index0",
+  "important_non_guarantee": "Persistent getter values outside signed16 representable range can repeatedly mismatch their low16 cache and starve later items",
+  "trace_fixtures": 12,
+  "production_implemented": false,
+  "sdk_run": false,
+  "native_executed_or_emulated": false,
+  "uploaded": false
+}

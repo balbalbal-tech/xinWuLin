@@ -1,0 +1,1014 @@
+{
+  "result": "PASS_EXACT_IDENTITY_REUSE_NOT_RERUN",
+  "originalSegmentedManifestSha256": "3e0968ec130a2c3f7c9e986befe2c3c20bc68afc7af897582f1f4b09904058de",
+  "freshCompiledAssembliesScope": "35 direct-Roslyn DLLs used by the historical mutant harness; not the 11 separately rebuilt standard-MSBuild DLLs",
+  "freshCompiledAssemblies": [
+    {
+      "name": "GsFoundation.AttributePackets.dll",
+      "bytes": 8704,
+      "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.AttributePackets.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.AttributePackets.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.ScalarPairAttributeHelpers.dll",
+      "bytes": 12800,
+      "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.IndexedAttributeHelpers.dll",
+      "bytes": 5632,
+      "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.IndexedAttributeHelpers.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.InplaceAttributeCallers.dll",
+      "bytes": 10752,
+      "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.InplaceAttributeCallers.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.CheckerDrain.dll",
+      "bytes": 6656,
+      "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.CheckerDrain.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.CheckerDrain.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot0AttributeCaller.dll",
+      "bytes": 7680,
+      "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot0AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot9AttributeCaller.dll",
+      "bytes": 4608,
+      "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot9AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.CheckerRouting.dll",
+      "bytes": 8704,
+      "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.CheckerRouting.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.CheckerRouting.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.RelationVectorBinding.dll",
+      "bytes": 23040,
+      "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.RelationVectorBinding.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.RelationVectorBinding.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot1AttributeCaller.dll",
+      "bytes": 6656,
+      "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot1AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot2AttributeCaller.dll",
+      "bytes": 6656,
+      "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot2AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot3AttributeCaller.dll",
+      "bytes": 6656,
+      "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot3AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot4AttributeCaller.dll",
+      "bytes": 6656,
+      "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot4AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot5AttributeCaller.dll",
+      "bytes": 7168,
+      "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot5AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.Slot6AttributeCaller.dll",
+      "bytes": 7168,
+      "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.Slot6AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsFoundation.CheckerComposition.dll",
+      "bytes": 7680,
+      "sha256": "fbdc72113cf081abd6b6eb7b61cf54e8374bb34184db516428cdb4db49132882",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsFoundation.CheckerComposition.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsFoundation.CheckerComposition.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsCheckerComposition.dll",
+      "bytes": 35840,
+      "sha256": "d196f56453d444dc698c0d9d3539e02f3820af35a9a535d96c3f81365dec78d4",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsCheckerComposition.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsCheckerComposition.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsAttributePackets.dll",
+      "bytes": 17920,
+      "sha256": "fe02696a8c33e9e3d04a1899d7c871b211aea7960d2b1d3616cf00e8b7f47312",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsAttributePackets.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsAttributePackets.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsScalarPairAttributeHelpers.dll",
+      "bytes": 29184,
+      "sha256": "addd7dd51b83cd9a1b9b262d2f22b5cfb680f5405e23e9d893817bc15df7acd3",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsScalarPairAttributeHelpers.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsScalarPairAttributeHelpers.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsIndexedAttributeHelpers.dll",
+      "bytes": 23552,
+      "sha256": "c3a6a92dd0916931336ab0375dfe3c197b2b159b39cbefd6f52ebb893e3104b6",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsIndexedAttributeHelpers.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsIndexedAttributeHelpers.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsCacheReset.dll",
+      "bytes": 18944,
+      "sha256": "4caed683eccc6552f0e44cc5b9ed3380734574e29fbb45cfad2e35d8a59082db",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsCacheReset.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsCacheReset.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsCheckerDrain.dll",
+      "bytes": 36352,
+      "sha256": "5ba5e7ce7ab7b6004d7c3d0d8af9eeb9270e7e950b8b26d5d0e9aef24b197f83",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsCheckerDrain.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsCheckerDrain.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot0AttributeCaller.dll",
+      "bytes": 34816,
+      "sha256": "82399b9683eae1699fe1cd816a2c2e9afad1705b6f0b0adda20e6dd8177b546f",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot0AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot0AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot7RelationCaller.dll",
+      "bytes": 33280,
+      "sha256": "a9f9e71d8ceca7d760fa9c5abb4ac9b45a9bf129078731a77e1c59d4fea9dd11",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot7RelationCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot7RelationCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot9AttributeCaller.dll",
+      "bytes": 26112,
+      "sha256": "1628f1594eee8c2e89b1ef05b3e281907913730e4a8f788746faf244431ac253",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot9AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot9AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsRelationVectorBinding.dll",
+      "bytes": 38400,
+      "sha256": "bac5df73b0c9c9a59746efc3e32648a64b92780e4f94b67edcf37715303f906a",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsRelationVectorBinding.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsRelationVectorBinding.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsCheckerRouting.dll",
+      "bytes": 26112,
+      "sha256": "31a31e99e046026e9a4eb7f7ad89b78cb052a23929c0f50fee27cbf92a190033",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsCheckerRouting.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsCheckerRouting.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsByteCountHelpers.dll",
+      "bytes": 27136,
+      "sha256": "bf49bb5dba42199ef04683c9bf85ebe4b520304e7f293757293e0aa4b49e41ac",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsByteCountHelpers.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsByteCountHelpers.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsInplaceAttributeCallers.dll",
+      "bytes": 30208,
+      "sha256": "94c72bd10c6253ba92132346f638701db4ead8cd79eb4160d76269c448ac25ab",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsInplaceAttributeCallers.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsInplaceAttributeCallers.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot1AttributeCaller.dll",
+      "bytes": 46080,
+      "sha256": "7659f2dbb2a0e47554b5d9840be0d69de98f16b586edfcdac8cb28fb783c5e04",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot1AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot1AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot2AttributeCaller.dll",
+      "bytes": 17920,
+      "sha256": "5af045e2620a5cbde16f58e00feaf981120ff7b3787bb4f1b5aec935262fd896",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot2AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot2AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot3AttributeCaller.dll",
+      "bytes": 27648,
+      "sha256": "0e65ab18349f296a2900e516dbb31cddfd39642d41f24b4adf451b91c0cd5f17",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot3AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot3AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot4AttributeCaller.dll",
+      "bytes": 23552,
+      "sha256": "6c1930db0eb2266e9c081cee91d1bdfad0df2a2f65721a766be01ebc2aa6ea53",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot4AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot4AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot5AttributeCaller.dll",
+      "bytes": 19968,
+      "sha256": "86e359ac01f020eecf9aab5cbb18aeb6b7d1dd214b259c6354509b1640b48c68",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot5AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot5AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    },
+    {
+      "name": "GsSlot6AttributeCaller.dll",
+      "bytes": 24064,
+      "sha256": "ea85e9765dad4e852d84aeb5e6b33bbfd88947182a864d4beab33822a2769ffc",
+      "originalRunPath": "/tmp/jianxia-network-repack/integrated/composition/build/GsSlot6AttributeCaller.dll",
+      "freshRunPath": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/GsSlot6AttributeCaller.dll",
+      "fullPeByteIdentity": true,
+      "ilIdentity": "Exact entire PE match includes identical IL, stronger than semantic IL fingerprint"
+    }
+  ],
+  "freshSourcesUnderOnlyRepositoryOrBuildOutput": [
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "bytes": 381,
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "bytes": 4635,
+      "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "bytes": 16425,
+      "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "bytes": 4756,
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "bytes": 611,
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+      "bytes": 36130,
+      "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "bytes": 15910,
+      "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+      "bytes": 3910,
+      "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+      "bytes": 10884,
+      "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+      "bytes": 5028,
+      "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+      "bytes": 6533,
+      "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "bytes": 8828,
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot1AttributeCaller/Recovered_Slot1AttributeCaller.cs",
+      "bytes": 8203,
+      "sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot2AttributeCaller/Recovered_Slot2AttributeCaller.cs",
+      "bytes": 8188,
+      "sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+      "bytes": 9161,
+      "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+      "bytes": 9206,
+      "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot5AttributeCaller/Recovered_Slot5AttributeCaller.cs",
+      "bytes": 14004,
+      "sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "bytes": 10995,
+      "sha256": "1869638fb747562bcc49d4e5beb50297fa2c8b15583f68bd4fb51b5433e1d221"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "bytes": 6366,
+      "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsCheckerComposition/Program.cs",
+      "bytes": 18816,
+      "sha256": "08bdda3a849be095eafde8b0deb6df06bad1ed8253e981bc8fa81acfe5c69c0a"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsAttributePackets/Program.cs",
+      "bytes": 13484,
+      "sha256": "60fb01766530386669d9c737053d74fd3cfbc40d806145ab6bbf8814f9f6676d"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsScalarPairAttributeHelpers/Program.cs",
+      "bytes": 19455,
+      "sha256": "a44cfb610a975ebaf400909659b3760d55bf65366d6501384d680f340d7b7dc7"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsIndexedAttributeHelpers/Program.cs",
+      "bytes": 14491,
+      "sha256": "8d3a6fc2b49fc6a906f81760e503d22f98dea6963d5f03c34311a55ad871cdc4"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsCacheReset/Program.cs",
+      "bytes": 15494,
+      "sha256": "9438be50d8b3f5cea30b3d9ca6faa5363e167e80731ac387f7c677d2bb138cf9"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsCheckerDrain/OracleBridge.cs",
+      "bytes": 9229,
+      "sha256": "ed9fa7ac2c996b7bbf5304933be994e07a9a2beb8ef105aff1ff5a11ec13f842"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsCheckerDrain/Program.cs",
+      "bytes": 18142,
+      "sha256": "3330d9e2de64b69ce2e9e4c03a3e02a7cce28901388378fd87eeb932f776661d"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot0AttributeCaller/ChainTests.cs",
+      "bytes": 3314,
+      "sha256": "1917e2f8c6c44a2eb9a02f44e378eaed2c67076f7d309ce551c43bd5a414b5a4"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+      "bytes": 496,
+      "sha256": "23a7d0dcc2721b31eff6848fa5655ce03de464789bb4403f55083dbad388ce2f"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+      "bytes": 7450,
+      "sha256": "64de497bc0b685116db61fff8b84639afda4b44634929df332d50aefa118e67c"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot0AttributeCaller/Program.cs",
+      "bytes": 9780,
+      "sha256": "3b3fc84a787e3a309b1e4d107dc4511154909c70b5f8c5cd4df69fc261bc6322"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot7RelationCaller/Program.cs",
+      "bytes": 23170,
+      "sha256": "4ac2651940c5ffec15442fc2882da89a37d1b730ee9c131d4aedae1c48d33b14"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot9AttributeCaller/Program.cs",
+      "bytes": 20171,
+      "sha256": "62e168e988df3dd98343eb24a03732a89ec51c535bb4a968752cab747adc1c67"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsRelationVectorBinding/Program.cs",
+      "bytes": 12401,
+      "sha256": "9c7da2fecc7bd9f09acf91d7fedae15d119120b5861578c060a21b52daaf4657"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsRelationVectorBinding/BindingProbes.cs",
+      "bytes": 13469,
+      "sha256": "7e519fc095095565616809285f7d9ecfa8c1d05ce88c4a45f335f96a19ed9f4e"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsRelationVectorBinding/CompositionProbe.cs",
+      "bytes": 6222,
+      "sha256": "dc9e48921b8138752af50d2a251b1e7bb54e66a495eb6346abf67f1116060599"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsCheckerRouting/Program.cs",
+      "bytes": 14091,
+      "sha256": "5484f7a595fb812ba177ec363cb3569ff98076a523e4c7a4ec1b20e54d6facd7"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsCheckerRouting/NewGuardTests.cs",
+      "bytes": 3826,
+      "sha256": "c9e4770c70854812582e27b1057eebc8bf4317e4565553d6bf7e6a8940c9cdb1"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsByteCountHelpers/Program.cs",
+      "bytes": 13282,
+      "sha256": "c2328e97c4ca578a394642503070acd49450be1aeb026ea9f9b3cb9328b66dbc"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsInplaceAttributeCallers/Program.cs",
+      "bytes": 11918,
+      "sha256": "e465204102b71d7c9e3a53f5c8db7384d803ff60c7e4f56b03d47121f30cb567"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot1AttributeCaller/NewBoundaries.cs",
+      "bytes": 8227,
+      "sha256": "bb1dba56fce305a2a0ea17fe148be6e6cc65262dbaac52732397c87b251c4c1d"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot1AttributeCaller/Program.cs",
+      "bytes": 14288,
+      "sha256": "c1bb49708e113dcb8adf83eb4d29cd8e08e3f8abc8610be87760e20324bed49b"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot1AttributeCaller/FrozenOracle.cs",
+      "bytes": 8441,
+      "sha256": "e23c533e6364dd36872af7a595c3dc5b74317e05025b3447cd8248e8de998e59"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot2AttributeCaller/Program.cs",
+      "bytes": 14490,
+      "sha256": "6da696ab38b28bcb6f92cff965b075b248e5daeee218fd17ce658ebea1a58251"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot3AttributeCaller/Program.cs",
+      "bytes": 24739,
+      "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot4AttributeCaller/Program.cs",
+      "bytes": 20554,
+      "sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+      "bytes": 1261,
+      "sha256": "6f97b3a2d1e0a9fa4d2763cd66162c3ada4efd18444a5b5907ef67bd6374b742"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot5AttributeCaller/Program.cs",
+      "bytes": 15221,
+      "sha256": "0cc3d3997ec84227e60a60bc51fd239d7d33e2fa547e599bdf6da8ce19f434d1"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot5AttributeCaller/FrozenInputs.cs",
+      "bytes": 403,
+      "sha256": "77bf1e5a43531134eeeb710bf5d90ee73b69d7c3ff0a7e86c878b90e38e6d8cc"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot6AttributeCaller/Program.cs",
+      "bytes": 20018,
+      "sha256": "6bbd916eef7f7a4e7f49335c009ae0d345e97f9d28fdf1ab1d58b9857a05ed57"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/repository/tests/GsSlot6AttributeCaller/FrozenInputs.cs",
+      "bytes": 1286,
+      "sha256": "63ac6d8d822997107aeff5ec5029e985576b4920db70b50e91d0d01e25ab112c"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/final-fresh/roslyn/ImplicitUsings.g.cs",
+      "bytes": 210,
+      "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+    }
+  ],
+  "unchangedInputAndVerificationIdentities": [
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/SOURCE_ARCHIVE.json",
+      "bytes": 51809,
+      "sha256": "8266f2f8d25b4354e5319b8fac747bb4407c1c0ccda753904672259b8de628b2"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/SDK_REFERENCES.json",
+      "bytes": 59952,
+      "sha256": "8a2a7c2d6783827ec1c9ffdbe21d9a74eef086d2e28681e9aec8f60e06af95ae"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/TRANSPORT.json",
+      "bytes": 6212,
+      "sha256": "74ea83b7ec60448bf7ef64d15ab42ae00803d194585fafc5579e2d1ffc3e88cc"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/fixture_transport.py",
+      "bytes": 8013,
+      "sha256": "caa82a1004306ad314e0fa430af2e7ae2e1e045d3f8497c9b4b033aeb18ba14a"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/run_mutants.py",
+      "bytes": 6624,
+      "sha256": "a30057df4d568554b7c9b940b15a804ba6acea3962bf8c112857a3bb26c9f74b"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/run_failclosed.py",
+      "bytes": 4529,
+      "sha256": "9f613fee3a79cc33ae8a62e3e8c975e6c85d61eaa7a0396a95d8d3b68057c561"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/compare_exact.py",
+      "bytes": 1023,
+      "sha256": "984c34adf9edf0b94a241e80b20bbda1d0893b7e68d7e2cef7cbd34b2606fe2a"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/reproduce.py",
+      "bytes": 11780,
+      "sha256": "b97e100cf47e9d7371790832692977d25dbf1647531bc81826c3bf874b304f72"
+    },
+    {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/reproduce-standard.py",
+      "bytes": 5645,
+      "sha256": "64fd37dccc5be505160e89bfae8a14ed98f1eec7d62b6697676bf82f1ae63a1d"
+    }
+  ],
+  "historicalCompiledMutants": [
+    {
+      "name": "slot0_empty",
+      "sourceSha256": "37b4e48203599b8a37a48f824bcc3638fea56fa393c7896e4c69c5b6d8bff5cc",
+      "compiledPeSha256": "c67376631dd3fc898639151475f038896411408e11ea8a5d1dc28267b67e81c4",
+      "actualSha256": "53973769fa5a9d20864a93b99d956fc7acd413a79574e207100ef0093f79ed4a",
+      "oldCompileReceiptSha256": "8549426c7049f202be9ba6af52ce1bfea159960182cbb469f6518c37ef2fd44e",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot1_empty",
+      "sourceSha256": "63f040595d3cec11d71be3ae086b54022c96e0524332a60a387fca6f0dcf0c60",
+      "compiledPeSha256": "fe5ade5a74ec1765253397ac6e874545ed14dd2f588b0e50a11a04ec3ff1a903",
+      "actualSha256": "d58e0413c778ef6c278a9136c853b292390e67930336ce0f13f094915d0c7372",
+      "oldCompileReceiptSha256": "8b24f7c817cc3f8bdefb38fdc01435602ece1282dba23d09169d471c69986450",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot2_empty",
+      "sourceSha256": "ed5542f5133b9624de9f2336a5c6ec1089230645f87e420b361cf1cd635a1d09",
+      "compiledPeSha256": "4b503f420480332f0eecc1b8bea284699220331ad038a543f9768b9f51ebd586",
+      "actualSha256": "692b1a43488d55a88135f0d244fc2525c140541d0aca445edbe75cb0377cc6ab",
+      "oldCompileReceiptSha256": "493ad93a5e9fbc6cf00dd5868697851ee2821daa99bb1eca94f25cfd2f4b4482",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot3_empty",
+      "sourceSha256": "f4ba81b4bf8e158b2b4209fc29fc9bf2046bd2c35f25a60caa11a041725b59fb",
+      "compiledPeSha256": "16f6a8ab5342e9d72d00de00b2f687e65c5f493f7117dc24be753221f70c7fae",
+      "actualSha256": "333fc51196c08b2b05a662b10cfca100b1e9692a57809b9b398bb88f78d03ca1",
+      "oldCompileReceiptSha256": "736ebd2ec709b939d6d209d984405eb311a08e4b3d347ee89846958749dda818",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot4_empty",
+      "sourceSha256": "0a2a9f8c3118dee8767badfbe9b471218732239946ac12e4e59e61218a13bebb",
+      "compiledPeSha256": "a64213ec4fa057b45925e378df034f54b12fe539aacd7b079ad60e705147f7d5",
+      "actualSha256": "2ccdbbb4584642b8c8b2fbce959e1b6af4d7a2d654c8eeac5625288374bd68c4",
+      "oldCompileReceiptSha256": "a8a8270466d86fe180aa0e3ab7ba3bb7ea5c4dd62931b683c6b00eb4ccdbed17",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot5_empty",
+      "sourceSha256": "376cc73b78f3cec7ead9161329a71c6bae9eee9d32c352e95c15447a3b42ee83",
+      "compiledPeSha256": "dfff030186475018548572e103a38efef483e6c920ef332176fe93602db29628",
+      "actualSha256": "40d170edbc8c9afc89384067e23b78db2ce50f1dc39a10eaf1c1e66ad156d8b9",
+      "oldCompileReceiptSha256": "aae21be3d912143dc50200cbad82202907bc233948b03c62f4ce811e0744b45f",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot6_empty",
+      "sourceSha256": "092b5579d12740de765cdad82e4f4436a5a19b758cec610ac5812b80df9fffb5",
+      "compiledPeSha256": "7eea09f03f934b5b2873ba264db8d2dbb1ce48fcb9840001cc1792f1cfb72f68",
+      "actualSha256": "5073f98a24a3d1a7cc2f611874203186353da14628e5bd6b78a487b7899b2351",
+      "oldCompileReceiptSha256": "392b6f1a0b82b07c78be53dbe9b6df286ece82b0e3fb58c510b95cb91544da11",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot7_empty",
+      "sourceSha256": "2b7afd503d16d82d57f83d2fcaeee7805ea2553d69dbac4d183aeeb09c850622",
+      "compiledPeSha256": "ea63e842105ecea5e8d44cf28d43b88f795b6bf714da5d27ddae75bc49316a91",
+      "actualSha256": "d0c282b4da1a984592cdd52a1446d9ba003f7e57d136fe13020ea71c7e4c8171",
+      "oldCompileReceiptSha256": "c17a21ca0a757ce39bf1fe4d9991b5ee5c08ab621be896771369579278c902e0",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot9_empty",
+      "sourceSha256": "bd98bd0f7d6c24491e68a5f6c8ff0287e604bc823879154d862905355bb152f4",
+      "compiledPeSha256": "ed0907e0f4ccd03276c627d2897a1bb7ef231334bfeb12b2c319e904e9402290",
+      "actualSha256": "6faac67de51bfd3708349478c1e86ca2fe93499f7534aca406f20f9628e2c4db",
+      "oldCompileReceiptSha256": "5107beb236dd84c8fe6ca323cd13afb63a138f0f48fbc902ebc0ab32d161ebfe",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot8_drops_pending",
+      "sourceSha256": "c549774d7e78b9cdd9aad96404554794ae11209d5fe10056596b7af84b399276",
+      "compiledPeSha256": "46797303f165b92f2123687dc883dee2cc3fe436d9630a0d075eabfd9c80e9d3",
+      "actualSha256": "d14b6a63e4c35f5dcfb6ff51c219a691638589e7b3c662a7856e756a2a0b5f18",
+      "oldCompileReceiptSha256": "3bbe777fae4ab778bf12792c674fd176e55cf071c667c2a94aa9504613a09583",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "advance_before_direct88",
+      "sourceSha256": "9bdabcc88d0a15c874a052d9009ad8aa7ce61254fb8754b7da392a06f7f244c0",
+      "compiledPeSha256": "9461f7d438cbec9901bac78637a4b23d4f811445458d9fcd803fce4f19fcb6e7",
+      "actualSha256": "cbb6242f17206717bb84b4c92fc6ab536f9a936577d556e63f9e3828eff9eb14",
+      "oldCompileReceiptSha256": "fe93b0e81fff74a20a812feac9487361058da2f3805aaabd1140d1faa7b30c72",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot7_no_boundary_send",
+      "sourceSha256": "e5c8c2949831fbbce0fab4028a00df9026f0c4a4d93a417149f16dc53619f5b1",
+      "compiledPeSha256": "cf1c265086cdfa2ce6df2cb325bc3ca5bb2b16723976e495e56ea48b41118ddd",
+      "actualSha256": "6b6142aaca1255921fb90cee6ddd0e5ee5511d29fc98be5d46cc90ee27e41eb0",
+      "oldCompileReceiptSha256": "25d0d9a33ea1a3a53970573c6f00cb950498d9af659297449e586efd3b5b8fb0",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot7_wrong_sender_identity",
+      "sourceSha256": "126dd472979b1541697ddffeab9d11c77d383f97a657b5f548521627243743f3",
+      "compiledPeSha256": "d19ccb1bc064a9901b9e82669f3e822ccda4bdbcc56e0fbe73eb4a5b3027bb6d",
+      "actualSha256": "5e8e0951f8b31fc8191435be9ef608382e794e21df4f47988c2eb3e87e9988d3",
+      "oldCompileReceiptSha256": "7d19902dfdc046b4091a53076b10a3ae47faf1a7d593094f242c0f38a73c1b1d",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "slot7_captured_singleton_sender",
+      "sourceSha256": "e4426e5fe159f4e77fc9dbd7c2f3d7f585216783eb9b1901fd12616cebe78210",
+      "compiledPeSha256": "94446fe465b102a8f76ae4a3b7a15fd1a97fdff46479c1af60279240cee75c07",
+      "actualSha256": "0f4965ea1e19ec4a3d15c61f1338c40209ae6e5f7710d55265204b7565ffc0b9",
+      "oldCompileReceiptSha256": "b83ad1b2a1233bfb7537f2402a3a5bc2803e156238db52de913f8ddf001798b3",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "full_reset_noop",
+      "sourceSha256": "c7c72c4a1eae8bbfb9dcb41b50ae426e46a959ca0a621a834fdb6521f6dc6ba2",
+      "compiledPeSha256": "f625ec4c891f6ce107d67e40ea1d47dd641f5fd6dc353471853a896f6a32d9bd",
+      "actualSha256": "ca393407cf99a2a6bce3cb38e526909d4c55b388d787d787f74eb4017f7e78fc",
+      "oldCompileReceiptSha256": "cc25581e450a3085d02c272110f9a5d3db21635dd20aeac5e067b85ec0e539f5",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "notify_noop",
+      "sourceSha256": "fe3c5324eaedd226a7c2ab0bb4639a4e9fe691582695e8a9a323a92ec6162fce",
+      "compiledPeSha256": "64739509002c3b52f3ddba6e8d7014d0be2ac44a7c8afe77f2196afc759bd7b0",
+      "actualSha256": "54e6d5380bf440c8368be6ede46535a09af8eec40a14319ca3d8833dfd228124",
+      "oldCompileReceiptSha256": "a96c9088e70ddce74956d454069eeb79f2cf67ae0324f7dffd11e9a6f9c0ca0a",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "full_reset_clears_arena",
+      "sourceSha256": "197c373ee47bcb32dee4cdd540efed0b858ab9ab5717379f284fb110b9b7d5bf",
+      "compiledPeSha256": "fc865b4530ca3763fc9b8978cd6db5da41245a6804cdbb7825ed83aeadf71b1f",
+      "actualSha256": "874ba0f6c502c530728d00f62f1ffffdcfd5b724f5bf752d6d4028e0f10d7c01",
+      "oldCompileReceiptSha256": "dd9c4361f3ce3e3e6022141daf984d79352def49bf47ee1c7eb08e25b49e3875",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "deferred_full448_copyback",
+      "sourceSha256": "1fe2c96ee6ab0bc0beb40afe1ebf9d13ab485d806777edefc0a23241d9987f1d",
+      "compiledPeSha256": "a3391aa9dc703452e3f5d6fb19b795142641e9e92bca56088fc89667949cd396",
+      "actualSha256": "d6f11a09fcf5a14aa38eacff4295d49f487ef0c76e6601836954aa2e3a5ad7a5",
+      "oldCompileReceiptSha256": "5c6e46aa4c6c1f0269056767b5835321372a957c509a6f8d0c30cc4bfaf93f24",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    },
+    {
+      "name": "relation_state_not_shared",
+      "sourceSha256": "b64adfe18a36e8f8ef7e40305500b4df60f6e95aed398e647e7236a4707021a4",
+      "compiledPeSha256": "9856d765781636651b91b0c8041e2bfb426c1f7566aba3068469ba6013d62de0",
+      "actualSha256": "6a768547ab3a76a521ae045c45f8f0491b530f9d35a1a3904c386aa50b4ad792",
+      "oldCompileReceiptSha256": "a90f37b5478576f1feff5fc18a82d907436041ffbd73f7498823fb99eea6889b",
+      "allPriorReferencePesExactlyMatchFreshBuild": true,
+      "resultReused": "KILLED_BY_EXACT_TRACE",
+      "executedInThisCompatibilityRun": false
+    }
+  ],
+  "historicalFailclosed": {
+    "count": 7,
+    "rerun": false,
+    "preservedBinding": {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/repack-verification/current-negative-artifact-bindings.json",
+      "bytes": 60135,
+      "sha256": "038b788c8e1cbd9bec3c212b6f4d48f36a4a322e48548d04c2eebad79ed91704"
+    },
+    "reason": "Same original logical fixtures, comparator, harness, full healthy PE bytes, mutation entry, and all current archived error/actual receipts. New routing dependency failures are separately exercised by the current 78 sentinel checks."
+  },
+  "scope": "Only historical semantic mutants and own-fixture failclosed are reused; current 281 dependency scope was freshly tested and healthy suites freshly executed."
+}

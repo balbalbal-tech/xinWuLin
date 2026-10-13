@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/relation-binding/obj/module/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/relation-binding/bin/module/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Source links reuse the frozen implementations without building or editing old trees. -->
+    <Compile Include="../Slot7RelationCaller/Recovered_Slot7RelationCaller.cs" Link="Reused/Recovered_Slot7RelationCaller.cs" />
+    <Compile Include="../CacheReset/Recovered_CheckerDataReset.cs" Link="Reused/Recovered_CheckerDataReset.cs" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

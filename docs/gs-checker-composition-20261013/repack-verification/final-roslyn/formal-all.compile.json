@@ -1,0 +1,3305 @@
+{
+  "route": "Offline Roslyn csc with explicit pinned net8 refs; standard csproj/MSBuild NOT verified.",
+  "formalSameRepository": true,
+  "orchestrator": {
+    "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/docs/gs-checker-composition-20261013/reproduce.py",
+    "bytes": 11780,
+    "sha256": "b97e100cf47e9d7371790832692977d25dbf1647531bc81826c3bf874b304f72"
+  },
+  "dependencyManifest": {
+    "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/transport-docs/DEPENDENCIES.json",
+    "bytes": 180106,
+    "sha256": "34580d01647eb10b59805aad0565d667a660c4acba39169b6dfeb1b1abbbca98"
+  },
+  "sourceArchive": {
+    "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/transport-docs/SOURCE_ARCHIVE.json",
+    "bytes": 51809,
+    "sha256": "8266f2f8d25b4354e5319b8fac747bb4407c1c0ccda753904672259b8de628b2"
+  },
+  "sdk": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+    "bytes": 68424,
+    "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931"
+  },
+  "compiler": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+    "bytes": 122880,
+    "sha256": "fc7ffc9a9c6a9b124644fd79011d00c3be95b736f7c857fc610005c19f5d7005"
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.rsp",
+        "bytes": 28235,
+        "sha256": "5af03d4e5fd96306784403eddeeb5b8c7d25b434e714daa2797f42da4c3fe5db"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+          "bytes": 381,
+          "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+          "bytes": 4123,
+          "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+          "bytes": 4635,
+          "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+        "bytes": 8704,
+        "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.rsp",
+        "bytes": 28119,
+        "sha256": "8197752278ebbc55f52a8e0c94758794abfb48ce463d9ed4aeb7626b66041be4"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+          "bytes": 16425,
+          "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+        "bytes": 12800,
+        "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.rsp",
+        "bytes": 28240,
+        "sha256": "b05220bf52c203ed1bde84a7d5d74397ef620f6088f670ff142cfe42895e9432"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+          "bytes": 4756,
+          "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+        "bytes": 5632,
+        "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.rsp",
+        "bytes": 28506,
+        "sha256": "eb5b035ca9ddfcfdbef2da4e3ea599ae22e2e1127f7c04fe97149ec4439132bd"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+          "bytes": 611,
+          "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+          "bytes": 36130,
+          "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+        "bytes": 10752,
+        "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.rsp",
+        "bytes": 28461,
+        "sha256": "d554c18a743c64cffd54197a4e68a378524cebf1770a6423c78f21c86699d35a"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+          "bytes": 6792,
+          "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+        "bytes": 6656,
+        "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.rsp",
+        "bytes": 28601,
+        "sha256": "15a90980041c63b716ec9fe39f02d20c02e0fddfedf266c653d039b1c19da566"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+          "bytes": 15910,
+          "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+        "bytes": 7680,
+        "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.rsp",
+        "bytes": 28725,
+        "sha256": "2a9330dcd22f2acfce005b34a0cf07eacc57ccd6baffd395c7ffd2960776c0be"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+          "bytes": 3910,
+          "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+        "bytes": 4608,
+        "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.rsp",
+        "bytes": 28837,
+        "sha256": "1954c210613f9af8efcad6b81e94be0a79765c338044b777e06cb6a452142fb7"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+          "bytes": 10884,
+          "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+        "bytes": 8704,
+        "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.rsp",
+        "bytes": 29370,
+        "sha256": "e066dba2a29cfbeb452b93e1568208036b341813db5c0e02182bdd9d39a33847"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+          "bytes": 5028,
+          "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+          "bytes": 6533,
+          "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+          "bytes": 13729,
+          "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+          "bytes": 8828,
+          "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+        "bytes": 23040,
+        "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.rsp",
+        "bytes": 29092,
+        "sha256": "3cb1f7e90bda63512af1cad671616caf003b5b8622d6e975cb852db990d4d2d5"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot1AttributeCaller/Recovered_Slot1AttributeCaller.cs",
+          "bytes": 8203,
+          "sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+        "bytes": 6656,
+        "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.rsp",
+        "bytes": 29216,
+        "sha256": "ac1c504c3bb6a9b696095156e5e197fbb59e9a80ac08a073ff1d8c89f841e4f2"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot2AttributeCaller/Recovered_Slot2AttributeCaller.cs",
+          "bytes": 8188,
+          "sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+        "bytes": 6656,
+        "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.rsp",
+        "bytes": 29340,
+        "sha256": "50bab24e10b83231fade2b53d126c3ba934a12eacf3dd9c1effc07c92506c529"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+          "bytes": 9161,
+          "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+        "bytes": 6656,
+        "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.rsp",
+        "bytes": 29464,
+        "sha256": "5f798e6bc7dfb582f72c48a5c6fbc7340aa871fbfde8d89b097da0757104b63e"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+          "bytes": 9206,
+          "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+        "bytes": 6656,
+        "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.rsp",
+        "bytes": 29588,
+        "sha256": "52871cf7b1dc5a8d505a85498a9e7ac97b935d9d62224b2a8924773e17feb967"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot5AttributeCaller/Recovered_Slot5AttributeCaller.cs",
+          "bytes": 14004,
+          "sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+        "bytes": 7168,
+        "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.rsp",
+        "bytes": 29712,
+        "sha256": "71469507478998e9cf7799e11f58731b2efca495fed8ab5429a466cc1260011e"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+          "bytes": 10995,
+          "sha256": "1869638fb747562bcc49d4e5beb50297fa2c8b15583f68bd4fb51b5433e1d221"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+        "bytes": 7168,
+        "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerComposition.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerComposition.rsp",
+        "bytes": 29830,
+        "sha256": "8685919a94e551a953d9b79315bc3de9392087b8a9dd90acb1f6ef2756e4d75e"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+          "bytes": 6366,
+          "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerComposition.dll",
+        "bytes": 7680,
+        "sha256": "fbdc72113cf081abd6b6eb7b61cf54e8374bb34184db516428cdb4db49132882"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerComposition.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerComposition.rsp",
+        "bytes": 29914,
+        "sha256": "55a307d7416c2c5c6e6b351ad4479c628cbbaefe889aed4bc099c7ee7750c33d"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsCheckerComposition/Program.cs",
+          "bytes": 18816,
+          "sha256": "08bdda3a849be095eafde8b0deb6df06bad1ed8253e981bc8fa81acfe5c69c0a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerComposition.dll",
+          "bytes": 7680,
+          "sha256": "fbdc72113cf081abd6b6eb7b61cf54e8374bb34184db516428cdb4db49132882"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerComposition.dll",
+        "bytes": 35840,
+        "sha256": "d196f56453d444dc698c0d9d3539e02f3820af35a9a535d96c3f81365dec78d4"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsAttributePackets.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsAttributePackets.rsp",
+        "bytes": 29788,
+        "sha256": "87ac648f86035d2eb7d2f119976b4cbd6b1aa71d98899fb864d2bd166b41c3e5"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsAttributePackets/Program.cs",
+          "bytes": 13484,
+          "sha256": "60fb01766530386669d9c737053d74fd3cfbc40d806145ab6bbf8814f9f6676d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsAttributePackets.dll",
+        "bytes": 17920,
+        "sha256": "fe02696a8c33e9e3d04a1899d7c871b211aea7960d2b1d3616cf00e8b7f47312"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsScalarPairAttributeHelpers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsScalarPairAttributeHelpers.rsp",
+        "bytes": 29808,
+        "sha256": "ca00fc464ff5d1535a1d7776ceb4b893c81d04365b19cf5d54182eb92dfbc0c3"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsScalarPairAttributeHelpers/Program.cs",
+          "bytes": 19455,
+          "sha256": "a44cfb610a975ebaf400909659b3760d55bf65366d6501384d680f340d7b7dc7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsScalarPairAttributeHelpers.dll",
+        "bytes": 29184,
+        "sha256": "addd7dd51b83cd9a1b9b262d2f22b5cfb680f5405e23e9d893817bc15df7acd3"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsIndexedAttributeHelpers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsIndexedAttributeHelpers.rsp",
+        "bytes": 29802,
+        "sha256": "4687cb1e4005c5b3ac2e03380d84cf8477c2616d682bf1dd0bbea7413711ea9e"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsIndexedAttributeHelpers/Program.cs",
+          "bytes": 14491,
+          "sha256": "8d3a6fc2b49fc6a906f81760e503d22f98dea6963d5f03c34311a55ad871cdc4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsIndexedAttributeHelpers.dll",
+        "bytes": 23552,
+        "sha256": "c3a6a92dd0916931336ab0375dfe3c197b2b159b39cbefd6f52ebb893e3104b6"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCacheReset.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCacheReset.rsp",
+        "bytes": 29776,
+        "sha256": "deb9708e595217ed1a97b672bca32b95516d297c9849d0d8a9a584ffae50844d"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsCacheReset/Program.cs",
+          "bytes": 15494,
+          "sha256": "9438be50d8b3f5cea30b3d9ca6faa5363e167e80731ac387f7c677d2bb138cf9"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCacheReset.dll",
+        "bytes": 18944,
+        "sha256": "4caed683eccc6552f0e44cc5b9ed3380734574e29fbb45cfad2e35d8a59082db"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerDrain.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerDrain.rsp",
+        "bytes": 29891,
+        "sha256": "ab0279810cc1d562abb13557565030773981209cd97569e51aaa7b99c99a0613"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsCheckerDrain/OracleBridge.cs",
+          "bytes": 9229,
+          "sha256": "ed9fa7ac2c996b7bbf5304933be994e07a9a2beb8ef105aff1ff5a11ec13f842"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsCheckerDrain/Program.cs",
+          "bytes": 18142,
+          "sha256": "3330d9e2de64b69ce2e9e4c03a3e02a7cce28901388378fd87eeb932f776661d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerDrain.dll",
+        "bytes": 36352,
+        "sha256": "5ba5e7ce7ab7b6004d7c3d0d8af9eeb9270e7e950b8b26d5d0e9aef24b197f83"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot0AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot0AttributeCaller.rsp",
+        "bytes": 30152,
+        "sha256": "e1cc1ecd31e163de309a4ecf3f1014b9210106a81a4f3fa34fe11da859348810"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot0AttributeCaller/ChainTests.cs",
+          "bytes": 3314,
+          "sha256": "1917e2f8c6c44a2eb9a02f44e378eaed2c67076f7d309ce551c43bd5a414b5a4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+          "bytes": 496,
+          "sha256": "23a7d0dcc2721b31eff6848fa5655ce03de464789bb4403f55083dbad388ce2f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+          "bytes": 7450,
+          "sha256": "64de497bc0b685116db61fff8b84639afda4b44634929df332d50aefa118e67c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot0AttributeCaller/Program.cs",
+          "bytes": 9780,
+          "sha256": "3b3fc84a787e3a309b1e4d107dc4511154909c70b5f8c5cd4df69fc261bc6322"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot0AttributeCaller.dll",
+        "bytes": 34816,
+        "sha256": "82399b9683eae1699fe1cd816a2c2e9afad1705b6f0b0adda20e6dd8177b546f"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot7RelationCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot7RelationCaller.rsp",
+        "bytes": 29794,
+        "sha256": "e9e8d27732467ac9ac48e5ee36bb4307e7a2f91c5856b98353b3227de8f72b1c"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot7RelationCaller/Program.cs",
+          "bytes": 23170,
+          "sha256": "4ac2651940c5ffec15442fc2882da89a37d1b730ee9c131d4aedae1c48d33b14"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot7RelationCaller.dll",
+        "bytes": 33280,
+        "sha256": "a9f9e71d8ceca7d760fa9c5abb4ac9b45a9bf129078731a77e1c59d4fea9dd11"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot9AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot9AttributeCaller.rsp",
+        "bytes": 29796,
+        "sha256": "58642ab56c9d86735be417439a08bf8d69bff2cf791537b2af961cbd802c3ca5"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot9AttributeCaller/Program.cs",
+          "bytes": 20171,
+          "sha256": "62e168e988df3dd98343eb24a03732a89ec51c535bb4a968752cab747adc1c67"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot9AttributeCaller.dll",
+        "bytes": 26112,
+        "sha256": "1628f1594eee8c2e89b1ef05b3e281907913730e4a8f788746faf244431ac253"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsRelationVectorBinding.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsRelationVectorBinding.rsp",
+        "bytes": 30043,
+        "sha256": "d6d963746e3627b0bc8a79afbc2a8b62dd3817f4c26d846813196bfe64d651fc"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsRelationVectorBinding/Program.cs",
+          "bytes": 12401,
+          "sha256": "9c7da2fecc7bd9f09acf91d7fedae15d119120b5861578c060a21b52daaf4657"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsRelationVectorBinding/BindingProbes.cs",
+          "bytes": 13469,
+          "sha256": "7e519fc095095565616809285f7d9ecfa8c1d05ce88c4a45f335f96a19ed9f4e"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsRelationVectorBinding/CompositionProbe.cs",
+          "bytes": 6222,
+          "sha256": "dc9e48921b8138752af50d2a251b1e7bb54e66a495eb6346abf67f1116060599"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsRelationVectorBinding.dll",
+        "bytes": 38400,
+        "sha256": "bac5df73b0c9c9a59746efc3e32648a64b92780e4f94b67edcf37715303f906a"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerRouting.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerRouting.rsp",
+        "bytes": 29898,
+        "sha256": "f50bf5fecc5b2576650c7a1ea811a0248365562287d3f51021c62eaef1c51523"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsCheckerRouting/Program.cs",
+          "bytes": 14091,
+          "sha256": "5484f7a595fb812ba177ec363cb3569ff98076a523e4c7a4ec1b20e54d6facd7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsCheckerRouting/NewGuardTests.cs",
+          "bytes": 3826,
+          "sha256": "c9e4770c70854812582e27b1057eebc8bf4317e4565553d6bf7e6a8940c9cdb1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsCheckerRouting.dll",
+        "bytes": 26112,
+        "sha256": "31a31e99e046026e9a4eb7f7ad89b78cb052a23929c0f50fee27cbf92a190033"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsByteCountHelpers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsByteCountHelpers.rsp",
+        "bytes": 29788,
+        "sha256": "85e7bc122cbe9026a3d8e4a4c7ae523a59a8189eb7f399cfb34f3ab11dce3d8a"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsByteCountHelpers/Program.cs",
+          "bytes": 13282,
+          "sha256": "c2328e97c4ca578a394642503070acd49450be1aeb026ea9f9b3cb9328b66dbc"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsByteCountHelpers.dll",
+        "bytes": 27136,
+        "sha256": "bf49bb5dba42199ef04683c9bf85ebe4b520304e7f293757293e0aa4b49e41ac"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsInplaceAttributeCallers.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsInplaceAttributeCallers.rsp",
+        "bytes": 29802,
+        "sha256": "1dd709e236d8c4d704174ebabc9728ca399d2a4b6ddc5c49f3eac79b2faea8d0"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsInplaceAttributeCallers/Program.cs",
+          "bytes": 11918,
+          "sha256": "e465204102b71d7c9e3a53f5c8db7384d803ff60c7e4f56b03d47121f30cb567"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsInplaceAttributeCallers.dll",
+        "bytes": 30208,
+        "sha256": "94c72bd10c6253ba92132346f638701db4ead8cd79eb4160d76269c448ac25ab"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot1AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot1AttributeCaller.rsp",
+        "bytes": 30035,
+        "sha256": "62ef55d3015978535cc776d4204d73454c2aef488f72c22986b20704bc1b262b"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot1AttributeCaller/NewBoundaries.cs",
+          "bytes": 8227,
+          "sha256": "bb1dba56fce305a2a0ea17fe148be6e6cc65262dbaac52732397c87b251c4c1d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot1AttributeCaller/Program.cs",
+          "bytes": 14288,
+          "sha256": "c1bb49708e113dcb8adf83eb4d29cd8e08e3f8abc8610be87760e20324bed49b"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot1AttributeCaller/FrozenOracle.cs",
+          "bytes": 8441,
+          "sha256": "e23c533e6364dd36872af7a595c3dc5b74317e05025b3447cd8248e8de998e59"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot1AttributeCaller.dll",
+        "bytes": 46080,
+        "sha256": "7659f2dbb2a0e47554b5d9840be0d69de98f16b586edfcdac8cb28fb783c5e04"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot2AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot2AttributeCaller.rsp",
+        "bytes": 29796,
+        "sha256": "da0b391a951e83a72714495d3f3b10b1617d0b11c26d96f29a070b18b861be5b"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot2AttributeCaller/Program.cs",
+          "bytes": 14490,
+          "sha256": "6da696ab38b28bcb6f92cff965b075b248e5daeee218fd17ce658ebea1a58251"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot2AttributeCaller.dll",
+        "bytes": 17920,
+        "sha256": "5af045e2620a5cbde16f58e00feaf981120ff7b3787bb4f1b5aec935262fd896"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot3AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot3AttributeCaller.rsp",
+        "bytes": 29796,
+        "sha256": "7598b06f1a6ba9e06f76844ca5d75244649e888c73091f9e2363a59c632ccfa4"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot3AttributeCaller/Program.cs",
+          "bytes": 24739,
+          "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot3AttributeCaller.dll",
+        "bytes": 27648,
+        "sha256": "0e65ab18349f296a2900e516dbb31cddfd39642d41f24b4adf451b91c0cd5f17"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot4AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot4AttributeCaller.rsp",
+        "bytes": 29915,
+        "sha256": "457136484950361b4d9be2fb39600d8a6ed57ff745f1e4b0c7f6ef2037e8c8dd"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot4AttributeCaller/Program.cs",
+          "bytes": 20554,
+          "sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+          "bytes": 1261,
+          "sha256": "6f97b3a2d1e0a9fa4d2763cd66162c3ada4efd18444a5b5907ef67bd6374b742"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot4AttributeCaller.dll",
+        "bytes": 23552,
+        "sha256": "6c1930db0eb2266e9c081cee91d1bdfad0df2a2f65721a766be01ebc2aa6ea53"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot5AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot5AttributeCaller.rsp",
+        "bytes": 29915,
+        "sha256": "70ce700b3195683668365af569b38eac323a28e83c2616887818a2b9ec62aa75"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot5AttributeCaller/Program.cs",
+          "bytes": 15221,
+          "sha256": "0cc3d3997ec84227e60a60bc51fd239d7d33e2fa547e599bdf6da8ce19f434d1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot5AttributeCaller/FrozenInputs.cs",
+          "bytes": 403,
+          "sha256": "77bf1e5a43531134eeeb710bf5d90ee73b69d7c3ff0a7e86c878b90e38e6d8cc"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot5AttributeCaller.dll",
+        "bytes": 19968,
+        "sha256": "86e359ac01f020eecf9aab5cbb18aeb6b7d1dd214b259c6354509b1640b48c68"
+      }
+    },
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot6AttributeCaller.rsp"
+      ],
+      "responseFile": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot6AttributeCaller.rsp",
+        "bytes": 29915,
+        "sha256": "da8cbfd1a7099084a51935ab2a31570a3e0518209c02443ef37f75b15e8fa69a"
+      },
+      "sources": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot6AttributeCaller/Program.cs",
+          "bytes": 20018,
+          "sha256": "6bbd916eef7f7a4e7f49335c009ae0d345e97f9d28fdf1ab1d58b9857a05ed57"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/tests/GsSlot6AttributeCaller/FrozenInputs.cs",
+          "bytes": 1286,
+          "sha256": "63ac6d8d822997107aeff5ec5029e985576b4920db70b50e91d0d01e25ab112c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/tmp/jianxia-network-repack/integrated/composition/final-portable/roslyn/GsSlot6AttributeCaller.dll",
+        "bytes": 24064,
+        "sha256": "ea85e9765dad4e852d84aeb5e6b33bbfd88947182a864d4beab33822a2769ffc"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "entrySha256": "e15f92a812c97600797cc64aa4e0f0c25f7857a0bf69582fb77aa4c212f8e306",
+  "sourceArchiveSha256": "8266f2f8d25b4354e5319b8fac747bb4407c1c0ccda753904672259b8de628b2",
+  "sdkUsed": false,
+  "originalGsExecutedOrEmulated": false,
+  "verifiers": [
+    {
+      "script": "verify_oracle.py",
+      "sha256": "92b83fb7e89f6ba030b14222d7829847998b1704dd8127ac82d7c81d6491c468",
+      "exitCode": 0,
+      "output": "{\n  \"integrity\": \"PASS\",\n  \"frozen_at_utc\": \"2026-10-13T20:20:59.208117+00:00\",\n  \"source_model_regeneration\": \"PASS\",\n  \"cases\": 102\n}\n"
+    },
+    {
+      "script": "verify_components.py",
+      "sha256": "097c45a5fb485141515d3ccc16acfea10b72dc08419213ae0084e627c2209da0",
+      "exitCode": 0,
+      "output": "{\n  \"slot1_invocations\": 1257,\n  \"inplace_reads\": 238945,\n  \"inplace_steps\": 29457,\n  \"inplace_cases\": 8810,\n  \"slot2_invocations\": 1467,\n  \"slot3_invocations\": 11897,\n  \"slot4_invocations\": 2377,\n  \"slot5_invocations\": 1932,\n  \"slot6_invocations\": 1712,\n  \"slot0_cases\": 1058,\n  \"slot0_reads\": 54229,\n  \"slot0_instrumentation_excluded\": 35,\n  \"routing_normal_ticks\": 10,\n  \"status\": \"PASS_SOURCE_MODELS_ONLY\"\n}\n"
+    },
+    {
+      "script": "verify_relation_projection.py",
+      "sha256": "9f2da7c7cbf28165f8d19d3c3a55379bf754448d282f125982af969ed284004f",
+      "exitCode": 0,
+      "output": "{\n  \"status\": \"PASS_SOURCE_MODELS_ONLY\",\n  \"cases\": 234,\n  \"operations\": 458,\n  \"direct88\": 242,\n  \"full_trace_state_packets_sender_snapshots\": true\n}\n"
+    }
+  ]
+}

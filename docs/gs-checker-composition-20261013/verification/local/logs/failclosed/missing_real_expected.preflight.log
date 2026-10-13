@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/reproduce.py", line 23, in <module>
+    p=P/'oracle-root'/d['path'];assert p.stat().st_size==d['bytes'] and sha(p)==d['sha256'],f'source freeze changed: {p}'
+                                       ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source.expected.jsonl.gz'

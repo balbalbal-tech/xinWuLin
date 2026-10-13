@@ -1,0 +1,8 @@
+PASS all 29 ELF-derived mappings x counts0..5 x value bit patterns x sentinel rotations
+PASS full WORD selector domain, high WORD non-aliases and wrapped signed32 boundaries
+PASS all eighteen broadcast indices in caller order, table order and cache order
+PASS no dedup; all five slots; slot9 index10 aliases broadcast0 exactly
+PASS NEW view/count/index guards: every corrupt byte count and state preservation
+PASS independent literal ordinary/cached18 0x34 goldens and source-state preservation
+PASS unmodified three-pair/scalar/reset cores composed with indexed view
+PASS 7 groups; 76,559,389 assertions. GS was not executed. No Host/client/scheduler/network integration.

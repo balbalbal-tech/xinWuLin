@@ -1,0 +1,215 @@
+{
+  "result": "PASS",
+  "compiled_mutants": 19,
+  "results": [
+    {
+      "name": "slot0_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[0].events length 41 != 7",
+      "sourceSha256": "37b4e48203599b8a37a48f824bcc3638fea56fa393c7896e4c69c5b6d8bff5cc",
+      "compiledPeSha256": "c67376631dd3fc898639151475f038896411408e11ea8a5d1dc28267b67e81c4",
+      "actualSha256": "53973769fa5a9d20864a93b99d956fc7acd413a79574e207100ef0093f79ed4a"
+    },
+    {
+      "name": "slot1_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[1].events length 41 != 7",
+      "sourceSha256": "63f040595d3cec11d71be3ae086b54022c96e0524332a60a387fca6f0dcf0c60",
+      "compiledPeSha256": "fe5ade5a74ec1765253397ac6e874545ed14dd2f588b0e50a11a04ec3ff1a903",
+      "actualSha256": "d58e0413c778ef6c278a9136c853b292390e67930336ce0f13f094915d0c7372"
+    },
+    {
+      "name": "slot2_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[2].events length 45 != 7",
+      "sourceSha256": "ed5542f5133b9624de9f2336a5c6ec1089230645f87e420b361cf1cd635a1d09",
+      "compiledPeSha256": "4b503f420480332f0eecc1b8bea284699220331ad038a543f9768b9f51ebd586",
+      "actualSha256": "692b1a43488d55a88135f0d244fc2525c140541d0aca445edbe75cb0377cc6ab"
+    },
+    {
+      "name": "slot3_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[3].events length 49 != 7",
+      "sourceSha256": "f4ba81b4bf8e158b2b4209fc29fc9bf2046bd2c35f25a60caa11a041725b59fb",
+      "compiledPeSha256": "16f6a8ab5342e9d72d00de00b2f687e65c5f493f7117dc24be753221f70c7fae",
+      "actualSha256": "333fc51196c08b2b05a662b10cfca100b1e9692a57809b9b398bb88f78d03ca1"
+    },
+    {
+      "name": "slot4_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[4].events length 51 != 7",
+      "sourceSha256": "0a2a9f8c3118dee8767badfbe9b471218732239946ac12e4e59e61218a13bebb",
+      "compiledPeSha256": "a64213ec4fa057b45925e378df034f54b12fe539aacd7b079ad60e705147f7d5",
+      "actualSha256": "2ccdbbb4584642b8c8b2fbce959e1b6af4d7a2d654c8eeac5625288374bd68c4"
+    },
+    {
+      "name": "slot5_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[5].events length 42 != 7",
+      "sourceSha256": "376cc73b78f3cec7ead9161329a71c6bae9eee9d32c352e95c15447a3b42ee83",
+      "compiledPeSha256": "dfff030186475018548572e103a38efef483e6c920ef332176fe93602db29628",
+      "actualSha256": "40d170edbc8c9afc89384067e23b78db2ce50f1dc39a10eaf1c1e66ad156d8b9"
+    },
+    {
+      "name": "slot6_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[6].events length 45 != 7",
+      "sourceSha256": "092b5579d12740de765cdad82e4f4436a5a19b758cec610ac5812b80df9fffb5",
+      "compiledPeSha256": "7eea09f03f934b5b2873ba264db8d2dbb1ce48fcb9840001cc1792f1cfb72f68",
+      "actualSha256": "5073f98a24a3d1a7cc2f611874203186353da14628e5bd6b78a487b7899b2351"
+    },
+    {
+      "name": "slot7_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[7].events length 84 != 7",
+      "sourceSha256": "2b7afd503d16d82d57f83d2fcaeee7805ea2553d69dbac4d183aeeb09c850622",
+      "compiledPeSha256": "ea63e842105ecea5e8d44cf28d43b88f795b6bf714da5d27ddae75bc49316a91",
+      "actualSha256": "d0c282b4da1a984592cdd52a1446d9ba003f7e57d136fe13020ea71c7e4c8171"
+    },
+    {
+      "name": "slot9_empty",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[9].events length 49 != 7",
+      "sourceSha256": "bd98bd0f7d6c24491e68a5f6c8ff0287e604bc823879154d862905355bb152f4",
+      "compiledPeSha256": "ed0907e0f4ccd03276c627d2897a1bb7ef231334bfeb12b2c319e904e9402290",
+      "actualSha256": "6faac67de51bfd3708349478c1e86ca2fe93499f7534aca406f20f9628e2c4db"
+    },
+    {
+      "name": "slot8_drops_pending",
+      "case": "slot8_drains_existing_pending5",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "slot8_drains_existing_pending5: $.steps[0].events length 29 != 7",
+      "sourceSha256": "c549774d7e78b9cdd9aad96404554794ae11209d5fe10056596b7af84b399276",
+      "compiledPeSha256": "46797303f165b92f2123687dc883dee2cc3fe436d9630a0d075eabfd9c80e9d3",
+      "actualSha256": "d14b6a63e4c35f5dcfb6ff51c219a691638589e7b3c662a7856e756a2a0b5f18"
+    },
+    {
+      "name": "advance_before_direct88",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[7].events[7].state.checkers.A value 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb != 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb",
+      "sourceSha256": "9bdabcc88d0a15c874a052d9009ad8aa7ce61254fb8754b7da392a06f7f244c0",
+      "compiledPeSha256": "9461f7d438cbec9901bac78637a4b23d4f811445458d9fcd803fce4f19fcb6e7",
+      "actualSha256": "cbb6242f17206717bb84b4c92fc6ab536f9a936577d556e63f9e3828eff9eb14"
+    },
+    {
+      "name": "slot7_no_boundary_send",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[7].events length 84 != 82",
+      "sourceSha256": "e5c8c2949831fbbce0fab4028a00df9026f0c4a4d93a417149f16dc53619f5b1",
+      "compiledPeSha256": "cf1c265086cdfa2ce6df2cb325bc3ca5bb2b16723976e495e56ea48b41118ddd",
+      "actualSha256": "6b6142aaca1255921fb90cee6ddd0e5ee5511d29fc98be5d46cc90ee27e41eb0"
+    },
+    {
+      "name": "slot7_wrong_sender_identity",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[7].events[45].sender value 0x0000000000900001 != 0x0000000000900002",
+      "sourceSha256": "126dd472979b1541697ddffeab9d11c77d383f97a657b5f548521627243743f3",
+      "compiledPeSha256": "d19ccb1bc064a9901b9e82669f3e822ccda4bdbcc56e0fbe73eb4a5b3027bb6d",
+      "actualSha256": "5e8e0951f8b31fc8191435be9ef608382e794e21df4f47988c2eb3e87e9988d3"
+    },
+    {
+      "name": "slot7_captured_singleton_sender",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[7].events length 84 != 81",
+      "sourceSha256": "e4426e5fe159f4e77fc9dbd7c2f3d7f585216783eb9b1901fd12616cebe78210",
+      "compiledPeSha256": "94446fe465b102a8f76ae4a3b7a15fd1a97fdff46479c1af60279240cee75c07",
+      "actualSha256": "0f4965ea1e19ec4a3d15c61f1338c40209ae6e5f7710d55265204b7565ffc0b9"
+    },
+    {
+      "name": "full_reset_noop",
+      "case": "full_reset_preserves_all_stale_pairs_and_arena",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "full_reset_preserves_all_stale_pairs_and_arena: $.steps[0].after.checkers.A value 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb != 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb",
+      "sourceSha256": "c7c72c4a1eae8bbfb9dcb41b50ae426e46a959ca0a621a834fdb6521f6dc6ba2",
+      "compiledPeSha256": "f625ec4c891f6ce107d67e40ea1d47dd641f5fd6dc353471853a896f6a32d9bd",
+      "actualSha256": "ca393407cf99a2a6bce3cb38e526909d4c55b388d787d787f74eb4017f7e78fc"
+    },
+    {
+      "name": "notify_noop",
+      "case": "full_partial_resets_same_arena_multi_cycle",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "full_partial_resets_same_arena_multi_cycle: $.steps[30].after.checkers.A value 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb != 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb",
+      "sourceSha256": "fe3c5324eaedd226a7c2ab0bb4639a4e9fe691582695e8a9a323a92ec6162fce",
+      "compiledPeSha256": "64739509002c3b52f3ddba6e8d7014d0be2ac44a7c8afe77f2196afc759bd7b0",
+      "actualSha256": "54e6d5380bf440c8368be6ede46535a09af8eec40a14319ca3d8833dfd228124"
+    },
+    {
+      "name": "full_reset_clears_arena",
+      "case": "full_reset_preserves_all_stale_pairs_and_arena",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "full_reset_preserves_all_stale_pairs_and_arena: $.steps[0].after.arenas.R value 4100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000042000000000000000000000000000000 != 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "sourceSha256": "197c373ee47bcb32dee4cdd540efed0b858ab9ab5717379f284fb110b9b7d5bf",
+      "compiledPeSha256": "fc865b4530ca3763fc9b8978cd6db5da41245a6804cdbb7825ed83aeadf71b1f",
+      "actualSha256": "874ba0f6c502c530728d00f62f1ffffdcfd5b724f5bf752d6d4028e0f10d7c01"
+    },
+    {
+      "name": "deferred_full448_copyback",
+      "case": "all10_six_cycles_pending0",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "all10_six_cycles_pending0: $.steps[0].events[31].state.checkers.A value 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb != 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb",
+      "sourceSha256": "1fe2c96ee6ab0bc0beb40afe1ebf9d13ab485d806777edefc0a23241d9987f1d",
+      "compiledPeSha256": "a3391aa9dc703452e3f5d6fb19b795142641e9e92bca56088fc89667949cd396",
+      "actualSha256": "d6f11a09fcf5a14aa38eacff4295d49f487ef0c76e6601836954aa2e3a5ad7a5"
+    },
+    {
+      "name": "relation_state_not_shared",
+      "case": "two_checkers_shared_expiry_arena_False",
+      "compiled": true,
+      "actualExitedNormally": true,
+      "result": "KILLED_BY_EXACT_TRACE",
+      "difference": "two_checkers_shared_expiry_arena_False: $.steps[0].events[31].state.relation_state.overrides length 0 != 1",
+      "sourceSha256": "b64adfe18a36e8f8ef7e40305500b4df60f6e95aed398e647e7236a4707021a4",
+      "compiledPeSha256": "9856d765781636651b91b0c8041e2bfb426c1f7566aba3068469ba6013d62de0",
+      "actualSha256": "6a768547ab3a76a521ae045c45f8f0491b530f9d35a1a3904c386aa50b4ad792"
+    }
+  ]
+}

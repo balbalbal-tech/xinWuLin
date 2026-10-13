@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/prepare-portable-local.py", line 20, in <module>
+    assert m.isfile() and not Path(m.name).is_absolute() and '..' not in Path(m.name).parts
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

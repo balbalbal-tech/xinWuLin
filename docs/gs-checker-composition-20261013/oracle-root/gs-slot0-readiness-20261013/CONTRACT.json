@@ -1,0 +1,558 @@
+{
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "status": "All reachable getter function bodies closed for the stated memory-safe read domain; producer business semantics and integration remain unproved. Static evidence only.",
+  "entry": "0x5318ce",
+  "arguments": "rdi=checker C; rsi=NPC N; void semantic return, no stable boolean contract",
+  "definitions": {
+    "u32": "arithmetic modulo 2**32; no C/C++ signed overflow",
+    "sx8": "sign extension of raw8",
+    "sx16": "sign extension of raw16 to32 bit pattern",
+    "A(k)": "read32(N+0x1c0+4*k), 0x4d483a; no normalization, caching or producer computation",
+    "cache_compare": "signed16_vs_raw32 compares sx16(cache) against raw32 expression; low16 compares only low16 bits",
+    "P": "local pointer resolved once at entry, NOT checker+0x1a0; see owner_resolution"
+  },
+  "table18": [
+    "0x1e",
+    "0x1f",
+    "0x2c",
+    "0x20",
+    "0x21",
+    "0x22",
+    "0x23",
+    "0x50",
+    "0x3c",
+    "0x54",
+    "0x55",
+    "0x45",
+    "0x52",
+    "0x64",
+    "0x66",
+    "0x67",
+    "0x80",
+    "0x81"
+  ],
+  "stage_order": [
+    0,
+    1,
+    3,
+    2,
+    4,
+    5,
+    6,
+    8,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "stages": [
+    {
+      "position": 0,
+      "index": 0,
+      "wire_type": "0x1e",
+      "cache_offset": "0x17c",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531919",
+        "0x53196a"
+      ],
+      "source_expression": "flags(N)",
+      "comparison": "low16",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x53192e"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531958",
+      "append_value": "reuse first computed value; sign_extend low16 to32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 1,
+      "index": 1,
+      "wire_type": "0x1f",
+      "cache_offset": "0x17e",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x53196a",
+        "0x5319b6"
+      ],
+      "source_expression": "A(0x2d)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x53197c"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x5319a4",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 2,
+      "index": 3,
+      "wire_type": "0x20",
+      "cache_offset": "0x182",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x5319b6",
+        "0x531a02"
+      ],
+      "source_expression": "A(0x67)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x5319c8"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x5319f0",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 3,
+      "index": 2,
+      "wire_type": "0x2c",
+      "cache_offset": "0x180",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531a02",
+        "0x531a6d"
+      ],
+      "source_expression": "u32((A(0x9a)<<8)+A(0x99))",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531a14",
+        "0x531a30"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531a5b",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 4,
+      "index": 4,
+      "wire_type": "0x21",
+      "cache_offset": "0x184",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531a6d",
+        "0x531ac4"
+      ],
+      "source_expression": "u32(sx8(N[0xd3])+(sx8(N[0xd2])<<8))",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531ab2",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 5,
+      "index": 5,
+      "wire_type": "0x22",
+      "cache_offset": "0x186",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531ac4",
+        "0x531b10"
+      ],
+      "source_expression": "A(0xa8)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531ad6"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531afe",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 6,
+      "index": 6,
+      "wire_type": "0x23",
+      "cache_offset": "0x188",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531b10",
+        "0x531b5c"
+      ],
+      "source_expression": "A(0xc1)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531b22"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531b4a",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 7,
+      "index": 8,
+      "wire_type": "0x3c",
+      "cache_offset": "0x18c",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531b5c",
+        "0x531c00"
+      ],
+      "source_expression": "u32((A(0x9f)<<8)+A(0xa0))",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "cache_then_source",
+      "first_read_call_sites": [
+        "0x531b7c",
+        "0x531b9a"
+      ],
+      "reread_call_sites_only_when_unequal": [
+        "0x531bbe",
+        "0x531bda"
+      ],
+      "append_site": "0x531bee",
+      "append_value": "recompute expression from rereads; do not recompare; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 8,
+      "index": 7,
+      "wire_type": "0x50",
+      "cache_offset": "0x18a",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531c00",
+        "0x531c66"
+      ],
+      "source_expression": "u32((read32(P+0x6008)<<8)+A(0xbd))",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531c0d",
+        "0x531c29"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531c54",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 9,
+      "index": 9,
+      "wire_type": "0x54",
+      "cache_offset": "0x18e",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531c66",
+        "0x531ccb"
+      ],
+      "source_expression": "A(0x105)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "cache_then_source",
+      "first_read_call_sites": [
+        "0x531c86"
+      ],
+      "reread_call_sites_only_when_unequal": [
+        "0x531ca6"
+      ],
+      "append_site": "0x531cb9",
+      "append_value": "recompute expression from rereads; do not recompare; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 10,
+      "index": 10,
+      "wire_type": "0x55",
+      "cache_offset": "0x190",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531ccb",
+        "0x531d30"
+      ],
+      "source_expression": "A(0x106)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "cache_then_source",
+      "first_read_call_sites": [
+        "0x531ceb"
+      ],
+      "reread_call_sites_only_when_unequal": [
+        "0x531d0b"
+      ],
+      "append_site": "0x531d1e",
+      "append_value": "recompute expression from rereads; do not recompare; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 11,
+      "index": 11,
+      "wire_type": "0x45",
+      "cache_offset": "0x192",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531d30",
+        "0x531d9b"
+      ],
+      "source_expression": "u32(A(0xe3)+(A(0xe5)<<8))",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531d42",
+        "0x531d5b"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531d89",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 12,
+      "index": 12,
+      "wire_type": "0x52",
+      "cache_offset": "0x194",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531d9b",
+        "0x531dfc"
+      ],
+      "source_expression": "u32(read32(P+0x5fd8)+(read32(P+0x5fdc)<<4))",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531da8",
+        "0x531dbc"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531dea",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 13,
+      "index": 13,
+      "wire_type": "0x64",
+      "cache_offset": "0x196",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531dfc",
+        "0x531e61"
+      ],
+      "source_expression": "A(0x17c)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "cache_then_source",
+      "first_read_call_sites": [
+        "0x531e1c"
+      ],
+      "reread_call_sites_only_when_unequal": [
+        "0x531e3c"
+      ],
+      "append_site": "0x531e4f",
+      "append_value": "recompute expression from rereads; do not recompare; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 14,
+      "index": 14,
+      "wire_type": "0x66",
+      "cache_offset": "0x198",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531e61",
+        "0x531ec9"
+      ],
+      "source_expression": "x=A(0x17d); (x&0xfff)+((x&0xf0000)>>4)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531e73"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531eb7",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 15,
+      "index": 15,
+      "wire_type": "0x67",
+      "cache_offset": "0x19a",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531ec9",
+        "0x531f31"
+      ],
+      "source_expression": "x=A(0x17e); (x&0xfff)+((x&0xf0000)>>4)",
+      "comparison": "signed16_vs_raw32",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531edb"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531f1f",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 16,
+      "index": 16,
+      "wire_type": "0x80",
+      "cache_offset": "0x19c",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531f31",
+        "0x531f76"
+      ],
+      "source_expression": "vip(P+0x92aa0,0x19dc)",
+      "comparison": "low16",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531f3e"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531f68",
+      "append_value": "reuse first computed value; pass raw32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    },
+    {
+      "position": 17,
+      "index": 17,
+      "wire_type": "0x81",
+      "cache_offset": "0x19e",
+      "cache_width_bits": 16,
+      "source_region": [
+        "0x531f76",
+        "0x531fbb"
+      ],
+      "source_expression": "vip(P+0x92aa0,0x19e0)",
+      "comparison": "low16",
+      "read_order": "source_then_cache",
+      "first_read_call_sites": [
+        "0x531f83"
+      ],
+      "reread_call_sites_only_when_unequal": [],
+      "append_site": "0x531fad",
+      "append_value": "reuse first computed value; sign_extend low16 to32",
+      "on_append_failure": "return immediately; no later stages; preserve earlier successful appends"
+    }
+  ],
+  "owner_resolution": {
+    "null_npc": "return before all getters/cache/count accesses",
+    "outer_flag": "read32(N+0x138)&0x200 via call0x5318fb->0x4b9eee",
+    "if_zero": "P=null; continue to stage0; this is not a safe whole-round nonplayer mode",
+    "if_nonzero": "0x531910->0x5ffb94 rereads the same flag; if now zero return null; else read signed32 N+0x13c, load player manager at GlobalVariable+0x12a9e0, lookup via0x4d4f3c",
+    "lookup": "negative index returns null before manager access; otherwise read signed32 manager+8 and reject if length<=index; otherwise read64(manager), then read64(array+8*index)",
+    "normal_domain": "If stage7 (9th checked stage) is reached P and P+0x6008 must be readable. Full round also needs P+0x5fd8,+0x5fdc,+0x92aa0. No null owner guard. Out-of-range/null lookup is not converted to zero field values."
+  },
+  "flags_getter": {
+    "function": "0x64e624",
+    "this_argument": "loaded from GlobalFunction+0x2950, never dereferenced in getter body",
+    "null": "N==null returns0 standalone (caller already excludes null)",
+    "mask_getter": "0x4d48e2 rereads DWORD N+0x1448 on every call and returns0/1",
+    "ordered_mask_to_output": [
+      {
+        "source_mask": "0x4",
+        "output_bit": "0x2"
+      },
+      {
+        "source_mask": "0x800",
+        "output_bit": "0x20"
+      },
+      {
+        "source_mask": "0x2000",
+        "output_bit": "0x10"
+      },
+      {
+        "source_mask": "0x2",
+        "output_bit": "0x8"
+      },
+      {
+        "source_mask": "0x100",
+        "output_bit": "0x4"
+      },
+      {
+        "source_mask": "0x4000",
+        "output_bit": "0x40"
+      },
+      {
+        "source_mask": "0x8",
+        "output_bit": "0x100"
+      },
+      {
+        "source_mask": "0x20",
+        "output_bit": "0x80"
+      },
+      {
+        "source_mask": "0x40",
+        "output_bit": "0x200"
+      },
+      {
+        "source_mask": "0x200000",
+        "output_bit": "0x400"
+      },
+      {
+        "source_mask": "0x800000",
+        "output_bit": "0x800"
+      },
+      {
+        "source_mask": "0x20000000",
+        "output_bit": "0x4000"
+      },
+      {
+        "source_mask": "0x8000",
+        "output_bit": "0x2000"
+      }
+    ],
+    "special_reads": [
+      {
+        "insert_after_mask": "0x8",
+        "read": "BYTE N+0xd1 ==1",
+        "output_bit": "0x1"
+      },
+      {
+        "insert_after_mask": "0x8000",
+        "read": "DWORD N+0x19d8 !=0",
+        "output_bit": "0x1000"
+      }
+    ],
+    "sum_range": "0..0x7fff; all output bits are distinct; additions equal OR only for these 15 bounded conditions",
+    "no_percentage": "No divide/multiply/ratio or health calculation exists here; input producer meaning not inferred."
+  },
+  "vip_getters": {
+    "functions": {
+      "0xd13e9e": "NPC DWORD +0x19dc",
+      "0xd13ee4": "NPC DWORD +0x19e0"
+    },
+    "object": "Vobject=P+0x92aa0",
+    "read_sequence": "read64(Vobject); if null return0. Otherwise reread64(Vobject) and call0x4e3452 on that second pointer Q. Q need not equal P. read signed32 Q+0x178; if<=0 return null. If positive reread DWORD Q+0x178, load GlobalVariable+0x12a9e8 NPC manager and call0x4bb42e. Lookup rejects negative or index>=signed32 manager+8, else returns pointer-array element. Null result returns0; nonnull reads corresponding DWORD. Each VIP getter independently repeats all of this.",
+    "normal_domain": "All actually dereferenced pointers and requested array elements valid; unsynchronized mutations that invalidate second-read pointer excluded; nullptr results at documented branches remain supported.",
+    "side_effects": "All closed getter bodies modify only their own stack; no source/object/cache writes, networking, callbacks or unknown indirect calls."
+  },
+  "append": {
+    "function": "0x5331aa",
+    "arguments": "C,index,raw32value",
+    "count": "signed8(C+0x1bc); normal0..5. No caller precheck.",
+    "reject": "count>4: return0 before cache/table/pair writes",
+    "success": "write16(C+0x17c+2*index,low16(value)); reread count; read relocated table pointer and DWORD table[index]; write16 type at C+0x1a8+4*count; reread count; write16 value at C+0x1aa+4*count; reread raw count; increment BYTE; return1",
+    "normal_state": "serial unaliased owned checker; no concurrent source mutation into checker storage; fixed caller indices0..17; table remains valid. All preexisting physical pair bytes preserved except appended positions.",
+    "index_bounds": "helper has no index check; index outside0..17 not normal and not guaranteed failure-atomic",
+    "capacity": "scalar accepts all normal counts0..4 including4; all18 stages scalar. Double-pair strict5-count>2 does not occur in slot0. At count5 caller still reads/compares until first differing stage and performs any conditional rereads before rejection."
+  },
+  "reset": {
+    "full": "0x52f3a2 zeroes18 WORD broadcast cache at +0x17c..+0x19f; count0; does not clear physical pending bytes",
+    "partial": "0x52fab2 only broadcast indices1,2,8 reset0; count/slot/pending/other broadcast words retained",
+    "source": "../gs-attribute-helper-closure-20261013/init/INIT_CONTRACT.json"
+  },
+  "implementation_boundary": {
+    "minimum": "pure state machine with raw-width NPC fields, ordered indexed reads, actual lookup state or an explicitly specified typed memory-read provider, all18 formulas/comparisons and existing indexed append contract; do not inject precomputed derived stage values as if getters were recovered",
+    "complete_normal_domain": "all18 stages plus complete reachable getter/lookup bodies, serial memory-safe inputs, relocation table valid; same state/write and getter-read trace",
+    "excluded": "original GS execution/emulation; network delivery; original GS to jian2Code translation; attribute producer game semantics; manager lifecycle/ownership synchronization; arbitrary corrupt pointers/negative count/index; custom-rule changes; Host/NEW32/36/prod edits"
+  }
+}

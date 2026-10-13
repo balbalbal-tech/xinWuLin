@@ -1,0 +1,6 @@
+{
+  "result": "FAIL",
+  "expected": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/mutants/probe0.expected.jsonl.gz",
+  "actual": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/mutants/slot7_wrong_sender_identity.actual.jsonl.gz",
+  "error": "all10_six_cycles_pending0: $.steps[7].events[45].sender value 0x0000000000900001 != 0x0000000000900002"
+}

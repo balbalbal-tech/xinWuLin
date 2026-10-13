@@ -1,0 +1,6 @@
+{
+  "result": "FAIL",
+  "expected": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/mutants/probe0.expected.jsonl.gz",
+  "actual": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/mutants/advance_before_direct88.actual.jsonl.gz",
+  "error": "all10_six_cycles_pending0: $.steps[7].events[7].state.checkers.A value 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb != 1e67b0f9438cd51f68b1fa448dd62069b2fb458ed7216ab3fc468fd8226bb4fd4790d9236cb5fe4891da246db6ff4992db256eb7014a93dc266fb8024b94dd2770b9034c95de2871ba044d96df2972bb"
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/jianxia-network-repack/integrated/composition/relocated-repository/docs/gs-checker-composition-20261013/reproduce-standard.py", line 21, in <module>
+    fixture=D/'oracle-root'/frozen['path'];assert fixture.stat().st_size==frozen['bytes'] and sha(fixture)==frozen['sha256'],('original source archive changed',fixture)
+                                                  ^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/jianxia-network-repack/integrated/composition/standard-preflight/missing-original-input/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz'

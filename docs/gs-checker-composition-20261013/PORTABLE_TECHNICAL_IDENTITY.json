@@ -1,0 +1,182 @@
+{
+  "result": "PASS",
+  "scope": "Every shipped technical source/script matches the archive-extracted same-repository files used by the completed full formal verification. Later additions are reports and evidence only.",
+  "files": [
+    {
+      "path": "tests/GsCheckerComposition/Program.cs",
+      "sha256": "08bdda3a849be095eafde8b0deb6df06bad1ed8253e981bc8fa81acfe5c69c0a"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/compare_exact.py",
+      "sha256": "984c34adf9edf0b94a241e80b20bbda1d0893b7e68d7e2cef7cbd34b2606fe2a"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/run_mutants.py",
+      "sha256": "bb50484b84831b22e24ce7ccadf7b040b3209e57188d82385515eac15a8de25f"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/reproduce-tests.sh",
+      "sha256": "1aa30cc18ac5abc65f4de0d1d0ca2dfc625cd08fd2bb1802b41cc93dccd42df5"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/run_failclosed.py",
+      "sha256": "5eed94d793940dd69ebdad169595679609fc8e0dfc9617688744237f290ff32d"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/reproduce.py",
+      "sha256": "082d60fe8f7e8dc991c1c82ac0ffef0f316b7b8de77aa29f9465522c6f6700a1"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot0-readiness-20261013/spec_oracle.py",
+      "sha256": "1b0931346abd3bbcccc9f84097d6471fc99db4107e1a93e3f2bef1d689e0d2c3"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-routing-readiness-20261013/spec_oracle.py",
+      "sha256": "0b04b505383f6a090960280793d53b0454bab8f6223c7d31db90c5d9ff3bf452"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/verify_relation_projection.py",
+      "sha256": "9f2da7c7cbf28165f8d19d3c3a55379bf754448d282f125982af969ed284004f"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/freeze_sources.py",
+      "sha256": "9393a76884957ca3da52890e467af1cf43b8c480136db893d7f3c6414c9b8310"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/verify_oracle.py",
+      "sha256": "92b83fb7e89f6ba030b14222d7829847998b1704dd8127ac82d7c81d6491c468"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/run_actual.py",
+      "sha256": "795834a51e2f81d1470862d78ed5056fff6a99e19f307258b3060d6d0383e7e1"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/verify_components.py",
+      "sha256": "097c45a5fb485141515d3ccc16acfea10b72dc08419213ae0084e627c2209da0"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/build_fixtures.py",
+      "sha256": "520cd7833986d35a21f511018729fcf1ab9613b73fe4ef5820dcc9d580a6fa9e"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source_model.py",
+      "sha256": "8fb4686751ebaca1b08648e519aeebf4ba2d1ace93888c2f68f300f93329dbcd"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-byte-count-helpers-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-byte-count-helpers-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot7-caller-core-candidate-20261013/overlay/server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-relation-vector-binding-review-20261013/oracle/source_binding_model.py",
+      "sha256": "03567946e7e04056c8f19b340b95af40a304146b4ac6fddea76f509bb9a59a0c"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot1-readiness-20261013/oracle/oracle_model.py",
+      "sha256": "a81fe23525d4af57b935e40a852af47da4e5cc36cd75b10f82e945dc6498d5ab"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot7-readiness-20261013/oracle/source_model.py",
+      "sha256": "af90192b4a66c0cab54fd72d072c2848a2266b21a0b327abb6e5cae57b91caa7"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot5-readiness-20261013/oracle/oracle_model.py",
+      "sha256": "58037d22d59c5fee8cb62ed127f30a42a8403745fc8d7bdc767bdc57d699e7d3"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-routing-candidate-20261013/overlay/server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+      "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-routing-candidate-20261013/overlay/server/GS/CheckerRouting/GsFoundation.CheckerRouting.csproj",
+      "sha256": "90eb4e78587ce0d23d9f130b5bbc5e40216c65fd7c8ae583e211657a9ff90b1f"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot6-readiness-20261013/oracle/oracle_model.py",
+      "sha256": "8532ec9df31c8532d13eab9b410dffc893c78943ffffa13952b33b5db55c8e3b"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+      "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+      "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj",
+      "sha256": "ef6d3faf9ab4f2f26e6722e4ceeeffbc672a965e8ad5719b12d4466be7166a8f"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot2-readiness-20261013/oracle/oracle_model.py",
+      "sha256": "2a5a416d26ffaefd4fe6540bc8cc5411c5d63a4673d1052ea0d93ccb2d7a4908"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-indexed-attribute-core-candidate-20261013/overlay/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-cache-reset-core-candidate-20261013/overlay/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot9-caller-core-candidate-20261013/overlay/server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+      "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot0-caller-core-candidate-20261013/overlay/server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot3-readiness-20261013/oracle/oracle_model.py",
+      "sha256": "20498eee139072fbd44deb5fa1622373e421a1f71e88c29d7e75a212d58eaf72"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-slot4-readiness-20261013/oracle/oracle_model.py",
+      "sha256": "cbeb9be5ded082ccd6de9093334d1e42557bcd7ddc9ab682d61eb12e0f8a4c10"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-drain-core-candidate-20261013/overlay/server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-inplace-callers-candidate-20261013/overlay/server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+      "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-inplace-callers-candidate-20261013/overlay/server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/oracle-root/gs-inplace-callers-candidate-20261013/overlay/server/GS/InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+      "sha256": "f64f461ffe10e2ff38e0f9ee4871ccb039ad83afff56afcc13fb1a7b66b3d3c8"
+    },
+    {
+      "path": "docs/gs-checker-composition-20261013/legacy/gs-byte-count-helper-review-20261013/verify_actual.py",
+      "sha256": "abc720538633d4ccf52740a8fa5b47805bf66497325f91b02ce8976d38d8198c"
+    },
+    {
+      "path": "server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6"
+    },
+    {
+      "path": "server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj",
+      "sha256": "6a7ef29118686945a7d568077218e51b6e8042f9bb6150165bbcfb116937dbc5"
+    }
+  ]
+}

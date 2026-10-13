@@ -1,0 +1,31 @@
+{
+  "schema": "gs-lossless-gzip-parts-v1",
+  "logical_file": "legacy-inplace-source.actual.jsonl.gz",
+  "packed_bytes": 2753445,
+  "packed_sha256": "c26e37455f9d273e15ee4cfa26419a11f50f6420c9b77ada7c53da28e9966ce8",
+  "decoded_bytes": 294664083,
+  "decoded_sha256": "dd41acc3dc7e12dfb7d29196169b2de7bf5377a344c250703b5c61adb3c0436f",
+  "part_bytes": 786432,
+  "parts": [
+    {
+      "file": "legacy-inplace-source.actual.jsonl.gz.part000",
+      "bytes": 786432,
+      "sha256": "b43522183e405162dda2e95d092fb169ca71fe9c9ed228f1784f847a5ba128ed"
+    },
+    {
+      "file": "legacy-inplace-source.actual.jsonl.gz.part001",
+      "bytes": 786432,
+      "sha256": "93706448687ac4d1385dbd1f28a4cb06cafffe7b95e70b7e99c002703aef28bd"
+    },
+    {
+      "file": "legacy-inplace-source.actual.jsonl.gz.part002",
+      "bytes": 786432,
+      "sha256": "6244286dd85cb4413b40d2916cac069c3824614512a11639b2ea2f38259e8758"
+    },
+    {
+      "file": "legacy-inplace-source.actual.jsonl.gz.part003",
+      "bytes": 394149,
+      "sha256": "75f27abf3e67600929379d9ae0da0eef601370ed698c834195f0871f3d627418"
+    }
+  ]
+}

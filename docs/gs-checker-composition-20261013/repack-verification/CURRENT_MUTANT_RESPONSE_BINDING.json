@@ -1,0 +1,119 @@
+{
+  "result": "PASS",
+  "mutants": [
+    {
+      "mutant": "advance_before_direct88",
+      "responseBytes": 29522,
+      "responseSha256": "b3c7d9c2b2688998db8e0024cd7b9d35cae6b17a4bdba6069f3b6e7aeb27c52c",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "deferred_full448_copyback",
+      "responseBytes": 29524,
+      "responseSha256": "74d51c3a155e9527f2494a8afa4e8aea3348517522b1e9929b897dd41a177ef0",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "full_reset_clears_arena",
+      "responseBytes": 29522,
+      "responseSha256": "a101078b4e43b8fac94c4a78c5c53119f886f0ae7998fe7ee160607e2e641f42",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "full_reset_noop",
+      "responseBytes": 29514,
+      "responseSha256": "0da44903c87b4d3174d5d138430d636562dda9fa186c3d1151bbd79065fe5523",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "notify_noop",
+      "responseBytes": 29510,
+      "responseSha256": "f264df2dcd2224033f3a6c424e17261df4f7b3f55c814259052513f94e499d8d",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "relation_state_not_shared",
+      "responseBytes": 29524,
+      "responseSha256": "06e2ba9c7879993a219a5864fe7656c450cdb2cf1bde61787192539a0b5a0a49",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot0_empty",
+      "responseBytes": 29510,
+      "responseSha256": "6f3de63e73d9b5b50cc319ea13be556b56e4b0a3c82f9a4807124f0f23938902",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot1_empty",
+      "responseBytes": 29510,
+      "responseSha256": "a74360a4a02e1cb1d929799484f3a7a7387f34b4ac27d590dafcaa2b36b2f9b4",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot2_empty",
+      "responseBytes": 29510,
+      "responseSha256": "a27e8b27c19f833abec9aa5ee8a3796638d74bcd39da87860814f2c0fcebf9fd",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot3_empty",
+      "responseBytes": 29510,
+      "responseSha256": "d4045427a21c71dad14520fcf6599a22268ee1bca6fe69cc399624a073e42acb",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot4_empty",
+      "responseBytes": 29510,
+      "responseSha256": "d6b5ebbf3a5a818085fea668f90761b2e64ce4ad2faf522b06a2a45634977854",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot5_empty",
+      "responseBytes": 29510,
+      "responseSha256": "866f1ddcb86dec5b5f23f8e15e0904d50f2d3adbeea6f34ec3c54d437a77e456",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot6_empty",
+      "responseBytes": 29510,
+      "responseSha256": "eb42604187df53cce83cf6c90dd79302c082d2f14c7d9ae5126fea40b3070d82",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot7_captured_singleton_sender",
+      "responseBytes": 29530,
+      "responseSha256": "d51d7d738d2942bfee175205ef4f3a505cd18fb70dab982b8b986d568755f615",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot7_empty",
+      "responseBytes": 29510,
+      "responseSha256": "cb9a9c2b639ba82ad09752f0b27f223d9df1e54b2951697b3e2117b0c3d9cae8",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot7_no_boundary_send",
+      "responseBytes": 29521,
+      "responseSha256": "cec4ef2fb7cd6b93006d79b6e8071dda33747b73def8579f0b53aa0193b14f93",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot7_wrong_sender_identity",
+      "responseBytes": 29526,
+      "responseSha256": "089ed8aa19199defdcc8c3d4a1a8ff7cc937a009d31fef06be42c7de7420cd2d",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot8_drops_pending",
+      "responseBytes": 29518,
+      "responseSha256": "d1542530dd71fad0e269c2dcab43edc5e8c342cf9538dd2db104d4fa2fbbb620",
+      "boundToActualCompileReceipt": true
+    },
+    {
+      "mutant": "slot9_empty",
+      "responseBytes": 29510,
+      "responseSha256": "6f2dc0d813a30b156bd852ed6c88a42b450b706aedf5644d5a82cd34b5add234",
+      "boundToActualCompileReceipt": true
+    }
+  ]
+}

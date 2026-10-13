@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "missing-original-input",
+      "exitCode": 1,
+      "sdkNotInvoked": true,
+      "previousHealthyMaterializedViewSeeded": true,
+      "target": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz",
+      "testedEntrypointSha256": "64fd37dccc5be505160e89bfae8a14ed98f1eec7d62b6697676bf82f1ae63a1d",
+      "inputSha256": null,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/jianxia-network-repack/integrated/composition/relocated-repository/docs/gs-checker-composition-20261013/reproduce-standard.py\", line 21, in <module>\n    fixture=D/'oracle-root'/frozen['path'];assert fixture.stat().st_size==frozen['bytes'] and sha(fixture)==frozen['sha256'],('original source archive changed',fixture)\n                                                  ^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 840, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/jianxia-network-repack/integrated/composition/standard-preflight/missing-original-input/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz'\n",
+      "stdout": "",
+      "sdkSentinelPath": "/tmp/jianxia-network-repack/integrated/composition/standard-preflight/NONEXISTENT_SDK_SENTINEL"
+    },
+    {
+      "case": "changed-original-input",
+      "exitCode": 1,
+      "sdkNotInvoked": true,
+      "previousHealthyMaterializedViewSeeded": true,
+      "target": "docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz",
+      "testedEntrypointSha256": "64fd37dccc5be505160e89bfae8a14ed98f1eec7d62b6697676bf82f1ae63a1d",
+      "inputSha256": "967149e8c84efcac35dcf825fe6fdb00e27cef4b38d91108a7da6fe10e8911d8",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/jianxia-network-repack/integrated/composition/relocated-repository/docs/gs-checker-composition-20261013/reproduce-standard.py\", line 21, in <module>\n    fixture=D/'oracle-root'/frozen['path'];assert fixture.stat().st_size==frozen['bytes'] and sha(fixture)==frozen['sha256'],('original source archive changed',fixture)\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('original source archive changed', PosixPath('/tmp/jianxia-network-repack/integrated/composition/standard-preflight/changed-original-input/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz'))\n",
+      "stdout": "",
+      "sdkSentinelPath": "/tmp/jianxia-network-repack/integrated/composition/standard-preflight/NONEXISTENT_SDK_SENTINEL"
+    }
+  ],
+  "transportHelperSha256": "caa82a1004306ad314e0fa430af2e7ae2e1e045d3f8497c9b4b033aeb18ba14a",
+  "testHarnessSha256": "e4885860030e79499deab4e1918ceaea649c2229fbe588f399425816d8af0c8e",
+  "restoredOriginalInputSha256": "096fc452cd9a29e34991832695fba5d8d916999473104381fbabb257b05f9838"
+}

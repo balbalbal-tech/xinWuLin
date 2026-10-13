@@ -1,0 +1,126 @@
+{
+  "schema": "checker-composition-oracle-freeze-v1",
+  "status": "FROZEN_SOURCE_FIRST_PRE_REVIEW",
+  "frozen_at_utc": "2026-10-13T20:20:59.208117+00:00",
+  "revision": 1,
+  "new_composition_production_read": false,
+  "new_composition_actual_read": false,
+  "existing_component_production_read": true,
+  "production_written_concurrently_by_other_worker": true,
+  "sdk_used": false,
+  "elf_executed_or_emulated": false,
+  "files": [
+    {
+      "path": "CASE_INDEX.json",
+      "bytes": 22429,
+      "sha256": "ed9a29e9152f3da58efe962e31ab23006ac333defbbb78db34c73d7742c2f4b1"
+    },
+    {
+      "path": "COMPONENT_CROSSCHECK.json",
+      "bytes": 412,
+      "sha256": "a85819ed1d51afb469078c2535cec205dc12b740a7d9c2d718a7e0946e1a7bd0"
+    },
+    {
+      "path": "CONTRACT.md",
+      "bytes": 10700,
+      "sha256": "f15dd34750c147d4cd32f6e6d84ddabdd2ab4b30aee12474e74ebbb0efa5c71b"
+    },
+    {
+      "path": "FORMAT.md",
+      "bytes": 8844,
+      "sha256": "f1e4ef4f334bfa2a3faed5f23602573bab2605b9a9b777f3610561fea32de980"
+    },
+    {
+      "path": "GENERATION.json",
+      "bytes": 1458,
+      "sha256": "7eb15fa7b014ba32c65a5458cf09994244e2266b91656f3ad62a02a8d9f2c48d"
+    },
+    {
+      "path": "MINIMAL_API.md",
+      "bytes": 5445,
+      "sha256": "28be3af29d1084f2b53e5801412018a47d202fed4c44b6b2d024c701525bd761"
+    },
+    {
+      "path": "RELATION_CROSSCHECK.json",
+      "bytes": 151,
+      "sha256": "70a9bfc52c979e4cf87e3b2030d8d8abf1561d5daad3f630c8d03f70ca09f1dc"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4242,
+      "sha256": "191ebcce482595b42c66d7e2a6e7054887785f27014f7fb13de1d3927abcfd83"
+    },
+    {
+      "path": "SOURCE_IDENTITY.json",
+      "bytes": 62981,
+      "sha256": "f61f826c0381889653033e60295f56d1d6d31150e0e9bc4e6990d3476123bffa"
+    },
+    {
+      "path": "build_fixtures.py",
+      "bytes": 15590,
+      "sha256": "520cd7833986d35a21f511018729fcf1ab9613b73fe4ef5820dcc9d580a6fa9e"
+    },
+    {
+      "path": "freeze_sources.py",
+      "bytes": 7566,
+      "sha256": "9393a76884957ca3da52890e467af1cf43b8c480136db893d7f3c6414c9b8310"
+    },
+    {
+      "path": "instrumentation.expected.jsonl.gz",
+      "bytes": 23000,
+      "sha256": "e1da89f8d8692ff89b28ae0c78564c5f96975a0d943e2537a0b04b526cd74e91",
+      "raw_bytes": 1936392,
+      "raw_sha256": "69d32fb97177dc942220bb22356934616f29fa4c92dcfa1ae47c7a3fcef8d924",
+      "rows": 29
+    },
+    {
+      "path": "instrumentation.inputs.jsonl.gz",
+      "bytes": 3888,
+      "sha256": "74904ed7af2468c736d089257bdb0d279381e1d32287b507ade07530526cb2c2",
+      "raw_bytes": 184163,
+      "raw_sha256": "0bb14234c8dd95781eaaa7a0df0493c09f5b772412f780d6f29d46e2d9af5eea",
+      "rows": 29
+    },
+    {
+      "path": "run_actual.py",
+      "bytes": 1407,
+      "sha256": "795834a51e2f81d1470862d78ed5056fff6a99e19f307258b3060d6d0383e7e1"
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 1148927,
+      "sha256": "d7655689cbd59a2b4d274addcd2cc2b08ecefa108e0e9fcc09eaffdc06bc857c",
+      "raw_bytes": 106939006,
+      "raw_sha256": "be385a0f07c3d2c5aaded4a24d8da53cd7ca3b9eb258d75c42636f9bc859cd9f",
+      "rows": 73
+    },
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 7688,
+      "sha256": "096fc452cd9a29e34991832695fba5d8d916999473104381fbabb257b05f9838",
+      "raw_bytes": 496236,
+      "raw_sha256": "620023e30e55e8cf0b404f2cbbf53f42c2dcf4e7192b8e5148f5b96d400967d4",
+      "rows": 73
+    },
+    {
+      "path": "source_model.py",
+      "bytes": 15704,
+      "sha256": "8fb4686751ebaca1b08648e519aeebf4ba2d1ace93888c2f68f300f93329dbcd"
+    },
+    {
+      "path": "verify_components.py",
+      "bytes": 4466,
+      "sha256": "097c45a5fb485141515d3ccc16acfea10b72dc08419213ae0084e627c2209da0"
+    },
+    {
+      "path": "verify_oracle.py",
+      "bytes": 5218,
+      "sha256": "92b83fb7e89f6ba030b14222d7829847998b1704dd8127ac82d7c81d6491c468"
+    },
+    {
+      "path": "verify_relation_projection.py",
+      "bytes": 3308,
+      "sha256": "9f2da7c7cbf28165f8d19d3c3a55379bf754448d282f125982af969ed284004f"
+    }
+  ]
+}

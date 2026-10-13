@@ -1,0 +1,60 @@
+{
+  "frozen_at": "2026-10-13T19:13:41.951155+00:00",
+  "production_read_before_freeze": false,
+  "cases": 234,
+  "legacy_cases": 219,
+  "binding_cases": 15,
+  "steps": 458,
+  "files": [
+    {
+      "path": "oracle/build_cases.py",
+      "sha256": "68da0a2151a2f7e1c687f4c68bfe821224238999f72ccc155e1252211f9d96f7",
+      "bytes": 5106
+    },
+    {
+      "path": "oracle/source_binding_model.py",
+      "sha256": "03567946e7e04056c8f19b340b95af40a304146b4ac6fddea76f509bb9a59a0c",
+      "bytes": 5782
+    },
+    {
+      "path": "oracle/verify_expected.py",
+      "sha256": "0804cd7c9ba04542963ca0ff1d072d109388c232dfcc5f7c8da25151a105fb1c",
+      "bytes": 2098
+    },
+    {
+      "path": "oracle/binding_cases.json",
+      "sha256": "9e8249f5fa69bf4f5853b629c253aec1e49d531483542710d0dd1620a5fa6f36",
+      "bytes": 545291
+    },
+    {
+      "path": "oracle/binding_expected.json",
+      "sha256": "d98763a5c8aab408b46a5631a68ba066507f721696d42567e4c18d8c7a15e7f0",
+      "bytes": 2280069
+    },
+    {
+      "path": "oracle/reset-source-contract.json",
+      "sha256": "12be157aef5d5f6a87e4f7dc79716ab5031524f8f396cc076a02e13d0b0dec4b",
+      "bytes": 11676
+    },
+    {
+      "path": "oracle/PROVENANCE.md",
+      "sha256": "0f59ef0296eab2fdd8c5bbf696c1e7f87aa7f475deb91f6e3d7a841c7b7edd1c",
+      "bytes": 3300
+    },
+    {
+      "path": "SLOT7_STATIC_VERIFICATION.json",
+      "sha256": "d8e48b1721ee594947ce063351c908dc3b111ffe775d647f1d46016bee49f50c",
+      "bytes": 419
+    },
+    {
+      "path": "RESET_STATIC_VERIFICATION.json",
+      "sha256": "7db81fbf553b930003cd061ed5c2e7464ddafd152f921e057d113457da9cde36",
+      "bytes": 294
+    },
+    {
+      "path": "ORACLE_VERIFICATION.json",
+      "sha256": "bcba15ad76016a876653b465976c51045a4668e34348df5247c7bb9790116805",
+      "bytes": 68
+    }
+  ]
+}

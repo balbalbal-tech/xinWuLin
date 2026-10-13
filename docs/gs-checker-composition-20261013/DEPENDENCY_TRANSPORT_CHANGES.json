@@ -1,0 +1,587 @@
+{
+  "scope": "Transport and original standard project pins only; no production or expected semantics",
+  "changes": [
+    {
+      "prior": {
+        "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+        "bytes": 15910,
+        "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639"
+      },
+      "current": {
+        "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+        "bytes": 15910,
+        "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot0AttributeCaller/ChainTests.cs",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/ChainTests.cs",
+        "bytes": 3314,
+        "sha256": "1917e2f8c6c44a2eb9a02f44e378eaed2c67076f7d309ce551c43bd5a414b5a4"
+      },
+      "current": {
+        "path": "tests/GsSlot0AttributeCaller/ChainTests.cs",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/ChainTests.cs",
+        "bytes": 3314,
+        "sha256": "1917e2f8c6c44a2eb9a02f44e378eaed2c67076f7d309ce551c43bd5a414b5a4"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+        "bytes": 496,
+        "sha256": "23a7d0dcc2721b31eff6848fa5655ce03de464789bb4403f55083dbad388ce2f"
+      },
+      "current": {
+        "path": "tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+        "bytes": 496,
+        "sha256": "23a7d0dcc2721b31eff6848fa5655ce03de464789bb4403f55083dbad388ce2f"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj",
+        "bytes": 977,
+        "sha256": "e2250e0e9097fe5625c376eec71ba48744f2b0b6ac733622dc02ab75fdd01b68"
+      },
+      "current": {
+        "path": "tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj",
+        "bytes": 977,
+        "sha256": "e2250e0e9097fe5625c376eec71ba48744f2b0b6ac733622dc02ab75fdd01b68"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+        "bytes": 7450,
+        "sha256": "64de497bc0b685116db61fff8b84639afda4b44634929df332d50aefa118e67c"
+      },
+      "current": {
+        "path": "tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+        "bytes": 7450,
+        "sha256": "64de497bc0b685116db61fff8b84639afda4b44634929df332d50aefa118e67c"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot0AttributeCaller/Program.cs",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/Program.cs",
+        "bytes": 9780,
+        "sha256": "3b3fc84a787e3a309b1e4d107dc4511154909c70b5f8c5cd4df69fc261bc6322"
+      },
+      "current": {
+        "path": "tests/GsSlot0AttributeCaller/Program.cs",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/tests/GsSlot0AttributeCaller/Program.cs",
+        "bytes": 9780,
+        "sha256": "3b3fc84a787e3a309b1e4d107dc4511154909c70b5f8c5cd4df69fc261bc6322"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/oracle-fixtures.json.gz",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/oracle-fixtures.json.gz",
+        "bytes": 1127158,
+        "sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2"
+      },
+      "current": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/oracle-fixtures.json.gz",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/oracle-fixtures.json.gz",
+        "bytes": 1127158,
+        "sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/oracle-chains.json.gz",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/oracle-chains.json.gz",
+        "bytes": 25007,
+        "sha256": "0d30fa4e3a6ad71b30356b2fc35899698a6bb27d1f15d2e372d7eab5c92b5f8f"
+      },
+      "current": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/oracle-chains.json.gz",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/oracle-chains.json.gz",
+        "bytes": 25007,
+        "sha256": "0d30fa4e3a6ad71b30356b2fc35899698a6bb27d1f15d2e372d7eab5c92b5f8f"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/ORACLE_FREEZE.json",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/ORACLE_FREEZE.json",
+        "bytes": 1610,
+        "sha256": "9de364848e9b3892559dd37977365b491cba144c80097f48d3e19e710746447b"
+      },
+      "current": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/ORACLE_FREEZE.json",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/ORACLE_FREEZE.json",
+        "bytes": 1610,
+        "sha256": "9de364848e9b3892559dd37977365b491cba144c80097f48d3e19e710746447b"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/CHAIN_FREEZE.json",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/CHAIN_FREEZE.json",
+        "bytes": 586,
+        "sha256": "d1996e3f83722d586f42ce4c4ed3e413e86af0353fe0dd82ec7b561369f23f8b"
+      },
+      "current": {
+        "path": "docs/gs-slot0-caller-core-20261013/source/CHAIN_FREEZE.json",
+        "workspacePath": "gs-slot0-caller-core-segmented-candidate-20261013/overlay/docs/gs-slot0-caller-core-20261013/source/CHAIN_FREEZE.json",
+        "bytes": 586,
+        "sha256": "d1996e3f83722d586f42ce4c4ed3e413e86af0353fe0dd82ec7b561369f23f8b"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+        "bytes": 9161,
+        "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+      },
+      "current": {
+        "path": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+        "bytes": 9161,
+        "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot3AttributeCaller/Program.cs",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/tests/GsSlot3AttributeCaller/Program.cs",
+        "bytes": 23194,
+        "sha256": "4f8b7a715f9a06dedfc14b4c4e84303afda2bce571dec52b1f0b57861fe58cef"
+      },
+      "current": {
+        "path": "tests/GsSlot3AttributeCaller/Program.cs",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/tests/GsSlot3AttributeCaller/Program.cs",
+        "bytes": 24739,
+        "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/source_inputs.json",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/source_inputs.json",
+        "bytes": 3168260,
+        "sha256": "066a6e9c407c450a53174f59fea5646295cca8a0cf7b7eed1f90d50602fd3172"
+      },
+      "current": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/source_inputs.json",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/source_inputs.json",
+        "bytes": 3168260,
+        "sha256": "066a6e9c407c450a53174f59fea5646295cca8a0cf7b7eed1f90d50602fd3172"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/SCENARIO_PLAN.json",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/SCENARIO_PLAN.json",
+        "bytes": 7941,
+        "sha256": "5cc9ad84d2f85c28548f0f537c8a952ee00c07b7e7f596dfd97179f3961648b2"
+      },
+      "current": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/SCENARIO_PLAN.json",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/SCENARIO_PLAN.json",
+        "bytes": 7941,
+        "sha256": "5cc9ad84d2f85c28548f0f537c8a952ee00c07b7e7f596dfd97179f3961648b2"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/linked_scenarios.json",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/linked_scenarios.json",
+        "bytes": 2685647,
+        "sha256": "4b28a2150cfbe9b7c203b91f86399477752cbdf2d3a76cb227a21410882787d2"
+      },
+      "current": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/linked_scenarios.json",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/linked_scenarios.json",
+        "bytes": 2685647,
+        "sha256": "4b28a2150cfbe9b7c203b91f86399477752cbdf2d3a76cb227a21410882787d2"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/SAMPLE.json",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/SAMPLE.json",
+        "bytes": 80996,
+        "sha256": "1704e0b82bb41e20fd934ded69315f949bc629abfba088e5f64f4f998bfcd141"
+      },
+      "current": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/SAMPLE.json",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/SAMPLE.json",
+        "bytes": 80996,
+        "sha256": "1704e0b82bb41e20fd934ded69315f949bc629abfba088e5f64f4f998bfcd141"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "bytes": 431,
+        "sha256": "a7b48c35ed8786aa58e97d0f6f287ac88241881a2aeb93774267aeebe418296e"
+      },
+      "current": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "bytes": 431,
+        "sha256": "a7b48c35ed8786aa58e97d0f6f287ac88241881a2aeb93774267aeebe418296e"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/source_scenarios.json",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/source_scenarios.json",
+        "bytes": 30616497,
+        "sha256": "ef746833c1ba5c4bc948b625a85e969fc90352ea826dafb2f86da2bf71a5fa0e"
+      },
+      "current": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/source_scenarios.json.gz",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/source_scenarios.json.gz",
+        "bytes": 469487,
+        "sha256": "7fb8d9ee105cbad56c3b8d7b53735b2c5a7f92fd095dbc1ccc592e5667d5b0d5"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "workspacePath": "gs-slot3-caller-core-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "bytes": 3128,
+        "sha256": "44f3ef3f78908f03000be38e7933f967d89180f9d47091e15a95bff4058c7532"
+      },
+      "current": {
+        "path": "docs/gs-slot3-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "workspacePath": "gs-slot3-compressed-release-candidate-20261013/overlay/docs/gs-slot3-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "bytes": 3128,
+        "sha256": "44f3ef3f78908f03000be38e7933f967d89180f9d47091e15a95bff4058c7532"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+        "bytes": 9206,
+        "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+      },
+      "current": {
+        "path": "server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+        "bytes": 9206,
+        "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot4AttributeCaller/Program.cs",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/tests/GsSlot4AttributeCaller/Program.cs",
+        "bytes": 18517,
+        "sha256": "7047fd1a4acbb7813761ea71bd1df7d20753b8c3e7bff627bd6d58fc255b3034"
+      },
+      "current": {
+        "path": "tests/GsSlot4AttributeCaller/Program.cs",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/tests/GsSlot4AttributeCaller/Program.cs",
+        "bytes": 20554,
+        "sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+        "bytes": 749,
+        "sha256": "2a2ad65e647d392b330332423f909ec7a30c28b5afcba247ed26e81a88615dcb"
+      },
+      "current": {
+        "path": "tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+        "bytes": 1261,
+        "sha256": "6f97b3a2d1e0a9fa4d2763cd66162c3ada4efd18444a5b5907ef67bd6374b742"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/source_inputs.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/source_inputs.json",
+        "bytes": 1341856,
+        "sha256": "2df516a6365661ae402b03b9970c929e2cf69d646e161e2ec3c32451c85b112b"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/source_inputs.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/source_inputs.json",
+        "bytes": 1341856,
+        "sha256": "2df516a6365661ae402b03b9970c929e2cf69d646e161e2ec3c32451c85b112b"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/ARITHMETIC_GOLDENS.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/ARITHMETIC_GOLDENS.json",
+        "bytes": 2925,
+        "sha256": "88059a8e88792dca64b6d7203dfb194adeae2e3280d2615c83db3b03c4977792"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/ARITHMETIC_GOLDENS.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/ARITHMETIC_GOLDENS.json",
+        "bytes": 2925,
+        "sha256": "88059a8e88792dca64b6d7203dfb194adeae2e3280d2615c83db3b03c4977792"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/RESET_SPEC.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/RESET_SPEC.json",
+        "bytes": 10566,
+        "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/RESET_SPEC.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/RESET_SPEC.json",
+        "bytes": 10566,
+        "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/chained_scenarios.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/chained_scenarios.json",
+        "bytes": 189068,
+        "sha256": "2ed35c89ff14d57af53f8b5fd7977e67e91bb4a4aebc2e0e7abebba61bf0af76"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/chained_scenarios.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/chained_scenarios.json",
+        "bytes": 189068,
+        "sha256": "2ed35c89ff14d57af53f8b5fd7977e67e91bb4a4aebc2e0e7abebba61bf0af76"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/reset_scenarios.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/reset_scenarios.json",
+        "bytes": 423714,
+        "sha256": "73f8fa5a344278d3f9665a4932b1de23acfbdcf6b8fc4a546934730a1d4a5b53"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/reset_scenarios.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/reset_scenarios.json",
+        "bytes": 423714,
+        "sha256": "73f8fa5a344278d3f9665a4932b1de23acfbdcf6b8fc4a546934730a1d4a5b53"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/linked_scenarios.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/linked_scenarios.json",
+        "bytes": 4389084,
+        "sha256": "ace7efd8f8f99ec39f3bcc5f7774a85e9593cde1466fa34def52d8325a5372c7"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/linked_scenarios.json.gz",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/linked_scenarios.json.gz",
+        "bytes": 61030,
+        "sha256": "5c9971b872d41e3ad594a84d58f792999002e189088890c38aa8d65b5653e9d2"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/SAMPLE.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/SAMPLE.json",
+        "bytes": 93006,
+        "sha256": "05fa0afd366ed6ad72569a5396f0ac711a394fd0cdc7b2d6ac9a7038f4f1db71"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/SAMPLE.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/SAMPLE.json",
+        "bytes": 93006,
+        "sha256": "05fa0afd366ed6ad72569a5396f0ac711a394fd0cdc7b2d6ac9a7038f4f1db71"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/DESIGN_INPUT_PLAN.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/DESIGN_INPUT_PLAN.json",
+        "bytes": 55427,
+        "sha256": "cdd1310a08134dbd8a043fbfafb8c7ff23c51e9866634417477b39bfc4353953"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/DESIGN_INPUT_PLAN.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/DESIGN_INPUT_PLAN.json",
+        "bytes": 55427,
+        "sha256": "cdd1310a08134dbd8a043fbfafb8c7ff23c51e9866634417477b39bfc4353953"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/RESET_RELATION_EVIDENCE.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/RESET_RELATION_EVIDENCE.json",
+        "bytes": 3734,
+        "sha256": "149e5ae76b866f1c0147089ed975f9c0069967fbf587afb9c01ee38cea938876"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/RESET_RELATION_EVIDENCE.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/RESET_RELATION_EVIDENCE.json",
+        "bytes": 3734,
+        "sha256": "149e5ae76b866f1c0147089ed975f9c0069967fbf587afb9c01ee38cea938876"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "bytes": 727,
+        "sha256": "54bd7a79550541ecbac56f082bcf58e75d342600ec17651bc204799d9d8f7bf9"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+        "bytes": 727,
+        "sha256": "54bd7a79550541ecbac56f082bcf58e75d342600ec17651bc204799d9d8f7bf9"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/source_scenarios.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/source_scenarios.json",
+        "bytes": 9182128,
+        "sha256": "fb2b1e115f745d9ae3e27b5536dbc0663ceb6bc31cd93fe46f0000ddb5cb84d2"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/source_scenarios.json.gz",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/source_scenarios.json.gz",
+        "bytes": 114890,
+        "sha256": "5c8c3b010ad05be548c922653e34b175c9a0c4cac997ee2f72a4fa2827c79f12"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "prior": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "workspacePath": "gs-slot4-caller-core-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "bytes": 3437,
+        "sha256": "8f1bc0256c6a9c777b3fd55915e87f21118e2b444615f547dad97a59c8817504"
+      },
+      "current": {
+        "path": "docs/gs-slot4-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "workspacePath": "gs-slot4-compressed-release-candidate-20261013/overlay/docs/gs-slot4-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+        "bytes": 3437,
+        "sha256": "8f1bc0256c6a9c777b3fd55915e87f21118e2b444615f547dad97a59c8817504"
+      },
+      "reason": "frozen compressed slot3/slot4 transport release"
+    },
+    {
+      "current": {
+        "path": "server/GS/AttributePackets/GsFoundation.AttributePackets.csproj",
+        "workspacePath": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/GsFoundation.AttributePackets.csproj",
+        "bytes": 849,
+        "sha256": "4653165d6bd1c6fbc4bd13de0ad0a4a73debd2b5abb5187437cadb8eded461a4"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    },
+    {
+      "current": {
+        "path": "server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+        "workspacePath": "gs-scalar-pair-core-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+        "bytes": 973,
+        "sha256": "e9985638b02330b38c666137b4195997f158df1887b86b24688b895e0a29f1cf"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    },
+    {
+      "current": {
+        "path": "server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj",
+        "workspacePath": "gs-indexed-attribute-core-candidate-20261013/overlay/server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj",
+        "bytes": 865,
+        "sha256": "3c409985e54c32310e57a375982e3b5ca0d32fab890d9a06621db70e9be3a727"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    },
+    {
+      "current": {
+        "path": "server/GS/CacheReset/GsFoundation.CacheReset.csproj",
+        "workspacePath": "gs-cache-reset-core-candidate-20261013/overlay/server/GS/CacheReset/GsFoundation.CacheReset.csproj",
+        "bytes": 818,
+        "sha256": "99e5765823bdd74e156b8dcb7dfc76c53296487a4132b0d9598553010036bcc9"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    },
+    {
+      "current": {
+        "path": "server/GS/CheckerDrain/GsFoundation.CheckerDrain.csproj",
+        "workspacePath": "gs-checker-drain-core-candidate-20261013/overlay/server/GS/CheckerDrain/GsFoundation.CheckerDrain.csproj",
+        "bytes": 894,
+        "sha256": "aeeb5f1334a1a297dd550433ad0cb29b3f725ee6f5a80c75434db26897176c58"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    },
+    {
+      "current": {
+        "path": "server/GS/Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+        "workspacePath": "gs-slot0-caller-core-candidate-20261013/overlay/server/GS/Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+        "bytes": 889,
+        "sha256": "393705348efba894cbad8200cd5b906d25802b00079d04e1e03aaa1eb0ac8a5b"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    },
+    {
+      "current": {
+        "path": "server/GS/Slot9AttributeCaller/GsFoundation.Slot9AttributeCaller.csproj",
+        "workspacePath": "gs-slot9-caller-core-candidate-20261013/overlay/server/GS/Slot9AttributeCaller/GsFoundation.Slot9AttributeCaller.csproj",
+        "bytes": 1034,
+        "sha256": "dea9cf130ed309a305ba73293263e1c5fb6271639231e92af4f8e8314c596dcf"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    },
+    {
+      "current": {
+        "path": "server/GS/InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+        "workspacePath": "gs-inplace-callers-candidate-20261013/overlay/server/GS/InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+        "bytes": 978,
+        "sha256": "f64f461ffe10e2ff38e0f9ee4871ccb039ad83afff56afcc13fb1a7b66b3d3c8"
+      },
+      "reason": "pin unchanged original csproj for actual offline standard-project build"
+    }
+  ]
+}

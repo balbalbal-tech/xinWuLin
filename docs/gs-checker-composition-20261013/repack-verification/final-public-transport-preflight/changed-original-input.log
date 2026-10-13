@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/jianxia-network-repack/integrated/composition/public-final-repository/docs/gs-checker-composition-20261013/reproduce-standard.py", line 21, in <module>
+    fixture=D/'oracle-root'/frozen['path'];assert fixture.stat().st_size==frozen['bytes'] and sha(fixture)==frozen['sha256'],('original source archive changed',fixture)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('original source archive changed', PosixPath('/tmp/jianxia-network-repack/integrated/composition/final-public-transport-preflight/changed-original-input/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz'))

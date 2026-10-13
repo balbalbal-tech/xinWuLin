@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "helperSha256": "caa82a1004306ad314e0fa430af2e7ae2e1e045d3f8497c9b4b033aeb18ba14a",
+  "testSha256": "d29c5842111b84cbfcfbe9a03b4378acb2ad3aa8e9d4ca5b8218d1a0a6eaeb88",
+  "cases": [
+    {
+      "case": "output-is-source",
+      "result": "REJECTED",
+      "error": "output must be disjoint from frozen source"
+    },
+    {
+      "case": "output-inside-source",
+      "result": "REJECTED",
+      "error": "output must be disjoint from frozen source"
+    },
+    {
+      "case": "output-ancestor-of-source",
+      "result": "REJECTED",
+      "error": "output must be disjoint from frozen source"
+    },
+    {
+      "case": "existing-unowned-directory",
+      "result": "REJECTED",
+      "error": "refuse to replace unowned output"
+    },
+    {
+      "case": "symbolic-output",
+      "result": "REJECTED",
+      "error": "symbolic output path"
+    },
+    {
+      "case": "symbolic-parent-component",
+      "result": "REJECTED",
+      "error": "symbolic output path"
+    },
+    {
+      "case": "wrong-view-source-owner",
+      "result": "REJECTED",
+      "error": "output owner or frozen identity mismatch"
+    },
+    {
+      "case": "wrong-view-transport-identity",
+      "result": "REJECTED",
+      "error": "output owner or frozen identity mismatch"
+    },
+    {
+      "case": "prewarmed-view-does-not-mask-missing-source-sidecar",
+      "result": "PASS"
+    }
+  ],
+  "sdkUsed": false
+}

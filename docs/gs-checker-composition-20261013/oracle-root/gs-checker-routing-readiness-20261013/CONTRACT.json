@@ -1,0 +1,141 @@
+{
+  "schema": "gs-checker-routing-contract-v1",
+  "status": "Source-closed and independently frozen for isolated implementation; no candidate or SDK run in this directory",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "storage": {
+    "checker_bytes": 448,
+    "checker_owner": "One canonical borrowed byte view; +1a0 is opaque raw owner identity",
+    "count": "+1bc signed native BYTE; padding +1bd..1bf preserved",
+    "pairs": "+1a8..1bb five physical little-endian type16/value16 pairs; no deduplication or sorting"
+  },
+  "minimum_interfaces": [
+    "IRecovered_CheckerRawMemory.Read8/Read16/Read32/Read64(ulong opaqueAddress); primitive read only, no precomputed resolver outputs",
+    "ReadCheckerOwnerLink(ReadOnlySpan<byte> checker) -> signed int",
+    "ResolveCheckerNpc(ReadOnlySpan<byte> checker) -> nullable opaque NPC handle",
+    "ResolveOwner5ffb94(ulong npc) -> opaque ulong (zero allowed result)",
+    "BuildAndRoute34(ulong commandThis, NPC npc, int signedCount, route, ReadOnlySpan<byte> activePairs) -> void",
+    "Dispatch34FromChecker(NPC npc, int signedCount, route, ReadOnlySpan<byte> activePairs) -> void; fresh GOT_FUNCTION before builder",
+    "RunSlot9(Span<byte> checker, nullable NPC npc) delegates to real recovered caller/helper through raw read adapter",
+    "DirectSender130b20(ulong capturedSender, int signedLink, packet, int length) -> normal result ignored",
+    "WholeAoi64844a(ulong commandThis, same NPC, mutable packet, int length, int budget100) -> external boundary"
+  ],
+  "outer": [
+    {
+      "pc": "0x52f75f",
+      "action": "direct-span QWORD checker+1a0"
+    },
+    {
+      "pc": "0x52f766",
+      "action": "Read32(owner+2fc), signed link; <0 returns unchanged"
+    },
+    {
+      "pc": "0x52f778",
+      "action": "direct-span QWORD checker+1a0 again"
+    },
+    {
+      "pc": "0x52f77f",
+      "action": "Read32(freshOwner+178) as signed NPC index"
+    },
+    {
+      "pc": "0x52f785",
+      "action": "Read64(0x1e8e4c8) -> globalVariable"
+    },
+    {
+      "pc": "0x52f78c",
+      "action": "Read64(globalVariable+12a9e8) -> npcPool"
+    },
+    {
+      "pc": "0x52f798",
+      "action": "whole4bb42e(pool,index); null result returns unchanged before slot/caller/drain"
+    }
+  ],
+  "pool_leaf": {
+    "npc_entry": "0x4bb42e",
+    "owner_entry": "0x4d4f3c",
+    "steps": [
+      "signed index<0 => zero, no pool read",
+      "signed Read32(pool+8)<=index => zero",
+      "Read64(pool) => table",
+      "Read64(table+8*index) => opaque result; index0 is valid; no result-nonzero assertion"
+    ]
+  },
+  "whole_owner": {
+    "entry": "0x5ffb94",
+    "steps": [
+      "fresh Read32(N+138)&0x200; zero=>zero",
+      "Read32(N+13c) as signed index",
+      "Read64(GOT 1e8e4c8)",
+      "Read64(globalVariable+12a9e0)",
+      "whole4d4f3c(pool,index)"
+    ],
+    "important": "GOT/global load precedes negative-index leaf gate; no invented NPC-null gate"
+  },
+  "dispatch_from_checker": {
+    "pcs": [
+      "0x52f90f",
+      "0x52f916",
+      "0x52f91d"
+    ],
+    "steps": [
+      "Read64(GOT 1e8c9e8) -> globalFunction",
+      "commandThis=globalFunction+0x2950 (LEA, no extra memory read)",
+      "invoke builder64c262; this GOT load also occurs on self or later-filtered routes"
+    ],
+    "no_constructor_snapshot": true
+  },
+  "builder": {
+    "entry": "0x64c262",
+    "count_domain": "1..5 from caller guard",
+    "length": "9+4*N",
+    "packet": "opcode34|u32LE(length-1)|raw DWORD[N+8]|ordered N(type16,value16)",
+    "read_order": [
+      "raw ID via4b9eca Read32(N+8)",
+      "read borrowed active pairs in original order into packet",
+      "route"
+    ],
+    "aoi": [
+      "whole64844a(commandThis,sameNPC,packet,length,100)",
+      "skip every self flag/owner/sender read"
+    ],
+    "self": [
+      "fresh flag Read32(N+138)&200; zero returns",
+      "whole5ffb94 (second flag); null returns",
+      "Read32(firstOwner+178); exactly zero returns (negative is nonzero)",
+      "Read64(GOT 1e8e4c8); Read64(globalVariable+130b20), capture sender",
+      "whole5ffb94 again (third flag)",
+      "Read32(secondOwner+2fc) with NO second null/negative-link gate",
+      "call captured sender(link,packet,length); ordinary result ignored"
+    ],
+    "state_mutations": "No checker writes, no count clear, no cache reset, no packet-to-checker alias. Even filtered normal return builds before filtering. Private header store timing relative to readID is not claimed by the reusable encoder."
+  },
+  "slot9_scope": {
+    "actual_entry": "0x5317d4",
+    "defaults": "original initial globals frozen (getter401, selector114, loop10, helperbase114, inclusivelimit10)",
+    "loop": "0..9 only; signed16 cached word vs full32 getter; dirty re-read even when full; call real5330c8; prefix commit immediately; return0 ends slot normally",
+    "owner": "initial flag then conditional whole-owner rechecks flag; ignore owner result without invented null-return gate",
+    "not_recovered": "mutable runtime defaults outside frozen original snapshot"
+  },
+  "proof_domains": {
+    "normal": "Stable raw objects, safe valid original objects/indices, count0..5, slot8/9 as selected, serialized synchronous boundaries, no reentrancy/alias writes",
+    "read_tape": "Explicit instrumentation to falsify snapshots, missing rereads, ordering and identity. Does not expand stable source-equivalence domain",
+    "new": "Memory-provider traps, boundary exceptions, invalid-count observations and managed guards; never native corruption/exception equivalence"
+  },
+  "out_of_scope": [
+    "whole AOI traversal/fanout/modifier mutation internals",
+    "final sender/socket/delivery",
+    "real GS execution or CPU emulation",
+    "client consumption or GS-to-client translation",
+    "Host/NEW32/36",
+    "mutable method table/member pointer ABI",
+    "all-slots composed drain (only exact slot8/9 fixture integrations here)"
+  ],
+  "fixture_schema": "FORMAT.md",
+  "fixture_counts": {
+    "normal-stable": 107,
+    "read-tape-probe": 13,
+    "new-boundary-probe": 13
+  },
+  "production_changed": false,
+  "sdk_used": false,
+  "uploaded": false
+}

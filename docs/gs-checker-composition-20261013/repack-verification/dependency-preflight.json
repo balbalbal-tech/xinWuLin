@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "missing-current-dependency",
+      "exitCode": 1,
+      "sdkNotInvoked": true,
+      "formalOnly": true,
+      "target": "docs/gs-slot3-caller-core-20261013/source/oracle/source_scenarios.json.gz"
+    },
+    {
+      "case": "changed-current-dependency",
+      "exitCode": 1,
+      "sdkNotInvoked": true,
+      "formalOnly": true,
+      "target": "docs/gs-slot3-caller-core-20261013/source/oracle/source_scenarios.json.gz"
+    }
+  ],
+  "restoredDependencySha256": "7fb8d9ee105cbad56c3b8d7b53735b2c5a7f92fd095dbc1ccc592e5667d5b0d5"
+}

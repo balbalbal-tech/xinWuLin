@@ -1,0 +1,62 @@
+{
+  "result": "PASS_FRESH_281_INPUT_SAME_REPOSITORY_COMPATIBILITY",
+  "scope": "Routing runtime dependency packaging compatibility; all production/test C# and expected unchanged. No Git publication claim.",
+  "previousSegmentedManifestSha256": "3e0968ec130a2c3f7c9e986befe2c3c20bc68afc7af897582f1f4b09904058de",
+  "currentDependencyCount": 281,
+  "retainedRoutingInputCount": 36,
+  "unchangedOtherPrerequisites": 245,
+  "removedOnlyUnconsumedHistoricalRoutingPaths": 226,
+  "removedPathsReallyAbsentInFreshRepository": true,
+  "strictSameRepositoryNoWorkspaceFallback": true,
+  "routingReleaseIdentity": {
+    "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/overlay/docs/gs-checker-composition-20261013/routing-compat-verification/routing-release-input-identity.json",
+    "bytes": 7394,
+    "sha256": "7d9949706d87b2702c11a34b55cc2868f10b56c6b42b7ffa0292c556b6a563c5"
+  },
+  "newHealthyRun": {
+    "entry": "reproduce-tests.sh",
+    "formalRoslynCommands": 35,
+    "allOriginalLegacySuites": true,
+    "routingCases": 133,
+    "compositionCases": 102,
+    "compositionTicks": 1235,
+    "compositionRawReads": 38778,
+    "standardOriginalProductionProjectsAndNewTestEntry": true,
+    "standardOfflineAssets": 11,
+    "thirdPartyPackages": 0,
+    "actualSourceSha256": "709635d9d7371fae48c635e60bccc60d4c96742d0fc563d24134d031f415b54f",
+    "actualInstrumentationSha256": "509e468560856eae20fe06050938d159be5f55b27a890cb9f4c2aef80e86e666"
+  },
+  "dependencyPreflight": {
+    "result": "PASS",
+    "formalCases": 72,
+    "standardRepresentativeCases": 6,
+    "all36RetainedRoutingInputsMissingAndCorruptBeforeAbsentSdk": true,
+    "receipt": {
+      "path": "/tmp/jianxia-network-repack/integrated/composition-routing-compat/closure-preflight/RESULT.json",
+      "bytes": 95926,
+      "sha256": "2f98425f1154983797c0eb65a37fc0af5de2a9084df84cc77fe18094ecb8dbd1"
+    }
+  },
+  "historicalNegatives": {
+    "compiledMutants": 19,
+    "ownFixtureFailclosed": 7,
+    "rerunThisCompatibilityRound": false,
+    "identityProof": "routing-compat-verification/historical-negative-reuse-identity.json",
+    "fullHealthyRoslynPeByteIdenticalCount": 35,
+    "standardMsbuildPeIdentity": "Fresh path-dependent PE hashes separately archived; no whole-PE equality claim"
+  },
+  "sourceOnly": {
+    "rerun": true,
+    "result": "PASS"
+  },
+  "artifactBinding": "routing-compat-verification/current-artifact-bindings.json",
+  "sdkRelease": {
+    "releasedAt": "2026-10-13T21:58:36.004148+00:00",
+    "pgrepExitCode": 1,
+    "flockExclusiveAcquired": true,
+    "necessaryFullSuiteAndStandardBuildComplete": true,
+    "remainingWork": "Pure Python absent-SDK dependency negatives and packaging only; no further SDK execution"
+  },
+  "createdAt": "2026-10-13T22:00:43.884853+00:00"
+}

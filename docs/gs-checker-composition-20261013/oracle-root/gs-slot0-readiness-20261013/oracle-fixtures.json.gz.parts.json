@@ -1,0 +1,21 @@
+{
+  "schema": "gs-lossless-gzip-parts-v1",
+  "logical_file": "oracle-fixtures.json.gz",
+  "packed_bytes": 1127158,
+  "packed_sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+  "decoded_bytes": 59837410,
+  "decoded_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78",
+  "part_bytes": 786432,
+  "parts": [
+    {
+      "file": "oracle-fixtures.json.gz.part000",
+      "bytes": 786432,
+      "sha256": "4b4b32e6472b7658034fda3cb56d9a2f985cc0a544841dd008a3da92aa980a37"
+    },
+    {
+      "file": "oracle-fixtures.json.gz.part001",
+      "bytes": 340726,
+      "sha256": "5cc9ee720df8fd58750660b048bae4b27cb0db92e5ac02e0e9e9fd197813327c"
+    }
+  ]
+}

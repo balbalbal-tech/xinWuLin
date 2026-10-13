@@ -1,0 +1,6 @@
+{
+  "result": "FAIL",
+  "expected": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/mutants/probe4.expected.jsonl.gz",
+  "actual": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/mutants/relation_state_not_shared.actual.jsonl.gz",
+  "error": "two_checkers_shared_expiry_arena_False: $.steps[0].events[31].state.relation_state.overrides length 0 != 1"
+}

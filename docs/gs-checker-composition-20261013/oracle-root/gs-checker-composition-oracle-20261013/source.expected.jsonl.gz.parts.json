@@ -1,0 +1,21 @@
+{
+  "schema": "gs-lossless-gzip-parts-v1",
+  "logical_file": "source.expected.jsonl.gz",
+  "packed_bytes": 1148927,
+  "packed_sha256": "d7655689cbd59a2b4d274addcd2cc2b08ecefa108e0e9fcc09eaffdc06bc857c",
+  "decoded_bytes": 106939006,
+  "decoded_sha256": "be385a0f07c3d2c5aaded4a24d8da53cd7ca3b9eb258d75c42636f9bc859cd9f",
+  "part_bytes": 786432,
+  "parts": [
+    {
+      "file": "source.expected.jsonl.gz.part000",
+      "bytes": 786432,
+      "sha256": "66c65472ef07f59f28fc8bb3be96b15cce9c3deeaab00451465cf183c38df12f"
+    },
+    {
+      "file": "source.expected.jsonl.gz.part001",
+      "bytes": 362495,
+      "sha256": "38fe87ccbc8577af23e5d6af24e559472e7e193f9e6266d3cfd7ae951f945f23"
+    }
+  ]
+}

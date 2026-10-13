@@ -1,0 +1,15 @@
+PASS literal ordinary N=1..5 goldens and immutable input
+PASS ordinary N=0 and N=6..19 safely unsupported
+PASS raw NPC ID bit patterns remain exact
+PASS capacity 0..5, original strict spare boundary, full-state failure preservation
+PASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors
+PASS raw64 split edge vectors
+PASS high16-only cache change updates full64 and repeats same low48
+PASS direct helper does not deduplicate equal cache
+PASS second append capacity rejection preserves successful first state
+PASS helper to application-message literal golden
+PASS fixed eighteen cache index order literal 81-byte golden
+PASS old and initial-zero cache copied without reading live values
+PASS full18 exact input domain and immutable cache
+PASS NEW corrupt count/storage guards preserve all supplied state
+PASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed.

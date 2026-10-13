@@ -1,0 +1,59 @@
+{
+  "result": "PASS",
+  "healthyBaseline": "Prior all-baseline run on these exact fixture identities",
+  "restoredHashes": {
+    "source.inputs.jsonl.gz": "096fc452cd9a29e34991832695fba5d8d916999473104381fbabb257b05f9838",
+    "source.expected.jsonl.gz": "d7655689cbd59a2b4d274addcd2cc2b08ecefa108e0e9fcc09eaffdc06bc857c",
+    "instrumentation.inputs.jsonl.gz": "74904ed7af2468c736d089257bdb0d279381e1d32287b507ade07530526cb2c2"
+  },
+  "cases": [
+    {
+      "case": "missing_real_input",
+      "actualFixturePath": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz",
+      "preflightExit": 1,
+      "inputHarnessExit": 1,
+      "sdkBuildNotInvoked": true
+    },
+    {
+      "case": "corrupt_real_input",
+      "actualFixturePath": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz",
+      "preflightExit": 1,
+      "inputHarnessExit": 1,
+      "sdkBuildNotInvoked": true
+    },
+    {
+      "case": "empty_real_input",
+      "actualFixturePath": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/instrumentation.inputs.jsonl.gz",
+      "preflightExit": 1,
+      "inputHarnessExit": 1,
+      "sdkBuildNotInvoked": true
+    },
+    {
+      "case": "missing_real_expected",
+      "actualFixturePath": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source.expected.jsonl.gz",
+      "preflightExit": 1,
+      "inputHarnessExit": null,
+      "sdkBuildNotInvoked": true
+    },
+    {
+      "case": "truncated_real_expected",
+      "actualFixturePath": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/source.expected.jsonl.gz",
+      "preflightExit": 1,
+      "inputHarnessExit": null,
+      "sdkBuildNotInvoked": true
+    },
+    {
+      "case": "altered_actual",
+      "actualPath": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/failclosed/altered.actual.jsonl.gz",
+      "comparisonExit": 1,
+      "expectedPass": false
+    },
+    {
+      "case": "healthy_actual_copy",
+      "actualPath": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/failclosed/healthy.actual.jsonl.gz",
+      "comparisonExit": 0,
+      "expectedPass": true
+    }
+  ],
+  "requiresFinalRestoredFullRerun": true
+}

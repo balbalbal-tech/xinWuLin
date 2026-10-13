@@ -1,0 +1,48 @@
+{
+  "cases": 102,
+  "class_counts": {
+    "new-boundary-probe": 14,
+    "normal-stable": 73,
+    "read-tape-probe": 9,
+    "scheduler-only-extension": 6
+  },
+  "ticks": 1235,
+  "raw_reads": 38778,
+  "direct88": 112,
+  "direct34": 421,
+  "aoi34": 70,
+  "files": [
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 7688,
+      "sha256": "096fc452cd9a29e34991832695fba5d8d916999473104381fbabb257b05f9838",
+      "raw_bytes": 496236,
+      "raw_sha256": "620023e30e55e8cf0b404f2cbbf53f42c2dcf4e7192b8e5148f5b96d400967d4",
+      "rows": 73
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 1148927,
+      "sha256": "d7655689cbd59a2b4d274addcd2cc2b08ecefa108e0e9fcc09eaffdc06bc857c",
+      "raw_bytes": 106939006,
+      "raw_sha256": "be385a0f07c3d2c5aaded4a24d8da53cd7ca3b9eb258d75c42636f9bc859cd9f",
+      "rows": 73
+    },
+    {
+      "path": "instrumentation.inputs.jsonl.gz",
+      "bytes": 3888,
+      "sha256": "74904ed7af2468c736d089257bdb0d279381e1d32287b507ade07530526cb2c2",
+      "raw_bytes": 184163,
+      "raw_sha256": "0bb14234c8dd95781eaaa7a0df0493c09f5b772412f780d6f29d46e2d9af5eea",
+      "rows": 29
+    },
+    {
+      "path": "instrumentation.expected.jsonl.gz",
+      "bytes": 23000,
+      "sha256": "e1da89f8d8692ff89b28ae0c78564c5f96975a0d943e2537a0b04b526cd74e91",
+      "raw_bytes": 1936392,
+      "raw_sha256": "69d32fb97177dc942220bb22356934616f29fa4c92dcfa1ae47c7a3fcef8d924",
+      "rows": 29
+    }
+  ]
+}

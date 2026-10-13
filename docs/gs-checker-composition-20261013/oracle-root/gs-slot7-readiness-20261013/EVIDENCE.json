@@ -1,0 +1,905 @@
+{
+  "elf": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Static source-byte evidence only; original GS never executed or emulated.",
+  "ranges": [
+    {
+      "path": "asm/slot7_relation.asm",
+      "start": "0x53159a",
+      "end_exclusive": "0x5317c6",
+      "bytes": 556,
+      "instructions": 137,
+      "asm_sha256": "84f9da9b58bb7e9e42c90d2ac092ff9e90fa6be3442b5553a608237f29dd33a3",
+      "source_sha256": "25a2e98c6c4a7b65d4c411f3f95e9d2f028c796b86403b7ed4032fe55e702158"
+    },
+    {
+      "path": "asm/relation_record_lookup.asm",
+      "start": "0x96322a",
+      "end_exclusive": "0x9632d1",
+      "bytes": 167,
+      "instructions": 49,
+      "asm_sha256": "af2082b551a82ba8a86601d95182502d6f73a4844fcb58bf18ba74f5423a2192",
+      "source_sha256": "90b9884483a320be497684100b216d71d2aa441045a1336d15f482b26e0e286d"
+    },
+    {
+      "path": "asm/relation_evaluator.asm",
+      "start": "0x96a358",
+      "end_exclusive": "0x96a490",
+      "bytes": 312,
+      "instructions": 85,
+      "asm_sha256": "45941803a1f2bea98896fd76e61995d230e395721fa3f3f46a195276b7b3eb57",
+      "source_sha256": "8658b70dd9175ce1389b8d934fc0f580f43ce98b79b56f1276c9d14975cfe999"
+    },
+    {
+      "path": "asm/relation_pair_key.asm",
+      "start": "0x96a6e6",
+      "end_exclusive": "0x96a73f",
+      "bytes": 89,
+      "instructions": 29,
+      "asm_sha256": "5343f07422a1e026de171e63e3c49c1c5099d6104364dcb7db5b862e17c5a763",
+      "source_sha256": "4f804eeffbab61593084a128b7d09a9eb54f33d75386f653509451647aa5387d"
+    },
+    {
+      "path": "asm/name_hash.asm",
+      "start": "0xf566e9",
+      "end_exclusive": "0xf5676f",
+      "bytes": 134,
+      "instructions": 43,
+      "asm_sha256": "c855a3eeee918e0ec59e7d1f17326363a227d98a48c73d481c612d58aaa1b8ef",
+      "source_sha256": "bd60abc56162f0b780e552a2f0cc3b2f315bba310c49e38d57bde6255c487590"
+    },
+    {
+      "path": "asm/entry_constructor.asm",
+      "start": "0x5391ba",
+      "end_exclusive": "0x53920a",
+      "bytes": 80,
+      "instructions": 23,
+      "asm_sha256": "bd308d646f7cfd55ad3977c0386ac0c71f768c76f969252035726269abc0a3b9",
+      "source_sha256": "1bb45bb32a01e699005f77c1b422700a2e967c20fd2a2c518ad71ce87008cdbb"
+    },
+    {
+      "path": "asm/entry_vector_iterators.asm",
+      "start": "0x5392b6",
+      "end_exclusive": "0x539395",
+      "bytes": 223,
+      "instructions": 74,
+      "asm_sha256": "4bee920d09204cb853b205e6642e84a53e361f73034acb3de14538fdfc2670ba",
+      "source_sha256": "dd5d18c1b8afc8fc46761f1358931a159ebaa0d689eee06c50b6c42eaf023eab"
+    },
+    {
+      "path": "asm/entry_vector_iterator_helpers.asm",
+      "start": "0x539552",
+      "end_exclusive": "0x53957c",
+      "bytes": 42,
+      "instructions": 16,
+      "asm_sha256": "363802e5af558b417682bac2ed84dc3e6350c522f927eb4b402d12c4034e9df2",
+      "source_sha256": "ff8538036fe28cfeb8a85399c7653a84fa2b8fd3856892c81d9021a17af93493"
+    },
+    {
+      "path": "asm/record_pool_lookup.asm",
+      "start": "0x9693c0",
+      "end_exclusive": "0x9693fe",
+      "bytes": 62,
+      "instructions": 22,
+      "asm_sha256": "285502d030661ace3f65c192ba6622d98ad3e990198c3709d70b81bcb37d4a39",
+      "source_sha256": "3f03f4e82c23ff2dd3ea33e482d0e44d77016fc143dbcde7eb9ca963e0d24e8f"
+    },
+    {
+      "path": "asm/lookup_wrappers.asm",
+      "start": "0x9693fe",
+      "end_exclusive": "0x969476",
+      "bytes": 120,
+      "instructions": 43,
+      "asm_sha256": "072b55cb2bd6c1085b8fe08936e366d3ca207f1fed0ae3f2192c917c254a4d75",
+      "source_sha256": "962828e40f73d811471dcc3ab7c12cefb30e35d4b1368415e769824fef4e9f34"
+    },
+    {
+      "path": "asm/record_index_find.asm",
+      "start": "0x969a72",
+      "end_exclusive": "0x969b58",
+      "bytes": 230,
+      "instructions": 71,
+      "asm_sha256": "435eaef652f9e1b60ed64d516ac3fefbb5eac2133d8028c0eb484069ebda54ce",
+      "source_sha256": "d49d8a3966e348f795778d52816436327fa9e5cfca1ff8fe660b22a42e251844"
+    },
+    {
+      "path": "asm/record_name_comparator.asm",
+      "start": "0x96921e",
+      "end_exclusive": "0x96924c",
+      "bytes": 46,
+      "instructions": 15,
+      "asm_sha256": "992b62c104dca46effdd7c3da09fc4c5b5b2974c331dc3cbbc3f9d0feaa21086",
+      "source_sha256": "04510604050cc8785ade4351d9c56e2d3e3a67a45b58fd00bc5f114b02c59246"
+    },
+    {
+      "path": "asm/record_index_lower_bound_helpers.asm",
+      "start": "0x969eaa",
+      "end_exclusive": "0x969fde",
+      "bytes": 308,
+      "instructions": 100,
+      "asm_sha256": "8c621b9f1dff5e48e6bb74e9eac5078ae2ab50cf478443a30265f464ad6b5ba9",
+      "source_sha256": "edf02c54daece740efa03bcfc7d2ef86b5f0bdd37161499916b9d0976450a7c5"
+    },
+    {
+      "path": "asm/record_index_value_helpers.asm",
+      "start": "0x96a19f",
+      "end_exclusive": "0x96a1c3",
+      "bytes": 36,
+      "instructions": 14,
+      "asm_sha256": "f9e786754b05210c6da8654875311ba0009549babc216cacc92563a4aa4c5c8a",
+      "source_sha256": "100a3fe4802ba4bd70207f09b2580c9cc426b0ce7ed0dff373a551791802e617"
+    },
+    {
+      "path": "asm/record_index_root.asm",
+      "start": "0x4c0168",
+      "end_exclusive": "0x4c017a",
+      "bytes": 18,
+      "instructions": 7,
+      "asm_sha256": "240b0ad9ea6dee36b9bec4833067ad44953c2ad52689888020a97e88866886cc",
+      "source_sha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e"
+    },
+    {
+      "path": "asm/record_index_children.asm",
+      "start": "0x4c0926",
+      "end_exclusive": "0x4c094a",
+      "bytes": 36,
+      "instructions": 14,
+      "asm_sha256": "3efeedddcb65c5d845b075b7aca7dd2619560f9940e4df4d0b77df24c8166ba2",
+      "source_sha256": "a45f01a18d3fa4532dbbead65bd712917d8a1100093134ff9cc8a9e1e03658ee"
+    },
+    {
+      "path": "asm/evaluator_wrappers.asm",
+      "start": "0x9704e8",
+      "end_exclusive": "0x970586",
+      "bytes": 158,
+      "instructions": 56,
+      "asm_sha256": "d0c2e1c406ce5a93bb070b28b8d3699988579492939d89b5428dbc2cfb9e3759",
+      "source_sha256": "6cd6d7dee072ccc7ee4da43a89a6e96e7990424e487340444fbc1981ce2752db"
+    },
+    {
+      "path": "asm/override_find_end_erase.asm",
+      "start": "0x970658",
+      "end_exclusive": "0x97078e",
+      "bytes": 310,
+      "instructions": 93,
+      "asm_sha256": "b273fddfcfca34dbc70cfb098e99e0223e16344d6f462ad3d1a439e78d2b2427",
+      "source_sha256": "23f68fdee8b7bf56f90bbc3d6019993891a23d1e59bad236f8b71d557f3b2a46"
+    },
+    {
+      "path": "asm/override_lower_bound_helpers.asm",
+      "start": "0x970a00",
+      "end_exclusive": "0x970b28",
+      "bytes": 296,
+      "instructions": 95,
+      "asm_sha256": "d5c511f3692e459241f3c7ac6ffa2c4cbdff603084889d16dc9fd4c22c613654",
+      "source_sha256": "639956ca27bd4a4d987f8a7a2ff90ddf60e8f1c7c73c018da5c7166669bed78b"
+    },
+    {
+      "path": "asm/override_value_helpers.asm",
+      "start": "0x970c8e",
+      "end_exclusive": "0x970cb2",
+      "bytes": 36,
+      "instructions": 14,
+      "asm_sha256": "71c50bd0e837746ed90b83b5cd9196f170069c188d42c4bf86cdcdaf6f6f2fa5",
+      "source_sha256": "100a3fe4802ba4bd70207f09b2580c9cc426b0ce7ed0dff373a551791802e617"
+    },
+    {
+      "path": "asm/override_comparator.asm",
+      "start": "0x45d3a8",
+      "end_exclusive": "0x45d3cc",
+      "bytes": 36,
+      "instructions": 14,
+      "asm_sha256": "668232300603c80f8a35337dcc39c3193c9a0ba2cc1d7aafe10627a8e61ae8b3",
+      "source_sha256": "5da2965850ee1d3ad116149ad95a81738ccd557bee60d67e2189ae92f089edfd"
+    },
+    {
+      "path": "asm/override_root.asm",
+      "start": "0x4c02d0",
+      "end_exclusive": "0x4c02e2",
+      "bytes": 18,
+      "instructions": 7,
+      "asm_sha256": "a9a0dd29e78dda5c251ee03bb1a88d4750ba50cb3e90c422943b65c89de6e6a3",
+      "source_sha256": "6f86beafaab4489eb37830b52def39774c17008d85239e008d32d534b406f32e"
+    },
+    {
+      "path": "asm/override_children_destroy.asm",
+      "start": "0x4c0a58",
+      "end_exclusive": "0x4c0b02",
+      "bytes": 170,
+      "instructions": 55,
+      "asm_sha256": "f57c603d196efe690acc428f378b0c558b5641ae6c1cb246057571bf01537d10",
+      "source_sha256": "81125b675815b69f670850d7380554a49c5596a812b95096b0d6e4c95d1bb49b"
+    },
+    {
+      "path": "asm/override_allocator_destroy.asm",
+      "start": "0x4c1138",
+      "end_exclusive": "0x4c11e0",
+      "bytes": 168,
+      "instructions": 59,
+      "asm_sha256": "68ad56bb1d1ee40b0a7d413eb88d1b6bd9aa534b8b7f4c54e4cdbd752cc9f3d1",
+      "source_sha256": "d896080a319cdb524e38bf5025eee7d9c1a649ae7203bfb57a491ec65f50c75e"
+    },
+    {
+      "path": "asm/override_allocator_destroy_helpers.asm",
+      "start": "0x4c15b0",
+      "end_exclusive": "0x4c1608",
+      "bytes": 88,
+      "instructions": 32,
+      "asm_sha256": "1b579985293f70e434478dfaa430d3ac644a62ee304bd96ffff9e34a6f9afa71",
+      "source_sha256": "bf0a9077333c39a7c5bb32fa0f6c36ee52d45189cde3c096e8794d84a33a17d5"
+    },
+    {
+      "path": "asm/override_allocator_noop.asm",
+      "start": "0x4c16ba",
+      "end_exclusive": "0x4c16c4",
+      "bytes": 10,
+      "instructions": 5,
+      "asm_sha256": "f950bd14237e7e9d1ba3067b6c825e4e62f8ed5bda8e4274cd8f09f4fc4e7531",
+      "source_sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    },
+    {
+      "path": "asm/record_default_relation.asm",
+      "start": "0x95d242",
+      "end_exclusive": "0x95d254",
+      "bytes": 18,
+      "instructions": 8,
+      "asm_sha256": "918d60b9621bc977d5eafb9906db1be6d1cb28d809d0237cac8e40402a5c7013",
+      "source_sha256": "80cabc63b0531afa81cffb36a1dd3fbef0d9d9284eff17a3f99c46f50cf13205"
+    },
+    {
+      "path": "asm/record_key_field.asm",
+      "start": "0x4b9edc",
+      "end_exclusive": "0x4b9eee",
+      "bytes": 18,
+      "instructions": 8,
+      "asm_sha256": "ef4e024361414ca00474b6bf486929aef1e4143abb547d27f21f0e4562b50723",
+      "source_sha256": "ffe14a056cae0bd1a2828bc9b91b233d991a1208f6c50cf069b82b9cabe04383"
+    },
+    {
+      "path": "asm/import_strcmp.asm",
+      "start": "0x44bc18",
+      "end_exclusive": "0x44bc28",
+      "bytes": 16,
+      "instructions": 3,
+      "asm_sha256": "c0c8cf3d36b57992b401b7c3c8c6ede58bb77fcdeaabaf8170a2700919c27728",
+      "source_sha256": "7c8252130ca18b45970b5b957ef51a527f4ce8a797d69eff7e000da1dd5bda2b"
+    },
+    {
+      "path": "asm/import_strcpy.asm",
+      "start": "0x44b3e8",
+      "end_exclusive": "0x44b3f8",
+      "bytes": 16,
+      "instructions": 3,
+      "asm_sha256": "e9c34d282b47994c10bf194b272f5f5afea289b3097fb7aa6f34f37d0742895c",
+      "source_sha256": "099f0daa945f688165c996a705fe46da32caeb9143f518e51c6c04178fe028f8"
+    },
+    {
+      "path": "asm/import_tree_erase.asm",
+      "start": "0x44bce8",
+      "end_exclusive": "0x44bcf8",
+      "bytes": 16,
+      "instructions": 3,
+      "asm_sha256": "2fd2fe711aaa1a15dd962a594bdc7fb649532904bdaa7131c0b16dfcd2c90e7b",
+      "source_sha256": "bd96aa81d8c4007662d80892e8f85972099d488ec94d5e06a343f7f178cc65c7"
+    }
+  ],
+  "direct_calls": [
+    {
+      "from": "0x5315fc",
+      "target": "0x5392b6",
+      "instruction": "call   5392b6 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x79e8>",
+      "bytes": "e8b57c0000"
+    },
+    {
+      "from": "0x531611",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e86e7d0000"
+    },
+    {
+      "from": "0x531630",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e84f7d0000"
+    },
+    {
+      "from": "0x531646",
+      "target": "0x96324c",
+      "instruction": "call   96324c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x34f61>",
+      "bytes": "e8011c4300"
+    },
+    {
+      "from": "0x531656",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e8297d0000"
+    },
+    {
+      "from": "0x531670",
+      "target": "0x96324c",
+      "instruction": "call   96324c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x34f61>",
+      "bytes": "e8d71b4300"
+    },
+    {
+      "from": "0x5316a0",
+      "target": "0x96a358",
+      "instruction": "call   96a358 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3c06d>",
+      "bytes": "e8b38c4300"
+    },
+    {
+      "from": "0x5316cc",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e8b37c0000"
+    },
+    {
+      "from": "0x5316ec",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e8937c0000"
+    },
+    {
+      "from": "0x531705",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e87a7c0000"
+    },
+    {
+      "from": "0x53170d",
+      "target": "0xf566e9",
+      "instruction": "call   f566e9 <_ZN17KStateChessConfigD1Ev@@Base+0x2823>",
+      "bytes": "e8d74fa200"
+    },
+    {
+      "from": "0x53171c",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e8637c0000"
+    },
+    {
+      "from": "0x531728",
+      "target": "0xf566e9",
+      "instruction": "call   f566e9 <_ZN17KStateChessConfigD1Ev@@Base+0x2823>",
+      "bytes": "e8bc4fa200"
+    },
+    {
+      "from": "0x531737",
+      "target": "0x539384",
+      "instruction": "call   539384 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ab6>",
+      "bytes": "e8487c0000"
+    },
+    {
+      "from": "0x531772",
+      "target": "rax",
+      "instruction": "call   rax",
+      "bytes": "ffd0"
+    },
+    {
+      "from": "0x531780",
+      "target": "0x539342",
+      "instruction": "call   539342 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7a74>",
+      "bytes": "e8bd7b0000"
+    },
+    {
+      "from": "0x531792",
+      "target": "0x5392dc",
+      "instruction": "call   5392dc <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7a0e>",
+      "bytes": "e8457b0000"
+    },
+    {
+      "from": "0x5317a9",
+      "target": "0x539305",
+      "instruction": "call   539305 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7a37>",
+      "bytes": "e8577b0000"
+    },
+    {
+      "from": "0x963245",
+      "target": "0x9693c0",
+      "instruction": "call   9693c0 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b0d5>",
+      "bytes": "e876610000"
+    },
+    {
+      "from": "0x963276",
+      "target": "0x9693fe",
+      "instruction": "call   9693fe <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b113>",
+      "bytes": "e883610000"
+    },
+    {
+      "from": "0x96328a",
+      "target": "0x969424",
+      "instruction": "call   969424 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b139>",
+      "bytes": "e895610000"
+    },
+    {
+      "from": "0x9632a1",
+      "target": "0x96943e",
+      "instruction": "call   96943e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b153>",
+      "bytes": "e898610000"
+    },
+    {
+      "from": "0x9632b1",
+      "target": "0x969460",
+      "instruction": "call   969460 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b175>",
+      "bytes": "e8aa610000"
+    },
+    {
+      "from": "0x9632c2",
+      "target": "0x96322a",
+      "instruction": "call   96322a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x34f3f>",
+      "bytes": "e863ffffff"
+    },
+    {
+      "from": "0x96a3b1",
+      "target": "0x96a6e6",
+      "instruction": "call   96a6e6 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3c3fb>",
+      "bytes": "e830030000"
+    },
+    {
+      "from": "0x96a3cb",
+      "target": "0x9704e8",
+      "instruction": "call   9704e8 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x421fd>",
+      "bytes": "e818610000"
+    },
+    {
+      "from": "0x96a3df",
+      "target": "0x97050e",
+      "instruction": "call   97050e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42223>",
+      "bytes": "e82a610000"
+    },
+    {
+      "from": "0x96a3f6",
+      "target": "0x970528",
+      "instruction": "call   970528 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x4223d>",
+      "bytes": "e82d610000"
+    },
+    {
+      "from": "0x96a406",
+      "target": "0x95d242",
+      "instruction": "call   95d242 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x2ef57>",
+      "bytes": "e8372effff"
+    },
+    {
+      "from": "0x96a417",
+      "target": "0x97054a",
+      "instruction": "call   97054a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x4225f>",
+      "bytes": "e82e610000"
+    },
+    {
+      "from": "0x96a42c",
+      "target": "0x97054a",
+      "instruction": "call   97054a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x4225f>",
+      "bytes": "e819610000"
+    },
+    {
+      "from": "0x96a458",
+      "target": "0x97054a",
+      "instruction": "call   97054a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x4225f>",
+      "bytes": "e8ed600000"
+    },
+    {
+      "from": "0x96a477",
+      "target": "0x970560",
+      "instruction": "call   970560 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42275>",
+      "bytes": "e8e4600000"
+    },
+    {
+      "from": "0x96a483",
+      "target": "0x95d242",
+      "instruction": "call   95d242 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x2ef57>",
+      "bytes": "e8ba2dffff"
+    },
+    {
+      "from": "0x96a701",
+      "target": "0x4b9edc",
+      "instruction": "call   4b9edc <Decrypt@@Base+0xc70d>",
+      "bytes": "e8d6f7b4ff"
+    },
+    {
+      "from": "0x96a710",
+      "target": "0x4b9edc",
+      "instruction": "call   4b9edc <Decrypt@@Base+0xc70d>",
+      "bytes": "e8c7f7b4ff"
+    },
+    {
+      "from": "0x5391df",
+      "target": "0x44b3e8",
+      "instruction": "call   44b3e8 <strcpy@plt>",
+      "bytes": "e80422f1ff"
+    },
+    {
+      "from": "0x5391f6",
+      "target": "0x44b3e8",
+      "instruction": "call   44b3e8 <strcpy@plt>",
+      "bytes": "e8ed21f1ff"
+    },
+    {
+      "from": "0x5392d0",
+      "target": "0x539552",
+      "instruction": "call   539552 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7c84>",
+      "bytes": "e87d020000"
+    },
+    {
+      "from": "0x5392fa",
+      "target": "0x539552",
+      "instruction": "call   539552 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7c84>",
+      "bytes": "e853020000"
+    },
+    {
+      "from": "0x53931d",
+      "target": "0x53956e",
+      "instruction": "call   53956e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ca0>",
+      "bytes": "e84c020000"
+    },
+    {
+      "from": "0x53932c",
+      "target": "0x53956e",
+      "instruction": "call   53956e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7ca0>",
+      "bytes": "e83d020000"
+    },
+    {
+      "from": "0x539378",
+      "target": "0x539552",
+      "instruction": "call   539552 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x7c84>",
+      "bytes": "e8d5010000"
+    },
+    {
+      "from": "0x96941c",
+      "target": "0x969a72",
+      "instruction": "call   969a72 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b787>",
+      "bytes": "e851060000"
+    },
+    {
+      "from": "0x969437",
+      "target": "0x969b2c",
+      "instruction": "call   969b2c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b841>",
+      "bytes": "e8f0060000"
+    },
+    {
+      "from": "0x969a8c",
+      "target": "0x969eaa",
+      "instruction": "call   969eaa <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bbbf>",
+      "bytes": "e819040000"
+    },
+    {
+      "from": "0x969a9b",
+      "target": "0x4c0168",
+      "instruction": "call   4c0168 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x10ee>",
+      "bytes": "e8c866b5ff"
+    },
+    {
+      "from": "0x969ab7",
+      "target": "0x969ebc",
+      "instruction": "call   969ebc <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bbd1>",
+      "bytes": "e800040000"
+    },
+    {
+      "from": "0x969ac7",
+      "target": "0x969b2c",
+      "instruction": "call   969b2c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b841>",
+      "bytes": "e860000000"
+    },
+    {
+      "from": "0x969ade",
+      "target": "0x96943e",
+      "instruction": "call   96943e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b153>",
+      "bytes": "e85bf9ffff"
+    },
+    {
+      "from": "0x969aee",
+      "target": "0x969f5a",
+      "instruction": "call   969f5a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bc6f>",
+      "bytes": "e867040000"
+    },
+    {
+      "from": "0x969b07",
+      "target": "0x96921e",
+      "instruction": "call   96921e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3af33>",
+      "bytes": "e812f7ffff"
+    },
+    {
+      "from": "0x969b17",
+      "target": "0x969b2c",
+      "instruction": "call   969b2c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3b841>",
+      "bytes": "e810000000"
+    },
+    {
+      "from": "0x969b4d",
+      "target": "0x969f86",
+      "instruction": "call   969f86 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bc9b>",
+      "bytes": "e834040000"
+    },
+    {
+      "from": "0x969240",
+      "target": "0x44bc18",
+      "instruction": "call   44bc18 <strcmp@plt>",
+      "bytes": "e8d329aeff"
+    },
+    {
+      "from": "0x969ee5",
+      "target": "0x969fb2",
+      "instruction": "call   969fb2 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bcc7>",
+      "bytes": "e8c8000000"
+    },
+    {
+      "from": "0x969efa",
+      "target": "0x96921e",
+      "instruction": "call   96921e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3af33>",
+      "bytes": "e81ff3ffff"
+    },
+    {
+      "from": "0x969f15",
+      "target": "0x4c0938",
+      "instruction": "call   4c0938 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x18be>",
+      "bytes": "e81e6ab5ff"
+    },
+    {
+      "from": "0x969f27",
+      "target": "0x4c0926",
+      "instruction": "call   4c0926 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x18ac>",
+      "bytes": "e8fa69b5ff"
+    },
+    {
+      "from": "0x969f4a",
+      "target": "0x969f86",
+      "instruction": "call   969f86 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bc9b>",
+      "bytes": "e837000000"
+    },
+    {
+      "from": "0x969f6d",
+      "target": "0x96a19f",
+      "instruction": "call   96a19f <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3beb4>",
+      "bytes": "e82d020000"
+    },
+    {
+      "from": "0x969f7f",
+      "target": "0x969fa0",
+      "instruction": "call   969fa0 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bcb5>",
+      "bytes": "e81c000000"
+    },
+    {
+      "from": "0x969fc5",
+      "target": "0x96a1b1",
+      "instruction": "call   96a1b1 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bec6>",
+      "bytes": "e8e7010000"
+    },
+    {
+      "from": "0x969fd7",
+      "target": "0x969fa0",
+      "instruction": "call   969fa0 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x3bcb5>",
+      "bytes": "e8c4ffffff"
+    },
+    {
+      "from": "0x970506",
+      "target": "0x970658",
+      "instruction": "call   970658 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x4236d>",
+      "bytes": "e84d010000"
+    },
+    {
+      "from": "0x970521",
+      "target": "0x97070e",
+      "instruction": "call   97070e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42423>",
+      "bytes": "e8e8010000"
+    },
+    {
+      "from": "0x97057e",
+      "target": "0x97073a",
+      "instruction": "call   97073a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x4244f>",
+      "bytes": "e8b7010000"
+    },
+    {
+      "from": "0x970672",
+      "target": "0x970a00",
+      "instruction": "call   970a00 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42715>",
+      "bytes": "e889030000"
+    },
+    {
+      "from": "0x970681",
+      "target": "0x4c02d0",
+      "instruction": "call   4c02d0 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x1256>",
+      "bytes": "e84afcb4ff"
+    },
+    {
+      "from": "0x97069d",
+      "target": "0x970a12",
+      "instruction": "call   970a12 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42727>",
+      "bytes": "e870030000"
+    },
+    {
+      "from": "0x9706ad",
+      "target": "0x97070e",
+      "instruction": "call   97070e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42423>",
+      "bytes": "e85c000000"
+    },
+    {
+      "from": "0x9706c4",
+      "target": "0x970528",
+      "instruction": "call   970528 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x4223d>",
+      "bytes": "e85ffeffff"
+    },
+    {
+      "from": "0x9706d4",
+      "target": "0x970aa4",
+      "instruction": "call   970aa4 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x427b9>",
+      "bytes": "e8cb030000"
+    },
+    {
+      "from": "0x9706ea",
+      "target": "0x45d3a8",
+      "instruction": "call   45d3a8 <_ZN6KMutexD1Ev@@Base+0x1c9c>",
+      "bytes": "e8b9ccaeff"
+    },
+    {
+      "from": "0x9706fa",
+      "target": "0x97070e",
+      "instruction": "call   97070e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42423>",
+      "bytes": "e80f000000"
+    },
+    {
+      "from": "0x97072f",
+      "target": "0x970ad0",
+      "instruction": "call   970ad0 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x427e5>",
+      "bytes": "e89c030000"
+    },
+    {
+      "from": "0x97075c",
+      "target": "0x44bce8",
+      "instruction": "call   44bce8 <_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_@plt>",
+      "bytes": "e887b5adff"
+    },
+    {
+      "from": "0x970773",
+      "target": "0x4c0a7c",
+      "instruction": "call   4c0a7c <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x1a02>",
+      "bytes": "e80403b5ff"
+    },
+    {
+      "from": "0x970a33",
+      "target": "0x970afc",
+      "instruction": "call   970afc <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x42811>",
+      "bytes": "e8c4000000"
+    },
+    {
+      "from": "0x970a49",
+      "target": "0x45d3a8",
+      "instruction": "call   45d3a8 <_ZN6KMutexD1Ev@@Base+0x1c9c>",
+      "bytes": "e85ac9aeff"
+    },
+    {
+      "from": "0x970a64",
+      "target": "0x4c0a6a",
+      "instruction": "call   4c0a6a <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x19f0>",
+      "bytes": "e80100b5ff"
+    },
+    {
+      "from": "0x970a76",
+      "target": "0x4c0a58",
+      "instruction": "call   4c0a58 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x19de>",
+      "bytes": "e8ddffb4ff"
+    },
+    {
+      "from": "0x970a99",
+      "target": "0x970ad0",
+      "instruction": "call   970ad0 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x427e5>",
+      "bytes": "e832000000"
+    },
+    {
+      "from": "0x970ab7",
+      "target": "0x970c8e",
+      "instruction": "call   970c8e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x429a3>",
+      "bytes": "e8d2010000"
+    },
+    {
+      "from": "0x970ac9",
+      "target": "0x970aea",
+      "instruction": "call   970aea <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x427ff>",
+      "bytes": "e81c000000"
+    },
+    {
+      "from": "0x970b0f",
+      "target": "0x970ca0",
+      "instruction": "call   970ca0 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x429b5>",
+      "bytes": "e88c010000"
+    },
+    {
+      "from": "0x970b21",
+      "target": "0x970aea",
+      "instruction": "call   970aea <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x427ff>",
+      "bytes": "e8c4ffffff"
+    },
+    {
+      "from": "0x4c0aa5",
+      "target": "0x4c1138",
+      "instruction": "call   4c1138 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x20be>",
+      "bytes": "e88e060000"
+    },
+    {
+      "from": "0x4c0ab4",
+      "target": "0x4c1198",
+      "instruction": "call   4c1198 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x211e>",
+      "bytes": "e8df060000"
+    },
+    {
+      "from": "0x4c0ac7",
+      "target": "0x4c1174",
+      "instruction": "call   4c1174 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x20fa>",
+      "bytes": "e8a8060000"
+    },
+    {
+      "from": "0x4c0ad5",
+      "target": "0x44b828",
+      "instruction": "call   44b828 <_Unwind_Resume@plt>",
+      "bytes": "e84eadf8ff"
+    },
+    {
+      "from": "0x4c0ae1",
+      "target": "0x4c1174",
+      "instruction": "call   4c1174 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x20fa>",
+      "bytes": "e88e060000"
+    },
+    {
+      "from": "0x4c0af4",
+      "target": "0x4c11b6",
+      "instruction": "call   4c11b6 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x213c>",
+      "bytes": "e8bd060000"
+    },
+    {
+      "from": "0x4c1154",
+      "target": "0x4c15b0",
+      "instruction": "call   4c15b0 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x2536>",
+      "bytes": "e857040000"
+    },
+    {
+      "from": "0x4c115f",
+      "target": "0x4c15be",
+      "instruction": "call   4c15be <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x2544>",
+      "bytes": "e85a040000"
+    },
+    {
+      "from": "0x4c1187",
+      "target": "0x4c15dc",
+      "instruction": "call   4c15dc <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x2562>",
+      "bytes": "e850040000"
+    },
+    {
+      "from": "0x4c11af",
+      "target": "0x4c118e",
+      "instruction": "call   4c118e <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x2114>",
+      "bytes": "e8daffffff"
+    },
+    {
+      "from": "0x4c11d9",
+      "target": "0x4c15e6",
+      "instruction": "call   4c15e6 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x256c>",
+      "bytes": "e808040000"
+    },
+    {
+      "from": "0x4c15d5",
+      "target": "0x4c16ba",
+      "instruction": "call   4c16ba <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x2640>",
+      "bytes": "e8e0000000"
+    },
+    {
+      "from": "0x4c1601",
+      "target": "0x13543c0",
+      "instruction": "call   13543c0 <_ZdaPv@@Base>",
+      "bytes": "e8ba2de900"
+    }
+  ],
+  "global_got": {
+    "address": "0x1e8e4c8",
+    "relocation": "R_X86_64_GLOB_DAT",
+    "symbol": "g_GlobalVariable",
+    "symbol_value": "0x1f67ea0",
+    "sender_offset": "0x130b20",
+    "record_manager_offset": "0x172cf0",
+    "relation_manager_offset": "0x1a2fb0"
+  },
+  "external_boundaries": [
+    "strcmp@GLIBC_2.2.5 via 0x44bc18",
+    "strcpy@GLIBC_2.2.5 via 0x44b3e8 (entry construction contextual only)",
+    "std::_Rb_tree_rebalance_for_erase via 0x44bce8",
+    "operator delete[](void*) 0x13543c0; allocator internals not reimplemented",
+    "_Unwind_Resume 0x44b828; abnormal control flow excluded",
+    "indirect sender reloaded from global+0x130b20 at 0x53174c"
+  ]
+}

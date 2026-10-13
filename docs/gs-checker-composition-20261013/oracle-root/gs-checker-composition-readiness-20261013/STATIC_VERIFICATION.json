@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "scope": "Read-only static evidence and snapshot identity; NOT composition implementation or C# execution",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "frozen_inputs": 312,
+  "asm_files": 180,
+  "asm_instruction_rows": 11828,
+  "asm_bytes_including_duplicate_evidence": 47006,
+  "slot_relocations": [
+    {
+      "slot": 0,
+      "got_va": "0x1e8e0e0",
+      "function_va": "0x5318ce",
+      "symbol": "_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 1,
+      "got_va": "0x1e8db90",
+      "function_va": "0x52fc68",
+      "symbol": "_ZN16KPlayerSyncCheck13CheckSyncElemEP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 2,
+      "got_va": "0x1e89d50",
+      "function_va": "0x52ff94",
+      "symbol": "_ZN16KPlayerSyncCheck14CheckSyncElem2EP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 3,
+      "got_va": "0x1e8b0a8",
+      "function_va": "0x5302f8",
+      "symbol": "_ZN16KPlayerSyncCheck14CheckSyncElem3EP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "got_va": "0x1e8dc50",
+      "function_va": "0x5305e0",
+      "symbol": "_ZN16KPlayerSyncCheck14CheckSyncElem4EP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "got_va": "0x1e8c458",
+      "function_va": "0x530a04",
+      "symbol": "_ZN16KPlayerSyncCheck14CheckSyncElem5EP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 6,
+      "got_va": "0x1e8e058",
+      "function_va": "0x530fb6",
+      "symbol": "_ZN16KPlayerSyncCheck14CheckSyncElem6EP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 7,
+      "got_va": "0x1e89770",
+      "function_va": "0x53159a",
+      "symbol": "_ZN16KPlayerSyncCheck21CheckSyncCampRelationEP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 8,
+      "got_va": "0x1e895d0",
+      "function_va": "0x5317c6",
+      "symbol": "_ZN16KPlayerSyncCheck14CheckSyncElem8EP4KNpc",
+      "pass": true
+    },
+    {
+      "slot": 9,
+      "got_va": "0x1e8dc98",
+      "function_va": "0x5317d4",
+      "symbol": "_ZN16KPlayerSyncCheck14CheckSyncElem9EP4KNpc",
+      "pass": true
+    }
+  ],
+  "default_table": [
+    30,
+    31,
+    44,
+    32,
+    33,
+    34,
+    35,
+    80,
+    60,
+    84,
+    85,
+    69,
+    82,
+    100,
+    102,
+    103,
+    128,
+    129
+  ],
+  "published_kernel_identity": [
+    {
+      "candidate": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "published": "gs-attribute-core-library-v116-20261013/payload/checkpoints/20261013-v116-isolated-gs-attribute-packet-core/source/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "identical": true
+    },
+    {
+      "candidate": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "published": "gs-attribute-core-library-v116-20261013/payload/checkpoints/20261013-v116-isolated-gs-attribute-packet-core/source/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "identical": true
+    },
+    {
+      "candidate": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "published": "gs-attribute-core-library-v116-20261013/payload/checkpoints/20261013-v116-isolated-gs-attribute-packet-core/source/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "identical": true
+    },
+    {
+      "candidate": "gs-scalar-pair-core-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "published": "gs-scalar-pair-core-library-v118-20261013/payload/checkpoints/20261013-v118-isolated-gs-scalar-pair-core/source/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "identical": true
+    },
+    {
+      "candidate": "gs-indexed-attribute-core-candidate-20261013/overlay/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "published": "gs-indexed-attribute-core-library-v122-20261013/payload/checkpoints/20261013-v122-gs-indexed-attribute-core/source/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "identical": true
+    },
+    {
+      "candidate": "gs-cache-reset-core-candidate-20261013/overlay/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "published": "gs-cache-reset-core-library-v119-20261013/payload/checkpoints/20261013-v119-isolated-gs-cache-reset-core/source/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "identical": true
+    }
+  ],
+  "in_flight_observations": [
+    {
+      "path": "gs-slot7-caller-core-candidate-20261013/overlay/server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+      "unchanged_at_verification": true
+    },
+    {
+      "path": "gs-slot7-production-review-20261013/SOURCE_REVIEW.md",
+      "bytes": 4643,
+      "sha256": "4c4e77c1276fdbae2067fd727a5671b7e508b02c793ad26ca2d225f0b2725d77",
+      "unchanged_at_verification": false
+    }
+  ],
+  "failures": [],
+  "sdk_used": false,
+  "native_executed_or_emulated": false,
+  "production_changed": false,
+  "git_or_library_used": false
+}

@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "scope": "Static scan of both packaged Markdown command instructions; no SDK used",
+  "inplaceManifestUnchanged": "81d838b2a91d8c4e43e74e5bea43f1ee345e7e21a6190aa6b2741df37eaec85e",
+  "inplaceCurrentEntries": [
+    "reproduce-tests.sh",
+    "reproduce.py",
+    "run_mutants.py",
+    "run_failclosed.py",
+    "verify_archive.py"
+  ],
+  "inplaceFindings": "All listed current replay/archive entries have transport adapters. Independent historical model scripts explicitly retain original-workspace provenance requirements in REPORT.md. No inplace change required.",
+  "compositionCurrentEntries": [
+    "reproduce-tests.sh",
+    "reproduce-standard.py",
+    "reproduce-source.py",
+    "run_mutants.py",
+    "run_failclosed.py"
+  ],
+  "compositionRepair": "Current REPRODUCTION now routes source verification through strict materialization and states standard-project proof correctly. Original frozen oracle-root documentation is explicitly historical; it was not rewritten.",
+  "unresolvedBrokenCurrentCommands": []
+}

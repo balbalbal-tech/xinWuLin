@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "sdkRunTransportSha256": "37d648f5b9c58b9c072c6d57c9c412095fca19ed95d208b1d010652d092158c7",
+  "sdkRunTransportGroups": 13,
+  "finalTransportSha256": "74ea83b7ec60448bf7ef64d15ab42ae00803d194585fafc5579e2d1ffc3e88cc",
+  "finalTransportGroups": 14,
+  "allSdkRunLogicalFilesPreserved": true,
+  "addedAfterSdkRun": [
+    {
+      "path": "repack-verification/current-failclosed/altered.actual.jsonl.gz",
+      "freeze": {
+        "gzip_file": "altered.actual.jsonl.gz",
+        "gzip_bytes": 1167028,
+        "gzip_sha256": "dbb66e85efc5fe2420817441e1ef25cd1cf86da530add294cf5ac185294993d0",
+        "uncompressed_bytes": 106939006,
+        "uncompressed_sha256": "ece571da58265854c866a4dd0fe66d233392ec5cc9fc3e17712753929becd37f"
+      },
+      "purpose": "Genuine current failclosed comparator negative evidence; not an input, expected fixture or production file"
+    }
+  ]
+}

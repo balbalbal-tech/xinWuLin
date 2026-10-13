@@ -1,0 +1,9 @@
+PASS normal full reset: every byte, all slots/counts, 255 nonzero sentinel rotations
+PASS partial reset: 31 distinct stores / 84 bytes, every preserved byte
+PASS fresh data initializer: exact data subset, no method table
+PASS repeated full/partial reset and rebinding
+PASS opaque vector words: finish=begin, begin/capacity retained
+PASS NEW length guards: no mutation on every rejected length
+PASS all 59 scalar cases then partial/full reset
+PASS three-pair, scalar, reset and 0x34 encoding sequences
+PASS 8 groups; 17,588,317 assertions. GS was not executed. No native/Host/client integration.

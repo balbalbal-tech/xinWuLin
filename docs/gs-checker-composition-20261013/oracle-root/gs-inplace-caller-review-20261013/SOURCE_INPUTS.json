@@ -1,0 +1,735 @@
+{
+  "proof": {
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "asm_instructions": 4047,
+    "asm_bytes": 17011,
+    "oracle_models_verified_against_original_freezes": 6
+  },
+  "files": [
+    {
+      "path": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+      "bytes": 26589960,
+      "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/REPORT.md",
+      "bytes": 10717,
+      "sha256": "3a41bfde5d457efd2f5373a35d4aa81de2a82f84d4e191c5d98ce224dd67354f"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/CONTRACT.json",
+      "bytes": 7638,
+      "sha256": "0919b07b967f7610dd5a66b3100e7357ef936dcdd7295ecfc99142f3e63b6be5"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/EVIDENCE.json",
+      "bytes": 2383,
+      "sha256": "222de2c430d6a13cf3184fe0c2a9ffc89b30c36ffe326781db0498ca77bc4791"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 704,
+      "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/helper531ff6.asm",
+      "bytes": 12533,
+      "sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/helper53326c.asm",
+      "bytes": 6865,
+      "sha256": "17c22a0f24fe910d2ec9246574b58e394e0f2a32ffe378b7e3c6cb539fb3f887"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/owner_resolver.asm",
+      "bytes": 1501,
+      "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/player_flag.asm",
+      "bytes": 558,
+      "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1371,
+      "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/asm/slot1.asm",
+      "bytes": 13828,
+      "sha256": "96cda9b6be24142e695b9af658ee892d06e1edc37a6a1c62b7f3f75a37c9921e"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/ORACLE_MANIFEST.json",
+      "bytes": 3365,
+      "sha256": "4f99ae631d0d5e3802297a2e9b24f8307af1bab761be7e2679e55e29db631098"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/FORMAT.md",
+      "bytes": 3293,
+      "sha256": "a89fed33ce50b366c82d14fa8bb146eb6f86cdc8fdd868741f6541c8c4624096"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/PROVENANCE.md",
+      "bytes": 2161,
+      "sha256": "5747188b311d9c14aa1b01cbc3e5aaca3c2f47c38f10fc66acd3287cbdbdc0f6"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/SAMPLE.json",
+      "bytes": 30719,
+      "sha256": "f252872a27a8be497979f3ff48a43e0851dbdcdf39facd40e8ba638866f872c2"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/VERIFICATION_RESULT.json",
+      "bytes": 992,
+      "sha256": "e9b45a56e792dac393971cb5749e86753a164aa2a286380dc4c84d11922ccef1"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 17307,
+      "sha256": "a81fe23525d4af57b935e40a852af47da4e5cc36cd75b10f82e945dc6498d5ab"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/source_scenarios.json",
+      "bytes": 4201893,
+      "sha256": "c0501047f80db41ccc38fd8ca659814b637a7578f108ded0afbf92ff8fc5478f"
+    },
+    {
+      "path": "gs-slot1-readiness-20261013/oracle/verify_oracle.py",
+      "bytes": 7088,
+      "sha256": "578d95091767b992b36a6badccf0d24af50c2b6a8a2d88b4c0c42eb604c3133c"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/REPORT.md",
+      "bytes": 13340,
+      "sha256": "49ad6219b8e9bb0402f812087fb096ddc6bc59748765cd9af0fab1db637cb0c9"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/CONTRACT.json",
+      "bytes": 11787,
+      "sha256": "c9517ad9865ab264533bad76db7790e0224e923e2e13084f3b98344af748a673"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/EVIDENCE.json",
+      "bytes": 11723,
+      "sha256": "786eef84b514c9660416d171b4fc07d0b4b383ef8b15fccbdc9e48cbbd17d32c"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/helper532334.asm",
+      "bytes": 27220,
+      "sha256": "765632f94a40b29f02727da1725ad1cbfdfd3fb7be5386597655dbe8baa2d4bd"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/asm/slot2.asm",
+      "bytes": 21073,
+      "sha256": "1bd31a9cbb7bd2c6fd6175fcddf7d6f0f50ad94208ed94aaf68707a83d79d2ab"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/ORACLE_MANIFEST.json",
+      "bytes": 1755,
+      "sha256": "76151fc9b4a2c9dc9710fc4e06e03e0e5914ce3aa9a870a2fd222e0d6aae606f"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4129,
+      "sha256": "2a5a416d26ffaefd4fe6540bc8cc5411c5d63a4673d1052ea0d93ccb2d7a4908"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/build_fixtures.py",
+      "bytes": 8393,
+      "sha256": "8706bf963b5496614de65ca70faf62feaa748a12c5175180720eddeaa88d8a4c"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/verify_oracle.py",
+      "bytes": 7565,
+      "sha256": "84b24b174caefb1690a75de4179713b57f6d1b7b78539cb615b6a10b9d9ef021"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/FORMAT.md",
+      "bytes": 4701,
+      "sha256": "9e0f0c371f10b11e62b586490b5408a1632580505a33c684088f641820e9d3d6"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/PROVENANCE.md",
+      "bytes": 1611,
+      "sha256": "193d9e0e5c8b5805324be048a61c0b43ffd9b61714cd2ac69816db1c3f8dc5b9"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/source_inputs.json",
+      "bytes": 763728,
+      "sha256": "0543775ecedf0df41703d9040125b83b622be298218b930ab2c036954b674969"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/source_scenarios.json",
+      "bytes": 4752538,
+      "sha256": "22a29f590d1c19b218f54f019bf75ccdc36dc15cc82c44788d189a8da23cf17c"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/linked_scenarios.json",
+      "bytes": 669429,
+      "sha256": "3439079008f41a01621c90542ddd096fc07abcc844e03fc65a51c813c53473c5"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/SAMPLE.json",
+      "bytes": 59543,
+      "sha256": "696293882a9e90b4aa9ab3ca47ffa3bea708dee8aa8338c9aa9bea7c85583a0d"
+    },
+    {
+      "path": "gs-slot2-readiness-20261013/oracle/VERIFICATION_RESULT.json",
+      "bytes": 942,
+      "sha256": "ca12c1ad1daa6991c6a1761949238a996e73b89b43f87af0b2202b403e526e19"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/REPORT.md",
+      "bytes": 12578,
+      "sha256": "63800d78a60d8e6e9bd7a7701d83624b0e6859edd6392ca836ebe44539280efe"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/CONTRACT.json",
+      "bytes": 14779,
+      "sha256": "0c49e950c997c86d67b2d904b090d96ef34abafa2393a93e6118ad2954ff6665"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/EVIDENCE.json",
+      "bytes": 13506,
+      "sha256": "2ee4fb17e644c793cf7e1a38dc901f3348777d23ceefed462eb4410a10bad016"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/helper53284a.asm",
+      "bytes": 8864,
+      "sha256": "fc0aac677df3dec3d76ef89d1fc076a89a0eb006225dd62f4f0ead122ff206ee"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/asm/slot3.asm",
+      "bytes": 18065,
+      "sha256": "13246c3b44766213131e16ac96497054a8ffabb31020e7b48a806b52395119ba"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/ORACLE_MANIFEST.json",
+      "bytes": 3128,
+      "sha256": "44f3ef3f78908f03000be38e7933f967d89180f9d47091e15a95bff4058c7532"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4357,
+      "sha256": "20498eee139072fbd44deb5fa1622373e421a1f71e88c29d7e75a212d58eaf72"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/build_fixtures.py",
+      "bytes": 7424,
+      "sha256": "c5c8264c41ed881ece4cf006469c062998238d89f5820c59f1a8cf8c578cc572"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/verify_oracle.py",
+      "bytes": 7447,
+      "sha256": "db80faabc60c7bcf73d1e7c51f95ade2b9407f0e39f11e865591e3c4d46eaa7f"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/FORMAT.md",
+      "bytes": 5951,
+      "sha256": "fc37948010de7245bb9f70e2203c983eed442826f648586f96baa850d74c9a3f"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/source_inputs.json",
+      "bytes": 3168260,
+      "sha256": "066a6e9c407c450a53174f59fea5646295cca8a0cf7b7eed1f90d50602fd3172"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/source_scenarios.json",
+      "bytes": 30616497,
+      "sha256": "ef746833c1ba5c4bc948b625a85e969fc90352ea826dafb2f86da2bf71a5fa0e"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/linked_scenarios.json",
+      "bytes": 2685647,
+      "sha256": "4b28a2150cfbe9b7c203b91f86399477752cbdf2d3a76cb227a21410882787d2"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/SAMPLE.json",
+      "bytes": 80996,
+      "sha256": "1704e0b82bb41e20fd934ded69315f949bc629abfba088e5f64f4f998bfcd141"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/oracle/SCENARIO_PLAN.json",
+      "bytes": 7941,
+      "sha256": "5cc9ad84d2f85c28548f0f537c8a952ee00c07b7e7f596dfd97179f3961648b2"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/DIRECT_CALLS.json",
+      "bytes": 1987,
+      "sha256": "82fb44438ce0b8f770d1a977d129465f8fcb4272644c0f833add43b2c1a59efe"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/SOURCE_ANCHORS.json",
+      "bytes": 3083,
+      "sha256": "f4bb675d599180989a603c794bfcfada884f44ef4cca924579cd163c26866dda"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/WIDTH_GOLDENS.json",
+      "bytes": 15274,
+      "sha256": "7bbe6acd66b10e959d6466e083ca48e600baa857b2ec8346a23162e5e991adc4"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/RESET_REFERENCES.json",
+      "bytes": 1827,
+      "sha256": "12da914c8de3c69bbcbb6c1337542772fdcd4246e92d51163bbc4f27f8613a64"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/ORACLE_DESIGN.md",
+      "bytes": 9801,
+      "sha256": "36156666bb19b7e4de5bf41f241b46af9473cb4aaf4f24c7ea53d9bd7f7298b3"
+    },
+    {
+      "path": "gs-slot3-readiness-20261013/verify_static.py",
+      "bytes": 14354,
+      "sha256": "2d00c8d79f47be3d56c2959d846f48c69b3a38c967d881d858e0080ec01b0a3f"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/REPORT.md",
+      "bytes": 11795,
+      "sha256": "017d889ef0f06f3a4d73a08d29c363e14ced20d6fb3c38f7fe87a7162132a79f"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/CONTRACT.json",
+      "bytes": 13516,
+      "sha256": "1dbf4e4b1a6efe9d81b9bbc3978d526d2f12fdaff74e34364908db1112f772b9"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/EVIDENCE.json",
+      "bytes": 16634,
+      "sha256": "bbb49b041e93689b865f5c2113b9afdc0ac1b145821ec7df48f6f52dfe99f742"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/helper5329b2.asm",
+      "bytes": 9288,
+      "sha256": "a14224c0988f91114bb236ea7257712700519dd7fef16dacc29b6b90d0083eb5"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/asm/slot4.asm",
+      "bytes": 25299,
+      "sha256": "12ff3b16c781301968b3b6d4d2d876b72d784ff1e5b8d79d0454ff77e7a84c3c"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/ORACLE_MANIFEST.json",
+      "bytes": 3437,
+      "sha256": "8f1bc0256c6a9c777b3fd55915e87f21118e2b444615f547dad97a59c8817504"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/ARITHMETIC_GOLDENS.json",
+      "bytes": 2925,
+      "sha256": "88059a8e88792dca64b6d7203dfb194adeae2e3280d2615c83db3b03c4977792"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/DESIGN_INPUT_PLAN.json",
+      "bytes": 55427,
+      "sha256": "cdd1310a08134dbd8a043fbfafb8c7ff23c51e9866634417477b39bfc4353953"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/FORMAT.md",
+      "bytes": 6269,
+      "sha256": "3b5d4c547a455e71b3cafcfef8b1ee37abbc4733fb69baf880882ae13ac2e9be"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/PROVENANCE.md",
+      "bytes": 1095,
+      "sha256": "8a72ddf7bc0e37e85104f813448f33189b99dc0813ece052810fd9a2334ddff7"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/RESET_RELATION_EVIDENCE.json",
+      "bytes": 3734,
+      "sha256": "149e5ae76b866f1c0147089ed975f9c0069967fbf587afb9c01ee38cea938876"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/RESET_SPEC.json",
+      "bytes": 10566,
+      "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/SAMPLE.json",
+      "bytes": 93006,
+      "sha256": "05fa0afd366ed6ad72569a5396f0ac711a394fd0cdc7b2d6ac9a7038f4f1db71"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/VERIFICATION_RESULT.json",
+      "bytes": 727,
+      "sha256": "54bd7a79550541ecbac56f082bcf58e75d342600ec17651bc204799d9d8f7bf9"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/build_fixtures.py",
+      "bytes": 9420,
+      "sha256": "ad77d97a655aceccdc89c80e44295aa04a28d98f1e46b41003399c6ed65f38a5"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/build_reset_fixtures.py",
+      "bytes": 2714,
+      "sha256": "3ad039fb035c870f5077f8a1a6e6df8d062be6679198ab4c2e3013c36366adfb"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/chained_scenarios.json",
+      "bytes": 189068,
+      "sha256": "2ed35c89ff14d57af53f8b5fd7977e67e91bb4a4aebc2e0e7abebba61bf0af76"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/linked_scenarios.json",
+      "bytes": 4389084,
+      "sha256": "ace7efd8f8f99ec39f3bcc5f7774a85e9593cde1466fa34def52d8325a5372c7"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/oracle_model.py",
+      "bytes": 4122,
+      "sha256": "cbeb9be5ded082ccd6de9093334d1e42557bcd7ddc9ab682d61eb12e0f8a4c10"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/reset_model.py",
+      "bytes": 945,
+      "sha256": "704e17e964a62db4506f73d5c5f6bad733b91dae1b3b8d9596b4148b52c8253b"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/reset_scenarios.json",
+      "bytes": 423714,
+      "sha256": "73f8fa5a344278d3f9665a4932b1de23acfbdcf6b8fc4a546934730a1d4a5b53"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/reset_source/FUNCTION_EVIDENCE.json",
+      "bytes": 4089,
+      "sha256": "c6435ae624ec422a5caec0e0d74a732e36e9615c2c064ef794ec90a7d7db8e8a"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/reset_source/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/reset_source/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/source_inputs.json",
+      "bytes": 1341856,
+      "sha256": "2df516a6365661ae402b03b9970c929e2cf69d646e161e2ec3c32451c85b112b"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/source_scenarios.json",
+      "bytes": 9182128,
+      "sha256": "fb2b1e115f745d9ae3e27b5536dbc0663ceb6bc31cd93fe46f0000ddb5cb84d2"
+    },
+    {
+      "path": "gs-slot4-readiness-20261013/oracle/verify_oracle.py",
+      "bytes": 10358,
+      "sha256": "f7ca8dcb50b372f5f865fa0ed9bdee9e6ec020f6235de60fb03b841b499fa2ae"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/REPORT.md",
+      "bytes": 13738,
+      "sha256": "3316b8b59ab49d48351b2b53a2a4da8637f719f2eba9b01247cceb4e0b8f5e45"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/CONTRACT.json",
+      "bytes": 27900,
+      "sha256": "3aedfc5ea94fe874458f8b98c61de2214acad0fb3e6d31ff3c110d15a390e03b"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/EVIDENCE.json",
+      "bytes": 18635,
+      "sha256": "9b37d96f5bc61dd3208359f256b2f144168147a5956f00fed5605e0a92615a13"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/helper532b2e.asm",
+      "bytes": 16647,
+      "sha256": "60ac0161f2640c2838a4b2ccd5bdc4fb2c9433f0bccfbe504c1688676bbbf41d"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7"
+    },
+    {
+      "path": "gs-slot5-readiness-20261013/asm/slot5.asm",
+      "bytes": 37143,
+      "sha256": "1cc84d2361553d65b58e9b01094f24bb63698f5bcbc42576b68b5db1e464ee1d"
+    },
+    {
+      "path": "gs-slot5-caller-core-candidate-20261013/overlay/docs/gs-slot5-caller-core-20261013/source/oracle/FROZEN_BASE_MANIFEST.json",
+      "bytes": 680,
+      "sha256": "7b512a75f5cc9f665fd44c5d3082fc7b71b88f087ae31fb0dd41d5c09edfed3e"
+    },
+    {
+      "path": "gs-slot5-caller-core-candidate-20261013/overlay/docs/gs-slot5-caller-core-20261013/source/oracle/oracle_model.py",
+      "bytes": 8765,
+      "sha256": "58037d22d59c5fee8cb62ed127f30a42a8403745fc8d7bdc767bdc57d699e7d3"
+    },
+    {
+      "path": "gs-slot5-caller-core-candidate-20261013/overlay/docs/gs-slot5-caller-core-20261013/source/oracle/build_fixtures.py",
+      "bytes": 9496,
+      "sha256": "3fbefd2884b13b149ad29295d18ea42264322c400bff8ad0519ca76348a5ec52"
+    },
+    {
+      "path": "gs-slot5-caller-core-candidate-20261013/overlay/docs/gs-slot5-caller-core-20261013/source/oracle/fixtures.jsonl",
+      "bytes": 1662467,
+      "sha256": "29533ede30cce54c62a302b12ba1556b1d967c0a8d713bd543b6cbac9e28ffba"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/REPORT.md",
+      "bytes": 14688,
+      "sha256": "19e68843c34574898a5bb1c2b0a21abaef4d601b851ff7b63caa44e9fc9baebb"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/CONTRACT.json",
+      "bytes": 13006,
+      "sha256": "0d640496514f1c7bf7cbef8a77ea93cb3656a8a8424ebdb0fab93a57b4365c75"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/EVIDENCE.json",
+      "bytes": 29107,
+      "sha256": "dea52f5ecc6c684831fb02e8ee34ab95a8362e6c68e54088f7f8973b8ceace84"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/helper532e00.asm",
+      "bytes": 15459,
+      "sha256": "a5671fafc8422f9538d1c92a905e20aa7afe4d791d270882a2b6ff5a4119d914"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/owner_packed_getter.asm",
+      "bytes": 713,
+      "sha256": "8e78ea5b9106958913f07402a4feab40a6908211e7a12a021cbee69bf6a952b5"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7"
+    },
+    {
+      "path": "gs-slot6-readiness-20261013/asm/slot6.asm",
+      "bytes": 20201,
+      "sha256": "82ffbb21ab73607db5cd1482331ce0c45a6c7c7e7f41fbc362341bc8e845cac1"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+      "bytes": 3068,
+      "sha256": "c275beaba4b7212ab36b0b9cc60c1176a3743031440a3357f7e3c7a7225ce555"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/FORMAT.md",
+      "bytes": 7457,
+      "sha256": "4de71860a63302765f50638c9b09e26aed895f9e080a04004eeb6bcaafff8dc3"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/PROVENANCE.json",
+      "bytes": 657,
+      "sha256": "a81986f2f602223952303625ba7a7a97f1ffbdd8ceb9e20f3e2a2c2ab234aee9"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/RESET_SPEC.json",
+      "bytes": 10566,
+      "sha256": "b275738488f9a54866d18f376b733177c6b5ff0b92d7dd36f1aa430eef857095"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/SAMPLE.json",
+      "bytes": 94305,
+      "sha256": "690f7401cac16c42fe18f32c04ae3c2ddb7959030019a0b12b0933bebbd99401"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/build_fixtures.py",
+      "bytes": 8186,
+      "sha256": "a0c4c8a53c70968c0673c36911d539d099e6a6cc6bed1b9d6caca3e6b1e5a1a4"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/build_reset_fixtures.py",
+      "bytes": 1918,
+      "sha256": "9b6738fa9d565a12096cebb916f8f6afa94e978f4f468ebeb57e6fe03bfd8b07"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/chained_scenarios.json.gz",
+      "bytes": 4147,
+      "sha256": "f943786069063c840bfb9f4f03acc1f28e18ee12e6e6ac75dc74739a276c1655",
+      "raw_bytes": 128033,
+      "raw_sha256": "a70c1668aa65e4beeff8a8063b9ae33ec52036aafd455150da9f915a26749de7"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/linked_scenarios.json.gz",
+      "bytes": 55044,
+      "sha256": "817f5a130c280f5b7cdd57d9a3073df836a0f1a4956b7e8aa0b3d52bbdebf729",
+      "raw_bytes": 4086945,
+      "raw_sha256": "790768aaf227a1db2e7bd3f3feaa2f390311144eeb3e6ebbe98652de508600ff"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/oracle_model.py",
+      "bytes": 4356,
+      "sha256": "8532ec9df31c8532d13eab9b410dffc893c78943ffffa13952b33b5db55c8e3b"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/reset_model.py",
+      "bytes": 945,
+      "sha256": "704e17e964a62db4506f73d5c5f6bad733b91dae1b3b8d9596b4148b52c8253b"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/reset_scenarios.json.gz",
+      "bytes": 8098,
+      "sha256": "91a9a1399d9c5aa706c4126adcac667a787a06d8e24c9d5f70898165f5e37515",
+      "raw_bytes": 338020,
+      "raw_sha256": "1d3061d5b999787d57a1d2c70e97fd5f2b4f038c9ea5065004589f897bbb0871"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/source_inputs.json.gz",
+      "bytes": 7034,
+      "sha256": "84372a0919c31759387a2364cbad3e518695f80cb9973aeb9a14200b415d4724",
+      "raw_bytes": 562760,
+      "raw_sha256": "93ca4d7b331014e1ad3343ec0c32d4ec415887f890541f15fcd18b9564d03085"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/source_scenarios.json.gz",
+      "bytes": 90362,
+      "sha256": "a987ac1519982c4bbeda2432b292964fdd6e47212b71a8ded4b552ce607fe4e0",
+      "raw_bytes": 7704004,
+      "raw_sha256": "a6ce216871c49072a71a468ab1550fab303b1022b10d85683e7cc0bda3445f3f"
+    },
+    {
+      "path": "gs-slot6-caller-core-candidate-20261013/overlay/docs/gs-slot6-caller-core-20261013/source/oracle/verify_oracle.py",
+      "bytes": 8636,
+      "sha256": "4ff6ee85bc0bf1ca8c956ed6d1461ffdbcac68adab81c2a319780b603be99202"
+    },
+    {
+      "path": "gs-checker-composition-readiness-20261013/REPORT.md",
+      "bytes": 27855,
+      "sha256": "e57a2ec3bc510fda80fd446d1d6fe313fa9e6c5abc0a67481708d758eacb88bc"
+    }
+  ]
+}

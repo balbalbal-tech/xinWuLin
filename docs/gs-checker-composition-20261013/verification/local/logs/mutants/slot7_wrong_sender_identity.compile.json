@@ -1,0 +1,139 @@
+{
+  "route": "Offline Roslyn csc with explicit pinned net8 refs; standard csproj/MSBuild NOT verified.",
+  "formalSameRepository": false,
+  "orchestrator": {
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/reproduce.py",
+    "bytes": 11409,
+    "sha256": "082d60fe8f7e8dc991c1c82ac0ffef0f316b7b8de77aa29f9465522c6f6700a1"
+  },
+  "dependencyManifest": {
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/DEPENDENCIES.json",
+    "bytes": 171287,
+    "sha256": "ea71a5dc1aa955f4f54306eaccb2a91ee815bf111e050a2552e5f4863dc898bf"
+  },
+  "sourceArchive": {
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/SOURCE_ARCHIVE.json",
+    "bytes": 51809,
+    "sha256": "8266f2f8d25b4354e5319b8fac747bb4407c1c0ccda753904672259b8de628b2"
+  },
+  "sdk": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+    "bytes": 68424,
+    "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931"
+  },
+  "compiler": {
+    "path": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+    "bytes": 122880,
+    "sha256": "fc7ffc9a9c6a9b124644fd79011d00c3be95b736f7c857fc610005c19f5d7005"
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+        "exec",
+        "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/sdk/8.0.425/Roslyn/bincore/csc.dll",
+        "/noconfig",
+        "@/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.CheckerComposition.rsp"
+      ],
+      "responseFile": {
+        "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.CheckerComposition.rsp",
+        "bytes": 30048,
+        "sha256": "a375ca5c779fd4989624138b777ac900e05a85869ee5aa4b5bf3a9fa0aa4b743"
+      },
+      "sources": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/logs/mutants/slot7_wrong_sender_identity.cs",
+          "bytes": 6368,
+          "sha256": "126dd472979b1541697ddffeab9d11c77d383f97a657b5f548521627243743f3"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/ImplicitUsings.g.cs",
+          "bytes": 210,
+          "sha256": "d03327e3c06ec253be34ba7bffe66b5d6080e0e2d011e7d364ba1c2a96360076"
+        }
+      ],
+      "references": [
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.AttributePackets.dll",
+          "bytes": 8704,
+          "sha256": "febb4fe03929b8d5264ed035fdc1c03e6c6fd1d890864461f7e887fd367aba34"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.ScalarPairAttributeHelpers.dll",
+          "bytes": 12800,
+          "sha256": "65270a3364f8c5ba003815722c9ef2ca9fda7769b16388cab381b8c80660049c"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.IndexedAttributeHelpers.dll",
+          "bytes": 5632,
+          "sha256": "83b4f4742e3c37959d828b0c5c2850e4af85d403723ea0335b64b21723b281d7"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.InplaceAttributeCallers.dll",
+          "bytes": 10752,
+          "sha256": "f200837d6e62249e64cbc3b63c4d666ae97f345edb5fd81900614370c8ec517d"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.CheckerDrain.dll",
+          "bytes": 6656,
+          "sha256": "c003e9730b3681304169b916f2ea0ed7603c65a1f7606ab441aadcb2bb05f9b3"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot0AttributeCaller.dll",
+          "bytes": 7680,
+          "sha256": "8aa77c90fb917e427890749a1fb3cfe24e456702287f0fede6de40bafb6cfad4"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot9AttributeCaller.dll",
+          "bytes": 4608,
+          "sha256": "312f90d3a4738ff4fe79f9c47bc4dfb7cc2ebeae7ffcb9bf7c4664bf1dbcbe8f"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.CheckerRouting.dll",
+          "bytes": 8704,
+          "sha256": "a790bf3b3369a39967d3a33872628bd40207adf192024fac29048066485bbba1"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.RelationVectorBinding.dll",
+          "bytes": 23040,
+          "sha256": "085e0f864fc20f76406af67b7a65aa8d649917b12cff6c5a9208e063961e0958"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot1AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "ee5771fff0936dcd8b1a0eb209fc2440bdfaa447951e89663b05d78e88747aa4"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot2AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "f64ff645cd993baf9e88832057b1134813ca2a16144e92dbc3321bb07601cf6a"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot3AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot4AttributeCaller.dll",
+          "bytes": 6656,
+          "sha256": "eff1970d7264cbd2dc5db217a8666e205b6acd3ad28512330ae81be64bb28d51"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot5AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "5ad804f0f6f1e3c5d9ce6a2a46ea571c5af2e2293d583dcdf7481ce42b1c095a"
+        },
+        {
+          "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.Slot6AttributeCaller.dll",
+          "bytes": 7168,
+          "sha256": "1dbcddf8df07284dd8315aea23b168e3eb269739dd3985dfdafd636c4cf319ab"
+        }
+      ],
+      "output": {
+        "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/local-build/GsFoundation.CheckerComposition.dll",
+        "bytes": 7680,
+        "sha256": "d19ccb1bc064a9901b9e82669f3e822ccda4bdbcc56e0fbe73eb4a5b3027bb6d"
+      }
+    }
+  ]
+}

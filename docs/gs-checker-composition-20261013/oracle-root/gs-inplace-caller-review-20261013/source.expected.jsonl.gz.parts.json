@@ -1,0 +1,31 @@
+{
+  "schema": "gs-lossless-gzip-parts-v1",
+  "logical_file": "source.expected.jsonl.gz",
+  "packed_bytes": 2758923,
+  "packed_sha256": "1c7a8ede58e95c46afc89bb8f2e0ae71651ef295e5d8dddc6580976b32e7e368",
+  "decoded_bytes": 294664083,
+  "decoded_sha256": "5b1cdf91a4b6b20cc79b242017ef048fe578a2bbcb809a2c94c6b3e6ffbfdf1f",
+  "part_bytes": 786432,
+  "parts": [
+    {
+      "file": "source.expected.jsonl.gz.part000",
+      "bytes": 786432,
+      "sha256": "57c221cc22a38cf5d76e729220cb8ad0e696cd4bb1dc04f83ab4d0acf051d07b"
+    },
+    {
+      "file": "source.expected.jsonl.gz.part001",
+      "bytes": 786432,
+      "sha256": "0158559f2338f5a3837ede5b36de8ecfcef00962661475104b22dd3f8913f15e"
+    },
+    {
+      "file": "source.expected.jsonl.gz.part002",
+      "bytes": 786432,
+      "sha256": "1d046863bab20f4f583b5055e13094eb81c87e691397945c02b673c6d3059747"
+    },
+    {
+      "file": "source.expected.jsonl.gz.part003",
+      "bytes": 399627,
+      "sha256": "49dfe091464eebc99ab6e64fb8912497688a9a8b0c42b28f89f3323cc91e6d59"
+    }
+  ]
+}

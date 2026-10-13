@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "cases": 20016,
+  "calls": 22200,
+  "scope": "Returned values and full448 bytes; no dynamic stores trace claimed for this old helper regression.",
+  "fixture": {
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/portable-repository/docs/gs-checker-composition-20261013/legacy/gs-byte-count-helper-review-20261013/oracle.jsonl.gz",
+    "bytes": 454918,
+    "sha256": "0c93cb4454fdf778a817f32a69c40d5794716cd0683225c993b8509989ae0c10"
+  },
+  "actual": {
+    "path": "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/portable-build/logs/legacy-bytehelper.actual.jsonl.gz",
+    "bytes": 215848,
+    "sha256": "a34b8a3411b466e4e1ec99a65a5131352e7c0237ad3d0ed384ace558490c332b"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "scope": "Complete isolated slot1 caller control/data flow, static evidence only; no implementation, runtime identity mapping or network wiring.",
+  "function": "0x52fc68",
+  "end_exclusive": "0x52ff94",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "normal_domain": {
+    "checker_valid": true,
+    "pending_count": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "physical_pair_capacity": 5,
+    "source_reads": "valid raw NPC/owner storage and safe original lookup boundaries; serial normal returns",
+    "npc_null": "supported early return without touching checker",
+    "corrupt_count": "not accepted as safe append-helper input"
+  },
+  "owner_prelude": {
+    "before_all_attribute_checks": true,
+    "outer_player_flag_call": "0x52fc93 -> 0x4b9eee",
+    "flag_source": "NPC+0x138 DWORD &0x200",
+    "if_nonzero": "0x52fca8 ->0x5ffb94",
+    "nested_flag_recheck": "0x5ffba7 ->0x4b9eee",
+    "nested_owner_index": "NPC+0x13c signed32",
+    "nested_pool_lookup": "0x5ffbd2 ->0x4d4f3c, require0<=index<pool.count, then pointer array lookup; may returnnull",
+    "retained_owner": "only affects check4; no checker.owner/link/owner.NPCIndex gate here"
+  },
+  "ordered_checks": [
+    {
+      "ordinal": 1,
+      "name": "raw_qword_1800",
+      "cache": {
+        "offset": "0xa8",
+        "width": 64,
+        "comparison": "exact64 bits",
+        "read_va": "0x52fcb5"
+      },
+      "source": {
+        "kind": "npc_qword",
+        "offset": "0x1800",
+        "compare_read_va": "0x52fcc0",
+        "emit_reread_va": "0x52fcd0"
+      },
+      "helper": "0x53326c",
+      "selector": "0x0f",
+      "helper_call_va": "0x52fce3",
+      "on_zero_branch": "0x52fcef -> 0x52ff7d",
+      "wire_types": [
+        "0x0a",
+        "0x0e",
+        "0x0f"
+      ],
+      "accept_count": [
+        0,
+        1
+      ]
+    },
+    {
+      "ordinal": 2,
+      "name": "current_hp_raw",
+      "cache": {
+        "offset": "0xb0",
+        "width": 32,
+        "comparison": "exact32 bits",
+        "read_va": "0x52fcf9"
+      },
+      "source": {
+        "kind": "npc_attribute_dword",
+        "index": "0x02",
+        "compare_read_call_va": "0x52fd11",
+        "emit_reread_call_va": "0x52fd31"
+      },
+      "helper": "0x531ff6",
+      "selector": "0x13",
+      "helper_call_va": "0x52fd44",
+      "on_zero_branch": "0x52fd50 -> 0x52ff80",
+      "wire_types": [
+        "0x12",
+        "0x13"
+      ],
+      "accept_count": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "ordinal": 3,
+      "name": "current_mana_raw",
+      "cache": {
+        "offset": "0xb4",
+        "width": 32,
+        "comparison": "exact32 bits",
+        "read_va": "0x52fd5a"
+      },
+      "source": {
+        "kind": "npc_attribute_dword",
+        "index": "0x0f",
+        "compare_read_call_va": "0x52fd72",
+        "emit_reread_call_va": "0x52fd92"
+      },
+      "helper": "0x531ff6",
+      "selector": "0x17",
+      "helper_call_va": "0x52fda5",
+      "on_zero_branch": "0x52fdb1 -> 0x52ff83",
+      "wire_types": [
+        "0x16",
+        "0x17"
+      ],
+      "accept_count": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "ordinal": 4,
+      "name": "owner_raw_87180",
+      "guard": "retained resolved NPC owner != null; false skips only this check",
+      "cache": {
+        "offset": "0xb8",
+        "width": 32,
+        "comparison": "exact32 bits",
+        "read_va": "0x52fdc2"
+      },
+      "source": {
+        "kind": "retained_owner_dword",
+        "offset": "0x87180",
+        "compare_read_va": "0x52fdcc",
+        "emit_reread_va": "0x52fdda"
+      },
+      "helper": "0x531ff6",
+      "selector": "0x1a",
+      "helper_call_va": "0x52fdec",
+      "on_zero_branch": "0x52fdf8 -> 0x52ff86",
+      "wire_types": [
+        "0x1a"
+      ],
+      "accept_count": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "ordinal": 5,
+      "name": "quantized_attr4_attr3",
+      "cache": {
+        "offsets": [
+          "0xbc",
+          "0xbd"
+        ],
+        "widths": [
+          8,
+          8
+        ],
+        "comparison": "signext8(bc)==q4 then (only if equal) signext8(bd)==q3",
+        "read_vas": [
+          "0x52fe70",
+          "0x52fe83"
+        ]
+      },
+      "source": {
+        "kind": "two_ordered_single_attribute_reads",
+        "indices": [
+          "0x04",
+          "0x03"
+        ],
+        "read_call_vas": [
+          "0x52fe10",
+          "0x52fe47"
+        ],
+        "rereads_on_difference": false,
+        "q": "trunc_toward_zero(sign32((raw32+11999) mod2^32)/12000)",
+        "pack": "((q4<<8)+q3) mod2^32; addition, not bitwise OR"
+      },
+      "helper": "0x531ff6",
+      "selector": "0x1b",
+      "helper_call_va": "0x52fea9",
+      "on_zero_branch": "0x52feb5 -> 0x52ff89",
+      "wire_types": [
+        "0x1b"
+      ],
+      "accept_count": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "ordinal": 6,
+      "name": "attribute17_word_cache",
+      "cache": {
+        "offset": "0xbe",
+        "width": 16,
+        "comparison": "signext16(cache) compared to full32 getter bits",
+        "read_va": "0x52febf",
+        "signext_va": "0x52fec6"
+      },
+      "source": {
+        "kind": "npc_attribute_dword",
+        "index": "0x17",
+        "compare_read_call_va": "0x52fedb",
+        "emit_reread_call_va": "0x52fefb"
+      },
+      "helper": "0x531ff6",
+      "selector": "0x40",
+      "helper_call_va": "0x52ff0e",
+      "on_zero_branch": "0x52ff1a -> 0x52ff8c",
+      "wire_types": [
+        "0x40"
+      ],
+      "accept_count": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "ordinal": 7,
+      "name": "attribute44_word_cache",
+      "cache": {
+        "offset": "0xc0",
+        "width": 16,
+        "comparison": "signext16(cache) compared to full32 getter bits",
+        "read_va": "0x52ff20",
+        "signext_va": "0x52ff27"
+      },
+      "source": {
+        "kind": "npc_attribute_dword",
+        "index": "0x44",
+        "compare_read_call_va": "0x52ff3c",
+        "emit_reread_call_va": "0x52ff5c"
+      },
+      "helper": "0x531ff6",
+      "selector": "0x41",
+      "helper_call_va": "0x52ff6f",
+      "on_zero_branch": "no conditional branch after helper test/sete; unconditional jump0x52ff7b to exit",
+      "wire_types": [
+        "0x41"
+      ],
+      "accept_count": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "capacity_policy": "Caller reads first value and conditional second value before helper capacity check. No caller-level count early gate. Helper0 aborts remaining checks except finalcheck has no later work. No undo of successful earlier writes.",
+  "return_contract": "No normalized slot-level result; no common final EAX assignment. Treat externally as void normal completion. Do not reinterpret residual register as helper success.",
+  "excluded": [
+    "slot advancement",
+    "pending clear",
+    "packet building/sending",
+    "ACK/retry/timer",
+    "owner or source identity integration with NEW/Host/jian2Code",
+    "business enum/value-domain invention"
+  ],
+  "repeat_conditions": {
+    "word_cached_checks": "stable getter only deduplicates after append when raw32 == bits32(signext16(low16(raw32)))",
+    "combined1b": "stable q4,q3 only deduplicate after append iff -128<=q4<=127 AND 0<=q3<=127; negative q3 borrow must not be normalized away",
+    "qword": "only high16 bits change still emits same lower48 payload once while caching full64",
+    "owner1a": "only high16 bits change may emit same low16 payload once while caching full32"
+  }
+}

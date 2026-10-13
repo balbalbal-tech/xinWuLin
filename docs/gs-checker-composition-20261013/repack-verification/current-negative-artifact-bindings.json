@@ -1,0 +1,1434 @@
+[
+  {
+    "group": "mutants",
+    "file": "RESULT.json",
+    "bytes": 12360,
+    "sha256": "f530f5436466582e619ac5555d901b1abec76bfe3744d2a0a8d51f692df566b3",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/RESULT.json",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.actual.jsonl.gz",
+    "bytes": 62622,
+    "sha256": "cbb6242f17206717bb84b4c92fc6ab536f9a936577d556e63f9e3828eff9eb14",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/advance_before_direct88.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.comparison.json",
+    "bytes": 670,
+    "sha256": "f09be1c1c0df2be0ce9f1d5974323f9a4b439ba07ab4eacebdfe03f42d796fbb",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/advance_before_direct88.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.compile.json",
+    "bytes": 6489,
+    "sha256": "fe93b0e81fff74a20a812feac9487361058da2f3805aaabd1140d1faa7b30c72",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/advance_before_direct88.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.cs",
+    "bytes": 6452,
+    "sha256": "9bdabcc88d0a15c874a052d9009ad8aa7ce61254fb8754b7da392a06f7f244c0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/advance_before_direct88.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.dll",
+    "bytes": 8192,
+    "sha256": "9461f7d438cbec9901bac78637a4b23d4f811445458d9fcd803fce4f19fcb6e7",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/advance_before_direct88.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.actual.jsonl.gz",
+    "bytes": 58171,
+    "sha256": "d6f11a09fcf5a14aa38eacff4295d49f487ef0c76e6601836954aa2e3a5ad7a5",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/deferred_full448_copyback.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.comparison.json",
+    "bytes": 673,
+    "sha256": "3ed8df0ed8918af01d8be5b91313afb19aa380daffe4a2181b95f84b3946ea93",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/deferred_full448_copyback.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.compile.json",
+    "bytes": 6491,
+    "sha256": "5c6e46aa4c6c1f0269056767b5835321372a957c509a6f8d0c30cc4bfaf93f24",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/deferred_full448_copyback.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.cs",
+    "bytes": 6458,
+    "sha256": "1fe2c96ee6ab0bc0beb40afe1ebf9d13ab485d806777edefc0a23241d9987f1d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/deferred_full448_copyback.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.dll",
+    "bytes": 8192,
+    "sha256": "a3391aa9dc703452e3f5d6fb19b795142641e9e92bca56088fc89667949cd396",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/deferred_full448_copyback.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.actual.jsonl.gz",
+    "bytes": 20453,
+    "sha256": "874ba0f6c502c530728d00f62f1ffffdcfd5b724f5bf752d6d4028e0f10d7c01",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/full_reset_clears_arena.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.comparison.json",
+    "bytes": 679,
+    "sha256": "2bfb827e531044d6bf6544fae2a9ca7feb5e483a5b832087e6943af9e91b22b5",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/full_reset_clears_arena.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.compile.json",
+    "bytes": 6489,
+    "sha256": "dd9c4361f3ce3e3e6022141daf984d79352def49bf47ee1c7eb08e25b49e3875",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/full_reset_clears_arena.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.cs",
+    "bytes": 6508,
+    "sha256": "197c373ee47bcb32dee4cdd540efed0b858ab9ab5717379f284fb110b9b7d5bf",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/full_reset_clears_arena.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.dll",
+    "bytes": 8192,
+    "sha256": "fc865b4530ca3763fc9b8978cd6db5da41245a6804cdbb7825ed83aeadf71b1f",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/full_reset_clears_arena.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.actual.jsonl.gz",
+    "bytes": 22945,
+    "sha256": "ca393407cf99a2a6bce3cb38e526909d4c55b388d787d787f74eb4017f7e78fc",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/full_reset_noop.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.comparison.json",
+    "bytes": 673,
+    "sha256": "ae8ea61f942c2d41d28c8af7ad249d8f5670f29f2b1759455b3d8489869b1471",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/full_reset_noop.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.compile.json",
+    "bytes": 6481,
+    "sha256": "cc25581e450a3085d02c272110f9a5d3db21635dd20aeac5e067b85ec0e539f5",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/full_reset_noop.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.cs",
+    "bytes": 6288,
+    "sha256": "c7c72c4a1eae8bbfb9dcb41b50ae426e46a959ca0a621a834fdb6521f6dc6ba2",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/full_reset_noop.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.dll",
+    "bytes": 7680,
+    "sha256": "f625ec4c891f6ce107d67e40ea1d47dd641f5fd6dc353471853a896f6a32d9bd",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/full_reset_noop.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.actual.jsonl.gz",
+    "bytes": 91483,
+    "sha256": "54e6d5380bf440c8368be6ede46535a09af8eec40a14319ca3d8833dfd228124",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/notify_noop.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.comparison.json",
+    "bytes": 666,
+    "sha256": "43ec0e19493eae5833a4d1b654e171c44e5b7a720319e5c752d532e1e1c51827",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/notify_noop.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.compile.json",
+    "bytes": 6477,
+    "sha256": "a96c9088e70ddce74956d454069eeb79f2cf67ae0324f7dffd11e9a6f9c0ca0a",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/notify_noop.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.cs",
+    "bytes": 6296,
+    "sha256": "fe3c5324eaedd226a7c2ab0bb4639a4e9fe691582695e8a9a323a92ec6162fce",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/notify_noop.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.dll",
+    "bytes": 7680,
+    "sha256": "64739509002c3b52f3ddba6e8d7014d0be2ac44a7c8afe77f2196afc759bd7b0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/notify_noop.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe0.expected.jsonl.gz",
+    "bytes": 57745,
+    "sha256": "279bdc55db45e639e1fb00eaa70268ee2fb6dff7ed4a2d520b5b1f5aa0e836cf",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe0.expected.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe0.inputs.jsonl.gz",
+    "bytes": 1252,
+    "sha256": "2aeb09a7755526194a3a1264823500333d2e86b89ac7228a76daf005121bacde",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe0.inputs.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe1.expected.jsonl.gz",
+    "bytes": 94387,
+    "sha256": "d18edebf47bbba8e93584368268ad5c7f03fc2acc01989b199efc8ee5c91bd84",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe1.expected.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe1.inputs.jsonl.gz",
+    "bytes": 1314,
+    "sha256": "b88a253a4d51d22a52e8ccb0c36b71719eb5ff5dc18eb568daa7fdb0f6bb21f7",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe1.inputs.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe2.expected.jsonl.gz",
+    "bytes": 22199,
+    "sha256": "41dd3b5243021adee419ab46471c64c08250582bc547df35d53c3ea1d29a593e",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe2.expected.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe2.inputs.jsonl.gz",
+    "bytes": 1281,
+    "sha256": "b30d6c13cd102b5f0310950b79ed6b8c870d03b5231412e691cbeff92b7393aa",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe2.inputs.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe3.expected.jsonl.gz",
+    "bytes": 2111,
+    "sha256": "6204b4b3c388bb17c2628811f2f8785fc681c06f7562e965895843c17460652d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe3.expected.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe3.inputs.jsonl.gz",
+    "bytes": 1074,
+    "sha256": "17aa99d7082ed477f70f82c757c56dd93abcb99d2106c64b3d8853bae5b24003",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe3.inputs.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe4.expected.jsonl.gz",
+    "bytes": 29116,
+    "sha256": "470b9576f1f7368da424492bcb6f968a10c01a6d26e03967f9d8a6286b3e3ca2",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe4.expected.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "probe4.inputs.jsonl.gz",
+    "bytes": 1139,
+    "sha256": "ce413a6d779d14ca0e9efa732ed1a821ea2400e03fc5ab52d6f692e7ade5005a",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/probe4.inputs.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.actual.jsonl.gz",
+    "bytes": 29633,
+    "sha256": "6a768547ab3a76a521ae045c45f8f0491b530f9d35a1a3904c386aa50b4ad792",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/relation_state_not_shared.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.comparison.json",
+    "bytes": 383,
+    "sha256": "fcac9e277b0112f047425ded2612f87a7c020eca731c6ba8de8df2fedee02ee7",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/relation_state_not_shared.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.compile.json",
+    "bytes": 6491,
+    "sha256": "a90f37b5478576f1feff5fc18a82d907436041ffbd73f7498823fb99eea6889b",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/relation_state_not_shared.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.cs",
+    "bytes": 6572,
+    "sha256": "b64adfe18a36e8f8ef7e40305500b4df60f6e95aed398e647e7236a4707021a4",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/relation_state_not_shared.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.dll",
+    "bytes": 8704,
+    "sha256": "9856d765781636651b91b0c8041e2bfb426c1f7566aba3068469ba6013d62de0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/relation_state_not_shared.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.actual.jsonl.gz",
+    "bytes": 50763,
+    "sha256": "53973769fa5a9d20864a93b99d956fc7acd413a79574e207100ef0093f79ed4a",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot0_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "ddb20201c9302c9ff294b58756720bb705e82aaca79376b76a3d522099f4bceb",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot0_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "8549426c7049f202be9ba6af52ce1bfea159960182cbb469f6518c37ef2fd44e",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot0_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.cs",
+    "bytes": 6281,
+    "sha256": "37b4e48203599b8a37a48f824bcc3638fea56fa393c7896e4c69c5b6d8bff5cc",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot0_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.dll",
+    "bytes": 7680,
+    "sha256": "c67376631dd3fc898639151475f038896411408e11ea8a5d1dc28267b67e81c4",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot0_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.actual.jsonl.gz",
+    "bytes": 54296,
+    "sha256": "d58e0413c778ef6c278a9136c853b292390e67930336ce0f13f094915d0c7372",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot1_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "f8bb93a6bfaae04f97c7ea7656200a14d4a7c04c9a3b7039aeef9139e86706f9",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot1_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "8b24f7c817cc3f8bdefb38fdc01435602ece1282dba23d09169d471c69986450",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot1_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.cs",
+    "bytes": 6278,
+    "sha256": "63f040595d3cec11d71be3ae086b54022c96e0524332a60a387fca6f0dcf0c60",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot1_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.dll",
+    "bytes": 7680,
+    "sha256": "fe5ade5a74ec1765253397ac6e874545ed14dd2f588b0e50a11a04ec3ff1a903",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot1_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.actual.jsonl.gz",
+    "bytes": 53736,
+    "sha256": "692b1a43488d55a88135f0d244fc2525c140541d0aca445edbe75cb0377cc6ab",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot2_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "5852458197b5c9f6c64643b7001ecfd5cddb76413fe48f6120e7d3b3eb72335c",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot2_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "493ad93a5e9fbc6cf00dd5868697851ee2821daa99bb1eca94f25cfd2f4b4482",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot2_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.cs",
+    "bytes": 6278,
+    "sha256": "ed5542f5133b9624de9f2336a5c6ec1089230645f87e420b361cf1cd635a1d09",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot2_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.dll",
+    "bytes": 7680,
+    "sha256": "4b503f420480332f0eecc1b8bea284699220331ad038a543f9768b9f51ebd586",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot2_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.actual.jsonl.gz",
+    "bytes": 54631,
+    "sha256": "333fc51196c08b2b05a662b10cfca100b1e9692a57809b9b398bb88f78d03ca1",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot3_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "85265bd33ce5ea3518dcd6445987d23537b29444e2ae00496eba9013408de111",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot3_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "736ebd2ec709b939d6d209d984405eb311a08e4b3d347ee89846958749dda818",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot3_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.cs",
+    "bytes": 6278,
+    "sha256": "f4ba81b4bf8e158b2b4209fc29fc9bf2046bd2c35f25a60caa11a041725b59fb",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot3_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.dll",
+    "bytes": 7680,
+    "sha256": "16f6a8ab5342e9d72d00de00b2f687e65c5f493f7117dc24be753221f70c7fae",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot3_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.actual.jsonl.gz",
+    "bytes": 54350,
+    "sha256": "2ccdbbb4584642b8c8b2fbce959e1b6af4d7a2d654c8eeac5625288374bd68c4",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot4_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "9dd8d0b054866432744e65d9ab71e034b2c6858ff3f9db53b005b20415be8d1c",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot4_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "a8a8270466d86fe180aa0e3ab7ba3bb7ea5c4dd62931b683c6b00eb4ccdbed17",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot4_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.cs",
+    "bytes": 6278,
+    "sha256": "0a2a9f8c3118dee8767badfbe9b471218732239946ac12e4e59e61218a13bebb",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot4_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.dll",
+    "bytes": 7680,
+    "sha256": "a64213ec4fa057b45925e378df034f54b12fe539aacd7b079ad60e705147f7d5",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot4_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.actual.jsonl.gz",
+    "bytes": 52292,
+    "sha256": "40d170edbc8c9afc89384067e23b78db2ce50f1dc39a10eaf1c1e66ad156d8b9",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot5_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "1a0f4fb0b9137a76732c1e980516e0adb5d9289b8e06019c71dd91b533381666",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot5_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "aae21be3d912143dc50200cbad82202907bc233948b03c62f4ce811e0744b45f",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot5_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.cs",
+    "bytes": 6278,
+    "sha256": "376cc73b78f3cec7ead9161329a71c6bae9eee9d32c352e95c15447a3b42ee83",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot5_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.dll",
+    "bytes": 7680,
+    "sha256": "dfff030186475018548572e103a38efef483e6c920ef332176fe93602db29628",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot5_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.actual.jsonl.gz",
+    "bytes": 54022,
+    "sha256": "5073f98a24a3d1a7cc2f611874203186353da14628e5bd6b78a487b7899b2351",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot6_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "7e6201408921e4e1c8d03f9d076bd3919656a0bc7b4d87219cd0333948f0257f",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot6_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "392b6f1a0b82b07c78be53dbe9b6df286ece82b0e3fb58c510b95cb91544da11",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot6_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.cs",
+    "bytes": 6278,
+    "sha256": "092b5579d12740de765cdad82e4f4436a5a19b758cec610ac5812b80df9fffb5",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot6_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.dll",
+    "bytes": 7680,
+    "sha256": "7eea09f03f934b5b2873ba264db8d2dbb1ce48fcb9840001cc1792f1cfb72f68",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot6_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.actual.jsonl.gz",
+    "bytes": 58394,
+    "sha256": "0f4965ea1e19ec4a3d15c61f1338c40209ae6e5f7710d55265204b7565ffc0b9",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_captured_singleton_sender.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.comparison.json",
+    "bytes": 343,
+    "sha256": "c245acdd34743e4574d63ed775cf21db7538caf41c90bea31e750d5c9c27b729",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_captured_singleton_sender.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.compile.json",
+    "bytes": 6497,
+    "sha256": "b83ad1b2a1233bfb7537f2402a3a5bc2803e156238db52de913f8ddf001798b3",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_captured_singleton_sender.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.cs",
+    "bytes": 6333,
+    "sha256": "e4426e5fe159f4e77fc9dbd7c2f3d7f585216783eb9b1901fd12616cebe78210",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_captured_singleton_sender.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.dll",
+    "bytes": 7680,
+    "sha256": "94446fe465b102a8f76ae4a3b7a15fd1a97fdff46479c1af60279240cee75c07",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_captured_singleton_sender.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.actual.jsonl.gz",
+    "bytes": 50076,
+    "sha256": "d0c282b4da1a984592cdd52a1446d9ba003f7e57d136fe13020ea71c7e4c8171",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "797b29578521715b4dad207c753101451ec9e6cfa15a261df0176a939b0ef7af",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "c17a21ca0a757ce39bf1fe4d9991b5ee5c08ab621be896771369579278c902e0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.cs",
+    "bytes": 6261,
+    "sha256": "2b7afd503d16d82d57f83d2fcaeee7805ea2553d69dbac4d183aeeb09c850622",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.dll",
+    "bytes": 7680,
+    "sha256": "ea63e842105ecea5e8d44cf28d43b88f795b6bf714da5d27ddae75bc49316a91",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.actual.jsonl.gz",
+    "bytes": 58465,
+    "sha256": "6b6142aaca1255921fb90cee6ddd0e5ee5511d29fc98be5d46cc90ee27e41eb0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_no_boundary_send.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.comparison.json",
+    "bytes": 334,
+    "sha256": "0db16cb682029c3a7c80117abc982cc2f5f5d935a6f84009f213711352c3e014",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_no_boundary_send.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.compile.json",
+    "bytes": 6488,
+    "sha256": "25d0d9a33ea1a3a53970573c6f00cb950498d9af659297449e586efd3b5b8fb0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_no_boundary_send.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.cs",
+    "bytes": 6293,
+    "sha256": "e5c8c2949831fbbce0fab4028a00df9026f0c4a4d93a417149f16dc53619f5b1",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_no_boundary_send.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.dll",
+    "bytes": 7680,
+    "sha256": "cf1c265086cdfa2ce6df2cb325bc3ca5bb2b16723976e495e56ea48b41118ddd",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_no_boundary_send.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.actual.jsonl.gz",
+    "bytes": 58615,
+    "sha256": "5e8e0951f8b31fc8191435be9ef608382e794e21df4f47988c2eb3e87e9988d3",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_wrong_sender_identity.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.comparison.json",
+    "bytes": 381,
+    "sha256": "8165901b4f5b0a1feb08d19315cafc89d5ab4f4896e5c14f5860fe71c07a9312",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_wrong_sender_identity.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.compile.json",
+    "bytes": 6493,
+    "sha256": "7d19902dfdc046b4091a53076b10a3ae47faf1a7d593094f242c0f38a73c1b1d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot7_wrong_sender_identity.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.cs",
+    "bytes": 6368,
+    "sha256": "126dd472979b1541697ddffeab9d11c77d383f97a657b5f548521627243743f3",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_wrong_sender_identity.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.dll",
+    "bytes": 7680,
+    "sha256": "d19ccb1bc064a9901b9e82669f3e822ccda4bdbcc56e0fbe73eb4a5b3027bb6d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot7_wrong_sender_identity.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.actual.jsonl.gz",
+    "bytes": 1506,
+    "sha256": "d14b6a63e4c35f5dcfb6ff51c219a691638589e7b3c662a7856e756a2a0b5f18",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot8_drops_pending.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.comparison.json",
+    "bytes": 335,
+    "sha256": "d6a21782b61f6011dab7df5dd8867e490976514e089776f4a29c29e1bbe95256",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot8_drops_pending.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.compile.json",
+    "bytes": 6485,
+    "sha256": "3bbe777fae4ab778bf12792c674fd176e55cf071c667c2a94aa9504613a09583",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot8_drops_pending.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.cs",
+    "bytes": 6388,
+    "sha256": "c549774d7e78b9cdd9aad96404554794ae11209d5fe10056596b7af84b399276",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot8_drops_pending.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.dll",
+    "bytes": 7680,
+    "sha256": "46797303f165b92f2123687dc883dee2cc3fe436d9630a0d075eabfd9c80e9d3",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot8_drops_pending.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.actual.jsonl.gz",
+    "bytes": 54484,
+    "sha256": "6faac67de51bfd3708349478c1e86ca2fe93499f7534aca406f20f9628e2c4db",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot9_empty.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.comparison.json",
+    "bytes": 322,
+    "sha256": "3d3ac264f871c2eab700e405e042a831915dc42e8fbd957275d760e1d45fe909",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot9_empty.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.compile.json",
+    "bytes": 6477,
+    "sha256": "5107beb236dd84c8fe6ca323cd13afb63a138f0f48fbc902ebc0ab32d161ebfe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutants/slot9_empty.compile.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.cs",
+    "bytes": 6320,
+    "sha256": "bd98bd0f7d6c24491e68a5f6c8ff0287e604bc823879154d862905355bb152f4",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot9_empty.cs",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.dll",
+    "bytes": 7680,
+    "sha256": "ed0907e0f4ccd03276c627d2897a1bb7ef231334bfeb12b2c319e904e9402290",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/local/logs/mutants/slot9_empty.dll",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "failclosed",
+    "file": "RESULT.json",
+    "bytes": 2528,
+    "sha256": "08b1337e3cccac2bc89fdc040f6b334b6a2a2074f47fcaa8a18d35e6a29db0dd",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed/RESULT.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "altered.actual.jsonl.gz",
+    "bytes": 1167028,
+    "sha256": "dbb66e85efc5fe2420817441e1ef25cd1cf86da530add294cf5ac185294993d0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed/altered.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "failclosed",
+    "file": "altered_actual.comparison.json",
+    "bytes": 710,
+    "sha256": "fd25a8675138ef200e730365569f0d34d97d7159b4724279094a2a3f27a9bd3b",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed/altered_actual.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "healthy.actual.jsonl.gz",
+    "bytes": 1167004,
+    "sha256": "709635d9d7371fae48c635e60bccc60d4c96742d0fc563d24134d031f415b54f",
+    "storedEvidence": "docs/gs-checker-composition-20261013/verification/portable/logs/source.actual.jsonl.gz",
+    "decodeStoredGzip": false
+  },
+  {
+    "group": "failclosed",
+    "file": "healthy_actual_copy.comparison.json",
+    "bytes": 490,
+    "sha256": "f83833338a2ecf841c11230e529c80f466bc932137996bf7eab256c8e8467ea6",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed/healthy_actual_copy.comparison.json.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "altered_actual.log",
+    "bytes": 700,
+    "sha256": "63b01a7a543466df8c8b9081350fe51773381d27b270826adea3be718977a5b3",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/altered_actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "corrupt_real_input.harness.log",
+    "bytes": 148,
+    "sha256": "33cbf5b590125e0c81a930006dd9bbc745ac3f9b6f47da1f102bb7e245529f9d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/corrupt_real_input.harness.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "corrupt_real_input.preflight.log",
+    "bytes": 550,
+    "sha256": "982abcdfed1afd6838b79d7fbec7103c15da51cbf7b6385fbfea36989ca94cff",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/corrupt_real_input.preflight.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "empty_real_input.harness.log",
+    "bytes": 148,
+    "sha256": "33cbf5b590125e0c81a930006dd9bbc745ac3f9b6f47da1f102bb7e245529f9d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/empty_real_input.harness.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "empty_real_input.preflight.log",
+    "bytes": 559,
+    "sha256": "f1c5eec6977ded537c8faf2786d0945ba74edecfa27efccef3fa05f1ccb207c1",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/empty_real_input.preflight.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "healthy_actual_copy.log",
+    "bytes": 476,
+    "sha256": "f05c7f7cce3c20e7d0667e19c6b1846d40af6495b69b5f752472d7f371e63cba",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/healthy_actual_copy.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "missing_real_expected.preflight.log",
+    "bytes": 1125,
+    "sha256": "d9a2c8336709eb1d7297bba4b55cbdda08ee8720a6201ccf93eaa2933d79f64e",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/missing_real_expected.preflight.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "missing_real_input.harness.log",
+    "bytes": 1167,
+    "sha256": "1ffd854283db55ec6aa14ad4161f28a8f209ae78fda0f0699dcf1c5009d43f80",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/missing_real_input.harness.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "missing_real_input.preflight.log",
+    "bytes": 757,
+    "sha256": "7b479036fa24ec25a2d7504b7ecae926aec504abbb8be7eb1a7618b69231212b",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/missing_real_input.preflight.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "failclosed",
+    "file": "truncated_real_expected.preflight.log",
+    "bytes": 1177,
+    "sha256": "79bafed34884dbda73d7b7ab1e1a06769517584e9490bbccc05a96f1e091486f",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-failclosed-logs/truncated_real_expected.preflight.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/advance_before_direct88.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/advance_before_direct88.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "advance_before_direct88.rsp",
+    "bytes": 29522,
+    "sha256": "b3c7d9c2b2688998db8e0024cd7b9d35cae6b17a4bdba6069f3b6e7aeb27c52c",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/advance_before_direct88.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/deferred_full448_copyback.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/deferred_full448_copyback.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "deferred_full448_copyback.rsp",
+    "bytes": 29524,
+    "sha256": "74d51c3a155e9527f2494a8afa4e8aea3348517522b1e9929b897dd41a177ef0",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/deferred_full448_copyback.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/full_reset_clears_arena.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/full_reset_clears_arena.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_clears_arena.rsp",
+    "bytes": 29522,
+    "sha256": "a101078b4e43b8fac94c4a78c5c53119f886f0ae7998fe7ee160607e2e641f42",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/full_reset_clears_arena.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/full_reset_noop.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/full_reset_noop.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "full_reset_noop.rsp",
+    "bytes": 29514,
+    "sha256": "0da44903c87b4d3174d5d138430d636562dda9fa186c3d1151bbd79065fe5523",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/full_reset_noop.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/notify_noop.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/notify_noop.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "notify_noop.rsp",
+    "bytes": 29510,
+    "sha256": "f264df2dcd2224033f3a6c424e17261df4f7b3f55c814259052513f94e499d8d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/notify_noop.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/relation_state_not_shared.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/relation_state_not_shared.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "relation_state_not_shared.rsp",
+    "bytes": 29524,
+    "sha256": "06e2ba9c7879993a219a5864fe7656c450cdb2cf1bde61787192539a0b5a0a49",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/relation_state_not_shared.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "restore.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/restore.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot0_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot0_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot0_empty.rsp",
+    "bytes": 29510,
+    "sha256": "6f3de63e73d9b5b50cc319ea13be556b56e4b0a3c82f9a4807124f0f23938902",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot0_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot1_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot1_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot1_empty.rsp",
+    "bytes": 29510,
+    "sha256": "a74360a4a02e1cb1d929799484f3a7a7387f34b4ac27d590dafcaa2b36b2f9b4",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot1_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot2_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot2_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot2_empty.rsp",
+    "bytes": 29510,
+    "sha256": "a27e8b27c19f833abec9aa5ee8a3796638d74bcd39da87860814f2c0fcebf9fd",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot2_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot3_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot3_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot3_empty.rsp",
+    "bytes": 29510,
+    "sha256": "d4045427a21c71dad14520fcf6599a22268ee1bca6fe69cc399624a073e42acb",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot3_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot4_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot4_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot4_empty.rsp",
+    "bytes": 29510,
+    "sha256": "d6b5ebbf3a5a818085fea668f90761b2e64ce4ad2faf522b06a2a45634977854",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot4_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot5_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot5_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot5_empty.rsp",
+    "bytes": 29510,
+    "sha256": "866f1ddcb86dec5b5f23f8e15e0904d50f2d3adbeea6f34ec3c54d437a77e456",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot5_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot6_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot6_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot6_empty.rsp",
+    "bytes": 29510,
+    "sha256": "eb42604187df53cce83cf6c90dd79302c082d2f14c7d9ae5126fea40b3070d82",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot6_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_captured_singleton_sender.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_captured_singleton_sender.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_captured_singleton_sender.rsp",
+    "bytes": 29530,
+    "sha256": "d51d7d738d2942bfee175205ef4f3a505cd18fb70dab982b8b986d568755f615",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_captured_singleton_sender.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_empty.rsp",
+    "bytes": 29510,
+    "sha256": "cb9a9c2b639ba82ad09752f0b27f223d9df1e54b2951697b3e2117b0c3d9cae8",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_empty.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_no_boundary_send.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_no_boundary_send.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_no_boundary_send.rsp",
+    "bytes": 29521,
+    "sha256": "cec4ef2fb7cd6b93006d79b6e8071dda33747b73def8579f0b53aa0193b14f93",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_no_boundary_send.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_wrong_sender_identity.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_wrong_sender_identity.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot7_wrong_sender_identity.rsp",
+    "bytes": 29526,
+    "sha256": "089ed8aa19199defdcc8c3d4a1a8ff7cc937a009d31fef06be42c7de7420cd2d",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot7_wrong_sender_identity.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot8_drops_pending.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot8_drops_pending.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot8_drops_pending.rsp",
+    "bytes": 29518,
+    "sha256": "d1542530dd71fad0e269c2dcab43edc5e8c342cf9538dd2db104d4fa2fbbb620",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot8_drops_pending.rsp.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.actual.log",
+    "bytes": 80,
+    "sha256": "1057466d1308c54e6435fb5cd4d0d196d8ecd6e43c367d28890143d938cea677",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot9_empty.actual.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.compile.log",
+    "bytes": 165,
+    "sha256": "f315431ca7f95cc95b2aef26d9db545a048d838b9af99dd063b8b12748c21efe",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot9_empty.compile.log.gz",
+    "decodeStoredGzip": true
+  },
+  {
+    "group": "mutants",
+    "file": "slot9_empty.rsp",
+    "bytes": 29510,
+    "sha256": "6f2dc0d813a30b156bd852ed6c88a42b450b706aedf5644d5a82cd34b5add234",
+    "storedEvidence": "docs/gs-checker-composition-20261013/repack-verification/current-mutant-command-logs/slot9_empty.rsp.gz",
+    "decodeStoredGzip": true
+  }
+]

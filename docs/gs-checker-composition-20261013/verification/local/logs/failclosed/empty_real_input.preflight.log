@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/reproduce.py", line 23, in <module>
+    p=P/'oracle-root'/d['path'];assert p.stat().st_size==d['bytes'] and sha(p)==d['sha256'],f'source freeze changed: {p}'
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: source freeze changed: /workspace/scratch/82170c2f696a/gs-checker-composition-candidate-20261013/overlay/docs/gs-checker-composition-20261013/oracle-root/gs-checker-composition-oracle-20261013/instrumentation.inputs.jsonl.gz

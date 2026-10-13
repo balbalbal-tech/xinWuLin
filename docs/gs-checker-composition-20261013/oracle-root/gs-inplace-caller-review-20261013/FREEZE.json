@@ -1,0 +1,67 @@
+{
+  "frozen_at_utc": "2026-10-13T19:34:50.321186+00:00",
+  "production_read_before_freeze": true,
+  "revision": 2,
+  "revision_reason": "Independent source-model self-audit moved 12 generated null-owner linked sequences to NEW file and omitted 1 reset extension that consumed an old POISON marker. No production result or actual was read to revise expectations; v1 freeze is retained.",
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "source_proof": {
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "asm_instructions": 4047,
+    "asm_bytes": 17011,
+    "oracle_models_verified_against_original_freezes": 6
+  },
+  "files": [
+    {
+      "path": "source.inputs.jsonl.gz",
+      "bytes": 235456,
+      "sha256": "12ef55e3fbc7fa8c4b58415894775bfbe3e7649ddd3f91c43fe54fd88d14ca6d",
+      "raw_bytes": 24778057,
+      "raw_sha256": "c0ebe6c5386d4bb235c5faeec98287a9bd47688f19afef876ae38d014fa36aea",
+      "rows": 8810
+    },
+    {
+      "path": "source.expected.jsonl.gz",
+      "bytes": 2758923,
+      "sha256": "1c7a8ede58e95c46afc89bb8f2e0ae71651ef295e5d8dddc6580976b32e7e368",
+      "raw_bytes": 294664083,
+      "raw_sha256": "5b1cdf91a4b6b20cc79b242017ef048fe578a2bbcb809a2c94c6b3e6ffbfdf1f",
+      "rows": 8810
+    },
+    {
+      "path": "new_guards.inputs.jsonl.gz",
+      "bytes": 219848,
+      "sha256": "02ba11b581a8b4d35b8443bd7721e263f70e2edb1b0930913645073cfa65dffc",
+      "raw_bytes": 23831049,
+      "raw_sha256": "687504a866051ec749e7a763f607d54309e9b9e1a4a49dad7655fc127532413d",
+      "rows": 15418
+    },
+    {
+      "path": "new_guards.expected.jsonl.gz",
+      "bytes": 1152181,
+      "sha256": "07a10d34f0a8c461eb799ede749d06aa3d054a1a76462bdd3431c6b2369abbb5",
+      "raw_bytes": 160233101,
+      "raw_sha256": "12597e5f85ec9dad339a026e2dd2c1f37fe40597cca9abed946d62154fb95a34",
+      "rows": 15418
+    },
+    {
+      "path": "build_oracle.py",
+      "bytes": 15664,
+      "sha256": "0782ca2531fba482ebe4cee57596b43038f4c48b53237f9446d1298f4a6f8675"
+    },
+    {
+      "path": "SOURCE_INPUTS.json",
+      "bytes": 28498,
+      "sha256": "85ec2f51c5cd9df991bade436f9b3e178543b02ff5250f7aaa71cd352b4d22b9"
+    },
+    {
+      "path": "COVERAGE.json",
+      "bytes": 18762,
+      "sha256": "472f2c5547e03ccc3cc8e2d59aca514416a00be651d40f315143d5bce993d255"
+    },
+    {
+      "path": "SCHEMA.md",
+      "bytes": 2607,
+      "sha256": "cb1dcca147acc9b3634731ee206dc62bfcd861b000221ee528b38751f86b97cf"
+    }
+  ]
+}
