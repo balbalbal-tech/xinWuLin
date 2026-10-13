@@ -113,7 +113,7 @@ public partial class CombatTestVisualProbe : Node3D
                     Check(Descendants(target).OfType<JiayeMeshImpact>().Any(e => !e.Finished && e.GetParent() == target.ResolveSourceSocket("$hit/1") && e.AllocatedParticleCount > 0), "skill36_real_mesh_effect_at_hit1");
                 }
                 state = op.Reply.State!;
-                Check(view.QaVisualLabel(105001).Contains($"{Combat(state).Monsters[0].Hp}/100"), $"skill{skill}_canonical_hp_not_delayed");
+                Check(target.OverheadHealth?.State is { } hp && hp.Hp == Combat(state).Monsters[0].Hp && hp.MaxHp == 100, $"skill{skill}_canonical_hp_not_delayed");
                 view.QaCombatVisualReply(Read(state), null, movement, 1, mapEpoch, epoch);
                 view.QaCombatVisualReply(op.Reply with { WasReplay = true }, op.Request, movement, 1, mapEpoch, epoch);
                 Check(adapter.ChantCount == previousChants + 1 && adapter.ImpactCount == previousImpacts + 1, $"skill{skill}_poll_and_replay_do_not_restart");

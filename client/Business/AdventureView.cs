@@ -129,11 +129,12 @@ internal partial class AdventureView : Node3D
         }
     }
     private static void AddName(ActorView actor, string name, Color color) => actor.AddChild(new Label3D
-    { Text = name, Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font), FontSize = 36, PixelSize = .007f,
-        Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true, RenderPriority = CombatTestWorldContract.NameRenderPriority, OutlineRenderPriority = CombatTestWorldContract.NameOutlineRenderPriority, Modulate = color, OutlineSize = 8, Position = new(0, .08f, -1.12f) });
+    { Text = name, Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font), FontSize = 25, PixelSize = ActorOverheadHealthBar.SourcePixelSize,
+        Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true, RenderPriority = CombatTestWorldContract.NameRenderPriority, OutlineRenderPriority = CombatTestWorldContract.NameOutlineRenderPriority, Modulate = color, OutlineSize = 2, VerticalAlignment = VerticalAlignment.Bottom, Position = ActorOverheadHealthBar.NameAnchor });
     private void ApplyPosition(bool snap = false)
     {
         if (_latest is not { } state || _player is null || _map is null || _camera is null) return;
+        SyncOverheadSelfHealth();
         if (HoldPathResetPosition(state)) return;
         _player.ConfigureSnapshotMotion((float)state.Speed);
         _player.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, _self?.Hp <= 0, snap);
@@ -172,6 +173,8 @@ internal partial class AdventureView : Node3D
             // Remote summaries share the current server movement policy (4); no local speed override.
             shown.Actor.ConfigureSnapshotMotion((float)(_latest?.Speed??4));
             shown.Actor.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, state.Hp <= 0);
+            // The admitted World supplies remote HP/maxHp; PositionRevision is not an HP revision.
+            shown.Actor.SetOverheadHealth(state.CharacterGeneration, world.Sequence, state.Hp, state.MaxHp);
         }
         var npcKeys = world.Npcs.Select(n => n.Key).ToHashSet(StringComparer.Ordinal);
         foreach (string key in _npcs.Keys.Where(k => !npcKeys.Contains(k)).ToArray()) { ReleaseScene(_npcs[key]); _npcs.Remove(key); }

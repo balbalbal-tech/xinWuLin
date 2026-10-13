@@ -55,7 +55,7 @@ public partial class CombatTestMonsterViewProbe : Node
                 var actor = originalActors[i]; var monster = Combat(state).Monsters[i];
                 Check(actor.NativePresentation && actor.SourceMeshCount > 0 && actor.ModelPath == "res://assets/characters/"+monster.ModelResource+".gltf", "actual_original_model_"+i);
                 Check(actor.EntityId == monster.EntityId && actor.DesiredPosition == actualMap.RenderActorPosition(monster.Position), "identity_and_original_map_ground_projection_"+i);
-                Check(view.QaCombatLabel(monster.EntityId).Contains(monster.Name) && view.QaCombatLabel(monster.EntityId).Contains($"{monster.Hp}/{monster.MaxHp}"), "server_name_and_hp_label_"+i);
+                Check(view.QaCombatLabel(monster.EntityId).Contains(monster.Name) && actor.OverheadHealth?.State is { } hp && hp.Hp == monster.Hp && hp.MaxHp == monster.MaxHp, "server_name_and_hp_bar_"+i);
                 Check(actor.SourceHeadingDegrees == 0 && Frame(view).Monsters[i].HeadingDegrees is null, "model_default_not_server_heading_"+i);
                 Vector2 point = view.CombatTestTargetScreenPoint(monster.EntityId) ?? throw new InvalidDataException("actual_mesh_screen_bounds_missing");
                 Check(view.TryHitCombatTest(point,out var hit) && hit.EntityId == monster.EntityId, "real_mesh_hit_selection_"+i);

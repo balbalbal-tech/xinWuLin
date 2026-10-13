@@ -50,6 +50,7 @@ internal partial class AdventureView
         // Loading geometry may cache a matching immutable frame until publication.
         BindCurrentCombatScene(current);
         if (!_combatProjection.TryApply(current, state)) { CombatTestDiagnostic = _combatProjection.Diagnostic; return false; }
+        _combatOverheadSelf = (current, state.PlayerRevision, state.Hp, state.MaxHp);
         SyncCombatTestActors();
         return _combatProjection.Frame is { } frame && frame.Binding == current && CombatTestDiagnostic != "original_monster_assets_failed";
     }
@@ -62,7 +63,7 @@ internal partial class AdventureView
     }
     internal void ClearCombatTestActors()
     {
-        _combatProjection.Retire(); _combatViewBinding = null;
+        _combatProjection.Retire(); _combatViewBinding = null; _combatOverheadSelf = null;
         ReleaseCombatNativeActors(); CombatTestDiagnostic = "inactive";
     }
     private void ReleaseCombatNativeActors()
@@ -115,6 +116,7 @@ internal partial class AdventureView
             {
                 if(!ReplaceCombatMonsterGenerations(current,frame))return;
             }
+            SyncOverheadSelfHealth();
             foreach (var monster in frame.Monsters)
             {
                 var shown = _combatActors[monster.EntityId];
@@ -123,6 +125,7 @@ internal partial class AdventureView
                 shown.Actor.UpdateState(_map.RenderActorPosition(monster.Position), false, shown.Actor.Dead, snap: true);
                 if (shown.Actor.Dead == monster.Alive && !TryHoldCombatTargetLife(monster, shown.Actor)) shown.Actor.ReconcileActiveSkillLife(!monster.Alive);
                 // No SetSourceHeading/FacePoint: the current wire has no heading.
+                shown.Actor.SetOverheadHealth(monster.Generation, monster.Revision, monster.Hp, monster.MaxHp);
                 SetCombatMonsterLabel(monster, shown.Label);
             }
             _combatRoot!.Name = "ServerCombatTestMonsters"; _combatRoot.Visible = true; CombatTestDiagnostic = "ready";
@@ -151,8 +154,8 @@ internal partial class AdventureView
         if(!Found(actor)||actor.SourceMeshCount<1)throw new InvalidDataException("combat_monster_native_closure_missing");
         actor.TrainingClipLength("idle"); actor.TrainingClipLength("death");
         var label=new Label3D {Name="ServerMonsterName",Font=Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
-            FontSize=32,PixelSize=.007f,Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,
-            RenderPriority=110,OutlineRenderPriority=109,OutlineSize=8,Position=new(0,.08f,-1.12f)};
+            FontSize=25,PixelSize=ActorOverheadHealthBar.SourcePixelSize,Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,
+            RenderPriority=110,OutlineRenderPriority=109,OutlineSize=2,VerticalAlignment=VerticalAlignment.Bottom,Position=ActorOverheadHealthBar.NameAnchor};
         actor.AddChild(label); return(monster.Generation,actor,label);
         }
         catch { ReleaseScene(actor); throw; }
@@ -175,6 +178,7 @@ internal partial class AdventureView
                 replacements.Add(monster.EntityId,shown);
                 shown.Actor.UpdateState(_map.RenderActorPosition(monster.Position),false,false,snap:true);
                 if(!monster.Alive)shown.Actor.ReconcileActiveSkillLife(true);
+                shown.Actor.SetOverheadHealth(monster.Generation,monster.Revision,monster.Hp,monster.MaxHp);
                 SetCombatMonsterLabel(monster,shown.Label);
             }
             if(!Current())return false;
@@ -208,7 +212,7 @@ internal partial class AdventureView
     private void SetCombatMonsterLabel(CombatTestMonsterPresentation monster, Label3D label)
     {
         bool selected = _combatProjection.Selected?.EntityId == monster.EntityId && monster.Alive;
-        string text=$"{monster.Name} · {monster.Level}级\n气血 {monster.Hp}/{monster.MaxHp}" +
+        string text=$"{monster.Name}({monster.Level})" +
             (monster.Alive ? selected ? " · 已选中" : "" : " · 已击倒");
         // Avoid invalidating 40 shaped labels on every unchanged snapshot/frame.
         if(label.Text!=text)label.Text=text;
@@ -223,7 +227,7 @@ internal partial class AdventureView
         return true;
     }
     // NEW screen-space hit testing of the original mesh and the actual shaped
-    // name/HP label separately. The space between them is not a hit rectangle.
+    // name label separately. The space between them is not a hit rectangle.
     internal bool TryHitCombatTest(Vector2 screen, out CombatTestTargetRef target)
     {
         target = null!;
@@ -235,9 +239,12 @@ internal partial class AdventureView
             var shown = _combatActors[monster.EntityId];
             bool meshHit = TryCombatScreenBounds(shown.Actor, out var bounds) && bounds.Grow(6).HasPoint(screen);
             bool labelHit = TryCombatLabelScreenBounds(shown.Label, out var labelBounds) && labelBounds.Grow(3).HasPoint(screen);
-            if (!meshHit && !labelHit) continue;
+            var health = shown.Actor.OverheadHealth;
+            bool healthHit = health is { Visible: true } && health.ScreenBounds.HasPoint(screen);
+            if (!meshHit && !labelHit && !healthHit) continue;
             float distance = Math.Min(meshHit ? bounds.GetCenter().DistanceSquaredTo(screen) : float.PositiveInfinity,
                 labelHit ? labelBounds.GetCenter().DistanceSquaredTo(screen) : float.PositiveInfinity);
+            if (healthHit) distance = Math.Min(distance, health!.ScreenBounds.GetCenter().DistanceSquaredTo(screen));
             if (distance >= closest) continue;
             var observed = _combatProjection.Target(monster.EntityId); if (observed is null) continue;
             closest = distance; target = observed;
