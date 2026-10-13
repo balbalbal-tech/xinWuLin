@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "byteOrder": "little",
+  "layer": "application message; not TCP packet",
+  "clientVersionMatch": "unproven; do not match jian2Code opcodes by number",
+  "messages": [
+    {
+      "id": "C2S_queued_command",
+      "direction": "C2S",
+      "opcode": "0x23",
+      "handler": "0x663bd4",
+      "lengthRule": "ordinary dispatcher: uint16le(message+1)+1; handler has no local length guard",
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "name": "opcode",
+          "encoding": "u8"
+        },
+        {
+          "offset": 1,
+          "size": 2,
+          "name": "dispatcherLengthMinusOne",
+          "encoding": "u16le"
+        },
+        {
+          "offset": 5,
+          "size": 1,
+          "name": "command",
+          "encoding": "u8"
+        },
+        {
+          "offset": 6,
+          "size": 4,
+          "name": "arg1",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 10,
+          "size": 4,
+          "name": "arg2",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 14,
+          "size": 4,
+          "name": "arg3",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 18,
+          "size": 4,
+          "name": "arg4",
+          "encoding": "raw32",
+          "condition": "command==3"
+        },
+        {
+          "offset": 22,
+          "size": 4,
+          "name": "arg5",
+          "encoding": "raw32",
+          "condition": "command==3"
+        }
+      ],
+      "unusedByHandler": [
+        [
+          1,
+          4
+        ]
+      ],
+      "handlerReadEndExclusive": {
+        "normal": 18,
+        "command3": 26
+      },
+      "normalization": [
+        "command 0x1a discarded",
+        "command 2: arg3 &= 0xffff",
+        "command !=3: arg4=arg5=0"
+      ],
+      "identity": "connection player -> player+0x178 NPC; no client-selected NPC ID",
+      "trigger": "client command, then validation and NPC queue",
+      "calls": [
+        "0x663c09 -> 0x4d4f3c",
+        "0x663c3a -> 0x4bb42e",
+        "0x663cf8 -> 0x5aca52"
+      ],
+      "unknown": [
+        "complete command validation policy",
+        "command-specific safe length checks in earlier framing stages"
+      ]
+    },
+    {
+      "id": "C2S_immediate_command",
+      "direction": "C2S",
+      "opcode": "0x24",
+      "handler": "0x663d08",
+      "fixedLength": 18,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "name": "opcode",
+          "encoding": "u8"
+        },
+        {
+          "offset": 5,
+          "size": 1,
+          "name": "command",
+          "encoding": "u8"
+        },
+        {
+          "offset": 6,
+          "size": 4,
+          "name": "arg1",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 10,
+          "size": 4,
+          "name": "arg2",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 14,
+          "size": 4,
+          "name": "arg3",
+          "encoding": "raw32"
+        }
+      ],
+      "unusedByHandler": [
+        [
+          1,
+          4
+        ]
+      ],
+      "identity": "connection player -> player+0x178 NPC",
+      "target": "0x5ab1b0",
+      "unknown": [
+        "all immediate command meanings and acceptance conditions"
+      ]
+    },
+    {
+      "id": "S2C_queued_command",
+      "direction": "S2C",
+      "opcode": "0x26",
+      "builder": "0x64935a",
+      "lengthVariants": [
+        {
+          "when": "command !=3 and !=25",
+          "length": 23
+        },
+        {
+          "when": "command ==3 or ==25",
+          "length": 31
+        }
+      ],
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "name": "opcode",
+          "encoding": "u8"
+        },
+        {
+          "offset": 1,
+          "size": 4,
+          "name": "lengthMinusOne",
+          "encoding": "u32le"
+        },
+        {
+          "offset": 5,
+          "size": 4,
+          "name": "npcId",
+          "encoding": "u32le"
+        },
+        {
+          "offset": 9,
+          "size": 1,
+          "name": "command",
+          "encoding": "u8"
+        },
+        {
+          "offset": 10,
+          "size": 4,
+          "name": "arg1",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 14,
+          "size": 4,
+          "name": "arg2",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 18,
+          "size": 4,
+          "name": "arg3",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 23,
+          "size": 4,
+          "name": "arg4",
+          "encoding": "raw32",
+          "condition": "command==3 or command==25"
+        },
+        {
+          "offset": 27,
+          "size": 4,
+          "name": "arg5",
+          "encoding": "raw32",
+          "condition": "command==3 or command==25"
+        }
+      ],
+      "unwrittenRanges": [
+        [
+          22,
+          22
+        ]
+      ],
+      "scope": "current region + eight valid adjacent regions through 0x64844a",
+      "trigger": "successful queued-command execution, subject to object/owner-specific suppression; other callers not exhausted",
+      "sendSite": "0x6494a0",
+      "executionSendSites": [
+        "0x5afa98",
+        "0x5afb01"
+      ],
+      "unknown": [
+        "offset22 semantic",
+        "all suppression conditions"
+      ]
+    },
+    {
+      "id": "S2C_immediate_command",
+      "direction": "S2C",
+      "opcode": "0x27",
+      "builder": "0x6494b0",
+      "fixedLength": 23,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "name": "opcode",
+          "encoding": "u8"
+        },
+        {
+          "offset": 5,
+          "size": 4,
+          "name": "npcId",
+          "encoding": "u32le"
+        },
+        {
+          "offset": 9,
+          "size": 1,
+          "name": "command",
+          "encoding": "u8"
+        },
+        {
+          "offset": 10,
+          "size": 4,
+          "name": "arg1",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 14,
+          "size": 4,
+          "name": "arg2",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 18,
+          "size": 4,
+          "name": "arg3",
+          "encoding": "raw32"
+        },
+        {
+          "offset": 22,
+          "size": 1,
+          "name": "callerFlag",
+          "encoding": "u8"
+        }
+      ],
+      "unwrittenRanges": [
+        [
+          1,
+          4
+        ]
+      ],
+      "scope": "current region + eight valid adjacent regions through 0x64844a",
+      "trigger": "0x5ab1b0 success flag nonzero at 0x5ac9ee, then 0x5aca39",
+      "sendSite": "0x649590",
+      "unknown": [
+        "offset1..4 semantic",
+        "callerFlag full enum"
+      ]
+    },
+    {
+      "id": "S2C_enter_world_state",
+      "direction": "S2C",
+      "opcode": "0x4c",
+      "builder": "0x6745d6",
+      "fixedLength": 6,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "name": "opcode",
+          "encoding": "u8"
+        },
+        {
+          "offset": 1,
+          "size": 4,
+          "name": "npcId",
+          "encoding": "u32le"
+        },
+        {
+          "offset": 5,
+          "size": 1,
+          "name": "stateZero",
+          "encoding": "u8"
+        }
+      ],
+      "unwrittenRanges": [],
+      "scope": "current region + eight valid adjacent regions through 0x64844a",
+      "trigger": "normal continuation of accepted Ready enter-world path after region insertion; relocation branch exits earlier",
+      "sendSite": "0x674927",
+      "unknown": [
+        "client-side interpretation of state zero",
+        "all other 0x4c producers"
+      ]
+    },
+    {
+      "id": "S2C_life_damage_event",
+      "direction": "S2C",
+      "opcode": "0x35",
+      "builder": "0x713d2c",
+      "fixedLength": 10,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "name": "opcode",
+          "encoding": "u8"
+        },
+        {
+          "offset": 1,
+          "size": 4,
+          "name": "npcId",
+          "encoding": "u32le"
+        },
+        {
+          "offset": 5,
+          "size": 4,
+          "name": "damageAmount",
+          "encoding": "u32le"
+        },
+        {
+          "offset": 9,
+          "size": 1,
+          "name": "eventType",
+          "encoding": "u8"
+        }
+      ],
+      "unwrittenRanges": [],
+      "scope": "current region + eight valid adjacent regions through 0x64844a",
+      "trigger": "AddLifePoint attr0x9b==6 reversal branch after positive bounded life deduction",
+      "eventTypesProvenInThisBranch": {
+        "0": "NPC+0x15c==5",
+        "2": "otherwise"
+      },
+      "sendSite": "0x713ea2",
+      "otherKnownProducer": "KSpecialAttribute::DamageLife at 0x729988",
+      "unknown": [
+        "complete event type enum",
+        "all life-event producer semantics"
+      ],
+      "caution": "damage amount is not absolute current HP"
+    }
+  ],
+  "clock": {
+    "defaultTargetTicksPerSecond": 18,
+    "defaultWrite": "0x4b000c",
+    "rateGlobalOffset": "0x12ef08",
+    "tickOffset": "0x1c",
+    "baselineOffset": "0x20",
+    "normalGate": "signed32((tick-baseline)*1000-rate*timerMilliseconds)<=0",
+    "gate": "0x67b2e5",
+    "timer": "0xf6299e gettimeofday-derived; not proven monotonic",
+    "timerExpression": "(now.sec-stored.sec)*1000 + now.usec/1000",
+    "tickIncrementSite": "0x67b4d3",
+    "setter": "0x4b137a clamps negative to 0, updates baseline, resets timer",
+    "exception": "ahead-of-time clock() diagnostic/recovery branch may pass after clock delta >999999 and old sample !=0",
+    "notEstablished": [
+      "fixed inter-tick interval",
+      "tick-to-socket-write identity",
+      "uniform per-object broadcast rate"
+    ]
+  },
+  "queuedStateMachine": {
+    "ingress": "0x663bd4 -> 0x5aca52 -> 0x5acce2, flags/state gates, queue",
+    "queueNpcOffset": "0x144c",
+    "queueRecordBytes": 24,
+    "queueRecord": "six 32-bit values: command,arg1,arg2,arg3,arg4,arg5",
+    "consume": "0x5aa094 -> 0x5af3cc -> 0x5daa8e peek -> 0x5ae9ee ready -> copy current -> 0x5daacc pop -> 0x5ae43e execute",
+    "currentCommandNpcOffset": "0x12f0",
+    "broadcast": "success then 0x64935a, subject to branch-specific suppression",
+    "serverRewriteExample": "0x5af96c..0x5af9d9: restricted object branch command2/18/24 rewrites arg3=attr0x99<<16"
+  },
+  "movement": {
+    "commandIds": [
+      2,
+      18,
+      24
+    ],
+    "commandJumpTable": "0x1387714",
+    "commandBranch": "0x5ae4cc -> 0x5b63e0",
+    "targetNpcOffsets": [
+      "0x12f4",
+      "0x12f8"
+    ],
+    "directionWriter": "0x6005ae -> NPC+0x94",
+    "actionSetter": "0x5aaec6",
+    "actionTable": "0x1c225c0",
+    "actionState": 1,
+    "actionCallback": "0x5bcb1e",
+    "callbackSite": "0x5aaad8",
+    "advanceChain": [
+      "0x5bcb1e",
+      "0x5bbd96",
+      "0x5ffd94"
+    ],
+    "maximumSingleSubstep": 31,
+    "fixedPointPositionWrites": [
+      "0x5fff3d: NPC+0x8c += deltaX",
+      "0x5fff56: NPC+0x90 += deltaY"
+    ],
+    "crossCellThreshold": "0x8000",
+    "regionGridBounds": {
+      "x": [
+        0,
+        15
+      ],
+      "y": [
+        0,
+        31
+      ]
+    },
+    "invalidNeighbor": "rollback old region/grid/offset, restore occupancy, fail",
+    "validRegionMigration": [
+      "0x600457 -> 0x6dd0de NPC membership",
+      "0x600537 -> 0x6dd502 player recipient membership"
+    ],
+    "unknown": [
+      "exact walk/run names for command IDs",
+      "all collision/anti-cheat conditions",
+      "dedicated correction request/response",
+      "all client prediction rules"
+    ]
+  },
+  "readyLifecycle": {
+    "preReady": [
+      "0x51eeaa -> 0x6492ec map 0x22",
+      "0x51eecb -> 0x648bae self role 0x23"
+    ],
+    "enterWorld": "0x6745d6",
+    "ordinarySequence": [
+      "0x6746c8 -> 0x6ceffc NPC region insertion",
+      "0x67473e -> 0x6cfab6 occupancy",
+      "0x67477c -> 0x6dd9c4 player recipient insertion",
+      "0x674927 -> 0x64844a AOI 0x4c"
+    ],
+    "recipientNode": "player+0x5f48 -> Region+0xc8 via 0x6d0e58",
+    "activation": "0x5d6e20 applies to current and eight neighboring regions: Region+0x1f80 = old<=18 ? 19 : old+1",
+    "branch": "special-area relocation 0x674870 -> 0x6406da may return before ordinary notification",
+    "unknown": [
+      "complete initial neighboring-object enumeration",
+      "full AOI observer-leave message chain",
+      "meaning of S2C0x4c state"
+    ]
+  },
+  "hpSemantics": {
+    "attribute1": "maximum HP",
+    "attribute2": "current HP",
+    "namedEvidence": "KSpecialAttribute::AddLifePoint(int, KNpc*, int) at 0x713d2c",
+    "witness": "0x713d6e/0x713d87 fetch attr1/2; subtract current from maximum; 0x713dc8 adds bounded healing to attr2",
+    "distinctRepresentations": [
+      "absolute HP attributes",
+      "lossy HP ratio in 0x25/0x6d",
+      "event amount in 0x35"
+    ]
+  },
+  "defaultModifiers": {
+    "constructor": "0x6483e4",
+    "tableBytesCleared": "0xad0",
+    "registrations": {
+      "0x25": "0x64a6a0",
+      "0x6d": "0x64ab20"
+    },
+    "caution": "no default modifier evidence initializes holes in 0x26,0x27,0x29"
+  },
+  "remainingUnknown": [
+    "full first-screen nearby-object flow",
+    "all observer-leave deletions",
+    "complete dedicated position-correction loop",
+    "all dirty attribute IDs",
+    "same-version client correspondence",
+    "runtime captures/interoperability"
+  ]
+}
