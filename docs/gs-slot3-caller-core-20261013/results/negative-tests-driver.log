@@ -1,0 +1,24 @@
+REJECTED drop-inner-flag
+REJECTED omit-unused-owner-resolver
+REJECTED gate-on-owner-result
+REJECTED reject-owner-index-zero
+REJECTED unsigned-pool-count
+REJECTED negative-index-before-pool-loads
+REJECTED drop-direct-reread
+REJECTED drop-getter-reread
+REJECTED recompare-second-value
+REJECTED truncate-dword-comparison
+REJECTED zeroextend-dword-cache
+REJECTED signed-cache-vs-raw-word
+REJECTED zeroextend-word-helper-argument
+REJECTED widen-word-source-load
+REJECTED eager-capacity-return
+REJECTED capacity-before-dirty-reread
+REJECTED continue-after-helper-failure
+REJECTED rollback-accepted-prefix
+REJECTED auto-drain-on-helper-failure
+REJECTED wrong-getter-order
+REJECTED cache-load-after-source
+REJECTED omit-last-stage
+REJECTED omit-alias-guards
+PASS: 1713 frozen source scenarios, 74 two-call linked scenarios, 19 NEW storage/null-boundary cases, 11 static IL checks, 196608 exhaustive WORD cases, 3959251 assertions; no original GS execution.

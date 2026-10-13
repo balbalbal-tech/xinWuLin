@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "scope": "Full captured function bytes, direct E8 calls, contract/selected control-flow anchors,13-entry switch, dynsym/relocations,16 reset stores and constructor slot association. Manual semantic interpretation is not automatically proved. No original ELF execution/emulation, SDK or production tests.",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "complete_function_ranges": 6,
+  "source_bytes_including_two_padding_bytes": 1292,
+  "caller_direct_calls": 16,
+  "getter_calls_in_caller": 6,
+  "helper_calls_in_caller": 8,
+  "direct_field_source_read_instructions": 10,
+  "switch_entries": 13,
+  "relocations": 2,
+  "reset_stores": 16,
+  "verify_upstream": false
+}

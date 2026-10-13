@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "scope": "Independent frozen fixture identity, actual port traces/state hashes/final cache/pairs/count, linked results and actual dependency/source identity. Runtime executions are candidate-owned; this reviewer used no SDK. No native-internal trace claims.",
+  "frozen_manifest_sha256": "44f3ef3f78908f03000be38e7933f967d89180f9d47091e15a95bff4058c7532",
+  "actual_results_sha256": "0e41024c2914efbf562603159a90441f3149aadc2b81eafeb53d8d25ab647029",
+  "source_scenarios": 1713,
+  "linked_scenarios": 74,
+  "matched_actual_calls": 1861,
+  "new_guard_cases": 19,
+  "managed_il_checks": 11,
+  "candidate_reported_exhaustive_word_cases": 196608,
+  "identity_files": [
+    {
+      "path": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+      "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+      "bytes": 9161
+    },
+    {
+      "path": "tests/GsSlot3AttributeCaller/Program.cs",
+      "sha256": "4f8b7a715f9a06dedfc14b4c4e84303afda2bce571dec52b1f0b57861fe58cef",
+      "bytes": 23194
+    }
+  ],
+  "unchanged_dependency_files": 11
+}

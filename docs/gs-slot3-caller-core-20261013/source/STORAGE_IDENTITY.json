@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "original_oracle_manifest_sha256": "44f3ef3f78908f03000be38e7933f967d89180f9d47091e15a95bff4058c7532",
+  "source_scenario_storage": {
+    "logical_path": "oracle/source_scenarios.json",
+    "stored_path": "oracle/source_scenarios.json.gz",
+    "encoding": "gzip",
+    "gzip_mtime": 0,
+    "gzip_filename": "",
+    "compressed_bytes": 469487,
+    "compressed_sha256": "7fb8d9ee105cbad56c3b8d7b53735b2c5a7f92fd095dbc1ccc592e5667d5b0d5",
+    "decoded_bytes": 30616497,
+    "decoded_sha256": "ef746833c1ba5c4bc948b625a85e969fc90352ea826dafb2f86da2bf71a5fa0e"
+  },
+  "frozen_script_history": {
+    "oracle/build_fixtures.py": "history/original-overlay/docs/gs-slot3-caller-core-20261013/source/oracle/build_fixtures.py",
+    "oracle/verify_oracle.py": "history/original-overlay/docs/gs-slot3-caller-core-20261013/source/oracle/verify_oracle.py"
+  },
+  "scope": "Packaging-only. Historical source manifests retain decoded logical identities. Production, oracle_model, source inputs, expected cases, ASM and linked bytes unchanged."
+}

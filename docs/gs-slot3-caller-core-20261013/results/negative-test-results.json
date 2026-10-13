@@ -1,0 +1,220 @@
+{
+  "result": "PASS",
+  "compiled_mutations": 23,
+  "static_il_only_mutations": 1,
+  "missing_fixtures": 2,
+  "empty_fixtures": 2,
+  "all_mutants_compiled": true,
+  "source_restored_sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+  "final_test": "PASS: 1713 frozen source scenarios, 74 two-call linked scenarios, 19 NEW storage/null-boundary cases, 11 static IL checks, 196608 exhaustive WORD cases, 3959251 assertions; no original GS execution.",
+  "results": [
+    {
+      "name": "drop-inner-flag",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "ecaaeb845ca46609e9faaad03b091cd88d2b1b0e6f9f3331c34ca117a1a00842"
+    },
+    {
+      "name": "omit-unused-owner-resolver",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "9be19821ffeab1cc1c1fe2565384f089a70a0e46550b7702126045420b37db8a"
+    },
+    {
+      "name": "gate-on-owner-result",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads",
+      "mutated_sha256": "82993486ecf9a40644834b83fe318debbdd57bc68fb4972523f1a200f2517bf3"
+    },
+    {
+      "name": "reject-owner-index-zero",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: zero_valid observable reads",
+      "mutated_sha256": "83c495b6fd48d04f649bbf66085d7d7f0f9ec4e6e814b794162ef0fb7fbefd09"
+    },
+    {
+      "name": "unsigned-pool-count",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: pool_count_negative observable reads",
+      "mutated_sha256": "721faa0fc869b418d3e57e6c3a361417b85e99d789673658fad4b9196b2c805b"
+    },
+    {
+      "name": "negative-index-before-pool-loads",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: negative_index observable reads",
+      "mutated_sha256": "3214a2746b793c0648e8249d351129218c3604a99e9901b19ebd1662b745b0db"
+    },
+    {
+      "name": "drop-direct-reread",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage1_dirty_count0 observable reads",
+      "mutated_sha256": "87acb727e2022da5c76ff636d5d2ef55000add309dea75b16ce44177379bbfce"
+    },
+    {
+      "name": "drop-getter-reread",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage6_dirty_count0 observable reads",
+      "mutated_sha256": "a83511a089239c9a8fe388493ebf9134d670d966009e008351df062a454022aa"
+    },
+    {
+      "name": "recompare-second-value",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_second_returns_old observable reads",
+      "mutated_sha256": "4959cb3013aa64be8163edc5300b69c546061309785e2a26a088be8ff06671ac"
+    },
+    {
+      "name": "truncate-dword-comparison",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_stable_ffff8000_second observable reads",
+      "mutated_sha256": "02f161dd6b51b60c7899675024f64e81be9454ddd35930c29173dca9c1a36180"
+    },
+    {
+      "name": "zeroextend-dword-cache",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_stable_00008000_second observable reads",
+      "mutated_sha256": "5e82fc91fd0e7a7392d95b701f9571a270769188a3f45cac8c9b19e84278eba5"
+    },
+    {
+      "name": "signed-cache-vs-raw-word",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage2_stable_00008000_second observable reads",
+      "mutated_sha256": "93ea182daee51fdadef646269817317e9bb077728e527c622311932db58ad6b3"
+    },
+    {
+      "name": "zeroextend-word-helper-argument",
+      "kind": "compiled-static-il-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: static IL: second WORD read must sign-extend before helper argument, first stays raw16",
+      "mutated_sha256": "45a35fe4e41e424fff06bcca32def1b543d29197e39563bfe2bbdc20ef6b780a"
+    },
+    {
+      "name": "widen-word-source-load",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.",
+      "mutated_sha256": "a7e6732b866d70e1bc86852223e6f11a7f9f1ca16f16d914379319906cb7c681"
+    },
+    {
+      "name": "eager-capacity-return",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count5 observable reads",
+      "mutated_sha256": "cacfe379e195d4bfd4c90572b4f0a43a0e4b9f48dd075ac54714889c1e68ac3b"
+    },
+    {
+      "name": "capacity-before-dirty-reread",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage1_dirty_count5 observable reads",
+      "mutated_sha256": "6120e2cfd77720ec5caaedb0cd6799cca201f5eca81af5ec5b7d53cd450ddfcf"
+    },
+    {
+      "name": "continue-after-helper-failure",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: mask3f_count0 observable reads",
+      "mutated_sha256": "9dacd9482cde6898beeedff1c0a7b6bf828e593b87699a0d49fd393dc3629e82"
+    },
+    {
+      "name": "rollback-accepted-prefix",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: mask3f_count0 final state",
+      "mutated_sha256": "0aeec618d9f24a674cb693fd3578c97cbaa7c87e6a7f9ead7adf46b1dc30b8fd"
+    },
+    {
+      "name": "auto-drain-on-helper-failure",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: mask3f_count0 final state",
+      "mutated_sha256": "8270f51cebfe269ec11fc3d5aef5a0117c4804d2747181e1eaf04f88bbb9bab9"
+    },
+    {
+      "name": "wrong-getter-order",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "cb4c346d50f033c6f582f2e2156205f6e885d3f269e0b71faaa7ea274a82be3c"
+    },
+    {
+      "name": "cache-load-after-source",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_cache_before_source_different observable reads",
+      "mutated_sha256": "cdb97b687f72b6b402904a13704544e49e330b76aa3593a9e2cbba914d204a4d"
+    },
+    {
+      "name": "omit-last-stage",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads",
+      "mutated_sha256": "c9e7caedf05a201ac8d545440f6c0fbd698421120351fbe516719c25209db3eb"
+    },
+    {
+      "name": "omit-alias-guards",
+      "kind": "compiled-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: cache-pairs overlap exception",
+      "mutated_sha256": "4891a563479ed6a83dea319103664e38fa781dbbc75366bd2876b233bb32d00d"
+    },
+    {
+      "name": "missing-source_scenarios.json",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/logs/negative-tests/missing-source_scenarios.json'."
+    },
+    {
+      "name": "empty-source_scenarios.json",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen source fixtures must not be empty"
+    },
+    {
+      "name": "missing-linked_scenarios.json",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/logs/negative-tests/missing-linked_scenarios.json'."
+    },
+    {
+      "name": "empty-linked_scenarios.json",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen linked fixtures must not be empty"
+    }
+  ]
+}

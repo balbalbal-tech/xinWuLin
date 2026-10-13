@@ -1,0 +1,43 @@
+{
+  "status": "IMPLEMENTER_VERIFIED_AWAITING_INDEPENDENT_REVIEW_AND_PUBLICATION",
+  "result": "PASS",
+  "change_scope": "Lossless compressed transport packaging only; original decoded oracle and production bytes unchanged.",
+  "original_candidate_manifest_sha256": "fd582ed331229538ade40f67141c5511f483b9418d2fe41d865df5a9b9c9fe39",
+  "production_source_sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+  "test_source_sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400",
+  "source_cases": 1713,
+  "linked_pairs": 74,
+  "actual_calls": 1861,
+  "actual_port_events": 17722,
+  "new_guard_cases": 19,
+  "static_il_checks": 11,
+  "exhaustive_word_cases": 196608,
+  "slot3_assertions": 3959251,
+  "compiled_mutations": 23,
+  "static_il_only_mutations": 1,
+  "fixture_fail_closed_negatives": 7,
+  "reused_dependency_files": 11,
+  "positive_suites": [
+    "GsSlot3AttributeCaller",
+    "GsScalarPairAttributeHelpers",
+    "GsAttributePackets"
+  ],
+  "source_fixture_storage": {
+    "logical_path": "oracle/source_scenarios.json",
+    "stored_path": "oracle/source_scenarios.json.gz",
+    "encoding": "gzip",
+    "gzip_mtime": 0,
+    "gzip_filename": "",
+    "compressed_bytes": 469487,
+    "compressed_sha256": "7fb8d9ee105cbad56c3b8d7b53735b2c5a7f92fd095dbc1ccc592e5667d5b0d5",
+    "decoded_bytes": 30616497,
+    "decoded_sha256": "ef746833c1ba5c4bc948b625a85e969fc90352ea826dafb2f86da2bf71a5fa0e"
+  },
+  "same_repository_relocated_run": "PASS",
+  "production_managed_il_and_whole_dll_identity": "PASS; frozen original source freshly compiled with same installed Roslyn, not historical MSBuild DLL",
+  "standard_csproj_build": "NOT_RUN_FOR_COMPRESSED_REPACK",
+  "sdk_released_utc": "2026-10-13T20:44:47Z",
+  "native_GS_execution_or_emulation": false,
+  "independent_review": "Old review is historical; current compressed package independent review is separate, not claimed here.",
+  "publication": "Not performed by repack worker."
+}

@@ -1,0 +1,4 @@
+Unhandled exception. System.InvalidOperationException: static IL: second WORD read must sign-extend before helper argument, first stays raw16
+   at Program.Assert(Boolean condition, String message)
+   at Program.VerifyStaticManagedIl()
+   at Program.Main()

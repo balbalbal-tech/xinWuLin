@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "repository": "/workspace/scratch/82170c2f696a/gs-slot3-compressed-release-candidate-20261013/portable-repository-approved",
+  "positive_suites": [
+    {
+      "suite": "GsSlot3AttributeCaller",
+      "exit": 0,
+      "stdout": "PASS: 1713 frozen source scenarios, 74 two-call linked scenarios, 19 NEW storage/null-boundary cases, 11 static IL checks, 196608 exhaustive WORD cases, 3959251 assertions; no original GS execution."
+    },
+    {
+      "suite": "GsScalarPairAttributeHelpers",
+      "exit": 0,
+      "stdout": "PASS independent 59-row oracle schema and six family totals\nPASS 59 literal cache/pair goldens x all count0..5, complete guarded state\nPASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits\nPASS each case: exhaustive low16 and high16 value subdomains\nPASS six helpers: every low-WORD selector x all count0..5\nPASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes\nPASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens\nPASS same-value append, scalar overflow boundary, double spare boundary\nPASS old/new 0x0f helpers remain distinct; pure encoder composition\nPASS NEW corrupt count and storage lengths preserve full state\nPASS NEW all pairwise alias guards preserve shared storage\nPASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration."
+    },
+    {
+      "suite": "GsAttributePackets",
+      "exit": 0,
+      "stdout": "PASS literal ordinary N=1..5 goldens and immutable input\nPASS ordinary N=0 and N=6..19 safely unsupported\nPASS raw NPC ID bit patterns remain exact\nPASS capacity 0..5, original strict spare boundary, full-state failure preservation\nPASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors\nPASS raw64 split edge vectors\nPASS high16-only cache change updates full64 and repeats same low48\nPASS direct helper does not deduplicate equal cache\nPASS second append capacity rejection preserves successful first state\nPASS helper to application-message literal golden\nPASS fixed eighteen cache index order literal 81-byte golden\nPASS old and initial-zero cache copied without reading live values\nPASS full18 exact input domain and immutable cache\nPASS NEW corrupt count/storage guards preserve all supplied state\nPASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed."
+    }
+  ],
+  "compiled_mutations": 0,
+  "static_il_only_mutations": 0,
+  "negative_results": [],
+  "actual_sha256": "ad9c37aca588045c073822adf67728d2f93adcccc9e0a4782ee57c02960ef2f0",
+  "source_sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+  "test_sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400",
+  "standard_csproj_build": "NOT_RUN_FOR_COMPRESSED_REPACK",
+  "fixture_discovery": "No SLOT3_FIXTURE or SLOT3_LINKED_FIXTURE for healthy/final positive runs; finds gzip in same repository ancestry."
+}

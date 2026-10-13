@@ -1,0 +1,29 @@
+PASS: 1713 frozen source scenarios, 74 two-call linked scenarios, 19 NEW storage/null-boundary cases, 11 static IL checks, 196608 exhaustive WORD cases, 3959251 assertions; no original GS execution.
+PASS independent 59-row oracle schema and six family totals
+PASS 59 literal cache/pair goldens x all count0..5, complete guarded state
+PASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits
+PASS each case: exhaustive low16 and high16 value subdomains
+PASS six helpers: every low-WORD selector x all count0..5
+PASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes
+PASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens
+PASS same-value append, scalar overflow boundary, double spare boundary
+PASS old/new 0x0f helpers remain distinct; pure encoder composition
+PASS NEW corrupt count and storage lengths preserve full state
+PASS NEW all pairwise alias guards preserve shared storage
+PASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration.
+PASS literal ordinary N=1..5 goldens and immutable input
+PASS ordinary N=0 and N=6..19 safely unsupported
+PASS raw NPC ID bit patterns remain exact
+PASS capacity 0..5, original strict spare boundary, full-state failure preservation
+PASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors
+PASS raw64 split edge vectors
+PASS high16-only cache change updates full64 and repeats same low48
+PASS direct helper does not deduplicate equal cache
+PASS second append capacity rejection preserves successful first state
+PASS helper to application-message literal golden
+PASS fixed eighteen cache index order literal 81-byte golden
+PASS old and initial-zero cache copied without reading live values
+PASS full18 exact input domain and immutable cache
+PASS NEW corrupt count/storage guards preserve all supplied state
+PASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed.
+PASS compressed slot3 portable reproduction

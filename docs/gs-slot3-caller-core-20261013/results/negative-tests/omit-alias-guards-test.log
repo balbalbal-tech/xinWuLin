@@ -1,0 +1,5 @@
+Unhandled exception. System.InvalidOperationException: cache-pairs overlap exception
+   at Program.Assert(Boolean condition, String message) in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 14
+   at Program.Guard(Span`1 cache, Span`1 pairs, Int32& count, Type type, String name) in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 125
+   at Program.NewGuardTests() in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 145
+   at Program.Main() in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 334

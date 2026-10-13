@@ -1,0 +1,112 @@
+{
+  "result": "PASS",
+  "method": "Pure local Roslyn with explicit installed net8 reference assemblies; standard csproj/restore not run for repack",
+  "reference_assemblies": 163,
+  "nuget_or_restore": false,
+  "assemblies": [
+    {
+      "name": "GsFoundation.AttributePackets",
+      "label": "build-GsFoundation.AttributePackets",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+          "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+        },
+        {
+          "path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+          "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+        },
+        {
+          "path": "server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+          "sha256": "679cfc5eac9df868935de38be1a194f5f60047a819de37d98d2773af54c18900"
+        }
+      ],
+      "assembly_sha256": "405528939c0d564258842aac1488b2678320279857925496f8f80a6fe07e91bb"
+    },
+    {
+      "name": "GsFoundation.ScalarPairAttributeHelpers",
+      "label": "build-GsFoundation.ScalarPairAttributeHelpers",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+          "sha256": "ce7c0340bd2ea66307c73fc12a5f2dce14f8843578eb1e33b82ada38b88e7574"
+        }
+      ],
+      "assembly_sha256": "b8f821bcb57bda6e4b6d9e719284c5757838c7822ac900eef5b9663fe75946ea"
+    },
+    {
+      "name": "GsFoundation.Slot3AttributeCaller",
+      "label": "build-GsFoundation.Slot3AttributeCaller",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+          "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+        }
+      ],
+      "assembly_sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+    },
+    {
+      "name": "GsAttributePackets",
+      "label": "build-GsAttributePackets",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "tests/GsAttributePackets/Program.cs",
+          "sha256": "60fb01766530386669d9c737053d74fd3cfbc40d806145ab6bbf8814f9f6676d"
+        }
+      ],
+      "assembly_sha256": "fe02696a8c33e9e3d04a1899d7c871b211aea7960d2b1d3616cf00e8b7f47312"
+    },
+    {
+      "name": "GsScalarPairAttributeHelpers",
+      "label": "build-GsScalarPairAttributeHelpers",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "tests/GsScalarPairAttributeHelpers/Program.cs",
+          "sha256": "a44cfb610a975ebaf400909659b3760d55bf65366d6501384d680f340d7b7dc7"
+        }
+      ],
+      "assembly_sha256": "addd7dd51b83cd9a1b9b262d2f22b5cfb680f5405e23e9d893817bc15df7acd3"
+    },
+    {
+      "name": "GsSlot3AttributeCaller",
+      "label": "build-GsSlot3AttributeCaller",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "tests/GsSlot3AttributeCaller/Program.cs",
+          "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400"
+        }
+      ],
+      "assembly_sha256": "0e65ab18349f296a2900e516dbb31cddfd39642d41f24b4adf451b91c0cd5f17"
+    },
+    {
+      "name": "InspectSlot3Il",
+      "label": "build-il-inspector",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "docs/gs-slot3-caller-core-20261013/reproduction/InspectSlot3Il.cs",
+          "sha256": "270cd9c80123dc3aba85533fd9e3bd4fe94e5cbc57c58c350df91bb4ddaabb88"
+        }
+      ],
+      "assembly_sha256": "639d66d9f24fee3f309ab33b6382cbc770db1dbcc100232a4162cd4e53d256f7"
+    },
+    {
+      "name": "GsFoundation.Slot3AttributeCaller",
+      "label": "old-source-baseline-build",
+      "exit": 0,
+      "source_files": [
+        {
+          "path": "docs/gs-slot3-caller-core-20261013/reproduction/old-source-baseline/Recovered_Slot3AttributeCaller.cs",
+          "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+        }
+      ],
+      "assembly_sha256": "02652094578554dde571f47b0a937a70d9a743a1fb60c15b60f54d6ad7cb5754"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "authorization": "Parent approved only new candidate runtime/logs temporary raw actual JSON after byte-for-byte gzip equivalence; keep all old candidates and all gzip/dualhash/recovery identities.",
+  "utc": "2026-10-13T20:46:45.403770+00:00",
+  "result": "PASS",
+  "files_removed": 4,
+  "logical_bytes_removed": 23599236,
+  "recovery_index": [
+    {
+      "removed_temporary_raw_path": "portable-repository-approved/runtime/gs-slot3-compressed/logs/actual-slot3-results.json",
+      "recovery_gzip_path": "portable-repository-approved/runtime/gs-slot3-compressed/logs/actual-slot3-results.json.gz",
+      "identity_path": "portable-repository-approved/runtime/gs-slot3-compressed/logs/actual-storage-identity.json",
+      "decoded_bytes": 5899809,
+      "decoded_sha256": "ad9c37aca588045c073822adf67728d2f93adcccc9e0a4782ee57c02960ef2f0",
+      "compressed_sha256": "a324eaf44898845bc75d22f355a6c287407d782fe6792a4176b6d0f0484d1bf0",
+      "recovery": "Stream gzip decompression to removed_temporary_raw_path; exact decoded bytes verified before removal."
+    },
+    {
+      "removed_temporary_raw_path": "portable-repository-final/runtime/gs-slot3-compressed/logs/actual-slot3-results.json",
+      "recovery_gzip_path": "portable-repository-final/runtime/gs-slot3-compressed/logs/actual-slot3-results.json.gz",
+      "identity_path": "portable-repository-final/runtime/gs-slot3-compressed/logs/actual-storage-identity.json",
+      "decoded_bytes": 5899809,
+      "decoded_sha256": "ad9c37aca588045c073822adf67728d2f93adcccc9e0a4782ee57c02960ef2f0",
+      "compressed_sha256": "a324eaf44898845bc75d22f355a6c287407d782fe6792a4176b6d0f0484d1bf0",
+      "recovery": "Stream gzip decompression to removed_temporary_raw_path; exact decoded bytes verified before removal."
+    },
+    {
+      "removed_temporary_raw_path": "verification-tree/runtime/gs-slot3-compressed-approved/logs/actual-slot3-results.json",
+      "recovery_gzip_path": "verification-tree/runtime/gs-slot3-compressed-approved/logs/actual-slot3-results.json.gz",
+      "identity_path": "verification-tree/runtime/gs-slot3-compressed-approved/logs/actual-storage-identity.json",
+      "decoded_bytes": 5899809,
+      "decoded_sha256": "ad9c37aca588045c073822adf67728d2f93adcccc9e0a4782ee57c02960ef2f0",
+      "compressed_sha256": "a324eaf44898845bc75d22f355a6c287407d782fe6792a4176b6d0f0484d1bf0",
+      "recovery": "Stream gzip decompression to removed_temporary_raw_path; exact decoded bytes verified before removal."
+    },
+    {
+      "removed_temporary_raw_path": "verification-tree/runtime/gs-slot3-compressed-final/logs/actual-slot3-results.json",
+      "recovery_gzip_path": "verification-tree/runtime/gs-slot3-compressed-final/logs/actual-slot3-results.json.gz",
+      "identity_path": "verification-tree/runtime/gs-slot3-compressed-final/logs/actual-storage-identity.json",
+      "decoded_bytes": 5899809,
+      "decoded_sha256": "ad9c37aca588045c073822adf67728d2f93adcccc9e0a4782ee57c02960ef2f0",
+      "compressed_sha256": "a324eaf44898845bc75d22f355a6c287407d782fe6792a4176b6d0f0484d1bf0",
+      "recovery": "Stream gzip decompression to removed_temporary_raw_path; exact decoded bytes verified before removal."
+    }
+  ],
+  "old_candidate_untouched": true
+}

@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "scope": "Final new test/production/reproduction runner/IL inspector/baseline source byte identity versus files actually run from relocated same-repository tree.",
+  "files": [
+    {
+      "path": "docs/gs-slot3-caller-core-20261013/reproduction/InspectSlot3Il.cs",
+      "bytes": 2731,
+      "sha256": "270cd9c80123dc3aba85533fd9e3bd4fe94e5cbc57c58c350df91bb4ddaabb88"
+    },
+    {
+      "path": "docs/gs-slot3-caller-core-20261013/reproduction/SEMANTIC_MUTATIONS.json",
+      "bytes": 3707,
+      "sha256": "e8fb7f3d1d0cc3a078c0e0c8d1c51f94c81dfdb9304a46b13d9d5714e189c3bb"
+    },
+    {
+      "path": "docs/gs-slot3-caller-core-20261013/reproduction/old-source-baseline/MANIFEST.json",
+      "bytes": 435,
+      "sha256": "5786730dd07ede10216bba78bbccb714242f6d2176995e405180c85e918c7060"
+    },
+    {
+      "path": "docs/gs-slot3-caller-core-20261013/reproduction/old-source-baseline/Recovered_Slot3AttributeCaller.cs",
+      "bytes": 9161,
+      "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+    },
+    {
+      "path": "docs/gs-slot3-caller-core-20261013/reproduction/run-portable.py",
+      "bytes": 12759,
+      "sha256": "23494c7c654fe79023f1494ddd35616cd0ebcaff88140c8703fbd1f6f2f2e527"
+    },
+    {
+      "path": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+      "bytes": 9161,
+      "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+    },
+    {
+      "path": "tests/GsSlot3AttributeCaller/Program.cs",
+      "bytes": 24739,
+      "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400"
+    }
+  ]
+}

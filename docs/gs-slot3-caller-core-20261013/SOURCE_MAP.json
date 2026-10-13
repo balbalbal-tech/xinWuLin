@@ -1,0 +1,101 @@
+{
+  "caller": "0x5302f8",
+  "native_end_exclusive": "0x5305df",
+  "source_bytes": "source/EVIDENCE.json",
+  "contract": "source/CONTRACT.json",
+  "managed_source": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+  "managed_source_sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+  "helper": "unchanged original ScalarPair Recovered_Append53284a",
+  "stages": [
+    {
+      "stage": 1,
+      "cache_source_line": 63,
+      "first_read_source_line": 64,
+      "second_read_source_line": 66,
+      "source_width": 32,
+      "original_first_read_va": "0x530353",
+      "original_second_read_va": "0x530361",
+      "helper_call_va": "0x530373",
+      "second_value_transform": "second raw32 unchanged"
+    },
+    {
+      "stage": 2,
+      "cache_source_line": 72,
+      "first_read_source_line": 73,
+      "second_read_source_line": 75,
+      "source_width": 16,
+      "original_first_read_va": "0x530394",
+      "original_second_read_va": "0x5303a4",
+      "helper_call_va": "0x5303ba",
+      "second_value_transform": "signextend16(second source word) to raw32"
+    },
+    {
+      "stage": 3,
+      "cache_source_line": 81,
+      "first_read_source_line": 82,
+      "second_read_source_line": 84,
+      "source_width": 32,
+      "original_first_read_va": "0x5303de",
+      "original_second_read_va": "0x5303ec",
+      "helper_call_va": "0x5303fe",
+      "second_value_transform": "second raw32 unchanged"
+    },
+    {
+      "stage": 4,
+      "cache_source_line": 90,
+      "first_read_source_line": 91,
+      "second_read_source_line": 93,
+      "source_width": 16,
+      "original_first_read_va": "0x53041f",
+      "original_second_read_va": "0x53042f",
+      "helper_call_va": "0x530445",
+      "second_value_transform": "signextend16(second source word) to raw32"
+    },
+    {
+      "stage": 5,
+      "cache_source_line": 99,
+      "first_read_source_line": 100,
+      "second_read_source_line": 102,
+      "source_width": 16,
+      "original_first_read_va": "0x530466",
+      "original_second_read_va": "0x530476",
+      "helper_call_va": "0x53048c",
+      "second_value_transform": "signextend16(second source word) to raw32"
+    },
+    {
+      "stage": 6,
+      "cache_source_line": 108,
+      "first_read_source_line": 109,
+      "second_read_source_line": 111,
+      "source_width": 32,
+      "original_first_read_va": "0x5304be",
+      "original_second_read_va": "0x5304de",
+      "helper_call_va": "0x5304f1",
+      "second_value_transform": "second raw32 unchanged"
+    },
+    {
+      "stage": 7,
+      "cache_source_line": 117,
+      "first_read_source_line": 118,
+      "second_read_source_line": 120,
+      "source_width": 32,
+      "original_first_read_va": "0x530523",
+      "original_second_read_va": "0x530543",
+      "helper_call_va": "0x530556",
+      "second_value_transform": "second raw32 unchanged"
+    },
+    {
+      "stage": 8,
+      "cache_source_line": 126,
+      "first_read_source_line": 127,
+      "second_read_source_line": 129,
+      "source_width": 32,
+      "original_first_read_va": "0x530584",
+      "original_second_read_va": "0x5305a4",
+      "helper_call_va": "0x5305b7",
+      "second_value_transform": "second raw32 unchanged"
+    }
+  ],
+  "actual_boundary": "NEW port invocations and full-state comparisons; no native callback or executed helper-argument/store hook claims",
+  "static_boundary": "cache loads, compares, signed argument extension, helper calls, native write order and internal labels"
+}

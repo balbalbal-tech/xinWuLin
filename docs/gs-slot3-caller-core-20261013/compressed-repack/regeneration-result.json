@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "decoded_identity_unchanged": true,
+  "compressed_identity_reproduced": true,
+  "no_raw_large_json_written": true,
+  "generated": [
+    {
+      "path": "source_inputs.json",
+      "bytes": 3168260,
+      "sha256": "066a6e9c407c450a53174f59fea5646295cca8a0cf7b7eed1f90d50602fd3172"
+    },
+    {
+      "path": "source_scenarios.json.gz",
+      "bytes": 469487,
+      "sha256": "7fb8d9ee105cbad56c3b8d7b53735b2c5a7f92fd095dbc1ccc592e5667d5b0d5"
+    },
+    {
+      "path": "linked_scenarios.json",
+      "bytes": 2685647,
+      "sha256": "4b28a2150cfbe9b7c203b91f86399477752cbdf2d3a76cb227a21410882787d2"
+    },
+    {
+      "path": "SAMPLE.json",
+      "bytes": 80996,
+      "sha256": "1704e0b82bb41e20fd934ded69315f949bc629abfba088e5f64f4f998bfcd141"
+    }
+  ],
+  "dual_hash": {
+    "logical_path": "source_scenarios.json",
+    "stored_path": "source_scenarios.json.gz",
+    "encoding": "gzip",
+    "gzip_mtime": 0,
+    "gzip_filename": "",
+    "compressed_bytes": 469487,
+    "compressed_sha256": "7fb8d9ee105cbad56c3b8d7b53735b2c5a7f92fd095dbc1ccc592e5667d5b0d5",
+    "decoded_bytes": 30616497,
+    "decoded_sha256": "ef746833c1ba5c4bc948b625a85e969fc90352ea826dafb2f86da2bf71a5fa0e"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "new_files": [
+    {
+      "path": "server/GS/Slot3AttributeCaller/GsFoundation.Slot3AttributeCaller.csproj",
+      "bytes": 987,
+      "sha256": "8c70e0112a093f11d60e07b15561aed63bef683b61ca643899dfa4c65683c5f3",
+      "matches_final_tested_verification_tree": true,
+      "validation": "identity only; standard csproj build not rerun for compressed packaging"
+    },
+    {
+      "path": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+      "bytes": 9161,
+      "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+      "matches_final_tested_verification_tree": true,
+      "validation": "compiled by explicit local Roslyn"
+    },
+    {
+      "path": "tests/GsSlot3AttributeCaller/GsSlot3AttributeCaller.csproj",
+      "bytes": 884,
+      "sha256": "1c9290a9418fbd43574f8c4756f564d5f166321778ab52f12acc4fcc661b86e3",
+      "matches_final_tested_verification_tree": true,
+      "validation": "identity only; standard csproj build not rerun for compressed packaging"
+    },
+    {
+      "path": "tests/GsSlot3AttributeCaller/Program.cs",
+      "bytes": 24739,
+      "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400",
+      "matches_final_tested_verification_tree": true,
+      "validation": "compiled by explicit local Roslyn"
+    }
+  ],
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "oracle_freeze_manifest_sha256": "44f3ef3f78908f03000be38e7933f967d89180f9d47091e15a95bff4058c7532",
+  "unchanged_dependencies": "REUSE_IDENTITY.json",
+  "scope": "Packaging-only harness change; production and all decoded source expectations unchanged. Pure local Roslyn executed; standard csproj build not rerun."
+}

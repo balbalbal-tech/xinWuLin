@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "scope": "Full eight-stage isolated managed slot3 caller; no original GS execution/emulation, Host or NEW32/36 changes, Git/Library publication",
+  "source_scenarios": 1713,
+  "linked_two_call_scenarios": 74,
+  "linked_calls": 148,
+  "new_guard_cases": 19,
+  "static_managed_il_checks": 11,
+  "actual_production_word_exhaustive_cases": 196608,
+  "word_exhaustive_calls": 393216,
+  "slot3_assertions": 3959251,
+  "compiled_mutations": 23,
+  "static_il_only_mutations": 1,
+  "missing_fixture_negative_tests": 2,
+  "empty_fixture_negative_tests": 2,
+  "restored_source_sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+  "actual_summary_sha256": "0e41024c2914efbf562603159a90441f3149aadc2b81eafeb53d8d25ab647029",
+  "actual_summary_bytes": 5899675,
+  "scalar_pair_regression": {
+    "groups": 11,
+    "helper_calls": 14079507,
+    "assertions": 50094729
+  },
+  "attribute_packets_regression": {
+    "groups": 14,
+    "assertions": 1179894
+  },
+  "final_builds": 3,
+  "warnings": 0,
+  "errors": 0,
+  "sdk": "existing8.0.425; exclusive flock and no existing dotnet; released2026-10-13T17:59:37.177230+00:00",
+  "asset_files": 6,
+  "package_sources": [],
+  "package_count": 0,
+  "first_run": "1713 single cases passed; linked harness schema mismatch; frozen fixtures/production unchanged; corrected harness final run passed",
+  "canonical_fixtures": "source/oracle only; not copied to build output or verification tree",
+  "independent_review": {
+    "result": "PASS",
+    "report": "review/FINAL_REVIEW.md",
+    "actual_review": "review/FINAL_ACTUAL_RESULT.json",
+    "matched_actual_calls": 1861,
+    "unchanged_dependency_files": 11,
+    "source_artifact_negative_tests": 7
+  },
+  "actual_port_events_compared": 17722
+}

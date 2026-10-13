@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "scope": "One clean baseline and seven artifact tamper negatives; temporary copies only, frozen source and oracle untouched; no SDK/GS execution.",
+  "cases": [
+    {
+      "case": "baseline",
+      "exit_code": 0,
+      "expected": "PASS",
+      "last_error_line": null
+    },
+    {
+      "case": "altered_asm_byte",
+      "exit_code": 1,
+      "expected": "rejected",
+      "last_error_line": "AssertionError: ('slot3', '0x5302f8')"
+    },
+    {
+      "case": "contract_direct_width",
+      "exit_code": 1,
+      "expected": "rejected",
+      "last_error_line": "AssertionError"
+    },
+    {
+      "case": "contract_cache_width",
+      "exit_code": 1,
+      "expected": "rejected",
+      "last_error_line": "AssertionError"
+    },
+    {
+      "case": "altered_switch_entry",
+      "exit_code": 1,
+      "expected": "rejected",
+      "last_error_line": "AssertionError: EVIDENCE.json"
+    },
+    {
+      "case": "missing_owner_asm",
+      "exit_code": 1,
+      "expected": "rejected",
+      "last_error_line": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/82170c2f696a/gs-slot3-caller-independent-review-20261013/slot3-static-negative-3qjltdxt/missing_owner_asm/asm/npc_owner_resolver.asm'"
+    },
+    {
+      "case": "missing_reset_references",
+      "exit_code": 1,
+      "expected": "rejected",
+      "last_error_line": "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/82170c2f696a/gs-slot3-caller-independent-review-20261013/slot3-static-negative-3qjltdxt/missing_reset_references/RESET_REFERENCES.json'"
+    },
+    {
+      "case": "altered_width_persistence",
+      "exit_code": 1,
+      "expected": "rejected",
+      "last_error_line": "AssertionError"
+    }
+  ],
+  "frozen_files_unchanged": true
+}

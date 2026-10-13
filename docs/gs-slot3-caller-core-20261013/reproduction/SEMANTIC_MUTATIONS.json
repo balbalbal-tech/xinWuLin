@@ -1,0 +1,117 @@
+[
+  [
+    "drop-inner-flag",
+    "if ((npc.ReadRawFlags138() & 0x200u) == 0) return 0;",
+    "// mutation removes second flag read"
+  ],
+  [
+    "omit-unused-owner-resolver",
+    "_ = Recovered_ResolveOwner(npc, ownerMemory);",
+    "_ = ownerMemory;"
+  ],
+  [
+    "gate-on-owner-result",
+    "_ = Recovered_ResolveOwner(npc, ownerMemory);",
+    "if (Recovered_ResolveOwner(npc, ownerMemory) == 0) return;"
+  ],
+  [
+    "reject-owner-index-zero",
+    "if (index < 0) return 0;",
+    "if (index <= 0) return 0;"
+  ],
+  [
+    "unsigned-pool-count",
+    "if (index >= memory.ReadPoolCount8(poolAddress)) return 0;",
+    "if (unchecked((uint)index) >= unchecked((uint)memory.ReadPoolCount8(poolAddress))) return 0;"
+  ],
+  [
+    "negative-index-before-pool-loads",
+    "int index = npc.ReadOwnerIndex13c();",
+    "int index = npc.ReadOwnerIndex13c();\n        if (index < 0) return 0;"
+  ],
+  [
+    "drop-direct-reread",
+    "uint value = npc.ReadNpcDirect32(0x1814);",
+    "uint value = cached;"
+  ],
+  [
+    "drop-getter-reread",
+    "uint value = npc.ReadAttribute32(0x2a);",
+    "uint value = cached;"
+  ],
+  [
+    "recompare-second-value",
+    "uint value = npc.ReadNpcDirect32(0x1814);",
+    "uint value = npc.ReadNpcDirect32(0x1814);\n            if (value == cached) return;"
+  ],
+  [
+    "truncate-dword-comparison",
+    "if (cached != npc.ReadNpcDirect32(0x1814))",
+    "if (cached != unchecked((ushort)npc.ReadNpcDirect32(0x1814)))"
+  ],
+  [
+    "zeroextend-dword-cache",
+    "unchecked((uint)(int)(short)BinaryPrimitives.ReadUInt16LittleEndian",
+    "unchecked((uint)BinaryPrimitives.ReadUInt16LittleEndian"
+  ],
+  [
+    "signed-cache-vs-raw-word",
+    "cached = BinaryPrimitives.ReadUInt16LittleEndian(cacheAtA8[(0xe6 - CacheWindowBase)..]);",
+    "cached = unchecked((uint)(int)(short)BinaryPrimitives.ReadUInt16LittleEndian(cacheAtA8[(0xe6 - CacheWindowBase)..]));"
+  ],
+  [
+    "zeroextend-word-helper-argument",
+    "unchecked((uint)(int)(short)npc.ReadNpcDirect16",
+    "unchecked((uint)npc.ReadNpcDirect16"
+  ],
+  [
+    "widen-word-source-load",
+    "npc.ReadNpcDirect16(0x1818)",
+    "npc.ReadNpcDirect32(0x1818)"
+  ],
+  [
+    "eager-capacity-return",
+    "New_ValidateStorage(cacheAtA8, pendingSlots, ref count);",
+    "New_ValidateStorage(cacheAtA8, pendingSlots, ref count);\n        if (count == 5) return;"
+  ],
+  [
+    "capacity-before-dirty-reread",
+    "uint value = npc.ReadNpcDirect32(0x1814);",
+    "if (count == 5) return;\n            uint value = npc.ReadNpcDirect32(0x1814);"
+  ],
+  [
+    "continue-after-helper-failure",
+    "== 0) return;",
+    "== 0) { }"
+  ],
+  [
+    "rollback-accepted-prefix",
+    "New_ValidateStorage(cacheAtA8, pendingSlots, ref count);",
+    "New_ValidateStorage(cacheAtA8, pendingSlots, ref count);\n        byte[] backupCache = cacheAtA8.ToArray(); var backupPairs = pendingSlots.ToArray(); int backupCount = count;"
+  ],
+  [
+    "auto-drain-on-helper-failure",
+    "== 0) return;",
+    "== 0) { count = 0; return; }"
+  ],
+  [
+    "wrong-getter-order",
+    "ReadAttribute32(0x2a)",
+    "ReadAttribute32(0x30)"
+  ],
+  [
+    "cache-load-after-source",
+    "uint cached = unchecked((uint)(int)(short)BinaryPrimitives.ReadUInt16LittleEndian(cacheAtA8[(0xe4 - CacheWindowBase)..]));\n        if (cached != npc.ReadNpcDirect32(0x1814))",
+    "uint cached = 0;\n        if (npc.ReadNpcDirect32(0x1814) != (cached = unchecked((uint)(int)(short)BinaryPrimitives.ReadUInt16LittleEndian(cacheAtA8[(0xe4 - CacheWindowBase)..]))))"
+  ],
+  [
+    "omit-last-stage",
+    "        // Stage 8:",
+    null
+  ],
+  [
+    "omit-alias-guards",
+    "cache.Overlaps(pairBytes) || cache.Overlaps(countBytes) || pairBytes.Overlaps(countBytes)",
+    "cache.Length == -1"
+  ]
+]

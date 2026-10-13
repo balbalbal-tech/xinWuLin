@@ -1,0 +1,12 @@
+PASS independent 59-row oracle schema and six family totals
+PASS 59 literal cache/pair goldens x all count0..5, complete guarded state
+PASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits
+PASS each case: exhaustive low16 and high16 value subdomains
+PASS six helpers: every low-WORD selector x all count0..5
+PASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes
+PASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens
+PASS same-value append, scalar overflow boundary, double spare boundary
+PASS old/new 0x0f helpers remain distinct; pure encoder composition
+PASS NEW corrupt count and storage lengths preserve full state
+PASS NEW all pairwise alias guards preserve shared storage
+PASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration.

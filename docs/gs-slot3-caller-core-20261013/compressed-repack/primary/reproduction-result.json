@@ -1,0 +1,240 @@
+{
+  "result": "PASS",
+  "repository": "/workspace/scratch/82170c2f696a/gs-slot3-compressed-release-candidate-20261013/verification-tree",
+  "positive_suites": [
+    {
+      "suite": "GsSlot3AttributeCaller",
+      "exit": 0,
+      "stdout": "PASS: 1713 frozen source scenarios, 74 two-call linked scenarios, 19 NEW storage/null-boundary cases, 11 static IL checks, 196608 exhaustive WORD cases, 3959251 assertions; no original GS execution."
+    },
+    {
+      "suite": "GsScalarPairAttributeHelpers",
+      "exit": 0,
+      "stdout": "PASS independent 59-row oracle schema and six family totals\nPASS 59 literal cache/pair goldens x all count0..5, complete guarded state\nPASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits\nPASS each case: exhaustive low16 and high16 value subdomains\nPASS six helpers: every low-WORD selector x all count0..5\nPASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes\nPASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens\nPASS same-value append, scalar overflow boundary, double spare boundary\nPASS old/new 0x0f helpers remain distinct; pure encoder composition\nPASS NEW corrupt count and storage lengths preserve full state\nPASS NEW all pairwise alias guards preserve shared storage\nPASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration."
+    },
+    {
+      "suite": "GsAttributePackets",
+      "exit": 0,
+      "stdout": "PASS literal ordinary N=1..5 goldens and immutable input\nPASS ordinary N=0 and N=6..19 safely unsupported\nPASS raw NPC ID bit patterns remain exact\nPASS capacity 0..5, original strict spare boundary, full-state failure preservation\nPASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors\nPASS raw64 split edge vectors\nPASS high16-only cache change updates full64 and repeats same low48\nPASS direct helper does not deduplicate equal cache\nPASS second append capacity rejection preserves successful first state\nPASS helper to application-message literal golden\nPASS fixed eighteen cache index order literal 81-byte golden\nPASS old and initial-zero cache copied without reading live values\nPASS full18 exact input domain and immutable cache\nPASS NEW corrupt count/storage guards preserve all supplied state\nPASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed."
+    }
+  ],
+  "compiled_mutations": 23,
+  "static_il_only_mutations": 1,
+  "negative_results": [
+    {
+      "name": "drop-inner-flag",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads"
+    },
+    {
+      "name": "omit-unused-owner-resolver",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads"
+    },
+    {
+      "name": "gate-on-owner-result",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: inner_clear observable reads"
+    },
+    {
+      "name": "reject-owner-index-zero",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: zero_valid observable reads"
+    },
+    {
+      "name": "unsigned-pool-count",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: pool_count_negative observable reads"
+    },
+    {
+      "name": "negative-index-before-pool-loads",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: negative_index observable reads"
+    },
+    {
+      "name": "drop-direct-reread",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage1_dirty_count0 observable reads"
+    },
+    {
+      "name": "drop-getter-reread",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage6_dirty_count0 observable reads"
+    },
+    {
+      "name": "recompare-second-value",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_second_returns_old observable reads"
+    },
+    {
+      "name": "truncate-dword-comparison",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_stable_ffff8000_second observable reads"
+    },
+    {
+      "name": "zeroextend-dword-cache",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_stable_00008000_second observable reads"
+    },
+    {
+      "name": "signed-cache-vs-raw-word",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage2_stable_00008000_second observable reads"
+    },
+    {
+      "name": "zeroextend-word-helper-argument",
+      "kind": "compiled-static-il-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: static IL: second WORD read must sign-extend before helper argument, first stays raw16"
+    },
+    {
+      "name": "widen-word-source-load",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "name": "eager-capacity-return",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count5 observable reads"
+    },
+    {
+      "name": "capacity-before-dirty-reread",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_stage1_dirty_count5 observable reads"
+    },
+    {
+      "name": "continue-after-helper-failure",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: mask3f_count0 observable reads"
+    },
+    {
+      "name": "rollback-accepted-prefix",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: mask3f_count0 final state"
+    },
+    {
+      "name": "auto-drain-on-helper-failure",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: mask3f_count0 final state"
+    },
+    {
+      "name": "wrong-getter-order",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads"
+    },
+    {
+      "name": "cache-load-after-source",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: stage1_cache_before_source_different observable reads"
+    },
+    {
+      "name": "omit-last-stage",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_equal_count0 observable reads"
+    },
+    {
+      "name": "omit-alias-guards",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: cache-pairs overlap exception"
+    },
+    {
+      "name": "missing-source-gzip",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "Required frozen source gzip fixture",
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Required frozen source gzip fixture"
+    },
+    {
+      "name": "empty-source-gzip",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "must not be empty",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: Required frozen source gzip fixture must not be empty"
+    },
+    {
+      "name": "truncated-source-gzip",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "corrupted or truncated",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: Required frozen source gzip fixture compressed identity mismatch (corrupted or truncated)"
+    },
+    {
+      "name": "corrupted-source-gzip",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "corrupted or truncated",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: Required frozen source gzip fixture compressed identity mismatch (corrupted or truncated)"
+    },
+    {
+      "name": "empty-decoded-source-gzip",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "compressed identity mismatch",
+      "first_failure": "Unhandled exception. System.IO.InvalidDataException: Required frozen source gzip fixture compressed identity mismatch (corrupted or truncated)"
+    },
+    {
+      "name": "missing-linked",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "FileNotFoundException",
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot3-compressed-release-candidate-20261013/verification-tree/runtime/gs-slot3-compressed-approved/missing-linked.fixture'."
+    },
+    {
+      "name": "empty-linked",
+      "kind": "fixture-fail-closed",
+      "test_exit": -6,
+      "target_failure": "must not be empty",
+      "first_failure": "Unhandled exception. System.InvalidOperationException: frozen linked fixtures must not be empty"
+    }
+  ],
+  "actual_sha256": "ad9c37aca588045c073822adf67728d2f93adcccc9e0a4782ee57c02960ef2f0",
+  "source_sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab",
+  "test_sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400",
+  "standard_csproj_build": "NOT_RUN_FOR_COMPRESSED_REPACK",
+  "fixture_discovery": "No SLOT3_FIXTURE or SLOT3_LINKED_FIXTURE for healthy/final positive runs; finds gzip in same repository ancestry."
+}

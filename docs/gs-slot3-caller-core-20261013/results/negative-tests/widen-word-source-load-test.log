@@ -1,0 +1,6 @@
+Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
+   at Program.Ports.Read(String port, String stream, Nullable`1 index, Nullable`1 argument, Nullable`1 offset) in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 73
+   at Program.Ports.ReadNpcDirect32(Int32 offset) in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 94
+   at Jianxia2.Server.GS.Slot3AttributeCaller.Recovered_Slot3AttributeCaller.Recovered_Run(Span`1 cacheAtA8, Span`1 pendingSlots, Int32& count, IRecovered_Slot3Npc npc, IRecovered_Slot3OwnerMemory ownerMemory) in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs:line 72
+   at Program.RunCase(JsonNode s, State state) in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 170
+   at Program.Main() in /workspace/scratch/82170c2f696a/gs-slot3-caller-core-candidate-20261013/verification-tree/tests/GsSlot3AttributeCaller/Program.cs:line 317

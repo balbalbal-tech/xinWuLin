@@ -1,0 +1,6 @@
+Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
+   at Program.Ports.Read(String port, String stream, Nullable`1 index, Nullable`1 argument, Nullable`1 offset)
+   at Program.Ports.ReadNpcDirect32(Int32 offset)
+   at Jianxia2.Server.GS.Slot3AttributeCaller.Recovered_Slot3AttributeCaller.Recovered_Run(Span`1 cacheAtA8, Span`1 pendingSlots, Int32& count, IRecovered_Slot3Npc npc, IRecovered_Slot3OwnerMemory ownerMemory)
+   at Program.RunCase(JsonNode s, State state)
+   at Program.Main()
