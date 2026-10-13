@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><SourceRoot Condition="'$(SourceRoot)'==''">$(MSBuildThisFileDirectory)../..</SourceRoot></PropertyGroup>
+ <ItemGroup><ProjectReference Include="$(SourceRoot)/shared/Jianxia2.Shared.csproj" />
+ <Compile Include="$(SourceRoot)/client/Business/CombatTestSkillSyncBuffer.cs" Link="Buffer.cs"/>
+ <Compile Include="$(SourceRoot)/client/Business/CombatTestStaticSkillCatalog.Generated.cs" Link="Catalog.cs"/>
+ <Compile Include="$(SourceRoot)/client/Business/CombatTestSkillSyncEnvelope.cs" Link="Envelope.cs"/>
+ <Compile Include="$(SourceRoot)/client/Business/CombatTestSkillBook.cs" Link="Book.cs"/>
+ </ItemGroup>
+</Project>

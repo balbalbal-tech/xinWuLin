@@ -19,6 +19,7 @@ public partial class BusinessMain
         Menu=CombatTestEnvelope.TownActions.Select(x=>new CombatTestMenuOption(x,x,true)).ToArray()};
     private void ProbeOwner()
     {
+        CombatTestLegacySkillSync = true; // Explicit legacy synthetic paging fixture.
         _authenticated=true;_inAdventure=true;_combatTestMode=true;_leaving=false;_selected=7;_connectionGeneration=1;_authenticationGeneration=1;
         var profile=AdventureMapProfiles.Quanzhou;
         var self=new AdventurePlayerSummary{CharacterId=7,CharacterGeneration=2,Revision=4,AppearanceId=1011,Gender="male",Hp=100,MaxHp=100,

@@ -29,7 +29,7 @@ public partial class BusinessMain
         _combatTestSkillClockEpoch = _combatTestSkillAppliedHash = _combatTestSkillAppliedCatalog = _combatTestSkillAppliedOwner = ""; _combatTestSkillAppliedRevision = -1; _combatTestSkillAppliedCareer = "";
         _combatTestSkillSaved = _combatTestSkillIntentResolved = false; _combatTestSkillAcceptedSession = ""; if(CombatTestUiAlive)_ui.ResetCombatTestSkills();
     }
-    private CombatTestSkillView? FindCombatTestLearnedSkill(int id) => _combatTestSkillSaved && _combatTestSkillAcceptedSession == _adventureMovement?.Session && _combatTestSkillPages.Complete is not null
+    private CombatTestSkillView? FindCombatTestLearnedSkill(int id) => _combatTestSkillSaved && _combatTestSkillAcceptedSession == _adventureMovement?.Session && (CombatTestLegacySkillSync ? _combatTestSkillPages.Complete is not null : IndependentSkillSyncReady)
         ? _combatTestLearnedById.GetValueOrDefault(id) : null;
     private void ObserveCombatTestSkillState(CombatTestState state, bool saved, bool intentResolved)
     {
@@ -38,6 +38,14 @@ public partial class BusinessMain
         _combatTestSkillSaved = saved; _combatTestSkillIntentResolved |= intentResolved;
         if (state.Combat is {} combat && (_combatTestSkillClockEpoch != combat.Epoch || combat.ServerTimeMs > _combatTestSkillServerTime))
         { _combatTestSkillClockEpoch = combat.Epoch; _combatTestSkillServerTime = combat.ServerTimeMs; _combatTestSkillClockAt = checked((long)Time.GetTicksMsec()); }
+        if (!CombatTestLegacySkillSync)
+        {
+            _combatTestSkillAcceptedSession = session;
+            _combatTestSkillSaved = saved && IndependentSkillSyncReady;
+            if (!_combatTestSkillSaved) { _ui.SuspendCombatTestSkills(); return; }
+            if (state.SkillCatalogSha256 != CombatTestStaticSkillCatalog.Sha256) { FailIndependentSkills("skill_catalog_version_mismatch"); return; }
+            ApplyCombatTestSkillBook(state, _combatTestSkillSync.Session); return;
+        }
         var page = new CombatTestSkillPage(state.CharacterId, state.Generation, session, state.SkillCatalogSha256, state.LearnedSkillsSha256,
             state.SkillPage, state.SkillPageCount, state.LearnedSkillCount, state.Skills.Select(ToCombatTestSkillView).ToArray());
         if (!_combatTestSkillPages.Observe(page))
@@ -73,19 +81,25 @@ public partial class BusinessMain
     }
     private void ApplyCombatTestSkillBook(CombatTestState state, string session)
     {
-        if (_combatTestSkillPages.Complete is not {} skills) return;
+        if (!CombatTestLegacySkillSync && !IndependentSkillSyncReady) return;
+        if (!CombatTestLegacySkillSync) session = _combatTestSkillSync.Session;
+        long revision = CombatTestLegacySkillSync ? state.Revision : _combatTestSkillSync.Revision;
+        string hash = CombatTestLegacySkillSync ? state.LearnedSkillsSha256 : _combatTestSkillSync.Hash;
         string owner = $"{state.CharacterId}:{state.Generation}:{session}";
         var actor = _cachedBusinessState is { Saved: true } ownerState && ownerState.CharacterId == state.CharacterId && ownerState.Generation == state.Generation &&
             ownerState.Adventure is {} presentation && presentation.CharacterId == state.CharacterId && presentation.CharacterGeneration == state.Generation
             ? presentation : null;
         string careerIdentity = actor is null ? "unknown" : $"{actor.Sect}:{actor.Route}";
-        if (_combatTestSkillAppliedOwner == owner && _combatTestSkillAppliedHash == state.LearnedSkillsSha256 && _combatTestSkillAppliedCatalog == state.SkillCatalogSha256 && _combatTestSkillAppliedRevision == state.Revision && _combatTestSkillAppliedCareer == careerIdentity) return;
-        var snapshot = new CombatTestSkillBookSnapshot(state.CharacterId, state.Generation, state.Revision, session, _combatTestSkillSaved,
+        if (_combatTestSkillAppliedOwner == owner && _combatTestSkillAppliedHash == hash && _combatTestSkillAppliedCatalog == state.SkillCatalogSha256 && _combatTestSkillAppliedRevision == revision && _combatTestSkillAppliedCareer == careerIdentity) return;
+        IReadOnlyList<CombatTestSkillView>? skills = CombatTestLegacySkillSync ? _combatTestSkillPages.Complete :
+            IndependentSkillSyncReady ? _combatTestSkillSync.Skills!.Select(ToCombatTestSkillView).ToArray() : null;
+        if (skills is null) return;
+        var snapshot = new CombatTestSkillBookSnapshot(state.CharacterId, state.Generation, revision, session, _combatTestSkillSaved,
             actor?.Sect ?? 0, skills, actor?.Route ?? 0, actor is not null);
         if (_ui.ObserveCombatTestSkills(snapshot))
         {
             _combatTestLearnedById.Clear(); foreach (var skill in skills) _combatTestLearnedById.Add(skill.SkillId, skill);
-            _combatTestSkillAppliedOwner = owner; _combatTestSkillAppliedHash = state.LearnedSkillsSha256; _combatTestSkillAppliedCatalog = state.SkillCatalogSha256; _combatTestSkillAppliedRevision = state.Revision; _combatTestSkillAppliedCareer = careerIdentity;
+            _combatTestSkillAppliedOwner = owner; _combatTestSkillAppliedHash = hash; _combatTestSkillAppliedCatalog = state.SkillCatalogSha256; _combatTestSkillAppliedRevision = revision; _combatTestSkillAppliedCareer = careerIdentity;
         }
         else { _combatTestSkillSaved = false; _ui.SuspendCombatTestSkills(); }
     }
@@ -93,7 +107,7 @@ public partial class BusinessMain
     {
         if (_combatTestState is not { Enabled: true } state || !_combatTestSkillSaved || !_inAdventure || !_authenticated || _leaving || _combatTestSkillAcceptedSession != _adventureMovement?.Session)
         { if (_ui.CombatTestSkillsAvailable) _ui.SuspendCombatTestSkills(); return; }
-        if (_combatTestSkillPages.Complete is null)
+        if (CombatTestLegacySkillSync && _combatTestSkillPages.Complete is null)
         {
             if (_pendingCombatTest is null && _combatTestSkillPages.NextMissingPage is >= 0 and var next) RequestCombatTestState(next);
             return;
@@ -107,7 +121,7 @@ public partial class BusinessMain
             if (string.IsNullOrWhiteSpace(reason)) reason = canCast ? "点击施放，仍由服务器验证" : "等待当前战斗状态同步";
             return new CombatTestSkillGate(skill.SkillId, canCast, reason, remaining, Math.Max(remaining, state.CombatCooldownMs));
         }).ToArray();
-        if (_ui.UpdateCombatTestSkillGates(state.Revision, ++_combatTestSkillGateSequence, gates, _combatTestSkillIntentResolved)) _combatTestSkillIntentResolved = false;
+        if (_ui.UpdateCombatTestSkillGates(CombatTestLegacySkillSync ? state.Revision : _combatTestSkillSync.Revision, ++_combatTestSkillGateSequence, gates, _combatTestSkillIntentResolved)) _combatTestSkillIntentResolved = false;
         _ui.RefreshCombatTestSkillsHud();
     }
 }

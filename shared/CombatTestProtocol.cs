@@ -99,6 +99,8 @@ public sealed record CombatTestState
 }
 public sealed record CombatTestReply : Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool SkillsDetached { get; init; }
     public ushort RequestOpcode { get; init; }
     public bool Accepted { get; init; }
     public bool Saved { get; init; }

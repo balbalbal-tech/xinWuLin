@@ -447,7 +447,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             }
         }
         catch(Exception e)when(e is JsonException or InvalidDataException or ArgumentException or OverflowException or KeyNotFoundException or InvalidOperationException or FormatException)
-        {Result(p,packet.Opcode,id,false,e is JsonException or KeyNotFoundException or FormatException?"malformed_payload":e.Message);}
+        {Result(p,packet.Opcode,id,false,packet.Opcode==CombatTestSkillSyncOp.Query?(e is InvalidDataException && e.Message.StartsWith("combat_test_skill_sync_",StringComparison.Ordinal)?"combat_test_skill_projection_invalid":"combat_test_skill_request_invalid"):e is JsonException or KeyNotFoundException or FormatException?"malformed_payload":e.Message);}
         finally
         {
             if(ObserveUnpublishedRecovery())
@@ -517,6 +517,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
+        p.SkillSync = null;
         p.RevokeQuest283PublicationAuthority();
         if(ObserveUnpublishedRecovery()){DetachPeerForRecovery(p);return;}
         if(p.TravelTerminal){DetachTravelPeer(p);PublishAdventureWorlds();return;}
@@ -566,6 +567,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void Result(Peer p,ushort op,string id,bool success,string code)
     {
         if(!success&&code is not ("path_not_negotiated" or "path_context_mismatch" or "request_id_payload_conflict")&&PathClientOpcode(op)&&p.Character is uint character&&TryResetAdventurePath(p,character,code=="path_lease_expired"?code:"path_command_denied",id))return;
+        if(!success&&op==CombatTestSkillSyncOp.Query){SendCombatTestSkillFailure(p,id,code);return;}
         if(!success&&SendQuest283ActorFreeFailure(p,op,id,code))return;
         Send(p,Op.Result,new ActionResult{RequestId=id,RequestOpcode=op,Success=success,Error=code});
     }
@@ -579,7 +581,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(pending.Count>=8)throw new InvalidOperationException("quest283_publication_frame_budget");
             pending.Add(frame);
         }
-        else p.Enqueue(frame,actorFree:value is Quest283Reply{Accepted:false,State:null} or FactionTravelReply{Accepted:false,State:null} or CombatTestReply{Accepted:false,State:null});
+        else p.Enqueue(frame,actorFree:value is Quest283Reply{Accepted:false,State:null} or FactionTravelReply{Accepted:false,State:null} or CombatTestReply{Accepted:false,State:null} or CombatTestSkillSyncReply{Accepted:false,CharacterId:0});
         p.Capture?.Add(frame);
     }
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
@@ -587,6 +589,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow)
     {
         internal long WholeSelectionEpoch;
+        internal global::Jianxia2.BusinessHost.CombatTest.CombatTestSkillStream? SkillSync;
         internal List<byte[]>? Quest283PublicationFrames;
         private sealed record Quest283SendAuthority(object SelectionStamp,Ticket Ticket);
         private object _quest283SelectionStamp=new();
@@ -654,6 +657,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 Quest283Op.Reply => WireJson.Decode<Quest283Reply>(frame.AsSpan(4)) is {Accepted:false,State:null},
                 FactionTravelOp.Reply => WireJson.Decode<FactionTravelReply>(frame.AsSpan(4)) is {Accepted:false,State:null},
                 CombatTestOp.Reply => WireJson.Decode<CombatTestReply>(frame.AsSpan(4)) is {Accepted:false,State:null},
+                CombatTestSkillSyncOp.Reply => WireJson.Decode<CombatTestSkillSyncReply>(frame.AsSpan(4)) is {Accepted:false,CharacterId:0},
                 _ => false
             };
         }

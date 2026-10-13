@@ -5,7 +5,7 @@ public partial class BusinessMain
 {
     partial void InitializeCombatTestAdditionalUi(){InitializeCombatTestSkillUi();InitializeCombatTestItems();}
     partial void ObserveCombatTestAdditionalState(CombatTestState state,bool saved,bool intentResolved){ObserveCombatTestSkillState(state,saved,intentResolved);ObserveCombatTestItems(state,saved);}
-    partial void RetireCombatTestAdditionalUi(){ResetCombatTestSkillUi();if(CombatTestUiAlive)_ui.ResetCombatTestItems();}
+    partial void RetireCombatTestAdditionalUi(bool preserveSkills){RetireCombatTestSkillSync(preserveSkills);if(CombatTestUiAlive)_ui.ResetCombatTestItems();}
     partial void ProcessCombatTestAdditionalUi(){ProcessCombatTestSkillUi();ProcessCombatTestItems();}
     partial void OpenCombatTestSkills(ref bool handled)=>handled=_ui.TryOpenCombatTestSkills();
     partial void CombatTestAdditionalInput(InputEvent input,ref bool handled)=>handled=CombatTestItemsInput(input)||_ui.CombatTestSkillsInput(input);

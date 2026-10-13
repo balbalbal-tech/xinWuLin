@@ -10,7 +10,7 @@ public sealed partial class BusinessServer
     private string _combatTestMovementSession = "";
     // NEW test-only placement. Original model reused, never claimed original NPC.
     private static readonly Vec3 CombatTestNpcPosition = new(76, 0, 79);
-    private static bool CombatTestOpcode(ushort op) => op is CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command;
+    private static bool CombatTestOpcode(ushort op) => op is CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command or CombatTestSkillSyncOp.Query;
     private CombatTestCaller? CombatTestCallerFor(Peer peer) => peer.Account is not null && peer.Character is uint id &&
         _store.State.AdventurePlayers.TryGetValue(id, out var p) ? new(id, p.CharacterGeneration, peer.Account, peer.Id) : null;
     private string? CombatTestAuthority(CombatTestCaller caller, bool mutation)
@@ -50,6 +50,7 @@ public sealed partial class BusinessServer
             _adventureNavigation.ContainsSegment(p.Position, npc), _combatTest?.Enabled == true);
     private void HandleCombatTest(Peer peer, Packet packet, string requestId)
     {
+        if (packet.Opcode == CombatTestSkillSyncOp.Query) { HandleCombatTestSkillSync(peer, packet, requestId); return; }
         var caller = CombatTestCallerFor(peer);
         if (_combatTest is null || !_combatTest.Enabled || caller is null || CombatTestAuthority(caller, false) is not null)
         { Result(peer, packet.Opcode, requestId, false, _combatTest?.Enabled == true ? "combat_test_owner_required" : "combat_test_disabled"); return; }
@@ -60,7 +61,7 @@ public sealed partial class BusinessServer
             if (packet.Opcode == CombatTestOp.StateRequest)
             {
                 page = Read<CombatTestStateRequest>(packet).SkillPage;
-                bool validPage=page>=0&&_combatTest.View(caller,page) is not null;
+                bool validPage=page>=0&&_combatTest.View(caller,page,CombatTestSkillsDetached(peer,caller)) is not null;
                 result=new(validPage,AllBusinessSaved,validPage?"":"combat_test_page_invalid");
             }
             else if (packet.Opcode == CombatTestOp.Open)
@@ -91,9 +92,11 @@ public sealed partial class BusinessServer
             // shared writer must capture this exact ticket per outbound frame.
             if (peer.TokenHash is null || !_tickets.TryGetValue(peer.TokenHash, out var ticket) || ticket.Revoked || ticket.Expires <= Now) return;
             peer.AuthorizeQuest283Publication(ticket);
+            if (result.Saved && AllBusinessSaved) PublishCombatTestSkillChanges(peer, caller);
             Send(peer, CombatTestOp.Reply, new CombatTestReply { RequestId = requestId, RequestOpcode = packet.Opcode,
                 Accepted = result.Accepted, Saved = result.Saved && AllBusinessSaved, WasReplay = result.WasReplay, Code = result.Code,
-                State = _combatTest.View(caller, page) });
+                SkillsDetached = CombatTestSkillsDetached(peer, caller),
+                State = _combatTest.View(caller, page, CombatTestSkillsDetached(peer, caller)) });
             if (packet.Opcode == CombatTestOp.Command && result.Accepted && !result.WasReplay)
             {
                 var capture = peer.Capture; peer.Capture = null;
@@ -106,15 +109,17 @@ public sealed partial class BusinessServer
     private bool ReplayCombatTest(Peer peer, Packet packet, string requestId, Cached cached)
     {
         if (!CombatTestOpcode(packet.Opcode)) return false;
+        // Even cached refusals re-authorize; never enqueue a cached skill frame.
+        if (packet.Opcode == CombatTestSkillSyncOp.Query) { HandleCombatTestSkillSync(peer, packet, requestId); return true; }
         var old=cached.Frames.Where(f=>BinaryPrimitives.ReadUInt16LittleEndian(f.AsSpan(2))==CombatTestOp.Reply)
             .Select(f=>WireJson.Decode<CombatTestReply>(f.AsSpan(4))).SingleOrDefault();
-        if(old is null){foreach(var frame in cached.Frames)peer.Enqueue(frame);return true;}
+        if(old is null){HandleCombatTest(peer,packet,requestId);return true;}
         var caller=CombatTestCallerFor(peer);
         if(_combatTest is null||caller is null||CombatTestAuthority(caller,false) is not null)
         {Result(peer,packet.Opcode,requestId,false,"combat_test_owner_required");return true;}
         if(old.Accepted&&packet.Opcode is CombatTestOp.Command or CombatTestOp.StateRequest)
         {HandleCombatTest(peer,packet,requestId);return true;}
-        var state=_combatTest.View(caller);bool accepted=false;string code=old.Code;
+        var state=_combatTest.View(caller,0,CombatTestSkillsDetached(peer,caller));bool accepted=false;string code=old.Code;
         if(old.Accepted&&packet.Opcode==CombatTestOp.Open)
         {
             var request=Read<CombatTestOpenRequest>(packet);
@@ -125,6 +130,6 @@ public sealed partial class BusinessServer
         if(peer.TokenHash is null||!_tickets.TryGetValue(peer.TokenHash,out var ticket)||ticket.Revoked||ticket.Expires<=Now)return true;
         peer.AuthorizeQuest283Publication(ticket);
         Send(peer,CombatTestOp.Reply,new CombatTestReply{RequestId=requestId,RequestOpcode=packet.Opcode,Accepted=accepted,
-            Saved=AllBusinessSaved,WasReplay=true,Code=code,State=state});return true;
+            Saved=AllBusinessSaved,WasReplay=true,Code=code,SkillsDetached=CombatTestSkillsDetached(peer,caller),State=state});return true;
     }
 }

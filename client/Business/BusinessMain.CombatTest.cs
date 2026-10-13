@@ -29,7 +29,7 @@ public partial class BusinessMain
         p.Character==_selected&&p.Generation==_cachedBusinessState!.Generation&&p.Session==_adventureMovement!.Session&&p.Map==_adventureMovement.GsMap&&p.MapEpoch==_travelState!.MapEpoch;
     partial void InitializeCombatTestAdditionalUi();
     partial void ObserveCombatTestAdditionalState(CombatTestState state,bool saved,bool intentResolved);
-    partial void RetireCombatTestAdditionalUi();
+    partial void RetireCombatTestAdditionalUi(bool preserveSkills);
     partial void ProcessCombatTestAdditionalUi();
     partial void OpenCombatTestSkills(ref bool handled);
     partial void CombatTestAdditionalInput(InputEvent input,ref bool handled);
@@ -39,13 +39,13 @@ public partial class BusinessMain
         _ui.CombatTestNpcCloseRequested+=CancelCombatTestNpc;
         InitializeCombatTestAdditionalUi();InitializeCombatTestTravel();
     }
-    private void RetireCombatTest()
+    private void RetireCombatTest(bool preserveSkills = false)
     {
         if(_pendingCombatTest is{} id)_pending.Remove(id);
         _pendingCombatTest=null;_combatTestRequest=null;_combatTestState=null;_combatTestStateSession=_combatTestStateMapEpoch="";_combatTestStateViewEpoch=0;
         _combatTestMode=_combatTestSaved=_combatTestNpcWanted=_combatTestIntentResolved=false;_combatTestNextRead=_combatTestNextStateRead=0;
         if(CombatTestUiAlive){_ui.ResetCombatTestNpcMenu();_ui.ResetCombatTestReturn();_ui.ResetCombatTestStatus();}
-        ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestEquipment();_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi();
+        ClearCombatTestTargetInput();CancelCombatTestClickAttack("combat_session_retired");_adventure?.ClearCombatTestEquipment();_adventure?.ClearCombatTestVisual();_adventure?.ClearCombatTestActors();RetireCombatTestAdditionalUi(preserveSkills);
     }
     // Called only after the full World decoder and current owner/session/map/
     // sequence/revision controller gates accept this World.
@@ -88,17 +88,20 @@ public partial class BusinessMain
         // missing page each frame and exhausted the Host's 60-request/s limit.
         // Share one monotonic read gate across page assembly and normal polls:
         // at most 20 reads/s leaves room for movement, heartbeats and commands.
+        if(!CombatTestLegacySkillSync && (!_skillSyncNegotiated || page != 0))return;
         if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||page<0||page>255||Time.GetTicksMsec()<_combatTestNextStateRead)return;
         DispatchCombatTest(CombatTestOp.StateRequest,new CombatTestStateRequest{SkillPage=page});
     }
     private void DispatchCombatTest(ushort opcode,Versioned request)
     {
+        if(!CombatTestLegacySkillSync&&!_skillSyncNegotiated)return;
         if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||_pending.Count>=32||!_connection.Connected)return;
+        if(request is CombatTestStateRequest {SkillPage:>0})_skillSyncNonzeroPages++;
         request=request with{RequestId=Guid.NewGuid().ToString("N")};var movement=_adventureMovement!;
         _combatTestRequest=new(request.RequestId,opcode,request,_connectionGeneration,_authenticationGeneration,_selected,
             movement.CharacterGeneration,movement.Session,movement.GsMap,_travelState!.MapEpoch,movement,_adventure.LoadEpoch,_ui.CombatTestNavigationRevision,Time.GetTicksMsec());
         _pendingCombatTest=request.RequestId;
-        if(opcode==CombatTestOp.StateRequest)_combatTestNextStateRead=Time.GetTicksMsec()+CombatTestStateReadIntervalMs;
+        if(opcode==CombatTestOp.StateRequest)_combatTestNextStateRead=Time.GetTicksMsec()+(CombatTestLegacySkillSync?CombatTestStateReadIntervalMs:500);
         _pending.Add(request.RequestId,new(opcode,_connectionGeneration,_authenticationGeneration,_selected));
         _ui.SetCombatTestNpcBusy(true);
         _=_connection.SendAsync(opcode,request);
@@ -131,6 +134,7 @@ public partial class BusinessMain
         if(!CombatTestEnvelope.TryReply(packet,out var reply)||_combatTestRequest is not{} pending||!CombatTestPendingCurrent(pending)||
             pending.Id!=reply.RequestId||pending.Opcode!=reply.RequestOpcode||!Match(reply.RequestId,reply.RequestOpcode,out var owner)||owner.Character!=_selected)return;
         var state=reply.State;
+        if(reply.SkillsDetached != !CombatTestLegacySkillSync) { if(!CombatTestLegacySkillSync)FailIndependentSkills("skill_sync_negotiation_required"); return; }
         if(state is not null&&(state.CharacterId!=pending.Character||state.Generation!=pending.Generation))return;
         if(state is not null&&state.SkillPage!=(pending.Request is CombatTestStateRequest pageRequest?pageRequest.SkillPage:0))return;
         if(reply.Code is "business_cold_reload_required" or "combat_test_recovery_required"||reply.Accepted&&(state is null||pending.Opcode==CombatTestOp.Command&&!reply.Saved))
@@ -149,7 +153,7 @@ public partial class BusinessMain
             if(!reply.Accepted||!reply.Saved||pending.Request is not CombatTestActionRequest{Action:"travel-out" or "travel-return"})return;
             // Server committed the map. Discard old geometry and request the new
             // canonical actor/movement/World/Ready sequence; never assign a map.
-            RetireAdventureMovement();Send(BusinessOp.StateRequest,new EmptyRequest());return;
+            RetireAdventureMovement(preserveCombatSkills: true);Send(BusinessOp.StateRequest,new EmptyRequest());return;
         }
         if(state is not null)
         {
@@ -191,6 +195,7 @@ public partial class BusinessMain
     {
         ProcessCombatTestTravel();
         if(!CombatTestOwner)return;
+        ProcessIndependentSkills();
         if(_combatTestNpcWanted&&_ui.CombatTestNavigationRevision!=_combatTestNpcNavigation){_combatTestNpcWanted=false;_ui.ResetCombatTestNpcMenu();}
         if(_combatTestRequest is{} pending&&Time.GetTicksMsec()-pending.Sent>=5000)
         {

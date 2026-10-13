@@ -20,9 +20,9 @@ public partial class BusinessMain
         _ui.AdventureLeaveRequested += LeaveCharacter;
         _ui.AdventureStopRequested += StopAdventureMovement;
     }
-    private void RetireAdventureMovement()
+    private void RetireAdventureMovement(bool preserveCombatSkills = false)
     {
-        RetireCombatTest();
+        RetireCombatTest(preserveCombatSkills);
         CancelStaticTransferSelection();
         RetireQuest283(); RetireFactionTravel(); RetirePathMovement();
         CancelNpcApproach();

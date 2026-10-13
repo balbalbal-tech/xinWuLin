@@ -201,6 +201,7 @@ public partial class BusinessMain : Node
         if (HandleOrdinarySkillWaitBeforePacket(packet)) return;
         if (HandleFactionTravelConnectionFailure(packet)) return;
         if (HandleFactionTravel(packet)) return;
+        if (packet.Opcode is CombatTestSkillSyncOp.Reply or CombatTestSkillSyncOp.Changed) { HandleIndependentSkillPacket(packet); return; }
         if (TravelGeometrySuppressed && packet.Opcode != Op.AuthResult)
         {
             if (packet.Opcode != Op.Result || !TryDecodeWantedLifecycleAction(packet, out var travelFailure) ||
@@ -352,6 +353,7 @@ public partial class BusinessMain : Node
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
         _pending.Remove(result.RequestId);
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
+        if (IndependentSkillFailure(result)) return;
         if (CombatTestActionFailure(result)) return;
         if (FactionTravelActionFailure(result)) return;
         if (Quest283ActionFailure(result)) return;

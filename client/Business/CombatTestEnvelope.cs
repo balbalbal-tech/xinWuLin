@@ -33,7 +33,9 @@ internal static class CombatTestEnvelope
         try
         {
             using var doc=JsonDocument.Parse(packet.Payload,new JsonDocumentOptions{MaxDepth=16});var root=doc.RootElement;
-            if(!Object(root,"version requestId requestOpcode accepted saved wasReplay code state"))return false;
+            bool hasDetached=root.TryGetProperty("skillsDetached",out var detached);
+            if(hasDetached&&detached.ValueKind is not (JsonValueKind.True or JsonValueKind.False))return false;
+            if(!Object(root,"version requestId requestOpcode accepted saved wasReplay code state"+(hasDetached?" skillsDetached":"")))return false;
             var state=root.GetProperty("state");
             if(state.ValueKind!=JsonValueKind.Null)
             {
@@ -56,23 +58,23 @@ internal static class CombatTestEnvelope
             }
             var parsed=packet.Json<CombatTestReply>();
             if(parsed is null||parsed.Version!=1||!Hex(parsed.RequestId,32)||parsed.RequestOpcode is not(CombatTestOp.StateRequest or CombatTestOp.Open or CombatTestOp.Command)||
-                !Text(parsed.Code)||parsed.State is {} view&&!Valid(view))return false;
+                !Text(parsed.Code)||parsed.State is {} view&&!Valid(view,parsed.SkillsDetached))return false;
             // Accepted/null or Accepted/unsaved is retained as a matched result
             // so the controller can enter recovery rather than invent success.
             reply=parsed;return true;
         }
         catch(Exception e) when(e is JsonException or InvalidOperationException or FormatException or OverflowException or ArgumentException){return false;}
     }
-    internal static bool Valid(CombatTestState? state)
+    internal static bool Valid(CombatTestState? state,bool detached=false)
     {
         if(state is not {} s ||s.PolicyId!=CombatTestContract.Policy||!s.Enabled||s.CharacterId==0||s.Generation<=0||
             !Revision(s.ActorRevision)||!Revision(s.PlayerRevision)||!Revision(s.Revision,true)||s.NpcKey!=CombatTestContract.NpcKey||
             s.MenuToken is null||s.MenuToken.Length!=0&&!Hex(s.MenuToken,32)||s.MenuExpiresUnixMs<0||
             (s.MenuToken.Length==0)!=(s.MenuExpiresUnixMs==0)||s.Level is <1 or >60||s.Potential<0||s.NextLevelExperience<0||
             !Resource(s.Hp,s.MaxHp)||s.MaxHp==0||!Resource(s.Mana,s.MaxMana)||!Resource(s.Stamina,s.MaxStamina)||
-            s.Map is not(100 or 105)||s.LearnedSkillCount is <0 or >4096||s.SkillPageCount!=Math.Max(1,(s.LearnedSkillCount+CombatTestContract.PageSizeFor(s.Combat?.DeploymentId)-1)/CombatTestContract.PageSizeFor(s.Combat?.DeploymentId))||
+            s.Map is not(100 or 105)||s.LearnedSkillCount<0||s.LearnedSkillCount>(detached?CombatTestSkillSyncCodec.MaximumCount:4096)||s.SkillPageCount!=(detached?1:Math.Max(1,(s.LearnedSkillCount+CombatTestContract.PageSizeFor(s.Combat?.DeploymentId)-1)/CombatTestContract.PageSizeFor(s.Combat?.DeploymentId)))||
             s.SkillPage<0||s.SkillPage>=s.SkillPageCount||!Hex(s.SkillCatalogSha256,64)||!Hex(s.LearnedSkillsSha256,64)||
-            s.Skills is null||s.Skills.Count!=Math.Min(CombatTestContract.PageSizeFor(s.Combat?.DeploymentId),Math.Max(0,s.LearnedSkillCount-s.SkillPage*CombatTestContract.PageSizeFor(s.Combat?.DeploymentId)))||
+            s.Skills is null||s.Skills.Count!=(detached?0:Math.Min(CombatTestContract.PageSizeFor(s.Combat?.DeploymentId),Math.Max(0,s.LearnedSkillCount-s.SkillPage*CombatTestContract.PageSizeFor(s.Combat?.DeploymentId))))||
             s.Skills.Any(x=>!Skill(x))||s.Skills.Select(x=>x.SkillId).Distinct().Count()!=s.Skills.Count||
             s.Menu is null||s.Menu.Count!=(s.Map==100?TownActions.Length:FieldActions.Length)||s.Menu.Any(m=>m is null||!Text(m.Label,256,false)||!Text(m.Code))||
             !s.Menu.Select(m=>m.Action).ToHashSet(StringComparer.Ordinal).SetEquals(s.Map==100?TownActions:FieldActions)||

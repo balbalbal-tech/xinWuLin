@@ -29,14 +29,16 @@ public partial class BusinessMain
         if (!_combatTestSaved) return Refuse("snapshot_not_saved");
         if (!_combatTestSkillSaved) return Refuse("skill_book_not_saved");
         if (_combatTestState is not { } before) return Refuse("prior_state_unavailable");
-        if (_combatTestSkillPages.Complete is not { } complete) return Refuse("skill_pages_incomplete");
+        IReadOnlyList<CombatTestSkillView>? complete = CombatTestLegacySkillSync ? _combatTestSkillPages.Complete : IndependentSkillSyncReady ? _combatTestLearnedById.Values.ToArray() : null;
+        if (complete is null) return Refuse("skill_sync_incomplete");
         if (movement.Session != _combatTestStateSession || movement.Session != _combatTestSkillAcceptedSession ||
             movement.Session != _adventureMovement?.Session) return Refuse("movement_session_mismatch");
         if (before.CharacterId != movement.CharacterId || before.Generation != movement.CharacterGeneration)
             return Refuse("current_owner_generation_mismatch");
-        if (_combatTestSkillAppliedOwner != $"{before.CharacterId}:{before.Generation}:{movement.Session}")
+        string skillSession = CombatTestLegacySkillSync ? movement.Session : _combatTestSkillSync.Session;
+        if (_combatTestSkillAppliedOwner != $"{before.CharacterId}:{before.Generation}:{skillSession}")
             return Refuse("applied_skill_book_owner_mismatch");
-        if (_combatTestSkillAppliedHash != before.LearnedSkillsSha256) return Refuse("applied_learned_hash_mismatch");
+        if (_combatTestSkillAppliedHash != (CombatTestLegacySkillSync ? before.LearnedSkillsSha256 : _combatTestSkillSync.Hash)) return Refuse("applied_learned_hash_mismatch");
         if (_combatTestSkillAppliedCatalog != before.SkillCatalogSha256) return Refuse("applied_catalog_mismatch");
         var skills = complete.Select(skill => new CombatTestLearnedExecutionSkill(
             skill.SkillId, skill.Level, skill.MaximumExecutableLevel, skill.Supported,
