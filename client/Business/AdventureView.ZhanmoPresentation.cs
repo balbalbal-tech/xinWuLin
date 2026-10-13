@@ -14,7 +14,7 @@ internal partial class AdventureView
         return _combatProjection.Frame is { } frame && frame.Binding == CurrentCombatViewBinding() &&
             _combatTestVisual is { } adapter && GodotObject.IsInstanceValid(adapter) &&
             !adapter.IsQueuedForDeletion() && adapter.GetParent() == _combatRoot &&
-            (adapter.HoldsZhanmoLife(frame, monster, actor) || adapter.HoldsWeituoLife(frame, monster, actor) || adapter.HoldsAreaLife(frame, monster, actor));
+            (adapter.HoldsSourceSingleLife(frame, monster, actor) || adapter.HoldsZhanmoLife(frame, monster, actor) || adapter.HoldsWeituoLife(frame, monster, actor) || adapter.HoldsAreaLife(frame, monster, actor));
     }
     private void AttachZhanmoPresentationCallbacks(CombatTestVisualAdapter adapter)
     {

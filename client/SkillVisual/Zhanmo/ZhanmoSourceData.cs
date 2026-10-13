@@ -269,6 +269,82 @@ public sealed class ZhanmoSourceData
             throw new InvalidDataException("yulong_exact_keys");
     }
 
+    // Finite registry path only; all historical constructors, flags and parsers stay unchanged.
+    // The same real sampler consumes these tracks, with semantic source identity rather than
+    // hashes or an exact serialized byte count used as runtime playback gates.
+    public static ZhanmoSourceData ParseSourceSingle(byte[] bytes,
+        SourceSingle.SourceSinglePresentationProfile profile, int appearanceId = 1011)
+    {
+        ArgumentNullException.ThrowIfNull(bytes); ArgumentNullException.ThrowIfNull(profile);
+        if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("source_single_profile_bytes");
+        var body = profile.RequireBody(appearanceId);
+        using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { MaxDepth = 24 });
+        RejectSourceSingleDuplicateProperties(document.RootElement);
+        return new ZhanmoSourceData(document.RootElement, profile, body);
+    }
+
+    private ZhanmoSourceData(JsonElement root, SourceSingle.SourceSinglePresentationProfile profile,
+        SourceSingle.SourceSingleBodyVariant body)
+    {
+        profile.Validate(root, body);
+        if (!double.IsFinite(body.KeyExtent) || body.KeyExtent is <= 0 or > 60 ||
+            body.PlaybackDurationSeconds != body.KeyExtent ||
+            body.SourcePaths.Count is < 1 or > 256 || body.SourcePaths.Distinct(StringComparer.Ordinal).Count() != body.SourcePaths.Count ||
+            body.SourcePaths.Select(p => p.Split('/')[^1]).Distinct(StringComparer.Ordinal).Count() != body.SourcePaths.Count)
+            throw new InvalidDataException("source_single_curve_descriptor_bounds");
+        CastOffsetMilliseconds = profile.FeedbackOffsetMilliseconds;
+        SourceKeyExtent = body.KeyExtent; PlaybackDurationSeconds = body.PlaybackDurationSeconds;
+        AppearanceId = body.AppearanceId; UnitySizeId = body.UnitySizeId; Gender = body.Gender;
+        ClipName = body.ClipName; ModelPath = body.ModelPath; SkeletonName = body.SkeletonName;
+        OriginalClipSettings = root.GetProperty("OriginalClipSettings").Clone();
+        var serializedTracks = root.GetProperty("Tracks");
+        if (serializedTracks.GetArrayLength() is < 3 or > 768)
+            throw new InvalidDataException("source_single_track_budget");
+        Tracks = serializedTracks.EnumerateArray().Select(t => ReadSourceSingleTrack(t, body.KeyExtent)).ToArray();
+        var paths = Tracks.Select(t => t.Path).Distinct(StringComparer.Ordinal).ToArray();
+        if (Tracks.Count != body.SourcePaths.Count * 3 ||
+            Tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != Tracks.Count ||
+            Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != Tracks.Count ||
+            !paths.OrderBy(p => p, StringComparer.Ordinal).SequenceEqual(body.SourcePaths.OrderBy(p => p, StringComparer.Ordinal), StringComparer.Ordinal) ||
+            Tracks.GroupBy(t => t.Path).Any(g => !g.Select(t => t.Kind).OrderBy(k => k, StringComparer.Ordinal)
+                .SequenceEqual(new[] { "Position", "Rotation", "Scale" }, StringComparer.Ordinal)))
+            throw new InvalidDataException("source_single_complete_unique_original_paths");
+        var times = Tracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
+        if (times.Length > 32768 || times.Min() != 0 || times.Max() != SourceKeyExtent)
+            throw new InvalidDataException("source_single_key_extent_or_budget");
+    }
+
+    private static Track ReadSourceSingleTrack(JsonElement value, double keyExtent)
+    {
+        string path = value.GetProperty("Path").GetString() ?? "", kind = value.GetProperty("Kind").GetString() ?? "";
+        int dimensions = kind switch { "Position" or "Scale" => 3, "Rotation" => 4, _ => 0 };
+        var keys = value.GetProperty("Keys").EnumerateArray().ToArray();
+        if (dimensions == 0 || path.Length is < 1 or > 2048 ||
+            path.Split('/').Any(p => string.IsNullOrWhiteSpace(p) || p is "." or "..") ||
+            keys.Length is < 1 or > 128 || value.GetProperty("PreInfinity").GetInt32() != 2 ||
+            value.GetProperty("PostInfinity").GetInt32() != 2 || value.GetProperty("RotationOrder").GetInt32() != 4 ||
+            keys.Any(k => k.GetArrayLength() != 8 || new[] { 1, 2, 3, 5, 6 }.Any(i => k[i].GetArrayLength() != dimensions) ||
+                k[4].GetInt32() != 0 || k[7].GetInt32() != 0))
+            throw new InvalidDataException("source_single_track_shape");
+        var components = Enumerable.Range(0, dimensions).Select(i => new UnitySourceCurve(keys.Select(k =>
+            new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble(),
+                k[4].GetInt32(), k[5][i].GetDouble(), k[6][i].GetDouble())), maximumKeyTime: keyExtent)).ToArray();
+        return new Track(path, kind, components, value.Clone());
+    }
+
+    private static void RejectSourceSingleDuplicateProperties(JsonElement value)
+    {
+        if (value.ValueKind == JsonValueKind.Object)
+        {
+            var properties = value.EnumerateObject().ToArray();
+            if (properties.Select(p => p.Name).Distinct(StringComparer.Ordinal).Count() != properties.Length)
+                throw new InvalidDataException("source_single_duplicate_json_property");
+            foreach (var property in properties) RejectSourceSingleDuplicateProperties(property.Value);
+        }
+        else if (value.ValueKind == JsonValueKind.Array)
+            foreach (var item in value.EnumerateArray()) RejectSourceSingleDuplicateProperties(item);
+    }
+
     private Track ReadTrack(JsonElement value)
     {
         string path = value.GetProperty("Path").GetString() ?? "", kind = value.GetProperty("Kind").GetString() ?? "";

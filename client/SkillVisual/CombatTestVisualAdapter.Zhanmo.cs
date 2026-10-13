@@ -106,6 +106,7 @@ internal partial class CombatTestVisualAdapter
     }
     private void FlushPendingZhanmo()
     {
+        FlushSourceSingle();
         FlushWubuHit();
         // A newer admitted cast supersedes the prior actor presentation. It is
         // cancellation, never an invented early original Cast point. Retire's
