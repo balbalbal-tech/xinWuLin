@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/relation-binding/obj/tests/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/relation-binding/bin/tests/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server/GS/RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj" />
+    <!-- Test-only real-core composition; no new outer adapter or dispatcher. -->
+    <Compile Include="../../server/GS/CheckerDrain/Recovered_CheckerDrain.cs" Link="Reused/Recovered_CheckerDrain.cs" />
+    <Compile Include="../../server/GS/AttributePackets/Recovered_S2C34Encoder.cs" Link="Reused/Recovered_S2C34Encoder.cs" />
+    <Compile Include="../../server/GS/AttributePackets/Recovered_RawAttributePair.cs" Link="Reused/Recovered_RawAttributePair.cs" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

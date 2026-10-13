@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "actual_path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/actual-binding.json",
+  "actual_sha256": "096d3459abb7a558d49e0eb96a4376d0d7a56894d190e66863cbfa3c3575783c",
+  "expected_sha256": "d98763a5c8aab408b46a5631a68ba066507f721696d42567e4c18d8c7a15e7f0",
+  "freeze_sha256": "f74e93ca4cc8b719cdad310dd379b93f6515aee99eb1645a27b211def393f00f",
+  "cases": 234,
+  "steps": 458,
+  "packets": 242,
+  "comparison": "Every logical trace, route read, packet, immediate sender snapshot, all 448B checker and full-capacity arena bytes, and shared remaining override rows.",
+  "first_mismatch": null
+}

@@ -1,0 +1,311 @@
+{
+  "status": "Prerequisite isolated candidate payloads for ordered same-repository composition; publication/main availability is not asserted",
+  "policy": "No old production copies/edits in this overlay; same-repository formal paths and exact hashes required, fail closed if missing",
+  "files": [
+    {
+      "path": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d"
+    },
+    {
+      "path": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "bytes": 8828,
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+    },
+    {
+      "path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "bytes": 381,
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+    },
+    {
+      "path": "tests/GsSlot7RelationCaller/Program.cs",
+      "bytes": 23170,
+      "sha256": "4ac2651940c5ffec15442fc2882da89a37d1b730ee9c131d4aedae1c48d33b14"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/CONTRACT.json",
+      "bytes": 4999,
+      "sha256": "288f7b558a6d61f805a4aa83e9f1347f5eac7a96a50fc45616e78ce010dda438"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/EVIDENCE.json",
+      "bytes": 31144,
+      "sha256": "9446311b114cf34f631ac159f3c7f7afb7ebf5ab0e8dcaeb4c20f80616cd880d"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/FINAL_VERIFICATION_RESULT.json",
+      "bytes": 1362,
+      "sha256": "ae3dfda9d22092a38ef66233734841c490f0a77d69b9912fae85ed12504ec5b6"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/IMPLEMENTATION_REVIEW_PLAN.md",
+      "bytes": 3169,
+      "sha256": "d59ea3f08abfccdbf717f5fe543d06ced5ac927c400fa7dcf7ba0002b78e90a7"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/INDEPENDENT_REVIEW.md",
+      "bytes": 5264,
+      "sha256": "76ffc3f4bc9e192f9bd5bed832914864546ef129794ffc0c81467e36f0d9a371"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/INPUTS.json",
+      "bytes": 1608,
+      "sha256": "220d256687e89d4f85babab628bb6eb9bbd60ad9f174b6a13998778574652c47"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/MANIFEST.json",
+      "bytes": 8518,
+      "sha256": "8558b92edbcfa19c5b41acff81f1bbb57fea8a33d4b3d930c14d161f15c0881b"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/RELOCATIONS.txt",
+      "bytes": 444,
+      "sha256": "83ee50b6cf11a10ee3cc4e5c256e430bf27dd5fafe20f3876439f10da8d883d5"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/REPORT.md",
+      "bytes": 16634,
+      "sha256": "aa10e88c32485e4a5dbb4e2a063a732a7adcacea7e94680b19e827b3fc1ee898"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/VERIFICATION_RESULT.json",
+      "bytes": 419,
+      "sha256": "d8e48b1721ee594947ce063351c908dc3b111ffe775d647f1d46016bee49f50c"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/entry_constructor.asm",
+      "bytes": 1467,
+      "sha256": "bd308d646f7cfd55ad3977c0386ac0c71f768c76f969252035726269abc0a3b9"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/entry_vector_iterator_helpers.asm",
+      "bytes": 1021,
+      "sha256": "363802e5af558b417682bac2ed84dc3e6350c522f927eb4b402d12c4034e9df2"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/entry_vector_iterators.asm",
+      "bytes": 4230,
+      "sha256": "4bee920d09204cb853b205e6642e84a53e361f73034acb3de14538fdfc2670ba"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/evaluator_wrappers.asm",
+      "bytes": 3212,
+      "sha256": "d0c2e1c406ce5a93bb070b28b8d3699988579492939d89b5428dbc2cfb9e3759"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/import_strcmp.asm",
+      "bytes": 361,
+      "sha256": "c0c8cf3d36b57992b401b7c3c8c6ede58bb77fcdeaabaf8170a2700919c27728"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/import_strcpy.asm",
+      "bytes": 361,
+      "sha256": "e9c34d282b47994c10bf194b272f5f5afea289b3097fb7aa6f34f37d0742895c"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/import_tree_erase.asm",
+      "bytes": 469,
+      "sha256": "2fd2fe711aaa1a15dd962a594bdc7fb649532904bdaa7131c0b16dfcd2c90e7b"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/lookup_wrappers.asm",
+      "bytes": 2493,
+      "sha256": "072b55cb2bd6c1085b8fe08936e366d3ca207f1fed0ae3f2192c917c254a4d75"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/name_hash.asm",
+      "bytes": 2529,
+      "sha256": "c855a3eeee918e0ec59e7d1f17326363a227d98a48c73d481c612d58aaa1b8ef"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_allocator_destroy.asm",
+      "bytes": 3219,
+      "sha256": "68ad56bb1d1ee40b0a7d413eb88d1b6bd9aa534b8b7f4c54e4cdbd752cc9f3d1"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_allocator_destroy_helpers.asm",
+      "bytes": 1807,
+      "sha256": "1b579985293f70e434478dfaa430d3ac644a62ee304bd96ffff9e34a6f9afa71"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_allocator_noop.asm",
+      "bytes": 402,
+      "sha256": "f950bd14237e7e9d1ba3067b6c825e4e62f8ed5bda8e4274cd8f09f4fc4e7531"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_children_destroy.asm",
+      "bytes": 3187,
+      "sha256": "f57c603d196efe690acc428f378b0c558b5641ae6c1cb246057571bf01537d10"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_comparator.asm",
+      "bytes": 887,
+      "sha256": "668232300603c80f8a35337dcc39c3193c9a0ba2cc1d7aafe10627a8e61ae8b3"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_find_end_erase.asm",
+      "bytes": 5939,
+      "sha256": "b273fddfcfca34dbc70cfb098e99e0223e16344d6f462ad3d1a439e78d2b2427"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_lower_bound_helpers.asm",
+      "bytes": 5906,
+      "sha256": "d5c511f3692e459241f3c7ac6ffa2c4cbdff603084889d16dc9fd4c22c613654"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_root.asm",
+      "bytes": 529,
+      "sha256": "a9a0dd29e78dda5c251ee03bb1a88d4750ba50cb3e90c422943b65c89de6e6a3"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/override_value_helpers.asm",
+      "bytes": 884,
+      "sha256": "71c50bd0e837746ed90b83b5cd9196f170069c188d42c4bf86cdcdaf6f6f2fa5"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_default_relation.asm",
+      "bytes": 598,
+      "sha256": "918d60b9621bc977d5eafb9906db1be6d1cb28d809d0237cac8e40402a5c7013"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_getters.asm",
+      "bytes": 1718,
+      "sha256": "634e2045c0e644aa55607de2c133d4624be9311098aebc9ffa839264c1125e97"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_index_children.asm",
+      "bytes": 883,
+      "sha256": "3efeedddcb65c5d845b075b7aca7dd2619560f9940e4df4d0b77df24c8166ba2"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_index_find.asm",
+      "bytes": 4682,
+      "sha256": "435eaef652f9e1b60ed64d516ac3fefbb5eac2133d8028c0eb484069ebda54ce"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_index_lower_bound_helpers.asm",
+      "bytes": 6205,
+      "sha256": "8c621b9f1dff5e48e6bb74e9eac5078ae2ab50cf478443a30265f464ad6b5ba9"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_index_root.asm",
+      "bytes": 529,
+      "sha256": "240b0ad9ea6dee36b9bec4833067ad44953c2ad52689888020a97e88866886cc"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_index_value_helpers.asm",
+      "bytes": 884,
+      "sha256": "f9e786754b05210c6da8654875311ba0009549babc216cacc92563a4aa4c5c8a"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_key_field.asm",
+      "bytes": 543,
+      "sha256": "ef4e024361414ca00474b6bf486929aef1e4143abb547d27f21f0e4562b50723"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_name_comparator.asm",
+      "bytes": 981,
+      "sha256": "992b62c104dca46effdd7c3da09fc4c5b5b2974c331dc3cbbc3f9d0feaa21086"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_pool_lookup.asm",
+      "bytes": 1587,
+      "sha256": "285502d030661ace3f65c192ba6622d98ad3e990198c3709d70b81bcb37d4a39"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/record_type_getter.asm",
+      "bytes": 543,
+      "sha256": "ef4e024361414ca00474b6bf486929aef1e4143abb547d27f21f0e4562b50723"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/relation_evaluator.asm",
+      "bytes": 6324,
+      "sha256": "45941803a1f2bea98896fd76e61995d230e395721fa3f3f46a195276b7b3eb57"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/relation_pair_key.asm",
+      "bytes": 2007,
+      "sha256": "5343f07422a1e026de171e63e3c49c1c5099d6104364dcb7db5b862e17c5a763"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/relation_record_lookup.asm",
+      "bytes": 3281,
+      "sha256": "af2082b551a82ba8a86601d95182502d6f73a4844fcb58bf18ba74f5423a2192"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/asm/slot7_relation.asm",
+      "bytes": 9678,
+      "sha256": "84f9da9b58bb7e9e42c90d2ac092ff9e90fa6be3442b5553a608237f29dd33a3"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/capture_evidence.py",
+      "bytes": 5039,
+      "sha256": "bf2a561a58dfa013533675e6b422384074afd5311e8dbb5cb4f4d0ff7fe5262f"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/ORACLE_MANIFEST.json",
+      "bytes": 546,
+      "sha256": "9bffa1c46186df3eeec9e1622411856adef6485dfe6d9477cfa2b28bb8275392"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/PROVENANCE.md",
+      "bytes": 2813,
+      "sha256": "dd56db8dbd0e65f0ce284cc59ae4e8970085b6e31b86b95aea24b4e3aca433f3"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/VERIFICATION_RESULT.json",
+      "bytes": 458,
+      "sha256": "1de653b40b13a6dc027df0b19aecb51f48d0b84b95ef0d3f5eba53fc2251b61d"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/build_corpus.py",
+      "bytes": 6306,
+      "sha256": "fcd9b356b696b3bfd3316031b14e0430d2032e547e1b294e2a53ea9a0bc1e619"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/expected.json.gz",
+      "bytes": 32604,
+      "sha256": "b77aa0b50d1414913be1223d2b13b31d2718d2238d432cf9eb3244e8ee6df834"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/scenarios.json",
+      "bytes": 216263,
+      "sha256": "daf1981616c3ab03877f94afef3a35c7ee6c8a016ddd478f0f3e82fc168918ec"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/source_model.py",
+      "bytes": 5656,
+      "sha256": "af90192b4a66c0cab54fd72d072c2848a2266b21a0b327abb6e5cae57b91caa7"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/oracle/verify_oracle.py",
+      "bytes": 6056,
+      "sha256": "7781dcca28a1f3cf15f82c2e162ed6cc4860ebf01633b9f6c973a1e2ef272194"
+    },
+    {
+      "path": "docs/gs-slot7-caller-core-20261013/source/verify_static.py",
+      "bytes": 4234,
+      "sha256": "1cdea7a7537abe64a181f61c48ba4a8984cea2ee235e733016ea433f98660386"
+    },
+    {
+      "path": "docs/gs-cache-reset-core-20261013/SOURCE_MAP.json",
+      "bytes": 87710,
+      "sha256": "664e011906ebcdad76e35f06eb86809fa4ea2843f2a2ce5427e86d965771d42d"
+    },
+    {
+      "path": "docs/gs-checker-drain-core-20261013/asm/checker_tick.asm",
+      "bytes": 8190,
+      "sha256": "dbb98f9d0f7b1875a6176e686fa7bb6898d07a1cea5afb759bbcf3d77ff67f93"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "result": "PASS",
+  "semantic_mutants": [
+    {
+      "name": "capacity_as_finish",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "3b8ae9a9b52ff2c161768ba3e89d064290bf1cff55cc8a07cef046f8493ab2f7",
+      "module_sha256": "dc27b490841216b015fd6e81c775d55888c0da909d9c18e007f4be8182fb26a4",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: full_reset_empty_retains_arena_then_reactivate operation 2",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/capacity_as_finish.log"
+    },
+    {
+      "name": "copy_canonical_entry",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "10c0b2b8bcbfc1aa9600e4c2d96ce314e39e074fb096bb73cdbf2074eeb379ad",
+      "module_sha256": "a736634bce93c65d37cde9490b2811273f842fbb8139a253bc9d5bc95ab29d8c",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: legacy_default_fallback operation 0",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/copy_canonical_entry.log"
+    },
+    {
+      "name": "process_negative_cache",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "e02329e072b90c121bb561488914bfab3bfe2bbf6aa7a8107f427dae63e1c1d8",
+      "module_sha256": "5f4430427227be470ca38d1e98fa045a49495602bbb2d7f72c58752666778b51",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: legacy_cache_80000000 operation 0",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/process_negative_cache.log"
+    },
+    {
+      "name": "retain_gate_sender",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "6edce162e9ea6cfa99e3fff47effaa20ca5c22eb68e3642eb28739646d2fd770",
+      "module_sha256": "e00bf81e15b61b9c37473ad7fdbc6cb18960ed73ff041634873f677a0e8cb585",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: legacy_default_fallback operation 0",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/retain_gate_sender.log"
+    },
+    {
+      "name": "retain_gate_owner",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "f76a225df95776da5f1d499eca5409826ca0ab1646b602d50aee8fdf8b4eaa28",
+      "module_sha256": "842aef529a32a89ca5251456e8c9a54efd0cfc58bd9dad6287e915dfe8780266",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: actual final sender is reread before live checker owner token and identity-mapped link",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/retain_gate_owner.log"
+    },
+    {
+      "name": "retain_gate_link",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "388c4ee7c133520abb605eedf50b62fdd3a5f3af1e4d464b235cd44d100f0f3d",
+      "module_sha256": "15e6bee529a07050fa89e94ec92ca016bea63f1912d0aab60a24d04fa77a8125",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: legacy_default_fallback operation 0",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/retain_gate_link.log"
+    },
+    {
+      "name": "snapshot_owner_registry",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "138a342d7d58616c458559593c86f8d37b80824cb4d02f63ddffb5463884fa66",
+      "module_sha256": "195ad5ac89863f5b2840ff56c147443b28dce2d69c4bb1e12b6864a61a666e41",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: epoch_owner_and_link_reads_use_live_shared_bytes operation 4",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/snapshot_owner_registry.log"
+    },
+    {
+      "name": "wrong_iterator_stride",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "cea2ae447aec00d391401ec4c65f278388ebb03111b4e81160bff449c10a5a03",
+      "module_sha256": "2ee290825b6ae71e664091b81c7bffbfebddda568f365bd164a1205f213c5a19",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.ArgumentOutOfRangeException: NEW: token is not an arena entry. (Parameter 'token')",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/wrong_iterator_stride.log"
+    },
+    {
+      "name": "defer_cache_until_after_send",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "c67fbdbc374563f3c22585ba07ab8048f479b8e26dbcdc3aa67b1fa3e66500f8",
+      "module_sha256": "bb38e2cced95c6a9f84335ed9bf9af9bffcdaa03146f13fe13e6d6861b03b13e",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: legacy_default_fallback operation 0",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/defer_cache_until_after_send.log"
+    },
+    {
+      "name": "snapshot_finish_once_per_call",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "90999413c90d581101b9a055a72f01a400a62586c34d658586b909c043057788",
+      "module_sha256": "e91875a0aa862ec7bd7562d0b47682806a0039041ceb8fea5f750a41ea60994c",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: finish really rereads same header after first normal sender return",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/snapshot_finish_once_per_call.log"
+    },
+    {
+      "name": "deepcopy_relation_state",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "755e1a89ccff82034fd4ca56e2c5adc3eae70e2cfbdbebe24bd6239e12a76688",
+      "module_sha256": "9edd1a054e5d427d4fb8b918529a9c28b8bc8b24010d2f4b6df433ab27272cb1",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: legacy_override_0000000000000063_00000000 operation 0",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/deepcopy_relation_state.log"
+    },
+    {
+      "name": "cache_owner_across_epochs",
+      "compile_returncode": 0,
+      "test_returncode": -6,
+      "source_sha256": "f5420d8fc7a31d43ec83d8d79835f8c45111ab3be046f4ee5c8c7a81765d55a6",
+      "module_sha256": "00b61e7a37464c298a147725ef93c7d314f296cb2ebc65b05c2002c9441de962",
+      "test_sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108",
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: source oracle mismatch: full_reset_nonzero_owner_rebound operation 4",
+      "log": "runtime/gs-foundation/relation-binding/verification/negatives/cache_owner_across_epochs.log"
+    }
+  ],
+  "fixture_faults": [
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_cases.json",
+      "fault": "missing",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_cases.json'."
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_cases.json",
+      "fault": "empty",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: independent frozen binding_cases.json identity"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_cases.json",
+      "fault": "truncated",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: independent frozen binding_cases.json identity"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_expected.json",
+      "fault": "missing",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_expected.json'."
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_expected.json",
+      "fault": "empty",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: independent frozen binding_expected.json identity"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_expected.json",
+      "fault": "truncated",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: independent frozen binding_expected.json identity"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/composition_expected.json",
+      "fault": "missing",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/composition_expected.json'."
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/composition_expected.json",
+      "fault": "empty",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: independent frozen composition_expected.json identity"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/composition_expected.json",
+      "fault": "truncated",
+      "real_copy_not_symlink": true,
+      "test_returncode": -6,
+      "failure_identifies_target": true,
+      "failure_first_line": "Unhandled exception. System.InvalidOperationException: independent frozen composition_expected.json identity"
+    }
+  ],
+  "healthy_real_copy_control": true,
+  "restored_fixture_hashes": {
+    "binding_cases.json": "9e8249f5fa69bf4f5853b629c253aec1e49d531483542710d0dd1620a5fa6f36",
+    "binding_expected.json": "d98763a5c8aab408b46a5631a68ba066507f721696d42567e4c18d8c7a15e7f0",
+    "composition_expected.json": "297253253b7eea6d24cb875285e2c16bb6e79f73ba51d2e5fa7b16ff91d0dc24"
+  },
+  "canonical_sources_restored": true,
+  "final_actual_sha256": "096d3459abb7a558d49e0eb96a4376d0d7a56894d190e66863cbfa3c3575783c",
+  "final_legacy_actual_sha256": "fa3170a655d0bd7f730ff88d36ae5b13a4aaffed410448592f9ffa705a9bd883",
+  "standard_csproj_build_verified": false
+}

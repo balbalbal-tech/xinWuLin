@@ -1,0 +1,169 @@
+{
+  "result": "PASS",
+  "semantic_mutants": [
+    {
+      "name": "capacity_as_finish",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "3b8ae9a9b52ff2c161768ba3e89d064290bf1cff55cc8a07cef046f8493ab2f7",
+      "failure_semantics": "After raw full reset finish=begin, mutated loop reads capacity end and processes inactive backing.",
+      "first_structural_difference": "$.trace: length 6 != 54",
+      "log_sha256": "085806efb65c716b2a9202e0f06ca1d99b143f24994b1206838d32cca6f6d4d4"
+    },
+    {
+      "name": "copy_canonical_entry",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "10c0b2b8bcbfc1aa9600e4c2d96ce314e39e074fb096bb73cdbf2074eeb379ad",
+      "failure_semantics": "A detached entry copy leaves canonical arena/cache unchanged in the actual sender snapshot and final state.",
+      "first_structural_difference": "$.sender_snapshots[0].arena_hex: byte[128] 02 != 00",
+      "log_sha256": "dd73d5d15c32cf18be4e15e6cb41a535b0c2e346c19d4d6b08467ccaf452e244"
+    },
+    {
+      "name": "process_negative_cache",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "e02329e072b90c121bb561488914bfab3bfe2bbf6aa7a8107f427dae63e1c1d8",
+      "failure_semantics": "Signed-negative cache improperly enters actual lookup/evaluate/send path.",
+      "first_structural_difference": "$.trace: length 9 != 33",
+      "log_sha256": "2e80f877e04b41e4a496be6e2cda2bc635d88447d84b95fe93d88f7a631df3eb"
+    },
+    {
+      "name": "retain_gate_sender",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "6edce162e9ea6cfa99e3fff47effaa20ca5c22eb68e3642eb28739646d2fd770",
+      "failure_semantics": "Second actual route sender read is missing while a synthetic observer event still claims it.",
+      "first_structural_difference": "$.route_reads: length 4 != 3",
+      "log_sha256": "3b7aa3b555e2b9cdd3c05ac85828b47df6665998edefe7d0dd1ccc8c0d277e3f"
+    },
+    {
+      "name": "retain_gate_owner",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "f76a225df95776da5f1d499eca5409826ca0ab1646b602d50aee8fdf8b4eaa28",
+      "failure_semantics": "Out-of-normal-domain temporal-read diagnostic sees stale owner identity after final sender selection.",
+      "first_structural_difference": null,
+      "log_sha256": "a14ec7966f8bb2266f63ca704a4dc0caaf352341f0aa90f1c8e5c1c9e1b48444"
+    },
+    {
+      "name": "retain_gate_link",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "388c4ee7c133520abb605eedf50b62fdd3a5f3af1e4d464b235cd44d100f0f3d",
+      "failure_semantics": "Second actual owner-token-to-link route read is missing while observer text claims the read.",
+      "first_structural_difference": "$.route_reads: length 4 != 3",
+      "log_sha256": "f4479078376f86b927c2c986d65092ff67a1e5006368db8ada53b563ca0b5ee6"
+    },
+    {
+      "name": "snapshot_owner_registry",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "138a342d7d58616c458559593c86f8d37b80824cb4d02f63ddffb5463884fa66",
+      "failure_semantics": "Explicit between-epoch live owner object link update to333 is hidden by cloned owner registry.",
+      "first_structural_difference": "$.trace[1][1]: '333' != '111'",
+      "log_sha256": "cff5cb921d92436221336bf153a3e9c45220b7768470ee2a81947823cea642b9"
+    },
+    {
+      "name": "wrong_iterator_stride",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "cea2ae447aec00d391401ec4c65f278388ebb03111b4e81160bff449c10a5a03",
+      "failure_semantics": "Compiled +128 advance reaches an invalid/misaligned token; next real EntryAt rejects it.",
+      "first_structural_difference": null,
+      "log_sha256": "5b8a52022a92f58e18fec79cf3def77d22535afd98182ccf3d13bd64ea8ca900"
+    },
+    {
+      "name": "defer_cache_until_after_send",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "c67fbdbc374563f3c22585ba07ab8048f479b8e26dbcdc3aa67b1fa3e66500f8",
+      "failure_semantics": "Immediate canonical cache commit absent; actual packet and sender state contain stale cache.",
+      "first_structural_difference": "$.trace[20]: length 3 != 2",
+      "log_sha256": "3347c976bcc2e61632c483f1235adc9952c0001512c65266c3b5a3bfaf12592e"
+    },
+    {
+      "name": "snapshot_finish_once_per_call",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "90999413c90d581101b9a055a72f01a400a62586c34d658586b909c043057788",
+      "failure_semantics": "Out-of-normal-domain temporal-read diagnostic extends finish after a normal sender return; saved finish skips the second entry.",
+      "first_structural_difference": null,
+      "log_sha256": "4842173667f90597a7005b52e473bfa49c7a60f34db43d1a180f6b1b5e157812"
+    },
+    {
+      "name": "deepcopy_relation_state",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "755e1a89ccff82034fd4ca56e2c5adc3eae70e2cfbdbebe24bd6239e12a76688",
+      "failure_semantics": "Actual canonical override map still contains the expired row while detached evaluator emits erase event.",
+      "first_structural_difference": "$.sender_snapshots[0].overrides: length 0 != 1",
+      "log_sha256": "9d09657eaecc61906f9ee717e593d99e1395e885d80e42d5a0ec6b5413e6883a"
+    },
+    {
+      "name": "cache_owner_across_epochs",
+      "compile_success_log_verified": true,
+      "reconstructed_mutated_source_sha256": "f5420d8fc7a31d43ec83d8d79835f8c45111ab3be046f4ee5c8c7a81765d55a6",
+      "failure_semantics": "After real raw full reset owner changes to rebound token, cached owner still routes to old link.",
+      "first_structural_difference": "$.trace[1][1]: '987' != '9'",
+      "log_sha256": "ecf4cdcbc3f73c942f90e75902d2a79a0141f97335ffcd059112f0384008485c"
+    }
+  ],
+  "fixture_faults": [
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_cases.json",
+      "fault": "missing",
+      "target_failure_verified": true,
+      "restored_sha256": "9e8249f5fa69bf4f5853b629c253aec1e49d531483542710d0dd1620a5fa6f36",
+      "log_sha256": "70700ec0103b2691134c89c0eef05c8d11627a40bd7a1f0a9f41edc2d121d160"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_cases.json",
+      "fault": "empty",
+      "target_failure_verified": true,
+      "restored_sha256": "9e8249f5fa69bf4f5853b629c253aec1e49d531483542710d0dd1620a5fa6f36",
+      "log_sha256": "5dad0bf13266320a74dcc5601020b715819cf3b465ec277abcd99c7bf542725b"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_cases.json",
+      "fault": "truncated",
+      "target_failure_verified": true,
+      "restored_sha256": "9e8249f5fa69bf4f5853b629c253aec1e49d531483542710d0dd1620a5fa6f36",
+      "log_sha256": "5dad0bf13266320a74dcc5601020b715819cf3b465ec277abcd99c7bf542725b"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_expected.json",
+      "fault": "missing",
+      "target_failure_verified": true,
+      "restored_sha256": "d98763a5c8aab408b46a5631a68ba066507f721696d42567e4c18d8c7a15e7f0",
+      "log_sha256": "79a8aa0475949701fbe3a80e3db0a872080aa6a7f219eea1512672d74a24f691"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_expected.json",
+      "fault": "empty",
+      "target_failure_verified": true,
+      "restored_sha256": "d98763a5c8aab408b46a5631a68ba066507f721696d42567e4c18d8c7a15e7f0",
+      "log_sha256": "262d051904ecf5546fb618d2714bb2abbe313ae8636cfba98b796c4f97007699"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/binding_expected.json",
+      "fault": "truncated",
+      "target_failure_verified": true,
+      "restored_sha256": "d98763a5c8aab408b46a5631a68ba066507f721696d42567e4c18d8c7a15e7f0",
+      "log_sha256": "262d051904ecf5546fb618d2714bb2abbe313ae8636cfba98b796c4f97007699"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/composition_expected.json",
+      "fault": "missing",
+      "target_failure_verified": true,
+      "restored_sha256": "297253253b7eea6d24cb875285e2c16bb6e79f73ba51d2e5fa7b16ff91d0dc24",
+      "log_sha256": "58dbe31000e10b314d52d6ee3b1087ef88bf06bbfa3a75c60cffc63e9ae18c52"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/composition_expected.json",
+      "fault": "empty",
+      "target_failure_verified": true,
+      "restored_sha256": "297253253b7eea6d24cb875285e2c16bb6e79f73ba51d2e5fa7b16ff91d0dc24",
+      "log_sha256": "640027a429898e1114072df12cf3140c8487ca6d66a97e4488fe70645930a193"
+    },
+    {
+      "fixture": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/negatives/fixture-copy/composition_expected.json",
+      "fault": "truncated",
+      "target_failure_verified": true,
+      "restored_sha256": "297253253b7eea6d24cb875285e2c16bb6e79f73ba51d2e5fa7b16ff91d0dc24",
+      "log_sha256": "640027a429898e1114072df12cf3140c8487ca6d66a97e4488fe70645930a193"
+    }
+  ],
+  "healthy_and_final_restored_controls_verified": true,
+  "sdk_executed_by_reviewer": false,
+  "scope": "Verified compile-success logs, pure reconstructed mutated source hashes, target runtime mismatches/faults and final actual/fixture restoration. Per-mutant binary hashes were recorded by driver; final binaries independently rehashed separately."
+}

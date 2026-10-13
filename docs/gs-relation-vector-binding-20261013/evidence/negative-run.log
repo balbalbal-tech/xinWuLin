@@ -1,0 +1,13 @@
+REJECTED compiled semantic mutant: capacity_as_finish
+REJECTED compiled semantic mutant: copy_canonical_entry
+REJECTED compiled semantic mutant: process_negative_cache
+REJECTED compiled semantic mutant: retain_gate_sender
+REJECTED compiled semantic mutant: retain_gate_owner
+REJECTED compiled semantic mutant: retain_gate_link
+REJECTED compiled semantic mutant: snapshot_owner_registry
+REJECTED compiled semantic mutant: wrong_iterator_stride
+REJECTED compiled semantic mutant: defer_cache_until_after_send
+REJECTED compiled semantic mutant: snapshot_finish_once_per_call
+REJECTED compiled semantic mutant: deepcopy_relation_state
+REJECTED compiled semantic mutant: cache_owner_across_epochs
+PASS 12 compiled semantic mutants rejected; 9 real fixture faults; final restored binding+legacy PASS

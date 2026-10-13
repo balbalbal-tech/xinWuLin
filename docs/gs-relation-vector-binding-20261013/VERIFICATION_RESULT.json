@@ -1,0 +1,84 @@
+{
+  "result": "PASS",
+  "scope": "isolated persistent relation arena + actual448B checker header + source-reused slot7/reset, not full game/ten-slot/native runtime",
+  "compile": {
+    "method": "local Roslyn CSC 4.11; explicit installed net8.0/8.0.31 references; checked+, nullable, warnaserror+",
+    "assemblies": 3,
+    "errors": 0,
+    "warnings": 0,
+    "standard_csproj_build_executed": false,
+    "restore_executed": false,
+    "nuget_or_network_used": false,
+    "serialized_sdk_flock": true
+  },
+  "binding": {
+    "cases": 234,
+    "operations": 458,
+    "packets": 242,
+    "extra_probes": 30,
+    "assertions": 1451,
+    "all_448_and_full_arena_snapshots": true,
+    "outside_448_guards": true
+  },
+  "old_list_api": {
+    "cases": 219,
+    "epochs": 401,
+    "hashes": 1280,
+    "pairs": 121,
+    "assertions": 3005
+  },
+  "real_core_composition": {
+    "drain": "Recovered_CheckerDrain",
+    "slot": "Recovered_BoundSlot7RelationCaller",
+    "encoder": "Recovered_S2C34Encoder",
+    "separately_frozen_full_packet_and_snapshot_match": true,
+    "order": [
+      "actual send88 slot7 count5",
+      "actual dispatch34 slot8 count5",
+      "final slot8 count0 stale20 preserved"
+    ]
+  },
+  "negative_verification": {
+    "compiled_semantic_mutants_rejected": 12,
+    "real_byte_copy_fixture_faults_rejected": 9,
+    "healthy_copy_control": true,
+    "canonical_sources_restored": true,
+    "final_binding_and_legacy_rerun_passed": true
+  },
+  "new_representation": [
+    "opaque unsigned token +132B stride and generation labels, no native pointer dereference",
+    "canonical persistent arena byte[]; initial ownership copy only",
+    "borrowed exact448B checker view; actual +150/+158/+160/+1a0",
+    "identity-mapped shared owner objects, on-demand actual link and sender",
+    "managed shape/name/extent/owner guards separate from original source behavior",
+    "source-linked prior type definitions need single owner assembly; not binary assembly identity equivalence"
+  ],
+  "constraints": {
+    "changed_old_candidate_files": false,
+    "original_elf_executed": false,
+    "original_elf_copied": false,
+    "host_or_new32_36_changed": false,
+    "git_or_library_actions": false
+  },
+  "independent_review": {
+    "result": "PASS",
+    "path": "docs/gs-relation-vector-binding-20261013/review/VERIFICATION_RESULT.json",
+    "sha256": "90db0b3f14d9c6d276cc05a0e8ad5102cc9e0441b38cbca92e3ebd50b71d6718",
+    "bytes": 1511
+  },
+  "formal_layout": {
+    "result": "PASS",
+    "prerequisite_files": 61,
+    "prerequisite_bytes": 585805,
+    "status": "ordered same-repo candidate prerequisites; main/publication not asserted",
+    "all_project_relative_references_resolved": true,
+    "actual_relocated_csc_normal_and_legacy_rerun": true,
+    "csharp_source_hashes_equal_original_negative_test_run": true,
+    "binding_and_legacy_actual_gzip_identical": true,
+    "negative_script_relocated_but_not_redundantly_rerun": true,
+    "standard_csproj_build_still_not_executed": true,
+    "source_identity": "evidence/formal-layout-compiled-identity.json",
+    "additional_source_proofs": "Full reset SOURCE_MAP.json and original checker_tick.asm added without source/test change; Python hash verification performed",
+    "compile_preflight": "All 61 prerequisites hash/length checked before CSC; --check-inputs-only Python checks after formal CSC; C# input bytes unchanged"
+  }
+}

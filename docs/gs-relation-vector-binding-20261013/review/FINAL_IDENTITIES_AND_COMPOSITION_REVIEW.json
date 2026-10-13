@@ -1,0 +1,92 @@
+{
+  "result": "PASS",
+  "identity_files_verified": 181,
+  "compilation_method": "local Roslyn csc + explicit net8 refs; no restore/MSBuild; csproj build not claimed",
+  "assemblies": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/GsFoundation.RelationVectorBinding.dll",
+      "bytes": 23040,
+      "sha256": "30be6fe48acb63825c3d8c06a0708249316670c6da4cb416adf9882c0df2d449"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/GsRelationVectorBinding.dll",
+      "bytes": 44032,
+      "sha256": "4a9d562a0e7b246958a145cf888bad1422761a8d4dac278572b36238d0d7b108"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/runtime/gs-foundation/relation-binding/verification/GsRelationVectorBindingLegacyRegression.dll",
+      "bytes": 33280,
+      "sha256": "5e4b6c844fb8a6858b119b92615b8126b611dd2dd22beb02e92efb543cf389b8"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+      "bytes": 6533,
+      "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+      "bytes": 5028,
+      "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/overlay/server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-cache-reset-core-candidate-20261013/overlay/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "bytes": 8828,
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/tests/GsRelationVectorBinding/BindingProbes.cs",
+      "bytes": 13469,
+      "sha256": "7e519fc095095565616809285f7d9ecfa8c1d05ce88c4a45f335f96a19ed9f4e"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/tests/GsRelationVectorBinding/CompositionProbe.cs",
+      "bytes": 6222,
+      "sha256": "dc9e48921b8138752af50d2a251b1e7bb54e66a495eb6346abf67f1116060599"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-relation-vector-binding-candidate-20261013/overlay/tests/GsRelationVectorBinding/Program.cs",
+      "bytes": 12401,
+      "sha256": "9c7da2fecc7bd9f09acf91d7fedae15d119120b5861578c060a21b52daaf4657"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-checker-drain-core-candidate-20261013/overlay/server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "bytes": 381,
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-slot7-caller-core-candidate-20261013/overlay/tests/GsSlot7RelationCaller/Program.cs",
+      "bytes": 23170,
+      "sha256": "4ac2651940c5ffec15442fc2882da89a37d1b730ee9c131d4aedae1c48d33b14"
+    }
+  ],
+  "legacy_actual_sha256": "fa3170a655d0bd7f730ff88d36ae5b13a4aaffed410448592f9ffa705a9bd883",
+  "binding_actual_sha256": "096d3459abb7a558d49e0eb96a4376d0d7a56894d190e66863cbfa3c3575783c",
+  "composition_actual_sha256": "44c3964338f0f43a031a334305676a9fa364a4b84d9510b8159035f5d3d1aa9b",
+  "frozen_composition_sha256": "297253253b7eea6d24cb875285e2c16bb6e79f73ba51d2e5fa7b16ff91d0dc24",
+  "compressed_actual_equal": true,
+  "legacy_cases": 219,
+  "legacy_epochs": 401,
+  "hash_vectors": 1280,
+  "pair_key_vectors": 121,
+  "binding_probes": 30,
+  "binding_assertions": 1451,
+  "standard_msbuild_csproj_validation": false,
+  "sdk_executed_by_reviewer": false
+}
