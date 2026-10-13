@@ -3,6 +3,7 @@ using Jianxia2.Client.World;
 
 namespace Jianxia2.Client.SkillVisual.Zhanmo;
 
+// GS2458 skill_mj_1003 uses its exact m1/w1 profile, 633ms default Cast, no skill-specific FX or sound.
 // Shared original-curve owner: GS2359 skill_sl_1005/zmdf has no Ready, Go, Hit or missile FX.
 // Existing right-hand-trail profiles: GS24 act_j2/zmdf, GS27 skill_sl_1009/no sound.
 // GS27 uses its explicit 1033ms Ready duration; every old GS24 default is unchanged. The unproved
@@ -28,7 +29,7 @@ internal partial class ZhanmoUnityVisuals : Node
     internal int ActiveNodeCount => !Active ? 0 :
         (Valid(_animation) && !_animation!.Finished ? 1 : 0) + (Valid(_trail) && !_trail!.Finished ? 1 : 0);
     internal static bool Supports(string model, int skillId = 24) => skillId is 27 or 2359 ?
-        model == ZhanmoSourceData.MaleModelPath : skillId == 24 &&
+        model == ZhanmoSourceData.MaleModelPath : skillId is 24 or 2458 &&
         model is ZhanmoSourceData.MaleModelPath or ZhanmoSourceData.FemaleModelPath;
     private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) &&
         !n.IsQueuedForDeletion() && n.IsInsideTree();
@@ -43,11 +44,12 @@ internal partial class ZhanmoUnityVisuals : Node
             return Reject("zhanmo_actor_or_owner_unavailable");
         Clear(false); _owner = _highWater = owner;
         _caster = caster; _target = target; _casterParent = caster.GetParent(); _targetParent = target.GetParent();
-        _castPoint = castPoint; _retired = retired; _clock = new();
+        _castPoint = castPoint; _retired = retired;
         try
         {
             int body = caster.ModelPath.EndsWith("_1011.gltf", StringComparison.Ordinal) ? 1011 : 10212;
-            var data = skillId == 2359 ? Tumo.TumoPresentationProfile.Load() : skillId == 27 ? Ranmu.RanmuPresentationProfile.Load() : ZhanmoSourceData.Load(body);
+            var data = skillId == 2458 ? Yangyan.YangyanPresentationProfile.Load(body) : skillId == 2359 ? Tumo.TumoPresentationProfile.Load() : skillId == 27 ? Ranmu.RanmuPresentationProfile.Load() : ZhanmoSourceData.Load(body);
+            _clock = new ZhanmoPresentationClock(data.CastOffsetMilliseconds / 1000d);
             if (!caster.TryReserveZhanmoAnimationOwner(out _animationLease)) throw new InvalidOperationException("source_actor_lease_unavailable");
             _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; caster.AddChild(_animation);
             if (!_animation.Initialize(caster, data, _animationLease)) throw new InvalidOperationException("source_animation_binding");
@@ -56,9 +58,9 @@ internal partial class ZhanmoUnityVisuals : Node
             caster.TreeExiting += _ownerExit; target.TreeExiting += _ownerExit;
             // Each optional source layer fails independently; a missing trail or
             // decoder never discards the authoritative feedback scheduled below.
-            string layers = skillId == 2359 ? "original_skill_sl_1005_m1" : skillId == 27 ? "original_skill_sl_1009_m1" : "original_act_j2";
-            // GS2359 original Ready is empty: do not construct a trail or any substitute FX.
-            if (skillId != 2359) try
+            string layers = skillId == 2458 ? "original_" + data.ClipName : skillId == 2359 ? "original_skill_sl_1005_m1" : skillId == 27 ? "original_skill_sl_1009_m1" : "original_act_j2";
+            // GS2359/2458 original Ready is empty: do not construct a trail or any substitute FX.
+            if (skillId is 24 or 27) try
             {
                 var socket = caster.ResolveZhanmoReadySocket() ?? throw new InvalidDataException("original_youshou_missing");
                 _trail = new ZhanmoWeaponTrail(); AddChild(_trail);
@@ -77,7 +79,7 @@ internal partial class ZhanmoUnityVisuals : Node
                 sound.Play(); SoundCount++; layers += ";original_channel_zmdf";
             }
             catch (Exception e) { StopSound(); layers += ";channel_sound_unavailable:" + e.GetType().Name; }
-            Diagnostic = layers + (skillId == 2359 ? ";default_table_timing;ready_go_hit_missile_empty" : skillId == 27 ? ";original_sound_fields_empty;default_table_timing;go_hit_empty;missile_audio_event_unbound" :
+            Diagnostic = layers + (skillId == 2458 ? ";default_table_cast633ms;ready_go_hit_missile_sound_empty" : skillId == 2359 ? ";default_table_timing;ready_go_hit_missile_empty" : skillId == 27 ? ";original_sound_fields_empty;default_table_timing;go_hit_empty;missile_audio_event_unbound" :
                 ";default_table_timing;go_hit_addressable_unbound");
             return true;
         }
@@ -89,7 +91,7 @@ internal partial class ZhanmoUnityVisuals : Node
         if (!BindingValid || _caster!.Dead) { Clear(true); return; }
         // A separate controller can replace this actor's source-animation lease.
         // Its old visual clock must retire, not emit a delayed Cast for that owner.
-        // A naturally completed1s sampler still allows a coarse frame to cross666ms.
+        // A naturally completed1s sampler still allows a coarse frame to cross its validated default Cast offset.
         if (_animation is null || !GodotObject.IsInstanceValid(_animation) && !_animation.Completed ||
             _animation.Finished && !_animation.Completed) { Clear(true); return; }
         if (!_animation.Finished) _animation.Advance(delta);

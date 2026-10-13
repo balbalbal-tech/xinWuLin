@@ -95,7 +95,8 @@ try
     File.WriteAllBytes(Path.Combine(output,"movement.json"),movementPayload);
     Check(movement is {Saved:true,Moving:false,GsMap:105},"actual_movement_service_saved_owner_binding");
     var first=service.View(caller) ?? throw new InvalidOperationException("real_page_zero_missing");
-    Check(first is {Map:105,LearnedSkillCount:1245,SkillPageCount:26,EquippedWeaponType:0,Combat:not null},"real_learn_all_pages_and_glove_equipment");
+    int pageSize = CombatTestContract.PageSizeFor(first.Combat?.DeploymentId);
+    Check(first is {Map:105,LearnedSkillCount:1245,EquippedWeaponType:0,Combat:not null} && first.SkillPageCount == (first.LearnedSkillCount + pageSize - 1) / pageSize,"real_learn_all_pages_and_glove_equipment");
     var decodedPages=new List<CombatTestReply>();
     Directory.CreateDirectory(Path.Combine(output,"pages"));
     for(int page=0;page<first.SkillPageCount;page++)
@@ -133,6 +134,11 @@ try
     Check(tumo.SourceClientSkillId==1038,"real_production_source_mapping_2359_1038");
     Check(tumo is {Executable:true,ExecutionKind:"test-proxy-single-impact",Level:1,WeaponRequirement:8},"real_execution_blade_requirement_level_2359");
     Check(tumo.VisualCoverage=="original-chant-channel-ready-go-hit-missile-empty","2359_male_source_coverage_ready_go_hit_missile_empty");
+    var yangyan=all.Single(s=>s.SkillId==2458);
+    Check(yangyan.SourceClientSkillId==11926,"real_production_source_mapping_2458_11926");
+    Check(yangyan is {Executable:true,ExecutionKind:"test-proxy-single-impact",Level:1,WeaponRequirement:8},"real_execution_blade_requirement_level_2458");
+    Check(yangyan.VisualCoverage=="original-chant-ready-go-hit-missile-sound-empty","2458_male_exact_empty_fx_sound_coverage");
+    Check(all.Where(s=>s.SkillId is 2465 or 2481).All(s=>s.SourceClientSkillId is null && s.VisualCoverage=="unbound"),"derived_children_no_root_visual_mapping");
     BusinessStore.Validate(store.State); store.ValidateCombatTestExtra!(store.State);
     Check(!service.Faulted&&service.IsSaved,"actual_store_validation_and_saved_service");
     passed=true;
