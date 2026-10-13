@@ -1,0 +1,291 @@
+{
+  "source_elf": "/workspace/scratch/82170c2f696a/gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "index_path": "/workspace/scratch/82170c2f696a/gs-sync-static-20261013/architecture.sqlite",
+  "index_sha256": "606e8b9d1e99aa7397f7f9cac25e761e5afb50728f5b99319485a282c17a80b9",
+  "static_only": true,
+  "ranges": [
+    {
+      "path": "asm/slot7_manager_argument.asm",
+      "start": "0x531687",
+      "end_exclusive": "0x5316a5",
+      "source_bytes": 30,
+      "source_sha256": "998d66bdd6702022921bcb2835bd8e6925a5e5c4db07be6480cd5de14aea7586",
+      "machine_bytes": "488b55e0488b45d84889c6488b052fce9501488db8b02f1a00e8b38c4300",
+      "asm_sha256": "f2e4261dde353640a48c3aae276cc7a8ce05b37077800cc72f55999ac92781ff",
+      "instructions": 6
+    },
+    {
+      "path": "asm/expiry_clock_compare.asm",
+      "start": "0x96a410",
+      "end_exclusive": "0x96a44d",
+      "source_bytes": 61,
+      "source_sha256": "66f4de287aefbb7c4fd0568bf304e1645e107c9ef0e07d8c0baadbb2655cb028",
+      "machine_bytes": "488d45e04889c7e82e610000488b40104885c0741c488d45e04889c7e819610000488b5010488b45d8488b004839c27e07b801000000eb05b800000000",
+      "asm_sha256": "de0b0b2534ebb7ca8785ef8da11f7c3019a53a1384b87818b3d2e008b2a0684a",
+      "instructions": 17
+    },
+    {
+      "path": "asm/raw_clock_setter.asm",
+      "start": "0x96a740",
+      "end_exclusive": "0x96a759",
+      "source_bytes": 25,
+      "source_sha256": "44668d659f29b78f2a178e590aa38c09ae3c544b6bb32ffacaeda8f748562746",
+      "machine_bytes": "554889e548897df8488975f0488b45f8488b55f0488910c9c3",
+      "asm_sha256": "143bbbf47b2fec6a35b19e8b32d67ef3ceca559c513899c38514139dfecc061f",
+      "instructions": 9
+    },
+    {
+      "path": "asm/global_ctor_registration.asm",
+      "start": "0x4b9ad9",
+      "end_exclusive": "0x4b9b08",
+      "source_bytes": 47,
+      "source_sha256": "815d36737478f46c7b301732d77c65e40abb81eabf1eb2ef69be2d0cdbd4c2f8",
+      "machine_bytes": "488b05e8499d014889c7e854570000488b0539449d01488b15923b9d01488b0dcb499d014889ce4889c7e8f021f9ff",
+      "asm_sha256": "e0308d2ffa9734a0ba956dc63cd9bc7fa91f13dd1d88481c1cd334b2735379f1",
+      "instructions": 9
+    },
+    {
+      "path": "asm/global_ctor_relation_member.asm",
+      "start": "0x4bf441",
+      "end_exclusive": "0x4bf453",
+      "source_bytes": 18,
+      "source_sha256": "dec161b03e6b2e2220932eabbb5cf508c83fd66b1155bc3c28e77bb09255af48",
+      "machine_bytes": "488b45e84805b02f1a004889c7e8cbfdffff",
+      "asm_sha256": "b5a51ea064c43ebe9452b786c7eeb7aa66085c93c6e43927f78e90369723b6a5",
+      "instructions": 4
+    },
+    {
+      "path": "asm/global_dtor_relation_member.asm",
+      "start": "0x4beae2",
+      "end_exclusive": "0x4beb03",
+      "source_bytes": 33,
+      "source_sha256": "ec3416e53fe93ae58c0c0216da8c4996680ae180c458729c1449d92173a24bd6",
+      "machine_bytes": "554889e54154534883ec1048897de8488b45e84805b02f1a004889c7e8c1ffffff",
+      "asm_sha256": "e78249488f48303d752a1f51c953a9fb10fa4105c02a7d8167277f48b95e144b",
+      "instructions": 10
+    },
+    {
+      "path": "asm/expiry_zero_config_a.asm",
+      "start": "0x9572ca",
+      "end_exclusive": "0x9572f3",
+      "source_bytes": 41,
+      "source_sha256": "4b1e956fcb58fcaea75740ca647fc58f27b88e6c0afc3da66f4b1229b713f54c",
+      "machine_bytes": "488b55e8488b45e041b800000000b9080000004889c6488b05e1715301488db8b02f1a00e89d310100",
+      "asm_sha256": "3a449feb52a965b17ab4f4b0daef908028e0759d86b3943e9485d2ae2405ff30",
+      "instructions": 8
+    },
+    {
+      "path": "asm/expiry_zero_config_b.asm",
+      "start": "0x957352",
+      "end_exclusive": "0x95737b",
+      "source_bytes": 41,
+      "source_sha256": "833f5ad6715f29ee5e846b1bc72f1b213059ba38ea4e28e37555cde4d8a6e883",
+      "machine_bytes": "488b55e8488b45e041b800000000b9040000004889c6488b0559715301488db8b02f1a00e815310100",
+      "asm_sha256": "3c9fb78e5a36d5020a6e73ffe411446204106c52cc55e4d4369867ca497679bd",
+      "instructions": 8
+    },
+    {
+      "path": "asm/expiry_zero_script.asm",
+      "start": "0xe612da",
+      "end_exclusive": "0xe61301",
+      "source_bytes": 39,
+      "source_sha256": "43c590bf1213acf61350cedf25694b9437b8183b0f73dd4283cad7fbc752583c",
+      "machine_bytes": "488b55d8488b45e08b4dfc41b8000000004889c6488b05d3d10201488db8b02f1a00e88f91b0ff",
+      "asm_sha256": "03c41928beffc6647353c7412a43a371a9bc80d8d6f617adc7a9b76708058be9",
+      "instructions": 8
+    },
+    {
+      "path": "asm/relation_ctor.asm",
+      "start": "0x4bf21e",
+      "end_exclusive": "0x4bf23c",
+      "source_bytes": 30,
+      "source_sha256": "49f6e6123aad424154c1a0b867986e1cee3dc231b7a229958bfc4dbef37ec5a5",
+      "machine_bytes": "554889e54883ec1048897df8488b45f84883c0084889c7e8a60a0000c9c3",
+      "asm_sha256": "8df7f905b7ba28cd3362a29496505f9086f89e564a516bf6d2b4e8d9d875505a",
+      "instructions": 10
+    },
+    {
+      "path": "asm/relation_dtor.asm",
+      "start": "0x4beac4",
+      "end_exclusive": "0x4beae2",
+      "source_bytes": 30,
+      "source_sha256": "6a2502f1c3ac98b2ef0200900183d9a2dd8e07497f7b764d66df8ff810b3cf7e",
+      "machine_bytes": "554889e54883ec1048897df8488b45f84883c0084889c7e8caffffffc9c3",
+      "asm_sha256": "2a2cf852094af9c1004c3d89582f91cf488af647918263672162211df9e0e34d",
+      "instructions": 10
+    },
+    {
+      "path": "asm/tree_ctor_wrapper.asm",
+      "start": "0x4bfce0",
+      "end_exclusive": "0x4bfcfa",
+      "source_bytes": 26,
+      "source_sha256": "83abe37734cb552c62c03c00a1104b0bb88f681c8015d5055bd292cf79436499",
+      "machine_bytes": "554889e54883ec1048897df8488b45f84889c7e820070000c9c3",
+      "asm_sha256": "7838420ecf16774c5b14c9da1e01609945f7eeb1e0a4060bce34c1444be8bd0c",
+      "instructions": 9
+    },
+    {
+      "path": "asm/tree_ctor_forward.asm",
+      "start": "0x4c0418",
+      "end_exclusive": "0x4c0432",
+      "source_bytes": 26,
+      "source_sha256": "27a375471a0c018afee1337d914e443202b9fb2beeba6c155551d6b81ee6a11d",
+      "machine_bytes": "554889e54883ec1048897df8488b45f84889c7e87e090000c9c3",
+      "asm_sha256": "02d8ab259dcb3355cfb1df98e7e382638523df53b6d36702adaf7631bdb0fbb8",
+      "instructions": 9
+    },
+    {
+      "path": "asm/tree_ctor_body.asm",
+      "start": "0x4c0dae",
+      "end_exclusive": "0x4c0e3a",
+      "source_bytes": 140,
+      "source_sha256": "35f0106869f21be6e965f1a7d5018b5914d3458e00b6dc8f2c29d3b6030bdc2f",
+      "machine_bytes": "554889e54154534883ec1048897de8488b45e84889c7e82b060000488b45e8c7400800000000488b45e848c7401000000000488b45e848c7401800000000488b45e848c7402000000000488b45e848c7402800000000488b45e84889c7e8fe050000eb1f89d34989c4488b45e84889c7e829f4ffff4c89e04863d34889c7e8f7a9f8ff4883c4105b415cc9c3",
+      "asm_sha256": "0dc056688d44e979d0508048a5cabc699502a4047a171b05e150eabce818a59c",
+      "instructions": 37
+    },
+    {
+      "path": "asm/tree_allocator_ctor.asm",
+      "start": "0x4c13f4",
+      "end_exclusive": "0x4c140e",
+      "source_bytes": 26,
+      "source_sha256": "13c4aa63bf86ffd39b95481df766c86aaf84bea6ca5fda7a62927e73448695d1",
+      "machine_bytes": "554889e54883ec1048897df8488b45f84889c7e87c020000c9c3",
+      "asm_sha256": "f82d6170d5868ed14637199064cba70882bce0080840f27c3bdacb24f7d5d351",
+      "instructions": 9
+    },
+    {
+      "path": "asm/tree_header_init.asm",
+      "start": "0x4c140e",
+      "end_exclusive": "0x4c144f",
+      "source_bytes": 65,
+      "source_sha256": "eb7abaa8d9f26c773655af73890e49166719ad72f54dbe73f9b5f3ca5c3bb964",
+      "machine_bytes": "554889e548897df8488b45f8c7400800000000488b45f848c7401000000000488b45f8488d5008488b45f848895018488b45f8488d5008488b45f848895020c9c3",
+      "asm_sha256": "c6a31d6aa0a0881e0c23b36c15baab1a49882c1bf5d1a4b04840aa6bea7f8677",
+      "instructions": 17
+    },
+    {
+      "path": "asm/tree_allocator_noop.asm",
+      "start": "0x4c1688",
+      "end_exclusive": "0x4c1692",
+      "source_bytes": 10,
+      "source_sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "machine_bytes": "554889e548897df8c9c3",
+      "asm_sha256": "4014394c5c67ff55e47264d34c4402325089081a208c36583e836a0771bdcdec",
+      "instructions": 5
+    },
+    {
+      "path": "asm/override_value_writer.asm",
+      "start": "0x96a490",
+      "end_exclusive": "0x96a6b5",
+      "source_bytes": 549,
+      "source_sha256": "bd39c706bbb6903815fb9a563687098af3929e5948e3d9df04bdedf9a9e07094",
+      "machine_bytes": "554889e54881ecd00000004889bd68ffffff4889b560ffffff48899558ffffff898d54ffffff4c898548ffffffc745fc000000004883bd60ffffff000f84de0100004883bd58ffffff000f84d0010000488d45804889c7e8dc5f0000488b9558ffffff488b8d60ffffff488b8568ffffff4889ce4889c7e8da01000089857cffffff488b8568ffffff488d5008488d857cffffff4889c64889d7e8b95f000048898570ffffff8b8554ffffff894580488b8548ffffff488945884883bd48ffffff007535488b8560ffffff4889c7e8df2cffff3b8554ffffff751e488b8558ffffff4889c7e8c82cffff3b8554ffffff7507b801000000eb05b80000000084c07457488b8568ffffff4883c0084889c7e8695f000048894590488d5590488d8570ffffff4889d64889c7e8c75f000084c00f84e2000000488b8568ffffff488d5008488b8570ffffff4889c64889d7e87c5f0000e9c0000000488b8568ffffff4883c0084889c7e8125f0000488945a0488d55a0488d8570ffffff4889d64889c7e8125f000084c07470488d5580488d8d7cffffff488d45e04889ce4889c7e8745f0000488d55e0488d45c04889d64889c7e8975f0000488b8568ffffff488d5008488d45c04889c64889d7e8af5f00004889c189d048898d30ffffff898538ffffff488b8530ffffff488945b00fb68538ffffff8845b8eb1f488d8570ffffff4889c7e8b15e0000488b558048895008488b558848895010c745fc010000008b45fcc9c3",
+      "asm_sha256": "d8775767f701db81c7d162c6ef259684acdbe446e2f1750b5687f0f635cc7e46",
+      "instructions": 119
+    }
+  ],
+  "index_xrefs": {
+    "clock_setter": {
+      "calls": [],
+      "refs": [],
+      "symbols": []
+    },
+    "override_writer": {
+      "calls": [
+        [
+          "0x9572ee",
+          "0x957000",
+          "0x96a490",
+          "0x96a490",
+          "direct_call"
+        ],
+        [
+          "0x957376",
+          "0x957000",
+          "0x96a490",
+          "0x96a490",
+          "direct_call"
+        ],
+        [
+          "0xe612fc",
+          "0xe61230",
+          "0x96a490",
+          "0x96a490",
+          "direct_call"
+        ]
+      ],
+      "refs": [],
+      "symbols": []
+    },
+    "relation_constructor": {
+      "calls": [
+        [
+          "0x4bf44e",
+          "0x4bf23c",
+          "0x4bf21e",
+          "0x4bf21e",
+          "direct_call"
+        ]
+      ],
+      "refs": [],
+      "symbols": []
+    }
+  },
+  "streamed_scan": {
+    "command": "objdump -d -w -Mintel <source ELF>; retain only matching instruction operands",
+    "decoded_instruction_lines": 3888026,
+    "last_address": "0x1356655",
+    "clock_offset_or_static_va_references": [
+      "  4beaf5:\t48 05 b0 2f 1a 00    \tadd    rax,0x1a2fb0",
+      "  4bf445:\t48 05 b0 2f 1a 00    \tadd    rax,0x1a2fb0",
+      "  4c8eba:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  4c96d8:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  4c9829:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  531699:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  64a6ee:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  64ab60:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  9572e7:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  95736f:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]",
+      "  e612f5:\t48 8d b8 b0 2f 1a 00 \tlea    rdi,[rax+0x1a2fb0]"
+    ],
+    "setter_range_operand_references": [],
+    "full_objdump_saved": false
+  },
+  "absolute_pattern_hits": {
+    "setter_start_32bit_absolute_pattern": [],
+    "setter_start_64bit_absolute_pattern": [],
+    "clock_static_va_32bit_absolute_pattern": [],
+    "clock_static_va_64bit_absolute_pattern": []
+  },
+  "setter_or_clock_relocation_hits": [],
+  "clock_global": {
+    "symbol_va": "0x1f67ea0",
+    "symbol_size": "0x1a3010",
+    "member_offset": "0x1a2fb0",
+    "static_va": "0x210ae50",
+    "section": [
+      {
+        "name": ".bss",
+        "type": 8,
+        "start": "0x1f5af40",
+        "size": "0x2c3f668"
+      }
+    ],
+    "load": {
+      "type": 1,
+      "flags": 6,
+      "file_offset": "0x161c740",
+      "vaddr": "0x1c1c740",
+      "filesz": "0x33e800",
+      "memsz": "0x2f813e8"
+    },
+    "zero_fill_initial_value": 0
+  },
+  "limitations": [
+    "No runtime GS execution or emulation.",
+    "Negative direct/data references do not exclude computed aliases, dynamically generated or external writes.",
+    "No unit, cadence, runtime producer, or nonzero expiry producer established."
+  ]
+}

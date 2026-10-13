@@ -1,0 +1,126 @@
+{
+  "purpose": "Small independent static-evidence overlay; no production/oracle files",
+  "files": [
+    {
+      "path": "EVIDENCE.json",
+      "bytes": 12605,
+      "sha256": "642026b945b25046a30a42b9803a9bd3d17d69a51a7a62ed2bb58a4a1c1443e1"
+    },
+    {
+      "path": "RELOCATIONS.txt",
+      "bytes": 204,
+      "sha256": "a4b05665609e91c498eb2e3aceb4069584d11a419cf3ed4e122b52eaa94f9baf"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4955,
+      "sha256": "9ed9db274a71d0d64770771471902b0fa7757ddaa51351d4ed18531526f5f034"
+    },
+    {
+      "path": "SOURCE_QUERIES.json",
+      "bytes": 3038,
+      "sha256": "0ff1b515e7463b9261d25a9fa4f4cfbf698897f96edb0704ac4edcba9e4defd8"
+    },
+    {
+      "path": "asm/expiry_clock_compare.asm",
+      "bytes": 1496,
+      "sha256": "de0b0b2534ebb7ca8785ef8da11f7c3019a53a1384b87818b3d2e008b2a0684a"
+    },
+    {
+      "path": "asm/expiry_zero_config_a.asm",
+      "bytes": 809,
+      "sha256": "3a449feb52a965b17ab4f4b0daef908028e0759d86b3943e9485d2ae2405ff30"
+    },
+    {
+      "path": "asm/expiry_zero_config_b.asm",
+      "bytes": 809,
+      "sha256": "3c9fb78e5a36d5020a6e73ffe411446204106c52cc55e4d4369867ca497679bd"
+    },
+    {
+      "path": "asm/expiry_zero_script.asm",
+      "bytes": 801,
+      "sha256": "03c41928beffc6647353c7412a43a371a9bc80d8d6f617adc7a9b76708058be9"
+    },
+    {
+      "path": "asm/global_ctor_registration.asm",
+      "bytes": 972,
+      "sha256": "e0308d2ffa9734a0ba956dc63cd9bc7fa91f13dd1d88481c1cd334b2735379f1"
+    },
+    {
+      "path": "asm/global_ctor_relation_member.asm",
+      "bytes": 458,
+      "sha256": "b5a51ea064c43ebe9452b786c7eeb7aa66085c93c6e43927f78e90369723b6a5"
+    },
+    {
+      "path": "asm/global_dtor_relation_member.asm",
+      "bytes": 737,
+      "sha256": "e78249488f48303d752a1f51c953a9fb10fa4105c02a7d8167277f48b95e144b"
+    },
+    {
+      "path": "asm/override_value_writer.asm",
+      "bytes": 8528,
+      "sha256": "d8775767f701db81c7d162c6ef259684acdbe446e2f1750b5687f0f635cc7e46"
+    },
+    {
+      "path": "asm/raw_clock_setter.asm",
+      "bytes": 717,
+      "sha256": "143bbbf47b2fec6a35b19e8b32d67ef3ceca559c513899c38514139dfecc061f"
+    },
+    {
+      "path": "asm/relation_ctor.asm",
+      "bytes": 727,
+      "sha256": "8df7f905b7ba28cd3362a29496505f9086f89e564a516bf6d2b4e8d9d875505a"
+    },
+    {
+      "path": "asm/relation_dtor.asm",
+      "bytes": 721,
+      "sha256": "2a2cf852094af9c1004c3d89582f91cf488af647918263672162211df9e0e34d"
+    },
+    {
+      "path": "asm/slot7_manager_argument.asm",
+      "bytes": 703,
+      "sha256": "f2e4261dde353640a48c3aae276cc7a8ce05b37077800cc72f55999ac92781ff"
+    },
+    {
+      "path": "asm/tree_allocator_ctor.asm",
+      "bytes": 682,
+      "sha256": "f82d6170d5868ed14637199064cba70882bce0080840f27c3bdacb24f7d5d351"
+    },
+    {
+      "path": "asm/tree_allocator_noop.asm",
+      "bytes": 434,
+      "sha256": "4014394c5c67ff55e47264d34c4402325089081a208c36583e836a0771bdcdec"
+    },
+    {
+      "path": "asm/tree_ctor_body.asm",
+      "bytes": 2349,
+      "sha256": "0dc056688d44e979d0508048a5cabc699502a4047a171b05e150eabce818a59c"
+    },
+    {
+      "path": "asm/tree_ctor_forward.asm",
+      "bytes": 682,
+      "sha256": "02d8ab259dcb3355cfb1df98e7e382638523df53b6d36702adaf7631bdb0fbb8"
+    },
+    {
+      "path": "asm/tree_ctor_wrapper.asm",
+      "bytes": 681,
+      "sha256": "7838420ecf16774c5b14c9da1e01609945f7eeb1e0a4060bce34c1444be8bd0c"
+    },
+    {
+      "path": "asm/tree_header_init.asm",
+      "bytes": 1176,
+      "sha256": "c6a31d6aa0a0881e0c23b36c15baab1a49882c1bf5d1a4b04840aa6bea7f8677"
+    },
+    {
+      "path": "manager-global-references.txt",
+      "bytes": 626,
+      "sha256": "366a68a08af7ae3ba50eb41337412d1884bba57784c263f16edaf0a1bde2ff7e"
+    },
+    {
+      "path": "verify_bundle.py",
+      "bytes": 3384,
+      "sha256": "0aa7deedf188f5e9a54d6c7f6a60a5650ca67185816ff6f16979a5f3b440f4a1"
+    }
+  ],
+  "total_bytes_excluding_manifest": 48294
+}

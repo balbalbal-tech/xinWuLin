@@ -1,0 +1,132 @@
+{
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "source_index_sha256": "606e8b9d1e99aa7397f7f9cac25e761e5afb50728f5b99319485a282c17a80b9",
+  "index_open_mode": "read-only",
+  "queries": [
+    {
+      "group": "clock_setter",
+      "table": "calls",
+      "sql": "select * from calls where target>=? and target<?",
+      "parameters": [
+        9873216,
+        9873241
+      ],
+      "result": []
+    },
+    {
+      "group": "clock_setter",
+      "table": "refs",
+      "sql": "select * from refs where target>=? and target<?",
+      "parameters": [
+        9873216,
+        9873241
+      ],
+      "result": []
+    },
+    {
+      "group": "clock_setter",
+      "table": "symbols",
+      "sql": "select * from symbols where address>=? and address<?",
+      "parameters": [
+        9873216,
+        9873241
+      ],
+      "result": []
+    },
+    {
+      "group": "override_writer",
+      "table": "calls",
+      "sql": "select * from calls where target>=? and target<?",
+      "parameters": [
+        9872528,
+        9872529
+      ],
+      "result": [
+        [
+          "0x9572ee",
+          "0x957000",
+          "0x96a490",
+          "0x96a490",
+          "direct_call"
+        ],
+        [
+          "0x957376",
+          "0x957000",
+          "0x96a490",
+          "0x96a490",
+          "direct_call"
+        ],
+        [
+          "0xe612fc",
+          "0xe61230",
+          "0x96a490",
+          "0x96a490",
+          "direct_call"
+        ]
+      ]
+    },
+    {
+      "group": "override_writer",
+      "table": "refs",
+      "sql": "select * from refs where target>=? and target<?",
+      "parameters": [
+        9872528,
+        9872529
+      ],
+      "result": []
+    },
+    {
+      "group": "override_writer",
+      "table": "symbols",
+      "sql": "select * from symbols where address>=? and address<?",
+      "parameters": [
+        9872528,
+        9872529
+      ],
+      "result": []
+    },
+    {
+      "group": "relation_constructor",
+      "table": "calls",
+      "sql": "select * from calls where target>=? and target<?",
+      "parameters": [
+        4977182,
+        4977183
+      ],
+      "result": [
+        [
+          "0x4bf44e",
+          "0x4bf23c",
+          "0x4bf21e",
+          "0x4bf21e",
+          "direct_call"
+        ]
+      ]
+    },
+    {
+      "group": "relation_constructor",
+      "table": "refs",
+      "sql": "select * from refs where target>=? and target<?",
+      "parameters": [
+        4977182,
+        4977183
+      ],
+      "result": []
+    },
+    {
+      "group": "relation_constructor",
+      "table": "symbols",
+      "sql": "select * from symbols where address>=? and address<?",
+      "parameters": [
+        4977182,
+        4977183
+      ],
+      "result": []
+    }
+  ],
+  "limitations": [
+    "No runtime GS execution or emulation.",
+    "Negative direct/data references do not exclude computed aliases, dynamically generated or external writes.",
+    "No unit, cadence, runtime producer, or nonzero expiry producer established."
+  ]
+}
