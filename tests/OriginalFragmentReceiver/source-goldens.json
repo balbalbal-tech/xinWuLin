@@ -1,0 +1,1148 @@
+{
+  "status": "Static source-derived golden expectations and arithmetic only; not a C# implementation or runtime test result.",
+  "endianness": "Explicit LE vectors, matching original BitConverter only on little-endian support domain.",
+  "layout": "ordinary wire = u16LE(4 + body length) || u16LE(65535) || body; body = u32LE(group) || aggregate slice; aggregate = u32LE(6 + application payload length) || u16LE(inner opcode) || application payload.",
+  "state_scope": "Same original Session, no concurrent Reset or external reuse/mutation of the retained first packet, successful allocations/copies, genuine KConnection frames at rpos=0. Every step has zero outputs unless output is present. An exception terminates that trace; no claim about original process/connection continuation. Generation is NOT an original Session field or protocol mechanism.",
+  "fixtures": {
+    "empty": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201060000003412"
+        }
+      ],
+      "body_bytes": 10,
+      "ordinary_wire_bytes": 14,
+      "ordinary_header_hex": "0e00ffff",
+      "body_sha256": "9ed85a46d4870f491df29e2b3a15ba48762f03f97c00f3011f70131b52cfc4e4",
+      "ordinary_wire_sha256": "fa83e7cd3c84de9a38637458d87e274fae3989d3f6f2bedf6a887584b6e46494",
+      "ordinary_wire_hex": "0e00ffff04030201060000003412"
+    },
+    "binary3": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201090000003412aabbcc"
+        }
+      ],
+      "body_bytes": 13,
+      "ordinary_wire_bytes": 17,
+      "ordinary_header_hex": "1100ffff",
+      "body_sha256": "d3acaf9d5a59683f8a1edaa3372417ca262dce88576aad957571bd2f3c07a71e",
+      "ordinary_wire_sha256": "2034067601adc548ab62f94eb6c3bf658c5f049c180145bf4ba91d685389ceaa",
+      "ordinary_wire_hex": "1100ffff04030201090000003412aabbcc"
+    },
+    "inner_65535": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "0403020109000000ffffaabbcc"
+        }
+      ],
+      "body_bytes": 13,
+      "ordinary_wire_bytes": 17,
+      "ordinary_header_hex": "1100ffff",
+      "body_sha256": "95cb137a2ba489723a7452c26d8bc8e0cd619c334be2b92404b507c78a78e3ca",
+      "ordinary_wire_sha256": "b71797466b533225b24369edcdb1e50a5893d0e1b5a9f31e144c8513609d15ee",
+      "ordinary_wire_hex": "1100ffff0403020109000000ffffaabbcc"
+    },
+    "group_zero": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "00000000060000000000"
+        }
+      ],
+      "body_bytes": 10,
+      "ordinary_wire_bytes": 14,
+      "ordinary_header_hex": "0e00ffff",
+      "body_sha256": "d245a4e7b2e171092d4ab6348aab4e5685ac727de7c5e1317b3a92b4cf48be74",
+      "ordinary_wire_sha256": "c91051fe6795da88dfbaadff1042ea408303274e023718802d5feaa2346da8d6",
+      "ordinary_wire_hex": "0e00ffff00000000060000000000"
+    },
+    "group_u32max": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "ffffffff06000000ffff"
+        }
+      ],
+      "body_bytes": 10,
+      "ordinary_wire_bytes": 14,
+      "ordinary_header_hex": "0e00ffff",
+      "body_sha256": "f4f385dba31c9742a6124ab17c253c55c8152ca1e9bb1038b4e769dacc8fb21b",
+      "ordinary_wire_sha256": "46139b92e6a37fa6143148166a662a037d7a0b03748ee107661e223698079b48",
+      "ordinary_wire_hex": "0e00ffffffffffff06000000ffff"
+    },
+    "short_max": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201f6ff00003412"
+        },
+        {
+          "repeat_byte": 90,
+          "count": 65520
+        }
+      ],
+      "body_bytes": 65530,
+      "ordinary_wire_bytes": 65534,
+      "ordinary_header_hex": "feffffff",
+      "body_sha256": "9cc5e139fdd1add0ca8b1ff045f55b841af4070b7dedbbaa92bba8d8d9f6ba64",
+      "ordinary_wire_sha256": "fb03b0ed5e7f080a946a17ec3b6822ef79ec697942cf3e2d35b5bd4a839ac3cb"
+    },
+    "exact_full": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201f7ff00003412"
+        },
+        {
+          "repeat_byte": 90,
+          "count": 65521
+        }
+      ],
+      "body_bytes": 65531,
+      "ordinary_wire_bytes": 65535,
+      "ordinary_header_hex": "ffffffff",
+      "body_sha256": "80760038d194162916b06e3d7c718d0598d52ab6d111765cc7d58d453c66f372",
+      "ordinary_wire_sha256": "f9fcafd42b44244ba1aa7f8c922d2741210a915f41bb5ce51ef56d213a65e6fd"
+    },
+    "id_only": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201"
+        }
+      ],
+      "body_bytes": 4,
+      "ordinary_wire_bytes": 8,
+      "ordinary_header_hex": "0800ffff",
+      "body_sha256": "ee10da4aefe61a37df1dee937ca3221afa3b2351f9ea34edbbb769573c6785f7",
+      "ordinary_wire_sha256": "36e2bc5fa3785023372b99999d738f72b269e31dfa9b60301bde256d1b4f959f",
+      "ordinary_wire_hex": "0800ffff04030201"
+    },
+    "two_first": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201f8ff00003412"
+        },
+        {
+          "repeat_byte": 90,
+          "count": 65521
+        }
+      ],
+      "body_bytes": 65531,
+      "ordinary_wire_bytes": 65535,
+      "ordinary_header_hex": "ffffffff",
+      "body_sha256": "6af7bf5902fc7a3d0fd6fa4e93021a23a1c90bfb26bed3d22678993d344c2058",
+      "ordinary_wire_sha256": "f64cc53ed795cd4f152f9b8c082f4a10ad4d1e5dc2387d7c77f3e23915a93497"
+    },
+    "two_tail": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "040302015a"
+        }
+      ],
+      "body_bytes": 5,
+      "ordinary_wire_bytes": 9,
+      "ordinary_header_hex": "0900ffff",
+      "body_sha256": "494d892a0c66d30c50aa79fd453bbc1c7edddf6f716380dd3358ecb06ae77831",
+      "ordinary_wire_sha256": "e8fe241910b68540e9b36bb7146d59514db61cdb31f4dcae995315cca124b415",
+      "ordinary_wire_hex": "0900ffff040302015a"
+    },
+    "two_corrupt_tail": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "040302015b"
+        }
+      ],
+      "body_bytes": 5,
+      "ordinary_wire_bytes": 9,
+      "ordinary_header_hex": "0900ffff",
+      "body_sha256": "26ec1e432fe4545577b5843d87b27c3c9104cc862678a824db3b2bf2dd25eedb",
+      "ordinary_wire_sha256": "67ec1c90024b154c1c8f695e9632730473df0da3814a780908b9f4608bdf541a",
+      "ordinary_wire_hex": "0900ffff040302015b"
+    },
+    "three_first": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201efff01002143"
+        },
+        {
+          "repeat_byte": 165,
+          "count": 65521
+        }
+      ],
+      "body_bytes": 65531,
+      "ordinary_wire_bytes": 65535,
+      "ordinary_header_hex": "ffffffff",
+      "body_sha256": "4ded8556499e3ff10ec4af0322c49f8a9390f18d1b9ba01760aa389ddd46b036",
+      "ordinary_wire_sha256": "c4f45e9031412092c7ac5af617c2b24a7e38cda03c914ea0ddc6ad266dae0d4b"
+    },
+    "three_middle": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201"
+        },
+        {
+          "repeat_byte": 165,
+          "count": 65527
+        }
+      ],
+      "body_bytes": 65531,
+      "ordinary_wire_bytes": 65535,
+      "ordinary_header_hex": "ffffffff",
+      "body_sha256": "55d8dc9888984b935e89f74810d23e454c215ed91f9f34594c2c49e8cf219622",
+      "ordinary_wire_sha256": "08faf4020d933bf9e24023a7caca44a85ce33532f0fcf74bec31aa96d7e61210"
+    },
+    "three_tail": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201a5"
+        }
+      ],
+      "body_bytes": 5,
+      "ordinary_wire_bytes": 9,
+      "ordinary_header_hex": "0900ffff",
+      "body_sha256": "3b38667f00bd586fe740538536efcfe74e5c748792c1eae912362ae49203f378",
+      "ordinary_wire_sha256": "9c268e9debf2f7354609e57f7d9ea59345e1ffef9ecd8fd3cdf5155fc9d44ea6",
+      "ordinary_wire_hex": "0900ffff04030201a5"
+    },
+    "b_short": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "d0c0b0a00700000022227f"
+        }
+      ],
+      "body_bytes": 11,
+      "ordinary_wire_bytes": 15,
+      "ordinary_header_hex": "0f00ffff",
+      "body_sha256": "d09677b982cdfd6f477ee5151653e8a68486428e0b9ca3181424026b24990af6",
+      "ordinary_wire_sha256": "8251fcb3cb58eb09bd8d5c0cedfed6a5c52fc07e17001b145e9e1e80864e0d79",
+      "ordinary_wire_hex": "0f00ffffd0c0b0a00700000022227f"
+    },
+    "ordinary": {
+      "outer_opcode": 30583,
+      "body_recipe": [
+        {
+          "hex": "0102"
+        }
+      ],
+      "body_bytes": 2,
+      "ordinary_wire_bytes": 6,
+      "ordinary_header_hex": "06007777",
+      "body_sha256": "a12871fee210fb8619291eaea194581cbd2531e4b23759d225f6806923f63222",
+      "ordinary_wire_sha256": "1c2c73f8a468c957d91432d12bcc2472718326b48bf2839d2136259a6f0f83ca",
+      "ordinary_wire_hex": "060077770102"
+    },
+    "id3": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "040302"
+        }
+      ],
+      "body_bytes": 3,
+      "ordinary_wire_bytes": 7,
+      "ordinary_header_hex": "0700ffff",
+      "body_sha256": "cb2f28275c1023f4071942bd4751e255e9dd11914be8120c1989890049863c64",
+      "ordinary_wire_sha256": "18403142d65065dcc3c3c8e17244414b5bfb73f833416c7e6b5390d92a146a97",
+      "ordinary_wire_hex": "0700ffff040302"
+    },
+    "aggregate3": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201060000"
+        }
+      ],
+      "body_bytes": 7,
+      "ordinary_wire_bytes": 11,
+      "ordinary_header_hex": "0b00ffff",
+      "body_sha256": "57d47c709fe0edfcc22892a4395ffdc0767d912616feaa68e39759a8cdff29ca",
+      "ordinary_wire_sha256": "76ebb5cf816b876f13dbb4146eaeb9e3411831ce1d086e16a12e2e028c5bdbe7",
+      "ordinary_wire_hex": "0b00ffff04030201060000"
+    },
+    "aggregate4": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "0403020106000000"
+        }
+      ],
+      "body_bytes": 8,
+      "ordinary_wire_bytes": 12,
+      "ordinary_header_hex": "0c00ffff",
+      "body_sha256": "aca0071aa6d2c4e0e4e7f56aa2d91294321fb7d3cfc04eaecb8851d2dd798daf",
+      "ordinary_wire_sha256": "3ace6421296a1a9d4472fe0f567f7156cc8535d07aa3609222aecdb394cd3691",
+      "ordinary_wire_hex": "0c00ffff0403020106000000"
+    },
+    "aggregate5": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "040302010600000034"
+        }
+      ],
+      "body_bytes": 9,
+      "ordinary_wire_bytes": 13,
+      "ordinary_header_hex": "0d00ffff",
+      "body_sha256": "1fcd2edbd10c2dcbafce95ff6e782bbc8accd59dad8910ad45857ec23ea1b298",
+      "ordinary_wire_sha256": "9caa8f52d2d6237794bfc1727553f0ab39b0a5ef834eb51dc772a8f2982b133c",
+      "ordinary_wire_hex": "0d00ffff040302010600000034"
+    },
+    "declared5": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201050000003412"
+        }
+      ],
+      "body_bytes": 10,
+      "ordinary_wire_bytes": 14,
+      "ordinary_header_hex": "0e00ffff",
+      "body_sha256": "5f56cede3745bbee609f744d925a3ec490cef8d5ee0a0fb87b4f4fa89c57ab41",
+      "ordinary_wire_sha256": "5fbb64efe71236cca8d69bb4dcde7d5c5e5786937617efc97ffdefa7c54499aa",
+      "ordinary_wire_hex": "0e00ffff04030201050000003412"
+    },
+    "declared7": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201070000003412"
+        }
+      ],
+      "body_bytes": 10,
+      "ordinary_wire_bytes": 14,
+      "ordinary_header_hex": "0e00ffff",
+      "body_sha256": "db34a61b9101180c287605244ca8732c1243f450b5788be119e78206c2e03c8d",
+      "ordinary_wire_sha256": "6e90d0d23223931786fa16e9424cc0c0b3c8afff77efc5a94ede59e603ede7d7",
+      "ordinary_wire_hex": "0e00ffff04030201070000003412"
+    },
+    "declared_u32max": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201ffffffff3412"
+        }
+      ],
+      "body_bytes": 10,
+      "ordinary_wire_bytes": 14,
+      "ordinary_header_hex": "0e00ffff",
+      "body_sha256": "cd88a838451dead1e48c2adc04e4d61cd1a3b7844f3a63fd5ef219dfd9309d41",
+      "ordinary_wire_sha256": "07493ae9f07f34a4f4e3f945a9d3aaf21a5524f3d92e9d3bf79a9c14d6c09084",
+      "ordinary_wire_hex": "0e00ffff04030201ffffffff3412"
+    },
+    "full_bad_header": {
+      "outer_opcode": 65535,
+      "body_recipe": [
+        {
+          "hex": "04030201050000003412"
+        },
+        {
+          "repeat_byte": 90,
+          "count": 65521
+        }
+      ],
+      "body_bytes": 65531,
+      "ordinary_wire_bytes": 65535,
+      "ordinary_header_hex": "ffffffff",
+      "body_sha256": "4ff8ccbd1745f1e80b94c5c777c046dc0b8827f51fd561404320d6ab905a6c3d",
+      "ordinary_wire_sha256": "d95c9ee8e545a3f4e2d44fff964aa9af243dd0242096a9ba23754caef1973997"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "single_empty",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "empty",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 0,
+            "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_first_packet_wpos": 10,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_binary",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "binary3",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 3,
+            "payload_sha256": "fa22dfe1da9013b3c1145040acae9089e0c08bc1c1a0719614f4b73add6f6ef5",
+            "original_first_packet_wpos": 13,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_short_max",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "short_max",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 65520,
+            "payload_sha256": "a2fe96ea51616fffa65a5163e613669b148893a99a6daea68c08af2aac2207c8",
+            "original_first_packet_wpos": 65530,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact_full_needs_id_only",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          },
+          "note": "No output even though declared aggregate size already equals bytes received."
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 65521,
+            "payload_sha256": "81960256c1e83fee91d1e099f756b11fca180bb1446e264010e2529477ca9daf",
+            "original_first_packet_wpos": 65531,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "two_fragments",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "two_first",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "two_tail",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 65522,
+            "payload_sha256": "32bd572f3ac1dfa1bc55614746ba74c6b55fa299c9c847fb2c66ee2019393855",
+            "original_first_packet_wpos": 65532,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "three_fragments",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "three_first",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "three_middle",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 131054,
+              "packet_wpos": 131058,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "three_tail",
+          "groups_after": {},
+          "output": {
+            "opcode": 17185,
+            "payload_bytes": 131049,
+            "payload_sha256": "12bab2a4143e0c854d9f004e752a064f0734037076c1567f220cac3e1f16709e",
+            "original_first_packet_wpos": 131059,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "interleave_completion_order",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "ordinary",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          },
+          "output": {
+            "opcode": 30583,
+            "payload_hex": "0102",
+            "identity": "same ordinary packet"
+          }
+        },
+        {
+          "input_fixture": "b_short",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          },
+          "output": {
+            "opcode": 8738,
+            "payload_bytes": 1,
+            "payload_sha256": "620bfdaa346b088fb49998d92f19a7eaf6bfc2fb0aee015753966da1028cb731",
+            "original_first_packet_wpos": 11,
+            "original_first_packet_rpos": 10
+          }
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 65521,
+            "payload_sha256": "81960256c1e83fee91d1e099f756b11fca180bb1446e264010e2529477ca9daf",
+            "original_first_packet_wpos": 65531,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "completed_group_id_reuse",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "binary3",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 3,
+            "payload_sha256": "fa22dfe1da9013b3c1145040acae9089e0c08bc1c1a0719614f4b73add6f6ef5",
+            "original_first_packet_wpos": 13,
+            "original_first_packet_rpos": 10
+          }
+        },
+        {
+          "input_fixture": "binary3",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 3,
+            "payload_sha256": "fa22dfe1da9013b3c1145040acae9089e0c08bc1c1a0719614f4b73add6f6ef5",
+            "original_first_packet_wpos": 13,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflight_id_collision_is_append",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "binary3",
+          "groups_after": {},
+          "exception": "ArgumentOutOfRangeException at Session:194",
+          "aggregate_rpos_at_exception": 10,
+          "note": "Actual aggregate 65536; original declared 65527. New apparent message header is merely appended bytes."
+        }
+      ]
+    },
+    {
+      "id": "duplicate_full_fragment_is_not_idempotent",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 131054,
+              "packet_wpos": 131058,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "exception": "ArgumentOutOfRangeException at Session:194",
+          "aggregate_rpos_at_exception": 10
+        }
+      ]
+    },
+    {
+      "id": "same_length_corruption_not_detected",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "two_first",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "two_corrupt_tail",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_recipe": [
+              {
+                "repeat_byte": 90,
+                "count": 65521
+              },
+              {
+                "hex": "5b"
+              }
+            ],
+            "payload_bytes": 65522,
+            "payload_sha256": "925dbeeb5a7b492329b4fbe5ab3921754b5cc25393635aca832a86a4dfc5bd8c",
+            "original_first_packet_wpos": 65532,
+            "original_first_packet_rpos": 10
+          },
+          "note": "Length still matches; no fragment checksum or sequence validation."
+        }
+      ]
+    },
+    {
+      "id": "inner_marker_is_not_recursive",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "inner_65535",
+          "groups_after": {},
+          "output": {
+            "opcode": 65535,
+            "payload_bytes": 3,
+            "payload_sha256": "fa22dfe1da9013b3c1145040acae9089e0c08bc1c1a0719614f4b73add6f6ef5",
+            "original_first_packet_wpos": 13,
+            "original_first_packet_rpos": 10
+          },
+          "note": "One output directly enqueued, not fed back through PushRecvPacket."
+        }
+      ]
+    },
+    {
+      "id": "zero_and_max_group_ids",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "group_zero",
+          "groups_after": {},
+          "output": {
+            "opcode": 0,
+            "payload_bytes": 0,
+            "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_first_packet_wpos": 10,
+            "original_first_packet_rpos": 10
+          }
+        },
+        {
+          "input_fixture": "group_u32max",
+          "groups_after": {},
+          "output": {
+            "opcode": 65535,
+            "payload_bytes": 0,
+            "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "original_first_packet_wpos": 10,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "short_id_keeps_existing_group",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "id3",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          },
+          "exception": "ArgumentException: out of range: rpos=0,wpos=3,size=4",
+          "note": "Fail before dictionary lookup; incoming rpos stays 0. Original active group is untouched."
+        }
+      ]
+    },
+    {
+      "id": "short_header_0",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "exception": "ArgumentException: out of range: rpos=4,wpos=4,size=4",
+          "aggregate_rpos_at_exception": 4,
+          "note": "Fresh group was added then removed before header read."
+        }
+      ]
+    },
+    {
+      "id": "short_header_3",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "aggregate3",
+          "groups_after": {},
+          "exception": "ArgumentException: out of range: rpos=4,wpos=7,size=4",
+          "aggregate_rpos_at_exception": 4,
+          "note": "Fresh group was added then removed before header read."
+        }
+      ]
+    },
+    {
+      "id": "short_header_4",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "aggregate4",
+          "groups_after": {},
+          "exception": "ArgumentException: out of range: rpos=8,wpos=8,size=2",
+          "aggregate_rpos_at_exception": 8,
+          "note": "Fresh group was added then removed before header read."
+        }
+      ]
+    },
+    {
+      "id": "short_header_5",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "aggregate5",
+          "groups_after": {},
+          "exception": "ArgumentException: out of range: rpos=8,wpos=9,size=2",
+          "aggregate_rpos_at_exception": 8,
+          "note": "Fresh group was added then removed before header read."
+        }
+      ]
+    },
+    {
+      "id": "declared5",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "declared5",
+          "groups_after": {},
+          "exception": "ArgumentOutOfRangeException at NetPacket:56",
+          "aggregate_rpos_at_exception": 10
+        }
+      ]
+    },
+    {
+      "id": "declared7",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "declared7",
+          "groups_after": {},
+          "exception": "ArgumentOutOfRangeException at Session:194",
+          "aggregate_rpos_at_exception": 10
+        }
+      ]
+    },
+    {
+      "id": "declared_u32max",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "declared_u32max",
+          "groups_after": {},
+          "exception": "ArgumentOutOfRangeException at Session:194",
+          "aggregate_rpos_at_exception": 10
+        }
+      ]
+    },
+    {
+      "id": "bad_header_deferred_until_short",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "full_bad_header",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          },
+          "note": "First full fragment does not parse the inner header at all."
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "exception": "ArgumentOutOfRangeException at NetPacket:56",
+          "aggregate_rpos_at_exception": 10
+        }
+      ]
+    },
+    {
+      "id": "reset_clears_pending_then_late_terminator_fails",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "event": "Reset returns normally",
+          "status_after": "Idle",
+          "groups_after": {},
+          "queue_after": "empty"
+        },
+        {
+          "event": "OnConnected",
+          "status_after": "Running",
+          "groups_after": {}
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "exception": "ArgumentException: out of range: rpos=4,wpos=4,size=4",
+          "aggregate_rpos_at_exception": 4
+        }
+      ]
+    },
+    {
+      "id": "base_disconnect_only_preserves_pending",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "event": "Session.OnDisconnected only",
+          "status_after": "Disabled",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          },
+          "note": "Ignored while Disabled; incoming packet not read."
+        },
+        {
+          "event": "OnConnected before Reset (conditional base-class trace, not observed game reconnect)",
+          "status_after": "Running",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_bytes": 65521,
+            "payload_sha256": "81960256c1e83fee91d1e099f756b11fca180bb1446e264010e2529477ca9daf",
+            "original_first_packet_wpos": 65531,
+            "original_first_packet_rpos": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinary_nonrunning_ignored",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "event": "Session.OnDisconnected only",
+          "status_after": "Disabled",
+          "groups_after": {}
+        },
+        {
+          "input_fixture": "ordinary",
+          "groups_after": {},
+          "note": "No output, no packet read, no queue insertion."
+        }
+      ]
+    },
+    {
+      "id": "error_removes_only_addressed_group",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "exact_full",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "declared5",
+          "override_group_id": 2695938256,
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          },
+          "exception": "ArgumentOutOfRangeException at NetPacket:56",
+          "aggregate_rpos_at_exception": 10,
+          "note": "B added/removed before failure; A remains. This step reuses declared5 recipe with only its four group bytes replaced."
+        }
+      ]
+    },
+    {
+      "id": "missing_middle_length_mismatch",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "three_first",
+          "groups_after": {
+            "16909060": {
+              "aggregate_bytes": 65527,
+              "packet_wpos": 65531,
+              "packet_rpos": 4,
+              "opcode": 65535
+            }
+          }
+        },
+        {
+          "input_fixture": "three_tail",
+          "groups_after": {},
+          "exception": "ArgumentOutOfRangeException at Session:194",
+          "aggregate_rpos_at_exception": 10,
+          "note": "Declared 131055, actual aggregate 65528. No missing-fragment request is emitted."
+        }
+      ]
+    },
+    {
+      "id": "missing_first_short_tail",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "two_tail",
+          "groups_after": {},
+          "exception": "ArgumentException: out of range: rpos=4,wpos=5,size=4",
+          "aggregate_rpos_at_exception": 4,
+          "note": "This specific tail cannot form a header. Other tails with a valid header can be accepted as independent messages; there is no missing-first marker."
+        }
+      ]
+    },
+    {
+      "id": "repeated_terminator_after_success",
+      "initial_status": "Running",
+      "initial_groups": {},
+      "verification_level": "source-derived, no runtime execution",
+      "steps": [
+        {
+          "input_fixture": "binary3",
+          "groups_after": {},
+          "output": {
+            "opcode": 4660,
+            "payload_hex": "aabbcc",
+            "original_first_packet_wpos": 13,
+            "original_first_packet_rpos": 10
+          }
+        },
+        {
+          "input_fixture": "id_only",
+          "groups_after": {},
+          "exception": "ArgumentException: out of range: rpos=4,wpos=4,size=4",
+          "aggregate_rpos_at_exception": 4
+        }
+      ]
+    }
+  ]
+}

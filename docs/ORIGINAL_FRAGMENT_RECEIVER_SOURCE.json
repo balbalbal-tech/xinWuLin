@@ -1,0 +1,65 @@
+{
+  "original_ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sources": [
+    {
+      "id": "O/Session.cs",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "Session.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Session.cs",
+      "git_blob_sha1": "533d3739a90255936c05f68dda97c0abe009aaed",
+      "sha256": "73caa387b9b341d9fffa8f4ba04f06ead0d677e5badb2375dfb2ce1b89f98b12",
+      "bytes": 4895,
+      "lines": 226
+    },
+    {
+      "id": "O/NetPacket.cs",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "NetPacket.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetPacket.cs",
+      "git_blob_sha1": "084c11af170ce7f9e918a5a6da34bfb9438565c1",
+      "sha256": "825320c589afd97ffd25ca48d16ade2c554439d1db48f2a09099b38a38d506c3",
+      "bytes": 4024,
+      "lines": 193
+    },
+    {
+      "id": "O/NetBuffer.cs",
+      "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "path": "NetBuffer.cs",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs",
+      "git_blob_sha1": "5066d1481a217826712b850f7ca2def92b40352d",
+      "sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297",
+      "bytes": 8288,
+      "lines": 425
+    }
+  ],
+  "source_sections": {
+    "Session.cs": [
+      "160-199",
+      "96-102 (Reset source context only)"
+    ],
+    "NetPacket.cs": [
+      "6-14",
+      "50-58"
+    ],
+    "NetBuffer.cs": [
+      "30-38",
+      "77-80",
+      "230-243",
+      "361-370",
+      "401-425"
+    ]
+  },
+  "golden": {
+    "path": "tests/OriginalFragmentReceiver/source-goldens.json",
+    "origin": "original-client-fragment-contract-20261013/GOLDENS.json",
+    "sha256": "a73562d2e33600bab05019e01a91e8c89a031c0bb2b01a5ca9dbec1015185ee4",
+    "fixtures": 24,
+    "source_derived_scenarios": 29,
+    "candidate_core_reset_projection_scenarios": 27,
+    "session_only_source_oracle_scenarios": [
+      "base_disconnect_only_preserves_pending",
+      "ordinary_nonrunning_ignored"
+    ]
+  },
+  "verification_basis": "Original source bytes/Git blobs and line excerpts matched frozen contract. SourceOracle is an independent test transcription, not original-client runtime execution. Candidate has no ordinary frame parser or production call sites."
+}
