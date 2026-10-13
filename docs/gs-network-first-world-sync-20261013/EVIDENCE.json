@@ -1,0 +1,623 @@
+{
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "mode": "Read-only static ELF byte analysis, direct-call catalog inspection, and bounded function disassembly. The source ELF was not executed; this document bundle contains no runtime or SDK changes.",
+  "functions": [
+    {
+      "start": "0x4b9e9a",
+      "end": "0x4b9ea9",
+      "sha256": "f8f1d7d4bbdf2c9eccca4575aed08d9b1fa822c97ca66680a2614c80f4fd9872",
+      "asm": "asm/4b9e9a.asm"
+    },
+    {
+      "start": "0x4b9eaa",
+      "end": "0x4b9eb9",
+      "sha256": "f8f1d7d4bbdf2c9eccca4575aed08d9b1fa822c97ca66680a2614c80f4fd9872",
+      "asm": "asm/4b9eaa.asm"
+    },
+    {
+      "start": "0x4b9eca",
+      "end": "0x4b9edb",
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+      "asm": "asm/4b9eca.asm"
+    },
+    {
+      "start": "0x4b9eee",
+      "end": "0x4b9f07",
+      "sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "asm": "asm/4b9eee.asm"
+    },
+    {
+      "start": "0x4cde1e",
+      "end": "0x4cde90",
+      "sha256": "207c3e1160f9920f37949209a7a8fb7c07111ca9f60c536f7b72cca492db387a",
+      "asm": "asm/4cde1e.asm"
+    },
+    {
+      "start": "0x4d4770",
+      "end": "0x4d47db",
+      "sha256": "0c7159c799240ba18706d0e0bf7f14baad2101b0514254276acf5bd7229eb049",
+      "asm": "asm/4d4770.asm"
+    },
+    {
+      "start": "0x4d4810",
+      "end": "0x4d4839",
+      "sha256": "a35a8ad0d3397018a6b08c6fd2f06a4c07fb01e67ad3468360e6d583f0d30ef0",
+      "asm": "asm/4d4810.asm"
+    },
+    {
+      "start": "0x4d4906",
+      "end": "0x4d492a",
+      "sha256": "cb399702bc17d4ffbf7bc37f1b5616dd84bed9dd0fbcfb79ed6704602c56a344",
+      "asm": "asm/4d4906.asm"
+    },
+    {
+      "start": "0x4d492a",
+      "end": "0x4d4971",
+      "sha256": "49909080ad8f4463b6fb13c169c42551ff1f98cfbe150428acb1a521f8cb2250",
+      "asm": "asm/4d492a.asm"
+    },
+    {
+      "start": "0x4d4f3c",
+      "end": "0x4d4f79",
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asm": "asm/4d4f3c.asm"
+    },
+    {
+      "start": "0x4dbfcc",
+      "end": "0x4dc0c1",
+      "sha256": "83763b4a9fea8daff9bddc2a955f2f2558f695b856a0d2fff0488d4136c0e49b",
+      "asm": "asm/4dbfcc.asm"
+    },
+    {
+      "start": "0x4e3452",
+      "end": "0x4e34a6",
+      "sha256": "c4b1d21ae9f294de8b46f6353990834a4865a0c221f2c12c78272ca64016791b",
+      "asm": "asm/4e3452.asm"
+    },
+    {
+      "start": "0x4f2ede",
+      "end": "0x4f2eed",
+      "sha256": "621a69d33617e7858929c005b57d6b5f9f0549577a8b67d144729bac4e73fb28",
+      "asm": "asm/4f2ede.asm"
+    },
+    {
+      "start": "0x52f964",
+      "end": "0x52fab1",
+      "sha256": "9021098fcc09888295f862f93d63fc294b84824d8563bcf96c633638c901eb0b",
+      "asm": "asm/52f964.asm"
+    },
+    {
+      "start": "0x5a9844",
+      "end": "0x5a998c",
+      "sha256": "235c27707688805383d7bb32a47207ea8b3c9a795e52541da99ea56f337c7ff3",
+      "asm": "asm/5a9844.asm"
+    },
+    {
+      "start": "0x5d0c1a",
+      "end": "0x5d0d24",
+      "sha256": "57c3f72630e65be5c8cc0cd160364009d29f44b527ebe7881db9974fd8dcf939",
+      "asm": "asm/5d0c1a.asm"
+    },
+    {
+      "start": "0x5d0dfc",
+      "end": "0x5d0f6b",
+      "sha256": "b41d838550cd03869d0924d92273d33aea18a9241ce4a282d2ec6b57d6f47583",
+      "asm": "asm/5d0dfc.asm"
+    },
+    {
+      "start": "0x5d6e20",
+      "end": "0x5d6e60",
+      "sha256": "5320878d25f9e6965fba608cf2390dc08b090dfe83eea498f29363854850efff",
+      "asm": "asm/5d6e20.asm"
+    },
+    {
+      "start": "0x5d740e",
+      "end": "0x5d7476",
+      "sha256": "6aad4ed13e61b5fb8834168365033cb29cb353526f4059db683c95093b1a7aad",
+      "asm": "asm/5d740e.asm"
+    },
+    {
+      "start": "0x5d74e8",
+      "end": "0x5d74f7",
+      "sha256": "621a69d33617e7858929c005b57d6b5f9f0549577a8b67d144729bac4e73fb28",
+      "asm": "asm/5d74e8.asm"
+    },
+    {
+      "start": "0x5ffb94",
+      "end": "0x5ffbe0",
+      "sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29",
+      "asm": "asm/5ffb94.asm"
+    },
+    {
+      "start": "0x606d74",
+      "end": "0x606ee2",
+      "sha256": "f764c4485d5e6310f2588cf3878ac9e947f1b7484aad1633705dd087040e4d42",
+      "asm": "asm/606d74.asm"
+    },
+    {
+      "start": "0x60ce14",
+      "end": "0x60cf1a",
+      "sha256": "b313b0238d690b236a224dfc69c1ae6eca3684aeb8bce6bc5b89879902552c04",
+      "asm": "asm/60ce14.asm"
+    },
+    {
+      "start": "0x64844a",
+      "end": "0x64863a",
+      "sha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038",
+      "asm": "asm/64844a.asm"
+    },
+    {
+      "start": "0x6495a0",
+      "end": "0x64a109",
+      "sha256": "61db92073253e4b9f697e3c2d561ba45b2aea6281a05ba673eede0561e62ac5c",
+      "asm": "asm/6495a0.asm"
+    },
+    {
+      "start": "0x64a10a",
+      "end": "0x64a1ae",
+      "sha256": "4846aa2e6f0dc9459d87736b0ce888426aab92c0c8c0ebedc5fe87431876d560",
+      "asm": "asm/64a10a.asm"
+    },
+    {
+      "start": "0x64a1ae",
+      "end": "0x64a69f",
+      "sha256": "9c9bc768313369fe9654d6eea378c71d8a5d586fb55ed58121688e7cc7dad4d4",
+      "asm": "asm/64a1ae.asm"
+    },
+    {
+      "start": "0x64abac",
+      "end": "0x64ace9",
+      "sha256": "49e83520880a1672385899db848adca199589bc5d51ec89663f629acfcff8b51",
+      "asm": "asm/64abac.asm"
+    },
+    {
+      "start": "0x64acea",
+      "end": "0x64ae3d",
+      "sha256": "bd330d1fa9849b3c706883938063cb89cd55ea6fb5b612eb3df916cb06dae989",
+      "asm": "asm/64acea.asm"
+    },
+    {
+      "start": "0x651574",
+      "end": "0x65162f",
+      "sha256": "532e2a6136d547e319f4d0eec2c4351fa0eff0dc60f1c454287dbdeafce9347f",
+      "asm": "asm/651574.asm"
+    },
+    {
+      "start": "0x6528ce",
+      "end": "0x65296e",
+      "sha256": "498b1f3b52f152b589773fa52b06e734005d5afb8b7c89e9ee35a5497bc445f5",
+      "asm": "asm/6528ce.asm"
+    },
+    {
+      "start": "0x6648f8",
+      "end": "0x66813f",
+      "sha256": "e94d9327ba163dfeeaf6a71d9352c5dadb80bed3656c57ab15560718e7adf374",
+      "asm": "asm/6648f8.asm"
+    },
+    {
+      "start": "0x6745d6",
+      "end": "0x674c46",
+      "sha256": "2e92e7e4aaba80ff63a5f749d30309f804e2f4de60ca548fbaa5d0dbc14e3177",
+      "asm": "asm/6745d6.asm"
+    },
+    {
+      "start": "0x67b442",
+      "end": "0x67b833",
+      "sha256": "90497565d1aa097ddcb31babe75b42e656921f62c657cfae0afafb92e4c8085b",
+      "asm": "asm/67b442.asm"
+    },
+    {
+      "start": "0x69b9ec",
+      "end": "0x69ba00",
+      "sha256": "0ff3334e9be3cd24e2cd6518341232dea0012076c81657edb1de1d2853469588",
+      "asm": "asm/69b9ec.asm"
+    },
+    {
+      "start": "0x6ce6a4",
+      "end": "0x6ceffb",
+      "sha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b",
+      "asm": "asm/6ce6a4.asm"
+    },
+    {
+      "start": "0x6ceffc",
+      "end": "0x6cf0d2",
+      "sha256": "5bf4150c6d86018724ff0d2f270a3b4739c36f45f044d1a5a287b71e49669b37",
+      "asm": "asm/6ceffc.asm"
+    },
+    {
+      "start": "0x6d0e58",
+      "end": "0x6d0ee3",
+      "sha256": "c086b5e7c9ffa8f25fc7fbdd047f9c00eb047caee28acf14c2864cc608259256",
+      "asm": "asm/6d0e58.asm"
+    },
+    {
+      "start": "0x6d1478",
+      "end": "0x6d16a4",
+      "sha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5",
+      "asm": "asm/6d1478.asm"
+    },
+    {
+      "start": "0x6d8590",
+      "end": "0x6d85ab",
+      "sha256": "ed5e0ddf43d68b9a010301b342c6d80a92ccdde3f9a8e7f569fe419f8a1898ce",
+      "asm": "asm/6d8590.asm"
+    },
+    {
+      "start": "0x6d8688",
+      "end": "0x6d869d",
+      "sha256": "04a4780e924b1402f79f42c1fcdbe904220829422f6a9c0e19244c85ee692dce",
+      "asm": "asm/6d8688.asm"
+    },
+    {
+      "start": "0x6d9762",
+      "end": "0x6d9964",
+      "sha256": "1deaf3e4e2b9c464feff1a195508a807ca0fce9a19e9959504df95ba2916bbd4",
+      "asm": "asm/6d9762.asm"
+    },
+    {
+      "start": "0x6dd9c4",
+      "end": "0x6ddb00",
+      "sha256": "fc4636d85987b339d139d536007c59c498b4ca457d46e6695a2ba1995e60901f",
+      "asm": "asm/6dd9c4.asm"
+    },
+    {
+      "start": "0x6e7f4e",
+      "end": "0x6e8743",
+      "sha256": "597f110ddb77aab5bedb71a0ff6aa74315afdc607cc9c8d03ddca10402526a8b",
+      "asm": "asm/6e7f4e.asm"
+    },
+    {
+      "start": "0x6e8744",
+      "end": "0x6e8791",
+      "sha256": "8748b8b5ec448b61875d3bc24e02065f0db74fc4846d6ec79e8d4b96b8a8a7e4",
+      "asm": "asm/6e8744.asm"
+    },
+    {
+      "start": "0x828aa2",
+      "end": "0x828da4",
+      "sha256": "01465046bc4c9855574b74dbeeb457a4028cb508cd7263e6148665b585bde4b3",
+      "asm": "asm/828aa2.asm"
+    }
+  ],
+  "byte_witnesses": {
+    "notify_lookup": {
+      "va": "0x664976",
+      "hex": "e8c105e7ff"
+    },
+    "notify_lookup_fail_exit": {
+      "va": "0x66498a",
+      "hex": "0f8475360000"
+    },
+    "lookup_negative_branch": {
+      "va": "0x4d4f47",
+      "hex": "837df4007825"
+    },
+    "lookup_negative_null": {
+      "va": "0x4d4f72",
+      "hex": "b800000000"
+    },
+    "notify_target_id": {
+      "va": "0x664b04",
+      "hex": "8b4002"
+    },
+    "notify_target_lookup": {
+      "va": "0x664b14",
+      "hex": "e80593e6ff"
+    },
+    "notify_bool_gate1": {
+      "va": "0x664b69",
+      "hex": "e8acc0f6ff"
+    },
+    "notify_bool_gate2": {
+      "va": "0x664b8b",
+      "hex": "e86cc2f6ff"
+    },
+    "notify_gate_true_exit": {
+      "va": "0x664b97",
+      "hex": "0f8592340000"
+    },
+    "notify_detail": {
+      "va": "0x664bbc",
+      "hex": "e8df49feff"
+    },
+    "notify_states": {
+      "va": "0x664bdc",
+      "hex": "e83382faff"
+    },
+    "notify_player_attrs": {
+      "va": "0x664c20",
+      "hex": "e83fadecff"
+    },
+    "states_opcode": {
+      "va": "0x60ce7e",
+      "hex": "c645d027"
+    },
+    "states_command": {
+      "va": "0x60ce98",
+      "hex": "c645d90b"
+    },
+    "states_arg2": {
+      "va": "0x60ceb3",
+      "hex": "c745de01000000"
+    },
+    "states_arg3": {
+      "va": "0x60ceba",
+      "hex": "c745e200000000"
+    },
+    "states_flag": {
+      "va": "0x60cec1",
+      "hex": "c645e601"
+    },
+    "states_length": {
+      "va": "0x60cee1",
+      "hex": "ba17000000"
+    },
+    "owner_pointer_write": {
+      "va": "0x606d8c",
+      "hex": "488990900a0000"
+    },
+    "owner_init_call": {
+      "va": "0x5a987e",
+      "hex": "e8f1d40500"
+    },
+    "attrs_opcode": {
+      "va": "0x52f9eb",
+      "hex": "c60034"
+    },
+    "attrs_length_minus1": {
+      "va": "0x52f9f2",
+      "hex": "c7400150000000"
+    },
+    "attrs_count_loop": {
+      "va": "0x52fa68",
+      "hex": "837dec11"
+    },
+    "attrs_length": {
+      "va": "0x52fa95",
+      "hex": "ba51000000"
+    },
+    "detail_zero_331": {
+      "va": "0x64968d",
+      "hex": "ba4b010000"
+    },
+    "detail_length": {
+      "va": "0x6496e8",
+      "hex": "052c010000"
+    },
+    "detail_opcode": {
+      "va": "0x649704",
+      "hex": "c68530feffff24"
+    },
+    "ready_add_receiver": {
+      "va": "0x67477c",
+      "hex": "e843920600"
+    },
+    "receiver_add": {
+      "va": "0x6dda25",
+      "hex": "e82e34ffff"
+    },
+    "receiver_current_activate": {
+      "va": "0x6dda52",
+      "hex": "e8c993efff"
+    },
+    "receiver_neighbor_activate": {
+      "va": "0x6ddaaa",
+      "hex": "e87193efff"
+    },
+    "receiver_neighbor_count": {
+      "va": "0x6ddab6",
+      "hex": "837df807"
+    },
+    "activation_write19": {
+      "va": "0x5d6e3b",
+      "hex": "c780801f000013000000"
+    },
+    "region_gate_field": {
+      "va": "0x69b9f8",
+      "hex": "8b80801f0000"
+    },
+    "world_tick": {
+      "va": "0x67b698",
+      "hex": "e8b1c80600"
+    },
+    "subworld_tick": {
+      "va": "0x6e8306",
+      "hex": "e85714ffff"
+    },
+    "region_tick": {
+      "va": "0x6d97fd",
+      "hex": "e8a24effff"
+    },
+    "poll_min_send": {
+      "va": "0x6ce986",
+      "hex": "e823b8f7ff"
+    },
+    "poll_special_send": {
+      "va": "0x6ce965",
+      "hex": "e880c3f7ff"
+    },
+    "poll_special_type": {
+      "va": "0x6ce94b",
+      "hex": "83f80e"
+    },
+    "poll_counter_read": {
+      "va": "0x6ce88f",
+      "hex": "8b80701f0000"
+    },
+    "poll_counter_odd": {
+      "va": "0x6ce8b2",
+      "hex": "83e001"
+    },
+    "poll_counter_zero": {
+      "va": "0x6ce9f3",
+      "hex": "c780701f000000000000"
+    },
+    "player_flag": {
+      "va": "0x4b9f00",
+      "hex": "2500020000"
+    },
+    "npc_chain_kind4": {
+      "va": "0x6cf05f",
+      "hex": "83f804"
+    },
+    "special7e_opcode": {
+      "va": "0x64ad08",
+      "hex": "c645d07e"
+    },
+    "special7e_length": {
+      "va": "0x64ae21",
+      "hex": "b915000000"
+    },
+    "special40_opcode": {
+      "va": "0x64abca",
+      "hex": "c645d040"
+    },
+    "special40_length": {
+      "va": "0x64accd",
+      "hex": "b919000000"
+    }
+  },
+  "tables": {
+    "notify_subtype0": {
+      "base": "0x13ab0c0",
+      "target": "0x664a05"
+    },
+    "sync_types": {
+      "va": "0x1e95560",
+      "values": [
+        30,
+        31,
+        44,
+        32,
+        33,
+        34,
+        35,
+        80,
+        60,
+        84,
+        85,
+        69,
+        82,
+        100,
+        102,
+        103,
+        128,
+        129
+      ]
+    },
+    "knpc_vtable": {
+      "va": "0x1c22560",
+      "values": [
+        "0x0",
+        "0x1c22590",
+        "0x4b9e8a",
+        "0x4b9e9a",
+        "0x5d74e8",
+        "0x4b9eba"
+      ]
+    },
+    "kplayer_vtable": {
+      "va": "0x1c20ce0",
+      "values": [
+        "0x0",
+        "0x1c20e00",
+        "0x4b9e8a",
+        "0x4f2ede",
+        "0x4b9eaa",
+        "0x4b9eba"
+      ]
+    }
+  },
+  "call_index": [
+    {
+      "target": "0x6495a0",
+      "direct_index": [
+        {
+          "site": "0x64a16a",
+          "caller": "0x64a10a",
+          "target": "0x6495a0",
+          "kind": "direct_call"
+        },
+        {
+          "site": "0x664bbc",
+          "caller": "0x6648f8",
+          "target": "0x6495a0",
+          "kind": "direct_call"
+        }
+      ],
+      "scope": "Static direct_call and cross_function_jump catalog; not proof of absence of dynamic targets."
+    },
+    {
+      "target": "0x64a1ae",
+      "direct_index": [
+        {
+          "site": "0x6ce986",
+          "caller": "0x6ce6a4",
+          "target": "0x64a1ae",
+          "kind": "direct_call"
+        },
+        {
+          "site": "0x728c6b",
+          "caller": "0x728ba6",
+          "target": "0x64a1ae",
+          "kind": "direct_call"
+        },
+        {
+          "site": "0x94f5d1",
+          "caller": "0x94d6c2",
+          "target": "0x64a1ae",
+          "kind": "direct_call"
+        }
+      ],
+      "scope": "Static direct_call and cross_function_jump catalog; not proof of absence of dynamic targets."
+    },
+    {
+      "target": "0x64a10a",
+      "direct_index": [
+        {
+          "site": "0x664add",
+          "caller": "0x6648f8",
+          "target": "0x64a10a",
+          "kind": "direct_call"
+        }
+      ],
+      "scope": "Static direct_call and cross_function_jump catalog; not proof of absence of dynamic targets."
+    },
+    {
+      "target": "0x6ce6a4",
+      "direct_index": [
+        {
+          "site": "0x6d97fd",
+          "caller": "0x6d9762",
+          "target": "0x6ce6a4",
+          "kind": "direct_call"
+        }
+      ],
+      "scope": "Static direct_call and cross_function_jump catalog; not proof of absence of dynamic targets."
+    },
+    {
+      "target": "0x6d9762",
+      "direct_index": [
+        {
+          "site": "0x6e8306",
+          "caller": "0x6e7f4e",
+          "target": "0x6d9762",
+          "kind": "direct_call"
+        }
+      ],
+      "scope": "Static direct_call and cross_function_jump catalog; not proof of absence of dynamic targets."
+    },
+    {
+      "target": "0x6e7f4e",
+      "direct_index": [
+        {
+          "site": "0x67b698",
+          "caller": "0x67b442",
+          "target": "0x6e7f4e",
+          "kind": "direct_call"
+        }
+      ],
+      "scope": "Static direct_call and cross_function_jump catalog; not proof of absence of dynamic targets."
+    }
+  ]
+}
