@@ -1,0 +1,3906 @@
+{
+  "original_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Six scalar/pair helpers only; static source-byte and instruction verification, never loads/executes/emulates GS. Other helpers, callers and lifecycle excluded.",
+  "provenance": {
+    "source_directory": "docs/gs-network-attribute-helper-closure-20261013/helpers",
+    "source_files": {
+      "REPORT.md": "e280b786514953cfac0806f362ab2487230e94516197dfae3a10179c47ed3222",
+      "CONTRACT.json": "c4dd32114deb7138c452b8ac9154b6bb28daa5d7a06151a958c491010ac530a5",
+      "EVIDENCE.json": "665492f21b78a2d3dea1f738c42f505b6c559a6594cff851d00a0f0f9a041306"
+    },
+    "baseline_commit": "ec95eb55c7e52fb91aad9c1fcc2d70b483464140",
+    "baseline_15_file_manifest_sha256": "56f0b71692ec4b241a96d585dd6ac85bc5927ae308dccfde8ad3be81af045a88",
+    "helper_closure_commit": "9ff3bec0827fb511ac6fbffe1a3143aaf26ff0f4"
+  },
+  "functions": [
+    {
+      "file": "evidence/531ff6.asm",
+      "start": "0x531ff6",
+      "end_exclusive": "0x532334",
+      "bytes": 830,
+      "source_sha256": "8016b8ae3444b694c9526a2da9871be4dc0a1ed12845fbbbad7cbfec80600378",
+      "asm_sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762"
+    },
+    {
+      "file": "evidence/532334.asm",
+      "start": "0x532334",
+      "end_exclusive": "0x532849",
+      "bytes": 1301,
+      "source_sha256": "4a30ad83ddb51cac8175c80ad57b7485c669625b16e3f203aaf71f51b07f8bba",
+      "asm_sha256": "a59974c86bce0aee3927b9ec58ce20adaccf4a564fae66752af82b44ddf8b8aa"
+    },
+    {
+      "file": "evidence/53284a.asm",
+      "start": "0x53284a",
+      "end_exclusive": "0x5329b1",
+      "bytes": 359,
+      "source_sha256": "b0d60cd87627f799a3657364732dea4daa4922d43918de5865c2e2f1688bd0f2",
+      "asm_sha256": "6cb330a789d364eb1f4c7dca1438488967b9d4f1044efc9710d750cce0c8200c"
+    },
+    {
+      "file": "evidence/5329b2.asm",
+      "start": "0x5329b2",
+      "end_exclusive": "0x532b2e",
+      "bytes": 380,
+      "source_sha256": "fe16faf0c3fbf46931c6de0e2c15cfbb87f069d9e816c8ff1bacd0bec94c9f32",
+      "asm_sha256": "95b5910f3cad4ffbcdff76e51ba2e3b8be8ffacb0cb0b7801126acffcb105bbe"
+    },
+    {
+      "file": "evidence/532b2e.asm",
+      "start": "0x532b2e",
+      "end_exclusive": "0x532e00",
+      "bytes": 722,
+      "source_sha256": "27e0bc5f08521b97a0bcf542570719e7858fee0e9ad3755c7809b94bff4122a9",
+      "asm_sha256": "ee0aa8bbc7efc6eba2bc0f36a47bae839521eaf34db070aca4f4443452ec358e"
+    },
+    {
+      "file": "evidence/532e00.asm",
+      "start": "0x532e00",
+      "end_exclusive": "0x5330b1",
+      "bytes": 689,
+      "source_sha256": "2dacee6685439963d8281583924e0e1f3bce3c1de8681111bc72ed161700e4b3",
+      "asm_sha256": "63a5e9d9c0d2455dae1c195505585974a7607c82d6285ec5194b308b9a11666d"
+    }
+  ],
+  "switch_tables": [
+    {
+      "function": "0x531ff6",
+      "table_va": "0x136d8b8",
+      "selector_base": "0xf",
+      "count": 51,
+      "default_target": "0x5322ba",
+      "common_tail": "0x5322c1",
+      "source_hex": "98471cff024a1cff024a1cff024a1cff4d481cff024a1cff024a1cff024a1cfffe481cff024a1cff024a1cffac491cffbb491cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cff024a1cffde491cfff0491cff",
+      "source_sha256": "2b6f0cd75588c9c73dad54b3a104fab0def47ebe12f89f596458945b0f876c0f",
+      "entries": [
+        {
+          "selector": "0xf",
+          "target": "0x532050",
+          "default": false
+        },
+        {
+          "selector": "0x10",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x11",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x12",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x13",
+          "target": "0x532105",
+          "default": false
+        },
+        {
+          "selector": "0x14",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x15",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x16",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x17",
+          "target": "0x5321b6",
+          "default": false
+        },
+        {
+          "selector": "0x18",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x19",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1a",
+          "target": "0x532264",
+          "default": false
+        },
+        {
+          "selector": "0x1b",
+          "target": "0x532273",
+          "default": false
+        },
+        {
+          "selector": "0x1c",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1d",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1e",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x1f",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x20",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x21",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x22",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x23",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x24",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x25",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x26",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x27",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x28",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x29",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2a",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2b",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2c",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2d",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2e",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x2f",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x30",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x31",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x32",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x33",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x34",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x35",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x36",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x37",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x38",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x39",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3c",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3d",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3e",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x3f",
+          "target": "0x5322ba",
+          "default": true
+        },
+        {
+          "selector": "0x40",
+          "target": "0x532296",
+          "default": false
+        },
+        {
+          "selector": "0x41",
+          "target": "0x5322a8",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x532334",
+      "table_va": "0x136d984",
+      "selector_base": "0x11",
+      "count": 27,
+      "default_target": "0x5327cf",
+      "common_tail": "0x5327d6",
+      "source_hex": "0a4a1cff4b4e1cff4b4e1cff4b4e1cffbb4a1cff4b4e1cff4b4e1cff2d4e1cff3c4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff4b4e1cff6c4b1cff4b4e1cff1d4c1cff4b4e1cffce4c1cff4b4e1cff7f4d1cff",
+      "source_sha256": "74854d2518ec65ed2efb62d773eef7fec7b7efac56d48d1af9a1c3ad7563c355",
+      "entries": [
+        {
+          "selector": "0x11",
+          "target": "0x53238e",
+          "default": false
+        },
+        {
+          "selector": "0x12",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x13",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x14",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x15",
+          "target": "0x53243f",
+          "default": false
+        },
+        {
+          "selector": "0x16",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x17",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x18",
+          "target": "0x5327b1",
+          "default": false
+        },
+        {
+          "selector": "0x19",
+          "target": "0x5327c0",
+          "default": false
+        },
+        {
+          "selector": "0x1a",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1b",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1c",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1d",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1e",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x1f",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x20",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x21",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x22",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x23",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x24",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x25",
+          "target": "0x5324f0",
+          "default": false
+        },
+        {
+          "selector": "0x26",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x27",
+          "target": "0x5325a1",
+          "default": false
+        },
+        {
+          "selector": "0x28",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x29",
+          "target": "0x532652",
+          "default": false
+        },
+        {
+          "selector": "0x2a",
+          "target": "0x5327cf",
+          "default": true
+        },
+        {
+          "selector": "0x2b",
+          "target": "0x532703",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x53284a",
+      "table_va": "0x136d9f0",
+      "selector_base": "0x2f",
+      "count": 13,
+      "default_target": "0x532937",
+      "common_tail": "0x53293e",
+      "source_hex": "b44e1cffc94e1cffdb4e1cffed4e1cffff4e1cff474f1cff474f1cff474f1cff474f1cff474f1cff114f1cff234f1cff354f1cff",
+      "source_sha256": "247d8ba10f2dd657b315533fdfca4e0a7288f215c5ea86b97cb5e30d4aa83217",
+      "entries": [
+        {
+          "selector": "0x2f",
+          "target": "0x5328a4",
+          "default": false
+        },
+        {
+          "selector": "0x30",
+          "target": "0x5328b9",
+          "default": false
+        },
+        {
+          "selector": "0x31",
+          "target": "0x5328cb",
+          "default": false
+        },
+        {
+          "selector": "0x32",
+          "target": "0x5328dd",
+          "default": false
+        },
+        {
+          "selector": "0x33",
+          "target": "0x5328ef",
+          "default": false
+        },
+        {
+          "selector": "0x34",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x35",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x36",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x37",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x38",
+          "target": "0x532937",
+          "default": true
+        },
+        {
+          "selector": "0x39",
+          "target": "0x532901",
+          "default": false
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x532913",
+          "default": false
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x532925",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x5329b2",
+      "table_va": "0x136da24",
+      "selector_base": "0x34",
+      "count": 28,
+      "default_target": "0x532ab4",
+      "common_tail": "0x532abb",
+      "source_hex": "e84f1cfffd4f1cff12501cff24501cff36501cff90501cff90501cff90501cff90501cff48501cff5a501cff6c501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff90501cff7e501cff",
+      "source_sha256": "ce6b3391c890ca185c6c505c2c1dbb1f6d880f11fac3f6c2d01fb5a308ff2a4b",
+      "entries": [
+        {
+          "selector": "0x34",
+          "target": "0x532a0c",
+          "default": false
+        },
+        {
+          "selector": "0x35",
+          "target": "0x532a21",
+          "default": false
+        },
+        {
+          "selector": "0x36",
+          "target": "0x532a36",
+          "default": false
+        },
+        {
+          "selector": "0x37",
+          "target": "0x532a48",
+          "default": false
+        },
+        {
+          "selector": "0x38",
+          "target": "0x532a5a",
+          "default": false
+        },
+        {
+          "selector": "0x39",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3c",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x3d",
+          "target": "0x532a6c",
+          "default": false
+        },
+        {
+          "selector": "0x3e",
+          "target": "0x532a7e",
+          "default": false
+        },
+        {
+          "selector": "0x3f",
+          "target": "0x532a90",
+          "default": false
+        },
+        {
+          "selector": "0x40",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x41",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x42",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x43",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x44",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x45",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x46",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x47",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x48",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x49",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4a",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4b",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4c",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4d",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4e",
+          "target": "0x532ab4",
+          "default": true
+        },
+        {
+          "selector": "0x4f",
+          "target": "0x532aa2",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x532b2e",
+      "table_va": "0x136da94",
+      "selector_base": "0x42",
+      "count": 73,
+      "default_target": "0x532d86",
+      "common_tail": "0x532d8d",
+      "source_hex": "f4501cff09511cff1e511cfff2521cfff2521cff30511cffe1511cfff2521cfff6511cff0b521cfff2521cff20521cff35521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cfff2521cff4a521cff5f521cff74521cff86521cff98521cffaa521cffbc521cffce521cffe0521cff",
+      "source_sha256": "bef8780906386ea58e01cfc3ef4f0f80526bddbd622831fe7a3d8f676bfd544a",
+      "entries": [
+        {
+          "selector": "0x42",
+          "target": "0x532b88",
+          "default": false
+        },
+        {
+          "selector": "0x43",
+          "target": "0x532b9d",
+          "default": false
+        },
+        {
+          "selector": "0x44",
+          "target": "0x532bb2",
+          "default": false
+        },
+        {
+          "selector": "0x45",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x46",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x47",
+          "target": "0x532bc4",
+          "default": false
+        },
+        {
+          "selector": "0x48",
+          "target": "0x532c75",
+          "default": false
+        },
+        {
+          "selector": "0x49",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x4a",
+          "target": "0x532c8a",
+          "default": false
+        },
+        {
+          "selector": "0x4b",
+          "target": "0x532c9f",
+          "default": false
+        },
+        {
+          "selector": "0x4c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x4d",
+          "target": "0x532cb4",
+          "default": false
+        },
+        {
+          "selector": "0x4e",
+          "target": "0x532cc9",
+          "default": false
+        },
+        {
+          "selector": "0x4f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x50",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x51",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x52",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x53",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x54",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x55",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x56",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x57",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x58",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x59",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5a",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5b",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5d",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5e",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x5f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x60",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x61",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x62",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x63",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x64",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x65",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x66",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x67",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x68",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x69",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6a",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6b",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6d",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6e",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x6f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x70",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x71",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x72",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x73",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x74",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x75",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x76",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x77",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x78",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x79",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7a",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7b",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7c",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7d",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7e",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x7f",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x80",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x81",
+          "target": "0x532d86",
+          "default": true
+        },
+        {
+          "selector": "0x82",
+          "target": "0x532cde",
+          "default": false
+        },
+        {
+          "selector": "0x83",
+          "target": "0x532cf3",
+          "default": false
+        },
+        {
+          "selector": "0x84",
+          "target": "0x532d08",
+          "default": false
+        },
+        {
+          "selector": "0x85",
+          "target": "0x532d1a",
+          "default": false
+        },
+        {
+          "selector": "0x86",
+          "target": "0x532d2c",
+          "default": false
+        },
+        {
+          "selector": "0x87",
+          "target": "0x532d3e",
+          "default": false
+        },
+        {
+          "selector": "0x88",
+          "target": "0x532d50",
+          "default": false
+        },
+        {
+          "selector": "0x89",
+          "target": "0x532d62",
+          "default": false
+        },
+        {
+          "selector": "0x8a",
+          "target": "0x532d74",
+          "default": false
+        }
+      ]
+    },
+    {
+      "function": "0x532e00",
+      "table_va": "0x136dbb8",
+      "selector_base": "0x1c",
+      "count": 85,
+      "default_target": "0x533037",
+      "common_tail": "0x53303e",
+      "source_hex": "a2521cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff04541cff16541cff28541cff3a541cff7f541cff7f541cff7f541cff53531cff4c541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff5e541cff7f541cff7f541cff7f541cff7f541cff7f541cff7f541cff70541cff",
+      "source_sha256": "921c00eaf8e17fc726290cd9f1ad7e843e67b946fb12635644b4cef57cca4ce5",
+      "entries": [
+        {
+          "selector": "0x1c",
+          "target": "0x532e5a",
+          "default": false
+        },
+        {
+          "selector": "0x1d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x1e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x1f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x20",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x21",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x22",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x23",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x24",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x25",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x26",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x27",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x28",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x29",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x2f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x30",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x31",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x32",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x33",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x34",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x35",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x36",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x37",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x38",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x39",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x3f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x40",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x41",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x42",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x43",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x44",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x45",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x46",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x47",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x48",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x49",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x4f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x50",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x51",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x52",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x53",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x54",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x55",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x56",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x57",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x58",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x59",
+          "target": "0x532fbc",
+          "default": false
+        },
+        {
+          "selector": "0x5a",
+          "target": "0x532fce",
+          "default": false
+        },
+        {
+          "selector": "0x5b",
+          "target": "0x532fe0",
+          "default": false
+        },
+        {
+          "selector": "0x5c",
+          "target": "0x532ff2",
+          "default": false
+        },
+        {
+          "selector": "0x5d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x5e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x5f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x60",
+          "target": "0x532f0b",
+          "default": false
+        },
+        {
+          "selector": "0x61",
+          "target": "0x533004",
+          "default": false
+        },
+        {
+          "selector": "0x62",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x63",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x64",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x65",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x66",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x67",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x68",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x69",
+          "target": "0x533016",
+          "default": false
+        },
+        {
+          "selector": "0x6a",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6b",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6c",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6d",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6e",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x6f",
+          "target": "0x533037",
+          "default": true
+        },
+        {
+          "selector": "0x70",
+          "target": "0x533028",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "normal_domain": {
+    "count": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "count_native": "signed 8-bit at checker+0x1bc; negative byte patterns are not memory-safe inputs",
+    "state": "valid checker pointer, owned initialized storage, serial call, no external mutation during helper",
+    "values": "all 32-bit raw bit patterns; business value ranges not inferred",
+    "dedup": "none in helpers; callers compare source to cache",
+    "capacity": "Append helpers only: scalar accepts count0..4; double accepts count0..2 using strict 5-count>2; append helpers reject count5. Stub0x5330b2 is excluded and always returns1.",
+    "failure": "on normal capacity or validated selector rejection, every cache byte, count and all five physical pair slots are preserved"
+  },
+  "contracts": [
+    {
+      "function": "0x531ff6",
+      "selector_bits": 32,
+      "input_value_bits": 32,
+      "other_selectors": "return 0, no object writes",
+      "failure": "capacity reject returns 0 before every cache, pending pair, or count write",
+      "success_return": 1,
+      "cases": [
+        {
+          "selector": "0xf",
+          "target": "0x532050",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0xe",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0xf",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xa8",
+              "width_bits": 64,
+              "value": "sign_extend_i32(v) to raw64"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532069",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x53206c",
+              "instruction": "jle    5320fb"
+            },
+            {
+              "va": "0x532091",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0xe"
+            },
+            {
+              "va": "0x5320ae",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x5320d8",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x5320e1",
+              "instruction": "movsxd rdx,eax"
+            },
+            {
+              "va": "0x5320e8",
+              "instruction": "mov    QWORD PTR [rax+0xa8],rdx"
+            },
+            {
+              "va": "0x5320ef",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x13",
+          "target": "0x532105",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x12",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x13",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xb0",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53211e",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x532121",
+              "instruction": "jle    5321ac"
+            },
+            {
+              "va": "0x532146",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x12"
+            },
+            {
+              "va": "0x532163",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x53218d",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x53219a",
+              "instruction": "mov    DWORD PTR [rax+0xb0],edx"
+            },
+            {
+              "va": "0x5321a0",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x17",
+          "target": "0x5321b6",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x16",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x17",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xb4",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5321cf",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x5321d2",
+              "instruction": "jle    53225a"
+            },
+            {
+              "va": "0x5321f7",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x16"
+            },
+            {
+              "va": "0x532214",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x53223e",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x53224b",
+              "instruction": "mov    DWORD PTR [rax+0xb4],edx"
+            },
+            {
+              "va": "0x532251",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x1a",
+          "target": "0x532264",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x1a",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xb8",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53226b",
+              "instruction": "mov    DWORD PTR [rax+0xb8],edx"
+            }
+          ]
+        },
+        {
+          "selector": "0x1b",
+          "target": "0x532273",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x1b",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xbc",
+              "width_bits": 8,
+              "value": "bits8..15 of v"
+            },
+            {
+              "offset": "0xbd",
+              "width_bits": 8,
+              "value": "bits0..7 of v"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532276",
+              "instruction": "sar    eax,0x8"
+            },
+            {
+              "va": "0x53227f",
+              "instruction": "mov    BYTE PTR [rax+0xbc],dl"
+            },
+            {
+              "va": "0x53228e",
+              "instruction": "mov    BYTE PTR [rax+0xbd],dl"
+            }
+          ]
+        },
+        {
+          "selector": "0x40",
+          "target": "0x532296",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x40",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xbe",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53229f",
+              "instruction": "mov    WORD PTR [rax+0xbe],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x41",
+          "target": "0x5322a8",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x41",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xc0",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5322b1",
+              "instruction": "mov    WORD PTR [rax+0xc0],dx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "0x532334",
+      "selector_bits": 32,
+      "input_value_bits": 32,
+      "other_selectors": "return 0, no object writes",
+      "failure": "capacity reject returns 0 before every cache, pending pair, or count write",
+      "success_return": 1,
+      "cases": [
+        {
+          "selector": "0x11",
+          "target": "0x53238e",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x10",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x11",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xc4",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5323a7",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x5323aa",
+              "instruction": "jle    532435"
+            },
+            {
+              "va": "0x5323cf",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x10"
+            },
+            {
+              "va": "0x5323ec",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x532416",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x532423",
+              "instruction": "mov    DWORD PTR [rax+0xc4],edx"
+            },
+            {
+              "va": "0x532429",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x15",
+          "target": "0x53243f",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x14",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x15",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xc8",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532458",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x53245b",
+              "instruction": "jle    5324e6"
+            },
+            {
+              "va": "0x532480",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x14"
+            },
+            {
+              "va": "0x53249d",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x5324c7",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x5324d4",
+              "instruction": "mov    DWORD PTR [rax+0xc8],edx"
+            },
+            {
+              "va": "0x5324da",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x18",
+          "target": "0x5327b1",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x18",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xcc",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5327b8",
+              "instruction": "mov    DWORD PTR [rax+0xcc],edx"
+            }
+          ]
+        },
+        {
+          "selector": "0x19",
+          "target": "0x5327c0",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x19",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xd0",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5327c7",
+              "instruction": "mov    DWORD PTR [rax+0xd0],edx"
+            }
+          ]
+        },
+        {
+          "selector": "0x25",
+          "target": "0x5324f0",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x24",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x25",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xd4",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532509",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x53250c",
+              "instruction": "jle    532597"
+            },
+            {
+              "va": "0x532531",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x24"
+            },
+            {
+              "va": "0x53254e",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x532578",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x532585",
+              "instruction": "mov    DWORD PTR [rax+0xd4],edx"
+            },
+            {
+              "va": "0x53258b",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x27",
+          "target": "0x5325a1",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x26",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x27",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xd8",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5325ba",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x5325bd",
+              "instruction": "jle    532648"
+            },
+            {
+              "va": "0x5325e2",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x26"
+            },
+            {
+              "va": "0x5325ff",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x532629",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x532636",
+              "instruction": "mov    DWORD PTR [rax+0xd8],edx"
+            },
+            {
+              "va": "0x53263c",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x29",
+          "target": "0x532652",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x28",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x29",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xdc",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53266b",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x53266e",
+              "instruction": "jle    5326f9"
+            },
+            {
+              "va": "0x532693",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x28"
+            },
+            {
+              "va": "0x5326b0",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x5326da",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x5326e7",
+              "instruction": "mov    DWORD PTR [rax+0xdc],edx"
+            },
+            {
+              "va": "0x5326ed",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x2b",
+          "target": "0x532703",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x2a",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x2b",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xe0",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53271c",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x53271f",
+              "instruction": "jle    5327a7"
+            },
+            {
+              "va": "0x532744",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x2a"
+            },
+            {
+              "va": "0x532761",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x53278b",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x532798",
+              "instruction": "mov    DWORD PTR [rax+0xe0],edx"
+            },
+            {
+              "va": "0x53279e",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "0x53284a",
+      "selector_bits": 32,
+      "input_value_bits": 32,
+      "other_selectors": "return 0, no object writes",
+      "failure": "capacity reject returns 0 before every cache, pending pair, or count write",
+      "success_return": 1,
+      "cases": [
+        {
+          "selector": "0x2f",
+          "target": "0x5328a4",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x2f",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xe4",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5328ad",
+              "instruction": "mov    WORD PTR [rax+0xe4],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x30",
+          "target": "0x5328b9",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x30",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xe6",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5328c2",
+              "instruction": "mov    WORD PTR [rax+0xe6],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x31",
+          "target": "0x5328cb",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x31",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xe8",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5328d4",
+              "instruction": "mov    WORD PTR [rax+0xe8],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x32",
+          "target": "0x5328dd",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x32",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xea",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5328e6",
+              "instruction": "mov    WORD PTR [rax+0xea],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x33",
+          "target": "0x5328ef",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x33",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xec",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x5328f8",
+              "instruction": "mov    WORD PTR [rax+0xec],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x39",
+          "target": "0x532901",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x39",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xee",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53290a",
+              "instruction": "mov    WORD PTR [rax+0xee],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x3a",
+          "target": "0x532913",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x3a",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xf0",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53291c",
+              "instruction": "mov    WORD PTR [rax+0xf0],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x3b",
+          "target": "0x532925",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x3b",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xf2",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53292e",
+              "instruction": "mov    WORD PTR [rax+0xf2],dx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "0x5329b2",
+      "selector_bits": 32,
+      "input_value_bits": 32,
+      "other_selectors": "return 0, no object writes",
+      "failure": "capacity reject returns 0 before every cache, pending pair, or count write",
+      "success_return": 1,
+      "cases": [
+        {
+          "selector": "0x34",
+          "target": "0x532a0c",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x34",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xf4",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a15",
+              "instruction": "mov    WORD PTR [rax+0xf4],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x35",
+          "target": "0x532a21",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x35",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xf6",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a2a",
+              "instruction": "mov    WORD PTR [rax+0xf6],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x36",
+          "target": "0x532a36",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x36",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xf8",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a3f",
+              "instruction": "mov    WORD PTR [rax+0xf8],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x37",
+          "target": "0x532a48",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x37",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xfa",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a51",
+              "instruction": "mov    WORD PTR [rax+0xfa],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x38",
+          "target": "0x532a5a",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x38",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xfc",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a63",
+              "instruction": "mov    WORD PTR [rax+0xfc],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x3d",
+          "target": "0x532a6c",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x3d",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0xfe",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a75",
+              "instruction": "mov    WORD PTR [rax+0xfe],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x3e",
+          "target": "0x532a7e",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x3e",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x100",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a87",
+              "instruction": "mov    WORD PTR [rax+0x100],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x3f",
+          "target": "0x532a90",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x3f",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x102",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532a99",
+              "instruction": "mov    WORD PTR [rax+0x102],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x4f",
+          "target": "0x532aa2",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x4f",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x104",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532aab",
+              "instruction": "mov    WORD PTR [rax+0x104],dx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "0x532b2e",
+      "selector_bits": 32,
+      "input_value_bits": 32,
+      "other_selectors": "return 0, no object writes",
+      "failure": "capacity reject returns 0 before every cache, pending pair, or count write",
+      "success_return": 1,
+      "cases": [
+        {
+          "selector": "0x42",
+          "target": "0x532b88",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x42",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x106",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532b91",
+              "instruction": "mov    WORD PTR [rax+0x106],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x43",
+          "target": "0x532b9d",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x43",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x108",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532ba6",
+              "instruction": "mov    WORD PTR [rax+0x108],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x44",
+          "target": "0x532bb2",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x44",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x10c",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532bb9",
+              "instruction": "mov    DWORD PTR [rax+0x10c],edx"
+            }
+          ]
+        },
+        {
+          "selector": "0x47",
+          "target": "0x532bc4",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x46",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x47",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x114",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532bdd",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x532be0",
+              "instruction": "jle    532c6b"
+            },
+            {
+              "va": "0x532c05",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x46"
+            },
+            {
+              "va": "0x532c22",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x532c4c",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x532c59",
+              "instruction": "mov    DWORD PTR [rax+0x114],edx"
+            },
+            {
+              "va": "0x532c5f",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x48",
+          "target": "0x532c75",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x48",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x110",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532c7e",
+              "instruction": "mov    WORD PTR [rax+0x110],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x4a",
+          "target": "0x532c8a",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x4a",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x118",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532c93",
+              "instruction": "mov    WORD PTR [rax+0x118],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x4b",
+          "target": "0x532c9f",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x4b",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x11a",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532ca8",
+              "instruction": "mov    WORD PTR [rax+0x11a],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x4d",
+          "target": "0x532cb4",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x4d",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x11c",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532cbd",
+              "instruction": "mov    WORD PTR [rax+0x11c],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x4e",
+          "target": "0x532cc9",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x4e",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x11e",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532cd2",
+              "instruction": "mov    WORD PTR [rax+0x11e],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x82",
+          "target": "0x532cde",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x82",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x120",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532ce7",
+              "instruction": "mov    WORD PTR [rax+0x120],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x83",
+          "target": "0x532cf3",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x83",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x122",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532cfc",
+              "instruction": "mov    WORD PTR [rax+0x122],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x84",
+          "target": "0x532d08",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x84",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x124",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532d11",
+              "instruction": "mov    WORD PTR [rax+0x124],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x85",
+          "target": "0x532d1a",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x85",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x126",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532d23",
+              "instruction": "mov    WORD PTR [rax+0x126],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x86",
+          "target": "0x532d2c",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x86",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x12c",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532d35",
+              "instruction": "mov    WORD PTR [rax+0x12c],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x87",
+          "target": "0x532d3e",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x87",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x12e",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532d47",
+              "instruction": "mov    WORD PTR [rax+0x12e],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x88",
+          "target": "0x532d50",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x88",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x130",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532d59",
+              "instruction": "mov    WORD PTR [rax+0x130],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x89",
+          "target": "0x532d62",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x89",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x128",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532d6b",
+              "instruction": "mov    WORD PTR [rax+0x128],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x8a",
+          "target": "0x532d74",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x8a",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x12a",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532d7d",
+              "instruction": "mov    WORD PTR [rax+0x12a],dx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function": "0x532e00",
+      "selector_bits": 32,
+      "input_value_bits": 32,
+      "other_selectors": "return 0, no object writes",
+      "failure": "capacity reject returns 0 before every cache, pending pair, or count write",
+      "success_return": 1,
+      "cases": [
+        {
+          "selector": "0x1c",
+          "target": "0x532e5a",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x1d",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x1c",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x134",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532e73",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x532e76",
+              "instruction": "jle    532f01"
+            },
+            {
+              "va": "0x532e9b",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x1d"
+            },
+            {
+              "va": "0x532eb8",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x532ee2",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x532eef",
+              "instruction": "mov    DWORD PTR [rax+0x134],edx"
+            },
+            {
+              "va": "0x532ef5",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x59",
+          "target": "0x532fbc",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x59",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x138",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532fc5",
+              "instruction": "mov    WORD PTR [rax+0x138],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x5a",
+          "target": "0x532fce",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x5a",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x13a",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532fd7",
+              "instruction": "mov    WORD PTR [rax+0x13a],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x5b",
+          "target": "0x532fe0",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x5b",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x13c",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532fe9",
+              "instruction": "mov    WORD PTR [rax+0x13c],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x5c",
+          "target": "0x532ff2",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x5c",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x13e",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532ffb",
+              "instruction": "mov    WORD PTR [rax+0x13e],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x60",
+          "target": "0x532f0b",
+          "accept_normal_counts": [
+            0,
+            1,
+            2
+          ],
+          "pairs": [
+            {
+              "type": "0x5f",
+              "value": "(v >> 16) & 0xffff"
+            },
+            {
+              "type": "0x60",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x140",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x532f24",
+              "instruction": "cmp    eax,0x2"
+            },
+            {
+              "va": "0x532f27",
+              "instruction": "jle    532fb2"
+            },
+            {
+              "va": "0x532f4c",
+              "instruction": "mov    WORD PTR [rax+rdx*2+0x8],0x5f"
+            },
+            {
+              "va": "0x532f69",
+              "instruction": "shr    eax,0x10"
+            },
+            {
+              "va": "0x532f93",
+              "instruction": "mov    BYTE PTR [rax+0x1bc],dl"
+            },
+            {
+              "va": "0x532fa0",
+              "instruction": "mov    DWORD PTR [rax+0x140],edx"
+            },
+            {
+              "va": "0x532fa6",
+              "instruction": "and    DWORD PTR [rbp-0x10],0xffff"
+            }
+          ]
+        },
+        {
+          "selector": "0x61",
+          "target": "0x533004",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x61",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x144",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53300d",
+              "instruction": "mov    WORD PTR [rax+0x144],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x69",
+          "target": "0x533016",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x69",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x146",
+              "width_bits": 16,
+              "value": "low16(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53301f",
+              "instruction": "mov    WORD PTR [rax+0x146],dx"
+            }
+          ]
+        },
+        {
+          "selector": "0x70",
+          "target": "0x533028",
+          "accept_normal_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "pairs": [
+            {
+              "type": "0x70",
+              "value": "v & 0xffff"
+            }
+          ],
+          "cache_writes": [
+            {
+              "offset": "0x148",
+              "width_bits": 32,
+              "value": "low32(v)"
+            }
+          ],
+          "write_order": "cache, pair type, pair value, count+1",
+          "witnesses": [
+            {
+              "va": "0x53302f",
+              "instruction": "mov    DWORD PTR [rax+0x148],edx"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entry_witnesses": [
+    {
+      "va": "0x53200f",
+      "instruction": "cmp    al,0x4"
+    },
+    {
+      "va": "0x532011",
+      "instruction": "jle    53201d"
+    },
+    {
+      "va": "0x532020",
+      "instruction": "sub    eax,0xf"
+    },
+    {
+      "va": "0x532023",
+      "instruction": "cmp    eax,0x32"
+    },
+    {
+      "va": "0x532026",
+      "instruction": "ja     5322ba"
+    },
+    {
+      "va": "0x53204e",
+      "instruction": "jmp    rax"
+    },
+    {
+      "va": "0x53234d",
+      "instruction": "cmp    al,0x4"
+    },
+    {
+      "va": "0x53234f",
+      "instruction": "jle    53235b"
+    },
+    {
+      "va": "0x53235e",
+      "instruction": "sub    eax,0x11"
+    },
+    {
+      "va": "0x532361",
+      "instruction": "cmp    eax,0x1a"
+    },
+    {
+      "va": "0x532364",
+      "instruction": "ja     5327cf"
+    },
+    {
+      "va": "0x53238c",
+      "instruction": "jmp    rax"
+    },
+    {
+      "va": "0x532863",
+      "instruction": "cmp    al,0x4"
+    },
+    {
+      "va": "0x532865",
+      "instruction": "jle    532871"
+    },
+    {
+      "va": "0x532874",
+      "instruction": "sub    eax,0x2f"
+    },
+    {
+      "va": "0x532877",
+      "instruction": "cmp    eax,0xc"
+    },
+    {
+      "va": "0x53287a",
+      "instruction": "ja     532937"
+    },
+    {
+      "va": "0x5328a2",
+      "instruction": "jmp    rax"
+    },
+    {
+      "va": "0x5329cb",
+      "instruction": "cmp    al,0x4"
+    },
+    {
+      "va": "0x5329cd",
+      "instruction": "jle    5329d9"
+    },
+    {
+      "va": "0x5329dc",
+      "instruction": "sub    eax,0x34"
+    },
+    {
+      "va": "0x5329df",
+      "instruction": "cmp    eax,0x1b"
+    },
+    {
+      "va": "0x5329e2",
+      "instruction": "ja     532ab4"
+    },
+    {
+      "va": "0x532a0a",
+      "instruction": "jmp    rax"
+    },
+    {
+      "va": "0x532b47",
+      "instruction": "cmp    al,0x4"
+    },
+    {
+      "va": "0x532b49",
+      "instruction": "jle    532b55"
+    },
+    {
+      "va": "0x532b58",
+      "instruction": "sub    eax,0x42"
+    },
+    {
+      "va": "0x532b5b",
+      "instruction": "cmp    eax,0x48"
+    },
+    {
+      "va": "0x532b5e",
+      "instruction": "ja     532d86"
+    },
+    {
+      "va": "0x532b86",
+      "instruction": "jmp    rax"
+    },
+    {
+      "va": "0x532e19",
+      "instruction": "cmp    al,0x4"
+    },
+    {
+      "va": "0x532e1b",
+      "instruction": "jle    532e27"
+    },
+    {
+      "va": "0x532e2a",
+      "instruction": "sub    eax,0x1c"
+    },
+    {
+      "va": "0x532e2d",
+      "instruction": "cmp    eax,0x54"
+    },
+    {
+      "va": "0x532e30",
+      "instruction": "ja     533037"
+    },
+    {
+      "va": "0x532e58",
+      "instruction": "jmp    rax"
+    }
+  ]
+}
