@@ -1,0 +1,73 @@
+{
+  "status": "PASS: isolated managed tests and original ELF static verification; not native execution or integration",
+  "sdk_version": "8.0.425",
+  "tests": [
+    {
+      "suite": "GsCacheReset",
+      "groups": 8,
+      "assertions": 17588317
+    },
+    {
+      "suite": "GsScalarPairAttributeHelpers",
+      "groups": 11,
+      "helper_calls": 14079507,
+      "assertions": 50094729
+    },
+    {
+      "suite": "GsAttributePackets",
+      "groups": 14,
+      "assertions": 1179894
+    }
+  ],
+  "build": {
+    "restore_success": true,
+    "build_success": true,
+    "warnings": 0,
+    "errors": 0,
+    "single_process": true,
+    "shared_compilation": false,
+    "offline_package_sources": true
+  },
+  "static": {
+    "result": "PASS",
+    "mode": "original ELF + fresh disassembly",
+    "source_ranges": 16,
+    "source_bytes": 2445,
+    "full_immediate_stores": 63,
+    "partial_immediate_stores": 32,
+    "byte_write_unions": {
+      "full": 233,
+      "initializer": 249,
+      "partial": 84
+    },
+    "GS_executed": false
+  },
+  "review_log_digests": [
+    {
+      "name": "build-and-test-01.log",
+      "bytes": 547,
+      "sha256": "8be9e0bcd83d36edd83e603d796a5bf3df9a52815a8ed2b2af078c996883461f"
+    },
+    {
+      "name": "build-and-test-02.log",
+      "bytes": 566,
+      "sha256": "2c1e664c0d59f4dd8538db504dd0e7830dabd5338af88af3e4bd380682791d0b"
+    },
+    {
+      "name": "build-and-test-03.log",
+      "bytes": 18781,
+      "sha256": "1d03f189cc5420f008d9995ca4d36f76339bf80177f89839ba344f6517972f30"
+    },
+    {
+      "name": "source-verification-final.log",
+      "bytes": 294,
+      "sha256": "bdf6b9d1e796296203b4145885a45cc45daf409a763acab83090ac7d40c9e174"
+    }
+  ],
+  "limitations": [
+    "Original GS never executed or emulated.",
+    "No Host/client/network integration.",
+    "Data initializer is not a C++ constructor; method table remains unchanged.",
+    "Opaque owner/relation words are not dereferenced or allocated."
+  ]
+}
