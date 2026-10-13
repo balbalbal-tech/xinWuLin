@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "semantic_mutations": 9,
+  "missing_fixtures": 3,
+  "empty_fixtures": 1,
+  "all_mutants_compiled": true,
+  "source_restored_sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3",
+  "final_test": "PASS slot1: 261 cases, 229698 assertions",
+  "results": [
+    {
+      "name": "drop-qword-reread",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: only_qword_dirty_count0 actual read count",
+      "mutated_sha256": "f0089b0bbd04bf3c5617538e4271178ae843a1df5f5270e007b2c33d7042b527"
+    },
+    {
+      "name": "drop-inner-flag",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.ArgumentNullException: Value cannot be null. (Parameter 'pool')",
+      "mutated_sha256": "7ccb6874a1e869b19da2af4a6a192097540d2e43df46d401fcce29ca91b391ed"
+    },
+    {
+      "name": "reject-owner-index-zero",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: all_equal_null_entry_count0 actual read count",
+      "mutated_sha256": "d735bb8150ec42bc9fb684ecdddb596e911d15cd920f882ea3d51cbd73eff2f4"
+    },
+    {
+      "name": "widen-before-wrap",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: quant_attr4_7fffd121 actual snapshot 6 bytes differ",
+      "mutated_sha256": "2cb6a68fe8673762f04ec82ccd7b493e19e17f22e44c2f542549cf7c1ba5b677"
+    },
+    {
+      "name": "replace-add-by-or",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: quant_attr3_ffffa241 actual snapshot 6 bytes differ",
+      "mutated_sha256": "72ee22c75daeef3b3ef8402cf60c724a013a6ee34a94070d552e0a981e354968"
+    },
+    {
+      "name": "unsigned-word-cache",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: word40_stable_recurrence_00008000 actual read count",
+      "mutated_sha256": "dd1c8129b34c5aa550f1ab0ba3eca0f15e7fdad448afe4cbcd8d58de7f717a8a"
+    },
+    {
+      "name": "eager-capacity-return",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: all_equal_nonplayer_count5 actual read count",
+      "mutated_sha256": "35c062636b0c158b23fe8051801c5ee5ef92d8f1848b379ffd6e4536485e5a83"
+    },
+    {
+      "name": "old-selector0f-doublepair",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: only_qword_dirty_count0 actual snapshot 3 bytes differ",
+      "mutated_sha256": "5cf394094b2f982eae123939271f68277b4930de15eebd8d5adad07f2cc498e0"
+    },
+    {
+      "name": "omit-final-word41",
+      "kind": "compiled-semantic-mutation",
+      "build_exit": 0,
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: all_equal_nonplayer_count0 actual read count",
+      "mutated_sha256": "04383e0d79eac7fd1c851a79c6720540308afda35c32172e7c13795c568cbd97"
+    },
+    {
+      "name": "missing-source_scenarios.json",
+      "kind": "missing-fixture",
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: Required frozen fixture missing: source_scenarios.json"
+    },
+    {
+      "name": "missing-ARITHMETIC_GOLDENS.json",
+      "kind": "missing-fixture",
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: Required frozen fixture missing: ARITHMETIC_GOLDENS.json"
+    },
+    {
+      "name": "missing-NEW_BOUNDARIES.json",
+      "kind": "missing-fixture",
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: Required frozen fixture missing: NEW_BOUNDARIES.json"
+    },
+    {
+      "name": "empty-source-fixtures",
+      "kind": "empty-fixture",
+      "test_exit": 1,
+      "first_failure": "System.IO.InvalidDataException: required frozen scenario count"
+    }
+  ]
+}

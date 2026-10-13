@@ -1,0 +1,15 @@
+{
+  "scope": "NEW managed API only; not original GS abnormal-pointer, exception, concurrency or reentrancy semantics",
+  "required_cases": [
+    "null-npc-invalid-storage-untouched",
+    "short-cache-guard", "long-cache-guard", "short-pairs-guard", "long-pairs-guard",
+    "negative-count-guard", "high-count-guard",
+    "cache-pairs-alias-guard", "cache-count-alias-guard", "pairs-count-alias-guard",
+    "null-pool-on-reached-valid-index", "null-pool-negative-index-allowed", "null-pool-outer-clear-allowed",
+    "source-throw-first-read-unchanged", "source-throw-second-read-unchanged",
+    "source-throw-after-qword-prefix-preserved", "source-throw-after-hp-prefix-preserved",
+    "pool-count-throw-unchanged", "pool-entry-throw-unchanged", "owner-second-read-throw-prefix-preserved",
+    "unaligned-eight-byte-view-normal-domain"
+  ],
+  "excluded": ["source callbacks reentering the caller", "concurrent access", "source callbacks mutating storage during normal-domain execution", "big-endian bridge execution (explicit platform guard; unavailable on this executor)"]
+}

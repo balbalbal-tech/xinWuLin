@@ -1,0 +1,62 @@
+{
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Static ELF/objdump only. No original GS execution/emulation, SDK or production code.",
+  "ranges": [
+    {
+      "path": "asm/slot1.asm",
+      "start": "0x52fc68",
+      "end_exclusive": "0x52ff94",
+      "bytes": 812,
+      "source_sha256": "fc38d79a5e9df199ce350d6098323b837a4633cbb54c9ae20f137475d8b1e720",
+      "asm_sha256": "96cda9b6be24142e695b9af658ee892d06e1edc37a6a1c62b7f3f75a37c9921e"
+    },
+    {
+      "path": "asm/helper531ff6.asm",
+      "start": "0x531ff6",
+      "end_exclusive": "0x532334",
+      "bytes": 830,
+      "source_sha256": "8016b8ae3444b694c9526a2da9871be4dc0a1ed12845fbbbad7cbfec80600378",
+      "asm_sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762"
+    },
+    {
+      "path": "asm/helper53326c.asm",
+      "start": "0x53326c",
+      "end_exclusive": "0x53344a",
+      "bytes": 478,
+      "source_sha256": "037b7d077445fe053e3cc17352d6528d622e137197f747ef3f42acaa268c9050",
+      "asm_sha256": "17c22a0f24fe910d2ec9246574b58e394e0f2a32ffe378b7e3c6cb539fb3f887"
+    },
+    {
+      "path": "asm/attribute_getter.asm",
+      "start": "0x4d483a",
+      "end_exclusive": "0x4d4854",
+      "bytes": 26,
+      "source_sha256": "82885a8e06e02d61f0d929ff2d18eafde4cb5070e638e99f966669fd8a718ef4",
+      "asm_sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc"
+    },
+    {
+      "path": "asm/player_flag.asm",
+      "start": "0x4b9eee",
+      "end_exclusive": "0x4b9f07",
+      "bytes": 25,
+      "source_sha256": "b8ceebe53189398827fd4d21d93fad7faea2d1bc6d2aa5680005a14a716897f8",
+      "asm_sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7"
+    },
+    {
+      "path": "asm/owner_resolver.asm",
+      "start": "0x5ffb94",
+      "end_exclusive": "0x5ffbe0",
+      "bytes": 76,
+      "source_sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29",
+      "asm_sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922"
+    },
+    {
+      "path": "asm/player_pool_resolver.asm",
+      "start": "0x4d4f3c",
+      "end_exclusive": "0x4d4f79",
+      "bytes": 61,
+      "source_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asm_sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472"
+    }
+  ]
+}

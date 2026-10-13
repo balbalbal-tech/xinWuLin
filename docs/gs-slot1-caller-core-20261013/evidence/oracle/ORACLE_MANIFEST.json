@@ -1,0 +1,112 @@
+{
+  "frozen_at_utc": "2026-10-13T17:21:57.655017+00:00",
+  "before_reading_new_slot1_production_source": true,
+  "case_count": 185,
+  "normal_domain_cases": 177,
+  "explicit_test_alias_probes": 8,
+  "file_count": 7,
+  "files": [
+    {
+      "path": "FORMAT.md",
+      "bytes": 3293,
+      "sha256": "a89fed33ce50b366c82d14fa8bb146eb6f86cdc8fdd868741f6541c8c4624096"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 2161,
+      "sha256": "5747188b311d9c14aa1b01cbc3e5aaca3c2f47c38f10fc66acd3287cbdbdc0f6"
+    },
+    {
+      "path": "SAMPLE.json",
+      "bytes": 30719,
+      "sha256": "f252872a27a8be497979f3ff48a43e0851dbdcdf39facd40e8ba638866f872c2"
+    },
+    {
+      "path": "VERIFICATION_RESULT.json",
+      "bytes": 992,
+      "sha256": "e9b45a56e792dac393971cb5749e86753a164aa2a286380dc4c84d11922ccef1"
+    },
+    {
+      "path": "oracle_model.py",
+      "bytes": 17307,
+      "sha256": "a81fe23525d4af57b935e40a852af47da4e5cc36cd75b10f82e945dc6498d5ab"
+    },
+    {
+      "path": "source_scenarios.json",
+      "bytes": 4201893,
+      "sha256": "c0501047f80db41ccc38fd8ca659814b637a7578f108ded0afbf92ff8fc5478f"
+    },
+    {
+      "path": "verify_oracle.py",
+      "bytes": 7088,
+      "sha256": "578d95091767b992b36a6badccf0d24af50c2b6a8a2d88b4c0c42eb604c3133c"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "../CONTRACT.json",
+      "sha256": "0919b07b967f7610dd5a66b3100e7357ef936dcdd7295ecfc99142f3e63b6be5",
+      "bytes": 7638
+    },
+    {
+      "path": "../EVIDENCE.json",
+      "sha256": "222de2c430d6a13cf3184fe0c2a9ffc89b30c36ffe326781db0498ca77bc4791",
+      "bytes": 2383
+    },
+    {
+      "path": "../SOURCE_ANCHORS.json",
+      "sha256": "b707e78fcb60d6e10b6b7040a7ae9f212fff4594fd098b22e480826d5b00910a",
+      "bytes": 8607
+    },
+    {
+      "path": "../DIRECT_CALLS.json",
+      "sha256": "e6a022c7567328929a764f1e141586efa9678affc1dd58c3b9dcc6c41d2e74ae",
+      "bytes": 1865
+    },
+    {
+      "path": "../HELPER531FF6_TABLE.json",
+      "sha256": "261c59937c981fa9f44f1aad581b0cd57c3cc0572fdb096f37de81e2191ec8aa",
+      "bytes": 1499
+    },
+    {
+      "path": "../ARITHMETIC_GOLDENS.json",
+      "sha256": "cbfe2a1919dd10d003728bd23cff3a1b5d8c0b85ed0be138be0db3aee18f3f94",
+      "bytes": 9268
+    },
+    {
+      "path": "../asm/attribute_getter.asm",
+      "sha256": "58e0746a3992da73eba0d5e96a0aadcbf05a1f80b66264c0854e59e393ab1abc",
+      "bytes": 704
+    },
+    {
+      "path": "../asm/helper531ff6.asm",
+      "sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762",
+      "bytes": 12533
+    },
+    {
+      "path": "../asm/helper53326c.asm",
+      "sha256": "17c22a0f24fe910d2ec9246574b58e394e0f2a32ffe378b7e3c6cb539fb3f887",
+      "bytes": 6865
+    },
+    {
+      "path": "../asm/owner_resolver.asm",
+      "sha256": "868d9eea23441a53a3f5b18fc20df935666425b023ebb73ac854da7ddf356922",
+      "bytes": 1501
+    },
+    {
+      "path": "../asm/player_flag.asm",
+      "sha256": "4dcec6d66100e990c4d9c55a10b7c3084affdfee6e04c795ce8558c74e6f50b7",
+      "bytes": 558
+    },
+    {
+      "path": "../asm/player_pool_resolver.asm",
+      "sha256": "b1701bf89a5c23b719ba6e7b65058a628ba81abb8ad775f65242c213f5ffe472",
+      "bytes": 1371
+    },
+    {
+      "path": "../asm/slot1.asm",
+      "sha256": "96cda9b6be24142e695b9af658ee892d06e1edc37a6a1c62b7f3f75a37c9921e",
+      "bytes": 13828
+    }
+  ]
+}

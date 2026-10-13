@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "source_only": true,
+  "original_gs_executed_or_emulated": false,
+  "new_slot1_production_read_or_imported": false,
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "source_ranges": 7,
+  "source_bytes": 2308,
+  "source_instruction_anchors": 84,
+  "source_cases": 185,
+  "normal_domain_injected_source_cases": 177,
+  "explicit_alias_order_probes_not_native_concurrency": 8,
+  "actual_port_event_expectations": 1596,
+  "categories": {
+    "null_npc": 6,
+    "all_equal_owner_and_count": 24,
+    "flag_mask": 1,
+    "owner_pool_signed_bounds": 10,
+    "individual_field_capacity_matrix": 42,
+    "conditional_reread": 12,
+    "full_dword_bits": 8,
+    "qword_full_cache_lower48_wire": 3,
+    "owner_full32_cache_low16_wire": 1,
+    "signed_word_cache_recurrence": 14,
+    "quantization_arithmetic_goldens": 42,
+    "signed_byte_addition_recurrence": 10,
+    "multi_field_capacity": 4,
+    "explicit_cache_order_probe": 8
+  }
+}

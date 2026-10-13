@@ -1,0 +1,71 @@
+{
+  "status": "PASS_LOCAL_ISOLATED_NOT_PUBLISHED",
+  "verified_utc": "2026-10-13T17:30:03.274943+00:00",
+  "sdk_version": "8.0.425",
+  "sdk_source": "existing local SDK only",
+  "original_gs_executed": false,
+  "original_gs_emulated": false,
+  "git_uploaded": false,
+  "library_uploaded": false,
+  "new_test": {
+    "cases": 261,
+    "assertions": 229698,
+    "source_scenarios": 185,
+    "normal_source_scenarios": 177,
+    "source_order_probe_scenarios": 8,
+    "actual_port_events": 1596,
+    "new_boundary_cases": 21,
+    "numeric_goldens": 38,
+    "sampled_magic_arithmetic_inputs": 200000,
+    "all_final_checker_bytes": 448
+  },
+  "regressions": {
+    "ScalarPairAttributeHelpers": {
+      "groups": 11,
+      "helper_calls": 14079507,
+      "assertions": 50094729
+    },
+    "AttributePackets": {
+      "groups": 14,
+      "assertions": 1179894
+    }
+  },
+  "negative_tests": {
+    "compiled_semantic_mutations_rejected": 9,
+    "missing_fixtures_rejected": 3,
+    "empty_fixtures_rejected": 1,
+    "static_witness_mutations_rejected": 4
+  },
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "configuration": "Release",
+    "overflow_checks": true
+  },
+  "offline_restore": {
+    "audited_assets": 6,
+    "package_count": 0,
+    "sources": []
+  },
+  "source_static": {
+    "result": "PASS",
+    "scope": "Static source bytes, complete caller calls/helper table and derived numeric proof/goldens. No production caller tests, original GS execution/emulation or SDK.",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "source_ranges": 7,
+    "source_bytes": 2308,
+    "instruction_anchors": 84,
+    "slot1_direct_calls": 19,
+    "helper_table_entries": 51,
+    "numeric_goldens": 38,
+    "derived_recurrence_grid_checks": 134937
+  },
+  "reused_production_files": 6,
+  "tested_inputs": 9,
+  "production_source_sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3",
+  "scope_limits": [
+    "No production checker-view adapter or CheckerDrain integration",
+    "No live Host/NPC/owner binding",
+    "No network or original GS execution",
+    "No runtime claim for individual native stores or original exception semantics"
+  ]
+}
