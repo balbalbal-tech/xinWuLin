@@ -1,0 +1,1411 @@
+{
+  "schema": "slot9-static-trace-proposals-v1",
+  "origin": "Hand-selected paths from original ELF branches, signed-width operations and helper contract; no production implementation or native execution",
+  "boundary": "Top-level caller boundary trace. owner_resolver denotes the whole external 0x5ffb94 call, including its internal re-check; it is not replaced by a cached first player result. Append/return markers are logical test observations, not new native APIs.",
+  "cases": [
+    {
+      "name": "null_npc_no_reads",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": false,
+        "pending_count": 3,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "return",
+          "reason": "null-npc"
+        }
+      ],
+      "expected": {
+        "pending_count": 3,
+        "cache_word_updates": {},
+        "new_pairs": [],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "full_but_all_signed_equal_no_helper",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 5,
+        "slot9_cache_words": [
+          "0000",
+          "0001",
+          "7fff",
+          "8000",
+          "ffff",
+          "1234",
+          "fffe",
+          "8001",
+          "007f",
+          "ff80"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000001"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00007fff"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "ffff8000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "ffffffff"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00001234"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "197",
+          "return_raw32": "fffffffe"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "198",
+          "return_raw32": "ffff8001"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "199",
+          "return_raw32": "0000007f"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "19a",
+          "return_raw32": "ffffff80"
+        },
+        {
+          "event": "return",
+          "reason": "loop-complete"
+        }
+      ],
+      "expected": {
+        "pending_count": 5,
+        "cache_word_updates": {},
+        "new_pairs": [],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "player_owner_result_null_does_not_gate",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000200"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000200"
+        },
+        {
+          "event": "owner_resolver",
+          "return": "opaque/null; ignored; normal return"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "197",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "198",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "199",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "19a",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "return",
+          "reason": "loop-complete"
+        }
+      ],
+      "expected": {
+        "pending_count": 0,
+        "cache_word_updates": {},
+        "new_pairs": [],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "changed_value_uses_second_read",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000001"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "191",
+          "return_raw32": "00000002"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "72",
+          "value_raw32": "00000002",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "197",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "198",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "199",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "19a",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "return",
+          "reason": "loop-complete"
+        }
+      ],
+      "expected": {
+        "pending_count": 1,
+        "cache_word_updates": {
+          "168": "0002"
+        },
+        "new_pairs": [
+          {
+            "slot": 0,
+            "type": "0072",
+            "value": "0002"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "second_read_matches_old_cache_still_append",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000001"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "191",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "72",
+          "value_raw32": "00000000",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "197",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "198",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "199",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "19a",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "return",
+          "reason": "loop-complete"
+        }
+      ],
+      "expected": {
+        "pending_count": 1,
+        "cache_word_updates": {
+          "168": "0000"
+        },
+        "new_pairs": [
+          {
+            "slot": 0,
+            "type": "0072",
+            "value": "0000"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "getter_upper16_not_truncated_for_compare",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00010000"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "191",
+          "return_raw32": "00020000"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "72",
+          "value_raw32": "00020000",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "197",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "198",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "199",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "19a",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "return",
+          "reason": "loop-complete"
+        }
+      ],
+      "expected": {
+        "pending_count": 1,
+        "cache_word_updates": {
+          "168": "0000"
+        },
+        "new_pairs": [
+          {
+            "slot": 0,
+            "type": "0072",
+            "value": "0000"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "unsigned_ffff_differs_from_signed_cache",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "ffff",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "191",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "72",
+          "value_raw32": "0000ffff",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "197",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "198",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "199",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "19a",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "return",
+          "reason": "loop-complete"
+        }
+      ],
+      "expected": {
+        "pending_count": 1,
+        "cache_word_updates": {
+          "168": "ffff"
+        },
+        "new_pairs": [
+          {
+            "slot": 0,
+            "type": "0072",
+            "value": "ffff"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "full_at_entry_still_double_reads_first_difference",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 5,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000001"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "191",
+          "return_raw32": "00000002"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "72",
+          "value_raw32": "00000002",
+          "return": 0
+        },
+        {
+          "event": "return",
+          "reason": "helper-return-zero"
+        }
+      ],
+      "expected": {
+        "pending_count": 5,
+        "cache_word_updates": {},
+        "new_pairs": [],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "capacity_boundary_keeps_successful_prefix",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 4,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000029"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "192",
+          "return_raw32": "0000002a"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "73",
+          "value_raw32": "0000002a",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000057"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "194",
+          "return_raw32": "00000058"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "75",
+          "value_raw32": "00000058",
+          "return": 0
+        },
+        {
+          "event": "return",
+          "reason": "helper-return-zero"
+        }
+      ],
+      "expected": {
+        "pending_count": 5,
+        "cache_word_updates": {
+          "16a": "002a"
+        },
+        "new_pairs": [
+          {
+            "slot": 4,
+            "type": "0073",
+            "value": "002a"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "ten_changes_first_visit_stops_at_sixth",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000001"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "191",
+          "return_raw32": "00000001"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "72",
+          "value_raw32": "00000001",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000002"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "192",
+          "return_raw32": "00000002"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "73",
+          "value_raw32": "00000002",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000003"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "193",
+          "return_raw32": "00000003"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "74",
+          "value_raw32": "00000003",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000004"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "194",
+          "return_raw32": "00000004"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "75",
+          "value_raw32": "00000004",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "00000005"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "195",
+          "return_raw32": "00000005"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "76",
+          "value_raw32": "00000005",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00000006"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "196",
+          "return_raw32": "00000006"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "77",
+          "value_raw32": "00000006",
+          "return": 0
+        },
+        {
+          "event": "return",
+          "reason": "helper-return-zero"
+        }
+      ],
+      "expected": {
+        "pending_count": 5,
+        "cache_word_updates": {
+          "168": "0001",
+          "16a": "0002",
+          "16c": "0003",
+          "16e": "0004",
+          "170": "0005"
+        },
+        "new_pairs": [
+          {
+            "slot": 0,
+            "type": "0072",
+            "value": "0001"
+          },
+          {
+            "slot": 1,
+            "type": "0073",
+            "value": "0002"
+          },
+          {
+            "slot": 2,
+            "type": "0074",
+            "value": "0003"
+          },
+          {
+            "slot": 3,
+            "type": "0075",
+            "value": "0004"
+          },
+          {
+            "slot": 4,
+            "type": "0076",
+            "value": "0005"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      }
+    },
+    {
+      "name": "next_visit_restarts_zero_after_external_normal_drain",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "0001",
+          "0002",
+          "0003",
+          "0004",
+          "0005",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "00000001"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "00000002"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "00000003"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "00000004"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "00000005"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "00000006"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "196",
+          "return_raw32": "00000006"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "77",
+          "value_raw32": "00000006",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "197",
+          "return_raw32": "00000007"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "197",
+          "return_raw32": "00000007"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "78",
+          "value_raw32": "00000007",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "198",
+          "return_raw32": "00000008"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "198",
+          "return_raw32": "00000008"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "79",
+          "value_raw32": "00000008",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "199",
+          "return_raw32": "00000009"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "199",
+          "return_raw32": "00000009"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "7a",
+          "value_raw32": "00000009",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "19a",
+          "return_raw32": "0000000a"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "19a",
+          "return_raw32": "0000000a"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "7b",
+          "value_raw32": "0000000a",
+          "return": 1
+        },
+        {
+          "event": "return",
+          "reason": "loop-complete"
+        }
+      ],
+      "expected": {
+        "pending_count": 5,
+        "cache_word_updates": {
+          "172": "0006",
+          "174": "0007",
+          "176": "0008",
+          "178": "0009",
+          "17a": "000a"
+        },
+        "new_pairs": [
+          {
+            "slot": 0,
+            "type": "0077",
+            "value": "0006"
+          },
+          {
+            "slot": 1,
+            "type": "0078",
+            "value": "0007"
+          },
+          {
+            "slot": 2,
+            "type": "0079",
+            "value": "0008"
+          },
+          {
+            "slot": 3,
+            "type": "007a",
+            "value": "0009"
+          },
+          {
+            "slot": 4,
+            "type": "007b",
+            "value": "000a"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      },
+      "precondition_note": "Previous five pending entries have been normally drained by CheckerDrain; stale physical pair bytes are retained. This fixture starts a new slot9 call, not an internal continuation."
+    },
+    {
+      "name": "persistent_unsigned_high_values_can_starve_tail",
+      "initial": {
+        "checker_fill": "a5",
+        "npc_present": true,
+        "pending_count": 0,
+        "slot9_cache_words": [
+          "ffff",
+          "ffff",
+          "ffff",
+          "ffff",
+          "ffff",
+          "0000",
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "player_mask": "00000000"
+      },
+      "trace": [
+        {
+          "event": "player_mask",
+          "return_raw32": "00000000"
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "191",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "191",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "72",
+          "value_raw32": "0000ffff",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "192",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "192",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "73",
+          "value_raw32": "0000ffff",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "193",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "193",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "74",
+          "value_raw32": "0000ffff",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "194",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "194",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "75",
+          "value_raw32": "0000ffff",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "195",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "195",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "76",
+          "value_raw32": "0000ffff",
+          "return": 1
+        },
+        {
+          "event": "getter",
+          "stage": "compare",
+          "index": "196",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "getter",
+          "stage": "append-reread",
+          "index": "196",
+          "return_raw32": "0000ffff"
+        },
+        {
+          "event": "append5330c8",
+          "selector": "77",
+          "value_raw32": "0000ffff",
+          "return": 0
+        },
+        {
+          "event": "return",
+          "reason": "helper-return-zero"
+        }
+      ],
+      "expected": {
+        "pending_count": 5,
+        "cache_word_updates": {
+          "168": "ffff",
+          "16a": "ffff",
+          "16c": "ffff",
+          "16e": "ffff",
+          "170": "ffff"
+        },
+        "new_pairs": [
+          {
+            "slot": 0,
+            "type": "0072",
+            "value": "ffff"
+          },
+          {
+            "slot": 1,
+            "type": "0073",
+            "value": "ffff"
+          },
+          {
+            "slot": 2,
+            "type": "0074",
+            "value": "ffff"
+          },
+          {
+            "slot": 3,
+            "type": "0075",
+            "value": "ffff"
+          },
+          {
+            "slot": 4,
+            "type": "0076",
+            "value": "ffff"
+          }
+        ],
+        "other_checker_bytes": "unchanged",
+        "return_contract": "void; reason is oracle diagnostic, not native return value"
+      },
+      "repeat_note": "After an external normal drain resets only count, this same initial slot9 cache state recurs. Repeating this exact trace is valid; index6..9 remain unread, and index5 never commits. No fairness/progress claim is justified."
+    }
+  ]
+}

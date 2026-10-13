@@ -1,0 +1,81 @@
+{
+  "result": "PASS",
+  "verified_utc": "2026-10-13T17:01:56.071921+00:00",
+  "build": {
+    "sdk": "8.0.425",
+    "configuration": "Release",
+    "checked_arithmetic": true,
+    "warnings": 0,
+    "errors": 0,
+    "restore_sources": {},
+    "package_dependencies": 0,
+    "assets_projects": 4,
+    "build_no_restore": true
+  },
+  "tests": {
+    "result": "PASS",
+    "cases": 3329,
+    "assertions": 1778332,
+    "oracleCases": 12,
+    "scope": "Isolated managed slot9 caller, unchanged Indexed helper and test-only CheckerDrain composition; original GS never executed or emulated; no Host, model, packet or socket integration."
+  },
+  "coverage": {
+    "source_trace_cases": 12,
+    "width_capacity_matrix": 3300,
+    "owner_boundary_cases": 3,
+    "new_guard_boundary_samples": 7,
+    "new_exception_cases": 5,
+    "real_checker_drain_compositions": 2
+  },
+  "negative_tests": {
+    "missing_or_altered_fixture": 2,
+    "rejected_semantic_mutations": 7,
+    "rejected_static_evidence_mutations": 5,
+    "production_restored_and_full_retest": true
+  },
+  "source_verification": {
+    "result": "PASS",
+    "static_only": true,
+    "native_execution_or_emulation": false,
+    "functions": 5,
+    "bytes": 602,
+    "instructions": 170,
+    "semantic_witnesses": 33,
+    "caller_direct_calls": 5,
+    "mapping_rows": 10,
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "pinned_artifacts": 8,
+    "independent_trace_cases": 12
+  },
+  "dependency_copies": [
+    {
+      "bytes": 865,
+      "sha256": "3c409985e54c32310e57a375982e3b5ca0d32fab890d9a06621db70e9be3a727",
+      "original_file": "server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj"
+    },
+    {
+      "bytes": 4756,
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+      "original_file": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs"
+    },
+    {
+      "bytes": 894,
+      "sha256": "aeeb5f1334a1a297dd550433ad0cb29b3f725ee6f5a80c75434db26897176c58",
+      "original_file": "server/GS/CheckerDrain/GsFoundation.CheckerDrain.csproj"
+    },
+    {
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+      "original_file": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs"
+    }
+  ],
+  "limitations": [
+    "Original GS never executed or emulated",
+    "Default global snapshot only; runtime changes unimplemented",
+    "NPC/owner/pool are external synchronous read ports, not recovered Host model",
+    "Test no-op slots are not recovered production callers",
+    "No socket/packet/client integration, no delivery guarantee",
+    "No original native invalid-state/fault/exception equivalence",
+    "Not uploaded or published"
+  ]
+}

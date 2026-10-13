@@ -1,0 +1,109 @@
+{
+  "schema": "gs-slot9-caller-core-v1",
+  "status": "Implemented isolated default-globals normal-domain caller; no Host integration",
+  "entry": "0x5317d4",
+  "range_end_exclusive": "0x5318cd",
+  "return": "void; no native success status or invented return diagnostic",
+  "prolog": [
+    "null NPC returns before checker read",
+    "ReadPlayerMask4b9eee once",
+    "if nonzero, execute entire ResolveOwner5ffb94 once; discard opaque result and continue even if null"
+  ],
+  "loop": {
+    "initial_index": 0,
+    "default_exclusive_limit": 10,
+    "cache": "signextend16(checker[0x168+2*i]) to raw32",
+    "getter_compare_index": "0x191+i",
+    "compare": "full32 equality; no low16 truncation",
+    "on_equal": "i++",
+    "on_different": [
+      "read same getter again, with a fresh call",
+      "Append5330c8DefaultGlobals(0x72+i, second raw32, checker)",
+      "helper return0 => normal caller return; retain earlier successful mutations",
+      "otherwise i++"
+    ]
+  },
+  "source_globals": {
+    "0x1e955b4": "0x191 getter base",
+    "0x1e955b8": "0x72 selector base",
+    "0x1e955bc": "10 exclusive caller limit",
+    "0x1e955a8": "0x72 helper base",
+    "0x1e955ac": "10 inclusive helper limit"
+  },
+  "snapshot_boundary": "Original ELF initial values only; native code re-reads globals and no immutability proof exists",
+  "required_ports": [
+    "ReadPlayerMask4b9eee(): uint",
+    "ResolveOwner5ffb94(): object? (whole original call; ignored opaque result)",
+    "ReadAttribute4d483a(int signedAttributeIndex): uint (one fresh DWORD read per invocation)"
+  ],
+  "reuse_helper": "Existing Recovered_Append5330c8DefaultGlobals; never replace with arbitrary injected append-success flag",
+  "state": "Same caller-owned 0x1c0 checker as indexed core/CheckerDrain; count0..5; serial, nonreentrant, no external checker writes",
+  "new_guards": "Null NPC returns before any view/count guard. Non-null NPC: exact448 length and unsigned raw count0..5 guards throw before external boundaries; invalid native behavior is not claimed.",
+  "does_not_do": [
+    "slot advance",
+    "count reset",
+    "packet construction",
+    "network send",
+    "internal cursor",
+    "auto retry",
+    "Host mapping",
+    "snapshot all attributes",
+    "fairness/starvation fix"
+  ],
+  "composition": "Slot9 normal return, including helper capacity rejection, permits CheckerDrain advance9->0/self drain/normal count-only clear; later slot9 visit restarts index0",
+  "important_non_guarantee": "Persistent getter values outside signed16 representable range can repeatedly mismatch their low16 cache and starve later items",
+  "trace_fixtures": 12,
+  "production_implemented": true,
+  "sdk_run": true,
+  "native_executed_or_emulated": false,
+  "uploaded": false,
+  "api": "void Recovered_Slot9AttributeCaller.Recovered_Check5317d4DefaultGlobals(Span<byte> checker, IExternalSlot9NpcReadPort? npc)",
+  "dependencies": [
+    {
+      "role": "production dependency",
+      "path": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+      "scope": "unchanged dependency, not part of overlay submission"
+    },
+    {
+      "role": "test-only composition dependency",
+      "path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+      "scope": "unchanged dependency, not part of overlay submission"
+    }
+  ],
+  "pinned_artifacts": [
+    {
+      "path": "server/GS/Slot9AttributeCaller/GsFoundation.Slot9AttributeCaller.csproj",
+      "sha256": "dea9cf130ed309a305ba73293263e1c5fb6271639231e92af4f8e8314c596dcf"
+    },
+    {
+      "path": "server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+      "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/FORMAT.md",
+      "sha256": "5b1f54bda1cad51e0c8ea148c3c41f11a9a35bc20d13a188e78c4f12c5ae90d0"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/GsSlot9AttributeCaller.csproj",
+      "sha256": "c9e3ab5b699ba15ab30d9b699c4378e2b8603b3c463a72c3f3963df5c67d8dc1"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/INDEX_MAP.tsv",
+      "sha256": "7ae84561bd489f2f58677708c4f7ceced831f71b7889f66249c98570e0c89c71"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/Program.cs",
+      "sha256": "62e168e988df3dd98343eb24a03732a89ec51c535bb4a968752cab747adc1c67"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/TRACE_SCENARIOS.json",
+      "sha256": "01d819cbda709f46f4a27319f1903d2cf06d76c38355c2fa31aa3254ecb3af9d"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/build_trace_fixtures.py",
+      "sha256": "a9fb580d27c3be78051630db55e3402378b73ba62e9fb2d4515e819ab7b06d4e"
+    }
+  ]
+}
