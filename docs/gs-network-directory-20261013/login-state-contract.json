@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repo": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "original_sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "layer": "application_state_machine",
+  "function": "0x486894",
+  "connection_record_stride": 136,
+  "state_offset": 96,
+  "state_reader": "0x49bb9c",
+  "state_writer": "0x49bc2c",
+  "jump_table": "0x135b098",
+  "states": [
+    {
+      "value": 0,
+      "target": "0x486fb2",
+      "purpose": "role_login",
+      "request_opcode": "0x21",
+      "application_bytes": 97,
+      "handler": "0x4880e0"
+    },
+    {
+      "value": 1,
+      "target": "0x486ba1",
+      "purpose": "optional_challenge",
+      "opcodes": [
+        "0x5d",
+        "0x5e"
+      ],
+      "handler": "0x488522",
+      "status": "partial_verified"
+    },
+    {
+      "value": 2,
+      "target": "0x486c18",
+      "purpose": "wait_client_sync_ready",
+      "request_opcode": "0x22",
+      "application_bytes": 1,
+      "handler": "0x4880b4"
+    },
+    {
+      "value": 3,
+      "target": "0x486a9a",
+      "purpose": "active_player_business",
+      "dispatcher_chain": [
+        "0x674fc0",
+        "0x64863a",
+        "0x663a7a"
+      ]
+    },
+    {
+      "value": 4,
+      "target": "0x4874a8",
+      "purpose": "no_op_return",
+      "status": "business_name_unknown"
+    }
+  ],
+  "standard_sequence": [
+    {
+      "step": 1,
+      "action": "C2S0x21 login 97 bytes; match opaque16 identity to detached player",
+      "evidence": [
+        "0x48811f..0x488124",
+        "0x67b924",
+        "0x6487b8"
+      ]
+    },
+    {
+      "step": 2,
+      "action": "server DB-load loop steps0..11; character state messages are emitted during load; no client page roundtrip in this loop",
+      "evidence": [
+        "0x487224",
+        "0x4889ec",
+        "0x674478",
+        "0x51ed2c"
+      ]
+    },
+    {
+      "step": 3,
+      "action": "state=2; flush initial sync",
+      "evidence": [
+        "0x488b27",
+        "0x488b38"
+      ]
+    },
+    {
+      "step": 4,
+      "action": "when optional challenge not required, send S2C0x21 len1 SyncEnd; flush",
+      "evidence": [
+        "0x48730a",
+        "0x488c04",
+        "0x488c23..0x488c2d",
+        "0x488cee"
+      ]
+    },
+    {
+      "step": 5,
+      "action": "client sends C2S0x22 len1; state2 handler accepts opcode",
+      "evidence": [
+        "0x4880d3..0x4880db"
+      ]
+    },
+    {
+      "step": 6,
+      "action": "state=3; update keepalive; invoke enter-world/player-start chain",
+      "evidence": [
+        "0x486c81",
+        "0x486c98",
+        "0x486cd3:call0x6745d6"
+      ]
+    },
+    {
+      "step": 7,
+      "action": "send S2C0x78 len1 after enter-world chain and backend notifications",
+      "evidence": [
+        "0x486f0e",
+        "0x486f1c..0x486f26"
+      ],
+      "semantic_name": "unknown"
+    }
+  ],
+  "important_exceptions": [
+    {
+      "description": "special fixed identity prefix checks at message+1 DWORD9,+5 WORD14,+7 WORD9,+9 BYTE14 select state3 directly; do not reproduce this special bypass as normal login",
+      "evidence": "0x4871a0..0x487205"
+    },
+    {
+      "description": "alternate existing-player/login path calls0x674dcc, flushes, sends S2C0x21 directly and setsstate2",
+      "evidence": "0x4870b6..0x487196"
+    },
+    {
+      "description": "optional challenge may setstate1 and emit S2C0x8a len10; future UI/security behavior unknown",
+      "evidence": "0x48729b..0x4872ee/0x488660"
+    }
+  ],
+  "unknowns": [
+    "native client handling and exact meaning of S2C0x78",
+    "whether all map changes use the login Ready barrier",
+    "identity and challenge semantics",
+    "relationship to jian2Code42/44/45; versions not established compatible"
+  ]
+}

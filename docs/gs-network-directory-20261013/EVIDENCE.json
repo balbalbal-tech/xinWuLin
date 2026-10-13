@@ -1,0 +1,467 @@
+{
+  "source": {
+    "repo": "balbalbal-tech/gs",
+    "ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "original_sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "ranges": [
+    {
+      "start": "0x663124",
+      "end": "0x663a6f",
+      "code_sha256": "36e5f8598f7be341d3aab00e6c102e8b722fd1b954d5719a3e14905e69f0e721",
+      "disassembly": "asm/663124.asm"
+    },
+    {
+      "start": "0x663bd4",
+      "end": "0x663d07",
+      "code_sha256": "709343ac20e834977bfdfd335ca9967a5e226e6ab44810b569eb8c456f6defb9",
+      "disassembly": "asm/663bd4.asm"
+    },
+    {
+      "start": "0x663d08",
+      "end": "0x663dce",
+      "code_sha256": "a3e6f5e00873ad9118a93a3d537f87d21f820a4d6f0987cd7cd06774505b26af",
+      "disassembly": "asm/663d08.asm"
+    },
+    {
+      "start": "0x663dce",
+      "end": "0x663e8e",
+      "code_sha256": "12f2b8ad42c034af13a6db9da14847bc43c5846f86f3757413f2a9ea14067ce1",
+      "disassembly": "asm/663dce.asm"
+    },
+    {
+      "start": "0x6648f8",
+      "end": "0x66813f",
+      "code_sha256": "e94d9327ba163dfeeaf6a71d9352c5dadb80bed3656c57ab15560718e7adf374",
+      "disassembly": "asm/6648f8.asm"
+    },
+    {
+      "start": "0x668140",
+      "end": "0x6681d8",
+      "code_sha256": "b953a9d1adf5bf6b8ad5845462ee1871de699174c77a3ce6e587c6ecd22fd664",
+      "disassembly": "asm/668140.asm"
+    },
+    {
+      "start": "0x6681d8",
+      "end": "0x6682d0",
+      "code_sha256": "72022c5c51c616ac7e075e305f465659184722b88f5958879684d3ee7a7bc2db",
+      "disassembly": "asm/6681d8.asm"
+    },
+    {
+      "start": "0x6682d0",
+      "end": "0x668a2a",
+      "code_sha256": "c9805da753839bb9f4728afbfb226b294d389e466beb62701e6901899d09aae4",
+      "disassembly": "asm/6682d0.asm"
+    },
+    {
+      "start": "0x668b88",
+      "end": "0x668da4",
+      "code_sha256": "9391a65ac120a34f47608a3e0a44741a1883c5d48518a5f2ef4472eb77544a59",
+      "disassembly": "asm/668b88.asm"
+    },
+    {
+      "start": "0x668a2a",
+      "end": "0x668b88",
+      "code_sha256": "228873cbe1bce691c865e4a439aa487df0c1156ee2f231334f8490e395906f68",
+      "disassembly": "asm/668a2a.asm"
+    },
+    {
+      "start": "0x668da4",
+      "end": "0x669114",
+      "code_sha256": "ad32cc6a39f5ab6f01ae163b66398242ac378767c35c38e5eb12e9399f99f20f",
+      "disassembly": "asm/668da4.asm"
+    },
+    {
+      "start": "0x669582",
+      "end": "0x6695dd",
+      "code_sha256": "c7ab722a38964e7a532dbf60d4045157c2a227dabe494f82b83f95a86d8ddc6d",
+      "disassembly": "asm/669582.asm"
+    },
+    {
+      "start": "0x669114",
+      "end": "0x6691a4",
+      "code_sha256": "4644b77ec3b4183e450e81207e478ed58daa167eb897850c2287994f925958f8",
+      "disassembly": "asm/669114.asm"
+    },
+    {
+      "start": "0x6691a4",
+      "end": "0x669239",
+      "code_sha256": "4c0c91b4355e7b5e67559ab6b63f20696bc5613ddd1928e9ae0037d276942440",
+      "disassembly": "asm/6691a4.asm"
+    },
+    {
+      "start": "0x66923a",
+      "end": "0x6692cd",
+      "code_sha256": "67bc71beebc2962ed5a841763ec8cd21dc842e21271c676b19d572cd8b372262",
+      "disassembly": "asm/66923a.asm"
+    },
+    {
+      "start": "0x6694ca",
+      "end": "0x669520",
+      "code_sha256": "9707fae41a6eeaaca2c85cd5929a5050d32eba55a55091b7b5d6a5750f30345a",
+      "disassembly": "asm/6694ca.asm"
+    },
+    {
+      "start": "0x669520",
+      "end": "0x669582",
+      "code_sha256": "2cc90060f3ac3835d0481c790f82159f0fd1bdfe56865fbd1dce881299160c52",
+      "disassembly": "asm/669520.asm"
+    },
+    {
+      "start": "0x6696be",
+      "end": "0x669716",
+      "code_sha256": "d494a04bb997732f00263f17c25b4f718e12b25efc9766f68570ef62ae80b35f",
+      "disassembly": "asm/6696be.asm"
+    },
+    {
+      "start": "0x669716",
+      "end": "0x66976e",
+      "code_sha256": "d166b49f43ec93a48253e38d1cddb4229ac18ff9f3c41ce9faceb14565e50eda",
+      "disassembly": "asm/669716.asm"
+    },
+    {
+      "start": "0x66976e",
+      "end": "0x6697c6",
+      "code_sha256": "459947e51bc10ea971e9aed3a337c18e133443c0deb324376b8b16371409d62b",
+      "disassembly": "asm/66976e.asm"
+    },
+    {
+      "start": "0x6697c6",
+      "end": "0x66981e",
+      "code_sha256": "b12ad59b3dfd76ee3a9102809b8f99b69ef640c2322b1ece4d6dc729c5c71087",
+      "disassembly": "asm/6697c6.asm"
+    },
+    {
+      "start": "0x66981e",
+      "end": "0x669876",
+      "code_sha256": "ccacb806055da7bc4105102921089bef540fb855c891b12e2dc433b6270e0175",
+      "disassembly": "asm/66981e.asm"
+    },
+    {
+      "start": "0x669876",
+      "end": "0x6698ce",
+      "code_sha256": "3e8a29daf163498bcf115e233799ba9a0d68659d9c82fc6d42849aa31969db9c",
+      "disassembly": "asm/669876.asm"
+    },
+    {
+      "start": "0x669ca4",
+      "end": "0x669e21",
+      "code_sha256": "db6c63cf83aba589e5543c8d08ec6c85ba6f5a2f5433d522bb20e9673ddd2bd4",
+      "disassembly": "asm/669ca4.asm"
+    },
+    {
+      "start": "0x6698ce",
+      "end": "0x66999d",
+      "code_sha256": "1b5764e17e1617da0a396c716b795682f1d44ec6b6c52c039e70889b6e9e1c0a",
+      "disassembly": "asm/6698ce.asm"
+    },
+    {
+      "start": "0x66999e",
+      "end": "0x669ca4",
+      "code_sha256": "d398966e15361f73dd29b7c63b2b183118692006c8d9463a22c8ae0e18a059eb",
+      "disassembly": "asm/66999e.asm"
+    },
+    {
+      "start": "0x669e22",
+      "end": "0x669e8f",
+      "code_sha256": "e35ffb74a19a87cc606ca5e7fa621e44ad550c61155bb98d7b67096982fca0e9",
+      "disassembly": "asm/669e22.asm"
+    },
+    {
+      "start": "0x669e90",
+      "end": "0x669efd",
+      "code_sha256": "2e00e94186836e9c85d9ac00abcce7c2ddeb1992db6c4277b6230553581053e1",
+      "disassembly": "asm/669e90.asm"
+    },
+    {
+      "start": "0x669efe",
+      "end": "0x669f4e",
+      "code_sha256": "e19ee432c1aa948467eaee8f2cefda5d3a27ad5ba55f8ae6f3c65b241432871f",
+      "disassembly": "asm/669efe.asm"
+    },
+    {
+      "start": "0x669f4e",
+      "end": "0x669fde",
+      "code_sha256": "bb438c4135361eae222e59f981ae7dd9c55e422902a31f0babe91367523a5a7c",
+      "disassembly": "asm/669f4e.asm"
+    },
+    {
+      "start": "0x669fde",
+      "end": "0x66a013",
+      "code_sha256": "fa1f88ddd7de921bf9a550906faf1d5d65cb85c374c103e31e6b969dc81a0b0c",
+      "disassembly": "asm/669fde.asm"
+    },
+    {
+      "start": "0x66a014",
+      "end": "0x66a0af",
+      "code_sha256": "35aea310b3f82eace0167a85674ea157c1d362c05f2e739bc270e5e3c8da7fd1",
+      "disassembly": "asm/66a014.asm"
+    },
+    {
+      "start": "0x66a0b0",
+      "end": "0x66a0f1",
+      "code_sha256": "1420358869154595c897a8d91a0ce7123496173b29422decf8c577d7b227af0d",
+      "disassembly": "asm/66a0b0.asm"
+    },
+    {
+      "start": "0x66a0f2",
+      "end": "0x66a12b",
+      "code_sha256": "4177993ac9f6541de8e72fd0b35460b0a5df8e6fff733e9f31249b16b6a951d2",
+      "disassembly": "asm/66a0f2.asm"
+    },
+    {
+      "start": "0x66a12c",
+      "end": "0x66a185",
+      "code_sha256": "11a3cd56b79ea9ac6110f86c74d870864235628ea02456dae1ec7fcdf82cca90",
+      "disassembly": "asm/66a12c.asm"
+    },
+    {
+      "start": "0x66a186",
+      "end": "0x66a1e9",
+      "code_sha256": "3c4523b2b30ce9e2ae34a90fb11aeddb176112c3acd8549f6033365a7896ffab",
+      "disassembly": "asm/66a186.asm"
+    },
+    {
+      "start": "0x66a1ea",
+      "end": "0x66a230",
+      "code_sha256": "c002f7db63cdd222e2fb9752f7cf5f6f10dff0e94950669cc7955bb4ab870ad8",
+      "disassembly": "asm/66a1ea.asm"
+    },
+    {
+      "start": "0x66a230",
+      "end": "0x66a263",
+      "code_sha256": "f96f152c1b29236ee20cd49bd2ff3bdc875214ab21542536b5676129c9217075",
+      "disassembly": "asm/66a230.asm"
+    },
+    {
+      "start": "0x66a298",
+      "end": "0x66a327",
+      "code_sha256": "bbb00b165a99a4cdcdeb9c31605b7de4e48e5420be8bd2896b46001b3f70daf0",
+      "disassembly": "asm/66a298.asm"
+    },
+    {
+      "start": "0x66a3c6",
+      "end": "0x66a433",
+      "code_sha256": "5c81e1a00c9a2f84b9ac701ef0d506a359e4769eed24300c07c1b39d8d3f1444",
+      "disassembly": "asm/66a3c6.asm"
+    },
+    {
+      "start": "0x66a434",
+      "end": "0x66a4b0",
+      "code_sha256": "29a1eed9248792bdf9f4faaf03c7398114d53cacd31f8721f00d8d2df9a087cd",
+      "disassembly": "asm/66a434.asm"
+    },
+    {
+      "start": "0x66a4b0",
+      "end": "0x66a552",
+      "code_sha256": "303022082c10664aa446185f3619ce9a554abebd83de8a0e783b48a8f7b2fb11",
+      "disassembly": "asm/66a4b0.asm"
+    },
+    {
+      "start": "0x66a552",
+      "end": "0x66a5f3",
+      "code_sha256": "c2be8748b082ca18cd2b23772a2655331ffd7f3cc2b45b0acceb1403553532f4",
+      "disassembly": "asm/66a552.asm"
+    },
+    {
+      "start": "0x66a328",
+      "end": "0x66a3c6",
+      "code_sha256": "fa58cb8ca18662aa87f57bf72c310d9c2cea598ab0519764c98ccf41259f3d26",
+      "disassembly": "asm/66a328.asm"
+    },
+    {
+      "start": "0x6695de",
+      "end": "0x6696bd",
+      "code_sha256": "f2b43658f46904084a6ec62013fce8e2cb8194633e912aa8d31e190edb62b39a",
+      "disassembly": "asm/6695de.asm"
+    },
+    {
+      "start": "0x66a5f4",
+      "end": "0x66a6ed",
+      "code_sha256": "28fc878ef0c504e1647cd1dcfecbaa4ecb63591094e4b688f6eb342b6e5627c6",
+      "disassembly": "asm/66a5f4.asm"
+    },
+    {
+      "start": "0x66a6ee",
+      "end": "0x66aaa6",
+      "code_sha256": "8530e51cc03523fa5ff86b43691a921c01cccff896f99ec914fdcf9c36acef3f",
+      "disassembly": "asm/66a6ee.asm"
+    },
+    {
+      "start": "0x66aaa6",
+      "end": "0x66ad3c",
+      "code_sha256": "1bce489cf27acfe3fcda17e466b92d4da4343d9e1de1dd73ddf124967bcad00e",
+      "disassembly": "asm/66aaa6.asm"
+    },
+    {
+      "start": "0x663e8e",
+      "end": "0x6648f8",
+      "code_sha256": "f4f5d9fac61135325833835d5d189ac8caf951e714c9ef6f7444faf14d4e5c06",
+      "disassembly": "asm/663e8e.asm"
+    },
+    {
+      "start": "0x66b164",
+      "end": "0x66b57a",
+      "code_sha256": "e62246ddc2d9e311e9eea39ea5090e3f88720937602a977589811a7cf038f080",
+      "disassembly": "asm/66b164.asm"
+    },
+    {
+      "start": "0x66b57a",
+      "end": "0x66b711",
+      "code_sha256": "93d69484adf3b157ca49631c5bc5acba4c84be0fee63d95830cfc8ce1596d0e1",
+      "disassembly": "asm/66b57a.asm"
+    },
+    {
+      "start": "0x66b712",
+      "end": "0x66b778",
+      "code_sha256": "1f55e685862b9f316e3aa249e17165940704f34a2b7b3980767eac365853e1b5",
+      "disassembly": "asm/66b712.asm"
+    },
+    {
+      "start": "0x66b778",
+      "end": "0x66b7de",
+      "code_sha256": "dcf0570044a85540c01fffd81fec0924f235ec7aca00f5daf8f19ac484b6739a",
+      "disassembly": "asm/66b778.asm"
+    },
+    {
+      "start": "0x66ad3c",
+      "end": "0x66b0bc",
+      "code_sha256": "ad1dc3f7f15cbea36682276a3fb85cc23b4830b3428af7badfe7b842a96a4f8c",
+      "disassembly": "asm/66ad3c.asm"
+    },
+    {
+      "start": "0x66b0bc",
+      "end": "0x66b164",
+      "code_sha256": "473f491d74e564870fd6af4401efa981924304d6991e837ccec4d8067395ae11",
+      "disassembly": "asm/66b0bc.asm"
+    },
+    {
+      "start": "0x66b948",
+      "end": "0x66b9d1",
+      "code_sha256": "9c7d998bcf5b84b67a266773926ae36f93877277de077fd0ed38b76baed4ea36",
+      "disassembly": "asm/66b948.asm"
+    },
+    {
+      "start": "0x66b8aa",
+      "end": "0x66b948",
+      "code_sha256": "464045b50ec23c409fe8134f1bd22bd2aade981bc692928a45e62790eb885407",
+      "disassembly": "asm/66b8aa.asm"
+    },
+    {
+      "start": "0x66b7de",
+      "end": "0x66b844",
+      "code_sha256": "e4d30cf6c5b85155b98ceaeabba9c292783f165dda20025c514dac2ec3f26301",
+      "disassembly": "asm/66b7de.asm"
+    },
+    {
+      "start": "0x66b844",
+      "end": "0x66b8aa",
+      "code_sha256": "5eefeb0e95a060077a1c1d44303d91e16a781356d66acdc2f66962317b166e5e",
+      "disassembly": "asm/66b844.asm"
+    },
+    {
+      "start": "0x66c018",
+      "end": "0x66c09c",
+      "code_sha256": "2a6b2fc7f4e13e2aa2acfcc4bb9c3f0a530897fbdbe0f471dba601fc431dcd6a",
+      "disassembly": "asm/66c018.asm"
+    },
+    {
+      "start": "0x6692ce",
+      "end": "0x6694ca",
+      "code_sha256": "27b89b96bc8886da5d3a9b320fb6c9f517b5ebbc7ee42f6ded4ffbcf39d658ff",
+      "disassembly": "asm/6692ce.asm"
+    },
+    {
+      "start": "0x66bd94",
+      "end": "0x66be72",
+      "code_sha256": "b6ba07f7928286759388c55458fca1c3d28302125d2495ef680daa0b1960382d",
+      "disassembly": "asm/66bd94.asm"
+    },
+    {
+      "start": "0x66be72",
+      "end": "0x66bf75",
+      "code_sha256": "04ba78b5cdd5cdd9dc19f8eee7b64a5ec8f46766311a1a5aae3876a3991c9e50",
+      "disassembly": "asm/66be72.asm"
+    },
+    {
+      "start": "0x66bf76",
+      "end": "0x66c017",
+      "code_sha256": "e87eb86a4a60865996baa66eb4d35536d05a66991c7bf6dea0cbd32750970dd6",
+      "disassembly": "asm/66bf76.asm"
+    },
+    {
+      "start": "0x66c09c",
+      "end": "0x66c106",
+      "code_sha256": "59c3ab82af2441fe9e98c6b5544302c3df0025ee55723aba3f5739cd5bef2446",
+      "disassembly": "asm/66c09c.asm"
+    },
+    {
+      "start": "0x66b9d2",
+      "end": "0x66bd94",
+      "code_sha256": "7267f0b612115ce67e1bcd58c2905ea28baed2a06e27857f66e11e7962130f22",
+      "disassembly": "asm/66b9d2.asm"
+    },
+    {
+      "start": "0x66a264",
+      "end": "0x66a297",
+      "code_sha256": "102a390098db40d73ee88df80984b7abf619fb6f7bdad507bb85c39d5498e8d6",
+      "disassembly": "asm/66a264.asm"
+    },
+    {
+      "start": "0x66c106",
+      "end": "0x66c28c",
+      "code_sha256": "2a41dff9246e6c9b4a5f7a7c58951d0ce26ba8159b04b75d84e765e93874828e",
+      "disassembly": "asm/66c106.asm"
+    },
+    {
+      "start": "0x66c28c",
+      "end": "0x66c426",
+      "code_sha256": "79323633e4e5640af1f61c42f2426c25db83f50b39b26d861b9cc7b7e596d672",
+      "disassembly": "asm/66c28c.asm"
+    },
+    {
+      "start": "0x66c426",
+      "end": "0x66c5be",
+      "code_sha256": "464a9a951b73fe054e4bb93b9c43a65a49a7bf0c7fb71298af2242ac118b1c7e",
+      "disassembly": "asm/66c426.asm"
+    },
+    {
+      "start": "0x66c5be",
+      "end": "0x66c6c3",
+      "code_sha256": "1ae82baa6423f5a925a4e34cfa1178d18518dcf46f86649ef5117371a662e35f",
+      "disassembly": "asm/66c5be.asm"
+    },
+    {
+      "start": "0x66c6c4",
+      "end": "0x66c79b",
+      "code_sha256": "a1746551518d0da5a40a5b59c311149ac04a43c4b798c3de221fd6f8ea81e988",
+      "disassembly": "asm/66c6c4.asm"
+    }
+  ],
+  "byte_witnesses": {
+    "0x67b852": "807def737706807def1f771b",
+    "0x67b88a": "8b049083f8ff7514488b45d04883c001",
+    "0x67b89a": "0fb70083c001668945ec",
+    "0x48691b": "e8b60b0000",
+    "0x4874fc": "807dbf6f770a",
+    "0x4880d3": "0fb6003c220f94c00fb6",
+    "0x488c04": "c645f721",
+    "0x488c23": "ba01000000",
+    "0x486c77": "ba03000000",
+    "0x486f0e": "c645af78",
+    "0x486f1c": "ba01000000"
+  },
+  "data_tables": [
+    {
+      "address": "0x1e98620",
+      "size": 340,
+      "sha256": "8c1fa440845e02ca312c8fc49a5f71773c287546c907f4bd676b0cd67479492f"
+    },
+    {
+      "address": "0x135b098",
+      "size": 40,
+      "sha256": "1883300ef6332f023eef641dfeb74567060bf9c4cc566de63eb5ef3a564e0059"
+    }
+  ]
+}
