@@ -1,0 +1,462 @@
+{
+  "scope": "Static recovered GS S2C property/life dispatch. No runtime implementation or GS execution. Hex-valued strings are hexadecimal; bare integers are decimal.",
+  "source_elf": "SO2GameSvrD.unpacked.elf (provided explicitly with --elf; not bundled)",
+  "source_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "checker": {
+    "at_player_offset": "0x5cf0",
+    "owner_pointer_offset": "0x1a0",
+    "slot_offset": "0xa0",
+    "pending_pairs_offset": "0x1a8",
+    "pending_count_offset": "0x1bc",
+    "pending_capacity": 5,
+    "cache_identity": "one source-player-owned object, not observer-keyed",
+    "early_return_preserves_slot": [
+      "owner link < 0",
+      "owner NPC cannot resolve"
+    ],
+    "slots": [
+      {
+        "slot": 0,
+        "function": "0x5318ce",
+        "pending_route": "AOI"
+      },
+      {
+        "slot": 1,
+        "function": "0x52fc68",
+        "pending_route": "self"
+      },
+      {
+        "slot": 2,
+        "function": "0x52ff94",
+        "pending_route": "self"
+      },
+      {
+        "slot": 3,
+        "function": "0x5302f8",
+        "pending_route": "self"
+      },
+      {
+        "slot": 4,
+        "function": "0x5305e0",
+        "pending_route": "self"
+      },
+      {
+        "slot": 5,
+        "function": "0x530a04",
+        "pending_route": "self"
+      },
+      {
+        "slot": 6,
+        "function": "0x530fb6",
+        "pending_route": "self"
+      },
+      {
+        "slot": 7,
+        "function": "0x53159a",
+        "pending_route": "none; S2C0x88 direct self"
+      },
+      {
+        "slot": 8,
+        "function": "0x5317c6",
+        "pending_route": "none; no-op"
+      },
+      {
+        "slot": 9,
+        "function": "0x5317d4",
+        "pending_route": "self"
+      }
+    ]
+  },
+  "s2c34": {
+    "layout": [
+      {
+        "offset": 0,
+        "width": 1,
+        "value": "0x34"
+      },
+      {
+        "offset": 1,
+        "width": 4,
+        "value": "lengthMinus1"
+      },
+      {
+        "offset": 5,
+        "width": 4,
+        "value": "NPC ID"
+      },
+      {
+        "offset": 9,
+        "width": 4,
+        "repeat": "N",
+        "value": "u16LE type + u16LE rawValue"
+      }
+    ],
+    "length": "9+4*N",
+    "checker_N": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "full_cached_subset_N": 18,
+    "length_full_cached_subset": 81
+  },
+  "capacity": {
+    "scalar_normal_count_accept": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "two_pair_normal_count_accept": [
+      0,
+      1,
+      2
+    ],
+    "three_pair_normal_count_accept": [
+      0,
+      1
+    ],
+    "on_capacity_reject": "do not update item cache; exit rest of this slot",
+    "on_append": "update cache before send; no per-recipient or send-result rollback recovered",
+    "on_dispatch": "advance slot, drain N=1..5, clear pending unconditionally"
+  },
+  "vitals": [
+    {
+      "name": "current_hp",
+      "attribute": "0x2",
+      "slot": 1,
+      "cache_offset": "0xb0",
+      "cache_width": 32,
+      "wire_types": [
+        "0x12",
+        "0x13"
+      ],
+      "wire_values": [
+        "high16",
+        "low16"
+      ],
+      "helper_call": "0x52fd44",
+      "route": "self",
+      "business_signedness": "not inferred from helper width"
+    },
+    {
+      "name": "max_hp",
+      "attribute": "0x1",
+      "slot": 2,
+      "cache_offset": "0xc4",
+      "cache_width": 32,
+      "wire_types": [
+        "0x10",
+        "0x11"
+      ],
+      "wire_values": [
+        "high16",
+        "low16"
+      ],
+      "helper_call": "0x53002c",
+      "route": "self",
+      "business_signedness": "not inferred from helper width"
+    },
+    {
+      "name": "current_neili",
+      "attribute": "0xf",
+      "slot": 1,
+      "cache_offset": "0xb4",
+      "cache_width": 32,
+      "wire_types": [
+        "0x16",
+        "0x17"
+      ],
+      "wire_values": [
+        "high16",
+        "low16"
+      ],
+      "helper_call": "0x52fda5",
+      "route": "self",
+      "business_signedness": "not inferred from helper width"
+    },
+    {
+      "name": "max_neili",
+      "attribute": "0xe",
+      "slot": 2,
+      "cache_offset": "0xc8",
+      "cache_width": 32,
+      "wire_types": [
+        "0x14",
+        "0x15"
+      ],
+      "wire_values": [
+        "high16",
+        "low16"
+      ],
+      "helper_call": "0x53008d",
+      "route": "self",
+      "business_signedness": "not inferred from helper width"
+    },
+    {
+      "name": "max_stamina",
+      "attribute": "0x10",
+      "slot": 2,
+      "cache_offset": "0xcc",
+      "cache_width": 32,
+      "wire_types": [
+        "0x18"
+      ],
+      "wire_values": [
+        "low16"
+      ],
+      "helper_call": "0x5300ee",
+      "route": "self",
+      "business_signedness": "not inferred from helper width"
+    },
+    {
+      "name": "current_stamina",
+      "attribute": "0x11",
+      "slot": 2,
+      "cache_offset": "0xd0",
+      "cache_width": 32,
+      "wire_types": [
+        "0x19"
+      ],
+      "wire_values": [
+        "low16"
+      ],
+      "helper_call": "0x53014f",
+      "route": "self",
+      "business_signedness": "not inferred from helper width"
+    }
+  ],
+  "qword_1800": {
+    "source_width": 64,
+    "cache_offset": "0xa8",
+    "cache_width": 64,
+    "helper": "0x53326c",
+    "pairs": [
+      {
+        "type": "0x0a",
+        "value": "(v & 0x0000ffff00000000) >> 32"
+      },
+      {
+        "type": "0x0e",
+        "value": "(v & 0x00000000ffff0000) >> 16"
+      },
+      {
+        "type": "0x0f",
+        "value": "v & 0xffff"
+      }
+    ],
+    "not_written_bits": "48..63",
+    "unknown": "Whether source business domain is already restricted to 48 bits"
+  },
+  "slot0": {
+    "function": "0x5318ce",
+    "helper": "0x5331aa",
+    "types_table_va": "0x1e95560",
+    "check_index_order": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      5,
+      6,
+      8,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "fields": [
+      {
+        "index": 0,
+        "type": "0x1e",
+        "cache_offset": "0x17c",
+        "cache_width": 16,
+        "raw_source_expression": "helper0x64e624(NPC)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 1,
+        "type": "0x1f",
+        "cache_offset": "0x17e",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0x2d]",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 2,
+        "type": "0x2c",
+        "cache_offset": "0x180",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0x99]+(attr[0x9a]<<8)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 3,
+        "type": "0x20",
+        "cache_offset": "0x182",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0x67]",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 4,
+        "type": "0x21",
+        "cache_offset": "0x184",
+        "cache_width": 16,
+        "raw_source_expression": "signext8(NPC+0xd3)+(signext8(NPC+0xd2)<<8)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 5,
+        "type": "0x22",
+        "cache_offset": "0x186",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0xa8]",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 6,
+        "type": "0x23",
+        "cache_offset": "0x188",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0xc1]",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 7,
+        "type": "0x50",
+        "cache_offset": "0x18a",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0xbd]+(helper0x5188ba(player+0x5fd0)<<8)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 8,
+        "type": "0x3c",
+        "cache_offset": "0x18c",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0xa0]+(attr[0x9f]<<8)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 9,
+        "type": "0x54",
+        "cache_offset": "0x18e",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0x105]",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 10,
+        "type": "0x55",
+        "cache_offset": "0x190",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0x106]",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 11,
+        "type": "0x45",
+        "cache_offset": "0x192",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0xe3]+(attr[0xe5]<<8)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 12,
+        "type": "0x52",
+        "cache_offset": "0x194",
+        "cache_width": 16,
+        "raw_source_expression": "helper0x5175e6(player+0x5fd0)+(helper0x4d4854(player+0x5fd0)<<4)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 13,
+        "type": "0x64",
+        "cache_offset": "0x196",
+        "cache_width": 16,
+        "raw_source_expression": "attr[0x17c]",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 14,
+        "type": "0x66",
+        "cache_offset": "0x198",
+        "cache_width": 16,
+        "raw_source_expression": "(attr[0x17d]&0xfff)+((attr[0x17d]&0xf0000)>>4)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 15,
+        "type": "0x67",
+        "cache_offset": "0x19a",
+        "cache_width": 16,
+        "raw_source_expression": "(attr[0x17e]&0xfff)+((attr[0x17e]&0xf0000)>>4)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 16,
+        "type": "0x80",
+        "cache_offset": "0x19c",
+        "cache_width": 16,
+        "raw_source_expression": "helper0xd13e9e(player+0x92aa0)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      },
+      {
+        "index": 17,
+        "type": "0x81",
+        "cache_offset": "0x19e",
+        "cache_width": 16,
+        "raw_source_expression": "helper0xd13ee4(player+0x92aa0)",
+        "semantics": "unnamed/raw expression; arithmetic follows x86 widths in accompanying asm"
+      }
+    ]
+  },
+  "slot9": {
+    "source": "attr[0x191+i], i=0..9",
+    "type": "0x72+i",
+    "cache": "0x168+2*i",
+    "cache_width": 16,
+    "compare": "sign-extended WORD against getter32"
+  },
+  "death_respawn": {
+    "command_jump_table": "0x1387714",
+    "death_command": 8,
+    "death_branch": "0x5ae673",
+    "death_handler": "0x5b6bfe",
+    "death_state": 5,
+    "death_action_callback": "0x5bf086",
+    "respawn_command": 9,
+    "respawn_branch": "0x5ae705",
+    "respawn_schedule": "0x5ba0e0",
+    "respawn_state": 6,
+    "respawn_action_callback": "0x5bf1e6",
+    "due_condition": "globalTick > NPC+0x18ac",
+    "player_callback_send_sites": [
+      "0x5bf877: 0x648bae, S2C0x23/273B self",
+      "0x5bf8a9: 0x64f77a, S2C0x32 subtype0x1a/6B self"
+    ],
+    "nonplayer_callback_send_sites": [
+      "0x5bf938: S2C0x29/9B old AOI",
+      "0x5bfbd9: relocation0x6401f0 with args1,1; may send additional0x29 under its guards",
+      "0x5bfc86: S2C0x4c/6B, +5=1, AOI"
+    ]
+  },
+  "unknowns": [
+    "business enums for all nonvital properties",
+    "actual value domain of NPC+0x1800",
+    "all scripted/special death and revival policy branches",
+    "other GS send paths outside this verified chain",
+    "network receipt/success or per-observer recovery guarantees"
+  ]
+}
