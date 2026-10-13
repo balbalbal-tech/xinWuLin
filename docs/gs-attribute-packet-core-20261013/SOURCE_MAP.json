@@ -1,0 +1,77 @@
+{
+  "source_repository": "balbalbal-tech/gs",
+  "source_ref": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "source_elf": "SO2GameSvrD.unpacked.elf",
+  "source_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "upstream_evidence_sha256": "a1cd838fff6c393ad490fb5657fa6c6e82b4e22e859686b4005c6f0209f7f669",
+  "upstream_contract_sha256": "73433bfebec9cd6d4fa92ecb935a0825fe5c550a774bb5885d6c52b4d79fa1d5",
+  "ranges": [
+    {
+      "file": "evidence/53326c.asm",
+      "first_va": "0x53326c",
+      "last_byte_exclusive": "0x53344a",
+      "verified_bytes": 478,
+      "source_bytes_sha256": "037b7d077445fe053e3cc17352d6528d622e137197f747ef3f42acaa268c9050",
+      "asm_sha256": "b82c5ae20f0ba73b321ae70872062158fb2a1265ca91aceea742d289f16b7823"
+    },
+    {
+      "file": "evidence/64c262.asm",
+      "first_va": "0x64c262",
+      "last_byte_exclusive": "0x64c3ff",
+      "verified_bytes": 413,
+      "source_bytes_sha256": "1b26c75a8f91e078e544d2bbd0bbaa720dcf985f051575ca9edbc85c8eda0bbd",
+      "asm_sha256": "13a1e6e970e74a10d4d80b16dea5416ad949c52fb2253533bab0e902e5bc4e4b"
+    },
+    {
+      "file": "evidence/52f964.asm",
+      "first_va": "0x52f964",
+      "last_byte_exclusive": "0x52fab1",
+      "verified_bytes": 333,
+      "source_bytes_sha256": "9021098fcc09888295f862f93d63fc294b84824d8563bcf96c633638c901eb0b",
+      "asm_sha256": "e9bd38c8bcc475eeb47ddda1bfee03f62b7b4b8488b5736d85d9dd1646e017d2"
+    },
+    {
+      "file": "evidence/52f74e.asm",
+      "first_va": "0x52f74e",
+      "last_byte_exclusive": "0x52f963",
+      "verified_bytes": 533,
+      "source_bytes_sha256": "5fcda887cbdb86737b7fc5ab854b8972d9690d1a20c944e510d28b240364b8e8",
+      "asm_sha256": "7a575c9544623a82e5221b3f0db3d497bd5bbdfd8c64398ccf3e5163a2357fae"
+    }
+  ],
+  "table": {
+    "first_va": "0x1e95560",
+    "byte_count": 72,
+    "source_bytes_sha256": "fcb04718a1c68f623ffce9d3f809e585022963b3699487e5fd3d40e3d007ee1f",
+    "file": "evidence/broadcast-types-1e95560.hex",
+    "types": [
+      "0x1e",
+      "0x1f",
+      "0x2c",
+      "0x20",
+      "0x21",
+      "0x22",
+      "0x23",
+      "0x50",
+      "0x3c",
+      "0x54",
+      "0x55",
+      "0x45",
+      "0x52",
+      "0x64",
+      "0x66",
+      "0x67",
+      "0x80",
+      "0x81"
+    ],
+    "got_slot": "0x1e8d988",
+    "relocation_type": "R_X86_64_GLOB_DAT",
+    "symbol": "_ZN16KPlayerSyncCheck13ms_eSyncTypesE"
+  },
+  "port_scope": {
+    "0x53326c": "complete pure helper, only normal count 0..5 and exact five managed slots",
+    "0x64c262": "fully written message bytes only, proven ordinary caller N1..5; excludes entire sender/guards/return",
+    "0x52f964": "fully written cached-subset message bytes only; excludes target/owner guards/send/return",
+    "0x52f74e": "evidence for ordinary N1..5 domain only; no implementation"
+  }
+}
