@@ -1,0 +1,1342 @@
+[
+  {
+    "file": "AppGame.cs",
+    "lines": [
+      975,
+      1031
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AppGame.cs#L975-L1031",
+    "text": "\tpublic void SpawnGameObject(ObjGUID objGUID, NetPacket recvPacket)\n\t{\n\t\tLocatableController locatableController = GetLocatableController(objGUID);\n\t\tif (locatableController != null)\n\t\t{\n\t\t\tif (objGUID == Hero.Instance.Guid)\n\t\t\t{\n\t\t\t\tHeroController obj = locatableController as HeroController;\n\t\t\t\tobj.LoadFormPacket(recvPacket);\n\t\t\t\tobj.ConfigComponent();\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tlocatableController.m_locatable.ReadFromCreatePacket(recvPacket);\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\t\tswitch ((ObjectDef.OBJECT_TYPE)objGUID.TID)\n\t\t{\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_STATICOBJECT:\n\t\t\tlocatableController = Real_CreateGameObject<StaticObjectController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_EFFECTOBJECT:\n\t\t\tlocatableController = Real_CreateGameObject<EffectObjectController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_AURAOBJECT:\n\t\t\tlocatableController = Real_CreateGameObject<AuraObjectController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_PET:\n\t\t\tlocatableController = Real_CreateGameObject<PetController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_SUMMON:\n\t\t\tlocatableController = Real_CreateGameObject<SummonController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_SWORD:\n\t\t\tlocatableController = Real_CreateGameObject<SwordController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_MARTEN:\n\t\t\tlocatableController = Real_CreateGameObject<MartenController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_CREATURE:\n\t\t\tlocatableController = Real_CreateGameObject<CreatureController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_PLAYER:\n\t\t\tlocatableController = ((!(objGUID == Hero.Instance.Guid)) ? Real_CreateGameObject<PlayerController>(objGUID, recvPacket) : Real_CreateGameObject<HeroController>(objGUID, recvPacket));\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_AUTOPLAYER:\n\t\t\tlocatableController = Real_CreateGameObject<AutoPlayerController>(objGUID, recvPacket);\n\t\t\tbreak;\n\t\t}\n\t\tif (locatableController != null)\n\t\t{\n\t\t\tAddGameObject(objGUID, locatableController);\n\t\t\tlocatableController.ConfigComponent();\n\t\t\tlocatableController.PostInit();\n\t\t}\n\t}",
+    "source_sha256": "84ff2999c60d12943d600ee8b030a1498e147af106d2c57d1157f4ef13ee034a"
+  },
+  {
+    "file": "BinaryHelper.cs",
+    "lines": [
+      83,
+      94
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BinaryHelper.cs#L83-L94",
+    "text": "\tpublic static void ReadFromBuffer(out string entity, NetBuffer buffer)\n\t{\n\t\tuint num = Utils.ReadFromBuffer7BitEncodedInt(buffer);\n\t\tif (num != 0)\n\t\t{\n\t\t\tentity = Encoding.UTF8.GetString(buffer.GetBuffer(), buffer.Skip((int)num), (int)num);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tentity = null;\n\t\t}\n\t}",
+    "source_sha256": "bcae6bae4d457824358e1d22b4571e0c2e1820c532cf986df04a4bee4ab659ad"
+  },
+  {
+    "file": "BitMask.cs",
+    "lines": [
+      18,
+      24
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L18-L24",
+    "text": "\tpublic void Load(NetPacket pck)\n\t{\n\t\tfor (int i = 0; i < m_BlockCount; i++)\n\t\t{\n\t\t\tpck.Read(out m_BitMask[i]);\n\t\t}\n\t}",
+    "source_sha256": "80f05a026d7d787f26af1229d5e956bd88cb5e25316469670d2a26ecab9e51c4"
+  },
+  {
+    "file": "BitMask.cs",
+    "lines": [
+      44,
+      81
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L44-L81",
+    "text": "\t{\n\t\tfor (int i = 0; i < m_BitCount; i++)\n\t\t{\n\t\t\tif (U8_BIT_ISSET(m_BitMask, i))\n\t\t\t{\n\t\t\t\treturn i;\n\t\t\t}\n\t\t}\n\t\treturn -1;\n\t}\n\n\tpublic int FindNext(int i)\n\t{\n\t\tfor (i++; i < m_BitCount; i++)\n\t\t{\n\t\t\tif (U8_BIT_ISSET(m_BitMask, i))\n\t\t\t{\n\t\t\t\treturn i;\n\t\t\t}\n\t\t}\n\t\treturn -1;\n\t}\n\n\tpublic int Size()\n\t{\n\t\treturn m_BitCount;\n\t}\n\n\tprivate static int U8_SIZE(int n)\n\t{\n\t\treturn (n >> 3) + (((n & 7) != 0) ? 1 : 0);\n\t}\n\n\tprivate static bool U8_BIT_ISSET(byte[] Array, int i)\n\t{\n\t\treturn Utils.BIT_ISSET(Array[i >> 3], i & 7);\n\t}\n}",
+    "source_sha256": "80f05a026d7d787f26af1229d5e956bd88cb5e25316469670d2a26ecab9e51c4"
+  },
+  {
+    "file": "BuffDataInfo.cs",
+    "lines": [
+      63,
+      77
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BuffDataInfo.cs#L63-L77",
+    "text": "\t\tpck.Read(out spellCasterGuid);\n\t\tpck.Read(out spellInstGuid);\n\t\tpck.Read(out spellID);\n\t\tpck.Read(out spellLevel);\n\t\tpck.Read(out effectIndex);\n\t\tpck.Read(out isInAura);\n\t\tpck.Read(out duration);\n\t\tpck.Read(out surplustime);\n\t\tpck.Read(out extraArgs);\n\t\tpProto = SpellMgr.Instance.GetSpellPrototype(spellID);\n\t\tpLProto = SpellDef.GetSpellLevelPrototype(pProto, spellLevel);\n\t\tpLEProto = pLProto.sleiList[(int)effectIndex];\n\t\tdurationOld = surplustime;\n\t}\n",
+    "source_sha256": "2ad5e20777e8952db002b6e9efda4ab2d46b74e4c16495b575e7218bc244092b"
+  },
+  {
+    "file": "Creature.cs",
+    "lines": [
+      27,
+      35
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Creature.cs#L27-L35",
+    "text": "\tpublic override void ReadFromCreatePacket(NetPacket recvPacket)\n\t{\n\t\tbase.ReadFromCreatePacket(recvPacket);\n\t\trecvPacket.Read(out m_spawnId);\n\t\trecvPacket.Read(out string value);\n\t\tif (!string.IsNullOrEmpty(value))\n\t\t{\n\t\t\tbase.Name = value;\n\t\t}",
+    "source_sha256": "e8e25d489326610d121f108b99c0396d9e4598fd893fab3843b175f18bf8839b"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      314,
+      320
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L314-L320",
+    "text": "\tpublic void SendHello()\n\t{\n\t\tNetPacket netPacket = NetPacket.New(1);\n\t\tnetPacket.Write(1);\n\t\tSendAndDropNetPacket(netPacket);\n\t\tUnityHelper.LogInPackage(\"GameSession_SendHello\");\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      322,
+      327
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L322-L327",
+    "text": "\tpublic void SendPing()\n\t{\n\t\tNetPacket pck = NetPacket.New(3);\n\t\tSendAndDropNetPacket(pck);\n\t\tUnityHelper.LogInPackage(\"GameSession_SendPing\");\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      329,
+      360
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L329-L360",
+    "text": "\tpublic void SendMmorpgLogin(uint gsID, uint acct)\n\t{\n\t\t//IL_0035: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_003a: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0053: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_005d: Expected I4, but got Unknown\n\t\t//IL_0063: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_006d: Expected I4, but got Unknown\n\t\tNetPacket netPacket = NetPacket.New(22);\n\t\tnetPacket.Write(SystemInfo.deviceModel);\n\t\tnetPacket.Write(SystemInfo.operatingSystem);\n\t\tnetPacket.Write(SystemInfo.graphicsDeviceName);\n\t\tnetPacket.Write(SystemInfo.graphicsDeviceVersion);\n\t\tnetPacket.Write(((object)Application.platform/*cast due to constrained. prefix*/).ToString());\n\t\tnetPacket.Write((uint)(int)AppStart.Instance.channelType);\n\t\tnetPacket.Write((int)AppStart.Instance.langType);\n\t\tnetPacket.Write(gsID);\n\t\tnetPacket.Write(acct);\n\t\tbyte[] array = ReconnectManager.Instance.lastReconnectToken();\n\t\tbool flag = array != null;\n\t\tif (flag)\n\t\t{\n\t\t\tnetPacket.Write(array);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tnetPacket.Write(LoginServer.Instance.AccountToken);\n\t\t}\n\t\tnetPacket.Write(LoginServer.Instance.AccountSession);\n\t\tnetPacket.Write(flag);\n\t\tSendAndDropNetPacket(netPacket);\n\t\tUnityHelper.LogInPackage(\"GameSession_SendMmorpgLogin\");",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      362,
+      369
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L362-L369",
+    "text": "\n\tpublic void SendCreateCharacter(string name, uint id)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(27);\n\t\tnetPacket.Write(name);\n\t\tnetPacket.Write(id);\n\t\tSendAndDropNetPacket(netPacket);\n\t\tUnityHelper.LogInPackage(\"GameSession_SendCreateCharacter\");",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      371,
+      376
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L371-L376",
+    "text": "\n\tpublic void SendDeleteCharacter(uint playerID)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(29);\n\t\tnetPacket.Write(playerID);\n\t\tSendAndDropNetPacket(netPacket);",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      378,
+      383
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L378-L383",
+    "text": "\n\tpublic void SendGetCharacterList()\n\t{\n\t\tNetPacket pck = NetPacket.New(31);\n\t\tSendAndDropNetPacket(pck);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      385,
+      391
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L385-L391",
+    "text": "\tpublic void SendLoginCharacter(uint playerID)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(33);\n\t\tnetPacket.Write(playerID);\n\t\tSendAndDropNetPacket(netPacket);\n\t\tReconnectManager.Instance.OnSelectRole(playerID);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      393,
+      397
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L393-L397",
+    "text": "\tpublic void SendLogoutCharacter()\n\t{\n\t\tNetPacket pck = NetPacket.New(35);\n\t\tSendAndDropNetPacket(pck);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      399,
+      403
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L399-L403",
+    "text": "\tpublic void SendLoadMapFinish()\n\t{\n\t\tNetPacket pck = NetPacket.New(45);\n\t\tSendAndDropNetPacket(pck);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      405,
+      412
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L405-L412",
+    "text": "\tpublic void SendSwitchMapWorld(uint mapId, Vector3 tgtPos)\n\t{\n\t\t//IL_0013: Unknown result type (might be due to invalid IL or missing references)\n\t\tNetPacket netPacket = NetPacket.New(148);\n\t\tnetPacket.Write(mapId);\n\t\tnetPacket.Write(tgtPos);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      414,
+      420
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L414-L420",
+    "text": "\tpublic void SendSwitchMapLine(uint lineId)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(149);\n\t\tnetPacket.Write(lineId);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      422,
+      430
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L422-L430",
+    "text": "\t{\n\t\tNetPacket netPacket = NetPacket.New(151);\n\t\tnetPacket.Write(objGuid);\n\t\tnetPacket.Write(funcId);\n\t\tnetPacket.Write(tpId);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n\n\tpublic void SendTeleportByCoachman(ObjGUID objGuid, uint funcId, uint tpId)",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      432,
+      440
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L432-L440",
+    "text": "\t\tNetPacket netPacket = NetPacket.New(155);\n\t\tnetPacket.Write(objGuid);\n\t\tnetPacket.Write(funcId);\n\t\tnetPacket.Write(tpId);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n\n\tpublic void SendTeleportInstances(uint transmitID, bool isByQuest = false)\n\t{",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      442,
+      449
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L442-L449",
+    "text": "\t\tnetPacket.Write(transmitID);\n\t\tnetPacket.Write(isByQuest);\n\t\tSendAndDropNetPacket(netPacket);\n\t}\n\n\tpublic void SendObjectInteractive(ObjGUID targetGuid)\n\t{\n\t\t//IL_0037: Unknown result type (might be due to invalid IL or missing references)",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1457,
+      1497
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1457-L1497",
+    "text": "\tpublic IEnumerator TestLatencyTime()\n\t{\n\t\tResetLatencyTime();\n\t\twhile (true)\n\t\t{\n\t\t\tfloat realtimeSinceStartup = MonotonicTime.realtimeSinceStartup;\n\t\t\tfloat num = realtimeSinceStartup - m_lastTestTime;\n\t\t\tif (!m_isTestWaitting)\n\t\t\t{\n\t\t\t\tif (num > 1f)\n\t\t\t\t{\n\t\t\t\t\tSendPing();\n\t\t\t\t\tm_isTestWaitting = true;\n\t\t\t\t\tm_lastTestTime = realtimeSinceStartup;\n\t\t\t\t\tyield return (object)new WaitForSeconds(0.033f);\n\t\t\t\t}\n\t\t\t\telse\n\t\t\t\t{\n\t\t\t\t\tyield return (object)new WaitForSeconds(1.01f - num);\n\t\t\t\t}\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tm_latencyTime = Math.Max(m_latencyTime, num);\n\t\t\t\tyield return null;\n\t\t\t}\n\t\t}\n\t}\n\n\tpublic void RefreshLatencyTime()\n\t{\n\t\tfloat latencyTime = MonotonicTime.realtimeSinceStartup - m_lastTestTime;\n\t\tm_latencyTime = latencyTime;\n\t\tm_isTestWaitting = false;\n\t}\n\n\tprivate void ResetLatencyTime()\n\t{\n\t\tm_latencyTime = 0f;\n\t\tm_lastTestTime = 0f;\n\t\tm_isTestWaitting = false;",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1791,
+      1802
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1791-L1802",
+    "text": "\tpublic void SendHeroMovePathStart()\n\t{\n\t\t//IL_0028: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0038: Unknown result type (might be due to invalid IL or missing references)\n\t\tMoveProver.Instance.FlushAllPathFrags();\n\t\tNetPacket netPacket = NetPacket.New(47);\n\t\tnetPacket.Write(MoveProver.Instance.SpeedSyncInst);\n\t\tnetPacket.Write(Hero.Instance.GetNetPosition());\n\t\tnetPacket.Write(Hero.Instance.GetNetDirection());\n\t\tHero.Instance.GetPathMoveComponent().WriteToCreateUpdateMovePacket4Hero(netPacket);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1804,
+      1815
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1804-L1815",
+    "text": "\tpublic void SendHeroMovePathSync()\n\t{\n\t\t//IL_0028: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0038: Unknown result type (might be due to invalid IL or missing references)\n\t\tMoveProver.Instance.FlushAllPathFrags();\n\t\tNetPacket netPacket = NetPacket.New(48);\n\t\tnetPacket.Write(MoveProver.Instance.SpeedSyncInst);\n\t\tnetPacket.Write(Hero.Instance.GetNetPosition());\n\t\tnetPacket.Write(Hero.Instance.GetNetDirection());\n\t\tnetPacket.Write(Hero.Instance.GetPathMoveComponent().GetMovePathCount());\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1817,
+      1828
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1817-L1828",
+    "text": "\tpublic void SendHeroMovePathStop(bool isKeepServerMoving)\n\t{\n\t\t//IL_0028: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0038: Unknown result type (might be due to invalid IL or missing references)\n\t\tMoveProver.Instance.FlushAllPathFrags();\n\t\tNetPacket netPacket = NetPacket.New(49);\n\t\tnetPacket.Write(MoveProver.Instance.SpeedSyncInst);\n\t\tnetPacket.Write(Hero.Instance.GetNetPosition());\n\t\tnetPacket.Write(Hero.Instance.GetNetDirection());\n\t\tnetPacket.Write(isKeepServerMoving);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1830,
+      1836
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1830-L1836",
+    "text": "\tpublic void SendPlayerFlyState(int state, int subState)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(50);\n\t\tnetPacket.Write(state);\n\t\tnetPacket.Write(subState);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1838,
+      1846
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1838-L1846",
+    "text": "\tpublic void SendPlayerTurn()\n\t{\n\t\t//IL_0037: Unknown result type (might be due to invalid IL or missing references)\n\t\tMoveProver.Instance.FlushAllPathFrags();\n\t\tNetPacket netPacket = NetPacket.New(51);\n\t\tnetPacket.Write(MoveProver.Instance.SpeedSyncInst);\n\t\tnetPacket.Write(Hero.Instance.Controller.m_MeshObject.transform.localEulerAngles.y);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1848,
+      1856
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1848-L1856",
+    "text": "\tpublic void SendPlayerMovementSync(bool bMoveStop, bool enterState)\n\t{\n\t\tMoveProver.Instance.FlushAllPathFrags();\n\t\tNetPacket netPacket = NetPacket.New(52);\n\t\tnetPacket.Write(MoveProver.Instance.SpeedSyncInst);\n\t\tNetworkTransform.FromTransform(bMoveStop, Hero.Instance).ToNetPacket(netPacket);\n\t\tnetPacket.Write(enterState);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1858,
+      1866
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1858-L1866",
+    "text": "\tpublic void SendPlayerMovementStop(bool enterState)\n\t{\n\t\tMoveProver.Instance.FlushAllPathFrags();\n\t\tNetPacket netPacket = NetPacket.New(53);\n\t\tnetPacket.Write(MoveProver.Instance.SpeedSyncInst);\n\t\tNetworkPosition.FromTransform(Hero.Instance).ToNetPacket(netPacket);\n\t\tnetPacket.Write(enterState);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1868,
+      1874
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1868-L1874",
+    "text": "\tpublic void SendMoveSpeedSyncResp(uint inst, uint key)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(57);\n\t\tnetPacket.Write(inst);\n\t\tnetPacket.Write(key);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1876,
+      1881
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1876-L1881",
+    "text": "\tpublic void SendTeleportDestination(uint mapId)\n\t{\n\t\tNetPacket netPacket = NetPacket.New(152);\n\t\tnetPacket.Write(mapId);\n\t\tSendAndDropNetPacket(netPacket);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1949,
+      1953
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1949-L1953",
+    "text": "\tpublic GameSession()\n\t{\n\t\tm_rpcRespOpcode2S = 40;\n\t\tm_rpcRespOpcode2XS = 39;\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1960,
+      1969
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1960-L1969",
+    "text": "\tpublic override void OnConnected(string host, int port)\n\t{\n\t\tbase.OnConnected(host, port);\n\t\tUnityHelper.LogInPackage(\"GameSession_OnConnected  \");\n\t\tMoveProver.Instance.Enable(Instance, 54, 7);\n\t\tMPEventArgs e = new MPEventArgs();\n\t\te.Type = MPETypes.OnConnected;\n\t\te.Params.Add(host);\n\t\te.Params.Add(port);\n\t\tMPEventManager.Instance.AddNewEventSafe(e);",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1960,
+      1993
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1960-L1993",
+    "text": "\tpublic override void OnConnected(string host, int port)\n\t{\n\t\tbase.OnConnected(host, port);\n\t\tUnityHelper.LogInPackage(\"GameSession_OnConnected  \");\n\t\tMoveProver.Instance.Enable(Instance, 54, 7);\n\t\tMPEventArgs e = new MPEventArgs();\n\t\te.Type = MPETypes.OnConnected;\n\t\te.Params.Add(host);\n\t\te.Params.Add(port);\n\t\tMPEventManager.Instance.AddNewEventSafe(e);\n\t}\n\n\tpublic override void OnDisconnected(KConnection.CloseConnectionBy closeConnectionBy)\n\t{\n\t\tbase.OnDisconnected(closeConnectionBy);\n\t\tMoveProver.Instance.Disable();\n\t\tMPEventArgs e = new MPEventArgs();\n\t\te.Type = MPETypes.OnDisconnected;\n\t\te.Params.Add(closeConnectionBy);\n\t\tUnityHelper.LogInPackage(\"GameSession_OnDisconnected  \" + closeConnectionBy);\n\t\tMPEventManager.Instance.AddNewEventSafe(e);\n\t}\n\n\tpublic static void OnMPEventHandler(MPEventArgs args)\n\t{\n\t\tswitch (args.Type)\n\t\t{\n\t\tcase MPETypes.OnConnected:\n\t\t\tAppGame.Instance.InvokeRepeating(Instance.Tick, 1f, \"GameSession\");\n\t\t\tAppGame.Instance.StartCoroutine(Instance.TestLatencyTime(), \"GameSession\");\n\t\t\tAppGame.Instance.StartCoroutine(WaitMmorpgLogin(), \"GameSession\");\n\t\t\tInstance.SendHello();\n\t\t\tUnityHelper.LogInPackage(\"GameSessopm_OnMPEventHandler_OnConnected\");\n\t\t\tbreak;",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1972,
+      2003
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1972-L2003",
+    "text": "\tpublic override void OnDisconnected(KConnection.CloseConnectionBy closeConnectionBy)\n\t{\n\t\tbase.OnDisconnected(closeConnectionBy);\n\t\tMoveProver.Instance.Disable();\n\t\tMPEventArgs e = new MPEventArgs();\n\t\te.Type = MPETypes.OnDisconnected;\n\t\te.Params.Add(closeConnectionBy);\n\t\tUnityHelper.LogInPackage(\"GameSession_OnDisconnected  \" + closeConnectionBy);\n\t\tMPEventManager.Instance.AddNewEventSafe(e);\n\t}\n\n\tpublic static void OnMPEventHandler(MPEventArgs args)\n\t{\n\t\tswitch (args.Type)\n\t\t{\n\t\tcase MPETypes.OnConnected:\n\t\t\tAppGame.Instance.InvokeRepeating(Instance.Tick, 1f, \"GameSession\");\n\t\t\tAppGame.Instance.StartCoroutine(Instance.TestLatencyTime(), \"GameSession\");\n\t\t\tAppGame.Instance.StartCoroutine(WaitMmorpgLogin(), \"GameSession\");\n\t\t\tInstance.SendHello();\n\t\t\tUnityHelper.LogInPackage(\"GameSessopm_OnMPEventHandler_OnConnected\");\n\t\t\tbreak;\n\t\tcase MPETypes.OnDisconnected:\n\t\t\tAppGame.Instance.StopCoroutine(\"GameSession\");\n\t\t\tGameState.Instance.IsInWorld = false;\n\t\t\tInstance.Reset();\n\t\t\tif ((KConnection.CloseConnectionBy)args.Params[0] == KConnection.CloseConnectionBy.Shutdown)\n\t\t\t{\n\t\t\t\tUnityHelper.LogInPackage(\"GameSessopm_OnMPEventHandler_BackToLoginView\");\n\t\t\t\tAppGame.Instance.BackToLoginView();\n\t\t\t}\n\t\t\tbreak;",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      1983,
+      1993
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1983-L1993",
+    "text": "\tpublic static void OnMPEventHandler(MPEventArgs args)\n\t{\n\t\tswitch (args.Type)\n\t\t{\n\t\tcase MPETypes.OnConnected:\n\t\t\tAppGame.Instance.InvokeRepeating(Instance.Tick, 1f, \"GameSession\");\n\t\t\tAppGame.Instance.StartCoroutine(Instance.TestLatencyTime(), \"GameSession\");\n\t\t\tAppGame.Instance.StartCoroutine(WaitMmorpgLogin(), \"GameSession\");\n\t\t\tInstance.SendHello();\n\t\t\tUnityHelper.LogInPackage(\"GameSessopm_OnMPEventHandler_OnConnected\");\n\t\t\tbreak;",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSession.cs",
+    "lines": [
+      2007,
+      2016
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L2007-L2016",
+    "text": "\tpublic static IEnumerator WaitMmorpgLogin()\n\t{\n\t\tDataManager.Instance.IsLoadDBFinished = false;\n\t\twhile (!DataManager.Instance.IsLoadDBFinished)\n\t\t{\n\t\t\tyield return null;\n\t\t}\n\t\tUnityHelper.LogInPackage(\"GameSession   WaitMmorpgLogin\");\n\t\tInstance.SendMmorpgLogin(AppState.Instance.GsLogicId, LoginServer.Instance.AccountId);\n\t}",
+    "source_sha256": "bfef7c906ee53d6981aecd34834601e171c263743bf79163be344b3ea43fe9ad"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      336,
+      350
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L336-L350",
+    "text": "\t{\n\t\tpck.Read(out int value);\n\t\tif (value != 0)\n\t\t{\n\t\t\tMessageManager.Instance.PopMsgBoxWithConfirm(Text4UI.NotSupportProtocolVersion, delegate\n\t\t\t{\n\t\t\t\tUnityEditorApplication.Quit();\n\t\t\t});\n\t\t\tGameSession.Instance.ShutdownSession(KConnection.CloseConnectionBy.InternetError);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandlePong(NetPacket pck)\n\t{",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      351,
+      357
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L351-L357",
+    "text": "\t\tpck.Read(out long value);\n\t\tAppTime.Instance.RealServerTime = value;\n\t\tGameSession.Instance.RefreshLatencyTime();\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleSyncTime(NetPacket pck)",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      359,
+      366
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L359-L366",
+    "text": "\t\tpck.Read(out int value);\n\t\tAppTime.Instance.SetOffsetServerTZ(value);\n\t\tpck.Read(out long value2);\n\t\tAppTime.Instance.SetStartServerTime(value2);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleSyncMoveTime(NetPacket pck)",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      368,
+      373
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L368-L373",
+    "text": "\t\tpck.Read(out ulong value);\n\t\tMoveProver.Instance.SetServerSysTime(value);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n\n\tprivate SessionHandleStatus HandleSetChannelType(NetPacket pck)",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      420,
+      426
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L420-L426",
+    "text": "\tprivate SessionHandleStatus HandleKick(NetPacket pck)\n\t{\n\t\tUnityHelper.LogInPackage(\"GameHandler_HandleKick\");\n\t\tGameSession.Instance.ShutdownSession();\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}\n",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      440,
+      445
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L440-L445",
+    "text": "\tprivate SessionHandleStatus HandleRpcInvokeResp(NetPacket pck)\n\t{\n\t\tRPCRespMetaInfo info = RPCUtils.ReadRPCRespMetaInfo(pck);\n\t\tGameSession.Instance.OnRPCReply(pck, info);\n\t\treturn SessionHandleStatus.SessionHandleCapture;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      447,
+      479
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L447-L479",
+    "text": "\tprivate SessionHandleStatus HandleMmorpgLoginResp(NetPacket pck)\n\t{\n\t\tpck.Read(out uint _);\n\t\tpck.Read(out int value2);\n\t\tpck.Read(out string value3);\n\t\tpck.Read(out byte[] value4);\n\t\tReconnectManager.Instance.OnLogin(value4);\n\t\tswitch (value2)\n\t\t{\n\t\tcase 0:\n\t\t{\n\t\t\tuint num = ReconnectManager.Instance.lastChoosePlayerId();\n\t\t\tif (num != 0)\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendLoginCharacter(num);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendGetCharacterList();\n\t\t\t}\n\t\t\tbreak;\n\t\t}\n\t\tcase 16777319:\n\t\t\tX0.StartCoroutine(GameSession.RetryMmorpgLogin());\n\t\t\tDebug.LogWarning((object)\"Retry Mmorpg Login ...\");\n\t\t\tbreak;\n\t\tdefault:\n\t\t\tGameSession.Instance.ShowErrorCode(value2, null);\n\t\t\tDebug.LogWarning((object)StringBuilderManager.Format(\"Login Failed, {0}.\", value3));\n\t\t\tbreak;\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      456,
+      467
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L456-L467",
+    "text": "\t\tcase 0:\n\t\t{\n\t\t\tuint num = ReconnectManager.Instance.lastChoosePlayerId();\n\t\t\tif (num != 0)\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendLoginCharacter(num);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendGetCharacterList();\n\t\t\t}\n\t\t\tbreak;",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      481,
+      503
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L481-L503",
+    "text": "\tprivate SessionHandleStatus HandleCharacterCreateResp(NetPacket pck)\n\t{\n\t\tpck.Read(out int value);\n\t\tif (value == 0)\n\t\t{\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.CreateSuccess);\n\t\t\tpck.Read(out uint value2);\n\t\t\tuint value3 = 0u;\n\t\t\tif (!pck.IsReadableEmpty())\n\t\t\t{\n\t\t\t\tpck.Read(out value3);\n\t\t\t}\n\t\t\tstring arg = StringBuilderManager.Format(\"{{ role_id: < id {0} >, area_id: < id {1} >}}\", value2, value3);\n\t\t\tAppGame.Instance.m_UnityPlugin.LogEvent(\"CharacterCreateSucceed\", arg);\n\t\t\tGameSession.Instance.SendLoginCharacter(value2);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tGameSession.Instance.ShowErrorCode(value, pck);\n\t\t\tDebug.LogWarning((object)\"Create Role Failed.\");\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      505,
+      508
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L505-L508",
+    "text": "\tprivate SessionHandleStatus HandleCharacterDeleteResp(NetPacket pck)\n\t{\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      510,
+      524
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L510-L524",
+    "text": "\tprivate SessionHandleStatus HandleCharacterListResp(NetPacket pck)\n\t{\n\t\tList<GC_CharacterItem> characters = XGameSession.Instance.m_CharacterHandler.Characters;\n\t\tcharacters.Clear();\n\t\twhile (!pck.IsReadableEmpty())\n\t\t{\n\t\t\tInstPlayerPreviewInfo instPlayerPreviewInfo = new InstPlayerPreviewInfo();\n\t\t\tinstPlayerPreviewInfo.LoadFromBuffer(pck);\n\t\t\tGC_CharacterItem gC_CharacterItem = new GC_CharacterItem();\n\t\t\tgC_CharacterItem.LoadFromInstPlayerPreviewInfo(instPlayerPreviewInfo);\n\t\t\tcharacters.Add(gC_CharacterItem);\n\t\t}\n\t\tUIMainLayer.Instance.SwitchForm((characters.Count > 0) ? \"RoleSelectorForm\" : \"RoleCreatorForm\");\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      526,
+      540
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L526-L540",
+    "text": "\tprivate SessionHandleStatus HandleCharacterLoginResp(NetPacket pck)\n\t{\n\t\tpck.Read(out int value);\n\t\tif (value == 0)\n\t\t{\n\t\t\tGameState.NewInstance();\n\t\t\tHero.Instance.actConfMgr();\n\t\t\tAppGame.Instance.StartCoroutine(LoginServer.Instance.StartCheckAllowGM(ReconnectManager.Instance.lastChoosePlayerId()));\n\t\t}\n\t\telse\n\t\t{\n\t\t\tGameSession.Instance.ShowErrorCode(value, pck);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      542,
+      546
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L542-L546",
+    "text": "\tprivate SessionHandleStatus HandleCharacterLogoutResp(NetPacket pck)\n\t{\n\t\tAppGame.Instance.ChangeCharacter();\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      548,
+      561
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L548-L561",
+    "text": "\tprivate SessionHandleStatus HandleCharacterQueue(NetPacket pck)\n\t{\n\t\tpck.Read(out uint value);\n\t\tStringBuilder stringBuilder = new StringBuilder();\n\t\tstringBuilder.Append(TextMgr.GetText4UI(Text4UI.LoginForm_ServerIsFull)).Append(\"\\n\");\n\t\tstringBuilder.Append(StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.LoginForm_WaitLoginPlayerCount), value)).Append(\"\\n\");\n\t\tTimeSpan timeSpan = TimeSpan.FromSeconds((double)value * 30.0);\n\t\tstringBuilder.Append(StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.LoginForm_WaitLoginTime), CTimeZoneMgr.GetTimeDesByTimeSpan(timeSpan, -1, 4, uint.MaxValue, showZero: true)));\n\t\tMessageManager.Instance.PopMsgBox(stringBuilder.ToString(), TextMgr.GetText4UI(Text4UI.LoginForm_CancelWait), delegate\n\t\t{\n\t\t\tGameSession.Instance.ShutdownSession();\n\t\t}, null, false);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      563,
+      580
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L563-L580",
+    "text": "\tprivate SessionHandleStatus HandlePlayerEnterMap(NetPacket pck)\n\t{\n\t\t//IL_0050: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0051: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out InstGUID _);\n\t\tpck.Read(out Vector3 arg3);\n\t\tpck.Read(out Vector3 _);\n\t\tMapState.NewInstance();\n\t\tGameState.Instance.IsInWorld = true;\n\t\tHero.Instance.Guid = arg;\n\t\tHero.Instance.OnNewInstance();\n\t\tCamera2DController.Instance?.PresetHeroPosition(Vector4.op_Implicit(arg3));\n\t\tWaitingHeroMsg.Instance.ExecuteSwitchMapDesignMsg();\n\t\tAudioController.Play(\"ma_si\");\n\t\tGameSettingMgr.Instance.LoadInGame();\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      582,
+      593
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L582-L593",
+    "text": "\tprivate SessionHandleStatus HandlePlayerLeaveMap(NetPacket pck)\n\t{\n\t\tGameState.Instance.IsInWorld = false;\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out InstGUID _);\n\t\tif (arg == ObjGUID.GetGuid4Gs(Hero.Instance.Guid))\n\t\t{\n\t\t\tHero.Instance.CleanMoveStatus();\n\t\t\tHero.Instance.CleanAllSpellBuffs();\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      595,
+      613
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L595-L613",
+    "text": "\tprivate SessionHandleStatus HandlePlayerLoadMap(NetPacket pck)\n\t{\n\t\t//IL_0069: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tpck.Read(out InstGUID arg2);\n\t\tpck.Read(out Vector4 arg3);\n\t\tif (GameState.Instance.InstanceGuid != arg2)\n\t\t{\n\t\t\tGameState.Instance.SetMapInfo(DBMgr.Instance.tblMapInfo.GetEntry(arg2.MAPID), isNeedLoadScene: true);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tAppGame.Instance.BeforeLoadScene(cleanResBundles: false);\n\t\t\tLoadComplete.onSceneLoadAwake();\n\t\t\tLoadComplete.SceneLoadFinished();\n\t\t}\n\t\tGameState.Instance.OnLoadMap(arg, arg2, arg3);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      615,
+      630
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L615-L630",
+    "text": "\tprivate SessionHandleStatus HandleObjectFace(NetPacket pck)\n\t{\n\t\t//IL_0026: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tLocatableController locatableController = AppGame.Instance.GetLocatableController(arg);\n\t\tif (locatableController != null)\n\t\t{\n\t\t\tpck.Read(out Vector3 arg2);\n\t\t\tlocatableController.FaceRealTransform(arg2);\n\t\t\tif (locatableController == Hero.Instance.Controller)\n\t\t\t{\n\t\t\t\tAutoWay.Instance.StopAutoWay4Control();\n\t\t\t}\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      632,
+      652
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L632-L652",
+    "text": "\tprivate SessionHandleStatus HandleObjectRelocate(NetPacket pck)\n\t{\n\t\t//IL_002e: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_002f: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_003b: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_003c: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tLocatableController locatableController = AppGame.Instance.GetLocatableController(arg);\n\t\tif (locatableController != null)\n\t\t{\n\t\t\tpck.Read(out Vector3 arg2);\n\t\t\tpck.Read(out Vector3 arg3);\n\t\t\tlocatableController.RelocateRealTransform(arg2, arg3);\n\t\t\tlocatableController.locatable().RelocateNetTransform(arg2, arg3);\n\t\t\tif (locatableController == Hero.Instance.Controller)\n\t\t\t{\n\t\t\t\tAutoWay.Instance.StopAutoWay4Control();\n\t\t\t}\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      964,
+      969
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L964-L969",
+    "text": "\tprivate SessionHandleStatus HandleCreateObject(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tAppGame.Instance.SpawnGameObject(arg, pck);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      971,
+      976
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L971-L976",
+    "text": "\tprivate SessionHandleStatus HandleRemoveObject(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tAppGame.Instance.DeleteGameObject(arg);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      978,
+      989
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L978-L989",
+    "text": "\tprivate SessionHandleStatus HandleValue32Update(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tLocatable locatable = AppGame.Instance.GetLocatable(arg);\n\t\tif (locatable != null)\n\t\t{\n\t\t\tlocatable.LoadUpdateValue32FromPacket(pck);\n\t\t\tUnitIcon2DManager.Instance.ResetIcon(locatable.GetController<LocatableController>());\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.REFRESH_PK_MODE);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      991,
+      996
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L991-L996",
+    "text": "\tprivate SessionHandleStatus HandleValue64Update(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tAppGame.Instance.GetLocatable(arg)?.LoadUpdateValue64FromPacket(pck);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      998,
+      1003
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L998-L1003",
+    "text": "\tprivate SessionHandleStatus HandleOneValue32Update(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tAppGame.Instance.GetLocatable(arg)?.LoadUpdateOneValue32FromPacket(pck);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      1005,
+      1009
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1005-L1009",
+    "text": "\tprivate SessionHandleStatus HandleOneValue64Update(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tAppGame.Instance.GetLocatable(arg)?.LoadUpdateOneValue64FromPacket(pck);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      1429,
+      1434
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1429-L1434",
+    "text": "\tprivate SessionHandleStatus HandleLocTeleport(NetPacket pck)\n\t{\n\t\tNetPacket pck2 = NetPacket.New(214);\n\t\tGameSession.Instance.SendAndDropNetPacket(pck2);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      1436,
+      1450
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1436-L1450",
+    "text": "\tprivate SessionHandleStatus HandleUnitStartMove(NetPacket pck)\n\t{\n\t\t//IL_0039: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_003a: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tUnit locatable = AppGame.Instance.GetLocatable<Unit>(arg);\n\t\tif (locatable != null)\n\t\t{\n\t\t\tpck.Read(out Vector3 arg2);\n\t\t\tpck.Read(out Vector3 arg3);\n\t\t\tlocatable.GetPathMoveComponent().ReadFromCreateUpdateMovePacket(pck);\n\t\t\tlocatable.GetPathMoveComponent().StartMove4Net(arg2, arg3);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      1452,
+      1466
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1452-L1466",
+    "text": "\tprivate SessionHandleStatus HandleUnitSyncMove(NetPacket pck)\n\t{\n\t\t//IL_0035: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0036: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tUnit locatable = AppGame.Instance.GetLocatable<Unit>(arg);\n\t\tif (locatable != null)\n\t\t{\n\t\t\tpck.Read(out Vector3 arg2);\n\t\t\tpck.Read(out Vector3 arg3);\n\t\t\tpck.Read(out uint value);\n\t\t\tlocatable.GetPathMoveComponent().SyncMove4Net(arg2, arg3, value);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      1468,
+      1481
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1468-L1481",
+    "text": "\tprivate SessionHandleStatus HandleUnitStopMove(NetPacket pck)\n\t{\n\t\t//IL_002d: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_002e: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tUnit locatable = AppGame.Instance.GetLocatable<Unit>(arg);\n\t\tif (locatable != null)\n\t\t{\n\t\t\tpck.Read(out Vector3 arg2);\n\t\t\tpck.Read(out Vector3 arg3);\n\t\t\tlocatable.GetPathMoveComponent().StopMove4Net(arg2, arg3);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3310,
+      3329
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3310-L3329",
+    "text": "\tprivate SessionHandleStatus HandleMovePathStart(NetPacket pck)\n\t{\n\t\t//IL_003d: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0043: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_005e: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_005f: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tPlayerController controller = AppGame.Instance.GetController<PlayerController>(arg);\n\t\tif (controller != null)\n\t\t{\n\t\t\tpck.Read(out uint _);\n\t\t\tpck.Read(out Vector3 arg2);\n\t\t\tpck.Read(out Vector3 arg3);\n\t\t\tPlayer locatable = controller.GetLocatable<Player>();\n\t\t\tlocatable.RelocateNetTransform(controller.PositionReal, controller.DirectionReal);\n\t\t\tlocatable.GetPathMoveComponent().StartMoveFromNavPath4Player(pck);\n\t\t\tlocatable.GetPathMoveComponent().StartMove4Net(arg2, arg3);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3331,
+      3346
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3331-L3346",
+    "text": "\tprivate SessionHandleStatus HandleMovePathSync(NetPacket pck)\n\t{\n\t\t//IL_003d: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_003e: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tPlayer locatable = AppGame.Instance.GetLocatable<Player>(arg);\n\t\tif (locatable != null)\n\t\t{\n\t\t\tpck.Read(out uint _);\n\t\t\tpck.Read(out Vector3 arg2);\n\t\t\tpck.Read(out Vector3 arg3);\n\t\t\tpck.Read(out uint value2);\n\t\t\tlocatable.GetPathMoveComponent().SyncMove4Net(arg2, arg3, value2);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3348,
+      3366
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3348-L3366",
+    "text": "\tprivate SessionHandleStatus HandleMovePathStop(NetPacket pck)\n\t{\n\t\t//IL_0045: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0046: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tPlayerController controller = AppGame.Instance.GetController<PlayerController>(arg);\n\t\tif (controller != null)\n\t\t{\n\t\t\tPlayer locatable = controller.GetLocatable<Player>();\n\t\t\tif (locatable != null)\n\t\t\t{\n\t\t\t\tpck.Read(out uint _);\n\t\t\t\tpck.Read(out Vector3 arg2);\n\t\t\t\tpck.Read(out Vector3 arg3);\n\t\t\t\tlocatable.GetPathMoveComponent().StopMove4Net(arg2, arg3);\n\t\t\t}\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3368,
+      3379
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3368-L3379",
+    "text": "\tprivate SessionHandleStatus HandleMoveFly(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tPlayerController controller = AppGame.Instance.GetController<PlayerController>(arg);\n\t\tif (controller != null)\n\t\t{\n\t\t\tpck.Read(out int value);\n\t\t\tpck.Read(out int value2);\n\t\t\tcontroller.RemotePlayer.EnterFlyingState((PlayerFlyState)value, (PlayerFlySubState)value2);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3381,
+      3394
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3381-L3394",
+    "text": "\tprivate SessionHandleStatus HandleMoveTurn(NetPacket pck)\n\t{\n\t\t//IL_002f: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0034: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tPlayerController controller = AppGame.Instance.GetController<PlayerController>(arg);\n\t\tif (controller != null)\n\t\t{\n\t\t\tpck.Read(out uint _);\n\t\t\tpck.Read(out float value2);\n\t\t\tcontroller.SetDirection(Quaternion.AngleAxis(value2, Vector3.up), isImmi: true);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3396,
+      3409
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3396-L3409",
+    "text": "\tprivate SessionHandleStatus HandleMoveSync(NetPacket pck)\n\t{\n\t\tpck.Read(out ObjGUID arg);\n\t\tPlayerController controller = AppGame.Instance.GetController<PlayerController>(arg);\n\t\tif (controller != null)\n\t\t{\n\t\t\tpck.Read(out uint _);\n\t\t\tNetworkTransform networkTransform = new NetworkTransform();\n\t\t\tnetworkTransform.FromNetPacket(pck);\n\t\t\tpck.Read(out bool value2);\n\t\t\tcontroller.RemotePlayer.PredictMove(networkTransform, value2);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3411,
+      3425
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3411-L3425",
+    "text": "\tprivate SessionHandleStatus HandleMoveStop(NetPacket pck)\n\t{\n\t\t//IL_0044: Unknown result type (might be due to invalid IL or missing references)\n\t\tpck.Read(out ObjGUID arg);\n\t\tPlayerController controller = AppGame.Instance.GetController<PlayerController>(arg);\n\t\tif (controller != null)\n\t\t{\n\t\t\tpck.Read(out uint _);\n\t\t\tNetworkPosition networkPosition = default(NetworkPosition);\n\t\t\tnetworkPosition.FromNetPacket(pck);\n\t\t\tpck.Read(out bool value2);\n\t\t\tcontroller.RemotePlayer.NetEndMove(networkPosition.position, networkPosition.angleY, value2);\n\t\t}\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "lines": [
+      3427,
+      3436
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3427-L3436",
+    "text": "\tprivate SessionHandleStatus HandleMoveSpeedSync(NetPacket pck)\n\t{\n\t\tpck.Read(out uint value);\n\t\tpck.Read(out uint value2);\n\t\tpck.Read(out float value3);\n\t\tMoveProver.Instance.SyncMoveSpeed(value, value3);\n\t\tHero.Instance.Controller.m_MovementComponent.RefreshSpeed(value3);\n\t\tGameSession.Instance.SendMoveSpeedSyncResp(value, value2);\n\t\treturn SessionHandleStatus.SessionHandleSuccess;\n\t}",
+    "source_sha256": "84b1e33c978395f4cbaf11076c7bc2baf67ed7827926088f691e76941ed19570"
+  },
+  {
+    "file": "GameState.cs",
+    "lines": [
+      98,
+      115
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameState.cs#L98-L115",
+    "text": "\tpublic void OnLoadMap(ObjGUID heroGuid, InstGUID instGuid, Vector4 pos)\n\t{\n\t\t//IL_000f: Unknown result type (might be due to invalid IL or missing references)\n\t\tHeroGuid = heroGuid;\n\t\tInstanceGuid = instGuid;\n\t\tLoadMapPosition = pos;\n\t\tmapSpecial = GetMapSpecial(instGuid.TID, instGuid.MAPID);\n\t}\n\n\tpublic void SetMapInfo(MapInfo pMapInfo, bool isNeedLoadScene)\n\t{\n\t\tMapInfo = pMapInfo;\n\t\tMapName = ((pMapInfo != null) ? TextMgr.GetMapName(pMapInfo.Id) : null);\n\t\tif (isNeedLoadScene)\n\t\t{\n\t\t\tAppGame.Instance.LoadScene();\n\t\t}\n\t}",
+    "source_sha256": "f6e15bc06a46ef08411eab0fb43271babcacde5aab7bcce2b287a369c7312df5"
+  },
+  {
+    "file": "Hero.cs",
+    "lines": [
+      216,
+      229
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L216-L229",
+    "text": "\tpublic void OnLoadPacketFinished()\n\t{\n\t\tif (Controller.IsFirstEnterPlayer)\n\t\t{\n\t\t\tController.FristEnterSitstateClean();\n\t\t\tGameSession.Instance.SendReqMailCountAll();\n\t\t}\n\t\tGameSession.Instance.SendGetAllSpellInfo();\n\t\tTeamMgr.Instance.m_heroTeam?.PullAllMemberStatus();\n\t\tm_social.RefreshAllList();\n\t\tFormManager.Instance.HideLoadingForm();\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.HeroLoadPckFinished);\n\t\tMPEventManager.Instance.AddNewEvent(MPETypes.ClickShowSkillRoulette);\n\t\tItemSpecialTooltip.Instance.OnLoadPacketFinished();",
+    "source_sha256": "e90f9b9c17f520a593bdcf0e349c90940cd64f2990c7a376f09359a93e2d3b7f"
+  },
+  {
+    "file": "Hero.cs",
+    "lines": [
+      705,
+      715
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L705-L715",
+    "text": "\tpublic void OnNewInstance()\n\t{\n\t\tCleanMoveStatus();\n\t\tCleanAllSpellBuffs();\n\t\tClearAllSpellModifierInfos();\n\t\tif (Controller != null)\n\t\t{\n\t\t\tController.ClearSpellCastStopeds();\n\t\t\tController.m_MovementComponent.ClearStatus();\n\t\t\tController.m_TouchInput.RefreshLastTouchTime();\n\t\t}",
+    "source_sha256": "e90f9b9c17f520a593bdcf0e349c90940cd64f2990c7a376f09359a93e2d3b7f"
+  },
+  {
+    "file": "Hero.cs",
+    "lines": [
+      745,
+      755
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L745-L755",
+    "text": "\tpublic override void ReadFromCreatePacket(NetPacket recvPacket)\n\t{\n\t\tbase.ReadFromCreatePacket(recvPacket);\n\t\tm_ItemStorage.LoadFromCreatePacket(recvPacket);\n\t\tm_QuestStorage.LoadFromCreatePacket(recvPacket);\n\t\tGameState.Instance.LoadAllUnlockFunctions(recvPacket);\n\t\tReadFromCreateSpellBuffInfosPacket(recvPacket);\n\t\tReadFromCreateSpellCooldownInfosPacket(recvPacket);\n\t\tReadFromCreateSpellModifierInfosPacket(recvPacket);\n\t\tReadFromAllReplaceSpells(recvPacket);\n\t\trecvPacket.Read(out isStealthLogin);",
+    "source_sha256": "e90f9b9c17f520a593bdcf0e349c90940cd64f2990c7a376f09359a93e2d3b7f"
+  },
+  {
+    "file": "HeroController.cs",
+    "lines": [
+      107,
+      115
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HeroController.cs#L107-L115",
+    "text": "\tpublic override void LoadFormPacket(NetPacket recvPacket)\n\t{\n\t\t//IL_003a: Unknown result type (might be due to invalid IL or missing references)\n\t\tHero.Instance.SetHeroController(this);\n\t\tm_locatable = base.MyHero;\n\t\tbase.MyHero.Reset();\n\t\tbase.MyHero.ReadFromCreatePacket(recvPacket);\n\t\tbase.MyHero.SetNetPosition(base.MyHero.GetNetPosition4Ground());\n\t\tbase.MyHero.OnLoadPacketFinished();",
+    "source_sha256": "77809bf2dde8bfd758ac6af92993839adab92b03e60d5ee47d0c597a71cdcecf"
+  },
+  {
+    "file": "InstGUID.cs",
+    "lines": [
+      3,
+      25
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/InstGUID.cs#L3-L25",
+    "text": "[StructLayout(LayoutKind.Explicit)]\npublic struct InstGUID\n{\n\t[FieldOffset(0)]\n\tpublic ulong instGUID;\n\n\t[FieldOffset(0)]\n\tpublic uint UID;\n\n\t[FieldOffset(4)]\n\tpublic ushort MAPID;\n\n\t[FieldOffset(6)]\n\tpublic ushort TID;\n\n\tpublic static InstGUID InstGUID_NULL = new InstGUID\n\t{\n\t\tinstGUID = 0uL\n\t};\n\n\tpublic static bool operator ==(InstGUID arg1, InstGUID arg2)\n\t{\n\t\treturn arg1.instGUID == arg2.instGUID;",
+    "source_sha256": "4355288bacddde2b19442c73229acd6490ba4605701c8516a8150f6a9bd1272d"
+  },
+  {
+    "file": "InstPlayerPreviewInfo.cs",
+    "lines": [
+      41,
+      55
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/InstPlayerPreviewInfo.cs#L41-L55",
+    "text": "\n\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\n\t{\n\t\tBinaryHelper.ReadFromBuffer(out ipcInstID, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcNickName, buffer);\n\t\tXBinaryHelper.LoadFromBuffer<IpcAppearance>(out ipcAppearance, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcCareer, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcGender, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcExp, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcLevel, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcVipLevel, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcCreateTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcLastOnlineTime, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out ipcEffectItems, buffer);\n\t\tXBinaryHelper.LoadFromBuffer<IpcPreviewValue>(out ipcPreviewValue, buffer);",
+    "source_sha256": "3f0c9a546b2ed504bd583b85aaad32805dc285413f10f0034d4da8bfebda6784"
+  },
+  {
+    "file": "InteractiveData.cs",
+    "lines": [
+      22,
+      47
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/InteractiveData.cs#L22-L47",
+    "text": "\tpublic void Load(NetPacket recvPacket)\n\t{\n\t\tClearData();\n\t\trecvPacket.Read(out bool value);\n\t\trecvPacket.Read(out m_lastInteractingTime);\n\t\tif (value)\n\t\t{\n\t\t\tLoadActionShowInfo(recvPacket, uint.MaxValue);\n\t\t}\n\t}\n\n\tpublic void LoadActionShowInfo(NetPacket recvPacket, uint selfid)\n\t{\n\t\tm_isInteracting = true;\n\t\trecvPacket.Read(out m_actionId);\n\t\tif (selfid != uint.MaxValue)\n\t\t{\n\t\t\tm_actionId = selfid;\n\t\t}\n\t\trecvPacket.Read(out m_isFollower);\n\t\trecvPacket.Read(out m_otherGuid);\n\t\trecvPacket.Read(out string value);\n\t\tTextUnpacker textUnpacker = new TextUnpacker(value);\n\t\ttextUnpacker.Read(out m_cfgId);\n\t\tRoleCreateData = DBMgr.Instance.tblJXCreateRole.GetEntry(m_cfgId);\n\t\tm_equipment = GameTools.ReadEquipmentAppearances(textUnpacker);",
+    "source_sha256": "e51b63db8d3a1ae469d6513e874a0a2daa2b00922358f10573b4a030bc8b3a6a"
+  },
+  {
+    "file": "IpcAppearance.cs",
+    "lines": [
+      7,
+      11
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/IpcAppearance.cs#L7-L11",
+    "text": "\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\n\t{\n\t\tBinaryHelper.ReadFromBuffer(out charTypeId, buffer);\n\t\tBinaryHelper.ReadFromBuffer(out cfgId, buffer);\n\t}",
+    "source_sha256": "36c302d3f959594e04379eece4650640c4b773feba100ef43afe9bd540e84328"
+  },
+  {
+    "file": "IpcPreviewValue.cs",
+    "lines": [
+      5,
+      8
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/IpcPreviewValue.cs#L5-L8",
+    "text": "\tpublic virtual void LoadFromBuffer(NetBuffer buffer)\n\t{\n\t\tBinaryHelper.ReadFromBuffer(out lastMapId, buffer);\n\t}",
+    "source_sha256": "693ef1dad0d8f967a6f6788c585ba527dff5f91b26c41d149157998263d352db"
+  },
+  {
+    "file": "KConnection.cs",
+    "lines": [
+      59,
+      76
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/KConnection.cs#L59-L76",
+    "text": "\tpublic KConnection(Session session)\n\t{\n\t\tm_session = session;\n\t\tm_header = new NetPacket(0, 4);\n\t\tm_header.Erlarge(4);\n\t\tm_inBuffer = new CircularBuffer(65536uL);\n\t\tm_outBuffer = new SendDoubleBuffer();\n\t\tm_inProcessor = lz4.DecompressStream_New();\n\t\tm_inDataPipe = new CircularBuffer(65536uL);\n\t\tm_outProcessor = lz4.CompressStream_New();\n\t\tm_outDataPipe = new CircularBuffer(65536uL);\n\t\tm_outFlush = true;\n\t\tm_connectArgs = new SocketAsyncEventArgs();\n\t\tm_connectArgs.Completed += OnConnectCompleted;\n\t\tm_readArgs = new SocketAsyncEventArgs();\n\t\tm_readArgs.Completed += OnReceiveCompleted;\n\t\tm_writeArgs = new SocketAsyncEventArgs();\n\t\tm_writeArgs.Completed += OnSendCompleted;",
+    "source_sha256": "02b506c90d53f80fe31e7289e6c58c5630352e27a4d21dd111601b9039573419"
+  },
+  {
+    "file": "KConnection.cs",
+    "lines": [
+      138,
+      169
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/KConnection.cs#L138-L169",
+    "text": "\t\t\tIPAddress iPAddress = m_addresses[m_tryindex];\n\t\t\tAddressFamily addressFamily = iPAddress.AddressFamily;\n\t\t\tif (addressFamily == AddressFamily.InterNetwork || addressFamily == AddressFamily.InterNetworkV6)\n\t\t\t{\n\t\t\t\tm_connectArgs.RemoteEndPoint = new IPEndPoint(iPAddress, m_port);\n\t\t\t\tm_socket = new Socket(iPAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);\n\t\t\t\tif (!m_socket.ConnectAsync(m_connectArgs))\n\t\t\t\t{\n\t\t\t\t\tOnConnectCompleted(m_socket, m_connectArgs);\n\t\t\t\t}\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tm_tryindex++;\n\t\t}\n\t\tClose(CloseConnectionBy.ConnectedFailed);\n\t}\n\n\tprivate void OnConnectCompleted(object sender, SocketAsyncEventArgs e)\n\t{\n\t\tif (IsActive())\n\t\t{\n\t\t\tif (e.SocketError != SocketError.Success)\n\t\t\t{\n\t\t\t\tm_tryindex++;\n\t\t\t\tm_socket.Dispose();\n\t\t\t\tTryConnectAsync();\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tm_socket.NoDelay = true;\n\t\t\t\tm_session.OnConnected(m_host, m_port);\n\t\t\t\tStartReceiveAsync();",
+    "source_sha256": "02b506c90d53f80fe31e7289e6c58c5630352e27a4d21dd111601b9039573419"
+  },
+  {
+    "file": "KConnection.cs",
+    "lines": [
+      265,
+      342
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/KConnection.cs#L265-L342",
+    "text": "\tprivate NetPacket ReadPacketFromBuffer()\n\t{\n\t\tif (!IsActive())\n\t\t{\n\t\t\treturn null;\n\t\t}\n\t\tulong readableSpace = m_inBuffer.GetReadableSpace();\n\t\tif (readableSpace < 4)\n\t\t{\n\t\t\treturn null;\n\t\t}\n\t\tm_header.ResetReadPosition();\n\t\tm_inBuffer.Peek(m_header.GetBuffer(), 0, m_header.GetSize());\n\t\tm_header.ReadPacketHeader(out var opcode, out var size);\n\t\tif (readableSpace < size)\n\t\t{\n\t\t\treturn null;\n\t\t}\n\t\tNetPacket netPacket = NetPacket.New_safe(opcode, size - 4);\n\t\tnetPacket.Erlarge(size - 4);\n\t\tm_inBuffer.Remove(4);\n\t\tm_inBuffer.Read(netPacket.GetBuffer(), 0, netPacket.GetSize());\n\t\treturn netPacket;\n\t}\n\n\tprivate bool InDataPipe2InBuffer()\n\t{\n\t\tif (m_inDataPipe.IsEmpty())\n\t\t{\n\t\t\treturn false;\n\t\t}\n\t\tint num = (int)m_inDataPipe.GetContiguiousReadableSpace();\n\t\tint num2 = (int)m_inBuffer.GetContiguiousWritableSpace();\n\t\tif (!lz4.DecompressStream_Decompress(m_inProcessor, m_inDataPipe.GetBuffer(), (int)m_inDataPipe.GetContiguiousReadableOffset(), ref num, m_inBuffer.GetBuffer(), (int)m_inBuffer.GetContiguiousWritableOffset(), ref num2))\n\t\t{\n\t\t\tClose(CloseConnectionBy.LZ4);\n\t\t\treturn false;\n\t\t}\n\t\tm_inDataPipe.IncrementContiguiousRead((ulong)num);\n\t\tm_inBuffer.IncrementContiguiousWritten((ulong)num2);\n\t\treturn true;\n\t}\n\n\tprivate bool OutBuffer2OutDataPipe()\n\t{\n\t\tbyte[] sendData = m_outBuffer.GetSendData(out var offset, out var size);\n\t\tif (sendData != null && size > 0)\n\t\t{\n\t\t\tint size2 = size;\n\t\t\tint num = (int)m_outDataPipe.GetContiguiousWritableSpace();\n\t\t\tif (!lz4.CompressStream_Compress(m_outProcessor, sendData, offset, ref size2, m_outDataPipe.GetBuffer(), (int)m_outDataPipe.GetContiguiousWritableOffset(), ref num))\n\t\t\t{\n\t\t\t\tClose(CloseConnectionBy.LZ4);\n\t\t\t\treturn false;\n\t\t\t}\n\t\t\tm_outBuffer.RemoveSendData(size2);\n\t\t\tm_outDataPipe.IncrementContiguiousWritten((ulong)num);\n\t\t\tm_outFlush = false;\n\t\t\treturn true;\n\t\t}\n\t\tif (!m_outFlush)\n\t\t{\n\t\t\tint num2 = (int)m_outDataPipe.GetContiguiousWritableSpace();\n\t\t\tint num3 = num2;\n\t\t\tif (!lz4.CompressStream_Flush(m_outProcessor, m_outDataPipe.GetBuffer(), (int)m_outDataPipe.GetContiguiousWritableOffset(), ref num3))\n\t\t\t{\n\t\t\t\tClose(CloseConnectionBy.LZ4);\n\t\t\t\treturn false;\n\t\t\t}\n\t\t\tm_outDataPipe.IncrementContiguiousWritten((ulong)num3);\n\t\t\tif (num3 < num2)\n\t\t\t{\n\t\t\t\tm_outFlush = true;\n\t\t\t}\n\t\t\treturn true;\n\t\t}\n\t\treturn false;\n\t}",
+    "source_sha256": "02b506c90d53f80fe31e7289e6c58c5630352e27a4d21dd111601b9039573419"
+  },
+  {
+    "file": "LoadComplete.cs",
+    "lines": [
+      13,
+      42
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LoadComplete.cs#L13-L42",
+    "text": "\tpublic static void SceneLoadFinished()\n\t{\n\t\tHero.Instance.IsLoading = false;\n\t\tif (!string.IsNullOrEmpty(AppState.Instance.SceneModelFile))\n\t\t{\n\t\t\tif (Hero.Instance.Controller != null)\n\t\t\t{\n\t\t\t\tHero.Instance.Controller.m_TutorialComponent.CheckForm();\n\t\t\t\tbool flag = Hero.Instance.Controller.m_TutorialComponent.IsInTutorial;\n\t\t\t\tif (!flag && Hero.Instance.m_TutorialPrototype != null)\n\t\t\t\t{\n\t\t\t\t\tflag = UIMainLayer.Instance.IsFormActive(Hero.Instance.m_TutorialPrototype.m_targetFormType);\n\t\t\t\t}\n\t\t\t\tif (!flag)\n\t\t\t\t{\n\t\t\t\t\tHero.Instance.Controller.m_TutorialComponent.EndHint();\n\t\t\t\t\tHero.Instance.Controller.m_TutorialComponent.TriggerTutorial(TutorialTrigger.TUTORIAL_TRIGGER_TYPE.TTT_ENTER_MAP, GameState.Instance.MapInfo.Id);\n\t\t\t\t}\n\t\t\t}\n\t\t\tif ((Object)(object)Camera.main != (Object)null)\n\t\t\t{\n\t\t\t\tMonoPostponeAdapter.GetOrNew<Camera2DController>(((Component)Camera.main).gameObject);\n\t\t\t}\n\t\t\tGameSession.Instance.SendLoadMapFinish();\n\t\t}\n\t\telse\n\t\t{\n\t\t\tFormManager.Instance.HideLoadingForm();\n\t\t}\n\t\tAppGame.Instance.SceneLoadFinished();",
+    "source_sha256": "b755c63ff72afdba59df7af6a42fc6ee758a76532ec17608734eeab88d972e7a"
+  },
+  {
+    "file": "LoadComplete.cs",
+    "lines": [
+      61,
+      68
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LoadComplete.cs#L61-L68",
+    "text": "\tprivate static void LoadLoginScene()\n\t{\n\t\tAppGame.Instance.ResetLoginCameras();\n\t\tFormManager.Instance.ClearAllForms();\n\t\tif (AppGame.Instance.m_isChangeRole)\n\t\t{\n\t\t\tGameSession.Instance.SendGetCharacterList();\n\t\t\tAppGame.Instance.m_isChangeRole = false;",
+    "source_sha256": "b755c63ff72afdba59df7af6a42fc6ee758a76532ec17608734eeab88d972e7a"
+  },
+  {
+    "file": "Locatable.cs",
+    "lines": [
+      60,
+      84
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Locatable.cs#L60-L84",
+    "text": "\tpublic override void ReadFromCreatePacket(NetPacket recvPacket)\n\t{\n\t\tbase.ReadFromCreatePacket(recvPacket);\n\t\trecvPacket.Read(out InstGUID _);\n\t\trecvPacket.Read(out m_netPosition);\n\t\trecvPacket.Read(out m_netDirection);\n\t\trecvPacket.Read(out m_modelId);\n\t\trecvPacket.Read(out uint value);\n\t\trecvPacket.Read(out int value2);\n\t\trecvPacket.Read(out m_masterGuid);\n\t\tif (m_masterGuid != ObjGUID.ObjGUID_NULL)\n\t\t{\n\t\t\trecvPacket.Read(out m_masterName);\n\t\t}\n\t\trecvPacket.Read(out m_attachGuid);\n\t\tif (m_attachGuid != ObjGUID.ObjGUID_NULL)\n\t\t{\n\t\t\trecvPacket.Read(out m_attachNode);\n\t\t}\n\t\tm_spawnTime = Time.realtimeSinceStartup - (float)value / 1000f;\n\t\tif (value2 != -1)\n\t\t{\n\t\t\tm_lastLifeTime = m_spawnTime + (float)value2 / 1000f;\n\t\t}\n\t}",
+    "source_sha256": "d499c38a6db7ab2c33aa6433101a590fe69a25dc8ea31ff80310465b0d969537"
+  },
+  {
+    "file": "MoveProver.cs",
+    "lines": [
+      39,
+      50
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L39-L50",
+    "text": "\n\tpublic uint SpeedSyncInst { get; private set; }\n\n\tpublic float MoveSpeedReal { get; private set; }\n\n\tpublic void SyncMoveSpeed(uint inst, float speed)\n\t{\n\t\tFlushAllPathFrags();\n\t\tSpeedSyncInst = inst;\n\t\tMoveSpeedReal = speed;\n\t}\n",
+    "source_sha256": "ffa79e2f7ffbd8dce65ee992188b8ce06c8b85c8ac475a8291ca0874896721b6"
+  },
+  {
+    "file": "MoveProver.cs",
+    "lines": [
+      53,
+      103
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L53-L103",
+    "text": "\t\t//IL_0010: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0011: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0018: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0019: Unknown result type (might be due to invalid IL or missing references)\n\t\tm_allPathFrags.Add(new PathFrag\n\t\t{\n\t\t\tpos = pos,\n\t\t\tdir = dir,\n\t\t\tcostTime = costTime\n\t\t});\n\t}\n\n\tpublic void FlushAllPathFrags()\n\t{\n\t\tif (m_allPathFrags.Count != 0)\n\t\t{\n\t\t\tSendAllAllPathFrags();\n\t\t\tm_allPathFrags.Clear();\n\t\t}\n\t}\n\n\tprivate void SendAllAllPathFrags()\n\t{\n\t\t//IL_0083: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0090: Unknown result type (might be due to invalid IL or missing references)\n\t\tfloat num = 0f;\n\t\tforeach (PathFrag allPathFrag in m_allPathFrags)\n\t\t{\n\t\t\tnum += allPathFrag.costTime;\n\t\t}\n\t\tNetPacket netPacket = NetPacket.New(m_fragOpcode);\n\t\tnetPacket.Write(num);\n\t\tnetPacket.Write(MoveSpeedReal);\n\t\tnetPacket.Write(SpeedSyncInst);\n\t\tforeach (PathFrag allPathFrag2 in m_allPathFrags)\n\t\t{\n\t\t\tnetPacket.Write(allPathFrag2.pos);\n\t\t\tnetPacket.Write(allPathFrag2.dir);\n\t\t\tnetPacket.Write(allPathFrag2.costTime);\n\t\t}\n\t\tlock (this)\n\t\t{\n\t\t\tm_pSession.PushSendPacket(netPacket);\n\t\t}\n\t\tNetPacket.Drop(netPacket);\n\t}\n\n\tpublic bool GrapMoveOwnership4Frame()\n\t{\n\t\tif (m_lastFrameCount4Move != Time.frameCount)\n\t\t{",
+    "source_sha256": "ffa79e2f7ffbd8dce65ee992188b8ce06c8b85c8ac475a8291ca0874896721b6"
+  },
+  {
+    "file": "MoveProver.cs",
+    "lines": [
+      113,
+      163
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L113-L163",
+    "text": "\t\tm_pThread.Start(m_cts.Token);\n\t}\n\n\tprivate ulong SyncServerSysTime()\n\t{\n\t\tm_lastSyncMoveTime = (ulong)(MonotonicTime.realtimeSinceStartup * 1000f);\n\t\treturn m_lastSyncMoveTime + (ulong)m_offsetServerSysTime;\n\t}\n\n\tprivate void SendSyncMoveTime(object state)\n\t{\n\t\tUnityHelper.LogInPackage(\"MoveProver_SendSyncMoveTime   \");\n\t\tCancellationToken cancellationToken = (CancellationToken)state;\n\t\tm_lastSyncMoveTime = (ulong)(MonotonicTime.realtimeSinceStartup * 1000f);\n\t\twhile (!cancellationToken.IsCancellationRequested)\n\t\t{\n\t\t\tulong num = (ulong)(MonotonicTime.realtimeSinceStartup * 1000f) - m_lastSyncMoveTime;\n\t\t\tif (num < 1000)\n\t\t\t{\n\t\t\t\tcancellationToken.WaitHandle.WaitOne((int)(1000 - num));\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tlock (this)\n\t\t\t{\n\t\t\t\tint lastframeCount;\n\t\t\t\tfloat deltaTimeView;\n\t\t\t\tfloat surplusTime;\n\t\t\t\tdo\n\t\t\t\t{\n\t\t\t\t\tlastframeCount = AppTime.Instance.lastframeCount;\n\t\t\t\t\tdeltaTimeView = AppTime.Instance.deltaTimeView;\n\t\t\t\t\tsurplusTime = AppTime.Instance.surplusTime;\n\t\t\t\t}\n\t\t\t\twhile (lastframeCount != AppTime.Instance.lastframeCount);\n\t\t\t\tNetPacket netPacket = NetPacket.New_safe(m_tickOpcode, 32);\n\t\t\t\tnetPacket.Write(Math.Min(deltaTimeView, 0.125f));\n\t\t\t\tnetPacket.Write(Math.Min(surplusTime, 0.125f));\n\t\t\t\tnetPacket.Write(SyncServerSysTime());\n\t\t\t\tm_pSession.PushSendPacket(netPacket);\n\t\t\t\tNetPacket.Drop_safe(netPacket);\n\t\t\t\tUnityHelper.LogInPackage(\"MoveProver_SendSyncMoveTime  PushSendPacket\");\n\t\t\t}\n\t\t}\n\t}\n\n\tpublic void Enable(Session pSession, int fragOpcode, int tickOpcode)\n\t{\n\t\tm_fragOpcode = fragOpcode;\n\t\tm_tickOpcode = tickOpcode;\n\t\tm_pSession = pSession;\n\t\tm_pThread = new Thread(SendSyncMoveTime);",
+    "source_sha256": "ffa79e2f7ffbd8dce65ee992188b8ce06c8b85c8ac475a8291ca0874896721b6"
+  },
+  {
+    "file": "MoveProver.cs",
+    "lines": [
+      126,
+      163
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L126-L163",
+    "text": "\t\tm_lastSyncMoveTime = (ulong)(MonotonicTime.realtimeSinceStartup * 1000f);\n\t\twhile (!cancellationToken.IsCancellationRequested)\n\t\t{\n\t\t\tulong num = (ulong)(MonotonicTime.realtimeSinceStartup * 1000f) - m_lastSyncMoveTime;\n\t\t\tif (num < 1000)\n\t\t\t{\n\t\t\t\tcancellationToken.WaitHandle.WaitOne((int)(1000 - num));\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tlock (this)\n\t\t\t{\n\t\t\t\tint lastframeCount;\n\t\t\t\tfloat deltaTimeView;\n\t\t\t\tfloat surplusTime;\n\t\t\t\tdo\n\t\t\t\t{\n\t\t\t\t\tlastframeCount = AppTime.Instance.lastframeCount;\n\t\t\t\t\tdeltaTimeView = AppTime.Instance.deltaTimeView;\n\t\t\t\t\tsurplusTime = AppTime.Instance.surplusTime;\n\t\t\t\t}\n\t\t\t\twhile (lastframeCount != AppTime.Instance.lastframeCount);\n\t\t\t\tNetPacket netPacket = NetPacket.New_safe(m_tickOpcode, 32);\n\t\t\t\tnetPacket.Write(Math.Min(deltaTimeView, 0.125f));\n\t\t\t\tnetPacket.Write(Math.Min(surplusTime, 0.125f));\n\t\t\t\tnetPacket.Write(SyncServerSysTime());\n\t\t\t\tm_pSession.PushSendPacket(netPacket);\n\t\t\t\tNetPacket.Drop_safe(netPacket);\n\t\t\t\tUnityHelper.LogInPackage(\"MoveProver_SendSyncMoveTime  PushSendPacket\");\n\t\t\t}\n\t\t}\n\t}\n\n\tpublic void Enable(Session pSession, int fragOpcode, int tickOpcode)\n\t{\n\t\tm_fragOpcode = fragOpcode;\n\t\tm_tickOpcode = tickOpcode;\n\t\tm_pSession = pSession;\n\t\tm_pThread = new Thread(SendSyncMoveTime);",
+    "source_sha256": "ffa79e2f7ffbd8dce65ee992188b8ce06c8b85c8ac475a8291ca0874896721b6"
+  },
+  {
+    "file": "MoveProver.cs",
+    "lines": [
+      159,
+      191
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L159-L191",
+    "text": "\t{\n\t\tm_fragOpcode = fragOpcode;\n\t\tm_tickOpcode = tickOpcode;\n\t\tm_pSession = pSession;\n\t\tm_pThread = new Thread(SendSyncMoveTime);\n\t\tm_cts = new CancellationTokenSource();\n\t\tMainThreadTaskInbox.Instance.Submit(delegate\n\t\t{\n\t\t\tm_co = X0.StartCoroutine(FlushAllPathFrags_co());\n\t\t});\n\t}\n\n\tpublic void Disable()\n\t{\n\t\tm_cts.Cancel();\n\t\tMainThreadTaskInbox.Instance.Submit(delegate\n\t\t{\n\t\t\tif (m_co != null)\n\t\t\t{\n\t\t\t\tX0.StopCoroutine(m_co);\n\t\t\t}\n\t\t});\n\t}\n\n\tprivate IEnumerator FlushAllPathFrags_co()\n\t{\n\t\twhile (true)\n\t\t{\n\t\t\tyield return null;\n\t\t\tFlushAllPathFrags();\n\t\t}\n\t}\n}",
+    "source_sha256": "ffa79e2f7ffbd8dce65ee992188b8ce06c8b85c8ac475a8291ca0874896721b6"
+  },
+  {
+    "file": "MovementComponent.cs",
+    "lines": [
+      349,
+      377
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MovementComponent.cs#L349-L377",
+    "text": "\t\t\tif (locatable.IsType(ObjectDef.OBJECT_TYPE.TYPE_HERO))\n\t\t\t{\n\t\t\t\tif (AutoCombat.Instance.mAutoCombat)\n\t\t\t\t{\n\t\t\t\t\tAutoCombat.Instance.mAutoCombatStop = true;\n\t\t\t\t}\n\t\t\t\tif (m_PlayerController.IsCastingSpell())\n\t\t\t\t{\n\t\t\t\t\tuint nSpellId = locatable.m_nSpellId;\n\t\t\t\t\tif (nSpellId != 0 && SpellMgr.Instance.GetSpellPrototype(nSpellId, out var pSpellProto) && !pSpellProto.siInfo.spellFlags.isCastMovable && m_moveDis != Vector3.zero)\n\t\t\t\t\t{\n\t\t\t\t\t\tm_moveDis = Vector3.zero;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tfloat moveDeltaTime = locatable.GetMoveDeltaTime();\n\t\t\tVector3 moveDist = m_moveDis * moveDeltaTime;\n\t\t\t_UpdateMove(moveDist);\n\t\t\tif (locatable.IsType(ObjectDef.OBJECT_TYPE.TYPE_HERO))\n\t\t\t{\n\t\t\t\tif (!m_PlayerController.IsCastingSpell() && m_PlayerController.m_AnimationComponent.isAllStandState() && !m_PlayerController.m_AnimationComponent.IsMovingAnimState())\n\t\t\t\t{\n\t\t\t\t\tm_PlayerController.m_AnimationComponent.EnterState(STATE_ID.Run);\n\t\t\t\t}\n\t\t\t\tMoveProver.Instance.AppendPathFrag(m_PlayerController.PositionReal, m_PlayerController.DirectionReal, moveDeltaTime);\n\t\t\t}\n\t\t}\n\t\telse\n\t\t{",
+    "source_sha256": "49d76f44f604f786fb7423aa46655709d86a604758f33426e898bee35adc80c8"
+  },
+  {
+    "file": "MovementComponent.cs",
+    "lines": [
+      593,
+      687
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MovementComponent.cs#L593-L687",
+    "text": "\t\t//IL_004a: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_004d: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_006b: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0070: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0075: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0078: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0095: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_009a: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00bd: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00bf: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00c4: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00c8: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00e7: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00f2: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_00fd: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0102: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0105: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0199: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_01b4: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_01cf: Unknown result type (might be due to invalid IL or missing references)\n\t\tif (!AlreadyMove || !Hero.Instance.CanSyncPosition2Server() || MyHero.Controller.TeleportState == PlayerController.ETeleportState.Teleport_Request || MyHero.Controller.TeleportState == PlayerController.ETeleportState.Teleport_Start)\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tbool flag = true;\n\t\tQuaternion rotation = ((Component)this).transform.rotation;\n\t\tfloat y = ((Quaternion)(ref rotation)).eulerAngles.y;\n\t\tif (((Vector3)(ref m_lastMoveDir)).sqrMagnitude > 0f)\n\t\t{\n\t\t\tQuaternion val = Quaternion.LookRotation(m_lastMoveDir);\n\t\t\tflag = ((Quaternion)(ref val)).eulerAngles.y != ((Vector4)(ref m_MoveData))[3];\n\t\t\tVector3 lastMoveDir = m_lastMoveDir;\n\t\t\tlastMoveDir.y = 0f;\n\t\t\tif (((Vector3)(ref lastMoveDir)).sqrMagnitude > 0f)\n\t\t\t{\n\t\t\t\t((Vector3)(ref lastMoveDir)).Normalize();\n\t\t\t\tQuaternion val2 = Quaternion.LookRotation(lastMoveDir);\n\t\t\t\ty = ((Quaternion)(ref val2)).eulerAngles.y;\n\t\t\t}\n\t\t}\n\t\tif (CurStop)\n\t\t{\n\t\t\tflag = true;\n\t\t}\n\t\tif (!m_bSendImmd)\n\t\t{\n\t\t\tVector4 moveData = m_MoveData;\n\t\t\tVector3 position = ((Component)this).transform.position;\n\t\t\trotation = ((Component)this).transform.rotation;\n\t\t\tif (CheckSameFloat(moveData, position, ((Quaternion)(ref rotation)).eulerAngles))\n\t\t\t{\n\t\t\t\treturn;\n\t\t\t}\n\t\t}\n\t\tif (!m_bSendImmd && (!flag || !(Time.realtimeSinceStartup - m_lastSendTime > 0.2f)) && !(Time.realtimeSinceStartup > m_nextMoveTime))\n\t\t{\n\t\t\treturn;\n\t\t}\n\t\tif (GameState.Instance.MapInfo != null && GameState.Instance.MapInfo.type == 4)\n\t\t{\n\t\t\tm_nextMoveTime = Time.realtimeSinceStartup + 1f;\n\t\t}\n\t\telse\n\t\t{\n\t\t\tm_nextMoveTime = Time.realtimeSinceStartup + 1f;\n\t\t}\n\t\tm_lastSendTime = Time.realtimeSinceStartup;\n\t\tm_MoveData.x = ((Component)this).transform.position.x;\n\t\tm_MoveData.y = ((Component)this).transform.position.y;\n\t\tm_MoveData.z = ((Component)this).transform.position.z;\n\t\tm_MoveData.w = y;\n\t\tif (MyHero != null)\n\t\t{\n\t\t\tif (!CurStop)\n\t\t\t{\n\t\t\t\tisSendStop = true;\n\t\t\t\tAutoState.Instance.autoCombatState = AutoState.AutoCombatState.Pause;\n\t\t\t\tGameSession.Instance.SendPlayerMovementSync(CurStop, m_enterState);\n\t\t\t}\n\t\t\telse if (isSendStop)\n\t\t\t{\n\t\t\t\tGameSession.Instance.SendPlayerMovementStop(m_enterState);\n\t\t\t\tisSendStop = false;\n\t\t\t}\n\t\t}\n\t\tif (!m_enterState)\n\t\t{\n\t\t\tm_enterState = true;\n\t\t}\n\t\tm_bSendImmd = false;\n\t\tAlreadyMove = false;\n\t\tCurStop = false;\n\t}\n\n\tprivate bool CheckSameFloat(Vector4 MoveData, Vector3 vPos, Vector3 vDir)",
+    "source_sha256": "49d76f44f604f786fb7423aa46655709d86a604758f33426e898bee35adc80c8"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      135,
+      178
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L135-L178",
+    "text": "\tpublic unsafe void Write(double value)\n\t{\n\t\tInternalWrite(&value, 8);\n\t}\n\n\tpublic void Write(sbyte value)\n\t{\n\t\tInternalWriteByte((byte)value);\n\t}\n\n\tpublic void Write(byte value)\n\t{\n\t\tInternalWriteByte(value);\n\t}\n\n\tpublic unsafe void Write(short value)\n\t{\n\t\tInternalWrite(&value, 2);\n\t}\n\n\tpublic unsafe void Write(ushort value)\n\t{\n\t\tInternalWrite(&value, 2);\n\t}\n\n\tpublic unsafe void Write(int value)\n\t{\n\t\tInternalWrite(&value, 4);\n\t}\n\n\tpublic unsafe void Write(uint value)\n\t{\n\t\tInternalWrite(&value, 4);\n\t}\n\n\tpublic unsafe void Write(long value)\n\t{\n\t\tInternalWrite(&value, 8);\n\t}\n\n\tpublic unsafe void Write(ulong value)\n\t{\n\t\tInternalWrite(&value, 8);\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      180,
+      193
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L180-L193",
+    "text": "\tpublic void Write(string value)\n\t{\n\t\tWrite((value != null && value.Length != 0) ? Encoding.UTF8.GetBytes(value) : null);\n\t}\n\n\tpublic void Write(byte[] value)\n\t{\n\t\tint num = ((value != null) ? value.Length : 0);\n\t\tWrite((ushort)num);\n\t\tif (num != 0)\n\t\t{\n\t\t\tInternalWrite(value);\n\t\t}\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      185,
+      193
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L185-L193",
+    "text": "\tpublic void Write(byte[] value)\n\t{\n\t\tint num = ((value != null) ? value.Length : 0);\n\t\tWrite((ushort)num);\n\t\tif (num != 0)\n\t\t{\n\t\t\tInternalWrite(value);\n\t\t}\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      205,
+      253
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L205-L253",
+    "text": "\tpublic void Read(out float value)\n\t{\n\t\tvalue = BitConverter.ToSingle(m_buffer, InternalSkip(4));\n\t}\n\n\tpublic void Read(out double value)\n\t{\n\t\tvalue = BitConverter.ToDouble(m_buffer, InternalSkip(8));\n\t}\n\n\tpublic void Read(out sbyte value)\n\t{\n\t\tvalue = (sbyte)m_buffer[InternalSkip(1)];\n\t}\n\n\tpublic void Read(out byte value)\n\t{\n\t\tvalue = m_buffer[InternalSkip(1)];\n\t}\n\n\tpublic void Read(out short value)\n\t{\n\t\tvalue = BitConverter.ToInt16(m_buffer, InternalSkip(2));\n\t}\n\n\tpublic void Read(out ushort value)\n\t{\n\t\tvalue = BitConverter.ToUInt16(m_buffer, InternalSkip(2));\n\t}\n\n\tpublic void Read(out int value)\n\t{\n\t\tvalue = BitConverter.ToInt32(m_buffer, InternalSkip(4));\n\t}\n\n\tpublic void Read(out uint value)\n\t{\n\t\tvalue = BitConverter.ToUInt32(m_buffer, InternalSkip(4));\n\t}\n\n\tpublic void Read(out long value)\n\t{\n\t\tvalue = BitConverter.ToInt64(m_buffer, InternalSkip(8));\n\t}\n\n\tpublic void Read(out ulong value)\n\t{\n\t\tvalue = BitConverter.ToUInt64(m_buffer, InternalSkip(8));\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      255,
+      266
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L255-L266",
+    "text": "\tpublic void Read(out string value)\n\t{\n\t\tRead(out ushort value2);\n\t\tif (value2 != 0)\n\t\t{\n\t\t\tvalue = Encoding.UTF8.GetString(m_buffer, InternalSkip(value2), value2);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tvalue = null;\n\t\t}\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      268,
+      280
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L268-L280",
+    "text": "\tpublic void Read(out byte[] value)\n\t{\n\t\tRead(out ushort value2);\n\t\tif (value2 != 0)\n\t\t{\n\t\t\tvalue = new byte[value2];\n\t\t\tInternalRead(value);\n\t\t}\n\t\telse\n\t\t{\n\t\t\tvalue = null;\n\t\t}\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      302,
+      309
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L302-L309",
+    "text": "\tpublic void Read(out Vector3 arg)\n\t{\n\t\t//IL_0001: Unknown result type (might be due to invalid IL or missing references)\n\t\targ = default(Vector3);\n\t\tRead(out arg.x);\n\t\tRead(out arg.y);\n\t\tRead(out arg.z);\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "lines": [
+      311,
+      319
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L311-L319",
+    "text": "\tpublic void Read(out Vector4 arg)\n\t{\n\t\t//IL_0001: Unknown result type (might be due to invalid IL or missing references)\n\t\targ = default(Vector4);\n\t\tRead(out arg.x);\n\t\tRead(out arg.y);\n\t\tRead(out arg.z);\n\t\tRead(out arg.w);\n\t}",
+    "source_sha256": "a5cb88dbf813f82ed6908a248daee91e9b5e97bd6eb89458b1ea6086189c2e2a"
+  },
+  {
+    "file": "NetPacket.cs",
+    "lines": [
+      6,
+      14
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetPacket.cs#L6-L14",
+    "text": "\tpublic const int OPCODE_LARGE_PACKET = 65535;\n\n\tpublic const int LARGE_HEADER_SIZE = 6;\n\n\tpublic const int HEADER_SIZE = 4;\n\n\tpublic const int MAX_NET_PACKET_SIZE = 65535;\n\n\tpublic const int MAX_BUFFER_SIZE = 65531;",
+    "source_sha256": "62e4cdd21e30de98c323e718a6e37ef2b011bbf87bc062a4e6fb222ade1734e5"
+  },
+  {
+    "file": "NetPacket.cs",
+    "lines": [
+      51,
+      75
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetPacket.cs#L51-L75",
+    "text": "\t{\n\t\tRead(out size);\n\t\tRead(out opcode);\n\t\tif (size < 6)\n\t\t{\n\t\t\tthrow new ArgumentOutOfRangeException();\n\t\t}\n\t}\n\n\tpublic void ReadPacketHeader(out ushort opcode, out ushort size)\n\t{\n\t\tRead(out size);\n\t\tRead(out opcode);\n\t\tif (size < 4)\n\t\t{\n\t\t\tthrow new ArgumentOutOfRangeException();\n\t\t}\n\t}\n\n\tpublic void WritePacketHeader(int opcode, int size)\n\t{\n\t\tif (size < 4 || size > 65535)\n\t\t{\n\t\t\tthrow new ArgumentOutOfRangeException();\n\t\t}",
+    "source_sha256": "62e4cdd21e30de98c323e718a6e37ef2b011bbf87bc062a4e6fb222ade1734e5"
+  },
+  {
+    "file": "NetworkPosition.cs",
+    "lines": [
+      11,
+      25
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetworkPosition.cs#L11-L25",
+    "text": "\tpublic void FromNetPacket(NetPacket recvPacket)\n\t{\n\t\trecvPacket.Read(out positionS);\n\t\trecvPacket.Read(out position);\n\t\trecvPacket.Read(out angleY);\n\t}\n\n\tpublic void ToNetPacket(NetPacket recvPacket)\n\t{\n\t\t//IL_0002: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_000e: Unknown result type (might be due to invalid IL or missing references)\n\t\trecvPacket.Write(positionS);\n\t\trecvPacket.Write(position);\n\t\trecvPacket.Write(angleY);\n\t}",
+    "source_sha256": "7e823f22e679068601804709aa15891bbd8bf09dd793824579484dc4728dc325"
+  },
+  {
+    "file": "NetworkTransform.cs",
+    "lines": [
+      150,
+      190
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetworkTransform.cs#L150-L190",
+    "text": "\tpublic void FromNetPacket(NetPacket recvPacket)\n\t{\n\t\t//IL_0086: Unknown result type (might be due to invalid IL or missing references)\n\t\trecvPacket.Read(out positionS);\n\t\trecvPacket.Read(out position);\n\t\trecvPacket.Read(out rotation);\n\t\trecvPacket.Read(out speed);\n\t\trecvPacket.Read(out speedY);\n\t\trecvPacket.Read(out state);\n\t\trecvPacket.Read(out subState);\n\t\trecvPacket.Read(out enterState);\n\t\trecvPacket.Read(out isSwimming);\n\t\trecvPacket.Read(out int value);\n\t\tfor (int i = 0; i < value; i++)\n\t\t{\n\t\t\trecvPacket.Read(out Vector3 arg);\n\t\t\tpath.Add(arg);\n\t\t}\n\t}\n\n\tpublic void ToNetPacket(NetPacket recvPacket)\n\t{\n\t\t//IL_0002: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_000e: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_001a: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_0089: Unknown result type (might be due to invalid IL or missing references)\n\t\trecvPacket.Write(positionS);\n\t\trecvPacket.Write(position);\n\t\trecvPacket.Write(rotation);\n\t\trecvPacket.Write(speed);\n\t\trecvPacket.Write(speedY);\n\t\trecvPacket.Write(state);\n\t\trecvPacket.Write(subState);\n\t\trecvPacket.Write(enterState);\n\t\trecvPacket.Write(isSwimming);\n\t\trecvPacket.Write(path.Count);\n\t\tfor (int i = 0; i < path.Count; i++)\n\t\t{\n\t\t\trecvPacket.Write(path[i]);\n\t\t}\n\t}",
+    "source_sha256": "152776c4fbb50f67f0b581bd49d0c8bc11d2edc2029a9c569ebe842196f9de39"
+  },
+  {
+    "file": "ObjGUID.cs",
+    "lines": [
+      3,
+      17
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjGUID.cs#L3-L17",
+    "text": "[StructLayout(LayoutKind.Explicit)]\npublic struct ObjGUID\n{\n\t[FieldOffset(0)]\n\tpublic ulong objGUID;\n\n\t[FieldOffset(0)]\n\tpublic uint UID;\n\n\t[FieldOffset(4)]\n\tpublic ushort TID;\n\n\t[FieldOffset(6)]\n\tpublic ushort SID;\n",
+    "source_sha256": "fb2eca02caae999fc6e83b2f9d6c82a8bd9b6061f6d023c7e2b654899e8502ad"
+  },
+  {
+    "file": "ObjectProperty.cs",
+    "lines": [
+      32,
+      80
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L32-L80",
+    "text": "\t}\n\n\tpublic void InitBuffer(ObjectDef.OBJECT_TYPE objType)\n\t{\n\t\tswitch (objType)\n\t\t{\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_STATICOBJECT:\n\t\t\tm_valuesCount32 = 4;\n\t\t\tm_valuesCount64 = 3;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_EFFECTOBJECT:\n\t\t\tm_valuesCount32 = 4;\n\t\t\tm_valuesCount64 = 3;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_AURAOBJECT:\n\t\t\tm_valuesCount32 = 4;\n\t\t\tm_valuesCount64 = 3;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_PET:\n\t\t\tm_valuesCount32 = 23;\n\t\t\tm_valuesCount64 = 24;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_SWORD:\n\t\t\tm_valuesCount32 = 23;\n\t\t\tm_valuesCount64 = 21;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_MARTEN:\n\t\t\tm_valuesCount32 = 23;\n\t\t\tm_valuesCount64 = 21;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_SUMMON:\n\t\t\tm_valuesCount32 = 24;\n\t\t\tm_valuesCount64 = 24;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_CREATURE:\n\t\t\tm_valuesCount32 = 25;\n\t\t\tm_valuesCount64 = 24;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_PLAYER:\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_HERO:\n\t\t\tm_valuesCount32 = 38;\n\t\t\tm_valuesCount64 = 80;\n\t\t\tbreak;\n\t\tcase ObjectDef.OBJECT_TYPE.TYPE_AUTOPLAYER:\n\t\t\tm_valuesCount32 = 39;\n\t\t\tm_valuesCount64 = 81;\n\t\t\tbreak;\n\t\t}\n\t\tm_values32 = new ObjectValue32[m_valuesCount32];",
+    "source_sha256": "b129ca6c9d0bba1f48ddaa480bb625d841cd5b9768a285851a7d2a96f303f1bc"
+  },
+  {
+    "file": "ObjectProperty.cs",
+    "lines": [
+      156,
+      166
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L156-L166",
+    "text": "\tpublic virtual void ReadFromCreatePacket(NetPacket recvPacket)\n\t{\n\t\tfor (short num = 0; num < m_valuesCount32; num++)\n\t\t{\n\t\t\trecvPacket.Read(out m_values32[num]._s32);\n\t\t}\n\t\tfor (short num2 = 0; num2 < m_valuesCount64; num2++)\n\t\t{\n\t\t\trecvPacket.Read(out m_values64[num2]._s64);\n\t\t}\n\t}",
+    "source_sha256": "b129ca6c9d0bba1f48ddaa480bb625d841cd5b9768a285851a7d2a96f303f1bc"
+  },
+  {
+    "file": "ObjectProperty.cs",
+    "lines": [
+      168,
+      185
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L168-L185",
+    "text": "\tpublic void LoadUpdateValue32FromPacket(NetPacket recvPack)\n\t{\n\t\tm_bitMask32.Load(recvPack);\n\t\tfor (int num = m_bitMask32.FindFirst(); num != -1; num = m_bitMask32.FindNext(num))\n\t\t{\n\t\t\trecvPack.Read(out m_values32[num]._s32);\n\t\t\tBoardCastAttrDataChanged((uint)num);\n\t\t}\n\t}\n\n\tpublic void LoadUpdateValue64FromPacket(NetPacket recvPack)\n\t{\n\t\tm_bitMask64.Load(recvPack);\n\t\tfor (int num = m_bitMask64.FindFirst(); num != -1; num = m_bitMask64.FindNext(num))\n\t\t{\n\t\t\trecvPack.Read(out m_values64[num]._s64);\n\t\t\tBoardCastAttrDataChanged(OBJECT_VALUE64_START + (uint)num);\n\t\t}",
+    "source_sha256": "b129ca6c9d0bba1f48ddaa480bb625d841cd5b9768a285851a7d2a96f303f1bc"
+  },
+  {
+    "file": "ObjectProperty.cs",
+    "lines": [
+      187,
+      198
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L187-L198",
+    "text": "\n\tpublic void LoadUpdateOneValue32FromPacket(NetPacket recvPack)\n\t{\n\t\trecvPack.Read(out ushort value);\n\t\trecvPack.Read(out m_values32[value]._s32);\n\t}\n\n\tpublic void LoadUpdateOneValue64FromPacket(NetPacket recvPack)\n\t{\n\t\trecvPack.Read(out ushort value);\n\t\trecvPack.Read(out m_values64[value]._s64);\n\t}",
+    "source_sha256": "b129ca6c9d0bba1f48ddaa480bb625d841cd5b9768a285851a7d2a96f303f1bc"
+  },
+  {
+    "file": "PathMoveComponent.cs",
+    "lines": [
+      86,
+      120
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L86-L120",
+    "text": "\tpublic void ReadFromCreatePacket(NetPacket recvPacket)\n\t{\n\t\trecvPacket.Read(out m_isMoving);\n\t\tif (m_isMoving)\n\t\t{\n\t\t\tReadFromCreateUpdateMovePacket(recvPacket);\n\t\t}\n\t\trecvPacket.Read(out m_isTurning);\n\t\tif (m_isTurning)\n\t\t{\n\t\t\tReadFromCreateUpdateTurnPacket(recvPacket);\n\t\t}\n\t}\n\n\tpublic void ReadFromCreateUpdateMovePacket(NetPacket recvPacket)\n\t{\n\t\t//IL_0063: Unknown result type (might be due to invalid IL or missing references)\n\t\trecvPacket.Read(out m_facePos);\n\t\trecvPacket.Read(out m_tgtPos);\n\t\trecvPacket.Read(out m_keepDist);\n\t\trecvPacket.Read(out m_iMovePathCount);\n\t\tm_iStartPathCount = m_iMovePathCount;\n\t\trecvPacket.Read(out uint value);\n\t\tUtils.ResizeList(ref m_fMovePath, (int)value);\n\t\tfor (uint num = 0u; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out Vector3 arg);\n\t\t\tm_fMovePath[(int)num] = arg;\n\t\t}\n\t\tm_isNewSubPath = false;\n\t}\n\n\tpublic void ReadFromCreateUpdateTurnPacket(NetPacket recvPacket)\n\t{\n\t\trecvPacket.Read(out m_tgtDir);",
+    "source_sha256": "a09ff44207e51f8964c532bd2594129e56c6056fa29ac5cebb01775af9cbff92"
+  },
+  {
+    "file": "PathMoveComponent.cs",
+    "lines": [
+      100,
+      116
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L100-L116",
+    "text": "\tpublic void ReadFromCreateUpdateMovePacket(NetPacket recvPacket)\n\t{\n\t\t//IL_0063: Unknown result type (might be due to invalid IL or missing references)\n\t\trecvPacket.Read(out m_facePos);\n\t\trecvPacket.Read(out m_tgtPos);\n\t\trecvPacket.Read(out m_keepDist);\n\t\trecvPacket.Read(out m_iMovePathCount);\n\t\tm_iStartPathCount = m_iMovePathCount;\n\t\trecvPacket.Read(out uint value);\n\t\tUtils.ResizeList(ref m_fMovePath, (int)value);\n\t\tfor (uint num = 0u; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out Vector3 arg);\n\t\t\tm_fMovePath[(int)num] = arg;\n\t\t}\n\t\tm_isNewSubPath = false;\n\t}",
+    "source_sha256": "a09ff44207e51f8964c532bd2594129e56c6056fa29ac5cebb01775af9cbff92"
+  },
+  {
+    "file": "PathMoveComponent.cs",
+    "lines": [
+      123,
+      136
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L123-L136",
+    "text": "\tpublic void WriteToCreateUpdateMovePacket4Hero(NetPacket sendPacket)\n\t{\n\t\t//IL_0002: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_005f: Unknown result type (might be due to invalid IL or missing references)\n\t\tsendPacket.Write(m_tgtPos);\n\t\tsendPacket.Write(m_keepDist);\n\t\tsendPacket.Write(m_iMovePathCount);\n\t\tsendPacket.Write((uint)Math.Max(m_fMovePath.Count - (int)m_iMovePathCount, 0));\n\t\tint i = (int)m_iMovePathCount;\n\t\tfor (int count = m_fMovePath.Count; i < count; i++)\n\t\t{\n\t\t\tsendPacket.Write(m_fMovePath[i]);\n\t\t}\n\t}",
+    "source_sha256": "a09ff44207e51f8964c532bd2594129e56c6056fa29ac5cebb01775af9cbff92"
+  },
+  {
+    "file": "PathMoveComponent.cs",
+    "lines": [
+      123,
+      178
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L123-L178",
+    "text": "\tpublic void WriteToCreateUpdateMovePacket4Hero(NetPacket sendPacket)\n\t{\n\t\t//IL_0002: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_005f: Unknown result type (might be due to invalid IL or missing references)\n\t\tsendPacket.Write(m_tgtPos);\n\t\tsendPacket.Write(m_keepDist);\n\t\tsendPacket.Write(m_iMovePathCount);\n\t\tsendPacket.Write((uint)Math.Max(m_fMovePath.Count - (int)m_iMovePathCount, 0));\n\t\tint i = (int)m_iMovePathCount;\n\t\tfor (int count = m_fMovePath.Count; i < count; i++)\n\t\t{\n\t\t\tsendPacket.Write(m_fMovePath[i]);\n\t\t}\n\t}\n\n\tpublic void StartMoveFromNavPath4Hero(Vector3[] fMovePath, Vector3 tgtPos, float keepDist)\n\t{\n\t\t//IL_0029: Unknown result type (might be due to invalid IL or missing references)\n\t\t//IL_002a: Unknown result type (might be due to invalid IL or missing references)\n\t\tif (m_isSuspending)\n\t\t{\n\t\t\tm_isSuspendMoving = true;\n\t\t}\n\t\telse\n\t\t{\n\t\t\tm_isMoving = true;\n\t\t}\n\t\tm_facePos.y = float.MaxValue;\n\t\tm_tgtPos = tgtPos;\n\t\tm_keepDist = keepDist;\n\t\tm_iMovePathCount = 0u;\n\t\tm_iStartPathCount = 0u;\n\t\tUtils.AssignList(ref m_fMovePath, fMovePath);\n\t\tm_isNewSubPath = false;\n\t\tm_moveType = PathMoveType.MoveByHero;\n\t}\n\n\tpublic void StartMoveFromNavPath4Player(NetPacket recvPacket)\n\t{\n\t\t//IL_006e: Unknown result type (might be due to invalid IL or missing references)\n\t\tm_isMoving = true;\n\t\tm_facePos.y = float.MaxValue;\n\t\trecvPacket.Read(out m_tgtPos);\n\t\trecvPacket.Read(out m_keepDist);\n\t\trecvPacket.Read(out m_iMovePathCount);\n\t\tm_iStartPathCount = m_iMovePathCount;\n\t\trecvPacket.Read(out uint value);\n\t\tUtils.ResizeList(ref m_fMovePath, (int)value);\n\t\tfor (uint num = 0u; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out Vector3 arg);\n\t\t\tm_fMovePath[(int)num] = arg;\n\t\t}\n\t\tm_isNewSubPath = false;\n\t\tm_moveType = PathMoveType.MoveByPlayer;\n\t}",
+    "source_sha256": "a09ff44207e51f8964c532bd2594129e56c6056fa29ac5cebb01775af9cbff92"
+  },
+  {
+    "file": "PathMoveComponent.cs",
+    "lines": [
+      160,
+      178
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L160-L178",
+    "text": "\tpublic void StartMoveFromNavPath4Player(NetPacket recvPacket)\n\t{\n\t\t//IL_006e: Unknown result type (might be due to invalid IL or missing references)\n\t\tm_isMoving = true;\n\t\tm_facePos.y = float.MaxValue;\n\t\trecvPacket.Read(out m_tgtPos);\n\t\trecvPacket.Read(out m_keepDist);\n\t\trecvPacket.Read(out m_iMovePathCount);\n\t\tm_iStartPathCount = m_iMovePathCount;\n\t\trecvPacket.Read(out uint value);\n\t\tUtils.ResizeList(ref m_fMovePath, (int)value);\n\t\tfor (uint num = 0u; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out Vector3 arg);\n\t\t\tm_fMovePath[(int)num] = arg;\n\t\t}\n\t\tm_isNewSubPath = false;\n\t\tm_moveType = PathMoveType.MoveByPlayer;\n\t}",
+    "source_sha256": "a09ff44207e51f8964c532bd2594129e56c6056fa29ac5cebb01775af9cbff92"
+  },
+  {
+    "file": "Player.cs",
+    "lines": [
+      59,
+      99
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Player.cs#L59-L99",
+    "text": "\n\tpublic override void ReadFromCreatePacket(NetPacket recvPacket)\n\t{\n\t\tbase.ReadFromCreatePacket(recvPacket);\n\t\trecvPacket.Read(out Slogan);\n\t\trecvPacket.Read(out m_NM);\n\t\trecvPacket.Read(out CfgId);\n\t\tRoleCreateData = DBMgr.Instance.tblJXCreateRole.GetEntry(CfgId);\n\t\trecvPacket.Read(out m_guildId);\n\t\trecvPacket.Read(out m_guildName);\n\t\trecvPacket.Read(out m_guildTitle);\n\t\trecvPacket.Read(out m_guildNickName);\n\t\trecvPacket.Read(out bool value);\n\t\tif (value)\n\t\t{\n\t\t\tGetPathMoveComponent().StartMoveFromNavPath4Player(recvPacket);\n\t\t}\n\t\tLoadAllEquipItems(recvPacket);\n\t\tm_interactiveData.Load(recvPacket);\n\t\trecvPacket.Read(out m_euqipTitleId);\n\t\trecvPacket.Read(out m_isTitleUsedNickName);\n\t\tm_titleNickName = string.Empty;\n\t\tif (m_isTitleUsedNickName)\n\t\t{\n\t\t\trecvPacket.Read(out m_titleNickName);\n\t\t}\n\t}\n\n\tpublic void LoadAllEquipItems(NetPacket recvPacket)\n\t{\n\t\tArray.Clear(m_allEquipItems, 0, m_allEquipItems.Length);\n\t\trecvPacket.Read(out ushort value);\n\t\tfor (ushort num = 0; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out uint value2);\n\t\t\tinst_item_prop obj = new inst_item_prop();\n\t\t\tobj.Load(recvPacket);\n\t\t\tItem.FakeFromItemProp(obj, out var pItem);\n\t\t\tpItem.SetItemSlot(ItemSlotType.ItemSlotEquipType, value2);\n\t\t\tm_allEquipItems[value2] = pItem;\n\t\t}",
+    "source_sha256": "8088f7455cbfb57c8e9c5cd3ae134dba523f87f12df889cd77978fde2c342660"
+  },
+  {
+    "file": "RPCSession.cs",
+    "lines": [
+      27,
+      86
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs#L27-L86",
+    "text": "\tpublic override void Reset()\n\t{\n\t\tbase.Reset();\n\t\tm_allRPCReqs.Clear();\n\t}\n\n\tpublic WaitRPCPacketResp RPCInvokeAndDropNetPacket(NetPacket pck, float timeout = 5f)\n\t{\n\t\tulong num = ++m_rpcSN;\n\t\tm_rpcMetaInfo.Clear();\n\t\tm_rpcMetaInfo.Write(num);\n\t\tSendAndDropNetPacket(pck, m_rpcMetaInfo);\n\t\tWaitRPCPacketResp waitRPCPacketResp = new WaitRPCPacketResp(timeout);\n\t\tm_allRPCReqs.Add(num, waitRPCPacketResp);\n\t\treturn waitRPCPacketResp;\n\t}\n\n\tpublic void RPCReplyAndDropNetPacket(NetPacket pck, ulong sn, int err = 0, bool eof = true)\n\t{\n\t\tpck.Opcode = m_rpcRespOpcode2S;\n\t\tm_rpcMetaInfo.Clear();\n\t\tm_rpcMetaInfo.Write(sn);\n\t\tm_rpcMetaInfo.Write(err);\n\t\tm_rpcMetaInfo.Write(eof);\n\t\tSendAndDropNetPacket(pck, m_rpcMetaInfo);\n\t}\n\n\tpublic void RPCReplyXAndDropNetPacket(NetPacket pck, ulong sn, int err = 0, bool eof = true)\n\t{\n\t\tpck.Opcode = m_rpcRespOpcode2XS;\n\t\tm_rpcMetaInfo.Clear();\n\t\tm_rpcMetaInfo.Write(sn);\n\t\tm_rpcMetaInfo.Write(err);\n\t\tm_rpcMetaInfo.Write(eof);\n\t\tSendAndDropNetPacket(pck, m_rpcMetaInfo);\n\t}\n\n\tpublic void OnRPCReply(NetBuffer pck, RPCRespMetaInfo info)\n\t{\n\t\tif (m_allRPCReqs.TryGetValue(info.sn, out var value))\n\t\t{\n\t\t\tvalue.pck = pck;\n\t\t\tvalue.info = info;\n\t\t\tm_allRPCReqs.Remove(info.sn);\n\t\t}\n\t}\n\n\tpublic void InterruptAllRPCRequests()\n\t{\n\t\tforeach (KeyValuePair<ulong, WaitRPCPacketResp> allRPCReq in m_allRPCReqs)\n\t\t{\n\t\t\tallRPCReq.Value.info.err = 2;\n\t\t}\n\t\tm_allRPCReqs.Clear();\n\t}\n\n\tpublic void Tick()\n\t{\n\t\tm_delRPCReqs.Clear();\n\t\tforeach (KeyValuePair<ulong, WaitRPCPacketResp> allRPCReq in m_allRPCReqs)",
+    "source_sha256": "d0cff838880bfff5e6d9de06592ede7b6c6cd49f5369a175ded5a8f47727ad8b"
+  },
+  {
+    "file": "RPCSession.cs",
+    "lines": [
+      65,
+      74
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs#L65-L74",
+    "text": "\t{\n\t\tif (m_allRPCReqs.TryGetValue(info.sn, out var value))\n\t\t{\n\t\t\tvalue.pck = pck;\n\t\t\tvalue.info = info;\n\t\t\tm_allRPCReqs.Remove(info.sn);\n\t\t}\n\t}\n\n\tpublic void InterruptAllRPCRequests()",
+    "source_sha256": "d0cff838880bfff5e6d9de06592ede7b6c6cd49f5369a175ded5a8f47727ad8b"
+  },
+  {
+    "file": "RPCUtils.cs",
+    "lines": [
+      5,
+      34
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCUtils.cs#L5-L34",
+    "text": "\tpublic static RPCReqMetaInfo ReadRPCReqMetaInfo(NetBuffer pck)\n\t{\n\t\tif (pck.GetReadableSize() < 8)\n\t\t{\n\t\t\tthrow new EndOfStreamException();\n\t\t}\n\t\tint position = pck.GetPosition();\n\t\tpck.AdjustReadPosition(pck.GetReadableSize() - 8);\n\t\tRPCReqMetaInfo result = default(RPCReqMetaInfo);\n\t\tpck.Read(out result.sn);\n\t\tpck.Shrink(pck.GetSize() - 8);\n\t\tpck.AdjustReadPosition(position - pck.GetPosition());\n\t\treturn result;\n\t}\n\n\tpublic static RPCRespMetaInfo ReadRPCRespMetaInfo(NetBuffer pck)\n\t{\n\t\tif (pck.GetReadableSize() < 13)\n\t\t{\n\t\t\tthrow new EndOfStreamException();\n\t\t}\n\t\tint position = pck.GetPosition();\n\t\tpck.AdjustReadPosition(pck.GetReadableSize() - 13);\n\t\tRPCRespMetaInfo result = default(RPCRespMetaInfo);\n\t\tpck.Read(out result.sn);\n\t\tpck.Read(out result.err);\n\t\tpck.Read(out result.eof);\n\t\tpck.Shrink(pck.GetSize() - 13);\n\t\tpck.AdjustReadPosition(position - pck.GetPosition());\n\t\treturn result;",
+    "source_sha256": "a528237d8ab80ad7c6230f01127be3dda433c1fc4f44751f307a251b254ac208"
+  },
+  {
+    "file": "RPCUtils.cs",
+    "lines": [
+      22,
+      37
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCUtils.cs#L22-L37",
+    "text": "\t\tif (pck.GetReadableSize() < 13)\n\t\t{\n\t\t\tthrow new EndOfStreamException();\n\t\t}\n\t\tint position = pck.GetPosition();\n\t\tpck.AdjustReadPosition(pck.GetReadableSize() - 13);\n\t\tRPCRespMetaInfo result = default(RPCRespMetaInfo);\n\t\tpck.Read(out result.sn);\n\t\tpck.Read(out result.err);\n\t\tpck.Read(out result.eof);\n\t\tpck.Shrink(pck.GetSize() - 13);\n\t\tpck.AdjustReadPosition(position - pck.GetPosition());\n\t\treturn result;\n\t}\n}\n",
+    "source_sha256": "a528237d8ab80ad7c6230f01127be3dda433c1fc4f44751f307a251b254ac208"
+  },
+  {
+    "file": "ReconnectManager.cs",
+    "lines": [
+      25,
+      45
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ReconnectManager.cs#L25-L45",
+    "text": "\tprivate void OnDisconnected(KConnection.CloseConnectionBy closeBy)\n\t{\n\t\tswitch (closeBy)\n\t\t{\n\t\tcase KConnection.CloseConnectionBy.Shutdown:\n\t\t\tInstance.OnShutdown();\n\t\t\treturn;\n\t\tcase KConnection.CloseConnectionBy.ReconnectFailed:\n\t\t\treturn;\n\t\t}\n\t\tif (!m_isUIReconnecting && m_lastReconnectToken != null)\n\t\t{\n\t\t\tm_isUIReconnecting = true;\n\t\t\tAppGame.Instance.StartCoroutine(Instance.Reconnect());\n\t\t}\n\t}\n\n\tprivate void OnShutdown()\n\t{\n\t\tm_lastReconnectToken = null;\n\t\tm_lastChoosePlayerId = 0u;",
+    "source_sha256": "097831f11434f0daccdd37cc08ab9a02c9abfaa494c0ddeb39d5a67882734ca7"
+  },
+  {
+    "file": "ReconnectManager.cs",
+    "lines": [
+      25,
+      67
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ReconnectManager.cs#L25-L67",
+    "text": "\tprivate void OnDisconnected(KConnection.CloseConnectionBy closeBy)\n\t{\n\t\tswitch (closeBy)\n\t\t{\n\t\tcase KConnection.CloseConnectionBy.Shutdown:\n\t\t\tInstance.OnShutdown();\n\t\t\treturn;\n\t\tcase KConnection.CloseConnectionBy.ReconnectFailed:\n\t\t\treturn;\n\t\t}\n\t\tif (!m_isUIReconnecting && m_lastReconnectToken != null)\n\t\t{\n\t\t\tm_isUIReconnecting = true;\n\t\t\tAppGame.Instance.StartCoroutine(Instance.Reconnect());\n\t\t}\n\t}\n\n\tprivate void OnShutdown()\n\t{\n\t\tm_lastReconnectToken = null;\n\t\tm_lastChoosePlayerId = 0u;\n\t}\n\n\tprivate IEnumerator Reconnect()\n\t{\n\t\tyield return (object)new WaitForSeconds(0.5f);\n\t\tUIMainLayer.Instance.PushForm(\"WaitingBox\", new FormParamter(TextMgr.GetInitText(1032u)), isRepeat: false, iScheckCanclose: false);\n\t}\n\n\tpublic void StartReconnect()\n\t{\n\t\tGameSession.Instance.ConnectServer(m_lastConnectedHost, m_lastConnectedPort);\n\t}\n\n\tpublic void EndUIReconnecting(bool isSucc)\n\t{\n\t\tm_isUIReconnecting = false;\n\t\tif (!isSucc)\n\t\t{\n\t\t\tOnShutdown();\n\t\t}\n\t}\n",
+    "source_sha256": "097831f11434f0daccdd37cc08ab9a02c9abfaa494c0ddeb39d5a67882734ca7"
+  },
+  {
+    "file": "SendDoubleBuffer.cs",
+    "lines": [
+      154,
+      164
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SendDoubleBuffer.cs#L154-L164",
+    "text": "\tpublic void WritePacket(NetPacket pck, NetBuffer data)\n\t{\n\t\tint readableSize = data.GetReadableSize();\n\t\tint readableSize2 = pck.GetReadableSize();\n\t\tlock (this)\n\t\t{\n\t\t\tWritePacketHeader(pck.Opcode, 4 + readableSize2 + readableSize);\n\t\t\tWriteData(pck.GetBuffer(), pck.GetPosition(), readableSize2);\n\t\t\tWriteData(data.GetBuffer(), data.GetPosition(), readableSize);\n\t\t}\n\t}",
+    "source_sha256": "774f1ac454829f0192478ff2180da1dc15e47469272d9514093d8971ce8d0e6d"
+  },
+  {
+    "file": "Session.cs",
+    "lines": [
+      175,
+      199
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Session.cs#L175-L199",
+    "text": "\tprivate NetPacket PushRecvFragmentPacket(NetPacket packet)\n\t{\n\t\tint size = packet.GetSize();\n\t\tpacket.Read(out uint value);\n\t\tif (m_fragments.TryGetValue(value, out var value2))\n\t\t{\n\t\t\tvalue2.Append(packet.GetBuffer(), packet.GetPosition(), packet.GetReadableSize());\n\t\t}\n\t\telse\n\t\t{\n\t\t\tm_fragments.Add(value, packet);\n\t\t\tvalue2 = packet;\n\t\t}\n\t\tif (size < 65531)\n\t\t{\n\t\t\tm_fragments.Remove(value);\n\t\t\tvalue2.ReadLargePacketHeader(out var opcode, out var size2);\n\t\t\tif (size2 != value2.GetReadableSize() + 6)\n\t\t\t{\n\t\t\t\tthrow new ArgumentOutOfRangeException();\n\t\t\t}\n\t\t\tvalue2.Opcode = opcode;\n\t\t\treturn value2;\n\t\t}\n\t\treturn null;",
+    "source_sha256": "619096515278fb7ba8b69f831d858e76ba97aea44f15f99f25c62f551debb306"
+  },
+  {
+    "file": "SpellCooldownInfo.cs",
+    "lines": [
+      23,
+      34
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCooldownInfo.cs#L23-L34",
+    "text": "\t{\n\t\tpck.Read(out RecoveryTime);\n\t\tpck.Read(out StorageMax);\n\t\tpck.Read(out long value);\n\t\tpck.Read(out MoreCount);\n\t\tpck.Read(out CDTime);\n\t\tpck.Read(out CDPctTime);\n\t\tpck.Read(out ExtraMax);\n\t\tpck.Read(out ExtraRecover);\n\t\tStartTime = ((value < 0) ? int.MinValue : ((long)(Time.realtimeSinceStartup * 1000f) - value));\n\t}\n",
+    "source_sha256": "08207830c06f86fe3112d6b9d73f9337b87d85551564879d07b3ef0ae1aba851"
+  },
+  {
+    "file": "Unit.cs",
+    "lines": [
+      49,
+      51
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L49-L51",
+    "text": "\tpublic long HP => GetS64Value(3u);\n\n\tpublic long MaxHP => GetS64Value(4u);",
+    "source_sha256": "eec0acf4ace1bf24609198c78540e4643fce04a76620e549b3fab90123c24e2a"
+  },
+  {
+    "file": "Unit.cs",
+    "lines": [
+      199,
+      265
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L199-L265",
+    "text": "\tpublic override void ReadFromCreatePacket(NetPacket recvPacket)\n\t{\n\t\tbase.ReadFromCreatePacket(recvPacket);\n\t\trecvPacket.Read(out uint value);\n\t\tm_pProto = DBMgr.Instance.tblCharPrototype.GetEntry(value);\n\t\tm_NM = TextMgr.GetCharName(value);\n\t\trecvPacket.Read(out m_isDead);\n\t\trecvPacket.Read(out m_isInCombat);\n\t\tif (m_isDead)\n\t\t{\n\t\t\tMPEventManager.Instance.AddNewEvent(MPETypes.UNIT_DEAD, base.Guid);\n\t\t}\n\t\tm_PathMoveComponent.ReadFromCreatePacket(recvPacket);\n\t\tReadFromCreateSpellBuffInfosPacket(recvPacket);\n\t\tReadFromCreateSpellCooldownInfosPacket(recvPacket);\n\t}\n\n\tpublic void ReadFromCreateSpellBuffInfosPacket(NetPacket recvPacket)\n\t{\n\t\trecvPacket.Read(out ushort value);\n\t\tfor (ushort num = 0; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out uint value2);\n\t\t\tBuffDataInfo buffDataInfo = new BuffDataInfo();\n\t\t\tbuffDataInfo.FromPacket(recvPacket);\n\t\t\tAddBuffDataInfo(value2, buffDataInfo);\n\t\t}\n\t}\n\n\tpublic void ReadFromCreateSpellCooldownInfosPacket(NetPacket recvPacket)\n\t{\n\t\tfor (uint num = 0u; num < 3; num++)\n\t\t{\n\t\t\trecvPacket.Read(out ushort value);\n\t\t\tfor (ushort num2 = 0; num2 < value; num2++)\n\t\t\t{\n\t\t\t\trecvPacket.Read(out uint value2);\n\t\t\t\tSpellCooldownInfo spellCooldownInfo = default(SpellCooldownInfo);\n\t\t\t\tspellCooldownInfo.Load(recvPacket);\n\t\t\t\tCoolDownMgr.Instance.AddCoolDown(num, value2, spellCooldownInfo);\n\t\t\t}\n\t\t}\n\t}\n\n\tpublic void ReadFromCreateSpellModifierInfosPacket(NetPacket recvPacket)\n\t{\n\t\trecvPacket.Read(out ushort value);\n\t\tfor (ushort num = 0; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out uint value2);\n\t\t\tSpellModifierInfo spellModifierInfo = new SpellModifierInfo();\n\t\t\tspellModifierInfo.Load(recvPacket);\n\t\t\tAddSpellModifier(value2, spellModifierInfo);\n\t\t}\n\t}\n\n\tpublic void ReadFromAllReplaceSpells(NetPacket recvPacket)\n\t{\n\t\trecvPacket.Read(out ushort value);\n\t\tfor (ushort num = 0; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out uint _);\n\t\t\trecvPacket.Read(out uint _);\n\t\t\trecvPacket.Read(out uint _);\n\t\t}\n\t}\n",
+    "source_sha256": "eec0acf4ace1bf24609198c78540e4643fce04a76620e549b3fab90123c24e2a"
+  },
+  {
+    "file": "Unit.cs",
+    "lines": [
+      216,
+      227
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L216-L227",
+    "text": "\tpublic void ReadFromCreateSpellBuffInfosPacket(NetPacket recvPacket)\n\t{\n\t\trecvPacket.Read(out ushort value);\n\t\tfor (ushort num = 0; num < value; num++)\n\t\t{\n\t\t\trecvPacket.Read(out uint value2);\n\t\t\tBuffDataInfo buffDataInfo = new BuffDataInfo();\n\t\t\tbuffDataInfo.FromPacket(recvPacket);\n\t\t\tAddBuffDataInfo(value2, buffDataInfo);\n\t\t}\n\t}\n",
+    "source_sha256": "eec0acf4ace1bf24609198c78540e4643fce04a76620e549b3fab90123c24e2a"
+  },
+  {
+    "file": "Unit.cs",
+    "lines": [
+      229,
+      241
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L229-L241",
+    "text": "\t{\n\t\tfor (uint num = 0u; num < 3; num++)\n\t\t{\n\t\t\trecvPacket.Read(out ushort value);\n\t\t\tfor (ushort num2 = 0; num2 < value; num2++)\n\t\t\t{\n\t\t\t\trecvPacket.Read(out uint value2);\n\t\t\t\tSpellCooldownInfo spellCooldownInfo = default(SpellCooldownInfo);\n\t\t\t\tspellCooldownInfo.Load(recvPacket);\n\t\t\t\tCoolDownMgr.Instance.AddCoolDown(num, value2, spellCooldownInfo);\n\t\t\t}\n\t\t}\n\t}",
+    "source_sha256": "eec0acf4ace1bf24609198c78540e4643fce04a76620e549b3fab90123c24e2a"
+  },
+  {
+    "file": "Utils.cs",
+    "lines": [
+      237,
+      263
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Utils.cs#L237-L263",
+    "text": "\tpublic static uint ReadFromBuffer7BitEncodedInt(NetBuffer buffer)\n\t{\n\t\tuint num = 0u;\n\t\tint num2 = 0;\n\t\tbyte value;\n\t\tdo\n\t\t{\n\t\t\tbuffer.Read(out value);\n\t\t\tnum += (uint)((value & 0x7F) << num2++ * 7);\n\t\t}\n\t\twhile (value > 127);\n\t\treturn num;\n\t}\n\n\tpublic static void WriteToBuffer7BitEncodedInt(uint value, NetBuffer buffer)\n\t{\n\t\twhile (true)\n\t\t{\n\t\t\tint num = ((value > 127) ? 128 : 0);\n\t\t\tbuffer.Write((byte)((uint)num | value));\n\t\t\tif (num > 0)\n\t\t\t{\n\t\t\t\tvalue >>= 7;\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tbreak;\n\t\t}",
+    "source_sha256": "e3263397ab3225923861dd72d0ffb7850b9a4efda9917f9751a21ae38191bbc3"
+  },
+  {
+    "file": "XBinaryHelper.cs",
+    "lines": [
+      86,
+      90
+    ],
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/XBinaryHelper.cs#L86-L90",
+    "text": "\t}\n\n\tpublic static void LoadFromBuffer<T>(out T entity, NetBuffer buffer) where T : BinaryHelper.ISerializable, new()\n\t{\n\t\tentity = new T();",
+    "source_sha256": "d4c6d50110a5e175d4ea1b0014041e28c7a08ac7ccee21b336fc074053665a1e"
+  }
+]

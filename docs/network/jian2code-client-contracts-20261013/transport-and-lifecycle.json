@@ -1,0 +1,366 @@
+{
+  "repository": "balbalbal-tech/jian2Code",
+  "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "wire_compatibility_with_legacy_GS": "not_established; do not merge different samples",
+  "wire_compatibility_with_NEW": "not_established; semantics adaptation only",
+  "transport": {
+    "socket": "TCP IPv4/IPv6; NoDelay=true",
+    "compression": "unconditional native lz4 stream wrapper before normal-frame parsing",
+    "compression_native_details": "unknown; no lz4 source in fetched complete repository tree",
+    "byte_order": "native memory writes / BitConverter reads; little-endian on usual Unity x86/ARM targets, no explicit portable endian conversion",
+    "normal_frame": [
+      {
+        "name": "totalLengthIncludingHeader",
+        "type": "u16"
+      },
+      {
+        "name": "opcode",
+        "type": "u16"
+      },
+      {
+        "name": "payload",
+        "type": "bytes",
+        "size": "totalLength-4"
+      }
+    ],
+    "normal_frame_limits": [
+      4,
+      65535
+    ],
+    "global_sequence_or_checksum": "none visible in normal application frame; native compression wrapper unknown",
+    "large_receive": {
+      "outer_opcode": 65535,
+      "outer_payload": "u32 fragmentKey then fragment data",
+      "final_condition": "outer payload GetSize()<65531",
+      "assembly": "concatenate payload after fragmentKey for same key; no fragment index read",
+      "inner_header": "u32 totalLargeSizeIncluding6 + u16 originalOpcode",
+      "validation": "inner size == remaining payload + 6",
+      "send_support": "ordinary SendDoubleBuffer max65535; no matching automatic large-send split proved"
+    },
+    "evidence": [
+      {
+        "file": "KConnection.cs",
+        "lines": [
+          59,
+          76
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/KConnection.cs#L59-L76"
+      },
+      {
+        "file": "KConnection.cs",
+        "lines": [
+          138,
+          169
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/KConnection.cs#L138-L169"
+      },
+      {
+        "file": "KConnection.cs",
+        "lines": [
+          265,
+          342
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/KConnection.cs#L265-L342"
+      },
+      {
+        "file": "NetPacket.cs",
+        "lines": [
+          6,
+          14
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetPacket.cs#L6-L14"
+      },
+      {
+        "file": "NetPacket.cs",
+        "lines": [
+          51,
+          75
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetPacket.cs#L51-L75"
+      },
+      {
+        "file": "Session.cs",
+        "lines": [
+          175,
+          199
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Session.cs#L175-L199"
+      },
+      {
+        "file": "NetBuffer.cs",
+        "lines": [
+          135,
+          178
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L135-L178"
+      },
+      {
+        "file": "NetBuffer.cs",
+        "lines": [
+          205,
+          253
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L205-L253"
+      }
+    ]
+  },
+  "rpc": {
+    "request_tail": "u64 sn (8 bytes)",
+    "response_tail": "u64 sn + i32 err + bool8 eof (13 bytes)",
+    "server_response_opcode": 41,
+    "client_response_opcode": 40,
+    "client_xresponse_opcode": 39,
+    "sequence": "RPCSession ++u64 m_rpcSN; Reset clears pending but does not reset m_rpcSN",
+    "timeout": "default5 seconds; WaitRPCPacketResp err1; disconnect err2",
+    "continuation": "OnRPCReply removes waiter on first reply, irrespective of eof",
+    "evidence": [
+      {
+        "file": "RPCSession.cs",
+        "lines": [
+          27,
+          86
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCSession.cs#L27-L86"
+      },
+      {
+        "file": "RPCUtils.cs",
+        "lines": [
+          5,
+          34
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/RPCUtils.cs#L5-L34"
+      },
+      {
+        "file": "SendDoubleBuffer.cs",
+        "lines": [
+          154,
+          164
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SendDoubleBuffer.cs#L154-L164"
+      },
+      {
+        "file": "GameSession.cs",
+        "lines": [
+          1949,
+          1953
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1949-L1953"
+      }
+    ]
+  },
+  "state_machine": [
+    {
+      "trigger": "Socket connected",
+      "actions": [
+        "Session status Running",
+        "Enable MoveProver(54,7)",
+        "enqueue OnConnected",
+        "main event starts Tick/ping/WaitMmorpgLogin and sends1"
+      ],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1960,
+            1993
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1960-L1993"
+        }
+      ]
+    },
+    {
+      "trigger": "DB finished",
+      "actions": [
+        "send22"
+      ],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            2007,
+            2016
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L2007-L2016"
+        }
+      ]
+    },
+    {
+      "trigger": "23 success",
+      "actions": [
+        "send33 saved role or31 character list"
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            447,
+            479
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L447-L479"
+        }
+      ]
+    },
+    {
+      "trigger": "34 success",
+      "actions": [
+        "new GameState"
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            526,
+            540
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L526-L540"
+        }
+      ]
+    },
+    {
+      "trigger": "44",
+      "actions": [
+        "load or same-instance refresh",
+        "Save map identity using OnLoadMap"
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            595,
+            613
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L595-L613"
+        }
+      ]
+    },
+    {
+      "trigger": "SceneLoadFinished, scene model nonempty",
+      "actions": [
+        "send45"
+      ],
+      "evidence": [
+        {
+          "file": "LoadComplete.cs",
+          "lines": [
+            13,
+            42
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LoadComplete.cs#L13-L42"
+        }
+      ]
+    },
+    {
+      "trigger": "42",
+      "actions": [
+        "new MapState",
+        "IsInWorld=true",
+        "set Hero guid",
+        "clear movement/buffs/modifiers"
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            563,
+            580
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L563-L580"
+        }
+      ]
+    },
+    {
+      "trigger": "82 own Hero",
+      "actions": [
+        "read complete Hero body",
+        "OnLoadPacketFinished triggers421 skill query and other refreshes"
+      ],
+      "evidence": [
+        {
+          "file": "AppGame.cs",
+          "lines": [
+            975,
+            1031
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AppGame.cs#L975-L1031"
+        },
+        {
+          "file": "HeroController.cs",
+          "lines": [
+            107,
+            115
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HeroController.cs#L107-L115"
+        },
+        {
+          "file": "Hero.cs",
+          "lines": [
+            216,
+            229
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L216-L229"
+        }
+      ]
+    },
+    {
+      "trigger": "43",
+      "actions": [
+        "IsInWorld=false",
+        "matching Hero clear movement/buffs"
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            582,
+            593
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L582-L593"
+        }
+      ]
+    },
+    {
+      "trigger": "socket disconnected",
+      "actions": [
+        "interrupt RPC",
+        "disable MoveProver",
+        "enqueue event: stop coroutine, IsInWorld=false, Reset",
+        "Shutdown returns login and clears reconnect credentials; other failure may offer reconnect"
+      ],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1972,
+            2003
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1972-L2003"
+        },
+        {
+          "file": "ReconnectManager.cs",
+          "lines": [
+            25,
+            67
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ReconnectManager.cs#L25-L67"
+        }
+      ]
+    }
+  ],
+  "ordering_unknowns": [
+    "server total order of42/44/45/82",
+    "whether server withholds82 until45",
+    "legacy GS lifecycle equivalence",
+    "native LZ4 stream format negotiation"
+  ],
+  "ready_relationship": {
+    "client_packet_dequeue": "Session.Update only gates IsRunning, not map ready",
+    "movement_clock7": "starts after6, independent of map ready",
+    "proof54": "flush enabled on connection; sends only when fragments exist"
+  },
+  "prohibited_inferences": [
+    "Do not treat CMSG enum prefix as exclusive direction for47..53",
+    "Do not treat an empty receiver as proof of an empty server payload",
+    "Do not treat lexical read-site order through conditional branches as fixed schema",
+    "Do not claim capture or runtime tests from static-source evidence"
+  ]
+}
