@@ -47,6 +47,7 @@ public sealed class ZhanmoSourceData
     public bool IsYangu { get; }
     public bool IsTaying { get; }
     public bool IsWubu { get; }
+    public bool IsYulong { get; }
     public int CastOffsetMilliseconds { get; }
     public Shixue.ShixuePresentationProfile? Presentation { get; }
     public double SourceKeyExtent { get; }
@@ -243,6 +244,31 @@ public sealed class ZhanmoSourceData
             throw new InvalidDataException("wubu_exact_keys");
     }
 
+    internal static ZhanmoSourceData ParseYulong(byte[] bytes)
+    {
+        if (bytes.Length is < 1 or > 1_500_000) throw new InvalidDataException("yulong_profile_bytes");
+        using var doc = JsonDocument.Parse(bytes);
+        return new ZhanmoSourceData(doc.RootElement, new Yulong.YulongPresentationProfile());
+    }
+    private ZhanmoSourceData(JsonElement root, Yulong.YulongPresentationProfile profile)
+    {
+        profile.Validate(root); IsYulong = true;
+        // Original effect77 enters at Cast566ms, independently of Channel0 sound.
+        CastOffsetMilliseconds = Yulong.YulongPresentationProfile.FeedbackOffsetMilliseconds;
+        SourceKeyExtent = PlaybackDurationSeconds = Yulong.YulongPresentationProfile.KeyExtent;
+        AppearanceId = 1011; UnitySizeId = 1; Gender = "male";
+        ClipName = Yulong.YulongPresentationProfile.ClipName; ModelPath = MaleModelPath; SkeletonName = "skeleton_m1";
+        OriginalClipSettings = root.GetProperty("OriginalClipSettings").Clone();
+        Tracks = root.GetProperty("Tracks").EnumerateArray().Select(ReadTrack).ToArray();
+        if (Tracks.Count != 123 || Tracks.Select(t => (t.Path, t.Kind)).Distinct().Count() != 123 ||
+            Tracks.Select(t => (t.BoneName, t.Kind)).Distinct().Count() != 123 || Tracks.Select(t => t.Path).Distinct().Count() != 41 ||
+            Tracks.GroupBy(t => t.Path).Any(g => !g.Select(t => t.Kind).OrderBy(k => k).SequenceEqual(new[] { "Position", "Rotation", "Scale" })))
+            throw new InvalidDataException("yulong_exact_skeleton_tracks");
+        var times = Tracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
+        if (times.Length != 937 || times.Min() != 0 || times.Max() != SourceKeyExtent)
+            throw new InvalidDataException("yulong_exact_keys");
+    }
+
     private Track ReadTrack(JsonElement value)
     {
         string path = value.GetProperty("Path").GetString() ?? "", kind = value.GetProperty("Kind").GetString() ?? "";
@@ -256,7 +282,7 @@ public sealed class ZhanmoSourceData
         var components = Enumerable.Range(0, dimensions).Select(i => new UnitySourceCurve(keys.Select(k =>
             new UnitySourceCurve.Key(k[0].GetDouble(), k[1][i].GetDouble(), k[2][i].GetDouble(), k[3][i].GetDouble(),
                 k[4].GetInt32(), k[5][i].GetDouble(), k[6][i].GetDouble())),
-                maximumKeyTime: IsWubu || IsTaying || IsYangu || IsQilin || IsShiduren || IsRanmu || IsTumo || IsYangyan || IsShanbeng || IsFengmo || IsDaxumi ? SourceKeyExtent : 1.00001)).ToArray();
+                maximumKeyTime: IsYulong || IsWubu || IsTaying || IsYangu || IsQilin || IsShiduren || IsRanmu || IsTumo || IsYangyan || IsShanbeng || IsFengmo || IsDaxumi ? SourceKeyExtent : 1.00001)).ToArray();
         return new Track(path, kind, components, value.Clone());
     }
 

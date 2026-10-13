@@ -15,13 +15,13 @@ internal partial class CombatTestVisualAdapter
 
     private bool ShowWubuHit(PendingZhanmo pending)
     {
-        // Strict Saved receipts were admitted before this original500ms visual clock.
+        // Shared original sfx_ks_hit:2360@500ms and2328@566ms; Saved receipts admitted first.
         // Damage/operation/skill/life are checked again here; Miss never creates Hit.
         var damage = pending.Batch.Events.SingleOrDefault(e => e.Kind == "Damage");
         var hurt = pending.Batch.Events.SingleOrDefault(e => e.Kind == "Hurt");
         if (damage is not { Damage: > 0 } || hurt is null ||
             damage.OperationId != pending.Batch.OperationId || hurt.OperationId != damage.OperationId ||
-            damage.SkillId != 2360 || hurt.SkillId != 2360 ||
+            pending.Batch.SkillId is not (2360 or 2328) || damage.SkillId != pending.Batch.SkillId || hurt.SkillId != pending.Batch.SkillId ||
             damage.TargetId != pending.Batch.TargetId || hurt.TargetId != damage.TargetId ||
             damage.TargetGeneration != pending.TargetGeneration || hurt.TargetGeneration != damage.TargetGeneration ||
             !Valid(pending.Caster) || pending.Caster.Dead || !Valid(pending.Target) || pending.Target.Dead)
@@ -35,9 +35,10 @@ internal partial class CombatTestVisualAdapter
         {
             uint seed = unchecked((uint)pending.Batch.FirstEventId ^ (uint)pending.Batch.TargetId ^ (uint)pending.TargetGeneration);
             effect.Initialize(data, pending.Target, pending.Owner, seed);
-            // A coarse frame can cross500ms. Start at the actual visual-clock remainder,
+            // A coarse frame can cross the selected original effect stage. Start at the actual visual-clock remainder,
             // never advance the new Hit by the whole pre-impact delta a second time.
-            double remainder = Math.Max(0, (_zhanmo?.Age ?? .5) - .5);
+            double feedbackTime = pending.Batch.SkillId == 2328 ? .566 : .5;
+            double remainder = Math.Max(0, (_zhanmo?.Age ?? feedbackTime) - feedbackTime);
             if (remainder > 0) effect.Advance(pending.Owner, remainder);
             return true;
         }

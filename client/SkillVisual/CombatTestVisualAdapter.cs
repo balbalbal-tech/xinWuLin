@@ -44,8 +44,10 @@ internal partial class CombatTestVisualAdapter : Node
     internal int MissTextCount => _targetFeedback?.MissTextCount ?? 0;
     internal int ActiveFeedbackTextCount => _targetFeedback?.ActiveTextCount ?? 0;
     internal int CasterDeathRetireCount { get; private set; }
-    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0) + (_wenshu?.HitSoundCount ?? 0) + (_zhanmo?.SoundCount ?? 0) + (_weituo?.HitSoundCount ?? 0) + DaxumiHitSoundCount;
+    internal int HitSoundCount => (_luohan?.HitSoundCount ?? 0) + (_jiaye?.HitSoundCount ?? 0) + (_wenshu?.HitSoundCount ?? 0) + (_zhanmo?.SoundCount ?? 0) + (_weituo?.HitSoundCount ?? 0) + DaxumiHitSoundCount + YulongDamageSoundCount;
     internal int DaxumiHitSoundCount => _zhanmo?.DaxumiHitSoundCount ?? 0;
+    internal int YulongDamageSoundCount => _zhanmo?.YulongDamageSoundCount ?? 0;
+    internal bool YulongDamageSoundPlaying => _zhanmo?.YulongDamageSoundPlaying ?? false;
     internal int SourceChannelSoundCount => _zhanmo?.SoundCount ?? 0;
     internal bool AutomaticAdvance { get; set; } = true;
     internal int ActiveVisualCount => (_luohan?.ActiveCount ?? 0) + (_jiaye?.ActiveCount ?? 0) + (_wenshu?.ActiveNodeCount ?? 0) + (_zhanmo?.ActiveNodeCount ?? 0) + (_weituo?.ActiveNodeCount ?? 0) + WubuHitVisibleCount;
@@ -57,6 +59,7 @@ internal partial class CombatTestVisualAdapter : Node
         KnownImpactTarget(modelPath) || (skillId is 35 or 36) && modelPath == HumanoidImpactTargets.Model;
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
         skillId == 38 ? (Weituo.WeituoUnityVisuals.Supports(casterModel) ? WeituoCoverage : "original_caster_unbound") :
+        skillId == 2328 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2328) ? Yulong.YulongPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2360 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2360) ? Wubu.WubuPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2440 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2440) ? Taying.TayingPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2438 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2438) ? Yangu.YanguPresentationProfile.Coverage : "original_caster_unbound") :
@@ -156,7 +159,7 @@ internal partial class CombatTestVisualAdapter : Node
         admitted = true; // common identity/once gates passed before any skill-specific capability
         FlushPendingZhanmo(); FlushWeituo();
         if (batch.SkillId == 38) return PlayWeituo(batch, caster, target, targetGeneration);
-        if (batch.SkillId is 24 or 25 or 27 or 41 or 2359 or 2458 or 2329 or 2452 or 2429 or 2438 or 2440 or 2360) return PlayZhanmo(batch, caster, target, targetGeneration);
+        if (batch.SkillId is 24 or 25 or 27 or 41 or 2359 or 2458 or 2329 or 2452 or 2429 or 2438 or 2440 or 2360 or 2328) return PlayZhanmo(batch, caster, target, targetGeneration);
         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
         int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
         if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || batch.ExecutionKind != "test-proxy-single-impact"))
