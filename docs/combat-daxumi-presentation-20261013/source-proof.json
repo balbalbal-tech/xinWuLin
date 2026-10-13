@@ -1,0 +1,149 @@
+{
+  "gsRootId": 41,
+  "sourceClientSkillId": 11075,
+  "appearanceId": 1011,
+  "cast": {
+    "id": 11075,
+    "castName": "大须弥掌",
+    "casterType": 0,
+    "animIdChant": "skill_sl_3014",
+    "animIdGo": null,
+    "sfxReady": null,
+    "sfxGo": "sfx_sl_skr3014|false|targetpos",
+    "sfxMissile": null,
+    "sfxMissileSpeed": 0,
+    "sfxMissileType": 0,
+    "sfxMissileHit": null,
+    "targetType": 0,
+    "readyTime": 0,
+    "chantTime": 0,
+    "channelTime": 0,
+    "goTime": 700,
+    "soundGo": "dxmzA|0;dxmzA|0;dxmzA|0;dxmzA|0",
+    "missileSoundGo": null,
+    "spellHintType": 0,
+    "spellHintRange": 0,
+    "spellHintSfx": null,
+    "spellHurtSfx": null,
+    "spellSoundCatalog": "lhq",
+    "spellNameSfx": null,
+    "UiSfxMisse": null,
+    "UiSfxAction": null,
+    "UiSpecial": null,
+    "UiXianJin": null,
+    "shadowSign": 0,
+    "ProgressStage": 0
+  },
+  "level": {
+    "spellLevelID": 11075,
+    "spellID": 11075,
+    "spellCastID": 11075,
+    "spellLimitLevel": 15,
+    "spellCastDistMin": 0.0,
+    "spellCastDistMax": 1.600000023841858,
+    "spellCastAngleLeft": 0.0,
+    "spellCastAngleRight": 0.0,
+    "spellStageTime": [
+      0,
+      433,
+      266,
+      0
+    ],
+    "spellPassiveArgs": null,
+    "spellPassiveChance": 0.0,
+    "spellPassiveInterval": 0,
+    "spellEvalScore": 0,
+    "spellCostHP": 0,
+    "spellCostHPPct": 0.0,
+    "spellCostMP": 0,
+    "spellCostMPPct": 0.0,
+    "spellCostMPPK": 0,
+    "spellCostMPPctPK": 0.0,
+    "spellCostBuffID": 0,
+    "spellCostBuffEIdx": 0,
+    "spellCostBuffNum": 0,
+    "spellCostItemID": 0,
+    "spellCostItemType": null,
+    "spellCostItemNum": 0,
+    "spellCostBattlePoint": 0,
+    "spellCostShaQiPoint": 0,
+    "spellCostJuQiPoint": 0,
+    "spellCostTiLiPoint": 0,
+    "spellCDCount": 0,
+    "spellCDTime": 0,
+    "spellGroupCDTime": 0,
+    "spellDetailArgs": null
+  },
+  "assetsRef": "balbalbal-tech/jianxia2@10997606fbcb870f23762487239e6a5fa9f7db72",
+  "codeRef": "balbalbal-tech/jian2Code@28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "originalAssets": [
+    {
+      "sourcePath": "Assets/Resources/skill_sl_3014_m1.anim",
+      "bytes": 414633,
+      "sha256": "2f75e85fd2a72a25321595d15237b09c0029fb5cfdbd5d21927b73f630bc73e3",
+      "gitBlob": "58c1799d797c45f55b8e979464b48a2bf1eebe46",
+      "sourceUrl": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/skill_sl_3014_m1.anim"
+    },
+    {
+      "sourcePath": "Assets/AssetUse/Effect/sfx_sl_skr3014.prefab",
+      "bytes": 211112,
+      "sha256": "b009912a5e9011ebbfafcff4591bd948de2cf10983cd0cf87a1eb08eb460953f",
+      "gitBlob": "08d5ea42dbc86f3d69397d9372b95f53c30ca85d",
+      "sourceUrl": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_sl_skr3014.prefab"
+    }
+  ],
+  "audio": [
+    {
+      "name": "dxmzA",
+      "sourcePath": "Assets/OtherAssets/Audio/dxmzA.ogg",
+      "bytes": 14748,
+      "gitBlob": "176250ec3e13e619c66f9ec503a6b0341c01a533",
+      "sha256": "71815b0965443ab85b6e7f66b08dc045cd3bcdf5a6f35bf63e3ea76ef34030be",
+      "trigger": "Channel soundGo dxmzA|0"
+    },
+    {
+      "name": "lhq",
+      "sourcePath": "Assets/OtherAssets/Audio/lhq.ogg",
+      "bytes": 6582,
+      "gitBlob": "181ddb5a34eadd25daea008e07883bc1beebba70",
+      "sha256": "d86dd01345623ba9a663ffc0d881574d04b0c683c7f9ee355311e39a02b1524a",
+      "trigger": "HealthComponent nonzero damage spellSoundCatalog"
+    }
+  ],
+  "go": {
+    "renderable": false,
+    "missingMeshReferences": 3,
+    "meshGuid": "0000000deadbeef15deadf00d0000000",
+    "shape": 19,
+    "spriteFileId": 0,
+    "uvGrid": [
+      3,
+      2
+    ],
+    "sourceRootLifetimeSeconds": 1.5
+  },
+  "timing": {
+    "defaultStageMs": [
+      0,
+      433,
+      266,
+      0
+    ],
+    "castOffsetMs": 433,
+    "defaultNominalEndMs": 699,
+    "clipKeyExtentSeconds": 0.70000005,
+    "serializedStopSeconds": 1,
+    "newPlaybackSeconds": 1,
+    "runtimeStageOverrideVerified": false
+  },
+  "originalCode": [
+    {
+      "sourceUrl": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellExhibitionMgr.cs",
+      "sha256": "293b76321e52eb632c287a03f189beb14993333a4e4a65b13cb75bf5eab6355d"
+    },
+    {
+      "sourceUrl": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HealthComponent.cs",
+      "sha256": "f6433a3c3d5e114e33559549de9e37eee4a561dc854724ca661051995ba23947"
+    }
+  ]
+}
