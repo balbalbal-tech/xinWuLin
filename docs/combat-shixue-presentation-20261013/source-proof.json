@@ -1,0 +1,207 @@
+{
+  "rank": 1,
+  "gsId": 2452,
+  "name": "嗜血",
+  "sourceClientSkillId": 12077,
+  "originalLevelId": 12095,
+  "originalCastId": 1035,
+  "originalCastName": "阳炎刀",
+  "joinKind": "existing explicit GS/client root display identity; original client level-to-cast relation; NOT original GS network equivalence",
+  "priorityReason": "Only next candidate with original m1/w1 bytes and skeleton closure already present; reuse exact skill_mj_1003 curves, separate GS/client/cast identity, stage and sound.",
+  "sourceStatus": "curve_and_skeleton_offline_reverified",
+  "originalUi": {
+    "studyId": 1899,
+    "career": 18,
+    "fence": 99,
+    "page": "basic",
+    "basicZeroBasedRow": 2,
+    "sourceReachabilityOnly": true
+  },
+  "gsAdmission": {
+    "type": 1,
+    "targetType": 2,
+    "damageType": 1,
+    "range": 9999,
+    "weaponMask": 2048,
+    "currentExecutorWeaponTypes": [
+      11
+    ],
+    "derivedIds": [
+      2456
+    ]
+  },
+  "originalCastFields": {
+    "id": 1035,
+    "castName": "阳炎刀",
+    "casterType": 0,
+    "animIdChant": "skill_mj_1003",
+    "animIdGo": null,
+    "sfxReady": null,
+    "sfxGo": null,
+    "sfxMissile": null,
+    "sfxMissileSpeed": 0,
+    "sfxMissileType": 0,
+    "sfxMissileHit": null,
+    "targetType": 0,
+    "readyTime": 0,
+    "chantTime": 0,
+    "channelTime": 0,
+    "goTime": 1000,
+    "soundGo": "lyza|0;lyza|0;lyza|0;lyza|0",
+    "missileSoundGo": null,
+    "spellHintType": 0,
+    "spellHintRange": 0,
+    "spellHintSfx": null,
+    "spellHurtSfx": null,
+    "spellSoundCatalog": null,
+    "spellNameSfx": null,
+    "UiSfxMisse": null,
+    "UiSfxAction": null,
+    "UiSpecial": null,
+    "UiXianJin": null,
+    "shadowSign": 0,
+    "ProgressStage": 0
+  },
+  "stage": {
+    "order": [
+      "Chant",
+      "Channel",
+      "Cast",
+      "Cleanup"
+    ],
+    "durationsMs": [
+      0,
+      366,
+      633,
+      0
+    ],
+    "channelOffsetMs": 0,
+    "castOffsetMs": 366,
+    "cleanupOffsetMs": 999,
+    "nominalEndMs": 999,
+    "autoCastGoTimeMsSeparate": 1000,
+    "runtimeLuaOrNetworkOverridesVerified": false
+  },
+  "animationVariants": {
+    "m1": {
+      "sourcePath": "Assets/Resources/skill_mj_1003_m1.anim",
+      "gitBlob": "4c5ceeb36c651912cfd708741519ca36760da792",
+      "bytes": 534804,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": true,
+      "skeletonClosureVerified": true,
+      "scope": "offline original curve path and matching idle-channel closure only",
+      "appearanceId": 1011,
+      "localSource": {
+        "path": "audit-basic-2458-20261012/original/skill_mj_1003_m1.anim",
+        "bytes": 534804,
+        "sha256": "f4c26643579f066fba44bbafbeb84bc11332456c8223c37c130cfc76c58fd957",
+        "gitBlob": "4c5ceeb36c651912cfd708741519ca36760da792"
+      },
+      "model": {
+        "path": "tumo-combat-live-20261012/tree/client/assets/characters/player_unity_1011.gltf",
+        "bytes": 736301,
+        "sha256": "e0dec5a0695dc062b7aa2fabd16154519b7e15440a197f1a5195589d8568f2aa",
+        "gitBlob": "e0d45a6df3641526eceddb525e9d51e01da0a9e7"
+      },
+      "tracks": 123,
+      "paths": 41,
+      "originalKeys": 1128,
+      "keyExtentSeconds": 1,
+      "serializedStopSeconds": 1,
+      "runtimeForGs2452Run": false
+    },
+    "m2": {
+      "sourcePath": "Assets/Resources/skill_mj_1003_m2.anim",
+      "gitBlob": "a481d9bc765770d88d6a0edfa8878738d4b60861",
+      "bytes": 557306,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": false,
+      "skeletonClosureVerified": false
+    },
+    "w1": {
+      "sourcePath": "Assets/Resources/skill_mj_1003_w1.anim",
+      "gitBlob": "49c17b907d35ddc97f99a882cf6f536124a99c88",
+      "bytes": 524597,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": true,
+      "skeletonClosureVerified": true,
+      "scope": "offline original curve path and matching idle-channel closure only",
+      "appearanceId": 10212,
+      "localSource": {
+        "path": "audit-basic-2458-20261012/original/skill_mj_1003_w1.anim",
+        "bytes": 524597,
+        "sha256": "bcd904c2b684af5f098b5cc7c66289c2ab6141b3388146f017c3271ecc0b12a1",
+        "gitBlob": "49c17b907d35ddc97f99a882cf6f536124a99c88"
+      },
+      "model": {
+        "path": "tumo-combat-live-20261012/tree/client/assets/characters/player_unity_10212.gltf",
+        "bytes": 281449,
+        "sha256": "83fa3bb3c969e033df05ff13ed4a285827eed3b79392b828f4e6c5ebfa7162cd",
+        "gitBlob": "3f1ba4d88fce449002969895c6097ab06081c370"
+      },
+      "tracks": 123,
+      "paths": 41,
+      "originalKeys": 1107,
+      "keyExtentSeconds": 1,
+      "serializedStopSeconds": 1,
+      "runtimeForGs2452Run": false
+    },
+    "w2": {
+      "sourcePath": "Assets/Resources/skill_mj_1003_w2.anim",
+      "gitBlob": "2643f5255ecb07135897b6e76701a9b9cb58f88b",
+      "bytes": 508686,
+      "foundInPinnedTree": true,
+      "curveBytesInspected": false,
+      "skeletonClosureVerified": false
+    }
+  },
+  "channelAudio": {
+    "originalKey": "lyza",
+    "sourcePath": "Assets/OtherAssets/Audio/lyza.ogg",
+    "bytes": 8779,
+    "gitBlob": "7224e70cf6f2e7579d284c93ec4f049aed5e6f10",
+    "sha256": "bc02d2c4e9500a9e11fb8f1e7f4ac4f5280994a7f91536d519338ccb10ef67cd",
+    "archive": "official-main-archive-recovery-20261012/xinWuLin-75d625c7fdf1939a554ca1eececcf49c88fb3db1.zip",
+    "member": "xinWuLin-75d625c7fdf1939a554ca1eececcf49c88fb3db1/client/assets/audio/lyza.ogg",
+    "exactKeyInPinnedAudioTree": true,
+    "exactBytesAvailableInCheckedArchive": true,
+    "overCurrent32768ByteOwnerLimit": false,
+    "status": "original_bytes_reverified_not_listened"
+  },
+  "hitAudio": null,
+  "readyGoHitEffectMeshDependency": "none referenced by root cast/effect/missile tables; does not prove downstream Lua/script gameplay or inherited effects",
+  "originalEffectCues": [
+    {
+      "effectId": 1989,
+      "stage": "Cast",
+      "defaultStageStartMs": 366,
+      "delayMs": 0,
+      "type": 2,
+      "args": "1,",
+      "sfx": null,
+      "isMissile": false
+    }
+  ],
+  "originalMissileRows": [],
+  "scopeToImplement": [
+    "Chant animation",
+    "Channel sound"
+  ],
+  "integrationBoundaries": [
+    "GS weapon mask2048/type11, not the Yangyan sabre mask8/type3.",
+    "client12077 -> level12095 -> cast1035 (castName 阳炎刀) is explicit original relation. Do not replace sourceClientSkillId with1035 or11926.",
+    "Cast366ms, Channel lyza at0ms, nominal end999ms, original curve1s; not Yangyan633ms/no-sound."
+  ],
+  "verification": {
+    "offlineTableDecoded": true,
+    "rawCurveAndSkeletonRechecked": true,
+    "newRuntimeAdapterImplemented": false,
+    "nativeRun": false,
+    "actualUiTcpRun": false,
+    "pixelsReviewed": false,
+    "audibilityReviewed": false,
+    "wholeOriginalGameplayRestored": false
+  },
+  "initialBodyExistingGltfClipAbsent": true
+}

@@ -43,6 +43,7 @@ public sealed class ZhanmoSourceData
     public bool IsFengmo { get; }
     public bool IsDaxumi { get; }
     public int CastOffsetMilliseconds { get; }
+    public Shixue.ShixuePresentationProfile? Presentation { get; }
     public double SourceKeyExtent { get; }
     public double PlaybackDurationSeconds { get; }
     public int AppearanceId { get; }
@@ -96,6 +97,20 @@ public sealed class ZhanmoSourceData
             throw new InvalidDataException("zhanmo_track_coverage");
         var times = Tracks.SelectMany(t => t.Original.GetProperty("Keys").EnumerateArray().Select(k => k[0].GetDouble())).ToArray();
         if (times.Min() != 0 || times.Max() != SourceKeyExtent || daxumi && times.Length != 866) throw new InvalidDataException("zhanmo_clip_extent");
+    }
+
+    // NEW descriptor path only. The source object remains an independently validated curve asset;
+    // no JSON skill relabeling, no new boolean, and no migration of existing skill profiles.
+    internal ZhanmoSourceData(ZhanmoSourceData curves, Shixue.ShixuePresentationProfile presentation)
+    {
+        presentation.ValidateCurves(curves);
+        Presentation = presentation;
+        CastOffsetMilliseconds = presentation.CastOffsetMilliseconds;
+        SourceKeyExtent = curves.SourceKeyExtent;
+        PlaybackDurationSeconds = curves.PlaybackDurationSeconds;
+        AppearanceId = curves.AppearanceId; UnitySizeId = curves.UnitySizeId; Gender = curves.Gender;
+        ClipName = curves.ClipName; ModelPath = curves.ModelPath; SkeletonName = curves.SkeletonName;
+        Tracks = curves.Tracks; OriginalClipSettings = curves.OriginalClipSettings;
     }
 
     private Track ReadTrack(JsonElement value)

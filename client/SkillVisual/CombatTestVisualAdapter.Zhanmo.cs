@@ -10,6 +10,7 @@ internal partial class CombatTestVisualAdapter
     private ZhanmoUnityVisuals? _zhanmo;
     private PendingZhanmo? _pendingZhanmo;
     private (long Id, int Generation)? _daxumiVisualTarget;
+    private (long Id, int Generation)? _descriptorVisualTarget;
     internal event Action<CombatTestVisualResult>? DeferredPresentationCompleted;
     internal event Action? PresentationHoldChanged;
     private sealed record PendingZhanmo(long Owner, CombatTestVisualBatch Batch, ActorView Caster, ActorView Target,
@@ -30,8 +31,8 @@ internal partial class CombatTestVisualAdapter
     }
     private CombatTestVisualResult PlayZhanmo(CombatTestVisualBatch batch, ActorView caster, ActorView target, int generation)
     {
-        string coverage = batch.SkillId == 41 ? Daxumi.DaxumiPresentationProfile.Coverage : batch.SkillId == 25 ? Fengmo.FengmoPresentationProfile.Coverage : batch.SkillId == 2329 ? Shanbeng.ShanbengPresentationProfile.Coverage : batch.SkillId == 2458 ? Yangyan.YangyanPresentationProfile.Coverage : batch.SkillId == 2359 ? Tumo.TumoPresentationProfile.Coverage : batch.SkillId == 27 ? Ranmu.RanmuPresentationProfile.Coverage : "original_zhanmo_chant_ready_channel_go_hit_unbound";
-        if (batch.SkillId is not (24 or 25 or 27 or 41 or 2359 or 2458 or 2329) || batch.SourceClientSkillId != (batch.SkillId == 41 ? 11075 : batch.SkillId == 25 ? 11040 : batch.SkillId == 2329 ? 11022 : batch.SkillId == 2458 ? 11926 : batch.SkillId == 2359 ? 1038 : batch.SkillId == 27 ? 11037 : 11036) || batch.ExecutionKind != "test-proxy-single-impact")
+        string coverage = batch.SkillId == 2452 ? Shixue.ShixuePresentationProfile.Coverage : batch.SkillId == 41 ? Daxumi.DaxumiPresentationProfile.Coverage : batch.SkillId == 25 ? Fengmo.FengmoPresentationProfile.Coverage : batch.SkillId == 2329 ? Shanbeng.ShanbengPresentationProfile.Coverage : batch.SkillId == 2458 ? Yangyan.YangyanPresentationProfile.Coverage : batch.SkillId == 2359 ? Tumo.TumoPresentationProfile.Coverage : batch.SkillId == 27 ? Ranmu.RanmuPresentationProfile.Coverage : "original_zhanmo_chant_ready_channel_go_hit_unbound";
+        if (batch.SkillId is not (24 or 25 or 27 or 41 or 2359 or 2458 or 2329 or 2452) || batch.SourceClientSkillId != (batch.SkillId == 2452 ? 12077 : batch.SkillId == 41 ? 11075 : batch.SkillId == 25 ? 11040 : batch.SkillId == 2329 ? 11022 : batch.SkillId == 2458 ? 11926 : batch.SkillId == 2359 ? 1038 : batch.SkillId == 27 ? 11037 : 11036) || batch.ExecutionKind != "test-proxy-single-impact")
             return new(batch, false, false, false, false, "original_source_mapping_unbound", "original_gs_client_skill_mapping_mismatch");
         if (!ZhanmoUnityVisuals.Supports(caster.ModelPath, batch.SkillId) || caster.Dead || target.Dead)
             return new(batch, false, false, false, false, "original_caster_unbound", "original_cast_actor_unavailable");
@@ -43,6 +44,7 @@ internal partial class CombatTestVisualAdapter
         caster.FacePoint(target.Position);
         if (!_zhanmo.Begin(owner, caster, target, CompleteZhanmoCastPoint, RetiredZhanmo, batch.SkillId))
             return new(batch, false, false, false, false, coverage, _zhanmo.Diagnostic);
+        if (batch.SkillId == 2452) _descriptorVisualTarget = (batch.TargetId, generation);
         if (batch.SkillId == 41) _daxumiVisualTarget = (batch.TargetId, generation);
         ChantCount++;
         if (batch.Events.Any(e => e.Kind == "PlayerDeath" && e.PlayerHpAfter == 0))
@@ -79,19 +81,19 @@ internal partial class CombatTestVisualAdapter
             TargetReactionPlayed = feedback?.HurtPlayed ?? false, TargetDeathPlayed = feedback?.DeathPlayed ?? false,
             DamageTextShown = feedback?.DamageTextShown ?? false, MissTextShown = feedback?.MissTextShown ?? false,
             TargetFeedbackDiagnostic = feedback?.Diagnostic ?? why, FeedbackDeferred = false,
-            Diagnostic = pending.Batch.SkillId == 41 ? "daxumi_NEW_default_cast_point433ms;ready_hit_empty;go_mesh_unbound;" + _zhanmo?.Diagnostic : pending.Batch.SkillId == 25 ? "fengmo_default_cast_point600ms;go_alias_unbound;hit_mesh_unbound;missile_subskill_unimplemented" : pending.Batch.SkillId == 2329 ? "shanbeng_default_cast_point500ms;ready_go_hit_missile_empty" : pending.Batch.SkillId == 2458 ? "yangyan_default_cast_point633ms;ready_go_hit_missile_sound_empty" : pending.Batch.SkillId == 2359 ? "tumo_default_cast_point;ready_go_hit_missile_empty" : pending.Batch.SkillId == 27 ? "ranmu_default_cast_point;go_hit_empty;missile_audio_event_unbound" : "zhanmo_default_cast_point;go_hit_addressable_unbound" };
+            Diagnostic = pending.Batch.SkillId == 2452 ? "shixue_NEW_default_cast_point366ms;ready_go_hit_missile_empty" : pending.Batch.SkillId == 41 ? "daxumi_NEW_default_cast_point433ms;ready_hit_empty;go_mesh_unbound;" + _zhanmo?.Diagnostic : pending.Batch.SkillId == 25 ? "fengmo_default_cast_point600ms;go_alias_unbound;hit_mesh_unbound;missile_subskill_unimplemented" : pending.Batch.SkillId == 2329 ? "shanbeng_default_cast_point500ms;ready_go_hit_missile_empty" : pending.Batch.SkillId == 2458 ? "yangyan_default_cast_point633ms;ready_go_hit_missile_sound_empty" : pending.Batch.SkillId == 2359 ? "tumo_default_cast_point;ready_go_hit_missile_empty" : pending.Batch.SkillId == 27 ? "ranmu_default_cast_point;go_hit_empty;missile_audio_event_unbound" : "zhanmo_default_cast_point;go_hit_addressable_unbound" };
         Diagnostic = result.Diagnostic;
         DeferredPresentationCompleted?.Invoke(result);
         PresentationHoldChanged?.Invoke();
     }
     private void RetiredZhanmo(long owner)
     {
-        if (_zhanmo?.CastOwner == owner) _daxumiVisualTarget = null;
+        if (_zhanmo?.CastOwner == owner) { _daxumiVisualTarget = null; _descriptorVisualTarget = null; }
         if (_pendingZhanmo is not { } pending || pending.Owner != owner) return;
         // The state remains authoritative. Retirement discards this visual
         // schedule; the owning view immediately reconciles the terminal pose.
         _pendingZhanmo = null;
-        Diagnostic = pending.Batch.SkillId == 41 ? "daxumi_owner_retired_before_default_cast" : pending.Batch.SkillId == 25 ? "fengmo_owner_retired_before_default_cast" : pending.Batch.SkillId == 2329 ? "shanbeng_owner_retired_before_default_cast" : pending.Batch.SkillId == 2458 ? "yangyan_owner_retired_before_default_cast" : pending.Batch.SkillId == 2359 ? "tumo_owner_retired_before_default_cast" : pending.Batch.SkillId == 27 ? "ranmu_owner_retired_before_default_cast" : "zhanmo_owner_retired_before_default_cast";
+        Diagnostic = pending.Batch.SkillId == 2452 ? "shixue_owner_retired_before_default_cast" : pending.Batch.SkillId == 41 ? "daxumi_owner_retired_before_default_cast" : pending.Batch.SkillId == 25 ? "fengmo_owner_retired_before_default_cast" : pending.Batch.SkillId == 2329 ? "shanbeng_owner_retired_before_default_cast" : pending.Batch.SkillId == 2458 ? "yangyan_owner_retired_before_default_cast" : pending.Batch.SkillId == 2359 ? "tumo_owner_retired_before_default_cast" : pending.Batch.SkillId == 27 ? "ranmu_owner_retired_before_default_cast" : "zhanmo_owner_retired_before_default_cast";
         DeferredPresentationCompleted?.Invoke(pending.Initial with { FeedbackDeferred = false,
             Diagnostic = Diagnostic, TargetFeedbackDiagnostic = "presentation_cancelled_canonical_retained" });
         PresentationHoldChanged?.Invoke();
@@ -106,6 +108,8 @@ internal partial class CombatTestVisualAdapter
     }
     private void RetireZhanmoTarget(long id, int generation)
     {
+        if (_descriptorVisualTarget == (id, generation) && _zhanmo is { Active: true })
+            _zhanmo.Retire(_zhanmo.CastOwner);
         // GS41 may still own a post-Cast catalog sound after pending feedback is consumed.
         if (_daxumiVisualTarget == (id, generation) && _zhanmo is { Active: true })
             _zhanmo.Retire(_zhanmo.CastOwner);
