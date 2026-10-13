@@ -1,0 +1,56 @@
+--- overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs
++++ selector_low16
+@@ -193,7 +193,7 @@
+     public const int CheckerDataViewBytes = 0x1c0;
+ 
+     public static int Recovered_Append531ff6(int selector, uint value, Span<byte> checker)
+-        => Recovered_AppendByteCount(selector, value, checker, selector switch
++        => Recovered_AppendByteCount(selector, value, checker, (selector & 0xffff) switch
+         {
+             0x0f => new(0xa8, CacheKind.SignExtended32To64, 0x0e),
+             0x13 => new(0xb0, CacheKind.Dword, 0x12),
+@@ -206,7 +206,7 @@
+         });
+ 
+     public static int Recovered_Append532334(int selector, uint value, Span<byte> checker)
+-        => Recovered_AppendByteCount(selector, value, checker, selector switch
++        => Recovered_AppendByteCount(selector, value, checker, (selector & 0xffff) switch
+         {
+             0x11 => new(0xc4, CacheKind.Dword, 0x10),
+             0x15 => new(0xc8, CacheKind.Dword, 0x14),
+@@ -220,7 +220,7 @@
+         });
+ 
+     public static int Recovered_Append53284a(int selector, uint value, Span<byte> checker)
+-        => Recovered_AppendByteCount(selector, value, checker, selector switch
++        => Recovered_AppendByteCount(selector, value, checker, (selector & 0xffff) switch
+         {
+             0x2f => new(0xe4, CacheKind.Word),
+             0x30 => new(0xe6, CacheKind.Word),
+@@ -234,7 +234,7 @@
+         });
+ 
+     public static int Recovered_Append5329b2(int selector, uint value, Span<byte> checker)
+-        => Recovered_AppendByteCount(selector, value, checker, selector switch
++        => Recovered_AppendByteCount(selector, value, checker, (selector & 0xffff) switch
+         {
+             0x34 => new(0xf4, CacheKind.Word),
+             0x35 => new(0xf6, CacheKind.Word),
+@@ -249,7 +249,7 @@
+         });
+ 
+     public static int Recovered_Append532b2e(int selector, uint value, Span<byte> checker)
+-        => Recovered_AppendByteCount(selector, value, checker, selector switch
++        => Recovered_AppendByteCount(selector, value, checker, (selector & 0xffff) switch
+         {
+             0x42 => new(0x106, CacheKind.Word),
+             0x43 => new(0x108, CacheKind.Word),
+@@ -273,7 +273,7 @@
+         });
+ 
+     public static int Recovered_Append532e00(int selector, uint value, Span<byte> checker)
+-        => Recovered_AppendByteCount(selector, value, checker, selector switch
++        => Recovered_AppendByteCount(selector, value, checker, (selector & 0xffff) switch
+         {
+             0x1c => new(0x134, CacheKind.Dword, 0x1d),
+             0x59 => new(0x138, CacheKind.Word),

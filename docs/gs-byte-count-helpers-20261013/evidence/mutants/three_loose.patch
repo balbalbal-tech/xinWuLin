@@ -1,0 +1,11 @@
+--- overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs
++++ three_loose
+@@ -67,7 +67,7 @@
+             throw new InvalidOperationException("NEW safety guard: raw pending count must be in 0..5.");
+         if (checker[0x1bc] > 4) return 0;
+         if (rawSelector != 0x0f) return 0;
+-        if (PendingCapacity - checker[0x1bc] <= 3) return 0;
++        if (PendingCapacity - checker[0x1bc] <= 2) return 0;
+ 
+         // Native source logical order, not a JIT atomicity/concurrency contract.
+         System.Buffers.Binary.BinaryPrimitives.WriteUInt64LittleEndian(checker[0xa8..], rawValue);

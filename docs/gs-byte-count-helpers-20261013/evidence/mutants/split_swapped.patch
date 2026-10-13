@@ -1,0 +1,13 @@
+--- overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs
++++ split_swapped
+@@ -314,8 +314,8 @@
+                 break;
+             case CacheKind.SplitByte:
+                 // Source stores +bc high BYTE before +bd low BYTE.
+-                checker[mapping.Offset] = unchecked((byte)(value >> 8));
+-                checker[mapping.Offset + 1] = unchecked((byte)value);
++                checker[mapping.Offset] = unchecked((byte)value);
++                checker[mapping.Offset + 1] = unchecked((byte)(value >> 8));
+                 break;
+         }
+ 

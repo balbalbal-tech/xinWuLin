@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "route": "Explicit local Roslyn direct compilation; NOT a full csproj build/restore result",
+  "frameworkReferenceFilesVerified": 163,
+  "sourceReferencesVerifiedIncludingDuplicates": 24,
+  "commands": [
+    {
+      "name": "GsByteCountHelpers.Candidate",
+      "sha256": "61a2d69020acff890341e5ac29c6005f2af11d5b7252c2beed31ecca35939a3a",
+      "sources": 7,
+      "extraReferences": 0
+    },
+    {
+      "name": "GsByteCountHelpers.Baseline",
+      "sha256": "250b79e4f4544ce670826a2ac1baf5934e9c48605ae03980dd56af23a6d99edb",
+      "sources": 7,
+      "extraReferences": 0
+    },
+    {
+      "name": "GsScalarPairAttributeHelpers",
+      "sha256": "9b2d79c7df8d2cbee8fe4cd29b165f1230a807d6c3ac061fbe77b9357de413d9",
+      "sources": 2,
+      "extraReferences": 1
+    },
+    {
+      "name": "GsAttributePackets",
+      "sha256": "2e4f8ad9875577bc4272497cc1a8caee1e8a5e7307d55a623df373341b9ff5ac",
+      "sources": 2,
+      "extraReferences": 1
+    },
+    {
+      "name": "GsIndexedAttributeHelpers",
+      "sha256": "c50e1df31c3c6c0d73c9ccbadea9aec78904805b9e63418e56f899bdfec9f9b4",
+      "sources": 2,
+      "extraReferences": 1
+    },
+    {
+      "name": "GsCacheReset",
+      "sha256": "f2633908932ebe1a3b2094027e8471f5574a7c9a2014154c52bd0459dabd3d6d",
+      "sources": 2,
+      "extraReferences": 1
+    },
+    {
+      "name": "GsByteCountHelpers",
+      "sha256": "a5609bd360a17dc71ba63d3dfa9306d41523d30fb8c6e42c3734531ca9f14bac",
+      "sources": 2,
+      "extraReferences": 1
+    }
+  ],
+  "manualRuntimeconfigsVerified": 5,
+  "implicitUsingsMatchActualSdkBaseline": true,
+  "legacyMethodsNormalizedIlEqual": [
+    "Int32 Recovered_Append531ff6(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Int32 Recovered_Append532334(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Int32 Recovered_Append53284a(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Int32 Recovered_Append5329b2(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Int32 Recovered_Append532b2e(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Int32 Recovered_Append532e00(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Int32 Recovered_Append(Int32, UInt32, System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef, Mapping)",
+    "Void New_ValidateStorage(System.Span`1[System.Byte], System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)",
+    "Int32 Recovered_Append(Int32, UInt64, UInt64 ByRef, System.Span`1[Jianxia2.Server.GS.AttributePackets.Recovered_RawAttributePair], Int32 ByRef)"
+  ],
+  "candidateSha256": "61a2d69020acff890341e5ac29c6005f2af11d5b7252c2beed31ecca35939a3a",
+  "candidateMvid": "e29db0a0-4f3f-41e2-98ce-3a535683f2a1",
+  "manifestSha256": "1430c5de28200b7b7192418ade828611c9bef4ad53b855b1e63331190925ae7b"
+}

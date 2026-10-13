@@ -1,0 +1,11 @@
+--- overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs
++++ sign_zeroextend
+@@ -310,7 +310,7 @@
+                 BinaryPrimitives.WriteUInt32LittleEndian(checker[mapping.Offset..], value);
+                 break;
+             case CacheKind.SignExtended32To64:
+-                BinaryPrimitives.WriteInt64LittleEndian(checker[mapping.Offset..], unchecked((int)value));
++                BinaryPrimitives.WriteUInt64LittleEndian(checker[mapping.Offset..], value);
+                 break;
+             case CacheKind.SplitByte:
+                 // Source stores +bc high BYTE before +bd low BYTE.

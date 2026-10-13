@@ -1,0 +1,127 @@
+{
+  "result": "PASS",
+  "independentRerun": true,
+  "mutants": [
+    {
+      "mutant": "count_dword_scalar",
+      "dynamic": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Full-view mismatch valid-531ff6-f-0-0-1/0: [{'offset': '0x1bd', 'expected': '7c', 'actual': '00'}, {'offset': '0x1be', 'expected': 'c5', 'actual': '00'}, {'offset': '0x1bf', 'expected': '0f', 'actual': '00'}]",
+        "artifactSha256": "af525ca882e20be39df8ae1200f3c448f49a6671fd6982b1d1bea89da1a01d89"
+      },
+      "staticIl": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Pair primitive store order/width changed: {('cache16', 'cache16')}",
+        "artifactSha256": "b6ef3506d151f4962aecf93720f516cfcbf19edd6699aebdd40f28692106e91e"
+      }
+    },
+    {
+      "mutant": "count_dword_three",
+      "dynamic": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Full-view mismatch three-valid-0-0-1/0: [{'offset': '0x1bd', 'expected': '7c', 'actual': '00'}, {'offset': '0x1be', 'expected': 'c5', 'actual': '00'}, {'offset': '0x1bf', 'expected': '0f', 'actual': '00'}]",
+        "artifactSha256": "5999646e93274eb8e5e3b675e433f4e8bc5c43ee96262f228a56238157c2f717"
+      },
+      "staticIl": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Pair primitive store order/width changed: {('cache16', 'cache16')}",
+        "artifactSha256": "056c01c300fddccca1f917a284d354e6b8745102e28c9c7a2f174be89a9052c0"
+      }
+    },
+    {
+      "mutant": "double_loose",
+      "dynamic": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Return mismatch valid-531ff6-f-3-0-1/0: 1 != 0",
+        "artifactSha256": "c64715d3e8e1f9f390e2815fe14c42de0e67720af57c3238289e982b9a24b064"
+      },
+      "staticIl": {
+        "exit": 0,
+        "result": "PASS",
+        "reason": null,
+        "artifactSha256": "3bc5f196f40d18cd96965fb4e72c3d07708c363b0e9decf17a5660e50d5ecb6d"
+      }
+    },
+    {
+      "mutant": "three_loose",
+      "dynamic": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Return mismatch three-valid-2-0-1/0: 1 != 0",
+        "artifactSha256": "ae80f36e94c943219861baa6210daceaeda275ad5f5dcb39b2dd72031a0997ef"
+      },
+      "staticIl": {
+        "exit": 0,
+        "result": "PASS",
+        "reason": null,
+        "artifactSha256": "ab4c7660bf674a89cdcb92dff11c7aec0ae333bbdd1ddf2b1aa7cd8252f0227b"
+      }
+    },
+    {
+      "mutant": "sign_zeroextend",
+      "dynamic": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Full-view mismatch valid-531ff6-f-0-9-1/0: [{'offset': '0xac', 'expected': 'ff', 'actual': '00'}, {'offset': '0xad', 'expected': 'ff', 'actual': '00'}, {'offset': '0xae', 'expected': 'ff', 'actual': '00'}, {'offset': '0xaf', 'expected': 'ff', 'actual': '00'}]",
+        "artifactSha256": "4a4c0f9f5454214b62fef0bba2aaec5763089b9ca19b19494bc20be0503e2c42"
+      },
+      "staticIl": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Unexpected scalar effect paths [(), ('cache16', 'pair'), ('cache32', 'pair'), ('cache64', 'pair'), ('pair',), ('pair', 'cache16', 'pair'), ('pair', 'cache32', 'pair'), ('pair', 'cache64', 'pair'), ('pair', 'pair'), ('pair', 'stind.i1', 'stind.i1', 'pair'), ('stind.i1', 'stind.i1', 'pair')]",
+        "artifactSha256": "2c5c80e75579d7f24b94fdd3d428a4dd2d40764060c89d356210a958b02b51d5"
+      }
+    },
+    {
+      "mutant": "split_swapped",
+      "dynamic": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Full-view mismatch valid-531ff6-1b-0-1-1/0: [{'offset': '0xbc', 'expected': '00', 'actual': '01'}, {'offset': '0xbd', 'expected': '01', 'actual': '00'}]",
+        "artifactSha256": "4b9d12f4053d2f7f99d7efd537efc3fca6fefdfbd6d2546f2b9334e779c1f44c"
+      },
+      "staticIl": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Split-cache high/low store sequence changed",
+        "artifactSha256": "ab9e95a206fa783c465a08784a8bf2ad8d21bef4081c05a1da2dbddc625e54f9"
+      }
+    },
+    {
+      "mutant": "selector_low16",
+      "dynamic": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Return mismatch unknown-531ff6-65551-0/0: 1 != 0",
+        "artifactSha256": "9c652063a695298f66a7bd8ec091b25b49cda1b4d45cc576f40dd23765ecce62"
+      },
+      "staticIl": {
+        "exit": 0,
+        "result": "PASS",
+        "reason": null,
+        "artifactSha256": "7cfc467f263bbf33f980ca6db897ced735994f8857bed23372314f90d67f63d7"
+      }
+    },
+    {
+      "mutant": "cache_before_high_pair",
+      "dynamic": {
+        "exit": 0,
+        "result": "PASS",
+        "reason": null,
+        "artifactSha256": "a34b8a3411b466e4e1ec99a65a5131352e7c0237ad3d0ed384ace558490c332b"
+      },
+      "staticIl": {
+        "exit": 1,
+        "result": "FAIL",
+        "reason": "Unexpected scalar effect paths [(), ('cache16', 'pair'), ('cache16', 'pair', 'pair'), ('cache32', 'pair'), ('cache32', 'pair', 'pair'), ('cacheSign64', 'pair'), ('cacheSign64', 'pair', 'pair'), ('pair',), ('pair', 'pair'), ('stind.i1', 'stind.i1', 'pair'), ('stind.i1', 'stind.i1', 'pair', 'pair')]",
+        "artifactSha256": "c1572841815f1267962a10cc005fa39630b4d41b9527643de4969a824596c5e1"
+      }
+    }
+  ],
+  "finalEqualOrderMutant": "All 22200 normal calls returned identical final states; actual compiled effect order differs and static IL rejects it. This proves dynamic final-byte comparison alone is insufficient."
+}

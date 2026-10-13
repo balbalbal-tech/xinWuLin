@@ -1,0 +1,10 @@
+--- overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs
++++ count_dword_three
+@@ -81,6 +81,6 @@
+     {
+         System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(checker[(0x1a8 + 4 * checker[0x1bc])..], type);
+         System.Buffers.Binary.BinaryPrimitives.WriteUInt16LittleEndian(checker[(0x1aa + 4 * checker[0x1bc])..], value);
+-        checker[0x1bc] = unchecked((byte)(checker[0x1bc] + 1));
++        System.Buffers.Binary.BinaryPrimitives.WriteInt32LittleEndian(checker[0x1bc..], checker[0x1bc] + 1);
+     }
+ }

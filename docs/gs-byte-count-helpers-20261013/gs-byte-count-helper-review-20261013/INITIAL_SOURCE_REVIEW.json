@@ -1,0 +1,23 @@
+{
+  "reviewedAfterOracleFreeze": true,
+  "reviewTimeUtc": "2026-10-13T19:11:41.813500+00:00",
+  "sources": [
+    {
+      "oldPath": "gs-scalar-pair-core-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "oldSha256": "ce7c0340bd2ea66307c73fc12a5f2dce14f8843578eb1e33b82ada38b88e7574",
+      "newPath": "gs-byte-count-helpers-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "newSha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d",
+      "oldCodeBytesPreservedExactly": 9352,
+      "onlyAdditiveAfterOriginalBodies": true
+    },
+    {
+      "oldPath": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "oldSha256": "679cfc5eac9df868935de38be1a194f5f60047a819de37d98d2773af54c18900",
+      "newPath": "gs-byte-count-helpers-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "newSha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0",
+      "oldCodeBytesPreservedExactly": 2661,
+      "onlyAdditiveAfterOriginalBodies": true
+    }
+  ],
+  "finding": "Normal-domain mappings/capacity/cache widths/logical source commit order reviewed; no discrepancy observed. Actual execution and compiled-IL inspection pending."
+}

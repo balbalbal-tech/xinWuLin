@@ -1,0 +1,20 @@
+--- overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs
++++ cache_before_high_pair
+@@ -298,7 +298,7 @@
+             // Native TWO-pair cases require strictly MORE than two free slots.
+             if (PendingCapacity - checker[0x1bc] <= 2) return 0;
+             // Commit high type/value and BYTE count before touching the cache.
+-            Recovered_WritePendingPair(checker, mapping.HighType, unchecked((ushort)(value >> 16)));
++            // MUTANT: high pair delayed until after cache.
+         }
+ 
+         switch (mapping.Kind)
+@@ -319,6 +319,8 @@
+                 break;
+         }
+ 
++        if (mapping.HighType != 0)
++            Recovered_WritePendingPair(checker, mapping.HighType, unchecked((ushort)(value >> 16)));
+         Recovered_WritePendingPair(checker, unchecked((ushort)selector), unchecked((ushort)value));
+         return 1;
+     }

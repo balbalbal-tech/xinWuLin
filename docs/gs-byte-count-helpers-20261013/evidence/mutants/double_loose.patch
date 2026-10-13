@@ -1,0 +1,11 @@
+--- overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs
++++ double_loose
+@@ -296,7 +296,7 @@
+         if (mapping.HighType != 0)
+         {
+             // Native TWO-pair cases require strictly MORE than two free slots.
+-            if (PendingCapacity - checker[0x1bc] <= 2) return 0;
++            if (PendingCapacity - checker[0x1bc] <= 1) return 0;
+             // Commit high type/value and BYTE count before touching the cache.
+             Recovered_WritePendingPair(checker, mapping.HighType, unchecked((ushort)(value >> 16)));
+         }

@@ -1,0 +1,19 @@
+{
+  "status": "MSBuild route interrupted after baseline compilation; no tests ran",
+  "rejection": "Reported unauthorized api.nuget.org request. Exact trigger not proven. No network retry attempted.",
+  "baseline": {
+    "assets": "gs-byte-count-helpers-candidate-20261013/verification/Baseline/obj/project.assets.json",
+    "sources": {},
+    "libraries": {},
+    "configFilePaths": [
+      "/workspace/scratch/82170c2f696a/gs-byte-count-helpers-candidate-20261013/offline.NuGet.Config"
+    ],
+    "restoreAuditProperties": {
+      "enableAudit": "false",
+      "auditLevel": "low",
+      "auditMode": "direct"
+    }
+  },
+  "otherProjectAssetsGenerated": false,
+  "nextSafeOption": "Invoke SDK local Roslyn csc.dll with explicit installed net8 reference assemblies, no MSBuild or NuGet operation."
+}

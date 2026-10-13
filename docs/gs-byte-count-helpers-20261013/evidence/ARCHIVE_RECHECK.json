@@ -1,0 +1,131 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "production",
+      "check": "final",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "production",
+      "check": "il",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "count_dword_scalar",
+      "check": "final",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "count_dword_scalar",
+      "check": "il",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "count_dword_three",
+      "check": "final",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "count_dword_three",
+      "check": "il",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "double_loose",
+      "check": "final",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "double_loose",
+      "check": "il",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "three_loose",
+      "check": "final",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "three_loose",
+      "check": "il",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "sign_zeroextend",
+      "check": "final",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "sign_zeroextend",
+      "check": "il",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "split_swapped",
+      "check": "final",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "split_swapped",
+      "check": "il",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "selector_low16",
+      "check": "final",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    },
+    {
+      "name": "selector_low16",
+      "check": "il",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "cache_before_high_pair",
+      "check": "final",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "cache_before_high_pair",
+      "check": "il",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "result": "FAIL"
+    }
+  ]
+}

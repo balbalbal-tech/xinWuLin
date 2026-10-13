@@ -1,0 +1,524 @@
+{
+  "scope": "Frozen source-derived mathematical oracle. No GS execution/emulation or candidate production was read before this freeze. Expected stores are static source contract, not observed actual trace.",
+  "mapping": {
+    "531ff6": [
+      [
+        15,
+        168,
+        8,
+        14
+      ],
+      [
+        19,
+        176,
+        4,
+        18
+      ],
+      [
+        23,
+        180,
+        4,
+        22
+      ],
+      [
+        26,
+        184,
+        4,
+        null
+      ],
+      [
+        27,
+        188,
+        0,
+        null
+      ],
+      [
+        64,
+        190,
+        2,
+        null
+      ],
+      [
+        65,
+        192,
+        2,
+        null
+      ]
+    ],
+    "532334": [
+      [
+        17,
+        196,
+        4,
+        16
+      ],
+      [
+        21,
+        200,
+        4,
+        20
+      ],
+      [
+        24,
+        204,
+        4,
+        null
+      ],
+      [
+        25,
+        208,
+        4,
+        null
+      ],
+      [
+        37,
+        212,
+        4,
+        36
+      ],
+      [
+        39,
+        216,
+        4,
+        38
+      ],
+      [
+        41,
+        220,
+        4,
+        40
+      ],
+      [
+        43,
+        224,
+        4,
+        42
+      ]
+    ],
+    "53284a": [
+      [
+        47,
+        228,
+        2,
+        null
+      ],
+      [
+        48,
+        230,
+        2,
+        null
+      ],
+      [
+        49,
+        232,
+        2,
+        null
+      ],
+      [
+        50,
+        234,
+        2,
+        null
+      ],
+      [
+        51,
+        236,
+        2,
+        null
+      ],
+      [
+        57,
+        238,
+        2,
+        null
+      ],
+      [
+        58,
+        240,
+        2,
+        null
+      ],
+      [
+        59,
+        242,
+        2,
+        null
+      ]
+    ],
+    "5329b2": [
+      [
+        52,
+        244,
+        2,
+        null
+      ],
+      [
+        53,
+        246,
+        2,
+        null
+      ],
+      [
+        54,
+        248,
+        2,
+        null
+      ],
+      [
+        55,
+        250,
+        2,
+        null
+      ],
+      [
+        56,
+        252,
+        2,
+        null
+      ],
+      [
+        61,
+        254,
+        2,
+        null
+      ],
+      [
+        62,
+        256,
+        2,
+        null
+      ],
+      [
+        63,
+        258,
+        2,
+        null
+      ],
+      [
+        79,
+        260,
+        2,
+        null
+      ]
+    ],
+    "532b2e": [
+      [
+        66,
+        262,
+        2,
+        null
+      ],
+      [
+        67,
+        264,
+        2,
+        null
+      ],
+      [
+        68,
+        268,
+        4,
+        null
+      ],
+      [
+        71,
+        276,
+        4,
+        70
+      ],
+      [
+        72,
+        272,
+        2,
+        null
+      ],
+      [
+        74,
+        280,
+        2,
+        null
+      ],
+      [
+        75,
+        282,
+        2,
+        null
+      ],
+      [
+        77,
+        284,
+        2,
+        null
+      ],
+      [
+        78,
+        286,
+        2,
+        null
+      ],
+      [
+        130,
+        288,
+        2,
+        null
+      ],
+      [
+        131,
+        290,
+        2,
+        null
+      ],
+      [
+        132,
+        292,
+        2,
+        null
+      ],
+      [
+        133,
+        294,
+        2,
+        null
+      ],
+      [
+        134,
+        300,
+        2,
+        null
+      ],
+      [
+        135,
+        302,
+        2,
+        null
+      ],
+      [
+        136,
+        304,
+        2,
+        null
+      ],
+      [
+        137,
+        296,
+        2,
+        null
+      ],
+      [
+        138,
+        298,
+        2,
+        null
+      ]
+    ],
+    "532e00": [
+      [
+        28,
+        308,
+        4,
+        29
+      ],
+      [
+        89,
+        312,
+        2,
+        null
+      ],
+      [
+        90,
+        314,
+        2,
+        null
+      ],
+      [
+        91,
+        316,
+        2,
+        null
+      ],
+      [
+        92,
+        318,
+        2,
+        null
+      ],
+      [
+        96,
+        320,
+        4,
+        95
+      ],
+      [
+        97,
+        324,
+        2,
+        null
+      ],
+      [
+        105,
+        326,
+        2,
+        null
+      ],
+      [
+        112,
+        328,
+        4,
+        null
+      ]
+    ]
+  },
+  "three": {
+    "selector": 15,
+    "cacheOffset": 168,
+    "cacheWidth": 8,
+    "pairTypes": [
+      10,
+      14,
+      15
+    ],
+    "pairShifts": [
+      32,
+      16,
+      0
+    ],
+    "acceptedCounts": [
+      0,
+      1
+    ]
+  },
+  "writeOrders": {
+    "single": [
+      "cache",
+      "type",
+      "value",
+      "count_BYTE"
+    ],
+    "double": [
+      "high_type",
+      "high_value",
+      "count_BYTE",
+      "cache",
+      "low_type",
+      "low_value",
+      "count_BYTE"
+    ],
+    "three": [
+      "cache_QWORD",
+      "type_0a",
+      "value_bits32_47",
+      "count_BYTE",
+      "type_0e",
+      "value_bits16_31",
+      "count_BYTE",
+      "type_0f",
+      "value_bits0_15",
+      "count_BYTE"
+    ]
+  },
+  "normalDomain": "exactly 448-byte borrowed view, count 0..5, serialized stable backing, no alias mutation/reentrancy; invalid count/length are NEW guards outside original safety equivalence",
+  "inputs": [
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/CONTRACT.json",
+      "size": 63308,
+      "sha256": "c4dd32114deb7138c452b8ac9154b6bb28daa5d7a06151a958c491010ac530a5"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/EVIDENCE.json",
+      "size": 40903,
+      "sha256": "665492f21b78a2d3dea1f738c42f505b6c559a6594cff851d00a0f0f9a041306"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/531ff6.asm",
+      "size": 12533,
+      "sha256": "5d970f04006b31ee0a36b1d1fb9cb2a2948c62ecd0835e2726cb846365693762"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532334.asm",
+      "size": 18844,
+      "sha256": "a59974c86bce0aee3927b9ec58ce20adaccf4a564fae66752af82b44ddf8b8aa"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/53284a.asm",
+      "size": 6266,
+      "sha256": "6cb330a789d364eb1f4c7dca1438488967b9d4f1044efc9710d750cce0c8200c"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5329b2.asm",
+      "size": 6618,
+      "sha256": "95b5910f3cad4ffbcdff76e51ba2e3b8be8ffacb0cb0b7801126acffcb105bbe"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532b2e.asm",
+      "size": 11817,
+      "sha256": "ee0aa8bbc7efc6eba2bc0f36a47bae839521eaf34db070aca4f4443452ec358e"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532e00.asm",
+      "size": 10809,
+      "sha256": "63a5e9d9c0d2455dae1c195505585974a7607c82d6285ec5194b308b9a11666d"
+    },
+    {
+      "path": "gs-attribute-core-candidate-20261013/overlay/docs/gs-attribute-packet-core-20261013/evidence/53326c.asm",
+      "size": 6863,
+      "sha256": "b82c5ae20f0ba73b321ae70872062158fb2a1265ca91aceea742d289f16b7823"
+    },
+    {
+      "path": "gs-checker-composition-readiness-20261013/REPORT.md",
+      "size": 27855,
+      "sha256": "e57a2ec3bc510fda80fd446d1d6fe313fa9e6c5abc0a67481708d758eacb88bc"
+    }
+  ],
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "verifiedMachineBytes": [
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/531ff6.asm",
+      "lines": 202,
+      "bytes": 830,
+      "start": "0x531ff6",
+      "endExclusive": "0x532334"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532334.asm",
+      "lines": 308,
+      "bytes": 1301,
+      "start": "0x532334",
+      "endExclusive": "0x532849"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/53284a.asm",
+      "lines": 94,
+      "bytes": 359,
+      "start": "0x53284a",
+      "endExclusive": "0x5329b1"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/5329b2.asm",
+      "lines": 99,
+      "bytes": 380,
+      "start": "0x5329b2",
+      "endExclusive": "0x532b2e"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532b2e.asm",
+      "lines": 179,
+      "bytes": 722,
+      "start": "0x532b2e",
+      "endExclusive": "0x532e00"
+    },
+    {
+      "path": "gs-attribute-helper-closure-20261013/helpers/asm/532e00.asm",
+      "lines": 170,
+      "bytes": 689,
+      "start": "0x532e00",
+      "endExclusive": "0x5330b1"
+    },
+    {
+      "path": "gs-attribute-core-candidate-20261013/overlay/docs/gs-attribute-packet-core-20261013/evidence/53326c.asm",
+      "lines": 116,
+      "bytes": 478,
+      "start": "0x53326c",
+      "endExclusive": "0x53344a"
+    }
+  ]
+}

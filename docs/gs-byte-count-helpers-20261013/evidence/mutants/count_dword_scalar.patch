@@ -1,0 +1,11 @@
+--- overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs
++++ count_dword_scalar
+@@ -330,7 +330,7 @@
+         // observer, rollback or delayed state commit is present in this path.
+         BinaryPrimitives.WriteUInt16LittleEndian(checker[(0x1a8 + 4 * checker[0x1bc])..], type);
+         BinaryPrimitives.WriteUInt16LittleEndian(checker[(0x1aa + 4 * checker[0x1bc])..], value);
+-        checker[0x1bc] = unchecked((byte)(checker[0x1bc] + 1));
++        BinaryPrimitives.WriteInt32LittleEndian(checker[0x1bc..], checker[0x1bc] + 1);
+     }
+ 
+     private static void New_ValidateChecker(Span<byte> checker)

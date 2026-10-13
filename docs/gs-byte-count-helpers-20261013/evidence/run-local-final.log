@@ -1,0 +1,90 @@
+/workspace/scratch/82170c2f696a/gs-byte-count-helper-review-20261013/oracle.jsonl.gz: OK
+LOCAL CSC GsByteCountHelpers.Candidate
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+LOCAL CSC GsByteCountHelpers.Baseline
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+LOCAL CSC GsScalarPairAttributeHelpers
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+LOCAL CSC GsAttributePackets
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+LOCAL CSC GsIndexedAttributeHelpers
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+LOCAL CSC GsCacheReset
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+LOCAL CSC GsByteCountHelpers
+Microsoft (R) Visual C# Compiler version 4.11.0-3.25569.22 (3fb752d4)
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PASS independent 59-row oracle schema and six family totals
+PASS 59 literal cache/pair goldens x all count0..5, complete guarded state
+PASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits
+PASS each case: exhaustive low16 and high16 value subdomains
+PASS six helpers: every low-WORD selector x all count0..5
+PASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes
+PASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens
+PASS same-value append, scalar overflow boundary, double spare boundary
+PASS old/new 0x0f helpers remain distinct; pure encoder composition
+PASS NEW corrupt count and storage lengths preserve full state
+PASS NEW all pairwise alias guards preserve shared storage
+PASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration.
+PASS literal ordinary N=1..5 goldens and immutable input
+PASS ordinary N=0 and N=6..19 safely unsupported
+PASS raw NPC ID bit patterns remain exact
+PASS capacity 0..5, original strict spare boundary, full-state failure preservation
+PASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors
+PASS raw64 split edge vectors
+PASS high16-only cache change updates full64 and repeats same low48
+PASS direct helper does not deduplicate equal cache
+PASS second append capacity rejection preserves successful first state
+PASS helper to application-message literal golden
+PASS fixed eighteen cache index order literal 81-byte golden
+PASS old and initial-zero cache copied without reading live values
+PASS full18 exact input domain and immutable cache
+PASS NEW corrupt count/storage guards preserve all supplied state
+PASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed.
+PASS all 29 ELF-derived mappings x counts0..5 x value bit patterns x sentinel rotations
+PASS full WORD selector domain, high WORD non-aliases and wrapped signed32 boundaries
+PASS all eighteen broadcast indices in caller order, table order and cache order
+PASS no dedup; all five slots; slot9 index10 aliases broadcast0 exactly
+PASS NEW view/count/index guards: every corrupt byte count and state preservation
+PASS independent literal ordinary/cached18 0x34 goldens and source-state preservation
+PASS unmodified three-pair/scalar/reset cores composed with indexed view
+PASS 7 groups; 76,559,389 assertions. GS was not executed. No Host/client/scheduler/network integration.
+PASS normal full reset: every byte, all slots/counts, 255 nonzero sentinel rotations
+PASS partial reset: 31 distinct stores / 84 bytes, every preserved byte
+PASS fresh data initializer: exact data subset, no method table
+PASS repeated full/partial reset and rebinding
+PASS opaque vector words: finish=begin, begin/capacity retained
+PASS NEW length guards: no mutation on every rejected length
+PASS all 59 scalar cases then partial/full reset
+PASS three-pair, scalar, reset and 0x34 encoding sequences
+PASS 8 groups; 17,588,317 assertions. GS was not executed. No native/Host/client integration.
+ACTUAL 20016 cases; 22200 production calls; NEW guard/prefix checks 50301. Independent comparison is a separate step; no GS execution.
+IL DUMP /workspace/scratch/82170c2f696a/gs-byte-count-helpers-candidate-20261013/logs/production-il.json
+IL DUMP /workspace/scratch/82170c2f696a/gs-byte-count-helpers-candidate-20261013/logs/baseline-il.json
+PASS additive original source prefix and 9 old normalized method IL bodies
+{
+  "result": "PASS",
+  "scope": "Dynamic final state and return only; source write order is separately audited against actual IL. No dynamic store trace claimed.",
+  "cases": 20016,
+  "calls": 22200,
+  "acceptedCalls": 7412,
+  "bytesCompared": 9945600,
+  "actualPath": "/workspace/scratch/82170c2f696a/gs-byte-count-helpers-candidate-20261013/logs/actual.jsonl.gz",
+  "actualGzipSha256": "a34b8a3411b466e4e1ec99a65a5131352e7c0237ad3d0ed384ace558490c332b",
+  "actualRawSha256": "9eebb962f7aa5aa51ca7a11ee2e77e777c55beb5b85720dbc471abb2b9bad732",
+  "fixtureGzipSha256": "0c93cb4454fdf778a817f32a69c40d5794716cd0683225c993b8509989ae0c10",
+  "fixtureRawSha256": "cb8440e428e73b5185e989548590f2cd7c3ae3e9b0915fc9e3ceaf8d730be7ae"
+}

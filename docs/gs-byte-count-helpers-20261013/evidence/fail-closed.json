@@ -1,0 +1,14 @@
+[
+  {
+    "probe": "missing_fixture",
+    "exit": 1,
+    "outputAbsent": true,
+    "error": "System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-byte-count-helpers-candidate-20261013/missing-does-not-exist.jsonl.gz'."
+  },
+  {
+    "probe": "wrong_hash",
+    "exit": 1,
+    "outputAbsent": true,
+    "error": "System.Exception: Independent fixture SHA256 does not match freeze."
+  }
+]

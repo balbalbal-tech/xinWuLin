@@ -1,0 +1,86 @@
+{
+  "results": [
+    {
+      "mutant": "count_dword_scalar",
+      "sourceSha256": "6090e15d16ebec3a462913b565ae4271f77dd76c30a96af7dd02c17288ef82f3",
+      "assemblySha256": "d998ec5328a171b4dcc4f1b89a7497e7d515fd847cd4f8e0391b64967a979d23",
+      "compiled": true,
+      "finalStateVerifierExit": 1,
+      "ilVerifierExit": 1,
+      "sameFinalStateExpected": false,
+      "killed": true
+    },
+    {
+      "mutant": "count_dword_three",
+      "sourceSha256": "83c155fe76f281adf311ad787e1ff6425ab6788d4e7bd187f885771560a67d03",
+      "assemblySha256": "63e277267019c4a3fb9daa85a6965d9ce4424c276ba08bf040e75d8e60ae6a21",
+      "compiled": true,
+      "finalStateVerifierExit": 1,
+      "ilVerifierExit": 1,
+      "sameFinalStateExpected": false,
+      "killed": true
+    },
+    {
+      "mutant": "double_loose",
+      "sourceSha256": "6cb2acfe1f797f73a5d3ee63ab504eb23f4d9bf949bd60c1f32c174dfe7b580b",
+      "assemblySha256": "169f96a32d833e3dfbd60f3c00723fbd4a5e426695a0dc42c00dbe35e90e6ce4",
+      "compiled": true,
+      "finalStateVerifierExit": 1,
+      "ilVerifierExit": 0,
+      "sameFinalStateExpected": false,
+      "killed": true
+    },
+    {
+      "mutant": "three_loose",
+      "sourceSha256": "61fad382d56515dd6c9d8333c4e67819dda3edfbbac311d0b181c3225bacf92d",
+      "assemblySha256": "a81a07e0fa38fb9191e789856d5a5decf0eb1be3d5fde2e94bdf9606a0754e10",
+      "compiled": true,
+      "finalStateVerifierExit": 1,
+      "ilVerifierExit": 0,
+      "sameFinalStateExpected": false,
+      "killed": true
+    },
+    {
+      "mutant": "sign_zeroextend",
+      "sourceSha256": "7846a05c75768375004ca3f519eec423691701118f9c08776a882f8d5a649e1e",
+      "assemblySha256": "d1d56c17645764e67860177c7fd18e4cf79a1b88c3447ddc202ba18747f3b32e",
+      "compiled": true,
+      "finalStateVerifierExit": 1,
+      "ilVerifierExit": 1,
+      "sameFinalStateExpected": false,
+      "killed": true
+    },
+    {
+      "mutant": "split_swapped",
+      "sourceSha256": "e3c5fccb95d081dec28be2e52818242d7ed06b742a28dc30f482191036c3ed51",
+      "assemblySha256": "ef0c4c13bd63743bcb8598f697a7acd5f9355ece187da5d23c0b94870ca40f19",
+      "compiled": true,
+      "finalStateVerifierExit": 1,
+      "ilVerifierExit": 0,
+      "sameFinalStateExpected": false,
+      "killed": true
+    },
+    {
+      "mutant": "selector_low16",
+      "sourceSha256": "cde5bc2baa6ff027e12c3cfcb85c7d1fa5f4ebecd5d1226a4dd82ae46c7a76fd",
+      "assemblySha256": "22cd382f9c7c7397549634e3e5ebc74ce07dbae2774dbebd41274c28eeecfe06",
+      "compiled": true,
+      "finalStateVerifierExit": 1,
+      "ilVerifierExit": 0,
+      "sameFinalStateExpected": false,
+      "killed": true
+    },
+    {
+      "mutant": "cache_before_high_pair",
+      "sourceSha256": "83b216bae1bed86913064d4ca70cb881c2b2a643d300cba5cc69eba9453ac691",
+      "assemblySha256": "40da2588f4544ffc143995c933b1d01bc62e57b63caaeb47a13ee9d41e49515a",
+      "compiled": true,
+      "finalStateVerifierExit": 0,
+      "ilVerifierExit": 1,
+      "sameFinalStateExpected": true,
+      "killed": true
+    }
+  ],
+  "sourceRestored": true,
+  "requiresFinalRebuildAndRegression": true
+}
