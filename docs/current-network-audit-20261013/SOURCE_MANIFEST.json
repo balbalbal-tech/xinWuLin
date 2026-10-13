@@ -1,0 +1,189 @@
+{
+  "source_root": "combat-incremental-dev-20261012",
+  "scope": "read-only static audit; no build/runtime/production changes",
+  "files": [
+    {
+      "path": "shared/FrameCodec.cs",
+      "bytes": 1804,
+      "sha256": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc"
+    },
+    {
+      "path": "shared/Protocol.cs",
+      "bytes": 19159,
+      "sha256": "4de4d893a4aa60eb64743ec86cc8393f02a4fbfc92f648abf547bfb4f24ee33f"
+    },
+    {
+      "path": "shared/AdventureProtocol.cs",
+      "bytes": 3523,
+      "sha256": "27363d09198fa617ba97b0a420cc0182b72741afab9a0be0e978038f57b29460"
+    },
+    {
+      "path": "shared/AdventureMovementProtocol.cs",
+      "bytes": 1961,
+      "sha256": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88"
+    },
+    {
+      "path": "shared/FactionTravelProtocol.cs",
+      "bytes": 5071,
+      "sha256": "1393b2f4033d4efaabc6a1ab482491161f7d7f64cbbc58b3736f1c187ad5cf94"
+    },
+    {
+      "path": "shared/PathMovementProtocol.cs",
+      "bytes": 4839,
+      "sha256": "e52ba9956427f4b624f2744029fbba6ae72b0a8f1c84ba8ab3612f245b723636"
+    },
+    {
+      "path": "shared/PathMovementCodec.cs",
+      "bytes": 9855,
+      "sha256": "64dfa383387f355e9e55729ec4947f4186d662467112205ff30d03e74de54ddb"
+    },
+    {
+      "path": "shared/CombatTestProtocol.cs",
+      "bytes": 5569,
+      "sha256": "2db8010cb106aacacf4c4f14861d5f0aeb21c0b78de06c54bf8affb990cdc8d0"
+    },
+    {
+      "path": "shared/CombatTestCombatProtocol.cs",
+      "bytes": 4216,
+      "sha256": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7"
+    },
+    {
+      "path": "shared/CombatTestWorldSyncProtocol.cs",
+      "bytes": 3064,
+      "sha256": "ccfb935b4f28def217c63fbf745dec27e52c0850d722d91d6e772d5f6cb8899e"
+    },
+    {
+      "path": "shared/CombatTestSkillSyncProtocol.cs",
+      "bytes": 1230,
+      "sha256": "02013689ae7bc1ea947ea026e21a2bd30c9e0e64a663a33ad0a8365a685ef2e7"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "bytes": 5298,
+      "sha256": "d247f41f1eae4626ca83a8dbc988d46df24011c42a1082b5eb8694bc99aa7f79"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "bytes": 30201,
+      "sha256": "2389d91837195b5929fab8783ce7f60b8fe9bb49099ece1fcacd31a8e70b6d47"
+    },
+    {
+      "path": "client/Business/AdventureWorldController.cs",
+      "bytes": 5981,
+      "sha256": "efa22f7cfdb0ea1b21b8f501f15e11133d1dc1989ef6759ad73cff871017667c"
+    },
+    {
+      "path": "client/Business/AdventureMovementController.cs",
+      "bytes": 10698,
+      "sha256": "192b4bff0a3050603ca6131be998deeb9c556fe715afab720fc524f184a50d56"
+    },
+    {
+      "path": "client/Business/BusinessMain.PathMovement.cs",
+      "bytes": 7243,
+      "sha256": "5e0cf35b2006cfb16184774fac1e6238efc0b0587ba30eaa80491e4eee03d85f"
+    },
+    {
+      "path": "client/Business/BusinessMain.FactionTravel.cs",
+      "bytes": 24522,
+      "sha256": "7fea23d7bdb7fcf46df88acadce96a798b3924c796a568483943ec230cc0894a"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTest.cs",
+      "bytes": 25021,
+      "sha256": "656e38cc9fff43314dad93566fe39328fd07d3cb0de8905004ac55fea74270d0"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestWorldSync.cs",
+      "bytes": 2233,
+      "sha256": "76fd3069dc58097c336eabf98e1c0fc984751d2b655f6cd8d7074bafce432630"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+      "bytes": 8602,
+      "sha256": "6b88a8456bcbc712f06c2126539be422fceac4dc58123ac9909efc8f027aae22"
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "bytes": 17820,
+      "sha256": "0d11c6c1af1c85b48c561b9066b91936ea936aa00c4a50cf3dc28085ea2b3927"
+    },
+    {
+      "path": "client/Business/AdventureView.CombatTest.cs",
+      "bytes": 21818,
+      "sha256": "cf84eb3ada5378dc7bc48fbd5bba585110df6b45d094b4a8bb0589dd63de9714"
+    },
+    {
+      "path": "client/World/BufferedActorMotion.cs",
+      "bytes": 3985,
+      "sha256": "07e45753a8932e994d6c6b2c3db5d4572fc46a70475f8380e9a9fd3fb4cd45d4"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "bytes": 17322,
+      "sha256": "5680ba5ee4fae9a1f8229a3c32a6cfaaa17c2b7d675a7bab148e376421ac3ad5"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 68884,
+      "sha256": "7061a33d3ffee78f789d75249ffc2a7f9ca42dd1dc0ca2d13860463a9fe8744f"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "bytes": 14431,
+      "sha256": "d3639f6e877c5940d9302b0b554564a710f26922b2444f80c6b20359a1bc4794"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "bytes": 10845,
+      "sha256": "754f1b3fefe0a343d4c9c33b3ae7f74d37c4abdbe553128a1ded3d0c18c91e11"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.AdventurePath.cs",
+      "bytes": 5107,
+      "sha256": "9c4a3888c57f898c3bcc79369891db9301c68348d4c160f193b0ce60cb17bc6a"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.FactionTravel.cs",
+      "bytes": 16259,
+      "sha256": "612da48319fbf46e5fff086ffd6e74ebd9db011300b0b6741cb625673c075874"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTest.cs",
+      "bytes": 10741,
+      "sha256": "e5f62afdb7b87898a66967309988cf26bd43c9e6f4c7c534ac3839df421f651c"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestWorldSync.cs",
+      "bytes": 5913,
+      "sha256": "6251be99d40e6fc7abfb02c7c715ba0429597cd7c6a1ba90f27211815fad1869"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestSkillSync.cs",
+      "bytes": 5843,
+      "sha256": "25b745062a8b40fde4a961263c54ddf57cb028c997f8336dda0f281a0caadd63"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestRespawn.cs",
+      "bytes": 1316,
+      "sha256": "80f60e1f6085e3ae6ef147012eee951f946286934b3e31961da756f4146f0ce9"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatTestIntegration.cs",
+      "bytes": 9674,
+      "sha256": "b070002cc98f6f5ae573fc36c8bce5efbfed3678d15acf2c2e8cb76662cd34d5"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureMovementService.cs",
+      "bytes": 23250,
+      "sha256": "599c295a509ad0a0f03cb25f486fe9ec7d1765270fe509186e7dee95a96d0bd2"
+    }
+  ],
+  "concurrent_source_updates": [
+    {
+      "path": "client/Business/BusinessMain.CombatTest.cs",
+      "earlier_sha256": "fcc604ba84fbb9c79735023c4ba30484b1eb06d341e7e200629cc52b07005c40",
+      "frozen_sha256": "656e38cc9fff43314dad93566fe39328fd07d3cb0de8905004ac55fea74270d0",
+      "reason": "Concurrent NPC-click worker changed this source; read-only audit reread and line references updated."
+    }
+  ]
+}
