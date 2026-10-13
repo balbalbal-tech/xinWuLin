@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "phase": "static-evidence-1",
+  "wireScope": "application messages, not TCP packet boundaries",
+  "protocolCompatibility": "Native GS only. No opcode equivalence to jian2Code has been established.",
+  "messages": [
+    {
+      "direction": "S2C",
+      "opcode": "0x34",
+      "label": "npc-attribute-pairs",
+      "builder": "0x64c262",
+      "applicationLength": "9+4*N",
+      "deltaCountRange": [
+        1,
+        5
+      ],
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "meaning": "opcode"
+        },
+        {
+          "offset": 1,
+          "size": 4,
+          "encoding": "le",
+          "meaning": "applicationLength-1"
+        },
+        {
+          "offset": 5,
+          "size": 4,
+          "encoding": "le",
+          "meaning": "npcId from NPC+8"
+        },
+        {
+          "offset": 9,
+          "repeat": "N",
+          "stride": 4,
+          "fields": [
+            {
+              "offset": 0,
+              "size": 2,
+              "encoding": "le",
+              "meaning": "attribute wire type"
+            },
+            {
+              "offset": 2,
+              "size": 2,
+              "encoding": "le",
+              "meaning": "raw attribute value/chunk"
+            }
+          ]
+        }
+      ],
+      "trigger": "0x52f74e runs one of ten sync-check slots per invocation; queue count 1..5 triggers send; count reset after attempt.",
+      "scope": "slot0 broadcasts current region plus eight valid neighbors; slots1..9 send to owning player.",
+      "fullVariant": {
+        "builder": "0x52f964",
+        "applicationLength": 81,
+        "pairCount": 18,
+        "trigger": "C2S_Notify paths at 0x664c20 and 0x664ceb; script paths also exist"
+      },
+      "unknown": [
+        "complete attribute type semantics",
+        "actual tick duration",
+        "send-failure retry behavior"
+      ]
+    },
+    {
+      "direction": "S2C",
+      "opcode": "0x29",
+      "label": "npc-remove-or-relocate-old-view",
+      "applicationLength": 9,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "meaning": "opcode"
+        },
+        {
+          "offset": 1,
+          "size": 4,
+          "encoding": "le",
+          "meaning": "npcId from NPC+8"
+        },
+        {
+          "offset": 5,
+          "size": 4,
+          "meaning": "UNKNOWN: not written by examined builders; do not serialize arbitrary memory"
+        }
+      ],
+      "trigger": "NPC release 0x4ca324; optional same-world relocation 0x6401f0; cross-world relocation 0x6406da",
+      "scope": "old current region plus eight valid neighbors, before old region fields change",
+      "unknown": [
+        "tail four byte semantics",
+        "per-observer AOI-only leave distinct from deletion/relocation",
+        "client cleanup rules"
+      ]
+    },
+    {
+      "direction": "S2C",
+      "opcode": "0x22",
+      "label": "world-region-information",
+      "builder": "0x6492ec",
+      "applicationLength": 14,
+      "fields": [
+        {
+          "offset": 0,
+          "size": 1,
+          "meaning": "opcode"
+        },
+        {
+          "offset": 1,
+          "size": 4,
+          "encoding": "le",
+          "meaning": "SubWorld+0x10, or NPC+0x70 fallback; map/world identifier interpretation"
+        },
+        {
+          "offset": 5,
+          "size": 4,
+          "encoding": "le",
+          "meaning": "NPC+0x78 region identifier"
+        },
+        {
+          "offset": 9,
+          "size": 1,
+          "meaning": "SubWorld+0x34 low byte"
+        },
+        {
+          "offset": 10,
+          "size": 4,
+          "meaning": "UNKNOWN: not written by this builder"
+        }
+      ],
+      "trigger": "0x6dd646, including map transition 0x6406da",
+      "scope": "explicit connection",
+      "unknown": [
+        "tail four byte semantics",
+        "complete reconnect/transfer ordering",
+        "client map-ready acknowledgement protocol"
+      ]
+    }
+  ],
+  "stateMachines": {
+    "attributeSync": [
+      "construct ten slot dispatch entries",
+      "validate owner connection and NPC",
+      "run current slot",
+      "increment slot and wrap after9",
+      "if1<=count<=5 build0x34",
+      "broadcast iff just-ran slot0 else owner-only",
+      "clear count"
+    ],
+    "npcRelease": [
+      "validate NPC index and lookup",
+      "if notify and old world/region valid: broadcast0x29",
+      "remove region NPC list and occupancy",
+      "erase ID mapping",
+      "reset NPC",
+      "return NPC slot to pool"
+    ],
+    "crossWorldTransition": [
+      "validate destination",
+      "prepare player change state via0x64d29c",
+      "if same world: delegate0x6401f0",
+      "cross-world path:0x6dd646 may send old world info",
+      "remove old region membership/occupancy",
+      "broadcast0x29 against old AOI",
+      "replace world/region/position fields",
+      "add new region membership and occupancy",
+      "update player old/new region watch bookkeeping",
+      "0x6dd646 may send new world info"
+    ]
+  },
+  "unknowns": [
+    "AOI visibility set-diff enter/leave contract not recovered",
+    "exact clock-to-tick cadence not recovered",
+    "all movement commands and correction thresholds not recovered",
+    "no native client interoperability claimed"
+  ]
+}
