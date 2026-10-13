@@ -275,7 +275,71 @@ public static class SourceSinglePresentationRegistry
             })
         } })
     };
-    public static IReadOnlyList<SourceSinglePresentationProfile> Entries { get; } = Array.AsReadOnly(new[] { Qiongtu, Miehun });
+    public static SourceSinglePresentationProfile Kuanglei { get; } = new()
+    {
+        RegistryKey = "kuanglei-m1", GsRootId = 2423, SourceClientSkillId = 11280, OriginalLevelId = 11280, OriginalCastId = 11280,
+        OriginalEffectIds = Array.AsReadOnly(new[] { 453 }), MinimumSkillLevel = 1, MaximumSkillLevel = 1,
+        ExecutionKind = "test-proxy-single-impact", WeaponMask = 64, WeaponType = 6,
+        DefaultStageDurationsMs = Array.AsReadOnly(new[] { 0, 533, 400, 0 }), FeedbackEffectStage = SourceSingleEffectStage.Cast,
+        FeedbackOffsetMilliseconds = 533, AutoCastGoTimeMilliseconds = 933,
+        DamageSoundKey = "yjpfqB", DamageSoundPath = "SkillVisual/SourceSingle/Source/yjpfqB.ogg",
+        OriginalHitKey = "sfx_ym_skr1001_hit", OriginalHitSocketIndex = 1,
+        ReadyStatus = SourceSingleLayerStatus.Empty, GoStatus = SourceSingleLayerStatus.Empty,
+        HitStatus = SourceSingleLayerStatus.Unresolved, MissileStatus = SourceSingleLayerStatus.Empty,
+        PlaybackEndPolicy = SourceSinglePlaybackEndPolicy.ReleaseAtLastSourceKey,
+        Coverage = "original_kuanglei_m1_123_tracks_damage_yjpfqB_feedback533_NEW_single_proxy_original_hit_unresolved_no_substitute",
+        Bodies = Array.AsReadOnly(new[] { new SourceSingleBodyVariant
+        {
+            AppearanceId = 1011, UnitySizeId = 1, Gender = "male", CurveIdentity = "skill_ym_1003", ClipName = "skill_ym_1003_m1",
+            ProfilePath = "SkillVisual/SourceSingle/Source/kuanglei-m1.json", ModelPath = ZhanmoSourceData.MaleModelPath,
+            SkeletonName = "skeleton_m1", KeyExtent = 1.0666667, SerializedStopTime = 1, PlaybackDurationSeconds = 1.0666667,
+            // Complete original 41-path skeleton identity; no added or same-leaf replacement paths.
+            SourcePaths = Array.AsReadOnly(new[] {
+                "Bip001",
+                "Bip001/$wing",
+                "Bip001/$youshou",
+                "Bip001/$zuoshou",
+                "Bip001/Bip001 Footsteps",
+                "Bip001/Bip001 Pelvis",
+                "Bip001/Bip001 Pelvis/Bip001 Spine",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 L Thigh/Bip001 L Calf/Bip001 L Foot/Bip001 L Toe0/Bip001 L Toe0Nub",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 R Thigh/Bip001 R Calf/Bip001 R Foot/Bip001 R Toe0/Bip001 R Toe0Nub",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 Head/Bip001 HeadNub",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger0/Bip001 L Finger01/Bip001 L Finger0Nub",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 L Clavicle/Bip001 L UpperArm/Bip001 L Forearm/Bip001 L Hand/Bip001 L Finger1/Bip001 L Finger11/Bip001 L Finger1Nub",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger0/Bip001 R Finger01/Bip001 R Finger0Nub",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11",
+                "Bip001/Bip001 Pelvis/Bip001 Spine/Bip001 Spine1/Bip001 Neck/Bip001 R Clavicle/Bip001 R UpperArm/Bip001 R Forearm/Bip001 R Hand/Bip001 R Finger1/Bip001 R Finger11/Bip001 R Finger1Nub",
+            })
+        } })
+    };
+    public static IReadOnlyList<SourceSinglePresentationProfile> Entries { get; } = Array.AsReadOnly(new[] { Qiongtu, Miehun, Kuanglei });
     internal static bool IsRegistered(SourceSinglePresentationProfile profile) => Entries.Any(entry => ReferenceEquals(entry, profile));
     public static bool TryGet(int gsRootId, out SourceSinglePresentationProfile profile)
     {

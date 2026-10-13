@@ -34,7 +34,7 @@ public partial class MiehunNodesProbe : Node3D
     {(obj.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic)??throw new MissingFieldException(name)).SetValue(obj,value);}
     private void Profiles()
     {
-        Check(SourceSinglePresentationRegistry.Entries.Count()==2&&SourceSinglePresentationRegistry.TryGet(2451,12076,out var profile)&&ReferenceEquals(profile,Profile),"finite_registry_two_reviewed_entries_miehun2451_source12076");
+        Check(SourceSinglePresentationRegistry.Entries.Count()==3&&SourceSinglePresentationRegistry.TryGet(2451,12076,out var profile)&&ReferenceEquals(profile,Profile),"finite_registry_three_reviewed_entries_miehun2451_source12076");
         Check(!SourceSinglePresentationRegistry.TryGet(2451,1034,out _)&&!SourceSinglePresentationRegistry.TryGet(2439,11392,out _)&&!SourceSinglePresentationRegistry.TryGet(2328,1034,out _),"wrong_source_area_and_frozen_legacy_not_registered");
         Check(Profile.TryGetBody(1011,out var body)&&!Profile.TryGetBody(10212,out _),"male1011_only_no_invented_female");
         Check(Profile.WeaponMask==2048&&Profile.WeaponType==11&&Profile.ExecutionKind=="test-proxy-single-impact"&&Profile.MinimumSkillLevel==1&&Profile.MaximumSkillLevel==1&&Profile.OriginalEffectIds.SequenceEqual(new[]{1988}),"original_GS_weaponmask2048_type11_Attack1988_level1_NEW_single_only");
