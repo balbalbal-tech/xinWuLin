@@ -253,7 +253,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void RetireTarget(long id, int generation)
     {
-        RetireZhanmoTarget(id, generation); RetireWeituoTarget(id, generation);
+        RetireZhanmoTarget(id, generation); RetireWeituoTarget(id, generation); RetireAreaTarget(id, generation);
         _targetFeedback?.RetireTarget(id, generation);
         if (!_targets.Remove((id, generation), out var target)) return;
         _luohan?.Despawn(target); _jiaye?.Despawn(target);
@@ -262,7 +262,7 @@ internal partial class CombatTestVisualAdapter : Node
     }
     internal void Invalidate()
     {
-        _pendingZhanmo = null; _pendingWeituo = null; FlushWeituo(); _weituoTarget = null;
+        _pendingArea = null; _pendingZhanmo = null; _pendingWeituo = null; FlushWeituo(); _weituoTarget = null;
         if (_zhanmo is { Active: true }) _zhanmo.Retire(_zhanmo.CastOwner);
         _targetFeedback?.Invalidate();
         _luohan?.Invalidate(); _jiaye?.Invalidate(); _binding = null; _combatEpoch = "";

@@ -98,7 +98,7 @@ public sealed class CombatTestSkillBook
         if (!_skills.TryGetValue(id, out var s)) return new(id, false, "服务器未学习此技能");
         if (s.Passive) return new(id, false, "被动技能，不能主动施放");
         if (!s.Supported) return new(id, false, "仅已学习，施放尚未实现：" + s.UnavailableCode);
-        if (s.ExecutionKind != "test-proxy-single-impact") return new(id, false, "执行规则未确认：" + s.ExecutionKind);
+        if (s.ExecutionKind != "test-proxy-single-impact" && !(s.SkillId == 2439 && s.ExecutionKind == "test-proxy-circle-pulse")) return new(id, false, "执行规则未确认：" + s.ExecutionKind);
         if (level < 1 || level > s.MaximumExecutableLevel) return new(id, false, $"执行器当前开放1至{s.MaximumExecutableLevel}级，所选{level}级未实现");
         if (_pending) return new(id, false, "等待服务器确认；不会重复施放");
         if (!_gates.TryGetValue(id, out var gate)) return new(id, false, "等待当前武器、目标与战斗状态同步");

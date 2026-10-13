@@ -55,6 +55,8 @@ internal sealed partial class CombatTestCombatService
                 row.UnixMs==receipt.AcceptedUnixMs&&AdventureInitialPolicy.Digest(JsonSerializer.Serialize(q,BusinessStore.Json))==receipt.IntentSha256&&row.Position.Map==currentMap);
             Require(CombatTestDeployment.Known(row.DeploymentId)&&
                 (q.Action is "travel-out" or "reset-monsters"||row.DeploymentId is null));
+            Require(row.AreaPolicyId is null||row.AreaPolicyId==CombatTestAreaPolicy.LedgerId&&
+                q.Action=="cast-skill"&&q.SkillId==CombatTestAreaPolicy.SkillId);
             if(q.Action=="travel-out")
             {
                 Require(currentMap==100&&level==60&&learned&&hp>0&&q.TargetMap==105&&AdventureInitialPolicy.PositionDomain(row.Position));
@@ -83,6 +85,12 @@ internal sealed partial class CombatTestCombatService
             Require(WeaponAllowed(skill.WeaponRequirement,equipment.WeaponType)&&map.Navigation.Contains(row.Position)&&
                 AdventureNavigation.Distance(CombatTestMapProfile.Project(row.Position),CombatTestMapProfile.Project(target.Position))<=Math.Clamp(skill.UseRange*rules.SourceRangeScale,.5,12)&&
                 map.Navigation.ContainsSegment(row.Position,target.Position));
+            if(row.AreaPolicyId==CombatTestAreaPolicy.LedgerId)
+            {
+                Require(ApplyArea(projection,q,row.UnixMs,level,equipment,ref hp,ref mana,ref stamina)=="");
+                continue;
+            }
+            // Absent policy preserves historical single-impact 2439 exactly.
             int hpBefore=target.Hp,playerBefore=hp,manaBefore=mana;
             uint seed=projection.RandomSeed;bool hit=(int)(Next(ref seed)%100)<rules.HitPercent;
             int raw=checked((level*rules.LevelDamage+(equipment.PhysicalMin+equipment.PhysicalMax)/2)*(100+q.SkillLevel*rules.SkillLevelPercent)/100);

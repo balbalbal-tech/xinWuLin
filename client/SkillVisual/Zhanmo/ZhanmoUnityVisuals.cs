@@ -32,7 +32,7 @@ internal partial class ZhanmoUnityVisuals : Node
     internal string Diagnostic { get; private set; } = "inactive";
     internal int ActiveNodeCount => !Active ? 0 :
         (Valid(_animation) && !_animation!.Finished ? 1 : 0) + (Valid(_trail) && !_trail!.Finished ? 1 : 0);
-    internal static bool Supports(string model, int skillId = 24) => skillId is 25 or 27 or 41 or 2359 or 2329 or 2429 ?
+    internal static bool Supports(string model, int skillId = 24) => skillId is 25 or 27 or 41 or 2359 or 2329 or 2429 or 2439 ?
         model == ZhanmoSourceData.MaleModelPath : skillId is 24 or 2458 or 2452 &&
         model is ZhanmoSourceData.MaleModelPath or ZhanmoSourceData.FemaleModelPath;
     private static bool Valid(Node? n) => n is not null && GodotObject.IsInstanceValid(n) &&
@@ -46,16 +46,16 @@ internal partial class ZhanmoUnityVisuals : Node
         if (!IsInsideTree() || owner <= _highWater || !Valid(caster) || !Valid(target) ||
             caster.Dead || target.Dead || caster == target || !Supports(caster.ModelPath, skillId))
             return Reject("zhanmo_actor_or_owner_unavailable");
-        Clear(false); _owner = _highWater = owner; _daxumiActive = skillId == 41; _daxumiDamageAttempted = false;
+        Clear(false); _qilinActive = skillId == 2439; _qilinChannelAttempted = false; _owner = _highWater = owner; _daxumiActive = skillId == 41; _daxumiDamageAttempted = false;
         _caster = caster; _target = target; _casterParent = caster.GetParent(); _targetParent = target.GetParent();
         _castPoint = castPoint; _retired = retired;
         try
         {
             int body = caster.ModelPath.EndsWith("_1011.gltf", StringComparison.Ordinal) ? 1011 : 10212;
-            var data = skillId == 2429 ? Shiduren.ShidurenPresentationProfile.Load() : skillId == 2452 ? Shixue.ShixuePresentationProfile.Load(body) : skillId == 41 ? Daxumi.DaxumiPresentationProfile.Load() : skillId == 25 ? Fengmo.FengmoPresentationProfile.Load() : skillId == 2329 ? Shanbeng.ShanbengPresentationProfile.Load() : skillId == 2458 ? Yangyan.YangyanPresentationProfile.Load(body) : skillId == 2359 ? Tumo.TumoPresentationProfile.Load() : skillId == 27 ? Ranmu.RanmuPresentationProfile.Load() : ZhanmoSourceData.Load(body);
+            var data = skillId == 2439 ? Qilin.QilinPresentationProfile.Load() : skillId == 2429 ? Shiduren.ShidurenPresentationProfile.Load() : skillId == 2452 ? Shixue.ShixuePresentationProfile.Load(body) : skillId == 41 ? Daxumi.DaxumiPresentationProfile.Load() : skillId == 25 ? Fengmo.FengmoPresentationProfile.Load() : skillId == 2329 ? Shanbeng.ShanbengPresentationProfile.Load() : skillId == 2458 ? Yangyan.YangyanPresentationProfile.Load(body) : skillId == 2359 ? Tumo.TumoPresentationProfile.Load() : skillId == 27 ? Ranmu.RanmuPresentationProfile.Load() : ZhanmoSourceData.Load(body);
             _clock = new ZhanmoPresentationClock(data.CastOffsetMilliseconds / 1000d);
             // Preserve the complete 1.0666667s source key tail, then retire at the 1067ms table stage end.
-            _cleanupAge = data.IsShiduren ? data.PlaybackDurationSeconds : data.Presentation is not null ? data.PlaybackDurationSeconds : data.IsDaxumi ? data.PlaybackDurationSeconds : data.IsFengmo ? data.PlaybackDurationSeconds : data.IsShanbeng ? Shanbeng.ShanbengPresentationProfile.DefaultNominalEndMilliseconds / 1000d : double.PositiveInfinity;
+            _cleanupAge = data.IsQilin ? double.PositiveInfinity : data.IsShiduren ? data.PlaybackDurationSeconds : data.Presentation is not null ? data.PlaybackDurationSeconds : data.IsDaxumi ? data.PlaybackDurationSeconds : data.IsFengmo ? data.PlaybackDurationSeconds : data.IsShanbeng ? Shanbeng.ShanbengPresentationProfile.DefaultNominalEndMilliseconds / 1000d : double.PositiveInfinity;
             if (!caster.TryReserveZhanmoAnimationOwner(out _animationLease)) throw new InvalidOperationException("source_actor_lease_unavailable");
             _animation = new ZhanmoSourceAnimation { AutomaticAdvance = false }; caster.AddChild(_animation);
             if (!_animation.Initialize(caster, data, _animationLease)) throw new InvalidOperationException("source_animation_binding");
@@ -64,7 +64,7 @@ internal partial class ZhanmoUnityVisuals : Node
             caster.TreeExiting += _ownerExit; target.TreeExiting += _ownerExit;
             // Each optional source layer fails independently; a missing trail or
             // decoder never discards the authoritative feedback scheduled below.
-            string layers = skillId == 2429 ? "original_skill_5d_01_m1_partial128of136" : skillId == 2452 ? "original_" + data.ClipName : skillId == 41 ? "original_skill_sl_3014_m1" : skillId == 25 ? "original_skill_sl_1011_m1" : skillId == 2329 ? "original_skill_gb_01_m1" : skillId == 2458 ? "original_" + data.ClipName : skillId == 2359 ? "original_skill_sl_1005_m1" : skillId == 27 ? "original_skill_sl_1009_m1" : "original_act_j2";
+            string layers = skillId == 2439 ? "original_skill_5d_2003_m1_123of123" : skillId == 2429 ? "original_skill_5d_01_m1_partial128of136" : skillId == 2452 ? "original_" + data.ClipName : skillId == 41 ? "original_skill_sl_3014_m1" : skillId == 25 ? "original_skill_sl_1011_m1" : skillId == 2329 ? "original_skill_gb_01_m1" : skillId == 2458 ? "original_" + data.ClipName : skillId == 2359 ? "original_skill_sl_1005_m1" : skillId == 27 ? "original_skill_sl_1009_m1" : "original_act_j2";
             // GS41/2329/2359/2458/2452 original Ready is empty: do not construct a trail or any substitute FX.
             if (skillId is 24 or 25 or 27) try
             {
@@ -89,7 +89,7 @@ internal partial class ZhanmoUnityVisuals : Node
                 sound.Play(); SoundCount++; layers += ";original_channel_" + soundName;
             }
             catch (Exception e) { StopSound(); layers += ";channel_sound_unavailable:" + e.GetType().Name; }
-            Diagnostic = layers + (skillId == 2429 ? ";NEW_default_table_cast600ms;NEW_1x_full1.5000001s;8_original_mesh_tracks_unbound;ready_go_hit_missile_audio_empty" : skillId == 2452 ? ";NEW_default_table_cast366ms;NEW_1x_stop1s;ready_go_hit_missile_empty;original_channel_lyza0ms" : skillId == 41 ? ";NEW_default_table_cast433ms;NEW_1x_stop1s;ready_hit_missile_empty;go_missing_exact_mesh_shape19_uv_unbound" : skillId == 25 ? ";default_table_cast600ms;ready900ms_scale0.6;go_alias_unbound;hit_mesh_unbound;missile_subskill_unimplemented" : skillId == 2329 ? ";default_table_cast500ms;cleanup1067ms;full_source_tail1066.6667ms;ready_go_hit_missile_empty" : skillId == 2458 ? ";default_table_cast633ms;ready_go_hit_missile_sound_empty" : skillId == 2359 ? ";default_table_timing;ready_go_hit_missile_empty" : skillId == 27 ? ";original_sound_fields_empty;default_table_timing;go_hit_empty;missile_audio_event_unbound" :
+            Diagnostic = layers + (skillId == 2439 ? ";NEW_default_table_cast1000ms;NEW_1x_full1.0666667s;original_channel_fgA800ms_pending;ready_go_hit_missile_empty;NEW_area_geometry" : skillId == 2429 ? ";NEW_default_table_cast600ms;NEW_1x_full1.5000001s;8_original_mesh_tracks_unbound;ready_go_hit_missile_audio_empty" : skillId == 2452 ? ";NEW_default_table_cast366ms;NEW_1x_stop1s;ready_go_hit_missile_empty;original_channel_lyza0ms" : skillId == 41 ? ";NEW_default_table_cast433ms;NEW_1x_stop1s;ready_hit_missile_empty;go_missing_exact_mesh_shape19_uv_unbound" : skillId == 25 ? ";default_table_cast600ms;ready900ms_scale0.6;go_alias_unbound;hit_mesh_unbound;missile_subskill_unimplemented" : skillId == 2329 ? ";default_table_cast500ms;cleanup1067ms;full_source_tail1066.6667ms;ready_go_hit_missile_empty" : skillId == 2458 ? ";default_table_cast633ms;ready_go_hit_missile_sound_empty" : skillId == 2359 ? ";default_table_timing;ready_go_hit_missile_empty" : skillId == 27 ? ";original_sound_fields_empty;default_table_timing;go_hit_empty;missile_audio_event_unbound" :
                 ";default_table_timing;go_hit_addressable_unbound");
             return true;
         }
@@ -107,7 +107,9 @@ internal partial class ZhanmoUnityVisuals : Node
         if (!_animation.Finished) _animation.Advance(delta);
         if (!_animation.Completed && _animation.Finished) { Clear(true); return; }
         _trail?.Advance(delta);
+        AdvanceQilinChannel(Age + delta);
         if (_clock!.Advance(delta)) _castPoint?.Invoke(owner);
+        if (Active && owner == _owner) CompleteQilinTail();
         if (Active && Age >= _cleanupAge) Clear(true);
     }
     internal void Retire(long owner) { if (Active && owner == _owner) Clear(true); }
@@ -131,7 +133,7 @@ internal partial class ZhanmoUnityVisuals : Node
             if (_caster is not null && GodotObject.IsInstanceValid(_caster)) _caster.TreeExiting -= exit;
             if (_target is not null && GodotObject.IsInstanceValid(_target)) _target.TreeExiting -= exit;
         }
-        _animation?.Stop(); _animation = null; StopTrail(); StopSound(); StopDaxumiDamageSound(); _daxumiActive = false;
+        _animation?.Stop(); _animation = null; StopTrail(); StopSound(); StopDaxumiDamageSound(); _daxumiActive = false; _qilinActive = false; _qilinChannelAttempted = false;
         _caster = null; _target = null; _casterParent = null; _targetParent = null; _animationLease = 0;
         Diagnostic = "zhanmo_owner_retired";
         if (notify) retired?.Invoke(owner);

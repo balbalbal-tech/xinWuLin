@@ -73,9 +73,10 @@ internal partial class AdventureView
         if (!playable) return;
         // Loading/missing actors consumes the receipt without deferring/replaying it.
         // Canonical snapshot publication remains the caller's independent next step.
+        bool mainAvailable = _combatActors.TryGetValue(batch.TargetId, out var shown) && shown.Generation == batch.TargetGeneration;
         if (!IsReady || _combatRoot is null || !GodotObject.IsInstanceValid(_combatRoot) ||
             _combatRoot.IsQueuedForDeletion() || _player is null ||
-            !_combatActors.TryGetValue(batch.TargetId, out var shown) || shown.Generation != batch.TargetGeneration)
+            (batch.ExecutionKind != "test-proxy-circle-pulse" && !mainAvailable))
         { CombatTestVisualDiagnostic = "current_result_visual_actor_unavailable"; return; }
         if (_combatTestVisual is null || !GodotObject.IsInstanceValid(_combatTestVisual) ||
             _combatTestVisual.IsQueuedForDeletion() || _combatTestVisual.GetParent() != _combatRoot)
@@ -87,7 +88,10 @@ internal partial class AdventureView
             if (!_combatTestVisual.Activate(current, batch.CombatEpoch))
             { CombatTestVisualDiagnostic = _combatTestVisual.Diagnostic; return; }
         }
-        LastCombatTestVisualResult = _combatTestVisual.Play(batch, _player, b.Generation, shown.Actor, shown.Generation);
+        LastCombatTestVisualResult = batch.ExecutionKind == "test-proxy-circle-pulse"
+            ? _combatTestVisual.PlayArea(batch, _player, b.Generation, id =>
+                _combatActors.TryGetValue(id, out var actor) ? (actor.Actor, actor.Generation) : null)
+            : _combatTestVisual.Play(batch, _player, b.Generation, shown!.Actor, shown.Generation);
         CombatTestVisualDiagnostic = LastCombatTestVisualResult.Diagnostic;
     }
     // Invoke from full view retirement. The node also owns its native-root exit,

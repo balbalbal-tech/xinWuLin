@@ -45,6 +45,9 @@ internal sealed record CombatTestMonsterSeed(string SourceKey,string TemplateKey
 
 internal sealed class StoredCombatTestResolution
 {
+    // Null/absent is historical SINGLE impact, including skill 2439. Never
+    // infer the policy from SkillId while replaying old committed rows.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? AreaPolicyId { get; set; }
     // Only actual travel-out/reset commits record deployment. Missing historical
     // records replay the five original instances; reading never upgrades them.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? DeploymentId { get; set; }

@@ -20,10 +20,12 @@ internal sealed class CombatTestLearnedExecutionContext
     private readonly string _session, _catalog, _learned;
     private readonly long _revision;
     internal CombatTestLearnedExecutionSkill Skill { get; }
+    internal int BeforeHp { get; }
+    internal int BeforeMana { get; }
     private CombatTestLearnedExecutionContext(CombatTestState state, string session, CombatTestLearnedExecutionSkill skill)
     { _character=state.CharacterId; _generation=state.Generation; _weapon=state.EquippedWeaponType; _learnedCount=state.LearnedSkillCount;
       _session=session; _catalog=state.SkillCatalogSha256; _learned=state.LearnedSkillsSha256;
-      _revision=state.Revision; Skill=skill; }
+      _revision=state.Revision; Skill=skill; BeforeHp=state.Hp; BeforeMana=state.Mana; }
 
     internal static CombatTestLearnedExecutionContext? Capture(CombatTestState? beforeState,
         string movementSession, IReadOnlyList<CombatTestLearnedExecutionSkill>? completeSkills, int skillId)
@@ -41,7 +43,8 @@ internal sealed class CombatTestLearnedExecutionContext
         if (Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical))).ToLowerInvariant()!=state.LearnedSkillsSha256)
             return null;
         var skill=copied.SingleOrDefault(s=>s.SkillId==skillId);
-        if (skill is not { Supported:true, Passive:false, ExecutionKind:"test-proxy-single-impact" } ||
+        if (skill is not { Supported:true, Passive:false } ||
+            !(skill.ExecutionKind=="test-proxy-single-impact" || skill is {SkillId:2439, SourceClientSkillId:11392, ExecutionKind:"test-proxy-circle-pulse"}) ||
             skill.MaximumExecutableLevel<1 || skill.MaximumExecutableLevel>skill.Level ||
             !WeaponMatches(skill.WeaponRequirementMask,state.EquippedWeaponType)) return null;
         return new(state,movementSession,skill);
@@ -67,6 +70,7 @@ internal sealed record CombatTestVisualBatch(CombatTestViewBinding Binding, stri
     // from a UI name, icon family or another skill's available effect.
     internal int SourceClientSkillId { get; init; }
     internal string ExecutionKind { get; init; } = "";
+    internal IReadOnlyList<CombatTestAreaTargetReceipt> AreaTargets { get; init; } = Array.Empty<CombatTestAreaTargetReceipt>();
     internal long FirstEventId => Events[0].EventId;
     internal long LastEventId => Events[^1].EventId;
     internal bool TargetDied => Events.Any(e => e.Kind == "Death");
@@ -75,7 +79,7 @@ internal sealed record CombatTestVisualBatch(CombatTestViewBinding Binding, stri
 /// <summary>Consumes an already owner-validated, saved response. Only the exact
 /// current cast command can yield a visual batch. Reads/replay/recovery establish
 /// watermarks without presenting history. Rejected visuals are never retried.</summary>
-internal sealed class CombatTestVisualReceipts
+internal sealed partial class CombatTestVisualReceipts
 {
     private readonly CombatTestMonsterProjection _projection = new();
     private long _watermark;
@@ -144,6 +148,8 @@ internal sealed class CombatTestVisualReceipts
         if (events.Length is < 3 or > 6 || events[0].EventId <= previousWatermark ||
             events[0].EventId != before.LastEventId + 1 || events[^1].EventId != combat.LastEventId)
             return Reject("historical_partial_or_gapped_visual_operation");
+        if (!legacyFixture && learned!.Skill.ExecutionKind=="test-proxy-circle-pulse")
+            return TryConsumeArea(captured, state, command, learned, before, events, out batch);
         for (int i = 0; i < events.Length; i++)
         {
             var e = events[i];

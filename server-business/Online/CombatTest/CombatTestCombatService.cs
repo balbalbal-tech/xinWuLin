@@ -36,7 +36,8 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
         if(code==""&&test.Combat is{} combat)
         {
             var row=new StoredCombatTestResolution{Intent=request with{RequestId="",MenuToken="",MovementSession=""},UnixMs=now,Position=position,Equipment=equipment,
-                DeploymentId=request.Action is "travel-out" or "reset-monsters"?combat.DeploymentId:null};
+                DeploymentId=request.Action is "travel-out" or "reset-monsters"?combat.DeploymentId:null,
+                AreaPolicyId=request.Action=="cast-skill"&&request.SkillId==CombatTestAreaPolicy.SkillId?CombatTestAreaPolicy.LedgerId:null};
             if(request.Action=="travel-return"&&System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(row,BusinessStore.Json).Length>4096)
                 throw new InvalidDataException("combat_test_return_resolution_budget");
             combat.Resolutions.Add(row);
@@ -129,6 +130,13 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
             !map.Navigation.ContainsSegment(p.Position,target.Position))return "combat_test_out_of_range";
         if(test.Resources.Mana<rules.ManaCost||test.Resources.Stamina<rules.StaminaCost)return "combat_test_resource_insufficient";
         if(combat.LastEventId>AdventureInitialPolicy.MaximumRevision-6||target.Revision>=AdventureInitialPolicy.MaximumRevision-1)return "combat_test_history_capacity";
+        if(request.SkillId==CombatTestAreaPolicy.SkillId)
+        {
+            int hp=p.Hp,mana=test.Resources.Mana,stamina=test.Resources.Stamina;
+            string result=ApplyArea(combat,request,now,a.Level,equipped,ref hp,ref mana,ref stamina);
+            if(result!="")return result;
+            p.Hp=hp;test.Resources.Mana=mana;test.Resources.Stamina=stamina;return "";
+        }
         int hpBefore=target.Hp,playerBefore=p.Hp,manaBefore=test.Resources.Mana;
         uint seed=combat.RandomSeed;int roll=(int)(Next(ref seed)%100);bool hit=roll<rules.HitPercent;
         // NEW physical proxy for the admitted targeted-attack family. This does
@@ -171,7 +179,7 @@ internal sealed partial class CombatTestCombatService(CombatTestMapCatalog map,C
             Monsters=away?combat.Monsters.Values.OrderBy(m=>m.EntityId).Select(m=>new CombatTestMonsterSnapshot
             {EntityId=m.EntityId,Generation=m.Generation,Revision=m.Revision,TemplateKey=m.TemplateKey,SourceKey=m.SourceKey,
                 Name=m.Name,ModelResource=m.ModelResource,Position=CombatTestMapProfile.Project(m.Position),Level=m.Level,Hp=m.Hp,MaxHp=m.MaxHp,Lifecycle=m.Hp>0?"alive":"dead"}).ToArray():[]};
-        return Field(combat)?view with{Differences=view.Differences+(combat.DeploymentId==CombatTestDeployment.HumanoidDense?
+        return Field(combat)?view with{Differences=view.Differences+CombatTestAreaPolicy.Differences+(combat.DeploymentId==CombatTestDeployment.HumanoidDense?
             "NEW全图80人形测试目标与10秒服务端重生；旧测试图自动版本升级，不改角色装备技能。离线到期上线就绪后各补一次，非原版刷怪。":
             "NEW全图40测试目标（36无赖）与10秒服务端重生；离线到期只在上线就绪后各补一次，不是原版刷怪。")}:view;
     }
