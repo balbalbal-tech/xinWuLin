@@ -1,5 +1,8 @@
 using Godot;
 using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Security.Cryptography;
+using System.Text;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 namespace Jianxia2.Client.SkillVisual.Qilin;
@@ -11,13 +14,33 @@ public partial class QilinNodesProbe : Node3D
     private void Check(bool yes, string label) { if (!yes) throw new InvalidDataException("qilin_probe:" + label); _checks.Add(label); GD.Print("PASS QILIN " + label); }
     private static IEnumerable<Node> Nodes(Node n) { yield return n; foreach(Node c in n.GetChildren()) foreach(Node d in Nodes(c)) yield return d; }
     private ActorView Actor(Node3D root, uint id, string model) { var a=new ActorView(); root.AddChild(a); a.Initialize(id,"",model,Colors.White,true); a.UpdateState(Vector3.Zero,false,false,true); return a; }
+    private void Rejects(Action action,string label)
+    { bool rejected=false;try{action();}catch(Exception e)when(e is InvalidDataException or JsonException or ArgumentException or KeyNotFoundException){rejected=true;}Check(rejected,label); }
+    private void Profiles()
+    {
+        var bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),QilinPresentationProfile.ProfilePath,default,1_500_000);
+        var data=QilinPresentationProfile.Parse(bytes);
+        // Original delivery identity is audited here, not enforced by runtime loading.
+        Check(bytes.Length==244371 && Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()=="4980c6a8d2b417f2f50b37244f9c67cdd251d6f8beb918ce8b5b77af2f84f932","qa_original_profile_sha256_and_length");
+        var padded=Encoding.UTF8.GetBytes(" \n"+Encoding.UTF8.GetString(bytes)+"\n ");
+        var paddedData=QilinPresentationProfile.Parse(padded);
+        Check(padded.Length!=bytes.Length && paddedData.IsQilin && paddedData.Tracks.Count==data.Tracks.Count && paddedData.CastOffsetMilliseconds==data.CastOffsetMilliseconds,"semantic_whitespace_profile_accepted_no_runtime_hash_length_lock");
+        var reserialized=JsonSerializer.SerializeToUtf8Bytes(JsonNode.Parse(bytes),new JsonSerializerOptions{WriteIndented=true});
+        var reserializedData=QilinPresentationProfile.Parse(reserialized);
+        Check(reserialized.Length!=bytes.Length && reserializedData.IsQilin && reserializedData.Tracks.Count==data.Tracks.Count && reserializedData.SourceKeyExtent==data.SourceKeyExtent,"semantic_reserialized_profile_accepted_no_runtime_hash_length_lock");
+        foreach(string key in new[]{"GsRootId","SourceClientSkillId","AppearanceId","ClipKeyExtent","DefaultNominalCastOffsetMs","DefaultNominalEndMs","ChannelOffsetMs","AutoCastGoTimeMsSeparate"})
+        { var node=JsonNode.Parse(bytes)!;node[key]=-1;Rejects(()=>QilinPresentationProfile.Parse(JsonSerializer.SerializeToUtf8Bytes(node)),"identity_reject_mutated_"+key); }
+        Rejects(()=>QilinPresentationProfile.Parse(Encoding.UTF8.GetBytes("{ invalid json")),"malformed_json_rejected");
+        Rejects(()=>ZhanmoSourceData.Parse(bytes),"legacy_parser_rejects_new_profile");
+    }
     private async Task Run()
     {
         var data=QilinPresentationProfile.Load();
         Check(data.IsQilin && data.Tracks.Count==123 && data.Tracks.Sum(t=>t.Original.GetProperty("Keys").GetArrayLength())==1040,"123_original_tracks_1040keys");
         Check(data.CastOffsetMilliseconds==1000 && data.SourceKeyExtent==1.0666667 && data.OriginalClipSettings.GetProperty("m_StopTime").GetDouble()==1,"distinct_cast_key_extent_stop");
         Check(!ZhanmoUnityVisuals.Supports(ZhanmoSourceData.FemaleModelPath,2439),"unverified_female_denied");
-        Check(QilinPresentationProfile.LoadChannelSound().Length==11386,"exact_channel_audio_hash");
+        var audio=QilinPresentationProfile.LoadChannelSound();
+        Check(audio.Length==11386 && Convert.ToHexString(SHA256.HashData(audio)).ToLowerInvariant()=="27f36e4947a3366fe99102a73167871b5532e9f9272772a378cb247ff4f9815f","qa_original_channel_audio_sha256_and_length");
         var root=new Node3D(); AddChild(root); var caster=Actor(root,10,ZhanmoSourceData.MaleModelPath); var target=Actor(root,105004,"res://assets/characters/monster_10019.gltf");
         var wrapper=new ZhanmoUnityVisuals(); root.AddChild(wrapper); int pulses=0,retired=0; bool soundBeforePulse=true;
         bool Begin(long owner) => wrapper.Begin(owner,caster,target,_=>{pulses++;soundBeforePulse &= wrapper.QilinChannelAttempted && wrapper.SoundCount>0;},_=>retired++,2439);
@@ -76,7 +99,7 @@ public partial class QilinNodesProbe : Node3D
     public override async void _Ready()
     {
         bool passed=false,owns=false;string? error=null;string output=OS.GetEnvironment("JIANXIA_QILIN_NODES_OUTPUT");
-        try { if(!Path.IsPathFullyQualified(output)||Directory.Exists(output)||File.Exists(output))throw new InvalidDataException("fresh_absolute_output_required");Directory.CreateDirectory(output);owns=true;await Run();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);passed=true; }
+        try { if(!Path.IsPathFullyQualified(output)||Directory.Exists(output)||File.Exists(output))throw new InvalidDataException("fresh_absolute_output_required");Directory.CreateDirectory(output);owns=true;Profiles();await Run();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);passed=true; }
         catch(Exception e){error=e.ToString();GD.PushError(error);}
         finally { if(owns)File.WriteAllText(Path.Combine(output,"RESULT.json"),JsonSerializer.Serialize(new{passed,error,checks=_checks.Count,assertions=_checks,nativeActors=true,actualUi=false,actualWire=false,actualPixels=false,actualAudibility=false,originalGameplay=false},new JsonSerializerOptions{WriteIndented=true}));GetTree().Quit(passed?0:1); }
     }

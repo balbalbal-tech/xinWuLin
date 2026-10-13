@@ -79,6 +79,7 @@ public partial class GameUi
             : "原通用技能图；当前技能图标未对应";
 
     private static string CombatTestExecutionText(CombatTestSkillView skill) => skill.Passive ? "被动 · 仅已学习" :
+        skill.Supported && skill.SkillId == 2440 && skill.ExecutionKind == "test-proxy-single-impact" ? "NEW单体代理·原扇形与关联脚本213未恢复" :
         skill.Supported && skill.SkillId == 2438 && skill.ExecutionKind == "test-proxy-single-impact" ? "NEW单体代理·原矩形与关联Aura未恢复" :
         skill.Supported && skill.SkillId == 2439 && skill.ExecutionKind == "test-proxy-circle-pulse" ? "NEW范围测试·半径6·最多3·原连锁未恢复" :
         skill.Supported && skill.ExecutionKind == "test-proxy-single-impact" ? "测试代理执行" : "仅已学习 · 未实现施放";
@@ -91,9 +92,9 @@ public partial class GameUi
         TextIn(page,"$SpellUseLevel",$"服务器已学习 {skill.Level}/{skill.MaximumLevel}级");
         TextIn(page,"$SpellDesc",CombatTestExecutionText(skill)+"\n武器要求："+skill.WeaponRequirement);
         TextIn(page,"$SpellDetail",$"门派{skill.Faction} · 路线{skill.Route}\n"+
-            (skill.SkillId == 2438 && skill.ExecutionKind == "test-proxy-single-impact" ? "NEW仍为单目标物理代理；原Enemies/Rect[4,2,0]与Reference/AuraAttack尚未接通，不使用麒麟蛊圆范围。\n" : skill.SkillId == 2439 && skill.ExecutionKind == "test-proxy-circle-pulse" ? "NEW：主目标中心、XZ闭圆半径6地图单位、最多3个存活NPC；附目标需直线可达。一次费用/冷却；原Circle[2]单位、数量0语义与连锁未恢复。\n" : skill.Supported ? "NEW单次物理代理；未接原连招、飞弹、持续效果。\n" : "不可施放："+skill.UnavailableCode+"\n")+
+            (skill.SkillId == 2440 && skill.ExecutionKind == "test-proxy-single-impact" ? "NEW仍为单目标物理代理；原Enemies/Sector[4,90,0,0]及Reference/RunAuraScript213尚未接通。\n" : skill.SkillId == 2438 && skill.ExecutionKind == "test-proxy-single-impact" ? "NEW仍为单目标物理代理；原Enemies/Rect[4,2,0]与Reference/AuraAttack尚未接通，不使用麒麟蛊圆范围。\n" : skill.SkillId == 2439 && skill.ExecutionKind == "test-proxy-circle-pulse" ? "NEW：主目标中心、XZ闭圆半径6地图单位、最多3个存活NPC；附目标需直线可达。一次费用/冷却；原Circle[2]单位、数量0语义与连锁未恢复。\n" : skill.Supported ? "NEW单次物理代理；未接原连招、飞弹、持续效果。\n" : "不可施放："+skill.UnavailableCode+"\n")+
             $"服务器资料标记：{skill.VisualCoverage}\n"+
-            (skill.SkillId == 2438 ? "客户端：男1011原魇蛊动作与fgA；按原effect的Channel866毫秒呈现代理命中，原Cast1732毫秒独立保留；其他体型未绑定，不补造矩形或状态特效。\n" : skill.SkillId == 2439 ? "客户端：男1011原麒麟蛊动作与fgA音频，1000毫秒统一目标反馈；其他体型未绑定，不补造特效。\n" : skill.SkillId is 35 or 36 ? "客户端表现：仅男1011；35/36对白兔10025接原动作/受击特效。其余四怪仅35动作实测，10001未验。\n" : skill.SkillId == 39 ? "客户端表现：男1011原动作；白兔10025原四层受击，采用NEW粒子调度/随机/旋转/mip兼容。动作按源StopTime1秒保留尾帧；未接原音效、连招与多击机制。\n" : "当前技能原动作/特效尚未绑定。\n")+CombatTestIconDescription(skill)+"\n"+
+            (skill.SkillId == 2440 ? "客户端：男1011原踏影蛊动作与wgstA；866毫秒原声、966毫秒代理命中，动作1秒结束后保留独立自然音尾；其他体型未绑定，不补造扇形或状态特效。\n" : skill.SkillId == 2438 ? "客户端：男1011原魇蛊动作与fgA；按原effect的Channel866毫秒呈现代理命中，原Cast1732毫秒独立保留；其他体型未绑定，不补造矩形或状态特效。\n" : skill.SkillId == 2439 ? "客户端：男1011原麒麟蛊动作与fgA音频，1000毫秒统一目标反馈；其他体型未绑定，不补造特效。\n" : skill.SkillId is 35 or 36 ? "客户端表现：仅男1011；35/36对白兔10025接原动作/受击特效。其余四怪仅35动作实测，10001未验。\n" : skill.SkillId == 39 ? "客户端表现：男1011原动作；白兔10025原四层受击，采用NEW粒子调度/随机/旋转/mip兼容。动作按源StopTime1秒保留尾帧；未接原音效、连招与多击机制。\n" : "当前技能原动作/特效尚未绑定。\n")+CombatTestIconDescription(skill)+"\n"+
             "点已学等级，再点原九槽绑定。绑定仅本次会话；回城/重选需重绑。");
         ReflowOrdinarySkillDetails(panel,page);RenderCombatTestSelectedIcon(page,skill);
     }

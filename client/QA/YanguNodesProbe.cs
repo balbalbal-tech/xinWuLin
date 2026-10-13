@@ -24,10 +24,18 @@ public partial class YanguNodesProbe : Node3D
     {
         var bytes=AssetFile.Read(ProjectSettings.GlobalizePath("res://"),YanguPresentationProfile.ProfilePath,default,1_500_000);
         var data=YanguPresentationProfile.Parse(bytes);
+        // Original delivery identity is audited here, not enforced by runtime loading.
+        Check(bytes.Length==217508 && Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()=="1d17a5564324136a54a7d225925bc07098e1b49f1c67e56f8739ef2fcdf064f2","qa_original_profile_sha256_and_length");
+        var padded=Encoding.UTF8.GetBytes(" \n"+Encoding.UTF8.GetString(bytes)+"\n ");
+        var paddedData=YanguPresentationProfile.Parse(padded);
+        Check(padded.Length!=bytes.Length && paddedData.IsYangu && paddedData.Tracks.Count==data.Tracks.Count && paddedData.CastOffsetMilliseconds==data.CastOffsetMilliseconds,"semantic_whitespace_profile_accepted_no_runtime_hash_length_lock");
+        var reserialized=JsonSerializer.SerializeToUtf8Bytes(JsonNode.Parse(bytes),new JsonSerializerOptions{WriteIndented=true});
+        var reserializedData=YanguPresentationProfile.Parse(reserialized);
+        Check(reserialized.Length!=bytes.Length && reserializedData.IsYangu && reserializedData.Tracks.Count==data.Tracks.Count && reserializedData.SourceKeyExtent==data.SourceKeyExtent,"semantic_reserialized_profile_accepted_no_runtime_hash_length_lock");
         Check(data.IsYangu && data.PlaybackDurationSeconds==1.7333335 && YanguPresentationProfile.OriginalCastOffsetMilliseconds==1732 && YanguPresentationProfile.FeedbackOffsetMilliseconds==866,"original_cast1732_separate_from_feedback866_and_keytail1733");
         foreach(string key in new[]{"GsRootId","SourceClientSkillId","AppearanceId","ClipKeyExtent","OriginalCastOffsetMilliseconds","FeedbackOffsetMilliseconds","CastOffsetMs","ChannelOffsetMs","NominalEndMs","AutoCastGoTimeMsSeparate"})
-        { var node=JsonNode.Parse(bytes)!;node[key]=-1;Rejects(()=>YanguPresentationProfile.Parse(JsonSerializer.SerializeToUtf8Bytes(node)),"hash_reject_mutated_"+key); }
-        var corrupt=(byte[])bytes.Clone();corrupt[^2]^=1;Rejects(()=>YanguPresentationProfile.Parse(corrupt),"exact_hash_reject_corrupted_byte");
+        { var node=JsonNode.Parse(bytes)!;node[key]=-1;Rejects(()=>YanguPresentationProfile.Parse(JsonSerializer.SerializeToUtf8Bytes(node)),"identity_reject_mutated_"+key); }
+        Rejects(()=>YanguPresentationProfile.Parse(Encoding.UTF8.GetBytes("{ invalid json")),"malformed_json_rejected");
         Rejects(()=>ZhanmoSourceData.Parse(bytes),"legacy_parser_rejects_new_profile");
         Check(!ZhanmoUnityVisuals.Supports(ZhanmoSourceData.FemaleModelPath,2438),"female_source_not_enabled");
     }
@@ -37,7 +45,8 @@ public partial class YanguNodesProbe : Node3D
         Check(data.IsYangu && data.Tracks.Count==123 && data.Tracks.Sum(t=>t.Original.GetProperty("Keys").GetArrayLength())==897,"123_original_tracks_897keys");
         Check(data.CastOffsetMilliseconds==866 && data.SourceKeyExtent==1.7333335 && data.OriginalClipSettings.GetProperty("m_StopTime").GetDouble()==1,"distinct_cast_key_extent_stop");
         Check(!ZhanmoUnityVisuals.Supports(ZhanmoSourceData.FemaleModelPath,2438),"unverified_female_denied");
-        Check(YanguPresentationProfile.LoadChannelSound().Length==11386,"exact_channel_audio_hash");
+        var audio=YanguPresentationProfile.LoadChannelSound();
+        Check(audio.Length==11386 && Convert.ToHexString(SHA256.HashData(audio)).ToLowerInvariant()=="27f36e4947a3366fe99102a73167871b5532e9f9272772a378cb247ff4f9815f","qa_original_channel_audio_sha256_and_length");
         var root=new Node3D(); AddChild(root); var caster=Actor(root,10,ZhanmoSourceData.MaleModelPath); var target=Actor(root,105004,"res://assets/characters/monster_10019.gltf");
         var wrapper=new ZhanmoUnityVisuals(); root.AddChild(wrapper); int pulses=0,retired=0; bool soundBeforePulse=true;
         bool Begin(long owner) => wrapper.Begin(owner,caster,target,_=>{pulses++;soundBeforePulse &= wrapper.YanguChannelAttempted && wrapper.SoundCount>0;},_=>retired++,2438);

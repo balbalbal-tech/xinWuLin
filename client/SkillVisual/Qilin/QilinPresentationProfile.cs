@@ -1,6 +1,5 @@
 using Godot;
 using System.Text.Json;
-using System.Security.Cryptography;
 using Jianxia2.Client.World;
 using Jianxia2.Client.SkillVisual.Zhanmo;
 namespace Jianxia2.Client.SkillVisual.Qilin;
@@ -22,18 +21,15 @@ public sealed class QilinPresentationProfile
     public const string ChannelSoundSha256 = "27f36e4947a3366fe99102a73167871b5532e9f9272772a378cb247ff4f9815f";
     internal const string Coverage = "original_qilin_m1_chant123_channel800_ready_go_hit_missile_empty_NEW_area";
     internal QilinPresentationProfile() { }
+    // Source hashes/byte counts are development evidence, not runtime resource locks.
     public static ZhanmoSourceData Parse(byte[] bytes)
     {
-        if (bytes.Length != 244371 || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != ProfileSha256)
-            throw new InvalidDataException("qilin_exact_source_profile_hash");
         return ZhanmoSourceData.ParseQilin(bytes);
     }
     public static ZhanmoSourceData Load() => Parse(AssetFile.Read(ProjectSettings.GlobalizePath("res://"), ProfilePath, default, 1_500_000));
     public static byte[] LoadChannelSound()
     {
-        var bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), ChannelSoundPath, default, ChannelSoundBytes);
-        if (bytes.Length != ChannelSoundBytes || Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != ChannelSoundSha256)
-            throw new InvalidDataException("qilin_exact_channel_sound_hash");
+        var bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), ChannelSoundPath, default, 1_048_576);
         return bytes;
     }
     internal void Validate(JsonElement r)
@@ -49,7 +45,7 @@ public sealed class QilinPresentationProfile
             r.GetProperty("DefaultNominalCastOffsetMs").GetInt32()!=1000 || r.GetProperty("DefaultNominalEndMs").GetInt32()!=1066 ||
             r.GetProperty("AutoCastGoTimeMsSeparate").GetInt32()!=1066 || r.GetProperty("ChannelOffsetMs").GetInt32()!=800 ||
             r.GetProperty("ChannelLocalDelayMs").GetInt32()!=0 || r.GetProperty("ChannelSoundKey").GetString()!=ChannelSoundKey ||
-            r.GetProperty("ChannelSoundBytes").GetInt32()!=ChannelSoundBytes || r.GetProperty("Tracks").GetArrayLength()!=123 ||
+            r.GetProperty("Tracks").GetArrayLength()!=123 ||
             r.GetProperty("OriginalClipSettings").GetProperty("m_StartTime").GetDouble()!=0 ||
             r.GetProperty("OriginalClipSettings").GetProperty("m_StopTime").GetDouble()!=1 ||
             r.GetProperty("OriginalClipSettings").GetProperty("m_LoopTime").GetInt32()!=0 ||
