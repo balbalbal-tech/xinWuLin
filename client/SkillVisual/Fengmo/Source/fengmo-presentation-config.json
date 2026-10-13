@@ -1,0 +1,158 @@
+{
+  "Version": 1,
+  "GsRootId": 25,
+  "UnitySpellId": 11040,
+  "SupportedAppearanceIds": [
+    1011
+  ],
+  "AnimationProfile": "fengmo-m1.json",
+  "Ready": {
+    "Binding": "sfx_sl_ty_dg|true|self|$youshou|900|0.6|CasterRotation",
+    "Stage": "Chant",
+    "Effect": "sfx_sl_ty_dg",
+    "Target": "self",
+    "Socket": "$youshou",
+    "Follow": true,
+    "DurationMilliseconds": 900,
+    "Scale": 0.6,
+    "NoRotation": false,
+    "DelayMilliseconds": 0,
+    "RootUseSelfScale": true,
+    "ChildAuthoredScale": [
+      0.002,
+      0.002,
+      0.002
+    ],
+    "OriginalChildPositionResetToZero": true,
+    "OriginalStartPoint": [
+      1,
+      0,
+      -25
+    ],
+    "OriginalEndPoint": [
+      -578,
+      -12,
+      -22
+    ],
+    "ReflectedStartSocketLocal": [
+      0.0012,
+      0,
+      0.03
+    ],
+    "ReflectedEndSocketLocal": [
+      -0.6936,
+      -0.0144,
+      0.0264
+    ],
+    "OriginalXftSettings": {
+      "m_ObjectHideFlags": 0,
+      "m_CorrespondingSourceObject": {
+        "fileID": 0
+      },
+      "m_PrefabInstance": {
+        "fileID": 0
+      },
+      "m_PrefabAsset": {
+        "fileID": 0
+      },
+      "m_GameObject": {
+        "fileID": 1511916615123574
+      },
+      "m_Enabled": 1,
+      "m_EditorHideFlags": 0,
+      "m_Script": {
+        "fileID": 11500000,
+        "guid": "5c38a4059c4167cc6a66f1c72a8c47eb",
+        "type": 3
+      },
+      "m_Name": null,
+      "m_EditorClassIdentifier": null,
+      "UseWith2D": 0,
+      "UseWithSRP": 0,
+      "SortingLayerName": null,
+      "SortingOrder": 0,
+      "PointStart": {
+        "fileID": 4413182990336897
+      },
+      "PointEnd": {
+        "fileID": 4480338607144766
+      },
+      "MaxFrame": 15,
+      "Granularity": 30,
+      "Fps": 60,
+      "MyColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "MyMaterial": {
+        "fileID": 2100000,
+        "guid": "6204b972855839f4c864abd126d1c5ec",
+        "type": 2
+      }
+    },
+    "MaterialGuid": "6204b972855839f4c864abd126d1c5ec",
+    "TextureGuid": "6277c671ba548da4ea792a55ed4343b7",
+    "SharedOriginalTexturePath": "res://assets/skill_visual/zhanmo/dg_03_0.png",
+    "ShaderGuid": "90273b91ae034497a243136ba05af062",
+    "SharedGeometry": "ZhanmoTrailGeometry unchanged: original Xft MaxFrame15, Granularity30, Fps60; world-space historical samples.",
+    "MinimalAdaptation": "GS27 already parameterizes duration, but ZhanmoWeaponTrail.SampleEndpoints still hardcodes .8. Add optional validated scale=.8 and explicitly pass .6 only for GS25; do not scale the history mesh twice."
+  },
+  "DefaultStageDurationsMs": [
+    0,
+    600,
+    433,
+    0
+  ],
+  "DefaultVisualCastOffsetMilliseconds": 600,
+  "DefaultVisualChannelOffsetMilliseconds": 0,
+  "ChannelAudio": {
+    "SourceField": "fmgf|0;fmgf|0;fmgf|0;fmgf|0",
+    "BodyGroups": [
+      {
+        "SizeId": 1,
+        "Key": "fmgf",
+        "DelaySeconds": 0
+      },
+      {
+        "SizeId": 2,
+        "Key": "fmgf",
+        "DelaySeconds": 0
+      },
+      {
+        "SizeId": 3,
+        "Key": "fmgf",
+        "DelaySeconds": 0
+      },
+      {
+        "SizeId": 4,
+        "Key": "fmgf",
+        "DelaySeconds": 0
+      }
+    ],
+    "PlayCountPerChannel": 1,
+    "CurrentAppearanceScope": [
+      1011
+    ],
+    "Trigger": "Channel",
+    "NotHitGated": true
+  },
+  "Go": {
+    "Binding": "sfx_sl_skr1011|false|self",
+    "AliasVerified": false,
+    "Renderable": false,
+    "Reason": "exact key has no proven prefab/addressable alias"
+  },
+  "Hit": {
+    "Binding": "sfx_sl_skr1011_hit|1",
+    "ExactPrefabVerified": true,
+    "DependencyClosed": false,
+    "Renderable": false,
+    "SourceAudit": "fengmo-hit-source.json"
+  },
+  "OriginalGsWeaponType": 3,
+  "OriginalGsWeaponMask": 8,
+  "GameplayChanged": false,
+  "Boundary": "Configuration-only integration input. No runtime registration, real cast or C# execution in this deliverable. Female and unsupported appearances remain unbound."
+}

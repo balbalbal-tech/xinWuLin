@@ -22,6 +22,7 @@ public partial class ZhanmoWeaponTrail : Node3D
     public bool Finished { get; private set; }
     public double Age { get; private set; }
     public int DurationMilliseconds { get; private set; } = 1000;
+    public float ReadyScale { get; private set; } = .8f;
     public int VertexCount => _initialized ? ZhanmoTrailGeometry.VertexCount : 0;
     public int IndexCount => _initialized ? ZhanmoTrailGeometry.IndexCount : 0;
     public string Diagnostic { get; private set; } = "not_initialized";
@@ -29,11 +30,12 @@ public partial class ZhanmoWeaponTrail : Node3D
     public Vector3 EndWorld { get; private set; }
     public ZhanmoTrailGeometry.State Snapshot() => _geometry.Snapshot();
 
-    public void Initialize(ActorView caster, int durationMilliseconds = 1000)
+    public void Initialize(ActorView caster, int durationMilliseconds = 1000, float readyScale = .8f)
     {
         if (_initialized || Finished || !IsInsideTree()) throw new InvalidOperationException("zhanmo_trail_initialize_once_in_tree");
         if (durationMilliseconds is < 1 or > 60_000) throw new ArgumentOutOfRangeException(nameof(durationMilliseconds));
-        DurationMilliseconds = durationMilliseconds;
+        if (!float.IsFinite(readyScale) || readyScale <= 0 || readyScale > 100) throw new ArgumentOutOfRangeException(nameof(readyScale));
+        DurationMilliseconds = durationMilliseconds; ReadyScale = readyScale;
         _caster = caster;
         _socket = caster.ResolveZhanmoReadySocket();
         if (!ValidOwner()) throw new InvalidDataException("zhanmo_trail_original_socket");
@@ -108,10 +110,11 @@ public partial class ZhanmoWeaponTrail : Node3D
     private void SampleEndpoints()
     {
         // SpellEffect resets the XWeaponTrail child localPosition to zero at runtime.
-        // Root scale=.8; child scale=.002 survives; endpoints stay authored.
+        // Original table root scale (default .8; GS25 .6); child .002 survives.
+        // Apply scale only to new socket endpoints, never to world-space history.
         // Unity Z reflection is applied once before the already-converted source socket basis.
-        StartWorld = _socket!.GlobalTransform * Reflect(.8f * (.002f * new Vector3(1f, 0f, -25f)));
-        EndWorld = _socket.GlobalTransform * Reflect(.8f * (.002f * new Vector3(-578f, -12f, -22f)));
+        StartWorld = _socket!.GlobalTransform * Reflect(ReadyScale * (.002f * new Vector3(1f, 0f, -25f)));
+        EndWorld = _socket.GlobalTransform * Reflect(ReadyScale * (.002f * new Vector3(-578f, -12f, -22f)));
         if (!StartWorld.IsFinite() || !EndWorld.IsFinite()) throw new InvalidDataException("zhanmo_trail_world_endpoints");
     }
     private void RebuildMesh()

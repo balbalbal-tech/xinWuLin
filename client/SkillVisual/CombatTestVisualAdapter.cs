@@ -55,6 +55,7 @@ internal partial class CombatTestVisualAdapter : Node
         KnownImpactTarget(modelPath) || (skillId is 35 or 36) && modelPath == HumanoidImpactTargets.Model;
     internal static string Coverage(int skillId, string casterModel, string targetModel) =>
         skillId == 38 ? (Weituo.WeituoUnityVisuals.Supports(casterModel) ? WeituoCoverage : "original_caster_unbound") :
+        skillId == 25 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 25) ? Fengmo.FengmoPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2329 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2329) ? Shanbeng.ShanbengPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2458 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2458) ? Yangyan.YangyanPresentationProfile.Coverage : "original_caster_unbound") :
         skillId == 2359 ? (Zhanmo.ZhanmoUnityVisuals.Supports(casterModel, 2359) ? Tumo.TumoPresentationProfile.Coverage : "original_caster_unbound") :
@@ -147,7 +148,7 @@ internal partial class CombatTestVisualAdapter : Node
         admitted = true; // common identity/once gates passed before any skill-specific capability
         FlushPendingZhanmo(); FlushWeituo();
         if (batch.SkillId == 38) return PlayWeituo(batch, caster, target, targetGeneration);
-        if (batch.SkillId is 24 or 27 or 2359 or 2458 or 2329) return PlayZhanmo(batch, caster, target, targetGeneration);
+        if (batch.SkillId is 24 or 25 or 27 or 2359 or 2458 or 2329) return PlayZhanmo(batch, caster, target, targetGeneration);
         string coverage = Coverage(batch.SkillId, caster.ModelPath, target.ModelPath);
         int expectedSource = batch.SkillId switch { 35 => 11069, 36 => 11070, 39 => 11073, _ => 0 };
         if (expectedSource != 0 && (batch.SourceClientSkillId != expectedSource || batch.ExecutionKind != "test-proxy-single-impact"))
