@@ -1,0 +1,19 @@
+{
+  "scope": "Hand-derived arithmetic anchors, not GS runtime samples; numeric values decimal unless explicit0x string.",
+  "vectors": [
+    {"case":"signed_byte_pack","d2":1,"d3":255,"expected_raw32":255,"wrong_unsigned_concat":511},
+    {"case":"signed_byte_pack_below_word","d2":128,"d3":128,"expected_raw32":"0xffff7f80","cache_low16":"0x7f80","next_stable_read_dirty":true},
+    {"case":"positive_word_source","raw32":"0x00008000","cache16":"0x8000","dirty":true},
+    {"case":"negative_word_source","raw32":"0xffff8000","cache16":"0x8000","dirty":false},
+    {"case":"positive_ffff_source","raw32":"0x0000ffff","cache16":"0xffff","dirty":true},
+    {"case":"negative_one_source","raw32":"0xffffffff","cache16":"0xffff","dirty":false},
+    {"case":"derived_shift_wrap","a":"0xffffffff","b":1,"expression":"u32((a<<8)+b)","expected_raw32":"0xffffff01"},
+    {"case":"derived_add_not_or","a":1,"b":256,"expression":"u32((a<<8)+b)","expected_raw32":512,"wrong_or":256},
+    {"case":"nibble_compression","raw32":"0x000f0fff","result":"0xffff","cache16":"0xffff","next_stable_read_dirty":true},
+    {"case":"conditional_reread_reversion","index":9,"oldcache":0,"firstread":1,"secondread":0,"expected_append":[84,0],"expected_count_delta":1},
+    {"case":"flags_each_mask_on_different_read","mask_tape":[4,2048,8192,2,256,16384,8,32,64,2097152,8388608,536870912,32768],"d1":1,"dword19d8":1,"result":"0x7fff"},
+    {"case":"vip_lowword_only","raw32":"0xabcd8000","cache16":"0x8000","dirty":false},
+    {"case":"vip_firstpositive_then_zero_index","index_reads":[1,0],"manager_length":4,"expected_array_index":0,"rejected_at_first_gate":false},
+    {"case":"capacity_no_eager_exit","initialcount":5,"all18equal":true,"checked_stages":18,"append_calls":0,"reject_index":null}
+  ]
+}

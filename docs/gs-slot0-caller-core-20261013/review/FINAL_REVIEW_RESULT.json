@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "scope": "Static production review, source-only oracle freeze before production read, independent actual digest verification and audit of worker actual build/negative/regression logs. Reviewer did not invoke SDK.",
+  "production_source_sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+  "production_assembly_sha256": "1f730f1b4d9103fe0fb3d3148eaee4edd29e44cb6e856949eb31ad8c4f8f37db",
+  "test_assembly_sha256": "8b5f32db8dbcd03bc91625dd04d44948eaf0643f2dbbda0d92cb9ebef24a4b1a",
+  "compiled_semantic_mutants_rejected": 56,
+  "fixture_fail_closed_cases": 6,
+  "restored_final_test_pass": true,
+  "unchanged_dependency_files": 21,
+  "old_core_assertions": {
+    "Indexed": 76559389,
+    "Scalar": 50094729,
+    "AttributePackets": 1179894,
+    "Reset": 17588317
+  },
+  "clean_project_builds": 5,
+  "offline_assets": 10,
+  "external_packages": 0,
+  "actual_cases": 1093,
+  "caller_runs": 1115,
+  "actual_raw_reads": 57587,
+  "instrumentation_cases_separate": 35,
+  "new_guards_separate": 15,
+  "negative_report_sha256": "2497a22f922ba15f830501bde57b5ea1e6432416938c4b692f97d8297c0ea6e8",
+  "reviewed_artifacts": {
+    "logs/actual-slot0-results.json": "634b106a033da357b7547294e9a407245aa1bd63bb3a92e918dedf1cd220bfc4",
+    "logs/build-and-test-01.log": "7767ee7a0fb4bf1742e8dbaf46f2ac1c573e8aa66a14d827cf39a80556c403a9",
+    "logs/offline-assets-audit.json": "d72167362a5a1105520b661f7774e66549937ecc3bebdf803d9cab8784a86c72",
+    "logs/frozen-oracle-verification.json": "d3446a6c475149052d92312ec53e69f032ff717f5f87767f6cd9244dfecd88b3"
+  },
+  "remaining_blocks": [],
+  "integration_limits": [
+    "No original GS execution or instruction emulation",
+    "No proof of GS-to-jian2Code translation",
+    "No Host, network delivery or lifecycle/concurrency integration equivalence",
+    "Indexed default table is explicit caller-port boundary"
+  ]
+}

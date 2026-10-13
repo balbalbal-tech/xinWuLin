@@ -1,0 +1,54 @@
+{
+  "method": "Standard dotnet restore/build/run --project against the unmodified csproj files; no direct Roslyn compilation",
+  "executed_sdk_version": "8.0.425",
+  "executable": "/workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet",
+  "executable_bytes": 68424,
+  "executable_sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "offline_config": {
+    "path": "docs/gs-slot0-caller-core-20261013/offline.NuGet.Config",
+    "bytes": 74,
+    "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+  },
+  "tested_portable_scripts": [
+    {
+      "path": "docs/gs-slot0-caller-core-20261013/fixture_transport.py",
+      "bytes": 5933,
+      "sha256": "a97d928d731dedc834fd6b12169322c7c5fd64c5475b0f32cbcc70d71d778697"
+    },
+    {
+      "path": "docs/gs-slot0-caller-core-20261013/prepare-negative-staging.py",
+      "bytes": 1041,
+      "sha256": "a50eb0b85224b8cd7b8b50effcb6408d0acbef4c4b1a283cbe9c909eaaa0c53e"
+    },
+    {
+      "path": "docs/gs-slot0-caller-core-20261013/reproduce-negative-tests.py",
+      "bytes": 10920,
+      "sha256": "6c24007f4cae0df9673c28ba3577d3e00430fd674b49a3d5fb05d8c5bdd082b0"
+    },
+    {
+      "path": "docs/gs-slot0-caller-core-20261013/verify_candidate.py",
+      "bytes": 4364,
+      "sha256": "59c3a3e6533abbbc03c43828e1fd000c9a9468863dace9c9baeb8013a4521ac1"
+    },
+    {
+      "path": "docs/gs-slot0-caller-core-20261013/verify_oracle.py",
+      "bytes": 2716,
+      "sha256": "21403354e3d88d6a2c75833f26fdb963002cdf6e1e7d7bb8850c1849fcbba46a"
+    },
+    {
+      "path": "docs/gs-slot0-caller-core-20261013/verify_transport.py",
+      "bytes": 2872,
+      "sha256": "213d90fd81576156254394aa253e48475fcca13e684780155022f2a787ed3772"
+    },
+    {
+      "path": "docs/gs-slot0-caller-core-20261013/reproduce-tests.sh",
+      "bytes": 3173,
+      "sha256": "09011c7b7c29ae219026bc08b653bd5acd505d7e41b4c46ea3c1034009e45b47"
+    }
+  ],
+  "full_executed_restore_build_run_commands": "evidence/repacked-portable-build-and-test.log",
+  "cli_home": "Temporary writable verification directory",
+  "sources": {},
+  "packages": 0,
+  "network_access_required": false
+}

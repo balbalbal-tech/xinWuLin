@@ -1,0 +1,106 @@
+{
+  "result": "PASS",
+  "lossless_files": [
+    {
+      "file": "oracle-fixtures.json.gz",
+      "gzip_bytes": 1127158,
+      "gzip_sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+      "uncompressed_bytes": 59837410,
+      "uncompressed_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78",
+      "transport_parts": 2
+    },
+    {
+      "file": "oracle-chains.json.gz",
+      "gzip_bytes": 25007,
+      "gzip_sha256": "0d30fa4e3a6ad71b30356b2fc35899698a6bb27d1f15d2e372d7eab5c92b5f8f",
+      "uncompressed_bytes": 1285490,
+      "uncompressed_sha256": "538eb52d6f41458a16f62ed320826807cb826ea280085b227f233db54d686350",
+      "transport_parts": 1
+    }
+  ],
+  "fail_closed_cases": 16,
+  "cases": [
+    {
+      "case": "missing-part-0",
+      "result": "REJECTED",
+      "reason": "exact transport path set"
+    },
+    {
+      "case": "empty-part-0",
+      "result": "REJECTED",
+      "reason": "part identity mismatch: oracle-fixtures.json.gz.part000"
+    },
+    {
+      "case": "truncated-part-0",
+      "result": "REJECTED",
+      "reason": "part identity mismatch: oracle-fixtures.json.gz.part000"
+    },
+    {
+      "case": "corrupt-part-0",
+      "result": "REJECTED",
+      "reason": "part identity mismatch: oracle-fixtures.json.gz.part000"
+    },
+    {
+      "case": "missing-part-1",
+      "result": "REJECTED",
+      "reason": "exact transport path set"
+    },
+    {
+      "case": "empty-part-1",
+      "result": "REJECTED",
+      "reason": "part identity mismatch: oracle-fixtures.json.gz.part001"
+    },
+    {
+      "case": "truncated-part-1",
+      "result": "REJECTED",
+      "reason": "part identity mismatch: oracle-fixtures.json.gz.part001"
+    },
+    {
+      "case": "corrupt-part-1",
+      "result": "REJECTED",
+      "reason": "part identity mismatch: oracle-fixtures.json.gz.part001"
+    },
+    {
+      "case": "reversed-part-order",
+      "result": "REJECTED",
+      "reason": "part order/name"
+    },
+    {
+      "case": "duplicate-part-entry",
+      "result": "REJECTED",
+      "reason": "part order/name"
+    },
+    {
+      "case": "extra-part",
+      "result": "REJECTED",
+      "reason": "exact transport path set"
+    },
+    {
+      "case": "missing-descriptor",
+      "result": "REJECTED",
+      "reason": "parts require their descriptor"
+    },
+    {
+      "case": "changed-packed-sha",
+      "result": "REJECTED",
+      "reason": "descriptor differs from original freeze: packed_sha256"
+    },
+    {
+      "case": "changed-decoded-sha",
+      "result": "REJECTED",
+      "reason": "descriptor differs from original freeze: decoded_sha256"
+    },
+    {
+      "case": "unsafe-part-name",
+      "result": "REJECTED",
+      "reason": "part order/name"
+    },
+    {
+      "case": "ambiguous-monolith",
+      "result": "REJECTED",
+      "reason": "ambiguous monolith and segmented transport"
+    }
+  ],
+  "original_gs_executed_or_emulated": false,
+  "sdk_used": false
+}

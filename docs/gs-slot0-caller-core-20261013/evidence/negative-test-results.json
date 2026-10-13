@@ -1,0 +1,556 @@
+{
+  "result": "PASS",
+  "semantic_mutations": 56,
+  "missing_fixtures": 2,
+  "empty_fixtures": 2,
+  "truncated_fixtures": 2,
+  "all_mutants_compiled": true,
+  "restored_sha256": {
+    "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+    "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+    "server/GS/CacheReset/Recovered_CheckerDataReset.cs": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+  },
+  "final_test": "PASS slot0 caller: 1093 frozen single-run cases, 1115 caller invocations, 57587 raw reads, 15 NEW guards, 348237 assertions; full448B and exact raw-read/state trace compared.",
+  "results": [
+    {
+      "name": "null-npc-missing-return",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: null_npc_no_read: caller failed",
+      "mutated_sha256": "b3702d9a6524b50c46e064d801df06ec2a2da3a35809e7c177925684eda2b0f8"
+    },
+    {
+      "name": "null-owner-eager-return",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: safe_prefix_outer_nonplayer: unconsumed expected raw reads",
+      "mutated_sha256": "e0bf8c0798f0e02b6ee87f8a9e341f05b6d1245ed8c3edaf9ff09ef9be9c2316"
+    },
+    {
+      "name": "null-owner-missing-new-guard",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: NEW owner lazy guard: expected InvalidOperationException, got ",
+      "mutated_sha256": "c1216f1bc48f585483d1f666bc4b7988832bd36f22c7c2751d29464b39f91ef8"
+    },
+    {
+      "name": "inner-flag-read-omitted",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: clean_count_0: caller failed",
+      "mutated_sha256": "441b27ec869ee0e65f003e38a4e0d1911e0b822d0befcc7b0a9330b37ddd7357"
+    },
+    {
+      "name": "owner-from-checker-cache",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: NEW owner lazy guard: expected InvalidOperationException, got ",
+      "mutated_sha256": "653e822141b3f5851f946061039447298f9e2840d749acc6da1f463d7bf68fa4"
+    },
+    {
+      "name": "negative-owner-index-before-global-load",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: safe_prefix_negative_index: caller failed",
+      "mutated_sha256": "0aa69c5a8a8e508c1caf4e551cebf281629b63d4b57e9ff226fd674f5e9bebc0"
+    },
+    {
+      "name": "lookup-rejects-zero",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: vip_positive_then_zero_index_is_lookup_zero: caller failed",
+      "mutated_sha256": "c6d39c59d61853fe040a97fa13a43587f40296dd5d0b766fbf56575c09299bcd"
+    },
+    {
+      "name": "unsigned-manager-length",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: safe_prefix_negative_length: caller failed",
+      "mutated_sha256": "8e126291d940372e83de47f45a9f7a2f934becfd3ddef4975b144dff11448a31"
+    },
+    {
+      "name": "eager-full-capacity-return",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: clean_count_5: unconsumed expected raw reads",
+      "mutated_sha256": "ea67cbe81aa4bf972ef1f1444b4c667be5371820cfaeddd7bead12dcd7d931b0"
+    },
+    {
+      "name": "erase-success-prefix-on-refusal",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_dirty_count_0: final complete 448-byte checker mismatch",
+      "mutated_sha256": "a9f484ab5f7ed0d619de2e4a2c4788e066fa90256551b9794ac77ad791c39e8d"
+    },
+    {
+      "name": "flags-snapshot13",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: clean_count_0: caller failed",
+      "mutated_sha256": "cf482d257f0bd58ada09021cab5705ca6892b2a3a0f94c374c44e92c626e4cb1"
+    },
+    {
+      "name": "flag-byte-truthy",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: flag_special_2_0: caller failed",
+      "mutated_sha256": "537ac3002df611bd025e495b7fb02bbb659046dfd9c55a689331fdb7f9522ff0"
+    },
+    {
+      "name": "flag-dword-positive-only",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: flag_special_0_ffffffff: caller failed",
+      "mutated_sha256": "9b37446c9ed7d8d489373111d3d552f91275784a941c2b239d239adb9743d58c"
+    },
+    {
+      "name": "missing-flags-global-load",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: clean_count_0: caller failed",
+      "mutated_sha256": "2cfd03ea47af2136cb06f4722a20040742db3e200144515a7c7f7b7ef418769e"
+    },
+    {
+      "name": "unsigned-byte-source",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: signed_bytes_00_80: caller failed",
+      "mutated_sha256": "7f78f8fc4fb959dff95b10e9e2f8aa78d16488a7a83504bcd973d80a9193fd41"
+    },
+    {
+      "name": "unsigned-cache-compare",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: word_compare_1_8000: caller failed",
+      "mutated_sha256": "9789f9c6688cb16b8e96643573b3f1c4d036ddc1bdaacb980acb72b479e76009"
+    },
+    {
+      "name": "truncate-all-full32-comparisons",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: attr_2d_00010000: caller failed",
+      "mutated_sha256": "c42d4ab23e22bcb7e518f1122cdae6cb7c9b4887b9dd313e9be9ba50dda4e8ad"
+    },
+    {
+      "name": "vip-full32-comparison",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: vip_value_16_00010000: caller failed",
+      "mutated_sha256": "ee11f76d9b4e7ccaf28f721d018d65b5e2e8d9f706c3fe961c5109fccbb3118e"
+    },
+    {
+      "name": "pack-compress-shift8",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: attr_17d_00010000: caller failed",
+      "mutated_sha256": "743e71d236ab771b901ef343eeb69f4ecdd916d1f3c9500eb7bd9d3538635f02"
+    },
+    {
+      "name": "reverse-source-cache-index0",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_0: caller failed",
+      "mutated_sha256": "58f3393bd213aeaa6bb776cf8b3ed911533cc473fadffcb4ff5287d9a40e7bee"
+    },
+    {
+      "name": "reverse-source-cache-index1",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_1_count_0: caller failed",
+      "mutated_sha256": "ab7a4e26e079f3adb194a2a722850de8c1e140825dcf8a01336d9ff4636d40dd"
+    },
+    {
+      "name": "reverse-source-cache-index3",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_3_count_0: caller failed",
+      "mutated_sha256": "1b65a8b8f7c3c753505c09751ea0adf282f21282c613c0ea3c07a06061951c04"
+    },
+    {
+      "name": "reverse-source-cache-index2",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_2_count_0: caller failed",
+      "mutated_sha256": "1026e5944ce295c44026cb29c4c6272a381cbcde88931a0d1a0e455fdd3bc63a"
+    },
+    {
+      "name": "reverse-source-cache-index4",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_4: caller failed",
+      "mutated_sha256": "bbd50a48d40c9a7af3ae32d0b0cff822def79b702d4e0e1cd6332233c7e2883b"
+    },
+    {
+      "name": "reverse-source-cache-index5",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_5_count_0: caller failed",
+      "mutated_sha256": "e4f584bcc2b22c6b5d6f0ea8db8c9fe0b4de6f79c748bcc2be9f656400465b8d"
+    },
+    {
+      "name": "reverse-source-cache-index6",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_6_count_0: caller failed",
+      "mutated_sha256": "db8650fcd8c6f07c3bcd1d00602d0d53c41219f051e6efc80e702ca7cf021f99"
+    },
+    {
+      "name": "reverse-source-cache-index8",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_8_count_0: caller failed",
+      "mutated_sha256": "7219b10d71273309deeef80192d6278af4f8f9c7063981e34d34ccf1916ab687"
+    },
+    {
+      "name": "reverse-source-cache-index7",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_7_count_0: caller failed",
+      "mutated_sha256": "b258e0f32523f0fce04fb8eee37237699319f1399305d13c296fd6f788b60b9e"
+    },
+    {
+      "name": "reverse-source-cache-index9",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_9_count_0: caller failed",
+      "mutated_sha256": "e3c5d3155b7a044a529dd284abf41a337ba5bdac810c3107ae664e6223323d15"
+    },
+    {
+      "name": "reverse-source-cache-index10",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_10_count_0: caller failed",
+      "mutated_sha256": "0ce40f21b67fa337051582f02d71c11d37c93a2f8619c4d4f74197b6875fbf3e"
+    },
+    {
+      "name": "reverse-source-cache-index11",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_11_count_0: caller failed",
+      "mutated_sha256": "e78d1d9d97612b153477e243c91ece55f07bbadcdfbbaeef84a3668812bf2f8e"
+    },
+    {
+      "name": "reverse-source-cache-index12",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_12: caller failed",
+      "mutated_sha256": "78fdd08440ea716c37f9df8b9f3a295e018a5b7bb62578b61adedec638cd8af5"
+    },
+    {
+      "name": "reverse-source-cache-index13",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_13_count_0: caller failed",
+      "mutated_sha256": "38cbbbfb34e92b766c0b02d1fe85d8c761f9b19d2c2922f0899e5aa6b9ebcb68"
+    },
+    {
+      "name": "reverse-source-cache-index14",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_14_count_0: caller failed",
+      "mutated_sha256": "da791eed582644f5d3d3e9f78c215e71cace44b9afd0697afcdc261783962901"
+    },
+    {
+      "name": "reverse-source-cache-index15",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_15_count_0: caller failed",
+      "mutated_sha256": "e383da02963704bcf332211110d089c012a00fdfe5ff3054c62f08ab094024da"
+    },
+    {
+      "name": "reverse-source-cache-index16",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_16: caller failed",
+      "mutated_sha256": "fe8684519bfdf14f2e7d8965f0866cd7257539f21ba941525024b4cca08c500e"
+    },
+    {
+      "name": "reverse-source-cache-index17",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: probe_cache_order_17: final complete 448-byte checker mismatch",
+      "mutated_sha256": "26f6baed3f8fbea4ddbf402848da30a6bd627e0a5b48a58febfbfd1223097447"
+    },
+    {
+      "name": "omit-reread-index8",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_dirty_8_count_0: caller failed",
+      "mutated_sha256": "0120117b3cf52c2337010d1617d6734029fc8d9f6cf3e66547419bd9003a3383"
+    },
+    {
+      "name": "recompare-reread-index8",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: reread_8_c0_1_0: unconsumed expected raw reads",
+      "mutated_sha256": "4e99b5ec4212f29e53c7b011afc7e7df9b66624c391e43b8066a6ae16f956fc7"
+    },
+    {
+      "name": "omit-reread-index9",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_dirty_9_count_0: caller failed",
+      "mutated_sha256": "0dd2cd8442a99bdce4fdb67fd78d59c2af958607b5cf722f091f3bac489a3eed"
+    },
+    {
+      "name": "recompare-reread-index9",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: reread_9_c0_1_0: unconsumed expected raw reads",
+      "mutated_sha256": "f7d8419675a7e55eeadd19b8af3dab872a544ab24e4515fe83bac1d084482e11"
+    },
+    {
+      "name": "omit-reread-index10",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_dirty_10_count_0: caller failed",
+      "mutated_sha256": "9e41090538e67b37329b12598bcfa7054592a52b8806e3ac51795bfa9664cab2"
+    },
+    {
+      "name": "recompare-reread-index10",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: reread_10_c0_1_0: unconsumed expected raw reads",
+      "mutated_sha256": "fa34645645b41936b9b2a9137bde3f710caec40db27d2d2e5f0470c3454c1671"
+    },
+    {
+      "name": "omit-reread-index13",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_dirty_13_count_0: caller failed",
+      "mutated_sha256": "bcfee5e8cc990f527c63c5d83e690b58bd114085782f076991064a1839d78f22"
+    },
+    {
+      "name": "recompare-reread-index13",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: reread_13_c0_1_0: unconsumed expected raw reads",
+      "mutated_sha256": "744cc26ec861d603b55a5f16ae4fd7b64bce76cbe8dab1a78b6fc99698e91dbf"
+    },
+    {
+      "name": "extra-reread-index1",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_dirty_1_count_0: caller failed",
+      "mutated_sha256": "0145f437d29c91413d473a6acac9ef3856728e57d32d7a5938846bcdc0279127"
+    },
+    {
+      "name": "shift-add-to-or",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: random_raw_tapes_0: caller failed",
+      "mutated_sha256": "bc632ccb3337d5f92d669554eb0a25c7a3d5901efd855b486629704f2bf8f56e"
+    },
+    {
+      "name": "vip-pointer-snapshot",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: clean_count_0: caller failed",
+      "mutated_sha256": "e241e494085386fb3311cea533054b7dcd09d63802c5a6308187f74826b58c3f"
+    },
+    {
+      "name": "vip-index-snapshot",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: clean_count_0: caller failed",
+      "mutated_sha256": "026644d685acdbaa44dd6a9ba6f4bacc992612c15ec22e247426a53591334752"
+    },
+    {
+      "name": "vip-use-owner-as-npc",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: clean_count_0: caller failed",
+      "mutated_sha256": "553fd12a9b8f158ce00010c9b53e2ec84fdf209a1b7507bfbb4ec57d7889bcd6"
+    },
+    {
+      "name": "vip-index-second-positive-guard",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: vip_positive_then_zero_index_is_lookup_zero: caller failed",
+      "mutated_sha256": "33936bd95989d523731de6f1e2907ee6ef5a5524ff86f6b09a59f0946c833ef8"
+    },
+    {
+      "name": "vip-missing-new-null-guard",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: NEW unstable VIP null guard: expected InvalidOperationException, got ",
+      "mutated_sha256": "d1acc89f7eb42f1779776a672d0c686b48f3e27a4518cc15cfde8cd57c7e16ec"
+    },
+    {
+      "name": "scalar-rejects-count4",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: all_dirty_count_0: unconsumed expected raw reads",
+      "mutated_sha256": "b6a9e9a9eb22e37e1ff363227ffdc81c9812cc1d96fda995ee31052ba9f8557b"
+    },
+    {
+      "name": "table-index2-3-swapped",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: only_dirty_3_count_0: caller failed",
+      "mutated_sha256": "06a445d242291c48ae2cd2760d5f2f56ae8eb8dbdd50539b871af7a30710849a"
+    },
+    {
+      "name": "full-reset-broadcast-not-cleared",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: full_reset_zero_sources_no_forced_fullsend/full_reset_recovered_state_writes: complete reset/drain result",
+      "mutated_sha256": "0d33e9897dc2befa718c21bcac8f18765c55abd8b279079802dc448cda8c6e2c"
+    },
+    {
+      "name": "partial-reset-clears-all-broadcast",
+      "kind": "compiled-semantic-mutation",
+      "target": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "build_exit": 0,
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: partial_reset_only_three_broadcast_caches_retains_count_pairs/partial_reset_recovered_state_writes: complete reset/drain result",
+      "mutated_sha256": "db53f72cd166c678ea83ed3c72a0bae8efa7b895f7e142d3177b139ecb769768"
+    },
+    {
+      "name": "missing-oracle-fixtures.json.gz",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot0-caller-core-candidate-20261013/logs/negative-tests/bad-oracle-fixtures.json.gz/oracle-fixtures.json.gz'."
+    },
+    {
+      "name": "empty-oracle-fixtures.json.gz",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: oracle-fixtures.json.gz: frozen compressed identity mismatch"
+    },
+    {
+      "name": "truncated-oracle-fixtures.json.gz",
+      "kind": "truncated-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: oracle-fixtures.json.gz: frozen compressed identity mismatch"
+    },
+    {
+      "name": "missing-oracle-chains.json.gz",
+      "kind": "missing-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.IO.FileNotFoundException: Could not find file '/workspace/scratch/82170c2f696a/gs-slot0-caller-core-candidate-20261013/logs/negative-tests/bad-oracle-chains.json.gz/oracle-chains.json.gz'."
+    },
+    {
+      "name": "empty-oracle-chains.json.gz",
+      "kind": "empty-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: oracle-chains.json.gz: frozen compressed identity mismatch"
+    },
+    {
+      "name": "truncated-oracle-chains.json.gz",
+      "kind": "truncated-fixture",
+      "test_exit": -6,
+      "first_failure": "Unhandled exception. System.InvalidOperationException: oracle-chains.json.gz: frozen compressed identity mismatch"
+    }
+  ]
+}

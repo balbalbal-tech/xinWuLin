@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "single_run_cases": 1093,
+  "chains": 7,
+  "caller_invocations_verified": 1115,
+  "raw_source_read_events_verified": 57587,
+  "full_state_digests_verified": 1133,
+  "new_guard_cases_reported": 15,
+  "runner_assertions_reported": 348237,
+  "actual_json_sha256": "539b0e26219deea51d1e4f607379dda814aca56b1b003da6c962567c21dc42d2",
+  "production_assembly_sha256_reported": "9c3eb56446e848b8fb532d19cd0650f7c432191452c8522f3977f8b59dfd36d3",
+  "test_assembly_sha256_reported": "eb354fac38e41dd82c52c441c86a3dc6ae83ba854cba2c7bdb53f0b8a41231c1",
+  "gs_executed_or_emulated": false,
+  "reviewer_sdk_used": false,
+  "scope": "Independent immutable-fixture trace/state digest recomputation; reviewed C# runner compares complete448B bytes on every actual source read and final state before emitting these digests."
+}

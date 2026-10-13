@@ -1,0 +1,159 @@
+{
+  "result": "PASS",
+  "files": [
+    {
+      "file": "oracle-fixtures.json.gz",
+      "gzip_bytes": 1127158,
+      "gzip_sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+      "uncompressed_bytes": 59837410,
+      "uncompressed_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78",
+      "transport_parts": 2
+    },
+    {
+      "file": "oracle-chains.json.gz",
+      "gzip_bytes": 25007,
+      "gzip_sha256": "0d30fa4e3a6ad71b30356b2fc35899698a6bb27d1f15d2e372d7eab5c92b5f8f",
+      "uncompressed_bytes": 1285490,
+      "uncompressed_sha256": "538eb52d6f41458a16f62ed320826807cb826ea280085b227f233db54d686350",
+      "transport_parts": 1
+    }
+  ],
+  "decoded_json_written": false,
+  "production_and_test_csharp_changed": false
+}
+START 2026-10-13T20:51:12Z
+8.0.425
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /tmp/jianxia-network-repack/slot0/repository/tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj --configfile /tmp/jianxia-network-repack/slot0/repository/docs/gs-slot0-caller-core-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /tmp/jianxia-network-repack/slot0/repository/server/GS/CacheReset/GsFoundation.CacheReset.csproj (in 100 ms).
+  Restored /tmp/jianxia-network-repack/slot0/repository/tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj (in 35 ms).
+  Restored /tmp/jianxia-network-repack/slot0/repository/server/GS/Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj (in 1 ms).
+  Restored /tmp/jianxia-network-repack/slot0/repository/server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj (in 0.9 ms).
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /tmp/jianxia-network-repack/slot0/repository/tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.IndexedAttributeHelpers -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/indexed-attribute-helpers/bin/module/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll
+  GsFoundation.Slot0AttributeCaller -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/slot0-caller/bin/module/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll
+  GsFoundation.CacheReset -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/cache-reset/bin/module/Release/net8.0/GsFoundation.CacheReset.dll
+  GsSlot0AttributeCaller -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/slot0-caller/bin/tests/Release/net8.0/GsSlot0AttributeCaller.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.01
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /tmp/jianxia-network-repack/slot0/repository/tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj --configuration Release --no-build --no-restore
+PASS slot0 caller: 1093 frozen single-run cases, 1115 caller invocations, 57587 raw reads, 15 NEW guards, 348237 assertions; full448B and exact raw-read/state trace compared.
++ set +x
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /tmp/jianxia-network-repack/slot0/repository/tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj --configfile /tmp/jianxia-network-repack/slot0/repository/docs/gs-slot0-caller-core-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /tmp/jianxia-network-repack/slot0/repository/tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj (in 113 ms).
+  Restored /tmp/jianxia-network-repack/slot0/repository/server/GS/AttributePackets/GsFoundation.AttributePackets.csproj (in 3 ms).
+  Restored /tmp/jianxia-network-repack/slot0/repository/server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj (in 1 ms).
+  2 of 5 projects are up-to-date for restore.
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /tmp/jianxia-network-repack/slot0/repository/tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.IndexedAttributeHelpers -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/indexed-attribute-helpers/bin/module/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll
+  GsFoundation.CacheReset -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/cache-reset/bin/module/Release/net8.0/GsFoundation.CacheReset.dll
+  GsFoundation.AttributePackets -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/attribute-packets/bin/module/Release/net8.0/GsFoundation.AttributePackets.dll
+  GsFoundation.ScalarPairAttributeHelpers -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/scalar-pair-helpers/bin/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll
+  GsIndexedAttributeHelpers -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/indexed-attribute-helpers/bin/tests/Release/net8.0/GsIndexedAttributeHelpers.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.25
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /tmp/jianxia-network-repack/slot0/repository/tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj --configuration Release --no-build --no-restore
+PASS all 29 ELF-derived mappings x counts0..5 x value bit patterns x sentinel rotations
+PASS full WORD selector domain, high WORD non-aliases and wrapped signed32 boundaries
+PASS all eighteen broadcast indices in caller order, table order and cache order
+PASS no dedup; all five slots; slot9 index10 aliases broadcast0 exactly
+PASS NEW view/count/index guards: every corrupt byte count and state preservation
+PASS independent literal ordinary/cached18 0x34 goldens and source-state preservation
+PASS unmodified three-pair/scalar/reset cores composed with indexed view
+PASS 7 groups; 76,559,389 assertions. GS was not executed. No Host/client/scheduler/network integration.
++ set +x
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /tmp/jianxia-network-repack/slot0/repository/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj --configfile /tmp/jianxia-network-repack/slot0/repository/docs/gs-slot0-caller-core-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /tmp/jianxia-network-repack/slot0/repository/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj (in 96 ms).
+  2 of 3 projects are up-to-date for restore.
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /tmp/jianxia-network-repack/slot0/repository/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.AttributePackets -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/attribute-packets/bin/module/Release/net8.0/GsFoundation.AttributePackets.dll
+  GsFoundation.ScalarPairAttributeHelpers -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/scalar-pair-helpers/bin/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll
+  GsScalarPairAttributeHelpers -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/scalar-pair-helpers/bin/tests/Release/net8.0/GsScalarPairAttributeHelpers.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.43
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /tmp/jianxia-network-repack/slot0/repository/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj --configuration Release --no-build --no-restore
+PASS independent 59-row oracle schema and six family totals
+PASS 59 literal cache/pair goldens x all count0..5, complete guarded state
+PASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits
+PASS each case: exhaustive low16 and high16 value subdomains
+PASS six helpers: every low-WORD selector x all count0..5
+PASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes
+PASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens
+PASS same-value append, scalar overflow boundary, double spare boundary
+PASS old/new 0x0f helpers remain distinct; pure encoder composition
+PASS NEW corrupt count and storage lengths preserve full state
+PASS NEW all pairwise alias guards preserve shared storage
+PASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration.
++ set +x
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /tmp/jianxia-network-repack/slot0/repository/tests/GsAttributePackets/GsAttributePackets.csproj --configfile /tmp/jianxia-network-repack/slot0/repository/docs/gs-slot0-caller-core-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /tmp/jianxia-network-repack/slot0/repository/tests/GsAttributePackets/GsAttributePackets.csproj (in 223 ms).
+  1 of 2 projects are up-to-date for restore.
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /tmp/jianxia-network-repack/slot0/repository/tests/GsAttributePackets/GsAttributePackets.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.AttributePackets -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/attribute-packets/bin/module/Release/net8.0/GsFoundation.AttributePackets.dll
+  GsAttributePackets -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/attribute-packets/bin/tests/Release/net8.0/GsAttributePackets.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.01
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /tmp/jianxia-network-repack/slot0/repository/tests/GsAttributePackets/GsAttributePackets.csproj --configuration Release --no-build --no-restore
+PASS literal ordinary N=1..5 goldens and immutable input
+PASS ordinary N=0 and N=6..19 safely unsupported
+PASS raw NPC ID bit patterns remain exact
+PASS capacity 0..5, original strict spare boundary, full-state failure preservation
+PASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors
+PASS raw64 split edge vectors
+PASS high16-only cache change updates full64 and repeats same low48
+PASS direct helper does not deduplicate equal cache
+PASS second append capacity rejection preserves successful first state
+PASS helper to application-message literal golden
+PASS fixed eighteen cache index order literal 81-byte golden
+PASS old and initial-zero cache copied without reading live values
+PASS full18 exact input domain and immutable cache
+PASS NEW corrupt count/storage guards preserve all supplied state
+PASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed.
++ set +x
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet restore /tmp/jianxia-network-repack/slot0/repository/tests/GsCacheReset/GsCacheReset.csproj --configfile /tmp/jianxia-network-repack/slot0/repository/docs/gs-slot0-caller-core-20261013/offline.NuGet.Config --disable-parallel -p:NuGetAudit=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  Determining projects to restore...
+  Restored /tmp/jianxia-network-repack/slot0/repository/tests/GsCacheReset/GsCacheReset.csproj (in 116 ms).
+  3 of 4 projects are up-to-date for restore.
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet build /tmp/jianxia-network-repack/slot0/repository/tests/GsCacheReset/GsCacheReset.csproj --configuration Release --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -p:MSBuildEnableWorkloadResolver=false -m:1
+  GsFoundation.CacheReset -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/cache-reset/bin/module/Release/net8.0/GsFoundation.CacheReset.dll
+  GsFoundation.AttributePackets -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/attribute-packets/bin/module/Release/net8.0/GsFoundation.AttributePackets.dll
+  GsFoundation.ScalarPairAttributeHelpers -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/scalar-pair-helpers/bin/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll
+  GsCacheReset -> /tmp/jianxia-network-repack/slot0/repository/runtime/gs-foundation/cache-reset/bin/tests/Release/net8.0/GsCacheReset.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.61
++ /workspace/scratch/82170c2f696a/recovered-toolchain-20261012/dotnet-8.0.425/dotnet run --project /tmp/jianxia-network-repack/slot0/repository/tests/GsCacheReset/GsCacheReset.csproj --configuration Release --no-build --no-restore
+PASS normal full reset: every byte, all slots/counts, 255 nonzero sentinel rotations
+PASS partial reset: 31 distinct stores / 84 bytes, every preserved byte
+PASS fresh data initializer: exact data subset, no method table
+PASS repeated full/partial reset and rebinding
+PASS opaque vector words: finish=begin, begin/capacity retained
+PASS NEW length guards: no mutation on every rejected length
+PASS all 59 scalar cases then partial/full reset
+PASS three-pair, scalar, reset and 0x34 encoding sequences
+PASS 8 groups; 17,588,317 assertions. GS was not executed. No native/Host/client integration.
++ set +x
+PASS: ten asset files; empty sources; package count 0; installed net8 BCL only
+END 2026-10-13T20:52:01Z

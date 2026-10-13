@@ -1,0 +1,154 @@
+{
+  "result": "PASS",
+  "scope": "Full18 GS slot0 isolated managed caller; raw source loads and complete checker states match independently frozen mathematical source specification. NEW managed guards explicit. No original GS execution/emulation, Host/producer/lifecycle/transport mapping, NEW32/36 changes or Git/Library upload.",
+  "sdk_version": "8.0.425",
+  "sources": {},
+  "packages": 0,
+  "offline_asset_files": 10,
+  "build_projects": 5,
+  "warnings": 0,
+  "errors": 0,
+  "single_run_cases": 1093,
+  "normal_single_run_cases": 1058,
+  "instrumentation_only_cases": 35,
+  "chains": 7,
+  "chain_steps": 40,
+  "chain_caller_invocations": 22,
+  "fixture_caller_invocations": 1115,
+  "normal_fixture_caller_invocations": 1080,
+  "managed_boundary_cases": 15,
+  "total_caller_invocations_including_boundary_cases": 1130,
+  "actual_raw_port_reads": 57587,
+  "caller_assertions": 348237,
+  "compiled_semantic_mutations_rejected": 56,
+  "missing_fixture_rejections": 2,
+  "empty_fixture_rejections": 2,
+  "truncated_fixture_rejections": 2,
+  "source_sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+  "source_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "main_fixture_gzip_sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+  "main_fixture_raw_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78",
+  "regression_summaries": [
+    "PASS slot0 caller: 1093 frozen single-run cases, 1115 caller invocations, 57587 raw reads, 15 NEW guards, 348237 assertions; full448B and exact raw-read/state trace compared.",
+    "PASS all 29 ELF-derived mappings x counts0..5 x value bit patterns x sentinel rotations",
+    "PASS full WORD selector domain, high WORD non-aliases and wrapped signed32 boundaries",
+    "PASS all eighteen broadcast indices in caller order, table order and cache order",
+    "PASS no dedup; all five slots; slot9 index10 aliases broadcast0 exactly",
+    "PASS NEW view/count/index guards: every corrupt byte count and state preservation",
+    "PASS independent literal ordinary/cached18 0x34 goldens and source-state preservation",
+    "PASS unmodified three-pair/scalar/reset cores composed with indexed view",
+    "PASS 7 groups; 76,559,389 assertions. GS was not executed. No Host/client/scheduler/network integration.",
+    "PASS independent 59-row oracle schema and six family totals",
+    "PASS 59 literal cache/pair goldens x all count0..5, complete guarded state",
+    "PASS all cases/counts: edges, all32 one-hot/complements, deterministic random bits",
+    "PASS each case: exhaustive low16 and high16 value subdomains",
+    "PASS six helpers: every low-WORD selector x all count0..5",
+    "PASS all valid low-WORD selectors x every nonzero high-WORD; DWORD extremes",
+    "PASS explicit signext64, splitBYTE, inverse type1d/1c and strict boundary goldens",
+    "PASS same-value append, scalar overflow boundary, double spare boundary",
+    "PASS old/new 0x0f helpers remain distinct; pure encoder composition",
+    "PASS NEW corrupt count and storage lengths preserve full state",
+    "PASS NEW all pairwise alias guards preserve shared storage",
+    "PASS 11 groups; 14079507 helper calls; 50094729 assertions. Managed pure core only; no GS execution or production integration.",
+    "PASS literal ordinary N=1..5 goldens and immutable input",
+    "PASS ordinary N=0 and N=6..19 safely unsupported",
+    "PASS raw NPC ID bit patterns remain exact",
+    "PASS capacity 0..5, original strict spare boundary, full-state failure preservation",
+    "PASS full DWORD selector equality; exhaustive low WORD plus high-bit selectors",
+    "PASS raw64 split edge vectors",
+    "PASS high16-only cache change updates full64 and repeats same low48",
+    "PASS direct helper does not deduplicate equal cache",
+    "PASS second append capacity rejection preserves successful first state",
+    "PASS helper to application-message literal golden",
+    "PASS fixed eighteen cache index order literal 81-byte golden",
+    "PASS old and initial-zero cache copied without reading live values",
+    "PASS full18 exact input domain and immutable cache",
+    "PASS NEW corrupt count/storage guards preserve all supplied state",
+    "PASS 14 groups; 1179894 assertions. Managed pure-core tests only; GS was not executed.",
+    "PASS normal full reset: every byte, all slots/counts, 255 nonzero sentinel rotations",
+    "PASS partial reset: 31 distinct stores / 84 bytes, every preserved byte",
+    "PASS fresh data initializer: exact data subset, no method table",
+    "PASS repeated full/partial reset and rebinding",
+    "PASS opaque vector words: finish=begin, begin/capacity retained",
+    "PASS NEW length guards: no mutation on every rejected length",
+    "PASS all 59 scalar cases then partial/full reset",
+    "PASS three-pair, scalar, reset and 0x34 encoding sequences",
+    "PASS 8 groups; 17,588,317 assertions. GS was not executed. No native/Host/client integration.",
+    "PASS: ten asset files; empty sources; package count 0; installed net8 BCL only"
+  ],
+  "formal_evidence": [
+    {
+      "path": "evidence/actual-slot0-results.json",
+      "bytes": 561928,
+      "sha256": "634b106a033da357b7547294e9a407245aa1bd63bb3a92e918dedf1cd220bfc4"
+    },
+    {
+      "path": "evidence/negative-test-results.json",
+      "bytes": 27535,
+      "sha256": "2497a22f922ba15f830501bde57b5ea1e6432416938c4b692f97d8297c0ea6e8"
+    },
+    {
+      "path": "evidence/offline-assets-audit.json",
+      "bytes": 3301,
+      "sha256": "d72167362a5a1105520b661f7774e66549937ecc3bebdf803d9cab8784a86c72"
+    },
+    {
+      "path": "evidence/source-static-verification.json",
+      "bytes": 264,
+      "sha256": "3dddaca19d2900dfa212343064057f04a71d652745d17ae217199052f904424b"
+    },
+    {
+      "path": "evidence/frozen-oracle-verification.json",
+      "bytes": 815,
+      "sha256": "d3446a6c475149052d92312ec53e69f032ff717f5f87767f6cd9244dfecd88b3"
+    }
+  ],
+  "independent_review": [
+    {
+      "path": "review/ACTUAL_COMPARISON.json",
+      "bytes": 832,
+      "sha256": "5113d16b955a4518ea4136d10ede9ccd26341193b3807eb5b65ad1564457280c"
+    },
+    {
+      "path": "review/FINAL_REVIEW_RESULT.json",
+      "bytes": 1898,
+      "sha256": "41ed05f2e05a1c6a5e0b38ce7e18bfb14fc33872b33e1996ff11a4fdc6cd3ff1"
+    },
+    {
+      "path": "review/PACKAGED_STATIC_RESULT.json",
+      "bytes": 264,
+      "sha256": "3dddaca19d2900dfa212343064057f04a71d652745d17ae217199052f904424b"
+    },
+    {
+      "path": "review/REVIEW.md",
+      "bytes": 5612,
+      "sha256": "af9adf4b2029147de5bd1cde04510981e453f49f2b1bfb77689d7089ee270c6c"
+    },
+    {
+      "path": "review/REVIEWED_INPUTS.json",
+      "bytes": 1239,
+      "sha256": "bc07b7e69339ac445168bfdcf5a1ccc1b5947652728776d89739258ddf0ba814"
+    },
+    {
+      "path": "review/REVIEW_MANIFEST.json",
+      "bytes": 1014,
+      "sha256": "2b7765065ceb6b8897ddf8f9edd4f737aa033c76859bfdc5b9ae9c65eda6566f"
+    },
+    {
+      "path": "review/verify_actual.py",
+      "bytes": 3734,
+      "sha256": "3312ce533441df6ae8a04215e23e9370d8f24e902e1f09fcb34a4e686e863dc1"
+    },
+    {
+      "path": "review/verify_final_logs.py",
+      "bytes": 3704,
+      "sha256": "2908306a403fe9fc7a547922095726167aee383641a624be86d825045dd63772"
+    }
+  ],
+  "raw_baseline_log": {
+    "path": "logs/build-and-test-01.log",
+    "bytes": 15787,
+    "sha256": "7767ee7a0fb4bf1742e8dbaf46f2ac1c573e8aa66a14d827cf39a80556c403a9"
+  },
+  "raw_variant_logs": "candidate/logs/negative-tests only; excluded from formal payload"
+}

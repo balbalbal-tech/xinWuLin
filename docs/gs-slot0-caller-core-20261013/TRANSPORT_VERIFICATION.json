@@ -1,0 +1,137 @@
+{
+  "result": "PASS",
+  "python_checks": "PASS",
+  "sdk_revalidation": "PASS",
+  "scope": "Lossless transport repackage; production/test C#/csproj and independent decoded oracles unchanged. Fresh same-repository portable and disposable semantic-mutation executions. Original evidence remains historical. No GS execution/emulation.",
+  "original_manifest_sha256": "4e104946c3b369aa8b39300644c85b39ecb177e249e5b6392bc40c540c59a2cc",
+  "original_formal_files": 64,
+  "original_formal_bytes": 2071823,
+  "canonical_fixtures": [
+    {
+      "file": "oracle-fixtures.json.gz",
+      "gzip_bytes": 1127158,
+      "gzip_sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+      "uncompressed_bytes": 59837410,
+      "uncompressed_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78",
+      "transport_parts": 2
+    },
+    {
+      "file": "oracle-chains.json.gz",
+      "gzip_bytes": 25007,
+      "gzip_sha256": "0d30fa4e3a6ad71b30356b2fc35899698a6bb27d1f15d2e372d7eab5c92b5f8f",
+      "uncompressed_bytes": 1285490,
+      "uncompressed_sha256": "538eb52d6f41458a16f62ed320826807cb826ea280085b227f233db54d686350",
+      "transport_parts": 1
+    }
+  ],
+  "additional_transport_fail_closed_cases": 16,
+  "sdk_version": "8.0.425",
+  "same_repository_portable_builds": 5,
+  "warnings": 0,
+  "errors": 0,
+  "offline_assets": 10,
+  "package_sources": {},
+  "packages": 0,
+  "caller_invocations": 1115,
+  "raw_reads": 57587,
+  "caller_assertions": 348237,
+  "compiled_semantic_mutants": 56,
+  "original_bad_fixture_cases": 6,
+  "final_restored_caller_pass": true,
+  "old_regression_assertions": {
+    "Indexed": 76559389,
+    "ScalarPair": 50094729,
+    "AttributePackets": 1179894,
+    "CacheReset": 17588317
+  },
+  "unchanged_production_test_project_files": [
+    {
+      "path": "server/GS/Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+      "bytes": 889,
+      "sha256": "393705348efba894cbad8200cd5b906d25802b00079d04e1e03aaa1eb0ac8a5b"
+    },
+    {
+      "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "bytes": 15910,
+      "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/ChainTests.cs",
+      "bytes": 3314,
+      "sha256": "1917e2f8c6c44a2eb9a02f44e378eaed2c67076f7d309ce551c43bd5a414b5a4"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+      "bytes": 496,
+      "sha256": "23a7d0dcc2721b31eff6848fa5655ce03de464789bb4403f55083dbad388ce2f"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj",
+      "bytes": 977,
+      "sha256": "e2250e0e9097fe5625c376eec71ba48744f2b0b6ac733622dc02ab75fdd01b68"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+      "bytes": 7450,
+      "sha256": "64de497bc0b685116db61fff8b84639afda4b44634929df332d50aefa118e67c"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/Program.cs",
+      "bytes": 9780,
+      "sha256": "3b3fc84a787e3a309b1e4d107dc4511154909c70b5f8c5cd4df69fc261bc6322"
+    }
+  ],
+  "unchanged_old_dependency_files": 21,
+  "actual_result_transport": {
+    "file": "evidence/repacked-actual-slot0-results.json.gz",
+    "gzip_bytes": 111184,
+    "gzip_sha256": "b15835328d76a9c74beeb774e7fdc37eeb12bef9670e24b337d51cc6f9caa015",
+    "decoded_bytes": 561928,
+    "decoded_sha256": "539b0e26219deea51d1e4f607379dda814aca56b1b003da6c962567c21dc42d2"
+  },
+  "evidence": [
+    {
+      "path": "evidence/repacked-actual-comparison.json",
+      "bytes": 832,
+      "sha256": "974f597fbd8ba2b379c1fec8b31f24d18c7a6d8307fcb92d5cfa74ee58089426"
+    },
+    {
+      "path": "evidence/repacked-actual-slot0-results.json.gz",
+      "bytes": 111184,
+      "sha256": "b15835328d76a9c74beeb774e7fdc37eeb12bef9670e24b337d51cc6f9caa015"
+    },
+    {
+      "path": "evidence/repacked-negative-test-results.json",
+      "bytes": 27459,
+      "sha256": "f3f6240b213e1bb6461535042d41b529acf2b02dfba3c12c55a4e67d9636f8f0"
+    },
+    {
+      "path": "evidence/repacked-offline-assets-audit.json",
+      "bytes": 3301,
+      "sha256": "af348dcd3aee2ba56acb0d718022b58eba09e62082fbbbc61240ef292052948d"
+    },
+    {
+      "path": "evidence/repacked-oracle-verification.json",
+      "bytes": 815,
+      "sha256": "d3446a6c475149052d92312ec53e69f032ff717f5f87767f6cd9244dfecd88b3"
+    },
+    {
+      "path": "evidence/repacked-portable-build-and-test.log",
+      "bytes": 14462,
+      "sha256": "c49de9a973086eb2262a478af04dc9a7d8716fd03f86d9bdfdd7fcdba167d220"
+    },
+    {
+      "path": "evidence/repacked-sdk-inputs.json",
+      "bytes": 2179,
+      "sha256": "4a2c7c534de7347b9a5138c0ec67bf2a931a378ab461b1f7dd6b3d9e3bb5f06f"
+    },
+    {
+      "path": "evidence/repacked-transport-fail-closed.json",
+      "bytes": 2948,
+      "sha256": "e995e5b7911f64692a8d654e857722aa469e185cb2b31d8537bf92d111ff684f"
+    }
+  ],
+  "test_logs_directory": "logs/negative-tests (local-only compiler/runtime logs)",
+  "original_gs_executed_or_emulated": false,
+  "csproj_status": "Both unchanged slot0 csproj files were actually restored/built and executed in the fresh same-repository portable run; negative staging was restored/built independently."
+}

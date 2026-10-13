@@ -1,0 +1,152 @@
+{
+  "scope": "21 old helper/reset/encoder production and test files reused byte-identically; not included as modified overlay code",
+  "files": [
+    {
+      "source": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/GsFoundation.AttributePackets.csproj",
+      "staged": "verification-tree/server/GS/AttributePackets/GsFoundation.AttributePackets.csproj",
+      "bytes": 849,
+      "sha256": "4653165d6bd1c6fbc4bd13de0ad0a4a73debd2b5abb5187437cadb8eded461a4",
+      "repository_path": "server/GS/AttributePackets/GsFoundation.AttributePackets.csproj"
+    },
+    {
+      "source": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "staged": "verification-tree/server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "bytes": 381,
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9",
+      "repository_path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs"
+    },
+    {
+      "source": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "staged": "verification-tree/server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee",
+      "repository_path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs"
+    },
+    {
+      "source": "gs-attribute-core-candidate-20261013/overlay/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "staged": "verification-tree/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "bytes": 2663,
+      "sha256": "679cfc5eac9df868935de38be1a194f5f60047a819de37d98d2773af54c18900",
+      "repository_path": "server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs"
+    },
+    {
+      "source": "gs-attribute-core-candidate-20261013/overlay/tests/GsAttributePackets/GsAttributePackets.csproj",
+      "staged": "verification-tree/tests/GsAttributePackets/GsAttributePackets.csproj",
+      "bytes": 886,
+      "sha256": "4ac5bfba6d089a9faf03ea87e9f5235f57572ee9bc5edf84528a17162a971649",
+      "repository_path": "tests/GsAttributePackets/GsAttributePackets.csproj"
+    },
+    {
+      "source": "gs-attribute-core-candidate-20261013/overlay/tests/GsAttributePackets/Program.cs",
+      "staged": "verification-tree/tests/GsAttributePackets/Program.cs",
+      "bytes": 13484,
+      "sha256": "60fb01766530386669d9c737053d74fd3cfbc40d806145ab6bbf8814f9f6676d",
+      "repository_path": "tests/GsAttributePackets/Program.cs"
+    },
+    {
+      "source": "gs-scalar-pair-core-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+      "staged": "verification-tree/server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+      "bytes": 973,
+      "sha256": "e9985638b02330b38c666137b4195997f158df1887b86b24688b895e0a29f1cf",
+      "repository_path": "server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj"
+    },
+    {
+      "source": "gs-scalar-pair-core-candidate-20261013/overlay/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "staged": "verification-tree/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "bytes": 9354,
+      "sha256": "ce7c0340bd2ea66307c73fc12a5f2dce14f8843578eb1e33b82ada38b88e7574",
+      "repository_path": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs"
+    },
+    {
+      "source": "gs-scalar-pair-core-candidate-20261013/overlay/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj",
+      "staged": "verification-tree/tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj",
+      "bytes": 982,
+      "sha256": "e4b55dff77778fae14d781e0b73b741b0b5faa802844a53ad8d9708aac193cb8",
+      "repository_path": "tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj"
+    },
+    {
+      "source": "gs-scalar-pair-core-candidate-20261013/overlay/tests/GsScalarPairAttributeHelpers/Program.cs",
+      "staged": "verification-tree/tests/GsScalarPairAttributeHelpers/Program.cs",
+      "bytes": 19455,
+      "sha256": "a44cfb610a975ebaf400909659b3760d55bf65366d6501384d680f340d7b7dc7",
+      "repository_path": "tests/GsScalarPairAttributeHelpers/Program.cs"
+    },
+    {
+      "source": "gs-scalar-pair-core-candidate-20261013/overlay/tests/GsScalarPairAttributeHelpers/oracle.tsv",
+      "staged": "verification-tree/tests/GsScalarPairAttributeHelpers/oracle.tsv",
+      "bytes": 12459,
+      "sha256": "13730d54a46e49d4c4fe36810c0f50b70fab5ea8f0dad61bb4e1543cf1e1f931",
+      "repository_path": "tests/GsScalarPairAttributeHelpers/oracle.tsv"
+    },
+    {
+      "source": "gs-indexed-attribute-core-candidate-20261013/overlay/server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj",
+      "staged": "verification-tree/server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj",
+      "bytes": 865,
+      "sha256": "3c409985e54c32310e57a375982e3b5ca0d32fab890d9a06621db70e9be3a727",
+      "repository_path": "server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj"
+    },
+    {
+      "source": "gs-indexed-attribute-core-candidate-20261013/overlay/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "staged": "verification-tree/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "bytes": 4756,
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+      "repository_path": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs"
+    },
+    {
+      "source": "gs-indexed-attribute-core-candidate-20261013/overlay/tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj",
+      "staged": "verification-tree/tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj",
+      "bytes": 1345,
+      "sha256": "bf650e71557ff0ced33ffbded47a32407617e7f0dcb384cad7bfa348fe8ec8db",
+      "repository_path": "tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj"
+    },
+    {
+      "source": "gs-indexed-attribute-core-candidate-20261013/overlay/tests/GsIndexedAttributeHelpers/Program.cs",
+      "staged": "verification-tree/tests/GsIndexedAttributeHelpers/Program.cs",
+      "bytes": 14491,
+      "sha256": "8d3a6fc2b49fc6a906f81760e503d22f98dea6963d5f03c34311a55ad871cdc4",
+      "repository_path": "tests/GsIndexedAttributeHelpers/Program.cs"
+    },
+    {
+      "source": "gs-indexed-attribute-core-candidate-20261013/overlay/tests/GsIndexedAttributeHelpers/goldens.tsv",
+      "staged": "verification-tree/tests/GsIndexedAttributeHelpers/goldens.tsv",
+      "bytes": 249,
+      "sha256": "744ac523682e695fde05b08aef648702b063df68b46ba02fd8e2bdb6be966816",
+      "repository_path": "tests/GsIndexedAttributeHelpers/goldens.tsv"
+    },
+    {
+      "source": "gs-indexed-attribute-core-candidate-20261013/overlay/tests/GsIndexedAttributeHelpers/oracle.tsv",
+      "staged": "verification-tree/tests/GsIndexedAttributeHelpers/oracle.tsv",
+      "bytes": 705,
+      "sha256": "5af96eb4020857b6d2c7b46caa0f253cc7766be677b418aa84abd3ad54ada209",
+      "repository_path": "tests/GsIndexedAttributeHelpers/oracle.tsv"
+    },
+    {
+      "source": "gs-cache-reset-core-candidate-20261013/overlay/server/GS/CacheReset/GsFoundation.CacheReset.csproj",
+      "staged": "verification-tree/server/GS/CacheReset/GsFoundation.CacheReset.csproj",
+      "bytes": 818,
+      "sha256": "99e5765823bdd74e156b8dcb7dfc76c53296487a4132b0d9598553010036bcc9",
+      "repository_path": "server/GS/CacheReset/GsFoundation.CacheReset.csproj"
+    },
+    {
+      "source": "gs-cache-reset-core-candidate-20261013/overlay/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "staged": "verification-tree/server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "bytes": 8828,
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c",
+      "repository_path": "server/GS/CacheReset/Recovered_CheckerDataReset.cs"
+    },
+    {
+      "source": "gs-cache-reset-core-candidate-20261013/overlay/tests/GsCacheReset/GsCacheReset.csproj",
+      "staged": "verification-tree/tests/GsCacheReset/GsCacheReset.csproj",
+      "bytes": 1053,
+      "sha256": "0f8baf0d5866b4b5d4737c20c7ca29bc3a4302ef5fb1abf1989b67edbb069cc8",
+      "repository_path": "tests/GsCacheReset/GsCacheReset.csproj"
+    },
+    {
+      "source": "gs-cache-reset-core-candidate-20261013/overlay/tests/GsCacheReset/Program.cs",
+      "staged": "verification-tree/tests/GsCacheReset/Program.cs",
+      "bytes": 15494,
+      "sha256": "9438be50d8b3f5cea30b3d9ca6faa5363e167e80731ac387f7c677d2bb138cf9",
+      "repository_path": "tests/GsCacheReset/Program.cs"
+    }
+  ]
+}

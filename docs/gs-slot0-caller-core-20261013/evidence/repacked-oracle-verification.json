@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "main_cases": 1093,
+  "chains": 7,
+  "chain_steps": 40,
+  "chain_caller_runs": 22,
+  "deterministic_regeneration": true,
+  "files": [
+    {
+      "file": "oracle-fixtures.json.gz",
+      "gzip_bytes": 1127158,
+      "gzip_sha256": "4fbcd245c1e65f5dbd8cf4b6c5bc0ecb5125bec8cd5350ddb5a079f0880f7ff2",
+      "uncompressed_bytes": 59837410,
+      "uncompressed_sha256": "b26015a13dccfa69733556d7148cf6e897b959c4540a8044271dfea34a6faa78"
+    },
+    {
+      "file": "oracle-chains.json.gz",
+      "gzip_bytes": 25007,
+      "gzip_sha256": "0d30fa4e3a6ad71b30356b2fc35899698a6bb27d1f15d2e372d7eab5c92b5f8f",
+      "uncompressed_bytes": 1285490,
+      "uncompressed_sha256": "538eb52d6f41458a16f62ed320826807cb826ea280085b227f233db54d686350"
+    }
+  ],
+  "original_gs_executed_or_emulated": false
+}
