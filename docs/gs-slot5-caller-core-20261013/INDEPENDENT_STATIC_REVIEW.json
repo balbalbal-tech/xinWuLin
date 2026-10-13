@@ -1,0 +1,145 @@
+{
+  "status": "STATIC_SOURCE_REVIEW_PASS_RUNTIME_PENDING",
+  "reviewed_at_utc": "2026-10-13T18:17:42.582314+00:00",
+  "oracle_frozen_before_candidate_read": true,
+  "source_contract": "gs-slot5-readiness-20261013/CONTRACT.json",
+  "oracle_manifest": "gs-slot5-readiness-20261013/oracle/FROZEN_ORACLE_MANIFEST.json",
+  "candidate": {
+    "path": "gs-slot5-caller-core-candidate-20261013/overlay/server/GS/Slot5AttributeCaller/Recovered_Slot5AttributeCaller.cs",
+    "bytes": 14004,
+    "sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45"
+  },
+  "stages": [
+    {
+      "order": 1,
+      "cache": "0x106",
+      "source_index": "0x92",
+      "selector": "0x42",
+      "source_read_count": 1
+    },
+    {
+      "order": 2,
+      "cache": "0x108",
+      "source_index": "0xa2",
+      "selector": "0x43",
+      "source_read_count": 1
+    },
+    {
+      "order": 3,
+      "cache": "0x10c",
+      "source_index": "0x3c",
+      "selector": "0x44",
+      "source_read_count": 1
+    },
+    {
+      "order": 4,
+      "cache": "0x114",
+      "source_index": null,
+      "selector": "0x47",
+      "source_read_count": "1 if equal / 2 if dirty"
+    },
+    {
+      "order": 5,
+      "cache": "0x110",
+      "source_index": "0x33",
+      "selector": "0x48",
+      "source_read_count": 1
+    },
+    {
+      "order": 6,
+      "cache": "0x118",
+      "source_index": "0x35",
+      "selector": "0x4a",
+      "source_read_count": 1
+    },
+    {
+      "order": 7,
+      "cache": "0x11a",
+      "source_index": "0x34",
+      "selector": "0x4b",
+      "source_read_count": 1
+    },
+    {
+      "order": 8,
+      "cache": "0x11c",
+      "source_index": "0xb4",
+      "selector": "0x4d",
+      "source_read_count": 1
+    },
+    {
+      "order": 9,
+      "cache": "0x11e",
+      "source_index": "0xb3",
+      "selector": "0x4e",
+      "source_read_count": 1
+    },
+    {
+      "order": 10,
+      "cache": "0x120",
+      "source_index": "0x1ca",
+      "selector": "0x82",
+      "source_read_count": 1
+    },
+    {
+      "order": 11,
+      "cache": "0x122",
+      "source_index": "0x1cd",
+      "selector": "0x83",
+      "source_read_count": 1
+    },
+    {
+      "order": 12,
+      "cache": "0x124",
+      "source_index": "0x1cb",
+      "selector": "0x84",
+      "source_read_count": 1
+    },
+    {
+      "order": 13,
+      "cache": "0x126",
+      "source_index": "0x1ce",
+      "selector": "0x85",
+      "source_read_count": 1
+    },
+    {
+      "order": 14,
+      "cache": "0x12c",
+      "source_index": "0x1d0",
+      "selector": "0x86",
+      "source_read_count": 1
+    },
+    {
+      "order": 15,
+      "cache": "0x12e",
+      "source_index": "0x1d2",
+      "selector": "0x87",
+      "source_read_count": 1
+    },
+    {
+      "order": 16,
+      "cache": "0x130",
+      "source_index": "0x10e",
+      "selector": "0x88",
+      "source_read_count": 1
+    },
+    {
+      "order": 17,
+      "cache": "0x128",
+      "source_index": "0x1db",
+      "selector": "0x89",
+      "source_read_count": 1
+    },
+    {
+      "order": 18,
+      "cache": "0x12a",
+      "source_index": "0x1dc",
+      "selector": "0x8a",
+      "source_read_count": 1
+    }
+  ],
+  "scope": "Static source review only. No SDK acquired or candidate execution by reviewer.",
+  "test_adapter_findings_reported": [
+    "source_hooks ordinal default1 required",
+    "single-call reset-boundary fixtures valid; actual multi-call count separate"
+  ]
+}

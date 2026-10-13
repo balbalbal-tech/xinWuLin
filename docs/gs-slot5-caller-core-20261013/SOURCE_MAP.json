@@ -1,0 +1,831 @@
+{
+  "scope": "source mapping only; not runtime-observed internal events",
+  "caller": "0x530a04",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "stages": [
+    {
+      "order": 1,
+      "selector": "0x42",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x92",
+      "source_offset": "0x408",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530a53"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x40",
+      "cache_offset": "0x106",
+      "cache_bits": 16,
+      "cache_read_va": "0x530a5f",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530a66",
+      "comparison_va": "0x530a67",
+      "equal_branch_va": "0x530a6a",
+      "equal_target_va": "0x530a8d",
+      "helper_call_va": "0x530a7b",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f83",
+      "helper_cache_store_va": "0x532b91",
+      "helper_case_target": "0x532b88",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x42",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 2,
+      "selector": "0x43",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0xa2",
+      "source_offset": "0x448",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530a9f"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x3c",
+      "cache_offset": "0x108",
+      "cache_bits": 16,
+      "cache_read_va": "0x530aab",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530ab2",
+      "comparison_va": "0x530ab3",
+      "equal_branch_va": "0x530ab6",
+      "equal_target_va": "0x530ad9",
+      "helper_call_va": "0x530ac7",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f86",
+      "helper_cache_store_va": "0x532ba6",
+      "helper_case_target": "0x532b9d",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x43",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 3,
+      "selector": "0x44",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x3c",
+      "source_offset": "0x2b0",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530aeb"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x38",
+      "cache_offset": "0x10c",
+      "cache_bits": 32,
+      "cache_read_va": "0x530af7",
+      "cache_extension": "raw32",
+      "cache_sign_extend_va": null,
+      "comparison_va": "0x530afd",
+      "equal_branch_va": "0x530b00",
+      "equal_target_va": "0x530b23",
+      "helper_call_va": "0x530b11",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f89",
+      "helper_cache_store_va": "0x532bb9",
+      "helper_case_target": "0x532bb2",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x44",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 4,
+      "selector": "0x47",
+      "source_kind": "owner_memory_dword",
+      "attribute_index": null,
+      "source_offset": "0x92a90",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530b31",
+        "0x530b3f"
+      ],
+      "source_read_target": null,
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 2,
+      "source_reread_on_mismatch": true,
+      "read_order": "cache32, owner32, compare, owner32 on mismatch",
+      "source_local": null,
+      "cache_offset": "0x114",
+      "cache_bits": 32,
+      "cache_read_va": "0x530b27",
+      "cache_extension": "raw32",
+      "cache_sign_extend_va": null,
+      "comparison_va": "0x530b37",
+      "equal_branch_va": "0x530b39",
+      "equal_target_va": "0x530b63",
+      "helper_call_va": "0x530b51",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f8c",
+      "helper_cache_store_va": "0x532c59",
+      "helper_case_target": "0x532bc4",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x46",
+          "value": "(v >> 16) & 0xffff"
+        },
+        {
+          "type": "0x47",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "high pair type, high pair value, count+1, cache, low pair type, low pair value, count+1"
+    },
+    {
+      "order": 5,
+      "selector": "0x48",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x33",
+      "source_offset": "0x28c",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530b75"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x34",
+      "cache_offset": "0x110",
+      "cache_bits": 16,
+      "cache_read_va": "0x530b81",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530b88",
+      "comparison_va": "0x530b89",
+      "equal_branch_va": "0x530b8c",
+      "equal_target_va": "0x530baf",
+      "helper_call_va": "0x530b9d",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f8f",
+      "helper_cache_store_va": "0x532c7e",
+      "helper_case_target": "0x532c75",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x48",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 6,
+      "selector": "0x4a",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x35",
+      "source_offset": "0x294",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530bc1"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x30",
+      "cache_offset": "0x118",
+      "cache_bits": 16,
+      "cache_read_va": "0x530bcd",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530bd4",
+      "comparison_va": "0x530bd5",
+      "equal_branch_va": "0x530bd8",
+      "equal_target_va": "0x530bfb",
+      "helper_call_va": "0x530be9",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f92",
+      "helper_cache_store_va": "0x532c93",
+      "helper_case_target": "0x532c8a",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x4a",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 7,
+      "selector": "0x4b",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x34",
+      "source_offset": "0x290",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530c0d"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x2c",
+      "cache_offset": "0x11a",
+      "cache_bits": 16,
+      "cache_read_va": "0x530c19",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530c20",
+      "comparison_va": "0x530c21",
+      "equal_branch_va": "0x530c24",
+      "equal_target_va": "0x530c47",
+      "helper_call_va": "0x530c35",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f95",
+      "helper_cache_store_va": "0x532ca8",
+      "helper_case_target": "0x532c9f",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x4b",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 8,
+      "selector": "0x4d",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0xb4",
+      "source_offset": "0x490",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530c59"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x28",
+      "cache_offset": "0x11c",
+      "cache_bits": 16,
+      "cache_read_va": "0x530c65",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530c6c",
+      "comparison_va": "0x530c6d",
+      "equal_branch_va": "0x530c70",
+      "equal_target_va": "0x530c93",
+      "helper_call_va": "0x530c81",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f98",
+      "helper_cache_store_va": "0x532cbd",
+      "helper_case_target": "0x532cb4",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x4d",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 9,
+      "selector": "0x4e",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0xb3",
+      "source_offset": "0x48c",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530ca5"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x24",
+      "cache_offset": "0x11e",
+      "cache_bits": 16,
+      "cache_read_va": "0x530cb1",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530cb8",
+      "comparison_va": "0x530cb9",
+      "equal_branch_va": "0x530cbc",
+      "equal_target_va": "0x530cdf",
+      "helper_call_va": "0x530ccd",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f9b",
+      "helper_cache_store_va": "0x532cd2",
+      "helper_case_target": "0x532cc9",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x4e",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 10,
+      "selector": "0x82",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1ca",
+      "source_offset": "0x8e8",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530cf1"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x20",
+      "cache_offset": "0x120",
+      "cache_bits": 16,
+      "cache_read_va": "0x530cfd",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530d04",
+      "comparison_va": "0x530d05",
+      "equal_branch_va": "0x530d08",
+      "equal_target_va": "0x530d2b",
+      "helper_call_va": "0x530d19",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530f9e",
+      "helper_cache_store_va": "0x532ce7",
+      "helper_case_target": "0x532cde",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x82",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 11,
+      "selector": "0x83",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1cd",
+      "source_offset": "0x8f4",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530d3d"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x1c",
+      "cache_offset": "0x122",
+      "cache_bits": 16,
+      "cache_read_va": "0x530d49",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530d50",
+      "comparison_va": "0x530d51",
+      "equal_branch_va": "0x530d54",
+      "equal_target_va": "0x530d77",
+      "helper_call_va": "0x530d65",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530fa1",
+      "helper_cache_store_va": "0x532cfc",
+      "helper_case_target": "0x532cf3",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x83",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 12,
+      "selector": "0x84",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1cb",
+      "source_offset": "0x8ec",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530d89"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x18",
+      "cache_offset": "0x124",
+      "cache_bits": 16,
+      "cache_read_va": "0x530d95",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530d9c",
+      "comparison_va": "0x530d9d",
+      "equal_branch_va": "0x530da0",
+      "equal_target_va": "0x530dc3",
+      "helper_call_va": "0x530db1",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530fa4",
+      "helper_cache_store_va": "0x532d11",
+      "helper_case_target": "0x532d08",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x84",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 13,
+      "selector": "0x85",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1ce",
+      "source_offset": "0x8f8",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530dd5"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x14",
+      "cache_offset": "0x126",
+      "cache_bits": 16,
+      "cache_read_va": "0x530de1",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530de8",
+      "comparison_va": "0x530de9",
+      "equal_branch_va": "0x530dec",
+      "equal_target_va": "0x530e0f",
+      "helper_call_va": "0x530dfd",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530fa7",
+      "helper_cache_store_va": "0x532d23",
+      "helper_case_target": "0x532d1a",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x85",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 14,
+      "selector": "0x86",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1d0",
+      "source_offset": "0x900",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530e21"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x10",
+      "cache_offset": "0x12c",
+      "cache_bits": 16,
+      "cache_read_va": "0x530e2d",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530e34",
+      "comparison_va": "0x530e35",
+      "equal_branch_va": "0x530e38",
+      "equal_target_va": "0x530e5b",
+      "helper_call_va": "0x530e49",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530faa",
+      "helper_cache_store_va": "0x532d35",
+      "helper_case_target": "0x532d2c",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x86",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 15,
+      "selector": "0x87",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1d2",
+      "source_offset": "0x908",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530e6d"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0xc",
+      "cache_offset": "0x12e",
+      "cache_bits": 16,
+      "cache_read_va": "0x530e79",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530e80",
+      "comparison_va": "0x530e81",
+      "equal_branch_va": "0x530e84",
+      "equal_target_va": "0x530ea7",
+      "helper_call_va": "0x530e95",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530fad",
+      "helper_cache_store_va": "0x532d47",
+      "helper_case_target": "0x532d3e",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x87",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 16,
+      "selector": "0x88",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x10e",
+      "source_offset": "0x5f8",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530eb9"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x8",
+      "cache_offset": "0x130",
+      "cache_bits": 16,
+      "cache_read_va": "0x530ec5",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530ecc",
+      "comparison_va": "0x530ecd",
+      "equal_branch_va": "0x530ed0",
+      "equal_target_va": "0x530ef3",
+      "helper_call_va": "0x530ee1",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530fb0",
+      "helper_cache_store_va": "0x532d59",
+      "helper_case_target": "0x532d50",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x88",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 17,
+      "selector": "0x89",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1db",
+      "source_offset": "0x92c",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530f05"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x4",
+      "cache_offset": "0x128",
+      "cache_bits": 16,
+      "cache_read_va": "0x530f11",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530f18",
+      "comparison_va": "0x530f19",
+      "equal_branch_va": "0x530f1c",
+      "equal_target_va": "0x530f3b",
+      "helper_call_va": "0x530f2d",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": "0x530fb3",
+      "helper_cache_store_va": "0x532d6b",
+      "helper_case_target": "0x532d62",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x89",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    },
+    {
+      "order": 18,
+      "selector": "0x8a",
+      "source_kind": "attribute_array_dword",
+      "attribute_index": "0x1dc",
+      "source_offset": "0x930",
+      "source_bits": 32,
+      "source_signedness": "raw32; equality by full 32-bit pattern",
+      "source_read_vas": [
+        "0x530f4d"
+      ],
+      "source_read_target": "0x4d483a",
+      "source_reads_when_equal": 1,
+      "source_reads_when_different": 1,
+      "source_reread_on_mismatch": false,
+      "read_order": "source32, cache, compare, reuse saved source32",
+      "source_local": "rbp-0x4",
+      "cache_offset": "0x12a",
+      "cache_bits": 16,
+      "cache_read_va": "0x530f59",
+      "cache_extension": "sign_extend_i16_to_raw32",
+      "cache_sign_extend_va": "0x530f60",
+      "comparison_va": "0x530f61",
+      "equal_branch_va": "0x530f64",
+      "equal_target_va": "0x530fb4",
+      "helper_call_va": "0x530f75",
+      "helper_target": "0x532b2e",
+      "helper_failure_exit_va": null,
+      "helper_cache_store_va": "0x532d7d",
+      "helper_case_target": "0x532d74",
+      "accepted_normal_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "wire_pairs": [
+        {
+          "type": "0x8a",
+          "value": "v & 0xffff"
+        }
+      ],
+      "helper_write_order": "cache, pair type, pair value, count+1"
+    }
+  ],
+  "new_read_ports": {
+    "IRecovered_Slot5Npc.ReadRawFlags138": "native 0x4b9efa DWORD NPC+0x138",
+    "IRecovered_Slot5Npc.ReadOwnerIndex13c": "native 0x5ffbb9 DWORD NPC+0x13c",
+    "IRecovered_Slot5Npc.ReadAttribute32": "native 0x4d484f DWORD NPC+0x1c0+4*sign_extend_i32(index)",
+    "IRecovered_Slot5OwnerMemory.ReadGlobalAddress1e8e4c8": "native 0x5ffbbf GOT global identity",
+    "IRecovered_Slot5OwnerMemory.ReadPoolPointer12a9e0": "native 0x5ffbc6 QWORD global+0x12a9e0",
+    "IRecovered_Slot5OwnerMemory.ReadPoolCount8": "native 0x4d4f51 DWORD pool+8 signed32",
+    "IRecovered_Slot5OwnerMemory.ReadPoolArray0": "native 0x4d4f5d QWORD pool+0",
+    "IRecovered_Slot5OwnerMemory.ReadPoolEntry64": "native 0x4d4f6d QWORD array+8*index",
+    "IRecovered_Slot5OwnerMemory.ReadOwnerDword92a90": "native 0x530b31 and 0x530b3f DWORD owner+0x92a90, never a native callback"
+  }
+}

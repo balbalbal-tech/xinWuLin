@@ -1,0 +1,190 @@
+{
+  "scope": "exact tested production, tests and complete frozen source evidence",
+  "coverage_prefixes": [
+    "server/GS/Slot5AttributeCaller",
+    "tests/GsSlot5AttributeCaller",
+    "docs/gs-slot5-caller-core-20261013/source"
+  ],
+  "files": [
+    {
+      "path": "server/GS/Slot5AttributeCaller/GsFoundation.Slot5AttributeCaller.csproj",
+      "bytes": 987,
+      "sha256": "32184cc4c03a4cb548eb745d693c45c1faf7c9d4e58e49eb43ce7afe4c77a966"
+    },
+    {
+      "path": "server/GS/Slot5AttributeCaller/Recovered_Slot5AttributeCaller.cs",
+      "bytes": 14004,
+      "sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45"
+    },
+    {
+      "path": "tests/GsSlot5AttributeCaller/FrozenInputs.cs",
+      "bytes": 403,
+      "sha256": "77bf1e5a43531134eeeb710bf5d90ee73b69d7c3ff0a7e86c878b90e38e6d8cc"
+    },
+    {
+      "path": "tests/GsSlot5AttributeCaller/GsSlot5AttributeCaller.csproj",
+      "bytes": 977,
+      "sha256": "90a7980d3f59fd00dc3fd49021b97708e9c1dae5de492b450af1048858f87af9"
+    },
+    {
+      "path": "tests/GsSlot5AttributeCaller/Program.cs",
+      "bytes": 15221,
+      "sha256": "0cc3d3997ec84227e60a60bc51fd239d7d33e2fa547e599bdf6da8ce19f434d1"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/CONTRACT.json",
+      "bytes": 27900,
+      "sha256": "3aedfc5ea94fe874458f8b98c61de2214acad0fb3e6d31ff3c110d15a390e03b"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/DIRECT_CALLS.json",
+      "bytes": 4591,
+      "sha256": "4871291376c7902dc289989aca97ed94ba9cd499abc78f185d0cf607111067e9"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/EVIDENCE.json",
+      "bytes": 18635,
+      "sha256": "9b37d96f5bc61dd3208359f256b2f144168147a5956f00fed5605e0a92615a13"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/HANDOFF.md",
+      "bytes": 1043,
+      "sha256": "21be3522aedfc502db96684e207d6ce7b88f65643e3d73d61442f0195829521a"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/INPUTS.json",
+      "bytes": 727,
+      "sha256": "6cfe224dcef5473fbd897c671f75fb70233dc91eac31b3a471ff1e1e515adddc"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/ORACLE_DESIGN.md",
+      "bytes": 5352,
+      "sha256": "4e69766d9e529ee017c6c1dba12322165f1c8db5c31f828892311851cd46bc91"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/ORACLE_SCENARIOS.json",
+      "bytes": 6285,
+      "sha256": "f70473348fa319d869153f08fdac3ddb3454862441e2d08a9ef8a9e101e6b87c"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/REPORT.md",
+      "bytes": 13460,
+      "sha256": "9af8cd631f0911b13b5c5dfdff5b85bce6f5b592ec174c3667087afbd7a029ad"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/RESET_EVIDENCE.json",
+      "bytes": 3311,
+      "sha256": "965aa5e6b68d5085c9fb19fd242c7f275efed464b497c9252d5fb523650dfddc"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/VERIFICATION_RESULT.json",
+      "bytes": 564,
+      "sha256": "62d6e13ebe3fc94af9bd6a841b3ce2ecf5aa55aecc92ae47e650fee363684c18"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/attribute_getter.asm",
+      "bytes": 974,
+      "sha256": "6fb74bb6e1bdc029636a3679566a3e966b829fe0c956132eecf8d839ce8523cf"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/constructor.asm",
+      "bytes": 8524,
+      "sha256": "b12360087fd727c92843eef1287292e025cd088c8ae621fbc64bb9a1018969bf"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/full_reset.asm",
+      "bytes": 13690,
+      "sha256": "b6ee1bdda4a08b12f87c5b8f97fe38f9e014d4295faedbd3fdfe84859df9f1ba"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/helper532b2e.asm",
+      "bytes": 16647,
+      "sha256": "60ac0161f2640c2838a4b2ccd5bdc4fb2c9433f0bccfbe504c1688676bbbf41d"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/npc_owner_resolver.asm",
+      "bytes": 2095,
+      "sha256": "2e555e1a65c1d0282e21a6365f26de5d6c82e25ec6e2c736101f97c6f2615b11"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/npc_player_flag.asm",
+      "bytes": 774,
+      "sha256": "ad0cad06a7993cd628dcce179a7d818c62640d3f0af1988dd2c31098c0a0216b"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/partial_reset.asm",
+      "bytes": 6311,
+      "sha256": "8eedb2fec8a60e02f3d4ee922698012a3793cecebde082436640f45e494aed2e"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/player_pool_resolver.asm",
+      "bytes": 1938,
+      "sha256": "d06eaa898c6181967535f6f9293ae04b322d85df4cdc2ecf0edcb73626e158b7"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/asm/slot5.asm",
+      "bytes": 37143,
+      "sha256": "1cc84d2361553d65b58e9b01094f24bb63698f5bcbc42576b68b5db1e464ee1d"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/FROZEN_BASE_MANIFEST.json",
+      "bytes": 680,
+      "sha256": "7b512a75f5cc9f665fd44c5d3082fc7b71b88f087ae31fb0dd41d5c09edfed3e"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/FROZEN_ORACLE_MANIFEST.json",
+      "bytes": 1420,
+      "sha256": "6eaafc2d7761d11475909710f5684f9ecba0597c1e423d8306e0194a7ee29fb4"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/LINKED_REFERENCE_SELFTEST.json",
+      "bytes": 259,
+      "sha256": "05c5f030c3530489698c1b9374b10d0ec26973e69ba16c7059adbbf8146ceba9"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/REFERENCE_SELFTEST.json",
+      "bytes": 383,
+      "sha256": "cbb438db1d3e45335c169a14418bf981c70d0bd38e4ad776656301b980b946be"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/RESET_SPEC.json",
+      "bytes": 10384,
+      "sha256": "8139f120225d1a01c952e3344f395733f172fa527125dbb878b61b857a1ebe45"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/SCHEMA.md",
+      "bytes": 4008,
+      "sha256": "61dbf61aabbb6a885ba7e6a637d0ff5c125d40ec97667d6e7b15d81dfa6e1c9b"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/build_fixtures.py",
+      "bytes": 9496,
+      "sha256": "3fbefd2884b13b149ad29295d18ea42264322c400bff8ad0519ca76348a5ec52"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/build_linked_fixtures.py",
+      "bytes": 6358,
+      "sha256": "e83c07ced476322b708a27e26792816e99fe9eb551834c8340eba0d4f66ad57f"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/fixtures.jsonl",
+      "bytes": 1662467,
+      "sha256": "29533ede30cce54c62a302b12ba1556b1d967c0a8d713bd543b6cbac9e28ffba"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/linked_fixtures.jsonl",
+      "bytes": 151886,
+      "sha256": "b68df84d654eef3006f546819e9af670e7d225de06bed978ff3660bcaa04349d"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/oracle/oracle_model.py",
+      "bytes": 8765,
+      "sha256": "58037d22d59c5fee8cb62ed127f30a42a8403745fc8d7bdc767bdc57d699e7d3"
+    },
+    {
+      "path": "docs/gs-slot5-caller-core-20261013/source/verify_static.py",
+      "bytes": 15649,
+      "sha256": "f19eb8f54d8051b63c4603a43a6cff0ebb3c563f21e95d032a25e60ebc2175da"
+    }
+  ]
+}

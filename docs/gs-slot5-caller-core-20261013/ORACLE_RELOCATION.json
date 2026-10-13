@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "method": "one same-filesystem rename, original readiness path replaced by a relative directory symlink; no corpus copy",
+  "original_path": "gs-slot5-readiness-20261013/oracle",
+  "canonical_path": "gs-slot5-caller-core-candidate-20261013/overlay/docs/gs-slot5-caller-core-20261013/source/oracle",
+  "all_file_hashes_before_and_after_identical": true,
+  "files": {
+    "oracle_model.py": "58037d22d59c5fee8cb62ed127f30a42a8403745fc8d7bdc767bdc57d699e7d3",
+    "FROZEN_ORACLE_MANIFEST.json": "6eaafc2d7761d11475909710f5684f9ecba0597c1e423d8306e0194a7ee29fb4",
+    "RESET_SPEC.json": "8139f120225d1a01c952e3344f395733f172fa527125dbb878b61b857a1ebe45",
+    "fixtures.jsonl": "29533ede30cce54c62a302b12ba1556b1d967c0a8d713bd543b6cbac9e28ffba",
+    "REFERENCE_SELFTEST.json": "cbb438db1d3e45335c169a14418bf981c70d0bd38e4ad776656301b980b946be",
+    "SCHEMA.md": "61dbf61aabbb6a885ba7e6a637d0ff5c125d40ec97667d6e7b15d81dfa6e1c9b",
+    "LINKED_REFERENCE_SELFTEST.json": "05c5f030c3530489698c1b9374b10d0ec26973e69ba16c7059adbbf8146ceba9",
+    "build_fixtures.py": "3fbefd2884b13b149ad29295d18ea42264322c400bff8ad0519ca76348a5ec52",
+    "linked_fixtures.jsonl": "b68df84d654eef3006f546819e9af670e7d225de06bed978ff3660bcaa04349d",
+    "build_linked_fixtures.py": "e83c07ced476322b708a27e26792816e99fe9eb551834c8340eba0d4f66ad57f",
+    "FROZEN_BASE_MANIFEST.json": "7b512a75f5cc9f665fd44c5d3082fc7b71b88f087ae31fb0dd41d5c09edfed3e"
+  }
+}

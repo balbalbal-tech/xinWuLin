@@ -1,0 +1,149 @@
+{
+  "stores": {
+    "full": [
+      {
+        "va": "0x52f596",
+        "offset": "0x106",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780060100000000"
+      },
+      {
+        "va": "0x52f5a3",
+        "offset": "0x108",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780080100000000"
+      },
+      {
+        "va": "0x52f5b0",
+        "offset": "0x10c",
+        "bits": 32,
+        "value": 0,
+        "source_hex": "c7800c01000000000000"
+      },
+      {
+        "va": "0x52f5be",
+        "offset": "0x110",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780100100000000"
+      },
+      {
+        "va": "0x52f5d8",
+        "offset": "0x118",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780180100000000"
+      },
+      {
+        "va": "0x52f5e5",
+        "offset": "0x11a",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c7801a0100000000"
+      },
+      {
+        "va": "0x52f5f2",
+        "offset": "0x11c",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c7801c0100000000"
+      },
+      {
+        "va": "0x52f5ff",
+        "offset": "0x11e",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c7801e0100000000"
+      },
+      {
+        "va": "0x52f619",
+        "offset": "0x114",
+        "bits": 32,
+        "value": 0,
+        "source_hex": "c7801401000000000000"
+      },
+      {
+        "va": "0x52f6bf",
+        "offset": "0x120",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780200100000000"
+      },
+      {
+        "va": "0x52f6cc",
+        "offset": "0x122",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780220100000000"
+      },
+      {
+        "va": "0x52f6d9",
+        "offset": "0x124",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780240100000000"
+      },
+      {
+        "va": "0x52f6e6",
+        "offset": "0x126",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780260100000000"
+      },
+      {
+        "va": "0x52f6f3",
+        "offset": "0x12c",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c7802c0100000000"
+      },
+      {
+        "va": "0x52f700",
+        "offset": "0x12e",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c7802e0100000000"
+      },
+      {
+        "va": "0x52f70d",
+        "offset": "0x130",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780300100000000"
+      },
+      {
+        "va": "0x52f71a",
+        "offset": "0x128",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c780280100000000"
+      },
+      {
+        "va": "0x52f727",
+        "offset": "0x12a",
+        "bits": 16,
+        "value": 0,
+        "source_hex": "66c7802a0100000000"
+      }
+    ],
+    "partial": []
+  },
+  "constructor_got_load": {
+    "va": "0x52f2b6",
+    "source_hex": "488b159bd19501",
+    "instruction": "mov    rdx,QWORD PTR [rip+0x195d19b]        # 1e8c458"
+  },
+  "constructor_slot5_store": {
+    "va": "0x52f2bd",
+    "source_hex": "48895050",
+    "instruction": "mov    QWORD PTR [rax+0x50],rdx"
+  },
+  "constructor_adjustment_store": {
+    "va": "0x52f2c5",
+    "source_hex": "48c7405800000000",
+    "instruction": "mov    QWORD PTR [rax+0x58],0x0"
+  },
+  "partial_has_no_calls": true
+}

@@ -1,0 +1,302 @@
+{
+  "status": "DESIGN_ONLY_NOT_EXECUTED",
+  "scope": "Independent source-contract oracle plan, no original GS execution/emulation, no production validation",
+  "stage_count": 18,
+  "families": [
+    {
+      "id": "one_changed_by_count",
+      "stage_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected": "scalar accepts 0..4; owner stage4 accepts 0..2; refusal preserves helper-entry bytes and stops later reads"
+    },
+    {
+      "id": "all_equal_full_count",
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected": "all 18 stages read; no helper attempts; count/pending unchanged"
+    },
+    {
+      "id": "word_roundtrip",
+      "stage_orders": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "raw32": [
+        "0x00000000",
+        "0x00000001",
+        "0x00007fff",
+        "0xffff8000",
+        "0xffffffff",
+        "0x00008000",
+        "0x0000ffff",
+        "0x00010000",
+        "0x80000000"
+      ],
+      "expected": "first five canonical values converge after success; last four repeat if capacity allows"
+    },
+    {
+      "id": "attribute_single_read",
+      "stage_orders": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "source_sequence": [
+        "0x1234",
+        "POISON_IF_SECOND_READ"
+      ],
+      "expected": "one source read on both equal and unequal path; one saved local supplies helper"
+    },
+    {
+      "id": "owner_conditional_reread",
+      "cases": [
+        {
+          "cache": 10,
+          "reads": [
+            11,
+            10
+          ],
+          "expected_pairs": [
+            [
+              70,
+              0
+            ],
+            [
+              71,
+              10
+            ]
+          ]
+        },
+        {
+          "cache": 10,
+          "reads": [
+            11,
+            12
+          ],
+          "expected_pairs": [
+            [
+              70,
+              0
+            ],
+            [
+              71,
+              12
+            ]
+          ]
+        },
+        {
+          "cache": 10,
+          "reads": [
+            10,
+            "POISON_IF_SECOND_READ"
+          ],
+          "expected_pairs": []
+        }
+      ]
+    },
+    {
+      "id": "owner_refused_after_second_read",
+      "counts": [
+        3,
+        4,
+        5
+      ],
+      "owner_cache": "0x00000000",
+      "reads": [
+        "0x00010001",
+        "0x8000ffff"
+      ],
+      "expected": "second read consumed then helper refuses; all bytes unchanged at helper entry"
+    },
+    {
+      "id": "dword44_high_only",
+      "cache": "0x00010002",
+      "source": "0x00030002",
+      "count": 0,
+      "expected_cache": "0x00030002",
+      "expected_pairs": [
+        [
+          "0x44",
+          "0x0002"
+        ]
+      ],
+      "expected_next_visit": "no helper if source stable"
+    },
+    {
+      "id": "owner_split_goldens",
+      "raw32": [
+        "0x00000000",
+        "0x00010002",
+        "0x8000ffff",
+        "0xffffffff"
+      ],
+      "expected_pairs": [
+        [
+          [
+            "0x46",
+            "0x0000"
+          ],
+          [
+            "0x47",
+            "0x0000"
+          ]
+        ],
+        [
+          [
+            "0x46",
+            "0x0001"
+          ],
+          [
+            "0x47",
+            "0x0002"
+          ]
+        ],
+        [
+          [
+            "0x46",
+            "0x8000"
+          ],
+          [
+            "0x47",
+            "0xffff"
+          ]
+        ],
+        [
+          [
+            "0x46",
+            "0xffff"
+          ],
+          [
+            "0x47",
+            "0xffff"
+          ]
+        ]
+      ],
+      "condition": "mismatch already established; second read may equal existing cache"
+    },
+    {
+      "id": "first_three_changed_owner_changed",
+      "initial_count": 0,
+      "expected_count": 3,
+      "expected": "three scalar prefix commits; owner double fails after second read; no stage5..18 reads"
+    },
+    {
+      "id": "read_order_hooks",
+      "attribute": "source hook changes cache before cache load: comparison sees updated cache",
+      "owner": "source hook changes cache after cache load: comparison sees earlier cached value",
+      "scope": "test fault injection, not evidence of runtime concurrency support"
+    },
+    {
+      "id": "owner_resolution",
+      "variants": [
+        "outer flag zero",
+        "outer nonzero then inner zero",
+        "negative index",
+        "index0 valid",
+        "index>=signed pool count",
+        "null entry",
+        "non-null entry"
+      ],
+      "expected": "keep exact conditional read trace; unresolved/null has no stage4 guard"
+    },
+    {
+      "id": "null_owner_path_reachability",
+      "cases": [
+        "stage4 reached: invalid-read marker, no silent return",
+        "stage1..3 helper failed first: no owner field access"
+      ]
+    },
+    {
+      "id": "reset",
+      "variants": [
+        "full: clear all18",
+        "partial: preserve all18",
+        "full then zero source: no forced diff"
+      ]
+    },
+    {
+      "id": "invalid_domain_new_only",
+      "variants": [
+        "negative signed count",
+        "unreadable NPC",
+        "null pool/array",
+        "unbound Host"
+      ],
+      "expected": "separate NEW protection diagnostics; no claimed source-equivalent success"
+    }
+  ],
+  "comparison_surfaces": [
+    "all checker bytes",
+    "ordered external source reads",
+    "cache reads",
+    "helper attempts with full raw32 value",
+    "ordered helper writes",
+    "diagnostic stop only, not original return ABI"
+  ],
+  "blocked_integration": [
+    "Host identity",
+    "actual attribute/owner value producers",
+    "GS-to-Unity translation",
+    "scheduler and send boundary"
+  ]
+}

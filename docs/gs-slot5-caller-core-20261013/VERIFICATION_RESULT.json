@@ -1,0 +1,224 @@
+{
+  "result": "PASS",
+  "sdk_version": "8.0.425",
+  "source_static": {
+    "result": "PASS",
+    "scope": "Static byte/FDE/call/switch/relocation verification plus reviewed semantic anchors, not full automatic semantics proof or runtime test.",
+    "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "complete_function_ranges": 9,
+    "source_bytes": 4159,
+    "caller_direct_calls": 37,
+    "attribute_calls": 17,
+    "helper_calls": 18,
+    "source_stages": 18,
+    "switch_table_entries": 73,
+    "verified_relocations": 2,
+    "full_reset_stores": 18,
+    "partial_reset_stores": 0,
+    "verified_upstream_inputs": true
+  },
+  "base_cases": 309,
+  "linked_reset_scenarios": 9,
+  "linked_calls": 24,
+  "actual_calls": 333,
+  "new_guard_cases": 16,
+  "checks": 3008,
+  "production_mutations_killed": 25,
+  "fixture_missing_empty_negative_cases": 4,
+  "negative_cases": [
+    {
+      "mutation": "attribute-reread-on-dirty",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "attribute-cache-first",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "unsigned-word-cache",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "truncate-attribute-before-compare",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "owner-reuse-first-read",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "owner-recompare-second",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "owner-read-before-cache",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "eager-null-owner-return",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "eager-null-owner-throw",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "silent-null-npc-return",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "capacity-before-any-sources",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "omit-owner-inner-flag",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "negative-index-before-pool",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "reject-index-zero",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "unsigned-pool-count",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "wrong-owner-identity",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "swap-tail-read-order",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "omit-last-stage-read",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "erase-count-on-return",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "omit-storage-alias-guards",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "selector44-narrow-cache",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "owner-allow-count3",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "owner-drop-high-pair",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "partial-reset-clears-slot5",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "full-reset-keeps-slot5",
+      "result": "KILLED",
+      "build_exit": 0,
+      "test_exit": -6
+    },
+    {
+      "mutation": "missing-fixtures.jsonl",
+      "result": "KILLED",
+      "test_exit": -6
+    },
+    {
+      "mutation": "empty-fixtures.jsonl",
+      "result": "KILLED",
+      "test_exit": -6
+    },
+    {
+      "mutation": "missing-linked_fixtures.jsonl",
+      "result": "KILLED",
+      "test_exit": -6
+    },
+    {
+      "mutation": "empty-linked_fixtures.jsonl",
+      "result": "KILLED",
+      "test_exit": -6
+    }
+  ],
+  "old_core_regression": {
+    "ScalarPairAttributeHelpers": {
+      "result": "PASS",
+      "helper_calls": 14079507,
+      "assertions": 50094729
+    },
+    "AttributePackets": {
+      "result": "PASS",
+      "assertions": 1179894
+    },
+    "CacheReset": {
+      "result": "PASS",
+      "assertions": 17588317
+    }
+  },
+  "assets_files": 8,
+  "package_count": 0,
+  "sources": [],
+  "production_core_sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45",
+  "no_gs_execution": true,
+  "no_host_or_new32_36_wiring": true,
+  "observation_limit": "Only real source ports, their arguments/ordinals/raw values and full state boundary hashes are runtime observations. Final 448B compared in memory. Helper labels/attempts and logical write order are reference/static evidence, not fabricated production events.",
+  "raw_index": "RAW_RESULT_INDEX.json",
+  "routine_raw_build_logs_in_release": false
+}
