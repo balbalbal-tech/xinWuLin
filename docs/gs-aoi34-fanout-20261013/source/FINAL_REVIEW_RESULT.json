@@ -1,0 +1,19 @@
+{
+  "status": "PASS_FINAL_SOURCE_PE_IDENTITY",
+  "independent_cases": 12,
+  "independent_raw_events": 3552,
+  "independent_sends": 131,
+  "production_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+  "kernel_pe_sha256": "f87e1c9709bef5bc1adbaeaba6b966b1ca0b97dd279859c4655d35360ffc2a25",
+  "harness_pe_sha256": "7de5a802a5125c4c04502e769077b7ece50fb812339d3bb54c554b01216d73a5",
+  "actual_sha256": "febdad31c6097bc63453b52c23e33432bd6dbdb8da61dfd364fc99f36e2a5b45",
+  "raw_interface_single_owner": "GsFoundation.InplaceAttributeCallers",
+  "sender_interface_owner": "GsFoundation.CheckerRouting",
+  "harness_real_production_call": true,
+  "focused_cases_reported_and_source_reviewed": 19,
+  "compiled_mutants_reported_and_script_reviewed": 10,
+  "reviewer_reran_sdk": false,
+  "original_gs_executed_or_emulated": false,
+  "standard_csproj_msbuild": "NOT_VERIFIED",
+  "scope": "Default-null modifier34, declared constructor owner, constructed KNpc and synchronous sender boundary; not arbitrary mutable table/Host/socket/client bridge"
+}

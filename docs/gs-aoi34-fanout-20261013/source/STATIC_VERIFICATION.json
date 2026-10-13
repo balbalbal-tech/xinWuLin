@@ -1,0 +1,20 @@
+{
+  "status": "PASS_STATIC_EVIDENCE",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": 21,
+  "asm_rows": 796,
+  "asm_bytes": 2855,
+  "frozen_inputs": 10,
+  "relocations": 5,
+  "data_witnesses": 4,
+  "table_lea_direct_call_sites": 784,
+  "table_direct_callee_count": 159,
+  "callee_saved_this_readers": 29,
+  "default_modifier_34": "NULL after normal constructor; dispatcher does not call a function",
+  "whole_program_alias_write_exclusion": "NOT_PROVEN",
+  "implementation_tests": "NOT_RUN",
+  "gs_executed_or_emulated": false,
+  "sdk_used": false,
+  "production_changed": false,
+  "git_library_host_used": false
+}

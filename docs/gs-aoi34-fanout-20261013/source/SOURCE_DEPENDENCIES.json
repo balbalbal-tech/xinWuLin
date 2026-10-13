@@ -1,0 +1,69 @@
+{
+  "root_semantics": "Frozen small inputs prefer source/dependencies/<relative path>, then --root/<relative path>; ELF supports --elf or --root/<recorded ELF path>. Original ELF and optional architecture index are never copied.",
+  "files": [
+    {
+      "path": "gs-checker-composition-readiness-20261013/REPORT.md",
+      "bytes": 27855,
+      "sha256": "e57a2ec3bc510fda80fd446d1d6fe313fa9e6c5abc0a67481708d758eacb88bc"
+    },
+    {
+      "path": "gs-first-world-sync-20261013/asm/64844a.asm",
+      "bytes": 7821,
+      "sha256": "4626eb8c6db7b90c2f6a753bb27e3e56b4adc066fd66809a9a0ff15d89043b5b"
+    },
+    {
+      "path": "gs-first-world-sync-20261013/asm/6d1478.asm",
+      "bytes": 8432,
+      "sha256": "5af93ad06d17fb00f1c1749f0c8e65e6e22233a2f68a11b90803de7f8690ee2b"
+    },
+    {
+      "path": "gs-movement-authority-evidence-20261013/asm/650380.asm",
+      "bytes": 3644,
+      "sha256": "e5e54d6f083948092158ef5df729c7b02f3192f1c2b98ab79ba68b46eae09a3b"
+    },
+    {
+      "path": "gs-sync-static-20261013/485df4.asm",
+      "bytes": 903,
+      "sha256": "ad92a8545cfab122cb722d106474ff87e7a9897a94d02a0dce49d97cc5325233"
+    },
+    {
+      "path": "gs-sync-static-20261013/49b88e.asm",
+      "bytes": 3412,
+      "sha256": "5498a09263fc69a91ce468925df1f7393da9d72ce69050899d70e0126a3f265f"
+    },
+    {
+      "path": "gs-sync-static-20261013/4a6906.asm",
+      "bytes": 13150,
+      "sha256": "c07b45537777490ea6cb77834639001b26a17ec98da8e1c22eb803c40dab1050"
+    },
+    {
+      "path": "gs-sync-static-20261013/4a6c74.asm",
+      "bytes": 3574,
+      "sha256": "45aba135c28439ca5a7e20d3d45384a52cebf05aa919e9d604d06d58f11c1132"
+    },
+    {
+      "path": "gs-sync-static-20261013/send-registration.asm",
+      "bytes": 537,
+      "sha256": "128fabfefc82b8e3f7ae5bcac788d50217a8ac557aab753126df2d7c2936a8ba"
+    },
+    {
+      "path": "gs-sync-static-20261013/callback-switch.asm",
+      "bytes": 1763,
+      "sha256": "92838c681c4019ba2af212e522ff14b3ab8c4dbdbee5c1ce0cb38ea487d79bb4"
+    },
+    {
+      "path": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+      "bytes": 26589960,
+      "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+    },
+    {
+      "path": "gs-sync-static-20261013/architecture.sqlite",
+      "bytes": 39362560,
+      "sha256": "606e8b9d1e99aa7397f7f9cac25e761e5afb50728f5b99319485a282c17a80b9",
+      "required_by": "optional scan_table_calls.py regeneration, not verify_evidence.py"
+    }
+  ],
+  "verify_command": "python3 source/verify_evidence.py --elf /path/to/SO2GameSvrD.unpacked.elf --root /path/to/recovered/workspace",
+  "compare_command": "python3 source/compare_actual.py /path/to/candidate/logs/actual.json",
+  "capture_script": "historical local-only, not required for reproducibility"
+}

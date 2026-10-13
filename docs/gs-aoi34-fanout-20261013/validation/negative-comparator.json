@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "actual_sha256": "febdad31c6097bc63453b52c23e33432bd6dbdb8da61dfd364fc99f36e2a5b45",
+  "count": 8,
+  "probes": [
+    {
+      "probe": "missing_case",
+      "exit": 1,
+      "status": "REJECTED"
+    },
+    {
+      "probe": "duplicate_case",
+      "exit": 1,
+      "status": "REJECTED"
+    },
+    {
+      "probe": "wrong_read",
+      "exit": 1,
+      "status": "REJECTED"
+    },
+    {
+      "probe": "skipped_head",
+      "exit": 1,
+      "status": "REJECTED"
+    },
+    {
+      "probe": "wrong_send",
+      "exit": 1,
+      "status": "REJECTED"
+    },
+    {
+      "probe": "false_buffer_identity",
+      "exit": 1,
+      "status": "REJECTED"
+    },
+    {
+      "probe": "changed_packet",
+      "exit": 1,
+      "status": "REJECTED"
+    },
+    {
+      "probe": "wrong_termination",
+      "exit": 1,
+      "status": "REJECTED"
+    }
+  ]
+}

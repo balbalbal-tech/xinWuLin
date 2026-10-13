@@ -1,0 +1,41 @@
+{
+  "status": "FROZEN_SOURCE_FIRST_BEFORE_PRODUCTION_READ",
+  "frozen_at_utc": "2026-10-13T20:06:00Z",
+  "case_count": 12,
+  "candidate_production_read": false,
+  "candidate_executed": false,
+  "native_elf_or_cpu_executed_or_emulated": false,
+  "preparation": "Executed declarative source-macro expectation expansion from manually specified ordered body plans; not candidate testing",
+  "files": [
+    {
+      "path": "ORACLE_FORMAT.md",
+      "bytes": 2883,
+      "sha256": "9f7b762a8ff32700905d3f60bcdff761c66e5a4e4d8120eeb1602043f6418dd4"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 93723,
+      "sha256": "f609e2100216c167995c212297bfea3ab375be348e1543ce4bebb688d635488c"
+    },
+    {
+      "path": "EXPECTED_RAW_TRACES.json",
+      "bytes": 428411,
+      "sha256": "9a9b0d343251809d37cb154df4f49e39683acde6d0deb6aa56fff3051af3d9c7"
+    },
+    {
+      "path": "ORACLE_RAW_SUMMARY.json",
+      "bytes": 1848,
+      "sha256": "b5b6396d40b485018bbef3e729467f18e7dd8d86ea742bcbcbea5fcafef71981"
+    },
+    {
+      "path": "prepare_raw_oracle.py",
+      "bytes": 9569,
+      "sha256": "fd07f511f226945f657d020e5339d240134109f523897ddc88995be000c929d0"
+    },
+    {
+      "path": "RAW_MEMORY_CONTRACT.md",
+      "bytes": 5855,
+      "sha256": "b7ed5b168a844dd9ee53f9bdd92ea68f07ec6c0aad808425c012041a1b4fb6f5"
+    }
+  ]
+}

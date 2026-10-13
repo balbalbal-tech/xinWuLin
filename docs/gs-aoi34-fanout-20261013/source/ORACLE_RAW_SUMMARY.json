@@ -1,0 +1,86 @@
+{
+  "budget0_heads_still_read": {
+    "events": 119,
+    "reads": 119,
+    "sends": 0,
+    "termination": "Return",
+    "logical_remaining": 0
+  },
+  "budget1_filtered_consumes": {
+    "events": 135,
+    "reads": 135,
+    "sends": 0,
+    "termination": "Return",
+    "logical_remaining": 0
+  },
+  "budget1_self_negative_link": {
+    "events": 141,
+    "reads": 140,
+    "sends": 1,
+    "termination": "Return",
+    "logical_remaining": 0
+  },
+  "budget100_crosses_lists_regions": {
+    "events": 2130,
+    "reads": 2034,
+    "sends": 96,
+    "termination": "Return",
+    "logical_remaining": 0
+  },
+  "two_lists_nine_regions_same_buffer": {
+    "events": 461,
+    "reads": 443,
+    "sends": 18,
+    "termination": "Return",
+    "logical_remaining": 82
+  },
+  "neighbors_no_dedup_zero_valid": {
+    "events": 314,
+    "reads": 302,
+    "sends": 12,
+    "termination": "Return",
+    "logical_remaining": 88
+  },
+  "nonnull_slot34_new_rejection_prefix": {
+    "events": 51,
+    "reads": 50,
+    "sends": 1,
+    "termination": "UnsupportedModifier",
+    "logical_remaining": 99
+  },
+  "capture_then_link_reread": {
+    "events": 149,
+    "reads": 147,
+    "sends": 2,
+    "termination": "Return",
+    "logical_remaining": 98
+  },
+  "new_object_kind_rejection": {
+    "events": 2,
+    "reads": 2,
+    "sends": 0,
+    "termination": "InvalidObjectKind",
+    "logical_remaining": 100
+  },
+  "new_global_identity_change_prefix": {
+    "events": 50,
+    "reads": 49,
+    "sends": 1,
+    "termination": "InvalidGlobalFunctionIdentity",
+    "logical_remaining": 99
+  },
+  "null_source_early_return": {
+    "events": 0,
+    "reads": 0,
+    "sends": 0,
+    "termination": "Return",
+    "logical_remaining": 100
+  },
+  "null_packet_early_return": {
+    "events": 0,
+    "reads": 0,
+    "sends": 0,
+    "termination": "Return",
+    "logical_remaining": 100
+  }
+}

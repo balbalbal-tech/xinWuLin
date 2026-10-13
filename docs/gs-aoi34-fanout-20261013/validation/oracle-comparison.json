@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "scope": "Independent frozen source-first 12-case raw read/send trace comparison; not original GS/network/bridge execution",
+  "oracle_freeze_sha256": "352fa68c068a90d80ea7076420e72c0f4d87b245819fed80e626e5c73df5a42d",
+  "actual_path": "gs-aoi34-fanout-candidate-20261013/local-build/logs/actual.json",
+  "actual_sha256": "febdad31c6097bc63453b52c23e33432bd6dbdb8da61dfd364fc99f36e2a5b45",
+  "case_count": 12,
+  "total_expected_events": 3552,
+  "total_expected_sends": 131,
+  "cases": [
+    {
+      "id": "budget0_heads_still_read",
+      "status": "PASS",
+      "expected_events": 119,
+      "expected_sends": 0,
+      "problems": []
+    },
+    {
+      "id": "budget1_filtered_consumes",
+      "status": "PASS",
+      "expected_events": 135,
+      "expected_sends": 0,
+      "problems": []
+    },
+    {
+      "id": "budget1_self_negative_link",
+      "status": "PASS",
+      "expected_events": 141,
+      "expected_sends": 1,
+      "problems": []
+    },
+    {
+      "id": "budget100_crosses_lists_regions",
+      "status": "PASS",
+      "expected_events": 2130,
+      "expected_sends": 96,
+      "problems": []
+    },
+    {
+      "id": "two_lists_nine_regions_same_buffer",
+      "status": "PASS",
+      "expected_events": 461,
+      "expected_sends": 18,
+      "problems": []
+    },
+    {
+      "id": "neighbors_no_dedup_zero_valid",
+      "status": "PASS",
+      "expected_events": 314,
+      "expected_sends": 12,
+      "problems": []
+    },
+    {
+      "id": "nonnull_slot34_new_rejection_prefix",
+      "status": "PASS",
+      "expected_events": 51,
+      "expected_sends": 1,
+      "problems": []
+    },
+    {
+      "id": "capture_then_link_reread",
+      "status": "PASS",
+      "expected_events": 149,
+      "expected_sends": 2,
+      "problems": []
+    },
+    {
+      "id": "new_object_kind_rejection",
+      "status": "PASS",
+      "expected_events": 2,
+      "expected_sends": 0,
+      "problems": []
+    },
+    {
+      "id": "new_global_identity_change_prefix",
+      "status": "PASS",
+      "expected_events": 50,
+      "expected_sends": 1,
+      "problems": []
+    },
+    {
+      "id": "null_source_early_return",
+      "status": "PASS",
+      "expected_events": 0,
+      "expected_sends": 0,
+      "problems": []
+    },
+    {
+      "id": "null_packet_early_return",
+      "status": "PASS",
+      "expected_events": 0,
+      "expected_sends": 0,
+      "problems": []
+    }
+  ],
+  "failures": []
+}

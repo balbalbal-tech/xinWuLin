@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "count": 10,
+  "baseline_source_sha256": "04f9ede592b11867239b5ec2553911e5946304f9022e1ae2f248dbfa3a60de54",
+  "restored_baseline_pe_sha256": "f87e1c9709bef5bc1adbaeaba6b966b1ca0b97dd279859c4655d35360ffc2a25",
+  "mutants": [
+    {
+      "mutant": "lose_self_exception",
+      "source_sha256": "8bce3793b0db7c19db972609112e9de9ec9a2f7a41c3fc9cae4ab8be0fe52da4",
+      "pe_sha256": "e9ea92bd63cc0facc0438995255a6dfb8f70563305c337703092e984e2fbb460",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "self exception changed",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "no_budget_consumption",
+      "source_sha256": "d8d594aadfdee0c9b0d5bedfeb302837538df292a300dfb12007dcab39c2b3f5",
+      "pe_sha256": "f2b2756e29b28ba1988eac6c9b340286a809e4766e2115c496416208bd028d5e",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "filters budget",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "early_stop_neighbors",
+      "source_sha256": "7bdc3dfcbbee5873056f867ae2df5ab877af50231b80f6336294eb3fc1514c58",
+      "pe_sha256": "377f45824074017dc595234dde0debcd6a912cd55bbadebb13072ef63e39be58",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "neighbor second head missing",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "reject_pool_index_zero",
+      "source_sha256": "91501d936b17e49219510d13f6d7dbc684b1b1b10235a8051ab8d0840211ed10",
+      "pe_sha256": "caa030c0081392f45883cdcfe1b155e94750ed27c4d4d183d2ff9de8ea7dfc46",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "NEW_UNMAPPED_READ",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "collapse_repeated_next_loads",
+      "source_sha256": "72453a416cb3344fb34238f8a9d7cedc944dad49c0ebf659e5a8cbafbaa49aaf",
+      "pe_sha256": "41cf399eb2676ec3d4ba122cc837a847b852e184a4aa60b61775a94725b63351",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "empty raw read count",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "ignore_nonnull_modifier",
+      "source_sha256": "0ad4ca4860961e62c172b0cfa756c5303acbacb2dc77b5b26738ecc6d03504dc",
+      "pe_sha256": "a7dc47a89e575aa6ca06f1d6af858d9292c0789d27056652ce282511d608684a",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "missing rejection NEW_NON_NULL_MODIFIER34",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "stale_gate_link",
+      "source_sha256": "a75106241b1cc9822855e054f2b4cad39a559eee0dfb7a64f8a789d7fd22cb9e",
+      "pe_sha256": "dace472db01450723f48bfc51b4f4f79e40b441ba7c37218995258ec264cedfd",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "link or original signed length",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "copy_packet_per_recipient",
+      "source_sha256": "f78c9fe353d9437300537ce00a20b95f1999b3852290f5b8a66dffba409e4419",
+      "pe_sha256": "f64d7c376eef7fb5b4f4c1fbb6b9247c3e13535794fd4a43b9222df28c493089",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "sender must borrow original array",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "read_null_adjustment",
+      "source_sha256": "a93ddbf51837603e5694013ddc380ab80b015098907d98cee69b8dccae0bb9b8",
+      "pe_sha256": "c51ff6da268d83c9d5ee0077f7b8cbb53bd0c38da7ac8cc0a9edca1f2202e157",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "NEW_UNMAPPED_READ",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    },
+    {
+      "mutant": "wrong_sender_field",
+      "source_sha256": "e46474480e5ecdd05b3ba3aaeef948eb49abce92f817e288a4fa138c83362094",
+      "pe_sha256": "4493dbc4b5eb7b581cb5fb90fbf13477f3dcc5604bfe5668211710d1a337ae47",
+      "compile_exit": 0,
+      "behavior_exit": 1,
+      "required_failure": "NEW_UNMAPPED_READ",
+      "status": "KILLED_BY_BEHAVIORAL_ASSERTION"
+    }
+  ]
+}

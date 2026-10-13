@@ -1,0 +1,1315 @@
+{
+  "scope": "Source-first golden oracle preparation only; manually audited expected sequences, no future production read, no target binary/CPU/GS simulation or candidate execution",
+  "status": "FIXTURES_PREPARED_NOT_RUN",
+  "raw_trace_expansion": "RAW_MEMORY_CONTRACT.md macros specify exact U8/U32/U64 expansion",
+  "packet_fixture_is_complete_s2c34": true,
+  "cases": [
+    {
+      "id": "budget0_heads_still_read",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 0,
+      "input": {
+        "region_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "each_list_has_one_active_node": true
+      },
+      "expected": {
+        "region_calls": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "head_calls": [
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          },
+          {
+            "region": 1,
+            "list": "players"
+          },
+          {
+            "region": 1,
+            "list": "secondary"
+          },
+          {
+            "region": 2,
+            "list": "players"
+          },
+          {
+            "region": 2,
+            "list": "secondary"
+          },
+          {
+            "region": 3,
+            "list": "players"
+          },
+          {
+            "region": 3,
+            "list": "secondary"
+          },
+          {
+            "region": 4,
+            "list": "players"
+          },
+          {
+            "region": 4,
+            "list": "secondary"
+          },
+          {
+            "region": 5,
+            "list": "players"
+          },
+          {
+            "region": 5,
+            "list": "secondary"
+          },
+          {
+            "region": 6,
+            "list": "players"
+          },
+          {
+            "region": 6,
+            "list": "secondary"
+          },
+          {
+            "region": 7,
+            "list": "players"
+          },
+          {
+            "region": 7,
+            "list": "secondary"
+          },
+          {
+            "region": 8,
+            "list": "players"
+          },
+          {
+            "region": 8,
+            "list": "secondary"
+          }
+        ],
+        "body_visits": [],
+        "sends": [],
+        "remaining": 0,
+        "budget_decrements": 0,
+        "all_populated_head_macro_u64_reads": 72
+      }
+    },
+    {
+      "id": "budget1_filtered_consumes",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 1,
+      "input": {
+        "region_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "each_list_has_one_active_node": true,
+        "first_player": {
+          "link": -1,
+          "self": false
+        }
+      },
+      "expected": {
+        "body_visits": [
+          "r0.p0"
+        ],
+        "flag4_reads": [],
+        "npc_lookup_before_link_gate": [
+          "r0.p0"
+        ],
+        "sends": [],
+        "remaining": 0,
+        "budget_decrements": 1,
+        "next_after_body": [
+          "r0.p0"
+        ],
+        "head_calls": [
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          },
+          {
+            "region": 1,
+            "list": "players"
+          },
+          {
+            "region": 1,
+            "list": "secondary"
+          },
+          {
+            "region": 2,
+            "list": "players"
+          },
+          {
+            "region": 2,
+            "list": "secondary"
+          },
+          {
+            "region": 3,
+            "list": "players"
+          },
+          {
+            "region": 3,
+            "list": "secondary"
+          },
+          {
+            "region": 4,
+            "list": "players"
+          },
+          {
+            "region": 4,
+            "list": "secondary"
+          },
+          {
+            "region": 5,
+            "list": "players"
+          },
+          {
+            "region": 5,
+            "list": "secondary"
+          },
+          {
+            "region": 6,
+            "list": "players"
+          },
+          {
+            "region": 6,
+            "list": "secondary"
+          },
+          {
+            "region": 7,
+            "list": "players"
+          },
+          {
+            "region": 7,
+            "list": "secondary"
+          },
+          {
+            "region": 8,
+            "list": "players"
+          },
+          {
+            "region": 8,
+            "list": "secondary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget1_self_negative_link",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 1,
+      "input": {
+        "region_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "each_list_has_one_active_node": true,
+        "first_player": {
+          "link": -1,
+          "self": true,
+          "slot34_method": 0,
+          "sender_result": 0
+        }
+      },
+      "expected": {
+        "body_visits": [
+          "r0.p0"
+        ],
+        "flag4_reads": [],
+        "sends": [
+          {
+            "id": "r0.p0",
+            "link": -1,
+            "sender": "A",
+            "buffer_identity": "packet0",
+            "length": 13
+          }
+        ],
+        "remaining": 0,
+        "budget_decrements": 1,
+        "next_after_body": [
+          "r0.p0"
+        ],
+        "head_calls": [
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          },
+          {
+            "region": 1,
+            "list": "players"
+          },
+          {
+            "region": 1,
+            "list": "secondary"
+          },
+          {
+            "region": 2,
+            "list": "players"
+          },
+          {
+            "region": 2,
+            "list": "secondary"
+          },
+          {
+            "region": 3,
+            "list": "players"
+          },
+          {
+            "region": 3,
+            "list": "secondary"
+          },
+          {
+            "region": 4,
+            "list": "players"
+          },
+          {
+            "region": 4,
+            "list": "secondary"
+          },
+          {
+            "region": 5,
+            "list": "players"
+          },
+          {
+            "region": 5,
+            "list": "secondary"
+          },
+          {
+            "region": 6,
+            "list": "players"
+          },
+          {
+            "region": 6,
+            "list": "secondary"
+          },
+          {
+            "region": 7,
+            "list": "players"
+          },
+          {
+            "region": 7,
+            "list": "secondary"
+          },
+          {
+            "region": 8,
+            "list": "players"
+          },
+          {
+            "region": 8,
+            "list": "secondary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget100_crosses_lists_regions",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 100,
+      "input": {
+        "region_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "players_per_region": 7,
+        "secondary_per_region": 6,
+        "all_body_order": [
+          "r0.p0",
+          "r0.p1",
+          "r0.p2",
+          "r0.p3",
+          "r0.p4",
+          "r0.p5",
+          "r0.p6",
+          "r0.s0",
+          "r0.s1",
+          "r0.s2",
+          "r0.s3",
+          "r0.s4",
+          "r0.s5",
+          "r1.p0",
+          "r1.p1",
+          "r1.p2",
+          "r1.p3",
+          "r1.p4",
+          "r1.p5",
+          "r1.p6",
+          "r1.s0",
+          "r1.s1",
+          "r1.s2",
+          "r1.s3",
+          "r1.s4",
+          "r1.s5",
+          "r2.p0",
+          "r2.p1",
+          "r2.p2",
+          "r2.p3",
+          "r2.p4",
+          "r2.p5",
+          "r2.p6",
+          "r2.s0",
+          "r2.s1",
+          "r2.s2",
+          "r2.s3",
+          "r2.s4",
+          "r2.s5",
+          "r3.p0",
+          "r3.p1",
+          "r3.p2",
+          "r3.p3",
+          "r3.p4",
+          "r3.p5",
+          "r3.p6",
+          "r3.s0",
+          "r3.s1",
+          "r3.s2",
+          "r3.s3",
+          "r3.s4",
+          "r3.s5",
+          "r4.p0",
+          "r4.p1",
+          "r4.p2",
+          "r4.p3",
+          "r4.p4",
+          "r4.p5",
+          "r4.p6",
+          "r4.s0",
+          "r4.s1",
+          "r4.s2",
+          "r4.s3",
+          "r4.s4",
+          "r4.s5",
+          "r5.p0",
+          "r5.p1",
+          "r5.p2",
+          "r5.p3",
+          "r5.p4",
+          "r5.p5",
+          "r5.p6",
+          "r5.s0",
+          "r5.s1",
+          "r5.s2",
+          "r5.s3",
+          "r5.s4",
+          "r5.s5",
+          "r6.p0",
+          "r6.p1",
+          "r6.p2",
+          "r6.p3",
+          "r6.p4",
+          "r6.p5",
+          "r6.p6",
+          "r6.s0",
+          "r6.s1",
+          "r6.s2",
+          "r6.s3",
+          "r6.s4",
+          "r6.s5",
+          "r7.p0",
+          "r7.p1",
+          "r7.p2",
+          "r7.p3",
+          "r7.p4",
+          "r7.p5",
+          "r7.p6",
+          "r7.s0",
+          "r7.s1",
+          "r7.s2",
+          "r7.s3",
+          "r7.s4",
+          "r7.s5",
+          "r8.p0",
+          "r8.p1",
+          "r8.p2",
+          "r8.p3",
+          "r8.p4",
+          "r8.p5",
+          "r8.p6",
+          "r8.s0",
+          "r8.s1",
+          "r8.s2",
+          "r8.s3",
+          "r8.s4",
+          "r8.s5"
+        ],
+        "filtered_records": {
+          "r0.p0": "link<0 nonself",
+          "r0.s0": "link<0",
+          "r3.p4": "flag4 nonself",
+          "r7.s1": "field198=0"
+        }
+      },
+      "expected": {
+        "body_visits": [
+          "r0.p0",
+          "r0.p1",
+          "r0.p2",
+          "r0.p3",
+          "r0.p4",
+          "r0.p5",
+          "r0.p6",
+          "r0.s0",
+          "r0.s1",
+          "r0.s2",
+          "r0.s3",
+          "r0.s4",
+          "r0.s5",
+          "r1.p0",
+          "r1.p1",
+          "r1.p2",
+          "r1.p3",
+          "r1.p4",
+          "r1.p5",
+          "r1.p6",
+          "r1.s0",
+          "r1.s1",
+          "r1.s2",
+          "r1.s3",
+          "r1.s4",
+          "r1.s5",
+          "r2.p0",
+          "r2.p1",
+          "r2.p2",
+          "r2.p3",
+          "r2.p4",
+          "r2.p5",
+          "r2.p6",
+          "r2.s0",
+          "r2.s1",
+          "r2.s2",
+          "r2.s3",
+          "r2.s4",
+          "r2.s5",
+          "r3.p0",
+          "r3.p1",
+          "r3.p2",
+          "r3.p3",
+          "r3.p4",
+          "r3.p5",
+          "r3.p6",
+          "r3.s0",
+          "r3.s1",
+          "r3.s2",
+          "r3.s3",
+          "r3.s4",
+          "r3.s5",
+          "r4.p0",
+          "r4.p1",
+          "r4.p2",
+          "r4.p3",
+          "r4.p4",
+          "r4.p5",
+          "r4.p6",
+          "r4.s0",
+          "r4.s1",
+          "r4.s2",
+          "r4.s3",
+          "r4.s4",
+          "r4.s5",
+          "r5.p0",
+          "r5.p1",
+          "r5.p2",
+          "r5.p3",
+          "r5.p4",
+          "r5.p5",
+          "r5.p6",
+          "r5.s0",
+          "r5.s1",
+          "r5.s2",
+          "r5.s3",
+          "r5.s4",
+          "r5.s5",
+          "r6.p0",
+          "r6.p1",
+          "r6.p2",
+          "r6.p3",
+          "r6.p4",
+          "r6.p5",
+          "r6.p6",
+          "r6.s0",
+          "r6.s1",
+          "r6.s2",
+          "r6.s3",
+          "r6.s4",
+          "r6.s5",
+          "r7.p0",
+          "r7.p1",
+          "r7.p2",
+          "r7.p3",
+          "r7.p4",
+          "r7.p5",
+          "r7.p6",
+          "r7.s0",
+          "r7.s1"
+        ],
+        "sends": [
+          "r0.p1",
+          "r0.p2",
+          "r0.p3",
+          "r0.p4",
+          "r0.p5",
+          "r0.p6",
+          "r0.s1",
+          "r0.s2",
+          "r0.s3",
+          "r0.s4",
+          "r0.s5",
+          "r1.p0",
+          "r1.p1",
+          "r1.p2",
+          "r1.p3",
+          "r1.p4",
+          "r1.p5",
+          "r1.p6",
+          "r1.s0",
+          "r1.s1",
+          "r1.s2",
+          "r1.s3",
+          "r1.s4",
+          "r1.s5",
+          "r2.p0",
+          "r2.p1",
+          "r2.p2",
+          "r2.p3",
+          "r2.p4",
+          "r2.p5",
+          "r2.p6",
+          "r2.s0",
+          "r2.s1",
+          "r2.s2",
+          "r2.s3",
+          "r2.s4",
+          "r2.s5",
+          "r3.p0",
+          "r3.p1",
+          "r3.p2",
+          "r3.p3",
+          "r3.p5",
+          "r3.p6",
+          "r3.s0",
+          "r3.s1",
+          "r3.s2",
+          "r3.s3",
+          "r3.s4",
+          "r3.s5",
+          "r4.p0",
+          "r4.p1",
+          "r4.p2",
+          "r4.p3",
+          "r4.p4",
+          "r4.p5",
+          "r4.p6",
+          "r4.s0",
+          "r4.s1",
+          "r4.s2",
+          "r4.s3",
+          "r4.s4",
+          "r4.s5",
+          "r5.p0",
+          "r5.p1",
+          "r5.p2",
+          "r5.p3",
+          "r5.p4",
+          "r5.p5",
+          "r5.p6",
+          "r5.s0",
+          "r5.s1",
+          "r5.s2",
+          "r5.s3",
+          "r5.s4",
+          "r5.s5",
+          "r6.p0",
+          "r6.p1",
+          "r6.p2",
+          "r6.p3",
+          "r6.p4",
+          "r6.p5",
+          "r6.p6",
+          "r6.s0",
+          "r6.s1",
+          "r6.s2",
+          "r6.s3",
+          "r6.s4",
+          "r6.s5",
+          "r7.p0",
+          "r7.p1",
+          "r7.p2",
+          "r7.p3",
+          "r7.p4",
+          "r7.p5",
+          "r7.p6",
+          "r7.s0"
+        ],
+        "remaining": 0,
+        "budget_decrements": 100,
+        "next_after_body": [
+          "r0.p0",
+          "r0.p1",
+          "r0.p2",
+          "r0.p3",
+          "r0.p4",
+          "r0.p5",
+          "r0.p6",
+          "r0.s0",
+          "r0.s1",
+          "r0.s2",
+          "r0.s3",
+          "r0.s4",
+          "r0.s5",
+          "r1.p0",
+          "r1.p1",
+          "r1.p2",
+          "r1.p3",
+          "r1.p4",
+          "r1.p5",
+          "r1.p6",
+          "r1.s0",
+          "r1.s1",
+          "r1.s2",
+          "r1.s3",
+          "r1.s4",
+          "r1.s5",
+          "r2.p0",
+          "r2.p1",
+          "r2.p2",
+          "r2.p3",
+          "r2.p4",
+          "r2.p5",
+          "r2.p6",
+          "r2.s0",
+          "r2.s1",
+          "r2.s2",
+          "r2.s3",
+          "r2.s4",
+          "r2.s5",
+          "r3.p0",
+          "r3.p1",
+          "r3.p2",
+          "r3.p3",
+          "r3.p4",
+          "r3.p5",
+          "r3.p6",
+          "r3.s0",
+          "r3.s1",
+          "r3.s2",
+          "r3.s3",
+          "r3.s4",
+          "r3.s5",
+          "r4.p0",
+          "r4.p1",
+          "r4.p2",
+          "r4.p3",
+          "r4.p4",
+          "r4.p5",
+          "r4.p6",
+          "r4.s0",
+          "r4.s1",
+          "r4.s2",
+          "r4.s3",
+          "r4.s4",
+          "r4.s5",
+          "r5.p0",
+          "r5.p1",
+          "r5.p2",
+          "r5.p3",
+          "r5.p4",
+          "r5.p5",
+          "r5.p6",
+          "r5.s0",
+          "r5.s1",
+          "r5.s2",
+          "r5.s3",
+          "r5.s4",
+          "r5.s5",
+          "r6.p0",
+          "r6.p1",
+          "r6.p2",
+          "r6.p3",
+          "r6.p4",
+          "r6.p5",
+          "r6.p6",
+          "r6.s0",
+          "r6.s1",
+          "r6.s2",
+          "r6.s3",
+          "r6.s4",
+          "r6.s5",
+          "r7.p0",
+          "r7.p1",
+          "r7.p2",
+          "r7.p3",
+          "r7.p4",
+          "r7.p5",
+          "r7.p6",
+          "r7.s0",
+          "r7.s1"
+        ],
+        "head_calls": [
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          },
+          {
+            "region": 1,
+            "list": "players"
+          },
+          {
+            "region": 1,
+            "list": "secondary"
+          },
+          {
+            "region": 2,
+            "list": "players"
+          },
+          {
+            "region": 2,
+            "list": "secondary"
+          },
+          {
+            "region": 3,
+            "list": "players"
+          },
+          {
+            "region": 3,
+            "list": "secondary"
+          },
+          {
+            "region": 4,
+            "list": "players"
+          },
+          {
+            "region": 4,
+            "list": "secondary"
+          },
+          {
+            "region": 5,
+            "list": "players"
+          },
+          {
+            "region": 5,
+            "list": "secondary"
+          },
+          {
+            "region": 6,
+            "list": "players"
+          },
+          {
+            "region": 6,
+            "list": "secondary"
+          },
+          {
+            "region": 7,
+            "list": "players"
+          },
+          {
+            "region": 7,
+            "list": "secondary"
+          },
+          {
+            "region": 8,
+            "list": "players"
+          },
+          {
+            "region": 8,
+            "list": "secondary"
+          }
+        ],
+        "unvisited_after_budget": [
+          "r7.s2",
+          "r7.s3",
+          "r7.s4",
+          "r7.s5",
+          "r8.p0",
+          "r8.p1",
+          "r8.p2",
+          "r8.p3",
+          "r8.p4",
+          "r8.p5",
+          "r8.p6",
+          "r8.s0",
+          "r8.s1",
+          "r8.s2",
+          "r8.s3",
+          "r8.s4",
+          "r8.s5"
+        ]
+      }
+    },
+    {
+      "id": "two_lists_nine_regions_same_buffer",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 100,
+      "input": {
+        "region_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "each_list_has_one_active_node": true,
+        "all_eligible": true,
+        "packet_hex": "340c000000785634121e00feff",
+        "length": 13
+      },
+      "expected": {
+        "body_visits": [
+          "r0.p0",
+          "r0.s0",
+          "r1.p0",
+          "r1.s0",
+          "r2.p0",
+          "r2.s0",
+          "r3.p0",
+          "r3.s0",
+          "r4.p0",
+          "r4.s0",
+          "r5.p0",
+          "r5.s0",
+          "r6.p0",
+          "r6.s0",
+          "r7.p0",
+          "r7.s0",
+          "r8.p0",
+          "r8.s0"
+        ],
+        "sends": [
+          "r0.p0",
+          "r0.s0",
+          "r1.p0",
+          "r1.s0",
+          "r2.p0",
+          "r2.s0",
+          "r3.p0",
+          "r3.s0",
+          "r4.p0",
+          "r4.s0",
+          "r5.p0",
+          "r5.s0",
+          "r6.p0",
+          "r6.s0",
+          "r7.p0",
+          "r7.s0",
+          "r8.p0",
+          "r8.s0"
+        ],
+        "remaining": 82,
+        "budget_decrements": 18,
+        "head_calls": [
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          },
+          {
+            "region": 1,
+            "list": "players"
+          },
+          {
+            "region": 1,
+            "list": "secondary"
+          },
+          {
+            "region": 2,
+            "list": "players"
+          },
+          {
+            "region": 2,
+            "list": "secondary"
+          },
+          {
+            "region": 3,
+            "list": "players"
+          },
+          {
+            "region": 3,
+            "list": "secondary"
+          },
+          {
+            "region": 4,
+            "list": "players"
+          },
+          {
+            "region": 4,
+            "list": "secondary"
+          },
+          {
+            "region": 5,
+            "list": "players"
+          },
+          {
+            "region": 5,
+            "list": "secondary"
+          },
+          {
+            "region": 6,
+            "list": "players"
+          },
+          {
+            "region": 6,
+            "list": "secondary"
+          },
+          {
+            "region": 7,
+            "list": "players"
+          },
+          {
+            "region": 7,
+            "list": "secondary"
+          },
+          {
+            "region": 8,
+            "list": "players"
+          },
+          {
+            "region": 8,
+            "list": "secondary"
+          }
+        ],
+        "modifier_calls": [
+          "r0.p0",
+          "r1.p0",
+          "r2.p0",
+          "r3.p0",
+          "r4.p0",
+          "r5.p0",
+          "r6.p0",
+          "r7.p0",
+          "r8.p0"
+        ],
+        "sender_call_buffer_identities": [
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0",
+          "packet0"
+        ],
+        "sender_call_lengths": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "all_snapshot_hex": "340c000000785634121e00feff",
+        "lifetime": "single borrow; no retain after whole AOI returns"
+      }
+    },
+    {
+      "id": "neighbors_no_dedup_zero_valid",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 100,
+      "input": {
+        "source_region": 0,
+        "neighbors": [
+          1,
+          -1,
+          0,
+          2,
+          -1,
+          1,
+          0,
+          -1
+        ],
+        "each_list_has_one_active_node": true,
+        "all_eligible": true
+      },
+      "expected": {
+        "region_calls": [
+          0,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "body_visits": [
+          "r0.p0",
+          "r0.s0",
+          "r1.p0",
+          "r1.s0",
+          "r0.p0",
+          "r0.s0",
+          "r2.p0",
+          "r2.s0",
+          "r1.p0",
+          "r1.s0",
+          "r0.p0",
+          "r0.s0"
+        ],
+        "sends": [
+          "r0.p0",
+          "r0.s0",
+          "r1.p0",
+          "r1.s0",
+          "r0.p0",
+          "r0.s0",
+          "r2.p0",
+          "r2.s0",
+          "r1.p0",
+          "r1.s0",
+          "r0.p0",
+          "r0.s0"
+        ],
+        "remaining": 88,
+        "neighbor_first_reads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "neighbor_second_reads": [
+          0,
+          2,
+          3,
+          5,
+          6
+        ],
+        "head_calls": [
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          },
+          {
+            "region": 1,
+            "list": "players"
+          },
+          {
+            "region": 1,
+            "list": "secondary"
+          },
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          },
+          {
+            "region": 2,
+            "list": "players"
+          },
+          {
+            "region": 2,
+            "list": "secondary"
+          },
+          {
+            "region": 1,
+            "list": "players"
+          },
+          {
+            "region": 1,
+            "list": "secondary"
+          },
+          {
+            "region": 0,
+            "list": "players"
+          },
+          {
+            "region": 0,
+            "list": "secondary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nonnull_slot34_new_rejection_prefix",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 100,
+      "input": {
+        "current_players": [
+          "p0",
+          "p1",
+          "p2"
+        ],
+        "all_eligible": true,
+        "method_read_sequence": [
+          0,
+          6596256
+        ]
+      },
+      "expected": {
+        "domain": "NEW unsupported modifier rejection, not original GS behavior",
+        "body_entered": [
+          "p0",
+          "p1"
+        ],
+        "sends": [
+          "p0"
+        ],
+        "remaining_before_abort": 99,
+        "budget_decrements": 1,
+        "next_after_body": [
+          "p0"
+        ],
+        "method_reads": 2,
+        "sender_captures": 1,
+        "secondary_head_reached": false,
+        "neighbor_calls": [],
+        "prior_effects_rolled_back": false
+      }
+    },
+    {
+      "id": "capture_then_link_reread",
+      "status": "EXPECTED_ONLY_NOT_EXECUTED",
+      "budget": 100,
+      "input": {
+        "current_players": [
+          "p0",
+          "p1"
+        ],
+        "all_nonself": true,
+        "gate_links": [
+          10,
+          20
+        ],
+        "flags": [
+          0,
+          0
+        ],
+        "send_link_reads": [
+          11,
+          21
+        ],
+        "sender_tokens": [
+          "A",
+          "B"
+        ],
+        "method_reads": [
+          0,
+          0
+        ],
+        "read_port_sequence_fixture": true
+      },
+      "expected": {
+        "sends": [
+          {
+            "id": "p0",
+            "link": 11,
+            "sender": "A",
+            "buffer_identity": "packet0",
+            "length": 13
+          },
+          {
+            "id": "p1",
+            "link": 21,
+            "sender": "B",
+            "buffer_identity": "packet0",
+            "length": 13
+          }
+        ],
+        "per_player_order": [
+          "npc_lookup",
+          "gate_link",
+          "flag4",
+          "opcode",
+          "modifier_table",
+          "method_null",
+          "sender_capture",
+          "send_link_reread",
+          "send",
+          "budget_decrement",
+          "next"
+        ],
+        "remaining": 98
+      }
+    }
+  ]
+}

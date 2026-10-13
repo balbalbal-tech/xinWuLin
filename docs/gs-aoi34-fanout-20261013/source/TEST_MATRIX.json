@@ -1,0 +1,91 @@
+{
+  "status": "NOT_RUN",
+  "reason": "source-readiness only; no implementation or GS execution",
+  "cases": [
+    {
+      "id": "default_binding",
+      "requirement": "Ctor only writes slot25 and slot6d; slot34 method=0 skips adjustment/packet reads",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "null_early_returns",
+      "requirement": "null source, null packet, source negative region; verify source read prefix",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "npc_vs_player",
+      "requirement": "normal NPC vtable direct branch; player branch conditional NPC pool lookup; no extra owner resolution",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "region_order",
+      "requirement": "current then all eight neighbors; negative skip, zero accepts; repeated index not deduplicated",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "neighbor_reread",
+      "requirement": "nonnegative neighbor first read then array/neighbor rereads occur in source order",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "sentinel_order",
+      "requirement": "head/next helper load widths, rereads, tail sentinel exclusion; no prefetched recipient array",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "first_pool_order",
+      "requirement": "player lookup then player+178 and NPC lookup before link gate; no null skip added",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "first_gate",
+      "requirement": "link<0 avoids flag4 read; flag4 blocks nonself; source identity overrides both; NPC-ID equality alone not self",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "modifier_sender_order",
+      "requirement": "opcode read and fresh table read; sender fetched after modifier; link reread after capture",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "secondary_gate",
+      "requirement": "negative link short-circuits +198; zero+198 skips; no modifier/self override",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "budget_shared",
+      "requirement": "100 total visited bodies across both lists/current/neighbors; filtered body consumes one",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "exhaustion_reads",
+      "requirement": "last body decrements to0 then Next runs; remaining list/neighbor Heads still read; no further bodies",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "fixed_length",
+      "requirement": "all sends use original input length even if header differs; mutable-general-domain case explicitly external",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "shared_buffer",
+      "requirement": "one identity across sends; no per-recipient clone/reset; default34 bytes unmodified by dispatcher",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "sender_results",
+      "requirement": "normal sender false/0/-1 ignored; traversal and decrement continue",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "unsupported_table",
+      "requirement": "nonzero slot34 fails explicit NEW normal-domain validation instead of silently sending unchanged",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "composed_checker",
+      "requirement": "existing slot0 route buffer enters this real adapter, calls sender in order, then drain count reset occurs",
+      "status": "NOT_RUN"
+    }
+  ]
+}

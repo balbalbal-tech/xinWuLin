@@ -1,0 +1,286 @@
+{
+  "elf_path": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "name": "modifier_constructor",
+      "path": "asm/modifier_constructor.asm",
+      "start": "0x6483e4",
+      "end_exclusive": "0x64844a",
+      "code_sha256": "0f80b9f39188a5eb01dd99cf4981d30362d80a2a57d9df565d3c107ec87e273d",
+      "asm_sha256": "aa85e63c6fabf66b7525aa215fa3b0d5c748a6067f0086fa0397d8374a259d39"
+    },
+    {
+      "name": "global_functions_constructor",
+      "path": "asm/global_functions_constructor.asm",
+      "start": "0x4bf784",
+      "end_exclusive": "0x4bf81a",
+      "code_sha256": "3a3ea62d76b8c6c3a6a61d60744265769616a40050003745bccb89bc32fbed61",
+      "asm_sha256": "7deae135e772cd4edcfd55d1b29a3be92a3afeda96a364b0b27709bd13346bf5"
+    },
+    {
+      "name": "global_constructor_binding",
+      "path": "asm/global_constructor_binding.asm",
+      "start": "0x4b9b08",
+      "end_exclusive": "0x4b9b37",
+      "code_sha256": "f65a68e0a378e4b868d6f7db757c5231a7f98fdbba7405097c5873488957cea3",
+      "asm_sha256": "3cb4a9c784b60861154acdf4278d80d24077a22d2a644ab9f696d449f72a576e"
+    },
+    {
+      "name": "static_initializer_wrapper",
+      "path": "asm/static_initializer_wrapper.asm",
+      "start": "0x4b9c55",
+      "end_exclusive": "0x4b9c6a",
+      "code_sha256": "f0538d8c224a6acec25163c4726263c73b57905c7663c8a78b63a14084c8e943",
+      "asm_sha256": "dab557a60f6aebe42881fba5c26d981d33bb9066ee74bcaf2ced6f6c28d9e7b1"
+    },
+    {
+      "name": "static_initializer_gate",
+      "path": "asm/static_initializer_gate.asm",
+      "start": "0x4b3dbb",
+      "end_exclusive": "0x4b3df6",
+      "code_sha256": "3b795380d2878680c9ad42736b71c10e94d678cdd35ba47c9ad4b7f2eaf9f087",
+      "asm_sha256": "fb69ccb38fbacb3e08cd73c58994a64f1a78c823e6c8efbd90bd594042fd7236"
+    },
+    {
+      "name": "aoi_dispatch",
+      "path": "asm/aoi_dispatch.asm",
+      "start": "0x64844a",
+      "end_exclusive": "0x64863a",
+      "code_sha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038",
+      "asm_sha256": "4626eb8c6db7b90c2f6a753bb27e3e56b4adc066fd66809a9a0ff15d89043b5b"
+    },
+    {
+      "name": "region_fanout",
+      "path": "asm/region_fanout.asm",
+      "start": "0x6d1478",
+      "end_exclusive": "0x6d16a4",
+      "code_sha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5",
+      "asm_sha256": "5af93ad06d17fb00f1c1749f0c8e65e6e22233a2f68a11b90803de7f8690ee2b"
+    },
+    {
+      "name": "modifier_dispatch",
+      "path": "asm/modifier_dispatch.asm",
+      "start": "0x650380",
+      "end_exclusive": "0x650457",
+      "code_sha256": "bacf01b4bca889fbfea3aa9c68c798bb0ea7ef01fbde6d2fa7d63f0988af98e6",
+      "asm_sha256": "10e0e125e18ef30f88fcd7f048d4efb955d5260991a5cc09525ee014093804f3"
+    },
+    {
+      "name": "s2c34_builder",
+      "path": "asm/s2c34_builder.asm",
+      "start": "0x64c262",
+      "end_exclusive": "0x64c3ff",
+      "code_sha256": "1b26c75a8f91e078e544d2bbd0bbaa720dcf985f051575ca9edbc85c8eda0bbd",
+      "asm_sha256": "ac1db33ba7e58eca7e7b72fececbba3a8f24dc214796d91a6edbb981217ca0a0"
+    },
+    {
+      "name": "npc_pool",
+      "path": "asm/npc_pool.asm",
+      "start": "0x4bb42e",
+      "end_exclusive": "0x4bb46b",
+      "code_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asm_sha256": "02ce1ec6a1d4125d3f2730f83d500eb6286192eacdc2dad8941ac549c7f150eb"
+    },
+    {
+      "name": "player_pool",
+      "path": "asm/player_pool.asm",
+      "start": "0x4d4f3c",
+      "end_exclusive": "0x4d4f79",
+      "code_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asm_sha256": "afdd04084de4234a2929ea0b106f767d87931f55ba72adf324e183d05ea41241"
+    },
+    {
+      "name": "secondary_pool",
+      "path": "asm/secondary_pool.asm",
+      "start": "0x4d53e0",
+      "end_exclusive": "0x4d541d",
+      "code_sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "asm_sha256": "42afaf75f1b90709ed93f5adab5e5bc40e1c782f444e193f4ee2944e176ea520"
+    },
+    {
+      "name": "player_flag4",
+      "path": "asm/player_flag4.asm",
+      "start": "0x4d49b8",
+      "end_exclusive": "0x4d49dc",
+      "code_sha256": "fb6a7325f97c0785f3396bc1f2f7a5999913f75dc1f917d206df2179b1c86611",
+      "asm_sha256": "f740d3f4819b9a15c0e367a01d617311cf3775110a57d743f41b14b27e233134"
+    },
+    {
+      "name": "list_head",
+      "path": "asm/list_head.asm",
+      "start": "0x4f23a8",
+      "end_exclusive": "0x4f23c2",
+      "code_sha256": "87b7a142968746b6e172d0738c2b26b39952f66c6384c5c63d89a4e5520a523d",
+      "asm_sha256": "40487640436536b5e2340cf83849fcfd43efd88392f6e8cd1993c3284116228d"
+    },
+    {
+      "name": "list_next",
+      "path": "asm/list_next.asm",
+      "start": "0x4f230c",
+      "end_exclusive": "0x4f2343",
+      "code_sha256": "92669cb43cfa4e098a90922c0d44abe6ad78df07dc189e86e0359002b89dacaa",
+      "asm_sha256": "4554afc2fd35c0abc7b977002d4f23787b01afe3de102ceab3e98a83eab16050"
+    },
+    {
+      "name": "npc_kind_true",
+      "path": "asm/npc_kind_true.asm",
+      "start": "0x5d74e8",
+      "end_exclusive": "0x5d74f7",
+      "code_sha256": "621a69d33617e7858929c005b57d6b5f9f0549577a8b67d144729bac4e73fb28",
+      "asm_sha256": "ed940e87553cd0883534e657b349ea3dc3b2a5303eb3533114517c652154f05b"
+    },
+    {
+      "name": "player_kind_true",
+      "path": "asm/player_kind_true.asm",
+      "start": "0x4f2ede",
+      "end_exclusive": "0x4f2eed",
+      "code_sha256": "621a69d33617e7858929c005b57d6b5f9f0549577a8b67d144729bac4e73fb28",
+      "asm_sha256": "a1911663e91485aeeb69250c64857fcc338266c1189bfc892a82f8a6ed68ee4f"
+    },
+    {
+      "name": "npc_kind_false",
+      "path": "asm/npc_kind_false.asm",
+      "start": "0x4b9eaa",
+      "end_exclusive": "0x4b9eb9",
+      "code_sha256": "f8f1d7d4bbdf2c9eccca4575aed08d9b1fa822c97ca66680a2614c80f4fd9872",
+      "asm_sha256": "273046cf82dc34ea061f7b66ec0754ae3dba35fdeeb5b59a2282f28644916327"
+    },
+    {
+      "name": "modifier_25",
+      "path": "asm/modifier_25.asm",
+      "start": "0x64a6a0",
+      "end_exclusive": "0x64a78f",
+      "code_sha256": "75490d2ce43400558b773f157e43fa039b1fa297dc4e09ce0c5e3d4df82238fe",
+      "asm_sha256": "c98bd893855f2736db5a8f852d601a1d3108d43ac9400d2da5310e67edce35da"
+    },
+    {
+      "name": "modifier_6d",
+      "path": "asm/modifier_6d.asm",
+      "start": "0x64ab20",
+      "end_exclusive": "0x64abab",
+      "code_sha256": "ae38502bb23560ef1785f7a54d7829ab4542cd0c019b9f32684e9a20ca3f61ad",
+      "asm_sha256": "55b476bfe2a72e2aa9b694de4be2dbaf9fadd083bc53d8e1c02d2afded3c0cb3"
+    },
+    {
+      "name": "sender_binding_prefix",
+      "path": "asm/sender_binding_prefix.asm",
+      "start": "0x67b1c8",
+      "end_exclusive": "0x67b211",
+      "code_sha256": "d5878f5b87695f6a46e125811dc3f9d5dcfb50e300c72a9efaf545c698c2f6d8",
+      "asm_sha256": "481bafa2e95160f341cb9cc980cb14f704edf2e0955c663e4b062bf5219d4a52"
+    }
+  ],
+  "relocations": [
+    {
+      "got": "0x1e8a338",
+      "type": 6,
+      "addend": 0,
+      "symbol_value": "0x64ab20",
+      "symbol": "_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_"
+    },
+    {
+      "got": "0x1e8c9e8",
+      "type": 6,
+      "addend": 0,
+      "symbol_value": "0x210aec0",
+      "symbol": "g_GlobalFunction"
+    },
+    {
+      "got": "0x1e8cca8",
+      "type": 6,
+      "addend": 0,
+      "symbol_value": "0x64a6a0",
+      "symbol": "_ZN11KNetCommand18NpcSyncMinModifierEPcP4KNpcS2_"
+    },
+    {
+      "got": "0x1e8df68",
+      "type": 6,
+      "addend": 0,
+      "symbol_value": "0x210e300",
+      "symbol": "g_SubWorldSet"
+    },
+    {
+      "got": "0x1e8e4c8",
+      "type": 6,
+      "addend": 0,
+      "symbol_value": "0x1f67ea0",
+      "symbol": "g_GlobalVariable"
+    }
+  ],
+  "data": [
+    {
+      "name": "KNpc_vtable",
+      "va": "0x1c22560",
+      "raw_hex": "00000000000000009025c201000000008a9e4b00000000009a9e4b0000000000e8745d0000000000ba9e4b0000000000"
+    },
+    {
+      "name": "KPlayer_vtable",
+      "va": "0x1c20ce0",
+      "raw_hex": "0000000000000000000ec201000000008a9e4b0000000000de2e4f0000000000aa9e4b0000000000ba9e4b0000000000"
+    },
+    {
+      "name": "ctors_global_initializer",
+      "va": "0x1c1c7b8",
+      "raw_hex": "559c4b0000000000"
+    },
+    {
+      "name": "sender_registration_type1_jump",
+      "va": "0x13ad844",
+      "raw_hex": "76922cff"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "gs-checker-composition-readiness-20261013/REPORT.md",
+      "bytes": 27855,
+      "sha256": "e57a2ec3bc510fda80fd446d1d6fe313fa9e6c5abc0a67481708d758eacb88bc"
+    },
+    {
+      "path": "gs-first-world-sync-20261013/asm/64844a.asm",
+      "bytes": 7821,
+      "sha256": "4626eb8c6db7b90c2f6a753bb27e3e56b4adc066fd66809a9a0ff15d89043b5b"
+    },
+    {
+      "path": "gs-first-world-sync-20261013/asm/6d1478.asm",
+      "bytes": 8432,
+      "sha256": "5af93ad06d17fb00f1c1749f0c8e65e6e22233a2f68a11b90803de7f8690ee2b"
+    },
+    {
+      "path": "gs-movement-authority-evidence-20261013/asm/650380.asm",
+      "bytes": 3644,
+      "sha256": "e5e54d6f083948092158ef5df729c7b02f3192f1c2b98ab79ba68b46eae09a3b"
+    },
+    {
+      "path": "gs-sync-static-20261013/485df4.asm",
+      "bytes": 903,
+      "sha256": "ad92a8545cfab122cb722d106474ff87e7a9897a94d02a0dce49d97cc5325233"
+    },
+    {
+      "path": "gs-sync-static-20261013/49b88e.asm",
+      "bytes": 3412,
+      "sha256": "5498a09263fc69a91ce468925df1f7393da9d72ce69050899d70e0126a3f265f"
+    },
+    {
+      "path": "gs-sync-static-20261013/4a6906.asm",
+      "bytes": 13150,
+      "sha256": "c07b45537777490ea6cb77834639001b26a17ec98da8e1c22eb803c40dab1050"
+    },
+    {
+      "path": "gs-sync-static-20261013/4a6c74.asm",
+      "bytes": 3574,
+      "sha256": "45aba135c28439ca5a7e20d3d45384a52cebf05aa919e9d604d06d58f11c1132"
+    },
+    {
+      "path": "gs-sync-static-20261013/send-registration.asm",
+      "bytes": 537,
+      "sha256": "128fabfefc82b8e3f7ae5bcac788d50217a8ac557aab753126df2d7c2936a8ba"
+    },
+    {
+      "path": "gs-sync-static-20261013/callback-switch.asm",
+      "bytes": 1763,
+      "sha256": "92838c681c4019ba2af212e522ff14b3ab8c4dbdbee5c1ce0cb38ea487d79bb4"
+    }
+  ],
+  "scope": "Static disassembly, relocation and read-only xref audit only; no GS execution/emulation, no SDK, no production, no Git/Library/Host"
+}

@@ -1,0 +1,75 @@
+{
+  "status": "READY_FOR_DEFAULT_BINDING_NORMAL_DOMAIN_IMPLEMENTATION",
+  "implemented": false,
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "input": {
+    "opcode": 52,
+    "packet_bytes": "9 + 4*N; checker N in 1..5",
+    "length": "fixed caller argument; not recomputed from packet header",
+    "budget": 100,
+    "buffer": "one synchronous mutable borrow across all recipients"
+  },
+  "modifier": {
+    "global_function_got": "0x1e8c9e8",
+    "symbol_value": "0x210aec0",
+    "table_offset": "0x2950",
+    "table_va": "0x210d810",
+    "table_bytes": "0xad0",
+    "slot_bytes": 16,
+    "slot34_va": "0x210db50",
+    "constructor": "0x6483e4",
+    "default_slot34": [
+      0,
+      0
+    ],
+    "actual_function_for_default_slot34": null,
+    "read_on_each_eligible_player": "first method QWORD only when null",
+    "dispatch": "0x650380",
+    "mutable_table_lifetime_closed": false
+  },
+  "outer": {
+    "entry": "0x64844a",
+    "npc_region_fields": [
+      "0x74",
+      "0x7c"
+    ],
+    "subworld_stride": "0xc70",
+    "region_array_offset": "0x18",
+    "region_stride": "0x1f88",
+    "order": "current, then neighbor k=0..7 without dedup",
+    "neighbor_fields": "current_region+0x128+4*k; signed; 0 valid; read twice if initially nonnegative",
+    "continue_region_head_reads_after_budget_zero": true
+  },
+  "region": {
+    "entry": "0x6d1478",
+    "lists": [
+      "0xc8",
+      "0xf8"
+    ],
+    "head_helper": "0x4f23a8",
+    "next_helper": "0x4f230c",
+    "node_pool_index": "signed32 +0x18",
+    "budget_decrement": "once per visited body including filtered; next is fetched after decrement",
+    "first_gate": "(link>=0 && (flags8720c&4)==0) || receiverNpc_identity==sourceNpc_identity",
+    "first_modifier": true,
+    "secondary_gate": "signed32[+0x150]>=0 && DWORD[+0x198]!=0",
+    "secondary_modifier": false
+  },
+  "sender": {
+    "source": "GOT global then +0x130b20",
+    "capture": "every eligible recipient after modifier (first list) or gates (second list)",
+    "link_reread_after_capture": true,
+    "return_ignored": true,
+    "normal_domain": "synchronous, no reentry/retained span/mutation of borrowed packet or source state"
+  },
+  "new_guards_if_implemented": [
+    "managed memory/arena validity checks",
+    "reject unsupported nonzero slot34 or non-0x34 domain; not a recovered native rejection"
+  ],
+  "remaining_gaps": [
+    "whole-program arbitrary-alias/lifetime table write exclusion",
+    "nonzero slot34 target behavior",
+    "runtime/transport/client/bridge validation"
+  ],
+  "source": "REPORT.md and EVIDENCE.json"
+}

@@ -1,0 +1,6559 @@
+{
+  "status": "PASS_STATIC_PE_AND_FINAL_BASELINE_IDENTITY",
+  "scope": "PE metadata/IL call target and file hash inspection only; no SDK or target-code execution by reviewer",
+  "parser": {
+    "path": "gs-checker-routing-readiness-20261013/review/pe_metadata.py",
+    "sha256": "0e3c863daa300661c74f633e5f284a35c48477538389d3bb6c2f88921fe1777f"
+  },
+  "kernel": {
+    "path": "gs-aoi34-fanout-candidate-20261013/local-build/GsFoundation.Aoi34Fanout.dll",
+    "sha256": "f87e1c9709bef5bc1adbaeaba6b966b1ca0b97dd279859c4655d35360ffc2a25",
+    "mvid": "5477ee28-983e-451c-870d-07b9abb63c51",
+    "assembly_refs": {
+      "1": "System.Runtime",
+      "2": "GsFoundation.InplaceAttributeCallers",
+      "3": "GsFoundation.CheckerRouting",
+      "4": "System.Memory"
+    },
+    "type_refs": {
+      "1": {
+        "name": "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "2": {
+        "name": "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "3": {
+        "name": "System.Diagnostics.DebuggableAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "4": {
+        "name": "DebuggingModes",
+        "scope_table": 1,
+        "scope_row": 3
+      },
+      "5": {
+        "name": "System.Runtime.CompilerServices.RefSafetyRulesAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "6": {
+        "name": "System.Runtime.CompilerServices.NullableContextAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "7": {
+        "name": "System.Runtime.CompilerServices.NullableAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "8": {
+        "name": "System.InvalidOperationException",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "9": {
+        "name": "System.Runtime.CompilerServices.CompilerGeneratedAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "10": {
+        "name": "System.Object",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "11": {
+        "name": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "12": {
+        "name": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries",
+        "scope_table": 35,
+        "scope_row": 3
+      },
+      "13": {
+        "name": "System.Span`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "14": {
+        "name": "System.ReadOnlySpan`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "15": {
+        "name": "System.ArgumentNullException",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "16": {
+        "name": "System.MemoryExtensions",
+        "scope_table": 35,
+        "scope_row": 4
+      },
+      "17": {
+        "name": "System.Runtime.InteropServices.InAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      }
+    },
+    "type_defs": [
+      {
+        "name": "<Module>",
+        "method_start": 1
+      },
+      {
+        "name": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException",
+        "method_start": 1
+      },
+      {
+        "name": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "method_start": 3
+      },
+      {
+        "name": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34RoutingAdapter",
+        "method_start": 12
+      }
+    ],
+    "methods": [
+      {
+        "token": 100663297,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException",
+        "name": "get_Code",
+        "rva": 8272,
+        "il_bytes": 7,
+        "il_sha256": "a42b33234bad279ec5d573c04257ab8869486dcf80efe867031389346376ebbe",
+        "calls": []
+      },
+      {
+        "token": 100663298,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException",
+        "name": ".ctor",
+        "rva": 8280,
+        "il_bytes": 15,
+        "il_sha256": "fc21ea439b9a1ff85f828793906a9acc10f5e230480a4e926d4e2258b6a2794f",
+        "calls": [
+          {
+            "offset": 2,
+            "opcode": "28",
+            "target": "System.InvalidOperationException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663299,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": ".ctor",
+        "rva": 8296,
+        "il_bytes": 72,
+        "il_sha256": "c48c0ad01a81c2252e09b485ccfa92156c3c351b6379058efc65d2e1be6be8bc",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          },
+          {
+            "offset": 17,
+            "opcode": "73",
+            "target": "System.ArgumentNullException::.ctor"
+          },
+          {
+            "offset": 39,
+            "opcode": "73",
+            "target": "System.ArgumentNullException::.ctor"
+          },
+          {
+            "offset": 58,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663300,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "Recovered_FanoutConstructedNpc64844a",
+        "rva": 8380,
+        "il_bytes": 27,
+        "il_sha256": "16637af8b83493ff1786fa6e99042153ea8b65ef3820776481d8e466a2c3ff2c",
+        "calls": [
+          {
+            "offset": 12,
+            "opcode": "28",
+            "target": "token0x2b000001"
+          },
+          {
+            "offset": 21,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_FanoutConstructedNpc64844a"
+          }
+        ]
+      },
+      {
+        "token": 100663301,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "Recovered_FanoutConstructedNpc64844a",
+        "rva": 8408,
+        "il_bytes": 434,
+        "il_sha256": "2f32369f6a4ed32b0def32581964adf29eaa900d6ca443764157dd1c81805e83",
+        "calls": [
+          {
+            "offset": 6,
+            "opcode": "28",
+            "target": "table27:row1::get_IsEmpty"
+          },
+          {
+            "offset": 18,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::.ctor"
+          },
+          {
+            "offset": 25,
+            "opcode": "28",
+            "target": "table27:row1::op_Implicit"
+          },
+          {
+            "offset": 30,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Require34"
+          },
+          {
+            "offset": 42,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 58,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 63,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 81,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::.ctor"
+          },
+          {
+            "offset": 97,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 102,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 118,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 123,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 146,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 159,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 171,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_IndexedAddress"
+          },
+          {
+            "offset": 193,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 198,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 215,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_IndexedAddress"
+          },
+          {
+            "offset": 226,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_Region6d1478"
+          },
+          {
+            "offset": 250,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 255,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 267,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_IndexedAddress"
+          },
+          {
+            "offset": 299,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 304,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 323,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 328,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 346,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 351,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 363,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_IndexedAddress"
+          },
+          {
+            "offset": 380,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 385,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 403,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_IndexedAddress"
+          },
+          {
+            "offset": 414,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_Region6d1478"
+          }
+        ]
+      },
+      {
+        "token": 100663302,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "Recovered_Region6d1478",
+        "rva": 8856,
+        "il_bytes": 736,
+        "il_sha256": "c7f98bdad9c6b309bd7da16472f32d5f28d77b36b087c8756bee0df41b60093a",
+        "calls": [
+          {
+            "offset": 8,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 13,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_Next4f230c"
+          },
+          {
+            "offset": 34,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 39,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 57,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 76,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 81,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 90,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_PoolLeaf"
+          },
+          {
+            "offset": 111,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 116,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 135,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 154,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 159,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 171,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_PoolLeaf"
+          },
+          {
+            "offset": 192,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 197,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 219,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 224,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 248,
+            "opcode": "28",
+            "target": "table27:row1::op_Implicit"
+          },
+          {
+            "offset": 253,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Require34"
+          },
+          {
+            "offset": 270,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 292,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::.ctor"
+          },
+          {
+            "offset": 312,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 317,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 329,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::.ctor"
+          },
+          {
+            "offset": 347,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 366,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 371,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 392,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 397,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 415,
+            "opcode": "28",
+            "target": "table27:row1::op_Implicit"
+          },
+          {
+            "offset": 422,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries::DirectSender130b20"
+          },
+          {
+            "offset": 438,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_Next4f230c"
+          },
+          {
+            "offset": 464,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 469,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_Next4f230c"
+          },
+          {
+            "offset": 490,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 495,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 514,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 535,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 540,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 552,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_PoolLeaf"
+          },
+          {
+            "offset": 573,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 578,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 600,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 605,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 624,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 645,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 650,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 671,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 676,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 694,
+            "opcode": "28",
+            "target": "table27:row1::op_Implicit"
+          },
+          {
+            "offset": 701,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries::DirectSender130b20"
+          },
+          {
+            "offset": 717,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_Next4f230c"
+          }
+        ]
+      },
+      {
+        "token": 100663303,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "Recovered_Next4f230c",
+        "rva": 9604,
+        "il_bytes": 88,
+        "il_sha256": "2a7559bef377793eba91e5a54e4281efca80d8ebf9f4f9ce0f2ce764534dfc9d",
+        "calls": [
+          {
+            "offset": 9,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 14,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 33,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 38,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 53,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 58,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 77,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 82,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          }
+        ]
+      },
+      {
+        "token": 100663304,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "Recovered_PoolLeaf",
+        "rva": 9704,
+        "il_bytes": 68,
+        "il_sha256": "192651280d5241d895b37171017d422817f289606c7c160dfffe61f0cb778f3f",
+        "calls": [
+          {
+            "offset": 16,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_Address"
+          },
+          {
+            "offset": 21,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read32"
+          },
+          {
+            "offset": 41,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          },
+          {
+            "offset": 57,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::New_IndexedAddress"
+          },
+          {
+            "offset": 62,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory::Read64"
+          }
+        ]
+      },
+      {
+        "token": 100663305,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "New_Require34",
+        "rva": 9784,
+        "il_bytes": 25,
+        "il_sha256": "077963dc8167cfe21e6b6f86a18b03768b5a360f40525d2e09af7ff2456b8248",
+        "calls": [
+          {
+            "offset": 3,
+            "opcode": "28",
+            "target": "table27:row2::get_Item"
+          },
+          {
+            "offset": 18,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663306,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "New_Address",
+        "rva": 9810,
+        "il_bytes": 4,
+        "il_sha256": "72c8569442b887e941c8a4fee125ee44cd7c2796e0981b3703b6c12eba43d8d0",
+        "calls": []
+      },
+      {
+        "token": 100663307,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "name": "New_IndexedAddress",
+        "rva": 9815,
+        "il_bytes": 22,
+        "il_sha256": "e235ef9d5fa431dd5b3cb57e4f046ad5532bfae36640fe5b7c38d2c05644b396",
+        "calls": []
+      },
+      {
+        "token": 100663308,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34RoutingAdapter",
+        "name": ".ctor",
+        "rva": 9838,
+        "il_bytes": 43,
+        "il_sha256": "2cda07b98b9bbace6f03058bc512fd6e2d2fa5dd67fd1dd299aaf4866de09372",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          },
+          {
+            "offset": 17,
+            "opcode": "73",
+            "target": "System.ArgumentNullException::.ctor"
+          },
+          {
+            "offset": 32,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663309,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34RoutingAdapter",
+        "name": "DirectSender130b20",
+        "rva": 9882,
+        "il_bytes": 17,
+        "il_sha256": "aae513bd097be750ac50f8cd1daacf1220631382f39c36f68120da0f0985fe2f",
+        "calls": [
+          {
+            "offset": 11,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries::DirectSender130b20"
+          }
+        ]
+      },
+      {
+        "token": 100663310,
+        "type": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34RoutingAdapter",
+        "name": "Aoi64844a",
+        "rva": 9900,
+        "il_bytes": 19,
+        "il_sha256": "1937f047fa3278016804ee983665964a920f7029af57cacdc09e85a5389da385",
+        "calls": [
+          {
+            "offset": 13,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_FanoutConstructedNpc64844a"
+          }
+        ]
+      }
+    ]
+  },
+  "harness": {
+    "path": "gs-aoi34-fanout-candidate-20261013/local-build/GsAoi34Fanout.dll",
+    "sha256": "7de5a802a5125c4c04502e769077b7ece50fb812339d3bb54c554b01216d73a5",
+    "mvid": "d13c59e9-1ad7-41e2-956a-3d8041ddca6a",
+    "assembly_refs": {
+      "1": "System.Runtime",
+      "2": "System.Text.Json",
+      "3": "GsFoundation.Aoi34Fanout",
+      "4": "System.Collections",
+      "5": "GsFoundation.InplaceAttributeCallers",
+      "6": "GsFoundation.CheckerRouting",
+      "7": "System.Console",
+      "8": "System.Linq",
+      "9": "System.Security.Cryptography",
+      "10": "System.Memory",
+      "11": "GsFoundation.CheckerDrain"
+    },
+    "type_refs": {
+      "1": {
+        "name": "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "2": {
+        "name": "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "3": {
+        "name": "System.Diagnostics.DebuggableAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "4": {
+        "name": "DebuggingModes",
+        "scope_table": 1,
+        "scope_row": 3
+      },
+      "5": {
+        "name": "System.Runtime.CompilerServices.RefSafetyRulesAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "6": {
+        "name": "System.Runtime.CompilerServices.CompilerGeneratedAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "7": {
+        "name": "System.Object",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "8": {
+        "name": "System.Diagnostics.DebuggerBrowsableState",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "9": {
+        "name": "System.Diagnostics.DebuggerBrowsableAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "10": {
+        "name": "System.Diagnostics.DebuggerHiddenAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "11": {
+        "name": "System.Runtime.CompilerServices.NullableAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "12": {
+        "name": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "13": {
+        "name": "System.ReadOnlySpan`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "14": {
+        "name": "System.Runtime.CompilerServices.NullableContextAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "15": {
+        "name": "System.Text.Json.JsonElement",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "16": {
+        "name": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout",
+        "scope_table": 35,
+        "scope_row": 3
+      },
+      "17": {
+        "name": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException",
+        "scope_table": 35,
+        "scope_row": 3
+      },
+      "18": {
+        "name": "System.Type",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "19": {
+        "name": "System.Text.Json.JsonDocument",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "20": {
+        "name": "System.Collections.Generic.List`1",
+        "scope_table": 35,
+        "scope_row": 4
+      },
+      "21": {
+        "name": "System.Collections.Generic.HashSet`1",
+        "scope_table": 35,
+        "scope_row": 4
+      },
+      "22": {
+        "name": "System.Text.Json.JsonDocumentOptions",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "23": {
+        "name": "ArrayEnumerator",
+        "scope_table": 1,
+        "scope_row": 15
+      },
+      "24": {
+        "name": "System.Exception",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "25": {
+        "name": "System.Action",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "26": {
+        "name": "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory",
+        "scope_table": 35,
+        "scope_row": 5
+      },
+      "27": {
+        "name": "Jianxia2.Server.GS.CheckerRouting.IExternal_CheckerRoutingBoundaries",
+        "scope_table": 35,
+        "scope_row": 6
+      },
+      "28": {
+        "name": "System.Collections.Generic.Dictionary`2",
+        "scope_table": 35,
+        "scope_row": 4
+      },
+      "29": {
+        "name": "System.Runtime.CompilerServices.TupleElementNamesAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "30": {
+        "name": "System.ValueTuple`2",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "31": {
+        "name": "System.ValueTuple`4",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "32": {
+        "name": "System.Action`2",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "33": {
+        "name": "System.Func`4",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "34": {
+        "name": "System.ParamArrayAttribute",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "35": {
+        "name": "System.ValueTuple`3",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "36": {
+        "name": "System.Span`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "37": {
+        "name": "System.Nullable`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "38": {
+        "name": "System.Collections.Generic.Queue`1",
+        "scope_table": 35,
+        "scope_row": 4
+      },
+      "39": {
+        "name": "ObjectEnumerator",
+        "scope_table": 1,
+        "scope_row": 15
+      },
+      "40": {
+        "name": "System.Text.Json.JsonProperty",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "41": {
+        "name": "System.Func`2",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "42": {
+        "name": "System.Reflection.Assembly",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "43": {
+        "name": "System.Reflection.AssemblyName",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "44": {
+        "name": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34RoutingAdapter",
+        "scope_table": 35,
+        "scope_row": 3
+      },
+      "45": {
+        "name": "System.ValueType",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "46": {
+        "name": "System.Collections.IEnumerable",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "47": {
+        "name": "System.Collections.IEnumerator",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "48": {
+        "name": "System.Collections.ICollection",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "49": {
+        "name": "System.Array",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "50": {
+        "name": "System.Collections.IList",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "51": {
+        "name": "System.Collections.Generic.IEnumerable`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "52": {
+        "name": "System.Collections.Generic.IEnumerator`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "53": {
+        "name": "System.Collections.Generic.IReadOnlyCollection`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "54": {
+        "name": "System.Collections.Generic.IReadOnlyList`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "55": {
+        "name": "System.Collections.Generic.ICollection`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "56": {
+        "name": "System.Collections.Generic.IList`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "57": {
+        "name": "System.Collections.Generic.EqualityComparer`1",
+        "scope_table": 35,
+        "scope_row": 4
+      },
+      "58": {
+        "name": "System.String",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "59": {
+        "name": "System.IFormatProvider",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "60": {
+        "name": "System.Console",
+        "scope_table": 35,
+        "scope_row": 7
+      },
+      "61": {
+        "name": "System.Convert",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "62": {
+        "name": "System.Globalization.CultureInfo",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "63": {
+        "name": "System.UInt64",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "64": {
+        "name": "System.Globalization.NumberStyles",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "65": {
+        "name": "System.InvalidOperationException",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "66": {
+        "name": "System.RuntimeTypeHandle",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "67": {
+        "name": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource",
+        "scope_table": 35,
+        "scope_row": 6
+      },
+      "68": {
+        "name": "System.Linq.Enumerable",
+        "scope_table": 35,
+        "scope_row": 8
+      },
+      "69": {
+        "name": "System.Text.Json.JsonSerializerOptions",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "70": {
+        "name": "System.Text.Json.JsonSerializer",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "71": {
+        "name": "System.IO.File",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "72": {
+        "name": "System.Security.Cryptography.SHA256",
+        "scope_table": 35,
+        "scope_row": 9
+      },
+      "73": {
+        "name": "System.ReadOnlyMemory`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "74": {
+        "name": "System.Text.Json.JsonValueKind",
+        "scope_table": 35,
+        "scope_row": 2
+      },
+      "75": {
+        "name": "System.StringComparer",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "76": {
+        "name": "System.Collections.Generic.IEqualityComparer`1",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "77": {
+        "name": "System.IDisposable",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "78": {
+        "name": "System.IO.TextWriter",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "79": {
+        "name": "System.NotSupportedException",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "80": {
+        "name": "System.Byte",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "81": {
+        "name": "System.Runtime.CompilerServices.RuntimeHelpers",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "82": {
+        "name": "System.RuntimeFieldHandle",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "83": {
+        "name": "System.Runtime.InteropServices.MemoryMarshal",
+        "scope_table": 35,
+        "scope_row": 10
+      },
+      "84": {
+        "name": "System.Runtime.CompilerServices.Unsafe",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "85": {
+        "name": "System.Int32",
+        "scope_table": 35,
+        "scope_row": 1
+      },
+      "86": {
+        "name": "ValueCollection",
+        "scope_table": 1,
+        "scope_row": 28
+      },
+      "87": {
+        "name": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc",
+        "scope_table": 35,
+        "scope_row": 6
+      },
+      "88": {
+        "name": "Jianxia2.Server.GS.CheckerDrain.CheckerDrainRoute",
+        "scope_table": 35,
+        "scope_row": 11
+      }
+    },
+    "type_defs": [
+      {
+        "name": "<Module>",
+        "method_start": 1
+      },
+      {
+        "name": "<>f__AnonymousType0`3",
+        "method_start": 1
+      },
+      {
+        "name": "<>f__AnonymousType1`6",
+        "method_start": 8
+      },
+      {
+        "name": "<>f__AnonymousType2`6",
+        "method_start": 18
+      },
+      {
+        "name": "<>f__AnonymousType3`5",
+        "method_start": 28
+      },
+      {
+        "name": "<>f__AnonymousType4`1",
+        "method_start": 37
+      },
+      {
+        "name": "Program",
+        "method_start": 42
+      },
+      {
+        "name": "<PrivateImplementationDetails>",
+        "method_start": 52
+      },
+      {
+        "name": "<>z__ReadOnlyArray`1",
+        "method_start": 52
+      },
+      {
+        "name": "Arena",
+        "method_start": 84
+      },
+      {
+        "name": "FixtureFault",
+        "method_start": 100
+      },
+      {
+        "name": "Recorder",
+        "method_start": 101
+      },
+      {
+        "name": "<>c",
+        "method_start": 110
+      },
+      {
+        "name": "<>c__DisplayClass1_0",
+        "method_start": 140
+      },
+      {
+        "name": "<>c__DisplayClass1_1",
+        "method_start": 140
+      },
+      {
+        "name": "<>c__DisplayClass1_2",
+        "method_start": 142
+      },
+      {
+        "name": "<>c__DisplayClass1_3",
+        "method_start": 144
+      },
+      {
+        "name": "<>c__DisplayClass1_4",
+        "method_start": 146
+      },
+      {
+        "name": "<>c__DisplayClass1_5",
+        "method_start": 148
+      },
+      {
+        "name": "__StaticArrayInitTypeSize=12",
+        "method_start": 151
+      },
+      {
+        "name": "__StaticArrayInitTypeSize=13",
+        "method_start": 151
+      },
+      {
+        "name": "<>O",
+        "method_start": 151
+      },
+      {
+        "name": "<>c",
+        "method_start": 151
+      }
+    ],
+    "methods": [
+      {
+        "token": 100663297,
+        "type": "<>f__AnonymousType0`3",
+        "name": "get_kind",
+        "rva": 8272,
+        "il_bytes": 7,
+        "il_sha256": "39067274dfe52fbbd2e010ce75c96f6f174a6458941e9a7e44c9ee0bf86d50a6",
+        "calls": []
+      },
+      {
+        "token": 100663298,
+        "type": "<>f__AnonymousType0`3",
+        "name": "get_address",
+        "rva": 8280,
+        "il_bytes": 7,
+        "il_sha256": "283ae7cb6b53a840b1f7e04efd9198cd40b4a822b18f36ead1476e0a5d685128",
+        "calls": []
+      },
+      {
+        "token": 100663299,
+        "type": "<>f__AnonymousType0`3",
+        "name": "get_value",
+        "rva": 8288,
+        "il_bytes": 7,
+        "il_sha256": "48345ec2e0b07298b66f0eae8be4b45732d2be05d107d805cc25eb8c13e1038b",
+        "calls": []
+      },
+      {
+        "token": 100663300,
+        "type": "<>f__AnonymousType0`3",
+        "name": ".ctor",
+        "rva": 8296,
+        "il_bytes": 28,
+        "il_sha256": "a189c19f3975713f8237def02a66f1de79407f2766680303fb6b3936ed7d1df0",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663301,
+        "type": "<>f__AnonymousType0`3",
+        "name": "Equals",
+        "rva": 8328,
+        "il_bytes": 89,
+        "il_sha256": "d84345cb8ff320e757ff1b080e91d6737ec997e845e40d4465c20d0ccf9f6d4b",
+        "calls": [
+          {
+            "offset": 14,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 31,
+            "opcode": "6f",
+            "target": "table27:row7::Equals"
+          },
+          {
+            "offset": 38,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 55,
+            "opcode": "6f",
+            "target": "table27:row8::Equals"
+          },
+          {
+            "offset": 62,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 79,
+            "opcode": "6f",
+            "target": "table27:row9::Equals"
+          }
+        ]
+      },
+      {
+        "token": 100663302,
+        "type": "<>f__AnonymousType0`3",
+        "name": "GetHashCode",
+        "rva": 8432,
+        "il_bytes": 75,
+        "il_sha256": "0b35e4945b7ff73d6d33230dcfd181e34baa2506ae3c0c93f30242979cf21256",
+        "calls": [
+          {
+            "offset": 11,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 22,
+            "opcode": "6f",
+            "target": "table27:row7::GetHashCode"
+          },
+          {
+            "offset": 34,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 45,
+            "opcode": "6f",
+            "target": "table27:row8::GetHashCode"
+          },
+          {
+            "offset": 57,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 68,
+            "opcode": "6f",
+            "target": "table27:row9::GetHashCode"
+          }
+        ]
+      },
+      {
+        "token": 100663303,
+        "type": "<>f__AnonymousType0`3",
+        "name": "ToString",
+        "rva": 8520,
+        "il_bytes": 138,
+        "il_sha256": "6b20f84b7f85fff1f31bee06de5723421b34572fde25a8a09209fd7c3df964d7",
+        "calls": [
+          {
+            "offset": 46,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 86,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 126,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 132,
+            "opcode": "28",
+            "target": "System.String::Format"
+          }
+        ]
+      },
+      {
+        "token": 100663304,
+        "type": "<>f__AnonymousType1`6",
+        "name": "get_kind",
+        "rva": 8670,
+        "il_bytes": 7,
+        "il_sha256": "38341ef71170ee4c0488e612655217dbd32384ad8829ed93d8cf44888d2bbeae",
+        "calls": []
+      },
+      {
+        "token": 100663305,
+        "type": "<>f__AnonymousType1`6",
+        "name": "get_sender",
+        "rva": 8678,
+        "il_bytes": 7,
+        "il_sha256": "fbc4af7a23339a59b3e8ab20c6ba68781b8176596c98326331b875e4b6560b1f",
+        "calls": []
+      },
+      {
+        "token": 100663306,
+        "type": "<>f__AnonymousType1`6",
+        "name": "get_link",
+        "rva": 8686,
+        "il_bytes": 7,
+        "il_sha256": "a81198565b5c375a1c93878662b0b6305f475bdcd2736aeca967fa590f10714c",
+        "calls": []
+      },
+      {
+        "token": 100663307,
+        "type": "<>f__AnonymousType1`6",
+        "name": "get_packetIdentity",
+        "rva": 8694,
+        "il_bytes": 7,
+        "il_sha256": "b23f1dc766d630a6f3ba8dc74d9b02e801d513a77a0b70aef2016de611dc030a",
+        "calls": []
+      },
+      {
+        "token": 100663308,
+        "type": "<>f__AnonymousType1`6",
+        "name": "get_length",
+        "rva": 8702,
+        "il_bytes": 7,
+        "il_sha256": "a305ef952e10e6b243066a14620acb5690637be7afa43a2f8f80598b7ccbd0bc",
+        "calls": []
+      },
+      {
+        "token": 100663309,
+        "type": "<>f__AnonymousType1`6",
+        "name": "get_packetHex",
+        "rva": 8710,
+        "il_bytes": 7,
+        "il_sha256": "bab4e7ecf84e17695c3ab677217f7f252cc0065f9a6ce50cbe174e085e388921",
+        "calls": []
+      },
+      {
+        "token": 100663310,
+        "type": "<>f__AnonymousType1`6",
+        "name": ".ctor",
+        "rva": 8718,
+        "il_bytes": 52,
+        "il_sha256": "3e8a8e467745b9688f7d92f17e0f1c80f16b4ff8752b12d29948380d1f501495",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663311,
+        "type": "<>f__AnonymousType1`6",
+        "name": "Equals",
+        "rva": 8772,
+        "il_bytes": 167,
+        "il_sha256": "b429058578153de66242895f70045513362bf71d370495d97c65d43881313f53",
+        "calls": [
+          {
+            "offset": 20,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 37,
+            "opcode": "6f",
+            "target": "table27:row7::Equals"
+          },
+          {
+            "offset": 44,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 61,
+            "opcode": "6f",
+            "target": "table27:row8::Equals"
+          },
+          {
+            "offset": 68,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 85,
+            "opcode": "6f",
+            "target": "table27:row9::Equals"
+          },
+          {
+            "offset": 92,
+            "opcode": "28",
+            "target": "table27:row14::get_Default"
+          },
+          {
+            "offset": 109,
+            "opcode": "6f",
+            "target": "table27:row14::Equals"
+          },
+          {
+            "offset": 116,
+            "opcode": "28",
+            "target": "table27:row15::get_Default"
+          },
+          {
+            "offset": 133,
+            "opcode": "6f",
+            "target": "table27:row15::Equals"
+          },
+          {
+            "offset": 140,
+            "opcode": "28",
+            "target": "table27:row16::get_Default"
+          },
+          {
+            "offset": 157,
+            "opcode": "6f",
+            "target": "table27:row16::Equals"
+          }
+        ]
+      },
+      {
+        "token": 100663312,
+        "type": "<>f__AnonymousType1`6",
+        "name": "GetHashCode",
+        "rva": 8952,
+        "il_bytes": 144,
+        "il_sha256": "9fe72dda2da9a3ebb9a4b08e07e7de2dc0d19b4cb09cca47475b058720f8aee3",
+        "calls": [
+          {
+            "offset": 11,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 22,
+            "opcode": "6f",
+            "target": "table27:row7::GetHashCode"
+          },
+          {
+            "offset": 34,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 45,
+            "opcode": "6f",
+            "target": "table27:row8::GetHashCode"
+          },
+          {
+            "offset": 57,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 68,
+            "opcode": "6f",
+            "target": "table27:row9::GetHashCode"
+          },
+          {
+            "offset": 80,
+            "opcode": "28",
+            "target": "table27:row14::get_Default"
+          },
+          {
+            "offset": 91,
+            "opcode": "6f",
+            "target": "table27:row14::GetHashCode"
+          },
+          {
+            "offset": 103,
+            "opcode": "28",
+            "target": "table27:row15::get_Default"
+          },
+          {
+            "offset": 114,
+            "opcode": "6f",
+            "target": "table27:row15::GetHashCode"
+          },
+          {
+            "offset": 126,
+            "opcode": "28",
+            "target": "table27:row16::get_Default"
+          },
+          {
+            "offset": 137,
+            "opcode": "6f",
+            "target": "table27:row16::GetHashCode"
+          }
+        ]
+      },
+      {
+        "token": 100663313,
+        "type": "<>f__AnonymousType1`6",
+        "name": "ToString",
+        "rva": 9108,
+        "il_bytes": 260,
+        "il_sha256": "4dd6478b084f8ff9222a640846e9ae08efc1bd65e75d8cfb0ed92c344788790e",
+        "calls": [
+          {
+            "offset": 46,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 86,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 126,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 166,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 207,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 248,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 254,
+            "opcode": "28",
+            "target": "System.String::Format"
+          }
+        ]
+      },
+      {
+        "token": 100663314,
+        "type": "<>f__AnonymousType2`6",
+        "name": "get_id",
+        "rva": 9380,
+        "il_bytes": 7,
+        "il_sha256": "210bd8ec7e4e1fdcc0d67103d67482add814d3d583525fb4a76ab31c7ce4b5c0",
+        "calls": []
+      },
+      {
+        "token": 100663315,
+        "type": "<>f__AnonymousType2`6",
+        "name": "get_termination",
+        "rva": 9388,
+        "il_bytes": 7,
+        "il_sha256": "9e6168747ca44831a2ee4363e261e7488ea4885f48dfde8d688ac85c8d564f33",
+        "calls": []
+      },
+      {
+        "token": 100663316,
+        "type": "<>f__AnonymousType2`6",
+        "name": "get_events",
+        "rva": 9396,
+        "il_bytes": 7,
+        "il_sha256": "9d84c9c5e73bc72532a4cfc22a4cf2e17c8d50346ff6d78a81330b2ed3598c35",
+        "calls": []
+      },
+      {
+        "token": 100663317,
+        "type": "<>f__AnonymousType2`6",
+        "name": "get_packetHexAfter",
+        "rva": 9404,
+        "il_bytes": 7,
+        "il_sha256": "caf9d7540bf01ccb99de9c44765b7445aced70f88079aa2047434f306b14a3f4",
+        "calls": []
+      },
+      {
+        "token": 100663318,
+        "type": "<>f__AnonymousType2`6",
+        "name": "get_bufferIdentityVerified",
+        "rva": 9412,
+        "il_bytes": 7,
+        "il_sha256": "635787695e1e82c95aa29eeba9a2f24d7ee9286ea9a59ecb1e3496e1ca9d0bae",
+        "calls": []
+      },
+      {
+        "token": 100663319,
+        "type": "<>f__AnonymousType2`6",
+        "name": "get_bufferIdentityChecks",
+        "rva": 9420,
+        "il_bytes": 7,
+        "il_sha256": "3ba0adada43f4c23c43538d6e9fda02f2dcc6b8ec1936ce8738d9cd18fcb2375",
+        "calls": []
+      },
+      {
+        "token": 100663320,
+        "type": "<>f__AnonymousType2`6",
+        "name": ".ctor",
+        "rva": 9428,
+        "il_bytes": 52,
+        "il_sha256": "257897386287e01b86f2ee02ac1afe9edac251adecc83a08042d6194ef0cea0c",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663321,
+        "type": "<>f__AnonymousType2`6",
+        "name": "Equals",
+        "rva": 9484,
+        "il_bytes": 167,
+        "il_sha256": "6a1fd5408ba909a0eee7d84220dbbddf8f407a5612c8dee255470be7c5252d1c",
+        "calls": [
+          {
+            "offset": 20,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 37,
+            "opcode": "6f",
+            "target": "table27:row7::Equals"
+          },
+          {
+            "offset": 44,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 61,
+            "opcode": "6f",
+            "target": "table27:row8::Equals"
+          },
+          {
+            "offset": 68,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 85,
+            "opcode": "6f",
+            "target": "table27:row9::Equals"
+          },
+          {
+            "offset": 92,
+            "opcode": "28",
+            "target": "table27:row14::get_Default"
+          },
+          {
+            "offset": 109,
+            "opcode": "6f",
+            "target": "table27:row14::Equals"
+          },
+          {
+            "offset": 116,
+            "opcode": "28",
+            "target": "table27:row15::get_Default"
+          },
+          {
+            "offset": 133,
+            "opcode": "6f",
+            "target": "table27:row15::Equals"
+          },
+          {
+            "offset": 140,
+            "opcode": "28",
+            "target": "table27:row16::get_Default"
+          },
+          {
+            "offset": 157,
+            "opcode": "6f",
+            "target": "table27:row16::Equals"
+          }
+        ]
+      },
+      {
+        "token": 100663322,
+        "type": "<>f__AnonymousType2`6",
+        "name": "GetHashCode",
+        "rva": 9664,
+        "il_bytes": 144,
+        "il_sha256": "22501a1a76ee133ead7cefcb6f8ee28ad53c2e1fb8e259e3f6586a1f648af9ae",
+        "calls": [
+          {
+            "offset": 11,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 22,
+            "opcode": "6f",
+            "target": "table27:row7::GetHashCode"
+          },
+          {
+            "offset": 34,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 45,
+            "opcode": "6f",
+            "target": "table27:row8::GetHashCode"
+          },
+          {
+            "offset": 57,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 68,
+            "opcode": "6f",
+            "target": "table27:row9::GetHashCode"
+          },
+          {
+            "offset": 80,
+            "opcode": "28",
+            "target": "table27:row14::get_Default"
+          },
+          {
+            "offset": 91,
+            "opcode": "6f",
+            "target": "table27:row14::GetHashCode"
+          },
+          {
+            "offset": 103,
+            "opcode": "28",
+            "target": "table27:row15::get_Default"
+          },
+          {
+            "offset": 114,
+            "opcode": "6f",
+            "target": "table27:row15::GetHashCode"
+          },
+          {
+            "offset": 126,
+            "opcode": "28",
+            "target": "table27:row16::get_Default"
+          },
+          {
+            "offset": 137,
+            "opcode": "6f",
+            "target": "table27:row16::GetHashCode"
+          }
+        ]
+      },
+      {
+        "token": 100663323,
+        "type": "<>f__AnonymousType2`6",
+        "name": "ToString",
+        "rva": 9820,
+        "il_bytes": 260,
+        "il_sha256": "17ebe19412ac808a58f5740d94c993beef8e86f07c738e129182cb885f811f96",
+        "calls": [
+          {
+            "offset": 46,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 86,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 126,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 166,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 207,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 248,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 254,
+            "opcode": "28",
+            "target": "System.String::Format"
+          }
+        ]
+      },
+      {
+        "token": 100663324,
+        "type": "<>f__AnonymousType3`5",
+        "name": "get_type",
+        "rva": 10092,
+        "il_bytes": 7,
+        "il_sha256": "b94cc007249e525003ac680194d9724b8aaccc70694a672a45021e1296c00580",
+        "calls": []
+      },
+      {
+        "token": 100663325,
+        "type": "<>f__AnonymousType3`5",
+        "name": "get_assembly",
+        "rva": 10100,
+        "il_bytes": 7,
+        "il_sha256": "b6a41621fd6759418b502e403eccc0d2c2481683e7dddb39da4f0166ddfd0121",
+        "calls": []
+      },
+      {
+        "token": 100663326,
+        "type": "<>f__AnonymousType3`5",
+        "name": "get_path",
+        "rva": 10108,
+        "il_bytes": 7,
+        "il_sha256": "2dc2a59e02eaa59945d8806b3990427f3be435679fc398827c71919505225190",
+        "calls": []
+      },
+      {
+        "token": 100663327,
+        "type": "<>f__AnonymousType3`5",
+        "name": "get_sha256",
+        "rva": 10116,
+        "il_bytes": 7,
+        "il_sha256": "3e01e5ba0906f3e63130a5533b1b6f1a329f3357b70d6a8881465d0e488f3a3c",
+        "calls": []
+      },
+      {
+        "token": 100663328,
+        "type": "<>f__AnonymousType3`5",
+        "name": "get_references",
+        "rva": 10124,
+        "il_bytes": 7,
+        "il_sha256": "28941e1d0118649a342f2e2b1f5680ecaccfccfdefe5dc8e6e15bda4ff636d21",
+        "calls": []
+      },
+      {
+        "token": 100663329,
+        "type": "<>f__AnonymousType3`5",
+        "name": ".ctor",
+        "rva": 10132,
+        "il_bytes": 44,
+        "il_sha256": "cc667750fbe6717c507b883d3a2c0c5f8ce539d98bc9728e0ffdbd73345564c0",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663330,
+        "type": "<>f__AnonymousType3`5",
+        "name": "Equals",
+        "rva": 10180,
+        "il_bytes": 137,
+        "il_sha256": "77b06bbcf295b0cfd0e640431c57cea840f0999f7ef3b6b0a0e6fd0bd1792fb2",
+        "calls": [
+          {
+            "offset": 14,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 31,
+            "opcode": "6f",
+            "target": "table27:row7::Equals"
+          },
+          {
+            "offset": 38,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 55,
+            "opcode": "6f",
+            "target": "table27:row8::Equals"
+          },
+          {
+            "offset": 62,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 79,
+            "opcode": "6f",
+            "target": "table27:row9::Equals"
+          },
+          {
+            "offset": 86,
+            "opcode": "28",
+            "target": "table27:row14::get_Default"
+          },
+          {
+            "offset": 103,
+            "opcode": "6f",
+            "target": "table27:row14::Equals"
+          },
+          {
+            "offset": 110,
+            "opcode": "28",
+            "target": "table27:row15::get_Default"
+          },
+          {
+            "offset": 127,
+            "opcode": "6f",
+            "target": "table27:row15::Equals"
+          }
+        ]
+      },
+      {
+        "token": 100663331,
+        "type": "<>f__AnonymousType3`5",
+        "name": "GetHashCode",
+        "rva": 10332,
+        "il_bytes": 121,
+        "il_sha256": "936abbdc48c2d03c72eaa171e96c5fb5b88efa826a1d0b1725a420ec675b2249",
+        "calls": [
+          {
+            "offset": 11,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 22,
+            "opcode": "6f",
+            "target": "table27:row7::GetHashCode"
+          },
+          {
+            "offset": 34,
+            "opcode": "28",
+            "target": "table27:row8::get_Default"
+          },
+          {
+            "offset": 45,
+            "opcode": "6f",
+            "target": "table27:row8::GetHashCode"
+          },
+          {
+            "offset": 57,
+            "opcode": "28",
+            "target": "table27:row9::get_Default"
+          },
+          {
+            "offset": 68,
+            "opcode": "6f",
+            "target": "table27:row9::GetHashCode"
+          },
+          {
+            "offset": 80,
+            "opcode": "28",
+            "target": "table27:row14::get_Default"
+          },
+          {
+            "offset": 91,
+            "opcode": "6f",
+            "target": "table27:row14::GetHashCode"
+          },
+          {
+            "offset": 103,
+            "opcode": "28",
+            "target": "table27:row15::get_Default"
+          },
+          {
+            "offset": 114,
+            "opcode": "6f",
+            "target": "table27:row15::GetHashCode"
+          }
+        ]
+      },
+      {
+        "token": 100663332,
+        "type": "<>f__AnonymousType3`5",
+        "name": "ToString",
+        "rva": 10468,
+        "il_bytes": 219,
+        "il_sha256": "a26faa05123e423d387143ead57d30c306dd83b54c2b3910f09c4cc56c20bcb6",
+        "calls": [
+          {
+            "offset": 46,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 86,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 126,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 166,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 207,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 213,
+            "opcode": "28",
+            "target": "System.String::Format"
+          }
+        ]
+      },
+      {
+        "token": 100663333,
+        "type": "<>f__AnonymousType4`1",
+        "name": "get_cases",
+        "rva": 10699,
+        "il_bytes": 7,
+        "il_sha256": "d145da2b5280088aed9c49ff3798e51b9d2926913eaa56f700e9f745d0714d0c",
+        "calls": []
+      },
+      {
+        "token": 100663334,
+        "type": "<>f__AnonymousType4`1",
+        "name": ".ctor",
+        "rva": 10707,
+        "il_bytes": 14,
+        "il_sha256": "335b58694db89c65bbf438adb45c4d0e5f5e819ebb927a2bd78b4cd9d61bd2e3",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663335,
+        "type": "<>f__AnonymousType4`1",
+        "name": "Equals",
+        "rva": 10724,
+        "il_bytes": 41,
+        "il_sha256": "338c1a447befee707e12589717d1ffa97c7481a2d0cfbc5bf35427c7fdceda63",
+        "calls": [
+          {
+            "offset": 14,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 31,
+            "opcode": "6f",
+            "target": "table27:row7::Equals"
+          }
+        ]
+      },
+      {
+        "token": 100663336,
+        "type": "<>f__AnonymousType4`1",
+        "name": "GetHashCode",
+        "rva": 10777,
+        "il_bytes": 29,
+        "il_sha256": "01d8879b37df1ff76f2bf0ccd92da7e476d50a739cad5469b6a32ebbfa0e6ddd",
+        "calls": [
+          {
+            "offset": 11,
+            "opcode": "28",
+            "target": "table27:row7::get_Default"
+          },
+          {
+            "offset": 22,
+            "opcode": "6f",
+            "target": "table27:row7::GetHashCode"
+          }
+        ]
+      },
+      {
+        "token": 100663337,
+        "type": "<>f__AnonymousType4`1",
+        "name": "ToString",
+        "rva": 10808,
+        "il_bytes": 58,
+        "il_sha256": "ca262044dc20d78895be67f5465a60885f6c5b59d3af8baffbb3dfe529112751",
+        "calls": [
+          {
+            "offset": 46,
+            "opcode": "6f",
+            "target": "System.Object::ToString"
+          },
+          {
+            "offset": 52,
+            "opcode": "28",
+            "target": "System.String::Format"
+          }
+        ]
+      },
+      {
+        "token": 100663338,
+        "type": "Program",
+        "name": "SelfTests",
+        "rva": 10880,
+        "il_bytes": 885,
+        "il_sha256": "a31937b9249dfecb06ac645cee2f57d85a6d4a6653ae5a2e5fec6b916e8f91e3",
+        "calls": [
+          {
+            "offset": 33,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 46,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 76,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 89,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 119,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 132,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 162,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 175,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 205,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 218,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 248,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 261,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 291,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 304,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 334,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 347,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 377,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 390,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 420,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 433,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 463,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 476,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 506,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 519,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 549,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 562,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 592,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 605,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 635,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 648,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 678,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 691,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 721,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 734,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 764,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 777,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 807,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 820,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Check|1_0"
+          },
+          {
+            "offset": 830,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor"
+          },
+          {
+            "offset": 842,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral"
+          },
+          {
+            "offset": 855,
+            "opcode": "28",
+            "target": "token0x2b000001"
+          },
+          {
+            "offset": 867,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral"
+          },
+          {
+            "offset": 874,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear"
+          },
+          {
+            "offset": 879,
+            "opcode": "28",
+            "target": "System.Console::WriteLine"
+          }
+        ]
+      },
+      {
+        "token": 100663339,
+        "type": "Program",
+        "name": "Hex",
+        "rva": 11777,
+        "il_bytes": 12,
+        "il_sha256": "e59a093d4640f8e661c737aac2aad0260c17dfae320631ad15aa88a37ea7c96a",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Convert::ToHexString"
+          },
+          {
+            "offset": 6,
+            "opcode": "6f",
+            "target": "System.String::ToLowerInvariant"
+          }
+        ]
+      },
+      {
+        "token": 100663340,
+        "type": "Program",
+        "name": "Address",
+        "rva": 11790,
+        "il_bytes": 28,
+        "il_sha256": "98e54e62448fa7460564ea3500a8bc6bc3d0a7fec1eb182dcf1b88271dc01c90",
+        "calls": [
+          {
+            "offset": 12,
+            "opcode": "28",
+            "target": "System.Globalization.CultureInfo::get_InvariantCulture"
+          },
+          {
+            "offset": 17,
+            "opcode": "28",
+            "target": "System.UInt64::ToString"
+          },
+          {
+            "offset": 22,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          }
+        ]
+      },
+      {
+        "token": 100663341,
+        "type": "Program",
+        "name": "Number",
+        "rva": 11819,
+        "il_bytes": 38,
+        "il_sha256": "c6200a1c0271a6f2fd8644b268fc432b0b108b0668ecbbdc5922732a82d49443",
+        "calls": [
+          {
+            "offset": 2,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetString"
+          },
+          {
+            "offset": 17,
+            "opcode": "6f",
+            "target": "System.String::Replace"
+          },
+          {
+            "offset": 27,
+            "opcode": "28",
+            "target": "System.Globalization.CultureInfo::get_InvariantCulture"
+          },
+          {
+            "offset": 32,
+            "opcode": "28",
+            "target": "System.UInt64::Parse"
+          }
+        ]
+      },
+      {
+        "token": 100663342,
+        "type": "Program",
+        "name": "Require",
+        "rva": 11858,
+        "il_bytes": 11,
+        "il_sha256": "5b26dd3f912c3f4a0c984bc423a2a985ec869d0b8807ff3db2e8d4ff67242ff0",
+        "calls": [
+          {
+            "offset": 4,
+            "opcode": "73",
+            "target": "System.InvalidOperationException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663343,
+        "type": "Program",
+        "name": "Run",
+        "rva": 11872,
+        "il_bytes": 381,
+        "il_sha256": "8910e38cfaaa46a179f8ff235efe04eef894dd27ec32e27253f9fde17ac0f69c",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "73",
+            "target": "Recorder::.ctor"
+          },
+          {
+            "offset": 14,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 29,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 34,
+            "opcode": "28",
+            "target": "Program::Number"
+          },
+          {
+            "offset": 39,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::.ctor"
+          },
+          {
+            "offset": 59,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 64,
+            "opcode": "28",
+            "target": "Program::Number"
+          },
+          {
+            "offset": 76,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 81,
+            "opcode": "28",
+            "target": "Program::Number"
+          },
+          {
+            "offset": 99,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 108,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetInt32"
+          },
+          {
+            "offset": 120,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 129,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetInt32"
+          },
+          {
+            "offset": 134,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_FanoutConstructedNpc64844a"
+          },
+          {
+            "offset": 148,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::get_Code"
+          },
+          {
+            "offset": 162,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 176,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 190,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 204,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 218,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 279,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::get_Code"
+          },
+          {
+            "offset": 284,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 291,
+            "opcode": "73",
+            "target": "System.InvalidOperationException::.ctor"
+          },
+          {
+            "offset": 303,
+            "opcode": "6f",
+            "target": "Recorder::Finish"
+          },
+          {
+            "offset": 315,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 324,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetString"
+          },
+          {
+            "offset": 350,
+            "opcode": "28",
+            "target": "table27:row23::op_Implicit"
+          },
+          {
+            "offset": 355,
+            "opcode": "28",
+            "target": "Program::Hex"
+          },
+          {
+            "offset": 375,
+            "opcode": "73",
+            "target": "table27:row24::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663344,
+        "type": "Program",
+        "name": "Identity",
+        "rva": 12284,
+        "il_bytes": 363,
+        "il_sha256": "4d3f5ef9eb715215b0ca0016d561c84edccf5fbad2f7689003d446277d597b9f",
+        "calls": [
+          {
+            "offset": 13,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 26,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 39,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 52,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 65,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 78,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 106,
+            "opcode": "73",
+            "target": "table27:row25::.ctor"
+          },
+          {
+            "offset": 117,
+            "opcode": "28",
+            "target": "token0x2b000002"
+          },
+          {
+            "offset": 122,
+            "opcode": "28",
+            "target": "token0x2b000003"
+          },
+          {
+            "offset": 127,
+            "opcode": "28",
+            "target": "token0x2b000004"
+          },
+          {
+            "offset": 152,
+            "opcode": "73",
+            "target": "table27:row26::.ctor"
+          },
+          {
+            "offset": 163,
+            "opcode": "28",
+            "target": "token0x2b000005"
+          },
+          {
+            "offset": 176,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 186,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 191,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 201,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 206,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 211,
+            "opcode": "28",
+            "target": "System.Reflection.Assembly::op_Inequality"
+          },
+          {
+            "offset": 221,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 231,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 236,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 241,
+            "opcode": "6f",
+            "target": "System.Reflection.Assembly::GetReferencedAssemblies"
+          },
+          {
+            "offset": 266,
+            "opcode": "73",
+            "target": "table27:row27::.ctor"
+          },
+          {
+            "offset": 277,
+            "opcode": "28",
+            "target": "token0x2b000006"
+          },
+          {
+            "offset": 287,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 314,
+            "opcode": "73",
+            "target": "table27:row28::.ctor"
+          },
+          {
+            "offset": 325,
+            "opcode": "28",
+            "target": "token0x2b000007"
+          },
+          {
+            "offset": 330,
+            "opcode": "73",
+            "target": "System.Text.Json.JsonSerializerOptions::.ctor"
+          },
+          {
+            "offset": 337,
+            "opcode": "6f",
+            "target": "System.Text.Json.JsonSerializerOptions::set_WriteIndented"
+          },
+          {
+            "offset": 342,
+            "opcode": "28",
+            "target": "token0x2b000008"
+          },
+          {
+            "offset": 352,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 357,
+            "opcode": "28",
+            "target": "System.IO.File::WriteAllText"
+          }
+        ]
+      },
+      {
+        "token": 100663345,
+        "type": "Program",
+        "name": "Main",
+        "rva": 12660,
+        "il_bytes": 463,
+        "il_sha256": "8d8c76f790595f7e547b83f49bf4a87a0e77514aa03e51f0fb518a0b4aa5f801",
+        "calls": [
+          {
+            "offset": 14,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 21,
+            "opcode": "28",
+            "target": "Program::SelfTests"
+          },
+          {
+            "offset": 48,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 58,
+            "opcode": "28",
+            "target": "Program::Identity"
+          },
+          {
+            "offset": 82,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 90,
+            "opcode": "28",
+            "target": "System.IO.File::ReadAllBytes"
+          },
+          {
+            "offset": 96,
+            "opcode": "28",
+            "target": "System.Security.Cryptography.SHA256::HashData"
+          },
+          {
+            "offset": 101,
+            "opcode": "28",
+            "target": "table27:row23::op_Implicit"
+          },
+          {
+            "offset": 106,
+            "opcode": "28",
+            "target": "Program::Hex"
+          },
+          {
+            "offset": 114,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 124,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 129,
+            "opcode": "28",
+            "target": "table27:row29::op_Implicit"
+          },
+          {
+            "offset": 144,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonDocument::Parse"
+          },
+          {
+            "offset": 151,
+            "opcode": "6f",
+            "target": "System.Text.Json.JsonDocument::get_RootElement"
+          },
+          {
+            "offset": 160,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::get_ValueKind"
+          },
+          {
+            "offset": 169,
+            "opcode": "6f",
+            "target": "System.Text.Json.JsonDocument::get_RootElement"
+          },
+          {
+            "offset": 183,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 191,
+            "opcode": "6f",
+            "target": "System.Text.Json.JsonDocument::get_RootElement"
+          },
+          {
+            "offset": 197,
+            "opcode": "73",
+            "target": "table27:row30::.ctor"
+          },
+          {
+            "offset": 203,
+            "opcode": "28",
+            "target": "System.StringComparer::get_Ordinal"
+          },
+          {
+            "offset": 208,
+            "opcode": "73",
+            "target": "table27:row31::.ctor"
+          },
+          {
+            "offset": 216,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::EnumerateArray"
+          },
+          {
+            "offset": 225,
+            "opcode": "28",
+            "target": "ArrayEnumerator::GetEnumerator"
+          },
+          {
+            "offset": 236,
+            "opcode": "28",
+            "target": "ArrayEnumerator::get_Current"
+          },
+          {
+            "offset": 251,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 260,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetString"
+          },
+          {
+            "offset": 265,
+            "opcode": "6f",
+            "target": "table27:row31::Add"
+          },
+          {
+            "offset": 275,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 283,
+            "opcode": "28",
+            "target": "Program::Run"
+          },
+          {
+            "offset": 288,
+            "opcode": "6f",
+            "target": "table27:row30::Add"
+          },
+          {
+            "offset": 295,
+            "opcode": "28",
+            "target": "ArrayEnumerator::MoveNext"
+          },
+          {
+            "offset": 312,
+            "opcode": "6f",
+            "target": "System.IDisposable::Dispose"
+          },
+          {
+            "offset": 319,
+            "opcode": "6f",
+            "target": "table27:row30::get_Count"
+          },
+          {
+            "offset": 332,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 341,
+            "opcode": "73",
+            "target": "table27:row32::.ctor"
+          },
+          {
+            "offset": 347,
+            "opcode": "28",
+            "target": "token0x2b000009"
+          },
+          {
+            "offset": 357,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 362,
+            "opcode": "28",
+            "target": "System.IO.File::WriteAllText"
+          },
+          {
+            "offset": 370,
+            "opcode": "73",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor"
+          },
+          {
+            "offset": 384,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral"
+          },
+          {
+            "offset": 392,
+            "opcode": "6f",
+            "target": "table27:row30::get_Count"
+          },
+          {
+            "offset": 397,
+            "opcode": "28",
+            "target": "token0x2b000001"
+          },
+          {
+            "offset": 409,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral"
+          },
+          {
+            "offset": 416,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear"
+          },
+          {
+            "offset": 421,
+            "opcode": "28",
+            "target": "System.Console::WriteLine"
+          },
+          {
+            "offset": 435,
+            "opcode": "6f",
+            "target": "System.IDisposable::Dispose"
+          },
+          {
+            "offset": 443,
+            "opcode": "28",
+            "target": "System.Console::get_Error"
+          },
+          {
+            "offset": 450,
+            "opcode": "6f",
+            "target": "System.IO.TextWriter::WriteLine"
+          }
+        ]
+      },
+      {
+        "token": 100663346,
+        "type": "Program",
+        "name": "<SelfTests>g__Check|1_0",
+        "rva": 13212,
+        "il_bytes": 39,
+        "il_sha256": "b0b4270a9d3e54a13d4f08ef27de971cb2e1203948003079563ec2d268820b99",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "6f",
+            "target": "System.Action::Invoke"
+          },
+          {
+            "offset": 28,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 33,
+            "opcode": "28",
+            "target": "System.Console::WriteLine"
+          }
+        ]
+      },
+      {
+        "token": 100663347,
+        "type": "Program",
+        "name": "<SelfTests>g__Rejection|1_1",
+        "rva": 13264,
+        "il_bytes": 60,
+        "il_sha256": "31ee34a003859de452979f02773b1f41aa6427f7831a418c078cc05fb43255a7",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "6f",
+            "target": "System.Action::Invoke"
+          },
+          {
+            "offset": 12,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 17,
+            "opcode": "73",
+            "target": "System.InvalidOperationException::.ctor"
+          },
+          {
+            "offset": 25,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::get_Code"
+          },
+          {
+            "offset": 31,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 42,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34DomainException::get_Code"
+          },
+          {
+            "offset": 47,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 52,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663348,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": ".ctor",
+        "rva": 13352,
+        "il_bytes": 14,
+        "il_sha256": "a2518d1357849825d4d7392bba743be8da6e78841d0d38828229900067a7f4ee",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663349,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IEnumerable.GetEnumerator",
+        "rva": 13367,
+        "il_bytes": 12,
+        "il_sha256": "d0151c9e7ff7c2eed7375d6be2bab6b89892edb0bf81e769cbe8ed808eace5a6",
+        "calls": [
+          {
+            "offset": 6,
+            "opcode": "6f",
+            "target": "System.Collections.IEnumerable::GetEnumerator"
+          }
+        ]
+      },
+      {
+        "token": 100663350,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.ICollection.get_Count",
+        "rva": 13380,
+        "il_bytes": 9,
+        "il_sha256": "b2c3de9c5175b4cc6b307963997d98798141bac7cd65fa19f011da090e97dc0c",
+        "calls": []
+      },
+      {
+        "token": 100663351,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.ICollection.get_IsSynchronized",
+        "rva": 13390,
+        "il_bytes": 2,
+        "il_sha256": "84a0936ff1fba6d2811d094757231685673447aed2170738872305076026a316",
+        "calls": []
+      },
+      {
+        "token": 100663352,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.ICollection.get_SyncRoot",
+        "rva": 13393,
+        "il_bytes": 2,
+        "il_sha256": "2434fdab84f43e54e4b865934d087d41b9b807519d2c3f311d71fe007360f8ae",
+        "calls": []
+      },
+      {
+        "token": 100663353,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.ICollection.CopyTo",
+        "rva": 13396,
+        "il_bytes": 14,
+        "il_sha256": "35343b6d3c82deb4ae7426aff2e7e871e3b69b8a59b89efeff23bef36835c09d",
+        "calls": [
+          {
+            "offset": 8,
+            "opcode": "6f",
+            "target": "System.Collections.ICollection::CopyTo"
+          }
+        ]
+      },
+      {
+        "token": 100663354,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.get_Item",
+        "rva": 13411,
+        "il_bytes": 18,
+        "il_sha256": "f19fbf95b14779da494d6b683f9498d140d295f3e41dd54094e1546936174e47",
+        "calls": []
+      },
+      {
+        "token": 100663355,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.set_Item",
+        "rva": 13430,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663356,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.get_IsFixedSize",
+        "rva": 13437,
+        "il_bytes": 2,
+        "il_sha256": "3e652f9ec0ddcdd64c52c9cba261a1f70bba3ffa41ff4296d6eba45e6514b378",
+        "calls": []
+      },
+      {
+        "token": 100663357,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.get_IsReadOnly",
+        "rva": 13440,
+        "il_bytes": 2,
+        "il_sha256": "3e652f9ec0ddcdd64c52c9cba261a1f70bba3ffa41ff4296d6eba45e6514b378",
+        "calls": []
+      },
+      {
+        "token": 100663358,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.Add",
+        "rva": 13443,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663359,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.Clear",
+        "rva": 13450,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663360,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.Contains",
+        "rva": 13457,
+        "il_bytes": 13,
+        "il_sha256": "d6789ad691848a75dfab6352e2be8e3f619d3bbf8bc95b2a1390fe3528b2602e",
+        "calls": [
+          {
+            "offset": 7,
+            "opcode": "6f",
+            "target": "System.Collections.IList::Contains"
+          }
+        ]
+      },
+      {
+        "token": 100663361,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.IndexOf",
+        "rva": 13471,
+        "il_bytes": 13,
+        "il_sha256": "ce6a8817104bc21db85f73f9e3264f4ead207141cf857aca01acf70ff460412c",
+        "calls": [
+          {
+            "offset": 7,
+            "opcode": "6f",
+            "target": "System.Collections.IList::IndexOf"
+          }
+        ]
+      },
+      {
+        "token": 100663362,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.Insert",
+        "rva": 13485,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663363,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.Remove",
+        "rva": 13492,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663364,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.IList.RemoveAt",
+        "rva": 13499,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663365,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IEnumerable<T>.GetEnumerator",
+        "rva": 13506,
+        "il_bytes": 12,
+        "il_sha256": "83c1085d01f0925b79cf0fda137abea4232756a600f4dda26aa39e59fd797310",
+        "calls": [
+          {
+            "offset": 6,
+            "opcode": "6f",
+            "target": "table27:row1::GetEnumerator"
+          }
+        ]
+      },
+      {
+        "token": 100663366,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IReadOnlyCollection<T>.get_Count",
+        "rva": 13519,
+        "il_bytes": 9,
+        "il_sha256": "b2c3de9c5175b4cc6b307963997d98798141bac7cd65fa19f011da090e97dc0c",
+        "calls": []
+      },
+      {
+        "token": 100663367,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IReadOnlyList<T>.get_Item",
+        "rva": 13529,
+        "il_bytes": 13,
+        "il_sha256": "4f37be7e34bb3b4b31781ce3e5818854151bcf4808e4d5add376ca1f810f44cc",
+        "calls": []
+      },
+      {
+        "token": 100663368,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.ICollection<T>.get_Count",
+        "rva": 13543,
+        "il_bytes": 9,
+        "il_sha256": "b2c3de9c5175b4cc6b307963997d98798141bac7cd65fa19f011da090e97dc0c",
+        "calls": []
+      },
+      {
+        "token": 100663369,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.ICollection<T>.get_IsReadOnly",
+        "rva": 13553,
+        "il_bytes": 2,
+        "il_sha256": "3e652f9ec0ddcdd64c52c9cba261a1f70bba3ffa41ff4296d6eba45e6514b378",
+        "calls": []
+      },
+      {
+        "token": 100663370,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.ICollection<T>.Add",
+        "rva": 13556,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663371,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.ICollection<T>.Clear",
+        "rva": 13563,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663372,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.ICollection<T>.Contains",
+        "rva": 13570,
+        "il_bytes": 13,
+        "il_sha256": "227b62391a5d4a25dc46d6264345a5e41d2774b84cfb922508fd31b35cc7e75d",
+        "calls": [
+          {
+            "offset": 7,
+            "opcode": "6f",
+            "target": "table27:row4::Contains"
+          }
+        ]
+      },
+      {
+        "token": 100663373,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.ICollection<T>.CopyTo",
+        "rva": 13584,
+        "il_bytes": 14,
+        "il_sha256": "0b860fdd187a34759a8f0fb7a477b3df81b6cf2aaaaafe4c8a23bc21bd9a6d07",
+        "calls": [
+          {
+            "offset": 8,
+            "opcode": "6f",
+            "target": "table27:row4::CopyTo"
+          }
+        ]
+      },
+      {
+        "token": 100663374,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.ICollection<T>.Remove",
+        "rva": 13599,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663375,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IList<T>.get_Item",
+        "rva": 13606,
+        "il_bytes": 13,
+        "il_sha256": "4f37be7e34bb3b4b31781ce3e5818854151bcf4808e4d5add376ca1f810f44cc",
+        "calls": []
+      },
+      {
+        "token": 100663376,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IList<T>.set_Item",
+        "rva": 13620,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663377,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IList<T>.IndexOf",
+        "rva": 13627,
+        "il_bytes": 13,
+        "il_sha256": "8975875ab2a045660995c31bbff7cc17f8cc83e47ee2467683f522bbdbf7addf",
+        "calls": [
+          {
+            "offset": 7,
+            "opcode": "6f",
+            "target": "table27:row5::IndexOf"
+          }
+        ]
+      },
+      {
+        "token": 100663378,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IList<T>.Insert",
+        "rva": 13641,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663379,
+        "type": "<>z__ReadOnlyArray`1",
+        "name": "System.Collections.Generic.IList<T>.RemoveAt",
+        "rva": 13648,
+        "il_bytes": 6,
+        "il_sha256": "ab7c94d630e4dbd118472dbda5f0484811861af73ddaf602edb080c0f3613bc8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "System.NotSupportedException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663380,
+        "type": "Arena",
+        "name": ".ctor",
+        "rva": 13656,
+        "il_bytes": 386,
+        "il_sha256": "cd026a844be8f1f27cc1e8c1608d296bdd38b4757387c5090fadb7caff2870f2",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "73",
+            "target": "table27:row34::.ctor"
+          },
+          {
+            "offset": 12,
+            "opcode": "73",
+            "target": "table27:row35::.ctor"
+          },
+          {
+            "offset": 23,
+            "opcode": "73",
+            "target": "table27:row36::.ctor"
+          },
+          {
+            "offset": 47,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray"
+          },
+          {
+            "offset": 73,
+            "opcode": "73",
+            "target": "table27:row37::.ctor"
+          },
+          {
+            "offset": 96,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          },
+          {
+            "offset": 114,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 132,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 149,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 162,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 175,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 193,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 211,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 229,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 247,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 265,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 279,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 297,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 315,
+            "opcode": "28",
+            "target": "token0x2b00000a"
+          },
+          {
+            "offset": 320,
+            "opcode": "28",
+            "target": "Arena::Pool"
+          },
+          {
+            "offset": 338,
+            "opcode": "28",
+            "target": "token0x2b00000a"
+          },
+          {
+            "offset": 343,
+            "opcode": "28",
+            "target": "Arena::Pool"
+          },
+          {
+            "offset": 361,
+            "opcode": "28",
+            "target": "token0x2b00000a"
+          },
+          {
+            "offset": 366,
+            "opcode": "28",
+            "target": "Arena::Pool"
+          },
+          {
+            "offset": 373,
+            "opcode": "28",
+            "target": "Arena::Region"
+          },
+          {
+            "offset": 380,
+            "opcode": "28",
+            "target": "Arena::Region"
+          }
+        ]
+      },
+      {
+        "token": 100663381,
+        "type": "Arena",
+        "name": "U32",
+        "rva": 14056,
+        "il_bytes": 37,
+        "il_sha256": "34e3c02b0029189738e91674bbfd3863d815c9603e2151e62491ad0ee05383fd",
+        "calls": [
+          {
+            "offset": 23,
+            "opcode": "6f",
+            "target": "table27:row34::set_Item"
+          }
+        ]
+      },
+      {
+        "token": 100663382,
+        "type": "Arena",
+        "name": "U64",
+        "rva": 14108,
+        "il_bytes": 37,
+        "il_sha256": "015c36f91c662fae331c011d57876ad35c62abc8fa4b02d13d14fa1d98b6efe8",
+        "calls": [
+          {
+            "offset": 23,
+            "opcode": "6f",
+            "target": "table27:row34::set_Item"
+          }
+        ]
+      },
+      {
+        "token": 100663383,
+        "type": "Arena",
+        "name": "Pool",
+        "rva": 14160,
+        "il_bytes": 75,
+        "il_sha256": "cef03a51fc408999fee03e7c140915a9f26eb32a5cbafd0b6950052eba7d4ad6",
+        "calls": [
+          {
+            "offset": 3,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 18,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 32,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 59,
+            "opcode": "28",
+            "target": "Arena::U64"
+          }
+        ]
+      },
+      {
+        "token": 100663384,
+        "type": "Arena",
+        "name": "Players",
+        "rva": 14248,
+        "il_bytes": 184,
+        "il_sha256": "a9d12a44d8046b8df838da0c2debdd73df3a80c2693102a1ebb2984d5621575b",
+        "calls": [
+          {
+            "offset": 55,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 81,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 107,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 136,
+            "opcode": "28",
+            "target": "Arena::Pool"
+          },
+          {
+            "offset": 178,
+            "opcode": "28",
+            "target": "Arena::Pool"
+          }
+        ]
+      },
+      {
+        "token": 100663385,
+        "type": "Arena",
+        "name": "Secondary",
+        "rva": 14444,
+        "il_bytes": 116,
+        "il_sha256": "f1a3de44e1b1a18fe6e42ba13e0bcdcd823f822226b669c21cb828625753cba2",
+        "calls": [
+          {
+            "offset": 55,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 81,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 110,
+            "opcode": "28",
+            "target": "Arena::Pool"
+          }
+        ]
+      },
+      {
+        "token": 100663386,
+        "type": "Arena",
+        "name": "Region",
+        "rva": 14572,
+        "il_bytes": 79,
+        "il_sha256": "cc425f93082a7c5fa477c7445888926ec82b546213afb2bdcee4e5be5b327098",
+        "calls": [
+          {
+            "offset": 37,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 53,
+            "opcode": "28",
+            "target": "token0x2b00000b"
+          },
+          {
+            "offset": 58,
+            "opcode": "28",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 67,
+            "opcode": "28",
+            "target": "token0x2b00000b"
+          },
+          {
+            "offset": 72,
+            "opcode": "28",
+            "target": "Arena::Chain"
+          }
+        ]
+      },
+      {
+        "token": 100663387,
+        "type": "Arena",
+        "name": "Chain",
+        "rva": 14664,
+        "il_bytes": 165,
+        "il_sha256": "831c025ee757b9457d2255509b72941818c559af3e9a234fd296399b2d4f3a5e",
+        "calls": [
+          {
+            "offset": 93,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 114,
+            "opcode": "28",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 130,
+            "opcode": "28",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 158,
+            "opcode": "28",
+            "target": "Arena::U64"
+          }
+        ]
+      },
+      {
+        "token": 100663388,
+        "type": "Arena",
+        "name": "Read",
+        "rva": 14844,
+        "il_bytes": 142,
+        "il_sha256": "74180974aca72ed4d080b13f6d059e148230eb9ecbd2b7914c451783b1932560",
+        "calls": [
+          {
+            "offset": 8,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 13,
+            "opcode": "6f",
+            "target": "table27:row35::Add"
+          },
+          {
+            "offset": 22,
+            "opcode": "28",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 36,
+            "opcode": "6f",
+            "target": "table27:row37::TryGetValue"
+          },
+          {
+            "offset": 52,
+            "opcode": "6f",
+            "target": "table27:row37::set_Item"
+          },
+          {
+            "offset": 76,
+            "opcode": "6f",
+            "target": "table27:row34::TryGetValue"
+          },
+          {
+            "offset": 88,
+            "opcode": "73",
+            "target": "FixtureFault::.ctor"
+          },
+          {
+            "offset": 134,
+            "opcode": "6f",
+            "target": "table27:row41::Invoke"
+          }
+        ]
+      },
+      {
+        "token": 100663389,
+        "type": "Arena",
+        "name": "Read8",
+        "rva": 14998,
+        "il_bytes": 10,
+        "il_sha256": "38162c0a9ce98c878a5b816a87073c15e1c511d961eb46abf8e30e102f2d50d3",
+        "calls": [
+          {
+            "offset": 3,
+            "opcode": "28",
+            "target": "Arena::Read"
+          }
+        ]
+      },
+      {
+        "token": 100663390,
+        "type": "Arena",
+        "name": "Read16",
+        "rva": 15009,
+        "il_bytes": 10,
+        "il_sha256": "d6b19c46d270cdeb4ce4bff5b0401a074435f7ca600775bb493c4a396b1e91bc",
+        "calls": [
+          {
+            "offset": 3,
+            "opcode": "28",
+            "target": "Arena::Read"
+          }
+        ]
+      },
+      {
+        "token": 100663391,
+        "type": "Arena",
+        "name": "Read32",
+        "rva": 15020,
+        "il_bytes": 10,
+        "il_sha256": "e7dbb1865fb7dbdcce90caaed8cf178de0643fe1fb969ca612920ef1cc3f86a9",
+        "calls": [
+          {
+            "offset": 3,
+            "opcode": "28",
+            "target": "Arena::Read"
+          }
+        ]
+      },
+      {
+        "token": 100663392,
+        "type": "Arena",
+        "name": "Read64",
+        "rva": 15031,
+        "il_bytes": 9,
+        "il_sha256": "63a4790406a0358ba8ad896957af948031f4aa659ae2bb0da9575a8869b38701",
+        "calls": [
+          {
+            "offset": 3,
+            "opcode": "28",
+            "target": "Arena::Read"
+          }
+        ]
+      },
+      {
+        "token": 100663393,
+        "type": "Arena",
+        "name": "DirectSender130b20",
+        "rva": 15044,
+        "il_bytes": 121,
+        "il_sha256": "62a79da9088dcf1f114a0cf3ec74df5fa95037e147b8edb2fb04ebf0814dceaa",
+        "calls": [
+          {
+            "offset": 9,
+            "opcode": "28",
+            "target": "token0x2b00000c"
+          },
+          {
+            "offset": 20,
+            "opcode": "28",
+            "target": "token0x2b00000d"
+          },
+          {
+            "offset": 25,
+            "opcode": "28",
+            "target": "token0x2b00000e"
+          },
+          {
+            "offset": 35,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 51,
+            "opcode": "28",
+            "target": "Program::Hex"
+          },
+          {
+            "offset": 56,
+            "opcode": "73",
+            "target": "table27:row42::.ctor"
+          },
+          {
+            "offset": 61,
+            "opcode": "6f",
+            "target": "table27:row36::Add"
+          },
+          {
+            "offset": 85,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 90,
+            "opcode": "6f",
+            "target": "table27:row43::Invoke"
+          },
+          {
+            "offset": 108,
+            "opcode": "73",
+            "target": "FixtureFault::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663394,
+        "type": "Arena",
+        "name": "Aoi64844a",
+        "rva": 15177,
+        "il_bytes": 11,
+        "il_sha256": "8e03b354d23b36393c0e8f13bb18ed4dd2ab6c188090d990610ecc3c9502e5ba",
+        "calls": [
+          {
+            "offset": 5,
+            "opcode": "73",
+            "target": "System.InvalidOperationException::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663395,
+        "type": "Arena",
+        "name": "Run",
+        "rva": 15192,
+        "il_bytes": 66,
+        "il_sha256": "db1dabfc124e20287f45de368230353a7428abda5fda7f5f685f77aa08e40c87",
+        "calls": [
+          {
+            "offset": 8,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::.ctor"
+          },
+          {
+            "offset": 35,
+            "opcode": "28",
+            "target": "table27:row44::get_HasValue"
+          },
+          {
+            "offset": 54,
+            "opcode": "28",
+            "target": "table27:row44::GetValueOrDefault"
+          },
+          {
+            "offset": 60,
+            "opcode": "28",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_FanoutConstructedNpc64844a"
+          }
+        ]
+      },
+      {
+        "token": 100663396,
+        "type": "FixtureFault",
+        "name": ".ctor",
+        "rva": 15270,
+        "il_bytes": 8,
+        "il_sha256": "cd4a9a2ad695ce665c7beb47ba46bab9a4e3ad14bdf443307dae7108a63586da",
+        "calls": [
+          {
+            "offset": 2,
+            "opcode": "28",
+            "target": "System.Exception::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663397,
+        "type": "Recorder",
+        "name": ".ctor",
+        "rva": 15280,
+        "il_bytes": 569,
+        "il_sha256": "6b373d511108aeb9104b50283e753c9b933fc11196d0a629d934c39d348f012c",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "73",
+            "target": "table27:row45::.ctor"
+          },
+          {
+            "offset": 12,
+            "opcode": "73",
+            "target": "table27:row46::.ctor"
+          },
+          {
+            "offset": 23,
+            "opcode": "73",
+            "target": "table27:row30::.ctor"
+          },
+          {
+            "offset": 41,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          },
+          {
+            "offset": 55,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::TryGetProperty"
+          },
+          {
+            "offset": 68,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 80,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 93,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 102,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::get_ValueKind"
+          },
+          {
+            "offset": 112,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetString"
+          },
+          {
+            "offset": 117,
+            "opcode": "28",
+            "target": "System.Convert::FromHexString"
+          },
+          {
+            "offset": 137,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 155,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray"
+          },
+          {
+            "offset": 186,
+            "opcode": "28",
+            "target": "System.Int32::ToString"
+          },
+          {
+            "offset": 191,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 198,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::TryGetProperty"
+          },
+          {
+            "offset": 207,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::EnumerateObject"
+          },
+          {
+            "offset": 216,
+            "opcode": "28",
+            "target": "ObjectEnumerator::GetEnumerator"
+          },
+          {
+            "offset": 227,
+            "opcode": "28",
+            "target": "ObjectEnumerator::get_Current"
+          },
+          {
+            "offset": 244,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonProperty::get_Name"
+          },
+          {
+            "offset": 259,
+            "opcode": "6f",
+            "target": "System.String::Replace"
+          },
+          {
+            "offset": 269,
+            "opcode": "28",
+            "target": "System.Globalization.CultureInfo::get_InvariantCulture"
+          },
+          {
+            "offset": 274,
+            "opcode": "28",
+            "target": "System.UInt64::Parse"
+          },
+          {
+            "offset": 279,
+            "opcode": "73",
+            "target": "table27:row47::.ctor"
+          },
+          {
+            "offset": 286,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonProperty::get_Value"
+          },
+          {
+            "offset": 291,
+            "opcode": "28",
+            "target": "Program::Number"
+          },
+          {
+            "offset": 296,
+            "opcode": "6f",
+            "target": "table27:row45::Add"
+          },
+          {
+            "offset": 303,
+            "opcode": "28",
+            "target": "ObjectEnumerator::MoveNext"
+          },
+          {
+            "offset": 320,
+            "opcode": "6f",
+            "target": "System.IDisposable::Dispose"
+          },
+          {
+            "offset": 352,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::TryGetProperty"
+          },
+          {
+            "offset": 364,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::EnumerateArray"
+          },
+          {
+            "offset": 373,
+            "opcode": "28",
+            "target": "ArrayEnumerator::GetEnumerator"
+          },
+          {
+            "offset": 384,
+            "opcode": "28",
+            "target": "ArrayEnumerator::get_Current"
+          },
+          {
+            "offset": 404,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 413,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetInt32"
+          },
+          {
+            "offset": 425,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 430,
+            "opcode": "28",
+            "target": "Program::Number"
+          },
+          {
+            "offset": 435,
+            "opcode": "73",
+            "target": "table27:row47::.ctor"
+          },
+          {
+            "offset": 447,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetProperty"
+          },
+          {
+            "offset": 456,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::EnumerateArray"
+          },
+          {
+            "offset": 482,
+            "opcode": "73",
+            "target": "table27:row48::.ctor"
+          },
+          {
+            "offset": 493,
+            "opcode": "28",
+            "target": "token0x2b00000f"
+          },
+          {
+            "offset": 498,
+            "opcode": "73",
+            "target": "table27:row49::.ctor"
+          },
+          {
+            "offset": 503,
+            "opcode": "6f",
+            "target": "table27:row46::Add"
+          },
+          {
+            "offset": 510,
+            "opcode": "28",
+            "target": "ArrayEnumerator::MoveNext"
+          },
+          {
+            "offset": 530,
+            "opcode": "6f",
+            "target": "System.IDisposable::Dispose"
+          },
+          {
+            "offset": 546,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::TryGetProperty"
+          },
+          {
+            "offset": 558,
+            "opcode": "28",
+            "target": "System.Text.Json.JsonElement::GetInt32"
+          }
+        ]
+      },
+      {
+        "token": 100663398,
+        "type": "Recorder",
+        "name": "Read",
+        "rva": 15892,
+        "il_bytes": 213,
+        "il_sha256": "79877686f7a2a0dde8363a3247410c42f3fab100dc2e08ba60206637bb00c786",
+        "calls": [
+          {
+            "offset": 4,
+            "opcode": "28",
+            "target": "table27:row47::.ctor"
+          },
+          {
+            "offset": 18,
+            "opcode": "6f",
+            "target": "table27:row46::TryGetValue"
+          },
+          {
+            "offset": 26,
+            "opcode": "6f",
+            "target": "table27:row49::get_Count"
+          },
+          {
+            "offset": 34,
+            "opcode": "6f",
+            "target": "table27:row49::Dequeue"
+          },
+          {
+            "offset": 51,
+            "opcode": "6f",
+            "target": "table27:row45::TryGetValue"
+          },
+          {
+            "offset": 63,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::.ctor"
+          },
+          {
+            "offset": 75,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral"
+          },
+          {
+            "offset": 83,
+            "opcode": "28",
+            "target": "token0x2b000001"
+          },
+          {
+            "offset": 95,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral"
+          },
+          {
+            "offset": 103,
+            "opcode": "28",
+            "target": "Program::Address"
+          },
+          {
+            "offset": 108,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendFormatted"
+          },
+          {
+            "offset": 120,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::AppendLiteral"
+          },
+          {
+            "offset": 127,
+            "opcode": "28",
+            "target": "System.Runtime.CompilerServices.DefaultInterpolatedStringHandler::ToStringAndClear"
+          },
+          {
+            "offset": 132,
+            "opcode": "73",
+            "target": "FixtureFault::.ctor"
+          },
+          {
+            "offset": 161,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 179,
+            "opcode": "28",
+            "target": "System.Int32::ToString"
+          },
+          {
+            "offset": 184,
+            "opcode": "28",
+            "target": "System.String::Concat"
+          },
+          {
+            "offset": 190,
+            "opcode": "28",
+            "target": "Program::Address"
+          },
+          {
+            "offset": 196,
+            "opcode": "28",
+            "target": "Program::Address"
+          },
+          {
+            "offset": 201,
+            "opcode": "73",
+            "target": "table27:row50::.ctor"
+          },
+          {
+            "offset": 206,
+            "opcode": "6f",
+            "target": "table27:row30::Add"
+          }
+        ]
+      },
+      {
+        "token": 100663399,
+        "type": "Recorder",
+        "name": "Read8",
+        "rva": 16117,
+        "il_bytes": 10,
+        "il_sha256": "9ed5f143b36117bf8d161b71f0908560c3d83b119dfea6730ab3cb9a57112eeb",
+        "calls": [
+          {
+            "offset": 3,
+            "opcode": "28",
+            "target": "Recorder::Read"
+          }
+        ]
+      },
+      {
+        "token": 100663400,
+        "type": "Recorder",
+        "name": "Read16",
+        "rva": 16128,
+        "il_bytes": 11,
+        "il_sha256": "fbdc6da42bf04abede84d8fb049cbe0221e9afcc5f044868b0be55bbb4a1517b",
+        "calls": [
+          {
+            "offset": 5,
+            "opcode": "73",
+            "target": "FixtureFault::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663401,
+        "type": "Recorder",
+        "name": "Read32",
+        "rva": 16140,
+        "il_bytes": 11,
+        "il_sha256": "15cd71543b7db83d5a2841eec4a60908662e3aa3a23d2adc4054f16d83b94f36",
+        "calls": [
+          {
+            "offset": 4,
+            "opcode": "28",
+            "target": "Recorder::Read"
+          }
+        ]
+      },
+      {
+        "token": 100663402,
+        "type": "Recorder",
+        "name": "Read64",
+        "rva": 16152,
+        "il_bytes": 10,
+        "il_sha256": "0817990d0246fc37ba572b454442a1b86ae8b28fad140d8d795628de94024a42",
+        "calls": [
+          {
+            "offset": 4,
+            "opcode": "28",
+            "target": "Recorder::Read"
+          }
+        ]
+      },
+      {
+        "token": 100663403,
+        "type": "Recorder",
+        "name": "DirectSender130b20",
+        "rva": 16164,
+        "il_bytes": 144,
+        "il_sha256": "79a41963de32a39c1b058d80c54263e7edc0e81b180741bfc5cd085e57b44aad",
+        "calls": [
+          {
+            "offset": 17,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 44,
+            "opcode": "28",
+            "target": "token0x2b00000c"
+          },
+          {
+            "offset": 55,
+            "opcode": "28",
+            "target": "token0x2b00000d"
+          },
+          {
+            "offset": 60,
+            "opcode": "28",
+            "target": "token0x2b00000e"
+          },
+          {
+            "offset": 82,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 99,
+            "opcode": "28",
+            "target": "Program::Address"
+          },
+          {
+            "offset": 117,
+            "opcode": "28",
+            "target": "table27:row23::Slice"
+          },
+          {
+            "offset": 122,
+            "opcode": "28",
+            "target": "Program::Hex"
+          },
+          {
+            "offset": 127,
+            "opcode": "73",
+            "target": "table27:row51::.ctor"
+          },
+          {
+            "offset": 132,
+            "opcode": "6f",
+            "target": "table27:row30::Add"
+          }
+        ]
+      },
+      {
+        "token": 100663404,
+        "type": "Recorder",
+        "name": "Aoi64844a",
+        "rva": 16320,
+        "il_bytes": 11,
+        "il_sha256": "5911ebb770e732468e20e375672b50bc04f293322e0da74200e2dfb422d9061b",
+        "calls": [
+          {
+            "offset": 5,
+            "opcode": "73",
+            "target": "FixtureFault::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663405,
+        "type": "Recorder",
+        "name": "Finish",
+        "rva": 16332,
+        "il_bytes": 58,
+        "il_sha256": "a786956157f935aa6d8ad57e30ce61930efa14462d22b60e0fad4fe3bf11e35e",
+        "calls": [
+          {
+            "offset": 6,
+            "opcode": "6f",
+            "target": "table27:row46::get_Values"
+          },
+          {
+            "offset": 31,
+            "opcode": "73",
+            "target": "table27:row52::.ctor"
+          },
+          {
+            "offset": 42,
+            "opcode": "28",
+            "target": "token0x2b000010"
+          },
+          {
+            "offset": 52,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663406,
+        "type": "<>c",
+        "name": ".cctor",
+        "rva": 16391,
+        "il_bytes": 11,
+        "il_sha256": "65cef127b1db5fc9b9383b8dbf5dffbe10ade0ee23dacdd21142b477bd98b8ac",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "<>c::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663407,
+        "type": "<>c",
+        "name": ".ctor",
+        "rva": 16403,
+        "il_bytes": 7,
+        "il_sha256": "5684247d613e673441d590e46295a1f594037f91cf53a808fba1bc948c7ddc89",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663408,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_2",
+        "rva": 16412,
+        "il_bytes": 116,
+        "il_sha256": "655b5db7622288e4c017ff57cb5691de8d0fa454f46d286f4d4f9c6a7d2c2639",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "<>c__DisplayClass1_1::.ctor"
+          },
+          {
+            "offset": 5,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 20,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::.ctor"
+          },
+          {
+            "offset": 43,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_FanoutConstructedNpc64844a"
+          },
+          {
+            "offset": 65,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_FanoutConstructedNpc64844a"
+          },
+          {
+            "offset": 76,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 89,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 100,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 110,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Rejection|1_1"
+          }
+        ]
+      },
+      {
+        "token": 100663409,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_3",
+        "rva": 16540,
+        "il_bytes": 102,
+        "il_sha256": "d276a4994a8994c5bbf991bd046cdfbe3f4576fa93ced80f56f540fb2a2272e2",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 18,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 29,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 44,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 60,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 78,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 83,
+            "opcode": "6f",
+            "target": "table27:row37::get_Item"
+          },
+          {
+            "offset": 96,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663410,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_4",
+        "rva": 16656,
+        "il_bytes": 90,
+        "il_sha256": "ef2a27ce5506b7cb7883353714e3f3d81b2c6b167ad3a485fe4af5b9b188f657",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "<>c__DisplayClass1_2::.ctor"
+          },
+          {
+            "offset": 6,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 34,
+            "opcode": "6f",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 46,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 56,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Rejection|1_1"
+          },
+          {
+            "offset": 71,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 84,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663411,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_5",
+        "rva": 16760,
+        "il_bytes": 59,
+        "il_sha256": "b7b239a77c53ae62c33145052566a6cfd877df102a76b0235b4307f797499d80",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 13,
+            "opcode": "6f",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 30,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 40,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 53,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663412,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_6",
+        "rva": 16832,
+        "il_bytes": 78,
+        "il_sha256": "a39f1040d7391472d39f4b56d9c235206e8f31235eed5e372bf8b74eeee21e90",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 13,
+            "opcode": "6f",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 31,
+            "opcode": "6f",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 48,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 58,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 72,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663413,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_7",
+        "rva": 16924,
+        "il_bytes": 324,
+        "il_sha256": "71c567b2dab7a359316c763feb2c642088dfc69f5966d17684e5253db166515c",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 19,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 35,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 51,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 61,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 78,
+            "opcode": "73",
+            "target": "table27:row39::.ctor"
+          },
+          {
+            "offset": 88,
+            "opcode": "6f",
+            "target": "Arena::Secondary"
+          },
+          {
+            "offset": 110,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 125,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 139,
+            "opcode": "6f",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 155,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 166,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 179,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 197,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 202,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 215,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 233,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 238,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 248,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 266,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 271,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 281,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 300,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 305,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 318,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663414,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_8",
+        "rva": 17260,
+        "il_bytes": 185,
+        "il_sha256": "75a60351b9c34a6977151aeb802ababe716e0b244f7ccc22062cd5b7237a2514",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 19,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 35,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 51,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 61,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 83,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 101,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 132,
+            "opcode": "73",
+            "target": "table27:row53::.ctor"
+          },
+          {
+            "offset": 143,
+            "opcode": "28",
+            "target": "token0x2b000011"
+          },
+          {
+            "offset": 164,
+            "opcode": "73",
+            "target": "table27:row54::.ctor"
+          },
+          {
+            "offset": 169,
+            "opcode": "28",
+            "target": "token0x2b000012"
+          },
+          {
+            "offset": 179,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663415,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_23",
+        "rva": 17457,
+        "il_bytes": 7,
+        "il_sha256": "a958a76d1572d506287f67fba44e9f236cfe8934818d587a213fb2f85c2717af",
+        "calls": []
+      },
+      {
+        "token": 100663416,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_9",
+        "rva": 17468,
+        "il_bytes": 223,
+        "il_sha256": "5a9f736b6132272c9c8bca41a3ea1672ac3f882c62b75e79bfb3d888d8aaf647",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 17,
+            "opcode": "73",
+            "target": "table27:row39::.ctor"
+          },
+          {
+            "offset": 32,
+            "opcode": "73",
+            "target": "table27:row39::.ctor"
+          },
+          {
+            "offset": 47,
+            "opcode": "73",
+            "target": "table27:row39::.ctor"
+          },
+          {
+            "offset": 57,
+            "opcode": "6f",
+            "target": "Arena::Secondary"
+          },
+          {
+            "offset": 79,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 97,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 108,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 123,
+            "opcode": "6f",
+            "target": "table27:row36::get_Item"
+          },
+          {
+            "offset": 145,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 163,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 168,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 181,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 199,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 204,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 217,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663417,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_10",
+        "rva": 17704,
+        "il_bytes": 163,
+        "il_sha256": "3ae75b31956127e10f337b329fca6bf9319f30e38b329d6a1efb9639dbbd0637",
+        "calls": [
+          {
+            "offset": 22,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 40,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 50,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 64,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 78,
+            "opcode": "6f",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 95,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 106,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 126,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 131,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 144,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663418,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_11",
+        "rva": 17880,
+        "il_bytes": 159,
+        "il_sha256": "7d99dcc889638d82a48952570c34149bf78bec63dd259d76bc574f5aa598593f",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 18,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 28,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 42,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 66,
+            "opcode": "6f",
+            "target": "Arena::U32"
+          },
+          {
+            "offset": 91,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 102,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 116,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 134,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 139,
+            "opcode": "6f",
+            "target": "table27:row37::get_Item"
+          },
+          {
+            "offset": 153,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663419,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_12",
+        "rva": 18052,
+        "il_bytes": 224,
+        "il_sha256": "6f9786f25f625a23289ce2052af7781f6df3953800ae040d4ad6e59c379901e7",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 18,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 33,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 43,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 61,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 88,
+            "opcode": "73",
+            "target": "table27:row41::.ctor"
+          },
+          {
+            "offset": 109,
+            "opcode": "73",
+            "target": "table27:row44::.ctor"
+          },
+          {
+            "offset": 114,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 126,
+            "opcode": "6f",
+            "target": "table27:row36::get_Item"
+          },
+          {
+            "offset": 147,
+            "opcode": "6f",
+            "target": "table27:row36::get_Item"
+          },
+          {
+            "offset": 169,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 181,
+            "opcode": "6f",
+            "target": "table27:row36::get_Item"
+          },
+          {
+            "offset": 198,
+            "opcode": "6f",
+            "target": "table27:row36::get_Item"
+          },
+          {
+            "offset": 218,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663420,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_24",
+        "rva": 18288,
+        "il_bytes": 33,
+        "il_sha256": "299611a2654ceeb4146be8e186dc7fcb559600eee67e6824965be444e149eb1c",
+        "calls": []
+      },
+      {
+        "token": 100663421,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_13",
+        "rva": 18324,
+        "il_bytes": 126,
+        "il_sha256": "69e89839f1130b4de675fa5b46fdb3d701fe2898be932658b66864cb7a4f7f36",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 18,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 28,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 42,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 60,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 71,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 84,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 102,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 107,
+            "opcode": "6f",
+            "target": "table27:row35::Contains"
+          },
+          {
+            "offset": 120,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663422,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_14",
+        "rva": 18464,
+        "il_bytes": 109,
+        "il_sha256": "7ee042cc1df19bd62ce1b40c87f44c72c263981d866b60b673323ac60c640910",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 15,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 33,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 43,
+            "opcode": "73",
+            "target": "System.InvalidOperationException::.ctor"
+          },
+          {
+            "offset": 57,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 64,
+            "opcode": "6f",
+            "target": "table27:row35::get_Item"
+          },
+          {
+            "offset": 101,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663423,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_15",
+        "rva": 18604,
+        "il_bytes": 113,
+        "il_sha256": "52702720629c4ab85e1f1ca7baacb6e89c9f08ea5734022da634d03e143307b6",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 19,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 37,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 47,
+            "opcode": "73",
+            "target": "System.InvalidOperationException::.ctor"
+          },
+          {
+            "offset": 61,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 68,
+            "opcode": "6f",
+            "target": "table27:row35::get_Item"
+          },
+          {
+            "offset": 105,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663424,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_16",
+        "rva": 18748,
+        "il_bytes": 274,
+        "il_sha256": "ef5dacb4459d8b67f67f706b1796d4e92ffbd465b10969fcbd9f30475a25a534",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "<>c__DisplayClass1_3::.ctor"
+          },
+          {
+            "offset": 7,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 34,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 49,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 59,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 82,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 114,
+            "opcode": "73",
+            "target": "table27:row43::.ctor"
+          },
+          {
+            "offset": 137,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 147,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Rejection|1_1"
+          },
+          {
+            "offset": 163,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 176,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 193,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 200,
+            "opcode": "6f",
+            "target": "table27:row35::get_Item"
+          },
+          {
+            "offset": 247,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 252,
+            "opcode": "6f",
+            "target": "table27:row37::get_Item"
+          },
+          {
+            "offset": 268,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663425,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_25",
+        "rva": 19034,
+        "il_bytes": 19,
+        "il_sha256": "58bd4780d50f44355349869af74d4a029bf3a9d84219ea641e06c09428b35ddb",
+        "calls": [
+          {
+            "offset": 13,
+            "opcode": "6f",
+            "target": "Arena::U64"
+          }
+        ]
+      },
+      {
+        "token": 100663426,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_17",
+        "rva": 19056,
+        "il_bytes": 144,
+        "il_sha256": "038f1b23e701abfae74d57b9600eae412db1afedc7c85de8602f05c3fa0598cf",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "<>c__DisplayClass1_4::.ctor"
+          },
+          {
+            "offset": 7,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 34,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 44,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 63,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 87,
+            "opcode": "6f",
+            "target": "Arena::U64"
+          },
+          {
+            "offset": 99,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 109,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Rejection|1_1"
+          },
+          {
+            "offset": 125,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 138,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663427,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_18",
+        "rva": 19212,
+        "il_bytes": 259,
+        "il_sha256": "127ce9381b0e0608c99f33c02e90b8331c847127d5e03f587032e099275090ae",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "<>c__DisplayClass1_5::.ctor"
+          },
+          {
+            "offset": 7,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 39,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 49,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Rejection|1_1"
+          },
+          {
+            "offset": 65,
+            "opcode": "6f",
+            "target": "table27:row35::get_Count"
+          },
+          {
+            "offset": 78,
+            "opcode": "28",
+            "target": "Program::Require"
+          },
+          {
+            "offset": 84,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 111,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 126,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 136,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 159,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 191,
+            "opcode": "73",
+            "target": "table27:row43::.ctor"
+          },
+          {
+            "offset": 214,
+            "opcode": "73",
+            "target": "System.Action::.ctor"
+          },
+          {
+            "offset": 224,
+            "opcode": "28",
+            "target": "Program::<SelfTests>g__Rejection|1_1"
+          },
+          {
+            "offset": 240,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 253,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663428,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_29",
+        "rva": 19483,
+        "il_bytes": 11,
+        "il_sha256": "425fc2ccb1a751e7abc7b61fff4da8d017e2aadb0b485795cabac8a9a94c8bc4",
+        "calls": []
+      },
+      {
+        "token": 100663429,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_19",
+        "rva": 19496,
+        "il_bytes": 140,
+        "il_sha256": "505deb2b03896c5798ebbc3a1d397d98965fe4acf1b7581f79d482c9e78ed226",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 18,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 28,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 42,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 67,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          },
+          {
+            "offset": 77,
+            "opcode": "73",
+            "target": "System.InvalidOperationException::.ctor"
+          },
+          {
+            "offset": 90,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 111,
+            "opcode": "73",
+            "target": "table27:row40::.ctor"
+          },
+          {
+            "offset": 116,
+            "opcode": "6f",
+            "target": "table27:row37::get_Item"
+          },
+          {
+            "offset": 132,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663430,
+        "type": "<>c",
+        "name": "<SelfTests>b__1_20",
+        "rva": 19664,
+        "il_bytes": 177,
+        "il_sha256": "1ff68541f8cf9e940788e9de144f9d8feefdb6cfb6a962855a8c0f53bcdb86ba",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "Arena::.ctor"
+          },
+          {
+            "offset": 18,
+            "opcode": "73",
+            "target": "table27:row38::.ctor"
+          },
+          {
+            "offset": 28,
+            "opcode": "6f",
+            "target": "Arena::Players"
+          },
+          {
+            "offset": 42,
+            "opcode": "6f",
+            "target": "Arena::Chain"
+          },
+          {
+            "offset": 63,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.New_Aoi34RoutingAdapter::.ctor"
+          },
+          {
+            "offset": 71,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::.ctor"
+          },
+          {
+            "offset": 88,
+            "opcode": "73",
+            "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerNpc::.ctor"
+          },
+          {
+            "offset": 101,
+            "opcode": "73",
+            "target": "table27:row23::.ctor"
+          },
+          {
+            "offset": 106,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.CheckerRouting.Recovered_CheckerRoutingSource::Recovered_BuildAndRoute34"
+          },
+          {
+            "offset": 117,
+            "opcode": "6f",
+            "target": "table27:row36::get_Count"
+          },
+          {
+            "offset": 132,
+            "opcode": "6f",
+            "target": "table27:row36::get_Item"
+          },
+          {
+            "offset": 148,
+            "opcode": "28",
+            "target": "table27:row23::op_Implicit"
+          },
+          {
+            "offset": 153,
+            "opcode": "28",
+            "target": "Program::Hex"
+          },
+          {
+            "offset": 158,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          },
+          {
+            "offset": 171,
+            "opcode": "28",
+            "target": "Program::Require"
+          }
+        ]
+      },
+      {
+        "token": 100663431,
+        "type": "<>c",
+        "name": "<Identity>b__9_0",
+        "rva": 19853,
+        "il_bytes": 7,
+        "il_sha256": "2ca19f0a9f8341f8b8b9eeb6d5c511b04be7f1624fb58578783a372a2d060554",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          }
+        ]
+      },
+      {
+        "token": 100663432,
+        "type": "<>c",
+        "name": "<Identity>b__9_1",
+        "rva": 19861,
+        "il_bytes": 28,
+        "il_sha256": "12f6f8b7f2f032e29c1c9a67b1afa5d0f3071958455e8f98c3212d22ea1b883d",
+        "calls": [
+          {
+            "offset": 6,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 11,
+            "opcode": "6f",
+            "target": "System.Type::get_FullName"
+          },
+          {
+            "offset": 16,
+            "opcode": "6f",
+            "target": "System.Reflection.Assembly::GetType"
+          }
+        ]
+      },
+      {
+        "token": 100663433,
+        "type": "<>c",
+        "name": "<Identity>b__9_2",
+        "rva": 19890,
+        "il_bytes": 37,
+        "il_sha256": "79e04ae646db407625d60330fc4c3afb0599977a83f64a471e3efc064eec5318",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "6f",
+            "target": "System.Reflection.AssemblyName::get_Name"
+          },
+          {
+            "offset": 11,
+            "opcode": "28",
+            "target": "System.Type::GetTypeFromHandle"
+          },
+          {
+            "offset": 16,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 21,
+            "opcode": "6f",
+            "target": "System.Reflection.Assembly::GetName"
+          },
+          {
+            "offset": 26,
+            "opcode": "6f",
+            "target": "System.Reflection.AssemblyName::get_Name"
+          },
+          {
+            "offset": 31,
+            "opcode": "28",
+            "target": "System.String::op_Equality"
+          }
+        ]
+      },
+      {
+        "token": 100663434,
+        "type": "<>c",
+        "name": "<Identity>b__9_3",
+        "rva": 19928,
+        "il_bytes": 117,
+        "il_sha256": "2190dd562b7623f125cc8faedfaabe3125c8f9a60c7e09925207af322cf7622b",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "6f",
+            "target": "System.Type::get_FullName"
+          },
+          {
+            "offset": 7,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 12,
+            "opcode": "6f",
+            "target": "System.Reflection.Assembly::get_FullName"
+          },
+          {
+            "offset": 18,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 23,
+            "opcode": "6f",
+            "target": "System.Reflection.Assembly::get_Location"
+          },
+          {
+            "offset": 29,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 34,
+            "opcode": "6f",
+            "target": "System.Reflection.Assembly::get_Location"
+          },
+          {
+            "offset": 39,
+            "opcode": "28",
+            "target": "System.IO.File::ReadAllBytes"
+          },
+          {
+            "offset": 44,
+            "opcode": "28",
+            "target": "System.Security.Cryptography.SHA256::HashData"
+          },
+          {
+            "offset": 49,
+            "opcode": "28",
+            "target": "table27:row23::op_Implicit"
+          },
+          {
+            "offset": 54,
+            "opcode": "28",
+            "target": "Program::Hex"
+          },
+          {
+            "offset": 60,
+            "opcode": "6f",
+            "target": "System.Type::get_Assembly"
+          },
+          {
+            "offset": 65,
+            "opcode": "6f",
+            "target": "System.Reflection.Assembly::GetReferencedAssemblies"
+          },
+          {
+            "offset": 90,
+            "opcode": "73",
+            "target": "table27:row55::.ctor"
+          },
+          {
+            "offset": 101,
+            "opcode": "28",
+            "target": "token0x2b000013"
+          },
+          {
+            "offset": 106,
+            "opcode": "28",
+            "target": "token0x2b000014"
+          },
+          {
+            "offset": 111,
+            "opcode": "73",
+            "target": "table27:row56::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663435,
+        "type": "<>c",
+        "name": "<Identity>b__9_4",
+        "rva": 20057,
+        "il_bytes": 7,
+        "il_sha256": "e93e55b77a2b8d4f3759d7cfa637d181008d3a1cd2cb74bad22618cd16ebf4ff",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "6f",
+            "target": "System.Reflection.AssemblyName::get_FullName"
+          }
+        ]
+      },
+      {
+        "token": 100663436,
+        "type": "<>c__DisplayClass1_1",
+        "name": ".ctor",
+        "rva": 20065,
+        "il_bytes": 7,
+        "il_sha256": "5684247d613e673441d590e46295a1f594037f91cf53a808fba1bc948c7ddc89",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663437,
+        "type": "<>c__DisplayClass1_1",
+        "name": "<SelfTests>b__21",
+        "rva": 20073,
+        "il_bytes": 27,
+        "il_sha256": "6eb468ac783ccd4cbe524abd99d1d71da0357d573e016d4d7f95666a39e95962",
+        "calls": [
+          {
+            "offset": 14,
+            "opcode": "28",
+            "target": "token0x2b000015"
+          },
+          {
+            "offset": 21,
+            "opcode": "6f",
+            "target": "Jianxia2.Server.GS.Aoi34Fanout.Recovered_Aoi34Fanout::Recovered_FanoutConstructedNpc64844a"
+          }
+        ]
+      },
+      {
+        "token": 100663438,
+        "type": "<>c__DisplayClass1_2",
+        "name": ".ctor",
+        "rva": 20101,
+        "il_bytes": 7,
+        "il_sha256": "5684247d613e673441d590e46295a1f594037f91cf53a808fba1bc948c7ddc89",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663439,
+        "type": "<>c__DisplayClass1_2",
+        "name": "<SelfTests>b__22",
+        "rva": 20112,
+        "il_bytes": 23,
+        "il_sha256": "9ab13a95806bf066609be479e529f6f56df44098f5dd01e83417a4047b17ae6e",
+        "calls": [
+          {
+            "offset": 17,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          }
+        ]
+      },
+      {
+        "token": 100663440,
+        "type": "<>c__DisplayClass1_3",
+        "name": ".ctor",
+        "rva": 20147,
+        "il_bytes": 7,
+        "il_sha256": "5684247d613e673441d590e46295a1f594037f91cf53a808fba1bc948c7ddc89",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663441,
+        "type": "<>c__DisplayClass1_3",
+        "name": "<SelfTests>b__26",
+        "rva": 20156,
+        "il_bytes": 23,
+        "il_sha256": "91ed68f9ed99221e68615679fd11f2ae05c35027e9cd3e9e5e5963cbafe6afb2",
+        "calls": [
+          {
+            "offset": 17,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          }
+        ]
+      },
+      {
+        "token": 100663442,
+        "type": "<>c__DisplayClass1_4",
+        "name": ".ctor",
+        "rva": 20191,
+        "il_bytes": 7,
+        "il_sha256": "5684247d613e673441d590e46295a1f594037f91cf53a808fba1bc948c7ddc89",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663443,
+        "type": "<>c__DisplayClass1_4",
+        "name": "<SelfTests>b__27",
+        "rva": 20200,
+        "il_bytes": 23,
+        "il_sha256": "f4bd1225e3f34680d2998d30455c7daa71f322c19115ddfbfe2ffb35cdf3b5cb",
+        "calls": [
+          {
+            "offset": 17,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          }
+        ]
+      },
+      {
+        "token": 100663444,
+        "type": "<>c__DisplayClass1_5",
+        "name": ".ctor",
+        "rva": 20235,
+        "il_bytes": 7,
+        "il_sha256": "5684247d613e673441d590e46295a1f594037f91cf53a808fba1bc948c7ddc89",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663445,
+        "type": "<>c__DisplayClass1_5",
+        "name": "<SelfTests>b__28",
+        "rva": 20244,
+        "il_bytes": 23,
+        "il_sha256": "56c602ed6e8cce8d032a505fadf4ed4d506d4c366b6be6d275faff59544df1c4",
+        "calls": [
+          {
+            "offset": 17,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          }
+        ]
+      },
+      {
+        "token": 100663446,
+        "type": "<>c__DisplayClass1_5",
+        "name": "<SelfTests>b__30",
+        "rva": 20280,
+        "il_bytes": 23,
+        "il_sha256": "56c602ed6e8cce8d032a505fadf4ed4d506d4c366b6be6d275faff59544df1c4",
+        "calls": [
+          {
+            "offset": 17,
+            "opcode": "6f",
+            "target": "Arena::Run"
+          }
+        ]
+      },
+      {
+        "token": 100663447,
+        "type": "<>c",
+        "name": ".cctor",
+        "rva": 20315,
+        "il_bytes": 11,
+        "il_sha256": "88f01dab17963e36e35af443f453e581015469fa55b267c517585b5599c25ed8",
+        "calls": [
+          {
+            "offset": 0,
+            "opcode": "73",
+            "target": "<>c::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663448,
+        "type": "<>c",
+        "name": ".ctor",
+        "rva": 20327,
+        "il_bytes": 7,
+        "il_sha256": "5684247d613e673441d590e46295a1f594037f91cf53a808fba1bc948c7ddc89",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "28",
+            "target": "System.Object::.ctor"
+          }
+        ]
+      },
+      {
+        "token": 100663449,
+        "type": "<>c",
+        "name": "<Finish>b__15_0",
+        "rva": 20335,
+        "il_bytes": 10,
+        "il_sha256": "d8219f7a7ec092851a8ad5bf13146655f80314d8ebef12f7d2b8465a5aed07a4",
+        "calls": [
+          {
+            "offset": 1,
+            "opcode": "6f",
+            "target": "table27:row49::get_Count"
+          }
+        ]
+      }
+    ]
+  },
+  "raw_type_single_owner": "GsFoundation.InplaceAttributeCallers",
+  "sender_interface_owner": "GsFoundation.CheckerRouting",
+  "harness_calls_real_fanout": true,
+  "runtime_report_hashes_match_current_files": true,
+  "compile_manifest_current_outputs_and_source_hashes_match": true
+}
