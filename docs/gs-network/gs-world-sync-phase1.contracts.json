@@ -154,23 +154,21 @@
     ],
     "npcRelease": [
       "validate NPC index and lookup",
-      "if notify and old world/region valid: broadcast0x29",
-      "remove region NPC list and occupancy",
+      "if notify and old world/region valid: broadcast0x29, unlink region NPC list and conditionally adjust occupancy",
+      "otherwise skip the entire notification/unlink/occupancy block (0x4ca3a0 to0x4ca4c3)",
       "erase ID mapping",
       "reset NPC",
       "return NPC slot to pool"
     ],
     "crossWorldTransition": [
       "validate destination",
-      "prepare player change state via0x64d29c",
-      "if same world: delegate0x6401f0",
-      "cross-world path:0x6dd646 may send old world info",
-      "remove old region membership/occupancy",
-      "broadcast0x29 against old AOI",
+      "separate early-return preparation branch:0x64099e calls0x64d29c then returns2",
+      "same-world branch:0x6409e7 calls0x6401f0; on success and player present,0x640a33 calls0x6dd646 then returns1",
+      "different-world branch begins at0x640a4c and does not execute0x640a33",
+      "if old world/region valid: remove old region membership/occupancy, then broadcast0x29 against old AOI",
       "replace world/region/position fields",
       "add new region membership and occupancy",
-      "update player old/new region watch bookkeeping",
-      "0x6dd646 may send new world info"
+      "if player present: update old/new region watch bookkeeping and0x640eba calls0x6dd646 for new world info"
     ]
   },
   "unknowns": [

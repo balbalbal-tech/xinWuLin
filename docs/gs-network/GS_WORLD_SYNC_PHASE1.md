@@ -42,7 +42,7 @@ Region 循环 0x6ce6a4 用 Region+0x1f70 的计数器：计数器/2等于当前 
 
 ## 3. NPC 删除与重定位
 
-0x4ca324 的已证顺序：检查 index/对象；若旧 SubWorld、Region 有效且 notify 参数非零，先向旧AOI广播0x29；接着0x6cf0d2移除 Region NPC 链表，调整占格；删除 ID 映射；0x5a998c重置 NPC；0x4d5000返还池槽。它同时被 Region 更新回收路径调用（0x6ce881、0x6ceaa5）。这给出独立删除消息的强证据。
+0x4ca324 的已证顺序：检查 index/对象；仅在旧 SubWorld、Region 有效且 notify 参数非零时，向旧AOI广播0x29，并继续0x6cf0d2移除 Region NPC 链表、按对象条件调整占格；notify=0或旧位置无效会跳过整个上述块（0x4ca3a0→0x4ca4c3）。随后删除 ID 映射；0x5a998c重置 NPC；0x4d5000返还池槽。它同时被 Region 更新回收路径调用（0x6ce881、0x6ceaa5）。这给出独立删除消息的强证据。
 
 0x29 应用长度9，+0=0x29，+1 u32LE=NPC ID。检查过的0x4ca324、同图重定位0x6401f0、跨图0x6406da只显式写+0..4，+5..8含义尚未证明。不得将未写字节杜撰为 reason/version，重建时也不得发送未初始化内存。
 
@@ -50,7 +50,7 @@ Region 循环 0x6ce6a4 用 Region+0x1f70 的计数器：计数器/2等于当前 
 
 ## 4. 切图顺序与0x22地图信息
 
-0x6406da 是跨 SubWorld 重定位链：准备玩家换图状态0x64d29c；同世界时转0x6401f0。跨世界路径包含旧地图信息0x6dd646、移出旧链表/占格、旧AOI广播0x29、替换SubWorld/Region/位置字段、加入新Region、迁移玩家Region bookkeeping、发送新地图信息0x6dd646。各步骤存在条件分支，不能把此函数当作无条件线性包序列。
+0x6406da 按目标 worldId 分支：NPC+0x70与目标相等时，调用0x6401f0；成功且player存在时经0x640a33→0x6dd646发送本图信息后返回。不等时从0x640a4c进入跨世界路径：条件式移出旧链表/占格、旧AOI广播0x29、替换SubWorld/Region/位置字段、加入新Region、迁移玩家Region bookkeeping；player存在时在0x640eba→0x6dd646发送新图信息。该跨世界成功路径不经0x640a33，没有先发旧图0x22的证据。0x64099e→0x64d29c另属提前返回的准备分支，不能与上述成功迁移步骤串成无条件线性序列。
 
 0x6dd646 → 0x6492ec 构造0x22，14B：+1 u32LE来自 SubWorld+0x10（无有效subworld时用NPC+0x70），+5 u32LE来自NPC+0x78（Region标识），+9为SubWorld+0x34低字节。+10..13未见该builder写入，含义未知。
 
