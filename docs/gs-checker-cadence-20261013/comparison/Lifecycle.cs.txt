@@ -1,0 +1,60 @@
+COMPARISON ONLY: historical managed reconstruction, not native GS evidence.
+Source: combat-incremental-dev-20261012/server/GS/Lifecycle/Lifecycle.cs
+Whole-file SHA256: aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5
+Git commit attribution: not verified.
+
+--- Exact source lines 3..8 ---
+/// <summary>NEW host clock. It does not emulate the original gettimeofday bug
+/// or CPU-clock forced-advance branch.</summary>
+public interface IFrameClock
+{
+    long ElapsedMilliseconds { get; }
+    long WallClockSeconds { get; }
+
+--- Exact source lines 36..81 ---
+public sealed class KCoreServerShell(IFrameClock clock, KSubWorldSet worlds, Action<string, FrameContext>? boundary = null)
+{
+    public FidelityStatus Fidelity { get; } = new();
+    public const long MaximumElapsedMilliseconds = int.MaxValue / 18;
+    public const long MaximumGateFrameDelta = int.MaxValue / 1000;
+    public const int DefaultFramesPerSecond = 18; // 0x4b000c
+    private long _clockOrigin, _lastClock;
+    private bool _initialized, _stepping, _cleaned;
+    public long Frame { get; private set; }
+    public long FrameBaseline { get; private set; }
+    public void Init()
+    {
+        if (_initialized || _cleaned) throw new InvalidOperationException("NEW safety policy: initialize once");
+        _clockOrigin = _lastClock = clock.ElapsedMilliseconds;
+        if (_clockOrigin < 0) throw new InvalidOperationException("NEW clock requires nonnegative elapsed time");
+        Frame = FrameBaseline = 0; _initialized = true;
+    }
+    public CoreBreatheResult Breathe()
+    {
+        if (!_initialized) throw new InvalidOperationException("Core is not initialized");
+        if (_stepping) throw new InvalidOperationException("NEW safety policy: no reentrant core tick");
+        long now = clock.ElapsedMilliseconds;
+        if (now < _lastClock) throw new InvalidOperationException("NEW monotonic-clock policy rejects backward time");
+        long elapsed = checked(now - _clockOrigin);
+        // 0x67b2f8..0x67b338: signed comparison after 32-bit arithmetic.
+        // NEW checked Int64 calculation rejects the non-established overflow
+        // domain instead of silently claiming wrap-equivalence for all inputs.
+        long delta = checked(Frame - FrameBaseline);
+        if (delta < 0 || delta > MaximumGateFrameDelta || elapsed > MaximumElapsedMilliseconds || Frame >= int.MaxValue)
+            throw new OverflowException("NEW supported gate range exceeded; original wrapping is not emulated");
+        long frameProduct = checked(delta * 1000), elapsedProduct = checked(DefaultFramesPerSecond * elapsed);
+        _lastClock = now;
+        if (frameProduct > elapsedProduct)
+            return new(false, Frame);
+        _stepping = true;
+        try
+        {
+            Frame = checked(Frame + 1); // Exactly one, never an accumulator while-loop.
+            var context = new FrameContext(Frame, elapsed);
+            boundary?.Invoke("UnrestoredBoundary@0x8d5ce0", context);
+            worlds.MsgLoop(context); // 0x67b668
+            worlds.MainLoop(context, clock); // 0x67b698
+            boundary?.Invoke("UnrestoredPostWorldServices", context);
+            return new(true, Frame);
+        }
+        finally { _stepping = false; }

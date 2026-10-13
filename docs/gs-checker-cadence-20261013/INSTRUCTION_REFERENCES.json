@@ -1,0 +1,524 @@
+[
+  {
+    "claim": "default_rate_is_configurable",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x4b000c",
+        "bytes": "c78008ef120012000000",
+        "instruction": "mov    DWORD PTR [rax+0x12ef08],0x12",
+        "evidence": "asm/4b0005-default-rate.asm"
+      },
+      {
+        "address": "0x4b1396",
+        "bytes": "3b45f4",
+        "instruction": "cmp    eax,DWORD PTR [rbp-0xc]",
+        "evidence": "asm/4b137a.asm"
+      },
+      {
+        "address": "0x4b1399",
+        "bytes": "7456",
+        "instruction": "je     4b13f1",
+        "evidence": "asm/4b137a.asm"
+      },
+      {
+        "address": "0x4b13a6",
+        "bytes": "0f4955f4",
+        "instruction": "cmovns edx,DWORD PTR [rbp-0xc]",
+        "evidence": "asm/4b137a.asm"
+      },
+      {
+        "address": "0x4b13b1",
+        "bytes": "899008ef1200",
+        "instruction": "mov    DWORD PTR [rax+0x12ef08],edx",
+        "evidence": "asm/4b137a.asm"
+      },
+      {
+        "address": "0x4b13c8",
+        "bytes": "895020",
+        "instruction": "mov    DWORD PTR [rax+0x20],edx",
+        "evidence": "asm/4b137a.asm"
+      },
+      {
+        "address": "0x4b13d9",
+        "bytes": "e89c15ab00",
+        "instruction": "call   f6297a",
+        "evidence": "asm/4b137a.asm"
+      },
+      {
+        "address": "0x4b13ec",
+        "bytes": "e86915ab00",
+        "instruction": "call   f6295a",
+        "evidence": "asm/4b137a.asm"
+      }
+    ]
+  },
+  {
+    "claim": "gate_int32_and_cpu_fallback",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x67b30e",
+        "bytes": "29c1",
+        "instruction": "sub    ecx,eax",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b312",
+        "bytes": "69d0e8030000",
+        "instruction": "imul   edx,eax,0x3e8",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b325",
+        "bytes": "0faf45dc",
+        "instruction": "imul   eax,DWORD PTR [rbp-0x24]",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b32b",
+        "bytes": "29c1",
+        "instruction": "sub    ecx,eax",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b331",
+        "bytes": "7f0a",
+        "instruction": "jg     67b33d",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b369",
+        "bytes": "817de83f420f00",
+        "instruction": "cmp    DWORD PTR [rbp-0x18],0xf423f",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b370",
+        "bytes": "0f86af000000",
+        "instruction": "jbe    67b425",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b37e",
+        "bytes": "0f84a1000000",
+        "instruction": "je     67b425",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b419",
+        "bytes": "e87e4e8e00",
+        "instruction": "call   f6029c",
+        "evidence": "asm/67b2e5.asm"
+      },
+      {
+        "address": "0x67b41e",
+        "bytes": "c745e001000000",
+        "instruction": "mov    DWORD PTR [rbp-0x20],0x1",
+        "evidence": "asm/67b2e5.asm"
+      }
+    ]
+  },
+  {
+    "claim": "timer_gettimeofday_not_start_usec_subtraction",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0xf629b7",
+        "bytes": "e88c8b4eff",
+        "instruction": "call   44b548",
+        "evidence": "asm/f6299e.asm"
+      },
+      {
+        "address": "0xf629c4",
+        "bytes": "488b00",
+        "instruction": "mov    rax,QWORD PTR [rax]",
+        "evidence": "asm/f6299e.asm"
+      },
+      {
+        "address": "0xf629ca",
+        "bytes": "4829c1",
+        "instruction": "sub    rcx,rax",
+        "evidence": "asm/f6299e.asm"
+      },
+      {
+        "address": "0xf629d0",
+        "bytes": "69d8e8030000",
+        "instruction": "imul   ebx,eax,0x3e8",
+        "evidence": "asm/f6299e.asm"
+      },
+      {
+        "address": "0xf629d6",
+        "bytes": "488b4de8",
+        "instruction": "mov    rcx,QWORD PTR [rbp-0x18]",
+        "evidence": "asm/f6299e.asm"
+      },
+      {
+        "address": "0xf629fe",
+        "bytes": "8d0403",
+        "instruction": "lea    eax,[rbx+rax*1]",
+        "evidence": "asm/f6299e.asm"
+      }
+    ]
+  },
+  {
+    "claim": "one_accepted_frame_and_world_calls",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x67b4d3",
+        "bytes": "89501c",
+        "instruction": "mov    DWORD PTR [rax+0x1c],edx",
+        "evidence": "asm/67b442.asm"
+      },
+      {
+        "address": "0x67b668",
+        "bytes": "e8d7d00600",
+        "instruction": "call   6e8744",
+        "evidence": "asm/67b442.asm"
+      },
+      {
+        "address": "0x67b698",
+        "bytes": "e8b1c80600",
+        "instruction": "call   6e7f4e",
+        "evidence": "asm/67b442.asm"
+      }
+    ]
+  },
+  {
+    "claim": "live_player_chain_cache_next",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x6ced9e",
+        "bytes": "e835ccd7ff",
+        "instruction": "call   44b9d8",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0x6cedb4",
+        "bytes": "e8ef35e2ff",
+        "instruction": "call   4f23a8",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0x6cedc6",
+        "bytes": "e84135e2ff",
+        "instruction": "call   4f230c",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0x6cedcb",
+        "bytes": "48894598",
+        "instruction": "mov    QWORD PTR [rbp-0x68],rax",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0x6cede9",
+        "bytes": "e84e61e0ff",
+        "instruction": "call   4d4f3c",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0x6cedf8",
+        "bytes": "e8c5d2e0ff",
+        "instruction": "call   4dc0c2",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0x6cedfd",
+        "bytes": "488b4598",
+        "instruction": "mov    rax,QWORD PTR [rbp-0x68]",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0x6cee0f",
+        "bytes": "75ae",
+        "instruction": "jne    6cedbf",
+        "evidence": "asm/6ce6a4.asm"
+      }
+    ]
+  },
+  {
+    "claim": "player_program_point_gates",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x4dc282",
+        "bytes": "0f840b0c0000",
+        "instruction": "je     4dce93",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc362",
+        "bytes": "0f852e0b0000",
+        "instruction": "jne    4dce96",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc674",
+        "bytes": "7e1c",
+        "instruction": "jle    4dc692",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc689",
+        "bytes": "7507",
+        "instruction": "jne    4dc692",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc699",
+        "bytes": "0f8401010000",
+        "instruction": "je     4dc7a0",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc70b",
+        "bytes": "83f8ff",
+        "instruction": "cmp    eax,0xffffffff",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc70e",
+        "bytes": "757e",
+        "instruction": "jne    4dc78e",
+        "evidence": "asm/4dc0c2.asm"
+      }
+    ]
+  },
+  {
+    "claim": "counter_only_one_to_zero_skips",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x4dc7ac",
+        "bytes": "7e38",
+        "instruction": "jle    4dc7e6",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc7b8",
+        "bytes": "8d50ff",
+        "instruction": "lea    edx,[rax-0x1]",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc7bf",
+        "bytes": "89901c730800",
+        "instruction": "mov    DWORD PTR [rax+0x8731c],edx",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc7d1",
+        "bytes": "7513",
+        "instruction": "jne    4dc7e6",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc7d7",
+        "bytes": "c780fc020000ffffffff",
+        "instruction": "mov    DWORD PTR [rax+0x2fc],0xffffffff",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc7e1",
+        "bytes": "e9ba060000",
+        "instruction": "jmp    4dcea0",
+        "evidence": "asm/4dc0c2.asm"
+      },
+      {
+        "address": "0x4dc7f3",
+        "bytes": "e8562f0500",
+        "instruction": "call   52f74e",
+        "evidence": "asm/4dc0c2.asm"
+      }
+    ]
+  },
+  {
+    "claim": "checker_own_gates_and_one_advance",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x52f75f",
+        "bytes": "488b80a0010000",
+        "instruction": "mov    rax,QWORD PTR [rax+0x1a0]",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f76e",
+        "bytes": "0f88e7010000",
+        "instruction": "js     52f95b",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f798",
+        "bytes": "e891bcf8ff",
+        "instruction": "call   4bb42e",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f7a6",
+        "bytes": "0f84b0010000",
+        "instruction": "je     52f95c",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f880",
+        "bytes": "ffd0",
+        "instruction": "call   rax",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f88c",
+        "bytes": "8d5001",
+        "instruction": "lea    edx,[rax+0x1]",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f893",
+        "bytes": "8990a0000000",
+        "instruction": "mov    DWORD PTR [rax+0xa0],edx",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f8a6",
+        "bytes": "7e0e",
+        "instruction": "jle    52f8b6",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f8ac",
+        "bytes": "c780a000000000000000",
+        "instruction": "mov    DWORD PTR [rax+0xa0],0x0",
+        "evidence": "asm/52f74e.asm"
+      },
+      {
+        "address": "0x52f952",
+        "bytes": "c680bc01000000",
+        "instruction": "mov    BYTE PTR [rax+0x1bc],0x0",
+        "evidence": "asm/52f74e.asm"
+      }
+    ]
+  },
+  {
+    "claim": "conditional_forward_migration_witness",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x6ced7c",
+        "bytes": "e82d497500",
+        "instruction": "call   e236ae",
+        "evidence": "asm/6ce6a4.asm"
+      },
+      {
+        "address": "0xe238af",
+        "bytes": "e87a7b69ff",
+        "instruction": "call   4bb42e",
+        "evidence": "asm/e236ae-projectile-update.asm"
+      },
+      {
+        "address": "0xe23acd",
+        "bytes": "e8e23f7bff",
+        "instruction": "call   5d7ab4",
+        "evidence": "asm/e236ae-projectile-update.asm"
+      },
+      {
+        "address": "0xe23b00",
+        "bytes": "e8ebc681ff",
+        "instruction": "call   6401f0",
+        "evidence": "asm/e236ae-projectile-update.asm"
+      },
+      {
+        "address": "0x6404e5",
+        "bytes": "e8f4cb0900",
+        "instruction": "call   6dd0de",
+        "evidence": "asm/6401f0.asm"
+      },
+      {
+        "address": "0x640535",
+        "bytes": "e8c8cf0900",
+        "instruction": "call   6dd502",
+        "evidence": "asm/6401f0.asm"
+      },
+      {
+        "address": "0x6dd548",
+        "bytes": "e8b3050000",
+        "instruction": "call   6ddb00",
+        "evidence": "asm/6dd502.asm"
+      },
+      {
+        "address": "0x6dd5bc",
+        "bytes": "e803040000",
+        "instruction": "call   6dd9c4",
+        "evidence": "asm/6dd502.asm"
+      }
+    ]
+  },
+  {
+    "claim": "binding_and_no_immediate_tick",
+    "scope": "Instruction witnesses; full control-flow and normal-domain qualifications are in REPORT.md. Not an executed behavioral test.",
+    "instructions": [
+      {
+        "address": "0x4bbc36",
+        "bytes": "e8d5d30100",
+        "instruction": "call   4d9010",
+        "evidence": "asm/4bbbf3-4bbc51.asm"
+      },
+      {
+        "address": "0x4cb372",
+        "bytes": "e85ff90000",
+        "instruction": "call   4dacd6",
+        "evidence": "asm/4cb30d-4cb383.asm"
+      },
+      {
+        "address": "0x4d914c",
+        "bytes": "e893600500",
+        "instruction": "call   52f1e4",
+        "evidence": "asm/4d913f-4d9163.asm"
+      },
+      {
+        "address": "0x4dafa4",
+        "bytes": "e8f9430500",
+        "instruction": "call   52f3a2",
+        "evidence": "asm/4daf8f-4dafa9.asm"
+      },
+      {
+        "address": "0x52f211",
+        "bytes": "e88c010000",
+        "instruction": "call   52f3a2",
+        "evidence": "asm/52f1e4.asm"
+      },
+      {
+        "address": "0x52f3ba",
+        "bytes": "488990a0010000",
+        "instruction": "mov    QWORD PTR [rax+0x1a0],rdx",
+        "evidence": "asm/52f3a2.asm"
+      },
+      {
+        "address": "0x52f3c5",
+        "bytes": "c780a000000000000000",
+        "instruction": "mov    DWORD PTR [rax+0xa0],0x0",
+        "evidence": "asm/52f3a2.asm"
+      },
+      {
+        "address": "0x52f41a",
+        "bytes": "c680bc01000000",
+        "instruction": "mov    BYTE PTR [rax+0x1bc],0x0",
+        "evidence": "asm/52f3a2.asm"
+      },
+      {
+        "address": "0x67477c",
+        "bytes": "e843920600",
+        "instruction": "call   6dd9c4",
+        "evidence": "asm/6745d6.asm"
+      },
+      {
+        "address": "0x664f77",
+        "bytes": "e836abecff",
+        "instruction": "call   52fab2",
+        "evidence": "asm/664f67-664f81.asm"
+      }
+    ]
+  }
+]

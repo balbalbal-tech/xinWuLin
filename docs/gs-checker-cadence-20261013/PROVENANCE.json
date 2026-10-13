@@ -1,0 +1,35 @@
+{
+  "native_gs": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "SO2GameSvrD",
+    "git_blob": "dc8bf07d56e203fba4999f2c08d2f87ad8c903cc",
+    "packed_sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "unpacked_elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "unpacked_elf_size": 26589960,
+    "historical_elf_path": "gs-sync-static-20261013/SO2GameSvrD.unpacked.elf",
+    "identity_document": {
+      "historical_path": "gs-sync-static-20261013/REPORT.md",
+      "sha256": "85a8d04f22d8000b777e3b9dd89ca478c3172037ae6a0cbed8dc2a2045355465",
+      "provenance_section": "来源与版本边界",
+      "portable_excerpt": {
+        "path": "SOURCE_IDENTITY_EXCERPT.txt",
+        "start_line": 11,
+        "end_line_inclusive": 12,
+        "fragment_sha256": "88c60454a46c7047aa5033157273d10640228b2ad93de16abc17810b0fc765ce"
+      }
+    },
+    "source_identity_verification_scope": "Repository, commit and packed blob identity quoted from existing source identity report; unpacked ELF SHA/size and all relevant bytes independently rechecked during this packaging. No new remote Git lookup, download or unpack was performed."
+  },
+  "original_cadence_directory": "gs-checker-cadence-readiness-20261013",
+  "historical_manifest": "HISTORICAL_MANIFEST.json",
+  "historical_manifest_sha256": "20a7e810a1dba87404cc362d0211c396fe219568469673652f6eac87473cd790",
+  "historical_dependency_root": "Original evidence workspace. Relative paths in DEPENDENCIES and SOURCE_CHAIN_HASHES are provenance labels, not repository checkout requirements.",
+  "reconstruction_repository": {
+    "repository": "balbalbal-tech/xinWuLin",
+    "parent_verified_main": "a1f0f719e4f513688a6e1506ccaf1ed1947c395d",
+    "scope": "Destination/reference context only. Not asserted to be the commit of historical managed files. Packaging worker performed no Git operation."
+  },
+  "managed_comparison_commit_attribution": "UNVERIFIED; exact file SHA256 and included line fragments identify the historical files. They are comparison-only, not native source evidence.",
+  "portable_boundary": "All required small local asm, contract, case descriptions and static audit script are included. Full ELF, packed binary, architecture.sqlite and entire objdump are deliberately absent. A repository checkout cannot recreate or imply possession of the omitted ELF; external re-audit requires separately authorized access to the exact matching ELF."
+}

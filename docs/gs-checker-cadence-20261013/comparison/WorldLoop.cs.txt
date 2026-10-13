@@ -1,0 +1,28 @@
+COMPARISON ONLY: historical managed reconstruction, not native GS evidence.
+Source: combat-incremental-dev-20261012/server/GS/Lifecycle/WorldLoop.cs
+Whole-file SHA256: 291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653
+Git commit attribution: not verified.
+
+--- Exact source lines 68..81 ---
+        }
+        stageObserver?.Invoke(Index, RegionStage.ObjectAt68); Visit(Objects, pools.Objects, context);
+        stageObserver?.Invoke(Index, RegionStage.MissleAt98); Visit(Missles, pools.Missles, context);
+        stageObserver?.Invoke(Index, RegionStage.PlayerAtC8);
+        // 0x6ced9e samples time(NULL) once at the Region's player stage.
+        Visit(Players, pools.Players, context with { PlayerWallClockSeconds = clock.WallClockSeconds });
+        stageObserver?.Invoke(Index, RegionStage.UnknownCategoryAtF8); Visit(UnknownCategoryAtF8, pools.UnknownCategory, context);
+        if (ActivationValueAt1F80 is >= 1 and <= 18)
+        {
+            ActivationValueAt1F80--;
+            if (ActivationValueAt1F80 == 0) UnrestoredActivationExpiryMissleBoundary?.Invoke(context);
+        }
+        return true;
+    }
+
+--- Exact source lines 89..94 ---
+    private static void Visit<T>(List<EntityHandle> handles, EntityPool<T> pool, FrameContext context) where T : class, IRecoveredFrameEntity
+    {
+        // NEW safe iteration policy: new additions wait until next phase/tick;
+        // removal/migration of a not-yet-visited member is rechecked.
+        foreach (var handle in handles.ToArray()) if (handles.Contains(handle)) pool.Find(handle)?.Recovered_Update(context);
+    }

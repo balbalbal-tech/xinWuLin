@@ -1,0 +1,30 @@
+{
+  "kind": "static packaging audit, not gameplay or production tests",
+  "status": "PASS_STATIC_ONLY",
+  "historical_manifest_entries_verified": 15,
+  "frozen_dependencies_verified": 76,
+  "historical_asm_files_verified": 64,
+  "historical_machine_bytes_with_overlap": 26090,
+  "source_chain_ranges_verified": 9,
+  "global_decoded_lines": 3888026,
+  "historical_generated_json_exact_matches": [
+    "DEPENDENCIES.json",
+    "PLAYER_CFG.json",
+    "GLOBAL_CALL_REFERENCES.json",
+    "STATIC_VERIFICATION.json"
+  ],
+  "portable_asm_files": 42,
+  "source_cases": 26,
+  "source_case_status": "NOT_RUN",
+  "tool_versions": {
+    "python": "3.12.14",
+    "objdump": "GNU Binutils for Debian 2.44"
+  },
+  "gs_executed": false,
+  "cpu_emulation_used": false,
+  "sdk_used": false,
+  "production_modified": false,
+  "git_used": false,
+  "library_used": false,
+  "full_elf_packaged": false
+}

@@ -1,0 +1,162 @@
+{
+  "status": "NOT_RUN",
+  "kind": "source-derived future verification cases, not tests of implemented production",
+  "cases": [
+    {
+      "id": "core_reject",
+      "precondition": "ordinary gate rejects and CPU fallback does not force",
+      "source_expected": "0 world/player/checker visits from that core invocation",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "accepted_backlog",
+      "precondition": "ordinary gate accepts far-behind input",
+      "source_expected": "exactly1 core frame increment; no internal multi-frame loop",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "default_equal",
+      "precondition": "frame==baseline and elapsedBits0; normal nonoverflowing rate18",
+      "source_expected": "normal gate accepts",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "default_55",
+      "precondition": "frame-baseline1 and elapsedBits55; no forced fallback",
+      "source_expected": "normal gate rejects",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "default_56",
+      "precondition": "frame-baseline1 and elapsedBits56",
+      "source_expected": "normal gate accepts",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "invalid_world",
+      "precondition": "world+0x0c or+0x10 is -1",
+      "source_expected": "no Region pass",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "inactive_region",
+      "precondition": "Region+0x1f80==0",
+      "source_expected": "no Region/player visit",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "negative_activation",
+      "precondition": "Region+0x1f80<0",
+      "source_expected": "Region is visited; activation tail does not decrement",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "player_npc_missing",
+      "precondition": "first Player NPC lookup NULL",
+      "source_expected": "checker not entered; previous Player work not rolled back",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "flag10",
+      "precondition": "flags&0x10",
+      "source_expected": "checker not entered",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "deadline_equal",
+      "precondition": "flags&0x40000, current frame==deadline, all later conditions permit",
+      "source_expected": "proceed to countdown/checker site",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "deadline_expired",
+      "precondition": "flags&0x40000, frame>deadline, flags&0x80000==0",
+      "source_expected": "exit after source expiry side effects; no checker",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "expiry_already_marked",
+      "precondition": "flags&0x40000 and flags&0x80000, all later conditions permit",
+      "source_expected": "continue countdown; do not blanket-skip0x40000",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "offline_canonical",
+      "precondition": "no0x40000 and link==-1",
+      "source_expected": "skip checker under both0x8000 cases",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "counter1",
+      "precondition": "reach countdown with counter1",
+      "source_expected": "write counter0 then link=-1; no checker",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "counter2",
+      "precondition": "reach countdown with counter2",
+      "source_expected": "write counter1; checker entry occurs",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "counter0_or_negative",
+      "precondition": "reach countdown with counter<=0",
+      "source_expected": "counter unchanged; checker entry occurs",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "second_lookup_null",
+      "precondition": "Player lookup succeeds but checker lookup returnsNULL",
+      "source_expected": "checker entered but preserves all bytes; no slot advance",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "checker_link_negative",
+      "precondition": "reach checker with valid owner and negative link",
+      "source_expected": "no slot advance, pending untouched",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "fresh_bound",
+      "precondition": "full bind reset then first qualified visit",
+      "source_expected": "execute slot0 once, then slot1; no forced full18",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ten_qualified",
+      "precondition": "10 qualified normal returns, no reset/callback mutation",
+      "source_expected": "one full default slot cycle; slot8 consumes one visit",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "partial_reset",
+      "precondition": "Notify0x0e at any slot",
+      "source_expected": "slot/count/owner unchanged; no immediate checker",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "stable_membership",
+      "precondition": "stable unique player membership, one accepted pass and all gates permit",
+      "source_expected": "one checker per player",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "dynamic_forward_relocation",
+      "precondition": "after A player pass, later B missile phase relocates P through0xe236ae/6401f0/6dd502 into B, B later player pass and all gates permit",
+      "source_expected": "P can receive second checker opportunity in same core frame; conditional static path, no runtime occurrence claim",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "dynamic_backward_relocation",
+      "precondition": "P not yet visited; relocation places it into a Region whose player phase already finished",
+      "source_expected": "P can lose this pass opportunity; no synthetic catch-up",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "ready_no_timer",
+      "precondition": "Ready source adds receiver before an accepting MainLoop reaches thatRegion",
+      "source_expected": "ordinary visit can occur in that same outer iteration; no invented100ms delay",
+      "status": "NOT_RUN"
+    }
+  ]
+}

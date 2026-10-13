@@ -1,0 +1,214 @@
+{
+  "status": "pass",
+  "decoded_lines": 3888026,
+  "function_ranges": {
+    "0x45318a": "0x4536df",
+    "0x453868": "0x453f28",
+    "0x67b2e5": "0x67b441",
+    "0x67b442": "0x67b833",
+    "0x6e7f4e": "0x6e8743",
+    "0x6d9762": "0x6d9964",
+    "0x6ce6a4": "0x6ceffb",
+    "0x4dc0c2": "0x4dcea7",
+    "0x52f74e": "0x52f963",
+    "0x52f1e4": "0x52f381",
+    "0x52f3a2": "0x52f74e",
+    "0x52fab2": "0x52fc68",
+    "0x4d9010": "0x4da29c",
+    "0x4dacd6": "0x4db5dd",
+    "0x6d0e58": "0x6d0ee3",
+    "0x6dd9c4": "0x6ddb00",
+    "0x6dd502": "0x6dd5d4"
+  },
+  "direct_entry_branches": {
+    "0x45318a": [
+      {
+        "site": "0x44c456",
+        "kind": "call",
+        "bytes": "e8 2f 6d 00 00"
+      }
+    ],
+    "0x453868": [
+      {
+        "site": "0x45323d",
+        "kind": "call",
+        "bytes": "e8 26 06 00 00"
+      }
+    ],
+    "0x67b2e5": [
+      {
+        "site": "0x67b471",
+        "kind": "call",
+        "bytes": "e8 6f fe ff ff"
+      }
+    ],
+    "0x67b442": [
+      {
+        "site": "0x4538c8",
+        "kind": "call",
+        "bytes": "e8 75 7b 22 00"
+      }
+    ],
+    "0x6e7f4e": [
+      {
+        "site": "0x67b698",
+        "kind": "call",
+        "bytes": "e8 b1 c8 06 00"
+      }
+    ],
+    "0x6d9762": [
+      {
+        "site": "0x6e8306",
+        "kind": "call",
+        "bytes": "e8 57 14 ff ff"
+      }
+    ],
+    "0x6ce6a4": [
+      {
+        "site": "0x6d97fd",
+        "kind": "call",
+        "bytes": "e8 a2 4e ff ff"
+      }
+    ],
+    "0x4dc0c2": [
+      {
+        "site": "0x6cedf8",
+        "kind": "call",
+        "bytes": "e8 c5 d2 e0 ff"
+      }
+    ],
+    "0x52f74e": [
+      {
+        "site": "0x4dc7f3",
+        "kind": "call",
+        "bytes": "e8 56 2f 05 00"
+      }
+    ],
+    "0x52f1e4": [
+      {
+        "site": "0x4d914c",
+        "kind": "call",
+        "bytes": "e8 93 60 05 00"
+      }
+    ],
+    "0x52f3a2": [
+      {
+        "site": "0x4dafa4",
+        "kind": "call",
+        "bytes": "e8 f9 43 05 00"
+      },
+      {
+        "site": "0x52f211",
+        "kind": "call",
+        "bytes": "e8 8c 01 00 00"
+      }
+    ],
+    "0x52fab2": [
+      {
+        "site": "0x664f77",
+        "kind": "call",
+        "bytes": "e8 36 ab ec ff"
+      }
+    ],
+    "0x4d9010": [
+      {
+        "site": "0x4bbc36",
+        "kind": "call",
+        "bytes": "e8 d5 d3 01 00"
+      },
+      {
+        "site": "0x64a137",
+        "kind": "call",
+        "bytes": "e8 d4 ee e8 ff"
+      }
+    ],
+    "0x4dacd6": [
+      {
+        "site": "0x4cb372",
+        "kind": "call",
+        "bytes": "e8 5f f9 00 00"
+      }
+    ],
+    "0x6d0e58": [
+      {
+        "site": "0x6dda25",
+        "kind": "call",
+        "bytes": "e8 2e 34 ff ff"
+      }
+    ],
+    "0x6dd9c4": [
+      {
+        "site": "0x640e7e",
+        "kind": "call",
+        "bytes": "e8 41 cb 09 00"
+      },
+      {
+        "site": "0x67477c",
+        "kind": "call",
+        "bytes": "e8 43 92 06 00"
+      },
+      {
+        "site": "0x6dd5bc",
+        "kind": "call",
+        "bytes": "e8 03 04 00 00"
+      }
+    ],
+    "0x6dd502": [
+      {
+        "site": "0x5bc7b8",
+        "kind": "call",
+        "bytes": "e8 45 0d 12 00"
+      },
+      {
+        "site": "0x600537",
+        "kind": "call",
+        "bytes": "e8 c6 cf 0d 00"
+      },
+      {
+        "site": "0x640535",
+        "kind": "call",
+        "bytes": "e8 c8 cf 09 00"
+      }
+    ]
+  },
+  "cross_function_interior_branches": {
+    "0x45318a": [],
+    "0x453868": [],
+    "0x67b2e5": [],
+    "0x67b442": [],
+    "0x6e7f4e": [],
+    "0x6d9762": [],
+    "0x6ce6a4": [],
+    "0x4dc0c2": [],
+    "0x52f74e": [],
+    "0x52f1e4": [],
+    "0x52f3a2": [],
+    "0x52fab2": [],
+    "0x4d9010": [],
+    "0x4dacd6": [],
+    "0x6d0e58": [],
+    "0x6dd9c4": [],
+    "0x6dd502": []
+  },
+  "absolute_address_candidates": {
+    "0x45318a": [],
+    "0x453868": [],
+    "0x67b2e5": [],
+    "0x67b442": [],
+    "0x6e7f4e": [],
+    "0x6d9762": [],
+    "0x6ce6a4": [],
+    "0x4dc0c2": [],
+    "0x52f74e": [],
+    "0x52f1e4": [],
+    "0x52f3a2": [],
+    "0x52fab2": [],
+    "0x4d9010": [],
+    "0x4dacd6": [],
+    "0x6d0e58": [],
+    "0x6dd9c4": [],
+    "0x6dd502": []
+  },
+  "matching_relocations": [],
+  "scope": "All objdump-decoded executable sections direct branches, exact absolute LE32/64 file-backed PT_LOAD values, and RELA selected-target matches. No general dynamic-target exclusion."
+}

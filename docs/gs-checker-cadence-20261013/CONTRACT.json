@@ -1,0 +1,205 @@
+{
+  "scope": "static source cadence/readiness; no runtime implementation",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "checker": {
+    "entry": "0x52f74e",
+    "end_exclusive": "0x52f963",
+    "embedded_at_player": "0x5cf0",
+    "unique_decoded_direct_callsite": "0x4dc7f3",
+    "immediate_caller": "0x4dc0c2",
+    "advances_per_eligible_normal_return": 1,
+    "time_argument": null,
+    "fixed_interval_proven": false
+  },
+  "callchain": [
+    {
+      "caller": "0x45318a",
+      "site": "0x45323d",
+      "target": "0x453868"
+    },
+    {
+      "caller": "0x453868",
+      "site": "0x4538c8",
+      "target": "0x67b442"
+    },
+    {
+      "caller": "0x67b442",
+      "site": "0x67b698",
+      "target": "0x6e7f4e"
+    },
+    {
+      "caller": "0x6e7f4e",
+      "site": "0x6e8306",
+      "target": "0x6d9762"
+    },
+    {
+      "caller": "0x6d9762",
+      "site": "0x6d97fd",
+      "target": "0x6ce6a4"
+    },
+    {
+      "caller": "0x6ce6a4",
+      "site": "0x6cedf8",
+      "target": "0x4dc0c2"
+    },
+    {
+      "caller": "0x4dc0c2",
+      "site": "0x4dc7f3",
+      "target": "0x52f74e"
+    }
+  ],
+  "core_timing": {
+    "gate_entry": "0x67b2e5",
+    "default_rate": 18,
+    "default_write": "0x4b000c",
+    "rate_field": "global+0x12ef08",
+    "frame_field": "global+0x1c",
+    "baseline_field": "global+0x20",
+    "expression": "signed32(wrap32((frame-baseline)*1000 - rate*elapsedBits)) <= 0",
+    "timer": "0xf6299e",
+    "timer_source": "gettimeofday",
+    "timer_formula": "wrap32(1000*low32(now.sec-start.sec) + low32(trunc_s64(now.usec/1000)))",
+    "timer_start_usec_subtracted": false,
+    "monotonic_guarantee": false,
+    "rejected_normal_gate": "Read clock() low32; force only if unsigned delta>999999 and previous sample!=0, after diagnostic returns.",
+    "per_accepted_core_invocation_frame_increment": 1,
+    "internal_catch_up_loop": false,
+    "minimum_wall_clock_spacing_guaranteed": false,
+    "idle_sleep_request_microseconds": 1000,
+    "idle_sleep_site": "0x453669",
+    "rate_change_function": "0x4b137a",
+    "rate_change_effect": "If requested raw rate differs, clamp negative to0, set rate, baseline=current frame, restart timer."
+  },
+  "visitation": {
+    "world_skip": "world+0x0c == -1 OR world+0x10 == -1",
+    "world_order": "ascending array slot index; stride0xc70",
+    "region_order": "ascending array slot index; stride0x1f88",
+    "region_enter": "signed activation+0x1f80 != 0",
+    "region_activation_tail": "only1..18 decrement after all six stages",
+    "stage_order": [
+      "npc+08",
+      "npc_secondary+38",
+      "object+68",
+      "missile+98",
+      "player+c8",
+      "auxiliary+f8"
+    ],
+    "player_clock": "time(NULL), one sample at0x6ced9e per active Region player phase; nominal seconds",
+    "player_loop": "take current head, cache next before update, read node+18 player index, resolve pool, call; continue cached next",
+    "pool_null_check_in_player_loop": false,
+    "player_visit_budget_proven": null,
+    "per_frame_player_dedup_in_loop_or_player_or_checker": false,
+    "npc_dedup_separate": {
+      "range": [
+        "0x5aa0a4",
+        "0x5aa0d4"
+      ],
+      "field": "NPC+0x18e8",
+      "not_reusable_as_player_dedup": true
+    }
+  },
+  "player_gates_ordered": [
+    {
+      "site": "0x4dc282",
+      "condition": "NPC lookup using player+0x178 is NULL",
+      "effect": "skip checker; earlier Player work is not undone"
+    },
+    {
+      "site": "0x4dc362",
+      "condition": "player flags+0x8720c &0x10 !=0",
+      "effect": "skip checker"
+    },
+    {
+      "site": "0x4dc640",
+      "condition": "flags&0x40000 !=0",
+      "branches": [
+        {
+          "condition": "globalFrame>signed deadline+0x87208 AND newly read flags&0x80000 ==0",
+          "effect": "set0x80000, call0x4e7024, optional status notification, skip checker"
+        },
+        {
+          "condition": "otherwise",
+          "effect": "go to countdown, bypass canonical link==-1 branch"
+        }
+      ]
+    },
+    {
+      "site": "0x4dc701",
+      "condition": "flags&0x40000 ==0 AND player link+0x2fc ==-1",
+      "effect": "offline branch; skip checker regardless of0x8000/timer result"
+    },
+    {
+      "site": "0x4dc7a0",
+      "condition": "signed counter+0x8731c <=0",
+      "effect": "counter unchanged; continue checker site"
+    },
+    {
+      "site": "0x4dc7a0",
+      "condition": "signed counter+0x8731c >1",
+      "effect": "decrement counter then continue checker site"
+    },
+    {
+      "site": "0x4dc7a0",
+      "condition": "signed counter+0x8731c ==1",
+      "effect": "counter=0, link=-1, skip checker"
+    }
+  ],
+  "checker_gates_ordered": [
+    {
+      "site": "0x52f76e",
+      "condition": "bound owner link<0",
+      "effect": "return preserving complete checker"
+    },
+    {
+      "site": "0x52f7a6",
+      "condition": "reread owner, reread NPC index, resolve NPC pool yields NULL",
+      "effect": "return preserving complete checker"
+    }
+  ],
+  "counting": {
+    "one_player_invocation_checker_max": 1,
+    "proof": "PLAYER_CFG.json; excludes reentry",
+    "stable_unique_membership_global_pass_checker_max": 1,
+    "dynamic_membership_global_pass_checker_max": null,
+    "same_slot_revisit": "10 qualified advances, not10 outer calls or10 global frames",
+    "ideal_default_seconds": "10/18 only under stated stable full-qualification/timing conditions; not a latency bound"
+  },
+  "lifecycle": {
+    "constructor_owner": null,
+    "constructor_slot": 0,
+    "bind_full_reset": "0x4cb372->0x4dacd6->0x4dafa4->0x52f3a2",
+    "bind_full_reset_owner": "player",
+    "bind_full_reset_slot": 0,
+    "first_eligible_slot": 0,
+    "ready_membership": "0x67477c->0x6dd9c4->0x6d0e58; node player+0x5f48; counter+0x5f64 must be0",
+    "receiver_attach_index_range": [
+      1,
+      1799
+    ],
+    "ready_immediate_checker_call_proven": false,
+    "migration_full_reset_found": false,
+    "partial_reset": "Notify0x0e->0x664f77->0x52fab2; preserves slot/count/owner",
+    "disconnect_link_gate": "negative link freezes checker; physical node removal removes subsequent stable visit opportunities"
+  },
+  "normal_domain": [
+    "valid bound owner and initialized default table",
+    "slot0..9/count0..5",
+    "valid node/pool identities and storage",
+    "serialized synchronous callbacks, no reentry",
+    "for per-frame cardinality: stable unique membership throughout relevant pass",
+    "intervening business callbacks cannot be silently eliminated or source reads prefetched"
+  ],
+  "not_in_scope": [
+    "all runtime computed indirect calls",
+    "actual wall-clock frequency and delivery guarantees",
+    "full dynamic list/callback producer lifecycle",
+    "slot7 relation expiry clock unit/update source",
+    "GS-to-jian2Code bridge",
+    "Host/NEW32/36 integration"
+  ],
+  "existing_implementation_boundary": {
+    "Lifecycle": "NEW monotonic checked default18 gate; snapshot/membership recheck is NEW and not live-list equivalent",
+    "ClockReference": "source arithmetic and explicit supplied-observation program-point reference; no clock reads, scheduling or world callbacks",
+    "modified_this_task": false
+  }
+}
