@@ -1,0 +1,70 @@
+{
+  "status": "BEHAVIORALLY_KILLED",
+  "target": "test-only composition adapter shadow link storage",
+  "designatedCase": "shared_backing_three_then_explicit_reentry",
+  "designatedVisit": 3,
+  "expectedCheckerReturn": "NegativeLink",
+  "actualCheckerReturn": "Completed",
+  "sharedLiveLinkAfter": 4294967295,
+  "compiled": true,
+  "harnessExitCode": 0,
+  "actualCases": 6,
+  "mutantSourceSha256": "f92c2e716eaa0355246e01f03f89ef74dc914f18ce794a29c1751e4387699ad7",
+  "mutantPeSha256": "410b81a40a1d75418c8bec9cb6d86f586642e9669ee38ec647df526898a01062",
+  "actualSha256": "0267c171e19e7f75d9e691d4b02e375723a10217225010929e994cf6da9cc3c9",
+  "commands": [
+    {
+      "label": "restore",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "restore",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/shadow-mutant/GsPlayerCheckerTailComposition.csproj",
+        "--configfile",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/offline.NuGet.Config",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "build",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "build",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/shadow-mutant/GsPlayerCheckerTailComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "-p:UseSharedCompilation=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "run",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/shadow-mutant/bin/Release/net8.0/GsPlayerCheckerTailComposition.dll",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/COMPOSITION_INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/shadow-mutant/actual.json",
+        "de4352d762a90add88ff0d7c9e12d83a015f92bd8247474b144413e4659f7812"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "compare",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/COMPOSITION_EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/shadow-mutant/actual.json"
+      ],
+      "exitCode": 1
+    }
+  ]
+}

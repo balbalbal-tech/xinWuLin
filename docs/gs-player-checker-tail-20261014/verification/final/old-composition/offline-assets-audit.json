@@ -1,0 +1,152 @@
+[
+  {
+    "path": "runtime/gs-foundation/attribute-packets/obj/module/project.assets.json",
+    "sha256": "21ba7947c6ca8d70d6160afa42b7687d114473ccd0bbaf23c745dc35a584ffe9",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {}
+  },
+  {
+    "path": "runtime/gs-foundation/checker-composition/obj/tests/project.assets.json",
+    "sha256": "1911256cd26a68adbb08df8130ba977b59ff7c6a83fa8659b73c54fed88cdd29",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.CheckerComposition/1.0.0": "project",
+      "GsFoundation.CheckerDrain/1.0.0": "project",
+      "GsFoundation.CheckerRouting/1.0.0": "project",
+      "GsFoundation.IndexedAttributeHelpers/1.0.0": "project",
+      "GsFoundation.InplaceAttributeCallers/1.0.0": "project",
+      "GsFoundation.RelationVectorBinding/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project",
+      "GsFoundation.Slot0AttributeCaller/1.0.0": "project",
+      "GsFoundation.Slot9AttributeCaller/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/checker-drain/obj/module/project.assets.json",
+    "sha256": "abb5fce5eff061ff83408f80233d3947499f071f9f0290fdd16fa9b711916a70",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {}
+  },
+  {
+    "path": "runtime/gs-foundation/checker-routing/obj/module/project.assets.json",
+    "sha256": "8bb5ff5fd1be66371ed76131906b5f4e022031bcb722314ef7e917d3fb91b7cd",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.CheckerDrain/1.0.0": "project",
+      "GsFoundation.IndexedAttributeHelpers/1.0.0": "project",
+      "GsFoundation.InplaceAttributeCallers/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project",
+      "GsFoundation.Slot0AttributeCaller/1.0.0": "project",
+      "GsFoundation.Slot9AttributeCaller/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/project.assets.json",
+    "sha256": "5fc963ca0c8dc4c9798064b4fc75e9bb550f339766b69d11d245576bb51a7fb9",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {}
+  },
+  {
+    "path": "runtime/gs-foundation/inplace-callers/obj/module/project.assets.json",
+    "sha256": "c438fac14bfac070e170cf3283aa99c7f00013e0d920559b3776d881fac9d526",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/relation-binding/obj/module/project.assets.json",
+    "sha256": "018e52e2589e9a3d3bbda06a64da0c1cd947367c8d829d92b7608d0680c96da2",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {}
+  },
+  {
+    "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/project.assets.json",
+    "sha256": "9d7a71b553477ad5ee3600d63f832629817b4daba591b2c7273314026a6edc11",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/slot0-caller/obj/module/project.assets.json",
+    "sha256": "40889fd1c7edab850e7836570a6f4899864209de474b8494d7571310ca72a350",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.IndexedAttributeHelpers/1.0.0": "project"
+    }
+  },
+  {
+    "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/project.assets.json",
+    "sha256": "554b27190490f17aa4ff5c9fa0c66abae8ffd286848e1e0c0d6a9e71a00c0377",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.IndexedAttributeHelpers/1.0.0": "project"
+    }
+  },
+  {
+    "path": "server/GS/CheckerComposition/obj/project.assets.json",
+    "sha256": "f6600946dc8162b27f8e9915faa35272fe0b5d2b3756a71ef7bb794a361e68ab",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.CheckerDrain/1.0.0": "project",
+      "GsFoundation.CheckerRouting/1.0.0": "project",
+      "GsFoundation.IndexedAttributeHelpers/1.0.0": "project",
+      "GsFoundation.InplaceAttributeCallers/1.0.0": "project",
+      "GsFoundation.RelationVectorBinding/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project",
+      "GsFoundation.Slot0AttributeCaller/1.0.0": "project",
+      "GsFoundation.Slot9AttributeCaller/1.0.0": "project"
+    }
+  },
+  {
+    "path": "server/GS/PlayerCheckerTail/obj/project.assets.json",
+    "sha256": "cedb0a6724b9bfe9a6b62575e56412774b816e1df87ebbf336a27cc084af23c2",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {}
+  },
+  {
+    "path": "tests/GsPlayerCheckerTail/obj/project.assets.json",
+    "sha256": "cd9df22515cc8bf8d56084c06372f7dffa2a5e530a520e739a50ad3d72b346e7",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.PlayerCheckerTail/1.0.0": "project"
+    }
+  },
+  {
+    "path": "tests/GsPlayerCheckerTailComposition/obj/project.assets.json",
+    "sha256": "3b736161366ca27bde14c6f84182fa4b5d20128287286a990808c14607dbe5d1",
+    "sources": {},
+    "packageCount": 0,
+    "libraries": {
+      "GsFoundation.AttributePackets/1.0.0": "project",
+      "GsFoundation.CheckerComposition/1.0.0": "project",
+      "GsFoundation.CheckerDrain/1.0.0": "project",
+      "GsFoundation.CheckerRouting/1.0.0": "project",
+      "GsFoundation.IndexedAttributeHelpers/1.0.0": "project",
+      "GsFoundation.InplaceAttributeCallers/1.0.0": "project",
+      "GsFoundation.PlayerCheckerTail/1.0.0": "project",
+      "GsFoundation.RelationVectorBinding/1.0.0": "project",
+      "GsFoundation.ScalarPairAttributeHelpers/1.0.0": "project",
+      "GsFoundation.Slot0AttributeCaller/1.0.0": "project",
+      "GsFoundation.Slot9AttributeCaller/1.0.0": "project"
+    }
+  }
+]

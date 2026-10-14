@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "sha256": "d0e8c712135109dafca9b2886c4cb4bce85139b029b997468a26b3ec9c860515",
+      "byteIdentical": true
+    },
+    {
+      "path": "EXPECTED.json",
+      "sha256": "94e19b077d51b8901c57c8b69588077f9ec203db513a8c5c343ba5622006bc80",
+      "byteIdentical": true
+    },
+    {
+      "path": "COMPOSITION_INPUTS.json",
+      "sha256": "de4352d762a90add88ff0d7c9e12d83a015f92bd8247474b144413e4659f7812",
+      "byteIdentical": true
+    },
+    {
+      "path": "COMPOSITION_EXPECTED.json",
+      "sha256": "675984c8c9b933865d3fee2b9c3da5b870c70f25cf37060f1377f26c4e154dde",
+      "byteIdentical": true
+    }
+  ],
+  "pathRelocationOnly": true,
+  "originalBuilderSha256": "05fc51a0a1817d572402355d734f256ef00abeee6277a61c4b2ccd29d39be827",
+  "relocatedBuilderSha256": "57bd8077c135a521d5ce49d37a5ec5aa6e3ba44ae58ccfa9433a95ea9ebb9b84",
+  "newProductionExecuted": false,
+  "originalGsExecutedOrEmulated": false
+}

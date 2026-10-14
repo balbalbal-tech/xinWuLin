@@ -1,0 +1,67 @@
+{
+  "name": "collapsed_second_read",
+  "status": "BEHAVIORALLY_KILLED",
+  "designatedCase": "tape_fresh_second_increase",
+  "designatedMismatch": "tape_fresh_second_increase.after.counter: values 1 != 0",
+  "compiled": true,
+  "harnessExitCode": 0,
+  "actualCases": 93,
+  "mutantSourceSha256": "bbc4715de8f1353c47113a21c61d20417fdccb566c315ad3a6d726b0530c4b9a",
+  "mutantPeSha256": "b536bdb653b1878ddc9fef075d82a2545469aa65f3e4631936ffaee83abfb375",
+  "actualSha256": "6325f5c0e57cf61ada8612e439da0269086b1381e8fd7fb1707c137d09decd4d",
+  "commands": [
+    {
+      "label": "restore",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "restore",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/mutants/collapsed_second_read/harness/GsPlayerCheckerTail.csproj",
+        "--configfile",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/offline.NuGet.Config",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "build",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "build",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/mutants/collapsed_second_read/harness/GsPlayerCheckerTail.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "-p:UseSharedCompilation=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "run",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/mutants/collapsed_second_read/harness/bin/Release/net8.0/GsPlayerCheckerTail.dll",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/mutants/collapsed_second_read/actual.json",
+        "d0e8c712135109dafca9b2886c4cb4bce85139b029b997468a26b3ec9c860515"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "compare",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/mutants/collapsed_second_read/actual.json"
+      ],
+      "exitCode": 1
+    }
+  ]
+}

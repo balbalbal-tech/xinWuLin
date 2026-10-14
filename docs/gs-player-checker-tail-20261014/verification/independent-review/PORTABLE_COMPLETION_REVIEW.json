@@ -1,0 +1,20 @@
+{
+  "status": "PASS_INDEPENDENT_PORTABLE_COMPLETION_RECHECK",
+  "portableStandardResultSha256": "265dcf38fba214d30e0cdf0a184ccf105de68042ff7b0acf5c28e1c61eb41d90",
+  "newActualByteIdenticalToFinal": true,
+  "oldRegression": [
+    {
+      "cases": 73,
+      "actualSha256": "709635d9d7371fae48c635e60bccc60d4c96742d0fc563d24134d031f415b54f",
+      "fullObjectEquality": true
+    },
+    {
+      "cases": 29,
+      "actualSha256": "509e468560856eae20fe06050938d159be5f55b27a890cb9f4c2aef80e86e666",
+      "fullObjectEquality": true
+    }
+  ],
+  "portableSourceRegenerationAllFourFilesByteIdentical": true,
+  "reviewerReranSdkOrClr": false,
+  "freshOriginalElfByteComparison": false
+}

@@ -1,0 +1,256 @@
+{
+  "status": "PASS",
+  "fixtureFaultKinds": 5,
+  "comparatorMutationKinds": 6,
+  "rejections": 17,
+  "allOriginalFixtureHashesRestored": true,
+  "rows": [
+    {
+      "label": "healthy-preflight",
+      "exitCode": 0,
+      "required": "PASS",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo"
+      ]
+    },
+    {
+      "label": "missing-input-preflight",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo"
+      ]
+    },
+    {
+      "label": "missing-input-harness",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/bin/Release/net8.0/GsPlayerCheckerTail.dll",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/missing-input.actual.json",
+        "d0e8c712135109dafca9b2886c4cb4bce85139b029b997468a26b3ec9c860515"
+      ]
+    },
+    {
+      "label": "corrupt-input-preflight",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo"
+      ]
+    },
+    {
+      "label": "corrupt-input-harness",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/bin/Release/net8.0/GsPlayerCheckerTail.dll",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/corrupt-input.actual.json",
+        "d0e8c712135109dafca9b2886c4cb4bce85139b029b997468a26b3ec9c860515"
+      ]
+    },
+    {
+      "label": "empty-input-preflight",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo"
+      ]
+    },
+    {
+      "label": "empty-input-harness",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/bin/Release/net8.0/GsPlayerCheckerTail.dll",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/empty-input.actual.json",
+        "d0e8c712135109dafca9b2886c4cb4bce85139b029b997468a26b3ec9c860515"
+      ]
+    },
+    {
+      "label": "empty-input-structural-harness",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/bin/Release/net8.0/GsPlayerCheckerTail.dll",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/empty-selfhash.actual.json",
+        "c37ce5418d724b67537e946797ff1b5bcbd18ee0c240a3d0c02ff192151eb4a7"
+      ]
+    },
+    {
+      "label": "missing-expected-preflight",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo"
+      ]
+    },
+    {
+      "label": "missing-expected-comparator",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/GsPlayerCheckerTail.actual.json"
+      ]
+    },
+    {
+      "label": "truncated-expected-preflight",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo"
+      ]
+    },
+    {
+      "label": "truncated-expected-comparator",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/GsPlayerCheckerTail.actual.json"
+      ]
+    },
+    {
+      "label": "healthy-comparator",
+      "exitCode": 0,
+      "required": "PASS",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/GsPlayerCheckerTail.actual.json"
+      ]
+    },
+    {
+      "label": "reordered-actual",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/reordered-actual.json"
+      ]
+    },
+    {
+      "label": "empty-actual",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/empty-actual.json"
+      ]
+    },
+    {
+      "label": "duplicate-actual",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/duplicate-actual.json"
+      ]
+    },
+    {
+      "label": "missing-actual-row",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/missing-actual-row.json"
+      ]
+    },
+    {
+      "label": "extra-actual-row",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/extra-actual-row.json"
+      ]
+    },
+    {
+      "label": "altered-event-checker-byte",
+      "exitCode": 1,
+      "required": "REJECT",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/altered-event-checker-byte.json"
+      ]
+    },
+    {
+      "label": "restored-preflight",
+      "exitCode": 0,
+      "required": "PASS",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo"
+      ]
+    },
+    {
+      "label": "restored-harness",
+      "exitCode": 0,
+      "required": "PASS",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/bin/Release/net8.0/GsPlayerCheckerTail.dll",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/restored.actual.json",
+        "d0e8c712135109dafca9b2886c4cb4bce85139b029b997468a26b3ec9c860515"
+      ]
+    },
+    {
+      "label": "restored-comparator",
+      "exitCode": 0,
+      "required": "PASS",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/restored.actual.json"
+      ]
+    }
+  ]
+}

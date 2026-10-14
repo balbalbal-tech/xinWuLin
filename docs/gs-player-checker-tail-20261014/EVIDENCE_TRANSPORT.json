@@ -1,0 +1,132 @@
+{
+  "schema": "player-tail-evidence-gzip-v1",
+  "files": [
+    {
+      "path": "verification/final/GsPlayerCheckerTail.actual.json.gz",
+      "packedBytes": 7737,
+      "packedSha256": "f4696a79ac7077ef582773fe4da53d01c4d0cfa0f15208dbcaac40fc499ac5bf",
+      "decodedBytes": 602988,
+      "decodedSha256": "2c6bbd946ac6aecf0b5f5bbfeb6b1960dcd9ff0e3663462d632eec887cc11edc"
+    },
+    {
+      "path": "verification/final/GsPlayerCheckerTailComposition.actual.json.gz",
+      "packedBytes": 5837,
+      "packedSha256": "ed38ffee96508283c67105913e1b9743b5aec51de41f442d79795c6600fd1afc",
+      "decodedBytes": 375011,
+      "decodedSha256": "cf35b619f4f8cc58c1b164bd96eb4f3be183909d0e1bcc69593abf002eeedfd3"
+    },
+    {
+      "path": "verification/portable/GsPlayerCheckerTail.actual.json.gz",
+      "packedBytes": 7737,
+      "packedSha256": "f4696a79ac7077ef582773fe4da53d01c4d0cfa0f15208dbcaac40fc499ac5bf",
+      "decodedBytes": 602988,
+      "decodedSha256": "2c6bbd946ac6aecf0b5f5bbfeb6b1960dcd9ff0e3663462d632eec887cc11edc"
+    },
+    {
+      "path": "verification/portable/GsPlayerCheckerTailComposition.actual.json.gz",
+      "packedBytes": 5837,
+      "packedSha256": "ed38ffee96508283c67105913e1b9743b5aec51de41f442d79795c6600fd1afc",
+      "decodedBytes": 375011,
+      "decodedSha256": "cf35b619f4f8cc58c1b164bd96eb4f3be183909d0e1bcc69593abf002eeedfd3"
+    },
+    {
+      "path": "verification/mutants/unsigned_first_test/actual.json.gz",
+      "packedBytes": 8302,
+      "packedSha256": "5541c1c03db9f17c8abb4b8403e67dd0b1d0db10e074ee97136d08336ec5b234",
+      "decodedBytes": 667574,
+      "decodedSha256": "cbeb5ea3285ff4cc348e1f8177e3ff1f8ba9b8682e2f95ae766f054782edc336"
+    },
+    {
+      "path": "verification/mutants/collapsed_second_read/actual.json.gz",
+      "packedBytes": 7203,
+      "packedSha256": "55591e0b2e6b970244b1f2c8b5cdeb3cf3fe58d250e51d4ca842193b2ba6e1a0",
+      "decodedBytes": 538876,
+      "decodedSha256": "6325f5c0e57cf61ada8612e439da0269086b1381e8fd7fb1707c137d09decd4d"
+    },
+    {
+      "path": "verification/mutants/omitted_third_read/actual.json.gz",
+      "packedBytes": 7204,
+      "packedSha256": "52c431d8ea584f330f769703438917461464d7a28ad752d973b0074ede1def96",
+      "decodedBytes": 539059,
+      "decodedSha256": "8fd72d3b9336a961cfa256f57829ab8e0f170f63c12ecf0912bf80b07aa7b52d"
+    },
+    {
+      "path": "verification/mutants/skip_positive_post_decrement/actual.json.gz",
+      "packedBytes": 7215,
+      "packedSha256": "7db3b4a7167aa52a68c41d753d8a760959cf218f004c0bb3bf768f2fc332d860",
+      "decodedBytes": 552517,
+      "decodedSha256": "992fecb753ea75593ee111bbc0ed89a7219954eb1a85fe87a3a86d27d65b177f"
+    },
+    {
+      "path": "verification/mutants/decrement_nonpositive/actual.json.gz",
+      "packedBytes": 8504,
+      "packedSha256": "93cca4c8e0b4dbfdc565ca0b5e74b341a1ecd60a6e2c965f207f9f59e4f41ef8",
+      "decodedBytes": 693482,
+      "decodedSha256": "9241ca8d3f191fea1ccb4d052b5f19a27e7603ae052a075f98d04ef9c9575dc9"
+    },
+    {
+      "path": "verification/mutants/omit_link_write/actual.json.gz",
+      "packedBytes": 7567,
+      "packedSha256": "394380ddf70efc4d34cb180812c3899191db1e2e96665f0238d9370311603831",
+      "decodedBytes": 589845,
+      "decodedSha256": "e27165e03b4cd46beb7fae9cbd98a259d85bb7a109e6ee770c37f1a067c6c25a"
+    },
+    {
+      "path": "verification/mutants/reorder_link_write/actual.json.gz",
+      "packedBytes": 8441,
+      "packedSha256": "87c3f3d9d83835653cca5c3494bf3f8d1d6f1c12173b829725e104f984dc2a68",
+      "decodedBytes": 655176,
+      "decodedSha256": "8f7bd5205840d6f011dd12398bdc40552c80bc5a92285c2fc04b549042d77bb4"
+    },
+    {
+      "path": "verification/mutants/checker_on_zero/actual.json.gz",
+      "packedBytes": 7868,
+      "packedSha256": "29b646f968be96d23ed010f2c14e3a403d8ab3fe6f64a6859bd44ed82d4a7c13",
+      "decodedBytes": 614569,
+      "decodedSha256": "7a1796b02f7c5c91f19d28929eefaafe5849f8a52bc9195807bdc2ae79e54ef6"
+    },
+    {
+      "path": "verification/mutants/wrong_checker_offset/actual.json.gz",
+      "packedBytes": 7735,
+      "packedSha256": "68724a638a4ed91fa4cf1e4f34fdee0759a4d509293b941b773e40e9cd01493d",
+      "decodedBytes": 602988,
+      "decodedSha256": "2529d7346e86fc616f69c78d9ebcc7379f934496f778e70ba27393f4ceee0614"
+    },
+    {
+      "path": "verification/mutants/checker_twice/actual.json.gz",
+      "packedBytes": 8367,
+      "packedSha256": "dcf90455e4461c7a54f80081c8884e35d1c0e0481a0c0f34d6458b75dd66b834",
+      "decodedBytes": 680675,
+      "decodedSha256": "571dbadab1f025458729d608993a174829403540a97f4b011ff06a4cf43edc68"
+    },
+    {
+      "path": "verification/mutants/clear_pending_on_skip/actual.json.gz",
+      "packedBytes": 7957,
+      "packedSha256": "b7b6d24d383a31eb35bf5e166cded463c22519f609a8de9efa5a0bfc7810f83c",
+      "decodedBytes": 614734,
+      "decodedSha256": "71b9aa7fc41e7b89dd463a570539531c4c316a74b73d50071989e24e699f42b9"
+    },
+    {
+      "path": "verification/mutants/hidden_dedup/actual.json.gz",
+      "packedBytes": 3516,
+      "packedSha256": "b99451f5926e60b352cad43ab8b785ef582aab8b99c5426d939f98019a0889b3",
+      "decodedBytes": 204220,
+      "decodedSha256": "450f71810612e34d64bddc8ce602ad727978538eb511c462c2f73fc4f669a808"
+    },
+    {
+      "path": "verification/mutants/rollback_after_callback_fault/actual.json.gz",
+      "packedBytes": 7780,
+      "packedSha256": "b549bfdf79dc60598b585cda105c5f84517b66a2e4e35c2dab75524633c6081f",
+      "decodedBytes": 606169,
+      "decodedSha256": "0739a01833aa812f5ee705dc5ace18965b31d80f4a4f5fa5ef1c95aaf63bb098"
+    },
+    {
+      "path": "verification/shadow-mutant/actual.json.gz",
+      "packedBytes": 7316,
+      "packedSha256": "0cf3391b672deb2c42fa49609011e18dfd2e20d8dce8caa3da9b4225dc7e8540",
+      "decodedBytes": 533372,
+      "decodedSha256": "0267c171e19e7f75d9e691d4b02e375723a10217225010929e994cf6da9cc3c9"
+    }
+  ],
+  "scope": "Lossless deterministic gzip of actual JSON; each decoded hash is the recorded successful original actual file. Old102 actual streams are not duplicated here: exact hashes, full comparisons and reproducible same-repository entry are included."
+}

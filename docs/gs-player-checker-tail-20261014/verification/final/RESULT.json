@@ -1,0 +1,208 @@
+{
+  "status": "PASS",
+  "standardProjects": 3,
+  "standaloneCases": 93,
+  "compositionCases": 6,
+  "compositionVisits": 9,
+  "newManagedGuards": 5,
+  "typeOwnership": "PASS",
+  "thirdPartyPackages": 0,
+  "sdkDotnetSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "freezeSha256": "af48b1a76374c8f11a13e4e46fe0a8a4c94fc89f6e1b787a9864f4f7b9b9280a",
+  "commands": [
+    {
+      "label": "same-repository-preflight",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/verify_preflight.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo",
+        "--output",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/PREFLIGHT.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "static-source",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/verify_source.py",
+        "--output",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/STATIC_SOURCE.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTail-restore",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "restore",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/GsPlayerCheckerTail.csproj",
+        "--configfile",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/offline.NuGet.Config",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTail-build",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "build",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/GsPlayerCheckerTail.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "-p:UseSharedCompilation=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTail-run",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "run",
+        "--project",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/GsPlayerCheckerTail.csproj",
+        "--configuration",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/GsPlayerCheckerTail.actual.json",
+        "d0e8c712135109dafca9b2886c4cb4bce85139b029b997468a26b3ec9c860515"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTail-compare",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/GsPlayerCheckerTail.actual.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "new-guards",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "run",
+        "--project",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTail/GsPlayerCheckerTail.csproj",
+        "--configuration",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--",
+        "--guards",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/NEW_GUARDS.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTailComposition-restore",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "restore",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTailComposition/GsPlayerCheckerTailComposition.csproj",
+        "--configfile",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/offline.NuGet.Config",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTailComposition-build",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "build",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTailComposition/GsPlayerCheckerTailComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "-p:UseSharedCompilation=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTailComposition-run",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "run",
+        "--project",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTailComposition/GsPlayerCheckerTailComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/COMPOSITION_INPUTS.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/GsPlayerCheckerTailComposition.actual.json",
+        "de4352d762a90add88ff0d7c9e12d83a015f92bd8247474b144413e4659f7812"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "GsPlayerCheckerTailComposition-compare",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-player-checker-tail-20261014/independent/COMPOSITION_EXPECTED.json",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/GsPlayerCheckerTailComposition.actual.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "type-ownership",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "run",
+        "--project",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/tests/GsPlayerCheckerTailComposition/GsPlayerCheckerTailComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--",
+        "--identity",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/TYPE_OWNERSHIP.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "old-composition-regression",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo/docs/gs-checker-composition-20261013/reproduce-standard.py",
+        "--root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/repo",
+        "--sdk",
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425",
+        "--out",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final/old-composition",
+        "--lock-root",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "oldCompositionCases": 102,
+  "oldCompositionResultSha256": "4d69ed0dda0f12b68ca8ee4007c1b84a7bcf97391cb71b1bdb5211b87d0c029a"
+}

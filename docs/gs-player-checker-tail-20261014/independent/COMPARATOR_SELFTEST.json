@@ -1,0 +1,53 @@
+{
+  "status": "PASS_comparator_only_not_production",
+  "checks": [
+    {
+      "file": "EXPECTED.json",
+      "healthy_copy": "PASS"
+    },
+    {
+      "file": "EXPECTED.json",
+      "mutation": "missing_case",
+      "rejected": true
+    },
+    {
+      "file": "EXPECTED.json",
+      "mutation": "duplicate_case",
+      "rejected": true
+    },
+    {
+      "file": "EXPECTED.json",
+      "mutation": "changed_counter",
+      "rejected": true
+    },
+    {
+      "file": "EXPECTED.json",
+      "mutation": "removed_event",
+      "rejected": true
+    },
+    {
+      "file": "COMPOSITION_EXPECTED.json",
+      "healthy_copy": "PASS"
+    },
+    {
+      "file": "COMPOSITION_EXPECTED.json",
+      "mutation": "missing_case",
+      "rejected": true
+    },
+    {
+      "file": "COMPOSITION_EXPECTED.json",
+      "mutation": "duplicate_case",
+      "rejected": true
+    },
+    {
+      "file": "COMPOSITION_EXPECTED.json",
+      "mutation": "changed_counter",
+      "rejected": true
+    },
+    {
+      "file": "COMPOSITION_EXPECTED.json",
+      "mutation": "removed_event",
+      "rejected": true
+    }
+  ]
+}

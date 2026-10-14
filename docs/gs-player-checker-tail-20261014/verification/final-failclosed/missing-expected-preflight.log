@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/verify_preflight.py", line 11, in <module>
+    p=F/x['path'];assert p.is_file() and p.stat().st_size==x['bytes'] and sha(p)==x['sha256'],str(p)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: /tmp/jianxia-player-checker-tail-candidate-20261014/verification/final-failclosed/formal-repo/docs/gs-player-checker-tail-20261014/independent/EXPECTED.json

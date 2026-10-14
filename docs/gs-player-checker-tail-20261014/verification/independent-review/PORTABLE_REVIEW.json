@@ -1,0 +1,711 @@
+{
+  "status": "PASS_INDEPENDENT_SOURCE_PE_AND_ACTUAL_REVIEW",
+  "reviewedUtc": "2026-10-14T01:15:47.255987+00:00",
+  "sourceSha256": {
+    "server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f",
+    "tests/GsPlayerCheckerTail/Program.cs": "48760d59db3e841487a185502dc59fd3b9726c0a8cd147189b60f45717793274",
+    "tests/GsPlayerCheckerTailComposition/Program.cs": "6370c2688357397b62199194c424d2e86d0e60e8ac223e7e6e1604e1c4b764ac"
+  },
+  "baselineSourcesAndProjectsUnchanged": [
+    {
+      "path": "server/GS/AttributePackets/GsFoundation.AttributePackets.csproj",
+      "sha256": "4653165d6bd1c6fbc4bd13de0ad0a4a73debd2b5abb5187437cadb8eded461a4"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0"
+    },
+    {
+      "path": "server/GS/CacheReset/GsFoundation.CacheReset.csproj",
+      "sha256": "99e5765823bdd74e156b8dcb7dfc76c53296487a4132b0d9598553010036bcc9"
+    },
+    {
+      "path": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c"
+    },
+    {
+      "path": "server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj",
+      "sha256": "6a7ef29118686945a7d568077218e51b6e8042f9bb6150165bbcfb116937dbc5"
+    },
+    {
+      "path": "server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6"
+    },
+    {
+      "path": "server/GS/CheckerDrain/GsFoundation.CheckerDrain.csproj",
+      "sha256": "aeeb5f1334a1a297dd550433ad0cb29b3f725ee6f5a80c75434db26897176c58"
+    },
+    {
+      "path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+    },
+    {
+      "path": "server/GS/CheckerRouting/GsFoundation.CheckerRouting.csproj",
+      "sha256": "90eb4e78587ce0d23d9f130b5bbc5e40216c65fd7c8ae583e211657a9ff90b1f"
+    },
+    {
+      "path": "server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+      "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535"
+    },
+    {
+      "path": "server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj",
+      "sha256": "3c409985e54c32310e57a375982e3b5ca0d32fab890d9a06621db70e9be3a727"
+    },
+    {
+      "path": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+      "sha256": "f64f461ffe10e2ff38e0f9ee4871ccb039ad83afff56afcc13fb1a7b66b3d3c8"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+      "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3"
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj",
+      "sha256": "ef6d3faf9ab4f2f26e6722e4ceeeffbc672a965e8ad5719b12d4466be7166a8f"
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+      "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516"
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+      "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537"
+    },
+    {
+      "path": "server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+      "sha256": "e9985638b02330b38c666137b4195997f158df1887b86b24688b895e0a29f1cf"
+    },
+    {
+      "path": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d"
+    },
+    {
+      "path": "server/GS/Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+      "sha256": "393705348efba894cbad8200cd5b906d25802b00079d04e1e03aaa1eb0ac8a5b"
+    },
+    {
+      "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639"
+    },
+    {
+      "path": "server/GS/Slot1AttributeCaller/Recovered_Slot1AttributeCaller.cs",
+      "sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3"
+    },
+    {
+      "path": "server/GS/Slot2AttributeCaller/Recovered_Slot2AttributeCaller.cs",
+      "sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad"
+    },
+    {
+      "path": "server/GS/Slot3AttributeCaller/Recovered_Slot3AttributeCaller.cs",
+      "sha256": "c7eeb54ac800582bf73860ee12d014774403faa318473fd84430249bcb7c45ab"
+    },
+    {
+      "path": "server/GS/Slot4AttributeCaller/Recovered_Slot4AttributeCaller.cs",
+      "sha256": "a353b983a083b8b56215bb8b0fe658968c40be4ec6d195f253786b8bda37cace"
+    },
+    {
+      "path": "server/GS/Slot5AttributeCaller/Recovered_Slot5AttributeCaller.cs",
+      "sha256": "b88141d0ad9dc9265e72c277ce44efa9ec884497da0d26bcd07e260f3fe2fd45"
+    },
+    {
+      "path": "server/GS/Slot6AttributeCaller/Recovered_Slot6AttributeCaller.cs",
+      "sha256": "1869638fb747562bcc49d4e5beb50297fa2c8b15583f68bd4fb51b5433e1d221"
+    },
+    {
+      "path": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d"
+    },
+    {
+      "path": "server/GS/Slot9AttributeCaller/GsFoundation.Slot9AttributeCaller.csproj",
+      "sha256": "dea9cf130ed309a305ba73293263e1c5fb6271639231e92af4f8e8314c596dcf"
+    },
+    {
+      "path": "server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+      "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6"
+    },
+    {
+      "path": "tests/GsAttributePackets/GsAttributePackets.csproj",
+      "sha256": "4ac5bfba6d089a9faf03ea87e9f5235f57572ee9bc5edf84528a17162a971649"
+    },
+    {
+      "path": "tests/GsAttributePackets/Program.cs",
+      "sha256": "60fb01766530386669d9c737053d74fd3cfbc40d806145ab6bbf8814f9f6676d"
+    },
+    {
+      "path": "tests/GsByteCountHelpers/GsByteCountHelpers.csproj",
+      "sha256": "382d856e0fa8ed3e1f4f876743a519beb76c85b1a6faf01d5a2364bc42bf1fee"
+    },
+    {
+      "path": "tests/GsByteCountHelpers/Program.cs",
+      "sha256": "c2328e97c4ca578a394642503070acd49450be1aeb026ea9f9b3cb9328b66dbc"
+    },
+    {
+      "path": "tests/GsCacheReset/GsCacheReset.csproj",
+      "sha256": "0f8baf0d5866b4b5d4737c20c7ca29bc3a4302ef5fb1abf1989b67edbb069cc8"
+    },
+    {
+      "path": "tests/GsCacheReset/Program.cs",
+      "sha256": "9438be50d8b3f5cea30b3d9ca6faa5363e167e80731ac387f7c677d2bb138cf9"
+    },
+    {
+      "path": "tests/GsCheckerComposition/GsCheckerComposition.csproj",
+      "sha256": "0689db28af411ff87e23a3da191f3c6a9f12bcb3e4012d93da64df6c948bb5de"
+    },
+    {
+      "path": "tests/GsCheckerComposition/Program.cs",
+      "sha256": "08bdda3a849be095eafde8b0deb6df06bad1ed8253e981bc8fa81acfe5c69c0a"
+    },
+    {
+      "path": "tests/GsCheckerDrain/GsCheckerDrain.csproj",
+      "sha256": "d9747c3272ec0a5040dd422a5fd75816df59082caf7c740dfe92a43745ad56cf"
+    },
+    {
+      "path": "tests/GsCheckerDrain/OracleBridge.cs",
+      "sha256": "ed9fa7ac2c996b7bbf5304933be994e07a9a2beb8ef105aff1ff5a11ec13f842"
+    },
+    {
+      "path": "tests/GsCheckerDrain/Program.cs",
+      "sha256": "3330d9e2de64b69ce2e9e4c03a3e02a7cce28901388378fd87eeb932f776661d"
+    },
+    {
+      "path": "tests/GsCheckerRouting/GsCheckerRouting.csproj",
+      "sha256": "39579201e570f11af89216be194a77a5034fc84826a74c1b2d0b1729dd446846"
+    },
+    {
+      "path": "tests/GsCheckerRouting/NewGuardTests.cs",
+      "sha256": "c9e4770c70854812582e27b1057eebc8bf4317e4565553d6bf7e6a8940c9cdb1"
+    },
+    {
+      "path": "tests/GsCheckerRouting/Program.cs",
+      "sha256": "5484f7a595fb812ba177ec363cb3569ff98076a523e4c7a4ec1b20e54d6facd7"
+    },
+    {
+      "path": "tests/GsIndexedAttributeHelpers/GsIndexedAttributeHelpers.csproj",
+      "sha256": "bf650e71557ff0ced33ffbded47a32407617e7f0dcb384cad7bfa348fe8ec8db"
+    },
+    {
+      "path": "tests/GsIndexedAttributeHelpers/Program.cs",
+      "sha256": "8d3a6fc2b49fc6a906f81760e503d22f98dea6963d5f03c34311a55ad871cdc4"
+    },
+    {
+      "path": "tests/GsInplaceAttributeCallers/GsInplaceAttributeCallers.csproj",
+      "sha256": "9868ec0f3ecd4a72a2ac0d01fcd3d640e2f72844e140de49df540e751a08ff05"
+    },
+    {
+      "path": "tests/GsInplaceAttributeCallers/Program.cs",
+      "sha256": "e465204102b71d7c9e3a53f5c8db7384d803ff60c7e4f56b03d47121f30cb567"
+    },
+    {
+      "path": "tests/GsRelationVectorBinding/BindingProbes.cs",
+      "sha256": "7e519fc095095565616809285f7d9ecfa8c1d05ce88c4a45f335f96a19ed9f4e"
+    },
+    {
+      "path": "tests/GsRelationVectorBinding/CompositionProbe.cs",
+      "sha256": "dc9e48921b8138752af50d2a251b1e7bb54e66a495eb6346abf67f1116060599"
+    },
+    {
+      "path": "tests/GsRelationVectorBinding/GsRelationVectorBinding.csproj",
+      "sha256": "3cdbe2cdff2b577be7923ddeeae5993806d77a92cde36b9e116cb9a4dae5ae5d"
+    },
+    {
+      "path": "tests/GsRelationVectorBinding/Program.cs",
+      "sha256": "9c7da2fecc7bd9f09acf91d7fedae15d119120b5861578c060a21b52daaf4657"
+    },
+    {
+      "path": "tests/GsRelationVectorBindingLegacyRegression/GsRelationVectorBindingLegacyRegression.csproj",
+      "sha256": "093158cee49009b262b4d4034cc02dfeae5728fdcdb13ab90a5babce683101a8"
+    },
+    {
+      "path": "tests/GsScalarPairAttributeHelpers/GsScalarPairAttributeHelpers.csproj",
+      "sha256": "e4b55dff77778fae14d781e0b73b741b0b5faa802844a53ad8d9708aac193cb8"
+    },
+    {
+      "path": "tests/GsScalarPairAttributeHelpers/Program.cs",
+      "sha256": "a44cfb610a975ebaf400909659b3760d55bf65366d6501384d680f340d7b7dc7"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/ChainTests.cs",
+      "sha256": "1917e2f8c6c44a2eb9a02f44e378eaed2c67076f7d309ce551c43bd5a414b5a4"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/FrozenInputs.cs",
+      "sha256": "23a7d0dcc2721b31eff6848fa5655ce03de464789bb4403f55083dbad388ce2f"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/GsSlot0AttributeCaller.csproj",
+      "sha256": "e2250e0e9097fe5625c376eec71ba48744f2b0b6ac733622dc02ab75fdd01b68"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/NewGuardTests.cs",
+      "sha256": "64de497bc0b685116db61fff8b84639afda4b44634929df332d50aefa118e67c"
+    },
+    {
+      "path": "tests/GsSlot0AttributeCaller/Program.cs",
+      "sha256": "3b3fc84a787e3a309b1e4d107dc4511154909c70b5f8c5cd4df69fc261bc6322"
+    },
+    {
+      "path": "tests/GsSlot1AttributeCaller/FrozenOracle.cs",
+      "sha256": "e23c533e6364dd36872af7a595c3dc5b74317e05025b3447cd8248e8de998e59"
+    },
+    {
+      "path": "tests/GsSlot1AttributeCaller/NewBoundaries.cs",
+      "sha256": "bb1dba56fce305a2a0ea17fe148be6e6cc65262dbaac52732397c87b251c4c1d"
+    },
+    {
+      "path": "tests/GsSlot1AttributeCaller/Program.cs",
+      "sha256": "c1bb49708e113dcb8adf83eb4d29cd8e08e3f8abc8610be87760e20324bed49b"
+    },
+    {
+      "path": "tests/GsSlot2AttributeCaller/Program.cs",
+      "sha256": "6da696ab38b28bcb6f92cff965b075b248e5daeee218fd17ce658ebea1a58251"
+    },
+    {
+      "path": "tests/GsSlot3AttributeCaller/Program.cs",
+      "sha256": "e4c4e8a92c12e64071a0760c0f8e846f6f5d2ee6c43918b794b80defd94f3400"
+    },
+    {
+      "path": "tests/GsSlot4AttributeCaller/FrozenInputs.cs",
+      "sha256": "6f97b3a2d1e0a9fa4d2763cd66162c3ada4efd18444a5b5907ef67bd6374b742"
+    },
+    {
+      "path": "tests/GsSlot4AttributeCaller/Program.cs",
+      "sha256": "eafa20ba30008e08f80e311ec12bbf94cc2a4840e195a7e6c3f713fb53155612"
+    },
+    {
+      "path": "tests/GsSlot5AttributeCaller/FrozenInputs.cs",
+      "sha256": "77bf1e5a43531134eeeb710bf5d90ee73b69d7c3ff0a7e86c878b90e38e6d8cc"
+    },
+    {
+      "path": "tests/GsSlot5AttributeCaller/Program.cs",
+      "sha256": "0cc3d3997ec84227e60a60bc51fd239d7d33e2fa547e599bdf6da8ce19f434d1"
+    },
+    {
+      "path": "tests/GsSlot6AttributeCaller/FrozenInputs.cs",
+      "sha256": "63ac6d8d822997107aeff5ec5029e985576b4920db70b50e91d0d01e25ab112c"
+    },
+    {
+      "path": "tests/GsSlot6AttributeCaller/Program.cs",
+      "sha256": "6bbd916eef7f7a4e7f49335c009ae0d345e97f9d28fdf1ab1d58b9857a05ed57"
+    },
+    {
+      "path": "tests/GsSlot7RelationCaller/Program.cs",
+      "sha256": "4ac2651940c5ffec15442fc2882da89a37d1b730ee9c131d4aedae1c48d33b14"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/GsSlot9AttributeCaller.csproj",
+      "sha256": "c9e3ab5b699ba15ab30d9b699c4378e2b8603b3c463a72c3f3963df5c67d8dc1"
+    },
+    {
+      "path": "tests/GsSlot9AttributeCaller/Program.cs",
+      "sha256": "62e168e988df3dd98343eb24a03732a89ec51c535bb4a968752cab747adc1c67"
+    }
+  ],
+  "baselineFilesOutsidePortableDependencyClosure": [
+    "server/GS/Aoi34Fanout/GsFoundation.Aoi34Fanout.csproj",
+    "server/GS/Aoi34Fanout/Recovered_Aoi34Fanout.cs",
+    "server/GS/Slot1AttributeCaller/GsFoundation.Slot1AttributeCaller.csproj",
+    "server/GS/Slot2AttributeCaller/GsFoundation.Slot2AttributeCaller.csproj",
+    "server/GS/Slot3AttributeCaller/GsFoundation.Slot3AttributeCaller.csproj",
+    "server/GS/Slot4AttributeCaller/GsFoundation.Slot4AttributeCaller.csproj",
+    "server/GS/Slot5AttributeCaller/GsFoundation.Slot5AttributeCaller.csproj",
+    "server/GS/Slot6AttributeCaller/GsFoundation.Slot6AttributeCaller.csproj",
+    "server/GS/Slot7RelationCaller/GsFoundation.Slot7RelationCaller.csproj",
+    "tests/GsAoi34Fanout/GsAoi34Fanout.csproj",
+    "tests/GsAoi34Fanout/NewGuardTests.cs",
+    "tests/GsAoi34Fanout/Program.cs",
+    "tests/GsCheckerAoi34Integration/GsCheckerAoi34Integration.csproj",
+    "tests/GsCheckerAoi34Integration/Program.cs",
+    "tests/GsSlot1AttributeCaller/GsSlot1AttributeCaller.csproj",
+    "tests/GsSlot2AttributeCaller/GsSlot2AttributeCaller.csproj",
+    "tests/GsSlot3AttributeCaller/GsSlot3AttributeCaller.csproj",
+    "tests/GsSlot4AttributeCaller/GsSlot4AttributeCaller.csproj",
+    "tests/GsSlot5AttributeCaller/GsSlot5AttributeCaller.csproj",
+    "tests/GsSlot6AttributeCaller/GsSlot6AttributeCaller.csproj",
+    "tests/GsSlot7RelationCaller/GsSlot7RelationCaller.csproj",
+    "tests/OriginalFragmentReceiver/GoldenCorpus.cs",
+    "tests/OriginalFragmentReceiver/OriginalFragmentReceiver.csproj",
+    "tests/OriginalFragmentReceiver/Program.cs",
+    "tests/OriginalFragmentReceiver/ReceiverTests.cs",
+    "tests/OriginalFragmentReceiver/SourceOracle.cs",
+    "tests/OriginalPlainFrame/ControlledReadStream.cs",
+    "tests/OriginalPlainFrame/OriginalPlainFrame.csproj",
+    "tests/OriginalPlainFrame/Program.cs"
+  ],
+  "sameRepositoryDependencyFilesVerified": 599,
+  "freezeSha256": "af48b1a76374c8f11a13e4e46fe0a8a4c94fc89f6e1b787a9864f4f7b9b9280a",
+  "peParserSha256": "0e3c863daa300661c74f633e5f284a35c48477538389d3bb6c2f88921fe1777f",
+  "peSha256": {
+    "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/server/GS/PlayerCheckerTail/bin/Release/net8.0/GsFoundation.PlayerCheckerTail.dll": "02fce2b2cb10acd5c44b1ac9af75dd2d257c245b0d46d5e62c22edd575355da7",
+    "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/tests/GsPlayerCheckerTail/bin/Release/net8.0/GsPlayerCheckerTail.dll": "70593b57be975f88cecc0683d41972ae25cc185e4bd4d2147d324350c8e888bd",
+    "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/tests/GsPlayerCheckerTailComposition/bin/Release/net8.0/GsPlayerCheckerTailComposition.dll": "a86a3b9208475eff86c275832092148c63871b500f177ac1ecb314271291d6c0"
+  },
+  "productionMethod": {
+    "token": 100663300,
+    "type": "Jianxia2.Server.GS.PlayerCheckerTail.Recovered_PlayerCheckerTail",
+    "name": "RunAt4dc7a0",
+    "rva": 8272,
+    "il_bytes": 120,
+    "il_sha256": "973cda1c69eda6b4a4b5c8561bccedd5eb11772ecb07a9e2e4e29d48ff6606d8",
+    "calls": [
+      {
+        "offset": 6,
+        "opcode": "28",
+        "target": "System.ArgumentNullException::ThrowIfNull"
+      },
+      {
+        "offset": 17,
+        "opcode": "28",
+        "target": "System.ArgumentNullException::ThrowIfNull"
+      },
+      {
+        "offset": 31,
+        "opcode": "6f",
+        "target": "Jianxia2.Server.GS.PlayerCheckerTail.IRecovered_PlayerCheckerRawMemory::Read32"
+      },
+      {
+        "offset": 48,
+        "opcode": "6f",
+        "target": "Jianxia2.Server.GS.PlayerCheckerTail.IRecovered_PlayerCheckerRawMemory::Read32"
+      },
+      {
+        "offset": 66,
+        "opcode": "6f",
+        "target": "Jianxia2.Server.GS.PlayerCheckerTail.IRecovered_PlayerCheckerRawMemory::Write32"
+      },
+      {
+        "offset": 80,
+        "opcode": "6f",
+        "target": "Jianxia2.Server.GS.PlayerCheckerTail.IRecovered_PlayerCheckerRawMemory::Read32"
+      },
+      {
+        "offset": 97,
+        "opcode": "6f",
+        "target": "Jianxia2.Server.GS.PlayerCheckerTail.IRecovered_PlayerCheckerRawMemory::Write32"
+      },
+      {
+        "offset": 113,
+        "opcode": "6f",
+        "target": "Jianxia2.Server.GS.PlayerCheckerTail.IExternal_PlayerCheckerCall::CallChecker52f74e"
+      }
+    ],
+    "instructions": [
+      {
+        "offset": 0,
+        "opcode": "3",
+        "operand_hex": ""
+      },
+      {
+        "offset": 1,
+        "opcode": "72",
+        "operand_hex": "01000070"
+      },
+      {
+        "offset": 6,
+        "opcode": "28",
+        "operand_hex": "0d00000a"
+      },
+      {
+        "offset": 11,
+        "opcode": "4",
+        "operand_hex": ""
+      },
+      {
+        "offset": 12,
+        "opcode": "72",
+        "operand_hex": "0f000070"
+      },
+      {
+        "offset": 17,
+        "opcode": "28",
+        "operand_hex": "0d00000a"
+      },
+      {
+        "offset": 22,
+        "opcode": "3",
+        "operand_hex": ""
+      },
+      {
+        "offset": 23,
+        "opcode": "2",
+        "operand_hex": ""
+      },
+      {
+        "offset": 24,
+        "opcode": "20",
+        "operand_hex": "1c730800"
+      },
+      {
+        "offset": 29,
+        "opcode": "6a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 30,
+        "opcode": "d7",
+        "operand_hex": ""
+      },
+      {
+        "offset": 31,
+        "opcode": "6f",
+        "operand_hex": "01000006"
+      },
+      {
+        "offset": 36,
+        "opcode": "16",
+        "operand_hex": ""
+      },
+      {
+        "offset": 37,
+        "opcode": "31",
+        "operand_hex": "41"
+      },
+      {
+        "offset": 39,
+        "opcode": "3",
+        "operand_hex": ""
+      },
+      {
+        "offset": 40,
+        "opcode": "2",
+        "operand_hex": ""
+      },
+      {
+        "offset": 41,
+        "opcode": "20",
+        "operand_hex": "1c730800"
+      },
+      {
+        "offset": 46,
+        "opcode": "6a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 47,
+        "opcode": "d7",
+        "operand_hex": ""
+      },
+      {
+        "offset": 48,
+        "opcode": "6f",
+        "operand_hex": "01000006"
+      },
+      {
+        "offset": 53,
+        "opcode": "17",
+        "operand_hex": ""
+      },
+      {
+        "offset": 54,
+        "opcode": "59",
+        "operand_hex": ""
+      },
+      {
+        "offset": 55,
+        "opcode": "a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 56,
+        "opcode": "3",
+        "operand_hex": ""
+      },
+      {
+        "offset": 57,
+        "opcode": "2",
+        "operand_hex": ""
+      },
+      {
+        "offset": 58,
+        "opcode": "20",
+        "operand_hex": "1c730800"
+      },
+      {
+        "offset": 63,
+        "opcode": "6a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 64,
+        "opcode": "d7",
+        "operand_hex": ""
+      },
+      {
+        "offset": 65,
+        "opcode": "6",
+        "operand_hex": ""
+      },
+      {
+        "offset": 66,
+        "opcode": "6f",
+        "operand_hex": "02000006"
+      },
+      {
+        "offset": 71,
+        "opcode": "3",
+        "operand_hex": ""
+      },
+      {
+        "offset": 72,
+        "opcode": "2",
+        "operand_hex": ""
+      },
+      {
+        "offset": 73,
+        "opcode": "20",
+        "operand_hex": "1c730800"
+      },
+      {
+        "offset": 78,
+        "opcode": "6a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 79,
+        "opcode": "d7",
+        "operand_hex": ""
+      },
+      {
+        "offset": 80,
+        "opcode": "6f",
+        "operand_hex": "01000006"
+      },
+      {
+        "offset": 85,
+        "opcode": "2d",
+        "operand_hex": "11"
+      },
+      {
+        "offset": 87,
+        "opcode": "3",
+        "operand_hex": ""
+      },
+      {
+        "offset": 88,
+        "opcode": "2",
+        "operand_hex": ""
+      },
+      {
+        "offset": 89,
+        "opcode": "20",
+        "operand_hex": "fc020000"
+      },
+      {
+        "offset": 94,
+        "opcode": "6a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 95,
+        "opcode": "d7",
+        "operand_hex": ""
+      },
+      {
+        "offset": 96,
+        "opcode": "15",
+        "operand_hex": ""
+      },
+      {
+        "offset": 97,
+        "opcode": "6f",
+        "operand_hex": "02000006"
+      },
+      {
+        "offset": 102,
+        "opcode": "16",
+        "operand_hex": ""
+      },
+      {
+        "offset": 103,
+        "opcode": "2a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 104,
+        "opcode": "4",
+        "operand_hex": ""
+      },
+      {
+        "offset": 105,
+        "opcode": "2",
+        "operand_hex": ""
+      },
+      {
+        "offset": 106,
+        "opcode": "20",
+        "operand_hex": "f05c0000"
+      },
+      {
+        "offset": 111,
+        "opcode": "6a",
+        "operand_hex": ""
+      },
+      {
+        "offset": 112,
+        "opcode": "d7",
+        "operand_hex": ""
+      },
+      {
+        "offset": 113,
+        "opcode": "6f",
+        "operand_hex": "03000006"
+      },
+      {
+        "offset": 118,
+        "opcode": "17",
+        "operand_hex": ""
+      },
+      {
+        "offset": 119,
+        "opcode": "2a",
+        "operand_hex": ""
+      }
+    ]
+  },
+  "standaloneCallsRealTail": true,
+  "compositionCallsRealTailAndChecker": true,
+  "singleTypeOwners": {
+    "Jianxia2.Server.GS.PlayerCheckerTail.Recovered_PlayerCheckerTail": "GsFoundation.PlayerCheckerTail",
+    "Jianxia2.Server.GS.PlayerCheckerTail.IRecovered_PlayerCheckerRawMemory": "GsFoundation.PlayerCheckerTail",
+    "Jianxia2.Server.GS.PlayerCheckerTail.IExternal_PlayerCheckerCall": "GsFoundation.PlayerCheckerTail",
+    "Jianxia2.Server.GS.InplaceAttributeCallers.IRecovered_CheckerRawMemory": "GsFoundation.InplaceAttributeCallers",
+    "Jianxia2.Server.GS.CheckerComposition.Recovered_CheckerComposition": "GsFoundation.CheckerComposition",
+    "Jianxia2.Server.GS.Slot7RelationCaller.Recovered_Slot7RelationCaller": "GsFoundation.RelationVectorBinding",
+    "Jianxia2.Server.GS.CacheReset.Recovered_CheckerDataReset": "GsFoundation.RelationVectorBinding"
+  },
+  "comparisons": [
+    {
+      "suite": "GsPlayerCheckerTail",
+      "cases": 93,
+      "actualSha256": "2c6bbd946ac6aecf0b5f5bbfeb6b1960dcd9ff0e3663462d632eec887cc11edc",
+      "status": "PASS_FULL_OBJECT_EQUALITY"
+    },
+    {
+      "suite": "GsPlayerCheckerTailComposition",
+      "cases": 6,
+      "actualSha256": "cf35b619f4f8cc58c1b164bd96eb4f3be183909d0e1bcc69593abf002eeedfd3",
+      "status": "PASS_FULL_OBJECT_EQUALITY"
+    }
+  ],
+  "comparatorKnownBoundary": "Frozen comparator ignores top-level case order; separately pinned wrapper and this review require exact ID order/full-object equality.",
+  "newProductionReadBeforeFreeze": false,
+  "reviewerSdkOrClrExecuted": false,
+  "originalGsExecutedOrEmulated": false,
+  "freshOriginalElfByteComparison": false,
+  "negativeMutantsAndRecovery": "Separate implementation receipts require final review; not implied by this result."
+}

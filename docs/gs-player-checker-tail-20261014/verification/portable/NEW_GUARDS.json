@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "id": "mandatory_memory",
+      "status": "PASS",
+      "domain": "NEW_MANAGED_GUARD"
+    },
+    {
+      "id": "mandatory_checker_boundary",
+      "status": "PASS",
+      "domain": "NEW_MANAGED_GUARD"
+    },
+    {
+      "id": "checked_address_overflow",
+      "status": "PASS",
+      "domain": "NEW_MANAGED_GUARD"
+    },
+    {
+      "id": "provider_unmapped_read",
+      "status": "PASS",
+      "domain": "NEW_MANAGED_GUARD"
+    },
+    {
+      "id": "no_invented_null_player_guard",
+      "status": "PASS",
+      "domain": "NEW_MANAGED_GUARD"
+    }
+  ]
+}

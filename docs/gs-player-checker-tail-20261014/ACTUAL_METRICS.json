@@ -1,0 +1,31 @@
+{
+  "standaloneCases": 93,
+  "standaloneCategories": {
+    "normal_boundary": 67,
+    "entry_sequence_probe": 1,
+    "read_tape_probe": 11,
+    "exception_prefix_probe": 12,
+    "callback_effect_probe": 2
+  },
+  "standaloneVisits": 98,
+  "compositionCases": 6,
+  "compositionVisits": 9,
+  "compositionCheckerReturns": {
+    "None": 2,
+    "NegativeLink": 2,
+    "MissingNpc": 1,
+    "Completed": 4
+  },
+  "compositionCheckerEvents": {
+    "read": 130,
+    "direct130b20": 2,
+    "aoi64844a": 1
+  },
+  "scope": "Actual managed observations; no original GS execution, no network delivery claim.",
+  "standaloneAttemptedBoundaryEvents": {
+    "read32": 226,
+    "checker-call": 77,
+    "write32": 76
+  },
+  "standaloneCheckerEntries": 75
+}

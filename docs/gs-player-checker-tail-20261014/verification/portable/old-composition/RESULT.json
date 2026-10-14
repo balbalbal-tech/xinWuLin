@@ -1,0 +1,144 @@
+{
+  "result": "PASS",
+  "route": "Actual dotnet restore/build/run on the declared csproj; Release; no Roslyn substitution",
+  "project": "tests/GsCheckerComposition/GsCheckerComposition.csproj",
+  "projectSha256": "0689db28af411ff87e23a3da191f3c6a9f12bcb3e4012d93da64df6c948bb5de",
+  "orchestratorSha256": "64fd37dccc5be505160e89bfae8a14ed98f1eec7d62b6697676bf82f1ae63a1d",
+  "originalFreezeSha256": "8266f2f8d25b4354e5319b8fac747bb4407c1c0ccda753904672259b8de628b2",
+  "newTestProject": true,
+  "dependencyManifestSha256": "8694929e7494d934e3472a84a9b96e1fc703928e39dc46e5082aa02464baedfc",
+  "sdkSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "offlineConfigSha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef",
+  "assetFiles": 14,
+  "thirdPartyPackages": 0,
+  "groups": [
+    {
+      "result": "PASS",
+      "expected": "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/source.expected.jsonl.gz",
+      "actual": "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/source.actual.jsonl.gz",
+      "rows": 73,
+      "expected_sha256": "d7655689cbd59a2b4d274addcd2cc2b08ecefa108e0e9fcc09eaffdc06bc857c",
+      "actual_sha256": "709635d9d7371fae48c635e60bccc60d4c96742d0fc563d24134d031f415b54f"
+    },
+    {
+      "result": "PASS",
+      "expected": "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/instrumentation.expected.jsonl.gz",
+      "actual": "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/instrumentation.actual.jsonl.gz",
+      "rows": 29,
+      "expected_sha256": "e1da89f8d8692ff89b28ae0c78564c5f96975a0d943e2537a0b04b526cd74e91",
+      "actual_sha256": "509e468560856eae20fe06050938d159be5f55b27a890cb9f4c2aef80e86e666"
+    }
+  ],
+  "commands": [
+    {
+      "label": "restore",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "restore",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/tests/GsCheckerComposition/GsCheckerComposition.csproj",
+        "--configfile",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/docs/gs-checker-composition-20261013/offline.NuGet.Config",
+        "--disable-parallel",
+        "-p:NuGetAudit=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "build",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "build",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/tests/GsCheckerComposition/GsCheckerComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-restore",
+        "-p:UseSharedCompilation=false",
+        "-p:BuildInParallel=false",
+        "-p:MSBuildEnableWorkloadResolver=false",
+        "-m:1"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "run-source",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "run",
+        "--project",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/tests/GsCheckerComposition/GsCheckerComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/source.inputs.jsonl.gz",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/source.actual.jsonl.gz",
+        "096fc452cd9a29e34991832695fba5d8d916999473104381fbabb257b05f9838"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "compare-source",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/source.expected.jsonl.gz",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/source.actual.jsonl.gz",
+        "--output",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/source.comparison.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "run-instrumentation",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "run",
+        "--project",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/tests/GsCheckerComposition/GsCheckerComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/instrumentation.inputs.jsonl.gz",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/instrumentation.actual.jsonl.gz",
+        "74904ed7af2468c736d089257bdb0d279381e1d32287b507ade07530526cb2c2"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "compare-instrumentation",
+      "command": [
+        "python3",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/compare_exact.py",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/transport-docs/oracle-root/gs-checker-composition-oracle-20261013/instrumentation.expected.jsonl.gz",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/instrumentation.actual.jsonl.gz",
+        "--output",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/instrumentation.comparison.json"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "type-ownership",
+      "command": [
+        "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+        "run",
+        "--project",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/portable/repo/tests/GsCheckerComposition/GsCheckerComposition.csproj",
+        "--configuration",
+        "Release",
+        "--no-build",
+        "--no-restore",
+        "--",
+        "--identity",
+        "/tmp/jianxia-player-checker-tail-candidate-20261014/verification/portable/old-composition/assembly-type-ownership.json"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "typeOwnership": "PASS"
+}
