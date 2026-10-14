@@ -1,0 +1,13 @@
+{
+  "expression1": "uint maxIndex = uint.MaxValue; var result = 1 \u002B maxIndex;",
+  "type1": "System.UInt32",
+  "value1": 0,
+  "expression2": "int countVariable = 1; var result = countVariable \u002B maxIndex;",
+  "type2": "System.Int64",
+  "value2": 4294967296,
+  "uncheckedExpression": "unchecked(1 \u002B maxIndex)",
+  "uncheckedType": "System.UInt32",
+  "uncheckedValue": 0,
+  "checkedExpression": "checked(1 \u002B maxIndex)",
+  "checkedThrowsOverflow": true
+}

@@ -1,0 +1,225 @@
+{
+  "status": "PASS",
+  "testDateUtc": "2026-10-14",
+  "executionOwner": "Host integration worker with exclusive SDK ownership",
+  "sdk": "8.0.425",
+  "testedRepositoryLayout": "/tmp/jianxia-current-runtime-20261014",
+  "testedPublicationManifestSha256": "10d07b7a399ea15c4c242f1542a01817ea448146d2689302af595f487ddc1fa3",
+  "command": "python3 docs/mobile-movement-protocol-20261014/reproduce.py --build --dotnet /tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet --output-dir /tmp/jianxia-overlay-movement-sdk-gate-20261014",
+  "offlineRestorePassed": true,
+  "buildPolicy": [
+    "-m:1",
+    "-p:BuildInParallel=false",
+    "--disable-build-servers",
+    "-p:UseSharedCompilation=false",
+    "-nr:false",
+    "DOTNET_CLI_USE_MSBUILD_SERVER=0"
+  ],
+  "configurations": [
+    {
+      "configuration": "Debug",
+      "buildPassed": true,
+      "warnings": 0,
+      "errors": 0,
+      "buildLog": {
+        "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/debug-build.log",
+        "sha256": "1a0fabe889a4dcf83f87813907796b06a45ae6cd15eee37e2f7df66510091dfa",
+        "bytes": 531
+      },
+      "fixtures": 29,
+      "truncationCases": 1071,
+      "assertions": 1278,
+      "independentScalarFields": 424,
+      "fullObjectComparison": true,
+      "actualSemanticsSha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74",
+      "hostSharedAggregate": {
+        "buildPassed": true,
+        "warnings": 0,
+        "errors": 0,
+        "buildLog": {
+          "localEvidencePath": "/tmp/jianxia-current-runtime-20261014/validation/movement-stage-host-build-debug.log",
+          "sha256": "c97389f9bfb45ac78088f5b5d15dff9fdb27768d8f1b023467b72807b0cf73fa",
+          "bytes": 4495
+        }
+      }
+    },
+    {
+      "configuration": "Release",
+      "buildPassed": true,
+      "warnings": 0,
+      "errors": 0,
+      "buildLog": {
+        "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/release-build.log",
+        "sha256": "1cb310b764f42d27b4080f626e40ef26fd0896893bf9fd76cf14cfdf7d6224da",
+        "bytes": 537
+      },
+      "fixtures": 29,
+      "truncationCases": 1071,
+      "assertions": 1278,
+      "independentScalarFields": 424,
+      "fullObjectComparison": true,
+      "actualSemanticsSha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74",
+      "hostSharedAggregate": {
+        "buildPassed": true,
+        "warnings": 0,
+        "errors": 0,
+        "buildLog": {
+          "localEvidencePath": "/tmp/jianxia-current-runtime-20261014/validation/movement-stage-host-build-release.log",
+          "sha256": "d88dda70492ae67e38be6f1a0db685af5a0efbe89ed07acfae480b318f998b45",
+          "bytes": 2642
+        }
+      }
+    }
+  ],
+  "independentChecks": {
+    "sourceBlobs": 29,
+    "sourceContractChecks": 276,
+    "comparatorNegativeCases": 8,
+    "indexSafetyBoundaryCases": 149,
+    "sourceFixtureSha256": "68a5bea8d890612227769f95a36a1070003c89f7fcc8150921f3712eb1b2c5c3",
+    "expectedSemanticsSha256": "be62fdf8b3699d0c0b6f581e8f2c98b6f58cfe05478e39cf62ab0532766ea38e"
+  },
+  "exactRuntimeInputHashes": [
+    {
+      "path": "shared/MobileMovementProtocol/MobileMovementProtocol.csproj",
+      "sha256": "700bcb41046c5969e07ce011c12f0d5dbc6535e6fc8f1976ffc0ac7fe118f1ca",
+      "bytes": 507
+    },
+    {
+      "path": "shared/MobileMovementProtocol/Models.cs",
+      "sha256": "c679c9387755dd347c3fe847bc67e2f0674050d672a55eadcc474b6f03e5413f",
+      "bytes": 3954
+    },
+    {
+      "path": "shared/MobileMovementProtocol/MovementCodec.cs",
+      "sha256": "f4456102fea13209e9f5a476bafc5ad32ffe06aa38b2b47711071c658e0133ef",
+      "bytes": 13156
+    },
+    {
+      "path": "shared/MobileMovementProtocol/MovementDeliveryGuard.cs",
+      "sha256": "ad8f04a6ddffd0997f8c120a2831510db305b77187a348ac09d876724766ed70",
+      "bytes": 6737
+    },
+    {
+      "path": "tests/MobileMovementProtocol.SourceFixtures/MobileMovementProtocol.SourceFixtures.csproj",
+      "sha256": "92f99e835a37fdadbc9b18800ad24b70734c1720f1a5844dc043184bdd21f268",
+      "bytes": 620
+    },
+    {
+      "path": "tests/MobileMovementProtocol.SourceFixtures/Program.cs",
+      "sha256": "1462e6219e0ae982c32e1f618b087b8ccef219e0815aa582814df341581c9eef",
+      "bytes": 17551
+    },
+    {
+      "path": "docs/mobile-movement-protocol-20261014/reproduce.py",
+      "sha256": "2086cefeb5b6ed2b832dffa3f4e71a5babe900eecedd8e2d13545f7a3c3bf836",
+      "bytes": 4053
+    },
+    {
+      "path": "docs/mobile-movement-protocol-20261014/verification/portable_review.py",
+      "sha256": "f2e7e5ab3ec279a29fb13a3b16890e99aea7016dfecb7d4654ea63b4c9f4ee0b",
+      "bytes": 3743
+    },
+    {
+      "path": "docs/mobile-movement-protocol-20261014/fixtures/source-fixtures.json",
+      "sha256": "68a5bea8d890612227769f95a36a1070003c89f7fcc8150921f3712eb1b2c5c3",
+      "bytes": 9637
+    },
+    {
+      "path": "docs/mobile-movement-protocol-20261014/NuGet.Config",
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef",
+      "bytes": 113
+    },
+    {
+      "path": "docs/mobile-movement-protocol-20261014/global.json",
+      "sha256": "9969992897aee36fbc62db0976390d87b1275dc0d7c6fcb937a7f81a316f97dc",
+      "bytes": 54
+    },
+    {
+      "path": "shared/MobileWorldProtocol/Common.cs",
+      "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+      "bytes": 8421
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "sha256": "b7df7411aece1f654075b978234c5956ed4fa6a21f82efef60806611087238cd",
+      "bytes": 260
+    }
+  ],
+  "sharedCompileGlob": {
+    "status": "PASS",
+    "requiredRemove": "MobileMovementProtocol/**/*.cs",
+    "testedSnapshot": {
+      "localEvidencePath": "/tmp/jianxia-current-runtime-20261014/validation/shared-project-batches/02-movement.csproj",
+      "sha256": "55fe560fc9cf0c0565e354685f51043ccd6849199a573969832aea57c3e2a5cc",
+      "bytes": 311
+    },
+    "ownership": "Main Shared/Host owner; snapshot is delivered separately and is not part of this overlay",
+    "appliesToFutureIntegration": true
+  },
+  "localEvidenceHashes": [
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/REPRODUCTION_RESULT.json",
+      "sha256": "b0767d24d5c112cdfa040d842adba74599cc33ee290d73dcb6c4eab1e75e7ae0",
+      "bytes": 368
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/restore.log",
+      "sha256": "35fe7e5c7c610218b5fcc13b23b8a61ff1a40ebe7a61220d79a4c9e5f25201a7",
+      "bytes": 914
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/debug-tests.json",
+      "sha256": "d84561092b9fd476d042a63370bd8de8152a83f414039b7baa983343a69a4ccc",
+      "bytes": 230
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/release-tests.json",
+      "sha256": "d84561092b9fd476d042a63370bd8de8152a83f414039b7baa983343a69a4ccc",
+      "bytes": 230
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/independent-review/REVIEW_RESULT.json",
+      "sha256": "8df7a1091c9d0c3272188e55148cdd55366f5da5f53ca0ea9d726f16330cda3a",
+      "bytes": 787
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/independent-review/GUARD_BOUNDARY_REVIEW.json",
+      "sha256": "ff24f29de2aff51eccae2aa94e84ae78a38c888f1a8117cae5e7ca58bda242eb",
+      "bytes": 936
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/independent-review/COMPARATOR_SELFTEST.json",
+      "sha256": "8e57687d2362dd6a6bed3284c43cd9149c912b1b29ef4f43839b0c77b317800b",
+      "bytes": 621
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/actual/debug-decoded.json",
+      "sha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74",
+      "bytes": 13741
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/actual/release-decoded.json",
+      "sha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74",
+      "bytes": 13741
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/actual/debug-decoded.json.arithmetic.json",
+      "sha256": "1a14d9b605d0e136b49c0a84eb80092d8db170ef217899aa1cf8cf8b7a770a74",
+      "bytes": 469
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-movement-sdk-gate-20261014/actual/release-decoded.json.arithmetic.json",
+      "sha256": "1a14d9b605d0e136b49c0a84eb80092d8db170ef217899aa1cf8cf8b7a770a74",
+      "bytes": 469
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-current-runtime-20261014/validation/movement-overlay-import.json",
+      "sha256": "52354532ea81e24aa80b8e12b4fc567871ee9dfd2cde0d7a4e65760e4ddff627",
+      "bytes": 289
+    }
+  ],
+  "receiptScope": "Actual repository-layout movement payload tests plus separate Debug/Release Host/Shared compilation. This does not claim movement runtime, socket interoperability, client owner convergence, Unity/native LZ4 or original GS execution.",
+  "postTestChanges": "Publication README, receipt and manifests only. No tested C#, csproj, wrapper, fixtures, source evidence or review bytes changed.",
+  "logsPolicy": "Only this compact receipt is added; listed local build/test output and Shared snapshot files are not copied into the overlay. Prior bundled candidate actual semantics match repository-layout actual hashes."
+}

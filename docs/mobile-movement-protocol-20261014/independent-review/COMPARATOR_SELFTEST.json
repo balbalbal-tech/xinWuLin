@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "negativeComparisons": [
+    {
+      "name": "missing_case",
+      "rejected": true
+    },
+    {
+      "name": "extra_case",
+      "rejected": true
+    },
+    {
+      "name": "reordered_case",
+      "rejected": true
+    },
+    {
+      "name": "same_width_vector_swap",
+      "rejected": true
+    },
+    {
+      "name": "lost_direction_identity",
+      "rejected": true
+    },
+    {
+      "name": "inner_outer_bool_swap",
+      "rejected": true
+    },
+    {
+      "name": "speed_inst_ack_swap",
+      "rejected": true
+    },
+    {
+      "name": "path_count_changed",
+      "rejected": true
+    }
+  ]
+}

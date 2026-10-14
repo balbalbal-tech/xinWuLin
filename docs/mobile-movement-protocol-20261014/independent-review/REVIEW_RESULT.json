@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "sourceBlobs": 29,
+  "fixtures": 29,
+  "sourceFixtureSha256": "68a5bea8d890612227769f95a36a1070003c89f7fcc8150921f3712eb1b2c5c3",
+  "expectedSha256": "be62fdf8b3699d0c0b6f581e8f2c98b6f58cfe05478e39cf62ab0532766ea38e",
+  "actualComparisons": [
+    {
+      "name": "debug-decoded.json",
+      "sha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74",
+      "cases": 29,
+      "scalarFields": 424,
+      "fullObjectComparison": true
+    },
+    {
+      "name": "release-decoded.json",
+      "sha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74",
+      "cases": 29,
+      "scalarFields": 424,
+      "fullObjectComparison": true
+    }
+  ],
+  "scope": "Independent source consumption/field validation; no SDK/Unity/GS execution"
+}

@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "originalSourceWitness": {
+    "firstIndex": 4294967295,
+    "currentIndex": 4294967295,
+    "pointCount": 1,
+    "netPositionEqualsCurrentPoint": true,
+    "firstArrayIndex": 0,
+    "literalOnePlusIndex": 0,
+    "rightSideCountPlusStart": 4294967296,
+    "lastPointBranchTaken": false,
+    "nextArrayIndex": 1,
+    "outOfRange": true
+  },
+  "sourceAnchor": "SmoothMoveComponent.cs168/171/178/188; PathMoveComponent.cs398-418",
+  "actualManagedArithmeticReceiptSha256": "1a14d9b605d0e136b49c0a84eb80092d8db170ef217899aa1cf8cf8b7a770a74",
+  "newGuardBoundaryCases": 149,
+  "intervalInvariant": "Every accepted index is below uint.MaxValue and both current/possible-next local array indices fit the claimed installed window.",
+  "guardSha256": "ad8f04a6ddffd0997f8c120a2831510db305b77187a348ac09d876724766ed70",
+  "scope": "NEW conservative caller safety; wire uint remains unchanged; no original runtime execution"
+}

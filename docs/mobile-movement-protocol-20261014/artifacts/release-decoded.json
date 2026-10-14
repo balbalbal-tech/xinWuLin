@@ -1,0 +1,720 @@
+[
+  {
+    "name": "path-start-c2s",
+    "opcode": 47,
+    "direction": "ClientToServer",
+    "messageType": "PlayerPathStart",
+    "fields": {
+      "ObjectGuid": null,
+      "SpeedSyncInst": 7,
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "Path": {
+        "Target": {
+          "X": 8,
+          "Y": 9,
+          "Z": 10
+        },
+        "KeepDistance": 0.5,
+        "CurrentPathIndex": 3,
+        "RemainingPoints": [
+          {
+            "X": 8,
+            "Y": 9,
+            "Z": 10
+          },
+          {
+            "X": 14,
+            "Y": 15,
+            "Z": 16
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "path-sync-c2s",
+    "opcode": 48,
+    "direction": "ClientToServer",
+    "messageType": "PlayerPathSync",
+    "fields": {
+      "ObjectGuid": null,
+      "SpeedSyncInst": 7,
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "CurrentPathIndex": 4
+    }
+  },
+  {
+    "name": "path-stop-c2s",
+    "opcode": 49,
+    "direction": "ClientToServer",
+    "messageType": "PlayerPathStop",
+    "fields": {
+      "ObjectGuid": null,
+      "SpeedSyncInst": 7,
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "KeepServerMoving": false
+    }
+  },
+  {
+    "name": "fly-c2s",
+    "opcode": 50,
+    "direction": "ClientToServer",
+    "messageType": "PlayerFlyState",
+    "fields": {
+      "ObjectGuid": null,
+      "State": 2,
+      "SubState": 3
+    }
+  },
+  {
+    "name": "turn-c2s",
+    "opcode": 51,
+    "direction": "ClientToServer",
+    "messageType": "PlayerTurn",
+    "fields": {
+      "ObjectGuid": null,
+      "SpeedSyncInst": 7,
+      "AngleYDegrees": 90
+    }
+  },
+  {
+    "name": "manual-sync-c2s",
+    "opcode": 52,
+    "direction": "ClientToServer",
+    "messageType": "PlayerManualSync",
+    "fields": {
+      "ObjectGuid": null,
+      "SpeedSyncInst": 7,
+      "Transform": {
+        "PositionS": {
+          "X": 21,
+          "Y": 22,
+          "Z": 23
+        },
+        "Position": {
+          "X": 24,
+          "Y": 25,
+          "Z": 26
+        },
+        "RotationEuler": {
+          "X": 27,
+          "Y": 90,
+          "Z": 29
+        },
+        "Speed": 2.5,
+        "SpeedY": -0.5,
+        "State": 4,
+        "SubState": 5,
+        "EnterStateInner": true,
+        "IsSwimming": true,
+        "Path": [
+          {
+            "X": 8,
+            "Y": 9,
+            "Z": 10
+          },
+          {
+            "X": 14,
+            "Y": 15,
+            "Z": 16
+          }
+        ]
+      },
+      "EnterStateOuter": false
+    }
+  },
+  {
+    "name": "manual-stop-c2s",
+    "opcode": 53,
+    "direction": "ClientToServer",
+    "messageType": "PlayerManualStop",
+    "fields": {
+      "ObjectGuid": null,
+      "SpeedSyncInst": 7,
+      "Position": {
+        "PositionS": {
+          "X": 21,
+          "Y": 22,
+          "Z": 23
+        },
+        "Position": {
+          "X": 24,
+          "Y": 25,
+          "Z": 26
+        },
+        "AngleYDegrees": 270
+      },
+      "EnterStateOuter": true
+    }
+  },
+  {
+    "name": "path-start-s2c",
+    "opcode": 47,
+    "direction": "ServerToClient",
+    "messageType": "PlayerPathStart",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "SpeedSyncInst": 7,
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "Path": {
+        "Target": {
+          "X": 8,
+          "Y": 9,
+          "Z": 10
+        },
+        "KeepDistance": 0.5,
+        "CurrentPathIndex": 3,
+        "RemainingPoints": [
+          {
+            "X": 8,
+            "Y": 9,
+            "Z": 10
+          },
+          {
+            "X": 14,
+            "Y": 15,
+            "Z": 16
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "path-sync-s2c",
+    "opcode": 48,
+    "direction": "ServerToClient",
+    "messageType": "PlayerPathSync",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "SpeedSyncInst": 7,
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "CurrentPathIndex": 4
+    }
+  },
+  {
+    "name": "path-stop-s2c",
+    "opcode": 49,
+    "direction": "ServerToClient",
+    "messageType": "PlayerPathStop",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "SpeedSyncInst": 7,
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "KeepServerMoving": null
+    }
+  },
+  {
+    "name": "fly-s2c",
+    "opcode": 50,
+    "direction": "ServerToClient",
+    "messageType": "PlayerFlyState",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "State": 2,
+      "SubState": 3
+    }
+  },
+  {
+    "name": "turn-s2c",
+    "opcode": 51,
+    "direction": "ServerToClient",
+    "messageType": "PlayerTurn",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "SpeedSyncInst": 7,
+      "AngleYDegrees": 90
+    }
+  },
+  {
+    "name": "manual-sync-s2c",
+    "opcode": 52,
+    "direction": "ServerToClient",
+    "messageType": "PlayerManualSync",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "SpeedSyncInst": 7,
+      "Transform": {
+        "PositionS": {
+          "X": 21,
+          "Y": 22,
+          "Z": 23
+        },
+        "Position": {
+          "X": 24,
+          "Y": 25,
+          "Z": 26
+        },
+        "RotationEuler": {
+          "X": 27,
+          "Y": 90,
+          "Z": 29
+        },
+        "Speed": 2.5,
+        "SpeedY": -0.5,
+        "State": 4,
+        "SubState": 5,
+        "EnterStateInner": true,
+        "IsSwimming": true,
+        "Path": [
+          {
+            "X": 8,
+            "Y": 9,
+            "Z": 10
+          },
+          {
+            "X": 14,
+            "Y": 15,
+            "Z": 16
+          }
+        ]
+      },
+      "EnterStateOuter": false
+    }
+  },
+  {
+    "name": "manual-stop-s2c",
+    "opcode": 53,
+    "direction": "ServerToClient",
+    "messageType": "PlayerManualStop",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "SpeedSyncInst": 7,
+      "Position": {
+        "PositionS": {
+          "X": 21,
+          "Y": 22,
+          "Z": 23
+        },
+        "Position": {
+          "X": 24,
+          "Y": 25,
+          "Z": 26
+        },
+        "AngleYDegrees": 270
+      },
+      "EnterStateOuter": true
+    }
+  },
+  {
+    "name": "proof",
+    "opcode": 54,
+    "direction": "ClientToServer",
+    "messageType": "MovementProof",
+    "fields": {
+      "TotalCostTimeSeconds": 0.375,
+      "RealMoveSpeed": 2.5,
+      "SpeedSyncInst": 7,
+      "Fragments": [
+        {
+          "Position": {
+            "X": 1,
+            "Y": 2,
+            "Z": 3
+          },
+          "Direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "CostTimeSeconds": 0.125
+        },
+        {
+          "Position": {
+            "X": 8,
+            "Y": 9,
+            "Z": 10
+          },
+          "Direction": {
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          },
+          "CostTimeSeconds": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "name": "speed-sync",
+    "opcode": 56,
+    "direction": "ServerToClient",
+    "messageType": "OwnerSpeedSync",
+    "fields": {
+      "SpeedSyncInst": 7,
+      "AckKey": 99,
+      "RealMoveSpeed": 2.5
+    }
+  },
+  {
+    "name": "speed-ack",
+    "opcode": 57,
+    "direction": "ClientToServer",
+    "messageType": "OwnerSpeedAck",
+    "fields": {
+      "SpeedSyncInst": 7,
+      "AckKey": 99
+    }
+  },
+  {
+    "name": "clock-init",
+    "opcode": 6,
+    "direction": "ServerToClient",
+    "messageType": "MovementClockInit",
+    "fields": {
+      "ServerSystemTimeMilliseconds": 72623859790382856
+    }
+  },
+  {
+    "name": "clock-report",
+    "opcode": 7,
+    "direction": "ClientToServer",
+    "messageType": "MovementClockReport",
+    "fields": {
+      "FrameDeltaSeconds": 0.125,
+      "SurplusSeconds": 0.0625,
+      "AdjustedServerTimeMilliseconds": 72623859790382856
+    }
+  },
+  {
+    "name": "face",
+    "opcode": 63,
+    "direction": "ServerToClient",
+    "messageType": "ObjectFace",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      }
+    }
+  },
+  {
+    "name": "relocate",
+    "opcode": 64,
+    "direction": "ServerToClient",
+    "messageType": "ObjectRelocate",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      }
+    }
+  },
+  {
+    "name": "unit-start",
+    "opcode": 215,
+    "direction": "ServerToClient",
+    "messageType": "UnitPathStart",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "FacePosition": {
+        "X": 11,
+        "Y": 12,
+        "Z": 13
+      },
+      "Path": {
+        "Target": {
+          "X": 8,
+          "Y": 9,
+          "Z": 10
+        },
+        "KeepDistance": 0.5,
+        "CurrentPathIndex": 3,
+        "RemainingPoints": [
+          {
+            "X": 8,
+            "Y": 9,
+            "Z": 10
+          },
+          {
+            "X": 14,
+            "Y": 15,
+            "Z": 16
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unit-sync",
+    "opcode": 216,
+    "direction": "ServerToClient",
+    "messageType": "UnitPathSync",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "CurrentPathIndex": 4
+    }
+  },
+  {
+    "name": "unit-stop",
+    "opcode": 217,
+    "direction": "ServerToClient",
+    "messageType": "UnitPathStop",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      }
+    }
+  },
+  {
+    "name": "unit-change-keep",
+    "opcode": 218,
+    "direction": "ServerToClient",
+    "messageType": "UnitKeepDistanceChange",
+    "fields": {
+      "KeepDistance": 0.5,
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      }
+    }
+  },
+  {
+    "name": "unit-change-face",
+    "opcode": 218,
+    "direction": "ServerToClient",
+    "messageType": "UnitFacePositionChange",
+    "fields": {
+      "FacePosition": {
+        "X": 11,
+        "Y": 12,
+        "Z": 13
+      },
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      }
+    }
+  },
+  {
+    "name": "unit-turn-start",
+    "opcode": 219,
+    "direction": "ServerToClient",
+    "messageType": "UnitTurnStart",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      },
+      "TargetDirection": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      }
+    }
+  },
+  {
+    "name": "unit-turn-sync",
+    "opcode": 220,
+    "direction": "ServerToClient",
+    "messageType": "UnitTurnSync",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      }
+    }
+  },
+  {
+    "name": "unit-turn-stop",
+    "opcode": 221,
+    "direction": "ServerToClient",
+    "messageType": "UnitTurnStop",
+    "fields": {
+      "ObjectGuid": {
+        "Raw": 1311673438733206276,
+        "Uid": 16909060,
+        "TypeId": 11,
+        "ServerId": 4660
+      },
+      "Position": {
+        "X": 1,
+        "Y": 2,
+        "Z": 3
+      },
+      "Direction": {
+        "X": 0,
+        "Y": 0,
+        "Z": 1
+      }
+    }
+  }
+]

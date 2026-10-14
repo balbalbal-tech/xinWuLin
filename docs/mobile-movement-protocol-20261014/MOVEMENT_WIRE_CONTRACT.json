@@ -1,0 +1,1653 @@
+{
+  "repository": "balbalbal-tech/jian2Code",
+  "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "status": "static source contract; no runtime test",
+  "offset_base": "payload start, excludes ordinary 4-byte length/opcode header",
+  "scalar_layout": "primitive native-layout memory copy and BitConverter, target LE profile is explicit; no host-independent endian conversion in source",
+  "bool_layout": "1 byte write0/1; read nonzero=true",
+  "vec3_layout": "f32 x,y,z,12 bytes; Unity coordinates",
+  "definitions": {
+    "ObjGUID": {
+      "size": 8,
+      "layout": "u64 backing; UID bits0..31,TID bits32..47,SID bits48..63",
+      "evidence": [
+        {
+          "file": "ObjGUID.cs",
+          "lines": [
+            3,
+            16
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjGUID.cs#L3-L16"
+        },
+        {
+          "file": "NetBuffer.cs",
+          "lines": [
+            282,
+            286
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L282-L286"
+        }
+      ]
+    },
+    "PlayerNavPath": {
+      "size": "24+12*N",
+      "fields": [
+        {
+          "name": "target",
+          "type": "vec3",
+          "payload_offset": 0
+        },
+        {
+          "name": "keepDistance",
+          "type": "f32",
+          "payload_offset": 12
+        },
+        {
+          "name": "currentPathIndex",
+          "type": "u32",
+          "payload_offset": 16
+        },
+        {
+          "name": "remainingPointCount",
+          "type": "u32",
+          "payload_offset": 20
+        },
+        {
+          "name": "remainingPoints",
+          "type": "vec3[]",
+          "payload_offset": 24,
+          "count": "remainingPointCount"
+        }
+      ]
+    },
+    "NetworkTransform": {
+      "size": "58+12*N",
+      "fields": [
+        {
+          "name": "positionS",
+          "type": "vec3",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 12
+        },
+        {
+          "name": "rotationEuler",
+          "type": "vec3",
+          "payload_offset": 24
+        },
+        {
+          "name": "speed",
+          "type": "f32",
+          "payload_offset": 36
+        },
+        {
+          "name": "speedY",
+          "type": "f32",
+          "payload_offset": 40
+        },
+        {
+          "name": "state",
+          "type": "i32",
+          "payload_offset": 44
+        },
+        {
+          "name": "subState",
+          "type": "i32",
+          "payload_offset": 48
+        },
+        {
+          "name": "enterStateInner",
+          "type": "bool8",
+          "payload_offset": 52
+        },
+        {
+          "name": "isSwimming",
+          "type": "bool8",
+          "payload_offset": 53
+        },
+        {
+          "name": "pathCount",
+          "type": "i32",
+          "payload_offset": 54
+        },
+        {
+          "name": "path",
+          "type": "vec3[]",
+          "payload_offset": 58,
+          "count": "pathCount"
+        }
+      ]
+    },
+    "NetworkPosition": {
+      "size": 28,
+      "fields": [
+        {
+          "name": "positionS",
+          "type": "vec3",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 12
+        },
+        {
+          "name": "angleYDegrees",
+          "type": "f32",
+          "payload_offset": 24
+        }
+      ]
+    }
+  },
+  "packets": [
+    {
+      "opcode": 6,
+      "direction": "S2C",
+      "name": "movement_clock_init",
+      "fields": [
+        {
+          "name": "serverSystemTimeMilliseconds",
+          "type": "u64",
+          "payload_offset": 0
+        }
+      ],
+      "payload_bytes": "8",
+      "ordinary_frame_bytes": "4 + (8)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            366,
+            370
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L366-L370"
+        },
+        {
+          "file": "MoveProver.cs",
+          "lines": [
+            110,
+            114
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L110-L114"
+        }
+      ],
+      "notes": [
+        "Calls Thread.Start on existing MoveProver thread; do not treat as freely repeatable time-sync update"
+      ]
+    },
+    {
+      "opcode": 7,
+      "direction": "C2S",
+      "name": "movement_clock_report",
+      "fields": [
+        {
+          "name": "minFrameDeltaSeconds0125",
+          "type": "f32",
+          "payload_offset": 0
+        },
+        {
+          "name": "minSurplusSeconds0125",
+          "type": "f32",
+          "payload_offset": 4
+        },
+        {
+          "name": "adjustedServerTimeMilliseconds",
+          "type": "u64",
+          "payload_offset": 8
+        }
+      ],
+      "payload_bytes": "16",
+      "ordinary_frame_bytes": "4 + (16)",
+      "evidence": [
+        {
+          "file": "MoveProver.cs",
+          "lines": [
+            116,
+            156
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L116-L156"
+        }
+      ],
+      "notes": [
+        "Approximately 1000ms loop after opcode6; not GS tick or gameplay snapshot"
+      ]
+    },
+    {
+      "opcode": 47,
+      "direction": "C2S",
+      "name": "player_path_start",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 4
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 16
+        },
+        {
+          "name": "target",
+          "type": "vec3",
+          "payload_offset": 28
+        },
+        {
+          "name": "keepDistance",
+          "type": "f32",
+          "payload_offset": 40
+        },
+        {
+          "name": "currentPathIndex",
+          "type": "u32",
+          "payload_offset": 44
+        },
+        {
+          "name": "remainingPointCount",
+          "type": "u32",
+          "payload_offset": 48
+        },
+        {
+          "name": "remainingPoints",
+          "type": "vec3[]",
+          "payload_offset": 52,
+          "count": "remainingPointCount"
+        }
+      ],
+      "payload_bytes": "52 + 12*N",
+      "ordinary_frame_bytes": "4 + (52 + 12*N)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1791,
+            1802
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1791-L1802"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3310,
+            3329
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3310-L3329"
+        },
+        {
+          "file": "PathMoveComponent.cs",
+          "lines": [
+            123,
+            178
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L123-L178"
+        }
+      ],
+      "condition": "S2C body after GUID only consumed if matching PlayerController exists",
+      "notes": [
+        "N is remainingPointCount; list uses global currentPathIndex as base, not necessarily index 0",
+        "S2C speedSyncInst is consumed and discarded",
+        "Source does not supply request sequence, map identity, or path generation"
+      ]
+    },
+    {
+      "opcode": 47,
+      "direction": "S2C",
+      "name": "player_path_start",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 8
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 12
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 24
+        },
+        {
+          "name": "target",
+          "type": "vec3",
+          "payload_offset": 36
+        },
+        {
+          "name": "keepDistance",
+          "type": "f32",
+          "payload_offset": 48
+        },
+        {
+          "name": "currentPathIndex",
+          "type": "u32",
+          "payload_offset": 52
+        },
+        {
+          "name": "remainingPointCount",
+          "type": "u32",
+          "payload_offset": 56
+        },
+        {
+          "name": "remainingPoints",
+          "type": "vec3[]",
+          "payload_offset": 60,
+          "count": "remainingPointCount"
+        }
+      ],
+      "payload_bytes": "60 + 12*N",
+      "ordinary_frame_bytes": "4 + (60 + 12*N)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1791,
+            1802
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1791-L1802"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3310,
+            3329
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3310-L3329"
+        },
+        {
+          "file": "PathMoveComponent.cs",
+          "lines": [
+            123,
+            178
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L123-L178"
+        }
+      ],
+      "condition": "S2C body after GUID only consumed if matching PlayerController exists",
+      "notes": [
+        "N is remainingPointCount; list uses global currentPathIndex as base, not necessarily index 0",
+        "S2C speedSyncInst is consumed and discarded",
+        "Source does not supply request sequence, map identity, or path generation"
+      ]
+    },
+    {
+      "opcode": 48,
+      "direction": "C2S",
+      "name": "player_path_sync",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 4
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 16
+        },
+        {
+          "name": "currentPathIndex",
+          "type": "u32",
+          "payload_offset": 28
+        }
+      ],
+      "payload_bytes": "32",
+      "ordinary_frame_bytes": "4 + (32)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1804,
+            1815
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1804-L1815"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3331,
+            3346
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3331-L3346"
+        }
+      ],
+      "notes": [
+        "Index must belong to previously installed path; receiving smoothing can index list without bounds checks",
+        "S2C speedSyncInst is discarded"
+      ]
+    },
+    {
+      "opcode": 48,
+      "direction": "S2C",
+      "name": "player_path_sync",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 8
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 12
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 24
+        },
+        {
+          "name": "currentPathIndex",
+          "type": "u32",
+          "payload_offset": 36
+        }
+      ],
+      "payload_bytes": "40",
+      "ordinary_frame_bytes": "4 + (40)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1804,
+            1815
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1804-L1815"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3331,
+            3346
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3331-L3346"
+        }
+      ],
+      "notes": [
+        "Index must belong to previously installed path; receiving smoothing can index list without bounds checks",
+        "S2C speedSyncInst is discarded"
+      ]
+    },
+    {
+      "opcode": 49,
+      "direction": "C2S",
+      "name": "player_path_stop",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 4
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 16
+        },
+        {
+          "name": "keepServerMoving",
+          "type": "bool8",
+          "payload_offset": 28
+        }
+      ],
+      "payload_bytes": "29",
+      "ordinary_frame_bytes": "4 + (29)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1817,
+            1828
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1817-L1828"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3348,
+            3366
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3348-L3366"
+        }
+      ],
+      "notes": [
+        "S2C consumed schema has no keepServerMoving; source alone cannot disprove unused server trailing bytes",
+        "C2S true is a local pause request allowing server continued movement, not identical to false explicit stop"
+      ]
+    },
+    {
+      "opcode": 49,
+      "direction": "S2C",
+      "name": "player_path_stop",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 8
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 12
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 24
+        }
+      ],
+      "payload_bytes": "36",
+      "ordinary_frame_bytes": "4 + (36)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1817,
+            1828
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1817-L1828"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3348,
+            3366
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3348-L3366"
+        }
+      ],
+      "notes": [
+        "S2C consumed schema has no keepServerMoving; source alone cannot disprove unused server trailing bytes",
+        "C2S true is a local pause request allowing server continued movement, not identical to false explicit stop"
+      ]
+    },
+    {
+      "opcode": 50,
+      "direction": "C2S",
+      "name": "player_fly_state",
+      "fields": [
+        {
+          "name": "state",
+          "type": "i32",
+          "payload_offset": 0
+        },
+        {
+          "name": "subState",
+          "type": "i32",
+          "payload_offset": 4
+        }
+      ],
+      "payload_bytes": "8",
+      "ordinary_frame_bytes": "4 + (8)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1830,
+            1836
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1830-L1836"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3368,
+            3379
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3368-L3379"
+        }
+      ],
+      "scope": "not needed for initial ground-only loop"
+    },
+    {
+      "opcode": 50,
+      "direction": "S2C",
+      "name": "player_fly_state",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "state",
+          "type": "i32",
+          "payload_offset": 8
+        },
+        {
+          "name": "subState",
+          "type": "i32",
+          "payload_offset": 12
+        }
+      ],
+      "payload_bytes": "16",
+      "ordinary_frame_bytes": "4 + (16)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1830,
+            1836
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1830-L1836"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3368,
+            3379
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3368-L3379"
+        }
+      ],
+      "scope": "not needed for initial ground-only loop"
+    },
+    {
+      "opcode": 51,
+      "direction": "C2S",
+      "name": "player_turn",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "angleYDegrees",
+          "type": "f32",
+          "payload_offset": 4
+        }
+      ],
+      "payload_bytes": "8",
+      "ordinary_frame_bytes": "4 + (8)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1838,
+            1846
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1838-L1846"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3381,
+            3394
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3381-L3394"
+        }
+      ]
+    },
+    {
+      "opcode": 51,
+      "direction": "S2C",
+      "name": "player_turn",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 8
+        },
+        {
+          "name": "angleYDegrees",
+          "type": "f32",
+          "payload_offset": 12
+        }
+      ],
+      "payload_bytes": "16",
+      "ordinary_frame_bytes": "4 + (16)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1838,
+            1846
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1838-L1846"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3381,
+            3394
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3381-L3394"
+        }
+      ]
+    },
+    {
+      "opcode": 52,
+      "direction": "C2S",
+      "name": "player_manual_sync",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "positionS",
+          "type": "vec3",
+          "payload_offset": 4
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 16
+        },
+        {
+          "name": "rotationEuler",
+          "type": "vec3",
+          "payload_offset": 28
+        },
+        {
+          "name": "speed",
+          "type": "f32",
+          "payload_offset": 40
+        },
+        {
+          "name": "speedY",
+          "type": "f32",
+          "payload_offset": 44
+        },
+        {
+          "name": "state",
+          "type": "i32",
+          "payload_offset": 48
+        },
+        {
+          "name": "subState",
+          "type": "i32",
+          "payload_offset": 52
+        },
+        {
+          "name": "enterStateInner",
+          "type": "bool8",
+          "payload_offset": 56
+        },
+        {
+          "name": "isSwimming",
+          "type": "bool8",
+          "payload_offset": 57
+        },
+        {
+          "name": "pathCount",
+          "type": "i32",
+          "payload_offset": 58
+        },
+        {
+          "name": "path",
+          "type": "vec3[]",
+          "payload_offset": 62,
+          "count": "pathCount"
+        },
+        {
+          "name": "enterStateOuter",
+          "type": "bool8",
+          "payload_offset": "62 + 12*N"
+        }
+      ],
+      "payload_bytes": "63 + 12*N",
+      "ordinary_frame_bytes": "4 + (63 + 12*N)",
+      "evidence": [
+        {
+          "file": "NetworkTransform.cs",
+          "lines": [
+            126,
+            190
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetworkTransform.cs#L126-L190"
+        },
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1848,
+            1856
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1848-L1856"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3396,
+            3409
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3396-L3409"
+        }
+      ],
+      "notes": [
+        "Two distinct bool fields named enterState are serialized",
+        "Current FromTransform producer uses state=0,subState=0,innerEnterState=true,isSwimming=false,pathCount=0; full decoder remains variable-length",
+        "S2C observer consumer requires RemotePlayerComponent; no proved safe Hero self echo"
+      ]
+    },
+    {
+      "opcode": 52,
+      "direction": "S2C",
+      "name": "player_manual_sync",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 8
+        },
+        {
+          "name": "positionS",
+          "type": "vec3",
+          "payload_offset": 12
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 24
+        },
+        {
+          "name": "rotationEuler",
+          "type": "vec3",
+          "payload_offset": 36
+        },
+        {
+          "name": "speed",
+          "type": "f32",
+          "payload_offset": 48
+        },
+        {
+          "name": "speedY",
+          "type": "f32",
+          "payload_offset": 52
+        },
+        {
+          "name": "state",
+          "type": "i32",
+          "payload_offset": 56
+        },
+        {
+          "name": "subState",
+          "type": "i32",
+          "payload_offset": 60
+        },
+        {
+          "name": "enterStateInner",
+          "type": "bool8",
+          "payload_offset": 64
+        },
+        {
+          "name": "isSwimming",
+          "type": "bool8",
+          "payload_offset": 65
+        },
+        {
+          "name": "pathCount",
+          "type": "i32",
+          "payload_offset": 66
+        },
+        {
+          "name": "path",
+          "type": "vec3[]",
+          "payload_offset": 70,
+          "count": "pathCount"
+        },
+        {
+          "name": "enterStateOuter",
+          "type": "bool8",
+          "payload_offset": "70 + 12*N"
+        }
+      ],
+      "payload_bytes": "71 + 12*N",
+      "ordinary_frame_bytes": "4 + (71 + 12*N)",
+      "evidence": [
+        {
+          "file": "NetworkTransform.cs",
+          "lines": [
+            126,
+            190
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetworkTransform.cs#L126-L190"
+        },
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1848,
+            1856
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1848-L1856"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3396,
+            3409
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3396-L3409"
+        }
+      ],
+      "notes": [
+        "Two distinct bool fields named enterState are serialized",
+        "Current FromTransform producer uses state=0,subState=0,innerEnterState=true,isSwimming=false,pathCount=0; full decoder remains variable-length",
+        "S2C observer consumer requires RemotePlayerComponent; no proved safe Hero self echo"
+      ]
+    },
+    {
+      "opcode": 53,
+      "direction": "C2S",
+      "name": "player_manual_stop",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "positionS",
+          "type": "vec3",
+          "payload_offset": 4
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 16
+        },
+        {
+          "name": "angleYDegrees",
+          "type": "f32",
+          "payload_offset": 28
+        },
+        {
+          "name": "enterStateOuter",
+          "type": "bool8",
+          "payload_offset": 32
+        }
+      ],
+      "payload_bytes": "33",
+      "ordinary_frame_bytes": "4 + (33)",
+      "evidence": [
+        {
+          "file": "NetworkPosition.cs",
+          "lines": [
+            11,
+            42
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetworkPosition.cs#L11-L42"
+        },
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1858,
+            1866
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1858-L1866"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3411,
+            3425
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3411-L3425"
+        }
+      ],
+      "notes": [
+        "S2C parses positionS but NetEndMove uses only position,angleY,outerEnterState",
+        "RemotePlayerComponent only configured for non-Hero"
+      ]
+    },
+    {
+      "opcode": 53,
+      "direction": "S2C",
+      "name": "player_manual_stop",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 8
+        },
+        {
+          "name": "positionS",
+          "type": "vec3",
+          "payload_offset": 12
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 24
+        },
+        {
+          "name": "angleYDegrees",
+          "type": "f32",
+          "payload_offset": 36
+        },
+        {
+          "name": "enterStateOuter",
+          "type": "bool8",
+          "payload_offset": 40
+        }
+      ],
+      "payload_bytes": "41",
+      "ordinary_frame_bytes": "4 + (41)",
+      "evidence": [
+        {
+          "file": "NetworkPosition.cs",
+          "lines": [
+            11,
+            42
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetworkPosition.cs#L11-L42"
+        },
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1858,
+            1866
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1858-L1866"
+        },
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3411,
+            3425
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3411-L3425"
+        }
+      ],
+      "notes": [
+        "S2C parses positionS but NetEndMove uses only position,angleY,outerEnterState",
+        "RemotePlayerComponent only configured for non-Hero"
+      ]
+    },
+    {
+      "opcode": 54,
+      "direction": "C2S",
+      "name": "movement_proof_fragments",
+      "fields": [
+        {
+          "name": "totalCostTimeSeconds",
+          "type": "f32",
+          "payload_offset": 0
+        },
+        {
+          "name": "realMoveSpeed",
+          "type": "f32",
+          "payload_offset": 4
+        },
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 8
+        },
+        {
+          "name": "fragments",
+          "type": "{vec3 pos,vec3 dir,f32 costTimeSeconds}[]",
+          "payload_offset": 12,
+          "count": "(payloadBytes-12)/28; no count field"
+        }
+      ],
+      "payload_bytes": "12 + 28*N",
+      "ordinary_frame_bytes": "4 + (12 + 28*N)",
+      "evidence": [
+        {
+          "file": "MoveProver.cs",
+          "lines": [
+            51,
+            98
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L51-L98"
+        },
+        {
+          "file": "MoveProver.cs",
+          "lines": [
+            183,
+            189
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L183-L189"
+        },
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1960,
+            1969
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1960-L1969"
+        }
+      ]
+    },
+    {
+      "opcode": 56,
+      "direction": "S2C",
+      "name": "owner_speed_sync",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "ackKey",
+          "type": "u32",
+          "payload_offset": 4
+        },
+        {
+          "name": "realMoveSpeed",
+          "type": "f32",
+          "payload_offset": 8
+        }
+      ],
+      "payload_bytes": "12",
+      "ordinary_frame_bytes": "4 + (12)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            3427,
+            3436
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3427-L3436"
+        },
+        {
+          "file": "MoveProver.cs",
+          "lines": [
+            44,
+            49
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L44-L49"
+        }
+      ]
+    },
+    {
+      "opcode": 57,
+      "direction": "C2S",
+      "name": "owner_speed_ack",
+      "fields": [
+        {
+          "name": "speedSyncInst",
+          "type": "u32",
+          "payload_offset": 0
+        },
+        {
+          "name": "ackKey",
+          "type": "u32",
+          "payload_offset": 4
+        }
+      ],
+      "payload_bytes": "8",
+      "ordinary_frame_bytes": "4 + (8)",
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1868,
+            1874
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1868-L1874"
+        }
+      ]
+    },
+    {
+      "opcode": 63,
+      "direction": "S2C",
+      "name": "object_face",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 8
+        }
+      ],
+      "payload_bytes": "20",
+      "ordinary_frame_bytes": "4 + (20)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            615,
+            629
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L615-L629"
+        }
+      ],
+      "condition": "After GUID only if locatable exists; Hero stops auto-way"
+    },
+    {
+      "opcode": 64,
+      "direction": "S2C",
+      "name": "object_relocate",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 8
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 20
+        }
+      ],
+      "payload_bytes": "32",
+      "ordinary_frame_bytes": "4 + (32)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            632,
+            651
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L632-L651"
+        },
+        {
+          "file": "LocatableController.cs",
+          "lines": [
+            99,
+            111
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LocatableController.cs#L99-L111"
+        },
+        {
+          "file": "LocatableController.cs",
+          "lines": [
+            382,
+            388
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LocatableController.cs#L382-L388"
+        },
+        {
+          "file": "Locatable.cs",
+          "lines": [
+            168,
+            176
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Locatable.cs#L168-L176"
+        }
+      ],
+      "notes": [
+        "Generic relocation consumer, NOT source proof of deviation check or periodic correction threshold",
+        "Real position setter flattens y=0, while net transform stores given y",
+        "Hero auto-path is stopped; this can cause C2S49(false) via callbacks",
+        "Not proved to stop manual movement or clear observer RemotePlayer extrapolation"
+      ]
+    },
+    {
+      "opcode": 215,
+      "direction": "S2C",
+      "name": "unit_path_start",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 8
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 20
+        },
+        {
+          "name": "facePosition",
+          "type": "vec3",
+          "payload_offset": 32
+        },
+        {
+          "name": "target",
+          "type": "vec3",
+          "payload_offset": 44
+        },
+        {
+          "name": "keepDistance",
+          "type": "f32",
+          "payload_offset": 56
+        },
+        {
+          "name": "currentPathIndex",
+          "type": "u32",
+          "payload_offset": 60
+        },
+        {
+          "name": "remainingPointCount",
+          "type": "u32",
+          "payload_offset": 64
+        },
+        {
+          "name": "remainingPoints",
+          "type": "vec3[]",
+          "payload_offset": 68,
+          "count": "remainingPointCount"
+        }
+      ],
+      "payload_bytes": "68 + 12*N",
+      "ordinary_frame_bytes": "4 + (68 + 12*N)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            1436,
+            1450
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1436-L1450"
+        },
+        {
+          "file": "PathMoveComponent.cs",
+          "lines": [
+            100,
+            116
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L100-L116"
+        }
+      ],
+      "notes": [
+        "Unit, not player nav relay; no speed epoch; includes facePosition",
+        "facePosition.y >= 2.1474836E9 means no face position in IsFacePos"
+      ]
+    },
+    {
+      "opcode": 216,
+      "direction": "S2C",
+      "name": "unit_path_sync",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 8
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 20
+        },
+        {
+          "name": "currentPathIndex",
+          "type": "u32",
+          "payload_offset": 32
+        }
+      ],
+      "payload_bytes": "36",
+      "ordinary_frame_bytes": "4 + (36)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            1452,
+            1466
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1452-L1466"
+        }
+      ]
+    },
+    {
+      "opcode": 217,
+      "direction": "S2C",
+      "name": "unit_path_stop",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 8
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 20
+        }
+      ],
+      "payload_bytes": "32",
+      "ordinary_frame_bytes": "4 + (32)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            1468,
+            1481
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1468-L1481"
+        }
+      ]
+    },
+    {
+      "opcode": 218,
+      "direction": "S2C",
+      "name": "unit_path_change",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "changeType",
+          "type": "i32",
+          "payload_offset": 8
+        },
+        {
+          "name": "keepDistance",
+          "type": "f32",
+          "payload_offset": 12,
+          "condition": "changeType==0"
+        },
+        {
+          "name": "facePosition",
+          "type": "vec3",
+          "payload_offset": 12,
+          "condition": "changeType==1"
+        }
+      ],
+      "payload_bytes": "16 if type0, 24 if type1",
+      "ordinary_frame_bytes": "4 + (16 if type0, 24 if type1)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            1483,
+            1493
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1483-L1493"
+        },
+        {
+          "file": "PathMoveComponent.cs",
+          "lines": [
+            540,
+            551
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L540-L551"
+        },
+        {
+          "file": "MoveChangeType.cs",
+          "lines": [
+            1,
+            5
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveChangeType.cs#L1-L5"
+        }
+      ],
+      "notes": [
+        "Unknown enum values consume no extra fields in this helper; not permission to send arbitrary tails"
+      ]
+    },
+    {
+      "opcode": 219,
+      "direction": "S2C",
+      "name": "unit_turn_start",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 8
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 20
+        },
+        {
+          "name": "targetDirection",
+          "type": "vec3",
+          "payload_offset": 32
+        }
+      ],
+      "payload_bytes": "44",
+      "ordinary_frame_bytes": "4 + (44)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            1495,
+            1509
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1495-L1509"
+        },
+        {
+          "file": "PathMoveComponent.cs",
+          "lines": [
+            118,
+            121
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L118-L121"
+        }
+      ]
+    },
+    {
+      "opcode": 220,
+      "direction": "S2C",
+      "name": "unit_turn_sync",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 8
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 20
+        }
+      ],
+      "payload_bytes": "32",
+      "ordinary_frame_bytes": "4 + (32)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            1511,
+            1524
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1511-L1524"
+        }
+      ]
+    },
+    {
+      "opcode": 221,
+      "direction": "S2C",
+      "name": "unit_turn_stop",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID",
+          "payload_offset": 0
+        },
+        {
+          "name": "position",
+          "type": "vec3",
+          "payload_offset": 8
+        },
+        {
+          "name": "direction",
+          "type": "vec3",
+          "payload_offset": 20
+        }
+      ],
+      "payload_bytes": "32",
+      "ordinary_frame_bytes": "4 + (32)",
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            1526,
+            1539
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L1526-L1539"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "status": "PASS_CANDIDATE_AWAITING_INDEPENDENT_REVIEW",
+  "sdk": "8.0.425",
+  "offline_restore": true,
+  "msbuild_max_cpu_count": 1,
+  "shared_compilation": false,
+  "builds": {
+    "debug": {
+      "zero_warnings": true,
+      "zero_errors": true,
+      "result": {
+        "status": "PASS",
+        "fixtureCases": 29,
+        "truncatedCases": 1071,
+        "assertions": 1278,
+        "originalClientExecuted": false,
+        "originalGsExecuted": false,
+        "scope": "wire source fixtures and non-mutating dispatch guards, not socket or world simulation"
+      },
+      "actual_decoded_json": "artifacts/debug-decoded.json",
+      "source_arithmetic_probe": "artifacts/debug-decoded.json.arithmetic.json",
+      "actual_sha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74"
+    },
+    "release": {
+      "zero_warnings": true,
+      "zero_errors": true,
+      "result": {
+        "status": "PASS",
+        "fixtureCases": 29,
+        "truncatedCases": 1071,
+        "assertions": 1278,
+        "originalClientExecuted": false,
+        "originalGsExecuted": false,
+        "scope": "wire source fixtures and non-mutating dispatch guards, not socket or world simulation"
+      },
+      "actual_decoded_json": "artifacts/release-decoded.json",
+      "source_arithmetic_probe": "artifacts/release-decoded.json.arithmetic.json",
+      "actual_sha256": "33e393c4485d6d7e8adce6a9a2d972e347b7fec1ecebd6fb9d5fdc159843dc74"
+    }
+  },
+  "source_contract_static_checks": 276,
+  "source_blobs_verified": 29,
+  "closed_direction_schemas": 28,
+  "common_types_identity_tested": true,
+  "original_client_executed": false,
+  "original_gs_executed": false,
+  "game_runtime_modified": false,
+  "sdk_processes_remaining": [],
+  "sdk_owner_released_to": "root",
+  "common_dependency": {
+    "project": "/tmp/jianxia-mobile-world-codec-candidate-20261014/shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+    "common_sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d"
+  },
+  "remaining": "Independent review and integration; real client/socket interoperability and GS world behavior are outside this payload-only candidate.",
+  "source_fixture_sha256": "68a5bea8d890612227769f95a36a1070003c89f7fcc8150921f3712eb1b2c5c3",
+  "independent_review_fixes": [
+    "consumer path global uint range excludes uint.MaxValue and wrap; wire rawuint unchanged",
+    "invalid object kind enum rejected",
+    "reviewed fixture hash and29case count pinned"
+  ]
+}
