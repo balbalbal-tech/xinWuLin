@@ -1,0 +1,266 @@
+PASS guard player zero touches no path function or globals
+PASS guard null path precedes any function read
+PASS guard empty path precedes null function and preserves nonnull path
+PASS guard empty path never reads unreadable nonnull function
+PASS guard null function follows exactly one nonempty path observation
+PASS guard empty function follows path and retains original pointers
+PASS guard both null pointers use both null literals even without player
+PASS guard unreadable path throws before function or diagnostic
+PASS guard unreadable function throws after path before globals
+PASS guard diagnostic failure propagates its committed prefix
+FAIL valid zero GF and first-byte-only function reach dispatch: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_22(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 86
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL valid exact complete hit trace keeps two distinct hash passes: System.Exception: trace: r1:1280000 | r1:1290000 | r8:1e8d2a0 | r1:1280000 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | r8:1200000 | lookup | r8:1e8de60 | w4:1270000:edcedcd8 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | dispatch:-2147483648 expected: r1:1280000 | r1:1290000 | r8:1e8d2a0 | r1:1280000 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | r8:1200000 | lookup | r8:1e8de60 | w4:1270000:edcd3c89 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | dispatch:-2147483648
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<<Main>$>g__Exact|0_3(Fixture f, String[] expected) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 14
+   at Program.<>c.<<Main>$>b__0_23(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 92
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS lookup independently rechecks path and outer continues on empty observation
+PASS lookup null path returns zero without manager access
+PASS lookup empty path returns zero after just guard byte
+PASS lookup unreadable guard fails without hash manager or callbacks
+FAIL lookup hit skips load vtable validation and stores only DWORD: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_28(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 111
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL lookup miss rereads fresh manager and passes original path: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_29(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 118
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS lookup miss sees manager changed by lookup callback
+PASS lookup load zero neither validates nor publishes LastID
+PASS lookup validation zero neither publishes nor returns loaded object
+FAIL lookup nonzero validation succeeds raw -1: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_9.<<Main>$>b__91(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 137
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL lookup nonzero validation succeeds raw -2147483648: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_9.<<Main>$>b__91(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 137
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL lookup nonzero validation succeeds raw 1: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_9.<<Main>$>b__91(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 137
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL lookup nonzero validation succeeds raw 2147483647: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_9.<<Main>$>b__91(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 137
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS lookup virtual target zero is captured and still mandatory
+PASS lookup vtable zero does not gain an invented null guard
+PASS lookup lua object zero reads observed manager at address zero
+FAIL lookup publication uses fresh LastID GOT after callback effect: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_36(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 152
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS lookup retains captured loaded object despite callback observation changes
+PASS lookup checked virtual slot address overflow preserves load prefix
+PASS provider lookup exception preserves callback effect and stops publication
+PASS provider load exception preserves callback effect and stops publication
+PASS provider validate exception preserves callback effect and stops publication
+PASS read frontier Lua GOT failure stops exact reached prefix
+PASS read frontier manager failure stops exact reached prefix
+PASS read frontier vtable failure stops exact reached prefix
+PASS read frontier virtual target failure stops exact reached prefix
+PASS read frontier LastID GOT failure stops exact reached prefix
+PASS fresh manager read failure after miss retains lookup prefix
+FAIL LastID write failure occurs after successful lookup before second hash: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_40(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 184
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS unknown Lua GOT is failure rather than fabricated empty manager
+PASS unknown first hash body byte is not empty script
+PASS mandatory external observation missing lookup
+PASS mandatory external observation missing load
+PASS mandatory external observation missing validation
+PASS mandatory external observation missing dispatch
+PASS mandatory external observation missing invalid diagnostic
+PASS mandatory external observation missing zero diagnostic
+FAIL second hash observes path mutation after hit: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash observes path mutation after load-zero: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash observes path mutation after validation-zero: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash observes path mutation after validation-negative: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash occurs after successful LastID store not before: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_43(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 222
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS lookup0 still reaches second hash failure instead of early return
+FAIL second hash failure retains published first LastID and callback effect: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_45(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 230
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch returns raw nonzero int unchanged 1: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_28.<<Main>$>b__114(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 236
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch returns raw nonzero int unchanged -1: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_28.<<Main>$>b__114(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 236
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch returns raw nonzero int unchanged -2147483648: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_28.<<Main>$>b__114(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 236
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch returns raw nonzero int unchanged 2147483647: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_28.<<Main>$>b__114(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 236
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch returns raw nonzero int unchanged -2023406815: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_28.<<Main>$>b__114(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 236
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch zero logs exact captured hash pointers and returns saved zero: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_46(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 240
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch zero diagnostic keeps second hash despite dispatch path mutation: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_47(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 245
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL dispatch exception retains LastID and prevents zero diagnostic: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_48(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 250
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL zero diagnostic exception retains LastID and dispatch prefix: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_49(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 254
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS hash empty input uses one condition observation and source xor seed
+FAIL hash raw null address is an observed byte address without null guard: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_51(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 261
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash condition and body are distinct mutable observations: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_52(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 265
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash body zero contributes zero but does not terminate loop: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_53(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 271
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS hash zero condition never reads body even if second byte observation nonzero
+FAIL hash independent oracle agrees all 255 nonzero single bytes: System.Exception: byte 1
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_55(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 278
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash signed high bytes fixed source vectors: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_56(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 282
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash ASCII case slash normalization only and exact fixed values: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_57(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 286
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash stops at first NUL without reading unknown suffix: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_58(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 290
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash no source 259 byte cap length 259: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_33.<<Main>$>b__120(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 295
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash no source 259 byte cap length 260: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_33.<<Main>$>b__120(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 295
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash no source 259 byte cap length 1024: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_33.<<Main>$>b__120(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 295
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash no source 259 byte cap length 4096: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_33.<<Main>$>b__120(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 295
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL hash arbitrary precision oracle randomized stable byte corpus: System.Exception: corpus 1
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_59(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 303
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS hash NEW budget zero allows empty input
+PASS hash NEW budget exhaustion reads condition before rejecting body
+PASS hash NEW budget zero nonempty still observes exactly one condition
+PASS hash NEW exhausted budget gives reached condition provider failure priority
+PASS hash NEW budget is per hash not shared across bridge passes or calls
+FAIL hash NEW second pass budget failure retains first LastID: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_65(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 332
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS hash reached body provider exception occurs after condition prefix
+PASS hash NEW address overflow is explicit without wrapped address read
+PASS mandatory bridge memory calls and adapter reject null
+PASS composition shares actual task configuration BusinessMemory segment owners
+PASS timerA0 first zero stores full64 without any bridge access
+PASS timerA0 threshold equality does not access script resources
+FAIL timerA0 normal bridge zero still stores supplied full64 T: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__135(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 371
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS timerA0 negative bridge return is ignored before full64 stamp
+FAIL timerA0 diagnostic failure retains LastID but prevents wrapper stamp: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__137(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 381
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL timerA0 dispatch exception retains script side effect without stamp: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__138(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 385
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS timerA0 normal dispatch stamp mutation is overwritten by captured T
+FAIL timerA0 failed postbridge stamp retains completed dispatch and LastID: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__140(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 393
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS timerA0 signed wrapping elapsed still enters real bridge
+PASS timerA8 first zero stores full64 without any bridge access
+PASS timerA8 threshold equality does not access script resources
+FAIL timerA8 normal bridge zero still stores supplied full64 T: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__135(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 371
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS timerA8 negative bridge return is ignored before full64 stamp
+FAIL timerA8 diagnostic failure retains LastID but prevents wrapper stamp: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__137(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 381
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL timerA8 dispatch exception retains script side effect without stamp: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__138(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 385
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS timerA8 normal dispatch stamp mutation is overwritten by captured T
+FAIL timerA8 failed postbridge stamp retains completed dispatch and LastID: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_42.<<Main>$>b__140(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 393
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS timerA8 signed wrapping elapsed still enters real bridge
+PASS real WorkA outer byte zero reaches neither timer nor bridge
+PASS real WorkA dword zero skips first bridge but runs second
+PASS real WorkA normal bridge zero continues both exact source timers
+FAIL real WorkA first bridge exception retains LastID and prevents later timer: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_73(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 415
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS real WorkA first zero diagnostic exception prevents later timer
+FAIL real WorkA second bridge failure preserves first full64 timer stamp: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_75(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 425
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS real WorkA does not recheck outer byte or dword after first bridge
+PASS real timers each reread GF and Lua objects after prior dispatch
+PASS real Lifetime normal bridge zero reaches actual checker
+PASS real Lifetime exception prevents second timer WorkB and checker
+PASS real Lifetime original flag10 outer gate occurs after both timers
+PASS real Lifetime bridge link mutation reaches mandatory offline outer boundary
+PASS real Lifetime later date provider remains mandatory after script bridge
+RESULT 72 passed, 48 failed

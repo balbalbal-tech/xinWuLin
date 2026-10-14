@@ -1,0 +1,52 @@
+[
+  {
+    "function": "bridge_4b1c86",
+    "calls": [
+      {
+        "site": "0x4b1d11",
+        "operand": "f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      },
+      {
+        "site": "0x4b1d31",
+        "operand": "6f648c <_ZN11KSortScriptD1Ev@@Base+0xba0>"
+      },
+      {
+        "site": "0x4b1d41",
+        "operand": "f5680b <_ZN17KStateChessConfigD1Ev@@Base+0x2945>"
+      },
+      {
+        "site": "0x4b1d6a",
+        "operand": "4b1dae <Decrypt@@Base+0x45df>"
+      },
+      {
+        "site": "0x4b1d9e",
+        "operand": "f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      }
+    ]
+  },
+  {
+    "function": "lookup_6f648c",
+    "calls": [
+      {
+        "site": "0x6f64bf",
+        "operand": "f5680b <_ZN17KStateChessConfigD1Ev@@Base+0x2945>"
+      },
+      {
+        "site": "0x6f64d6",
+        "operand": "f68302 <_ZN8KMemListD1Ev@@Base+0x76c0>"
+      },
+      {
+        "site": "0x6f64f7",
+        "operand": "f68186 <_ZN8KMemListD1Ev@@Base+0x7544>"
+      },
+      {
+        "site": "0x6f651c",
+        "operand": "rax"
+      }
+    ]
+  },
+  {
+    "function": "path_hash_f5680b",
+    "calls": []
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "mutation": "player-guard-omitted",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "guard player zero touches no path function or globals",
+    "sourceSha256": "c4bd6090ea01ceadd9bc07d0c664c7f44a12f67de1d5424700bc9f929098fed0",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "1e7088613199fcebbe5dfdd6f78dd5e276ae264d71691cbd657ea2a87cfd1f92"
+  },
+  {
+    "mutation": "gf-invented-guard",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "valid zero GF and first-byte-only function reach dispatch",
+    "sourceSha256": "f430e37bc6fe5c2e774b84f936d2b54534d75a5ac03a15410e7df062a0401fd9",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "f978290459a2e9f22904fd9fe005202750c62e3aee92831fc00b9129d6ac7f6e"
+  },
+  {
+    "mutation": "null-literal-wrong",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "guard both null pointers use both null literals even without player",
+    "sourceSha256": "76e1cb1b1bd1e13cf67172d1a3148748019f5471252549e1ed20c50ccd894dec",
+    "testDllSha256": "4163f37013bc5f331659547537812258296d593509df82f7a8312af152172c03",
+    "mutatedModuleDllSha256": "14864448274f85d4403a11621c2f78da76b5dc918c34cd60c0ca5d9413d9a226"
+  },
+  {
+    "mutation": "invalid-log-noop",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "guard player zero touches no path function or globals",
+    "sourceSha256": "c0e9336ec1d8d494b136f532daf9d92c1775aad28a1dacd3b236284800d919fc",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "9584b1c2521a462bdd2bfca2173cf1a1aa253b7354dc6726d68a56973c85e6c6"
+  },
+  {
+    "mutation": "lookup-zero-gates-dispatch",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "second hash observes path mutation after load-zero",
+    "sourceSha256": "23a97ba6380e2ef932742c5b223bc2994a4187c8be9dfb5e39ec1cca87e46928",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "bf31bf862d43d8c19396d9b495d564a3a92472f694f7e01f6ea65290fd3749f6"
+  },
+  {
+    "mutation": "second-hash-before-lookup",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "second hash occurs after successful LastID store not before",
+    "sourceSha256": "2af9f5a1165b9f6e3a642ec999977aa887a868203757f84594119b6c86619b66",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "982d4569eb9839144833bf647855cdfa9f5c560b9731330f39608bd9c8e03eab"
+  },
+  {
+    "mutation": "raw-r8-clamped",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "valid zero GF and first-byte-only function reach dispatch",
+    "sourceSha256": "1e85c1f7038db3e969c090cd5e754b83c4aef5330917474ebbbf3cd9fcb696c2",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "ec9f0d1b1477f71ed470742a416b70c502c908a4939e35a06d8ea3b06a9e8a92"
+  },
+  {
+    "mutation": "negative-dispatch-logs",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "dispatch returns raw nonzero int unchanged -1",
+    "sourceSha256": "c4cb168f1435c4df16b39fa8a75e62dafec47ef9b15074ccfd8d9282cd19a3c1",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "d7848056cac0aa5b021e0b83faf346ba365dccc8770d4196b88bf112b5de1c03"
+  },
+  {
+    "mutation": "zero-log-noop",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "dispatch zero logs exact captured hash pointers and returns saved zero",
+    "sourceSha256": "cbfad91728942fb0557a41e983cd40db9e14d0960d5e53aa2c3c305c7167c675",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "f431a6b9c93eb7fd5887ac3cb6c2d5d6a74da15f7328a27cbd89c0864a36f739"
+  },
+  {
+    "mutation": "result-overwritten",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "dispatch zero logs exact captured hash pointers and returns saved zero",
+    "sourceSha256": "c3913643d933b581edd56b33f41714896fc69a75cd1fc9b32a7e92289ac97d78",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "2aea6a1af14efee86e41d128d7194fe7251f35b9e36f224e436c17f196fd8dac"
+  },
+  {
+    "mutation": "lookup-guard-read-omitted",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup empty path returns zero after just guard byte",
+    "sourceSha256": "854aa16ea05a23029d8315068dd8ad23409d82b9e8c2cd5d84dd8d0a8604bfe8",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "4893decab73c4bcf99d032af9a28e1777752d46383671ed54e9ef018c7560316"
+  },
+  {
+    "mutation": "hit-revalidation",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup hit skips load vtable validation and stores only DWORD",
+    "sourceSha256": "e1cc677c5bfcb95514dda1b73c16239232344b86df2d0c951849ee83447cb6fe",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "b77cb345e7152d934f30cfc3579b5ec2d1cf1824a53f83cc8a9ca9af312705db"
+  },
+  {
+    "mutation": "manager-cached",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup miss rereads fresh manager and passes original path",
+    "sourceSha256": "123060e34c7eb60e86d725a47260dc2010da0017b51cb183e346594ed50f5273",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "ea39a7a865647277dc1015b579d533d65da0ffb7ba907f03a30f1691bb148b75"
+  },
+  {
+    "mutation": "load-zero-no-guard",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup load zero neither validates nor publishes LastID",
+    "sourceSha256": "a18f22b752e9c372cbb28a232c647fee38bc9ca251d4622f4b18cfcb6fe427c1",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "6f918c9b0f709faa0d4a5d3f0fb31e25b0f109c71601f55faef7a52e38b0228e"
+  },
+  {
+    "mutation": "slot-offset-wrong",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup miss rereads fresh manager and passes original path",
+    "sourceSha256": "cdf520b22e32a1749758718f2932df5c2d0cdb71f3877148f4749e00d5e26a92",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "6d3088c461ecaf796e609938a40eb67369d6f95319a0eacc5923a9c623c91f37"
+  },
+  {
+    "mutation": "virtual-null-guard",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup virtual target zero is captured and still mandatory",
+    "sourceSha256": "7ebbabfb5fd062cd79bda2d7f28b4aebccb014d42f5df8a581dbbe00a3ef0c51",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "78de8718751c599dd194d7e10c695d2458c6a4a0c2f36126315c60c2cdf60e8d"
+  },
+  {
+    "mutation": "validation-positive-only",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup nonzero validation succeeds raw -1",
+    "sourceSha256": "8becd3c6eddbeee8a0eeeb730bdfb0eb20526e846df7f4051c1f29bcb4f5b739",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "d61e912f8ec22e57074dcd03206b149d7c0621a16038c66c359fbae02a0967d4"
+  },
+  {
+    "mutation": "lastid-write-omitted",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "lookup hit skips load vtable validation and stores only DWORD",
+    "sourceSha256": "21f68e25da508c5e0c8ef3a66d0e11f0c8cf5c863d10b2470816012f813b41b3",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "ba821298c75c15d62b2e22b58d7f0bffa8304650e72f264925c880499b9bd6eb"
+  },
+  {
+    "mutation": "hash-xor-wrong",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash empty input uses one condition observation and source xor seed",
+    "sourceSha256": "4055f84dfa6bd6d0b1115c76f1e1288a9ff00b46b683456cc925a0810041e873",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "93250f3654a4ac4292f814c6543ffcce368eb5700dc1db56066222764240100e"
+  },
+  {
+    "mutation": "hash-single-read",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash condition and body are distinct mutable observations",
+    "sourceSha256": "00a5efe02e2d738e98e0564e4650197368aeb738fedd90e7bb1b1376bb4d85ac",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "1daf33de7aedaad046c941def5a609b61e3dde809af83013cc480fe04a1d8903"
+  },
+  {
+    "mutation": "hash-body-null-terminates",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash body zero contributes zero but does not terminate loop",
+    "sourceSha256": "7f08f3a82bee26d42380f8f9028c88844a1a12d022e6cb2c023a15f0cf77c1eb",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "f83328b25d29aa26b33335b7882d7c163afb4009ee22315a069ba69fafb80f00"
+  },
+  {
+    "mutation": "hash-unsigned-byte",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash signed high bytes fixed source vectors",
+    "sourceSha256": "2ae991d3f05f2f86b86aaab7b4c59e1f10a9b7d5a8c713496661e5ffc61c5efc",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "da2ebae1791a0865ebf33627d1192b28aef12b19cd33fdeb9f473675f6552111"
+  },
+  {
+    "mutation": "hash-no-case-fold",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash ASCII case slash normalization only and exact fixed values",
+    "sourceSha256": "d62bf5a95d9ab07b7a073b29efdb703ac22aead04db86f63cd818ff02cfbd1bc",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "f765b8fa71ae3319388308845a8571e778ed66c837d044b83f4b39def27e7beb"
+  },
+  {
+    "mutation": "hash-threshold-wrong",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash arbitrary precision oracle randomized stable byte corpus",
+    "sourceSha256": "783422812c3d008943fa3b36213323cf60adf55b0ef73f8709ba02ef890e3d92",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "6e02b8381759bcfa8693cd85c0b12002d5ac15b203083e98cabc653ec91cf622"
+  },
+  {
+    "mutation": "hash-multiplier-wrong",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash signed high bytes fixed source vectors",
+    "sourceSha256": "10d90277969b992b00eea71f8265870deb6b2215af1fd3670114ec8f814b936d",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "e057cc81b68d2864199718bb7ad8556de3d62f5a5b01d27a098b6a681e451bf6"
+  },
+  {
+    "mutation": "hash-native-cap-invented",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash no source 259 byte cap length 260",
+    "sourceSha256": "f43720dd76697143d8d5ea7c4bbff66bb5cb0e9a0a9df8206f9520a8bc5c3f41",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "d4e1644f31c7c53391eb921b739243ed28432acc01acf2538544d71d02b6e72a"
+  },
+  {
+    "mutation": "hash-budget-before-condition",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "hash NEW budget zero allows empty input",
+    "sourceSha256": "933ea3556867753d4b0d22092f0710a1d7005bd6a4779775ed5730cd5cae9826",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "3269bd1898ed162ceaa9b57e8e0e91654d05e708d2c2afcf76fc21de57bd1e49"
+  },
+  {
+    "mutation": "adapter-skips-bridge",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 normal bridge zero still stores supplied full64 T",
+    "sourceSha256": "9e86da57b9ad4ddef09cd53fc12d82e1ec3c35baddf6daaf2163d3c5e6e55af7",
+    "testDllSha256": "0343607dc85ff9908b5283a540e3a0d24b7b9a298a0b03c52288dfc5329e12aa",
+    "mutatedModuleDllSha256": "20de8edf3546d7a5747554963fe0d8465478df80c88f13e992bfd2651ad97196"
+  }
+]

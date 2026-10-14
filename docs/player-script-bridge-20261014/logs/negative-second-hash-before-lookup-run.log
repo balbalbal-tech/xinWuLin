@@ -1,0 +1,155 @@
+PASS guard player zero touches no path function or globals
+PASS guard null path precedes any function read
+PASS guard empty path precedes null function and preserves nonnull path
+PASS guard empty path never reads unreadable nonnull function
+PASS guard null function follows exactly one nonempty path observation
+PASS guard empty function follows path and retains original pointers
+PASS guard both null pointers use both null literals even without player
+PASS guard unreadable path throws before function or diagnostic
+PASS guard unreadable function throws after path before globals
+PASS guard diagnostic failure propagates its committed prefix
+PASS valid zero GF and first-byte-only function reach dispatch
+FAIL valid exact complete hit trace keeps two distinct hash passes: System.Exception: trace: r1:1280000 | r1:1290000 | r8:1e8d2a0 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | r1:1280000 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | r8:1200000 | lookup | r8:1e8de60 | w4:1270000:edcd3c89 | dispatch:-2147483648 expected: r1:1280000 | r1:1290000 | r8:1e8d2a0 | r1:1280000 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | r8:1200000 | lookup | r8:1e8de60 | w4:1270000:edcd3c89 | r1:1280000 | r1:1280000 | r1:1280001 | r1:1280001 | r1:1280002 | r1:1280002 | r1:1280003 | dispatch:-2147483648
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<<Main>$>g__Exact|0_3(Fixture f, String[] expected) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 14
+   at Program.<>c.<<Main>$>b__0_23(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 92
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS lookup independently rechecks path and outer continues on empty observation
+PASS lookup null path returns zero without manager access
+PASS lookup empty path returns zero after just guard byte
+PASS lookup unreadable guard fails without hash manager or callbacks
+PASS lookup hit skips load vtable validation and stores only DWORD
+PASS lookup miss rereads fresh manager and passes original path
+PASS lookup miss sees manager changed by lookup callback
+PASS lookup load zero neither validates nor publishes LastID
+PASS lookup validation zero neither publishes nor returns loaded object
+PASS lookup nonzero validation succeeds raw -1
+PASS lookup nonzero validation succeeds raw -2147483648
+PASS lookup nonzero validation succeeds raw 1
+PASS lookup nonzero validation succeeds raw 2147483647
+PASS lookup virtual target zero is captured and still mandatory
+PASS lookup vtable zero does not gain an invented null guard
+PASS lookup lua object zero reads observed manager at address zero
+PASS lookup publication uses fresh LastID GOT after callback effect
+PASS lookup retains captured loaded object despite callback observation changes
+PASS lookup checked virtual slot address overflow preserves load prefix
+PASS provider lookup exception preserves callback effect and stops publication
+PASS provider load exception preserves callback effect and stops publication
+PASS provider validate exception preserves callback effect and stops publication
+PASS read frontier Lua GOT failure stops exact reached prefix
+PASS read frontier manager failure stops exact reached prefix
+PASS read frontier vtable failure stops exact reached prefix
+PASS read frontier virtual target failure stops exact reached prefix
+PASS read frontier LastID GOT failure stops exact reached prefix
+PASS fresh manager read failure after miss retains lookup prefix
+FAIL LastID write failure occurs after successful lookup before second hash: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_40(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 184
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS unknown Lua GOT is failure rather than fabricated empty manager
+PASS unknown first hash body byte is not empty script
+PASS mandatory external observation missing lookup
+PASS mandatory external observation missing load
+PASS mandatory external observation missing validation
+PASS mandatory external observation missing dispatch
+PASS mandatory external observation missing invalid diagnostic
+PASS mandatory external observation missing zero diagnostic
+FAIL second hash observes path mutation after hit: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash observes path mutation after load-zero: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash observes path mutation after validation-zero: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash observes path mutation after validation-negative: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c__DisplayClass0_23.<<Main>$>b__107(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 216
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash occurs after successful LastID store not before: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_43(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 222
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL lookup0 still reaches second hash failure instead of early return: System.Exception: expected InvalidOperationException
+   at Program.<<Main>$>g__Throws|0_1[T](Action action) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 10
+   at Program.<>c.<<Main>$>b__0_44(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 226
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+FAIL second hash failure retains published first LastID and callback effect: System.Exception: expected InvalidOperationException
+   at Program.<<Main>$>g__Throws|0_1[T](Action action) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 10
+   at Program.<>c.<<Main>$>b__0_45(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 230
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS dispatch returns raw nonzero int unchanged 1
+PASS dispatch returns raw nonzero int unchanged -1
+PASS dispatch returns raw nonzero int unchanged -2147483648
+PASS dispatch returns raw nonzero int unchanged 2147483647
+PASS dispatch returns raw nonzero int unchanged -2023406815
+PASS dispatch zero logs exact captured hash pointers and returns saved zero
+FAIL dispatch zero diagnostic keeps second hash despite dispatch path mutation: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_47(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 245
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS dispatch exception retains LastID and prevents zero diagnostic
+PASS zero diagnostic exception retains LastID and dispatch prefix
+PASS hash empty input uses one condition observation and source xor seed
+PASS hash raw null address is an observed byte address without null guard
+PASS hash condition and body are distinct mutable observations
+PASS hash body zero contributes zero but does not terminate loop
+PASS hash zero condition never reads body even if second byte observation nonzero
+PASS hash independent oracle agrees all 255 nonzero single bytes
+PASS hash signed high bytes fixed source vectors
+PASS hash ASCII case slash normalization only and exact fixed values
+PASS hash stops at first NUL without reading unknown suffix
+PASS hash no source 259 byte cap length 259
+PASS hash no source 259 byte cap length 260
+PASS hash no source 259 byte cap length 1024
+PASS hash no source 259 byte cap length 4096
+PASS hash arbitrary precision oracle randomized stable byte corpus
+PASS hash NEW budget zero allows empty input
+PASS hash NEW budget exhaustion reads condition before rejecting body
+PASS hash NEW budget zero nonempty still observes exactly one condition
+PASS hash NEW exhausted budget gives reached condition provider failure priority
+PASS hash NEW budget is per hash not shared across bridge passes or calls
+FAIL hash NEW second pass budget failure retains first LastID: System.Exception: expected New_PlayerScriptHashBudgetExceededException
+   at Program.<<Main>$>g__Throws|0_1[T](Action action) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 10
+   at Program.<>c.<<Main>$>b__0_65(Fixture f) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 331
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-script-bridge-candidate/source/tests/GsPlayerScriptBridge/Program.cs:line 12
+PASS hash reached body provider exception occurs after condition prefix
+PASS hash NEW address overflow is explicit without wrapped address read
+PASS mandatory bridge memory calls and adapter reject null
+PASS composition shares actual task configuration BusinessMemory segment owners
+PASS timerA0 first zero stores full64 without any bridge access
+PASS timerA0 threshold equality does not access script resources
+PASS timerA0 normal bridge zero still stores supplied full64 T
+PASS timerA0 negative bridge return is ignored before full64 stamp
+PASS timerA0 diagnostic failure retains LastID but prevents wrapper stamp
+PASS timerA0 dispatch exception retains script side effect without stamp
+PASS timerA0 normal dispatch stamp mutation is overwritten by captured T
+PASS timerA0 failed postbridge stamp retains completed dispatch and LastID
+PASS timerA0 signed wrapping elapsed still enters real bridge
+PASS timerA8 first zero stores full64 without any bridge access
+PASS timerA8 threshold equality does not access script resources
+PASS timerA8 normal bridge zero still stores supplied full64 T
+PASS timerA8 negative bridge return is ignored before full64 stamp
+PASS timerA8 diagnostic failure retains LastID but prevents wrapper stamp
+PASS timerA8 dispatch exception retains script side effect without stamp
+PASS timerA8 normal dispatch stamp mutation is overwritten by captured T
+PASS timerA8 failed postbridge stamp retains completed dispatch and LastID
+PASS timerA8 signed wrapping elapsed still enters real bridge
+PASS real WorkA outer byte zero reaches neither timer nor bridge
+PASS real WorkA dword zero skips first bridge but runs second
+PASS real WorkA normal bridge zero continues both exact source timers
+PASS real WorkA first bridge exception retains LastID and prevents later timer
+PASS real WorkA first zero diagnostic exception prevents later timer
+PASS real WorkA second bridge failure preserves first full64 timer stamp
+PASS real WorkA does not recheck outer byte or dword after first bridge
+PASS real timers each reread GF and Lua objects after prior dispatch
+PASS real Lifetime normal bridge zero reaches actual checker
+PASS real Lifetime exception prevents second timer WorkB and checker
+PASS real Lifetime original flag10 outer gate occurs after both timers
+PASS real Lifetime bridge link mutation reaches mandatory offline outer boundary
+PASS real Lifetime later date provider remains mandatory after script bridge
+RESULT 109 passed, 11 failed

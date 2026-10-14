@@ -1,0 +1,107 @@
+PASS 38 pins; 3 complete FDE windows / 658 ELF bytes; 7 literals / 225 bytes; 9 official main blobs; exact mate and explicitly rejected lossy standin preview; three input identities. No original/VM/SDK execution.
+{
+  "reportSha256": "cf06fa4d025918466eef0634430d06bc0513ab7699901460a7f355697b0f654d",
+  "pinsSha256": "3c10183f72116e055ad913bfae4f05d9a8bacd16efb64ded68287197668080c2",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "name": "bridge_4b1c86",
+      "start": "0x4b1c86",
+      "endExclusive": "0x4b1dad",
+      "bytes": 295,
+      "instructionCount": 81,
+      "machineBytesSha256": "0acf298aa053512d1192e919d437f9086c154b2aeff0f11785700bf6c0f3e763"
+    },
+    {
+      "name": "lookup_6f648c",
+      "start": "0x6f648c",
+      "endExclusive": "0x6f654b",
+      "bytes": 191,
+      "instructionCount": 57,
+      "machineBytesSha256": "c1e46ccfa0a0566398658d6a9973565c65c68fbe3a5f158c1a4a6a43865f0556"
+    },
+    {
+      "name": "path_hash_f5680b",
+      "start": "0xf5680b",
+      "endExclusive": "0xf568b7",
+      "bytes": 172,
+      "instructionCount": 54,
+      "machineBytesSha256": "83133aebd124986af9543a6f5900bd562ccb7e6072056c2ea3bf1f5036b3d8bf"
+    }
+  ],
+  "literalStrings": [
+    {
+      "address": "0x135de3f",
+      "endExclusive": "0x135de46",
+      "fileOffset": 16113215,
+      "bytes": 7,
+      "hex": "286e756c6c2900",
+      "ascii": "(null)",
+      "sha256": "d95f1f34940146cc9423fe21df0befdaa58ecb3be841de0fd1ae06820284e44d"
+    },
+    {
+      "address": "0x135dfb0",
+      "endExclusive": "0x135dff3",
+      "fileOffset": 16113584,
+      "bytes": 67,
+      "hex": "2a2a2a2a746167474c4f42414c5f46554e4354494f4e533a3a45786563757465536372697074333a5b25735d5b25735d206e6f20737263206f626a6563742a2a2a2a00",
+      "ascii": "****tagGLOBAL_FUNCTIONS::ExecuteScript3:[%s][%s] no src object****",
+      "sha256": "a1088a6c79eaf0ca8e555eb13445afe551340bf3cd8b417923d62d72fb10ee2c"
+    },
+    {
+      "address": "0x135dff8",
+      "endExclusive": "0x135e043",
+      "fileOffset": 16113656,
+      "bytes": 75,
+      "hex": "2a2a2a2a746167474c4f42414c5f46554e4354494f4e533a3a45786563757465536372697074333a43616e6e6f742066696e64207363726970745b25755d5b25735d5b25735d2a2a2a2a00",
+      "ascii": "****tagGLOBAL_FUNCTIONS::ExecuteScript3:Cannot find script[%u][%s][%s]****",
+      "sha256": "62d799e23e99a70febbd6923b0f3537f76b543fbded6717630a1c6ea1923a92d"
+    },
+    {
+      "address": "0x1363ca2",
+      "endExclusive": "0x1363cad",
+      "fileOffset": 16137378,
+      "bytes": 11,
+      "hex": "55706461746554696d6500",
+      "ascii": "UpdateTime",
+      "sha256": "69c691886dc3b73db8ea35ab4508f2477145a1ff564e9679a56e73cb71ae8bab"
+    },
+    {
+      "address": "0x1363cad",
+      "endExclusive": "0x1363ccb",
+      "fileOffset": 16137389,
+      "bytes": 30,
+      "hex": "5c7363726970745c6974656d5c7374616e64696e5f646f6c6c2e6c756100",
+      "ascii": "\\script\\item\\standin_doll.lua",
+      "sha256": "e8b60cd0716a3ba8623bddb0ce7cf9c26ff11ae210f6494c2e3bfca1962b8fcb"
+    },
+    {
+      "address": "0x1363ccb",
+      "endExclusive": "0x1363cd6",
+      "fileOffset": 16137419,
+      "bytes": 11,
+      "hex": "5570646174654c6f766500",
+      "ascii": "UpdateLove",
+      "sha256": "d31830fbdc58a36b8186d068e93ab82982b88d0d401f4af7ed5e4d9d134f3dba"
+    },
+    {
+      "address": "0x1363c7c",
+      "endExclusive": "0x1363c94",
+      "fileOffset": 16137340,
+      "bytes": 24,
+      "hex": "5c7363726970745c676c6f62616c5c6d6174652e6c756100",
+      "ascii": "\\script\\global\\mate.lua",
+      "sha256": "f5c77a52057e263d158cacc8cb322de935a7d7bc3d9c3a03fe678efc3977d4bc"
+    }
+  ],
+  "asmRanges": 3,
+  "asmBytes": 658,
+  "literalCount": 7,
+  "literalBytes": 225,
+  "completeFunctionBytes": 658,
+  "originalGsExecuted": false,
+  "scriptsExecuted": false,
+  "downstreamBodiesRecovered": false,
+  "dependencyFiles": 52,
+  "officialReadbackVerified": true
+}
