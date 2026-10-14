@@ -1,0 +1,268 @@
+{
+  "schema": "critical-packet-contract-evidence-v1",
+  "sealed_utc": "2026-10-14T12:58:00Z",
+  "validation_time_window_utc": "2026-10-14T12:35:31Z..2026-10-14T12:36:18Z",
+  "sdk": {
+    "version": "8.0.425",
+    "path": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+    "source": "successful run SDK first-use banner, no new SDK invocation for this seal"
+  },
+  "commands": [
+    {
+      "cwd": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation",
+      "command": "DOTNET_CLI_TELEMETRY_OPTOUT=1 /tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet run --project tests/MobileCriticalPacketContracts/MobileCriticalPacketContracts.csproj -c Debug --disable-build-servers",
+      "result": "Exit 1 before build: default /home/agent/.dotnet was read-only. No persisted raw log; tool output observed."
+    },
+    {
+      "cwd": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation",
+      "command": "DOTNET_CLI_HOME=/tmp/critical-packet-dotnet-home DOTNET_CLI_TELEMETRY_OPTOUT=1 /tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet run --project tests/MobileCriticalPacketContracts/MobileCriticalPacketContracts.csproj -c Debug --disable-build-servers",
+      "result": "Exit 0; PASS 1368 checks. SDK first-run banner reported 8.0.425. Output was tool-returned, not redirected to a log."
+    },
+    {
+      "cwd": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation",
+      "command": "set -o pipefail; export DOTNET_CLI_HOME=/tmp/critical-packet-dotnet-home DOTNET_CLI_TELEMETRY_OPTOUT=1; D=/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet; \"$D\" run --project tests/MobileCriticalPacketContracts/MobileCriticalPacketContracts.csproj -c Release --disable-build-servers | tee ../release-result.json; \"$D\" run --project tests/MobileCriticalPacketContracts/MobileCriticalPacketContracts.csproj -c Debug --no-build --no-restore | tee ../debug-result.json; \"$D\" build-server shutdown",
+      "result": "Both test invocations reported PASS 1368 checks; final shell exit 0; MSBuild and compiler servers reported successful shutdown. tee preserved each invocation stdout in named result JSON. Stderr/full compiler diagnostic logs were not separately preserved."
+    },
+    {
+      "cwd": "/workspace/scratch/82170c2f696a",
+      "command": "python3 critical-packet-contracts-candidate/overlay/tests/MobileCriticalPacketContracts/source_oracle.py repeated-profile-validation/source/docs/mobile-movement-protocol-20261014/fixtures/source-fixtures.json | tee critical-packet-contracts-candidate/python-result.json",
+      "result": "PASS 8 source oracles / 5 implemented directions."
+    }
+  ],
+  "direct_inputs": [
+    {
+      "repo_path": "shared/MobileWorldProtocol/Common.cs",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/Common.cs",
+      "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+      "bytes": 8421
+    },
+    {
+      "repo_path": "shared/MobileWorldProtocol/MobileMovementCodec.cs",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/MobileMovementCodec.cs",
+      "sha256": "565dfda1d44c72479b4b5693ccb3d9f103b6c9e940c7f8427dbcc7eddaf333b2",
+      "bytes": 4748
+    },
+    {
+      "repo_path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/MobileWorldCodec.cs",
+      "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281",
+      "bytes": 11489
+    },
+    {
+      "repo_path": "shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "sha256": "b7df7411aece1f654075b978234c5956ed4fa6a21f82efef60806611087238cd",
+      "bytes": 260
+    },
+    {
+      "repo_path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/NestedWorldCodec.cs",
+      "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6",
+      "bytes": 51563
+    },
+    {
+      "repo_path": "shared/MobileWorldProtocol/WorldModels.cs",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/WorldModels.cs",
+      "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04",
+      "bytes": 14978
+    },
+    {
+      "repo_path": "tests/MobileCriticalPacketContracts/Program.cs",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/Program.cs",
+      "sha256": "a54c9714e4f71e04ed89f95ebf3fd86f54b371b84c7a3c8b878e9cc16d37d05f",
+      "bytes": 7840
+    },
+    {
+      "repo_path": "tests/MobileCriticalPacketContracts/MobileCriticalPacketContracts.csproj",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/MobileCriticalPacketContracts.csproj",
+      "sha256": "45209f24db75da4500416e33ab9eada436e33ea1a6d4e679705fa6e5e2dac9c3",
+      "bytes": 522
+    },
+    {
+      "repo_path": "NuGet.Config",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    }
+  ],
+  "generated_compile_sources": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/obj/Debug/net8.0/MobileWorldProtocol.AssemblyInfo.cs",
+      "sha256": "13d54620cdf940cec2cba6b6ca0f37718d09d311ed19ddbf4ce1f690c23b404f",
+      "bytes": 968
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/obj/Debug/net8.0/MobileWorldProtocol.GlobalUsings.g.cs",
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "bytes": 287
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/obj/Release/net8.0/MobileWorldProtocol.AssemblyInfo.cs",
+      "sha256": "e52d3764c2cbb857819fb6a76d55d5dc99449f2c798858cd21dbb834a9ecada0",
+      "bytes": 970
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/shared/MobileWorldProtocol/obj/Release/net8.0/MobileWorldProtocol.GlobalUsings.g.cs",
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "bytes": 287
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/obj/Debug/net8.0/MobileCriticalPacketContracts.AssemblyInfo.cs",
+      "sha256": "d1703fc3cf1a3a19bd5b9a247bc8d84924bd6e3b20b3bc0fcf7f35a34a9de998",
+      "bytes": 998
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/obj/Debug/net8.0/MobileCriticalPacketContracts.GlobalUsings.g.cs",
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "bytes": 287
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "bytes": 197
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/obj/Release/net8.0/MobileCriticalPacketContracts.AssemblyInfo.cs",
+      "sha256": "d3e2752268756118f5586708c368be8df55d6d34b8e60c86ce3b9f6f43995c3a",
+      "bytes": 1000
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/obj/Release/net8.0/MobileCriticalPacketContracts.GlobalUsings.g.cs",
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "bytes": 287
+    }
+  ],
+  "executed_outputs": [
+    {
+      "configuration": "Debug",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Debug/net8.0/MobileCriticalPacketContracts",
+      "sha256": "b64a84967b213e4e3043d262c9431a1cd3abb94125d707480de88a0b76116550",
+      "bytes": 72568
+    },
+    {
+      "configuration": "Debug",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Debug/net8.0/MobileCriticalPacketContracts.dll",
+      "sha256": "9989771ab92b597cd69bcebfc8239a2ac2ec2685eab638071270e0bbfcfc5c61",
+      "bytes": 24576
+    },
+    {
+      "configuration": "Debug",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "sha256": "2da832e9facfd5a16f81a2ea0eecfa4dd93b8cb5db972c771567f33501dab39d",
+      "bytes": 137216
+    },
+    {
+      "configuration": "Debug",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Debug/net8.0/MobileCriticalPacketContracts.deps.json",
+      "sha256": "50421cded911768f14b11690f7d3514ed12c5a991246f5d98329e3499899cd86",
+      "bytes": 854
+    },
+    {
+      "configuration": "Debug",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Debug/net8.0/MobileCriticalPacketContracts.runtimeconfig.json",
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+      "bytes": 257
+    },
+    {
+      "configuration": "Release",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Release/net8.0/MobileCriticalPacketContracts",
+      "sha256": "b64a84967b213e4e3043d262c9431a1cd3abb94125d707480de88a0b76116550",
+      "bytes": 72568
+    },
+    {
+      "configuration": "Release",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Release/net8.0/MobileCriticalPacketContracts.dll",
+      "sha256": "b341f45632ba5701125a16ec02f4193a9767144079e55d571636cd39b5775590",
+      "bytes": 24064
+    },
+    {
+      "configuration": "Release",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "sha256": "aec2f3435faa6cab29a9d9406fb69c0cd72741e84e8157f57ccaf2d92ea49b36",
+      "bytes": 130560
+    },
+    {
+      "configuration": "Release",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Release/net8.0/MobileCriticalPacketContracts.deps.json",
+      "sha256": "50421cded911768f14b11690f7d3514ed12c5a991246f5d98329e3499899cd86",
+      "bytes": 854
+    },
+    {
+      "configuration": "Release",
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/validation/tests/MobileCriticalPacketContracts/bin/Release/net8.0/MobileCriticalPacketContracts.runtimeconfig.json",
+      "sha256": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df",
+      "bytes": 328
+    }
+  ],
+  "preserved_stdout": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/debug-result.json",
+      "sha256": "20ab1ce547e29de949e89c76c3c73a228227fa6f8ce0eaf0046a8dd36ee78d89",
+      "bytes": 141
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/release-result.json",
+      "sha256": "20ab1ce547e29de949e89c76c3c73a228227fa6f8ce0eaf0046a8dd36ee78d89",
+      "bytes": 141
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/python-result.json",
+      "sha256": "b355daae3da2c67e56280bb9ae59a0592a3899ce96ae5a7c670d9ea01a78d302",
+      "bytes": 259
+    }
+  ],
+  "published_stdout": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/overlay/docs/mobile-critical-packet-contracts-20261014/debug-result.json",
+      "sha256": "20ab1ce547e29de949e89c76c3c73a228227fa6f8ce0eaf0046a8dd36ee78d89",
+      "bytes": 141
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/overlay/docs/mobile-critical-packet-contracts-20261014/release-result.json",
+      "sha256": "20ab1ce547e29de949e89c76c3c73a228227fa6f8ce0eaf0046a8dd36ee78d89",
+      "bytes": 141
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/overlay/docs/mobile-critical-packet-contracts-20261014/python-result.json",
+      "sha256": "b355daae3da2c67e56280bb9ae59a0592a3899ce96ae5a7c670d9ea01a78d302",
+      "bytes": 259
+    }
+  ],
+  "python": {
+    "script": {
+      "path": "/workspace/scratch/82170c2f696a/critical-packet-contracts-candidate/overlay/tests/MobileCriticalPacketContracts/source_oracle.py",
+      "sha256": "ba194b89e566dd11b0093721b7dc3229f071be7b79ca0b23cd22a958eed4608d",
+      "bytes": 1504
+    },
+    "input_fixture": {
+      "path": "/workspace/scratch/82170c2f696a/repeated-profile-validation/source/docs/mobile-movement-protocol-20261014/fixtures/source-fixtures.json",
+      "sha256": "68a5bea8d890612227769f95a36a1070003c89f7fcc8150921f3712eb1b2c5c3",
+      "bytes": 9637
+    },
+    "fixture_repo_path": "docs/mobile-movement-protocol-20261014/fixtures/source-fixtures.json",
+    "source_ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "limit": "Independent struct.pack little-endian synthetic bytes compared with existing source-order synthetic fixtures. This does not execute original mobile code or production dispatch. 47 S2C and both 48 directions remain unsupported source-only oracles."
+  },
+  "limitations": [
+    "This seal was prepared after the run from retained files and exact tool command history; hashes are current retained artifacts, not hashes recorded before execution.",
+    "No raw full compiler logs or binlogs were preserved. Result JSON files are original tee stdout, not recreated logs.",
+    "source_oracle.py was created after the isolated C# test directory copy and was not a C# compile input.",
+    "No SDK rerun, source changes, dependency changes, or production codec changes occurred during sealing.",
+    "C# run is a standalone pure-codec test, not a game host/network/renderer acceptance test."
+  ]
+}
