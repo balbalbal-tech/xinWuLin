@@ -54,11 +54,22 @@ public sealed class ConnectionKeepalive
     public bool Handle(Packet packet, long now, long connection, long authentication)
     {
         if (packet.Opcode is not (Op.Pong or Op.Result)) return false;
-        if (!TryDecode(packet, out var result)) return packet.Opcode == Op.Pong;
+        if (!TryDecodeResult(packet, out var result)) return packet.Opcode == Op.Pong;
+        return HandleDecoded(packet.Opcode, result, now, connection, authentication);
+    }
+    // Caller owns JSON decoding and strict wire-envelope validation. The mobile
+    // facade uses this seam so Ping has one parser and one correlation owner.
+    // The legacy Packet wrapper above retains its exact envelope/consume rules.
+    public bool HandleDecoded(ushort opcode, ActionResult result, long now, long connection, long authentication)
+    {
+        if (opcode is not (Op.Pong or Op.Result)) return false;
+        if (result.Version != 1 || result.RequestOpcode != Op.Ping || result.RequestId is not { Length: 32 } ||
+            result.Error is null || result.Error.Length > 128 || result.Message is null || result.Message.Length > 512)
+            return opcode == Op.Pong;
         bool current = _bound && _connection == connection && _authentication == authentication &&
             Pending is { } pending && result.RequestId == pending.RequestId && result.RequestOpcode == Op.Ping;
-        if (!current) return packet.Opcode == Op.Pong;
-        if (packet.Opcode == Op.Result && result.Success) return false;
+        if (!current) return opcode == Op.Pong;
+        if (opcode == Op.Result && result.Success) return false;
         if (!result.Success)
         {
             Failure = result.Error switch
@@ -76,7 +87,10 @@ public sealed class ConnectionKeepalive
         _nextPing = Math.Max(now, _started + IntervalMs);
         return true;
     }
-    private static bool TryDecode(Packet packet, out ActionResult result)
+    // Decode once, including duplicate/unknown-property rejection. All ActionResult
+    // control messages share this envelope; the Ping-specific checks stay in the
+    // typed handler, preserving legacy acceptance without a second parse.
+    public static bool TryDecodeResult(Packet packet, out ActionResult result)
     {
         result = null!;
         if (packet.Payload.Length > 2048) return false;
@@ -89,11 +103,11 @@ public sealed class ConnectionKeepalive
             foreach (var field in root.EnumerateObject())
                 if (field.Name is not ("version" or "requestId" or "requestOpcode" or "success" or "error" or "message") || !keys.Add(field.Name)) return false;
             if (keys.Count != 6 || !root.GetProperty("version").TryGetInt32(out int version) || version != 1 ||
-                !root.GetProperty("requestOpcode").TryGetUInt16(out ushort opcode) || opcode != Op.Ping ||
+                !root.GetProperty("requestOpcode").TryGetUInt16(out ushort opcode) ||
                 root.GetProperty("requestId").ValueKind != JsonValueKind.String || root.GetProperty("error").ValueKind != JsonValueKind.String ||
                 root.GetProperty("message").ValueKind != JsonValueKind.String || root.GetProperty("success").ValueKind is not (JsonValueKind.True or JsonValueKind.False)) return false;
             string id = root.GetProperty("requestId").GetString()!, error = root.GetProperty("error").GetString()!, message = root.GetProperty("message").GetString()!;
-            if (id.Length != 32 || error.Length > 128 || message.Length > 512) return false;
+            if (id.Length > 64 || error.Length > 128 || message.Length > 512) return false;
             result = new() { RequestId = id, RequestOpcode = opcode, Success = root.GetProperty("success").GetBoolean(), Error = error, Message = message };
             return true;
         }

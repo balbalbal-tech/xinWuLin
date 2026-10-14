@@ -43,6 +43,7 @@ public partial class BusinessMain
     }
     private void SendOrdinaryCrafting(ushort op)
     {
+        if (!LegacyGameplayEnabled) return;
         if (!CraftingOwner || _pendingOrdinaryCrafting is not null || _pending.Count >= 32) return;
         if (!_connection.Connected) { ConnectionLost(); return; }
         if (op != OrdinaryCraftingOp.StateRequest && (!CraftingFresh || _ordinaryCraftingState is null)) return;
@@ -84,6 +85,7 @@ public partial class BusinessMain
     }
     private void ProcessOrdinaryCrafting()
     {
+        if (!LegacyGameplayEnabled) return;
         if (!CraftingOwner) return;
         if (_craftingUnavailable) { RefreshOrdinaryCrafting(); return; }
         ulong now = Time.GetTicksMsec();

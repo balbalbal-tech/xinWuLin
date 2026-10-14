@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Collections.ObjectModel;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
 using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
@@ -6,170 +7,317 @@ using LegacyPacket = Jianxia2.Shared.Packet;
 
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
-public enum MobileBootstrapPhase { Disconnected,Connected,Authenticated,Selecting,Loading,AwaitingEnter,InMap,Leaving,Failed }
+public enum MobileBootstrapPhase { Disconnected, Connected, Authenticated, Selecting, Loading, AwaitingEnter, InMap, Leaving, Failed }
 
-/// <summary>Production, Godot-free owner for the explicit NEW decompressed
-/// mobile-bootstrap profile. Its profile never changes on a live connection.
-/// It does not simulate map rendering, authentication, a Host or source GS.</summary>
+/// <summary>Already decoded and correlated by the facade. Never replay through a legacy Packet handler.</summary>
+public sealed record MobileControlReply(ushort Opcode, ushort RequestOpcode, Versioned Value)
+{
+    public string RequestId => Value.RequestId;
+}
+
+/// <summary>Production, Godot-free sole socket/control/world owner for the explicit
+/// NEW decompressed mobile profile. The renderer profile is immutable for its lifetime.</summary>
 public sealed class MobileBootstrapClient : IDisposable
 {
-    public const string ExpectedRuntimeMode="gs-business-lua55-mobile-decompressed-bootstrap-v1";
-    public GameConnection Connection { get; }=new();
-    public MobileBootstrapPhase Phase { get; private set; }=MobileBootstrapPhase.Disconnected;
-    public string Failure { get; private set; }="";
+    public const string ExpectedRuntimeMode = "gs-business-lua55-mobile-decompressed-bootstrap-v1";
+    public Guid InstanceId { get; } = Guid.NewGuid();
+    public bool RequireGodotPresentation { get; }
+    public long ConnectionGeneration { get; private set; }
+    public long AuthenticationGeneration { get; private set; }
+    // Diagnostics only in UI mode: external callers must not drain or write it.
+    public GameConnection Connection { get; } = new();
+    public MobileBootstrapPhase Phase { get; private set; } = MobileBootstrapPhase.Disconnected;
+    public string Failure { get; private set; } = "";
     public long ScopeEpoch { get; private set; }
     public PlayerLoadMap? LoadingMap { get; private set; }
     public PlayerEnterMap? EnteredMap { get; private set; }
-    public ObjGuid HeroGuid=>EnteredMap?.HeroGuid??default;
-    public IReadOnlyDictionary<ObjGuid,CreateObjectMessage> Objects=>_objects;
-    public readonly ConcurrentQueue<LegacyPacket> ControlReplies=new();
-    public IReadOnlyList<ushort> ObservedOpcodes=>_observed;
+    public ObjGuid HeroGuid => EnteredMap?.HeroGuid ?? default;
+    // Legacy headless inspection surface. Renderers consume immutable Presentation only.
+    public IReadOnlyDictionary<ObjGuid, CreateObjectMessage> Objects => _objects;
+    public readonly ConcurrentQueue<MobileControlReply> ControlReplies = new();
+    public IReadOnlyList<ushort> ObservedOpcodes => _observed;
+    public MobileBootstrapSnapshot Presentation { get; private set; } = MobileBootstrapSnapshot.Empty;
     public long CreateCount { get; private set; }
     public long RemoveCount { get; private set; }
     public long LoadCount { get; private set; }
-    private readonly Dictionary<ObjGuid,CreateObjectMessage> _objects=[];
-    private readonly Dictionary<string,ushort> _pending=[];
-    private readonly List<ushort> _observed=[];
+    public long ControlDecodeCount { get; private set; }
+    public long KeepaliveSentCount => _keepalive.SentCount;
+    public long KeepaliveAckCount => _keepalive.AckCount;
+    public int KeepaliveAttempts => _keepalive.Attempts;
+    public string? KeepalivePendingRequestId => _keepalive.Pending?.RequestId;
+    private readonly Dictionary<ObjGuid, CreateObjectMessage> _objects = [];
+    private readonly Dictionary<string, ushort> _pending = [];
+    private readonly List<ushort> _observed = [];
+    private readonly Dictionary<ObjGuid, MobileNpcPresentation> _npcs = [];
+    private readonly ConnectionKeepalive _keepalive = new();
+    private readonly Func<long> _milliseconds;
     private uint _selectingCharacter;
     private bool _selectionAccepted;
-    public async Task<bool> ConnectAsync(string host,int port)
+
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null)
+    { RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+
+    public async Task<bool> ConnectAsync(string host, int port)
     {
-        RetireScope();_pending.Clear();ClearControlReplies();Failure="";
-        bool result=await Connection.ConnectAsync(host,port);
-        Phase=result?MobileBootstrapPhase.Connected:MobileBootstrapPhase.Disconnected;return result;
+        RetireScope(); _pending.Clear(); ClearControlReplies(); Failure = "";
+        long generation = ++ConnectionGeneration; AuthenticationGeneration++;
+        bool result = await Connection.ConnectAsync(host, port);
+        if (generation != ConnectionGeneration) return false;
+        Phase = result ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Disconnected;
+        DriveKeepalive();
+        return result;
     }
-    public string SendControl(ushort opcode,Versioned value)
+
+    public string SendControl(ushort opcode, Versioned value)
     {
-        if(!Connection.Connected||Phase==MobileBootstrapPhase.Failed)throw new InvalidOperationException("mobile_client_not_connected");
-        if(!ControlInboundRequest(opcode))throw new InvalidOperationException("mobile_client_profile_forbids_request");
-        if(_pending.Count>=32)throw new InvalidOperationException("mobile_client_pending_capacity");
-        string id=value.RequestId.Length==0?Guid.NewGuid().ToString("N"):value.RequestId;
-        if(!_pending.TryAdd(id,opcode))throw new InvalidOperationException("mobile_client_duplicate_pending_id");
-        if(opcode==Op.CharacterSelect)
+        if (!Connection.Connected || Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
+            throw new InvalidOperationException("mobile_client_not_connected");
+        if (!ControlInboundRequest(opcode) || (RequireGodotPresentation && opcode == Op.Ping))
+            throw new InvalidOperationException("mobile_client_profile_forbids_request");
+        if (_pending.Count >= 32 && opcode is not (Op.CharacterLeave or Op.Logout)) throw new InvalidOperationException("mobile_client_pending_capacity");
+        if (value is null || value.Version != 1 || !ValidRequestId(value.RequestId))
+            throw new InvalidOperationException("mobile_control_metadata_invalid");
+        if (RequireGodotPresentation && !AdmitPresentationControl(opcode, value))
+            throw new InvalidOperationException("mobile_client_control_phase_or_shape");
+        string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
+        if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
+        if (opcode == Op.CharacterSelect)
         {
-            if(value is not CharacterSelectRequest select||Phase!=MobileBootstrapPhase.Authenticated)
-            {_pending.Remove(id);throw new InvalidOperationException("mobile_client_selection_phase");}
-            RetireScope();_selectingCharacter=select.CharacterId;_selectionAccepted=false;Phase=MobileBootstrapPhase.Selecting;
+            if (value is not CharacterSelectRequest select || Phase != MobileBootstrapPhase.Authenticated)
+            { _pending.Remove(id); throw new InvalidOperationException("mobile_client_selection_phase"); }
+            RetireScope(); _selectingCharacter = select.CharacterId; Phase = MobileBootstrapPhase.Selecting;
         }
-        else if(opcode is Op.CharacterLeave or Op.Logout)
-        {RetireScope();Phase=MobileBootstrapPhase.Leaving;}
-        _=Connection.SendAsync(opcode,value with{RequestId=id});return id;
+        else if (opcode is Op.CharacterLeave or Op.Logout)
+        {
+            RetireScope(); RetireOtherControls(id); Phase = MobileBootstrapPhase.Leaving;
+            if (opcode == Op.Logout) AuthenticationGeneration++;
+        }
+        _ = Connection.SendAsync(opcode, value with { RequestId = id });
+        return id;
     }
+
     public void Pump()
     {
-        if(Connection.Notices.TryDequeue(out _))
-        {RetireScope();_pending.Clear();ClearControlReplies();Phase=MobileBootstrapPhase.Disconnected;return;}
-        while(Phase!=MobileBootstrapPhase.Failed&&Connection.Incoming.TryDequeue(out var packet))
+        if (Phase == MobileBootstrapPhase.Failed) return;
+        if (Connection.Notices.TryDequeue(out _)) { Disconnect(); return; }
+        // Deadline is checked before accepting queued Pongs. Ordinary traffic and
+        // a late scheduler cannot revive an expired owner or extend its deadline.
+        DriveKeepalive();
+        while (Phase != MobileBootstrapPhase.Failed && Connection.Incoming.TryDequeue(out var packet))
         {
-            if(_observed.Count==4096)_observed.RemoveAt(0);_observed.Add(packet.Opcode);
+            if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
             try
             {
-                if(ControlOutboundReply(packet.Opcode)){HandleControl(packet);continue;}
-                if(Phase==MobileBootstrapPhase.Leaving)continue; // Locally retired scope, no resurrection.
-                HandleWorld(new(packet.Opcode,packet.Payload));
+                if (ControlOutboundReply(packet.Opcode)) { HandleControl(packet); continue; }
+                // Known mobile events may already be queued when the local scope
+                // retires. Ignore only that finite set; a legacy/unknown opcode
+                // remains a profile violation even while leave is in flight.
+                if (Phase == MobileBootstrapPhase.Leaving && packet.Opcode is 42 or 43 or 44 or 82 or 83) continue;
+                HandleWorld(new(packet.Opcode, packet.Payload));
             }
-            catch(Exception e)when(e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
-            {Fail(e is ProtocolException?"mobile_world_invalid_payload":e.Message);}
+            catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
+            { Fail(e is ProtocolException ? "mobile_world_invalid_payload" : e.Message); }
         }
     }
-    private static T ReadControl<T>(LegacyPacket packet) where T:Versioned
+
+    private void DriveKeepalive()
     {
-        var value=packet.Json<T>();
-        // Nullable annotations do not validate JSON. Reject malformed envelope
-        // metadata before dictionary lookup or any field dereference.
-        if(value.Version!=1||value.RequestId is null||value.RequestId.Length>64||
-            value.RequestId.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c is not('_' or '-' or '.')))
-            throw new InvalidDataException("mobile_control_metadata_invalid");
+        if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
+        var request = _keepalive.Update(_milliseconds(), ConnectionGeneration, AuthenticationGeneration, Connection.Connected);
+        if (_keepalive.Failure.Length != 0) { Fail(_keepalive.Failure); return; }
+        // Separate from ordinary pending capacity. This permits exactly one
+        // identical-ID retry without weakening SendControl's duplicate guard.
+        if (request is not null) _ = Connection.SendAsync(Op.Ping, request);
+    }
+
+    private T ReadControl<T>(LegacyPacket packet) where T : Versioned
+    {
+        ControlDecodeCount++;
+        var value = packet.Json<T>();
+        if (value.Version != 1 || !ValidRequestId(value.RequestId)) throw new InvalidDataException("mobile_control_metadata_invalid");
         return value;
+    }
+    private static bool ValidRequestId(string? id) => id is not null && id.Length <= 64 &&
+        id.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-' or '.');
+    private bool Correlate(string id, ushort expected)
+    {
+        if (!_pending.TryGetValue(id, out ushort actual) || actual != expected) return false;
+        _pending.Remove(id); return true;
     }
     private void HandleControl(LegacyPacket packet)
     {
-        switch(packet.Opcode)
+        Versioned value; ushort requestOpcode;
+        switch (packet.Opcode)
         {
             case Op.AuthResult:
-                var auth=ReadControl<AuthResult>(packet);
-                if(!_pending.Remove(auth.RequestId,out var authOp)||authOp is not(Op.AuthLogin or Op.AuthRegister or Op.AuthResume))return;
-                if(auth.RuntimeMode!=ExpectedRuntimeMode){Fail("mobile_runtime_profile_mismatch");return;}
-                if(auth.Success){RetireScope();ClearControlReplies();Phase=MobileBootstrapPhase.Authenticated;}
-                break;
+                var auth = ReadControl<AuthResult>(packet);
+                if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
+                _pending.Remove(auth.RequestId);
+                if (auth.RuntimeMode != ExpectedRuntimeMode) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.Success)
+                {
+                    RetireScope(); _pending.Clear(); ClearControlReplies(); AuthenticationGeneration++;
+                    Phase = MobileBootstrapPhase.Authenticated;
+                }
+                value = auth; break;
             case Op.Result:
             case Op.Pong:
-                var result=ReadControl<ActionResult>(packet);
-                if(result.RequestId.Length==0&&result.Error=="session_replaced"){Fail("mobile_session_replaced");return;}
-                if(!_pending.Remove(result.RequestId,out var requestOp)||requestOp!=result.RequestOpcode)return;
-                if(requestOp==Op.CharacterSelect)
+                ControlDecodeCount++;
+                if (!ConnectionKeepalive.TryDecodeResult(packet, out var result) || !ValidRequestId(result.RequestId))
+                    throw new InvalidDataException("mobile_control_metadata_invalid");
+                if (packet.Opcode == Op.Result && result.RequestId.Length == 0 && result.Error == "session_replaced")
+                { Fail("mobile_session_replaced"); return; }
+                bool keepaliveOwned = result.RequestId == _keepalive.Pending?.RequestId && result.RequestOpcode == Op.Ping;
+                bool consumed = _keepalive.HandleDecoded(packet.Opcode, result, _milliseconds(), ConnectionGeneration, AuthenticationGeneration);
+                if (_keepalive.Failure.Length != 0) { Fail(_keepalive.Failure); return; }
+                if (keepaliveOwned || (consumed && !_pending.ContainsKey(result.RequestId))) return;
+                requestOpcode = result.RequestOpcode;
+                // Headless diagnostic Ping remains compatible. Godot UI cannot
+                // submit a second Ping owner and consumes automatic Pongs here.
+                if (packet.Opcode == Op.Pong && requestOpcode != Op.Ping) return;
+                if (!Correlate(result.RequestId, requestOpcode)) return;
+                if (requestOpcode == Op.CharacterSelect)
                 {
-                    if(Phase!=MobileBootstrapPhase.Selecting)return;
-                    _selectionAccepted=result.Success;
-                    if(!result.Success){RetireScope();Phase=MobileBootstrapPhase.Authenticated;}
+                    if (Phase != MobileBootstrapPhase.Selecting) return;
+                    _selectionAccepted = result.Success;
+                    if (!result.Success) { RetireScope(); Phase = MobileBootstrapPhase.Authenticated; }
                 }
-                if(requestOp==Op.CharacterLeave&&result.Success){RetireScope();Phase=MobileBootstrapPhase.Authenticated;}
-                if(requestOp==Op.Logout&&result.Success){RetireScope();ClearControlReplies();Phase=MobileBootstrapPhase.Connected;}
-                break;
+                if (requestOpcode is Op.CharacterLeave or Op.Logout)
+                {
+                    if (!result.Success) { Fail("mobile_lifecycle_control_failed"); return; }
+                    RetireScope(); _pending.Clear(); ClearControlReplies();
+                    Phase = requestOpcode == Op.Logout ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Authenticated;
+                }
+                value = result; break;
             case Op.CharacterListResult:
-                var list=ReadControl<CharacterListResult>(packet);if(!_pending.Remove(list.RequestId,out var listOp)||listOp!=Op.CharacterList)return;break;
+                var list = ReadControl<CharacterListResult>(packet); requestOpcode = Op.CharacterList;
+                if (!Correlate(list.RequestId, requestOpcode)) return; value = list; break;
             case AdventureOp.CreationCatalog:
-                var catalog=ReadControl<AdventureCreationCatalog>(packet);if(!_pending.Remove(catalog.RequestId,out var catOp)||catOp!=AdventureOp.CreationCatalogRequest)return;break;
+                var catalog = ReadControl<AdventureCreationCatalog>(packet); requestOpcode = AdventureOp.CreationCatalogRequest;
+                if (!Correlate(catalog.RequestId, requestOpcode)) return; value = catalog; break;
             case AdventureOp.CreateResult:
-                var created=ReadControl<AdventureCreateResult>(packet);if(!_pending.Remove(created.RequestId,out var createOp)||createOp!=AdventureOp.Create)return;break;
-            default:throw new InvalidDataException("mobile_control_opcode_unavailable");
+                var created = ReadControl<AdventureCreateResult>(packet); requestOpcode = AdventureOp.Create;
+                if (created.RequestOpcode != requestOpcode) throw new InvalidDataException("mobile_control_request_opcode_invalid");
+                if (!Correlate(created.RequestId, requestOpcode)) return; value = created; break;
+            default: throw new InvalidDataException("mobile_control_opcode_unavailable");
         }
-        if(ControlReplies.Count>=64)throw new InvalidOperationException("mobile_control_reply_capacity");
-        ControlReplies.Enqueue(packet);
+        if (ControlReplies.Count >= 64) throw new InvalidOperationException("mobile_control_reply_capacity");
+        ControlReplies.Enqueue(new(packet.Opcode, requestOpcode, value));
     }
+
     private void HandleWorld(MobilePacket packet)
     {
-        switch(packet.Opcode)
+        switch (packet.Opcode)
         {
             case 44:
-                var load=MobileWorldCodec.DecodeLoadMap(packet);
-                if(Phase!=MobileBootstrapPhase.Selecting||!_selectionAccepted||load.HeroGuid.TypeId!=11||
-                    load.HeroGuid.Uid!=_selectingCharacter||load.InstanceGuid.MapId!=25)
+                var load = MobileWorldCodec.DecodeLoadMap(packet);
+                if (Phase != MobileBootstrapPhase.Selecting || !_selectionAccepted || load.HeroGuid.TypeId != 11 ||
+                    load.HeroGuid.Uid != _selectingCharacter || load.InstanceGuid.MapId != 25)
                     throw new InvalidDataException("mobile_load_owner_or_phase");
-                LoadingMap=load;Phase=MobileBootstrapPhase.Loading;LoadCount++;return;
+                if (RequireGodotPresentation)
+                    Presentation = new(MobileBootstrapPresentation.ProjectMap(InstanceId, ConnectionGeneration, ScopeEpoch, load, _selectingCharacter), false, null, EmptyNpcs());
+                LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
-                var enter=MobileWorldCodec.DecodeEnterMap(packet);
-                if(Phase!=MobileBootstrapPhase.AwaitingEnter||LoadingMap is not{} expected||
-                    enter.HeroGuid!=expected.HeroGuid||enter.InstanceGuid!=expected.InstanceGuid)
+                var enter = MobileWorldCodec.DecodeEnterMap(packet);
+                if (Phase != MobileBootstrapPhase.AwaitingEnter || LoadingMap is not { } expected ||
+                    enter.HeroGuid != expected.HeroGuid || enter.InstanceGuid != expected.InstanceGuid)
                     throw new InvalidDataException("mobile_enter_owner_or_phase");
-                EnteredMap=enter;Phase=MobileBootstrapPhase.InMap;return;
+                if (RequireGodotPresentation)
+                {
+                    MobileBootstrapPresentation.ValidateEnter(Presentation.Map!, enter);
+                    Presentation = new(Presentation.Map, true, null, EmptyNpcs());
+                }
+                EnteredMap = enter; Phase = MobileBootstrapPhase.InMap; return;
             case 82:
-                if(Phase!=MobileBootstrapPhase.InMap||EnteredMap is null)throw new InvalidDataException("mobile_create_before_enter");
-                var obj=MobileWorldCodec.DecodeCreateObject(packet,HeroGuid);
-                if(obj.Body is PlayerCreateBody&&obj.Guid!=HeroGuid)throw new InvalidDataException("mobile_dynamic_player_membership_unsupported");
-                if(_objects.ContainsKey(obj.Guid))throw new InvalidDataException("mobile_duplicate_create");
-                if(_objects.Count>=2)throw new InvalidDataException("mobile_bootstrap_entity_capacity");
-                if(obj.Body.Locatable.InstanceGuidConsumedDiscarded!=EnteredMap.InstanceGuid)
+                if (Phase != MobileBootstrapPhase.InMap || EnteredMap is null) throw new InvalidDataException("mobile_create_before_enter");
+                var obj = MobileWorldCodec.DecodeCreateObject(packet, HeroGuid);
+                if (obj.Body is PlayerCreateBody && obj.Guid != HeroGuid) throw new InvalidDataException("mobile_dynamic_player_membership_unsupported");
+                if (_objects.ContainsKey(obj.Guid)) throw new InvalidDataException("mobile_duplicate_create");
+                if (_objects.Count >= 2) throw new InvalidDataException("mobile_bootstrap_entity_capacity");
+                if (obj.Body.Locatable.InstanceGuidConsumedDiscarded != EnteredMap.InstanceGuid)
                     throw new InvalidDataException("mobile_object_instance_scope");
-                _objects.Add(obj.Guid,obj);CreateCount++;return;
+                if (RequireGodotPresentation)
+                {
+                    if (obj.Body is HeroCreateBody)
+                        Presentation = new(Presentation.Map, true, MobileBootstrapPresentation.ProjectHero(EnteredMap, obj), Presentation.Npcs);
+                    else
+                    {
+                        _npcs.Add(obj.Guid, MobileBootstrapPresentation.ProjectNpc(EnteredMap, obj));
+                        Presentation = new(Presentation.Map, true, Presentation.Hero, CopyNpcs());
+                    }
+                }
+                _objects.Add(obj.Guid, obj); CreateCount++; return;
             case 83:
-                if(Phase!=MobileBootstrapPhase.InMap)throw new InvalidDataException("mobile_remove_outside_map");
-                var removed=MobileWorldCodec.DecodeRemoveObject(packet);
-                if(_objects.Remove(removed))RemoveCount++;return;
+                if (Phase != MobileBootstrapPhase.InMap) throw new InvalidDataException("mobile_remove_outside_map");
+                var removed = MobileWorldCodec.DecodeRemoveObject(packet);
+                if (_objects.Remove(removed))
+                {
+                    RemoveCount++; _npcs.Remove(removed);
+                    if (RequireGodotPresentation)
+                        Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs());
+                }
+                return;
             case 43:
-                var leave=MobileWorldCodec.DecodeLeaveMap(packet);
-                if(EnteredMap is null||leave.HeroGuid!=HeroGuid||leave.InstanceGuid!=EnteredMap.InstanceGuid)
+                var leave = MobileWorldCodec.DecodeLeaveMap(packet);
+                if (EnteredMap is null || leave.HeroGuid != HeroGuid || leave.InstanceGuid != EnteredMap.InstanceGuid)
                     throw new InvalidDataException("mobile_leave_scope");
-                RetireScope();Phase=MobileBootstrapPhase.Authenticated;return;
-            default:throw new InvalidDataException("mobile_profile_forbids_world_opcode");
+                RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Authenticated; return;
+            default: throw new InvalidDataException("mobile_profile_forbids_world_opcode");
         }
     }
-    // Called by a real renderer after load, or explicitly by the headless asset-
-    // ready test adapter. The captured epoch prevents an old loader callback.
+
+    // Renderer must additionally bind InstanceId, ConnectionGeneration and its own
+    // load epoch. Equal numeric ScopeEpoch on a replacement facade is insufficient.
     public bool CompleteMapLoad(long expectedScopeEpoch)
     {
-        if(Phase!=MobileBootstrapPhase.Loading||LoadingMap is null||expectedScopeEpoch!=ScopeEpoch)return false;
-        var ready=MobileWorldCodec.EncodeLoadMapFinish();Phase=MobileBootstrapPhase.AwaitingEnter;
-        _=Connection.SendPacketAsync(new(ready.Opcode,ready.Payload));return true;
+        if (Phase != MobileBootstrapPhase.Loading || LoadingMap is null || expectedScopeEpoch != ScopeEpoch) return false;
+        var ready = MobileWorldCodec.EncodeLoadMapFinish(); Phase = MobileBootstrapPhase.AwaitingEnter;
+        _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload)); return true;
+    }
+    public void FailPresentation(string reason)
+    {
+        if (!RequireGodotPresentation) throw new InvalidOperationException("mobile_presentation_not_enabled");
+        Fail(reason is { Length: > 0 and <= 128 } && reason.All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
+            ? reason : "mobile_presentation_failed");
+    }
+    public void Disconnect()
+    {
+        RetireScope(); _pending.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
+        Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
+        while (Connection.Notices.TryDequeue(out _)) { }
     }
     private void RetireScope()
-    {ScopeEpoch++;LoadingMap=null;EnteredMap=null;_objects.Clear();_selectionAccepted=false;_selectingCharacter=0;}
+    {
+        ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();
+        Presentation = MobileBootstrapSnapshot.Empty; _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
+    }
     private void Fail(string reason)
-    {Failure=reason;RetireScope();_pending.Clear();ClearControlReplies();Phase=MobileBootstrapPhase.Failed;Connection.Disconnect(false);}
-    private void ClearControlReplies(){while(ControlReplies.TryDequeue(out _)){} }
-    private static bool ControlInboundRequest(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
+    { Failure = reason; RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    private void RetireOtherControls(string keepId)
+    {
+        ushort opcode = _pending[keepId]; _pending.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();
+    }
+    private static IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> EmptyNpcs() => MobileBootstrapSnapshot.Empty.Npcs;
+    private IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> CopyNpcs() =>
+        new ReadOnlyDictionary<ObjGuid, MobileNpcPresentation>(new Dictionary<ObjGuid, MobileNpcPresentation>(_npcs));
+    private void ClearControlReplies() { while (ControlReplies.TryDequeue(out _)) { } }
+    private bool AdmitPresentationControl(ushort opcode, Versioned value) => opcode switch
+    {
+        Op.AuthLogin or Op.AuthRegister => Phase == MobileBootstrapPhase.Connected && value is AuthRequest &&
+            !_pending.Values.Any(op => op is Op.AuthLogin or Op.AuthRegister or Op.AuthResume),
+        Op.AuthResume => Phase == MobileBootstrapPhase.Connected && value is ResumeRequest &&
+            !_pending.Values.Any(op => op is Op.AuthLogin or Op.AuthRegister or Op.AuthResume),
+        Op.CharacterList or AdventureOp.CreationCatalogRequest => Phase == MobileBootstrapPhase.Authenticated && value is EmptyRequest,
+        AdventureOp.Create => Phase == MobileBootstrapPhase.Authenticated && value is AdventureCreateRequest { AppearanceId: 1011, Gender: "male" },
+        Op.CharacterSelect => Phase == MobileBootstrapPhase.Authenticated && value is CharacterSelectRequest { CharacterId: > 0 },
+        Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
+            MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap,
+        Op.Logout => value is EmptyRequest,
+        _ => false
+    };
+    private static bool ControlInboundRequest(ushort op) => op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
         Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool ControlOutboundReply(ushort op)=>op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
+    private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
         AdventureOp.CreationCatalog or AdventureOp.CreateResult;
-    public void Dispose(){RetireScope();_pending.Clear();ClearControlReplies();Connection.Dispose();Phase=MobileBootstrapPhase.Disconnected;}
+    public void Dispose() { Disconnect(); Connection.Dispose(); }
 }

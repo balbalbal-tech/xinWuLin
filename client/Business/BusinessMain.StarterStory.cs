@@ -32,6 +32,7 @@ public partial class BusinessMain
     }
     private void CloseStarterStory(bool notify = true)
     {
+        if (!LegacyGameplayEnabled) return;
         CloseQuest283();
         if (notify) CancelNpcApproach();
         if (_starterStoryView.Length > 0 || _pendingStarterStory is not null) InvalidateOrdinaryGrowthConditions();

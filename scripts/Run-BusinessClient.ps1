@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$Godot,
-    [ValidateRange(1024,65535)][int]$Port = 9001
+    [ValidateRange(1024,65535)][int]$Port = 9001,
+    [switch]$MobileBootstrap
 )
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 Require-WindowsBusiness
@@ -17,6 +18,9 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
     & $Godot --headless --path (Join-Path $Root 'client') --editor --import --quit
     if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
-    & $Godot --path (Join-Path $Root 'client') 'res://Business/Business.tscn' -- --business-port "$Port"
+    $ClientArguments = @('--path', (Join-Path $Root 'client'), 'res://Business/Business.tscn', '--', '--business-port', "$Port")
+    if ($MobileBootstrap) { $ClientArguments += @('--business-world-profile', 'mobile-decompressed-bootstrap-v1') }
+    & $Godot @ClientArguments
     if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
 } finally { Pop-Location }
+

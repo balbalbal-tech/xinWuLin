@@ -62,7 +62,7 @@ try
     clock.Advance(112);await Until(()=>host.MobileBootstrapDiagnostics.Accepted>=before.Accepted+4);
     Check(first.CreateCount==creates1&&second.CreateCount==creates2,"later_source_samples_do_not_repeat82_bootstrap");
     var leave=await Call(first,Op.CharacterLeave,new EmptyRequest());
-    Check(leave.Json<ActionResult>().Success&&first.Objects.Count==0&&second.Objects.ContainsKey(creature)&&second.RemoveCount==0&&host.MobileBootstrapDiagnostics.Receivers==1,
+    Check(((ActionResult)leave.Value).Success&&first.Objects.Count==0&&second.Objects.ContainsKey(creature)&&second.RemoveCount==0&&host.MobileBootstrapDiagnostics.Receivers==1,
         "one_receiver_leave_preserves_other_receivers_shared_creature");
     host.RetireMobileBootstrapObject();await Until(()=>second.RemoveCount==1);
     Check(!second.Objects.ContainsKey(creature)&&second.Objects.Count==1,"explicit_fixture_object_retire83_only_not_source_expiry_claim");
@@ -86,9 +86,9 @@ try
         await Select(first,id1);Check(first.CompleteMapLoad(first.ScopeEpoch),"write_fence_probe_ready");
         await queued.Task.WaitAsync(TimeSpan.FromSeconds(5));
         using var revoker=new MobileBootstrapClient();Check(await revoker.ConnectAsync("127.0.0.1",host.Port),"same_ticket_revoker_connected");
-        var resumed=(await Call(revoker,Op.AuthResume,new ResumeRequest{Token=auth1.Token})).Json<AuthResult>();
+        var resumed=(AuthResult)(await Call(revoker,Op.AuthResume,new ResumeRequest{Token=auth1.Token})).Value;
         Check(resumed.Success,"same_exact_ticket_resumed");
-        var logout=(await Call(revoker,Op.Logout,new EmptyRequest())).Json<ActionResult>();
+        var logout=(ActionResult)(await Call(revoker,Op.Logout,new EmptyRequest())).Value;
         Check(logout.Success,"same_exact_ticket_revoked_by_real_logout");
         long originalCreates=first.CreateCount;release.TrySetResult();
         await Until(()=>!first.Connection.Connected);
@@ -144,31 +144,30 @@ async Task Until(Func<bool> condition,int timeout=8000)
     }
     first.Pump();second.Pump();
 }
-async Task<Packet> Call(MobileBootstrapClient client,ushort op,Versioned request)
+async Task<MobileControlReply> Call(MobileBootstrapClient client,ushort op,Versioned request)
 {
-    string id=client.SendControl(op,request);Packet? match=null;
+    string id=client.SendControl(op,request);MobileControlReply? match=null;
     await Until(()=>
     {
         client.Pump();
         while(client.ControlReplies.TryDequeue(out var packet))
         {
-            using var d=JsonDocument.Parse(packet.Payload);
-            if(d.RootElement.TryGetProperty("requestId",out var value)&&value.GetString()==id){match=packet;return true;}
+            if(packet.RequestId==id){match=packet;return true;}
         }
         return false;
     });return match!;
 }
 async Task<AuthResult> Register(MobileBootstrapClient client)=>
-    (await Call(client,Op.AuthRegister,new AuthRequest{Username="m"+Convert.ToHexString(RandomNumberGenerator.GetBytes(8)).ToLowerInvariant(),Password=Convert.ToBase64String(RandomNumberGenerator.GetBytes(24))})).Json<AuthResult>();
+    (AuthResult)(await Call(client,Op.AuthRegister,new AuthRequest{Username="m"+Convert.ToHexString(RandomNumberGenerator.GetBytes(8)).ToLowerInvariant(),Password=Convert.ToBase64String(RandomNumberGenerator.GetBytes(24))})).Value;
 async Task<uint> Create(MobileBootstrapClient client,string suffix)
 {
-    var result=(await Call(client,AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="新客"+suffix,
-        AppearanceId=AdventureInitialPolicy.AppearanceId,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version})).Json<AdventureCreateResult>();
+    var result=(AdventureCreateResult)(await Call(client,AdventureOp.Create,new AdventureCreateRequest{CreationId=Guid.NewGuid().ToString("N"),Name="新客"+suffix,
+        AppearanceId=AdventureInitialPolicy.AppearanceId,Gender="male",PolicyId=AdventureInitialPolicy.Id,PolicyVersion=AdventureInitialPolicy.Version})).Value;
     if(!result.Accepted||!result.Saved)throw new InvalidOperationException("normal_creation_failed:"+result.Code);return result.CharacterId;
 }
 async Task Select(MobileBootstrapClient client,uint id)
 {
-    var result=(await Call(client,Op.CharacterSelect,new CharacterSelectRequest{CharacterId=id})).Json<ActionResult>();
+    var result=(ActionResult)(await Call(client,Op.CharacterSelect,new CharacterSelectRequest{CharacterId=id})).Value;
     if(!result.Success)throw new InvalidOperationException("selection_failed:"+result.Error);
     await Until(()=>client.Phase==MobileBootstrapPhase.Loading);
 }
@@ -203,3 +202,4 @@ internal sealed class TestClock:TimeProvider
     public override DateTimeOffset GetUtcNow()=>DateTimeOffset.UnixEpoch.AddTicks(GetTimestamp());
     internal void Advance(long milliseconds)=>Interlocked.Add(ref _ticks,checked(milliseconds*TimeSpan.TicksPerMillisecond));
 }
+

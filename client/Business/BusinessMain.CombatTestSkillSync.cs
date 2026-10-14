@@ -41,6 +41,7 @@ public partial class BusinessMain
     }
     private void RequestIndependentSkills(bool full = false)
     {
+        if (!LegacyGameplayEnabled) return;
         if (CombatTestLegacySkillSync || !CombatTestOwner || !_connection.Connected || _skillSyncFailed || _pendingSkillSync is not null || _pending.Count >= 32) return;
         string owner = CurrentSkillSyncOwner;
         if (owner.Length == 0) return;

@@ -8,7 +8,7 @@ namespace Jianxia2.Client.Business;
 // Explicit alternate scene: existing Main.tscn and legacy game mode unchanged.
 public partial class BusinessMain : Node
 {
-    private GameConnection _connection = new();
+    private GameConnection _connection = null!;
     private GameUi _ui = null!;
     private StationView _station = null!;
     private readonly SourceClickGesture _stationClick = new();
@@ -23,9 +23,9 @@ public partial class BusinessMain : Node
 
     public override void _Ready()
     {
-        var args = OS.GetCmdlineUserArgs();
-        int at = Array.IndexOf(args, "--business-port");
-        if (at >= 0) _port = int.Parse(args[at + 1]);
+        if (!ConfigureWorldProfile(OS.GetCmdlineUserArgs())) return;
+        if (MobileBootstrapEnabled) { InitializeMobileBootstrap(); return; }
+        _connection = new();
         _station = new(); AddChild(_station); _station.Changed += PresentationChanged;
         _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = !WantedEnvelopeProbeOnly || AdventureProbeEnabled, WantedEnvelopeProbeOnly = WantedEnvelopeProbeOnly }; AddChild(_ui);
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
@@ -52,6 +52,7 @@ public partial class BusinessMain : Node
     // enqueue a late frame into the current connection's queue.
     private void RetireConnection()
     {
+        if (MobileBootstrapEnabled) { MobileRetireConnection(); return; }
         _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire();
         RetireAdventure();
         RetireWanted();
@@ -63,11 +64,14 @@ public partial class BusinessMain : Node
     }
     private void CancelPendingAuthentication()
     {
+        if (MobileBootstrapEnabled) { if (_authPending) MobileConnectionLost("已取消登录"); return; }
         if (_authPending || _travelReconnectRunning || _travelIntent is { ReconnectAttempted: true })
         { CancelFactionTravelRecovery(true); RetireConnection(); }
     }
     private async void Authenticate(string user, string password, bool register)
     {
+        if (_worldProfileRejected) return;
+        if (MobileBootstrapEnabled) { MobileAuthenticate(user, password, register); return; }
         if (_authPending || _logoutPending || _authenticated) return;
         CancelFactionTravelRecovery(true); RetireConnection(); _authPending = true;
         var connection = _connection; long generation = _connectionGeneration, authentication = _authenticationGeneration;
@@ -79,6 +83,7 @@ public partial class BusinessMain : Node
     }
     private void OnRequest(ushort opcode, object request)
     {
+        if (MobileBootstrapEnabled) { MobileOnRequest(opcode, request); return; }
         if (!_authenticated || _leaving || request is not Versioned value) return;
         if (value is CharacterSelectRequest)
         {
@@ -89,6 +94,7 @@ public partial class BusinessMain : Node
     }
     private void Send(ushort opcode, Versioned request)
     {
+        if (!LegacyGameplayEnabled) return; // Mobile control writes belong only to its facade.
         if (!_connection.Connected) { ConnectionLost(); return; }
         if (IsCombatTestRequest(opcode)) return; // Dedicated immutable request owner.
         if (_inAdventure && !FactionTravelAllowsOpcode(opcode)) return;
@@ -159,6 +165,7 @@ public partial class BusinessMain : Node
     }
     private void LeaveCharacter()
     {
+        if (MobileBootstrapEnabled) { MobileLeaveCharacter(); return; }
         if (!_authenticated || _leaving || _selected == 0) return;
         CancelFactionTravelRecovery(); RetireAdventure();
         RetireWanted();
@@ -170,6 +177,7 @@ public partial class BusinessMain : Node
     }
     private void Logout()
     {
+        if (MobileBootstrapEnabled) { MobileLogout(); return; }
         if (_logoutPending) return;
         CancelFactionTravelRecovery(true);
         if (!_authenticated) { ConnectionLost("已取消登录"); return; }
@@ -184,6 +192,7 @@ public partial class BusinessMain : Node
     }
     private void ConnectionLost(string message = "连接已断开。请重新登录；状态与保存结果需重新向服务器确认。")
     {
+        if (MobileBootstrapEnabled) { MobileConnectionLost(message); return; }
         if (!_connection.Connected && _connection.CloseReason is not ("not_connected" or "connecting")) RecordConnectionDiagnostic(_connection.CloseReason);
         if (TryFactionTravelConnectionLost()) return;
         CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message);
@@ -191,6 +200,8 @@ public partial class BusinessMain : Node
 
     public override void _Process(double delta)
     {
+        if (_worldProfileRejected) return;
+        if (MobileBootstrapEnabled) { ProcessMobileBootstrap(); return; }
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
@@ -202,6 +213,7 @@ public partial class BusinessMain : Node
     }
     private void Handle(Packet packet)
     {
+        if (!LegacyGameplayEnabled) return;
         if (HandleConnectionKeepalive(packet)) return;
         if (HandleQuest283ConnectionFailure(packet)) return;
         if (HandleOrdinarySkillWaitBeforePacket(packet)) return;
@@ -338,6 +350,7 @@ public partial class BusinessMain : Node
     }
     private void HandleAction(ActionResult result)
     {
+        if (!LegacyGameplayEnabled) return;
         if (IsCombatTestRequest(result.RequestOpcode) && !CombatTestActionMatches(result)) return;
         if (IsOrdinaryStorageRequest(result.RequestOpcode) && !OrdinaryStorageActionMatches(result)) return;
         if (IsOrdinaryCraftingRequest(result.RequestOpcode) && !OrdinaryCraftingActionMatches(result)) return;
@@ -403,9 +416,11 @@ public partial class BusinessMain : Node
         }
     }
     public override void _Input(InputEvent e)
-    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
+    { if (!LegacyGameplayEnabled) return; _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); _starterTrainingClick.Observe(e,GetViewport().GetScreenTransform()); _rabbitTrainingClick.Observe(e,GetViewport().GetScreenTransform());ObserveOrdinaryTargetInput(e); ObserveCombatTestTargetInput(e); ObserveStaticTransferInput(e, AdventureGameplayReady); }
     public override void _UnhandledInput(InputEvent e)
     {
+        if (_worldProfileRejected) return;
+        if (MobileBootstrapEnabled) { MobileUnhandledInput(e); return; }
         if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })
         {
             string folder = OS.GetEnvironment("BUSINESS_SCREENSHOT_DIRECTORY");
@@ -429,5 +444,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
+    public override void _ExitTree() { if (_worldProfileRejected) return; if (MobileBootstrapEnabled) { _mobileExiting = true; MobileRetireConnection(); return; } CancelFactionTravelRecovery(true); RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _keepalive.Retire(); _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
 }

@@ -96,6 +96,7 @@ public partial class BusinessMain
     }
     private void DispatchCombatTest(ushort opcode,Versioned request)
     {
+        if (!LegacyGameplayEnabled) return;
         if(!CombatTestLegacySkillSync&&!_skillSyncNegotiated)return;
         if(!CombatTestMapScopeCurrent||_pendingCombatTest is not null||_pending.Count>=32||!_connection.Connected)return;
         if(request is CombatTestStateRequest {SkillPage:>0})_skillSyncNonzeroPages++;

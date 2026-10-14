@@ -92,6 +92,7 @@ public partial class BusinessMain
     }
     private void SendOrdinaryGrowth(ushort opcode)
     {
+        if (!LegacyGameplayEnabled) return;
         if (!_connection.Connected) { ConnectionLost(); return; }
         if (_pending.Count >= 32 || _pendingOrdinaryGrowth is not null) return;
         // This is the whole intent. No character ID, EXP, level, potential or
@@ -151,6 +152,7 @@ public partial class BusinessMain
     }
     private void ProcessOrdinaryGrowth()
     {
+        if (!LegacyGameplayEnabled) return;
         if (!OrdinaryGrowthOwnerCurrent || !_inAdventure) return;
         ulong now = Time.GetTicksMsec();
         if (_pendingOrdinaryGrowth is { } pending)

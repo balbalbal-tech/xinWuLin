@@ -16,17 +16,8 @@ public partial class GameUi
         _roleBagIdentity = actor.Adventure;
         Page = "adventure"; Ui.Clear(_page); _sourceLogin = null; _sourceHud = null; _self = null; _snapshot = null;
         if (_sourceNotice is not null && GodotObject.IsInstanceValid(_sourceNotice)) _sourceNotice.Visible = false;
-        _adventureHud = SourcePrefabView.Create(_page, "MainWindow"); _adventureHud.ShowRoot();
-        foreach (var (name, button) in _adventureHud.Buttons())
-        { button.Disabled = true; button.TooltipText = "此入口尚未开放"; }
-        foreach (string name in new[] { "$heroMsgHint", "$mailMsgHint", "$cancelInteractiveBtn", "$commerceQuestbtn", "$btnMenuTweener", "$autoOn", "$autoOff", "$changeTempAcc", "$OtherActivityGrid", "$heroBuffGrid", "$posunIcon", "$HongQiRedDot" })
-            _adventureHud.SetVisible(name, false);
-        // These quantities have not been sent in the authenticated player wire
-        // state. Do not fabricate a full health bar or a network/player count.
-        foreach (string name in new[] { "$hpLbl", "$mpLbl", "$lblexp", "$JlLbl", "$WorldLevel" }) _adventureHud.SetText(name, "—");
-        foreach (string name in new[] { "$myHpSlider/fg", "$myMpSlider/fg", "$myJlSlider/fg", "$expSlider/Foreground" }) _adventureHud.SetFill(name, 0);
-        HideAdventureUnboundGraphics(_adventureHud);
-        _adventureHud.SetText("$playerName", actor.Name); _adventureHud.SetText("$HeroLevel", actor.Level.ToString());
+        CreateAdventureHudShell();
+        _adventureHud!.SetText("$playerName", actor.Name); _adventureHud.SetText("$HeroLevel", actor.Level.ToString());
         _adventureHud.SetText("$timeLabel", actor.GsMap == 204 ? "少林" : "泉州");
         if(actor.Adventure is { } self) UpdateAdventurePlayer(self);
         void Bind(string name, Action action, string qa, string hint)
@@ -44,6 +35,20 @@ public partial class GameUi
         if (actor.GsMap == 204)
             foreach (var (name, button) in _adventureHud.Buttons())
                 if (name is not ("$menuBtn" or "$Setting" or "$Setting1" or "$moveBtn")) { button.Disabled = true; button.TooltipText = "少林当前仅开放行走与净圆NEW返程"; }
+    }
+    // Shared visual-only shell. No actor state, feature controller or action binding.
+    private void CreateAdventureHudShell()
+    {
+        _adventureHud = SourcePrefabView.Create(_page, "MainWindow"); _adventureHud.ShowRoot();
+        foreach (var (name, button) in _adventureHud.Buttons())
+        { button.Disabled = true; button.TooltipText = "此入口尚未开放"; }
+        foreach (string name in new[] { "$heroMsgHint", "$mailMsgHint", "$cancelInteractiveBtn", "$commerceQuestbtn", "$btnMenuTweener", "$autoOn", "$autoOff", "$changeTempAcc", "$OtherActivityGrid", "$heroBuffGrid", "$posunIcon", "$HongQiRedDot" })
+            _adventureHud.SetVisible(name, false);
+        // These quantities have not been sent in the authenticated player wire
+        // state. Do not fabricate a full health bar or a network/player count.
+        foreach (string name in new[] { "$hpLbl", "$mpLbl", "$lblexp", "$JlLbl", "$WorldLevel" }) _adventureHud.SetText(name, "—");
+        foreach (string name in new[] { "$myHpSlider/fg", "$myMpSlider/fg", "$myJlSlider/fg", "$expSlider/Foreground" }) _adventureHud.SetFill(name, 0);
+        HideAdventureUnboundGraphics(_adventureHud);
     }
     public void UpdateAdventureWorld(BusinessActorState actor, AdventureMovementState movement)
     {
@@ -131,6 +136,7 @@ public partial class GameUi
     }
     public void ResetAdventureWorld()
     {
+        ResetMobileBootstrapHud();
         ResetCombatTestStatus();ResetOrdinaryCombatUi(); ResetOrdinaryGrowthHud(); ResetAdventureHudData();
         _adventureHud = null; _adventureHudMenu = null; AdventureNotice = ""; _noticeTime = 0;
         if (_sourceNotice is not null && GodotObject.IsInstanceValid(_sourceNotice))

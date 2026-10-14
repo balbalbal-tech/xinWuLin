@@ -11,6 +11,7 @@ public partial class BusinessMain
     private string _pendingAdventureWorldSession = "";
     private bool AdventureActorObserved(BusinessActorState actor)
     {
+        if (!LegacyGameplayEnabled) return false;
         if (actor.Adventure is null)
         {
             if (_inAdventure || _pendingAdventureMovement is not null) RetireAdventureMovement();
@@ -28,7 +29,7 @@ public partial class BusinessMain
         if (_pendingAdventureWorld is { } id) _pending.Remove(id);
         _pendingAdventureWorld = null; _adventureWorld = null; _adventureWorldElapsed = 0; _pendingAdventureWorldSession = "";
     }
-    private bool CanSendAdventureWorld() => OrdinarySkillRecoveryAllowsWorld && _inAdventure && _authenticated && !_leaving && _selected != 0 &&
+    private bool CanSendAdventureWorld() => LegacyGameplayEnabled && OrdinarySkillRecoveryAllowsWorld && _inAdventure && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is not null && _pendingAdventureWorld is null;
     private void TrackAdventureWorldRequest(string id, ushort opcode)
     {
@@ -41,12 +42,14 @@ public partial class BusinessMain
     { if (CanSendAdventureWorld()) Send(AdventureOp.WorldRequest, new EmptyRequest()); }
     private void ProcessAdventureWorld(double delta)
     {
+        if (!LegacyGameplayEnabled) return;
         if (!_inAdventure) return;
         _adventureWorldElapsed += delta;
         if (_adventureWorldElapsed >= .5 && CanSendAdventureWorld()) { _adventureWorldElapsed = 0; RequestAdventureWorld(); }
     }
     private void HandleAdventureWorld(Packet packet)
     {
+        if (!LegacyGameplayEnabled) return;
         if (TravelGeometrySuppressed || !AdventureEnvelope.TryWorld(packet, out var world) || !_inAdventure || !_authenticated || _leaving || _selected == 0 ||
             _cachedBusinessState is not { } actor || _adventureMovement is not { } movement || world.CharacterId != _selected ||
             world.CharacterGeneration != actor.Generation || world.Movement is not { } ownMovement || ownMovement.CharacterId != _selected ||

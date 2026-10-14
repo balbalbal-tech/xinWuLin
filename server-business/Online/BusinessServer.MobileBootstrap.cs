@@ -26,7 +26,9 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
     }
     private static bool Finite(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z);
 }
-public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,bool HeadlessOnly=true);
+public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap }
+public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture);
 
 public sealed partial class BusinessServer
 {
@@ -57,13 +59,18 @@ public sealed partial class BusinessServer
     private static void ValidateMobileBootstrapOptions(BusinessServerOptions o)
     {
         if(o.MobileBootstrap is not{} mobile)return;
+        if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
-        if(!mobile.HeadlessOnly||mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
+        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
+            throw new InvalidDataException("mobile_bootstrap_unknown_audience");
+        if(mobile.Audience==MobileBootstrapAudience.GodotStaticBootstrap)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
+        if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
             o.WantedExperienceRoot is not null||o.WantedWarrantRoot is not null||o.WantedRecoveryEnabled||o.PlayerGrowthRoot is not null||
             o.StarterStoryRoot is not null||o.StarterStoryEnabled||o.CityTourRoot is not null||o.CombatSkillRoot is not null||
-            o.CombatIsolatedQaEnabled||o.ActiveSkillQaEnabled||o.StarterTrainingRoot is not null||o.StarterTownRoot is not null||
+            o.CombatIsolatedQaEnabled||o.CombatQaInitialSeed is not null||o.ActiveSkillQaEnabled||o.ActiveSkillQaInitialSeed is not null||
+            o.StarterTrainingRoot is not null||o.StarterTownRoot is not null||o.StarterTownTeacherGuardPolicy is not null||
             o.OrdinaryGrowthRoot is not null||o.OrdinaryGrowthExperienceRoot is not null||o.NoviceHuntingRoot is not null||
             o.OrdinaryCraftingRoot is not null||o.OrdinaryStorageEnabled||o.OrdinaryCombatEnabled||o.AdventurePathEnabled||
             o.FactionTravelEnabled||o.ShaolinNavigationPath is not null||o.Quest283Enabled||o.CombatTestEnabled||
@@ -237,3 +244,4 @@ public sealed partial class BusinessServer
     internal (long Accepted,long Rejected,long Samples,long NpcUpdates,int Cursor,int Receivers,bool LegacyTickerActive) MobileBootstrapDiagnostics
     { get{lock(_gate)return(_mobileAcceptedFrames,_mobileRejectedPolls,_mobileSamples,_mobileNpcUpdates,_mobileSampler?.SharedCursor??0,_mobileSampler?.LinkedReceiverCount??0,_lifecycleTick is not null);} }
 }
+

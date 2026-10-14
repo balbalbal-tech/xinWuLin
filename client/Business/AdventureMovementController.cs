@@ -33,7 +33,7 @@ public partial class BusinessMain
         _adventureStopQueued = false;
         _adventureClick.Cancel(); _adventure?.Clear(false); _ui?.ResetAdventureWorld();
     }
-    private bool CanSendAdventureMovement(ushort opcode) => !CombatTestMutationPending && !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
+    private bool CanSendAdventureMovement(ushort opcode) => LegacyGameplayEnabled && !CombatTestMutationPending && !PathConnectionFaulted && _authenticated && !_leaving && _selected != 0 &&
         _cachedBusinessState?.CharacterId == _selected && AdventureEnvelope.PlayerValid(_cachedBusinessState.Adventure) && _pendingAdventureMovement is null &&
         (opcode == AdventureMovementOp.StateRequest || _pendingQuest283 is not { Opcode: Quest283Op.Commit } && AdventureGameplayReady && _inAdventure && _adventureMovement is { } movement &&
             movement.CharacterGeneration == _cachedBusinessState.Generation && (opcode == AdventureMovementOp.Stop || movement.Saved));
@@ -48,6 +48,7 @@ public partial class BusinessMain
     internal Action<AdventureMoveRequest>? AdventureMoveRequestedForQa { get; set; }
     private void MoveAdventure(Vec3 destination)
     {
+        if (!LegacyGameplayEnabled) return;
         CancelCombatTestNpc();
         CancelFactionTravelNavigation();
         CancelNpcApproach();
@@ -65,6 +66,7 @@ public partial class BusinessMain
     }
     private void StopAdventureMovement()
     {
+        if (!LegacyGameplayEnabled) return;
         CancelCombatTestClickAttack("explicit_movement_stop");
         CancelCombatTestNpc();
         CancelFactionTravelNavigation();
@@ -82,6 +84,7 @@ public partial class BusinessMain
     }
     private void HandleAdventureMovementPacket(Packet packet)
     {
+        if (!LegacyGameplayEnabled) return;
         if (TravelGeometrySuppressed || !AdventureEnvelope.TryMovement(packet, out var reply) || !_authenticated || _leaving || _selected == 0 ||
             _cachedBusinessState is not { } actor || actor.CharacterId != _selected || !AdventureEnvelope.PlayerValid(actor.Adventure)) return;
         bool changed = packet.Opcode == AdventureMovementOp.Changed;
@@ -144,6 +147,7 @@ public partial class BusinessMain
     }
     private bool AdventureInput(InputEvent e)
     {
+        if (!LegacyGameplayEnabled) return false;
         if (!_inAdventure || _ui.Page != "adventure") return false;
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape })
         { LeaveCharacter(); GetViewport().SetInputAsHandled(); return true; }

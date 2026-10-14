@@ -5,6 +5,7 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
+    public bool MobileBootstrapUiEnabled { get; init; }
     private SourceRolePreview? _sourceRolePreview;
 
     // Retain the NGUI label and source font. ResizeFreely still measures the
@@ -130,6 +131,13 @@ public partial class GameUi
         if (p.Object("$RoleModel") is not { } model) return false;
         var button = p.Component<Button>("$RoleModel");
         if (button is not null) { button.Disabled = true; button.TooltipText = "此角色外观预览尚未开放"; }
+        if (MobileBootstrapUiEnabled && (appearance != 1011 || gender != "male"))
+        {
+            const string notice = "静态引导仅提供男侠1011预览；此角色仍保留，进入资格由服务器确认";
+            if (button is not null) button.TooltipText = notice;
+            SetStatus(notice);
+            return false;
+        }
         if (!AdventureAvatarAssets.Supports(appearance,gender)) return false;
         // Keep the original model interaction node. Its authored 3D quaternion
         // is not a 2D rotation: place the viewport in the same parent canvas.

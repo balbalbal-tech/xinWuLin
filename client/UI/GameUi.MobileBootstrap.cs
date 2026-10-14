@@ -1,0 +1,136 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    private MobileMapPresentation? _mobileHudMap;
+    private const string MobileBootstrapScopeNotice = "NEW 静态联通：行走、战斗、技能和背包未开放。";
+
+    // Uses the retained MainWindow art, without synthesizing any legacy actor,
+    // movement/world revision, inventory bag, saved flag or gameplay binding.
+    public void ShowMobileBootstrapWorld(MobileMapPresentation map)
+    {
+        if (Page == "adventure" && _mobileHudMap == map && _adventureHud is not null) return;
+        ResetBusinessUi(); ResetAdventureWorld(); CloseModal(); HideSourceLoading();
+        Page = "adventure"; Ui.Clear(_page); _sourceLogin = null; _sourceHud = null; _self = null; _snapshot = null;
+        if (_sourceNotice is not null && GodotObject.IsInstanceValid(_sourceNotice)) _sourceNotice.Visible = false;
+        CreateAdventureHudShell(); _mobileHudMap = map;
+        var hud = _adventureHud!;
+        hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
+        hud.SetText("$timeLabel", "泉州 · 静态联通");
+        void Bind(string name, Action action, string qa, string hint)
+        {
+            if (hud.Bind(name, () => {
+                if (Page == "adventure" && _mobileHudMap == map && ReferenceEquals(hud, _adventureHud)) action();
+            }, qa) is { } button)
+            { button.Disabled = false; button.TooltipText = hint; button.FocusMode = FocusModeEnum.None; }
+        }
+        Bind("$menuBtn", ToggleAdventureHudMenu, "MobileBootstrapMenu", "系统菜单");
+        Bind("$Setting", () => AdventureLeaveRequested?.Invoke(), "MobileBootstrapReturn", "返回角色列表 · Esc");
+        Bind("$Setting1", () => Logout?.Invoke(), "MobileBootstrapLogout", "退出登录");
+        _status = new Label { Name = "MobileBootstrapStatus", Visible = false }; _page.AddChild(_status);
+        ArrangeMobileBootstrapHud(hud);
+        SetMobileBootstrapNotice("正在载入泉州原场景…可按 Esc 返回角色列表");
+    }
+
+    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus)
+    {
+        if (Page != "adventure" || _mobileHudMap is null || snapshot.Map != _mobileHudMap || _adventureHud is not { } hud) return;
+        if (snapshot.Entered && snapshot.Hero is { } hero)
+        {
+            hud.SetText("$playerName", hero.Name); hud.SetText("$HeroLevel", hero.Level.ToString());
+            hud.SetText("$hpLbl", $"{hero.Hp}/{hero.MaxHp}"); hud.SetFill("$myHpSlider/fg", hero.HpRatio);
+            hud.SetText("$lblexp", hero.Experience.ToString());
+        }
+        else
+        {
+            hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
+            hud.SetText("$hpLbl", "—"); hud.SetFill("$myHpSlider/fg", 0); hud.SetText("$lblexp", "—");
+        }
+        string npc = npcStatus switch { "rendered" => "野叟已显示", "loading" => "野叟资源载入中", "removed" => "野叟已移除", _ => "等待服务器野叟采样" };
+        string phase = !geometryReady ? "泉州场景载入中" : !snapshot.Entered ? "等待服务器进入确认" :
+            !heroReady ? "等待角色资源" : "泉州角色已显示";
+        SetMobileBootstrapNotice(phase + "；" + npc + "。Esc 返回角色列表");
+    }
+
+    public void SetMobileBootstrapNotice(string message)
+    {
+        if (_mobileHudMap is null || Page != "adventure") return;
+        string text = MobileBootstrapScopeNotice + "\n" + message;
+        if (AdventureNotice != text) SetAdventureNotice(text);
+    }
+    private void ResetMobileBootstrapHud() => _mobileHudMap = null;
+
+    // A narrow NEW arrangement of the same source widgets. The larger legacy
+    // arrangement binds gameplay, task tracking and an equipped bag, so it is
+    // intentionally not entered by this read-only static display.
+    private void ArrangeMobileBootstrapHud(SourcePrefabView hud)
+    {
+        var root = hud.Object("MainWindow") ?? throw new InvalidDataException("mobile_hud_source_missing");
+        foreach (var child in root.GetChildren().OfType<Control>()) child.Visible = false;
+        var regions = new Control { Name = "MobileBootstrapHudRegions", MouseFilter = MouseFilterEnum.Ignore };
+        root.AddChild(regions); Ui.Fill(regions);
+        Control Move(string name, Control parent, Vector2 position, Vector2 size, LayoutPreset anchor = LayoutPreset.TopLeft)
+        {
+            var item = hud.Object(name) ?? throw new InvalidDataException("mobile_hud_widget_missing");
+            item.Reparent(parent, false); item.Visible = true; item.Scale = Vector2.One; item.Rotation = 0;
+            Ui.Anchor(item, anchor, position, size); return item;
+        }
+        void Text(string name, Vector2 position, Vector2 size, LayoutPreset anchor = LayoutPreset.TopLeft, bool wrap = false)
+        {
+            Move(name, regions, position, size, anchor);
+            if (hud.Component<Label>(name) is not { } label) throw new InvalidDataException("mobile_hud_label_missing");
+            label.AutowrapMode = wrap ? TextServer.AutowrapMode.WordSmart : TextServer.AutowrapMode.Off;
+            label.ClipText = true; label.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+            label.VerticalAlignment = VerticalAlignment.Center; Ui.Fill(label);
+        }
+        Text("$playerName", new(24, 16), new(430, 44));
+        Move("$bg", regions, new(24, 68), new(56, 60));
+        Text("$HeroLevel", new(28, 81), new(48, 36));
+        var hp = Move("$myHpSlider", regions, new(100, 76), new(304, 32));
+        foreach (var child in hp.GetChildren().OfType<Control>()) Ui.Anchor(child, LayoutPreset.TopLeft, Vector2.Zero, hp.Size);
+        Text("$lblexp", new(100, 116), new(304, 36));
+        if (hud.Component<Label>("$lblexp") is { } experience) experience.TooltipText = "服务器经验值；升级所需经验尚未提供";
+        Text("$timeLabel", new(-390, 18), new(366, 72), LayoutPreset.TopRight);
+        Text("$chatLabel", new(24, -140), new(700, 116), LayoutPreset.BottomLeft, wrap: true);
+        if (hud.Component<Label>("$chatLabel") is { } notice) { notice.MaxLinesVisible = 4; notice.AddThemeFontSizeOverride("font_size", 24); }
+        if (hud.Component<SourcePrefabImage>("$menuBtn") is { } menu && hud.Component<SourcePrefabImage>("$Setting1") is { } settings)
+        {
+            menu.Texture = settings.Texture; menu.QueueRedraw();
+            if (hud.Component<SourcePrefabImage>("$Setting") is { } back) back.Texture = settings.Texture;
+        }
+        _adventureHudMenu = new Control { Name = "MobileBootstrapSystemMenu", Visible = false, MouseFilter = MouseFilterEnum.Ignore };
+        regions.AddChild(_adventureHudMenu);
+        Ui.Anchor(_adventureHudMenu, LayoutPreset.BottomRight, new(-336, -246), new(210, 114));
+        Caption("$menuBtn", "系统", regions, new(-118, -116), LayoutPreset.BottomRight);
+        Caption("$Setting", "角色列表", _adventureHudMenu, Vector2.Zero, LayoutPreset.TopLeft);
+        Caption("$Setting1", "退出登录", _adventureHudMenu, new(110, 0), LayoutPreset.TopLeft);
+        foreach (var label in SourcePrefabView.Descendants(regions).OfType<Label>())
+        { label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 3); }
+        foreach (var (name, button) in hud.Buttons())
+        {
+            button.FocusMode = FocusModeEnum.None;
+            if (name is not ("$menuBtn" or "$Setting" or "$Setting1"))
+            { button.Disabled = true; button.MouseFilter = MouseFilterEnum.Ignore; button.TooltipText = MobileBootstrapScopeNotice; }
+        }
+        void Caption(string name, string title, Control parent, Vector2 position, LayoutPreset anchor)
+        {
+            var item = Move(name, parent, position, new(88, 104), anchor);
+            foreach (var graphic in SourcePrefabView.Descendants(item).OfType<SourcePrefabImage>())
+            {
+                if (graphic.Texture is AtlasTexture atlas)
+                    graphic.Texture = new AtlasTexture { Atlas = atlas.Atlas, Region = new Rect2(atlas.Region.Position,
+                        new(atlas.Region.Size.X, atlas.Region.Size.Y * .72f)), FilterClip = true };
+                Ui.Anchor(graphic, LayoutPreset.TopLeft, Vector2.Zero, new(88, 72)); graphic.QueueRedraw();
+            }
+            foreach (var child in item.GetChildren().OfType<Control>())
+                if (child is not Button && child.HasMeta("unity_name")) Ui.Anchor(child, LayoutPreset.TopLeft, Vector2.Zero, new(88, 72));
+            var caption = new Label { Name = "MobileBootstrapCaption", Text = title, Position = new(0, 76), Size = new(88, 28),
+                HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
+            caption.AddThemeFontOverride("font", hud.Component<Label>("$playerName")!.GetThemeFont("font"));
+            caption.AddThemeFontSizeOverride("font_size", 23); item.AddChild(caption);
+        }
+    }
+}

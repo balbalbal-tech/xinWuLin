@@ -194,6 +194,7 @@ internal partial class AdventureView : Node3D
     }
     public override void _Process(double delta)
     {
+        if (_mobileMode) { ProcessMobileCamera(); return; }
         if (!IsReady || _camera is null || _player is null) return;
         Vector3 focus=ActiveSkillCameraFocus(_player.Position);
         _camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z);
@@ -216,11 +217,14 @@ internal partial class AdventureView : Node3D
     {
         _epoch++; _binding = null; _latest = null; _world = null; _self = null;
         var cancellation = _loading; _loading = null; cancellation?.Cancel();
-        DropHeld(); Phase = "hidden";
+        DropHeld(); RetireMobileBootstrapBinding(); Phase = "hidden";
         if (notify && !_exiting) Changed?.Invoke(Phase, "");
     }
     private void DropHeld()
     {
+        DropMobileBootstrapActors();
+        if (!_mobileMode)
+        {
         ClearCombatTestEquipment();
         ClearCombatTestVisual();
         ClearCombatTestActors();
@@ -229,6 +233,7 @@ internal partial class AdventureView : Node3D
         _pathMovement?.Invalidate("view_retired");DetachPathMovement(); ClearPathAuthorityRecovery();_pathPresentationBinding=null;_pathResetCursor=null;_pathFatalPose=null;
         ClearActiveSkill();
         ClearStarterTraining(); ClearNoviceHunting();
+        }
         _player = null; _map = null; _camera = null; _others.Clear(); _npcs.Clear();
         if (_held is not null) { ReleaseScene(_held); _held = null; ReleasedScenes++; }
     }

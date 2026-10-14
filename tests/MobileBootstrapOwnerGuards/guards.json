@@ -1,0 +1,87 @@
+[
+  {
+    "path": "client/Business/BusinessMain.StarterStory.cs",
+    "method": "CloseStarterStory",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.Quest283.cs",
+    "method": "SendQuest283",
+    "guard": "if (!LegacyGameplayEnabled) return false;"
+  },
+  {
+    "path": "client/Business/BusinessMain.OrdinaryStorage.cs",
+    "method": "QueueOrdinaryStorage",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.OrdinaryStorage.cs",
+    "method": "ProcessOrdinaryStorage",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.OrdinaryGrowth.cs",
+    "method": "SendOrdinaryGrowth",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.OrdinaryGrowth.cs",
+    "method": "ProcessOrdinaryGrowth",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.OrdinaryCrafting.cs",
+    "method": "SendOrdinaryCrafting",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.OrdinaryCrafting.cs",
+    "method": "ProcessOrdinaryCrafting",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+    "method": "RequestIndependentSkills",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.PathMovement.cs",
+    "method": "SendPathMovement",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.FactionTravel.cs",
+    "method": "SendFactionTravel",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.FactionTravel.cs",
+    "method": "ProcessFactionTravel",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.FactionTravel.cs",
+    "method": "BeginFactionTravelReconnect",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.FactionTravel.cs",
+    "method": "ResumeFactionTravel",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  },
+  {
+    "path": "client/Business/BusinessMain.ConnectionKeepalive.cs",
+    "method": "ProcessConnectionKeepalive",
+    "guard": "if (!LegacyGameplayEnabled) return false;"
+  },
+  {
+    "path": "client/Business/BusinessMain.ConnectionKeepalive.cs",
+    "method": "HandleConnectionKeepalive",
+    "guard": "if (!LegacyGameplayEnabled) return false;"
+  },
+  {
+    "path": "client/Business/BusinessMain.CombatTest.cs",
+    "method": "DispatchCombatTest",
+    "guard": "if (!LegacyGameplayEnabled) return;"
+  }
+]

@@ -83,6 +83,7 @@ public partial class BusinessMain
     }
     private void SendFactionTravel(ushort opcode, Versioned request)
     {
+        if (!LegacyGameplayEnabled) return;
         if (!TravelOwner || _pendingTravel is not null || _pending.Count >= 32 || !_connection.Connected) return;
         request = request with { RequestId = Guid.NewGuid().ToString("N") };
         _pendingTravel = new(opcode, request, _connectionGeneration, _authenticationGeneration, _travelEpoch,
@@ -240,6 +241,7 @@ public partial class BusinessMain
     }
     private void ProcessFactionTravel()
     {
+        if (!LegacyGameplayEnabled) return;
         if (_travelIntent is { ReconnectAttempted: true } && _travelRecoveryDeadline > 0 && Time.GetTicksMsec() >= _travelRecoveryDeadline)
         { CancelFactionTravelRecovery(true); ConnectionLost("传送状态确认超时，请正常登录后核对角色存档"); return; }
         if (!TravelOwner) return;
@@ -258,6 +260,7 @@ public partial class BusinessMain
     }
     private void BeginFactionTravelReconnect()
     {
+        if (!LegacyGameplayEnabled) return;
         if (_travelIntent is not { ReconnectAttempted: false } intent || _travelReconnectRunning) return;
         if (_travelResumeTicket.Length == 0) { CancelFactionTravelRecovery(); ConnectionLost("传送结果需重新确认，请登录后选择同一角色"); return; }
         _travelIntent = intent with { ReconnectAttempted = true }; _travelReconnectRunning = true;
@@ -268,6 +271,7 @@ public partial class BusinessMain
     }
     private async void ResumeFactionTravel(GameConnection connection, long generation, long authentication, string ticket)
     {
+        if (!LegacyGameplayEnabled) return;
         bool connected = await connection.ConnectAsync("127.0.0.1", _port);
         if (!ReferenceEquals(connection, _connection) || generation != _connectionGeneration || authentication != _authenticationGeneration || _travelIntent is null) return;
         if (!connected) { CancelFactionTravelRecovery(); ConnectionLost("连接失败，请正常登录后核对传送结果"); return; }

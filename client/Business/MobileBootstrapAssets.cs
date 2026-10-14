@@ -1,0 +1,120 @@
+using Godot;
+using Jianxia2.Client.World;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+namespace Jianxia2.Client.Business;
+
+// Finite resource admission for this explicit static profile. Historical asset
+// digests are intentionally not runtime locks: current edited payloads are
+// checked by safe paths, size/format limits and actual instantiated dependencies.
+internal static class MobileBootstrapAssets
+{
+    internal const string MapPath = "res://assets/maps/10025_quanzhou/map.json";
+    internal const string NpcModel = "res://assets/characters/npc_10045.gltf";
+    internal const string SpearModel = "res://assets/characters/wea_npc_10040_spear.gltf";
+    private const string CharacterRoot = "assets/characters/";
+    private const int MapBudget = 80 * 1024 * 1024;
+    private static readonly Regex TexturePath = new("^textures/[0-9a-f]{16}\\.png$", RegexOptions.CultureInvariant);
+    internal sealed record ModelClosure(string Path, IReadOnlyList<(string Name, int Bytes, string Hash)> Files);
+
+    internal static string VerifyGeometry(string project, CancellationToken stop)
+    {
+        string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
+        byte[] mapBytes = AssetFile.Read(root, MapPath[6..], stop);
+        using var mapDocument = JsonDocument.Parse(mapBytes);
+        var map = mapDocument.RootElement;
+        if (map.GetProperty("schemaVersion").GetInt32() != 1 || map.GetProperty("id").GetInt32() != 10025)
+            throw new InvalidDataException("mobile_map_identity");
+        long total = mapBytes.Length;
+        foreach (string sidecar in new[] { "navigation.json.gz", "ground.json.gz", "rendering.json.gz" })
+            total += AssetFile.Read(root, "assets/maps/10025_quanzhou/" + sidecar, stop).Length;
+        int textures = 0;
+        foreach (var texture in map.GetProperty("textures").EnumerateObject())
+        {
+            string path = texture.Value.GetProperty("path").GetString() ?? "";
+            if (!path.StartsWith("res://assets/maps/textures/", StringComparison.Ordinal) || !path.EndsWith(".png", StringComparison.Ordinal))
+                throw new InvalidDataException("mobile_map_texture_path");
+            total += AssetFile.Read(root, path[6..], stop).Length;
+            if (++textures > 887 || total > MapBudget) throw new InvalidDataException("mobile_map_resource_budget");
+        }
+        if (textures == 0 || total > MapBudget) throw new InvalidDataException("mobile_map_resource_closure");
+        _ = AssetFile.Read(root, TrainingAssets.Font[6..], stop);
+        return MapPath;
+    }
+
+    internal static IReadOnlyList<ModelClosure> VerifyActor(string project, bool hero, CancellationToken stop)
+    {
+        string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
+        string[] models = hero ? [TrainingAssets.Model] : [NpcModel, SpearModel];
+        using var manifest = JsonDocument.Parse(AssetFile.Read(root, CharacterRoot + "manifest.json", stop, 16 * 1024 * 1024));
+        var rows = manifest.RootElement.GetProperty("models");
+        if (rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 4096)
+            throw new InvalidDataException("mobile_model_manifest_size");
+        foreach (string model in models)
+            if (!rows.EnumerateArray().Any(row => row.GetProperty("scene").GetString() == model))
+                throw new InvalidDataException("mobile_model_manifest_identity");
+        return Array.AsReadOnly(models.Select(model => ReadModelClosure(root, model, stop)).ToArray());
+    }
+
+    private static ModelClosure ReadModelClosure(string root, string model, CancellationToken stop)
+    {
+        // Callers cannot supply packet-selected filenames or arbitrary paths.
+        if (model is not (TrainingAssets.Model or NpcModel or SpearModel)) throw new InvalidDataException("mobile_model_path");
+        string name = model[SourceModelLoader.AssetRoot.Length..];
+        var files = new List<(string Name, int Bytes, string Hash)>();
+        byte[] json = AssetFile.Read(root, CharacterRoot + name, stop);
+        files.Add((name, json.Length, ""));
+        using var gltf = JsonDocument.Parse(json);
+        var source = gltf.RootElement;
+        if (source.TryGetProperty("extensionsRequired", out var extensions) && extensions.GetArrayLength() > 0)
+            throw new InvalidDataException("mobile_model_required_extension");
+        var buffers = source.GetProperty("buffers");
+        string binName = name[..^5] + ".bin";
+        if (buffers.GetArrayLength() != 1 || buffers[0].GetProperty("uri").GetString() != binName)
+            throw new InvalidDataException("mobile_model_buffer_identity");
+        byte[] buffer = AssetFile.Read(root, CharacterRoot + binName, stop);
+        if (buffers[0].GetProperty("byteLength").GetInt64() != buffer.LongLength)
+            throw new InvalidDataException("mobile_model_buffer_length");
+        files.Add((binName, buffer.Length, ""));
+        long total = json.LongLength + buffer.LongLength;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        if (source.TryGetProperty("images", out var images))
+        {
+            if (images.GetArrayLength() > 32) throw new InvalidDataException("mobile_model_texture_count");
+            foreach (var image in images.EnumerateArray())
+            {
+                if (image.TryGetProperty("bufferView", out _)) throw new InvalidDataException("mobile_model_embedded_image");
+                string imagePath = image.GetProperty("uri").GetString() ?? "";
+                if (!TexturePath.IsMatch(imagePath)) throw new InvalidDataException("mobile_model_texture_path");
+                if (!seen.Add(imagePath)) continue;
+                byte[] bytes = AssetFile.Read(root, CharacterRoot + imagePath, stop);
+                files.Add((imagePath, bytes.Length, "")); total += bytes.LongLength;
+            }
+        }
+        if (total > SourceModelLoader.MaximumCachedPayloadBytes) throw new InvalidDataException("mobile_model_resource_budget");
+        // The legacy loader API takes Bytes/Hash fields but checks only path
+        // identity and nonempty actual loaded payloads. No digest is invented.
+        return new(model, files.AsReadOnly());
+    }
+
+    internal static void VerifyLoaded(ActorView actor, IReadOnlyList<ModelClosure> closure)
+    {
+        if (!actor.NativePresentation || actor.SourceMeshCount <= 0 || closure.Count == 0 || actor.ModelPath != closure[0].Path)
+            throw new InvalidDataException("mobile_actor_native_mesh_missing");
+        foreach (var model in closure)
+            if (!Descendants(actor).OfType<Node3D>().Any(node =>
+                SourceModelLoader.HasExactLoadedSource(node, model.Path, model.Files) &&
+                HasNativeMesh(node)))
+                throw new InvalidDataException("mobile_actor_loaded_closure");
+    }
+    private static bool HasNativeMesh(Node node) =>
+        node is MeshInstance3D { Mesh: { } mesh } && mesh.GetSurfaceCount() > 0 ||
+        Descendants(node).OfType<MeshInstance3D>().Any(child => child.Mesh is { } native && native.GetSurfaceCount() > 0);
+
+    private static IEnumerable<Node> Descendants(Node node)
+    {
+        foreach (Node child in node.GetChildren())
+        { yield return child; foreach (Node descendant in Descendants(child)) yield return descendant; }
+    }
+}

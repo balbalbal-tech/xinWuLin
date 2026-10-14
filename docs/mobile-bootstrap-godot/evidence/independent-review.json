@@ -1,0 +1,2177 @@
+{
+  "schema": "mobile-bootstrap-independent-review-v1",
+  "status": "PASS_BOUNDED_STATIC_BOOTSTRAP",
+  "basePinnedCommit": "27cd15ba1adeef5496294d77d6510d0cea66aae7",
+  "baseline": {
+    "host": 37,
+    "client": 21,
+    "expectedTestsPath": "tests/MobileBootstrapHost/expected-tests.json",
+    "expectedTestsSha256": "5ee7784ae350828bff5220cbe6d7625fe0532720d95296364145c8bf9a259646",
+    "labelsAndOrderRetained": true
+  },
+  "sourceBindings": {
+    "networkProjection": {
+      "basePinnedCommit": "27cd15ba1adeef5496294d77d6510d0cea66aae7",
+      "files": [
+        {
+          "path": "client/Networking/ConnectionKeepalive.cs",
+          "sha256": "9d81a6a9e4e973bd22dad8aff3daa8c2e0dddca90e610037557b9f9732c0c75f"
+        },
+        {
+          "path": "client/Networking/GameConnection.cs",
+          "sha256": "e9a45ad3994804f66077a73d6c3af805ab86d8680e77332f25b4509669e987b0"
+        },
+        {
+          "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+          "sha256": "d91d7ae1b84171339d77be2a7ddf7c90cd900aee9cd1e0f66e1a38cb88919ffc"
+        },
+        {
+          "path": "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+          "sha256": "4780647400915bd4189dd0a487738a33d1260a5e890de0df8cd9a0632fcbbf83"
+        },
+        {
+          "path": "shared/FrameCodec.cs",
+          "sha256": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc"
+        },
+        {
+          "path": "shared/Protocol.cs",
+          "sha256": "4de4d893a4aa60eb64743ec86cc8393f02a4fbfc92f648abf547bfb4f24ee33f"
+        }
+      ]
+    },
+    "hostLaunch": {
+      "basePinnedCommit": "27cd15ba1adeef5496294d77d6510d0cea66aae7",
+      "files": [
+        {
+          "path": "server-business/Online/BusinessEntry.cs",
+          "sha256": "4ab03838eef0d9b5534aa02629719168d2a78960209c98a4f94b80787e15a916"
+        },
+        {
+          "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+          "sha256": "33417fdb723e9c6a11e7d403251b64fd477ea49d3f1c63afc4dcf2cc30276ffc"
+        },
+        {
+          "path": "server-business/Online/MobileBootstrapLaunch.cs",
+          "sha256": "03529752dc6852a22c30a2389c5666af2fc6de96f12337e9d9633f08d85b45ec"
+        }
+      ]
+    },
+    "worldCodec": {
+      "basePinnedCommit": "27cd15ba1adeef5496294d77d6510d0cea66aae7",
+      "files": [
+        {
+          "path": "shared/MobileWorldProtocol/Common.cs",
+          "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+          "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+          "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/WorldModels.cs",
+          "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04"
+        }
+      ]
+    },
+    "godotIntegration": {
+      "basePinnedCommit": "27cd15ba1adeef5496294d77d6510d0cea66aae7",
+      "files": [
+        {
+          "path": "client/Business/AdventureMovementController.cs",
+          "sha256": "f9a670140f4c58fbf1ed12d784e9ff82894f9d7e6c59328fa0d9f95cfb4020d0"
+        },
+        {
+          "path": "client/Business/AdventureView.MobileBootstrap.cs",
+          "sha256": "4d9f9c8a9960d4ca754655fd1c799e42c9b596eed6d11c19f2256bd8662683f7"
+        },
+        {
+          "path": "client/Business/AdventureView.cs",
+          "sha256": "32e5f3093a722a1a34d6d9518b2823073027b9b2e717602b0c9105b5d573a5b5"
+        },
+        {
+          "path": "client/Business/AdventureWorldController.cs",
+          "sha256": "a1ca41e6af354bd2e18ebc9656295a4bbc07ce759af1c0d6540a1aead819ace2"
+        },
+        {
+          "path": "client/Business/BusinessMain.CombatTest.cs",
+          "sha256": "398f0313ade7b6815095b46c480bd6ff9283bd66501351877d9b61c48df5c751"
+        },
+        {
+          "path": "client/Business/BusinessMain.CombatTestSkillSync.cs",
+          "sha256": "3fc4a404e40340490ffff9ded852a642b334baa143c70e0a5bf45b7d4b7609da"
+        },
+        {
+          "path": "client/Business/BusinessMain.ConnectionKeepalive.cs",
+          "sha256": "630fdeaf34b8087838477083ed3808958fe697f18fd7fb72fd53fb1fbebdd3bd"
+        },
+        {
+          "path": "client/Business/BusinessMain.FactionTravel.cs",
+          "sha256": "00af9ee3b589c697b8413aa6b8881aa99029aa4039af0f0430843f4229ac67c0"
+        },
+        {
+          "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+          "sha256": "266d215effd7fc04721b99d23c07bc74517c4ad58e6609707d7cd91d129f9a1c"
+        },
+        {
+          "path": "client/Business/BusinessMain.OrdinaryCrafting.cs",
+          "sha256": "8bcff9a57222f502cfda655f4e9f41414d5c3fa032d4865ccd8ba0119c62c03f"
+        },
+        {
+          "path": "client/Business/BusinessMain.OrdinaryGrowth.cs",
+          "sha256": "4d9ea1220dfe0c33c9cf02b87d6e4c46dd807a8c13a0f92258d11014722de369"
+        },
+        {
+          "path": "client/Business/BusinessMain.OrdinaryStorage.cs",
+          "sha256": "bb11bd667762906bd67073f0355c2ecc368bbcb96a747252904f2abc97dfc0aa"
+        },
+        {
+          "path": "client/Business/BusinessMain.PathMovement.cs",
+          "sha256": "3ab7466a01ed458b64c5c221be30cef7794cd8368b911a3ee5e25c92d7be6ac8"
+        },
+        {
+          "path": "client/Business/BusinessMain.Quest283.cs",
+          "sha256": "da125b9ac30fbd0893922e49885a5193a6fc1f2ee67766c100c2a06cd920891b"
+        },
+        {
+          "path": "client/Business/BusinessMain.StarterStory.cs",
+          "sha256": "daa90a87024ebf323fa622d56ab58a01310c94daa15fd0f3079e20bc97983f18"
+        },
+        {
+          "path": "client/Business/BusinessMain.cs",
+          "sha256": "09e392e47716b3a8986e5963d9399fde48891ce6d7430508707f75374e007efb"
+        },
+        {
+          "path": "client/Business/MobileBootstrapAssets.cs",
+          "sha256": "9fdbc14cb3556fd34340c2eae108106efe48b1a5ec8d52a25027db159d49ed2c"
+        },
+        {
+          "path": "client/UI/GameUi.Adventure.cs",
+          "sha256": "c0a39f66e3199562e02abc4f07e66bc5344f54e247aded573bf9c566c2f9899d"
+        },
+        {
+          "path": "client/UI/GameUi.CharacterPresentation.cs",
+          "sha256": "4b488f452348e1f3e4fb31194ae10f5d7caabcb3a60cf92ccb8ed76a94647b72"
+        },
+        {
+          "path": "client/UI/GameUi.MobileBootstrap.cs",
+          "sha256": "e003794ddbbb1dcd7fc41cda30638b05768b30948ebd9f33b730f32d508e5b4b"
+        },
+        {
+          "path": "client/UI/GameUi.SourceCharacters.cs",
+          "sha256": "24a1c0849fc3feb84d093671ddbc36b206e42ea8cb780b637c7dae9f2e992225"
+        }
+      ]
+    },
+    "godotQa": {
+      "files": [
+        {
+          "path": "client/QA/BusinessMain.MobileBootstrapAcceptance.cs",
+          "sha256": "0112c8718016f8edd9f09d858b8cdd6e84d27355bc65a3767bbe7403530142e2"
+        },
+        {
+          "path": "client/QA/MobileBootstrapLiveAcceptance.cs",
+          "sha256": "935d954be589f52d8b25a0bed50943d688329c1ec0ea196540bb5f2ec8327d5f"
+        },
+        {
+          "path": "client/QA/MobileBootstrapLiveAcceptance.tscn",
+          "sha256": "42f44270e530b59bbfa4bda710eb545e7256e22b45e79d2f69b30727d48335f9"
+        }
+      ]
+    },
+    "legacyDefaults": {
+      "basePinnedCommit": "27cd15ba1adeef5496294d77d6510d0cea66aae7",
+      "allUnchangedFromPinnedCommit": true,
+      "files": [
+        {
+          "path": "Start-Client.bat",
+          "sha256": "b5545d74376964d4fbe4a6901e2145663002d074fb6e553b55a3090a99e1082e"
+        },
+        {
+          "path": "Start-Server.bat",
+          "sha256": "a54764276d86d205d793c9f254bd4c8702f2f24cef69ab8b59c80f5b1d776e5a"
+        },
+        {
+          "path": "client/Business/Business.tscn",
+          "sha256": "46780b869313cb257a52658a773ee5f40efc6ce53e598d8d97ad840322a18f77"
+        },
+        {
+          "path": "client/Main.cs",
+          "sha256": "274f8bebb26b5345b31e027cd8700e37ce74cfd91ea1ae300176d3d9568c18c5"
+        },
+        {
+          "path": "client/Main.tscn",
+          "sha256": "6f6cca8b21f6b47dd786d63d089b3700c3e94e3d2db8b8ec111101aaa7f0ae0d"
+        },
+        {
+          "path": "client/project.godot",
+          "sha256": "55ac9659b43822e3549e3541cddc255a67484655592e1229b2935b68bc3395d2"
+        },
+        {
+          "path": "scripts/Run-BusinessServer.ps1",
+          "sha256": "fa4ff30d82f945fb98e7c44e46a42b3313389ef6ca24bca927250abe9d80a7e2"
+        },
+        {
+          "path": "scripts/Start-BusinessLocal.ps1",
+          "sha256": "a59f593e2eac727e42f64bb1ede617486d86fc3c4d8eb9d31f2ede35bbae4bef"
+        }
+      ]
+    },
+    "test:original58": {
+      "files": [
+        {
+          "path": "tests/MobileBootstrapHost/ClientOnlyTests.cs",
+          "sha256": "b13d2c7a7439948fe1d74d666c33475c93f2f36a2a3ee429a5a42ad082557392"
+        },
+        {
+          "path": "tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+          "sha256": "acfc57e44a3d4a8557dff9d7c644efe14c677e5d6d7de99e243ab8ccb06397ef"
+        },
+        {
+          "path": "tests/MobileBootstrapHost/Program.cs",
+          "sha256": "d07f0ee1d2cada45336f63f2db0ccf05798a83984eb368228ef9724b1438188e"
+        }
+      ]
+    },
+    "test:presentation": {
+      "files": [
+        {
+          "path": "tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj",
+          "sha256": "b43d658d86eeffdcb18415ad029e505086681129e23bdcdf6630d4a0cc811749"
+        },
+        {
+          "path": "tests/MobileBootstrapPresentation/Program.cs",
+          "sha256": "d1a90e57ede566dc6fcac51b585c2c2866dbabe5d1db566d865e213fb6d8fd3e"
+        }
+      ]
+    },
+    "test:godot-control": {
+      "files": [
+        {
+          "path": "tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj",
+          "sha256": "b43d658d86eeffdcb18415ad029e505086681129e23bdcdf6630d4a0cc811749"
+        },
+        {
+          "path": "tests/MobileBootstrapGodotControl/Program.cs",
+          "sha256": "636037c614514d8dbe09dbd35388db7dea58b9aa01ae6c245686efc79f23408c"
+        }
+      ]
+    },
+    "test:cli": {
+      "files": [
+        {
+          "path": "tests/MobileBootstrapCli/MobileBootstrapCli.csproj",
+          "sha256": "0eefbe8d2ce544810d942808689af1c04d95756af4eacb055874f43018346e29"
+        },
+        {
+          "path": "tests/MobileBootstrapCli/Program.cs",
+          "sha256": "70d740f0919c7c40b7c94db85cfad66183235cd1281bf76e9f4943a6f3353d52"
+        }
+      ]
+    },
+    "test:world-codec": {
+      "files": [
+        {
+          "path": "tests/MobileWorldProtocol/MobileWorldProtocol.Tests.csproj",
+          "sha256": "43ab61071b898645b4b173cfe004c9b42810c5d00c758a519dd3590d61272d86"
+        },
+        {
+          "path": "tests/MobileWorldProtocol/Program.cs",
+          "sha256": "6d97a5b559614387be2ded978b4fa28a26c1c807e03924b7ccc5a8d42e5c759c"
+        }
+      ]
+    },
+    "test:keepalive": {
+      "files": [
+        {
+          "path": "tests/ConnectionKeepalive/ConnectionKeepalive.csproj",
+          "sha256": "5fe1380d1d1de16aca1018db18ffd6cc7f3030a2980af0251347339b679ce03f"
+        },
+        {
+          "path": "tests/ConnectionKeepalive/Program.cs",
+          "sha256": "e533a2d090dba80f27566e439da98f0c1823b8e7a52b76b4cab854ca0b812508"
+        }
+      ]
+    },
+    "test:live-host": {
+      "files": [
+        {
+          "path": "tests/MobileBootstrapGodotLiveHost/MobileBootstrapGodotLiveHost.csproj",
+          "sha256": "c5fe5af897f1baa27b76c459dc4fd0b9cceb3e1fb65c33a31878bf9316dea653"
+        },
+        {
+          "path": "tests/MobileBootstrapGodotLiveHost/Program.cs",
+          "sha256": "331a3fee0d8318521e5d464ebdb0b0d4d3b0ad691a62a2e537b67ce54baebbac"
+        }
+      ]
+    }
+  },
+  "managedSuites": [
+    {
+      "suite": "client21",
+      "configuration": "Debug",
+      "status": "PASS",
+      "tests": 21,
+      "passed": [
+        "production_connection_to_protocol_fixture",
+        "existing_json_control_serialization_retained",
+        "selection_control_uses_production_send",
+        "44_does_not_create_entities_before_ready",
+        "loader_epoch_and_single_ready_guard",
+        "binary45_exact_empty_payload_same_production_socket",
+        "42_binds_hero82_schema_without_invented_flag",
+        "83_removes_named_entity_only",
+        "duplicate83_does_not_remove_other_object",
+        "legacy_world_opcode_fails_closed_without_json_parser_fallback",
+        "failed_scope_discards_unconsumed_control_replies",
+        "reconnect_reuses_production_generation_fence",
+        "old_map_completion_cannot_enter_reconnected_scope",
+        "new_connection_control_reply_is_retained_until_consumed",
+        "reconnect_clears_unconsumed_reply_and_reused_id_waits_for_new_response",
+        "explicit_profile_mismatch_no_legacy_downgrade",
+        "auth_null_request_id_fails_closed_without_pump_exception",
+        "result_null_request_id_fails_closed_without_pump_exception",
+        "pong_null_request_id_fails_closed_without_pump_exception",
+        "unsupported_control_version_fails_closed",
+        "oversized_control_request_id_fails_closed"
+      ],
+      "sourceBindings": [
+        "test:original58",
+        "networkProjection",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "original58",
+      "configuration": "Debug",
+      "status": "PASS",
+      "tests": 37,
+      "passed": [
+        "mobile_profile_never_starts_old100ms_lifecycle_ticker",
+        "production_game_connection_first",
+        "production_game_connection_second",
+        "real_host_json_auth_profile",
+        "normal_wire_creation_two_distinct_characters",
+        "select_only44_no_hero_or_creature_before45",
+        "old_loader_callback_rejected_current45_sent",
+        "second_receiver_current45_sent",
+        "two_receivers_self_hero_only_no_dynamic_player_membership",
+        "hero_source_config_model_known_properties_and_explicit_headless_prototype_input",
+        "source_gate55ms_rejected_no_sample_no_cursor_progress",
+        "source_gate56ms_accepted_one_visit_no_catchup",
+        "repeated_same_time_polls_cannot_advance_or_publish",
+        "same_fixed_creature_for_two_receivers_no_player_mutual_visibility_claim",
+        "creature_exact_verified_source_ids",
+        "duplicate45_does_not_create_or_reset_shared_cursor",
+        "later_source_samples_do_not_repeat82_bootstrap",
+        "one_receiver_leave_preserves_other_receivers_shared_creature",
+        "explicit_fixture_object_retire83_only_not_source_expiry_claim",
+        "retired_static_subject_not_recreated_by_later_samples",
+        "mobile_owner_no_legacy_world_double_send",
+        "mobile_bootstrap44_42_hero82_order",
+        "45_nonempty_rejected_without_json_fallback",
+        "legacy_world_input_rejected_mobile_profile",
+        "45_before_auth_selection_rejected",
+        "write_fence_probe_ready",
+        "same_ticket_revoker_connected",
+        "same_exact_ticket_resumed",
+        "same_exact_ticket_revoked_by_real_logout",
+        "queued_binary_hero82_cannot_start_after_ticket_revocation",
+        "legacy_profile_real_connection",
+        "legacy_json_auth_unchanged",
+        "legacy_normal_creation_unchanged",
+        "legacy_selection_unchanged",
+        "legacy_world_stays_json_no_mobile_double_send",
+        "mobile_facade_rejects_legacy_profile_no_downgrade",
+        "test_links_real_production_game_connection_source"
+      ],
+      "sourceBindings": [
+        "test:original58",
+        "networkProjection",
+        "worldCodec",
+        "hostLaunch"
+      ]
+    },
+    {
+      "suite": "presentation",
+      "configuration": "Debug",
+      "status": "PASS",
+      "tests": 78,
+      "passed": [
+        "map_copies_full_owner_binding",
+        "wire_gs_and_resource_map_ids_are_distinct",
+        "map_position_not_double_transformed",
+        "reject_map_identity_3",
+        "reject_map_identity_4",
+        "reject_map_identity_5",
+        "reject_map_identity_6",
+        "reject_map_identity_7",
+        "reject_map_identity_8",
+        "reject_zero_selected_character",
+        "reject_nonfinite_load_component_10",
+        "reject_nonfinite_load_component_11",
+        "reject_nonfinite_load_component_12",
+        "reject_nonfinite_load_component_13",
+        "enter_matches_full_map_binding",
+        "reject_enter_scope_or_position_15",
+        "reject_enter_scope_or_position_16",
+        "reject_enter_scope_or_position_17",
+        "reject_enter_scope_or_position_18",
+        "appearance1011_model0_maps_directly_to_godot_asset",
+        "prototype900_is_metadata_and_position_not_transformed",
+        "source_slots4_3_4_22_projected_without_invented_denominator",
+        "hero_projection_detached_from_mutable_packet_graph",
+        "nonzero_prototype_not_dereferenced_as_resource_or_unity_row",
+        "int64_hp_ratio_is_finite_and_overflow_safe",
+        "dead_and_zero_hp_use_wire_values",
+        "foreign_server_hero_guid_rejected",
+        "nonhero_player_body_rejected",
+        "unknown_create_config_rejected",
+        "nonzero_wire_hero_model_rejected",
+        "zero_prototype_rejected_without_lookup",
+        "hero_wrong_instance_rejected",
+        "hero_nonfinite_position_rejected",
+        "hero_nonfinite_direction_rejected",
+        "hero_position_must_match_enter",
+        "visible_equipment_rejected",
+        "owned_bag_item_rejected",
+        "owned_equipment_rejected",
+        "owned_bank_item_rejected",
+        "unsupported_functions_rejected",
+        "unsupported_quest_state_rejected",
+        "player_path_flag_rejected",
+        "player_path_points_rejected_even_without_flag",
+        "moving_hero_rejected",
+        "turning_hero_rejected",
+        "move_path_rejected_even_when_stopped",
+        "interactive_state_rejected",
+        "combat_state_rejected",
+        "unit_buff_state_rejected",
+        "unit_cooldown_state_rejected",
+        "attached_entity_state_rejected",
+        "wrong_32bit_slot_count_rejected",
+        "wrong_64bit_slot_count_rejected",
+        "invalid_level_rejected",
+        "zero_max_hp_rejected",
+        "negative_max_hp_rejected",
+        "negative_hp_rejected",
+        "hp_above_max_rejected",
+        "negative_experience_rejected",
+        "overlong_render_name_rejected",
+        "control_character_in_render_name_rejected",
+        "hero_view_dto_has_no_fabricated_gameplay_stats",
+        "npc_exact_source_tuple_projected",
+        "npc_finite_model_spear_and_fixed_heading_mapping",
+        "npc_projection_detached_from_packet_graph",
+        "npc_foreign_server_guid_rejected",
+        "npc_uid_collision_other_type_rejected",
+        "npc_wrong_spawn_rejected",
+        "npc_wrong_prototype_rejected",
+        "npc_wrong_model_rejected",
+        "npc_wrong_source_position_rejected",
+        "npc_wrong_instance_rejected",
+        "npc_arbitrary_resource_or_name_rejected",
+        "npc_sampling_byte_not_admitted_as_absolute_hp",
+        "moving_npc_rejected",
+        "npc_dto_has_no_invented_absolute_hp",
+        "full_guid_identity_distinguishes_type_and_server",
+        "empty_snapshot_dictionary_not_mutable_authority"
+      ],
+      "sourceBindings": [
+        "test:presentation",
+        "networkProjection",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "cli",
+      "configuration": "Debug",
+      "status": "PASS",
+      "tests": 104,
+      "passed": [
+        "no_mobile_flags_preserves_default_legacy_profile",
+        "ordinary_cli_is_not_reinterpreted_by_mobile_parser",
+        "explicit_finite_godot_audience_selected",
+        "headless_fixture_default_preserved",
+        "parse_does_not_create_save_or_open_resources",
+        "hero900_retained_only_as_explicit_diagnostic_input",
+        "missing_required_mobile-bootstrap-profile",
+        "missing_required_mobile-bootstrap-projection",
+        "missing_required_business-data",
+        "missing_required_maps",
+        "missing_required_data-dir",
+        "missing_required_adventure-navigation",
+        "duplicate_cli_option_rejected",
+        "missing_option_value_rejected",
+        "unknown_mobile_flag_rejected",
+        "incompatible_option_rejected_import-characters",
+        "incompatible_option_rejected_enable-ordinary-combat",
+        "incompatible_option_rejected_enable-path-movement-qa",
+        "incompatible_option_rejected_combat-qa-seed",
+        "incompatible_option_rejected_active-skill-qa-seed",
+        "incompatible_option_rejected_starter-story-data",
+        "incompatible_option_rejected_enable-shaolin-travel",
+        "incompatible_option_rejected_starter-town-teacher-policy",
+        "invalid_port_rejected_23",
+        "invalid_port_rejected_24",
+        "invalid_port_rejected_25",
+        "invalid_port_rejected_26",
+        "invalid_port_rejected_27",
+        "invalid_port_rejected_28",
+        "unknown_profile_rejected_without_headless_bypass",
+        "missing_document_field_schema",
+        "missing_document_field_profile",
+        "missing_document_field_gsMapId",
+        "missing_document_field_mobileMapId",
+        "missing_document_field_godotResourceMapId",
+        "missing_document_field_heroPrototypePolicy",
+        "missing_document_field_displaySource",
+        "missing_document_field_spawnSourceUrl",
+        "missing_document_field_avatarSourceUrl",
+        "missing_document_field_projection",
+        "missing_projection_field_heroCreateConfigId",
+        "missing_projection_field_heroPrototypeId",
+        "missing_projection_field_heroModelId",
+        "missing_projection_field_creatureSpawnId",
+        "missing_projection_field_creaturePrototypeId",
+        "missing_projection_field_creatureModelId",
+        "missing_projection_field_creatureName",
+        "missing_projection_field_creaturePosition",
+        "missing_projection_field_creatureDirection",
+        "missing_projection_field_nativeX",
+        "missing_projection_field_nativeY",
+        "missing_projection_field_nativeDirection64",
+        "missing_projection_field_instanceType",
+        "missing_projection_field_sourceSha256",
+        "missing_projection_field_creatureLevel",
+        "wrong_map_metadata_gsMapId",
+        "wrong_map_metadata_mobileMapId",
+        "wrong_map_metadata_godotResourceMapId",
+        "wrong_display_tuple_heroCreateConfigId",
+        "wrong_display_tuple_heroModelId",
+        "wrong_display_tuple_creatureSpawnId",
+        "wrong_display_tuple_creaturePrototypeId",
+        "wrong_display_tuple_creatureModelId",
+        "wrong_display_tuple_nativeX",
+        "wrong_display_tuple_nativeY",
+        "wrong_display_tuple_nativeDirection64",
+        "wrong_display_tuple_instanceType",
+        "wrong_display_tuple_creatureLevel",
+        "zero_hero_prototype_rejected",
+        "godot_does_not_require_unproved_unity_prototype_row900",
+        "wrong_npc_source_name_rejected",
+        "wrong_npc_position_rejected",
+        "wrong_fixture_direction_rejected",
+        "missing_vector_component_rejected",
+        "wrong_source_digest_rejected",
+        "wrong_source_url_rejected",
+        "false_prototype_provenance_rejected",
+        "unknown_document_property_rejected",
+        "unknown_projection_property_rejected",
+        "numeric_string_not_coerced",
+        "duplicate_nested_json_property_rejected",
+        "oversize_projection_rejected",
+        "production_guard_admits_finite_godot_options",
+        "production_guard_leaves_legacy_options_alone",
+        "invalid_audience_enum_rejected",
+        "zero_poll_rejected",
+        "excess_poll_rejected",
+        "godot_host_wrong_instance_rejected",
+        "navigation_required_for_mobile_host",
+        "production_guard_rejects_gameplay_combination_89",
+        "production_guard_rejects_gameplay_combination_90",
+        "production_guard_rejects_gameplay_combination_91",
+        "production_guard_rejects_gameplay_combination_92",
+        "production_guard_rejects_gameplay_combination_93",
+        "production_guard_rejects_gameplay_combination_94",
+        "production_guard_rejects_gameplay_combination_95",
+        "fresh_separate_save_marker_created",
+        "matching_save_marker_reopen_does_not_rewrite_existing_data",
+        "existing_unmarked_empty_directory_not_adopted",
+        "existing_legacy_save_not_adopted",
+        "legacy_save_left_byte_identical_without_marker",
+        "mismatched_save_marker_rejected",
+        "mismatched_marker_not_relabelled",
+        "relative_save_directory_rejected_before_creation"
+      ],
+      "sourceBindings": [
+        "test:cli",
+        "hostLaunch"
+      ]
+    },
+    {
+      "suite": "godot-control",
+      "configuration": "Debug",
+      "status": "PASS",
+      "tests": 72,
+      "passed": [
+        "ui_cannot_create_second_ping_owner",
+        "selection_before_auth_rejected",
+        "typed_auth_has_original_request_opcode",
+        "auth_control_decoded_once_and_consumed_once",
+        "typed_owner_preserves_existing_list_wire_schema",
+        "unmatched_typed_control_not_published",
+        "typed_list_correlated_without_raw_packet",
+        "typed_creation_catalog_preserved",
+        "creation_id_transmitted_unchanged",
+        "typed_create_result_preserved",
+        "wrong_request_opcode_does_not_consume_pending_selection",
+        "selection_refusal_retains_typed_reason_and_auth_state",
+        "44_commits_geometry_descriptor_without_entities",
+        "map_projection_contains_full_facade_generation_binding",
+        "slow_geometry_waits_one_second_before_ping",
+        "keepalive_active_while_geometry_loading",
+        "wrong_id_pong_cannot_ack_loading_owner",
+        "success_result_is_not_pong_or_ui_control",
+        "ping_retry_not_early",
+        "same_id_single_retry_uses_same_production_socket",
+        "correlated_pong_decoded_once_and_never_replayed_to_ui",
+        "geometry_completion_exact_epoch_and_once_only",
+        "empty45_does_not_require_hero_or_npc",
+        "hero82_ready_without_delayed_npc82",
+        "older_snapshot_not_mutated_by_later_npc",
+        "foreign_server83_does_not_alias_current_npc",
+        "npc83_updates_new_snapshot_only_and_preserves_hero",
+        "ordinary_pending_capacity_is_still_bounded",
+        "full_control_pending_capacity_does_not_block_keepalive",
+        "full_capacity_same_id_keepalive_retry_succeeds",
+        "deadline_not_before_total_ten_seconds",
+        "total_ten_second_keepalive_deadline_fails_closed",
+        "queued_late_pong_cannot_revive_expired_owner",
+        "auth_success_retires_pre_auth_probe",
+        "old_auth_pong_does_not_ack_new_auth_owner",
+        "new_auth_probe_accepts_only_current_pong",
+        "lifecycle_local_retire_before_reply_1014",
+        "stale_known82_after_local_retire_ignored_1014",
+        "failed_lifecycle_closes_without_invisible_selection_reuse_1014",
+        "lifecycle_local_retire_before_reply_1004",
+        "stale_known82_after_local_retire_ignored_1004",
+        "failed_lifecycle_closes_without_invisible_selection_reuse_1004",
+        "successful_leave_returns_to_authenticated_list_phase",
+        "rapid_reselect_rejects_old_geometry_epoch",
+        "failed_geometry_never_sends45",
+        "failed_geometry_socket_has_zero45",
+        "replacement_facade_equal_numeric_epoch_has_distinct_binding",
+        "disconnected_facade_callback_cannot_send45",
+        "legacy_opcode_fails_closed_2005_authenticated",
+        "legacy_opcode_fails_closed_2005_leaving",
+        "legacy_opcode_fails_closed_2013_authenticated",
+        "legacy_opcode_fails_closed_2013_leaving",
+        "legacy_opcode_fails_closed_2014_authenticated",
+        "legacy_opcode_fails_closed_2014_leaving",
+        "legacy_opcode_fails_closed_2703_authenticated",
+        "legacy_opcode_fails_closed_2703_leaving",
+        "legacy_opcode_fails_closed_1901_authenticated",
+        "legacy_opcode_fails_closed_1901_leaving",
+        "legacy_opcode_fails_closed_65500_authenticated",
+        "legacy_opcode_fails_closed_65500_leaving",
+        "strict_malformed_pong_never_acknowledges_unknown",
+        "strict_malformed_pong_never_acknowledges_duplicate",
+        "strict_malformed_pong_never_acknowledges_null_error",
+        "strict_malformed_pong_never_acknowledges_string_success",
+        "strict_malformed_pong_never_acknowledges_wrong_version",
+        "create_result_embedded_request_opcode_checked",
+        "session_replacement_retires_map_and_connection",
+        "legacy_decoded_success_result_not_pong",
+        "decoded_old_connection_generation_rejected",
+        "decoded_old_auth_generation_rejected",
+        "legacy_helper_retry_same_object_and_id",
+        "legacy_packet_wrapper_accepts_retry_ack_without_ambiguous_rtt"
+      ],
+      "sourceBindings": [
+        "test:godot-control",
+        "networkProjection",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "godot-audience-host",
+      "configuration": "Debug",
+      "status": "PASS",
+      "tests": 37,
+      "passed": [
+        "mobile_profile_never_starts_old100ms_lifecycle_ticker",
+        "production_game_connection_first",
+        "production_game_connection_second",
+        "real_host_json_auth_profile",
+        "normal_wire_creation_two_distinct_characters",
+        "select_only44_no_hero_or_creature_before45",
+        "old_loader_callback_rejected_current45_sent",
+        "second_receiver_current45_sent",
+        "two_receivers_self_hero_only_no_dynamic_player_membership",
+        "hero_source_config_model_known_properties_and_explicit_headless_prototype_input",
+        "source_gate55ms_rejected_no_sample_no_cursor_progress",
+        "source_gate56ms_accepted_one_visit_no_catchup",
+        "repeated_same_time_polls_cannot_advance_or_publish",
+        "same_fixed_creature_for_two_receivers_no_player_mutual_visibility_claim",
+        "creature_exact_verified_source_ids",
+        "duplicate45_does_not_create_or_reset_shared_cursor",
+        "later_source_samples_do_not_repeat82_bootstrap",
+        "one_receiver_leave_preserves_other_receivers_shared_creature",
+        "explicit_fixture_object_retire83_only_not_source_expiry_claim",
+        "retired_static_subject_not_recreated_by_later_samples",
+        "mobile_owner_no_legacy_world_double_send",
+        "mobile_bootstrap44_42_hero82_order",
+        "45_nonempty_rejected_without_json_fallback",
+        "legacy_world_input_rejected_mobile_profile",
+        "45_before_auth_selection_rejected",
+        "write_fence_probe_ready",
+        "same_ticket_revoker_connected",
+        "same_exact_ticket_resumed",
+        "same_exact_ticket_revoked_by_real_logout",
+        "queued_binary_hero82_cannot_start_after_ticket_revocation",
+        "legacy_profile_real_connection",
+        "legacy_json_auth_unchanged",
+        "legacy_normal_creation_unchanged",
+        "legacy_selection_unchanged",
+        "legacy_world_stays_json_no_mobile_double_send",
+        "mobile_facade_rejects_legacy_profile_no_downgrade",
+        "test_links_real_production_game_connection_source"
+      ],
+      "sourceBindings": [
+        "test:original58",
+        "networkProjection",
+        "worldCodec",
+        "hostLaunch"
+      ],
+      "supplementaryDerivedRun": true,
+      "derivation": {
+        "base": "tests/MobileBootstrapHost/Program.cs",
+        "replaceExactlyOnce": "MobileBootstrap:new(projection));",
+        "with": "MobileBootstrap:new(projection,Audience:MobileBootstrapAudience.GodotStaticBootstrap));",
+        "derivedProgramSha256": "091e428b0a6ebccfcdc1c44d3a094718446aa6b0e4dc0ef548b746d14807dd3a",
+        "projectIdenticalToOriginal": true
+      }
+    },
+    {
+      "suite": "world-codec",
+      "configuration": "Debug",
+      "status": "PASS",
+      "fixtures": 53,
+      "assertions": 36577,
+      "scope": "source-derived world schema only; no Unity, nativeLZ4, server scheduling or historical bridge execution",
+      "sourceBindings": [
+        "test:world-codec",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "client21",
+      "configuration": "Release",
+      "status": "PASS",
+      "tests": 21,
+      "passed": [
+        "production_connection_to_protocol_fixture",
+        "existing_json_control_serialization_retained",
+        "selection_control_uses_production_send",
+        "44_does_not_create_entities_before_ready",
+        "loader_epoch_and_single_ready_guard",
+        "binary45_exact_empty_payload_same_production_socket",
+        "42_binds_hero82_schema_without_invented_flag",
+        "83_removes_named_entity_only",
+        "duplicate83_does_not_remove_other_object",
+        "legacy_world_opcode_fails_closed_without_json_parser_fallback",
+        "failed_scope_discards_unconsumed_control_replies",
+        "reconnect_reuses_production_generation_fence",
+        "old_map_completion_cannot_enter_reconnected_scope",
+        "new_connection_control_reply_is_retained_until_consumed",
+        "reconnect_clears_unconsumed_reply_and_reused_id_waits_for_new_response",
+        "explicit_profile_mismatch_no_legacy_downgrade",
+        "auth_null_request_id_fails_closed_without_pump_exception",
+        "result_null_request_id_fails_closed_without_pump_exception",
+        "pong_null_request_id_fails_closed_without_pump_exception",
+        "unsupported_control_version_fails_closed",
+        "oversized_control_request_id_fails_closed"
+      ],
+      "sourceBindings": [
+        "test:original58",
+        "networkProjection",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "original58",
+      "configuration": "Release",
+      "status": "PASS",
+      "tests": 37,
+      "passed": [
+        "mobile_profile_never_starts_old100ms_lifecycle_ticker",
+        "production_game_connection_first",
+        "production_game_connection_second",
+        "real_host_json_auth_profile",
+        "normal_wire_creation_two_distinct_characters",
+        "select_only44_no_hero_or_creature_before45",
+        "old_loader_callback_rejected_current45_sent",
+        "second_receiver_current45_sent",
+        "two_receivers_self_hero_only_no_dynamic_player_membership",
+        "hero_source_config_model_known_properties_and_explicit_headless_prototype_input",
+        "source_gate55ms_rejected_no_sample_no_cursor_progress",
+        "source_gate56ms_accepted_one_visit_no_catchup",
+        "repeated_same_time_polls_cannot_advance_or_publish",
+        "same_fixed_creature_for_two_receivers_no_player_mutual_visibility_claim",
+        "creature_exact_verified_source_ids",
+        "duplicate45_does_not_create_or_reset_shared_cursor",
+        "later_source_samples_do_not_repeat82_bootstrap",
+        "one_receiver_leave_preserves_other_receivers_shared_creature",
+        "explicit_fixture_object_retire83_only_not_source_expiry_claim",
+        "retired_static_subject_not_recreated_by_later_samples",
+        "mobile_owner_no_legacy_world_double_send",
+        "mobile_bootstrap44_42_hero82_order",
+        "45_nonempty_rejected_without_json_fallback",
+        "legacy_world_input_rejected_mobile_profile",
+        "45_before_auth_selection_rejected",
+        "write_fence_probe_ready",
+        "same_ticket_revoker_connected",
+        "same_exact_ticket_resumed",
+        "same_exact_ticket_revoked_by_real_logout",
+        "queued_binary_hero82_cannot_start_after_ticket_revocation",
+        "legacy_profile_real_connection",
+        "legacy_json_auth_unchanged",
+        "legacy_normal_creation_unchanged",
+        "legacy_selection_unchanged",
+        "legacy_world_stays_json_no_mobile_double_send",
+        "mobile_facade_rejects_legacy_profile_no_downgrade",
+        "test_links_real_production_game_connection_source"
+      ],
+      "sourceBindings": [
+        "test:original58",
+        "networkProjection",
+        "worldCodec",
+        "hostLaunch"
+      ]
+    },
+    {
+      "suite": "presentation",
+      "configuration": "Release",
+      "status": "PASS",
+      "tests": 78,
+      "passed": [
+        "map_copies_full_owner_binding",
+        "wire_gs_and_resource_map_ids_are_distinct",
+        "map_position_not_double_transformed",
+        "reject_map_identity_3",
+        "reject_map_identity_4",
+        "reject_map_identity_5",
+        "reject_map_identity_6",
+        "reject_map_identity_7",
+        "reject_map_identity_8",
+        "reject_zero_selected_character",
+        "reject_nonfinite_load_component_10",
+        "reject_nonfinite_load_component_11",
+        "reject_nonfinite_load_component_12",
+        "reject_nonfinite_load_component_13",
+        "enter_matches_full_map_binding",
+        "reject_enter_scope_or_position_15",
+        "reject_enter_scope_or_position_16",
+        "reject_enter_scope_or_position_17",
+        "reject_enter_scope_or_position_18",
+        "appearance1011_model0_maps_directly_to_godot_asset",
+        "prototype900_is_metadata_and_position_not_transformed",
+        "source_slots4_3_4_22_projected_without_invented_denominator",
+        "hero_projection_detached_from_mutable_packet_graph",
+        "nonzero_prototype_not_dereferenced_as_resource_or_unity_row",
+        "int64_hp_ratio_is_finite_and_overflow_safe",
+        "dead_and_zero_hp_use_wire_values",
+        "foreign_server_hero_guid_rejected",
+        "nonhero_player_body_rejected",
+        "unknown_create_config_rejected",
+        "nonzero_wire_hero_model_rejected",
+        "zero_prototype_rejected_without_lookup",
+        "hero_wrong_instance_rejected",
+        "hero_nonfinite_position_rejected",
+        "hero_nonfinite_direction_rejected",
+        "hero_position_must_match_enter",
+        "visible_equipment_rejected",
+        "owned_bag_item_rejected",
+        "owned_equipment_rejected",
+        "owned_bank_item_rejected",
+        "unsupported_functions_rejected",
+        "unsupported_quest_state_rejected",
+        "player_path_flag_rejected",
+        "player_path_points_rejected_even_without_flag",
+        "moving_hero_rejected",
+        "turning_hero_rejected",
+        "move_path_rejected_even_when_stopped",
+        "interactive_state_rejected",
+        "combat_state_rejected",
+        "unit_buff_state_rejected",
+        "unit_cooldown_state_rejected",
+        "attached_entity_state_rejected",
+        "wrong_32bit_slot_count_rejected",
+        "wrong_64bit_slot_count_rejected",
+        "invalid_level_rejected",
+        "zero_max_hp_rejected",
+        "negative_max_hp_rejected",
+        "negative_hp_rejected",
+        "hp_above_max_rejected",
+        "negative_experience_rejected",
+        "overlong_render_name_rejected",
+        "control_character_in_render_name_rejected",
+        "hero_view_dto_has_no_fabricated_gameplay_stats",
+        "npc_exact_source_tuple_projected",
+        "npc_finite_model_spear_and_fixed_heading_mapping",
+        "npc_projection_detached_from_packet_graph",
+        "npc_foreign_server_guid_rejected",
+        "npc_uid_collision_other_type_rejected",
+        "npc_wrong_spawn_rejected",
+        "npc_wrong_prototype_rejected",
+        "npc_wrong_model_rejected",
+        "npc_wrong_source_position_rejected",
+        "npc_wrong_instance_rejected",
+        "npc_arbitrary_resource_or_name_rejected",
+        "npc_sampling_byte_not_admitted_as_absolute_hp",
+        "moving_npc_rejected",
+        "npc_dto_has_no_invented_absolute_hp",
+        "full_guid_identity_distinguishes_type_and_server",
+        "empty_snapshot_dictionary_not_mutable_authority"
+      ],
+      "sourceBindings": [
+        "test:presentation",
+        "networkProjection",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "cli",
+      "configuration": "Release",
+      "status": "PASS",
+      "tests": 104,
+      "passed": [
+        "no_mobile_flags_preserves_default_legacy_profile",
+        "ordinary_cli_is_not_reinterpreted_by_mobile_parser",
+        "explicit_finite_godot_audience_selected",
+        "headless_fixture_default_preserved",
+        "parse_does_not_create_save_or_open_resources",
+        "hero900_retained_only_as_explicit_diagnostic_input",
+        "missing_required_mobile-bootstrap-profile",
+        "missing_required_mobile-bootstrap-projection",
+        "missing_required_business-data",
+        "missing_required_maps",
+        "missing_required_data-dir",
+        "missing_required_adventure-navigation",
+        "duplicate_cli_option_rejected",
+        "missing_option_value_rejected",
+        "unknown_mobile_flag_rejected",
+        "incompatible_option_rejected_import-characters",
+        "incompatible_option_rejected_enable-ordinary-combat",
+        "incompatible_option_rejected_enable-path-movement-qa",
+        "incompatible_option_rejected_combat-qa-seed",
+        "incompatible_option_rejected_active-skill-qa-seed",
+        "incompatible_option_rejected_starter-story-data",
+        "incompatible_option_rejected_enable-shaolin-travel",
+        "incompatible_option_rejected_starter-town-teacher-policy",
+        "invalid_port_rejected_23",
+        "invalid_port_rejected_24",
+        "invalid_port_rejected_25",
+        "invalid_port_rejected_26",
+        "invalid_port_rejected_27",
+        "invalid_port_rejected_28",
+        "unknown_profile_rejected_without_headless_bypass",
+        "missing_document_field_schema",
+        "missing_document_field_profile",
+        "missing_document_field_gsMapId",
+        "missing_document_field_mobileMapId",
+        "missing_document_field_godotResourceMapId",
+        "missing_document_field_heroPrototypePolicy",
+        "missing_document_field_displaySource",
+        "missing_document_field_spawnSourceUrl",
+        "missing_document_field_avatarSourceUrl",
+        "missing_document_field_projection",
+        "missing_projection_field_heroCreateConfigId",
+        "missing_projection_field_heroPrototypeId",
+        "missing_projection_field_heroModelId",
+        "missing_projection_field_creatureSpawnId",
+        "missing_projection_field_creaturePrototypeId",
+        "missing_projection_field_creatureModelId",
+        "missing_projection_field_creatureName",
+        "missing_projection_field_creaturePosition",
+        "missing_projection_field_creatureDirection",
+        "missing_projection_field_nativeX",
+        "missing_projection_field_nativeY",
+        "missing_projection_field_nativeDirection64",
+        "missing_projection_field_instanceType",
+        "missing_projection_field_sourceSha256",
+        "missing_projection_field_creatureLevel",
+        "wrong_map_metadata_gsMapId",
+        "wrong_map_metadata_mobileMapId",
+        "wrong_map_metadata_godotResourceMapId",
+        "wrong_display_tuple_heroCreateConfigId",
+        "wrong_display_tuple_heroModelId",
+        "wrong_display_tuple_creatureSpawnId",
+        "wrong_display_tuple_creaturePrototypeId",
+        "wrong_display_tuple_creatureModelId",
+        "wrong_display_tuple_nativeX",
+        "wrong_display_tuple_nativeY",
+        "wrong_display_tuple_nativeDirection64",
+        "wrong_display_tuple_instanceType",
+        "wrong_display_tuple_creatureLevel",
+        "zero_hero_prototype_rejected",
+        "godot_does_not_require_unproved_unity_prototype_row900",
+        "wrong_npc_source_name_rejected",
+        "wrong_npc_position_rejected",
+        "wrong_fixture_direction_rejected",
+        "missing_vector_component_rejected",
+        "wrong_source_digest_rejected",
+        "wrong_source_url_rejected",
+        "false_prototype_provenance_rejected",
+        "unknown_document_property_rejected",
+        "unknown_projection_property_rejected",
+        "numeric_string_not_coerced",
+        "duplicate_nested_json_property_rejected",
+        "oversize_projection_rejected",
+        "production_guard_admits_finite_godot_options",
+        "production_guard_leaves_legacy_options_alone",
+        "invalid_audience_enum_rejected",
+        "zero_poll_rejected",
+        "excess_poll_rejected",
+        "godot_host_wrong_instance_rejected",
+        "navigation_required_for_mobile_host",
+        "production_guard_rejects_gameplay_combination_89",
+        "production_guard_rejects_gameplay_combination_90",
+        "production_guard_rejects_gameplay_combination_91",
+        "production_guard_rejects_gameplay_combination_92",
+        "production_guard_rejects_gameplay_combination_93",
+        "production_guard_rejects_gameplay_combination_94",
+        "production_guard_rejects_gameplay_combination_95",
+        "fresh_separate_save_marker_created",
+        "matching_save_marker_reopen_does_not_rewrite_existing_data",
+        "existing_unmarked_empty_directory_not_adopted",
+        "existing_legacy_save_not_adopted",
+        "legacy_save_left_byte_identical_without_marker",
+        "mismatched_save_marker_rejected",
+        "mismatched_marker_not_relabelled",
+        "relative_save_directory_rejected_before_creation"
+      ],
+      "sourceBindings": [
+        "test:cli",
+        "hostLaunch"
+      ]
+    },
+    {
+      "suite": "godot-control",
+      "configuration": "Release",
+      "status": "PASS",
+      "tests": 72,
+      "passed": [
+        "ui_cannot_create_second_ping_owner",
+        "selection_before_auth_rejected",
+        "typed_auth_has_original_request_opcode",
+        "auth_control_decoded_once_and_consumed_once",
+        "typed_owner_preserves_existing_list_wire_schema",
+        "unmatched_typed_control_not_published",
+        "typed_list_correlated_without_raw_packet",
+        "typed_creation_catalog_preserved",
+        "creation_id_transmitted_unchanged",
+        "typed_create_result_preserved",
+        "wrong_request_opcode_does_not_consume_pending_selection",
+        "selection_refusal_retains_typed_reason_and_auth_state",
+        "44_commits_geometry_descriptor_without_entities",
+        "map_projection_contains_full_facade_generation_binding",
+        "slow_geometry_waits_one_second_before_ping",
+        "keepalive_active_while_geometry_loading",
+        "wrong_id_pong_cannot_ack_loading_owner",
+        "success_result_is_not_pong_or_ui_control",
+        "ping_retry_not_early",
+        "same_id_single_retry_uses_same_production_socket",
+        "correlated_pong_decoded_once_and_never_replayed_to_ui",
+        "geometry_completion_exact_epoch_and_once_only",
+        "empty45_does_not_require_hero_or_npc",
+        "hero82_ready_without_delayed_npc82",
+        "older_snapshot_not_mutated_by_later_npc",
+        "foreign_server83_does_not_alias_current_npc",
+        "npc83_updates_new_snapshot_only_and_preserves_hero",
+        "ordinary_pending_capacity_is_still_bounded",
+        "full_control_pending_capacity_does_not_block_keepalive",
+        "full_capacity_same_id_keepalive_retry_succeeds",
+        "deadline_not_before_total_ten_seconds",
+        "total_ten_second_keepalive_deadline_fails_closed",
+        "queued_late_pong_cannot_revive_expired_owner",
+        "auth_success_retires_pre_auth_probe",
+        "old_auth_pong_does_not_ack_new_auth_owner",
+        "new_auth_probe_accepts_only_current_pong",
+        "lifecycle_local_retire_before_reply_1014",
+        "stale_known82_after_local_retire_ignored_1014",
+        "failed_lifecycle_closes_without_invisible_selection_reuse_1014",
+        "lifecycle_local_retire_before_reply_1004",
+        "stale_known82_after_local_retire_ignored_1004",
+        "failed_lifecycle_closes_without_invisible_selection_reuse_1004",
+        "successful_leave_returns_to_authenticated_list_phase",
+        "rapid_reselect_rejects_old_geometry_epoch",
+        "failed_geometry_never_sends45",
+        "failed_geometry_socket_has_zero45",
+        "replacement_facade_equal_numeric_epoch_has_distinct_binding",
+        "disconnected_facade_callback_cannot_send45",
+        "legacy_opcode_fails_closed_2005_authenticated",
+        "legacy_opcode_fails_closed_2005_leaving",
+        "legacy_opcode_fails_closed_2013_authenticated",
+        "legacy_opcode_fails_closed_2013_leaving",
+        "legacy_opcode_fails_closed_2014_authenticated",
+        "legacy_opcode_fails_closed_2014_leaving",
+        "legacy_opcode_fails_closed_2703_authenticated",
+        "legacy_opcode_fails_closed_2703_leaving",
+        "legacy_opcode_fails_closed_1901_authenticated",
+        "legacy_opcode_fails_closed_1901_leaving",
+        "legacy_opcode_fails_closed_65500_authenticated",
+        "legacy_opcode_fails_closed_65500_leaving",
+        "strict_malformed_pong_never_acknowledges_unknown",
+        "strict_malformed_pong_never_acknowledges_duplicate",
+        "strict_malformed_pong_never_acknowledges_null_error",
+        "strict_malformed_pong_never_acknowledges_string_success",
+        "strict_malformed_pong_never_acknowledges_wrong_version",
+        "create_result_embedded_request_opcode_checked",
+        "session_replacement_retires_map_and_connection",
+        "legacy_decoded_success_result_not_pong",
+        "decoded_old_connection_generation_rejected",
+        "decoded_old_auth_generation_rejected",
+        "legacy_helper_retry_same_object_and_id",
+        "legacy_packet_wrapper_accepts_retry_ack_without_ambiguous_rtt"
+      ],
+      "sourceBindings": [
+        "test:godot-control",
+        "networkProjection",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "godot-audience-host",
+      "configuration": "Release",
+      "status": "PASS",
+      "tests": 37,
+      "passed": [
+        "mobile_profile_never_starts_old100ms_lifecycle_ticker",
+        "production_game_connection_first",
+        "production_game_connection_second",
+        "real_host_json_auth_profile",
+        "normal_wire_creation_two_distinct_characters",
+        "select_only44_no_hero_or_creature_before45",
+        "old_loader_callback_rejected_current45_sent",
+        "second_receiver_current45_sent",
+        "two_receivers_self_hero_only_no_dynamic_player_membership",
+        "hero_source_config_model_known_properties_and_explicit_headless_prototype_input",
+        "source_gate55ms_rejected_no_sample_no_cursor_progress",
+        "source_gate56ms_accepted_one_visit_no_catchup",
+        "repeated_same_time_polls_cannot_advance_or_publish",
+        "same_fixed_creature_for_two_receivers_no_player_mutual_visibility_claim",
+        "creature_exact_verified_source_ids",
+        "duplicate45_does_not_create_or_reset_shared_cursor",
+        "later_source_samples_do_not_repeat82_bootstrap",
+        "one_receiver_leave_preserves_other_receivers_shared_creature",
+        "explicit_fixture_object_retire83_only_not_source_expiry_claim",
+        "retired_static_subject_not_recreated_by_later_samples",
+        "mobile_owner_no_legacy_world_double_send",
+        "mobile_bootstrap44_42_hero82_order",
+        "45_nonempty_rejected_without_json_fallback",
+        "legacy_world_input_rejected_mobile_profile",
+        "45_before_auth_selection_rejected",
+        "write_fence_probe_ready",
+        "same_ticket_revoker_connected",
+        "same_exact_ticket_resumed",
+        "same_exact_ticket_revoked_by_real_logout",
+        "queued_binary_hero82_cannot_start_after_ticket_revocation",
+        "legacy_profile_real_connection",
+        "legacy_json_auth_unchanged",
+        "legacy_normal_creation_unchanged",
+        "legacy_selection_unchanged",
+        "legacy_world_stays_json_no_mobile_double_send",
+        "mobile_facade_rejects_legacy_profile_no_downgrade",
+        "test_links_real_production_game_connection_source"
+      ],
+      "sourceBindings": [
+        "test:original58",
+        "networkProjection",
+        "worldCodec",
+        "hostLaunch"
+      ],
+      "supplementaryDerivedRun": true,
+      "derivation": {
+        "base": "tests/MobileBootstrapHost/Program.cs",
+        "replaceExactlyOnce": "MobileBootstrap:new(projection));",
+        "with": "MobileBootstrap:new(projection,Audience:MobileBootstrapAudience.GodotStaticBootstrap));",
+        "derivedProgramSha256": "091e428b0a6ebccfcdc1c44d3a094718446aa6b0e4dc0ef548b746d14807dd3a",
+        "projectIdenticalToOriginal": true
+      }
+    },
+    {
+      "suite": "world-codec",
+      "configuration": "Release",
+      "status": "PASS",
+      "fixtures": 53,
+      "assertions": 36577,
+      "scope": "source-derived world schema only; no Unity, nativeLZ4, server scheduling or historical bridge execution",
+      "sourceBindings": [
+        "test:world-codec",
+        "worldCodec"
+      ]
+    },
+    {
+      "suite": "keepalive",
+      "configuration": "Debug",
+      "status": "PASS",
+      "tests": 61,
+      "passed": [
+        "disconnected_no_ping",
+        "connected_waits_one_second",
+        "one_inflight_before_timeout",
+        "business_reply_cannot_ack_ping",
+        "wrong_id_pong_cannot_ack",
+        "malformed_pong_cannot_ack",
+        "one_identical_retry_after_five_seconds",
+        "bounded_ten_second_failure",
+        "old_request_does_not_ack_new_connection",
+        "old_connection_generation_does_not_ack",
+        "old_auth_generation_does_not_ack",
+        "matching_pong_records_rtt",
+        "auth_change_retires_old_pending",
+        "old_auth_pong_ignored_after_rebind",
+        "correlated_1009_expired_ticket_fails_immediately",
+        "retry_ack_is_valid_without_ambiguous_rtt",
+        "late_scheduler_does_not_extend_deadline_or_burst_retry",
+        "strict_pong_shape_17",
+        "strict_pong_shape_18",
+        "strict_pong_shape_19",
+        "strict_pong_shape_20",
+        "strict_pong_shape_21",
+        "success_1009_is_not_pong",
+        "same_owner_pong_after_auth_reply_is_only_liveness",
+        "logout_epoch_old_pong_same_drain_ignored",
+        "logout_pending_connected_socket_gets_fresh_control_owner",
+        "retired_queued_send_cancel_cannot_write_or_close_reconnected_socket",
+        "transport_invalid_frame_reason_is_classified",
+        "dispose_concurrent_receive_and_waiting_send_0",
+        "dispose_concurrent_receive_and_waiting_send_1",
+        "dispose_concurrent_receive_and_waiting_send_2",
+        "dispose_concurrent_receive_and_waiting_send_3",
+        "dispose_concurrent_receive_and_waiting_send_4",
+        "dispose_concurrent_receive_and_waiting_send_5",
+        "dispose_concurrent_receive_and_waiting_send_6",
+        "dispose_concurrent_receive_and_waiting_send_7",
+        "concurrent_dispose_no_unobserved_task_exception",
+        "fixture_saved_level-60",
+        "fixture_saved_learn-all-skills",
+        "fixture_saved_travel-out",
+        "actual_host_tcp_connect",
+        "actual_host_pre_auth_pong",
+        "actual_host_auth",
+        "actual_host_selected",
+        "actual_host_loading_pong",
+        "transport_metadata_without_payload_log",
+        "actual_host_leave_before_deterministic_1009",
+        "actual_host_revoker_resumed",
+        "actual_host_revoker_logout_completed",
+        "actual_host_expired_ticket_1009_owner_failure",
+        "actual_host_queued_actor_victim_login",
+        "actual_host_queued_actor_selected",
+        "queued_actor_revoker_resumed",
+        "queued_actor_ticket_revoked_before_write",
+        "revoked_queued_actor_frame_closes_connection_with_reason",
+        "revoked_actor_state_is_not_delivered",
+        "actual_host_terminal_control_pong",
+        "terminal_pong_does_not_enable_gameplay",
+        "actual_host_recovery_control_pong",
+        "recovery_pong_does_not_enable_gameplay",
+        "recovery_host_shutdown_remains_fail_closed"
+      ],
+      "sourceBindings": [
+        "networkProjection",
+        "hostLaunch",
+        "test:keepalive"
+      ],
+      "actualHostTcp": true
+    },
+    {
+      "suite": "keepalive",
+      "configuration": "Release",
+      "status": "PASS",
+      "tests": 61,
+      "passed": [
+        "disconnected_no_ping",
+        "connected_waits_one_second",
+        "one_inflight_before_timeout",
+        "business_reply_cannot_ack_ping",
+        "wrong_id_pong_cannot_ack",
+        "malformed_pong_cannot_ack",
+        "one_identical_retry_after_five_seconds",
+        "bounded_ten_second_failure",
+        "old_request_does_not_ack_new_connection",
+        "old_connection_generation_does_not_ack",
+        "old_auth_generation_does_not_ack",
+        "matching_pong_records_rtt",
+        "auth_change_retires_old_pending",
+        "old_auth_pong_ignored_after_rebind",
+        "correlated_1009_expired_ticket_fails_immediately",
+        "retry_ack_is_valid_without_ambiguous_rtt",
+        "late_scheduler_does_not_extend_deadline_or_burst_retry",
+        "strict_pong_shape_17",
+        "strict_pong_shape_18",
+        "strict_pong_shape_19",
+        "strict_pong_shape_20",
+        "strict_pong_shape_21",
+        "success_1009_is_not_pong",
+        "same_owner_pong_after_auth_reply_is_only_liveness",
+        "logout_epoch_old_pong_same_drain_ignored",
+        "logout_pending_connected_socket_gets_fresh_control_owner",
+        "retired_queued_send_cancel_cannot_write_or_close_reconnected_socket",
+        "transport_invalid_frame_reason_is_classified",
+        "dispose_concurrent_receive_and_waiting_send_0",
+        "dispose_concurrent_receive_and_waiting_send_1",
+        "dispose_concurrent_receive_and_waiting_send_2",
+        "dispose_concurrent_receive_and_waiting_send_3",
+        "dispose_concurrent_receive_and_waiting_send_4",
+        "dispose_concurrent_receive_and_waiting_send_5",
+        "dispose_concurrent_receive_and_waiting_send_6",
+        "dispose_concurrent_receive_and_waiting_send_7",
+        "concurrent_dispose_no_unobserved_task_exception",
+        "fixture_saved_level-60",
+        "fixture_saved_learn-all-skills",
+        "fixture_saved_travel-out",
+        "actual_host_tcp_connect",
+        "actual_host_pre_auth_pong",
+        "actual_host_auth",
+        "actual_host_selected",
+        "actual_host_loading_pong",
+        "transport_metadata_without_payload_log",
+        "actual_host_leave_before_deterministic_1009",
+        "actual_host_revoker_resumed",
+        "actual_host_revoker_logout_completed",
+        "actual_host_expired_ticket_1009_owner_failure",
+        "actual_host_queued_actor_victim_login",
+        "actual_host_queued_actor_selected",
+        "queued_actor_revoker_resumed",
+        "queued_actor_ticket_revoked_before_write",
+        "revoked_queued_actor_frame_closes_connection_with_reason",
+        "revoked_actor_state_is_not_delivered",
+        "actual_host_terminal_control_pong",
+        "terminal_pong_does_not_enable_gameplay",
+        "actual_host_recovery_control_pong",
+        "recovery_pong_does_not_enable_gameplay",
+        "recovery_host_shutdown_remains_fail_closed"
+      ],
+      "sourceBindings": [
+        "networkProjection",
+        "hostLaunch",
+        "test:keepalive"
+      ],
+      "actualHostTcp": true
+    }
+  ],
+  "runtimeInputs": {
+    "dotnetSdk": "8.0.425",
+    "godotSdk": "4.6.3",
+    "nativeBridgeSha256": "bc11d3d25ae0ebb02032b9a0c576bb4d2095d5a09b07c7e32cceef6a50d3ae51",
+    "mapsPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "nativeBridgePolicy": "approved NEW managed-Host Lua bridge; not original GS execution"
+  },
+  "managedResultHashes": {
+    "core": "0689c96c3e73c2fff946ba0b50d1071fa5b8faac9495b0366f07ec869a335d66",
+    "keepalive": "db9700cd7c071da31046ca0e0cdbbd1c5ca5648a9a7e3d9c0a6faa578ee17ea5",
+    "liveHostSmoke": "41f67ad235767e7bd2ad93c34723738d17b805dcaa3979e6ef0d0f6e77a7af59"
+  },
+  "directWriterReview": {
+    "guardedEntries": 17,
+    "legacyTransportSites": 15,
+    "sourceOnly": false,
+    "sourceBindings": [
+      "godotIntegration"
+    ],
+    "runtimeInvocationsCheckedByHeadlessQa": true
+  },
+  "liveHostSmoke": {
+    "status": "PASS",
+    "commands": [
+      "advance",
+      "advance",
+      "retire",
+      "stop"
+    ],
+    "privateSaveRemoved": true,
+    "observingClient": false,
+    "sourceBindings": [
+      "hostLaunch",
+      "test:live-host"
+    ]
+  },
+  "engine": {
+    "status": "PASS",
+    "configuration": "Debug",
+    "kind": "HEADLESS_ENGINE_STATIC_FLOW",
+    "engineVersion": "4.6.3.stable.mono.official.7d41c59c4",
+    "tests": 32,
+    "passed": [
+      "default_profile_remains_legacy",
+      "explicit_profile_parsed_before_ready",
+      "invalid_profile_flag_rejected_2",
+      "invalid_profile_flag_rejected_3",
+      "invalid_profile_flag_rejected_4",
+      "conflicting_explicit_profile_rejected",
+      "actual_businessmain_has_only_mobile_owner_initialized",
+      "real_host_only_male1011_catalog",
+      "cancelled_ui_keeps_stable_creation_identity",
+      "accepted_create_not_undone_or_auto_selected",
+      "cancelled_accepted_create_exists_once_on_server",
+      "same_creation_intent_retry_preserves_creation_id",
+      "creation_retry_does_not_duplicate_server_character",
+      "held_geometry_does_not_send45_False",
+      "geometry_held_while_keepalive_remains_responsive_False",
+      "cancelled_geometry_releases_all_scenes_and_never45_False",
+      "held_geometry_does_not_send45_True",
+      "geometry_held_while_keepalive_remains_responsive_True",
+      "cancelled_geometry_releases_all_scenes_and_never45_True",
+      "current_geometry_sends_exactly_one_empty45",
+      "actual_map_and_original_hero_model_loaded",
+      "exactly_one_original_hero_actor",
+      "mobile_world_has_no_fabricated_legacy_authority",
+      "hero_and45_independent_of_held_source_sample",
+      "source_npc_and_hero_exact_actor_count",
+      "actual_npc_spear_dependency_closure_loaded",
+      "direct_legacy_writer_callbacks_cannot_acquire_network_or_pending_owner",
+      "ground_space_and_legacy_callbacks_send_zero_forbidden_requests",
+      "mobile_host_emits_no_legacy_world_packets",
+      "npc83_keeps_world_and_hero_ready",
+      "world_leave_retires_all_scene_and_actor_ownership",
+      "retired_owner_cannot_emit_old45_after_logout"
+    ],
+    "sourceBindings": [
+      "networkProjection",
+      "hostLaunch",
+      "worldCodec",
+      "godotIntegration",
+      "godotQa"
+    ],
+    "reportSha256": "377a81c27ef34705a8dacfa7e8fdd1fb54bb9eef9f17f7ae03c26689681dd6ce",
+    "events": [
+      {
+        "label": "default_profile_remains_legacy",
+        "frame": 0,
+        "milliseconds": 18330335
+      },
+      {
+        "label": "explicit_profile_parsed_before_ready",
+        "frame": 0,
+        "milliseconds": 18330335
+      },
+      {
+        "label": "invalid_profile_flag_rejected_2",
+        "frame": 0,
+        "milliseconds": 18330335
+      },
+      {
+        "label": "invalid_profile_flag_rejected_3",
+        "frame": 0,
+        "milliseconds": 18330335
+      },
+      {
+        "label": "invalid_profile_flag_rejected_4",
+        "frame": 0,
+        "milliseconds": 18330335
+      },
+      {
+        "label": "conflicting_explicit_profile_rejected",
+        "frame": 0,
+        "milliseconds": 18330335
+      },
+      {
+        "label": "actual_businessmain_has_only_mobile_owner_initialized",
+        "frame": 0,
+        "milliseconds": 18330335
+      },
+      {
+        "label": "real_host_only_male1011_catalog",
+        "frame": 21,
+        "milliseconds": 18330991
+      },
+      {
+        "label": "cancelled_ui_keeps_stable_creation_identity",
+        "frame": 33,
+        "milliseconds": 18331111
+      },
+      {
+        "label": "accepted_create_not_undone_or_auto_selected",
+        "frame": 41,
+        "milliseconds": 18331671
+      },
+      {
+        "label": "cancelled_accepted_create_exists_once_on_server",
+        "frame": 41,
+        "milliseconds": 18331671
+      },
+      {
+        "label": "same_creation_intent_retry_preserves_creation_id",
+        "frame": 44,
+        "milliseconds": 18331999
+      },
+      {
+        "label": "creation_retry_does_not_duplicate_server_character",
+        "frame": 51,
+        "milliseconds": 18332791
+      },
+      {
+        "label": "held_geometry_does_not_send45_False",
+        "frame": 80,
+        "milliseconds": 18333027
+      },
+      {
+        "label": "geometry_held_while_keepalive_remains_responsive_False",
+        "frame": 197,
+        "milliseconds": 18333835
+      },
+      {
+        "label": "cancelled_geometry_releases_all_scenes_and_never45_False",
+        "frame": 206,
+        "milliseconds": 18334127
+      },
+      {
+        "label": "held_geometry_does_not_send45_True",
+        "frame": 234,
+        "milliseconds": 18336483
+      },
+      {
+        "label": "geometry_held_while_keepalive_remains_responsive_True",
+        "frame": 238,
+        "milliseconds": 18336531
+      },
+      {
+        "label": "cancelled_geometry_releases_all_scenes_and_never45_True",
+        "frame": 247,
+        "milliseconds": 18336847
+      },
+      {
+        "label": "current_geometry_sends_exactly_one_empty45",
+        "frame": 275,
+        "milliseconds": 18338987
+      },
+      {
+        "label": "actual_map_and_original_hero_model_loaded",
+        "frame": 275,
+        "milliseconds": 18338987
+      },
+      {
+        "label": "exactly_one_original_hero_actor",
+        "frame": 275,
+        "milliseconds": 18339003
+      },
+      {
+        "label": "mobile_world_has_no_fabricated_legacy_authority",
+        "frame": 275,
+        "milliseconds": 18339003
+      },
+      {
+        "label": "hero_and45_independent_of_held_source_sample",
+        "frame": 275,
+        "milliseconds": 18339003
+      },
+      {
+        "label": "source_npc_and_hero_exact_actor_count",
+        "frame": 281,
+        "milliseconds": 18339107
+      },
+      {
+        "label": "actual_npc_spear_dependency_closure_loaded",
+        "frame": 281,
+        "milliseconds": 18339119
+      },
+      {
+        "label": "npc_loaded_source_closure",
+        "models": [
+          {
+            "Path": "res://assets/characters/npc_10045.gltf",
+            "files": [
+              {
+                "Name": "npc_10045.gltf",
+                "Bytes": 56328
+              },
+              {
+                "Name": "npc_10045.bin",
+                "Bytes": 150888
+              },
+              {
+                "Name": "textures/91f1889ccecd73bf.png",
+                "Bytes": 18765
+              }
+            ]
+          },
+          {
+            "Path": "res://assets/characters/wea_npc_10040_spear.gltf",
+            "files": [
+              {
+                "Name": "wea_npc_10040_spear.gltf",
+                "Bytes": 1828
+              },
+              {
+                "Name": "wea_npc_10040_spear.bin",
+                "Bytes": 2972
+              },
+              {
+                "Name": "textures/3af2c76b941cd9e6.png",
+                "Bytes": 7055
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "actual_model_identity",
+        "actors": [
+          {
+            "ModelPath": "res://assets/characters/player_unity_1011.gltf",
+            "NativePresentation": true,
+            "SourceMeshCount": 4
+          },
+          {
+            "ModelPath": "res://assets/characters/npc_10045.gltf",
+            "NativePresentation": true,
+            "SourceMeshCount": 2
+          }
+        ],
+        "geometryReady": true,
+        "heroReady": true,
+        "npcStatus": "rendered"
+      },
+      {
+        "label": "direct_legacy_writer_callbacks_cannot_acquire_network_or_pending_owner",
+        "frame": 281,
+        "milliseconds": 18339139
+      },
+      {
+        "label": "ground_space_and_legacy_callbacks_send_zero_forbidden_requests",
+        "frame": 291,
+        "milliseconds": 18339240
+      },
+      {
+        "label": "mobile_host_emits_no_legacy_world_packets",
+        "frame": 291,
+        "milliseconds": 18339240
+      },
+      {
+        "label": "npc83_keeps_world_and_hero_ready",
+        "frame": 294,
+        "milliseconds": 18339272
+      },
+      {
+        "label": "world_leave_retires_all_scene_and_actor_ownership",
+        "frame": 303,
+        "milliseconds": 18339608
+      },
+      {
+        "label": "retired_owner_cannot_emit_old45_after_logout",
+        "frame": 307,
+        "milliseconds": 18339864
+      }
+    ],
+    "opcodeLengthTrace": [
+      {
+        "Sequence": 1,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1000,
+        "PayloadBytes": 145
+      },
+      {
+        "Sequence": 2,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1002,
+        "PayloadBytes": 300
+      },
+      {
+        "Sequence": 3,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2000,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 4,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2001,
+        "PayloadBytes": 375
+      },
+      {
+        "Sequence": 5,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2002,
+        "PayloadBytes": 251
+      },
+      {
+        "Sequence": 6,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2003,
+        "PayloadBytes": 319
+      },
+      {
+        "Sequence": 7,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1011,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 8,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1013,
+        "PayloadBytes": 275
+      },
+      {
+        "Sequence": 9,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2000,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 10,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2001,
+        "PayloadBytes": 375
+      },
+      {
+        "Sequence": 11,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2002,
+        "PayloadBytes": 251
+      },
+      {
+        "Sequence": 12,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1400,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 13,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2003,
+        "PayloadBytes": 318
+      },
+      {
+        "Sequence": 14,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1401,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 15,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2000,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 16,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2001,
+        "PayloadBytes": 375
+      },
+      {
+        "Sequence": 17,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1012,
+        "PayloadBytes": 76
+      },
+      {
+        "Sequence": 18,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1009,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 19,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 44,
+        "PayloadBytes": 32
+      },
+      {
+        "Sequence": 20,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1400,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 21,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1401,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 22,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1014,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 23,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1009,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 24,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1011,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 25,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1013,
+        "PayloadBytes": 275
+      },
+      {
+        "Sequence": 26,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2000,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 27,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2001,
+        "PayloadBytes": 375
+      },
+      {
+        "Sequence": 28,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1012,
+        "PayloadBytes": 76
+      },
+      {
+        "Sequence": 29,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1009,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 30,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 44,
+        "PayloadBytes": 32
+      },
+      {
+        "Sequence": 31,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1400,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 32,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1401,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 33,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1014,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 34,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1009,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 35,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1011,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 36,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1013,
+        "PayloadBytes": 275
+      },
+      {
+        "Sequence": 37,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2000,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 38,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2001,
+        "PayloadBytes": 375
+      },
+      {
+        "Sequence": 39,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1012,
+        "PayloadBytes": 76
+      },
+      {
+        "Sequence": 40,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1009,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 41,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 44,
+        "PayloadBytes": 32
+      },
+      {
+        "Sequence": 42,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 45,
+        "PayloadBytes": 0
+      },
+      {
+        "Sequence": 43,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1400,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 44,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 42,
+        "PayloadBytes": 40
+      },
+      {
+        "Sequence": 45,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 82,
+        "PayloadBytes": 983
+      },
+      {
+        "Sequence": 46,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1401,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 47,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 82,
+        "PayloadBytes": 388
+      },
+      {
+        "Sequence": 48,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 83,
+        "PayloadBytes": 8
+      },
+      {
+        "Sequence": 49,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1014,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 50,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1009,
+        "PayloadBytes": 120
+      },
+      {
+        "Sequence": 51,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1011,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 52,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1013,
+        "PayloadBytes": 275
+      },
+      {
+        "Sequence": 53,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 2000,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 54,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 2001,
+        "PayloadBytes": 375
+      },
+      {
+        "Sequence": 55,
+        "Connection": 1,
+        "Direction": "client_to_host",
+        "Opcode": 1004,
+        "PayloadBytes": 60
+      },
+      {
+        "Sequence": 56,
+        "Connection": 1,
+        "Direction": "host_to_client",
+        "Opcode": 1009,
+        "PayloadBytes": 120
+      }
+    ],
+    "captures": [],
+    "visualAcceptance": false,
+    "humanLocalVisualReviewRequired": true,
+    "hostSamplingChecked": true,
+    "explicit83Checked": true,
+    "finalReleaseBuild": "PASS_ZERO_WARNINGS_ZERO_ERRORS",
+    "sourceSetSha256": "5b1fdcc0bda0dd0f268e3c80bc434393cdadff690a21f34d28e3027f348802b5",
+    "summaryReceiptSha256": "7aec5b874e6108e18f7d2f7da1fb9ddfa739301cde6bb32a53b0d845bc72456b",
+    "import": {
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    "legacyStartupSmoke": {
+      "businessScene": {
+        "exitCode": 0,
+        "frames": 5
+      },
+      "defaultMainScene": {
+        "exitCode": 0,
+        "frames": 5
+      },
+      "scope": "no-flag startup/login only; no legacy world gameplay claim"
+    },
+    "privateSaveRemoved": true,
+    "assetClosure": {
+      "files": 950,
+      "bytes": 140345087
+    },
+    "logHashes": [
+      {
+        "kind": "godot-import.log",
+        "sha256": "5f6960cb9455f689c13224dfcbbb945648de1dc07678a108260d8bce1b2efd80",
+        "exitCode": 0
+      },
+      {
+        "kind": "legacy-business-smoke.log",
+        "sha256": "5e41dace5c8aeb675d9f4408e452ef820ae679eca9482558644c28ad5a9a72d8",
+        "exitCode": 0
+      },
+      {
+        "kind": "legacy-default-main-smoke.log",
+        "sha256": "aeb78a6d18f9a400aece767c34e712b473cff9be12956d06dbbe94e30392301e",
+        "exitCode": 0
+      },
+      {
+        "kind": "godot.log",
+        "sha256": "4d53c6b7c43f15aea318b25dad08f6d4228d3e847b3d40aec991cd566d52ee1d",
+        "exitCode": 0
+      }
+    ]
+  },
+  "provenance": {
+    "heroAppearance": "CreateConfig1011/male/model0 -> player_unity_1011.gltf; prototype900 unused diagnostic",
+    "npc": "full tuple24849/1116/4075, spear3035; wire NameOverride 野叟 is finite Host override; table label 野叟（游戏指引）",
+    "heading": "Hero0 and NPC270 are explicit static Godot display mappings; general wire heading conversion not proved"
+  },
+  "chronology": [
+    "Initial synthetic peer serialized Versioned statically; generic helper corrected test-only serialization; unchanged production admission then passed72 in both configurations.",
+    "Initial full old keepalive attempt lacked a fixed resource; restored pinned closure; byte-identical original test Program then passed61 in both configurations."
+  ],
+  "untestedBoundaries": [
+    "Human local visual review",
+    "Windows PowerShell launcher execution",
+    "Missing/corrupt resource and import interruption matrix",
+    "Session replacement/reconnect stress through UI",
+    "Full legacy world gameplay smoke beyond startup"
+  ],
+  "reviewerExecutedSdk": false,
+  "originalGsExecuted": false,
+  "videosRequired": false,
+  "clientBuild": {
+    "status": "PASS",
+    "configurations": [
+      {
+        "configuration": "Debug",
+        "exitCode": 0,
+        "warnings": 0,
+        "errors": 0,
+        "elapsed": "00:01:24.20",
+        "log": "validation/client-debug.log",
+        "logSha256": "4a0a70f386466a6945b65826bb70735e4525aa19eacf2f2cb4c54fff9d783c9f",
+        "assemblySha256": "3c587f11f01b8a3a4e26814eda89e8479b772179b0551bb84eebfea3df5b435f"
+      },
+      {
+        "configuration": "Release",
+        "exitCode": 0,
+        "warnings": 0,
+        "errors": 0,
+        "elapsed": "00:01:26.48",
+        "log": "validation/client-release.log",
+        "logSha256": "979ccd9a5a702c25dd922c08dd5aa89041347bc8e151730abceddd6778aa05e1",
+        "assemblySha256": "5a7aaadc34dacaedb3730cc1131cd76fd50d17ab6527fbe629eda58b553a9b8d"
+      }
+    ],
+    "sourceInputCount": 696,
+    "sourceSetSha256": "5b1fdcc0bda0dd0f268e3c80bc434393cdadff690a21f34d28e3027f348802b5",
+    "sourceSetRecipe": {
+      "roots": [
+        "client",
+        "shared"
+      ],
+      "suffixes": [
+        ".cs",
+        ".csproj"
+      ],
+      "excludePathComponents": [
+        "bin",
+        "obj",
+        ".godot"
+      ],
+      "ordering": "ordinal repository-relative POSIX path",
+      "rows": "path and sha256 of file bytes",
+      "encoding": "UTF-8 JSON array, sort_keys=True, separators=(comma,colon), no newline"
+    },
+    "allSourceHashesIndependentlyVerified": true,
+    "clientQaIncluded": true,
+    "all17DirectGuardsIncluded": true,
+    "receiptSha256": "2b507213903911f8c128470005ab85ec619baf2ed25f682ee930034a9a227f6d"
+  }
+}

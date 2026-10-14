@@ -10,6 +10,7 @@ public partial class BusinessMain
 
     private bool ProcessConnectionKeepalive()
     {
+        if (!LegacyGameplayEnabled) return false;
         var request = _keepalive.Update(System.Environment.TickCount64, _connectionGeneration, _authenticationGeneration, _connection.Connected);
         if (_keepalive.Failure.Length != 0) { FailConnectionKeepalive(); return false; }
         // Dedicated control channel: never goes through map gameplay admission or
@@ -19,6 +20,7 @@ public partial class BusinessMain
     }
     private bool HandleConnectionKeepalive(Packet packet)
     {
+        if (!LegacyGameplayEnabled) return false;
         if (!_keepalive.Handle(packet, System.Environment.TickCount64, _connectionGeneration, _authenticationGeneration)) return false;
         if (_keepalive.Failure.Length != 0) FailConnectionKeepalive();
         return true;

@@ -62,6 +62,7 @@ public partial class BusinessMain
     }
     private void QueueOrdinaryStorage(ushort op,Versioned request)
     {
+        if (!LegacyGameplayEnabled) return;
         if(!_connection.Connected){ConnectionLost();return;}
         _pendingOrdinaryStorage=new(request.RequestId,op,_storageEpoch,_connectionGeneration,_authenticationGeneration,_selected,_cachedBusinessState!.Generation,request,Time.GetTicksMsec());
         _pending.Add(request.RequestId,new(op,_connectionGeneration,_authenticationGeneration,_selected));
@@ -91,6 +92,7 @@ public partial class BusinessMain
     private void RefreshOrdinaryStorage()=>_ui.ShowOrdinaryStorage(_ordinaryStorageState,_pendingOrdinaryStorage is not null||StorageForeignBusy,StorageFresh&&StorageContact&&_pending.Count<32,_storageNotice);
     private void ProcessOrdinaryStorage()
     {
+        if (!LegacyGameplayEnabled) return;
         if(!_storageOpen)return;
         if(!StorageOwner||!StoragePositionCurrent||!StorageContact){RetireOrdinaryStorage();return;}
         ulong now=Time.GetTicksMsec();

@@ -36,6 +36,7 @@ public partial class BusinessMain
     {if(!PathOwnsInput)return false;if(!PathConnectionFaulted&&AdventureGameplayReady)_pathClient?.Stop();return true;}
     private void SendPathMovement(PathWireMessage command)
     {
+        if (!LegacyGameplayEnabled) return;
         if(!_connection.Connected){_pathClient?.Invalidate("connection_closed");return;}
         if(command is PathIntent)
         {

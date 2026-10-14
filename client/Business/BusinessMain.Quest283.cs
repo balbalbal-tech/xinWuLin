@@ -88,6 +88,7 @@ public partial class BusinessMain
     }
     private bool SendQuest283(ushort opcode, Versioned request, string key = "", bool reconcileStory = false)
     {
+        if (!LegacyGameplayEnabled) return false;
         if (!CanSendQuest283(reconcileStory, readOnly: opcode == Quest283Op.StateRequest) || !_connection.Connected || _pending.Count >= 32 || !Quest283Envelope.IsRequest(opcode)) return false;
         if (opcode == Quest283Op.Commit && _quest283SentCommits.Count >= Quest283SafetyBudget)
         { _ui.SetAdventureNotice("本次连接的任务操作记录已满，请重新登录后核对状态"); return false; }

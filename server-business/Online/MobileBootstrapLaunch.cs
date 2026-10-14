@@ -1,0 +1,148 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Jianxia2.BusinessScripts;
+using Jianxia2.MobileWorldProtocol;
+
+namespace Jianxia2.BusinessHost;
+
+/// <summary>NEW finite launch contract. It admits a static presentation only;
+/// it does not change the GS map, wire profile, authority, or original source tables.</summary>
+public static class MobileBootstrapLaunch
+{
+    public const string Profile="godot-static-bootstrap-v1";
+    public const string ProjectionSchema="mobile-bootstrap-godot-source-projection-v1";
+    public const string SaveSchema="mobile-bootstrap-separate-save-v1";
+    public const string SaveMarker="mobile-bootstrap-save.json";
+    public const string HeroPrototypePolicy="new-test-diagnostic-unused-by-godot-not-a-verified-unity-row-v1";
+    public const string DisplaySourceSha256="84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e";
+    public const string DisplaySourceUrl="https://github.com/balbalbal-tech/xinWuLin/blob/27cd15ba1adeef5496294d77d6510d0cea66aae7/tests/MobileBootstrapHost/projection/display-projection.json";
+    public const string SpawnSourceUrl="https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server/data/unity_npcs.json#L3488-L3641";
+    public const string AvatarSourceUrl="https://github.com/balbalbal-tech/xinWuLin/blob/27cd15ba1adeef5496294d77d6510d0cea66aae7/client/Business/AdventureAvatarAssets.cs";
+    private static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web)
+    {
+        UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,
+        NumberHandling=JsonNumberHandling.Strict,PropertyNameCaseInsensitive=false,MaxDepth=12
+    };
+
+    /// <summary>Read-only preflight, called before imports, save mutation or socket startup.
+    /// Absence of all mobile options preserves the existing ordinary CLI.</summary>
+    public static MobileBootstrapOptions? Parse(string[] args)
+    {
+        if(!args.Any(a=>a.StartsWith("--mobile-bootstrap",StringComparison.Ordinal)))return null;
+        string[] allowed=["--mobile-bootstrap-profile","--mobile-bootstrap-projection","--business-data","--maps","--data-dir","--adventure-navigation","--port"];
+        var values=new Dictionary<string,string>(StringComparer.Ordinal);
+        for(int i=0;i<args.Length;i+=2)
+        {
+            string key=args[i];
+            if(!allowed.Contains(key,StringComparer.Ordinal))throw new ArgumentException("mobile_bootstrap_incompatible_option:"+key);
+            if(i+1>=args.Length||string.IsNullOrWhiteSpace(args[i+1])||args[i+1].StartsWith("--",StringComparison.Ordinal))
+                throw new ArgumentException("missing_option_value:"+key);
+            if(!values.TryAdd(key,args[i+1]))throw new ArgumentException("duplicate_option:"+key);
+        }
+        foreach(string key in allowed.Where(k=>k!="--port"))
+            if(!values.ContainsKey(key))throw new ArgumentException("mobile_bootstrap_required_option:"+key);
+        if(values["--mobile-bootstrap-profile"]!=Profile)throw new ArgumentException("mobile_bootstrap_unknown_profile");
+        if(values.TryGetValue("--port",out string? port)&&(!int.TryParse(port,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int parsed)||parsed is <0 or >65535))
+            throw new ArgumentException("mobile_bootstrap_invalid_port");
+        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:MobileBootstrapAudience.GodotStaticBootstrap);
+    }
+
+    public static MobileBootstrapProjection ReadProjection(string path)
+    {
+        var bytes=BoundedFile.Read(path,32*1024);
+        using var parsed=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=12});
+        RejectDuplicates(parsed.RootElement);
+        if(parsed.RootElement.ValueKind!=JsonValueKind.Object||!parsed.RootElement.TryGetProperty("projection",out var payload)||payload.ValueKind!=JsonValueKind.Object)
+            throw new InvalidDataException("mobile_bootstrap_projection_missing");
+        string[] required=["heroCreateConfigId","heroPrototypeId","heroModelId","creatureSpawnId","creaturePrototypeId","creatureModelId","creatureName","creaturePosition","creatureDirection","nativeX","nativeY","nativeDirection64","instanceType","sourceSha256","creatureLevel"];
+        foreach(string field in required)if(!payload.TryGetProperty(field,out _))throw new InvalidDataException("mobile_bootstrap_projection_missing_field:"+field);
+        foreach(string field in new[]{"creaturePosition","creatureDirection"})
+        {
+            var vector=payload.GetProperty(field);
+            if(vector.ValueKind!=JsonValueKind.Object||!vector.TryGetProperty("x",out _)||!vector.TryGetProperty("y",out _)||!vector.TryGetProperty("z",out _))
+                throw new InvalidDataException("mobile_bootstrap_projection_vector_required");
+        }
+        var document=JsonSerializer.Deserialize<ProjectionDocument>(bytes,Json)??throw new InvalidDataException("mobile_bootstrap_projection_missing");
+        if(document.Schema!=ProjectionSchema||document.Profile!=Profile||document.GsMapId!=100||document.MobileMapId!=25||
+            document.GodotResourceMapId!=10025||document.HeroPrototypePolicy!=HeroPrototypePolicy||document.Projection is null||
+            document.DisplaySource is null||document.DisplaySource.Url!=DisplaySourceUrl||document.DisplaySource.Sha256!=DisplaySourceSha256||
+            document.SpawnSourceUrl!=SpawnSourceUrl||document.AvatarSourceUrl!=AvatarSourceUrl)
+            throw new InvalidDataException("mobile_bootstrap_projection_metadata_mismatch");
+        ValidateGodotProjection(document.Projection);
+        return document.Projection;
+    }
+
+    internal static void ValidateGodotProjection(MobileBootstrapProjection p)
+    {
+        p.Validate();
+        if(p.InstanceType!=1||p.CreatureSpawnId!=24849||p.CreaturePrototypeId!=1116||p.CreatureModelId!=4075||
+            p.CreatureName!="野叟"||p.CreaturePosition!=new Vector3f(74.41600036621094f,0,79.4822998046875f)||
+            p.CreatureDirection!=new Vector3f(0,0,1)||p.NativeX!=1447||p.NativeY!=2800||p.NativeDirection64!=0||
+            p.CreatureLevel!=80||p.SourceSha256!=DisplaySourceSha256)
+            throw new InvalidDataException("mobile_bootstrap_godot_display_tuple_mismatch");
+        // HeroPrototypeId is a nonzero caller-supplied test diagnostic. The Godot
+        // appearance route uses CreateConfigId1011, never this prototype or a Unity table.
+    }
+
+    /// <summary>The mobile CLI may create a fresh separate directory or reopen one
+    /// bearing this exact profile marker. It never adopts, imports or rewrites a save.</summary>
+    public static void PrepareSaveDirectory(string path)
+    {
+        if(!Path.IsPathRooted(path))throw new ArgumentException("mobile_bootstrap_absolute_separate_save_required");
+        path=Path.GetFullPath(path);
+        string marker=Path.Combine(path,SaveMarker);
+        if(Directory.Exists(path))
+        {
+            if(!File.Exists(marker))throw new InvalidDataException("mobile_bootstrap_existing_save_not_admitted");
+            var bytes=BoundedFile.Read(marker,4096);
+            using var parsed=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=4});
+            RejectDuplicates(parsed.RootElement);
+            var saved=JsonSerializer.Deserialize<SaveProfile>(bytes,Json);
+            if(saved is null||saved.Schema!=SaveSchema||saved.Profile!=Profile||saved.SourceSha256!=DisplaySourceSha256)
+                throw new InvalidDataException("mobile_bootstrap_save_profile_mismatch");
+            return;
+        }
+        Directory.CreateDirectory(path);
+        if(Directory.EnumerateFileSystemEntries(path).Any())throw new IOException("mobile_bootstrap_save_appeared_during_startup");
+        using var stream=new FileStream(marker,FileMode.CreateNew,FileAccess.Write,FileShare.None);
+        JsonSerializer.Serialize(stream,new SaveProfile{Schema=SaveSchema,Profile=Profile,SourceSha256=DisplaySourceSha256},Json);
+    }
+
+    private static void RejectDuplicates(JsonElement node)
+    {
+        if(node.ValueKind==JsonValueKind.Object)
+        {
+            var keys=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var p in node.EnumerateObject())
+            {
+                if(!keys.Add(p.Name))throw new InvalidDataException("mobile_bootstrap_duplicate_json_property");
+                RejectDuplicates(p.Value);
+            }
+        }
+        else if(node.ValueKind==JsonValueKind.Array)foreach(var value in node.EnumerateArray())RejectDuplicates(value);
+    }
+    private sealed record SourceReference
+    {
+        public required string Url{get;init;}
+        public required string Sha256{get;init;}
+    }
+    private sealed record ProjectionDocument
+    {
+        public required string Schema{get;init;}
+        public required string Profile{get;init;}
+        public required int GsMapId{get;init;}
+        public required int MobileMapId{get;init;}
+        public required int GodotResourceMapId{get;init;}
+        public required string HeroPrototypePolicy{get;init;}
+        public required SourceReference DisplaySource{get;init;}
+        public required string SpawnSourceUrl{get;init;}
+        public required string AvatarSourceUrl{get;init;}
+        public required MobileBootstrapProjection Projection{get;init;}
+    }
+    private sealed record SaveProfile
+    {
+        public required string Schema{get;init;}
+        public required string Profile{get;init;}
+        public required string SourceSha256{get;init;}
+    }
+}
