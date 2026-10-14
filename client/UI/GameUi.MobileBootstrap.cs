@@ -6,8 +6,9 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     private MobileMapPresentation? _mobileHudMap;
+    public bool MobileRepeatedUiEnabled { get; set; }
     public bool MobileOnePathUiEnabled { get; set; }
-    private string MobileBootstrapScopeNotice => MobileOnePathUiEnabled
+    private string MobileBootstrapScopeNotice => MobileRepeatedUiEnabled ? "NEW 连续点击有限验证：空格停止；无自动纠偏，显示与服务端可能漂移。" : MobileOnePathUiEnabled
         ? "NEW 单路径：每次选角可点击地面移动一次；空格请求停止；战斗未开放。"
         : "NEW 静态联通：行走、战斗、技能和背包未开放。";
 
@@ -22,7 +23,7 @@ public partial class GameUi
         CreateAdventureHudShell(); _mobileHudMap = map;
         var hud = _adventureHud!;
         hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
-        hud.SetText("$timeLabel", MobileOnePathUiEnabled ? "泉州 · 单路径验证" : "泉州 · 静态联通");
+        hud.SetText("$timeLabel", MobileRepeatedUiEnabled ? "泉州 · 连续点击验证" : MobileOnePathUiEnabled ? "泉州 · 单路径验证" : "泉州 · 静态联通");
         void Bind(string name, Action action, string qa, string hint)
         {
             if (hud.Bind(name, () => {

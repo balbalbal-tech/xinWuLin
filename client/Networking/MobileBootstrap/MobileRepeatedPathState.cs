@@ -26,7 +26,7 @@ public sealed class MobilePathWriterAction
 }
 
 /// <summary>
-/// NEW bounded repeated-clear-segment predictor, not server authority and not connected to UI.
+/// NEW bounded repeated-clear-segment predictor, not server authority and connected only by the explicit repeated facade.
 /// ALL access belongs to the constructing thread (normally Godot's main thread). Marshal input,
 /// frame callbacks and lifecycle events there; do not await or call user callbacks within a
 /// transition. Drain on that same thread and append the ENTIRE batch to one scope's ordered
@@ -43,7 +43,7 @@ public sealed class MobileRepeatedPathState
     private MobileSpeedSettings? _settings;
     private MobilePathOperation? _active;
     private Vector3f _target, _direction;
-    private double _x, _z, _time;
+    private double _x, _z;
     private bool _ready, _retired, _hasStarted;
 
     public MobileRepeatedPathState(ObjGuid hero, Vector3f position, Vector3f direction)
@@ -98,7 +98,7 @@ public sealed class MobileRepeatedPathState
         var zeroStop = distance == 0 ? EncodeStop() : null;
         var operation = new MobilePathOperation();
         AppendMovement(start);
-        _active = operation; _target = target; _time = 0; _hasStarted = true;
+        _active = operation; _target = target; _hasStarted = true;
         if (distance > 0) _direction = new((float)(dx / distance), 0, (float)(dz / distance));
         else { AppendMovement(zeroStop!); ClearActive(); }
         return operation;
@@ -124,19 +124,20 @@ public sealed class MobileRepeatedPathState
         Finish(); return true;
     }
 
-    /// <summary>NEW metric model: speed4, 18Hz, immediate direction, exact endpoint; not GS near16/turning.</summary>
+    /// <summary>Source-shaped render delta capped at0.125s (Hero.GetMoveDeltaTime).
+    /// NEW clear-segment spatial subset: speed4, immediate turn and exact endpoint, not GS near16.</summary>
     public void Advance(MobilePathOperation operation, double seconds)
     {
         AssertThread();
         if (_retired || _active is null || !ReferenceEquals(operation, _active) || !double.IsFinite(seconds) || seconds < 0) return;
         EnsureRoom(2); // fail before changing P/D if an eventual completion cannot be queued
-        _time += Math.Min(seconds, 1); int steps = (int)Math.Floor(_time * 18); _time -= steps / 18d;
-        for (int i = 0; i < steps && _active is not null; i++)
-        {
-            double dx = _target.X - _x, dz = _target.Z - _z, distance = Math.Sqrt(dx * dx + dz * dz), budget = _settings!.Speed / 18d;
-            if (distance <= budget) { _x = _target.X; _z = _target.Z; Finish(); }
-            else { _x += dx / distance * budget; _z += dz / distance * budget; }
-        }
+        double dx = _target.X - _x, dz = _target.Z - _z, distance = Math.Sqrt(dx * dx + dz * dz);
+        double budget = _settings!.Speed * Math.Min(seconds, 0.125d);
+        if (distance <= budget) { _x = _target.X; _z = _target.Z; Finish(); }
+        else if (budget > 0) { _x += dx / distance * budget; _z += dz / distance * budget; }
+        // No accumulation/catch-up: source Hero caps EACH render delta. Server
+        // accepted18Hz callbacks are an independent authority clock.
+
     }
 
     /// <summary>Transfer FIFO ownership once. Writer delay must not re-order or discard old legal49.</summary>
@@ -156,7 +157,7 @@ public sealed class MobileRepeatedPathState
         ClearActive(); // First/Move/Last-equivalent completion is atomic; no external callback gap
     }
     private Packet EncodeStop() => MobileWorldCodec.EncodeStopRequest(new(_settings!.SpeedEpoch, Position, _direction, false));
-    private void ClearActive() { _active = null; _target = default; _time = 0; }
+    private void ClearActive() { _active = null; _target = default; }
     private void AppendMovement(Packet packet) { _outbox.Enqueue(new(null)); _outbox.Enqueue(new(packet)); }
     private void EnsureRoom(int count)
     { if (_outbox.Count > MaximumPendingActions - count) throw new InvalidOperationException("repeated_writer_backpressure"); }

@@ -10,6 +10,7 @@ namespace Jianxia2.BusinessHost;
 public static class MobileBootstrapLaunch
 {
     public const string Profile="godot-static-bootstrap-v1";
+    public const string RepeatedProfile="new-mobile-repeated-v1";
     public const string MetricProfile="new-mobile-metric-v1";
     public const string IdleProfile="godot-single-hero-idle-admission-v1";
     public const string ProjectionSchema="mobile-bootstrap-godot-source-projection-v1";
@@ -43,10 +44,10 @@ public static class MobileBootstrapLaunch
         }
         foreach(string key in allowed.Where(k=>k!="--port"))
             if(!values.ContainsKey(key))throw new ArgumentException("mobile_bootstrap_required_option:"+key);
-        if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile or MetricProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
+        if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile or MetricProfile or RepeatedProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
         if(values.TryGetValue("--port",out string? port)&&(!int.TryParse(port,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int parsed)||parsed is <0 or >65535))
             throw new ArgumentException("mobile_bootstrap_invalid_port");
-        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
+        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:values["--mobile-bootstrap-profile"]==RepeatedProfile?MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
     }
 
     public static MobileBootstrapProjection ReadProjection(string path)
@@ -90,7 +91,7 @@ public static class MobileBootstrapLaunch
     /// bearing this exact profile marker. It never adopts, imports or rewrites a save.</summary>
     public static void PrepareSaveDirectory(string path,MobileBootstrapAudience audience=MobileBootstrapAudience.GodotStaticBootstrap)
     {
-        string profile=audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?MetricProfile:audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission?IdleProfile:Profile;
+        string profile=audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission?RepeatedProfile:audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?MetricProfile:audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission?IdleProfile:Profile;
         if(!Path.IsPathRooted(path))throw new ArgumentException("mobile_bootstrap_absolute_separate_save_required");
         path=Path.GetFullPath(path);
         string marker=Path.Combine(path,SaveMarker);

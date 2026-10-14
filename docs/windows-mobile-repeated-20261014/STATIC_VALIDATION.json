@@ -1,0 +1,42 @@
+{
+  "base": "74a3d55d",
+  "checks": {
+    "fixed_repeated_profile": true,
+    "client_flags": true,
+    "no_onepath_flag": true,
+    "fixed_absolute_separate_save": true,
+    "no_save_creation_or_marker_write": true,
+    "config_resource_keys_only": true,
+    "no_policy_bypass": true,
+    "host_exact_arguments": true,
+    "first_run_notice": true,
+    "no_old_launchers_in_overlay": true,
+    "Server_bat_crlf": true,
+    "Server_bat_target": true,
+    "Client_bat_crlf": true,
+    "Client_bat_target": true
+  },
+  "runtimeTests": "NOT RUN: no pwsh/powershell/Windows; no SDK or GS invoked",
+  "files": [
+    {
+      "path": "Start-MobileRepeated-Client.bat",
+      "bytes": 928,
+      "sha256": "1b3fe551042109bcc31a2c07065e90b9e7f7df2e356bddd5b816784d7d570578"
+    },
+    {
+      "path": "Start-MobileRepeated-Server.bat",
+      "bytes": 928,
+      "sha256": "550239bd7206b3c5093dc104ecab7b247c093b61727427685972fff5f704f4d9"
+    },
+    {
+      "path": "docs/windows-mobile-repeated-20261014/README.md",
+      "bytes": 4220,
+      "sha256": "48bd774fd5abc54a0c611e77ad4da92dbc98e43f2412bb2498143ba0480b0904"
+    },
+    {
+      "path": "scripts/Start-MobileRepeatedLocal.ps1",
+      "bytes": 9718,
+      "sha256": "496a25220782ca53b5784b02e090b516fc08181bde66ee07dae04d6907645752"
+    }
+  ]
+}

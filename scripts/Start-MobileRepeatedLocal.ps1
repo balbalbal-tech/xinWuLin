@@ -1,0 +1,159 @@
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target)
+# Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
+. (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
+$Root = Split-Path $PSScriptRoot -Parent
+$Port = 9001
+$Python = 'python'
+$ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
+$Config = @{}
+
+function Resolve-RepeatedFile([string]$Value, [string]$Label) {
+    $Value = $Value.Trim().Trim('"')
+    if ([string]::IsNullOrWhiteSpace($Value)) { throw "$Label path was not supplied." }
+    if (-not [IO.Path]::IsPathRooted($Value)) { $Value = Join-Path $Root $Value }
+    return Require-BusinessPath $Value
+}
+function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
+    if ($Config.ContainsKey($Key)) { return Resolve-RepeatedFile $Config[$Key] $Label }
+    foreach ($candidate in $Candidates) {
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) { return Resolve-RepeatedFile $candidate $Label }
+    }
+    throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
+}
+function Start-RepeatedServer {
+    $SaveDirectory = [IO.Path]::GetFullPath((Join-Path $Root 'runtime/saves-mobile-repeated-v1'))
+    $NativeLibrary = Resolve-RepeatedFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library'
+    $Maps = Get-RepeatedFile 'Maps' 'maps_s.pak' @(
+        (Join-Path $Root 'maps_s.pak'),
+        (Join-Path $Root 'runtime/maps_s.pak'),
+        (Join-Path $Root 'runtime/native-win64-business-01/maps_s.pak')
+    )
+    $Profile = 'new-mobile-repeated-v1'
+    $SourceSha256 = '84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e'
+    # This marker identifies a separately created profile. It is not a migration or
+    # permission to relabel an ordinary save; the Host independently validates it.
+    if (-not [IO.Path]::IsPathRooted($SaveDirectory)) { throw 'Supply an absolute, separate mobile-bootstrap SaveDirectory.' }
+    $SaveDirectory = [IO.Path]::GetFullPath($SaveDirectory)
+    $Marker = Join-Path $SaveDirectory 'mobile-bootstrap-save.json'
+    $CreatingSave = -not (Test-Path -LiteralPath $SaveDirectory)
+    if (-not $CreatingSave) {
+        $null = Require-BusinessPath $SaveDirectory 'Container'
+        $null = Require-BusinessPath $Marker
+        [string]$markerJson = Get-Content -LiteralPath $Marker -Raw
+        if (-not $markerJson.TrimStart().StartsWith('{')) { throw 'Expected a mobile-bootstrap save marker object.' }
+        $saved = $markerJson | ConvertFrom-Json
+        foreach ($name in @('schema', 'profile', 'sourceSha256')) {
+            $property = $saved.PSObject.Properties[$name]
+            if ($null -eq $property -or $property.Value -isnot [string]) { throw 'Unrecognized mobile-bootstrap save marker.' }
+        }
+        if ($saved.schema -cne 'mobile-bootstrap-separate-save-v1' -or $saved.profile -cne $Profile -or $saved.sourceSha256 -cne $SourceSha256) {
+            throw 'Save profile mismatch. Choose a fresh separate folder; do not edit, migrate or relabel a save.'
+        }
+    } else {
+        Write-Host "FIRST RUN: creating a NEW experimental repeated-movement save: $SaveDirectory" -ForegroundColor Yellow
+        Write-Host 'A new test account/character is required. No ordinary, combat or onepath progress is copied.'
+    }
+
+    $Projection = Join-Path $Root 'docs/mobile-bootstrap-godot/godot-static-projection.json'
+    $Projection = Require-BusinessPath $Projection
+    $Maps = Require-BusinessPath $Maps
+    $NativeLibrary = Require-BusinessPath $NativeLibrary
+    if ([IO.Path]::GetFileName($NativeLibrary) -ne 'business_lua.dll') { throw 'Expected business_lua.dll.' }
+    if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) { throw 'x64 Python is required for the native ABI probe.' }
+    & $Python (Join-Path $Root 'tools/modern_lua_business/probe_native.py') --library $NativeLibrary
+    if ($LASTEXITCODE -ne 0) { throw 'Native DLL validation failed; no server was started.' }
+    $BusinessData = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/npc-learning') 'Container'
+    $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_quanzhou/navigation.json.gz')
+    $Check = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port)
+    try { $Check.Start() } finally { $Check.Stop() }
+    Push-Location $Root
+    $OldPath = $env:PATH
+    try {
+        & dotnet build server-business/Online/Jianxia2.BusinessHost.csproj -c Debug -m:1 --nologo
+        if ($LASTEXITCODE -ne 0) { throw 'BusinessHost build failed.' }
+        $HostDirectory = Join-Path $Root 'server-business/Online/bin/Debug/net8.0'
+        $HostDll = Require-BusinessPath (Join-Path $HostDirectory 'Jianxia2.BusinessHost.dll')
+        $AdjacentNative = Join-Path $HostDirectory 'business_lua.dll'
+        if (Test-Path -LiteralPath $AdjacentNative) {
+            if ((Get-FileHash -LiteralPath $AdjacentNative -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $NativeLibrary -Algorithm SHA256).Hash) {
+                throw 'A different business_lua.dll exists beside BusinessHost. Review it manually; this script will not replace it.'
+            }
+        } else { Copy-Item -LiteralPath $NativeLibrary -Destination $AdjacentNative -ErrorAction Stop }
+        if ($CreatingSave -and (Test-Path -LiteralPath $SaveDirectory)) { throw 'SaveDirectory appeared during startup. Choose a new folder; no save was opened.' }
+        $env:PATH = (Split-Path $NativeLibrary -Parent) + ';' + $OldPath
+        # Only the experimental repeated profile. Do not reuse Run-BusinessServer.ps1,
+        # whose ordinary gameplay capabilities intentionally differ from this one.
+        $HostArguments = @(
+            $HostDll, '--business-data', $BusinessData, '--maps', $Maps,
+            '--data-dir', $SaveDirectory, '--adventure-navigation', $Navigation,
+            '--mobile-bootstrap-profile', $Profile, '--mobile-bootstrap-projection', $Projection,
+            '--port', "$Port"
+        )
+        Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.'
+        Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.'
+        Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
+        Write-Host "Separate save: $SaveDirectory"
+        Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then double-click Start-MobileRepeated-Client.bat. Ctrl+C stops the server."
+        & dotnet @HostArguments
+        if ($LASTEXITCODE -ne 0) { throw "BusinessHost exited with code $LASTEXITCODE" }
+    } finally {
+        $env:PATH = $OldPath
+        Pop-Location
+    }
+
+}
+function Start-RepeatedClient {
+    $Godot = Require-BusinessPath $Godot
+    $Version = & $Godot --version
+    if ($LASTEXITCODE -ne 0 -or ($Version -join '') -notmatch '^4\.6\.3\..*mono') {
+        throw 'Use Godot 4.6.3 .NET (mono), Windows x64, matching the client SDK.'
+    }
+    $null = Require-BusinessPath (Join-Path $Root 'client/Business/Business.tscn')
+    Push-Location $Root
+    try {
+        & dotnet build client/Jianxia2.Client.csproj -c Debug -m:1 --nologo
+        if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
+        & $Godot --headless --path (Join-Path $Root 'client') --editor --import --quit
+        if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
+        $ClientArguments = @('--path', (Join-Path $Root 'client'), 'res://Business/Business.tscn', '--', '--business-port', "$Port")
+        $ClientArguments += @('--business-world-profile', 'mobile-decompressed-bootstrap-v1', '--mobile-repeated-v1')
+        & $Godot @ClientArguments
+        if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
+    } finally { Pop-Location }
+
+
+}
+
+try {
+    Require-WindowsBusiness
+    # Reuse only resource/tool paths. In particular, never use or rewrite SaveDirectory.
+    if (Test-Path -LiteralPath $ConfigPath) {
+        $json = Get-Content -LiteralPath $ConfigPath -Raw
+        if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
+        $saved = $json | ConvertFrom-Json
+        foreach ($key in @('Maps','Godot')) {
+            $property = $saved.PSObject.Properties[$key]
+            if ($null -ne $property) {
+                if ($property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) { throw "Invalid $key path in $ConfigPath" }
+                $Config[$key] = $property.Value
+            }
+        }
+    }
+    Write-Host "EXPERIMENTAL repeated movement | $Target | repository: $Root | port: $Port" -ForegroundColor Yellow
+    if ($Target -eq 'Server') { Start-RepeatedServer } else {
+        $directoryName = 'Godot_v4.6.3-stable_mono_win64'
+        $candidates = @()
+        foreach ($directory in @((Join-Path (Split-Path $Root -Parent) $directoryName), "D:\$directoryName", (Join-Path $Root $directoryName))) {
+            $candidates += Join-Path $directory 'Godot_v4.6.3-stable_mono_win64_console.exe'
+            $candidates += Join-Path $directory 'Godot_v4.6.3-stable_mono_win64.exe'
+        }
+        $Godot = Get-RepeatedFile 'Godot' 'Godot 4.6.3 .NET x64 executable' $candidates
+        Write-Host 'Start only the repeated server first; wait for business-ui listening 127.0.0.1:9001.'
+        Start-RepeatedClient
+    }
+    exit 0
+} catch {
+    Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host 'See docs/windows-mobile-repeated-20261014/README.md. Do not edit save markers to bypass errors.'
+    exit 1
+}

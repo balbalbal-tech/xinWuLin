@@ -1,0 +1,241 @@
+{
+  "status": "PASS_BOUNDED_EXPERIMENT_NOT_CONVERGENCE",
+  "dateUtc": "2026-10-14",
+  "baseCommit": "74a3d55d4721e353c191a130b2e5fb5f0d6075ef",
+  "runs": [
+    {
+      "project": "MobileRepeatedClient",
+      "configuration": "Debug",
+      "status": "PASS",
+      "checks": 550,
+      "stdoutSha256": "62c8458474f550e256b40d4652a60f103c8a941a7e760366e63ce9e5dde686bf",
+      "buildLogSha256": "7f06cfd6a3c967846798c7893862fffff074ad58cee54db3a3f572f763c865fd"
+    },
+    {
+      "project": "MobileRepeatedProfile",
+      "configuration": "Debug",
+      "status": "PASS",
+      "checks": 70,
+      "stdoutSha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1",
+      "buildLogSha256": "eca443b3896224070bc9cccae3efbe674d2e4e8447c211600fa59231871d2650"
+    },
+    {
+      "project": "MobileMovementClient",
+      "configuration": "Debug",
+      "status": "PASS",
+      "checks": 183,
+      "stdoutSha256": "20f3a4c4b445d7739c28d92fc6a3c34bbd5fb24b0d617a6d2560c3382cb05100",
+      "buildLogSha256": "cd3333f8f3e8642fe6c5236899495ba2a63e6800ec8852ec6f913e5fbc4fa420"
+    },
+    {
+      "project": "MobileBootstrapPresentation",
+      "configuration": "Debug",
+      "status": "PASS",
+      "kind": "PURE_PRESENTATION_ONLY",
+      "tests": 78,
+      "stdoutSha256": "e2737e23187034d6e02207ff18dfcef3c6b8f9c4057d81a09389f82a771c7832",
+      "buildLogSha256": "bdcfb4e69c060300242e195e6f782904a4805a21960604104f1d8859232fe43f"
+    },
+    {
+      "project": "MobileBootstrapGodotControl",
+      "configuration": "Debug",
+      "status": "PASS",
+      "kind": "CLIENT_GODOT_PROTOCOL_FIXTURE_ONLY",
+      "tests": 72,
+      "stdoutSha256": "491b7ea802f6657c273bc53c2870b01b81715f3e2799d6da23deb9de305c33eb",
+      "buildLogSha256": "528744bd6beae415ca37a0130631d05c41d10ecaee20370c7bd9271b17136081"
+    },
+    {
+      "project": "MobileMetricTransaction",
+      "configuration": "Debug",
+      "status": "PASS",
+      "assertions": 66572,
+      "groups": 11,
+      "stdoutSha256": "547ee47860972d5a94be4ab42c3f2181a019c6faebe785db510346b06f70632a",
+      "buildLogSha256": "63d5b2c0fa9c541710cdbc96d519765a76d47b0914b244a6c08f0683dd71eebf"
+    },
+    {
+      "project": "MobileRepeatedClient",
+      "configuration": "Release",
+      "status": "PASS",
+      "checks": 550,
+      "stdoutSha256": "62c8458474f550e256b40d4652a60f103c8a941a7e760366e63ce9e5dde686bf",
+      "buildLogSha256": "07314d1dd8e2dba64c8519ac20c2b0a569ff7bb57ad3d1d2f3797ba144bef1ec"
+    },
+    {
+      "project": "MobileRepeatedProfile",
+      "configuration": "Release",
+      "status": "PASS",
+      "checks": 70,
+      "stdoutSha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1",
+      "buildLogSha256": "9e32548fd034afb30b9bf3e380466d3d5638492e67ce5031b6cfe418ecbc894a"
+    },
+    {
+      "project": "MobileMovementClient",
+      "configuration": "Release",
+      "status": "PASS",
+      "checks": 183,
+      "stdoutSha256": "20f3a4c4b445d7739c28d92fc6a3c34bbd5fb24b0d617a6d2560c3382cb05100",
+      "buildLogSha256": "43e615b04d81e42730d741f8f22664284823ce15e2ddc51f0b153a00a52f82d5"
+    },
+    {
+      "project": "MobileBootstrapPresentation",
+      "configuration": "Release",
+      "status": "PASS",
+      "kind": "PURE_PRESENTATION_ONLY",
+      "tests": 78,
+      "stdoutSha256": "e2737e23187034d6e02207ff18dfcef3c6b8f9c4057d81a09389f82a771c7832",
+      "buildLogSha256": "4af816d04a0ff82c9fcabc8d83b7c19f1e69e6874e36842a6376849492b73568"
+    },
+    {
+      "project": "MobileBootstrapGodotControl",
+      "configuration": "Release",
+      "status": "PASS",
+      "kind": "CLIENT_GODOT_PROTOCOL_FIXTURE_ONLY",
+      "tests": 72,
+      "stdoutSha256": "491b7ea802f6657c273bc53c2870b01b81715f3e2799d6da23deb9de305c33eb",
+      "buildLogSha256": "e1abc9740fd66a8891ff94c7bf30180ead21597dfcb01dc917a9a7555685d03b"
+    },
+    {
+      "project": "MobileMetricTransaction",
+      "configuration": "Release",
+      "status": "PASS",
+      "assertions": 66572,
+      "groups": 11,
+      "stdoutSha256": "547ee47860972d5a94be4ab42c3f2181a019c6faebe785db510346b06f70632a",
+      "buildLogSha256": "739c8e8229c52c5a25599ea6e524f3fd22d882a1ca3b231325fa65f45b5e966f"
+    }
+  ],
+  "godotBuilds": [
+    {
+      "configuration": "Debug",
+      "status": "BUILD_PASS",
+      "warnings": 0,
+      "errors": 0,
+      "dllSha256": "1f3cca14182b7302e6eb5bc7fdb1fc24374ece72cedfca1cba7b5046689c34a1",
+      "buildLogSha256": "50e46342767a0f8caf6532878103c9787e5c4dd35401ec8772fbe58170ed7138"
+    },
+    {
+      "configuration": "ExportRelease",
+      "status": "BUILD_PASS",
+      "warnings": 0,
+      "errors": 0,
+      "dllSha256": "b3977f1cca73d3b0ef6fe01df7e69bfd8b1b2396fab451a543efaf77c986fd3b",
+      "buildLogSha256": "cc86713eab08e7d1006d1884475eb673a7395790da8146e2f3a587518983c690"
+    }
+  ],
+  "finalCmd1Traces": [
+    {
+      "phase": "natural49-final-cmd1-dispatched",
+      "display": {
+        "X": 77.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "authority": {
+        "X": 75.53822411431207,
+        "Z": 78.80059814453125,
+        "IsValid": true
+      },
+      "residualDistance": 1.7777777777777715,
+      "acceptedFrame": 7
+    },
+    {
+      "phase": "natural49-final-cmd1-dispatched",
+      "display": {
+        "X": 77.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "authority": {
+        "X": 75.53822411431207,
+        "Z": 78.80059814453125,
+        "IsValid": true
+      },
+      "residualDistance": 1.7777777777777715,
+      "acceptedFrame": 7
+    }
+  ],
+  "codeInputs": [
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "sha256": "fc035159b9b386ccc489b96acbb2b09521860ec75d6a83c472477b129b35f225"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "sha256": "5112392327a230f6b52ac009178c4ac7b20701dc81946ee2a14fa58db8ec467e"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "16f86443df5a8019594be996a23cfe81fd4101b409afdfc13df86ddea26cddfc"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileRepeatedPathState.cs",
+      "sha256": "d3531b549fd41bc4c029f84b20c320640e29982829c316b90e4715a28ef3c465"
+    },
+    {
+      "path": "client/UI/GameUi.MobileBootstrap.cs",
+      "sha256": "790c75d3ab4f69706ec497a9f1bff22e647b784df26a41e931a9179bcfb7cbbb"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "0348a48badad3694bd0dd49abf4f2a6436c1d87229d5907e9e2548dafcbbbc6f"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "sha256": "c9e429bb04b29f478baf057aab11f0ec5813374a0007f8f81197e8bb380638fe"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.MobileMetric.cs",
+      "sha256": "a2a59fb9a5cc0ec09213a2a1557315d2d9ed52287102f552c8ddae8a66c71bc2"
+    },
+    {
+      "path": "server-business/Online/MobileBootstrapLaunch.cs",
+      "sha256": "41f09ef556c0fb9a0b08cd363b185260f3866880e321a550854194eab04f4986"
+    },
+    {
+      "path": "tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj",
+      "sha256": "427d994409b27d3fb89059e281f0573cc153f1b9cf30549c4f7b88fa3347463f"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "sha256": "afc081d7007a585adeffb9eb17dd9934f37f5c1748da1a943e9d356715ccd68e"
+    },
+    {
+      "path": "tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj",
+      "sha256": "427d994409b27d3fb89059e281f0573cc153f1b9cf30549c4f7b88fa3347463f"
+    },
+    {
+      "path": "tests/MobileMovementClient/MobileMovementClient.csproj",
+      "sha256": "22a2f77f52286e50d88c12c8a180bb181fbb9b8a76255548f12a59c4eaa165eb"
+    },
+    {
+      "path": "tests/MobileRepeatedClient/MobileRepeatedClient.csproj",
+      "sha256": "21944e1e42b77287396006f05f377226866585f0ef6236254176cd90c7132042"
+    },
+    {
+      "path": "tests/MobileRepeatedClient/Program.cs",
+      "sha256": "35b2d52c2d6b6206defd19c6f1bc415253753ed21ac3a1bcf38de5614119fb0a"
+    },
+    {
+      "path": "tests/MobileRepeatedProfile/MobileRepeatedProfile.csproj",
+      "sha256": "e02a816fc3c664e6fa59f2513796e846119d720214983ece112f6f7593d1768f"
+    },
+    {
+      "path": "tests/MobileRepeatedProfile/Program.cs",
+      "sha256": "0e9bfe3ed83c00cba3a8293af5a66d53be068f4eea7b63904488e965d11ce5df"
+    },
+    {
+      "path": "tests/MobileRepeatedProfile/TestClock.cs",
+      "sha256": "789ca44d7dbca782416eb58b3f01252a7eb36561d610b3813e40d58a61db58f5"
+    }
+  ],
+  "limitations": [
+    "No original GS execution/loading/emulation.",
+    "No actual Godot renderer click/video acceptance.",
+    "Incoming owner49 test is explicitly receive-queue injected; no correction producer implemented.",
+    "No final convergence claim: measured residual1.7777777777777715 in delayed-authority scenario.",
+    "Windows launchers tested separately by static checks, not PowerShell runtime.",
+    "No upload or publication by implementation worker."
+  ]
+}

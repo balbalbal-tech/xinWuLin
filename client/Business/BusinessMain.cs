@@ -201,7 +201,7 @@ public partial class BusinessMain : Node
     public override void _Process(double delta)
     {
         if (_worldProfileRejected) return;
-        if (MobileBootstrapEnabled) { ProcessMobileBootstrap(); return; }
+        if (MobileBootstrapEnabled) { ProcessMobileBootstrap(delta); return; }
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);

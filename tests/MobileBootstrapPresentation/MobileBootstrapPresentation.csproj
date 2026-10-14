@@ -13,6 +13,7 @@
     <Compile Include="$(SourceRoot)/client/Networking/ConnectionKeepalive.cs" Link="Production/ConnectionKeepalive.cs" />
     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapClient.cs" Link="Production/MobileBootstrapClient.cs" />
     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileOnePathState.cs" Link="Production/MobileOnePathState.cs" />
+    <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="Production/MobileRepeatedPathState.cs" />
     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
   </ItemGroup>
 </Project>

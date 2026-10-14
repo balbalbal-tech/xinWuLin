@@ -60,8 +60,10 @@ replace.Advance(a, 1); Check(replace.Motion.Position == captured.Position, "old 
 Check(ReferenceEquals(replace.ActiveOperation, b) && replace.Motion.Moving && replace.DrainActions().Count == 0, "old completion cleanup cannot clear B");
 Check(!replace.TryComplete(b) && ReferenceEquals(replace.ActiveOperation, b), "premature completion cannot teleport or stop");
 
+void Frames(MobileRepeatedPathState state, MobilePathOperation op, double seconds)
+{ for(int i=0;i<(int)(seconds*60);i++) state.Advance(op,1d/60); }
 var completed = New(); var ca = Walk(completed, new(11, 0, 10));
-completed.Advance(ca, 1);
+Frames(completed, ca, 1);
 Check(completed.ActiveOperation is null && !completed.Motion.Moving && completed.CanClick, "local completion immediately reopens click");
 var finalA = completed.Motion;
 var cb = Walk(completed, new(11, 0, 20));
@@ -80,7 +82,7 @@ var explicitStop = MobileWorldCodec.DecodeStopRequest(Packets(stopThenClick)[1])
 Check(explicitStop.Position == atStop.Position && explicitStop.Direction == atStop.Direction, "stop uses current P/D not A target or B target");
 Check(!stopped.TryComplete(sa) && ReferenceEquals(stopped.ActiveOperation, sb), "stop invalidates old completion");
 
-var delayed = New(); var da = Walk(delayed, new(11, 0, 10)); delayed.Advance(da, 1);
+var delayed = New(); var da = Walk(delayed, new(11, 0, 10)); Frames(delayed, da, 1);
 var firstBatch = delayed.DrainActions(); // writer blocked here; no send yet
 Walk(delayed, new(12, 0, 10)); var secondBatch = delayed.DrainActions();
 Order(firstBatch.Concat(secondBatch).ToArray(), 47, 49, 47);
@@ -99,7 +101,7 @@ Check(!zero.TryComplete(za), "late zero callback no effect");
 var race = New(); var ra = Walk(race, new(11, 0, 10)); var rb = Walk(race, new(12, 0, 10));
 race.Advance(ra, 1); Check(!race.TryComplete(ra), "click wins completion race");
 Order(race.DrainActions(), 47, 47);
-race.Advance(rb, 1); Check(!race.RequestStop(), "natural completion wins stop race"); Order(race.DrainActions(), 49);
+Frames(race, rb, 1); Check(!race.RequestStop(), "natural completion wins stop race"); Order(race.DrainActions(), 49);
 var inverse = New(); var ia = Walk(inverse, new(11, 0, 10));
 Check(inverse.RequestStop(), "stop wins completion race"); inverse.Advance(ia, 1); Check(!inverse.TryComplete(ia), "old completion after stop"); Order(inverse.DrainActions(), 47, 49);
 
@@ -135,7 +137,7 @@ Check(pressure.RequestStop(), "stop succeeds after ordered transfer"); Order(pre
 var repeat = New();
 for (int i = 1; i <= 3; i++)
 {
-    var token = Walk(repeat, new(10 + i, 0, 10)); repeat.Advance(token, 1);
+    var token = Walk(repeat, new(10 + i, 0, 10)); Frames(repeat, token, 1);
     Check(repeat.CanClick && !repeat.Motion.Moving, "repeated completion has no terminal ACK latch");
 }
 Order(repeat.DrainActions(), 47, 49, 47, 49, 47, 49);
@@ -146,4 +148,22 @@ Check(!zeroReplace.TryComplete(previous) && !zeroReplace.RequestStop(), "zero re
 // Wire remains stock47/49: local identity never enters payload.
 Check(Packets(replacement).All(p => p.Payload.Length == 64), "47 stock single-point payload64");
 Check(Packets(stopThenClick)[1].Payload.Length == 29 && b47.PathIndex == 0 && b47.Points.Count == 1 && b47.SpeedEpoch == speed.SpeedEpoch, "stock fields unchanged");
+int originalChecks=count;
+Check(originalChecks==119,"retained original119 semantic checks");
+foreach(int fps in new[]{60,144})
+{
+ var smooth=New();var op=Walk(smooth,new(18,0,10));smooth.DrainActions();float lastX=10;
+ for(int frame=0;frame<fps;frame++)
+ {
+  smooth.Advance(op,1d/fps);float x=smooth.Motion.Position.X;
+  Check(x>lastX,"every render frame advances at "+fps);lastX=x;
+ }
+ Check(Math.Abs(smooth.Motion.Position.X-14)<0.00001,"one render second distance4 at "+fps);
+ for(int frame=0;frame<fps+2;frame++){smooth.Advance(op,1d/fps);Check(smooth.Motion.Position.X<=18,"no endpoint overshoot");}
+ Check(!smooth.Motion.Moving&&smooth.Motion.Position.X==18,"exact endpoint");Order(smooth.DrainActions(),49);
+ Check(!smooth.TryComplete(op)&&!smooth.RequestStop()&&smooth.DrainActions().Count==0,"render completion49 once");
+}
+var capped=New();var cappedOp=Walk(capped,new(20,0,10));capped.DrainActions();capped.Advance(cappedOp,10);
+Check(capped.Motion.Position.X==10.5f,"source Hero125ms cap limits speed4 to0.5");capped.Advance(cappedOp,0);
+Check(capped.Motion.Position.X==10.5f,"large delta leaves no catchup budget");
 Console.WriteLine($"PASS MobileRepeatedClient {count} checks; synthetic clear-segment unit fixture; no facade/server/GS integration claim");

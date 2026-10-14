@@ -72,15 +72,19 @@ internal static class MobileMetricStorePolicy
         {
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");
             var p=s.AdventurePlayers[id];var v=r.Resources;
-            if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||r.Policy!=NewMobileMetricProfile.PolicyId||r.PolicySha256!=NewMobileMetricProfile.Hash||r.GlobalR!=18||r.WorldPolicy!=NewMobileMetricProfile.WorldPolicy||
+            if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||!ValidPolicy(r)||r.GlobalR!=18||r.WorldPolicy!=NewMobileMetricProfile.WorldPolicy||
                 r.Scene!=MetricNavigation.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1")||
                 r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r))!=p.Position||v is null||
                 v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||v.Hp<=0||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
                 throw new InvalidDataException("metric_record_incompatible");
         }
     }
-    internal static StoredMobileMetric Create(OnlineState s,uint id)
+    private static bool ValidPolicy(StoredMobileMetric r) =>
+        r.Policy==NewMobileMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.Hash ||
+        r.Policy==NewMobileRepeatedMetricProfile.PolicyId && r.PolicySha256==NewMobileRepeatedMetricProfile.Hash && r.Migration=="fresh-fixed1e6-v1";
+    internal static StoredMobileMetric Create(OnlineState s,uint id,bool repeated=false)
     {
+        if(repeated && s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("repeated_fresh_save_required");
         if(!Eligible(s,id))throw new InvalidDataException("metric_enrollment_ineligible");
         var p=s.AdventurePlayers[id];MetricPoint point;NewMobileResourceState resources;string migration;
         if(s.MobileRuntimeRecords.TryGetValue(id,out var idle))
@@ -94,7 +98,7 @@ internal static class MobileMetricStorePolicy
             var old=MobileRuntimePolicy.Metric(p.Position);point=MetricProjection.ImportInitialFixedMillion(old.X,old.Z);
             resources=new(checked((int)p.Hp),checked((int)p.MaxHp),100,100,100,100);migration="fresh-fixed1e6-v1";
         }
-        return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=NewMobileMetricProfile.PolicyId,PolicySha256=NewMobileMetricProfile.Hash,GlobalR=18,WorldPolicy=NewMobileMetricProfile.WorldPolicy,
+        return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,PolicySha256=repeated?NewMobileRepeatedMetricProfile.Hash:NewMobileMetricProfile.Hash,GlobalR=18,WorldPolicy=NewMobileMetricProfile.WorldPolicy,
             Scene=MetricNavigation.SceneIdentity,NavigationSchema=NavSchema,ResumePolicy=Resume,Migration=migration,Revision=1,
             XBits=Bits(point.X),ZBits=Bits(point.Z),FacingXBits=Bits(0),FacingZBits=Bits(1),Resources=StoredMobileMetricResources.From(resources)};
     }
@@ -115,11 +119,15 @@ internal sealed partial class BusinessStore
         actor.Map=a.Map;actor.X=a.X;actor.Y=a.Y;actor.Revision=a.Revision;
         State.MobileRuntimeRecords.Remove(id);State.MobileMetricRecords[id]=record;
     }
-    internal StoredMobileMetric EnrollMobileMetric(uint id)
+    internal StoredMobileMetric EnrollMobileMetric(uint id,bool repeated=false)
     {
         Validate(State);
-        if(State.MobileMetricRecords.TryGetValue(id,out var existing))return existing;
-        var record=MobileMetricStorePolicy.Create(State,id);CommitMetricRecord(id,record);return record;
+        if(State.MobileMetricRecords.TryGetValue(id,out var existing))
+        {
+            if(existing.Policy!=(repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)) throw new InvalidDataException("metric_enrollment_profile_mismatch");
+            return existing;
+        }
+        var record=MobileMetricStorePolicy.Create(State,id,repeated);CommitMetricRecord(id,record);return record;
     }
     internal StoredMobileMetric SaveMobileMetric(uint id,NewMobileMetricSnapshot snapshot)
     {

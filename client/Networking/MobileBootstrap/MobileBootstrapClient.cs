@@ -23,6 +23,10 @@ public sealed class MobileBootstrapClient : IDisposable
     public Guid InstanceId { get; } = Guid.NewGuid();
     public bool RequireGodotPresentation { get; }
     public bool EnableOnePath { get; }
+    public bool EnableRepeatedPath { get; }
+    public MobileRepeatedPathState? RepeatedPath { get; private set; }
+    public long NoPendingProofBarriers { get; private set; }
+    private bool MovementEnabled => EnableOnePath || EnableRepeatedPath;
     public MobileOnePathState? OnePath { get; private set; }
     private CancellationTokenSource _movementScope = new();
     private Task _movementTail = Task.CompletedTask;
@@ -59,8 +63,8 @@ public sealed class MobileBootstrapClient : IDisposable
     private uint _selectingCharacter;
     private bool _selectionAccepted;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false)
-    { EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false)
+    { if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
 
     public async Task<bool> ConnectAsync(string host, int port)
     {
@@ -117,7 +121,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || EnableOnePath && packet.Opcode is 49 or 56)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -158,7 +162,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
                 _pending.Remove(auth.RequestId);
-                if (auth.RuntimeMode != (EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.RuntimeMode != (EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
                     RetireScope(); _pending.Clear(); ClearControlReplies(); AuthenticationGeneration++;
@@ -252,19 +256,29 @@ public sealed class MobileBootstrapClient : IDisposable
                     }
                 }
                 _objects.Add(obj.Guid, obj);
-                if (EnableOnePath && obj.Guid == HeroGuid && obj.Body is HeroCreateBody)
+                if (MovementEnabled && obj.Guid == HeroGuid && obj.Body is HeroCreateBody)
                 {
                     if (_movementInitialized) throw new InvalidDataException("mobile_one_path_hero_recreation");
                     _movementInitialized = true;
-                    OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
+                    if (EnableRepeatedPath) RepeatedPath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
+                    else OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
                 }
                 CreateCount++; return;
             case 56:
+                if (EnableRepeatedPath)
+                {
+                    if (Phase != MobileBootstrapPhase.InMap || RepeatedPath is null) throw new InvalidDataException("repeated_speed_before_hero");
+                    RepeatedPath.Install(MobileWorldCodec.DecodeSpeedSettings(packet));
+                    QueueRepeatedBatch(); RepeatedPath.AcknowledgmentQueued(); return;
+                }
                 if (!EnableOnePath || Phase != MobileBootstrapPhase.InMap || OnePath is null)
                     throw new InvalidDataException("mobile_speed_before_hero_or_optin");
                 QueueMovement(OnePath.Install(MobileWorldCodec.DecodeSpeedSettings(packet)));
                 OnePath.AcknowledgmentQueued(); return;
             case 49:
+                // No exceptional owner-stop producer is admitted by this bounded profile.
+                // An incoming49 is a visible violation, never an ACK of the newest path.
+                if (EnableRepeatedPath) throw new InvalidDataException("repeated_unexpected_owner_stop");
                 if (!EnableOnePath || Phase != MobileBootstrapPhase.InMap || OnePath is null)
                     throw new InvalidDataException("mobile_stop_before_hero_or_optin");
                 OnePath.ApplyStop(MobileWorldCodec.DecodeStopNotification(packet)); return;
@@ -274,7 +288,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (_objects.Remove(removed))
                 {
                     RemoveCount++; _npcs.Remove(removed);
-                    if (removed == HeroGuid) { OnePath?.Retire(); OnePath = null; _movementScope.Cancel(); }
+                    if (removed == HeroGuid) { OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementScope.Cancel(); }
                     if (RequireGodotPresentation)
                         Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs());
                 }
@@ -306,6 +320,33 @@ public sealed class MobileBootstrapClient : IDisposable
         if (Phase != MobileBootstrapPhase.InMap || OnePath?.RequestStop() is not { } packet) return false;
         QueueMovement(packet); return true;
     }
+    public bool RequestRepeatedPath(Vector3f target)
+    {
+        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.TryWalk(target) is null) return false;
+        QueueRepeatedBatch(); return true;
+    }
+    public bool RequestRepeatedStop()
+    {
+        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.RequestStop() != true) return false;
+        QueueRepeatedBatch(); return true;
+    }
+    public void AdvanceRepeated(double seconds)
+    {
+        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.ActiveOperation is not { } operation) return;
+        RepeatedPath.Advance(operation, seconds); QueueRepeatedBatch();
+    }
+    private void QueueRepeatedBatch()
+    {
+        // Synchronous owner-thread transaction: append the entire immutable batch
+        // before returning to Godot input. No await/callback gap and no operation filtering.
+        foreach (var action in RepeatedPath!.DrainActions())
+        {
+            if (action.FlushProof) { NoPendingProofBarriers++; continue; }
+            QueueMovement(action.Packet!);
+        }
+        // This profile has no proof collector and no pending proof. Barriers are
+        // explicitly satisfied by that invariant, not by fabricating54 or a send.
+    }
     private void QueueMovement(MobilePacket packet)
     {
         var stop = _movementScope.Token;
@@ -331,7 +372,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     private void RetireScope()
     {
-        OnePath?.Retire(); OnePath = null; _movementInitialized = false;
+        OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementInitialized = false;
         _movementScope.Cancel(); _movementScope.Dispose(); _movementScope = new();
         ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();
         Presentation = MobileBootstrapSnapshot.Empty; _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();

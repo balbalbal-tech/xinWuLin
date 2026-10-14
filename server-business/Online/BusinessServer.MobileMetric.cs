@@ -17,37 +17,52 @@ public sealed partial class BusinessServer
         try
         {
             if(!MobileAuthority(peer)||peer.MobileWorld is not {Ready:true,Runtime:{} runtime} scope||!_mobileRegistry!.IsLive(runtime))
-            {peer.Close();return true;}
+            {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(packet.Opcode==57)
             {
                 var ack=MobileWorldCodec.DecodeSpeedAcknowledgment(new(57,packet.Payload));
-                if(ack.SpeedEpoch!=scope.SpeedEpoch||ack.AckKey!=scope.AckKey){peer.Close();return true;}
+                if(ack.SpeedEpoch!=scope.SpeedEpoch||ack.AckKey!=scope.AckKey){RefuseMetricInput(peer,"metric_input_invalid");return true;}
                 scope.SpeedReady=true;return true;
             }
-            if(!scope.SpeedReady){peer.Close();return true;}
+            if(!scope.SpeedReady){RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(packet.Opcode==47)
             {
                 var walk=MobileWorldCodec.DecodeWalkRequest(new(47,packet.Payload));
                 if(walk.SpeedEpoch!=scope.SpeedEpoch||walk.KeepDistance!=0||!MetricInputDomain(walk.Position)||!MetricInputDomain(walk.Direction)||
-                    !MetricInputDomain(walk.Target)||walk.Points.Any(p=>!MetricInputDomain(p))) {peer.Close();return true;}
-                // Exactly ONE accepted path in this selected lifetime. Terminal49 is
-                // not a cross-direction input ordering barrier or a new path token.
-                if(scope.PathAccepted)return true;
+                    !MetricInputDomain(walk.Target)||walk.Points.Any(p=>!MetricInputDomain(p))) {RefuseMetricInput(peer,"metric_input_invalid");return true;}
+                // The original opt-in onepath latch remains isolated; repeated preserves every admitted command.
+                if(!MobileRepeatedEnabled&&scope.PathAccepted)return true;
                 var origin=_mobileRegistry.CaptureMetric(runtime).State.Position;
                 var target=new MetricPoint(walk.Target.X,walk.Target.Z);
-                if(MetricPoint.Distance(origin,target)>256||!_mobileMetricNavigation!.ContainsSegment(origin,target)){peer.Close();return true;}
+                if(MetricPoint.Distance(origin,target)>256||!_mobileMetricNavigation!.ContainsSegment(origin,target)){RefuseMetricInput(peer,"metric_input_invalid");return true;}
                 var result=_mobileRegistry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
-                if(result.Accepted)scope.PathAccepted=true;else peer.Close();
+                if(result.Accepted)scope.PathAccepted=true;else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
                 return true;
             }
             var stop=MobileWorldCodec.DecodeStopRequest(new(49,packet.Payload));
             if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.OffMesh||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
-            {peer.Close();return true;}
-            if(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0)return true;
-            if(_mobileRegistry.EnqueueMetricStop(runtime,stop.SpeedEpoch).Accepted)scope.StopQueued=true;
+            {RefuseMetricInput(peer,"metric_input_invalid");return true;}
+            if(!MobileRepeatedEnabled&&(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0))return true;
+            var stopResult=_mobileRegistry.EnqueueMetricStop(runtime,stop.SpeedEpoch);
+            if(stopResult.Accepted)scope.StopQueued=true;
+            else if(MobileRepeatedEnabled)RefuseMetricInput(peer,"metric_stop_admission:"+stopResult.Code);
         }
-        catch(ProtocolException){peer.Close();}
+        catch(Exception error) when(error is ProtocolException || (MobileRepeatedEnabled && (error is InvalidOperationException or ArgumentException))){RefuseMetricInput(peer,"metric_input_invalid:"+error.Message);}
         return true;
+    }
+    private void RefuseMetricInput(Peer peer,string reason)
+    {
+        if(MobileRepeatedEnabled)
+        {
+            _mobileLastFailure=reason;
+            peer.EnterRecoveryMode(); // revoke not-yet-started actor writes on this refused connection
+            if(peer.MobileWorld is { } scope)
+            {
+                scope.Ready=false;scope.SpeedReady=false;
+                RetireMobileSelection(peer); // synchronous FIFO lifetime and sampler retirement before buffered input/poll
+            }
+        }
+        peer.Close();
     }
     private void ContinueMobileMetric(Peer peer,MobileSelection scope,NewMobileRuntimeHandle runtime,AcceptedCoreFrame frame,long sourceFrame)
     {
@@ -59,11 +74,14 @@ public sealed partial class BusinessServer
             if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||result.Heartbeat.BoundaryPc!=0x5aaec4)
                 throw new InvalidOperationException("mobile_metric_heartbeat_refused:"+result.Heartbeat.Reason);
             var terminals=result.Events.Where(e=>e.Kind=="stopped").ToArray();
-            if(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing))
+            if(!MobileRepeatedEnabled&&(terminals.Length>1||terminals.Any(e=>e.Identity==0||scope.LastTerminalIdentity!=0||e.Position!=result.Snapshot.State.Position||e.Facing!=result.Snapshot.State.Facing)))
                 throw new InvalidOperationException("metric_terminal_identity_invalid");
             _store.SaveMobileMetric(scope.Character,result.Snapshot);
             // Outbox permissions appear only after the combined canonical/resources/mirrors replacement.
             scope.Position=MetricWire(result.Snapshot.State.Position);scope.Direction=MetricWire(result.Snapshot.State.Facing);
+            // Repeated source events remain in MobileLastMetricHeartbeatResult diagnostics.
+            // NEW adapter policy: no ordinary owner47/48/49, not a claim that GS is observer-only.
+            if(MobileRepeatedEnabled)return;
             foreach(var e in result.Events)
                 if(e.Kind=="stopped"&&e.Identity!=scope.LastTerminalIdentity)
                 {
