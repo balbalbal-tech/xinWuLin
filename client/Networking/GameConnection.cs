@@ -25,11 +25,22 @@ public sealed class GameConnection : IDisposable
     // dequeue share the transport gate. A packet admitted before closure may
     // finish its callback; no later packet is admitted after that closure.
     // Empty is distinct from closed: an idle live socket must retain its owner.
-    public ReceiveQueueStatus TakeIncoming(out Packet? packet)
+    // A receive lease identifies this socket attempt even when a frontend reuses
+    // the same GameConnection for Resume. Idle/connecting snapshots never drain.
+    public ConnectionReceiveLease CaptureReceiveLease()
+    {
+        lock (_lifecycleGate)
+            return new(_generation, _closeReason != "connecting" &&
+                (_client is not null || !Notices.IsEmpty));
+    }
+    public bool IsReceiveGeneration(int generation)
+    { lock (_lifecycleGate) return generation == _generation; }
+    public ReceiveQueueStatus TakeIncoming(out Packet? packet, int? expectedGeneration = null)
     {
         lock (_lifecycleGate)
         {
             packet = null;
+            if (expectedGeneration is { } owner && owner != _generation) return ReceiveQueueStatus.OwnerChanged;
             if (_client is null || _cancel is null || _cancel.IsCancellationRequested ||
                 !_client.Connected || !Notices.IsEmpty) return ReceiveQueueStatus.Closed;
             return Incoming.TryDequeue(out packet) ? ReceiveQueueStatus.Packet : ReceiveQueueStatus.Empty;
@@ -212,4 +223,5 @@ public sealed class GameConnection : IDisposable
     }
 }
 
-public enum ReceiveQueueStatus { Empty, Packet, Closed }
+public enum ReceiveQueueStatus { Empty, Packet, Closed, OwnerChanged }
+public readonly record struct ConnectionReceiveLease(int Generation, bool CanDrain);

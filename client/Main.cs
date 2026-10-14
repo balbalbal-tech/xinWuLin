@@ -44,6 +44,9 @@ public partial class Main : Node
     private readonly SourceClickGesture _clickGesture=new();
     private WorldSnapshot? _pendingMapSnapshot;
     private int _presentationGeneration;
+    private object? _mapLoadOwner;
+    private int _localCloseGeneration=-1;
+    private bool _transportDisposed,_treeExited;
     private bool NativePresentation=>_snapshot is not null&&SourceActorBindings.IsNative(_snapshot);
     public override void _Ready()
     {
@@ -67,22 +70,33 @@ public partial class Main : Node
     }
     private async void Authenticate(string username,string password,bool register)
     {
-        if(_authPending)return;_authPending=true;_authTimeout=12;_username=username;
-        if(!await _connection.ConnectAsync(_host,_port))return;
+        if(_quitting||_authPending)return;_authPending=true;_authTimeout=12;_username=username;
+        RetirePendingMapLoad(unloadInFlight:true);
+        var connecting=_connection.ConnectAsync(_host,_port);
+        var owner=_connection.CaptureReceiveLease();
+        if(!await connecting || !_connection.IsReceiveGeneration(owner.Generation) || _quitting)return;
         await _connection.SendAsync(register?Op.AuthRegister:Op.AuthLogin,new AuthRequest{Username=username,Password=password,RequestId="auth"});
     }
     private async void Resume()
     {
+        if(_quitting)return;
         if(string.IsNullOrEmpty(_token)){Logout();return;}
         _awaitingResume=true;_ui.SetStatus("正在恢复会话…");
-        if(await _connection.ConnectAsync(_host,_port))await _connection.SendAsync(Op.AuthResume,new ResumeRequest{Token=_token,RequestId="resume"});
+        RetirePendingMapLoad(unloadInFlight:true);
+        var connecting=_connection.ConnectAsync(_host,_port);
+        var owner=_connection.CaptureReceiveLease();
+        if(await connecting && _connection.IsReceiveGeneration(owner.Generation) && !_quitting)
+            await _connection.SendAsync(Op.AuthResume,new ResumeRequest{Token=_token,RequestId="resume"});
     }
     private async void Logout()
     {
-        ++_presentationGeneration;_pendingMapSnapshot=null;_mapLoading=false;_forceWorldEnter=false;_clickGesture.Cancel();_token="";_selfId=0;
+        if(_quitting)return;
+        var owner=_connection.CaptureReceiveLease();
+        RetirePendingMapLoad();_forceWorldEnter=false;_clickGesture.Cancel();_token="";_selfId=0;
         _ui.HideSourceLoading();_map?.UnloadMap();
         if(_connection.Connected)await _connection.SendAsync(Op.Logout,new EmptyRequest());
-        _authPending=false;_connection.Disconnect(false);_token="";_selfId=0;_selectedTarget=0;_pendingSkill=null;_snapshot=null;
+        if(!_connection.IsReceiveGeneration(owner.Generation))return;
+        _authPending=false;int closed=CloseLocalConnection();if(!_connection.IsReceiveGeneration(closed))return;_token="";_selfId=0;_selectedTarget=0;_pendingSkill=null;_snapshot=null;
         _world.Visible=false;_audio.StopAmbient();_ui.ShowLogin();
         foreach(var a in _actors.Values)a.QueueFree();_actors.Clear();foreach(var l in _loot.Values)l.QueueFree();_loot.Clear();_hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();
         SourceModelLoader.Clear();
@@ -91,28 +105,26 @@ public partial class Main : Node
     {if(what==NotificationWMCloseRequest)_=QuitCleanlyAsync();else if(what==NotificationWMWindowFocusOut)_clickGesture.Cancel();}
     public async Task QuitCleanlyAsync(int exitCode=0)
     {
-        if(_quitting)return;_quitting=true;
-        _connection.Dispose();_audio.StopAudio();SourceModelLoader.Clear();
+        if(_quitting)return;var tree=GetTree();_quitting=true;
+        CloseLocalConnection(dispose:true,updateLoadingUi:false);_audio.StopAudio();SourceModelLoader.Clear();
         // Audio playback releases on the mixer thread; flush before destroying the tree.
-        await ToSignal(GetTree().CreateTimer(.25),SceneTreeTimer.SignalName.Timeout);
-        GetTree().Quit(exitCode);
+        if(_treeExited||!GodotObject.IsInstanceValid(tree))return;
+        await ToSignal(tree.CreateTimer(.25),SceneTreeTimer.SignalName.Timeout);
+        if(_treeExited||!GodotObject.IsInstanceValid(this)||!IsInsideTree()||!ReferenceEquals(GetTree(),tree))return;
+        tree.Quit(exitCode);
     }
     public override void _Process(double delta)
     {
         if(_quitting)return;
         if(!_mapLoading)QaProcess(delta);
-        while(_connection.Notices.TryDequeue(out var notice))
-        {
-            _authPending=false;_clickGesture.Cancel();SourceModelLoader.Clear();
-            if(_mapLoading){++_presentationGeneration;_mapLoading=false;_pendingMapSnapshot=null;_map?.UnloadMap();_ui.HideSourceLoading();}
-            _ui.Disconnected(notice,_token!="");
-        }
-        if(_authPending&&(_authTimeout-=delta)<=0){_authPending=false;_connection.Disconnect(false);_ui.SetStatus("登录响应超时，请检查服务端后重试",true);}
-        int count=0;
-        while(count++<80&&_connection.Incoming.TryDequeue(out var packet))
-        {
-            try{QaObservePacket(packet);HandlePacket(packet);}catch(Exception e) when(e is JsonException or IOException or InvalidDataException or ArgumentException or InvalidOperationException){_ui.SetStatus("收到无效服务器数据，已关闭连接",true);_connection.Disconnect(false);GD.PushWarning("Server packet rejected: "+e.GetType().Name);}
-        }
+        if(!_connection.Notices.IsEmpty){ReceiveConnectionClosed();return;}
+        if(_authPending&&(_authTimeout-=delta)<=0){_authPending=false;int closed=CloseLocalConnection();if(!_connection.IsReceiveGeneration(closed))return;_ui.SetStatus("登录响应超时，请检查服务端后重试",true);}
+        var received=ConnectionReceiveDispatcher.Drain(_connection,()=>!_quitting,
+            packet=>{QaObservePacket(packet);HandlePacket(packet);},ReceiveConnectionClosed,
+            maximumPackets:80,
+            rejected:e=>{int closed=CloseLocalConnection();if(!_connection.IsReceiveGeneration(closed))return;_ui.SetStatus("收到无效服务器数据，已关闭连接",true);GD.PushWarning("Server packet rejected: "+e.GetType().Name);},
+            rejectException:e=>e is JsonException or IOException or InvalidDataException or ArgumentException or InvalidOperationException);
+        if(received.Stop is ReceiveDrainStop.Closed or ReceiveDrainStop.OwnerChanged or ReceiveDrainStop.Rejected)return;
         if(_mapLoading||_token.Length==0||_ui.Page!="world"||_snapshot is null)return;
         if(_actors.TryGetValue(_selfId,out var actor))
         {
@@ -135,6 +147,44 @@ public partial class Main : Node
                 {var id=_pendingSkill;_pendingSkill=null;SendMove(self.Position);SendCastIntent(id,target.Id,target.Position);}
             }
         }
+    }
+    // One owner-thread local-close boundary. State is retired before transport
+    // cancellation; optional renderer cleanup happens only after the socket closes.
+    private int CloseLocalConnection(bool dispose=false,bool updateLoadingUi=true)
+    {
+        bool wasLoading=_mapLoading;
+        bool needsRetire=_mapLoadOwner is not null||_mapLoading||_pendingMapSnapshot is not null;
+        if(needsRetire)RetirePendingMapLoad();
+        int generation=_connection.CaptureReceiveLease().Generation;
+        if(!_transportDisposed&&(dispose||generation!=_localCloseGeneration))
+        {
+            if(dispose){_transportDisposed=true;_connection.Dispose();}
+            else _connection.Disconnect(false);
+            _localCloseGeneration=_connection.CaptureReceiveLease().Generation;
+        }
+        int closedGeneration=_localCloseGeneration;
+        if(updateLoadingUi&&wasLoading)
+        {
+            _map?.UnloadMap();
+            if(_connection.IsReceiveGeneration(closedGeneration))_ui.HideSourceLoading();
+        }
+        return closedGeneration;
+    }
+    public override void _ExitTree()
+    {
+        _treeExited=true;_quitting=true;
+        // Children may already have exited. Do not access UI, map, audio or FX.
+        CloseLocalConnection(dispose:true,updateLoadingUi:false);
+    }
+    private void ReceiveConnectionClosed()
+    {
+        var notices=new List<string>();
+        while(_connection.Notices.TryDequeue(out var notice))notices.Add(notice);
+        // Retire/clear the old transport before UI callbacks can request Resume.
+        int closed=CloseLocalConnection();if(!_connection.IsReceiveGeneration(closed))return;
+        _authPending=false;_clickGesture.Cancel();SourceModelLoader.Clear();
+        if(notices.Count==0)notices.Add("连接已断开，状态与保存结果需重新向服务器确认");
+        foreach(var notice in notices){if(!_connection.IsReceiveGeneration(closed))return;_ui.Disconnected(notice,_token!="");}
     }
     private void HandlePacket(Packet p)
     {
@@ -226,12 +276,25 @@ public partial class Main : Node
         if(!NativePresentation)UpdateLoot(snapshot.Loot);
         _ui.UpdateWorld(snapshot,_selectedTarget);
     }
+    private void RetirePendingMapLoad(bool unloadInFlight=false)
+    {
+        bool wasLoading=_mapLoading;
+        ++_presentationGeneration;_mapLoadOwner=null;_mapLoading=false;_pendingMapSnapshot=null;
+        if(unloadInFlight&&wasLoading){_map?.UnloadMap();_ui.HideSourceLoading();}
+    }
+    // Production still waits for the same engine ProcessFrame boundaries. The
+    // protected seam lets an in-engine fixture delay/fail a boundary explicitly.
+    protected virtual async Task WaitSourceMapFrameAsync()
+    { await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame); }
     private async Task LoadPendingMapAsync()
     {
-        _mapLoading=true;int generation=_presentationGeneration;
+        var owner=new object();var connectionOwner=_connection.CaptureReceiveLease();
+        _mapLoadOwner=owner;_mapLoading=true;int generation=_presentationGeneration;
+        bool OwnsLoad()=>!_quitting&&ReferenceEquals(_mapLoadOwner,owner)&&
+            generation==_presentationGeneration&&_connection.IsReceiveGeneration(connectionOwner.Generation);
         try
         {
-            while(_pendingMapSnapshot is { } next)
+            while(OwnsLoad()&&_pendingMapSnapshot is { } next)
             {
                 _pendingMapSnapshot=null;
                 string? folder=DirAccess.GetDirectoriesAt("res://assets/maps").FirstOrDefault(n=>n.StartsWith(next.MapId+"_",StringComparison.Ordinal));
@@ -246,14 +309,14 @@ public partial class Main : Node
                 _map?.UnloadMap();
                 // Let the engine retire the previous frame's rendering resources
                 // before allocating the next map's textures and native meshes.
-                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
-                if(_quitting||generation!=_presentationGeneration||!_connection.Connected)return;
+                await WaitSourceMapFrameAsync();
+                if(!OwnsLoad()||!_connection.Connected)return;
                 _ui.UpdateSourceLoading(.25f,"正在载入原场景");
                 if(_map is null){_map=new MapLoader{Name="OriginalSourceMap"};_world.AddChild(_map);}
                 _map.LoadMap(path);_camera.Size=_cameraSize;
                 _ui.UpdateSourceLoading(1,"场景载入完成");
-                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
-                if(_quitting||generation!=_presentationGeneration||!_connection.Connected)return;
+                await WaitSourceMapFrameAsync();
+                if(!OwnsLoad()||!_connection.Connected)return;
                 if(_pendingMapSnapshot is { } newer)
                 {
                     if(newer.MapId!=next.MapId)continue;
@@ -264,11 +327,12 @@ public partial class Main : Node
         }
         catch(Exception e)
         {
-            _pendingMapSnapshot=null;_world.Visible=false;_map?.UnloadMap();_ui.HideSourceLoading();
-            _ui.SetStatus("原场景加载失败，请重新连接",true);_connection.Disconnect(false);
+            if(!OwnsLoad())return; // An old failed load cannot close a resumed socket.
+            int closed=CloseLocalConnection();if(!_connection.IsReceiveGeneration(closed))return;_world.Visible=false;
+            _ui.SetStatus("原场景加载失败，请重新连接",true);
             GD.PushError("Source map load failed: "+e);
         }
-        finally {if(generation==_presentationGeneration)_mapLoading=false;}
+        finally {if(OwnsLoad()){_mapLoadOwner=null;_mapLoading=false;}}
     }
     private static string SafeModelFilename(string path,string fallback)
     {
@@ -388,7 +452,11 @@ public partial class Main : Node
     }
     private async void CaptureEvidence()
     {
+        if(_quitting||_treeExited||!IsInsideTree())return;
+        var tree=GetTree();var owner=_connection.CaptureReceiveLease();int presentation=_presentationGeneration;
         await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
+        if(_quitting||_treeExited||!GodotObject.IsInstanceValid(this)||!IsInsideTree()||
+            !ReferenceEquals(GetTree(),tree)||presentation!=_presentationGeneration||!_connection.IsReceiveGeneration(owner.Generation))return;
         var dir=ProjectSettings.GlobalizePath("user://evidence");System.IO.Directory.CreateDirectory(dir);
         string path=System.IO.Path.Combine(dir,$"{DateTime.UtcNow:yyyyMMdd-HHmmss}-{_ui.Page}.png");
         GetViewport().GetTexture().GetImage().SavePng(path);GD.Print("QA_CAPTURE "+path);

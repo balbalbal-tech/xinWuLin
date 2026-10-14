@@ -203,8 +203,10 @@ public partial class BusinessMain : Node
         if (_worldProfileRejected) return;
         if (MobileBootstrapEnabled) { ProcessMobileBootstrap(delta); return; }
         var connection = _connection; long generation = _connectionGeneration;
-        if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
-        while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
+        var received = ConnectionReceiveDispatcher.Drain(connection,
+            () => ReferenceEquals(connection, _connection) && generation == _connectionGeneration,
+            Handle, () => ConnectionLost());
+        if (received.Stop is ReceiveDrainStop.Closed or ReceiveDrainStop.OwnerChanged) return;
         if (!ProcessConnectionKeepalive()) return;
         ProcessFactionTravel(); ProcessPathMovement(); ProcessQuest283(); ProcessCombatTest();
         ProcessActiveSkillCooldown(); ProcessOrdinaryCombat(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
