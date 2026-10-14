@@ -1,0 +1,33 @@
+FAIL golden fresh frame ignores caller arguments: Exception assertion failed
+FAIL raw frame 00000000 link 0: Exception assertion failed
+FAIL raw frame 00000000 link -1: Exception assertion failed
+FAIL raw frame 00000000 link -2147483648: Exception assertion failed
+PASS raw frame 00000000 link 2147483647
+FAIL raw frame 00000001 link 0: Exception assertion failed
+FAIL raw frame 00000001 link -1: Exception assertion failed
+FAIL raw frame 00000001 link -2147483648: Exception assertion failed
+PASS raw frame 00000001 link 2147483647
+FAIL raw frame 80000000 link 0: Exception assertion failed
+FAIL raw frame 80000000 link -1: Exception assertion failed
+FAIL raw frame 80000000 link -2147483648: Exception assertion failed
+PASS raw frame 80000000 link 2147483647
+FAIL raw frame ffffffff link 0: Exception assertion failed
+FAIL raw frame ffffffff link -1: Exception assertion failed
+FAIL raw frame ffffffff link -2147483648: Exception assertion failed
+PASS raw frame ffffffff link 2147483647
+FAIL first zero still reads frame and skips second read: Exception assertion failed
+FAIL second zero invokes mandatory target and propagates: Exception expected Sentinel
+PASS frame captured before sender mutation
+FAIL exception exact prefix 0: Exception expected Sentinel
+FAIL exception exact prefix 1: Exception expected Sentinel
+FAIL exception exact prefix 2: Exception expected Sentinel
+FAIL exception exact prefix 3: Exception expected Sentinel
+FAIL exception exact prefix 4: Exception expected Sentinel
+FAIL exception exact prefix 5: Exception expected Sentinel
+FAIL exception exact prefix 6: Exception expected Sentinel
+FAIL unknown required memory cannot synthesize zero: Exception expected InvalidOperationException
+FAIL NEW checked frame address overflow: Exception expected OverflowException
+FAIL NEW checked sender address overflow: Exception expected OverflowException
+PASS NEW constructor memory guard
+PASS NEW constructor sender guard
+FAIL native60 standalone 7/32

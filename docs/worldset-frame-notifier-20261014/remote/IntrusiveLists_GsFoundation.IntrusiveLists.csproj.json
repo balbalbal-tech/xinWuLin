@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "<Project>\n  <PropertyGroup>\n    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/intrusive-lists/obj/module/</BaseIntermediateOutputPath>\n    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/intrusive-lists/bin/module/</BaseOutputPath>\n  </PropertyGroup>\n  <Import Project=\"Sdk.props\" Sdk=\"Microsoft.NET.Sdk\" />\n  <PropertyGroup>\n    <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>\n    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>\n  </PropertyGroup>\n  <Import Project=\"Sdk.targets\" Sdk=\"Microsoft.NET.Sdk\" />\n</Project>\n",
+    "encoding": "utf-8",
+    "sha": "287b20adc9740175232c1a9767d65982f52dd3b1",
+    "display_url": "https://github.com/balbalbal-tech/xinWuLin/blob/6878b0d09b2ee02ed761c7eb71114d15914faf07/server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+    "display_title": "GsFoundation.IntrusiveLists.csproj"
+  },
+  "isError": false
+}

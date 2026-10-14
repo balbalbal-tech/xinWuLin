@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "namespace Jianxia2.MobileWorldProtocol;\n\n// Payload-only jian2Code contracts. These APIs do not install a timer, update a\n// runtime clock, acknowledge JSON keepalive, or enable any host/client opcode.\npublic sealed record MobilePong(long ServerUnixMilliseconds);\npublic sealed record MobileSystemTime(int SourceTimezoneOffsetSeconds, long ServerStartUnixSeconds);\n// 6/7 belong to MoveProver's independent clock, not AppTime's Unix clock.\npublic sealed record MobileMovementClockAnchor(ulong ServerSystemMilliseconds);\npublic sealed record MobileMovementClockSample(float FrameDeltaSeconds, float SurplusSeconds, ulong ServerSystemMilliseconds);\n\npublic static partial class MobileWorldCodec\n{\n    public static Packet EncodePing(ProtocolLimits? limits = null) => Encode(3, _ => { }, limits);\n    public static void DecodePing(Packet packet, ProtocolLimits? limits = null) => Decode(packet, 3, _ => true, limits);\n    public static Packet EncodePong(MobilePong value, ProtocolLimits? limits = null) =>\n        Encode(4, w => w.I64(value.ServerUnixMilliseconds), limits);\n    public static MobilePong DecodePong(Packet packet, ProtocolLimits? limits = null) =>\n        Decode(packet, 4, r => new MobilePong(r.I64()), limits);\n    public static Packet EncodeSystemTime(MobileSystemTime value, ProtocolLimits? limits = null) =>\n        Encode(5, w => { w.I32(value.SourceTimezoneOffsetSeconds); w.I64(value.ServerStartUnixSeconds); }, limits);\n    public static MobileSystemTime DecodeSystemTime(Packet packet, ProtocolLimits? limits = null) =>\n        Decode(packet, 5, r => new MobileSystemTime(r.I32(), r.I64()), limits);\n    public static Packet EncodeMovementClockAnchor(MobileMovementClockAnchor value, ProtocolLimits? limits = null) =>\n        Encode(6, w => w.U64(value.ServerSystemMilliseconds), limits);\n    public static MobileMovementClockAnchor DecodeMovementClockAnchor(Packet packet, ProtocolLimits? limits = null) =>\n        Decode(packet, 6, r => new MobileMovementClockAnchor(r.U64()), limits);\n    public static Packet EncodeMovementClockSample(MobileMovementClockSample value, ProtocolLimits? limits = null) =>\n        Encode(7, w => { w.F32(value.FrameDeltaSeconds); w.F32(value.SurplusSeconds); w.U64(value.ServerSystemMilliseconds); }, limits);\n    public static MobileMovementClockSample DecodeMovementClockSample(Packet packet, ProtocolLimits? limits = null) =>\n        Decode(packet, 7, r => new MobileMovementClockSample(r.F32(), r.F32(), r.U64()), limits);\n}\n",
+    "encoding": "utf-8",
+    "sha": "efa0bb5a9ed67d20dc213bf0df394e61e2bec5f0",
+    "display_url": "https://github.com/balbalbal-tech/xinWuLin/blob/6878b0d09b2ee02ed761c7eb71114d15914faf07/shared/MobileWorldProtocol/MobileClockCodec.cs",
+    "display_title": "MobileClockCodec.cs"
+  },
+  "isError": false
+}

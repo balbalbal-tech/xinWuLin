@@ -1,0 +1,19 @@
+{
+  "elfPath": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "priorInputs": [
+    {
+      "path": "../global-raw-counter24-study/REPORT.md",
+      "sha256": "a27f1a7ae5036b18f851c57668f1330175ad7ae0462522a1b023a3aa7e343653"
+    },
+    {
+      "path": "../global-raw-counter24-study/PINS.json",
+      "sha256": "accd1d7d4d3a3b9c1b8a60b9110d7a3e0ea65627359ed104ea82eb04baf30989"
+    },
+    {
+      "path": "../worldset-time24-candidate/source/server/GS/WorldSetTime24/Recovered_WorldSetTime24.cs",
+      "sha256": "c9a86c19c318c74fee43deeab65f839efcca561003438de4dea21463b47dcfb1"
+    }
+  ],
+  "scope": "Static outer control flow only; no SDK, target execution, Host edits or publication"
+}

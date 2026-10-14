@@ -1,0 +1,33 @@
+FAIL golden fresh frame ignores caller arguments: Exception packet mismatch 6011223344
+PASS raw frame 00000000 link 0
+PASS raw frame 00000000 link -1
+PASS raw frame 00000000 link -2147483648
+PASS raw frame 00000000 link 2147483647
+FAIL raw frame 00000001 link 0: Exception packet mismatch 6000000001
+FAIL raw frame 00000001 link -1: Exception packet mismatch 6000000001
+FAIL raw frame 00000001 link -2147483648: Exception packet mismatch 6000000001
+FAIL raw frame 00000001 link 2147483647: Exception packet mismatch 6000000001
+FAIL raw frame 80000000 link 0: Exception packet mismatch 6080000000
+FAIL raw frame 80000000 link -1: Exception packet mismatch 6080000000
+FAIL raw frame 80000000 link -2147483648: Exception packet mismatch 6080000000
+FAIL raw frame 80000000 link 2147483647: Exception packet mismatch 6080000000
+PASS raw frame ffffffff link 0
+PASS raw frame ffffffff link -1
+PASS raw frame ffffffff link -2147483648
+PASS raw frame ffffffff link 2147483647
+PASS first zero still reads frame and skips second read
+FAIL second zero invokes mandatory target and propagates: Exception packet mismatch 6011223344
+FAIL frame captured before sender mutation: Exception packet mismatch 6011223344
+PASS exception exact prefix 0
+PASS exception exact prefix 1
+PASS exception exact prefix 2
+PASS exception exact prefix 3
+PASS exception exact prefix 4
+PASS exception exact prefix 5
+PASS exception exact prefix 6
+PASS unknown required memory cannot synthesize zero
+PASS NEW checked frame address overflow
+PASS NEW checked sender address overflow
+PASS NEW constructor memory guard
+PASS NEW constructor sender guard
+FAIL native60 standalone 21/32

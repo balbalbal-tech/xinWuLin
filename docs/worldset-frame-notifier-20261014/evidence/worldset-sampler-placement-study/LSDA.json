@@ -1,0 +1,25 @@
+{
+  "address": "0x1996674",
+  "typeTable": "omitted",
+  "callSites": [
+    {
+      "start": "0x6e7fb1",
+      "endExclusive": "0x6e816f",
+      "landing": null,
+      "action": 0
+    },
+    {
+      "start": "0x6e8191",
+      "endExclusive": "0x6e81e2",
+      "landing": "0x6e81e4",
+      "action": 0
+    },
+    {
+      "start": "0x6e8201",
+      "endExclusive": "0x6e8737",
+      "landing": null,
+      "action": 0
+    }
+  ],
+  "meaning": "ofstream destructor cleanup only; no catch or normal exception conversion"
+}

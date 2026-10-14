@@ -1,0 +1,33 @@
+FAIL golden fresh frame ignores caller arguments: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000000 link 0: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000000 link -1: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000000 link -2147483648: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000000 link 2147483647: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000001 link 0: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000001 link -1: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000001 link -2147483648: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 00000001 link 2147483647: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 80000000 link 0: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 80000000 link -1: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 80000000 link -2147483648: InvalidOperationException unexpected r64:131b20
+FAIL raw frame 80000000 link 2147483647: InvalidOperationException unexpected r64:131b20
+FAIL raw frame ffffffff link 0: InvalidOperationException unexpected r64:131b20
+FAIL raw frame ffffffff link -1: InvalidOperationException unexpected r64:131b20
+FAIL raw frame ffffffff link -2147483648: InvalidOperationException unexpected r64:131b20
+FAIL raw frame ffffffff link 2147483647: InvalidOperationException unexpected r64:131b20
+FAIL first zero still reads frame and skips second read: InvalidOperationException unexpected r64:131b20
+FAIL second zero invokes mandatory target and propagates: InvalidOperationException unexpected r64:131b20
+FAIL frame captured before sender mutation: InvalidOperationException unexpected r64:131b20
+PASS exception exact prefix 0
+FAIL exception exact prefix 1: InvalidOperationException unexpected r64:131b20
+FAIL exception exact prefix 2: InvalidOperationException unexpected r64:131b20
+FAIL exception exact prefix 3: InvalidOperationException unexpected r64:131b20
+FAIL exception exact prefix 4: InvalidOperationException unexpected r64:131b20
+FAIL exception exact prefix 5: InvalidOperationException unexpected r64:131b20
+FAIL exception exact prefix 6: InvalidOperationException unexpected r64:131b20
+PASS unknown required memory cannot synthesize zero
+PASS NEW checked frame address overflow
+FAIL NEW checked sender address overflow: InvalidOperationException unexpected r64:130b20
+PASS NEW constructor memory guard
+PASS NEW constructor sender guard
+FAIL native60 standalone 5/32

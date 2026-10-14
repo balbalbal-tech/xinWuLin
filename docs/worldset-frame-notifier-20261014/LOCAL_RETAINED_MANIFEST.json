@@ -1,0 +1,1625 @@
+{
+  "scope": "standalone native60 helper; complete retained input/output evidence; excludes only tool caches and this self-hash",
+  "files": [
+    {
+      "path": "DEPENDENCY_IDENTITIES.json",
+      "bytes": 2399,
+      "sha256": "e874500b756d61a2929bf77c7ccf3a36744622896250a20ff718606d0376a5d4"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 3541,
+      "sha256": "af447b1a2c5ab2db1f655d2b42b56b0faebde4eaae73ef6c93d7d0d581e2540d"
+    },
+    {
+      "path": "PDB_CLOSURE.json",
+      "bytes": 32185,
+      "sha256": "5b00d35f6274367be9784325db7a1172f893c3048c4ed1e4a8a71b35a9abe95a"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 4356,
+      "sha256": "88023995de1cb138fc667cd3052fa3bad898073422e157e510f0f9554f76dac8"
+    },
+    {
+      "path": "audit_pdb.py",
+      "bytes": 3893,
+      "sha256": "b7af846231bd13ec92cd7e9e634cd0dcc17eefafebab11a506caad9f5b2bea6c"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/ASM_RANGES.json",
+      "bytes": 382,
+      "sha256": "6d2bc7dbf94d4be7e8ab4f730a27785d0d6878ab056b7a2bd552919b9f556d0b"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/BRANCHES.json",
+      "bytes": 3027,
+      "sha256": "6b9ff890617c4d7495b26ef9b59e0c4abaeeb03ed3769db5f710a1ccdce000a2"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/CALLS.json",
+      "bytes": 8079,
+      "sha256": "6627b3752c4c701e67399a5ce2ff25bcb355e332c480aebd4d17ec66fe47e833"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/INPUT_IDENTITIES.json",
+      "bytes": 806,
+      "sha256": "8b611554ba97fb7f61bc1bd821367c049c326e06c7062135f1ed0c363eef8ac8"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/LITERALS.json",
+      "bytes": 2310,
+      "sha256": "cb6d631e06688ec30aa46430982ba0bb5b5af4f5f0af61f4c89c52fdb17867cf"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/LSDA.json",
+      "bytes": 517,
+      "sha256": "7290b90575132086ac993f3d8b33860a3bea30df9342c118ecbb33a92d4eacb5"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/MAIN_IDENTITIES.json",
+      "bytes": 1127,
+      "sha256": "9c6b7452e908a60aa273bb987b69b54334718d4a3768af8e5ee32197dbabd987"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/MOBILE_IDENTITIES.json",
+      "bytes": 822,
+      "sha256": "a54bda431fc6ce15e6d4b282ea3e31a72fd33c1670b99d1a3831c38ec151149f"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/PINS.json",
+      "bytes": 4399,
+      "sha256": "9cc74c19b15f784642ad170711b17cb6f19db7ee2c3a26b435a101a7c30f83bc"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/REPORT.md",
+      "bytes": 12075,
+      "sha256": "c6349400c0e20c6edcc534567e70fd3bc54334d3315021199fb2a249dc5ebc66"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/STRUCTURES.json",
+      "bytes": 739,
+      "sha256": "f267031dfd46008036396bc5958f4fc1b4521d0e2cec38d25a01694705a4d0ee"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/SUPERSEDES.json",
+      "bytes": 441,
+      "sha256": "2694d57d347f52ac83c2808fe6e71effe31a1d4b5af95150a99155e00d25db21"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/VERIFY.json",
+      "bytes": 146,
+      "sha256": "ce15b01b1c09c743d6e4b54367ce6e6536aa333d1e275f980e3be9ab8d8da302"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/extract_static.py",
+      "bytes": 5879,
+      "sha256": "b11e557dfa02620decef3ccd4c8628054bfde6507fc0d6c417ca0b9e74b8cbc6"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/main/server/GS/Lifecycle/Lifecycle.cs",
+      "bytes": 10956,
+      "sha256": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/main/server/GS/Lifecycle/WorldLoop.cs",
+      "bytes": 7960,
+      "sha256": "291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/main/shared/MobileWorldProtocol/MobileClockCodec.cs",
+      "bytes": 2485,
+      "sha256": "8bbad01374b5ef5c6ce68a320db3bfa43fb2aa2e7ddace7d4e0e551355d29a44"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/mobile/GAME_OPCODE.cs",
+      "bytes": 18728,
+      "sha256": "9d1d310a323f483bda5baad7e8e18bfc49a3d4a0326be3d9bf0d080acbf065ad"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/mobile/GameSessionHandler.cs",
+      "bytes": 162975,
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/mobile/MoveProver.cs",
+      "bytes": 4845,
+      "sha256": "9604dcc5c41c4c345520b0938aa6b5be3559dd598d57110c606b971db509a2a2"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/remote/MobileClockCodec.json",
+      "bytes": 2957,
+      "sha256": "691a841cb06ae6fe0dfc211ad6b41912a32e28320e3ab0f8d2ae1cad0e124def"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/remote/server__GS__Lifecycle__Lifecycle.cs.json",
+      "bytes": 11557,
+      "sha256": "e0caa88e1877369613697310117b8ef7c3f91274f3b1b0e3e5b6384b9fb00bca"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/remote/server__GS__Lifecycle__WorldLoop.cs.json",
+      "bytes": 8453,
+      "sha256": "0b29c55834a5f2dab170b8726c1cb520a49eb5bfb91e387767383a707856395f"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/64e55c.asm",
+      "bytes": 2650,
+      "sha256": "307831f41e15939cc0f2a68901d892c9aa02c7f6b0470154ca986729747b490e"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/64e55c.bin",
+      "bytes": 95,
+      "sha256": "fe047e5d27a237920e8235c22ae9cb0c7ac038f816af0230b1f4caaa92b98e48"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/6e7f4e.asm",
+      "bytes": 44905,
+      "sha256": "cbbe0eb9139c64945054fea9ebd217a0e7afb93ae0bb0e438a7c96b9a736815d"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/6e7f4e.bin",
+      "bytes": 2037,
+      "sha256": "597f110ddb77aab5bedb71a0ff6aa74315afdc607cc9c8d03ddca10402526a8b"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/cie.bin",
+      "bytes": 32,
+      "sha256": "feaa8604a64b698663aa183dae8366dd9d2b488b559dffc1504c244124851d1b"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/fde.bin",
+      "bytes": 40,
+      "sha256": "4647f1152b91b1e45f3dfd520ca694aed70ae9cc76591dbb548748dc73d75ee2"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/function_ranges.txt",
+      "bytes": 360,
+      "sha256": "9d1021554299459f1eeb1fee3d8232fbc6d2c89892e1201f3527e8fe5c2a9983"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/lsda.bin",
+      "bytes": 21,
+      "sha256": "9b63bd46ada4c691f4f24bb83edf5b939d0ec2501e35b33af3ec441bd2698a1b"
+    },
+    {
+      "path": "evidence/worldset-sampler-placement-study/source/relocations.txt",
+      "bytes": 1565,
+      "sha256": "d3195797cad6ceba14bc017d1e3fab2e518af941451a68b98443542675e07d2e"
+    },
+    {
+      "path": "logs/build-Debug.log",
+      "bytes": 1127,
+      "sha256": "38578db1a540c4ed548d2927d5aae2e9ad864a005f395d139a9330ee280c4428"
+    },
+    {
+      "path": "logs/build-Release.log",
+      "bytes": 1137,
+      "sha256": "2ef3cb178be52c22cb137374d65eb69023128d0913cd25bb5cf923130a44461f"
+    },
+    {
+      "path": "logs/dll-Debug.sha256",
+      "bytes": 144,
+      "sha256": "29fcff11b097a73b46c57bd26969b0444626d64e6b280ef33e6a7c952ef61df1"
+    },
+    {
+      "path": "logs/dll-Release.sha256",
+      "bytes": 146,
+      "sha256": "09eaa156b8688c7ced748d6eb5ea199bab7f70a3fa3752d7ad5481956062b870"
+    },
+    {
+      "path": "logs/final-pdb.log",
+      "bytes": 49,
+      "sha256": "2d28f1c2d295710e56820fdbdec3f1acd21e7efe07ff603436091cd0bbde063d"
+    },
+    {
+      "path": "logs/final-verify.log",
+      "bytes": 113,
+      "sha256": "c85bbc3310b0ab9f2009d884b821b0fe355a7d031335a874e4fce1bf1446c0cb"
+    },
+    {
+      "path": "logs/negative-big-endian-build.log",
+      "bytes": 1127,
+      "sha256": "9846f04bc320d933366b76f57f8a689e20aaca62e7a8ff62a1f70619a92dc428"
+    },
+    {
+      "path": "logs/negative-big-endian-run.log",
+      "bytes": 1641,
+      "sha256": "4913bb3ba890668c0bde8ca74c54b8d78a9390f41465b4061ac9f794b4cd5340"
+    },
+    {
+      "path": "logs/negative-cache-probe-build.log",
+      "bytes": 1127,
+      "sha256": "1d6f98b235d4b670c39cedcab7865d498448b3a09df21746b30df185efe32b4b"
+    },
+    {
+      "path": "logs/negative-cache-probe-run.log",
+      "bytes": 2301,
+      "sha256": "b9a314a72547eda77829384cfb64a3ee98548c0881d2eaa76633a0f815d99ccc"
+    },
+    {
+      "path": "logs/negative-guard-second-zero-build.log",
+      "bytes": 1127,
+      "sha256": "042c62231033184d7308de550709fc67877619cf71f79b8318073e86f94c818b"
+    },
+    {
+      "path": "logs/negative-guard-second-zero-run.log",
+      "bytes": 1252,
+      "sha256": "7dc0a7ba005eebecc2e3fad75f9105bd145a2eaee415d025819c10f2468e8004"
+    },
+    {
+      "path": "logs/negative-positive-link-build.log",
+      "bytes": 1127,
+      "sha256": "fa1059f1048007b023f8bf6318f224066281c398583596522faa290a91a7a6af"
+    },
+    {
+      "path": "logs/negative-positive-link-run.log",
+      "bytes": 1968,
+      "sha256": "155998f4c9db203cfed5ea76270550c775b29bbf386968d51b74a6120c12d5a4"
+    },
+    {
+      "path": "logs/negative-shutdown.log",
+      "bytes": 156,
+      "sha256": "2881c04b9155892ee7347d20ec6d04062cd809122cb6407ac9124f1d28532a64"
+    },
+    {
+      "path": "logs/negative-skip-frame-on-zero-build.log",
+      "bytes": 1127,
+      "sha256": "0a43e3c07ab9fbdc8b3a803eba638817645c1778cb5870b33448a81c4f45a445"
+    },
+    {
+      "path": "logs/negative-skip-frame-on-zero-run.log",
+      "bytes": 2545,
+      "sha256": "5d717af716667cee2eb57536f055b12df9efca181a56bfc25038be2a8341880a"
+    },
+    {
+      "path": "logs/negative-swallow-sender-build.log",
+      "bytes": 1127,
+      "sha256": "d9feb3a1bb102ee3a625bfaf297abef6d13c4777d17fc9b7169526dcae7a354e"
+    },
+    {
+      "path": "logs/negative-swallow-sender-run.log",
+      "bytes": 1281,
+      "sha256": "1eabf150d0fafe0f3c51a28218a94c9bfae579b78e3d77af68dee2a41eaa9540"
+    },
+    {
+      "path": "logs/negative-use-caller-frame-build.log",
+      "bytes": 1127,
+      "sha256": "d3116f1b5d6171129139cb5ad9db4a7dcb5268961cd9d89040a595a35fb5dfcd"
+    },
+    {
+      "path": "logs/negative-use-caller-frame-run.log",
+      "bytes": 1945,
+      "sha256": "a45f5e2efe42968b0171cf35c295c16b41123a9704e6a98612699839d3f4c445"
+    },
+    {
+      "path": "logs/negative-wrong-opcode-build.log",
+      "bytes": 1127,
+      "sha256": "ae653ff2cd1b2f829e2a84d14927c157d45c06ed9f8f8863ef8dd788e8e873b5"
+    },
+    {
+      "path": "logs/negative-wrong-opcode-run.log",
+      "bytes": 1945,
+      "sha256": "89c6abcffeb4583a56ec8e27174841c47d3d2184835857eef4a3b495b30880cc"
+    },
+    {
+      "path": "logs/negatives.json",
+      "bytes": 13958,
+      "sha256": "f94c2918c2bdf6090a07ec814cc456e9ed7b271b6a6566a0b4efe202d09f9448"
+    },
+    {
+      "path": "logs/run-Debug.log",
+      "bytes": 1223,
+      "sha256": "de9a9505334dd362fe4896e37ba83ed0e11868da29a22dcc61611b66b7fc9375"
+    },
+    {
+      "path": "logs/run-Release.log",
+      "bytes": 1223,
+      "sha256": "de9a9505334dd362fe4896e37ba83ed0e11868da29a22dcc61611b66b7fc9375"
+    },
+    {
+      "path": "logs/shutdown.log",
+      "bytes": 156,
+      "sha256": "2881c04b9155892ee7347d20ec6d04062cd809122cb6407ac9124f1d28532a64"
+    },
+    {
+      "path": "negative.py",
+      "bytes": 3512,
+      "sha256": "6c8293fd4dd46bb4796a67c4d495385f00436ee5b36a69e042bf61a9e4c1391f"
+    },
+    {
+      "path": "remote/IntrusiveLists_GsFoundation.IntrusiveLists.csproj.json",
+      "bytes": 1197,
+      "sha256": "aa2d0f84721c3915bce093f6b6b60cb0b18da1230a1b4ab415ffb6c340df1546"
+    },
+    {
+      "path": "remote/IntrusiveLists_Recovered_IntrusiveLists.cs.json",
+      "bytes": 8559,
+      "sha256": "cfa21ca265065db76030b53c42e2cbdd5be713972e6e95cdd21c64de57088b37"
+    },
+    {
+      "path": "remote/PlayerPreCheckerCallbacks_GsFoundation.PlayerPreCheckerCallbacks.csproj.json",
+      "bytes": 905,
+      "sha256": "bbcd346b226ee8aaef54bfdd2444507dbaef820f20c80c48431f4d61d6ef9fb3"
+    },
+    {
+      "path": "remote/PlayerPreCheckerCallbacks_Recovered_PlayerPreCheckerCallbacks.cs.json",
+      "bytes": 6811,
+      "sha256": "2486ed57740d2411718fa6c0f8a5c40422a5f460a7c96e276cce5e49b6ce90a4"
+    },
+    {
+      "path": "remote/PlayerTaskSetter_GsFoundation.PlayerTaskSetter.csproj.json",
+      "bytes": 900,
+      "sha256": "daf2e9812cb492c4584446d377175690854b20afb18970a9ba84303ee9edde9b"
+    },
+    {
+      "path": "remote/PlayerTaskSetter_Recovered_PlayerTaskSetter.cs.json",
+      "bytes": 8018,
+      "sha256": "347a84cffb40ce1ee9a221f50af161917a1be5e8d050690da90d84eb7ba9f779"
+    },
+    {
+      "path": "run.sh",
+      "bytes": 812,
+      "sha256": "7206e03488d6a91d3983cfe49583e9284a5c84f0bc313e0e41e1553fe40910f3"
+    },
+    {
+      "path": "seal.py",
+      "bytes": 689,
+      "sha256": "0a7129252aad37d86f7244093487bf1412cbba110312d706d92a5a042d93f014"
+    },
+    {
+      "path": "source/NuGet.Config",
+      "bytes": 113,
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.deps.json",
+      "bytes": 451,
+      "sha256": "4f611fb0a82e85251dcb4ef692da274fe4a67a2673954160a51653b85825f733"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "3ba4d71b6d78f8ad8b2196c1317cc80d1b4866713239063eff714b050746aac1"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12396,
+      "sha256": "dc30bd67be824bc65686a28d6fc849300460e37b5c773fc3ba6b72fda4503e3e"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.deps.json",
+      "bytes": 451,
+      "sha256": "4f611fb0a82e85251dcb4ef692da274fe4a67a2673954160a51653b85825f733"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "22dcb06c9531782b6a36cb02a1df0adc813caa82cd8c16c04b29e37d4ec1c840"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12108,
+      "sha256": "8dc965f22bda259568a796b4d8c935433d25289e77c02f2f66197a32c8d98b1e"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+      "bytes": 992,
+      "sha256": "9035b89b821b7eae44723dd6b92c357f57ae947dccbd0e9e24df1f872bebd146"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "1e81f05109e9f17954b81c59a6614e60005aad6315f7fb9ea72cc067599404aa"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 650,
+      "sha256": "131b5f12e5a42306d16bc2d0fe03dc704e24e6a406a37a7c2347d09a2ed49ad6"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.assets.cache",
+      "bytes": 201,
+      "sha256": "ef4625b85a86b1529eb9245f3020cd8c280f99b7100631edba7b449b453a3206"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "15142dca5e83f915714a5ee17591863b5cdf24199a2673e8954809fd2839ba5f"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.csproj.FileListAbsolute.txt",
+      "bytes": 1952,
+      "sha256": "0aec0ac709836618cac5cb258be2d3ea53ee953ba7648f521bc8732cf3958da3"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "3ba4d71b6d78f8ad8b2196c1317cc80d1b4866713239063eff714b050746aac1"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12396,
+      "sha256": "dc30bd67be824bc65686a28d6fc849300460e37b5c773fc3ba6b72fda4503e3e"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/ref/GsFoundation.IntrusiveLists.dll",
+      "bytes": 6144,
+      "sha256": "13f7b1acd7427bd706bd34abcca390977ead171296d649c8d5a20330773cefb2"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/refint/GsFoundation.IntrusiveLists.dll",
+      "bytes": 6144,
+      "sha256": "13f7b1acd7427bd706bd34abcca390977ead171296d649c8d5a20330773cefb2"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/GsFoundation.IntrusiveLists.csproj.nuget.dgspec.json",
+      "bytes": 2366,
+      "sha256": "76619f2ec3789bdd164a1d3118dbbf25c04dc312f76c9f5915755fb133e110e2"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/GsFoundation.IntrusiveLists.csproj.nuget.g.props",
+      "bytes": 1270,
+      "sha256": "8626a9ed001d7163d1f51b78b1ee10e3fa7c9693615e6800a1f7e9ae3ff93b77"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/GsFoundation.IntrusiveLists.csproj.nuget.g.targets",
+      "bytes": 149,
+      "sha256": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+      "bytes": 994,
+      "sha256": "493f6d3ef9fa21360f8efc2da90d0d0ce8e7bfb97bc64a41709993428cd88e7b"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "5a5e0479726dc3e1e6812e7826ce36d934130393e895d7b5d373304f65fcdc06"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 650,
+      "sha256": "131b5f12e5a42306d16bc2d0fe03dc704e24e6a406a37a7c2347d09a2ed49ad6"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.assets.cache",
+      "bytes": 201,
+      "sha256": "5fb8fa2d6cf2b3be61d649ff3382a39494bc9c7a0da21bc00c2c369b6e1a4823"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "5e0047070f204a31382761adc31ae5fbdfd255382e075c6577f4261944044aa0"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.csproj.FileListAbsolute.txt",
+      "bytes": 1974,
+      "sha256": "2e56698a15d7c12622d7d5d3f97d62782e226e09327b083c15a2b72488091c64"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "22dcb06c9531782b6a36cb02a1df0adc813caa82cd8c16c04b29e37d4ec1c840"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12108,
+      "sha256": "8dc965f22bda259568a796b4d8c935433d25289e77c02f2f66197a32c8d98b1e"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/ref/GsFoundation.IntrusiveLists.dll",
+      "bytes": 6144,
+      "sha256": "678f26c159c1542df5f5ab49ffd410893bceba5333c2c5f23d555e740c3e4d4f"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/refint/GsFoundation.IntrusiveLists.dll",
+      "bytes": 6144,
+      "sha256": "678f26c159c1542df5f5ab49ffd410893bceba5333c2c5f23d555e740c3e4d4f"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/project.assets.json",
+      "bytes": 2178,
+      "sha256": "6d6446744b9532855e482da7b65d808114d6fcfc5ad43d564f56618908badf95"
+    },
+    {
+      "path": "source/runtime/gs-foundation/intrusive-lists/obj/module/project.nuget.cache",
+      "bytes": 270,
+      "sha256": "55316d7ae1c0a93dd52578e4691066415d323b87aab5a80416c80c7f1b38a5d8"
+    },
+    {
+      "path": "source/server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "bytes": 708,
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187"
+    },
+    {
+      "path": "source/server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "bytes": 7921,
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj",
+      "bytes": 398,
+      "sha256": "2ac83dea81f04f05794429d50b893fc2e69115c2b50c0e35312dde002e812d86"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "3ba4d71b6d78f8ad8b2196c1317cc80d1b4866713239063eff714b050746aac1"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12396,
+      "sha256": "dc30bd67be824bc65686a28d6fc849300460e37b5c773fc3ba6b72fda4503e3e"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.deps.json",
+      "bytes": 913,
+      "sha256": "3fcfdaacaa1e391a0496af0eca8929e7fd0cd62b4ff19880d08cce158fedde8e"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "9cc23b8cd5e911168a99ffe72f9050c9c6c332a1dda29f8a4065b03e8f4e8e77"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12084,
+      "sha256": "49c5215f4088a755547544fb66143e3e711b93d6dbca7dc5a950b45e325d23d6"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "22dcb06c9531782b6a36cb02a1df0adc813caa82cd8c16c04b29e37d4ec1c840"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12108,
+      "sha256": "8dc965f22bda259568a796b4d8c935433d25289e77c02f2f66197a32c8d98b1e"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.deps.json",
+      "bytes": 913,
+      "sha256": "3fcfdaacaa1e391a0496af0eca8929e7fd0cd62b4ff19880d08cce158fedde8e"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "cb87b33b4f8a659d59bc80431981a2f30d5dfa6058aae52e8367fd4ab5f8d1bf"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11796,
+      "sha256": "aec633b6b6e6b275a3c3b594dbcf3d5163c7769b866b484ce64c049867d0cf18"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFounda.F424BAA7.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+      "bytes": 1025,
+      "sha256": "0da587e5cd9d130bbdebab673043a8078fba326cc341be3a64feb4b8922e024d"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "9aa6232ec3b1f9d00a053074e803d36cb66414b8d6a5162669acf7b6a6be3a7b"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 672,
+      "sha256": "2ec128a76b0553bdc6e8156a96dad49314a528be366711074d46d90480d6d854"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.assets.cache",
+      "bytes": 201,
+      "sha256": "4ba45f8afe139f694220d6e99123907782a6f5a7fec4f9f76d89adc03aa83064"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.csproj.AssemblyReference.cache",
+      "bytes": 472,
+      "sha256": "4e92a773c71b41a1d2b92b9b79cdba2ce8e92d18d78edf5239720e0b2d7ba139"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "e0e447944573177b0e43a15c2447a4057de28bdd195e20618cb8f327216cb608"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.csproj.FileListAbsolute.txt",
+      "bytes": 2638,
+      "sha256": "281be8550d52bd4cfa54dac984e52527cb4309918f17b98d16d301ea997d26b5"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "9cc23b8cd5e911168a99ffe72f9050c9c6c332a1dda29f8a4065b03e8f4e8e77"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12084,
+      "sha256": "49c5215f4088a755547544fb66143e3e711b93d6dbca7dc5a950b45e325d23d6"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/ref/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 6656,
+      "sha256": "2be6f2f747ae5e3026ec7b229a40a01f94315ce2c003c19407e95e9681ceb388"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/refint/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 6656,
+      "sha256": "2be6f2f747ae5e3026ec7b229a40a01f94315ce2c003c19407e95e9681ceb388"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/GsFoundation.PlayerPreCheckerCallbacks.csproj.nuget.dgspec.json",
+      "bytes": 4935,
+      "sha256": "ced722d74f0e22308856e3a5746cc4f4dd4cf21ad63122b393e556546c55f4eb"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/GsFoundation.PlayerPreCheckerCallbacks.csproj.nuget.g.props",
+      "bytes": 1270,
+      "sha256": "8626a9ed001d7163d1f51b78b1ee10e3fa7c9693615e6800a1f7e9ae3ff93b77"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/GsFoundation.PlayerPreCheckerCallbacks.csproj.nuget.g.targets",
+      "bytes": 149,
+      "sha256": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFounda.F424BAA7.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+      "bytes": 1027,
+      "sha256": "94ab75ed37c599f7962d98569e9064ccb400358f4a5f46c9a7190cb24cfadd28"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "2ff757ad7219432f02d7e43873d1d612019654c32cf766bbf7cbb19bbd7de3ba"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 672,
+      "sha256": "2ec128a76b0553bdc6e8156a96dad49314a528be366711074d46d90480d6d854"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.assets.cache",
+      "bytes": 201,
+      "sha256": "ac107dc373df0bc05934c8222e10ca7d2e3f3ea661a77ff664cd449f29aa11c0"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.csproj.AssemblyReference.cache",
+      "bytes": 474,
+      "sha256": "81e26e512a527478b2fcfe2ee9b2212c111e4a30ddd1feb67579f22a3d3b6e1a"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "0186e42506b32a82cce555109839a26dc097a8b8cd1c98d9db89ff4e6dd3a0bb"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.csproj.FileListAbsolute.txt",
+      "bytes": 2668,
+      "sha256": "e769ccfbf999d2be7444ac0684e004e8a22cec6f3fdc6cfb4f5bdce664f9414d"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "cb87b33b4f8a659d59bc80431981a2f30d5dfa6058aae52e8367fd4ab5f8d1bf"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11796,
+      "sha256": "aec633b6b6e6b275a3c3b594dbcf3d5163c7769b866b484ce64c049867d0cf18"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/ref/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 6656,
+      "sha256": "92642e7e5d8a8f1a93de332e55f45d93116132c9558f240b7717b4660b692ba2"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/refint/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 6656,
+      "sha256": "92642e7e5d8a8f1a93de332e55f45d93116132c9558f240b7717b4660b692ba2"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/project.assets.json",
+      "bytes": 3130,
+      "sha256": "0491fda83665208f935615b2e2d8e53931d29b9f1ef6ebf7780dd7e440b38a56"
+    },
+    {
+      "path": "source/server/GS/PlayerPreCheckerCallbacks/obj/project.nuget.cache",
+      "bytes": 292,
+      "sha256": "60d101be09b2dd203f046785802ff689c809c97af45d7d42d754b8cc9c72aa5f"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj",
+      "bytes": 420,
+      "sha256": "e2578d846c0f7c815f3c4e2e1d7f32f2c7877df42dee50d670600f4984817699"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+      "bytes": 7413,
+      "sha256": "9bd7e93405d6007ad5db098b73c89e3a6ffdd1431c711b3f557c9fe7a6b273a4"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "3ba4d71b6d78f8ad8b2196c1317cc80d1b4866713239063eff714b050746aac1"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12396,
+      "sha256": "dc30bd67be824bc65686a28d6fc849300460e37b5c773fc3ba6b72fda4503e3e"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "9cc23b8cd5e911168a99ffe72f9050c9c6c332a1dda29f8a4065b03e8f4e8e77"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12084,
+      "sha256": "49c5215f4088a755547544fb66143e3e711b93d6dbca7dc5a950b45e325d23d6"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.deps.json",
+      "bytes": 1359,
+      "sha256": "180f7ed48b89884b949b08fab61b945b59f4394abce13aa4b097f736963aa5c0"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8192,
+      "sha256": "eddf986c5c59b43a61f0c0030d9ebe1b6bc0057266bf6aca9088b654b0609514"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12104,
+      "sha256": "12abc099dbd19ef7e934f3298ec095ced0b29fcdf714fae7b41fc36bea98f4b2"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "22dcb06c9531782b6a36cb02a1df0adc813caa82cd8c16c04b29e37d4ec1c840"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12108,
+      "sha256": "8dc965f22bda259568a796b4d8c935433d25289e77c02f2f66197a32c8d98b1e"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "cb87b33b4f8a659d59bc80431981a2f30d5dfa6058aae52e8367fd4ab5f8d1bf"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11796,
+      "sha256": "aec633b6b6e6b275a3c3b594dbcf3d5163c7769b866b484ce64c049867d0cf18"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.deps.json",
+      "bytes": 1359,
+      "sha256": "180f7ed48b89884b949b08fab61b945b59f4394abce13aa4b097f736963aa5c0"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 7680,
+      "sha256": "4be8322fd1cd1fbba9e3d11d8b95464397318178cf5d5cb3f46e9e7e4b36c51e"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 11844,
+      "sha256": "d087052f66e5319f6524d3516cf8f456f06d480485e04f410c8550b2456d6496"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFounda.D6370333.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.AssemblyInfo.cs",
+      "bytes": 998,
+      "sha256": "581775a3977d538058b35a942f1c72cc8173199044db9ef644a7e2e603eb3509"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "5746bd8ef55ca7067ca99f99c82d2769a2a2fcbd78a95064ce0410cea24c845a"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 654,
+      "sha256": "ce85ed4fcedc02a5c814656fea34b2709e7f3fee678bc76831f78bc6c1e47173"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.assets.cache",
+      "bytes": 343,
+      "sha256": "c28ba8a8ca8b12075c9248b1711926582c7a7c8933c7e38c110b65330c8759cf"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.csproj.AssemblyReference.cache",
+      "bytes": 1131,
+      "sha256": "125f39e20642c9d656df7db394a5533ed0038467e96a12d440d61b197b271ab9"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "d9bcf4e64aa8e003556f2df1477fb8c41e58e1d068ecd0bf9f027ca425d9999c"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.csproj.FileListAbsolute.txt",
+      "bytes": 2715,
+      "sha256": "84fe09f377edbefe5fee161ff7dfe9558e28780a78e616c28a4942f29e348bb9"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8192,
+      "sha256": "eddf986c5c59b43a61f0c0030d9ebe1b6bc0057266bf6aca9088b654b0609514"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12104,
+      "sha256": "12abc099dbd19ef7e934f3298ec095ced0b29fcdf714fae7b41fc36bea98f4b2"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/ref/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 6656,
+      "sha256": "2015aa33d79d23c013807feb4f4c48287fda4622655806adfa90ad1b6bc2ee0f"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Debug/net8.0/refint/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 6656,
+      "sha256": "2015aa33d79d23c013807feb4f4c48287fda4622655806adfa90ad1b6bc2ee0f"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/GsFoundation.PlayerTaskSetter.csproj.nuget.dgspec.json",
+      "bytes": 7436,
+      "sha256": "9e6ec7c224c8d731350fc367188b6aaff11fadb8765df6a905138f3e16b7fdbb"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/GsFoundation.PlayerTaskSetter.csproj.nuget.g.props",
+      "bytes": 1270,
+      "sha256": "8626a9ed001d7163d1f51b78b1ee10e3fa7c9693615e6800a1f7e9ae3ff93b77"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/GsFoundation.PlayerTaskSetter.csproj.nuget.g.targets",
+      "bytes": 149,
+      "sha256": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFounda.D6370333.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.AssemblyInfo.cs",
+      "bytes": 1000,
+      "sha256": "d9aea8106f545d41b184661e3257415e7d939f1a62f1585545f7f3500c0c9cbc"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "ab7c4f79d1fbedf8cb0261436b158d9bbc33c8e1e0a68ca20b88bd2b96d822f0"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 654,
+      "sha256": "ce85ed4fcedc02a5c814656fea34b2709e7f3fee678bc76831f78bc6c1e47173"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.assets.cache",
+      "bytes": 343,
+      "sha256": "cde8df4b0444e5e86f519bcc9a86fdf66341f5d8c062fd8a34d91076d2dc1e39"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.csproj.AssemblyReference.cache",
+      "bytes": 1135,
+      "sha256": "db72a205caff2b7b89ee6fed2c57348e633f2a155a04d67077f02cf48bb244a9"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "d9140e6b14e8526fdd0ab16584b9873faced16ced0c6f76cd1f2752e7f89771f"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.csproj.FileListAbsolute.txt",
+      "bytes": 2749,
+      "sha256": "06a57a2acf1151b935efdd000b9b9f99cfaece8fee71c32a7bdd0b856b9cd68b"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 7680,
+      "sha256": "4be8322fd1cd1fbba9e3d11d8b95464397318178cf5d5cb3f46e9e7e4b36c51e"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 11844,
+      "sha256": "d087052f66e5319f6524d3516cf8f456f06d480485e04f410c8550b2456d6496"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/ref/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 6656,
+      "sha256": "dff9769ddad08f172dc9c5a0f66a44d6d175f6c683a672ae84e8c530e6175af2"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/Release/net8.0/refint/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 6656,
+      "sha256": "dff9769ddad08f172dc9c5a0f66a44d6d175f6c683a672ae84e8c530e6175af2"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/project.assets.json",
+      "bytes": 3850,
+      "sha256": "4da3b77854c66f62486dcc20c9ea2b4b4d0ec9e06bfb45a35470d5586d0bb542"
+    },
+    {
+      "path": "source/server/GS/PlayerTaskSetter/obj/project.nuget.cache",
+      "bytes": 274,
+      "sha256": "2bf976edd17bd8ff8e00f7b5a8cf0ac711432192ecc95c277c7a9805fe2ef159"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/GsFoundation.WorldSetFrameNotifier.csproj",
+      "bytes": 402,
+      "sha256": "b346bf25660d2625d495312fe9bb191c1277bd26084645eddfc5babe99645908"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/Recovered_WorldSetFrameNotifier.cs",
+      "bytes": 1877,
+      "sha256": "7d91647cfab4cc058c5e62af8c53235a12283a20bf59a4d1df2fb7827372dda6"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "3ba4d71b6d78f8ad8b2196c1317cc80d1b4866713239063eff714b050746aac1"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12396,
+      "sha256": "dc30bd67be824bc65686a28d6fc849300460e37b5c773fc3ba6b72fda4503e3e"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "9cc23b8cd5e911168a99ffe72f9050c9c6c332a1dda29f8a4065b03e8f4e8e77"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12084,
+      "sha256": "49c5215f4088a755547544fb66143e3e711b93d6dbca7dc5a950b45e325d23d6"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8192,
+      "sha256": "eddf986c5c59b43a61f0c0030d9ebe1b6bc0057266bf6aca9088b654b0609514"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12104,
+      "sha256": "12abc099dbd19ef7e934f3298ec095ced0b29fcdf714fae7b41fc36bea98f4b2"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.deps.json",
+      "bytes": 1811,
+      "sha256": "027ba05a943ca9416aff7f8b93f11d66e50e431a95f41c6229f31be48eaf36af"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 5632,
+      "sha256": "022f170ba9e285607156887af87b3a7936a9c56c44e4f6870402ec901ca6eaaf"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.pdb",
+      "bytes": 11264,
+      "sha256": "fb1f5d7d3bd132922f280ac0120832641d9abacedde39f1488b9573ef222c56a"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "22dcb06c9531782b6a36cb02a1df0adc813caa82cd8c16c04b29e37d4ec1c840"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12108,
+      "sha256": "8dc965f22bda259568a796b4d8c935433d25289e77c02f2f66197a32c8d98b1e"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "cb87b33b4f8a659d59bc80431981a2f30d5dfa6058aae52e8367fd4ab5f8d1bf"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11796,
+      "sha256": "aec633b6b6e6b275a3c3b594dbcf3d5163c7769b866b484ce64c049867d0cf18"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 7680,
+      "sha256": "4be8322fd1cd1fbba9e3d11d8b95464397318178cf5d5cb3f46e9e7e4b36c51e"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 11844,
+      "sha256": "d087052f66e5319f6524d3516cf8f456f06d480485e04f410c8550b2456d6496"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.WorldSetFrameNotifier.deps.json",
+      "bytes": 1811,
+      "sha256": "027ba05a943ca9416aff7f8b93f11d66e50e431a95f41c6229f31be48eaf36af"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 5632,
+      "sha256": "6e81f1db55d0a4990ff6c37096f18adede3d508a46279a0ec3b620200a64f254"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.WorldSetFrameNotifier.pdb",
+      "bytes": 11216,
+      "sha256": "11f78915e3aeb558f10c19bfd73b0db16cb4377366bb305c6a8c25eb2df1fe96"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFounda.5185379A.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.AssemblyInfo.cs",
+      "bytes": 1013,
+      "sha256": "61a4bbf85c93679519a367632fe609d41c00349f546b610c82d5ee834ee6274a"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "e19a11e2b0b1e0332f1b7eaa0294f95dc52098971e967d6ba0f8ef14a31f4403"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 664,
+      "sha256": "e7fe42bea232daadbd89e60f9783a5a3a48175f43c60b6647d55fcca0d141334"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.assets.cache",
+      "bytes": 477,
+      "sha256": "17c8f77f1cea8a22bdfe66e8b78728e04c5dfe175235e577cb5090c2ebc22819"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.csproj.AssemblyReference.cache",
+      "bytes": 1760,
+      "sha256": "4f395256c231b537a1abf605577d1510da4fce2f7bd9799cb052f722f958a9a9"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "6cf16ba6726cfde7e914750164b0272ded4be3252573a18e1d358c934725b650"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.csproj.FileListAbsolute.txt",
+      "bytes": 3172,
+      "sha256": "94740c6d0972c18c9d82bc199c8c04731f35be341c3dd7b3b1a93c511086e0cd"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 5632,
+      "sha256": "022f170ba9e285607156887af87b3a7936a9c56c44e4f6870402ec901ca6eaaf"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.pdb",
+      "bytes": 11264,
+      "sha256": "fb1f5d7d3bd132922f280ac0120832641d9abacedde39f1488b9573ef222c56a"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/ref/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 6144,
+      "sha256": "854df67587d6db1a1d1bec78c59d60158c1fd5d4bf4f7bd1172694b45e01dc26"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Debug/net8.0/refint/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 6144,
+      "sha256": "854df67587d6db1a1d1bec78c59d60158c1fd5d4bf4f7bd1172694b45e01dc26"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/GsFoundation.WorldSetFrameNotifier.csproj.nuget.dgspec.json",
+      "bytes": 9969,
+      "sha256": "cad56fc9c62ca2da98f0879f87ff1be786c996d0e487f219a5bdc962e4165db3"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/GsFoundation.WorldSetFrameNotifier.csproj.nuget.g.props",
+      "bytes": 1270,
+      "sha256": "8626a9ed001d7163d1f51b78b1ee10e3fa7c9693615e6800a1f7e9ae3ff93b77"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/GsFoundation.WorldSetFrameNotifier.csproj.nuget.g.targets",
+      "bytes": 149,
+      "sha256": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFounda.5185379A.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.AssemblyInfo.cs",
+      "bytes": 1015,
+      "sha256": "3970547abfa2ac4861daf6b74fc828c8d2a037e85135bd73265fe7932ab54b2f"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "26d9868b145a4204cfb871280a6ee5a2715e0562244bee0751cf12857c5e2116"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 664,
+      "sha256": "e7fe42bea232daadbd89e60f9783a5a3a48175f43c60b6647d55fcca0d141334"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.assets.cache",
+      "bytes": 477,
+      "sha256": "edf5632223356531df59acfcc9e49d008276c3a527d3ee0312a8013a30b8f8cb"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.csproj.AssemblyReference.cache",
+      "bytes": 1766,
+      "sha256": "ce00b12f843099616ae771f8857c00cc42de588f7e12d1944c4fe8b76c0645a3"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "2a64e5aa7bf01a3521083d0e51623193616a55728e316f12e5b554ea105debee"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.csproj.FileListAbsolute.txt",
+      "bytes": 3210,
+      "sha256": "0c04062422a449939807d3fd2c89212f1ea8f8b21cc6cfe62739200d355bbed6"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 5632,
+      "sha256": "6e81f1db55d0a4990ff6c37096f18adede3d508a46279a0ec3b620200a64f254"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/GsFoundation.WorldSetFrameNotifier.pdb",
+      "bytes": 11216,
+      "sha256": "11f78915e3aeb558f10c19bfd73b0db16cb4377366bb305c6a8c25eb2df1fe96"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/ref/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 6144,
+      "sha256": "a2bec92832a0bd1feaf358d06fc78702f4921180aca5d484656bd6c2c84b5849"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/Release/net8.0/refint/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 6144,
+      "sha256": "a2bec92832a0bd1feaf358d06fc78702f4921180aca5d484656bd6c2c84b5849"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/project.assets.json",
+      "bytes": 4493,
+      "sha256": "91b6c16d84ad8ec1426c01eea7cee65de63ec336edb0045b16f56149337cfc13"
+    },
+    {
+      "path": "source/server/GS/WorldSetFrameNotifier/obj/project.nuget.cache",
+      "bytes": 284,
+      "sha256": "87b4fcb8f12135115a427c14fd8f4617e6b5dabbe4c6e9c80b545b08627e98d7"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/Program.cs",
+      "bytes": 6560,
+      "sha256": "c4c4487b850d1d36abd9f15decfd4dad8e4506dfea95cce4d92bdda89e9796e8"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/WorldSetFrameNotifier.csproj",
+      "bytes": 453,
+      "sha256": "498e1a70f3080a9ef6cef01626a37d44fdc997f7e4b222f716b8087b45ed6a6e"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "3ba4d71b6d78f8ad8b2196c1317cc80d1b4866713239063eff714b050746aac1"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12396,
+      "sha256": "dc30bd67be824bc65686a28d6fc849300460e37b5c773fc3ba6b72fda4503e3e"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "9cc23b8cd5e911168a99ffe72f9050c9c6c332a1dda29f8a4065b03e8f4e8e77"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12084,
+      "sha256": "49c5215f4088a755547544fb66143e3e711b93d6dbca7dc5a950b45e325d23d6"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8192,
+      "sha256": "eddf986c5c59b43a61f0c0030d9ebe1b6bc0057266bf6aca9088b654b0609514"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12104,
+      "sha256": "12abc099dbd19ef7e934f3298ec095ced0b29fcdf714fae7b41fc36bea98f4b2"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 5632,
+      "sha256": "022f170ba9e285607156887af87b3a7936a9c56c44e4f6870402ec901ca6eaaf"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/GsFoundation.WorldSetFrameNotifier.pdb",
+      "bytes": 11264,
+      "sha256": "fb1f5d7d3bd132922f280ac0120832641d9abacedde39f1488b9573ef222c56a"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/WorldSetFrameNotifier",
+      "bytes": 72568,
+      "sha256": "a84967c71d84b4f7b376f9f240fd4d96bcf8e47a26141a5dae26949a1065d54a"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/WorldSetFrameNotifier.deps.json",
+      "bytes": 2229,
+      "sha256": "01ab9bf8b03581d3804f2a3ac7fcb9bcd73722b61961c6b9bbbde99761be6bcd"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/WorldSetFrameNotifier.dll",
+      "bytes": 16384,
+      "sha256": "32ce807d6dceff9a99f3beab9b24fbe179b4f36129b4ec28e72c96b5ce5f0be8"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/WorldSetFrameNotifier.pdb",
+      "bytes": 13596,
+      "sha256": "ac7458ab60a07f828e89890bf3181fb683a274e8bf70ba473c0ef7ddc17c1ff0"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Debug/net8.0/WorldSetFrameNotifier.runtimeconfig.json",
+      "bytes": 257,
+      "sha256": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "22dcb06c9531782b6a36cb02a1df0adc813caa82cd8c16c04b29e37d4ec1c840"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12108,
+      "sha256": "8dc965f22bda259568a796b4d8c935433d25289e77c02f2f66197a32c8d98b1e"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "cb87b33b4f8a659d59bc80431981a2f30d5dfa6058aae52e8367fd4ab5f8d1bf"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11796,
+      "sha256": "aec633b6b6e6b275a3c3b594dbcf3d5163c7769b866b484ce64c049867d0cf18"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 7680,
+      "sha256": "4be8322fd1cd1fbba9e3d11d8b95464397318178cf5d5cb3f46e9e7e4b36c51e"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 11844,
+      "sha256": "d087052f66e5319f6524d3516cf8f456f06d480485e04f410c8550b2456d6496"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.WorldSetFrameNotifier.dll",
+      "bytes": 5632,
+      "sha256": "6e81f1db55d0a4990ff6c37096f18adede3d508a46279a0ec3b620200a64f254"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/GsFoundation.WorldSetFrameNotifier.pdb",
+      "bytes": 11216,
+      "sha256": "11f78915e3aeb558f10c19bfd73b0db16cb4377366bb305c6a8c25eb2df1fe96"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/WorldSetFrameNotifier",
+      "bytes": 72568,
+      "sha256": "a84967c71d84b4f7b376f9f240fd4d96bcf8e47a26141a5dae26949a1065d54a"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/WorldSetFrameNotifier.deps.json",
+      "bytes": 2229,
+      "sha256": "01ab9bf8b03581d3804f2a3ac7fcb9bcd73722b61961c6b9bbbde99761be6bcd"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/WorldSetFrameNotifier.dll",
+      "bytes": 15872,
+      "sha256": "317ee52a8dfff491f3d3fa77acd50a6a1ab47f836bedebeec4a53dd57f34d67c"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/WorldSetFrameNotifier.pdb",
+      "bytes": 13144,
+      "sha256": "4eb7f677e5451cda48341b0fca5afc996015cc896a2b2e0df5c33ca6bdeeccfb"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/bin/Release/net8.0/WorldSetFrameNotifier.runtimeconfig.json",
+      "bytes": 328,
+      "sha256": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSet.714F2C5E.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.AssemblyInfo.cs",
+      "bytes": 974,
+      "sha256": "3094ebf0a4c1a0b65b9d70012fa7c3227bf2ebdd36fa9b8bb42af4a73db4d566"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "e81b196a6cef82ddec60df20d0e76a42b9c07daa4831dcb8047fab21c0ced486"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 647,
+      "sha256": "51310f26176d35c17308baaaacadfdf9b39863c54f0ee65cd0282f3dd4c13602"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.assets.cache",
+      "bytes": 623,
+      "sha256": "18fd367b3b31240e720bf5383787e19a9d7009cdbf65f5d2a426780647411847"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.csproj.AssemblyReference.cache",
+      "bytes": 2496,
+      "sha256": "39739b46abbe70f9bec271d8a5680630c36930f5676acb42218596e6ad079003"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "65237a7faa64532c682ca37512d250b6489b171faf07c4ca8bd923432a59f80f"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.csproj.FileListAbsolute.txt",
+      "bytes": 3716,
+      "sha256": "8e94c282e0a1e5d3d3a36fb05e94a26eaf793ea66d35120179e3c39677afbba0"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.dll",
+      "bytes": 16384,
+      "sha256": "32ce807d6dceff9a99f3beab9b24fbe179b4f36129b4ec28e72c96b5ce5f0be8"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.genruntimeconfig.cache",
+      "bytes": 65,
+      "sha256": "166659ee132b88379f244d86f29216364d017b682d77af14a077b6d502509175"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/WorldSetFrameNotifier.pdb",
+      "bytes": 13596,
+      "sha256": "ac7458ab60a07f828e89890bf3181fb683a274e8bf70ba473c0ef7ddc17c1ff0"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/apphost",
+      "bytes": 72568,
+      "sha256": "a84967c71d84b4f7b376f9f240fd4d96bcf8e47a26141a5dae26949a1065d54a"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/ref/WorldSetFrameNotifier.dll",
+      "bytes": 8704,
+      "sha256": "262c89b84f4f7a551afadf2f9c69b3867e007676d708ca84125e1f72ea068677"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Debug/net8.0/refint/WorldSetFrameNotifier.dll",
+      "bytes": 8704,
+      "sha256": "262c89b84f4f7a551afadf2f9c69b3867e007676d708ca84125e1f72ea068677"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSet.714F2C5E.Up2Date",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.AssemblyInfo.cs",
+      "bytes": 976,
+      "sha256": "8eba5bce673266f6773f5f7200f44825a5b40b9a42ca71dbe26f8c2586b2942f"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.AssemblyInfoInputs.cache",
+      "bytes": 65,
+      "sha256": "d527123e1ad4221c2a63e5698366b25600bade339b7e4823056b989d9a8a4804"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.GeneratedMSBuildEditorConfig.editorconfig",
+      "bytes": 647,
+      "sha256": "51310f26176d35c17308baaaacadfdf9b39863c54f0ee65cd0282f3dd4c13602"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.assets.cache",
+      "bytes": 623,
+      "sha256": "26471a5be65014aba913f41902fd7a84ffedafd0e07f9a197673541f5f39d8f5"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.csproj.AssemblyReference.cache",
+      "bytes": 2504,
+      "sha256": "b463d06047a6e6f380a53655fa4e8c93d976541c5a4234784b3480123e756c95"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.csproj.CoreCompileInputs.cache",
+      "bytes": 65,
+      "sha256": "3a12959a5dcfb24bfc74c42b88383fe0f6e898cdac898698c3a6742a420c1743"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.csproj.FileListAbsolute.txt",
+      "bytes": 3764,
+      "sha256": "81824c566e38779653e52eed0692b0b9cb6a525d72cbf37a10230645099258ae"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.dll",
+      "bytes": 15872,
+      "sha256": "317ee52a8dfff491f3d3fa77acd50a6a1ab47f836bedebeec4a53dd57f34d67c"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.genruntimeconfig.cache",
+      "bytes": 65,
+      "sha256": "8c02a080c4bf3fdd591ee8d9bab20fef829b57f317bdf35efc04da540a7068b0"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/WorldSetFrameNotifier.pdb",
+      "bytes": 13144,
+      "sha256": "4eb7f677e5451cda48341b0fca5afc996015cc896a2b2e0df5c33ca6bdeeccfb"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/apphost",
+      "bytes": 72568,
+      "sha256": "a84967c71d84b4f7b376f9f240fd4d96bcf8e47a26141a5dae26949a1065d54a"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/ref/WorldSetFrameNotifier.dll",
+      "bytes": 8704,
+      "sha256": "3b54fd984508d63507e113da92e752792d0df200b11c028b5bb15785f8d407a3"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/Release/net8.0/refint/WorldSetFrameNotifier.dll",
+      "bytes": 8704,
+      "sha256": "3b54fd984508d63507e113da92e752792d0df200b11c028b5bb15785f8d407a3"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/WorldSetFrameNotifier.csproj.nuget.dgspec.json",
+      "bytes": 12427,
+      "sha256": "bfb2a49f86619ef19e83e27e2827fa51d8489b212132c6c39bfbd3bd1cb8561d"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/WorldSetFrameNotifier.csproj.nuget.g.props",
+      "bytes": 1270,
+      "sha256": "8626a9ed001d7163d1f51b78b1ee10e3fa7c9693615e6800a1f7e9ae3ff93b77"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/WorldSetFrameNotifier.csproj.nuget.g.targets",
+      "bytes": 149,
+      "sha256": "b14461e0cb1be3f77fcf9fe2fdd62889325ca92523d0f606980ed59eb5c4aa1c"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/project.assets.json",
+      "bytes": 5260,
+      "sha256": "a006aca5e679f2af701fb01f915c96f066ece47f9ce45e20479710ae90e3d9c2"
+    },
+    {
+      "path": "source/tests/WorldSetFrameNotifier/obj/project.nuget.cache",
+      "bytes": 267,
+      "sha256": "2cc07fd53ea6e01b9f816a587d496531f74b0987c2e792a1937abada2ec18382"
+    },
+    {
+      "path": "verify_candidate.py",
+      "bytes": 1508,
+      "sha256": "deb0244f40d993d637c5cec6b1004069cdba0815cb72d427e5a14beb4612cec5"
+    }
+  ]
+}
