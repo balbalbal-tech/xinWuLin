@@ -1,0 +1,102 @@
+{
+  "elfPath": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Three complete finite wrapper bodies, two caller windows, strlen PLT, four fixed literals. Downstream helper FDE metadata only. No script/DB graph, runtime, Host, SDK or Git changes.",
+  "files": [
+    {
+      "path": "ASM_RANGES.json",
+      "bytes": 1400,
+      "sha256": "41b8761c1c708a31b6a8aea21fa467dcdc83898f0de900dd29391bcb9a486719"
+    },
+    {
+      "path": "INPUT_IDENTITIES.json",
+      "bytes": 813,
+      "sha256": "2b073b52b69a70520ce5cee33e8a739424a457f87692feb6ef40fe52391e6111"
+    },
+    {
+      "path": "LITERAL_STRINGS.json",
+      "bytes": 1145,
+      "sha256": "3801f9db35a9c440119b5a8fa57ee21f6df4f30ded013f39a680c1b4c0ff5022"
+    },
+    {
+      "path": "MAIN_REUSE.json",
+      "bytes": 1362,
+      "sha256": "1654af880ce287c8235ad9c3b16e1f97ae9742989b00ca545bf9a0c38efe80e8"
+    },
+    {
+      "path": "MEMORY_CALL_MATRIX.json",
+      "bytes": 1882,
+      "sha256": "6df7163e3565faa4e0e4ed15a696f5e3ada251b7c3f2aceaa303bc8431404378"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 13362,
+      "sha256": "150b53a05b5a05279b7b59acd99896737a19143904a3c01abcbf7b2b4f91a894"
+    },
+    {
+      "path": "extract_static.py",
+      "bytes": 3071,
+      "sha256": "39359f26bd3423474941b3f90208722092c7bf9904745f7d074d8b5076bc2338"
+    },
+    {
+      "path": "main/server/GS/PlayerCallbackBinding/Recovered_PlayerCallbackBinding.cs",
+      "bytes": 4872,
+      "sha256": "f2f922a7329b9870ce4ff0e4c03a89915a0a360d2089c77fcab884ac018db4ab"
+    },
+    {
+      "path": "main/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36"
+    },
+    {
+      "path": "source/counter_4e6c82.asm",
+      "bytes": 5062,
+      "sha256": "50683d6c4009ed0b9b3202ad7f70a8c3ab0159ee44552025ec282b971ecd5426"
+    },
+    {
+      "path": "source/counter_caller.asm",
+      "bytes": 1202,
+      "sha256": "7b7ee6dddf85e1bae7c562f4e996e8d173016eb70b855049606edc04fe1f2eef"
+    },
+    {
+      "path": "source/function_ranges.txt",
+      "bytes": 450,
+      "sha256": "c895d140b1ac99e68cd005749555f59ca7622aab740f88fc4e8b12796b6ce406"
+    },
+    {
+      "path": "source/relocations.txt",
+      "bytes": 380,
+      "sha256": "642b5e39ec836067da638fbc34074ce7cd8395a7ff95a011fad95cb06b419ff2"
+    },
+    {
+      "path": "source/strlen_plt.asm",
+      "bytes": 468,
+      "sha256": "41167c5dcff334fd71cd689a2bb2bca626e68ee934bb44d7bb39e464c9a60953"
+    },
+    {
+      "path": "source/symbols.txt",
+      "bytes": 227,
+      "sha256": "12eb51e351cbdd847a8ad639541ba55359629d8bb25442efef4276bd39a56edf"
+    },
+    {
+      "path": "source/timer_4e6e18.asm",
+      "bytes": 3346,
+      "sha256": "6f54f91cde53820710ebb3d5141e339d7b06a492b031308e950b88a8eae3e292"
+    },
+    {
+      "path": "source/timer_4e6ea8.asm",
+      "bytes": 3348,
+      "sha256": "fddf137917e6adc571ece13c1d982b82e92a75f9f0b57667a6859d8fd6ef9c30"
+    },
+    {
+      "path": "source/timer_callers.asm",
+      "bytes": 1804,
+      "sha256": "f5618e0431ff7a696f5f20777ad22ab8225020271abc9007ba170b65f6f370e4"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 3353,
+      "sha256": "904e2cb0c682a937bcf960a1bfd7e1a78e9c53d92b9a928b5aa287ee48320df8"
+    }
+  ]
+}

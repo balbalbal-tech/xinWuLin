@@ -1,0 +1,77 @@
+PASS timerA0 first zero writes complete64 without extra read
+PASS timerA0 T zero stays zero without initialized flag
+PASS timerA0 threshold equality makes no call or store
+PASS timerA0 threshold plus1 calls exact raw script arguments
+PASS timerA0 fresh second stamp controls elapsed
+PASS timerA0 second zero does not add another initialization guard
+PASS timerA0 backward time does not clamp or update
+PASS timerA0 signed wrapping64 positive difference
+PASS timerA0 signed wrapping64 negative difference
+PASS timerA0 arbitrarily overdue invokes exactly once
+PASS timerA0 missing GF fails only reached call
+PASS timerA0 fresh GF object is not function child
+PASS timerA0 normal callback stamp mutation is overwritten by saved T
+PASS timerA0 callback failure preserves its own prefix but no wrapper stamp
+PASS timerA0 failed zero branch Write64 has no script call
+PASS timerA0 failed post call Write64 retains completed script
+PASS timerA0 unknown stamp is not synthesized zero
+PASS timerA8 first zero writes complete64 without extra read
+PASS timerA8 T zero stays zero without initialized flag
+PASS timerA8 threshold equality makes no call or store
+PASS timerA8 threshold plus1 calls exact raw script arguments
+PASS timerA8 fresh second stamp controls elapsed
+PASS timerA8 second zero does not add another initialization guard
+PASS timerA8 backward time does not clamp or update
+PASS timerA8 signed wrapping64 positive difference
+PASS timerA8 signed wrapping64 negative difference
+PASS timerA8 arbitrarily overdue invokes exactly once
+PASS timerA8 missing GF fails only reached call
+PASS timerA8 fresh GF object is not function child
+PASS timerA8 normal callback stamp mutation is overwritten by saved T
+PASS timerA8 callback failure preserves its own prefix but no wrapper stamp
+PASS timerA8 failed zero branch Write64 has no script call
+PASS timerA8 failed post call Write64 retains completed script
+PASS timerA8 unknown stamp is not synthesized zero
+PASS counter off gate reads no Player fields
+PASS counter admits zero and negative18 multiples
+PASS counter raw zero decrements toFFFFFFFF without disconnect
+PASS counter INTMIN decrements with32bit wrap
+PASS counter observed zero writes only raw link minus1
+PASS counter uses fresh post decrement zero observation
+PASS counter third read may reach600 independently
+PASS counter third read may skip600 after second equals600
+FAIL counter exact three string GOT and late Player index order: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String d) in /workspace/scratch/82170c2f696a/player-prechecker-business-leaves-candidate/source/tests/GsPlayerPreCheckerBusinessLeaves/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_15(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-business-leaves-candidate/source/tests/GsPlayerPreCheckerBusinessLeaves/Program.cs:line 43
+   at Program.<<Main>$>g__Test|0_2(String n, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-business-leaves-candidate/source/tests/GsPlayerPreCheckerBusinessLeaves/Program.cs:line 9
+PASS counter size_t high bits truncate only atECX
+PASS counter strlen callback changes outgoing pointers and late index
+PASS counter strlen exception preserves decrement and stops later reads
+PASS counter text exception preserves decrement
+PASS counter missing string GOT is not empty text
+PASS counter third GOT overflow preserves strlen prefix
+PASS mandatory script text and memory references reject null
+PASS Write64 shares exact external bytes with all narrow views
+PASS Write64 rejects owned task config and crossing ranges
+PASS Write64 overflow is explicit checked address rejection
+PASS Write64 backend must be same object implementing existing interface
+PASS composition uses same original segment memory
+PASS real WorkA byte zero reaches neither timer
+PASS real WorkA dword zero skips first but initializes second
+PASS real WorkA uses original full64 T for both timers
+PASS first script changing byte and guard does not skip second timer
+PASS first script failure prevents second timer
+PASS second timer failure preserves first full64 stamp
+PASS counter caller keeps state1 and signed saved level guards
+PASS counter caller uses saved NPC not current index
+PASS counter link minus1 does not exit enclosing WorkB
+PASS counter text failure stops WorkB before elapsed store
+PASS counter text normal return proceeds into real status notification
+PASS real Lifetime reaches checker after both finite timers
+PASS real Lifetime script failure never reaches checker
+PASS real outer gate observes script set flag10 only after second timer
+PASS real counter link write reaches mandatory offline outer boundary
+PASS real date boundary remains mandatory after recovered leaves
+PASS counter observed strlen zero still reaches text boundary
+PASS each timer script uses its own fresh GF observation
+RESULT 72 passed, 1 failed

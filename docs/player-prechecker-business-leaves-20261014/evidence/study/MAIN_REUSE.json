@@ -1,0 +1,22 @@
+{
+  "repository": "balbalbal-tech/xinWuLin",
+  "ref": "66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4",
+  "files": [
+    {
+      "path": "main/server/GS/PlayerCallbackBinding/Recovered_PlayerCallbackBinding.cs",
+      "bytes": 4872,
+      "sha256": "f2f922a7329b9870ce4ff0e4c03a89915a0a360d2089c77fcab884ac018db4ab",
+      "gitBlobSha1": "01d9820a87a26a818a21614121855a4da2e03451",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4/server/GS/PlayerCallbackBinding/Recovered_PlayerCallbackBinding.cs"
+    },
+    {
+      "path": "main/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+      "gitBlobSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs"
+    }
+  ],
+  "memory": "IExternal_PlayerBindingMemory inherits IExternal_PlayerCallbackMemory and adds Write64; exact Read32/Read64/Write32/Write64 operations suffice for all three bodies.",
+  "boundary": "4b1c86 and 703d6c remain mandatory synchronous source calls; strlen requires actual runtime byte storage/provider, not an empty string assumption."
+}

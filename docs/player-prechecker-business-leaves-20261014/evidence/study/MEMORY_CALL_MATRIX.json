@@ -1,0 +1,75 @@
+[
+  {
+    "entry": "0x4e6e18",
+    "endExclusive": "0x4e6ea8",
+    "bytes": 144,
+    "directCalls": [
+      {
+        "site": "0x4e6e92",
+        "target": "0x4b1c86"
+      }
+    ],
+    "indirectCalls": [],
+    "orderedAccesses": [
+      "Read64(P+a0) first",
+      "if first==0: Write64(P+a0,T), return",
+      "otherwise fresh Read64(P+a0) second",
+      "if signed wrap64(T-second)>4: Read64(GF GOT), call boundary, Write64(P+a0,T) after normal return"
+    ],
+    "mandatoryFrontier": [
+      "4b1c86"
+    ]
+  },
+  {
+    "entry": "0x4e6ea8",
+    "endExclusive": "0x4e6f38",
+    "bytes": 144,
+    "directCalls": [
+      {
+        "site": "0x4e6f22",
+        "target": "0x4b1c86"
+      }
+    ],
+    "indirectCalls": [],
+    "orderedAccesses": [
+      "Read64(P+a8) first",
+      "if first==0: Write64(P+a8,T), return",
+      "otherwise fresh Read64(P+a8) second",
+      "if signed wrap64(T-second)>59: Read64(GF GOT), call boundary, Write64(P+a8,T) after normal return"
+    ],
+    "mandatoryFrontier": [
+      "4b1c86"
+    ]
+  },
+  {
+    "entry": "0x4e6c82",
+    "endExclusive": "0x4e6d53",
+    "bytes": 209,
+    "directCalls": [
+      {
+        "site": "0x4e6d18",
+        "target": "0x44b3d8"
+      },
+      {
+        "site": "0x4e6d47",
+        "target": "0x703d6c"
+      }
+    ],
+    "indirectCalls": [],
+    "orderedAccesses": [
+      "Read64(global GOT),Read32(global+1c)",
+      "if signed frame%18!=0: return",
+      "Read32(P+3a0) first; Write32(P+3a0,wrap32(first-1))",
+      "Read32(P+3a0) second; if zero:Write32(P+2fc,ffffffff),return",
+      "Read32(P+3a0) third; if !=600:return",
+      "Read64(strTable GOT) first; strlen(first+14100)",
+      "Read64(strTable GOT) second; form second+14100",
+      "Read64(strTable GOT) third; form third+2b500",
+      "Read32(P+c); invoke703d6c"
+    ],
+    "mandatoryFrontier": [
+      "strlen@44b3d8",
+      "703d6c"
+    ]
+  }
+]

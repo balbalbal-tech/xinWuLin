@@ -1,0 +1,272 @@
+[
+  {
+    "mutation": "a0-threshold",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 threshold plus1 calls exact raw script arguments",
+    "sourceSha256": "bfa2d60b640d12b30128287fd3b6aa7f564f272d41353f8b490054c0cd39de13",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "1d7218d64dc389e270fc5c0eb111d837f2b4ab323def732d7a1030e902f1282f"
+  },
+  {
+    "mutation": "a8-threshold",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA8 threshold plus1 calls exact raw script arguments",
+    "sourceSha256": "3edee51d54861ce08a6cc94f48540c70c144e3736717975ed71da56ce05e6408",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "2b0f2cb5efc5924f53e4835f086e8abfcabe5c13c41d94dd99e154c856e01332"
+  },
+  {
+    "mutation": "a8-wrong-offset",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA8 first zero writes complete64 without extra read",
+    "sourceSha256": "c44e95d02ce88f438354fdc8ccc764a2e1342fcede75d4810b8e7a493b0d9400",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "8879b87811186a0377ccd9b531b63366071de5d417de4b3ed44bab4cc6f21f0b"
+  },
+  {
+    "mutation": "first-stamp-read32",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 signed wrapping64 negative difference",
+    "sourceSha256": "a92073d0e1c9ccd45ec76e92e65d1905ee632cfe087d54f2474512ec1fab7311",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "594f116bfd67f92d278fccb64bd421ddca48fad3b31dd4646ae9b34a1535f8bb"
+  },
+  {
+    "mutation": "cache-first-stamp",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 fresh second stamp controls elapsed",
+    "sourceSha256": "80ec554bf1ba69fc344a624e58fbc202dc39f7eac31d01397c30634e6dd3de2e",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "6940b6dbd70fc0d88e60065965875a7615987576a68855eb0410f764e6ded8ce"
+  },
+  {
+    "mutation": "second-zero-init-guard",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 second zero does not add another initialization guard",
+    "sourceSha256": "86e6f99b5baf9bd6971d9d4bf901cc4489108e627414d9b531c467876337c327",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "f8d888a701f7573c334bfb1d5d4ec5bd0d81f71431617dad41f16f1061eade65"
+  },
+  {
+    "mutation": "elapsed-unsigned",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 backward time does not clamp or update",
+    "sourceSha256": "ed20600a1c38f4a7ef04bd7c138ea00a1220c01afc025e937e65108ed7168db7",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "3a84ad48f54e319c8d67bd18de8474277baec1155c2791e3d5e0c4fca0c8e036"
+  },
+  {
+    "mutation": "elapsed-checked",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 signed wrapping64 positive difference",
+    "sourceSha256": "b6619e71370a2364232666a1648180ee55675411c76f7bbba450934f6d497989",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "3ce432c0c128c5563b261e2970da6c6557d3bd28cf0c180e17ffe6ac7c416bac"
+  },
+  {
+    "mutation": "GF-child-instead-object",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 fresh GF object is not function child",
+    "sourceSha256": "5bf5202601e653df3072562f255a2327a2ae7c4c5d47cbf46b9e95152f6f3328",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "bb38f874938419c72a868d076569650a56c1c88275297ca382f85d8d869bfdec"
+  },
+  {
+    "mutation": "wrong-script-literal",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 threshold plus1 calls exact raw script arguments",
+    "sourceSha256": "3b3491d9ce2bd232ae482bb15ffa06f9a02c138d253d4d93e9a1c1bc27b68562",
+    "testDllSha256": "9e3c23fca8af5473376a70f4769bdf9c13398e7626423ab6408ca7326ec1f287",
+    "mutatedModuleDllSha256": "987a9a1d63ff7276fa47fdbc87afd97d7e7abf00a913e910e0e24ef36cfd35b4"
+  },
+  {
+    "mutation": "wrong-r8-raw-argument",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 threshold plus1 calls exact raw script arguments",
+    "sourceSha256": "c90dbe4ce697e3805608a222e476662a27766542da8c4041f4a2ca969cfc483e",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "8803d8fa8178a503cc51b0d8ae58248e54ed6239625513ede84d9ff2282d4ffa"
+  },
+  {
+    "mutation": "stamp-before-script",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 normal callback stamp mutation is overwritten by saved T",
+    "sourceSha256": "c670e91a97ac02d19807834fa8acee4ece85c107865907c3d443fa130953a1c3",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "eb93c275c595b35989ad27df4e0a4e00b620ce444394bbb72c8a4e4f023d12d0"
+  },
+  {
+    "mutation": "post-call-stamp-omitted",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 threshold plus1 calls exact raw script arguments",
+    "sourceSha256": "5dd8b51f31ad14084d27ca3cef4518e3ae953d1d623bd8fa873be60faf3efb60",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "ec9a92dce981a739130632ec749dfe5e910e0e9e55b53126b90040ab0d703acd"
+  },
+  {
+    "mutation": "frame-unsigned",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter admits zero and negative18 multiples",
+    "sourceSha256": "2180581bc5e60a6e46c46f79fe78b2345cf815187a16f66364f4e186571bd31a",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "ac10c04b09f0d38f367f6ebbf5f7632d64e52fe3a901c37f0af25472e3506502"
+  },
+  {
+    "mutation": "counter-wrong-cadence",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter admits zero and negative18 multiples",
+    "sourceSha256": "d34f0ce77cf9785ed04eddef074ce38843a938e5b665c271b352b50c836d92b5",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "f4286de115c562c603233394e7b199b237c0387189a1643f89a6630a86c254fb"
+  },
+  {
+    "mutation": "counter-positive-guard",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter raw zero decrements toFFFFFFFF without disconnect",
+    "sourceSha256": "0ce12ad6ce91567493be0a55821035153cc5db895090f4fd79b94cf243649794",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "3e42af54b65ca4a5a43bd4de4ba64bdf5e8046095343033699d924e80d27788b"
+  },
+  {
+    "mutation": "counter-checked-decrement",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter raw zero decrements toFFFFFFFF without disconnect",
+    "sourceSha256": "22aabf77a77acf05108cbcb38b5ff348442b9d96364d6e64c3f312e0f0b4ecfd",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "202d1f427d1439c5428145a812cf1ff87758af5f475b068a00226f9d66155a23"
+  },
+  {
+    "mutation": "counter-cache-second",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter uses fresh post decrement zero observation",
+    "sourceSha256": "1baa161241b8b3677dc7f37f8993b4835a2fc8be448229096841e06ee23965f2",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "24cb888bb5d80510449561cf37034b9dc32f709755188bda5814bec7b9f692c6"
+  },
+  {
+    "mutation": "counter-cache-third",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter third read may reach600 independently",
+    "sourceSha256": "d2d5032d1b97a3aea0f42092558a69a83b66fb9e0ff18cb68b76247cbba824e1",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "7ab47ef3ddb5bb376af5c1747c7edf94b9de6ec5ea886efc5a12c6a62453c6b7"
+  },
+  {
+    "mutation": "counter-wrong-link-store",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter observed zero writes only raw link minus1",
+    "sourceSha256": "ffde2f7f3921645174ba44b5b0ccfea17ef4b64e38d2af85c22b32fd37aa2b8b",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "28a72a4172d0aa065550cd7a36282b729e069d48099fe8c85a2b0a0453f2cee4"
+  },
+  {
+    "mutation": "length-checked-cast",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter size_t high bits truncate only atECX",
+    "sourceSha256": "5e9b371c68913478e50d15fbeed7a97fa90077ba26e97d2706e23e9b154775e2",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "ca8afbb1380d17842f60af73d44c76bbb441f4104c6b314acdb7ca7c3cddd738"
+  },
+  {
+    "mutation": "zero-length-skip",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter observed strlen zero still reaches text boundary",
+    "sourceSha256": "246659fa7dd30c1dd420f768c5eba57ad76ae0a8ea5f0f1485f0a1fc42f86017",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "570f99bd76be33bc2a6b0b63d4f6f4bceab3320cc39890374d8a00c9b6de36df"
+  },
+  {
+    "mutation": "cache-string-base",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter exact three string GOT and late Player index order",
+    "sourceSha256": "729c2e866e485335e192f543dc58b78f01e70456e8cc023c05b80ba481019e1f",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "b6befeee3e0cd7a99e07385824edfa221496b0d9ccb0a41be18c3b4a8dfd1371"
+  },
+  {
+    "mutation": "swap-string-read-order",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter exact three string GOT and late Player index order",
+    "sourceSha256": "426432e0773ac675192428b8376929a3339fe4cf91c6ba22ff772592892c2d38",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "1cb62bb990862d7411971cca0db13ac2f3a1a307110d5ba50f7a7cc95047f09b"
+  },
+  {
+    "mutation": "Player-index-early",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter strlen callback changes outgoing pointers and late index",
+    "sourceSha256": "4f23fc80eba538800ddf9d8ec82271cfc2dd10a93220f718be28b56b538193ae",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "e75f72e2ed9a3e739bbb8394bd7926eda0b90362b1c1551969c77c909c8a3a63"
+  },
+  {
+    "mutation": "adapter-first-noop",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "real WorkA uses original full64 T for both timers",
+    "sourceSha256": "f378abf0c08e5a9b3a2c4b576fa3e9d54e5057fa616e11543899fa599ed4fac6",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "edc85959dcc96e3f37f3847b1c58e078be19f2d96eaf565652233711ebd6dff8"
+  },
+  {
+    "mutation": "adapter-second-noop",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "real WorkA dword zero skips first but initializes second",
+    "sourceSha256": "b43e86797db2c3c8ef7c92165446c22c0eecdbbc6f8ec4c15283232aa0649952",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "70dedffc68b6943a8f81bbc0e290b395d21f1fbfb2ed349aff2fb086e20f2749"
+  },
+  {
+    "mutation": "adapter-counter-noop",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "counter link minus1 does not exit enclosing WorkB",
+    "sourceSha256": "99aba6edac04e23c857805a341630dd0ddcfcf42570e831c3ea0fbf79292854d",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "e8cf994cbb9ca75fd9ed6f83d3ab68205096ed1aa85c0132cc82d6ca000e2573"
+  },
+  {
+    "mutation": "split-QWORD-write",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "timerA0 first zero writes complete64 without extra read",
+    "sourceSha256": "de5ea2bfd24806885e43c2a455b36492ca859fd4b2030e0017593267c453ca9d",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "0207f398212c2a9def6d0a8c35469a2ab9a57738e6721245ed6715ad7a6c5eba"
+  },
+  {
+    "mutation": "owned-task-write64-fallthrough",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "Write64 rejects owned task config and crossing ranges",
+    "sourceSha256": "111bcb4d3728f4e689198a99aeff89aa765a88c45411ada1f88ecd2bc28ef420",
+    "testDllSha256": "eeb2fa9f0aa4983f63bdc39ae7849396790ca1e2adf1b2cbbaa578e90d493b7c",
+    "mutatedModuleDllSha256": "fb061601c9bd7eee4039cf8359b5fdb2a31e879502dca8a83a739bd4fba047a9"
+  }
+]
