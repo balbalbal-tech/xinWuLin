@@ -1,0 +1,246 @@
+{
+  "originalSha256": "e755822ce5322e638433adbacbc14c8ced4654bf2d8f4a2af750aa553dba4e3d",
+  "restoredSourceMatches": true,
+  "mutations": [
+    {
+      "mutation": "unsigned-gate",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "signed low32 gate 80000000-00000000",
+      "mutatedSha256": "406a703e88738b5471cba812c4c44ebedc321e5c36ed049d542c2f840ff4c12a",
+      "failedTests": [
+        "FAIL signed low32 gate 80000000-00000000: expected 1; actual 0",
+        "FAIL signed low32 gate 00000000-00000001: expected 1; actual 0"
+      ]
+    },
+    {
+      "mutation": "strict29-gate",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "entry flag40 gate at exact29 retains node",
+      "mutatedSha256": "37147299bd1872ae376c804d5cf6254ef4301001adcef67bfa4b96a8ea616a68",
+      "failedTests": [
+        "FAIL entry flag40 gate at exact29 retains node: expected 1; actual 0",
+        "FAIL signed low32 gate 0000001c-ffffffff: expected 1; actual 0"
+      ]
+    },
+    {
+      "mutation": "eager-entry-flags",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "entry flag10 short-circuits flag40, even empty",
+      "mutatedSha256": "669a9da9a438034b210d724edd5cbff0fe16b97783d7c7dbaeb7ecb949c85bf0",
+      "failedTests": [
+        "FAIL entry flag10 short-circuits flag40, even empty: expected First|flags|global|raw|stamp; actual First|flags|flags|global|raw|stamp",
+        "FAIL entry exact30 logs then consumes: expected First|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|First|global|raw|write:37; actual First|flags|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|First|global|raw|write:37",
+        "FAIL flagged overdue empty has no tag diagnostic or timestamp: expected First|flags|global|raw|stamp; actual First|flags|flags|global|raw|stamp",
+        "FAIL timeout captures tag then fresh40 then fresh10, preserves printf order: Queue empty."
+      ]
+    },
+    {
+      "mutation": "wrong-tag3-queue",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "tag3 exact NPC routing and effects order",
+      "mutatedSha256": "22b0e4f0f24156d7cc08bac3d3eead4c23fe576e0cc40a89ba1395cef34e345d",
+      "failedTests": [
+        "FAIL diagnostic mutation changes dispatch tag, not captured diagnostic: assertion failed",
+        "FAIL tag3 exact NPC routing and effects order: assertion failed",
+        "FAIL tag3 wrapper fresh global queue after PLAYER lookup: assertion failed",
+        "FAIL thin wrappers ignore unusedThis and do not invent range rejection: assertion failed",
+        "FAIL resolved node may equal dequeued node without premature membership failure: assertion failed"
+      ]
+    },
+    {
+      "mutation": "npc-pool-for-player",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "tag1 exact NPC routing and effects order",
+      "mutatedSha256": "1683c3c1cb5b2c799f4d38fdb59b24ba5942e12b14cf8a26226763068fe52dbe",
+      "failedTests": [
+        "FAIL diagnostic mutation changes dispatch tag, not captured diagnostic: expected 1610612736; actual 1879048192",
+        "FAIL tag1 exact NPC routing and effects order: expected 1610612736; actual 1879048192",
+        "FAIL tag1 null PLAYER result suppresses effects but completes: expected 1610612736; actual 1879048192",
+        "FAIL tag1 linked resolved node suppresses effects without relinking: expected 1610612736; actual 1879048192",
+        "FAIL tag1 preserves saved NPC and original Player across pool mutation: expected 1610612736; actual 1879048192",
+        "FAIL tag1 fresh Player index after NPC callback: expected 1610612736; actual 1879048192",
+        "FAIL tag1 wrapper fresh global queue after PLAYER lookup: expected 1610612736; actual 1879048192",
+        "FAIL tag3 exact NPC routing and effects order: expected 1610612736; actual 1879048192",
+        "FAIL tag3 null PLAYER result suppresses effects but completes: expected 1610612736; actual 1879048192",
+        "FAIL tag3 linked resolved node suppresses effects without relinking: expected 1610612736; actual 1879048192",
+        "FAIL tag3 preserves saved NPC and original Player across pool mutation: expected 1610612736; actual 1879048192",
+        "FAIL tag3 fresh Player index after NPC callback: expected 1610612736; actual 1879048192",
+        "FAIL tag3 wrapper fresh global queue after PLAYER lookup: expected 1610612736; actual 1879048192",
+        "FAIL thin wrappers ignore unusedThis and do not invent range rejection: expected 1610612736; actual 1879048192",
+        "FAIL thin wrapper null result reads neither node nor destination: expected 1610612736; actual 1879048192",
+        "FAIL resolved node may equal dequeued node without premature membership failure: expected 1610612736; actual 1879048192",
+        "FAIL all four branches use fresh First and fresh counter per completion: expected 1610612736; actual 1879048192",
+        "FAIL entry gate never repeats after effects set flag10: expected 1610612736; actual 1879048192",
+        "FAIL tag1 reached playerPool failure preserves exact committed effects: expected 1610612736; actual 1879048192",
+        "FAIL tag1 reached resolvePlayer:17 failure preserves exact committed effects: expected 1610612736; actual 1879048192",
+        "FAIL tag1 reached npcEffect failure preserves exact committed effects: expected 1610612736; actual 1879048192",
+        "FAIL tag1 reached playerEffect failure preserves exact committed effects: expected 1610612736; actual 1879048192",
+        "FAIL tag1 reached apply failure preserves exact committed effects: expected 1610612736; actual 1879048192",
+        "FAIL distinct queue append failure does not perform effects or rollback: expected 1610612736; actual 1879048192",
+        "FAIL missing resolved node mapping fails after dequeue, not false success: expected 1610612736; actual 1879048192"
+      ]
+    },
+    {
+      "mutation": "skip-remove-unlink",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "tag0 unlinks before fresh signed index, ignores normal failure",
+      "mutatedSha256": "7762f81b07697ddc1c4dc5f308da0a13e8c4154772b5e7d9dcd1422ed4416584",
+      "failedTests": [
+        "FAIL entry exact30 logs then consumes: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL unflagged ignores prior and never takes entry raw gate: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL signed low32 gate 0000001d-ffffffff: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL signed low32 gate 7fffffff-00000000: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL signed low32 gate 00000000-80000001: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL signed low32 gate ffffffff-80000000: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL timeout captures tag then fresh40 then fresh10, preserves printf order: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL entry captured node survives flags callback head replacement: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL flagged entry gate not repeated after callback resets raw difference: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL tag0 unlinks before fresh signed index, ignores normal failure: assertion failed",
+        "FAIL all four branches use fresh First and fresh counter per completion: Queue empty.",
+        "FAIL entry gate never repeats after effects set flag10: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL callback inserts new head and removes old next before fresh First: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL callback reorder uses fresh head, no saved Next or snapshot: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL same node reinsertion is visible and NEW explicit budget preserves prefix: NEW safety: candidate must be a detached non-sentinel node.",
+        "FAIL budget exact exhaustion on empty returns normally: NEW local Player event iteration budget 1 reached after 1 completed iterations.",
+        "FAIL budget partial prefix retains second node with first timestamp: assertion failed",
+        "FAIL unknown after completed prefix does not undo first completion: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL fresh First capture occurs before timestamp memory callbacks: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL node appended by timestamp write is invisible after saved null First: NEW safety: candidate must be a detached non-sentinel node.",
+        "FAIL completion raw sample occurs after fresh First binding callback: NEW local Player event iteration budget 100 reached after 100 completed iterations.",
+        "FAIL fresh First binding failure leaves unlink and callback committed, old stamp: assertion failed",
+        "FAIL stable queue identity replacement is NEW binding error after committed prefix: assertion failed",
+        "FAIL tag0 reached index failure preserves correct prefix: assertion failed",
+        "FAIL tag0 reached remove failure preserves correct prefix: assertion failed",
+        "FAIL tag0 reached global failure preserves correct prefix: assertion failed",
+        "FAIL tag0 reached raw failure preserves correct prefix: assertion failed",
+        "FAIL tag0 reached write:100 failure preserves correct prefix: assertion failed",
+        "FAIL save failure after one success preserves first raw write: assertion failed"
+      ]
+    },
+    {
+      "mutation": "counter-before-first",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "fresh First capture occurs before timestamp memory callbacks",
+      "mutatedSha256": "c88264f17218495f115b54436bb46072d3c8998e600bbe31b133563ff2b3f387",
+      "failedTests": [
+        "FAIL entry exact30 logs then consumes: expected First|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|First|global|raw|write:37; actual First|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|global|raw|First|write:37",
+        "FAIL tag0 unlinks before fresh signed index, ignores normal failure: expected First|flags|flags|tag:A|index|global|remove|First|global|raw|write:123; actual First|flags|flags|tag:A|index|global|remove|global|raw|First|write:123",
+        "FAIL tag2 reuses save wrapper, queues freshly resolved player node: expected First|flags|flags|tag:A|index|global|global|playerPool|resolvePlayer:17|global|First|global|raw|write:100; actual First|flags|flags|tag:A|index|global|global|playerPool|resolvePlayer:17|global|global|raw|First|write:100",
+        "FAIL tag1 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|global|raw|First|write:100",
+        "FAIL tag3 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|global|raw|First|write:100",
+        "FAIL fresh First capture occurs before timestamp memory callbacks: expected 2; actual 1",
+        "FAIL completion raw sample occurs after fresh First binding callback: expected 345; actual 100",
+        "FAIL fresh First binding failure leaves unlink and callback committed, old stamp: expected 0; actual 1",
+        "FAIL stable queue identity replacement is NEW binding error after committed prefix: expected 0; actual 1"
+      ]
+    },
+    {
+      "mutation": "saved-next-instead-of-first",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "callback reorder uses fresh head, no saved Next or snapshot",
+      "mutatedSha256": "837495f966d2471418933919ed01be8141fbde074ebd20adc46df114ef84c8dc",
+      "failedTests": [
+        "FAIL entry exact30 logs then consumes: expected First|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|First|global|raw|write:37; actual First|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|global|raw|write:37",
+        "FAIL entry captured node survives flags callback head replacement: expected tag:A,tag:B; actual tag:A",
+        "FAIL flagged entry gate not repeated after callback resets raw difference: expected 2; actual 1",
+        "FAIL tag0 unlinks before fresh signed index, ignores normal failure: expected First|flags|flags|tag:A|index|global|remove|First|global|raw|write:123; actual First|flags|flags|tag:A|index|global|remove|global|raw|write:123",
+        "FAIL tag2 reuses save wrapper, queues freshly resolved player node: expected First|flags|flags|tag:A|index|global|global|playerPool|resolvePlayer:17|global|First|global|raw|write:100; actual First|flags|flags|tag:A|index|global|global|playerPool|resolvePlayer:17|global|global|raw|write:100",
+        "FAIL tag1 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|global|raw|write:100",
+        "FAIL tag3 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|global|raw|write:100",
+        "FAIL all four branches use fresh First and fresh counter per completion: expected 0; actual 3",
+        "FAIL entry gate never repeats after effects set flag10: expected 1; actual 0",
+        "FAIL callback inserts new head and removes old next before fresh First: expected 1; actual 0",
+        "FAIL callback reorder uses fresh head, no saved Next or snapshot: expected tag:A,tag:C,tag:B; actual tag:A",
+        "FAIL same node reinsertion is visible and NEW explicit budget preserves prefix: expected New_PlayerEventIterationBudgetException",
+        "FAIL budget partial prefix retains second node with first timestamp: expected New_PlayerEventIterationBudgetException",
+        "FAIL unknown after completed prefix does not undo first completion: expected New_UnsupportedPlayerEventException",
+        "FAIL fresh First capture occurs before timestamp memory callbacks: expected 2; actual 1",
+        "FAIL completion raw sample occurs after fresh First binding callback: expected 345; actual 100",
+        "FAIL fresh First binding failure leaves unlink and callback committed, old stamp: expected TestFault",
+        "FAIL stable queue identity replacement is NEW binding error after committed prefix: expected InvalidOperationException",
+        "FAIL save failure after one success preserves first raw write: expected InvalidOperationException"
+      ]
+    },
+    {
+      "mutation": "cached-entry-gate-per-iteration",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "entry gate never repeats after effects set flag10",
+      "mutatedSha256": "2f9d75c162c473d84b392332f517230c4f8e55a569a4618176ea0de1bc486459",
+      "failedTests": [
+        "FAIL flagged entry gate not repeated after callback resets raw difference: expected 2; actual 1",
+        "FAIL entry gate never repeats after effects set flag10: expected 1; actual 0"
+      ]
+    },
+    {
+      "mutation": "refetch-saved-npc",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "tag1 preserves saved NPC and original Player across pool mutation",
+      "mutatedSha256": "f0287c1d142ac9e1c26fffa461b43af09490cae9f72e99b1e1e76b3ecec1a932",
+      "failedTests": [
+        "FAIL tag1 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|resolveNpc:23|npcEffect|playerEffect|apply|First|global|raw|write:100",
+        "FAIL tag1 preserves saved NPC and original Player across pool mutation: expected 2147483648; actual 2147487744",
+        "FAIL tag3 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|resolveNpc:23|npcEffect|playerEffect|apply|First|global|raw|write:100",
+        "FAIL tag3 preserves saved NPC and original Player across pool mutation: expected 2147483648; actual 2147487744"
+      ]
+    },
+    {
+      "mutation": "swap-sideeffects",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "tag1 exact NPC routing and effects order",
+      "mutatedSha256": "ba69a5dddd38b2500a730a2f1739ee4230cf06d2b6e5c32e1337e46eb243007c",
+      "failedTests": [
+        "FAIL tag1 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|playerEffect|npcEffect|apply|First|global|raw|write:100",
+        "FAIL tag3 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|playerEffect|npcEffect|apply|First|global|raw|write:100",
+        "FAIL tag1 reached npcEffect failure preserves exact committed effects: expected False; actual True",
+        "FAIL tag1 reached playerEffect failure preserves exact committed effects: expected True; actual False"
+      ]
+    },
+    {
+      "mutation": "unknown-unlink",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "NEW unsupported tag -1 retains node without First or timestamp",
+      "mutatedSha256": "d0cd9c38077f9421f492e77491a7d26eb1e60b9c732df0ba160112e09f2e3bcc",
+      "failedTests": [
+        "FAIL NEW unsupported tag -1 retains node without First or timestamp: expected 1; actual 0",
+        "FAIL NEW unsupported tag 4 retains node without First or timestamp: expected 1; actual 0",
+        "FAIL NEW unsupported tag -2147483648 retains node without First or timestamp: expected 1; actual 0",
+        "FAIL NEW unsupported tag 2147483647 retains node without First or timestamp: expected 1; actual 0",
+        "FAIL unknown after completed prefix does not undo first completion: assertion failed"
+      ]
+    },
+    {
+      "mutation": "budget-one-extra",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "same node reinsertion is visible and NEW explicit budget preserves prefix",
+      "mutatedSha256": "abedacf1e5ee0aa1b7f20e9ff83f66a500845e42e763cf6f1675e111200dd23b",
+      "failedTests": [
+        "FAIL same node reinsertion is visible and NEW explicit budget preserves prefix: expected 3; actual 4",
+        "FAIL budget zero retains first node after source entry reads: expected New_PlayerEventIterationBudgetException",
+        "FAIL budget partial prefix retains second node with first timestamp: expected New_PlayerEventIterationBudgetException"
+      ]
+    },
+    {
+      "mutation": "permit-list-replacement",
+      "buildExit": 0,
+      "runExit": 1,
+      "requiredFailure": "stable queue identity replacement is NEW binding error after committed prefix",
+      "mutatedSha256": "8bc1584131f6f0a1e6c6863f575a0ceec720d7ee89c1e012c3208c4943dd4acb",
+      "failedTests": [
+        "FAIL stable queue identity replacement is NEW binding error after committed prefix: expected InvalidOperationException"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "path": "NuGet.Config",
+    "bytes": 113,
+    "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef",
+    "gitBlobSha1": "9a611e303cfe42b16b3b09fcbfd33a3e505b5f72"
+  },
+  {
+    "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+    "bytes": 708,
+    "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187",
+    "gitBlobSha1": "287b20adc9740175232c1a9767d65982f52dd3b1",
+    "projectReferences": []
+  },
+  {
+    "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+    "bytes": 7921,
+    "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+    "gitBlobSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332"
+  },
+  {
+    "path": "server/GS/PlayerLocalQueueConsumer/GsFoundation.PlayerLocalQueueConsumer.csproj",
+    "bytes": 440,
+    "sha256": "eb38e1080e1d733dd1e8be88245dec169fdbc1f6a2894e0c60364ac1bf9af0bd",
+    "gitBlobSha1": "a24580d310eb643f1e1ea645655f7355cff87cb8",
+    "projectReferences": [
+      "../PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj"
+    ]
+  },
+  {
+    "path": "server/GS/PlayerLocalQueueConsumer/Recovered_PlayerLocalQueueConsumer.cs",
+    "bytes": 11290,
+    "sha256": "e755822ce5322e638433adbacbc14c8ced4654bf2d8f4a2af750aa553dba4e3d",
+    "gitBlobSha1": "ebd0a6f138408855d8ec5feb732f581ff07a4540"
+  },
+  {
+    "path": "server/GS/PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj",
+    "bytes": 398,
+    "sha256": "2ac83dea81f04f05794429d50b893fc2e69115c2b50c0e35312dde002e812d86",
+    "gitBlobSha1": "4f4633563bd2ee260462c0f8a7ac4c81cb9bc3ad",
+    "projectReferences": [
+      "../IntrusiveLists/GsFoundation.IntrusiveLists.csproj"
+    ]
+  },
+  {
+    "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+    "bytes": 6204,
+    "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+    "gitBlobSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368"
+  },
+  {
+    "path": "tests/GsPlayerLocalQueueConsumer/GsPlayerLocalQueueConsumer.csproj",
+    "bytes": 466,
+    "sha256": "745dcbeb8b7d95fcabbf6612af161ae37a3f2d88c656dcfe231fb78eaa871cfb",
+    "gitBlobSha1": "64053febec6cb4c6e945d58f205379547d9ea750",
+    "projectReferences": [
+      "../../server/GS/PlayerLocalQueueConsumer/GsFoundation.PlayerLocalQueueConsumer.csproj"
+    ]
+  },
+  {
+    "path": "tests/GsPlayerLocalQueueConsumer/Program.cs",
+    "bytes": 25312,
+    "sha256": "346612f55311aa5bd0cc8f8fe7eea11cb7489a53cc2bb254faaeee8c951db721",
+    "gitBlobSha1": "5d6f3f4d43d7b3ef753ebaaf505c56658153856b"
+  }
+]

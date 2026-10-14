@@ -1,0 +1,84 @@
+PASS empty still First then both flag reads, no counter
+PASS entry flag10 short-circuits flag40, even empty
+PASS entry flag40 gate at exact29 retains node
+PASS entry exact30 logs then consumes
+PASS unflagged ignores prior and never takes entry raw gate
+PASS flagged overdue empty has no tag diagnostic or timestamp
+PASS signed low32 gate 0000001c-ffffffff
+PASS signed low32 gate 0000001d-ffffffff
+PASS signed low32 gate 80000000-00000000
+PASS signed low32 gate 00000000-00000001
+PASS signed low32 gate 7fffffff-00000000
+PASS signed low32 gate 00000000-80000001
+PASS signed low32 gate ffffffff-80000000
+PASS timeout captures tag then fresh40 then fresh10, preserves printf order
+FAIL diagnostic mutation changes dispatch tag, not captured diagnostic: expected 1610612736; actual 1879048192
+PASS diagnostic failure retains node and timestamp
+PASS entry First precedes flags, first binding failure stops reads
+PASS entry captured empty stays empty despite flags callback insertion
+PASS entry captured node survives flags callback head replacement
+PASS flagged entry raw failure leaves captured node and prior stamp intact
+PASS flagged entry gate not repeated after callback resets raw difference
+PASS tag0 unlinks before fresh signed index, ignores normal failure
+PASS tag2 reuses save wrapper, queues freshly resolved player node
+PASS tag2 null PLAYER result still completes timestamp
+PASS tag2 linked resolved node uses existing diagnostic and ignores return0
+FAIL tag1 exact NPC routing and effects order: expected 1610612736; actual 1879048192
+PASS tag1 null NPC skips player index and helper effects
+FAIL tag1 null PLAYER result suppresses effects but completes: expected 1610612736; actual 1879048192
+FAIL tag1 linked resolved node suppresses effects without relinking: expected 1610612736; actual 1879048192
+FAIL tag1 preserves saved NPC and original Player across pool mutation: expected 1610612736; actual 1879048192
+FAIL tag1 fresh Player index after NPC callback: expected 1610612736; actual 1879048192
+FAIL tag1 wrapper fresh global queue after PLAYER lookup: expected 1610612736; actual 1879048192
+FAIL tag3 exact NPC routing and effects order: expected 1610612736; actual 1879048192
+PASS tag3 null NPC skips player index and helper effects
+FAIL tag3 null PLAYER result suppresses effects but completes: expected 1610612736; actual 1879048192
+FAIL tag3 linked resolved node suppresses effects without relinking: expected 1610612736; actual 1879048192
+FAIL tag3 preserves saved NPC and original Player across pool mutation: expected 1610612736; actual 1879048192
+FAIL tag3 fresh Player index after NPC callback: expected 1610612736; actual 1879048192
+FAIL tag3 wrapper fresh global queue after PLAYER lookup: expected 1610612736; actual 1879048192
+FAIL thin wrappers ignore unusedThis and do not invent range rejection: expected 1610612736; actual 1879048192
+FAIL thin wrapper null result reads neither node nor destination: expected 1610612736; actual 1879048192
+FAIL resolved node may equal dequeued node without premature membership failure: expected 1610612736; actual 1879048192
+FAIL all four branches use fresh First and fresh counter per completion: expected 1610612736; actual 1879048192
+FAIL entry gate never repeats after effects set flag10: expected 1610612736; actual 1879048192
+PASS callback inserts new head and removes old next before fresh First
+PASS callback reorder uses fresh head, no saved Next or snapshot
+PASS same node reinsertion is visible and NEW explicit budget preserves prefix
+PASS budget exact exhaustion on empty returns normally
+PASS budget zero retains first node after source entry reads
+PASS negative budget is explicitly NEW input rejection
+PASS budget partial prefix retains second node with first timestamp
+PASS NEW unsupported tag -1 retains node without First or timestamp
+PASS NEW unsupported tag 4 retains node without First or timestamp
+PASS NEW unsupported tag -2147483648 retains node without First or timestamp
+PASS NEW unsupported tag 2147483647 retains node without First or timestamp
+PASS unknown after completed prefix does not undo first completion
+PASS unknown still obeys native early gate before NEW rejection
+PASS fresh First capture occurs before timestamp memory callbacks
+PASS node appended by timestamp write is invisible after saved null First
+PASS completion raw sample occurs after fresh First binding callback
+PASS fresh First binding failure leaves unlink and callback committed, old stamp
+PASS stable queue identity replacement is NEW binding error after committed prefix
+PASS tag0 reached index failure preserves correct prefix
+PASS tag0 reached remove failure preserves correct prefix
+PASS tag0 reached global failure preserves correct prefix
+PASS tag0 reached raw failure preserves correct prefix
+PASS tag0 reached write:100 failure preserves correct prefix
+PASS tag1 reached npcIndex failure preserves exact committed effects
+PASS tag1 reached npcPool failure preserves exact committed effects
+PASS tag1 reached resolveNpc:23 failure preserves exact committed effects
+PASS tag1 reached index failure preserves exact committed effects
+FAIL tag1 reached playerPool failure preserves exact committed effects: expected 1610612736; actual 1879048192
+FAIL tag1 reached resolvePlayer:17 failure preserves exact committed effects: expected 1610612736; actual 1879048192
+FAIL tag1 reached npcEffect failure preserves exact committed effects: expected 1610612736; actual 1879048192
+FAIL tag1 reached playerEffect failure preserves exact committed effects: expected 1610612736; actual 1879048192
+FAIL tag1 reached apply failure preserves exact committed effects: expected 1610612736; actual 1879048192
+PASS save append capacity failure is NEW, dequeued node stays detached
+FAIL distinct queue append failure does not perform effects or rollback: expected 1610612736; actual 1879048192
+PASS save failure after one success preserves first raw write
+PASS unmapped payload fails at reached tag before unlink
+FAIL missing resolved node mapping fails after dequeue, not false success: expected 1610612736; actual 1879048192
+PASS payload mappings reject duplicate identity or mismatched source address
+PASS payload mapping must share same queue identity domain
+RESULT 58 passed, 25 failed

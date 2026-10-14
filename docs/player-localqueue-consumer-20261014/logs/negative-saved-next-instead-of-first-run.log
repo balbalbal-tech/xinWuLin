@@ -1,0 +1,84 @@
+PASS empty still First then both flag reads, no counter
+PASS entry flag10 short-circuits flag40, even empty
+PASS entry flag40 gate at exact29 retains node
+FAIL entry exact30 logs then consumes: expected First|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|First|global|raw|write:37; actual First|flags|global|raw|stamp|tag:A|flags|flags|timeout|tag:A|index|global|remove|global|raw|write:37
+PASS unflagged ignores prior and never takes entry raw gate
+PASS flagged overdue empty has no tag diagnostic or timestamp
+PASS signed low32 gate 0000001c-ffffffff
+PASS signed low32 gate 0000001d-ffffffff
+PASS signed low32 gate 80000000-00000000
+PASS signed low32 gate 00000000-00000001
+PASS signed low32 gate 7fffffff-00000000
+PASS signed low32 gate 00000000-80000001
+PASS signed low32 gate ffffffff-80000000
+PASS timeout captures tag then fresh40 then fresh10, preserves printf order
+PASS diagnostic mutation changes dispatch tag, not captured diagnostic
+PASS diagnostic failure retains node and timestamp
+PASS entry First precedes flags, first binding failure stops reads
+PASS entry captured empty stays empty despite flags callback insertion
+FAIL entry captured node survives flags callback head replacement: expected tag:A,tag:B; actual tag:A
+PASS flagged entry raw failure leaves captured node and prior stamp intact
+FAIL flagged entry gate not repeated after callback resets raw difference: expected 2; actual 1
+FAIL tag0 unlinks before fresh signed index, ignores normal failure: expected First|flags|flags|tag:A|index|global|remove|First|global|raw|write:123; actual First|flags|flags|tag:A|index|global|remove|global|raw|write:123
+FAIL tag2 reuses save wrapper, queues freshly resolved player node: expected First|flags|flags|tag:A|index|global|global|playerPool|resolvePlayer:17|global|First|global|raw|write:100; actual First|flags|flags|tag:A|index|global|global|playerPool|resolvePlayer:17|global|global|raw|write:100
+PASS tag2 null PLAYER result still completes timestamp
+PASS tag2 linked resolved node uses existing diagnostic and ignores return0
+FAIL tag1 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|global|raw|write:100
+PASS tag1 null NPC skips player index and helper effects
+PASS tag1 null PLAYER result suppresses effects but completes
+PASS tag1 linked resolved node suppresses effects without relinking
+PASS tag1 preserves saved NPC and original Player across pool mutation
+PASS tag1 fresh Player index after NPC callback
+PASS tag1 wrapper fresh global queue after PLAYER lookup
+FAIL tag3 exact NPC routing and effects order: expected First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|First|global|raw|write:100; actual First|flags|flags|tag:A|npcIndex|global|npcPool|resolveNpc:23|index|global|global|playerPool|resolvePlayer:17|global|npcEffect|playerEffect|apply|global|raw|write:100
+PASS tag3 null NPC skips player index and helper effects
+PASS tag3 null PLAYER result suppresses effects but completes
+PASS tag3 linked resolved node suppresses effects without relinking
+PASS tag3 preserves saved NPC and original Player across pool mutation
+PASS tag3 fresh Player index after NPC callback
+PASS tag3 wrapper fresh global queue after PLAYER lookup
+PASS thin wrappers ignore unusedThis and do not invent range rejection
+PASS thin wrapper null result reads neither node nor destination
+PASS resolved node may equal dequeued node without premature membership failure
+FAIL all four branches use fresh First and fresh counter per completion: expected 0; actual 3
+FAIL entry gate never repeats after effects set flag10: expected 1; actual 0
+FAIL callback inserts new head and removes old next before fresh First: expected 1; actual 0
+FAIL callback reorder uses fresh head, no saved Next or snapshot: expected tag:A,tag:C,tag:B; actual tag:A
+FAIL same node reinsertion is visible and NEW explicit budget preserves prefix: expected New_PlayerEventIterationBudgetException
+PASS budget exact exhaustion on empty returns normally
+PASS budget zero retains first node after source entry reads
+PASS negative budget is explicitly NEW input rejection
+FAIL budget partial prefix retains second node with first timestamp: expected New_PlayerEventIterationBudgetException
+PASS NEW unsupported tag -1 retains node without First or timestamp
+PASS NEW unsupported tag 4 retains node without First or timestamp
+PASS NEW unsupported tag -2147483648 retains node without First or timestamp
+PASS NEW unsupported tag 2147483647 retains node without First or timestamp
+FAIL unknown after completed prefix does not undo first completion: expected New_UnsupportedPlayerEventException
+PASS unknown still obeys native early gate before NEW rejection
+FAIL fresh First capture occurs before timestamp memory callbacks: expected 2; actual 1
+PASS node appended by timestamp write is invisible after saved null First
+FAIL completion raw sample occurs after fresh First binding callback: expected 345; actual 100
+FAIL fresh First binding failure leaves unlink and callback committed, old stamp: expected TestFault
+FAIL stable queue identity replacement is NEW binding error after committed prefix: expected InvalidOperationException
+PASS tag0 reached index failure preserves correct prefix
+PASS tag0 reached remove failure preserves correct prefix
+PASS tag0 reached global failure preserves correct prefix
+PASS tag0 reached raw failure preserves correct prefix
+PASS tag0 reached write:100 failure preserves correct prefix
+PASS tag1 reached npcIndex failure preserves exact committed effects
+PASS tag1 reached npcPool failure preserves exact committed effects
+PASS tag1 reached resolveNpc:23 failure preserves exact committed effects
+PASS tag1 reached index failure preserves exact committed effects
+PASS tag1 reached playerPool failure preserves exact committed effects
+PASS tag1 reached resolvePlayer:17 failure preserves exact committed effects
+PASS tag1 reached npcEffect failure preserves exact committed effects
+PASS tag1 reached playerEffect failure preserves exact committed effects
+PASS tag1 reached apply failure preserves exact committed effects
+PASS save append capacity failure is NEW, dequeued node stays detached
+PASS distinct queue append failure does not perform effects or rollback
+FAIL save failure after one success preserves first raw write: expected InvalidOperationException
+PASS unmapped payload fails at reached tag before unlink
+PASS missing resolved node mapping fails after dequeue, not false success
+PASS payload mappings reject duplicate identity or mismatched source address
+PASS payload mapping must share same queue identity domain
+RESULT 64 passed, 19 failed
