@@ -1,0 +1,30 @@
+PASS Binding preserves every borrowed byte and source identity
+PASS Constructor null owner is not readiness; reached reset binds owner and slot zero
+PASS Supplying owner word alone does not replace reached reset event
+PASS All raw widths read the same little-endian checker bytes
+PASS Writes update canonical backing without copyback
+PASS External widths forward once and unknown bytes still fail
+PASS External writes preserve caller-owned state
+PASS Crossing canonical range fails before any outside fallback
+PASS Exact first and last bytes stay in canonical range
+PASS Address overflow is rejected
+PASS Binding rejects wrong owner shape null and zero generation
+PASS Only the exact reached P plus 5cf0 address invokes checker
+PASS Owner rebinding cannot silently move an existing lifetime
+PASS Tail retirement uses canonical external counter and link
+PASS Tail reaches the real composition over persistent member bytes
+PASS Negative source link remains a real checker exit
+PASS Provider failure preserves the tail committed prefix
+PASS Existing reset writes are immediately visible without rebinding
+PASS Task facade and checker share one member backing
+PASS Business facade keeps QWORD stores in same checker and external backing
+PASS Retirement revokes every access without destroying borrowed bytes
+PASS Address reuse gets a new binding and cannot revive old object
+PASS Reentry fails before nested source work and releases only call guard
+PASS Active alias write and retirement are explicit NEW refusals
+PASS 19d8 setter writes Player before fresh resolver then exact NPC
+PASS 19d8 setter null NPC preserves Player write and skips NPC store
+PASS 19d8 setter unknown resolver preserves committed Player prefix
+PASS 19d8 setter does not normalize raw values or coalesce equal writes
+PASS 19d8 setter freshly resolves changed pool pointer on each event
+RESULT passed=29 failed=0

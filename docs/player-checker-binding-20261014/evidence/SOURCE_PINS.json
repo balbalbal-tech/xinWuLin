@@ -1,0 +1,117 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalBinaryExecuted": false,
+  "windows": [
+    {
+      "label": "npc-flag-setter",
+      "start": "0x4e7c5a",
+      "endExclusive": "0x4e7c9c",
+      "bytes": 66,
+      "elfOffset": "0xe7c5a",
+      "sha256": "f597b35859b882bfd60d3f0ff9168c12ca47a1bb316a3370b7dd5450a3fba0e3",
+      "asmSha256": "432c96eb1c008b371356b4a4279c12c2b5c285b0fbf72378a0886b8b367cbad6",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "npc-flag-wrapper",
+      "start": "0x4e7c9c",
+      "endExclusive": "0x4e7d5e",
+      "bytes": 194,
+      "elfOffset": "0xe7c9c",
+      "sha256": "4d5912a5c7d02510fa226d918d11af8f2d97ae33fae1a7e37efc583539340c53",
+      "asmSha256": "30598416144591d18732cbcfd2ed0f35960fe79956999a2a11c3ff7083bca89d",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "npc-flag-load-caller",
+      "start": "0x4e7732",
+      "endExclusive": "0x4e77fa",
+      "bytes": 200,
+      "elfOffset": "0xe7732",
+      "sha256": "89891aa646002792fa8368a6bb6500291e1dd7ff99fde557362e678c1f415c99",
+      "asmSha256": "a4947dc05852458e12ec20a739b2041bf51445f1403a226e05624e93904fc7fb",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "player-task-get-wrapper",
+      "start": "0x4e76b6",
+      "endExclusive": "0x4e76df",
+      "bytes": 41,
+      "elfOffset": "0xe76b6",
+      "sha256": "af2ccf2e635b6d4d3e9cd60cbd32e133b726204d7d0ea53fa2eae0a83d7fd22b",
+      "asmSha256": "d41dab8f7ecf3e826e25fe50af523a232fbfea4bbc398b7014881ea1b381b764",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "constructor-member-call",
+      "start": "0x4d913f",
+      "endExclusive": "0x4d9151",
+      "bytes": 18,
+      "elfOffset": "0xd913f",
+      "sha256": "205959b84003a34d22939723b2113c683e5b9c36b1052592418defb64b19a794",
+      "asmSha256": "57b7b3d84e843b1fcf0be41bbd052b3d44d59d1ecea9d0b9c0859e27cbec3214",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "owner-bind-reset-call",
+      "start": "0x4daf8f",
+      "endExclusive": "0x4dafa9",
+      "bytes": 26,
+      "elfOffset": "0xdaf8f",
+      "sha256": "345163e69152faf279d7fc228ee01cd5bb599365437fd5dd71a7f731e66d7a90",
+      "asmSha256": "af6a4b6faf8eb000d6c79aa6ed118e3bb68ec3aa9b7097cf3f3b3e4799bf3527",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "player-tail",
+      "start": "0x4dc7a0",
+      "endExclusive": "0x4dc7f8",
+      "bytes": 88,
+      "elfOffset": "0xdc7a0",
+      "sha256": "99064b4614d081cb8e0b7d54465452f968343a5e2f654f11623607540a4fedc9",
+      "asmSha256": "4f4878c7eacbfec011098f9934737cc3e48c568f7dfd3bb097488315b39f8126",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "checker-constructor",
+      "start": "0x52f1e4",
+      "endExclusive": "0x52f381",
+      "bytes": 413,
+      "elfOffset": "0x12f1e4",
+      "sha256": "cb4e87d7b7a4f821a340102f575133481c32d4e88c53dc5d7700f212c3d5d6ed",
+      "asmSha256": "77425d687d02d57c1e2f6b4726e11857cbe5fafa6687d999e5da217647af3bf4",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "checker-full-reset",
+      "start": "0x52f3a2",
+      "endExclusive": "0x52f74e",
+      "bytes": 940,
+      "elfOffset": "0x12f3a2",
+      "sha256": "56eab24dbdc3d6937e69c5d4c9de11a4cd49c29752dc4f9eb85c439a497cf217",
+      "asmSha256": "e885dd34b779c2b08b2d8a34b8a687310fb8e18eb3192f94cc1e64ac33ba44e6",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "checker-run",
+      "start": "0x52f74e",
+      "endExclusive": "0x52f963",
+      "bytes": 533,
+      "elfOffset": "0x12f74e",
+      "sha256": "5fcda887cbdb86737b7fc5ab854b8972d9690d1a20c944e510d28b240364b8e8",
+      "asmSha256": "5566516ead3fc0c9386ff6f2b74a893627aa629fc27637afe540f018dc687931",
+      "assemblyBytesExactlyMatch": true
+    },
+    {
+      "label": "attribute-writer",
+      "start": "0x60abe0",
+      "endExclusive": "0x60b251",
+      "bytes": 1649,
+      "elfOffset": "0x20abe0",
+      "sha256": "1bec2cac4492ec17c57d0098e7a2c1a26a27835d1ba0dda5d78dfa2782f91aa3",
+      "asmSha256": "ea388b4106ec7cf4fe61d4cc8297aa1d8d2868da1a9a9fdc55bbc6dde1f5fff6",
+      "assemblyBytesExactlyMatch": true
+    }
+  ],
+  "warning": "Nearest dynsym names in objdump are not function labels for unexported addresses."
+}

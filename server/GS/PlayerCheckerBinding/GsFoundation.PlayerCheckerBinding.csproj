@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CheckerComposition/GsFoundation.CheckerComposition.csproj" />
+    <ProjectReference Include="../PlayerPreCheckerSegments/GsFoundation.PlayerPreCheckerSegments.csproj" />
+    <ProjectReference Include="../PlayerCallbackBinding/GsFoundation.PlayerCallbackBinding.csproj" />
+  </ItemGroup>
+</Project>

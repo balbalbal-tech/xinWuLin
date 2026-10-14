@@ -1,0 +1,289 @@
+{
+  "basis": "Unique field-set audit of frozen recovered sources, not execution-order trace or sufficient Player qualification. Preserve original repeated loads in code.",
+  "common": "Checker owner QWORD+1a0; Player DWORD+2fc and +178; global variable/function GOTs; NPC/Player pool pointers, signed counts, pointer tables; NPC rawID+8; captured sender global+130b20.",
+  "slots": [
+    {
+      "slot": 0,
+      "attributeDwordIndices": [
+        "0x2d",
+        "0x67",
+        "0x9a",
+        "0x99",
+        "0xa8",
+        "0xc1",
+        "0x9f",
+        "0xa0",
+        "0xbd",
+        "0x105",
+        "0x106",
+        "0xe3",
+        "0xe5",
+        "0x17c",
+        "0x17d",
+        "0x17e"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        },
+        {
+          "width": 4,
+          "offset": "0x13c"
+        },
+        {
+          "width": 4,
+          "offset": "0x1448"
+        },
+        {
+          "width": 1,
+          "offset": "0xd1"
+        },
+        {
+          "width": 1,
+          "offset": "0xd2"
+        },
+        {
+          "width": 1,
+          "offset": "0xd3"
+        },
+        {
+          "width": 4,
+          "offset": "0x19d8"
+        }
+      ],
+      "ownerFields": [
+        {
+          "width": 4,
+          "offset": "0x6008"
+        },
+        {
+          "width": 4,
+          "offset": "0x5fd8"
+        },
+        {
+          "width": 4,
+          "offset": "0x5fdc"
+        },
+        {
+          "width": 8,
+          "offset": "0x92aa0"
+        }
+      ],
+      "conditionalVip": "If owner+92aa0 points to object, read object+178 twice; independently resolve NPC pool; read resolved NPC+19dc / +19e0. Do not replace with input NPC."
+    },
+    {
+      "slot": 1,
+      "attributeDwordIndices": [
+        "0x02",
+        "0x0f",
+        "0x04",
+        "0x03",
+        "0x17",
+        "0x44"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        },
+        {
+          "width": 8,
+          "offset": "0x1800"
+        }
+      ],
+      "ownerFields": [
+        {
+          "width": 4,
+          "offset": "0x87180"
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "attributeDwordIndices": [
+        "0x01",
+        "0x0e",
+        "0x10",
+        "0x11",
+        "0x1f",
+        "0x1e",
+        "0x21",
+        "0x20"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        }
+      ],
+      "ownerFields": []
+    },
+    {
+      "slot": 3,
+      "attributeDwordIndices": [
+        "0x2a",
+        "0x30",
+        "0x90"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        },
+        {
+          "width": 4,
+          "offset": "0x1814"
+        },
+        {
+          "width": 2,
+          "offset": "0x1818"
+        },
+        {
+          "width": 4,
+          "offset": "0x181c"
+        },
+        {
+          "width": 2,
+          "offset": "0x1820"
+        },
+        {
+          "width": 2,
+          "offset": "0x1822"
+        }
+      ],
+      "ownerFields": []
+    },
+    {
+      "slot": 4,
+      "attributeDwordIndices": [
+        "0x12",
+        "0x13",
+        "0x14",
+        "0x15",
+        "0x16",
+        "0x9e",
+        "0x9d",
+        "0x1b",
+        "0x1a",
+        "0xe4"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        }
+      ],
+      "ownerFields": []
+    },
+    {
+      "slot": 5,
+      "attributeDwordIndices": [
+        "0x92",
+        "0xa2",
+        "0x3c",
+        "0x33",
+        "0x35",
+        "0x34",
+        "0xb4",
+        "0xb3",
+        "0x1ca",
+        "0x1cd",
+        "0x1cb",
+        "0x1ce",
+        "0x1d0",
+        "0x1d2",
+        "0x10e",
+        "0x1db",
+        "0x1dc"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        }
+      ],
+      "ownerFields": [
+        {
+          "width": 4,
+          "offset": "0x92a90"
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "attributeDwordIndices": [
+        "0x18a"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        },
+        {
+          "width": 4,
+          "offset": "0x13c"
+        }
+      ],
+      "ownerFields": [
+        {
+          "width": 4,
+          "offset": "0x6820"
+        },
+        {
+          "width": 4,
+          "offset": "0x8718c"
+        },
+        {
+          "width": 4,
+          "offset": "0x6828"
+        },
+        {
+          "width": 4,
+          "offset": "0x682c"
+        },
+        {
+          "width": 4,
+          "offset": "0x87198"
+        },
+        {
+          "width": 4,
+          "offset": "0x3a8"
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "special": "Persistent relation arena, canonical records, overrides, signed64 relation clock, current owner link and sender. Not raw NPC scalar mirroring."
+    },
+    {
+      "slot": 8,
+      "special": "Source empty body; outer owner/pool checks still mandatory."
+    },
+    {
+      "slot": 9,
+      "attributeDwordIndices": [
+        "0x191",
+        "0x192",
+        "0x193",
+        "0x194",
+        "0x195",
+        "0x196",
+        "0x197",
+        "0x198",
+        "0x199",
+        "0x19a"
+      ],
+      "npcFields": [
+        {
+          "width": 4,
+          "offset": "0x138"
+        },
+        {
+          "width": 4,
+          "offset": "0x13c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "implicit-ready",
+    "buildExit": 0,
+    "runExit": 1,
+    "target": "Constructor null owner is not readiness; reached reset binds owner and slot zero",
+    "targetFailed": true
+  },
+  {
+    "name": "copied-backing",
+    "buildExit": 0,
+    "runExit": 1,
+    "target": "Writes update canonical backing without copyback",
+    "targetFailed": true
+  },
+  {
+    "name": "setter-late-player-write",
+    "buildExit": 0,
+    "runExit": 1,
+    "target": "19d8 setter writes Player before fresh resolver then exact NPC",
+    "targetFailed": true
+  },
+  {
+    "name": "setter-normalizes-raw32",
+    "buildExit": 0,
+    "runExit": 1,
+    "target": "19d8 setter does not normalize raw values or coalesce equal writes",
+    "targetFailed": true
+  }
+]
