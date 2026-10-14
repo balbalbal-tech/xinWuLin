@@ -8,7 +8,7 @@ public sealed partial class NewMobileRuntimeRegistry
  {
   ArgumentNullException.ThrowIfNull(input);ArgumentNullException.ThrowIfNull(resources);
   if(!uint.TryParse(input.CharacterId,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out var character) || character==0 || character.ToString(System.Globalization.CultureInfo.InvariantCulture)!=input.CharacterId)throw new ArgumentException("Canonical nonzero metric character identity required.");
-  if(Mode!=NewMobileAdmissionMode.MetricV1 || speedEpoch==0 || !MetricProjection.TryBusinessMirror(position,out var mirror) ||
+  if(!IsMetric || speedEpoch==0 || !MetricProjection.TryBusinessMirror(position,out var mirror) ||
    mirror.XQ16<65536 || mirror.YQ16<65536 || mirror.XQ16>100000L*65536 || mirror.YQ16>100000L*65536 || mirror.XQ16!=input.XQ16 || mirror.YQ16!=input.YQ16 || resources.Hp!=input.Hp || resources.MaxHp!=input.MaxHp)
    throw new ArgumentException("Metric admission mode/epoch/canonical mirror/resources mismatch.");
   return PrepareCore(input,position,facing,resources,speedEpoch);
@@ -16,20 +16,31 @@ public sealed partial class NewMobileRuntimeRegistry
  public NewMobileMetricSnapshot CaptureMetric(NewMobileRuntimeHandle handle)
  {lock(gate){return Resolve(handle).Authority.CaptureMetricOwned();}}
  public NewMobileQueueResult EnqueueMetricWalk(NewMobileRuntimeHandle handle,uint speedEpoch,MetricPoint target)
- {lock(gate){return Resolve(handle).Authority.QueueMetric(speedEpoch,target,false);}}
+ {return QueueMetricChecked(handle,speedEpoch,target,false);}
  public NewMobileQueueResult EnqueueMetricStop(NewMobileRuntimeHandle handle,uint speedEpoch)
- {lock(gate){return Resolve(handle).Authority.QueueMetric(speedEpoch,default,true);}}
+ {return QueueMetricChecked(handle,speedEpoch,default,true);}
+ public NewMobileMetricQueueInspection InspectMetricQueue(NewMobileRuntimeHandle handle)
+ {lock(gate){return Resolve(handle,false).Authority.InspectMetricQueue();}}
+ private NewMobileQueueResult QueueMetricChecked(NewMobileRuntimeHandle handle,uint epoch,MetricPoint target,bool stop)
+ {
+  lock(gate)
+  {
+   var e=Resolve(handle);
+   try {var result=e.Authority.QueueMetric(epoch,target,stop);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;return result;}
+   catch {if(Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;throw;}
+  }
+ }
  public NewMobileMetricHeartbeatResult ContinueMetric(NewMobileRuntimeHandle handle,AcceptedCoreFrame frame)
  {
   ArgumentNullException.ThrowIfNull(frame);
   lock(gate)
   {
    var e=Resolve(handle);
-   if(Mode!=NewMobileAdmissionMode.MetricV1)throw new InvalidOperationException("Metric registry required.");
+   if(!IsMetric)throw new InvalidOperationException("Metric registry required.");
    if(frame.Context.Frame<=e.LastFrame)throw new InvalidOperationException("Metric admission cannot replay or reverse accepted frames.");
    var s=e.Authority.Snapshot();var p=e.Player;
    var o=new FiniteHeartbeatObservations {RootLifetime=e.Root,ExpectedRevision=s.RootRevision,
-    Provenance=NewMobileMetricProfile.PolicyId+"/actual-registry-readback",RootAddress=K(e.Topology),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR),
+    Provenance=(Mode==NewMobileAdmissionMode.MetricRepeatedV1?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)+"/actual-registry-readback",RootAddress=K(e.Topology),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR),
     Player=new(){PlayerLifetime=p,PoolSlotPlayerLifetime=players[p.Index]!,Index13C=K(p.Index),PoolCount=K(players.Length),
      Field6008=K(p.Field6008),Field6010=K(p.Field6010),Active0C=K(p.Active),Flags8720C=K(p.Flags8720C),Flags8721C=K(p.Flags8721C)}};
    e.LastFrame=frame.Context.Frame;

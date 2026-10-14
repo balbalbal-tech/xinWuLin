@@ -16,7 +16,10 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     private readonly Player?[] players;
     private readonly MetricNavigation? navigation;
     public NewMobileAdmissionMode Mode {get;}
-    private int PlayerSlot=>Mode==NewMobileAdmissionMode.MetricV1?1:0;
+    private bool IsMetric=>Mode is NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1;
+    private string MetricDefinition=>Mode==NewMobileAdmissionMode.MetricRepeatedV1?NewMobileRepeatedMetricProfile.Definition:NewMobileMetricProfile.Definition;
+    private string MetricHash=>Mode==NewMobileAdmissionMode.MetricRepeatedV1?NewMobileRepeatedMetricProfile.Hash:NewMobileMetricProfile.Hash;
+    private int PlayerSlot=>IsMetric?1:0;
     private long generation;
     private static long nextIdentity=0x40000000;
     private bool disposed;
@@ -55,8 +58,8 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     }
     public NewMobileRuntimeRegistry(int capacity=1)
     {if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");players=new Player?[1];Mode=NewMobileAdmissionMode.IdleV1;}
-    public NewMobileRuntimeRegistry(MetricNavigation navigation)
-    {this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));players=new Player?[2];Mode=NewMobileAdmissionMode.MetricV1;}
+    public NewMobileRuntimeRegistry(MetricNavigation navigation,NewMobileAdmissionMode mode=NewMobileAdmissionMode.MetricV1)
+    {if(mode is not (NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1))throw new ArgumentOutOfRangeException(nameof(mode));this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));players=new Player?[2];Mode=mode;}
     public NewMobileRuntimeHandle Prepare(NewMobileAdmissionInput input)
     {
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
@@ -97,13 +100,13 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 rootSlots[1]=root;players[PlayerSlot]=player; // reserve actual slots before binding; not publicly live
                 if(!ReferenceEquals(rootSlots[root.CurrentIndexAt0c],root) || !ReferenceEquals(players[initial.OwnerIndex.Value],player))
                     throw new InvalidOperationException("Reserved pools do not resolve the exact root/player.");
-                var seed=new WalkRootSeed {Identity=handle.Identity,Basis=Mode==NewMobileAdmissionMode.MetricV1?NewMobileMetricProfile.Definition:NewMobileRuntimeProfile.Definition,
+                var seed=new WalkRootSeed {Identity=handle.Identity,Basis=IsMetric?MetricDefinition:NewMobileRuntimeProfile.Definition,
                     RootPoolIndex0C=K(root.CurrentIndexAt0c),PoolCount=K(rootSlots.Length),PoolSlotRootIdentity=K(handle.Identity),
                     ContextOwnerRootIdentity=K(handle.Identity),OwnsCurrentOccupancy=K(ReferenceEquals(region.Member,root)),
                     TriggerCache110C=K(I(root,0x110c))};
                 // Strict reconciliation is mandatory: neither observation-import API is used.
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
-                if(Mode==NewMobileAdmissionMode.MetricV1)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch);
+                if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
                 var entry=new Entry(handle,root,player,region,authority,topology);
                 roots[1]=entry;players[PlayerSlot]=player;generation=nextGeneration;
@@ -169,11 +172,11 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         lock(gate)
         {
             var e=Resolve(handle,false);var r=e.Root;var s=e.Authority.Snapshot();
-            return new(r,e.FifoIdentityToken,e.Player,Mode==NewMobileAdmissionMode.MetricV1?e.Authority.MetricWorldLifetime:e.Region,1,e.Player.Index,handle.SlotGeneration,e.Published,
+            return new(r,e.FifoIdentityToken,e.Player,IsMetric?e.Authority.MetricWorldLifetime:e.Region,1,e.Player.Index,handle.SlotGeneration,e.Published,
                 ReferenceEquals(rootSlots[1],r),ReferenceEquals(players[PlayerSlot],e.Player),r.NewMobileAttributeOwnerIsSelf,r.NewMobileSameAttributeConstruction,e.Authority.NewOwnsMobileFifo(r,r.NewMobileQueueIdentity),
                 I(r,0x14d8),I(r,0x14d0),I(r,0x1c8),I(r,0x1c4),I(r,0x1fc),I(r,0x1f8),I(r,0x204),I(r,0x200),
-                Mode==NewMobileAdmissionMode.MetricV1?e.Authority.MetricMemberCount:s.World.CopyOverlay(0x1170).Sum(v=>(int)(v??0)),e.Player.Active,e.Player.Flags8720C,e.Player.Flags8721C,
-                I(r,0x18d4),e.Topology,Mode==NewMobileAdmissionMode.MetricV1?NewMobileMetricProfile.WorldPolicy:NewMobileRuntimeProfile.WorldPolicy,Mode==NewMobileAdmissionMode.MetricV1?NewMobileMetricProfile.Hash:NewMobileRuntimeProfile.Hash);
+                IsMetric?e.Authority.MetricMemberCount:s.World.CopyOverlay(0x1170).Sum(v=>(int)(v??0)),e.Player.Active,e.Player.Flags8720C,e.Player.Flags8721C,
+                I(r,0x18d4),e.Topology,IsMetric?NewMobileMetricProfile.WorldPolicy:NewMobileRuntimeProfile.WorldPolicy,IsMetric?MetricHash:NewMobileRuntimeProfile.Hash);
         }
     }
     public void Retire(NewMobileRuntimeHandle handle)

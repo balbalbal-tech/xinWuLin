@@ -1,0 +1,286 @@
+{
+  "status": "PASS",
+  "runs": 24,
+  "sdk": "8.0.425",
+  "sdk_owner": "released after successful build-server shutdown",
+  "overlay_manifest_sha256": "50ba7e500d693e2dc94559360f906dbfda1fd0e195d72cfe00d524566aa8c3af",
+  "delta_manifest_sha256": "b9f0bf4e12b4214084c78cd99edcf683c4f4e798df55ba508247bc5e043c9cbb",
+  "final_inputs_sha256": "07c9af3ddb950442f24c805b94871f6393f477acc194bdbd201d4b9bea9f955b",
+  "documentation_only_postfreeze_change": [
+    "docs/NEW_MOBILE_METRIC_REPEATED_AUTHORITY.md"
+  ],
+  "results": [
+    {
+      "name": "MobileMetricRepeated",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "checks": 551,
+        "scope": "isolated managed repeated authority; no TCP/save/wire acceptance claims"
+      },
+      "build_log_sha256": "01a77f6ad72b31805ad09666fa47e43d59d6b9d1312df97d8c739bad63764280",
+      "run_log_sha256": "0e52b01bd8ce37cfd9c3218abd331e098ff05fb1ad1587fe849ced40f11fec17",
+      "test_dll": "tests/MobileMetricRepeated/bin/Debug/net8.0/MobileMetricRepeated.dll",
+      "test_dll_sha256": "0259525aee3ba32561df28bedda78673e0afde1bdd8eced6bf3259e168f003e5"
+    },
+    {
+      "name": "MobileMetricAction",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 418 assertions; center=MetricPoint { X = 26, Z = 46, IsValid = True }; pure metric plans, real pinned navigation; no live authority",
+      "build_log_sha256": "0f444e53163427059ad1910a8f8c3e20cf5fd415f93b3a9661682e5d26ad206a",
+      "run_log_sha256": "06a8482e676cc2f58c19bb26160f4ec8265ea42d814bcc32d1607362a27b8c78",
+      "test_dll": "tests/MobileMetricAction/bin/Debug/net8.0/MobileMetricAction.dll",
+      "test_dll_sha256": "7537f50103219c94b67b89683e88d06943b4e84bce8051d053725c7425677db3"
+    },
+    {
+      "name": "IndependentMetric",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "assertions": 1049,
+        "scope": "pure metric plans and numeric persistence only; no live FIFO callback admission or save implementation"
+      },
+      "build_log_sha256": "0286cf2de19c72fd3e9eca2dd9cc59475397af857c1daf7a14c069ae85157288",
+      "run_log_sha256": "66af4d2dc8af3d3f779e4accd05185562d4c4cc1aa58436f3998d0b7c1d8813e",
+      "test_dll": "tests/IndependentMetric/bin/Debug/net8.0/IndependentMetric.dll",
+      "test_dll_sha256": "6a38b272571c045ee68b1ee27787b0dc91e8a82eb754fd63db3cf9c7716abe46"
+    },
+    {
+      "name": "GsWalkDispatch",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 225 assertions; finite source-semantic synthetic state tests, no real walking or live GS proof",
+      "build_log_sha256": "97d980992cbe1ce931e4d30791338ce509039545ad272c908d8d54dda74692e2",
+      "run_log_sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "test_dll": "tests/GsWalkDispatch/bin/Debug/net8.0/GsWalkDispatch.dll",
+      "test_dll_sha256": "d390b13e8ee5dfbf6459879fa9bb0d6562f4cebe3ac24cbf2eb73f0e2d881038"
+    },
+    {
+      "name": "GsWalkStep",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 7278 checks / 75 finite plans; independent literal/static oracle; actual dispatcher checkpoint + pure step planner; NO applied walking/live integration or original GS execution",
+      "build_log_sha256": "06db745615e1598d48491f7973b8a7e77ca62938d2390dd9f1dab0ac3c355ae7",
+      "run_log_sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "test_dll": "runtime/gs-foundation/walk-step/bin/tests/Debug/net8.0/GsWalkStep.Tests.dll",
+      "test_dll_sha256": "5db025de4af2a6263b68bdf82522eb47bd6235ca86ece320af2575e63319bbbc"
+    },
+    {
+      "name": "GsWalkAuthority",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 27 authority cases / 510 assertions; actual existing Breathe and same-root/same-world Apply; synthetic observations, NO original GS execution, full native heartbeat or mobile admission claim",
+      "build_log_sha256": "9ef01ff29f632ef1e428b32caac4273282c87d1f8a660e1dfbe7d073f224694a",
+      "run_log_sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "test_dll": "runtime/gs-foundation/walk-authority/bin/tests/Debug/net8.0/GsWalkAuthority.Tests.dll",
+      "test_dll_sha256": "8bf4e5b8855588c15bd07387ef60b9a2674850ccc0defa1774ec8fb4748c74aa"
+    },
+    {
+      "name": "GsCommandPrefix",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 23 command-prefix cases / 494 assertions; managed fixtures and static source evidence, never native GS execution or full heartbeat acceptance",
+      "build_log_sha256": "cbce10904ad8c8b4b8639caa438b8629d446f59e8db14306f8d23fce7d3d923c",
+      "run_log_sha256": "980bb375a34ae7053b5d19c1875e38ec112573623f5f9e51e227e1aa29aea5ad",
+      "test_dll": "runtime/gs-foundation/command-prefix/bin/tests/Debug/net8.0/GsCommandPrefix.Tests.dll",
+      "test_dll_sha256": "63c3561eddcaa2dae7a413af4bae71e4c5c0f8f2a1ebb3dd32be13cb0ec630d6"
+    },
+    {
+      "name": "GsFiniteHeartbeat",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 9 finite-heartbeat cases / 264325 assertions; synthetic current imports, finite profile only, not native admission/live host integration",
+      "build_log_sha256": "f3bde574a3391db3d234aa37a64a0e951c10e89107ecd87dd5d69f521007a434",
+      "run_log_sha256": "72a9885e0e2f434e9d134a1b7f0186c49a34e44dd583532a55ff0acf1e0fc8bb",
+      "test_dll": "runtime/gs-foundation/finite-heartbeat/bin/tests/Debug/net8.0/GsFiniteHeartbeat.Tests.dll",
+      "test_dll_sha256": "68e13a98f8aade0861722ccb847a694a1e8277eafc3a53c4542f662dfae36e52"
+    },
+    {
+      "name": "GsIdleContinuation",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 553 idle source-derived assertions; synthetic finite adapter only, no original GS execution or full heartbeat proof",
+      "build_log_sha256": "11754ec58cbda6229daef37d646a8d8818c1dd817b4ad5bb7279d6548cf80b40",
+      "run_log_sha256": "90407941f9b53ed23d206605773704e414a5c1e3470773f8cd4b5a62d69c468f",
+      "test_dll": "tests/GsIdleContinuation/bin/Debug/net8.0/GsIdleContinuation.Tests.dll",
+      "test_dll_sha256": "a5629525b9e16ac6dc13d78b9e21ea7acb910fed73b4c576d50944fcdb33b195"
+    },
+    {
+      "name": "GsHeartbeatMaintenance",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 528 maintenance source-derived assertions; synthetic profile only, no original GS execution/full heartbeat/live proof",
+      "build_log_sha256": "ac6cc52f81f81d98fda375ddd0bf74471933b5e4818bee38628db796f5f34a07",
+      "run_log_sha256": "5bc881fe5b0c6dab44d3e729156654402f06ac9c73f71ead027fc6e8a4d9563d",
+      "test_dll": "tests/GsHeartbeatMaintenance/bin/Debug/net8.0/GsHeartbeatMaintenance.Tests.dll",
+      "test_dll_sha256": "7a7c97b040808480e55ffd653af6d475dc4efc474223d4e1f9c1a09bd05bedfc"
+    },
+    {
+      "name": "MobileRuntimeAdmission",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "assertions": 87182,
+        "groups": 10
+      },
+      "build_log_sha256": "b9566ade67a56caf84fb419c9819f4f0dcd98a8c7653d896113a4d627b126dcd",
+      "run_log_sha256": "a082ac4d7747e2c858edede2551f78035c64cc6c6aa994edb606e4e1b97094a4",
+      "test_dll": "tests/MobileRuntimeAdmission/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "test_dll_sha256": "48a98b1f450a0a459fd09136ad5e5afa1839add85e87fc17a79ce55bd6caf13b"
+    },
+    {
+      "name": "MobileMetricTransaction",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "assertions": 66572,
+        "groups": 11
+      },
+      "build_log_sha256": "cab5ee1581d96532560d85c55859c184854aeeb14e88a18ac09ce253660a7b8e",
+      "run_log_sha256": "547ee47860972d5a94be4ab42c3f2181a019c6faebe785db510346b06f70632a",
+      "test_dll": "tests/MobileMetricTransaction/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "test_dll_sha256": "183709499c14aaa95b2e741e552c8244f5b8c2e5b4dd0b935769407b455e143b"
+    },
+    {
+      "name": "MobileMetricRepeated",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "checks": 551,
+        "scope": "isolated managed repeated authority; no TCP/save/wire acceptance claims"
+      },
+      "build_log_sha256": "86b83db06cbf4c308b3eac418c7f1fedc20a7c5140cbd4594ea0f182fe934b25",
+      "run_log_sha256": "0e52b01bd8ce37cfd9c3218abd331e098ff05fb1ad1587fe849ced40f11fec17",
+      "test_dll": "tests/MobileMetricRepeated/bin/Release/net8.0/MobileMetricRepeated.dll",
+      "test_dll_sha256": "d664634d13c8562e6c8f905178ea20a8a6f07d16128a30434bdd3eef4a256e51"
+    },
+    {
+      "name": "MobileMetricAction",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 418 assertions; center=MetricPoint { X = 26, Z = 46, IsValid = True }; pure metric plans, real pinned navigation; no live authority",
+      "build_log_sha256": "5f7715f37c7ca318480897f6e524a52c22b033d69b8bafe36a1f978cce9c380d",
+      "run_log_sha256": "06a8482e676cc2f58c19bb26160f4ec8265ea42d814bcc32d1607362a27b8c78",
+      "test_dll": "tests/MobileMetricAction/bin/Release/net8.0/MobileMetricAction.dll",
+      "test_dll_sha256": "2985d18fc664f38cad60a90dafbf2f7aa092195c6f89805c61de2a0b541d4dca"
+    },
+    {
+      "name": "IndependentMetric",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "assertions": 1049,
+        "scope": "pure metric plans and numeric persistence only; no live FIFO callback admission or save implementation"
+      },
+      "build_log_sha256": "5ac9c29ec18f0dc7a15e32598ba21c3aca2497a4b2a5cfe6929ebc995ddcd4a0",
+      "run_log_sha256": "66af4d2dc8af3d3f779e4accd05185562d4c4cc1aa58436f3998d0b7c1d8813e",
+      "test_dll": "tests/IndependentMetric/bin/Release/net8.0/IndependentMetric.dll",
+      "test_dll_sha256": "cce48582c0193387223faa5f096b044f285602b024db67fd935b84ab2ca2e374"
+    },
+    {
+      "name": "GsWalkDispatch",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 225 assertions; finite source-semantic synthetic state tests, no real walking or live GS proof",
+      "build_log_sha256": "95e58f76a431d36967a773e1523a15fbd51f4bdf57df33ede8303797c65c12a9",
+      "run_log_sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "test_dll": "tests/GsWalkDispatch/bin/Release/net8.0/GsWalkDispatch.dll",
+      "test_dll_sha256": "8f54170f2784214b2c60db7bcce9ccf3ed800de780eb477946836719cdaf71c0"
+    },
+    {
+      "name": "GsWalkStep",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 7278 checks / 75 finite plans; independent literal/static oracle; actual dispatcher checkpoint + pure step planner; NO applied walking/live integration or original GS execution",
+      "build_log_sha256": "3331bf66897e68f9fb5e4f9e34343acb00815960f74706cb087a64ce76be0810",
+      "run_log_sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "test_dll": "runtime/gs-foundation/walk-step/bin/tests/Release/net8.0/GsWalkStep.Tests.dll",
+      "test_dll_sha256": "f05d36eb5a657016f0e19750e4e3566652bdc265381c7fe80a6a0c11ed830e9d"
+    },
+    {
+      "name": "GsWalkAuthority",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 27 authority cases / 510 assertions; actual existing Breathe and same-root/same-world Apply; synthetic observations, NO original GS execution, full native heartbeat or mobile admission claim",
+      "build_log_sha256": "18251f4276c095ac5b1fd750f6e1a7c4e986007948c8a7dca3a19d18ec7524ae",
+      "run_log_sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "test_dll": "runtime/gs-foundation/walk-authority/bin/tests/Release/net8.0/GsWalkAuthority.Tests.dll",
+      "test_dll_sha256": "dc60691ad249a7c0fec387dbb43a38ba2797b90f6498980c0d5263b922816a09"
+    },
+    {
+      "name": "GsCommandPrefix",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 23 command-prefix cases / 494 assertions; managed fixtures and static source evidence, never native GS execution or full heartbeat acceptance",
+      "build_log_sha256": "31110b6f30220461ab13b408074d7affc7c95ee1369b1556c9b5729ecb01d7f6",
+      "run_log_sha256": "980bb375a34ae7053b5d19c1875e38ec112573623f5f9e51e227e1aa29aea5ad",
+      "test_dll": "runtime/gs-foundation/command-prefix/bin/tests/Release/net8.0/GsCommandPrefix.Tests.dll",
+      "test_dll_sha256": "9606267f68f32c7670dcec86478db8c60effabfc04cc8917fdff6cbd87e02df7"
+    },
+    {
+      "name": "GsFiniteHeartbeat",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 9 finite-heartbeat cases / 264325 assertions; synthetic current imports, finite profile only, not native admission/live host integration",
+      "build_log_sha256": "063f9e9f81be98eb5f8d4e384be3541aabafc214fb15ac5f758b0676401c373a",
+      "run_log_sha256": "72a9885e0e2f434e9d134a1b7f0186c49a34e44dd583532a55ff0acf1e0fc8bb",
+      "test_dll": "runtime/gs-foundation/finite-heartbeat/bin/tests/Release/net8.0/GsFiniteHeartbeat.Tests.dll",
+      "test_dll_sha256": "791796840343fcc9fd6a0381b89333ecb9d3fec4226a7cf946cdd05d027699a9"
+    },
+    {
+      "name": "GsIdleContinuation",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 553 idle source-derived assertions; synthetic finite adapter only, no original GS execution or full heartbeat proof",
+      "build_log_sha256": "9f7bd64d22b1b83b1a29e3e27bd82a4965d015a6dc2cacf529a68805968e1b6a",
+      "run_log_sha256": "90407941f9b53ed23d206605773704e414a5c1e3470773f8cd4b5a62d69c468f",
+      "test_dll": "tests/GsIdleContinuation/bin/Release/net8.0/GsIdleContinuation.Tests.dll",
+      "test_dll_sha256": "7ec3d21972d871c90024499c35a107762b503ecb73c4d8fc45a2407f6c77ac9f"
+    },
+    {
+      "name": "GsHeartbeatMaintenance",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 528 maintenance source-derived assertions; synthetic profile only, no original GS execution/full heartbeat/live proof",
+      "build_log_sha256": "c395c21ff28a9dccbfae1d5a1c750a5c5d5d2078f24c4bf552d90cc703324185",
+      "run_log_sha256": "5bc881fe5b0c6dab44d3e729156654402f06ac9c73f71ead027fc6e8a4d9563d",
+      "test_dll": "tests/GsHeartbeatMaintenance/bin/Release/net8.0/GsHeartbeatMaintenance.Tests.dll",
+      "test_dll_sha256": "66844f892bbdcc62d5e6937b75e46df089717385f8c51c6a6f70c8828d269e40"
+    },
+    {
+      "name": "MobileRuntimeAdmission",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "assertions": 87182,
+        "groups": 10
+      },
+      "build_log_sha256": "467f0c3551d36312645f9e02b3fdc750f8c845470cafa7485de53b7cf1a58bc0",
+      "run_log_sha256": "a082ac4d7747e2c858edede2551f78035c64cc6c6aa994edb606e4e1b97094a4",
+      "test_dll": "tests/MobileRuntimeAdmission/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "test_dll_sha256": "30d152e4e7249fab4a21c36320516eba539620e34e1573304e096ac700fdcf35"
+    },
+    {
+      "name": "MobileMetricTransaction",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": {
+        "status": "PASS",
+        "assertions": 66572,
+        "groups": 11
+      },
+      "build_log_sha256": "c4b15c0cd6b1d9fc66ee75b8c7a358bc2cde7bf3ccd4d4b76caacbc9fdcb2756",
+      "run_log_sha256": "547ee47860972d5a94be4ab42c3f2181a019c6faebe785db510346b06f70632a",
+      "test_dll": "tests/MobileMetricTransaction/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "test_dll_sha256": "fdb07cce87d481a189a70f23b75e22ebdb8426ed904be0af47e181ef97332c2c"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ public readonly record struct MetricFacing(double X,double Z)
 {
     public bool IsValid => double.IsFinite(X) && double.IsFinite(Z) && Math.Abs(X*X+Z*Z-1)<1e-10;
 }
-public enum MetricPlanKind { EstablishWalk, Stop, AcceptedCallback }
+public enum MetricPlanKind { EstablishWalk, Stop, AcceptedCallback, ReplaceWalk, RetargetCurrent }
 
 // Inputs describe caller-verified source FIFO/selected callback boundaries; they are NOT capabilities.
 public readonly record struct MetricCommandBoundary(MetricLifetime Lifetime, ulong CommandSequence, int CommandNumber);
@@ -61,6 +61,17 @@ public static class MetricAction
         if(route.Origin!=state.Position) { code="metric_stale_route"; return false; }
         var next=Next(state,state.Position,state.Facing,route,0,state.LastAcceptedFrame,boundary.CommandSequence);
         plan=new(MetricPlanKind.EstablishWalk,state,next); code=""; return true;
+    }
+    // NEW opt-in transition. Does not install source action or emit establishment itself.
+    public static bool TryReplace(MetricState state,MetricCommandBoundary boundary,MetricRoute route,bool currentCallbackOnly,out MetricActionPlan? plan,out string code)
+    {
+        ArgumentNullException.ThrowIfNull(state); ArgumentNullException.ThrowIfNull(route);
+        plan=null; code="metric_replacement_boundary";
+        if(boundary.Lifetime!=state.Lifetime || boundary.CommandNumber!=2 || boundary.CommandSequence<=state.LastCommandSequence || state.Revision==ulong.MaxValue || (currentCallbackOnly && !state.Moving)) return false;
+        if(route.Origin!=state.Position) { code="metric_stale_route"; return false; }
+        plan=new(currentCallbackOnly?MetricPlanKind.RetargetCurrent:MetricPlanKind.ReplaceWalk,state,
+            Next(state,state.Position,state.Facing,route,0,state.LastAcceptedFrame,boundary.CommandSequence));
+        code=""; return true;
     }
     public static bool TryStop(MetricState state,MetricCommandBoundary boundary,out MetricActionPlan? plan,out string code)
     {
