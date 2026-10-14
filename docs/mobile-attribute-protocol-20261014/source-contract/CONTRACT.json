@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "scope": "NEW isolated specification; no historical PC/mobile bridge, GS execution, shared runtime edit or C# execution",
+  "mobile_source": {
+    "repository": "balbalbal-tech/jian2Code",
+    "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8"
+  },
+  "numeric_profile": {
+    "selected": "little_endian",
+    "source_behavior": "host-native BitConverter reads and unsafe native writes; no independent endian conversion",
+    "scope": "little-endian supported deployment only"
+  },
+  "normal_frame": {
+    "total_bytes": "u16 LE inclusive of 4-byte header",
+    "opcode": "u16 LE",
+    "body_start": 4
+  },
+  "identity": {
+    "wire_bytes": 8,
+    "canonical": "raw exact bytes",
+    "le_components": {
+      "UID": {
+        "offset": 0,
+        "width": 4
+      },
+      "TID": {
+        "offset": 4,
+        "width": 2
+      },
+      "SID": {
+        "offset": 6,
+        "width": 2
+      }
+    },
+    "clear_SID": false,
+    "pc_npcid_mapping": "unresolved; explicit registry required"
+  },
+  "object_schemas": [
+    {
+      "object_type": 2,
+      "name": "static",
+      "count32": 4,
+      "mask32_bytes": 1,
+      "count64": 3,
+      "mask64_bytes": 1
+    },
+    {
+      "object_type": 3,
+      "name": "effect",
+      "count32": 4,
+      "mask32_bytes": 1,
+      "count64": 3,
+      "mask64_bytes": 1
+    },
+    {
+      "object_type": 4,
+      "name": "aura",
+      "count32": 4,
+      "mask32_bytes": 1,
+      "count64": 3,
+      "mask64_bytes": 1
+    },
+    {
+      "object_type": 6,
+      "name": "pet",
+      "count32": 23,
+      "mask32_bytes": 3,
+      "count64": 24,
+      "mask64_bytes": 3
+    },
+    {
+      "object_type": 7,
+      "name": "sword",
+      "count32": 23,
+      "mask32_bytes": 3,
+      "count64": 21,
+      "mask64_bytes": 3
+    },
+    {
+      "object_type": 8,
+      "name": "marten",
+      "count32": 23,
+      "mask32_bytes": 3,
+      "count64": 21,
+      "mask64_bytes": 3
+    },
+    {
+      "object_type": 9,
+      "name": "summon",
+      "count32": 24,
+      "mask32_bytes": 3,
+      "count64": 24,
+      "mask64_bytes": 3
+    },
+    {
+      "object_type": 10,
+      "name": "creature",
+      "count32": 25,
+      "mask32_bytes": 4,
+      "count64": 24,
+      "mask64_bytes": 3
+    },
+    {
+      "object_type": 11,
+      "name": "player",
+      "count32": 38,
+      "mask32_bytes": 5,
+      "count64": 80,
+      "mask64_bytes": 10
+    },
+    {
+      "object_type": 12,
+      "name": "autoplayer",
+      "count32": 39,
+      "mask32_bytes": 5,
+      "count64": 81,
+      "mask64_bytes": 11
+    },
+    {
+      "object_type": 13,
+      "name": "hero",
+      "count32": 38,
+      "mask32_bytes": 5,
+      "count64": 80,
+      "mask64_bytes": 10
+    }
+  ],
+  "messages": [
+    {
+      "opcode": 84,
+      "hex": "0x54",
+      "body": [
+        "GUID8",
+        "fixed mask32",
+        "raw signed32 union words for ascending in-range bits"
+      ],
+      "callback": "index",
+      "post_load": [
+        "icon reset",
+        "REFRESH_PK_MODE"
+      ]
+    },
+    {
+      "opcode": 85,
+      "hex": "0x55",
+      "body": [
+        "GUID8",
+        "fixed mask64",
+        "raw signed64 union words for ascending in-range bits"
+      ],
+      "callback": "1000+index"
+    },
+    {
+      "opcode": 86,
+      "hex": "0x56",
+      "body": [
+        "GUID8",
+        "u16LE index",
+        "raw signed32 union word"
+      ],
+      "callback": null,
+      "body_bytes": 14
+    },
+    {
+      "opcode": 87,
+      "hex": "0x57",
+      "body": [
+        "GUID8",
+        "u16LE index",
+        "raw signed64 union word"
+      ],
+      "callback": null,
+      "body_bytes": 18
+    }
+  ],
+  "mask": {
+    "bit_order": "LSB0 within each byte",
+    "index_order": "ascending",
+    "count_prefix": false,
+    "padding": "source ignores high padding bits; decoder preserves; new encoder emits zero"
+  },
+  "vital_mappings": [
+    {
+      "semantic": "current_hp",
+      "gs_attr": 2,
+      "gs_slot": 1,
+      "gs_cache_offset": 176,
+      "gs_cache_bits": 32,
+      "gs_ordered_pair_types": [
+        18,
+        19
+      ],
+      "mobile_family": 64,
+      "mobile_index": 3,
+      "route": "self",
+      "status": "implemented_common_nonnegative_int32"
+    },
+    {
+      "semantic": "max_hp",
+      "gs_attr": 1,
+      "gs_slot": 2,
+      "gs_cache_offset": 196,
+      "gs_cache_bits": 32,
+      "gs_ordered_pair_types": [
+        16,
+        17
+      ],
+      "mobile_family": 64,
+      "mobile_index": 4,
+      "route": "self",
+      "status": "implemented_common_nonnegative_int32"
+    },
+    {
+      "semantic": "current_neili_to_MP",
+      "gs_attr": 15,
+      "gs_slot": 1,
+      "gs_cache_offset": 180,
+      "gs_cache_bits": 32,
+      "gs_ordered_pair_types": [
+        22,
+        23
+      ],
+      "mobile_family": 64,
+      "mobile_index": 5,
+      "route": "self",
+      "status": "proposed_new_resource_semantics_only"
+    },
+    {
+      "semantic": "max_neili_to_MaxMP",
+      "gs_attr": 14,
+      "gs_slot": 2,
+      "gs_cache_offset": 200,
+      "gs_cache_bits": 32,
+      "gs_ordered_pair_types": [
+        20,
+        21
+      ],
+      "mobile_family": 64,
+      "mobile_index": 6,
+      "route": "self",
+      "status": "proposed_new_resource_semantics_only"
+    },
+    {
+      "semantic": "current_stamina_to_AP",
+      "gs_attr": 17,
+      "gs_slot": 2,
+      "gs_cache_offset": 208,
+      "gs_cache_bits": 32,
+      "gs_ordered_pair_types": [
+        25
+      ],
+      "mobile_family": 64,
+      "mobile_index": 11,
+      "route": "self",
+      "status": "requires_correlated_full32_accepted_cache_value"
+    },
+    {
+      "semantic": "max_stamina_to_MaxAP",
+      "gs_attr": 16,
+      "gs_slot": 2,
+      "gs_cache_offset": 204,
+      "gs_cache_bits": 32,
+      "gs_ordered_pair_types": [
+        24
+      ],
+      "mobile_family": 64,
+      "mobile_index": 12,
+      "route": "self",
+      "status": "requires_correlated_full32_accepted_cache_value"
+    }
+  ],
+  "implemented_projection": {
+    "accepted": [
+      "HP",
+      "maxHP"
+    ],
+    "domain": [
+      0,
+      2147483647
+    ],
+    "packet": "85 singleton mask",
+    "unmapped_pairs": "returned separately; not silently dropped",
+    "uses_fresh_getters": false,
+    "mutates_checker": false,
+    "sends_network": false
+  },
+  "unresolved": [
+    "source32 high-bit business signedness",
+    "mobile64 values outside old32 cache domain",
+    "full32 stamina from low16 PCpair",
+    "semantics/upper16 of NPC+0x1800 raw64",
+    "slot0/3/4/5/6/9 GS unknown enums",
+    "slot7 relation keys",
+    "registry GUID identity/lifespan",
+    "observer HP ratio to absolute numbers",
+    "GS move speed units/attribute binding"
+  ],
+  "position": {
+    "attribute_index": null,
+    "mechanism": "separate Locatable position and movement packets"
+  },
+  "speed": {
+    "unit_property_family": 32,
+    "unit_property_index": 9,
+    "bit_type": "float32",
+    "hero_mechanism": "opcode 56 decimal; MoveProver.MoveSpeedReal; response required",
+    "index9_alone_satisfies_hero": false
+  },
+  "source_mechanism_invariants": [
+    "one qualified slot visit",
+    "unchanged caller read/write order",
+    "legacy helper pair capacity prior to semantic collapse",
+    "dirty second reads not snapshot",
+    "cache commit before transport",
+    "original self/AOI route andrecipient selection",
+    "same per-source checker",
+    "count clear only after normal returns",
+    "no ACK rollback",
+    "full18 cached subset not full snapshot"
+  ],
+  "verification": {
+    "python_unittest_groups": 12,
+    "all_schema_index_boundary_variants": 6090,
+    "random_sparse_dense_cases": 4000,
+    "compiled_python_mutants_killed": 12,
+    "SDK_used": false,
+    "CSharp_compiled": false,
+    "original_GS_executed": false,
+    "real_client_interoperability_tested": false
+  }
+}

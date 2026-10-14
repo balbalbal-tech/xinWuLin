@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
-  <ItemGroup><Compile Remove="MobileWorldProtocol/**/*.cs" /><Compile Remove="MobileMovementProtocol/**/*.cs" /></ItemGroup>
+  <ItemGroup><Compile Remove="MobileWorldProtocol/**/*.cs" /><Compile Remove="MobileMovementProtocol/**/*.cs" /><Compile Remove="MobileAttributeProtocol/**/*.cs" /></ItemGroup>
 </Project>

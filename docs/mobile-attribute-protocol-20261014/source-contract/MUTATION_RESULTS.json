@@ -1,0 +1,101 @@
+{
+  "mutants": [
+    {
+      "name": "guid_sid_truncation",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 8,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "name": "msb_first_mask_read",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 0,
+      "errors": 6,
+      "killed": true
+    },
+    {
+      "name": "bulk64_wrong_width",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 0,
+      "errors": 6,
+      "killed": true
+    },
+    {
+      "name": "single_callbacks_invented",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "name": "header_big_endian",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 3,
+      "errors": 1,
+      "killed": true
+    },
+    {
+      "name": "wrong64_event_namespace",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 4,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "name": "ambiguous_hp_unsigned_policy",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "name": "unknown_pair_silently_dropped",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "name": "hp_halves_swapped",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 2,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "name": "single_index_signed16",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 1,
+      "errors": 0,
+      "killed": true
+    },
+    {
+      "name": "mask_padding_consumes_values",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 0,
+      "errors": 1,
+      "killed": true
+    },
+    {
+      "name": "strict_tail_guard_removed",
+      "compiled": true,
+      "tests_run": 12,
+      "failures": 2,
+      "errors": 0,
+      "killed": true
+    }
+  ],
+  "all_killed": true
+}

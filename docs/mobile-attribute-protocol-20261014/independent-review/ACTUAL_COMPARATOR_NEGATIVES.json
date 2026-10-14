@@ -1,0 +1,45 @@
+{
+  "pass": true,
+  "rejections": [
+    {
+      "name": "empty_actual",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual case coverage is incomplete"
+    },
+    {
+      "name": "missing_actual",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual case coverage is incomplete"
+    },
+    {
+      "name": "duplicate_actual",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual IDs must be c00000 through c06556 in exact order"
+    },
+    {
+      "name": "reorder_actual",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual IDs must be c00000 through c06556 in exact order"
+    },
+    {
+      "name": "raw_value_changed",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual field mismatch for c00000"
+    },
+    {
+      "name": "wrong_signed_view",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual field mismatch for c00004"
+    },
+    {
+      "name": "lost_notifications",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual field mismatch for c00000"
+    },
+    {
+      "name": "guid_truncated",
+      "exitCode": 1,
+      "errorLastLine": "CoverageError: Actual field mismatch for c00000"
+    }
+  ]
+}

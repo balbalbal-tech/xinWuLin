@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "negative_cases": 14,
+  "all_rejected": true,
+  "results": [
+    {
+      "name": "zero_expected_sync_meta",
+      "rejected": true,
+      "reason": "Pinned fixture byte count mismatch"
+    },
+    {
+      "name": "deleted_expected_sync_meta",
+      "rejected": true,
+      "reason": "Pinned fixture byte count mismatch"
+    },
+    {
+      "name": "duplicate_expected_sync_meta",
+      "rejected": true,
+      "reason": "Pinned fixture SHA256 mismatch"
+    },
+    {
+      "name": "reordered_expected_sync_meta",
+      "rejected": true,
+      "reason": "Pinned fixture SHA256 mismatch"
+    },
+    {
+      "name": "changed_expected_sync_meta",
+      "rejected": true,
+      "reason": "Pinned fixture SHA256 mismatch"
+    },
+    {
+      "name": "zero_actual",
+      "rejected": true,
+      "reason": "Actual case coverage is incomplete"
+    },
+    {
+      "name": "deleted_actual",
+      "rejected": true,
+      "reason": "Actual case coverage is incomplete"
+    },
+    {
+      "name": "duplicate_actual",
+      "rejected": true,
+      "reason": "Actual IDs must be c00000 through c06556 in exact order"
+    },
+    {
+      "name": "reordered_actual",
+      "rejected": true,
+      "reason": "Actual IDs must be c00000 through c06556 in exact order"
+    },
+    {
+      "name": "changed_actual_value",
+      "rejected": true,
+      "reason": "Actual field mismatch for c00000"
+    },
+    {
+      "name": "changed_actual_id",
+      "rejected": true,
+      "reason": "Actual IDs must be c00000 through c06556 in exact order"
+    },
+    {
+      "name": "manifest_count_changed_only",
+      "rejected": true,
+      "reason": "Manifest case count differs from pinned coverage"
+    },
+    {
+      "name": "manifest_hash_changed_only",
+      "rejected": true,
+      "reason": "Manifest does not name the pinned source fixture"
+    },
+    {
+      "name": "manifest_bytes_changed_only",
+      "rejected": true,
+      "reason": "Manifest byte count differs from pinned source fixture"
+    }
+  ],
+  "healthy_final_actual": {
+    "status": "PASS",
+    "source_fixture_sha256": "807f644f517d03d1afdfb69bc19bdd4c23ebbb71ad3cb9fde255330e0657355c",
+    "actual_sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152",
+    "cases": 6557,
+    "ordered_ids": "c00000..c06556",
+    "coverage_hard_pinned": true,
+    "comparison": "every source fixture field, decoded raw values, signed views, callbacks, preserved mask, exact encoded body, canonical built body"
+  },
+  "protected_inputs_unchanged": true,
+  "sdk_used": false,
+  "csharp_changed": false
+}

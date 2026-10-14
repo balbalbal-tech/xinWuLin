@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "package_count": 0,
+  "assets": [
+    {
+      "path": "shared/MobileAttributeProtocol/obj/project.assets.json",
+      "package_count": 0,
+      "references": [
+        {
+          "target": "net8.0",
+          "name": "MobileWorldProtocol/1.0.0",
+          "type": "project"
+        }
+      ]
+    },
+    {
+      "path": "shared/MobileWorldProtocol/obj/project.assets.json",
+      "package_count": 0,
+      "references": []
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/obj/project.assets.json",
+      "package_count": 0,
+      "references": [
+        {
+          "target": "net8.0",
+          "name": "MobileAttributeProtocol/1.0.0",
+          "type": "project"
+        },
+        {
+          "target": "net8.0",
+          "name": "MobileWorldProtocol/1.0.0",
+          "type": "project"
+        }
+      ]
+    }
+  ],
+  "world_dependency_source_bytes_unchanged": true,
+  "shared_type_identity_runtime_checks": 5
+}

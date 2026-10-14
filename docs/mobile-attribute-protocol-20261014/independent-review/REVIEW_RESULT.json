@@ -1,0 +1,113 @@
+{
+  "pass": true,
+  "sourceFileIdentities": 9,
+  "sourceFixtures": 6557,
+  "fullFieldComparisons": [
+    {
+      "path": "/tmp/jianxia-mobile-attribute-codec-candidate-20261014/artifacts/actual-debug-final.jsonl",
+      "sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152",
+      "cases": 6557,
+      "fullObjectEquality": true
+    },
+    {
+      "path": "/tmp/jianxia-mobile-attribute-codec-candidate-20261014/artifacts/actual-release-final.jsonl",
+      "sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152",
+      "cases": 6557,
+      "fullObjectEquality": true
+    }
+  ],
+  "everySlotFiveBoundaryRawValuesAcrossAll11SchemasAnd4Opcodes": true,
+  "paddingCases": 32,
+  "knownTargetTypeOutOfBand": true,
+  "worldDependencySameBytes": [
+    {
+      "path": "Common.cs",
+      "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+      "bytes": 8421
+    },
+    {
+      "path": "MobileWorldCodec.cs",
+      "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281",
+      "bytes": 11489
+    },
+    {
+      "path": "MobileWorldProtocol.csproj",
+      "sha256": "b7df7411aece1f654075b978234c5956ed4fa6a21f82efef60806611087238cd",
+      "bytes": 260
+    },
+    {
+      "path": "NestedWorldCodec.cs",
+      "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6",
+      "bytes": 51563
+    },
+    {
+      "path": "WorldModels.cs",
+      "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04",
+      "bytes": 14978
+    }
+  ],
+  "candidatePins": [
+    {
+      "path": "shared/MobileAttributeProtocol/AttributeCodec.cs",
+      "sha256": "87b7acd2544198fabe7333526defdb00254ac451e12257f71ad0e9716296fefc"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/AttributeModels.cs",
+      "sha256": "0404fffbf651e6d6d0bb4dbdb4ba272b942cbf5991ea756ffa1cdef981425ed7"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj",
+      "sha256": "066c4c647b6f1d08287a3cc3eff126cfc07fa630abe0771924b5d81ec0cf7343"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+      "sha256": "7e32cf8b264d40dd6e6ff0f162f93526564443405b375f07eb3927a4da088f7f"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "sha256": "1bd4de0c57c87f6facbe3cfd2f4403f676a4f5106d514777965867210ad4df7f"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "sha256": "b5dd79d2599751411590cedd602447bfbe5f3aa9a7d6a6ec73dabe7da4ffc994"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "sha256": "265d28f90e547f1aa4720986b177514aa0492d3d27c235f63af1b07eab5b38a2"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/MobileAttributeProtocol.Tests.csproj",
+      "sha256": "9e7e253b82e4124ca4c56494f856fee9af32ca354ef591b32cfdf1a259a77f45"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/Program.cs",
+      "sha256": "b7d33bd1b21413f881b3aae2f283272b33346dfa52be1c82b191326d62392366"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/bin/Debug/net8.0/MobileAttributeProtocol.Tests.dll",
+      "sha256": "7fd11c4fdb8f150532b0083ea1a36c35affe3d73138d5aa85dff3fe7332c85d0"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/bin/Debug/net8.0/MobileAttributeProtocol.dll",
+      "sha256": "7e32cf8b264d40dd6e6ff0f162f93526564443405b375f07eb3927a4da088f7f"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "sha256": "1bd4de0c57c87f6facbe3cfd2f4403f676a4f5106d514777965867210ad4df7f"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/bin/Release/net8.0/MobileAttributeProtocol.Tests.dll",
+      "sha256": "4dc0d71771567275cfab8007374a328b50d6bd2d807d7b5b3b5230daa13e9ba9"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/bin/Release/net8.0/MobileAttributeProtocol.dll",
+      "sha256": "b5dd79d2599751411590cedd602447bfbe5f3aa9a7d6a6ec73dabe7da4ffc994"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "sha256": "265d28f90e547f1aa4720986b177514aa0492d3d27c235f63af1b07eab5b38a2"
+    }
+  ],
+  "sourceExpectedSha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152",
+  "scope": "No SDK or PE execution by reviewer; original source static semantics and recorded actual comparisons"
+}

@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "scope": "Mobile attribute schema84\u201387 only; no Git operation or Host/Shared.csproj edit",
+  "repo_root_overlay": true,
+  "publish_files": [
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/README.md",
+      "bytes": 2670,
+      "sha256": "9e6e3232d9dc668a9b0e5086008a1be643b2f309f5119fd47d5b533fdff0836a"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/REPO_LAYOUT_VALIDATION.json",
+      "bytes": 10996,
+      "sha256": "14b3a876472f72a030b1cb9a313d12bc71c39f956145e64358b82256f018ac67"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/REPRODUCTION.md",
+      "bytes": 2391,
+      "sha256": "bdb099bfac90d2d985c5fa0e6b4bc1106c4711b1d59aaeab20af8b946955a1a0"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/VERIFICATION_STATUS.json",
+      "bytes": 2301,
+      "sha256": "fbd57d25112f6c28fe1e07686f5e014dd470291213d24b75aea32b82d284e408"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/ACTUAL_IDENTITY.json",
+      "bytes": 388,
+      "sha256": "97348facb9d37f347d3dc7b7c4993968a0c6d640afe974a0f1780fdb1711e184"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/COVERAGE_GUARD_OPTIMIZED_RESULTS.json",
+      "bytes": 2571,
+      "sha256": "f01ea8e0e3ad6ae9698d5cc5dcaac8f9a4ba9fdd2e2bd775c534d59885a9fcbd"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/COVERAGE_GUARD_RESULTS.json",
+      "bytes": 2571,
+      "sha256": "f01ea8e0e3ad6ae9698d5cc5dcaac8f9a4ba9fdd2e2bd775c534d59885a9fcbd"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/DEPENDENCY_AUDIT.json",
+      "bytes": 955,
+      "sha256": "615735b4d2f4b02d794d1350dae13087245926361ec0d177e5d8689141012737"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/actual-debug-final.jsonl",
+      "bytes": 2573763,
+      "sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/actual-final.jsonl.gz",
+      "bytes": 286923,
+      "sha256": "e7b4b62f4d0ba02c128068500c57bf6d9a0906c6c496f3920798744190c4aa41"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/actual-release-final.jsonl",
+      "bytes": 2573763,
+      "sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/build-debug-final.log",
+      "bytes": 561,
+      "sha256": "7ae2c55baf85a4aa1ebb6ac08b94e04c60bc220e99ee75e08dce35e1e828cc8e"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/build-release-final.log",
+      "bytes": 567,
+      "sha256": "586e054fb40c651e1062da3ae6ff67f26747825a6f3d788755f8f525166c6fa6"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/compare-debug-final.json",
+      "bytes": 438,
+      "sha256": "9620cc8536dc6529129fcd6c703c7e6e9f8d2f9ca15ac8d79f52a42585f3aedc"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/compare-release-final.json",
+      "bytes": 438,
+      "sha256": "9620cc8536dc6529129fcd6c703c7e6e9f8d2f9ca15ac8d79f52a42585f3aedc"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/restore.log",
+      "bytes": 459,
+      "sha256": "23fa26eafb91481731c898a0824ddb68e4a0ee66b60bde812b74af5c1792a5a4"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/sdk-version.txt",
+      "bytes": 8,
+      "sha256": "02001ed6d93a3044be97ce543dc812ae0bd32c45046a71286cd34798bfed45ca"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/test-debug-final.log",
+      "bytes": 254,
+      "sha256": "f87175571714e23636941332160c6468c2ced26ec23bf829897830e1651b995d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/artifacts/test-release-final.log",
+      "bytes": 254,
+      "sha256": "f87175571714e23636941332160c6468c2ced26ec23bf829897830e1651b995d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/FIXTURE_SANITY.json",
+      "bytes": 239,
+      "sha256": "0bbbed0cf1ddd789df471f685e0b211a2990a4ead1029367b1921954ff157a7a"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/SOURCE_INDEX.json",
+      "bytes": 2839,
+      "sha256": "c37b82a681ab06e770718654ccb9f215c937401086e3744832806c11240b2dc9"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/SOURCE_REVIEW.md",
+      "bytes": 927,
+      "sha256": "7da3ff73534b44031f61efffe34494e92271ff573c123d0b2878d83fc734af6a"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/WORLD_DEPENDENCY_IDENTITY.json",
+      "bytes": 877,
+      "sha256": "1d06bda7f07762a9b6e7b45561a9c9f45314a255bc80d901f9a9af6ed69bf4d6"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/BitMask.cs",
+      "bytes": 1226,
+      "sha256": "f81c062eae938ba472a419c444cfd43b460e427ae9c420eb1dcdf071c7a2c545"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/GameSessionHandler.cs",
+      "bytes": 162975,
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/NetBuffer.cs",
+      "bytes": 8288,
+      "sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjGUID.cs",
+      "bytes": 1699,
+      "sha256": "0dc4165370dd777e6b5ebfdd1332558e0a6c30d865bf556b0251a02cc68aa632"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectDef.cs",
+      "bytes": 9306,
+      "sha256": "925ea6c0534ff8e9b10d3b4c6919881cd2b05dd86bfac6197c3e60d477b9ad71"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectProperty.cs",
+      "bytes": 6703,
+      "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectValue32.cs",
+      "bytes": 193,
+      "sha256": "14d1b9b2e7e823e13422604d73db9735fa8cab3aebcbcc665ebd6ab6913d56e7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectValue64.cs",
+      "bytes": 195,
+      "sha256": "0396e279b6d796efe123b8283784a349294351291368806decbb0e32f887fcf1"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/Utils.cs",
+      "bytes": 6965,
+      "sha256": "8bfddd2a05f353d7aeb0facf60e2d932a56f676a18e5d4ffd5aa802936994ad7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/fixtures/SOURCE_FIXTURE_MANIFEST.json",
+      "bytes": 656,
+      "sha256": "fee2cb35bac7f7e456e6779d26fb8f4d6bfae63a3d537bcfa829858208f9092e"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/fixtures/source-cases.jsonl",
+      "bytes": 2737656,
+      "sha256": "807f644f517d03d1afdfb69bc19bdd4c23ebbb71ad3cb9fde255330e0657355c"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/ACTUAL_COMPARATOR_NEGATIVES.json",
+      "bytes": 1213,
+      "sha256": "9df2d8bca8caf8b8f90758c78eedb3a66ac4e95b971e0af5f47907bb14873136"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/ATTRIBUTE_REVIEW.md",
+      "bytes": 5162,
+      "sha256": "1eedf07e4c936cbd697c3860168cf7e780e06d0868bf994b8eee2504883e4450"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/COVERAGE_GUARD_PINS.json",
+      "bytes": 267,
+      "sha256": "3debbf94c258e4eb94c4cd008540cefb5fc87a3bf5c0499f9bb9f7936e63c040"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/INDEPENDENT_EXPECTED.jsonl",
+      "bytes": 2573763,
+      "sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/MANIFEST.json",
+      "bytes": 1470,
+      "sha256": "aeb6e2643a9da361dda26ee7bb81aa4d8a3da36489160293dae5609c7739fd7f"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/REVIEWER_COVERAGE_GUARD.json",
+      "bytes": 2571,
+      "sha256": "f01ea8e0e3ad6ae9698d5cc5dcaac8f9a4ba9fdd2e2bd775c534d59885a9fcbd"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/REVIEWER_COVERAGE_GUARD_OPTIMIZED.json",
+      "bytes": 2571,
+      "sha256": "f01ea8e0e3ad6ae9698d5cc5dcaac8f9a4ba9fdd2e2bd775c534d59885a9fcbd"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/REVIEW_RESULT.json",
+      "bytes": 4559,
+      "sha256": "2a0ecc649de3ce09eb000eefbe705d43749728c03b0d150b59c6dda244f59764"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/review_attribute.py",
+      "bytes": 5600,
+      "sha256": "0cf70575a0d7fdff19e774b44ecdcfb1406bd4f04312e900c95f82592d3f6f25"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/independent-review/selftest_actual_comparator.py",
+      "bytes": 1345,
+      "sha256": "036deb29815cd8f7bc7d2c24cabcac6255bf37057d073aca022b1ebed90a2bd8"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/offline.NuGet.Config",
+      "bytes": 117,
+      "sha256": "964302159308872b9729e1828a1ba897f30634f7bd751cde11ea8e6fed8cfb97"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/REPRODUCTION_RESULT.json",
+      "bytes": 4300,
+      "sha256": "c0ac704f504a4150788b0b6745fed18204155c86920d1431830d0c1a63b4c026"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/build-debug.log",
+      "bytes": 576,
+      "sha256": "109c2fbbbf3932afa566abd428d64e71f3f47699be9b60df84285ffe103ec566"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/build-release.log",
+      "bytes": 582,
+      "sha256": "a09c7efe861a4f22003bb85b56bb98bb129be9b1bc78464cddc301983528d46e"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/compare-debug.json",
+      "bytes": 438,
+      "sha256": "9620cc8536dc6529129fcd6c703c7e6e9f8d2f9ca15ac8d79f52a42585f3aedc"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/compare-release.json",
+      "bytes": 438,
+      "sha256": "9620cc8536dc6529129fcd6c703c7e6e9f8d2f9ca15ac8d79f52a42585f3aedc"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/restore.log",
+      "bytes": 475,
+      "sha256": "4424cc8b7bf4f8a84cd7fbd9b66fe0cb3933ba0607c7ff93c2bc7341b4a4e9a2"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/test-debug.log",
+      "bytes": 254,
+      "sha256": "f87175571714e23636941332160c6468c2ced26ec23bf829897830e1651b995d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/repo-layout-proof/test-release.log",
+      "bytes": 254,
+      "sha256": "f87175571714e23636941332160c6468c2ced26ec23bf829897830e1651b995d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/reproduce.py",
+      "bytes": 6830,
+      "sha256": "97b925d4e6a87cc634150e6cf79874562f15af6e0403f3614434473dc8475bdb"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/ARTIFACT_MANIFEST.json",
+      "bytes": 7023,
+      "sha256": "ee8df0ec8f7cd50c9217623b172aa01a2ecbce2111a69bf258c6c470d9be923f"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/CONTRACT.json",
+      "bytes": 7792,
+      "sha256": "1fe3e97e716872ee3b58c3e2f5304856982742421325db36045bd5956f0b27fd"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/CONTRACT.md",
+      "bytes": 16937,
+      "sha256": "e6d3cf7bbc2e62867f424222f7eb7655f8007227f931191187d165978be5101d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/GOLDENS.json",
+      "bytes": 931,
+      "sha256": "a701f2864e8099196f2f4f11b790b60ab41839b292b0682ad51cae7636a17770"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/MUTATION_RESULTS.json",
+      "bytes": 1981,
+      "sha256": "45343d7ad71bd9ef6d1ce37b56073f9d6b5192f464c794dab3c09fa32b3b6321"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/README.md",
+      "bytes": 1479,
+      "sha256": "b14733280330344f2528bc3ed5424932fdf45ee09960d4e6fd940c287fd641fe"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/TEST_RESULTS.txt",
+      "bytes": 1275,
+      "sha256": "ae59ab5f531ac07ace31bf24e3445d56f566ec1948efbfdf3de58fcfef2bb718"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/VERIFICATION.json",
+      "bytes": 720,
+      "sha256": "86b7ef268ef3d312530346d870af5a2c971fb7d3d6e4957df37b8e0eddba48af"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/additional-source-index.json",
+      "bytes": 1213,
+      "sha256": "85c0257ccbd9f89fe1940969348198fdfca7eebce5521e496f058d96c0b83da9"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/docs/gs-network-property-dispatch-20261013/CONTRACT.json",
+      "bytes": 12320,
+      "sha256": "73433bfebec9cd6d4fa92ecb935a0825fe5c550a774bb5885d6c52b4d79fa1d5"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/docs/gs-network-property-dispatch-20261013/REPORT.md",
+      "bytes": 15518,
+      "sha256": "cadbbd337aa8d13cb5b675d5b72e15184f0342f0090e7a7d66128b4c30c05516"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/docs/gs-network-property-dispatch-20261013/evidence/713d2c.asm",
+      "bytes": 9159,
+      "sha256": "d9a55f7bd03b10615a2ea6b050253a2f6480c2d3b0dea8f06372e48b44a0fb71"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/docs/gs-network-property-dispatch-20261013/evidence/714138.asm",
+      "bytes": 3998,
+      "sha256": "39439c6b37b4744d7863700034f5c582b03b29676e88aeab32d12e60dad001c1"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/docs/gs-network-property-dispatch-20261013/evidence/714636.asm",
+      "bytes": 3966,
+      "sha256": "3b6dbf6caa1934cfe7b9e5a521d3bd2b3481a2499a9d2a800c8d67d7007f62d7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "bytes": 4635,
+      "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+      "bytes": 10884,
+      "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "bytes": 4756,
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "bytes": 16425,
+      "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/server/GS/Slot1AttributeCaller/Recovered_Slot1AttributeCaller.cs",
+      "bytes": 8203,
+      "sha256": "351b5727267c4a8507f007dcecf37e7086a6c79884113113c94e6f7c17045ec3"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/evidence/gs/server/GS/Slot2AttributeCaller/Recovered_Slot2AttributeCaller.cs",
+      "bytes": 8188,
+      "sha256": "2e002ffc7cb2b3ea121abf45b4634923e2cb9be1b8010f8acd5e4bbad5d8baad"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/gs-source-index.json",
+      "bytes": 2245,
+      "sha256": "650bda5e3bb74e28b03b32e58622052987ed8c39fa8a469ee27ae2982ff4782d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/mobile_attribute_codec.py",
+      "bytes": 9044,
+      "sha256": "e539fdb21692f165657ed01832c05a63372fbb756023974dd5b28a756193c501"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/BitMask.cs",
+      "bytes": 1226,
+      "sha256": "f81c062eae938ba472a419c444cfd43b460e427ae9c420eb1dcdf071c7a2c545"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/GAME_OPCODE.cs",
+      "bytes": 18728,
+      "sha256": "9d1d310a323f483bda5baad7e8e18bfc49a3d4a0326be3d9bf0d080acbf065ad"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/GameSessionHandler.cs",
+      "bytes": 162975,
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/Hero.cs",
+      "bytes": 22794,
+      "sha256": "0b3cd6f1e3bb732db664125ff1c05156648491742952707179537a78e4a022f7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/Locatable.cs",
+      "bytes": 5086,
+      "sha256": "033593894ccf0d34dd05ff18bc33381042cbb010b919ddaffa1fb7c49628e4ab"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/MoveProver.cs",
+      "bytes": 4845,
+      "sha256": "9604dcc5c41c4c345520b0938aa6b5be3559dd598d57110c606b971db509a2a2"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/NetBuffer.cs",
+      "bytes": 8288,
+      "sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/NetPacket.cs",
+      "bytes": 4024,
+      "sha256": "825320c589afd97ffd25ca48d16ade2c554439d1db48f2a09099b38a38d506c3"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/ObjGUID.cs",
+      "bytes": 1699,
+      "sha256": "0dc4165370dd777e6b5ebfdd1332558e0a6c30d865bf556b0251a02cc68aa632"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/ObjectDef.cs",
+      "bytes": 9306,
+      "sha256": "925ea6c0534ff8e9b10d3b4c6919881cd2b05dd86bfac6197c3e60d477b9ad71"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/ObjectProperty.cs",
+      "bytes": 6703,
+      "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/ObjectValue32.cs",
+      "bytes": 193,
+      "sha256": "14d1b9b2e7e823e13422604d73db9735fa8cab3aebcbcc665ebd6ab6913d56e7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/ObjectValue64.cs",
+      "bytes": 195,
+      "sha256": "0396e279b6d796efe123b8283784a349294351291368806decbb0e32f887fcf1"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/Unit.cs",
+      "bytes": 25740,
+      "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source/Utils.cs",
+      "bytes": 6965,
+      "sha256": "8bfddd2a05f353d7aeb0facf60e2d932a56f676a18e5d4ffd5aa802936994ad7"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source-anchors.json",
+      "bytes": 8483,
+      "sha256": "500915743a5d8ad85b202505037db0d06101aab290723b4a1e661aa3ed8f861c"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/source-index.json",
+      "bytes": 4715,
+      "sha256": "9b385b1e67e826fed70cc445aa604f5ea8f3a918c83aeef9233f2d4a47d1ce91"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/tests/run_mutants.py",
+      "bytes": 2541,
+      "sha256": "89c0b7c9f6ba4ffbc8606f32ac16f57fba2b110143b85bcf4fc65eb1400907d4"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/source-contract/tests/test_codec.py",
+      "bytes": 10674,
+      "sha256": "7a9e22dd3eacf968f75728be4a072b882444f2d19b744599e08bc94e10f9252d"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/tests/compare_actual.py",
+      "bytes": 3179,
+      "sha256": "cb3fb985c208e9072c13a0e80434138a2d082885bf2e6e1d740dd631ee5002ac"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/tests/prepare_source_fixtures.py",
+      "bytes": 4381,
+      "sha256": "e7ec3d45a0e45bfc093a8ceecddfdb9ae4612056b083d41af9c9c8d24f7e2893"
+    },
+    {
+      "path": "docs/mobile-attribute-protocol-20261014/tests/test_coverage_guards.py",
+      "bytes": 4539,
+      "sha256": "0dbaf8cf41354a1889145fb77f83257eda872103838bf058d7a0adeed729cbc2"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/AttributeCodec.cs",
+      "bytes": 7611,
+      "sha256": "87b7acd2544198fabe7333526defdb00254ac451e12257f71ad0e9716296fefc"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/AttributeModels.cs",
+      "bytes": 2158,
+      "sha256": "0404fffbf651e6d6d0bb4dbdb4ba272b942cbf5991ea756ffa1cdef981425ed7"
+    },
+    {
+      "path": "shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj",
+      "bytes": 478,
+      "sha256": "066c4c647b6f1d08287a3cc3eff126cfc07fa630abe0771924b5d81ec0cf7343"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/MobileAttributeProtocol.Tests.csproj",
+      "bytes": 529,
+      "sha256": "9e7e253b82e4124ca4c56494f856fee9af32ca354ef591b32cfdf1a259a77f45"
+    },
+    {
+      "path": "tests/MobileAttributeProtocol.Tests/Program.cs",
+      "bytes": 9742,
+      "sha256": "b7d33bd1b21413f881b3aae2f283272b33346dfa52be1c82b191326d62392366"
+    }
+  ],
+  "required_existing_files": [
+    {
+      "path": "shared/MobileWorldProtocol/Common.cs",
+      "bytes": 8421,
+      "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+      "bytes": 11489,
+      "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "bytes": 260,
+      "sha256": "b7df7411aece1f654075b978234c5956ed4fa6a21f82efef60806611087238cd"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+      "bytes": 51563,
+      "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/WorldModels.cs",
+      "bytes": 14978,
+      "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04"
+    }
+  ],
+  "source_provenance": {
+    "repository": "balbalbal-tech/jian2Code",
+    "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "direct_schema_source_files": 9,
+    "sources": [
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectValue32.cs",
+        "original_file": "ObjectValue32.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectValue32.cs",
+        "source_sha256": "14d1b9b2e7e823e13422604d73db9735fa8cab3aebcbcc665ebd6ab6913d56e7",
+        "git_blob_sha1": "d86fcf37e28f113549ca7bfb0d53cec16c87cbf7"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectValue64.cs",
+        "original_file": "ObjectValue64.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectValue64.cs",
+        "source_sha256": "0396e279b6d796efe123b8283784a349294351291368806decbb0e32f887fcf1",
+        "git_blob_sha1": "3d32e5d8595a97fbbaafb579aade99433486e078"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/Utils.cs",
+        "original_file": "Utils.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Utils.cs",
+        "source_sha256": "8bfddd2a05f353d7aeb0facf60e2d932a56f676a18e5d4ffd5aa802936994ad7",
+        "git_blob_sha1": "1bbfed1015e44988e5918cafce00dd77319c0610"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectProperty.cs",
+        "original_file": "ObjectProperty.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs",
+        "source_sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b",
+        "git_blob_sha1": "83f3bb9585a9e471574ed34253591c5e2b219dd8"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjGUID.cs",
+        "original_file": "ObjGUID.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjGUID.cs",
+        "source_sha256": "0dc4165370dd777e6b5ebfdd1332558e0a6c30d865bf556b0251a02cc68aa632",
+        "git_blob_sha1": "3150d479a48ba5a404d9743eab320d8aa5f2e3ba"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/ObjectDef.cs",
+        "original_file": "ObjectDef.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectDef.cs",
+        "source_sha256": "925ea6c0534ff8e9b10d3b4c6919881cd2b05dd86bfac6197c3e60d477b9ad71",
+        "git_blob_sha1": "30aa1477ee086f13586a2968f07ce690d91d02c4"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/BitMask.cs",
+        "original_file": "BitMask.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs",
+        "source_sha256": "f81c062eae938ba472a419c444cfd43b460e427ae9c420eb1dcdf071c7a2c545",
+        "git_blob_sha1": "a8c5d562a0a2423a28f39028bc28310724fecb84"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/GameSessionHandler.cs",
+        "original_file": "GameSessionHandler.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs",
+        "source_sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+        "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+      },
+      {
+        "published_snapshot": "docs/mobile-attribute-protocol-20261014/evidence/mobile-source/NetBuffer.cs",
+        "original_file": "NetBuffer.cs",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs",
+        "source_sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297",
+        "git_blob_sha1": "5066d1481a217826712b850f7ca2def92b40352d"
+      }
+    ],
+    "full_semantic_contract_sources": "docs/mobile-attribute-protocol-20261014/source-contract/source-index.json"
+  },
+  "support_groups": {
+    "source_contract": "docs/mobile-attribute-protocol-20261014/source-contract/",
+    "schema_source_proof": "docs/mobile-attribute-protocol-20261014/evidence/",
+    "frozen_fixture": "docs/mobile-attribute-protocol-20261014/fixtures/",
+    "source_test_tools": "docs/mobile-attribute-protocol-20261014/tests/",
+    "actual_and_coverage_proof": "docs/mobile-attribute-protocol-20261014/artifacts/",
+    "independent_review": "docs/mobile-attribute-protocol-20261014/independent-review/"
+  },
+  "build_project": "tests/MobileAttributeProtocol.Tests/MobileAttributeProtocol.Tests.csproj",
+  "runtime_project_reference_chain": [
+    "tests/MobileAttributeProtocol.Tests/MobileAttributeProtocol.Tests.csproj",
+    "shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj",
+    "shared/MobileWorldProtocol/MobileWorldProtocol.csproj"
+  ],
+  "reproduce": "docs/mobile-attribute-protocol-20261014/reproduce.py",
+  "manifest_self_excluded": true,
+  "file_count": 104,
+  "total_bytes": 11509081,
+  "existing_dependency_count": 5,
+  "no_bin_obj": true,
+  "sdkGate": {
+    "status": "PASS",
+    "layout": "published repository paths",
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "cases_per_configuration": 6557,
+    "guard_and_type_checks_per_configuration": 121,
+    "warnings": 0,
+    "errors": 0,
+    "packages": 0,
+    "receipt": "docs/mobile-attribute-protocol-20261014/REPO_LAYOUT_VALIDATION.json",
+    "receipt_sha256": "14b3a876472f72a030b1cb9a313d12bc71c39f956145e64358b82256f018ac67",
+    "tested_manifest_sha256": "f12f86653d8ad479e1e97bc8ceac94706e55027873ebb4292310f962ed5d25a0",
+    "tested_code_and_wrapper_unchanged": true
+  }
+}

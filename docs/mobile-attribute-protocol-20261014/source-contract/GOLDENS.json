@@ -1,0 +1,44 @@
+[
+  {
+    "name": "bulk32_speed_one",
+    "object_type": 11,
+    "opcode": 84,
+    "frame_hex": "15005400443322110b00cdab00020000000000803f",
+    "callbacks": [
+      9
+    ]
+  },
+  {
+    "name": "bulk64_hp_max_min",
+    "object_type": 11,
+    "opcode": 85,
+    "frame_hex": "26005500443322110b00cdab18000000000000000000ffffffffffffffff0000000000000080",
+    "callbacks": [
+      1003,
+      1004
+    ]
+  },
+  {
+    "name": "single32_min",
+    "object_type": 11,
+    "opcode": 86,
+    "frame_hex": "12005600443322110b00cdab250000000080",
+    "callbacks": []
+  },
+  {
+    "name": "single64_minus1",
+    "object_type": 11,
+    "opcode": 87,
+    "frame_hex": "16005700443322110b00cdab4f00ffffffffffffffff",
+    "callbacks": []
+  },
+  {
+    "name": "hp_common_positive",
+    "object_type": 11,
+    "opcode": 85,
+    "frame_hex": "1e005500443322110b00cdab080000000000000000000200010000000000",
+    "callbacks": [
+      1003
+    ]
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "file": "GameSessionHandler.cs",
+    "start_line": 978,
+    "end_line": 1010,
+    "claim": "GUID read; existing-object lookup;84 extra actions;85\u201387 loaders",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L978-L1010",
+    "excerpt_sha256_lf": "103bef0be0f54cde8664c08b277e93a4ee327c77a32b83c4a007db641c90a527"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "start_line": 4441,
+    "end_line": 4444,
+    "claim": "84\u201387 handler registration",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L4441-L4444",
+    "excerpt_sha256_lf": "9b0ed932bf8fb10be01db1c1f081521b6b5758824af6172377ec7d47a76e2cfc"
+  },
+  {
+    "file": "ObjectProperty.cs",
+    "start_line": 34,
+    "end_line": 93,
+    "claim": "concrete property counts and arrays",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L34-L93",
+    "excerpt_sha256_lf": "f6059b254491234984c12f1bc245c186cd7ea9ad53c4cdcf377b4ed68d9608d5"
+  },
+  {
+    "file": "ObjectProperty.cs",
+    "start_line": 156,
+    "end_line": 198,
+    "claim": "create/full arrays;mask andsingle reading;callback differences",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L156-L198",
+    "excerpt_sha256_lf": "41ba283c0dbd7bdddf3ad59ac0c32868c8b61bcdbfb650cef4bf1d8bee999007"
+  },
+  {
+    "file": "ObjectProperty.cs",
+    "start_line": 200,
+    "end_line": 237,
+    "claim": "signed integer andfloat/double views",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L200-L237",
+    "excerpt_sha256_lf": "1a382f782ef3e6e58e337e404031b21494407f2aa5743b9803a5c39ec349690c"
+  },
+  {
+    "file": "ObjectValue32.cs",
+    "start_line": 1,
+    "end_line": 11,
+    "claim": "int32/float32 explicit union",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectValue32.cs#L1-L11",
+    "excerpt_sha256_lf": "37b47ad4ba60ff55a3a7c67e5daa81f0e5ca1d6b8b3b8591e21a0e2758230cea"
+  },
+  {
+    "file": "ObjectValue64.cs",
+    "start_line": 1,
+    "end_line": 11,
+    "claim": "int64/double64 explicit union",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectValue64.cs#L1-L11",
+    "excerpt_sha256_lf": "88fd563a413bba3420a27ab7a797d43837413560e03830e73eed5f709b3c1409"
+  },
+  {
+    "file": "BitMask.cs",
+    "start_line": 11,
+    "end_line": 25,
+    "claim": "fixed byte mask loading",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L11-L25",
+    "excerpt_sha256_lf": "ba169933f023162ea9803a479f759f971c889c8a21a4d4000639bc702d81b6fb"
+  },
+  {
+    "file": "BitMask.cs",
+    "start_line": 46,
+    "end_line": 80,
+    "claim": "ascending scan;ceil count;LSB bit addressing",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L46-L80",
+    "excerpt_sha256_lf": "2323b6e1920142df9db171211d2e209aa8dd99455b9160ef9f6fbe4fc509cc05"
+  },
+  {
+    "file": "Utils.cs",
+    "start_line": 43,
+    "end_line": 46,
+    "claim": "BIT_ISSET bitmask definition",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Utils.cs#L43-L46",
+    "excerpt_sha256_lf": "9ed2055fcd23fae2531914aba8a09730f71270882e9f40de884c345e2fa136b0"
+  },
+  {
+    "file": "ObjGUID.cs",
+    "start_line": 3,
+    "end_line": 17,
+    "claim": "GUID8 explicit union offsets",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjGUID.cs#L3-L17",
+    "excerpt_sha256_lf": "5d2b1e210c4601d4d3786bd26d269c3b52aa04124984272b32c23f14350e4394"
+  },
+  {
+    "file": "ObjGUID.cs",
+    "start_line": 76,
+    "end_line": 80,
+    "claim": "separate SID-clearing helper, not called by update handlers",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjGUID.cs#L76-L80",
+    "excerpt_sha256_lf": "0ed1f500dbcefacc74390795aa15e8a8f17f0abbe7e456206a6c2db0183fd284"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "start_line": 205,
+    "end_line": 252,
+    "claim": "native BitConverter widths andsignedness",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L205-L252",
+    "excerpt_sha256_lf": "364c82a4a285c04c71983de586575e48e3ebcfecbd29b5713e3d89f44c8003e3"
+  },
+  {
+    "file": "NetBuffer.cs",
+    "start_line": 282,
+    "end_line": 286,
+    "claim": "ObjGUID read throughulong",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L282-L286",
+    "excerpt_sha256_lf": "2f375a95f89c3ebd6ed2f876bdb9f59f81d5caa752f9d51011e9f72122b05a04"
+  },
+  {
+    "file": "NetPacket.cs",
+    "start_line": 60,
+    "end_line": 94,
+    "claim": "normal frame size/opcode envelope",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetPacket.cs#L60-L94",
+    "excerpt_sha256_lf": "14c3660eca46481909200ab812af79c77a22050dbd0dc686bfffcee796b5aadb"
+  },
+  {
+    "file": "ObjectDef.cs",
+    "start_line": 71,
+    "end_line": 92,
+    "claim": "32-bit unit enum indices",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectDef.cs#L71-L92",
+    "excerpt_sha256_lf": "d06d55e475a676ac1533e4e80b89a63bab68d7996758b2047b6479dc5aa3f83c"
+  },
+  {
+    "file": "ObjectDef.cs",
+    "start_line": 185,
+    "end_line": 203,
+    "claim": "64-bit unit enum indices",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectDef.cs#L185-L203",
+    "excerpt_sha256_lf": "2e2b5caaceeb2ad1abd960d98ed36102be4a3fef1adb892849eadb9e5621a993"
+  },
+  {
+    "file": "Unit.cs",
+    "start_line": 49,
+    "end_line": 63,
+    "claim": "HP/maxHP/MP/maxMP/AP/maxAP/Level getters",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L49-L63",
+    "excerpt_sha256_lf": "f4782fe124b835e519196b16a3abb5540d61ec55dfc926481b4c8ddbc44ee766"
+  },
+  {
+    "file": "Unit.cs",
+    "start_line": 880,
+    "end_line": 893,
+    "claim": "float speed getters",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L880-L893",
+    "excerpt_sha256_lf": "f058ad99e78fa10299b368cc2841d414ed8dd7a2493d55769bf10f5c82aada5d"
+  },
+  {
+    "file": "Hero.cs",
+    "start_line": 576,
+    "end_line": 579,
+    "claim": "Hero speed override",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L576-L579",
+    "excerpt_sha256_lf": "41e2844de6bcca014727957fc39c817910c6cfeb8888bbac54c671eb6b9e4d1c"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "start_line": 3427,
+    "end_line": 3435,
+    "claim": "Hero speed packet handler56 contents andresponse",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L3427-L3435",
+    "excerpt_sha256_lf": "91b5b7f7f8c1767386f76d549d3bb7452e5326bd26c1fb30a3ddae78c87c3ed2"
+  },
+  {
+    "file": "GameSessionHandler.cs",
+    "start_line": 4417,
+    "end_line": 4417,
+    "claim": "handler56 registration",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L4417-L4417",
+    "excerpt_sha256_lf": "ca2acc33954703e06490e6a634179b141ae0228249fa9a1f0d625b5608f42d0c"
+  },
+  {
+    "file": "MoveProver.cs",
+    "start_line": 40,
+    "end_line": 49,
+    "claim": "speed instance and real speed withflush",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/MoveProver.cs#L40-L49",
+    "excerpt_sha256_lf": "43778593a602b42268a50ca962f35079060ccd02a4a4856477361e1b905d4f14"
+  },
+  {
+    "file": "Locatable.cs",
+    "start_line": 54,
+    "end_line": 83,
+    "claim": "create position independent ofproperty arrays",
+    "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Locatable.cs#L54-L83",
+    "excerpt_sha256_lf": "54841272d8dc28ed0c4c1b73208621dd24546dc8dc0e4ef5e224dd2211fa1642"
+  }
+]

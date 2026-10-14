@@ -1,0 +1,20 @@
+{
+  "status": "PASS_isolated_python_contract",
+  "time_utc": "2026-10-14T02:06:18.706701+00:00",
+  "test_command": "PYTHONDONTWRITEBYTECODE=1 python3 tests/test_codec.py",
+  "unittest_groups": 12,
+  "schema_index_boundary_variants": 6090,
+  "deterministic_random_cases": 4000,
+  "compiled_python_semantic_mutants": 12,
+  "killed": 12,
+  "exact_mobile_sources": 15,
+  "GS_evidence_copies": 12,
+  "GS_original_binary_rehashed_in_this_slice": false,
+  "GS_execution": false,
+  "SDK_used": false,
+  "CSharp_compilation": false,
+  "real_client_interop": false,
+  "runtime_wiring": false,
+  "complete_GS_mobile_semantic_translation": false,
+  "delivered": "84–87 raw bytecodec and safe partialHP/maxHP semanticprojection"
+}

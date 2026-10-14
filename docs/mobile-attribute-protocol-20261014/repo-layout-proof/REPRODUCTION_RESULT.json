@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "sdk_version": "8.0.425",
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "comparisons": [
+    {
+      "status": "PASS",
+      "source_fixture_sha256": "807f644f517d03d1afdfb69bc19bdd4c23ebbb71ad3cb9fde255330e0657355c",
+      "actual_sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152",
+      "cases": 6557,
+      "ordered_ids": "c00000..c06556",
+      "coverage_hard_pinned": true,
+      "comparison": "every source fixture field, decoded raw values, signed views, callbacks, preserved mask, exact encoded body, canonical built body"
+    },
+    {
+      "status": "PASS",
+      "source_fixture_sha256": "807f644f517d03d1afdfb69bc19bdd4c23ebbb71ad3cb9fde255330e0657355c",
+      "actual_sha256": "e88045a32e838878269f979512aa66000b3439622fc66897c79268011698b152",
+      "cases": 6557,
+      "ordered_ids": "c00000..c06556",
+      "coverage_hard_pinned": true,
+      "comparison": "every source fixture field, decoded raw values, signed views, callbacks, preserved mask, exact encoded body, canonical built body"
+    }
+  ],
+  "package_count": 0,
+  "assets": [
+    "shared/MobileAttributeProtocol/obj/project.assets.json",
+    "shared/MobileWorldProtocol/obj/project.assets.json",
+    "tests/MobileAttributeProtocol.Tests/obj/project.assets.json"
+  ],
+  "repository_inputs_unchanged": true,
+  "commands": [
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "--version"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "restore",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/build-tree/tests/MobileAttributeProtocol.Tests/MobileAttributeProtocol.Tests.csproj",
+      "--configfile",
+      "/tmp/jianxia-current-runtime-20261014/docs/mobile-attribute-protocol-20261014/offline.NuGet.Config",
+      "--disable-parallel"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "build",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/build-tree/tests/MobileAttributeProtocol.Tests/MobileAttributeProtocol.Tests.csproj",
+      "-c",
+      "Debug",
+      "--no-restore",
+      "-m:1",
+      "-p:BuildInParallel=false",
+      "--disable-build-servers",
+      "-p:UseSharedCompilation=false",
+      "-p:CheckForOverflowUnderflow=true",
+      "-nodeReuse:false"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/build-tree/tests/MobileAttributeProtocol.Tests/bin/Debug/net8.0/MobileAttributeProtocol.Tests.dll",
+      "/tmp/jianxia-current-runtime-20261014/docs/mobile-attribute-protocol-20261014/fixtures/source-cases.jsonl",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/actual-debug.jsonl"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/tmp/jianxia-current-runtime-20261014/docs/mobile-attribute-protocol-20261014/tests/compare_actual.py",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/actual-debug.jsonl"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "build",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/build-tree/tests/MobileAttributeProtocol.Tests/MobileAttributeProtocol.Tests.csproj",
+      "-c",
+      "Release",
+      "--no-restore",
+      "-m:1",
+      "-p:BuildInParallel=false",
+      "--disable-build-servers",
+      "-p:UseSharedCompilation=false",
+      "-p:CheckForOverflowUnderflow=true",
+      "-nodeReuse:false"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/build-tree/tests/MobileAttributeProtocol.Tests/bin/Release/net8.0/MobileAttributeProtocol.Tests.dll",
+      "/tmp/jianxia-current-runtime-20261014/docs/mobile-attribute-protocol-20261014/fixtures/source-cases.jsonl",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/actual-release.jsonl"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/tmp/jianxia-current-runtime-20261014/docs/mobile-attribute-protocol-20261014/tests/compare_actual.py",
+      "/tmp/jianxia-overlay-attribute-sdk-gate-20261014/actual-release.jsonl"
+    ]
+  ],
+  "original_GS_executed": false,
+  "scope": "Three isolated protocol/test projects only"
+}
