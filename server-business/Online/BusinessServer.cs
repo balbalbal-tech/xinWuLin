@@ -705,43 +705,53 @@ public sealed partial class BusinessServer:IAsyncDisposable
         }
         internal async Task WriteLoop(CancellationToken ct)
         {
-            await foreach(var frame in _out.Reader.ReadAllAsync(ct))
+            try
             {
-                try
+                await foreach(var frame in _out.Reader.ReadAllAsync(ct))
                 {
-                    await beforeWrite(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
-                    if(Volatile.Read(ref _recoveryMode)!=0&&!frame.RecoverySafe||TravelTerminal&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
-                    await afterCheck(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
-                    ValueTask write;
-                    lock(_sendGate)
+                    try
                     {
-                        // The optimistic check above is NOT the send authority.
-                        // Starting the write and entering recovery share this gate;
-                        // once started, bytes are in flight and cannot be recalled.
-                        if(_recoveryMode!=0&&!frame.RecoverySafe||_travelTerminal!=0&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
-                        Ticket? ticket=null;
-                        if(frame.ActorBound)
+                        await beforeWrite(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
+                        if(Volatile.Read(ref _recoveryMode)!=0&&!frame.RecoverySafe||TravelTerminal&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
+                        await afterCheck(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.Bytes.AsSpan(2)),ct);
+                        ValueTask write;
+                        lock(_sendGate)
                         {
-                            var authority=_quest283SendAuthority;
-                            if(!ReferenceEquals(frame.SelectionStamp,_quest283SelectionStamp)||frame.ExactTicket is null||
-                                authority is null||!ReferenceEquals(authority.SelectionStamp,frame.SelectionStamp)||
-                                !ReferenceEquals(authority.Ticket,frame.ExactTicket))continue;
-                            ticket=frame.ExactTicket;
+                            // The optimistic check above is NOT the send authority.
+                            // Starting the write and entering recovery share this gate;
+                            // once started, bytes are in flight and cannot be recalled.
+                            if(_recoveryMode!=0&&!frame.RecoverySafe||_travelTerminal!=0&&!frame.TravelSafe&&!frame.RecoverySafe)continue;
+                            Ticket? ticket=null;
+                            if(frame.ActorBound)
+                            {
+                                var authority=_quest283SendAuthority;
+                                if(!ReferenceEquals(frame.SelectionStamp,_quest283SelectionStamp)||frame.ExactTicket is null||
+                                    authority is null||!ReferenceEquals(authority.SelectionStamp,frame.SelectionStamp)||
+                                    !ReferenceEquals(authority.Ticket,frame.ExactTicket))continue;
+                                ticket=frame.ExactTicket;
+                            }
+                            if(!frame.ActorBound)write=Stream.WriteAsync(frame.Bytes,ct);
+                            else lock(ticket!.PublicationGate)
+                            {
+                                // No Store/dictionary/host lock is touched here.
+                                // Revocation and the exact write start serialize on
+                                // the shared ticket, including other resumed peers.
+                                if(ticket.Revoked||utcNow()>=ticket.Expires)
+                                { _travelTerminal=1;Close();continue; }
+                                write=Stream.WriteAsync(frame.Bytes,ct);
+                            }
                         }
-                        if(!frame.ActorBound)write=Stream.WriteAsync(frame.Bytes,ct);
-                        else lock(ticket!.PublicationGate)
-                        {
-                            // No Store/dictionary/host lock is touched here.
-                            // Revocation and the exact write start serialize on
-                            // the shared ticket, including other resumed peers.
-                            if(ticket.Revoked||utcNow()>=ticket.Expires)
-                            { _travelTerminal=1;Close();continue; }
-                            write=Stream.WriteAsync(frame.Bytes,ct);
-                        }
+                        await write;
                     }
-                    await write;
+                    finally{Interlocked.Add(ref _queuedBytes,-frame.Bytes.Length);}
                 }
-                finally{Interlocked.Add(ref _queuedBytes,-frame.Bytes.Length);}
+            }
+            finally
+            {
+                // A retired writer must retire its reader/socket too. Run otherwise
+                // observes writer failure only after its independent read loop ends.
+                // Signal the existing idempotent close loop; preserve the original fault.
+                Close();
             }
         }
         // A capacity failure can be detected under the service mutex. Signal only;
