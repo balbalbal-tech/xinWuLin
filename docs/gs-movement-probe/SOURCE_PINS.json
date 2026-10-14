@@ -1,0 +1,45 @@
+{
+  "sourceElf": {
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "verification": "Read and hashed ELF and exact file offsets, no execution/emulation/loading"
+  },
+  "functions": [
+    {
+      "start": "0x6da1f2",
+      "endExclusive": "0x6da482",
+      "boundarySource": "EH-frame FDE, recovered function catalog",
+      "fileOffset": "0x2da1f2",
+      "bytes": 656,
+      "sha256": "fab160c4508e01b873503cd66b24ee20004a10551451685d423a4a6fc644bf5e",
+      "asmSha256": "622c32d5718efb9061099e72e2f757c009b63cc75d3dd33ed525f61f5df9fbd8",
+      "asmBytesMatchElf": true,
+      "directCalls": [
+        {
+          "site": "0x6da448",
+          "target": "0x6cf854"
+        }
+      ],
+      "symbolCaution": "objdump nearest dynsym label is not a recovered name for this function"
+    },
+    {
+      "start": "0x6cf854",
+      "endExclusive": "0x6cf9a7",
+      "boundarySource": "EH-frame FDE, recovered function catalog",
+      "fileOffset": "0x2cf854",
+      "bytes": 339,
+      "sha256": "ebba08c1ee7ff23e31a4936af516d0dba1b65f8f60b1eb25f2e255d4b5a55520",
+      "asmSha256": "78e3b1172dc4d90a60b6e92ab0dbd60fd75578e6bfadc46e8fa16dc934f3b3c2",
+      "asmBytesMatchElf": true,
+      "directCalls": [],
+      "symbolCaution": "objdump nearest dynsym label is not a recovered name for this function"
+    }
+  ],
+  "reusedSource": {
+    "path": "server/GS/RegionGrid/Recovered_RegionGrid.cs",
+    "sha256": "296082e02369a5e62aded81323bb5f5053a6d6de665877cd953edc22d7ec8d5d",
+    "method": "Jianxia2.Server.GS.Maps.Recovered_RegionGrid.EvaluateStaticBarrier",
+    "baseline": "main 27cd15ba"
+  },
+  "newBoundary": "Finite managed pure query. No live adapter or occupancy producer."
+}

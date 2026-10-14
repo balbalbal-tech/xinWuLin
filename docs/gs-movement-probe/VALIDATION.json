@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "dateUtc": "2026-10-14T05:00:19Z",
+  "sdk": "8.0.425",
+  "builds": {
+    "module-debug": {
+      "result": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "logSha256": "1cc1a6fd00e157e995da2a0637fda987a839a6d38597ddfaba119a30bcc1ebcc",
+      "logPath": "docs/gs-movement-probe/build-logs/module-debug.log"
+    },
+    "module-release": {
+      "result": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "logSha256": "32582ad3d4d6a120ff5fd1c1c9b6dc2bfd258532cd9ce2d936347e1810a7e096",
+      "logPath": "docs/gs-movement-probe/build-logs/module-release.log"
+    },
+    "tests-debug": {
+      "result": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "logSha256": "a8be6fffafe961ea510dcdac508fd0ea709d55456fb413da42c45e04313a2e10",
+      "logPath": "docs/gs-movement-probe/build-logs/tests-debug.log"
+    },
+    "tests-release": {
+      "result": "PASS",
+      "warnings": 0,
+      "errors": 0,
+      "logSha256": "8b6e4c61436d5b80e361a2b9834556f4dab6c57bce8d9fe47cc46aecb0823b31",
+      "logPath": "docs/gs-movement-probe/build-logs/tests-release.log"
+    }
+  },
+  "fixtures": {
+    "cases": 97,
+    "sha256": "ad767c6508320bdc583a0220993ce3bdcc4df8aa5c67bd6d67c418cf30ae5316",
+    "independentExpectationsUnchanged": true
+  },
+  "debug": {
+    "sourcePins": "verified",
+    "exactCases": 97,
+    "fixtureSha256": "ad767c6508320bdc583a0220993ce3bdcc4df8aa5c67bd6d67c418cf30ae5316",
+    "candidateResults": "PASS",
+    "tamperNegativesRejected": [
+      "missing-case",
+      "duplicate-case",
+      "unknown-case",
+      "extra-field",
+      "missing-field",
+      "extra-root-field",
+      "wrong-source-code",
+      "samecell-four-retained",
+      "commit-normalizer-boundary",
+      "unknown-is-source255",
+      "wrong-shape-equality",
+      "eager-second-overlay",
+      "reversed-overlay-order",
+      "wrong-diagonal-region",
+      "wrong-layout-index",
+      "source-site-forgery",
+      "bool-is-int",
+      "fixture-byte-change",
+      "fixture-appended-field",
+      "duplicate-json-key"
+    ]
+  },
+  "release": {
+    "sourcePins": "verified",
+    "exactCases": 97,
+    "fixtureSha256": "ad767c6508320bdc583a0220993ce3bdcc4df8aa5c67bd6d67c418cf30ae5316",
+    "candidateResults": "PASS",
+    "tamperNegativesRejected": [
+      "missing-case",
+      "duplicate-case",
+      "unknown-case",
+      "extra-field",
+      "missing-field",
+      "extra-root-field",
+      "wrong-source-code",
+      "samecell-four-retained",
+      "commit-normalizer-boundary",
+      "unknown-is-source255",
+      "wrong-shape-equality",
+      "eager-second-overlay",
+      "reversed-overlay-order",
+      "wrong-diagonal-region",
+      "wrong-layout-index",
+      "source-site-forgery",
+      "bool-is-int",
+      "fixture-byte-change",
+      "fixture-appended-field",
+      "duplicate-json-key"
+    ]
+  },
+  "actualOutputsIdentical": true,
+  "actualResultsSha256": "045381aa7e68c9894227001da48926aa6516ac4dd5457ddc58d6ca575842e5af",
+  "dependencyFiles": [
+    {
+      "path": "server/GS/RegionGrid/Recovered_RegionGrid.cs",
+      "sha256": "296082e02369a5e62aded81323bb5f5053a6d6de665877cd953edc22d7ec8d5d"
+    },
+    {
+      "path": "server/GS/RegionGrid/Recovered.GsRegionGrid.csproj",
+      "sha256": "8655190a8d83deb1f6b91e1c25fb237192f282cefa0fc03497addcaa2093dbdf"
+    },
+    {
+      "path": "server/GS/Maps/Recovered_MapInputs.cs",
+      "sha256": "7a363e94d27cc5b384e61749487f29b44240b36edceed2abb815466e69b580fc"
+    },
+    {
+      "path": "server/GS/Maps/Recovered.GsMaps.csproj",
+      "sha256": "2d671c7f0bf7f199ec2d831d570c346084e47cbff674cc064bbdd96b7e7486dc"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+      "sha256": "aaf4eec6b0d41dcbf3f16d26751611cd68a5575d5e60abf68acfcea4a2ac3bca"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_ByteContract.cs",
+      "sha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered.GsConfiguration.csproj",
+      "sha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d"
+    },
+    {
+      "path": "server/GS/Configuration/KIniFile.cs",
+      "sha256": "315fb9102882884cc07c9714a2174a770b85b31456758ca24e73f8c68f03955f"
+    },
+    {
+      "path": "server/GS/Configuration/KTabFile.cs",
+      "sha256": "78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2"
+    }
+  ],
+  "notes": [
+    "The published tests/GsMovementProbe/NuGet.Config clears all packageSources; SDK restore needs no public feed.",
+    "Only reconstructed managed C# was executed; original GS evidence was read-only.",
+    "No changes to existing RegionGrid or frozen Godot publication.",
+    "No live networking, occupancy initialization or terrain adapter added."
+  ],
+  "actualResultsPath": "docs/gs-movement-probe/actual-results.json",
+  "historicalCommands": [
+    "dotnet build tests/GsMovementProbe/GsMovementProbe.Tests.csproj -c Debug --configfile NuGet.Config --disable-build-servers -m:1 -p:BuildInParallel=false -p:UseSharedCompilation=false",
+    "dotnet tests/GsMovementProbe/bin/Debug/net8.0/GsMovementProbe.Tests.dll tests/GsMovementProbe/source-fixtures.json actual-results-debug.json",
+    "python3 tests/GsMovementProbe/verify_source_oracle.py --results actual-results-debug.json --self-test",
+    "Repeat build/run/oracle with Release configuration; build may use --no-restore after Debug restore."
+  ],
+  "historicalCommandContext": "These commands ran in an isolated validation checkout using its root NuGet.Config with all packageSources cleared. Historical verifier defaulted to the available full source ELF and evidence; revised release verifier uses packaged evidence by default and optional --elf for the stronger check. No C# or fixture expectations changed.",
+  "commands": [
+    "dotnet build tests/GsMovementProbe/GsMovementProbe.Tests.csproj -c Debug --configfile tests/GsMovementProbe/NuGet.Config --disable-build-servers -m:1 -p:BuildInParallel=false -p:UseSharedCompilation=false",
+    "dotnet tests/GsMovementProbe/bin/Debug/net8.0/GsMovementProbe.Tests.dll tests/GsMovementProbe/source-fixtures.json actual-results-debug.json",
+    "python3 tests/GsMovementProbe/verify_source_oracle.py --results actual-results-debug.json --self-test",
+    "dotnet build tests/GsMovementProbe/GsMovementProbe.Tests.csproj -c Release --no-restore --disable-build-servers -m:1 -p:BuildInParallel=false -p:UseSharedCompilation=false",
+    "dotnet tests/GsMovementProbe/bin/Release/net8.0/GsMovementProbe.Tests.dll tests/GsMovementProbe/source-fixtures.json actual-results-release.json",
+    "python3 tests/GsMovementProbe/verify_source_oracle.py --results actual-results-release.json --self-test",
+    "python3 tests/GsMovementProbe/verify_source_oracle.py --results docs/gs-movement-probe/actual-results.json --self-test"
+  ],
+  "testedSourceFiles": [
+    {
+      "path": "server/GS/MovementProbe/GsFoundation.MovementProbe.csproj",
+      "sha256": "78d83829285d372663bd8f5e05fafc796633f0c2c02655f4df3779ef657bdfc8"
+    },
+    {
+      "path": "server/GS/MovementProbe/MovementProbeContracts.cs",
+      "sha256": "56e4151589d829e6eeffe198eba0a258e7f44ef3e4ae849700e591f6123699ac"
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_DynamicBarrier.cs",
+      "sha256": "80c15dad5f4ce7a89a4ca167cee7783606bb4b35618d11f0940e687173f49856"
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_MovementProbe.cs",
+      "sha256": "da48963dda201d5fb4e03d374eb9af14f21b36c66ba9d915f608c5814d83c1b0"
+    },
+    {
+      "path": "tests/GsMovementProbe/GsMovementProbe.Tests.csproj",
+      "sha256": "fb4e17a152338ab3305d2794a516e25640bfbb00e228506b537457df984def43"
+    },
+    {
+      "path": "tests/GsMovementProbe/Program.cs",
+      "sha256": "d2ffac796f11d55e6df9ae2d5d44cb23a13be2d0203d4002859c246f961e09a2"
+    },
+    {
+      "path": "tests/GsMovementProbe/build_source_fixtures.py",
+      "sha256": "119156d237114fa0797e4ea595ea7a5c1e2b0d5e1fe3d363866dfe3053a21e64"
+    },
+    {
+      "path": "tests/GsMovementProbe/source-fixtures.json",
+      "sha256": "ad767c6508320bdc583a0220993ce3bdcc4df8aa5c67bd6d67c418cf30ae5316"
+    },
+    {
+      "path": "tests/GsMovementProbe/verify_source_oracle.py",
+      "sha256": "ead6aee623e9f1adf83f521d22488d42cd5c1cd1c011ed586a3b90e92fa8c503"
+    }
+  ],
+  "releaseVerifier": {
+    "path": "tests/GsMovementProbe/verify_source_oracle.py",
+    "sha256": "1eb4e0b81b629c0c5d11bd20227c90446365fffc176ba0f9186818ea58ee7b4c",
+    "change": "Evidence defaults made repository-relative; full ELF verification optional. Same frozen97 cases and acceptance rules.",
+    "storedResultsRevalidated": "PASS97 cases plus20 tamper negatives in packaged evidence mode."
+  }
+}
