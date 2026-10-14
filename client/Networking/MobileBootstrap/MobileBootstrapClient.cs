@@ -9,7 +9,7 @@ using LegacyPacket = Jianxia2.Shared.Packet;
 
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
-public enum MobileBootstrapPhase { Disconnected, Connected, Authenticated, Selecting, Loading, AwaitingEnter, InMap, Leaving, Failed }
+public enum MobileBootstrapPhase { Disconnected, Connected, Authenticated, Selecting, Loading, AwaitingEnter, InMap, AwaitingLoad, Leaving, Failed }
 
 /// <summary>Already decoded and correlated by the facade. Never replay through a legacy Packet handler.</summary>
 public sealed record MobileControlReply(ushort Opcode, ushort RequestOpcode, Versioned Value)
@@ -70,6 +70,11 @@ public sealed class MobileBootstrapClient : IDisposable
     private readonly Func<long> _milliseconds;
     private uint _selectingCharacter;
     private bool _selectionAccepted;
+    private sealed record SelectedWorldOwner(Guid Facade, long Connection, long Authentication, ObjGuid Hero);
+    private SelectedWorldOwner? _worldOwner;
+    public MobileMotionPresentation? TransitionMotion { get; private set; }
+    private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
+        owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
     public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false)
     { if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
@@ -259,11 +264,23 @@ public sealed class MobileBootstrapClient : IDisposable
                 return; // Never consume a JSON pending request or acknowledge1400.
             case 44:
                 var load = MobileWorldCodec.DecodeLoadMap(packet);
-                if (Phase != MobileBootstrapPhase.Selecting || !_selectionAccepted || load.HeroGuid.TypeId != 11 ||
-                    load.HeroGuid.Uid != _selectingCharacter || load.InstanceGuid.MapId != 25)
+                bool initialLoad = Phase == MobileBootstrapPhase.Selecting && _selectionAccepted;
+                bool transition = Phase is MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad;
+                if ((!initialLoad && !transition) || load.HeroGuid != ObjGuid.Create(_selectingCharacter, 11) ||
+                    _selectingCharacter == 0 || load.InstanceGuid.MapId != 25 ||
+                    transition && (!WorldOwnerCurrent || load.HeroGuid != _worldOwner!.Hero))
                     throw new InvalidDataException("mobile_load_owner_or_phase");
-                if (RequireGodotPresentation)
-                    Presentation = new(MobileBootstrapPresentation.ProjectMap(InstanceId, ConnectionGeneration, ScopeEpoch, load, _selectingCharacter), false, null, EmptyNpcs());
+                // NEW bounded support: only serial transitions in the existing resource domain.
+                // A repeated44 while Loading/AwaitingEnter fails above. Empty45 has no wire epoch.
+                if (transition && load.InstanceGuid != EnteredMap?.InstanceGuid)
+                    throw new InvalidDataException("mobile_transition_instance_unsupported");
+                var projected = RequireGodotPresentation
+                    ? MobileBootstrapPresentation.ProjectMap(InstanceId, ConnectionGeneration, ScopeEpoch + 1, load, _selectingCharacter)
+                    : null;
+                RetireMapScope(); // Every44, including identical instance/position, owns a fresh local view.
+                _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
+                if (projected is not null)
+                    Presentation = new(projected, false, null, EmptyNpcs());
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
@@ -346,7 +363,8 @@ public sealed class MobileBootstrapClient : IDisposable
                     throw new InvalidDataException("mobile_stop_before_hero_or_optin");
                 OnePath.ApplyStop(MobileWorldCodec.DecodeStopNotification(packet)); return;
             case 83:
-                if (Phase != MobileBootstrapPhase.InMap) throw new InvalidDataException("mobile_remove_outside_map");
+                if (Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_remove_outside_map");
                 var removed = MobileWorldCodec.DecodeRemoveObject(packet);
                 if (_objects.Remove(removed))
                 {
@@ -358,9 +376,13 @@ public sealed class MobileBootstrapClient : IDisposable
                 return;
             case 43:
                 var leave = MobileWorldCodec.DecodeLeaveMap(packet);
-                if (EnteredMap is null || leave.HeroGuid != HeroGuid || leave.InstanceGuid != EnteredMap.InstanceGuid)
+                if (Phase != MobileBootstrapPhase.InMap || !WorldOwnerCurrent || EnteredMap is null || leave.HeroGuid != _worldOwner!.Hero || leave.InstanceGuid != EnteredMap.InstanceGuid)
                     throw new InvalidDataException("mobile_leave_scope");
-                RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Authenticated; return;
+                // Original43 leaves the world and stops Hero movement;44 clears entities.
+                TransitionMotion = RepeatedPath is { } moving
+                    ? new(moving.Motion.Position, moving.Motion.Direction, false)
+                    : OnePath?.Motion is { } one ? one with { Moving = false } : null;
+                RetireMovement(); Phase = MobileBootstrapPhase.AwaitingLoad; return;
             default: throw new InvalidDataException("mobile_profile_forbids_world_opcode");
         }
     }
@@ -435,13 +457,22 @@ public sealed class MobileBootstrapClient : IDisposable
         Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
         while (Connection.Notices.TryDequeue(out _)) { }
     }
-    private void RetireScope()
+    private void RetireMovement()
     {
-        HeroAttributes?.Retire(); HeroAttributes = null;
         OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementInitialized = false;
         _movementScope.Cancel(); _movementScope.Dispose(); _movementScope = new();
+    }
+    private void RetireMapScope()
+    {
+        HeroAttributes?.Retire(); HeroAttributes = null;
+        RetireMovement(); TransitionMotion = null;
         ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();
-        Presentation = MobileBootstrapSnapshot.Empty; _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
+        Presentation = MobileBootstrapSnapshot.Empty;
+    }
+    private void RetireScope()
+    {
+        RetireMapScope(); _worldOwner = null;
+        _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
     private void Fail(string reason)
     { Failure = reason; NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
@@ -463,7 +494,7 @@ public sealed class MobileBootstrapClient : IDisposable
         AdventureOp.Create => Phase == MobileBootstrapPhase.Authenticated && value is AdventureCreateRequest { AppearanceId: 1011, Gender: "male" },
         Op.CharacterSelect => Phase == MobileBootstrapPhase.Authenticated && value is CharacterSelectRequest { CharacterId: > 0 },
         Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
-            MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap,
+            MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad,
         Op.Logout => value is EmptyRequest,
         _ => false
     };

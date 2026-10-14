@@ -1,0 +1,410 @@
+using Godot;
+using Jianxia2.Client.Networking.MobileBootstrap;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared;
+
+namespace Jianxia2.Client.Business;
+
+internal enum BusinessWorldProfile { Legacy, MobileDecompressedBootstrapV1 }
+
+public partial class BusinessMain
+{
+    internal const string MobileWorldProfileFlag = "mobile-decompressed-bootstrap-v1";
+    internal BusinessWorldProfile? WorldProfileOverride { get; init; }
+    private BusinessWorldProfile _worldProfile;
+    private bool _worldProfileConfigured, _worldProfileRejected, _mobileExiting, _mobileConnecting;
+    private bool _mobileOnePathEnabled;
+    private bool _mobileRepeatedEnabled;
+    private bool _mobileOwnerHpFixtureEnabled;
+    private MobileRepeatedPathState? _mobileRepeatedNavigationOwner;
+    private long _mobileMotionTime;
+    private MobileOnePathState? _mobileNavigationOwner;
+    private bool MobileBootstrapEnabled => _worldProfileConfigured && _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1;
+    private bool LegacyGameplayEnabled => _worldProfileConfigured && !_worldProfileRejected && _worldProfile == BusinessWorldProfile.Legacy;
+    private MobileBootstrapClient? _mobile;
+    // These tokens express UI intent only. Network correlation belongs solely to the facade.
+    private string? _mobileAuthIntent, _mobileSelectIntent, _mobileListIntent, _mobileCatalogIntent,
+        _mobileCreateIntent, _mobileLeaveIntent, _mobileLogoutIntent;
+    private uint _mobileSelectingCharacter;
+    private string _mobileAccount = "";
+    private AdventureCreationCatalog? _mobileCatalog;
+    private MobileCreationIntent? _mobileCreation;
+    private MobileMapPresentation? _mobileShownMap;
+    private long _mobileLoadStarted;
+    private sealed record MobileCreationIntent(string Account, string Name, string Policy, int PolicyVersion, string Id);
+    // NEW UI timeout, not source GS timing. NPC receipt is deliberately excluded.
+    private const long MobileLoadTimeoutMilliseconds = 120_000;
+
+    internal static BusinessWorldProfile ParseWorldProfile(string[] args, BusinessWorldProfile? explicitProfile = null)
+    {
+        BusinessWorldProfile? parsed = null;
+        for (int i = 0; i < args.Length; i++)
+        {
+            if (!args[i].StartsWith("--business-world-profile", StringComparison.Ordinal)) continue;
+            if (args[i] != "--business-world-profile" || parsed is not null || ++i >= args.Length)
+                throw new InvalidDataException("business_world_profile_flag_invalid");
+            parsed = args[i] switch
+            {
+                "legacy" => BusinessWorldProfile.Legacy,
+                MobileWorldProfileFlag => BusinessWorldProfile.MobileDecompressedBootstrapV1,
+                _ => throw new InvalidDataException("business_world_profile_unknown")
+            };
+        }
+        if (explicitProfile is not null && parsed is not null && explicitProfile != parsed)
+            throw new InvalidDataException("business_world_profile_conflict");
+        return parsed ?? explicitProfile ?? BusinessWorldProfile.Legacy;
+    }
+
+    private bool ConfigureWorldProfile(string[] args)
+    {
+        try
+        {
+            _worldProfile = ParseWorldProfile(args, WorldProfileOverride);
+            _mobileRepeatedEnabled = args.Contains("--mobile-repeated-v1", StringComparer.Ordinal);
+            if (_mobileRepeatedEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-repeated-v1") != 1 || args.Contains("--mobile-one-path-v1")))
+                throw new InvalidDataException("mobile_repeated_profile_conflict");
+            _mobileOnePathEnabled = args.Contains("--mobile-one-path-v1", StringComparer.Ordinal);
+            if (_mobileOnePathEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-one-path-v1") != 1))
+                throw new InvalidDataException("mobile_one_path_profile_invalid");
+            _mobileOwnerHpFixtureEnabled = args.Contains("--mobile-owner-hp-fixture-v1", StringComparer.Ordinal);
+            if (_mobileOwnerHpFixtureEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 ||
+                _mobileOnePathEnabled || _mobileRepeatedEnabled || args.Count(a => a == "--mobile-owner-hp-fixture-v1") != 1))
+                throw new InvalidDataException("mobile_owner_hp_profile_conflict");
+            if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
+            var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
+            if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
+                !int.TryParse(args[ports[0].index + 1], out _port) || _port is < 1 or > 65535))
+                throw new InvalidDataException("business_port_flag_invalid");
+            _worldProfileConfigured = true;
+            return true;
+        }
+        catch (InvalidDataException error)
+        {
+            _worldProfileRejected = true;
+            _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true }; AddChild(_ui);
+            _ui.ShowBusinessLogin("启动参数无效，未连接服务器：" + error.Message);
+            return false;
+        }
+    }
+
+    private void InitializeMobileBootstrap()
+    {
+        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled, MobileRepeatedUiEnabled = _mobileRepeatedEnabled, MobileOwnerHpFixtureEnabled = _mobileOwnerHpFixtureEnabled }; AddChild(_ui);
+        _adventure = new(); AddChild(_adventure);
+        _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
+        _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
+        _ui.AdventureCreateRequested += MobileCreateCharacter;
+        _ui.AdventureCreationCancelled += MobileCancelCreation;
+        _ui.AdventureLeaveRequested += LeaveCharacter;
+        _adventure.MobileGeometryLoaded += MobileGeometryLoaded;
+        _adventure.Changed += MobilePresentationChanged;
+        _ui.ShowBusinessLogin(_mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
+    }
+
+    private void MobileRetireConnection()
+    {
+        var retired = _mobile; _mobile = null;
+        _connectionGeneration++; _authenticationGeneration++;
+        // Retire protocol ownership before hiding or cancelling the renderer.
+        retired?.Dispose(); _connection = null!;
+        _adventure?.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
+        _mobileAuthIntent = _mobileSelectIntent = _mobileListIntent = _mobileCatalogIntent =
+            _mobileCreateIntent = _mobileLeaveIntent = _mobileLogoutIntent = null;
+        _mobileSelectingCharacter = _selected = 0;
+        _authPending = _authenticated = _leaving = _logoutPending = _mobileConnecting = false;
+        _mobileCatalog = null; _ui?.ResetAdventureCreation(); _ui?.ResetBusinessUi();
+    }
+
+    private async void MobileAuthenticate(string user, string password, bool register)
+    {
+        if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
+        MobileRetireConnection(); _authPending = _mobileConnecting = true;
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled);
+        _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
+        long generation = _connectionGeneration;
+        _ui.ClearBusinessPassword();
+        bool connected = await owner.ConnectAsync("127.0.0.1", _port);
+        if (_mobileExiting || !ReferenceEquals(owner, _mobile) || generation != _connectionGeneration) return;
+        _mobileConnecting = false;
+        if (!connected) { MobileConnectionLost("无法连接本机移动包引导服务器"); return; }
+        _mobileAuthIntent = MobileSend(register ? Op.AuthRegister : Op.AuthLogin,
+            new AuthRequest { Username = user, Password = password });
+    }
+
+    private string? MobileSend(ushort opcode, Versioned request)
+    {
+        if (_mobileExiting || _mobile is not { } owner) return null;
+        try { return owner.SendControl(opcode, request); }
+        catch (InvalidOperationException) { MobileConnectionLost("移动包引导请求未能发送，请重新登录"); return null; }
+    }
+
+    private void MobileOnRequest(ushort opcode, object request)
+    {
+        if (!_authenticated || _leaving || _logoutPending || _mobile is not { Phase: MobileBootstrapPhase.Authenticated }) return;
+        if (opcode == Op.CharacterSelect && request is CharacterSelectRequest selection && selection.CharacterId != 0 &&
+            _mobileSelectIntent is null && _mobileCreateIntent is null)
+        {
+            _mobileSelectingCharacter = selection.CharacterId;
+            _mobileListIntent = _mobileCatalogIntent = null; _mobileCatalog = null; _ui.ResetAdventureCreation();
+            _mobileSelectIntent = MobileSend(opcode, selection);
+            _ui.SetBusinessBusy(_mobileSelectIntent is not null);
+        }
+        else if (opcode == Op.CharacterList && request is EmptyRequest) MobileRequestList();
+        // Every other legacy/UI request is outside this static capability set.
+    }
+
+    private void MobileRequestList()
+    {
+        if (_authenticated && !_leaving && !_logoutPending && _mobileListIntent is null &&
+            _mobile is { Phase: MobileBootstrapPhase.Authenticated })
+            _mobileListIntent = MobileSend(Op.CharacterList, new EmptyRequest());
+    }
+    private void MobileRequestCatalog()
+    {
+        if (_authenticated && !_leaving && !_logoutPending && _mobileCatalogIntent is null && _mobileCreateIntent is null &&
+            _mobile is { Phase: MobileBootstrapPhase.Authenticated })
+        { _mobileCatalogIntent = MobileSend(AdventureOp.CreationCatalogRequest, new EmptyRequest()); _ui.SetAdventureCreationBusy(_mobileCatalogIntent is not null); }
+    }
+
+    private void MobileCreateCharacter(string name, uint appearance, string gender)
+    {
+        name = name.Trim();
+        if (!_authenticated || _leaving || _logoutPending || _mobileCreateIntent is not null ||
+            _mobile is not { Phase: MobileBootstrapPhase.Authenticated } || _mobileCatalog is not { Enabled: true, CanCreate: true } catalog ||
+            appearance != 1011 || gender != "male" || name.Length is < 2 or > 16 ||
+            catalog.Choices.Count(c => c.AppearanceId == 1011 && c.Gender == "male") != 1) return;
+        var choice = catalog.Choices.Single(c => c.AppearanceId == 1011 && c.Gender == "male");
+        var policy = AdventureEnvelope.ChoicePolicy(catalog, choice);
+        if (_mobileCreation is not { } prior || prior.Account != _mobileAccount || prior.Name != name ||
+            prior.Policy != policy.Id || prior.PolicyVersion != policy.Version)
+            _mobileCreation = new(_mobileAccount, name, policy.Id, policy.Version, Guid.NewGuid().ToString("N"));
+        var intent = _mobileCreation;
+        _mobileCreateIntent = MobileSend(AdventureOp.Create, new AdventureCreateRequest {
+            CreationId = intent.Id, Name = name, AppearanceId = 1011, Gender = "male",
+            PolicyId = intent.Policy, PolicyVersion = intent.PolicyVersion });
+        _ui.SetAdventureCreationBusy(_mobileCreateIntent is not null);
+    }
+
+    private void MobileCancelCreation()
+    {
+        // Cancellation retires UI intent only. An accepted server create survives;
+        // the new list request observes authoritative state after that request.
+        _mobileCreateIntent = _mobileCatalogIntent = null; _mobileCatalog = null;
+        _ui.ResetAdventureCreation(); MobileRequestList();
+    }
+
+    private void MobileLeaveCharacter()
+    {
+        if (!_authenticated || _leaving || _logoutPending || _mobile is not { } owner ||
+            owner.Phase is not (MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)) return;
+        _leaving = true;
+        _mobileLeaveIntent = MobileSend(Op.CharacterLeave, new EmptyRequest()); // retires facade scope first
+        if (_mobileLeaveIntent is null) return;
+        _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
+        _mobileSelectIntent = null; _mobileSelectingCharacter = _selected = 0;
+        _ui.SetBusinessBusy(true); _ui.SetStatus("正在返回角色列表…");
+    }
+
+    private void MobileLogout()
+    {
+        if (_logoutPending) return;
+        if (!_authenticated || _mobile is null) { MobileConnectionLost("已取消登录"); return; }
+        _logoutPending = true;
+        _mobileLogoutIntent = MobileSend(Op.Logout, new EmptyRequest()); // retires facade scope first
+        if (_mobileLogoutIntent is null) return;
+        _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0;
+        _mobileSelectIntent = _mobileListIntent = _mobileCatalogIntent = _mobileCreateIntent = _mobileLeaveIntent = null;
+        _selected = _mobileSelectingCharacter = 0;
+        _ui.ResetBusinessUi(); _ui.ShowBusinessLogin("正在退出登录…");
+    }
+    private void MobileConnectionLost(string message)
+    {
+        MobileRetireConnection();
+        if (!_mobileExiting) _ui.ShowBusinessLogin(message);
+    }
+
+    private void ProcessMobileBootstrap(double delta)
+    {
+        try { ProcessMobileBootstrapCore(delta); }
+        catch (Exception error)
+        {
+            _mobile?.FailPresentation("mobile_ui_presentation_failure");
+            GD.PushError("MOBILE_UI_FAILED kind=" + error.GetType().Name);
+            MobileRetireConnection();
+            try { _ui.ShowBusinessLogin("移动包界面或资源载入失败，连接已关闭"); }
+            catch (Exception loginError) { GD.PushError("MOBILE_LOGIN_UI_FAILED kind=" + loginError.GetType().Name); }
+        }
+    }
+    private void ProcessMobileBootstrapCore(double delta)
+    {
+        if (_mobile is not { } owner || _mobileExiting || _mobileConnecting) return;
+        owner.Pump(); // Sole receive queue and keepalive driver, including asset loading.
+        if (!ReferenceEquals(owner, _mobile)) return;
+        if (owner.Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
+        { MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
+        while (ReferenceEquals(owner, _mobile) && owner.ControlReplies.TryDequeue(out var reply)) MobileHandleControl(reply);
+        if (!ReferenceEquals(owner, _mobile)) return;
+        long now = System.Environment.TickCount64;
+        if (owner.OnePath is { } motion)
+        {
+            if (!ReferenceEquals(_mobileNavigationOwner, motion))
+            {
+                motion.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath("res://assets/maps/10025_quanzhou/navigation.json.gz")));
+                _mobileNavigationOwner = motion; _mobileMotionTime = now;
+            }
+            motion.Advance(Math.Max(0, now - _mobileMotionTime) / 1000d);
+        }
+        if (owner.RepeatedPath is { } repeated)
+        {
+            if (!ReferenceEquals(_mobileRepeatedNavigationOwner, repeated))
+            {
+                repeated.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath("res://assets/maps/10025_quanzhou/navigation.json.gz")));
+                _mobileRepeatedNavigationOwner = repeated; _mobileMotionTime = now;
+            }
+            owner.AdvanceRepeated(delta);
+        }
+        _mobileMotionTime = now;
+        var snapshot = owner.Presentation;
+        if (snapshot.Map is { } map)
+        {
+            if (_mobileShownMap != map)
+            {
+                _mobileShownMap = map; _mobileLoadStarted = System.Environment.TickCount64;
+                _ui.ShowMobileBootstrapWorld(map);
+            }
+            _adventure.ApplyMobileBootstrap(snapshot);
+            _adventure.ApplyMobileMotion(owner.TransitionMotion ?? (owner.RepeatedPath is { } rp ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion));
+            _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, _adventure.MobileNpcStatus, owner.ClockPresentation);
+            if (!_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
+            { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
+        }
+        else if (_mobileShownMap is not null && owner.Phase != MobileBootstrapPhase.AwaitingLoad)
+        {
+            _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0; _selected = 0;
+            if (!_leaving && !_logoutPending) MobileRequestList();
+        }
+    }
+
+    private void MobileHandleControl(MobileControlReply reply)
+    {
+        // Values are already decoded, envelope-validated and correlated by the facade.
+        // No call to Handle/HandleAction/Json and no secondary network pending map.
+        if (!MobileControlShapeValid(reply.Value))
+        { _mobile?.FailPresentation("mobile_ui_control_shape_invalid"); MobileConnectionLost("服务器控制结果无效，请重新登录核对状态"); return; }
+        switch (reply.Value)
+        {
+            case AuthResult auth when auth.RequestId == _mobileAuthIntent:
+                _mobileAuthIntent = null; _authPending = false;
+                if (!auth.Success) { _ui.SetStatus(BoundedMobileReason(auth.Error), true); return; }
+                _authenticated = true; _mobileAccount = auth.Username;
+                _ui.BeginAdventureAccount(); _ui.ShowCharacters(auth.Characters, _mobileAccount); MobileRequestCatalog(); return;
+            case CharacterListResult list when list.RequestId == _mobileListIntent && _mobile is { Phase: MobileBootstrapPhase.Authenticated }:
+                _mobileListIntent = null;
+                if (!list.Success) { _ui.SetStatus(BoundedMobileReason(list.Error), true); return; }
+                _ui.ResetBusinessUi(); _ui.ShowCharacters(list.Characters, _mobileAccount); MobileRequestCatalog(); return;
+            case AdventureCreationCatalog catalog when catalog.RequestId == _mobileCatalogIntent && _mobile is { Phase: MobileBootstrapPhase.Authenticated }:
+                _mobileCatalogIntent = null;
+                if (catalog.Choices is null || catalog.Choices.Count > 1 || catalog.Choices.Any(c => c is null || c.AppearanceId != 1011 || c.Gender != "male") ||
+                    catalog.Enabled && catalog.CanCreate && catalog.Choices.Count != 1)
+                { _mobile?.FailPresentation("mobile_ui_creation_catalog_unsupported"); MobileConnectionLost("服务器创建目录不符合静态引导协议"); return; }
+                _mobileCatalog = catalog; _ui.SetAdventureCreationCatalog(catalog); return;
+            case AdventureCreateResult created when created.RequestId == _mobileCreateIntent && _mobile is { Phase: MobileBootstrapPhase.Authenticated }:
+                _mobileCreateIntent = null; _ui.SetAdventureCreationBusy(false);
+                if (!created.Accepted) { _ui.SetStatus("创建未完成：" + BoundedMobileReason(created.Code), true); return; }
+                if (!created.Saved || created.CharacterId == 0 || created.Characters is null || !created.Characters.Any(c => c.Id == created.CharacterId))
+                { _mobile?.FailPresentation("mobile_ui_create_result_invalid"); MobileConnectionLost("服务器创建结果无效，请重新登录核对角色列表"); return; }
+                _mobileCreation = null; _ui.ShowCharacters(created.Characters, _mobileAccount);
+                _ui.SelectAdventureCreatedCharacter(created.CharacterId); MobileRequestCatalog(); return;
+            case ActionResult action:
+                MobileHandleAction(action); return;
+        }
+    }
+
+    private static bool MobileCharactersValid(IReadOnlyList<CharacterSummary>? characters) =>
+        characters is not null && characters.Count <= 4 && characters.All(c => c is not null && c.Id != 0 && !c.Archived &&
+            c.Name is { Length: > 0 and <= 64 } && !c.Name.Any(char.IsControl) && c.Level is >= 1 and <= 10000 &&
+            c.Gender is "male" or "female" && c.Archetype is { Length: <= 64 }) &&
+        characters.Select(c => c.Id).Distinct().Count() == characters.Count;
+    private static bool MobileControlShapeValid(Versioned value) => value switch
+    {
+        AuthResult a => a.Username is { Length: <= 64 } && (!a.Success || a.Username.Length > 0) && a.Error is { Length: <= 1024 } && MobileCharactersValid(a.Characters),
+        CharacterListResult l => l.Error is { Length: <= 1024 } && MobileCharactersValid(l.Characters),
+        AdventureCreationCatalog c => MobileCatalogValid(c),
+        AdventureCreateResult c => c.Code is { Length: <= 1024 } && MobileCharactersValid(c.Characters),
+        ActionResult a => a.Error is { Length: <= 1024 },
+        _ => false
+    };
+
+    private static bool MobileCatalogValid(AdventureCreationCatalog c) =>
+        c.Code is { Length: <= 1024 } && c.Choices is not null && c.MaximumCharacters == 4 && c.OwnedCharacters is >= 0 and <= 4 &&
+        (!c.CanCreate || c.Enabled && c.OwnedCharacters < c.MaximumCharacters) &&
+        (c.Enabled ? c.PolicyId == AdventureEnvelope.CreationPolicy && c.PolicyVersion == 1 &&
+            c.PolicySha256 is { Length: 64 } && c.PolicySha256.All(x => char.IsAsciiHexDigit(x) && !char.IsAsciiLetterUpper(x)) &&
+            c.Choices.Count == 1 && c.Choices[0] is { AppearanceId: 1011, Gender: "male" } && AdventureEnvelope.ChoiceValid(c.Choices[0]) :
+            !c.CanCreate && c.PolicyId == "" && c.PolicyVersion == 0 && c.PolicySha256 == "" && c.Choices.Count == 0);
+
+    private void MobileHandleAction(ActionResult action)
+    {
+        if (action.RequestOpcode == Op.CharacterSelect && action.RequestId == _mobileSelectIntent)
+        {
+            _mobileSelectIntent = null; _ui.SetBusinessBusy(false);
+            if (action.Success) _selected = _mobileSelectingCharacter;
+            else { _mobileSelectingCharacter = 0; _ui.SetStatus("选择角色未完成：" + BoundedMobileReason(action.Error), true); MobileRequestCatalog(); }
+        }
+        else if (action.RequestOpcode == Op.CharacterLeave && action.RequestId == _mobileLeaveIntent)
+        {
+            _mobileLeaveIntent = null;
+            if (!action.Success) { MobileConnectionLost("退出角色未获确认，请重新登录核对状态"); return; }
+            _leaving = false; _ui.SetBusinessBusy(false); MobileRequestList();
+        }
+        else if (action.RequestOpcode == Op.Logout && action.RequestId == _mobileLogoutIntent)
+        { MobileConnectionLost(action.Success ? "已退出登录" : "退出登录未获确认，连接已关闭"); }
+        else if (action.RequestId == _mobileCreateIntent || action.RequestId == _mobileCatalogIntent)
+        {
+            if (action.RequestId == _mobileCreateIntent) _mobileCreateIntent = null;
+            if (action.RequestId == _mobileCatalogIntent) _mobileCatalogIntent = null;
+            _ui.SetAdventureCreationBusy(false); _ui.SetStatus("创建入口暂不可用：" + BoundedMobileReason(action.Error), true);
+        }
+        else if (action.RequestId == _mobileListIntent)
+        { _mobileListIntent = null; _ui.SetStatus("角色列表未取得：" + BoundedMobileReason(action.Error), true); }
+        else if (action.RequestId == _mobileAuthIntent)
+        { _mobileAuthIntent = null; _authPending = false; _ui.SetStatus("认证未完成：" + BoundedMobileReason(action.Error), true); }
+    }
+
+    private void MobileGeometryLoaded(MobileBootstrapViewBinding binding)
+    {
+        if (_mobileExiting || _leaving || _logoutPending || _mobile is not { } owner ||
+            owner.InstanceId != binding.FacadeId || owner.ConnectionGeneration != binding.ConnectionGeneration ||
+            owner.ScopeEpoch != binding.ScopeEpoch || owner.Presentation.Map is not { } map ||
+            map.HeroGuid != binding.HeroGuid || map.InstanceGuid != binding.InstanceGuid ||
+            _adventure.MobileBinding != binding || !_adventure.MobileReadyFor(binding)) return;
+        owner.CompleteMapLoad(binding.ScopeEpoch); // Idempotent; empty45 on this exact owner only.
+    }
+    private void MobilePresentationChanged(string phase, string message)
+    {
+        if (!MobileBootstrapEnabled || _mobile is null || _mobileExiting) return;
+        if (phase == "failed")
+        { _mobile.FailPresentation("mobile_ui_asset_failure"); MobileConnectionLost("原场景资源加载失败，请修复资源后重试"); return; }
+        if (_ui.Page == "adventure") _ui.SetMobileBootstrapNotice(message);
+    }
+    private void MobileUnhandledInput(InputEvent e)
+    {
+        if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
+        {
+            if (_mobile?.Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)
+                MobileLeaveCharacter();
+            else if (_ui.ModalOpen) _ui.CloseModal();
+            GetViewport().SetInputAsHandled();
+        }
+        if ((!_mobileOnePathEnabled && !_mobileRepeatedEnabled) || _ui.ModalOpen || _mobile?.Phase != MobileBootstrapPhase.InMap || !_adventure.HeroReady) return;
+        if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } click &&
+            _adventure.TryMobileDestination(click.Position, out var destination))
+        {
+            if (_mobileRepeatedEnabled ? _mobile.RequestRepeatedPath(new(destination.X, 0, destination.Z)) : _mobile.RequestOnePath(new(destination.X, 0, destination.Z))) GetViewport().SetInputAsHandled();
+        }
+        else if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Space } && (_mobileRepeatedEnabled ? _mobile.RequestRepeatedStop() : _mobile.RequestOnePathStop()))
+            GetViewport().SetInputAsHandled();
+    }
+    private static string BoundedMobileReason(string? reason) => string.IsNullOrEmpty(reason) ? "连接中断" :
+        new string(reason.Where(c => !char.IsControl(c)).Take(160).ToArray());
+}

@@ -196,7 +196,7 @@ public partial class BusinessMain
     private void MobileLeaveCharacter()
     {
         if (!_authenticated || _leaving || _logoutPending || _mobile is not { } owner ||
-            owner.Phase is not (MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap)) return;
+            owner.Phase is not (MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)) return;
         _leaving = true;
         _mobileLeaveIntent = MobileSend(Op.CharacterLeave, new EmptyRequest()); // retires facade scope first
         if (_mobileLeaveIntent is null) return;
@@ -273,12 +273,12 @@ public partial class BusinessMain
                 _ui.ShowMobileBootstrapWorld(map);
             }
             _adventure.ApplyMobileBootstrap(snapshot);
-            _adventure.ApplyMobileMotion(owner.RepeatedPath is { } rp ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion);
+            _adventure.ApplyMobileMotion(owner.TransitionMotion ?? (owner.RepeatedPath is { } rp ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion));
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, _adventure.MobileNpcStatus, owner.ClockPresentation);
-            if (!_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
+            if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }
-        else if (_mobileShownMap is not null)
+        else if (_mobileShownMap is not null && owner.Phase != MobileBootstrapPhase.AwaitingLoad)
         {
             _adventure.Clear(false); _mobileShownMap = null; _mobileLoadStarted = 0; _selected = 0;
             if (!_leaving && !_logoutPending) MobileRequestList();
@@ -391,7 +391,7 @@ public partial class BusinessMain
     {
         if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
-            if (_mobile?.Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap)
+            if (_mobile?.Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)
                 MobileLeaveCharacter();
             else if (_ui.ModalOpen) _ui.CloseModal();
             GetViewport().SetInputAsHandled();
