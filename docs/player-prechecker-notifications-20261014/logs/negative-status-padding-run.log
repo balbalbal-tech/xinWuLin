@@ -1,0 +1,94 @@
+PASS notify exact packed six byte raw payload
+PASS notify subtype truncates all upper bits
+PASS notify raw32 representative bit patterns
+PASS notify ignores unused this without reads
+PASS notify first sender zero is normal single probe skip
+PASS notify fresh second global and sender are invocation identity
+PASS notify first nonzero second zero still invokes boundary
+PASS notify unknown first sender never becomes observed zero
+PASS notify unknown second global target stops before invoke
+PASS notify sender exception propagates without retry
+PASS notify captured link and value do not reread Player or time
+PASS notify checked global address overflow is explicit failure
+FAIL status exact packed thirteen byte raw fields: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_21(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 29
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS status reads fields before probes and final link after second sender
+PASS status first zero still reads all payload and skips final link
+PASS status unknown payload fails before even zero sender probe
+PASS status negative recipient is not filtered
+FAIL status raw fields retain all bit patterns: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_26(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 34
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS status fresh second sender from different global
+PASS status fresh final recipient follows second capture
+PASS status second zero still reads recipient then invokes zero
+PASS status second zero missing recipient fails before Invoke
+FAIL status packet remains captured despite sender callback mutation: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_31(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 39
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+FAIL status no implicit Player null guard: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_32(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 40
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS status unused this is not validated or dereferenced
+PASS status unknown first sender does not skip
+PASS status sender exception is unchanged and never retried
+PASS status checked Player address overflow precedes memory
+PASS mandatory memory and sender references reject null
+PASS thin composition exposes exact shared memory object
+PASS real daily caller sends32 before latch clear and counter
+PASS real daily caller first sender zero still commits following prefix
+PASS real daily sender failure preserves latch and counter
+PASS real daily sender second zero is not caller success
+PASS daily caller negative second link is captured into send
+PASS daily caller still reads function GOT even though body ignores this
+PASS real periodic32 uses captured raw24 unchanged
+PASS periodic32 zero first sender still continues genuine queue
+PASS periodic32 sender failure stops queue before unlink
+PASS remaining timed business calls retain saved T and order
+PASS remaining business exception still stops at reached boundary
+PASS remaining level business call stays mandatory
+PASS date trio stays separate before real status builder
+PASS date exception cannot be replaced by notification success
+FAIL date status reads actual fields after setter callbacks: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_53(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 61
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+FAIL date reset does not fabricate zero status fields: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_54(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 62
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS date denied setter still reaches real status builder
+FAIL final status captures direct field even if setter rejected: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_56(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 64
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+FAIL final status uses direct captured field despite task callback rewrite: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_57(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 65
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+FAIL date and final cadence produce two independently sampled packets: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_58(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 66
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS date first sender skip still allows later periodic status send
+PASS final status sender failure preserves preceding task and direct store
+PASS date status failure preserves date/reset but prevents final increment
+PASS task50 sends precede real status8d using same mandatory sender
+PASS task50 sender failure prevents following status8d
+PASS actual full Lifetime retains checker continuation
+PASS actual full Lifetime sender exception cannot reach checker
+PASS actual Lifetime queue flag10 still completes WorkA then exits
+PASS actual counter1 still retires after real status prefix
+PASS first sender zero is not missing sender provider
+PASS notify each raw32 byte lane exhausts256 values
+FAIL status raw32 bits preserve independent three field layout: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_70(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 78
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS thin composition rejects missing business date and lifetime providers
+RESULT 53 passed, 10 failed

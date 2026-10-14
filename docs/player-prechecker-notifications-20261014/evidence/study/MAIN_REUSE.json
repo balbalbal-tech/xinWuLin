@@ -1,0 +1,23 @@
+{
+  "repository": "balbalbal-tech/xinWuLin",
+  "ref": "66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4",
+  "files": [
+    {
+      "path": "main/server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+      "bytes": 7413,
+      "sha256": "9bd7e93405d6007ad5db098b73c89e3a6ffdd1431c711b3f557c9fe7a6b273a4",
+      "gitBlobSha1": "2406f5d8135f907579b040f6e5531e539f0797e3",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4/server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs"
+    },
+    {
+      "path": "main/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+      "gitBlobSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs"
+    }
+  ],
+  "memory": "IExternal_PlayerCallbackMemory Read32/Read64 (Write32 unused in these builders)",
+  "sender": "IExternal_PlayerTaskNativeSender.Invoke(ulong capturedSender,int recipient,ReadOnlySpan<byte> nativePacket)",
+  "limits": "Only these two fixed-main modules inspected for direct interface reuse; not a repository-wide absence claim. Native sender is mandatory after second load even if target changed to zero; first observed zero probe is a source skip."
+}

@@ -1,0 +1,896 @@
+{
+  "scope": "Case-insensitive regex over these 11 retained fixed-mobile source files only. Hits are locator evidence, not semantic mappings. No full-repository negative claim.",
+  "files": [
+    "GAME_OPCODE.cs",
+    "GameSessionHandler.cs",
+    "GameSession.cs",
+    "Hero.cs",
+    "Player.cs",
+    "GameState.cs",
+    "ObjectDef.cs",
+    "ObjectProperty.cs",
+    "NetBuffer.cs",
+    "NetPacket.cs",
+    "AppTime.cs"
+  ],
+  "patterns": {
+    "time_and_day": "time|daily|new.?day|day.?change|change.?day|today",
+    "counter_semantics": "fatigue|fcm|anti.?addict|addiction|online.?time|onlinetime|stamina|energy|play.?time|tili",
+    "notification_and_value": "HandleSyncClientData|HandleSendNotice|Handle(?:One)?Value(?:32|64)Update"
+  },
+  "hits": {
+    "time_and_day": [
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 8,
+        "text": "SMSG_SYNC_TIME,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 9,
+        "text": "SMSG_SYNC_MOVE_TIME,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 10,
+        "text": "CMSG_SYNC_MOVE_TIME,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 141,
+        "text": "SMSG_UPDATE_QUEST_EXPIRE_TIME,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 207,
+        "text": "SMSG_SPELL_SYNC_BUFF_TIME,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 552,
+        "text": "CMSG_GET_GUILD_APPLY_TIMES,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 621,
+        "text": "SMSG_SHI_MEN_STAGE_TIME,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 675,
+        "text": "CMSG_DAILYGUID_STATUS,"
+      },
+      {
+        "path": "mobile/GAME_OPCODE.cs",
+        "line": 676,
+        "text": "CMSG_DAILYGUID_GETREWARD,"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 305,
+        "text": "DungeonInfoItemData.m_startTime = value3;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 352,
+        "text": "AppTime.Instance.RealServerTime = value;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 353,
+        "text": "GameSession.Instance.RefreshLatencyTime();"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 357,
+        "text": "private SessionHandleStatus HandleSyncTime(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 360,
+        "text": "AppTime.Instance.SetOffsetServerTZ(value);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 362,
+        "text": "AppTime.Instance.SetStartServerTime(value2);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 366,
+        "text": "private SessionHandleStatus HandleSyncMoveTime(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 369,
+        "text": "MoveProver.Instance.SetServerSysTime(value);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 554,
+        "text": "TimeSpan timeSpan = TimeSpan.FromSeconds((double)value * 30.0);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 555,
+        "text": "stringBuilder.Append(StringBuilderManager.Format(TextMgr.GetText4UI(Text4UI.LoginForm_WaitLoginTime), CTimeZoneMgr.GetTimeDesByTimeSpan(timeSpan, -1, 4, uint.MaxValue, showZero: true)));"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 1129,
+        "text": "AppGame.Instance.StartTimeSlow(2f, 0.2f);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2048,
+        "text": "AppGame.Instance.m_startPlayTime = Time.realtimeSinceStartup;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2295,
+        "text": "pck.Read(out long startTime);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2304,
+        "text": "if (AppTime.Instance.RealServerTime >= startTime)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2306,
+        "text": "AppGame.Instance.StopCoroutine(\"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2310,
+        "text": "ChatInfoManager.Instance.AddChatCache(ChatDef.ChannelType.tServer, ObjGUID.ObjGUID_NULL, TextMgr.GetText4UI(Text4UI.tServer), TextMgr.Format(Text4UI.Duel_WaitStart, startTime - AppTime.Instance.RealServerTime));"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2312,
+        "text": "}, 1f, 0f, \"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2320,
+        "text": "AppGame.Instance.StopCoroutine(\"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2328,
+        "text": "AppGame.Instance.StopCoroutine(\"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2373,
+        "text": "pck.Read(out long startTime);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2382,
+        "text": "if (AppTime.Instance.RealServerTime >= startTime)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2384,
+        "text": "AppGame.Instance.StopCoroutine(\"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2388,
+        "text": "ChatInfoManager.Instance.AddChatCache(ChatDef.ChannelType.tServer, ObjGUID.ObjGUID_NULL, TextMgr.GetText4UI(Text4UI.tServer), TextMgr.Format(Text4UI.Duel_WaitStart, startTime - AppTime.Instance.RealServerTime));"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2390,
+        "text": "}, 1f, 0f, \"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2398,
+        "text": "AppGame.Instance.StopCoroutine(\"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2406,
+        "text": "AppGame.Instance.StopCoroutine(\"duel_prepareTimeShow\");"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2483,
+        "text": "}, DataManager.GetGlobalValueKey(global_value_Id.JhMaxTime));"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2520,
+        "text": "controller.player.m_interactiveData.m_lastInteractingTime = value2;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2746,
+        "text": "private SessionHandleStatus HandleShiMenStageTime(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2756,
+        "text": "MPEventManager.Instance.AddNewEvent(MPETypes.Close_Shimenmishi_time);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2834,
+        "text": "MPEventManager.Instance.AddNewEvent(MPETypes.REFRESH_XLXF_ZHANCHANG_Time, 0uL, value, value2, value3, value4);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 3648,
+        "text": "private SessionHandleStatus HandleUpdateQuestExpireTime(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 3650,
+        "text": "Hero.Instance.GetQuestStorage().HandleUpdateQuestExpireTime(pck);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4028,
+        "text": "private SessionHandleStatus HandleSpellSyncBuffTime(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4037,
+        "text": "controller.GetLocatable<Unit>().UpdateBuffTime(value, value3);"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4390,
+        "text": "handlers_[5] = HandleSyncTime;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4391,
+        "text": "handlers_[6] = HandleSyncMoveTime;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4480,
+        "text": "handlers_[138] = HandleUpdateQuestExpireTime;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4516,
+        "text": "handlers_[204] = HandleSpellSyncBuffTime;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4689,
+        "text": "handlers_[618] = HandleShiMenStageTime;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 8,
+        "text": "private float m_latencyTime;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 10,
+        "text": "private float m_lastTestTime;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 14,
+        "text": "public float LatencyTime => m_latencyTime;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 663,
+        "text": "public IEnumerator RunRPCAndDropNetPacket(NetPacket rpcReqPck, Action<NetBuffer, int, bool> cb, float timeout = 5f)"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 665,
+        "text": "WaitRPCPacketResp resp = RPCInvokeAndDropNetPacket(rpcReqPck, timeout);"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 670,
+        "text": "public IEnumerator RunRPCAndDropNetPacket(NetPacket rpcReqPck, Action<NetBuffer, bool> cb, float timeout = 5f)"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 673,
+        "text": "WaitRPCPacketResp resp = RPCInvokeAndDropNetPacket(rpcReqPck, timeout);"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 687,
+        "text": "public IEnumerator RunRPCAndDropNetPacketAndCheck(NetPacket rpcReqPck, Action<NetBuffer, bool> cb, float timeout = 5f)"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 690,
+        "text": "WaitRPCPacketResp resp = RPCInvokeAndDropNetPacket(rpcReqPck, timeout);"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 710,
+        "text": "public void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, int, bool> cb = null, float timeout = 5f)"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 712,
+        "text": "X0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 715,
+        "text": "public void AsyncRPCInvoke(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 717,
+        "text": "X0.StartCoroutine(RunRPCAndDropNetPacket(pck, cb, timeout));"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 720,
+        "text": "public void AsyncRPCInvokeAndCheck(NetPacket pck, Action<NetBuffer, bool> cb, float timeout = 5f)"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 722,
+        "text": "X0.StartCoroutine(RunRPCAndDropNetPacketAndCheck(pck, cb, timeout));"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1340,
+        "text": "public void SendGetXiuLianTime(Action<Dictionary<uint, TimeSpan>> cb)"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1345,
+        "text": "Dictionary<uint, TimeSpan> dictionary = new Dictionary<uint, TimeSpan>();"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1350,
+        "text": "dictionary.Add(value, TimeSpan.FromMilliseconds(value2));"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1457,
+        "text": "public IEnumerator TestLatencyTime()"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1459,
+        "text": "ResetLatencyTime();"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1462,
+        "text": "float realtimeSinceStartup = MonotonicTime.realtimeSinceStartup;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1463,
+        "text": "float num = realtimeSinceStartup - m_lastTestTime;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1470,
+        "text": "m_lastTestTime = realtimeSinceStartup;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1480,
+        "text": "m_latencyTime = Math.Max(m_latencyTime, num);"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1486,
+        "text": "public void RefreshLatencyTime()"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1488,
+        "text": "float latencyTime = MonotonicTime.realtimeSinceStartup - m_lastTestTime;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1489,
+        "text": "m_latencyTime = latencyTime;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1493,
+        "text": "private void ResetLatencyTime()"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1495,
+        "text": "m_latencyTime = 0f;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1496,
+        "text": "m_lastTestTime = 0f;"
+      },
+      {
+        "path": "mobile/GameSession.cs",
+        "line": 1989,
+        "text": "AppGame.Instance.StartCoroutine(Instance.TestLatencyTime(), \"GameSession\");"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 40,
+        "text": "private Dictionary<ObjGUID, long> m_lastPVPTime = new Dictionary<ObjGUID, long>();"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 42,
+        "text": "private uint nNewDayCheckTime;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 44,
+        "text": "private float m_fUpdateTimeZoneTime;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 46,
+        "text": "private bool m_UpdateTimeZoneInit;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 208,
+        "text": "public override void Update(float updateTime)"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 210,
+        "text": "UpdateTimeZone();"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 211,
+        "text": "UpdateNewDayCheck();"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 212,
+        "text": "UpdateInputTimeInfo();"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 213,
+        "text": "base.Update(updateTime);"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 564,
+        "text": "if (m_lastPVPTime.TryGetValue(playerGuid, out var value))"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 566,
+        "text": "return value + 60 > AppTime.Instance.RealServerTime;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 573,
+        "text": "m_lastPVPTime[playerGuid] = AppTime.Instance.RealServerTime;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 581,
+        "text": "public override float GetMoveDeltaTime()"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 583,
+        "text": "return Math.Min(base.GetMoveDeltaTime(), 0.125f);"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 600,
+        "text": "private void UpdateNewDayCheck()"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 602,
+        "text": "uint num = (uint)AppTime.Instance.RealServerTime;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 603,
+        "text": "if (num != nNewDayCheckTime)"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 605,
+        "text": "nNewDayCheckTime = num;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 629,
+        "text": "private void UpdateTimeZone()"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 631,
+        "text": "if ((m_fUpdateTimeZoneTime -= AppGame.Instance.RealDeltaTime()) > 0f)"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 635,
+        "text": "m_fUpdateTimeZoneTime = 1f;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 645,
+        "text": "uint num = (uint)AppTime.Instance.RealServerTime;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 646,
+        "text": "DateTime dateTime = DataManager.UnixTimeToDateTime(num);"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 651,
+        "text": "_ = dateTime.Hour;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 652,
+        "text": "_ = dateTime.Minute;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 653,
+        "text": "int dayOfWeek = (int)dateTime.DayOfWeek;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 665,
+        "text": "uint num2 = DataManager.DateTimeToUnixTime(new DateTime(dateTime.Year, dateTime.Month, dateTime.Day, hour, minute, 0));"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 666,
+        "text": "uint num3 = DataManager.DateTimeToUnixTime(new DateTime(dateTime.Year, dateTime.Month, dateTime.Day, hour2, minute2, 0));"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 669,
+        "text": "if (!MainWindow.Instance.ActivityTime.isActive)"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 671,
+        "text": "MainWindow.Instance.ActivityTime.Open();"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 681,
+        "text": "if (flag || !m_UpdateTimeZoneInit)"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 683,
+        "text": "m_UpdateTimeZoneInit = true;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 687,
+        "text": "private void ClearTimeZonePrompt()"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 689,
+        "text": "m_UpdateTimeZoneInit = false;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 692,
+        "text": "private void UpdateInputTimeInfo()"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 696,
+        "text": "float num = Time.realtimeSinceStartup - Controller.m_TouchInput.LastTouchTime;"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 697,
+        "text": "if (GameState.Instance.MAPID == DataManager.GetGlobalValueKey(global_value_Id.GuildWarMap) && HasPvpFlag(ObjectDef.PVP_FLAG.PVP_FLAG_ENABLE_ZONE_SAFE) && !(num <= (float)DataManager.GetGlobalValueValue(global_value_Id.GuildWarTouchTime)) && AppTime.Instance.RealServerDayTime + DataManager.GetGlobalValueValue(global_value_Id.GuildWarFightTime) + DataManager.GetGlobalValueValue(global_value_Id.GuildWarTouchTime) <= AppTime.Instance.RealServerTime)"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 714,
+        "text": "Controller.m_TouchInput.RefreshLastTouchTime();"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 734,
+        "text": "ClearTimeZonePrompt();"
+      },
+      {
+        "path": "mobile/Hero.cs",
+        "line": 736,
+        "text": "nNewDayCheckTime = 0u;"
+      },
+      {
+        "path": "mobile/GameState.cs",
+        "line": 2,
+        "text": "using System.Runtime.CompilerServices;"
+      },
+      {
+        "path": "mobile/ObjectDef.cs",
+        "line": 198,
+        "text": "UINT64_FIELD_SPELL_COOLDOWN_TIME = 13,"
+      },
+      {
+        "path": "mobile/ObjectDef.cs",
+        "line": 199,
+        "text": "UINT64_FIELD_SPELL_COOLDOWN_PCTTIME = 14,"
+      },
+      {
+        "path": "mobile/ObjectDef.cs",
+        "line": 247,
+        "text": "PLAYER64_FIELD_CREATE_TIME = 21,"
+      },
+      {
+        "path": "mobile/ObjectDef.cs",
+        "line": 256,
+        "text": "PLAYER64_FIELD_CHANGE_PK_MODE_TIME = 75,"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 4,
+        "text": "public class AppTime"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 8,
+        "text": "private float m_lastFameTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 10,
+        "text": "private float m_deltaTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 12,
+        "text": "private long OffsetServerTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 16,
+        "text": "private TimeSpan OffsetServerTS;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 18,
+        "text": "public static AppTime Instance { get; } = new AppTime();"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 20,
+        "text": "public float deltaTime"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 24,
+        "text": "if (m_lastFrameCount != Time.frameCount)"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 26,
+        "text": "m_lastFrameCount = Time.frameCount;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 27,
+        "text": "float realtimeSinceStartup = MonotonicTime.realtimeSinceStartup;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 28,
+        "text": "m_deltaTime = realtimeSinceStartup - m_lastFameTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 29,
+        "text": "m_lastFameTime = realtimeSinceStartup;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 31,
+        "text": "return m_deltaTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 35,
+        "text": "public float surplusTime => MonotonicTime.realtimeSinceStartup - m_lastFameTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 39,
+        "text": "public float lastFrameTime => m_lastFameTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 41,
+        "text": "public float deltaTimeView => m_deltaTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 43,
+        "text": "public long StartServerTime { get; private set; }"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 45,
+        "text": "public long StartServerDayTime { get; private set; }"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 47,
+        "text": "public long RealServerTime"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 51,
+        "text": "return (DateTimeOffset.Now.ToUnixTimeMilliseconds() + OffsetServerTime) / 1000;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 55,
+        "text": "OffsetServerTime = value - DateTimeOffset.Now.ToUnixTimeMilliseconds();"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 59,
+        "text": "public long RealServerDayTime => CalcServerDayTime(RealServerTime);"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 61,
+        "text": "public DateTimeOffset RealServerDateTime => DateTimeOffset.Now.ToOffset(OffsetServerTS).AddMilliseconds(OffsetServerTime);"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 63,
+        "text": "public long CalcServerDayTime(long st)"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 71,
+        "text": "OffsetServerTS = new TimeSpan((long)(-tz) * 10000000L);"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 74,
+        "text": "public void SetStartServerTime(long startServerTime)"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 76,
+        "text": "StartServerTime = startServerTime;"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 77,
+        "text": "StartServerDayTime = CalcServerDayTime(startServerTime);"
+      },
+      {
+        "path": "mobile/AppTime.cs",
+        "line": 82,
+        "text": "return (int)((RealServerTime - StartServerDayTime) / 86400) + 1;"
+      }
+    ],
+    "counter_semantics": [
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2048,
+        "text": "AppGame.Instance.m_startPlayTime = Time.realtimeSinceStartup;"
+      },
+      {
+        "path": "mobile/ObjectDef.cs",
+        "line": 196,
+        "text": "UNIT64_FIELD_SPELL_TILI_POINT = 11,"
+      },
+      {
+        "path": "mobile/ObjectDef.cs",
+        "line": 197,
+        "text": "UNIT64_FIELD_SPELL_TILI_POINT_MAX = 12,"
+      }
+    ],
+    "notification_and_value": [
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 978,
+        "text": "private SessionHandleStatus HandleValue32Update(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 991,
+        "text": "private SessionHandleStatus HandleValue64Update(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 998,
+        "text": "private SessionHandleStatus HandleOneValue32Update(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 1005,
+        "text": "private SessionHandleStatus HandleOneValue64Update(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2023,
+        "text": "private SessionHandleStatus HandleSyncClientData(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 2119,
+        "text": "private SessionHandleStatus HandleSendNotice(NetPacket pck)"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4441,
+        "text": "handlers_[84] = HandleValue32Update;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4442,
+        "text": "handlers_[85] = HandleValue64Update;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4443,
+        "text": "handlers_[86] = HandleOneValue32Update;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4444,
+        "text": "handlers_[87] = HandleOneValue64Update;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4634,
+        "text": "handlers_[434] = HandleSyncClientData;"
+      },
+      {
+        "path": "mobile/GameSessionHandler.cs",
+        "line": 4638,
+        "text": "handlers_[456] = HandleSendNotice;"
+      }
+    ]
+  },
+  "numericOpcodeChecks": {
+    "0x4": {
+      "name": "SMSG_PONG",
+      "line": 7
+    },
+    "0x5": {
+      "name": "SMSG_SYNC_TIME",
+      "line": 8
+    },
+    "0x6": {
+      "name": "SMSG_SYNC_MOVE_TIME",
+      "line": 9
+    },
+    "0x32": {
+      "name": "CMSG_MOVE_FLY",
+      "line": 53
+    },
+    "0x8d": {
+      "name": "CMSG_QUERY_TELEPORT_PATH_NPCPT",
+      "line": 144
+    }
+  }
+}

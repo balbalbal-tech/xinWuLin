@@ -1,0 +1,73 @@
+{
+  "scope": "Native PC callback payloads only; no outer framing or mobile equivalence asserted.",
+  "functions": [
+    {
+      "entry": "0x64f77a",
+      "endExclusive": "0x64f7de",
+      "nativeLength": 6,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "constant": 50
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "source": "low8(subtype argument)"
+        },
+        {
+          "offset": 2,
+          "width": 4,
+          "endian": "LE",
+          "source": "captured value argument raw32"
+        }
+      ],
+      "recipient": "captured link argument raw32",
+      "thisUsed": false,
+      "firstSenderZero": "normal skip after payload preparation",
+      "secondSenderZero": "unguarded indirect invocation",
+      "directCalls": [],
+      "indirectCall": "0x64f7d5"
+    },
+    {
+      "entry": "0x64926e",
+      "endExclusive": "0x6492ec",
+      "nativeLength": 13,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "constant": 141
+        },
+        {
+          "offset": 1,
+          "width": 4,
+          "endian": "LE",
+          "source": "Read32(P+0x6838)"
+        },
+        {
+          "offset": 5,
+          "width": 4,
+          "endian": "LE",
+          "source": "Read32(P+0x683c)"
+        },
+        {
+          "offset": 9,
+          "width": 4,
+          "endian": "LE",
+          "source": "Read32(P+0x6840)"
+        }
+      ],
+      "recipient": "fresh Read32(P+0x2fc) after second sender capture",
+      "thisUsed": false,
+      "firstSenderZero": "normal skip after three payload reads, before recipient read",
+      "secondSenderZero": "still read recipient then unguarded indirect invocation",
+      "directCalls": [],
+      "indirectCall": "0x6492e3"
+    }
+  ],
+  "commonSender": "probe Read64(Read64(0x1e8e4c8)+0x130b20); if nonzero, repeat both reads, invoke captured second address synchronously",
+  "sourceReturn": "callers ignore normal return; no permission bool",
+  "mobileTranslation": "unproved; do not use PC leading IDs or subtypes as mobile opcodes"
+}

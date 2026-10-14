@@ -1,0 +1,96 @@
+PASS notify exact packed six byte raw payload
+PASS notify subtype truncates all upper bits
+PASS notify raw32 representative bit patterns
+FAIL notify ignores unused this without reads: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_12(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 20
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+FAIL notify first sender zero is normal single probe skip: FixtureFailure: unavailable second sender zero
+   at Fixture.Invoke(UInt64 sender, Int32 recipient, ReadOnlySpan`1 packet) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Fixture.cs:line 127
+   at Jianxia2.Server.GS.PlayerPreCheckerNotifications.Recovered_PlayerPreCheckerNotifications.Notify64f77a(UInt64 sourceThis, Int32 capturedLink, Int32 subtype, Int32 capturedValue) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/server/GS/PlayerPreCheckerNotifications/Recovered_PlayerPreCheckerNotifications.cs:line 39
+   at Program.<<Main>$>g__Notify|0_6(Fixture f, Int32 link, Int32 kind, Int32 value) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 13
+   at Program.<>c.<<Main>$>b__0_13(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 21
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+FAIL notify fresh second global and sender are invocation identity: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 7
+   at Program.<>c.<<Main>$>b__0_14(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 22
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+FAIL notify first nonzero second zero still invokes boundary: System.Exception: expected FixtureFailure
+   at Program.<<Main>$>g__Throws|0_1[T](Action a) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_15(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 23
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS notify unknown first sender never becomes observed zero
+FAIL notify unknown second global target stops before invoke: System.Exception: expected InvalidOperationException
+   at Program.<<Main>$>g__Throws|0_1[T](Action a) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_17(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 25
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS notify sender exception propagates without retry
+PASS notify captured link and value do not reread Player or time
+PASS notify checked global address overflow is explicit failure
+PASS status exact packed thirteen byte raw fields
+PASS status reads fields before probes and final link after second sender
+PASS status first zero still reads all payload and skips final link
+PASS status unknown payload fails before even zero sender probe
+PASS status negative recipient is not filtered
+PASS status raw fields retain all bit patterns
+PASS status fresh second sender from different global
+PASS status fresh final recipient follows second capture
+PASS status second zero still reads recipient then invokes zero
+PASS status second zero missing recipient fails before Invoke
+PASS status packet remains captured despite sender callback mutation
+PASS status no implicit Player null guard
+PASS status unused this is not validated or dereferenced
+PASS status unknown first sender does not skip
+PASS status sender exception is unchanged and never retried
+PASS status checked Player address overflow precedes memory
+PASS mandatory memory and sender references reject null
+PASS thin composition exposes exact shared memory object
+PASS real daily caller sends32 before latch clear and counter
+FAIL real daily caller first sender zero still commits following prefix: FixtureFailure: unavailable second sender zero
+   at Fixture.Invoke(UInt64 sender, Int32 recipient, ReadOnlySpan`1 packet) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Fixture.cs:line 127
+   at Jianxia2.Server.GS.PlayerPreCheckerNotifications.Recovered_PlayerPreCheckerNotifications.Notify64f77a(UInt64 sourceThis, Int32 capturedLink, Int32 subtype, Int32 capturedValue) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/server/GS/PlayerPreCheckerNotifications/Recovered_PlayerPreCheckerNotifications.cs:line 39
+   at Jianxia2.Server.GS.PlayerPreCheckerNotifications.New_PlayerPreCheckerNotificationComposition.BoundCalls.Call64f77a(UInt64 sourceThis, Int32 link, Int32 subtype, Int32 value) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/server/GS/PlayerPreCheckerNotifications/Recovered_PlayerPreCheckerNotifications.cs:line 93
+   at Jianxia2.Server.GS.PlayerPreCheckerSegments.Recovered_PlayerPreCheckerSegments.RunPrefix(New_PlayerVisitContext context) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/server/GS/PlayerPreCheckerSegments/Recovered_PlayerPreCheckerSegments.cs:line 159
+   at Program.<>c.<<Main>$>b__0_40(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 48
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS real daily sender failure preserves latch and counter
+FAIL real daily sender second zero is not caller success: System.Exception: expected FixtureFailure
+   at Program.<<Main>$>g__Throws|0_1[T](Action a) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 8
+   at Program.<>c.<<Main>$>b__0_42(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 50
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS daily caller negative second link is captured into send
+PASS daily caller still reads function GOT even though body ignores this
+PASS real periodic32 uses captured raw24 unchanged
+FAIL periodic32 zero first sender still continues genuine queue: FixtureFailure: unavailable second sender zero
+   at Fixture.Invoke(UInt64 sender, Int32 recipient, ReadOnlySpan`1 packet) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Fixture.cs:line 127
+   at Jianxia2.Server.GS.PlayerPreCheckerNotifications.Recovered_PlayerPreCheckerNotifications.Notify64f77a(UInt64 sourceThis, Int32 capturedLink, Int32 subtype, Int32 capturedValue) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/server/GS/PlayerPreCheckerNotifications/Recovered_PlayerPreCheckerNotifications.cs:line 39
+   at Jianxia2.Server.GS.PlayerPreCheckerNotifications.New_PlayerPreCheckerNotificationComposition.BoundCalls.Call64f77a(UInt64 sourceThis, Int32 link, Int32 subtype, Int32 value) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/server/GS/PlayerPreCheckerNotifications/Recovered_PlayerPreCheckerNotifications.cs:line 93
+   at Jianxia2.Server.GS.PlayerPreCheckerSegments.Recovered_PlayerPreCheckerSegments.RunWorkA(New_PlayerVisitContext context) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/server/GS/PlayerPreCheckerSegments/Recovered_PlayerPreCheckerSegments.cs:line 183
+   at Program.<>c.<<Main>$>b__0_46(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 54
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 a, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-notifications-candidate/source/tests/GsPlayerPreCheckerNotifications/Program.cs:line 9
+PASS periodic32 sender failure stops queue before unlink
+PASS remaining timed business calls retain saved T and order
+PASS remaining business exception still stops at reached boundary
+PASS remaining level business call stays mandatory
+PASS date trio stays separate before real status builder
+PASS date exception cannot be replaced by notification success
+PASS date status reads actual fields after setter callbacks
+PASS date reset does not fabricate zero status fields
+PASS date denied setter still reaches real status builder
+PASS final status captures direct field even if setter rejected
+PASS final status uses direct captured field despite task callback rewrite
+PASS date and final cadence produce two independently sampled packets
+PASS date first sender skip still allows later periodic status send
+PASS final status sender failure preserves preceding task and direct store
+PASS date status failure preserves date/reset but prevents final increment
+PASS task50 sends precede real status8d using same mandatory sender
+PASS task50 sender failure prevents following status8d
+PASS actual full Lifetime retains checker continuation
+PASS actual full Lifetime sender exception cannot reach checker
+PASS actual Lifetime queue flag10 still completes WorkA then exits
+PASS actual counter1 still retires after real status prefix
+PASS first sender zero is not missing sender provider
+PASS notify each raw32 byte lane exhausts256 values
+PASS status raw32 bits preserve independent three field layout
+PASS thin composition rejects missing business date and lifetime providers
+RESULT 55 passed, 8 failed
