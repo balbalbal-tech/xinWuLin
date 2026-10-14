@@ -1,0 +1,611 @@
+{
+  "status": "PASS_CANDIDATE_TESTS_ONLY",
+  "cases": 24,
+  "extra": 18,
+  "sourceFixtureSha256": "4e4986666c43f59ad8b32d5bec07b72a7b0cbc1e76ed9be4e03fe19fcda59c16",
+  "sourceCases": [
+    {
+      "id": "C00_even_initial_no_sample",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 0,
+        "CursorAfter": 1,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C01_odd_select_first",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 101,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C02_even_middle_no_sample",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 2,
+        "CursorAfter": 3,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C03_last_select_self_then_wrap",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 3,
+        "CursorAfter": 0,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 102,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "sample:102:1",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C04_worldA_minus1_skip",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": false,
+        "CursorBefore": 1,
+        "CursorAfter": 1,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": []
+      },
+      "trace": []
+    },
+    {
+      "id": "C05_worldB_minus1_skip",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": false,
+        "CursorBefore": 1,
+        "CursorAfter": 1,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": []
+      },
+      "trace": []
+    },
+    {
+      "id": "C06_inactive_skip",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": false,
+        "CursorBefore": 1,
+        "CursorAfter": 1,
+        "ActivationAfter": 0,
+        "Samples": [],
+        "NpcUpdateOrder": []
+      },
+      "trace": []
+    },
+    {
+      "id": "C07_tail_activation18_decay",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 17,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 101,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C08_tail_activation1_decay",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 0,
+        "CursorAfter": 1,
+        "ActivationAfter": 0,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C09_hidden_candidate_no_replacement",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C10_dead_with_positive_counter_suppress",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C11_dead_zero_counters_allowed",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 101,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 6,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C12_player_bypasses_corpse_filter",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 101,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 5,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C13_builder_state10_suppress",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C14_unattached_no_recipient",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C15_negative_link_nonself_filtered",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C16_negative_link_self_still_intent",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 3,
+        "CursorAfter": 0,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 102,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": -1,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "sample:102:1",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C17_flag4_nonself_filtered",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C18_flag4_self_still_intent",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 3,
+        "CursorAfter": 0,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 102,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "sample:102:1",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C19_filtered_nodes_consume_budget100",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C20_type6_budget1024",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 101,
+            "RecipientPlayerIndex": 101,
+            "RecipientLink": 111,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "sample:101:101",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C21_empty_main_chain_tail_zero",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 0,
+        "CursorAfter": 0,
+        "ActivationAfter": 19,
+        "Samples": [],
+        "NpcUpdateOrder": []
+      },
+      "trace": []
+    },
+    {
+      "id": "C22_repeat_same_frame_no_dedup",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 101,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C23_world_minus2_not_minus1_enters",
+      "status": "PASS_CSHARP_CANDIDATE",
+      "result": {
+        "RegionVisited": true,
+        "CursorBefore": 1,
+        "CursorAfter": 2,
+        "ActivationAfter": 19,
+        "Samples": [
+          {
+            "SourceLogicFrame": 10,
+            "SourceRegionIndex": 0,
+            "SourceNpcId": 101,
+            "RecipientPlayerIndex": 1,
+            "RecipientLink": 7,
+            "Sample": {
+              "NativeX": 100,
+              "NativeY": 200,
+              "Direction64": 3,
+              "ActionState": 0,
+              "HpRatio8": 90
+            }
+          }
+        ],
+        "NpcUpdateOrder": [
+          101,
+          102
+        ]
+      },
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    }
+  ],
+  "newBoundaryTests": [
+    "PASS_NEW_BOUNDARY_EARLIER_CALLBACK_CHANGES_LATER_SELECTED_STATE",
+    "PASS_NEW_BOUNDARY_ATTACH19_TO20_AND_RECEIVER_TAIL_ORDER",
+    "PASS_NEW_BOUNDARY_CALLBACK_EXCEPTION_PREFIX_TAIL_UNCHANGED_GUARD_RESET"
+  ],
+  "supplementalSourceTests": [
+    "PASS_SOURCE_EXACT1024_BUDGET_FILTERED_AND_ELIGIBLE_BOUNDARIES"
+  ],
+  "originalGsExecuted": false,
+  "cpuEmulationUsed": false,
+  "hostOrMobileWireExecuted": false
+}

@@ -1,0 +1,28 @@
+{
+  "status": "EXACT_SOURCE_INSPECTED_AFTER_ORACLE_FREEZE",
+  "repo_commit": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+  "files": [
+    {
+      "file": "Lifecycle.cs",
+      "expected_git_blob_sha1": "da5b51bc8c93efc5edb1d0fc72de8d85d6d93d81",
+      "actual_git_blob_sha1": "da5b51bc8c93efc5edb1d0fc72de8d85d6d93d81",
+      "sha256": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5"
+    },
+    {
+      "file": "WorldLoop.cs",
+      "expected_git_blob_sha1": "538ffa7af5963572fd2dafbcc80f7820448f1707",
+      "actual_git_blob_sha1": "538ffa7af5963572fd2dafbcc80f7820448f1707",
+      "sha256": "291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653"
+    },
+    {
+      "file": "Entities.cs",
+      "expected_git_blob_sha1": "3e464579c75f5c54c80c1106d476371210932df4",
+      "actual_git_blob_sha1": "3e464579c75f5c54c80c1106d476371210932df4",
+      "sha256": "9ddf67ac72a67ebb98cef779348d41d2a0214d1d34e691fe0ad4891fae578d6a"
+    }
+  ],
+  "existing_cursor_found": false,
+  "existing_rotation_status": "RotatingEntitySynchronizationImplemented=false",
+  "reuse": "Existing Lifecycle project CoreBreatheResult,FrameContext,KCoreServerShell accepted gate; no timer copy",
+  "existing_project_modified": false
+}

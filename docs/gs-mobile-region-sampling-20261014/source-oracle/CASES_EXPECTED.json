@@ -1,0 +1,2764 @@
+{
+  "status": "SOURCE_ORACLE_FROZEN_BEFORE_IMPLEMENTATION_OR_EXISTING_CORE_READ",
+  "source_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "source_evidence": [
+    "gs-network-first-world-sync-20261013/asm/6ce6a4.asm",
+    "gs-network-first-world-sync-20261013/asm/64a1ae.asm",
+    "gs-network-first-world-sync-20261013/asm/6d1478.asm",
+    "gs-checker-cadence-20261013/asm/6d9762.asm"
+  ],
+  "cases": [
+    {
+      "id": "C00_even_initial_no_sample",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 0,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 1,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C01_odd_select_first",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [
+          {
+            "object_id": 101,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C02_even_middle_no_sample",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 2,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 3,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C03_last_select_self_then_wrap",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 3,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 0,
+        "events": [
+          {
+            "object_id": 102,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C04_worldA_minus1_skip",
+      "input": {
+        "world_a": -1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 1,
+        "events": [],
+        "npc_update_order": [],
+        "region_visited": false,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C05_worldB_minus1_skip",
+      "input": {
+        "world_a": 1,
+        "world_b": -1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 1,
+        "events": [],
+        "npc_update_order": [],
+        "region_visited": false,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C06_inactive_skip",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 0,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 1,
+        "events": [],
+        "npc_update_order": [],
+        "region_visited": false,
+        "activation_after": 0
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C07_tail_activation18_decay",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 18,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [
+          {
+            "object_id": 101,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 17
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C08_tail_activation1_decay",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 1,
+        "cursor": 0,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 1,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 0
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C09_hidden_candidate_no_replacement",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": true,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C10_dead_with_positive_counter_suppress",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 5,
+            "corpse_a": 1,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C11_dead_zero_counters_allowed",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 6,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [
+          {
+            "object_id": 101,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C12_player_bypasses_corpse_filter",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 5,
+            "corpse_a": 1,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [
+          {
+            "object_id": 101,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C13_builder_state10_suppress",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 10
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C14_unattached_no_recipient",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": false
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C15_negative_link_nonself_filtered",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": -1,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C16_negative_link_self_still_intent",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 3,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": -1,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 0,
+        "events": [
+          {
+            "object_id": 102,
+            "recipient_player_index": 1,
+            "recipient_link": -1
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C17_flag4_nonself_filtered",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": true,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C18_flag4_self_still_intent",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 3,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": true,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 0,
+        "events": [
+          {
+            "object_id": 102,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C19_filtered_nodes_consume_budget100",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 2000,
+            "link": 10,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 2,
+            "npc_id": 2001,
+            "link": 11,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 3,
+            "npc_id": 2002,
+            "link": 12,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 4,
+            "npc_id": 2003,
+            "link": 13,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 5,
+            "npc_id": 2004,
+            "link": 14,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 6,
+            "npc_id": 2005,
+            "link": 15,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 7,
+            "npc_id": 2006,
+            "link": 16,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 8,
+            "npc_id": 2007,
+            "link": 17,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 9,
+            "npc_id": 2008,
+            "link": 18,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 10,
+            "npc_id": 2009,
+            "link": 19,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 11,
+            "npc_id": 2010,
+            "link": 20,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 12,
+            "npc_id": 2011,
+            "link": 21,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 13,
+            "npc_id": 2012,
+            "link": 22,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 14,
+            "npc_id": 2013,
+            "link": 23,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 15,
+            "npc_id": 2014,
+            "link": 24,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 16,
+            "npc_id": 2015,
+            "link": 25,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 17,
+            "npc_id": 2016,
+            "link": 26,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 18,
+            "npc_id": 2017,
+            "link": 27,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 19,
+            "npc_id": 2018,
+            "link": 28,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 20,
+            "npc_id": 2019,
+            "link": 29,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 21,
+            "npc_id": 2020,
+            "link": 30,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 22,
+            "npc_id": 2021,
+            "link": 31,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 23,
+            "npc_id": 2022,
+            "link": 32,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 24,
+            "npc_id": 2023,
+            "link": 33,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 25,
+            "npc_id": 2024,
+            "link": 34,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 26,
+            "npc_id": 2025,
+            "link": 35,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 27,
+            "npc_id": 2026,
+            "link": 36,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 28,
+            "npc_id": 2027,
+            "link": 37,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 29,
+            "npc_id": 2028,
+            "link": 38,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 30,
+            "npc_id": 2029,
+            "link": 39,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 31,
+            "npc_id": 2030,
+            "link": 40,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 32,
+            "npc_id": 2031,
+            "link": 41,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 33,
+            "npc_id": 2032,
+            "link": 42,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 34,
+            "npc_id": 2033,
+            "link": 43,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 35,
+            "npc_id": 2034,
+            "link": 44,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 36,
+            "npc_id": 2035,
+            "link": 45,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 37,
+            "npc_id": 2036,
+            "link": 46,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 38,
+            "npc_id": 2037,
+            "link": 47,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 39,
+            "npc_id": 2038,
+            "link": 48,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 40,
+            "npc_id": 2039,
+            "link": 49,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 41,
+            "npc_id": 2040,
+            "link": 50,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 42,
+            "npc_id": 2041,
+            "link": 51,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 43,
+            "npc_id": 2042,
+            "link": 52,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 44,
+            "npc_id": 2043,
+            "link": 53,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 45,
+            "npc_id": 2044,
+            "link": 54,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 46,
+            "npc_id": 2045,
+            "link": 55,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 47,
+            "npc_id": 2046,
+            "link": 56,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 48,
+            "npc_id": 2047,
+            "link": 57,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 49,
+            "npc_id": 2048,
+            "link": 58,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 50,
+            "npc_id": 2049,
+            "link": 59,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 51,
+            "npc_id": 2050,
+            "link": 60,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 52,
+            "npc_id": 2051,
+            "link": 61,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 53,
+            "npc_id": 2052,
+            "link": 62,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 54,
+            "npc_id": 2053,
+            "link": 63,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 55,
+            "npc_id": 2054,
+            "link": 64,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 56,
+            "npc_id": 2055,
+            "link": 65,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 57,
+            "npc_id": 2056,
+            "link": 66,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 58,
+            "npc_id": 2057,
+            "link": 67,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 59,
+            "npc_id": 2058,
+            "link": 68,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 60,
+            "npc_id": 2059,
+            "link": 69,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 61,
+            "npc_id": 2060,
+            "link": 70,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 62,
+            "npc_id": 2061,
+            "link": 71,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 63,
+            "npc_id": 2062,
+            "link": 72,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 64,
+            "npc_id": 2063,
+            "link": 73,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 65,
+            "npc_id": 2064,
+            "link": 74,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 66,
+            "npc_id": 2065,
+            "link": 75,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 67,
+            "npc_id": 2066,
+            "link": 76,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 68,
+            "npc_id": 2067,
+            "link": 77,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 69,
+            "npc_id": 2068,
+            "link": 78,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 70,
+            "npc_id": 2069,
+            "link": 79,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 71,
+            "npc_id": 2070,
+            "link": 80,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 72,
+            "npc_id": 2071,
+            "link": 81,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 73,
+            "npc_id": 2072,
+            "link": 82,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 74,
+            "npc_id": 2073,
+            "link": 83,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 75,
+            "npc_id": 2074,
+            "link": 84,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 76,
+            "npc_id": 2075,
+            "link": 85,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 77,
+            "npc_id": 2076,
+            "link": 86,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 78,
+            "npc_id": 2077,
+            "link": 87,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 79,
+            "npc_id": 2078,
+            "link": 88,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 80,
+            "npc_id": 2079,
+            "link": 89,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 81,
+            "npc_id": 2080,
+            "link": 90,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 82,
+            "npc_id": 2081,
+            "link": 91,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 83,
+            "npc_id": 2082,
+            "link": 92,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 84,
+            "npc_id": 2083,
+            "link": 93,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 85,
+            "npc_id": 2084,
+            "link": 94,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 86,
+            "npc_id": 2085,
+            "link": 95,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 87,
+            "npc_id": 2086,
+            "link": 96,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 88,
+            "npc_id": 2087,
+            "link": 97,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 89,
+            "npc_id": 2088,
+            "link": 98,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 90,
+            "npc_id": 2089,
+            "link": 99,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 91,
+            "npc_id": 2090,
+            "link": 100,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 92,
+            "npc_id": 2091,
+            "link": 101,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 93,
+            "npc_id": 2092,
+            "link": 102,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 94,
+            "npc_id": 2093,
+            "link": 103,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 95,
+            "npc_id": 2094,
+            "link": 104,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 96,
+            "npc_id": 2095,
+            "link": 105,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 97,
+            "npc_id": 2096,
+            "link": 106,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 98,
+            "npc_id": 2097,
+            "link": 107,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 99,
+            "npc_id": 2098,
+            "link": 108,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 100,
+            "npc_id": 2099,
+            "link": 109,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 101,
+            "npc_id": 3000,
+            "link": 111,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C20_type6_budget1024",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 6,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 2000,
+            "link": 10,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 2,
+            "npc_id": 2001,
+            "link": 11,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 3,
+            "npc_id": 2002,
+            "link": 12,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 4,
+            "npc_id": 2003,
+            "link": 13,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 5,
+            "npc_id": 2004,
+            "link": 14,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 6,
+            "npc_id": 2005,
+            "link": 15,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 7,
+            "npc_id": 2006,
+            "link": 16,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 8,
+            "npc_id": 2007,
+            "link": 17,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 9,
+            "npc_id": 2008,
+            "link": 18,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 10,
+            "npc_id": 2009,
+            "link": 19,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 11,
+            "npc_id": 2010,
+            "link": 20,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 12,
+            "npc_id": 2011,
+            "link": 21,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 13,
+            "npc_id": 2012,
+            "link": 22,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 14,
+            "npc_id": 2013,
+            "link": 23,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 15,
+            "npc_id": 2014,
+            "link": 24,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 16,
+            "npc_id": 2015,
+            "link": 25,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 17,
+            "npc_id": 2016,
+            "link": 26,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 18,
+            "npc_id": 2017,
+            "link": 27,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 19,
+            "npc_id": 2018,
+            "link": 28,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 20,
+            "npc_id": 2019,
+            "link": 29,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 21,
+            "npc_id": 2020,
+            "link": 30,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 22,
+            "npc_id": 2021,
+            "link": 31,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 23,
+            "npc_id": 2022,
+            "link": 32,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 24,
+            "npc_id": 2023,
+            "link": 33,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 25,
+            "npc_id": 2024,
+            "link": 34,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 26,
+            "npc_id": 2025,
+            "link": 35,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 27,
+            "npc_id": 2026,
+            "link": 36,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 28,
+            "npc_id": 2027,
+            "link": 37,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 29,
+            "npc_id": 2028,
+            "link": 38,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 30,
+            "npc_id": 2029,
+            "link": 39,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 31,
+            "npc_id": 2030,
+            "link": 40,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 32,
+            "npc_id": 2031,
+            "link": 41,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 33,
+            "npc_id": 2032,
+            "link": 42,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 34,
+            "npc_id": 2033,
+            "link": 43,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 35,
+            "npc_id": 2034,
+            "link": 44,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 36,
+            "npc_id": 2035,
+            "link": 45,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 37,
+            "npc_id": 2036,
+            "link": 46,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 38,
+            "npc_id": 2037,
+            "link": 47,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 39,
+            "npc_id": 2038,
+            "link": 48,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 40,
+            "npc_id": 2039,
+            "link": 49,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 41,
+            "npc_id": 2040,
+            "link": 50,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 42,
+            "npc_id": 2041,
+            "link": 51,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 43,
+            "npc_id": 2042,
+            "link": 52,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 44,
+            "npc_id": 2043,
+            "link": 53,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 45,
+            "npc_id": 2044,
+            "link": 54,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 46,
+            "npc_id": 2045,
+            "link": 55,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 47,
+            "npc_id": 2046,
+            "link": 56,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 48,
+            "npc_id": 2047,
+            "link": 57,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 49,
+            "npc_id": 2048,
+            "link": 58,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 50,
+            "npc_id": 2049,
+            "link": 59,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 51,
+            "npc_id": 2050,
+            "link": 60,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 52,
+            "npc_id": 2051,
+            "link": 61,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 53,
+            "npc_id": 2052,
+            "link": 62,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 54,
+            "npc_id": 2053,
+            "link": 63,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 55,
+            "npc_id": 2054,
+            "link": 64,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 56,
+            "npc_id": 2055,
+            "link": 65,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 57,
+            "npc_id": 2056,
+            "link": 66,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 58,
+            "npc_id": 2057,
+            "link": 67,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 59,
+            "npc_id": 2058,
+            "link": 68,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 60,
+            "npc_id": 2059,
+            "link": 69,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 61,
+            "npc_id": 2060,
+            "link": 70,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 62,
+            "npc_id": 2061,
+            "link": 71,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 63,
+            "npc_id": 2062,
+            "link": 72,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 64,
+            "npc_id": 2063,
+            "link": 73,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 65,
+            "npc_id": 2064,
+            "link": 74,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 66,
+            "npc_id": 2065,
+            "link": 75,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 67,
+            "npc_id": 2066,
+            "link": 76,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 68,
+            "npc_id": 2067,
+            "link": 77,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 69,
+            "npc_id": 2068,
+            "link": 78,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 70,
+            "npc_id": 2069,
+            "link": 79,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 71,
+            "npc_id": 2070,
+            "link": 80,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 72,
+            "npc_id": 2071,
+            "link": 81,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 73,
+            "npc_id": 2072,
+            "link": 82,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 74,
+            "npc_id": 2073,
+            "link": 83,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 75,
+            "npc_id": 2074,
+            "link": 84,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 76,
+            "npc_id": 2075,
+            "link": 85,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 77,
+            "npc_id": 2076,
+            "link": 86,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 78,
+            "npc_id": 2077,
+            "link": 87,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 79,
+            "npc_id": 2078,
+            "link": 88,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 80,
+            "npc_id": 2079,
+            "link": 89,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 81,
+            "npc_id": 2080,
+            "link": 90,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 82,
+            "npc_id": 2081,
+            "link": 91,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 83,
+            "npc_id": 2082,
+            "link": 92,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 84,
+            "npc_id": 2083,
+            "link": 93,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 85,
+            "npc_id": 2084,
+            "link": 94,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 86,
+            "npc_id": 2085,
+            "link": 95,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 87,
+            "npc_id": 2086,
+            "link": 96,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 88,
+            "npc_id": 2087,
+            "link": 97,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 89,
+            "npc_id": 2088,
+            "link": 98,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 90,
+            "npc_id": 2089,
+            "link": 99,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 91,
+            "npc_id": 2090,
+            "link": 100,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 92,
+            "npc_id": 2091,
+            "link": 101,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 93,
+            "npc_id": 2092,
+            "link": 102,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 94,
+            "npc_id": 2093,
+            "link": 103,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 95,
+            "npc_id": 2094,
+            "link": 104,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 96,
+            "npc_id": 2095,
+            "link": 105,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 97,
+            "npc_id": 2096,
+            "link": 106,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 98,
+            "npc_id": 2097,
+            "link": 107,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 99,
+            "npc_id": 2098,
+            "link": 108,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 100,
+            "npc_id": 2099,
+            "link": 109,
+            "flag4": true,
+            "attached": true
+          },
+          {
+            "player_index": 101,
+            "npc_id": 3000,
+            "link": 111,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [
+          {
+            "object_id": 101,
+            "recipient_player_index": 101,
+            "recipient_link": 111
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C21_empty_main_chain_tail_zero",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 0,
+        "frame": 10,
+        "subjects": [],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 0,
+        "events": [],
+        "npc_update_order": [],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C22_repeat_same_frame_no_dedup",
+      "input": {
+        "world_a": 1,
+        "world_b": 1,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [
+          {
+            "object_id": 101,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    },
+    {
+      "id": "C23_world_minus2_not_minus1_enters",
+      "input": {
+        "world_a": -2,
+        "world_b": -2,
+        "activation": 19,
+        "cursor": 1,
+        "frame": 10,
+        "subjects": [
+          {
+            "id": 101,
+            "type": 5,
+            "player": false,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          },
+          {
+            "id": 102,
+            "type": 5,
+            "player": true,
+            "hidden": false,
+            "action": 0,
+            "corpse_a": 0,
+            "corpse_b": 0,
+            "builder_state": 0
+          }
+        ],
+        "receivers": [
+          {
+            "player_index": 1,
+            "npc_id": 102,
+            "link": 7,
+            "flag4": false,
+            "attached": true
+          }
+        ],
+        "source_scope": "current-region only; no neighbors/auxiliary; stable membership"
+      },
+      "expected": {
+        "cursor_after": 2,
+        "events": [
+          {
+            "object_id": 101,
+            "recipient_player_index": 1,
+            "recipient_link": 7
+          }
+        ],
+        "npc_update_order": [
+          101,
+          102
+        ],
+        "region_visited": true,
+        "activation_after": 19
+      },
+      "status": "SOURCE_DERIVED_NOT_GS_RUN"
+    }
+  ],
+  "required_order": [
+    "on selected subject: sample state andrecipient intents before that subjectNPCupdate",
+    "NPCupdates in stable main-list order",
+    "cursor tail after all mainNPC updates",
+    "activation tail after boundedvisit, modeling remaining empty phases only"
+  ],
+  "rejections": [
+    {
+      "id": "R01_type4",
+      "reason": "secondary chain unsupported"
+    },
+    {
+      "id": "R02_type14",
+      "reason": "special minimum builder unsupported"
+    },
+    {
+      "id": "R03_dynamic_membership",
+      "reason": "stable-only contract; no approximation/dedup"
+    },
+    {
+      "id": "R04_auxiliary_receivers",
+      "reason": "auxiliary chain unsupported"
+    },
+    {
+      "id": "R05_neighbor_recipients",
+      "reason": "current-region-only first slice, not fullAOI"
+    },
+    {
+      "id": "R06_expiring_or_invalid_pool_node",
+      "reason": "requires source lifecycle release; unsupported"
+    },
+    {
+      "id": "R07_invalid_cursor",
+      "reason": "only normal stable cursor0..2N-1 supported;empty0"
+    },
+    {
+      "id": "R08_receiver_index",
+      "reason": "source attach index1..1799 only"
+    },
+    {
+      "id": "R09_reentry",
+      "reason": "serialized nonreentrant normal domain"
+    },
+    {
+      "id": "R10_negative_activation",
+      "reason": "source nonzero negatives enter; candidate explicitly rejects unsupported corrupt-domain value, never treatsinactive"
+    },
+    {
+      "id": "R11_live_unsupported_type_change",
+      "reason": "type must remain fixed in supported stable fixture"
+    }
+  ],
+  "interpretation": "Expected data is a source-derived test oracle, not an executedGS trace. Semantic subscriber failure behavior is NEW boundary, not source socket behavior."
+}

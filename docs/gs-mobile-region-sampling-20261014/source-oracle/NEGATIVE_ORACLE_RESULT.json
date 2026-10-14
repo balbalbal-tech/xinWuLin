@@ -1,0 +1,59 @@
+{
+  "status": "PASS_NEGATIVE_ORACLE_DISCRIMINATION_ONLY",
+  "mutants_rejected": 10,
+  "results": [
+    {
+      "deliberate_wrong_rule": "every_tick_full_snapshot",
+      "case_id": "C00_even_initial_no_sample",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "reset_cursor_at_ready",
+      "case_id": "C01_odd_select_first",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "all_negative_worlds_invalid",
+      "case_id": "C23_world_minus2_not_minus1_enters",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "budget_only_success",
+      "case_id": "C19_filtered_nodes_consume_budget100",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "exclude_self_exception",
+      "case_id": "C16_negative_link_self_still_intent",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "type6_budget100",
+      "case_id": "C20_type6_budget1024",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "update_before_sample",
+      "case_id": "C01_odd_select_first",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "skip_hidden_npc_update",
+      "case_id": "C09_hidden_candidate_no_replacement",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "cursor_wrap_at_N",
+      "case_id": "C01_odd_select_first",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    },
+    {
+      "deliberate_wrong_rule": "decrement_activation19",
+      "case_id": "C00_even_initial_no_sample",
+      "status": "REJECTED_BY_FROZEN_SOURCE_ORACLE"
+    }
+  ],
+  "csharp_implementation_mutated_or_executed": false,
+  "original_gs_executed": false,
+  "cpu_emulation_used": false
+}

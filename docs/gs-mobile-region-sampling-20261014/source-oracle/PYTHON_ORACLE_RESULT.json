@@ -1,0 +1,199 @@
+{
+  "status": "PASS_SOURCE_ORACLE_TRANSCRIPTION_ONLY",
+  "count": 24,
+  "results": [
+    {
+      "id": "C00_even_initial_no_sample",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C01_odd_select_first",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C02_even_middle_no_sample",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C03_last_select_self_then_wrap",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "sample:102:1",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C04_worldA_minus1_skip",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": []
+    },
+    {
+      "id": "C05_worldB_minus1_skip",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": []
+    },
+    {
+      "id": "C06_inactive_skip",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": []
+    },
+    {
+      "id": "C07_tail_activation18_decay",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C08_tail_activation1_decay",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C09_hidden_candidate_no_replacement",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C10_dead_with_positive_counter_suppress",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C11_dead_zero_counters_allowed",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C12_player_bypasses_corpse_filter",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C13_builder_state10_suppress",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C14_unattached_no_recipient",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C15_negative_link_nonself_filtered",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C16_negative_link_self_still_intent",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "sample:102:1",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C17_flag4_nonself_filtered",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C18_flag4_self_still_intent",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "sample:102:1",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C19_filtered_nodes_consume_budget100",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C20_type6_budget1024",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "sample:101:101",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C21_empty_main_chain_tail_zero",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": []
+    },
+    {
+      "id": "C22_repeat_same_frame_no_dedup",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    },
+    {
+      "id": "C23_world_minus2_not_minus1_enters",
+      "status": "PASS_SOURCE_DERIVED_PYTHON_ONLY",
+      "trace": [
+        "sample:101:1",
+        "update:101",
+        "update:102"
+      ]
+    }
+  ],
+  "csharp_implementation_executed": false,
+  "original_gs_executed": false,
+  "cpu_emulation_used": false
+}

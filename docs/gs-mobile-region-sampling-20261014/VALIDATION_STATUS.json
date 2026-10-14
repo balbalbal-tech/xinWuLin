@@ -1,0 +1,55 @@
+{
+  "python_source_oracle": "PASS24_SOURCE_TRANSCRIPTION_ONLY",
+  "csharp_build": {
+    "Debug": "PASS0warnings0errors fresh repository layout",
+    "Release": "PASS0warnings0errors fresh repository layout"
+  },
+  "csharp_tests": {
+    "Debug": "PASS24frozen sourcecases+18additionalgroups",
+    "Release": "PASS24frozen sourcecases+18additionalgroups",
+    "debug_release_complete_actual_identical": true
+  },
+  "real_core_composition_test": "PASS accepted core results only;sample before callback;onecallback per actual injected visit;rejected gate creates noevent;not completeNPCdedup test",
+  "host_packet_integration": "NOT_RUN",
+  "original_gs_executed": false,
+  "cpu_emulation_used": false,
+  "python_negative_oracle": "PASS10 deliberate wrong source projections rejected;not C#mutation",
+  "sdk_version": "8.0.425",
+  "sdk_mode": "offline restore,serialized-m1,BuildInParallel=false,UseSharedCompilation=false,no buildservers",
+  "bounded_negative_guards": "PASS actual candidate guards for types4/14,negativeactivation,neighbors,auxiliary,otherstages,invalidcursor,expiry,reentry,receiver mutation,invalid/duplicate receiver attachment",
+  "existing_lifecycle_source_unchanged": true,
+  "dotnet_processes_after": 0,
+  "sdk_owner_released_to_root": true,
+  "previous_candidate_sdk_result": {
+    "Debug": "PASS24sourcecases+14additionalgroups",
+    "Release": "PASS24sourcecases+14additionalgroups",
+    "debug_release_trace_identical": true
+  },
+  "current_hardened_runner_sdk": "PASS_DEBUG_RELEASE",
+  "fresh_repo_test_layout_sdk": "PASS_DEFAULT_RELATIVE_LIFECYCLE_REFERENCE",
+  "hard_pinned_python_negative_coverage": "PASS60 subprocess rejection checks in normal outer run plus60 with -O outer run;each includes3formal scripts andnormal/-O children",
+  "original_fixture_sha256": "4e4986666c43f59ad8b32d5bec07b72a7b0cbc1e76ed9be4e03fe19fcda59c16",
+  "current_core_source_changed": false,
+  "new_complete_actual": [
+    "validation-final/debug-actual.json",
+    "validation-final/release-actual.json"
+  ],
+  "status": "PASS_HARDENED_REGION_CANDIDATE_AND_FRESH_REPO_LAYOUT",
+  "independent_all_field_comparison": {
+    "Debug": "PASS24complete result andtrace",
+    "Release": "PASS24complete result andtrace",
+    "expected_sha256": "54601c697f55a5cb3188360714096808306a0a1167eb89b6d7c9896641f287ca"
+  },
+  "compiled_coverage_negative": {
+    "Debug": "PASS70checks:60Python+10compiledCSharp",
+    "Release": "PASS70checks:60Python+10compiledCSharp"
+  },
+  "new_boundary_tests": "PASS earlier callback changes later selectedstate;receiver19to20 andappendorder;callbackexception prefix/tail/guard",
+  "supplemental_exact_budget": "PASStype6exact1024 versus1025;filterednodes consume budget;ordinary100cannotreach1024",
+  "source_fixture_immutable": true,
+  "production_core_unchanged": true,
+  "msbuild_processes_after": 0,
+  "vbcsccompiler_processes_after": 0,
+  "reviewer_independent_rerun": "PASS:independent reviewer reran24 all-field+trace compare for both Debug andRelease;core/fixture identities rechecked",
+  "reviewer_seal": "Separate sidecar bound to final PUBLISH_MANIFEST;not recursively included"
+}

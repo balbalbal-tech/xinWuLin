@@ -1,0 +1,430 @@
+{
+  "status": "PASS_HARD_PINNED_COVERAGE_NEGATIVES",
+  "frozen_sha256": "4e4986666c43f59ad8b32d5bec07b72a7b0cbc1e76ed9be4e03fe19fcda59c16",
+  "fixed_count": 24,
+  "checks": 60,
+  "compiled_runner_checked": false,
+  "original_fixture_unchanged": true,
+  "results": [
+    {
+      "mutation": "zero",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "zero",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "missing",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "duplicate",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "reorder",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": false,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": false,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": false,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": false,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": true,
+      "entry": "verify_frozen.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": true,
+      "entry": "check_expected.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    },
+    {
+      "mutation": "value",
+      "coedited_manifest": true,
+      "entry": "negative_oracle_checks.py",
+      "optimized": true,
+      "status": "REJECTED_HARD_PIN"
+    }
+  ]
+}
