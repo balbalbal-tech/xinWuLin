@@ -1,0 +1,13 @@
+PASS three_entries_explicit_capacity
+PASS refresh_stable_identity
+PASS latest_projection
+PASS unknown_asset
+PASS invalid_refresh_atomic
+PASS unknown_player_asset
+PASS equipment_without_asset_provider
+PASS wrong_instance
+PASS unsupported_movement
+Unhandled exception. System.Exception: unsupported_attachment
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean ok, String label) in /workspace/scratch/82170c2f696a/ordinary-godot-adapter-candidate/negative-work/ignore_attachment/tests/OrdinaryRenderProjection/Program.cs:line 4
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Reject|2(Action action, String label) in /workspace/scratch/82170c2f696a/ordinary-godot-adapter-candidate/negative-work/ignore_attachment/tests/OrdinaryRenderProjection/Program.cs:line 13
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/ordinary-godot-adapter-candidate/negative-work/ignore_attachment/tests/OrdinaryRenderProjection/Program.cs:line 29

@@ -1,0 +1,15 @@
+{
+  "modified": [
+    {
+      "path": "client/Business/AdventureView.MobileBootstrap.cs",
+      "preimageSha256": "00abe35a45a7fcadf63dd8dc98574275ae6e8760c32b43b1134463641eabcdda",
+      "preimageGitBlobSha1": "676de27a3e442e138a3be215c20ea8c915f7aef2",
+      "sha256": "d195dc1f4891374f7f08f0557898c5de9724feb3e4d1ca48ec213d4ca4193284",
+      "change": "One DetachOrdinaryObjects call at start of DropMobileBootstrapActors"
+    }
+  ],
+  "requiredPriorPublication": "ordinary receiver145 exact manifest1c90d56316dd16a78c5aac72e1706247fe069e31978e687adfc7aed9f9462ff5 must be present before this overlay",
+  "newProduction": 3,
+  "newQA": 2,
+  "newTest": 2
+}

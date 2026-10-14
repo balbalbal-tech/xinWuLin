@@ -1,0 +1,139 @@
+using Godot;
+using Jianxia2.Client.Networking.OrdinaryObjects;
+using Jianxia2.Client.World;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
+using Packet = Jianxia2.MobileWorldProtocol.Packet;
+
+namespace Jianxia2.Client.Business;
+
+// Real reusable Godot adapter. No socket, replacement registry or AOI policy.
+internal partial class OrdinaryObjectActorAdapter : Node3D
+{
+    private sealed record Pending(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, CancellationTokenSource Stop);
+    private sealed record Shown(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, ActorView Actor, Label3D Label);
+    private readonly Dictionary<ObjGuid, Pending> pending = [];
+    private readonly Dictionary<ObjGuid, Shown> shown = [];
+    private readonly SemaphoreSlim serial = new(1, 1);
+    private New_OrdinaryRenderScope scope = null!;
+    private Func<bool> bindingCurrent = null!;
+    private Func<Vector3f, Vector3> renderPosition = null!;
+    private string project = "";
+    private bool active, serialDisposed;
+    internal int ActiveLoads { get; private set; }
+    internal int ActorCount => shown.Count;
+    internal string? Failure { get; private set; }
+    internal New_OrdinaryRenderScope Scope => scope;
+    internal Func<ObjGuid, CancellationToken, Task>? BeforePublish { get; set; }
+    internal ActorView? Actor(ObjGuid guid) => shown.GetValueOrDefault(guid)?.Actor;
+    internal string? DisplayName(ObjGuid guid) => shown.GetValueOrDefault(guid)?.Label.Text;
+
+    internal void Initialize(New_OrdinaryRenderScope value, Func<bool> current, Func<Vector3f, Vector3> position, string root)
+    {
+        if (active || scope is not null) throw new InvalidOperationException("ordinary_adapter_initialized");
+        scope = value; bindingCurrent = current; renderPosition = position; project = root; active = true;
+    }
+    internal void Receive(Packet packet)
+    {
+        if (!Current()) throw new InvalidOperationException("ordinary_adapter_inactive");
+        scope.Receive(packet); Reconcile();
+    }
+    private bool Current() => active && IsInsideTree() && bindingCurrent() && scope.Registry.Active;
+    private bool Current(Pending load) => Current() && scope.Current(load.Entry) &&
+        ReferenceEquals(load.Entry.CreationIdentity, load.Creation) &&
+        pending.TryGetValue(load.Entry.Guid, out var found) && ReferenceEquals(found, load);
+    internal void Reconcile()
+    {
+        if (!Current()) { Retire(); return; }
+        foreach (var pair in pending.ToArray())
+            if (!scope.Current(pair.Value.Entry)) { pending.Remove(pair.Key); pair.Value.Stop.Cancel(); }
+        foreach (var pair in shown.ToArray())
+            if (!scope.Current(pair.Value.Entry)) { shown.Remove(pair.Key); Release(pair.Value.Actor); }
+        foreach (var entry in scope.Entries)
+        {
+            var projection = scope.Project(entry);
+            if (shown.TryGetValue(entry.Guid, out var existing))
+            {
+                if (!ReferenceEquals(existing.Creation, entry.CreationIdentity) || existing.Asset != projection.Asset)
+                    throw new InvalidOperationException("ordinary_actor_contract_changed");
+                Apply(existing.Actor, existing.Label, projection); continue;
+            }
+            if (pending.ContainsKey(entry.Guid)) continue;
+            var load = new Pending(entry, entry.CreationIdentity, projection.Asset, new());
+            pending.Add(entry.Guid, load); ActiveLoads++; _ = Load(load);
+        }
+    }
+    private async Task Load(Pending load)
+    {
+        ActorView? candidate = null; bool acquired = false;
+        try
+        {
+            var stop = load.Stop.Token;
+            await serial.WaitAsync(stop); acquired = true;
+            bool player = load.Asset == OrdinaryAssetContract.Male1011;
+            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop), stop);
+            stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
+            var projection = scope.Project(load.Entry);
+            candidate = new ActorView { Visible = false }; AddChild(candidate);
+            candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
+                player ? TrainingAssets.Model : MobileBootstrapAssets.NpcModel,
+                player ? Colors.White : Colors.LightGreen, nativePresentation: true);
+            if (!player) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
+                ResourceName = "wea_npc_10040_spear", ModelPath = MobileBootstrapAssets.SpearModel });
+            candidate.Name = "OrdinaryActor_" + load.Entry.Guid.Raw.ToString("x16");
+            var label = new Label3D { Name = "OrdinaryName", Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
+                FontSize = 25, PixelSize = ActorOverheadHealthBar.SourcePixelSize,
+                Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, NoDepthTest = true,
+                RenderPriority = CombatTestWorldContract.NameRenderPriority, OutlineRenderPriority = CombatTestWorldContract.NameOutlineRenderPriority,
+                Modulate = player ? Colors.White : Colors.LightGreen, OutlineSize = 2,
+                VerticalAlignment = VerticalAlignment.Bottom, Position = ActorOverheadHealthBar.NameAnchor };
+            candidate.AddChild(label);
+            MobileBootstrapAssets.VerifyLoaded(candidate, closure);
+            if (BeforePublish is { } gate) await gate(load.Entry.Guid, stop);
+            if (!IsInsideTree()) return;
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
+            // Never publish the snapshot captured before asynchronous asset work.
+            projection = scope.Project(load.Entry);
+            if (projection.Asset != load.Asset) throw new InvalidDataException("ordinary_asset_changed_during_load");
+            Apply(candidate, label, projection);
+            shown.Add(load.Entry.Guid, new(load.Entry, load.Creation, load.Asset, candidate, label));
+            candidate.Visible = true; candidate = null;
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception error)
+        {
+            // An obsolete operation cannot fail a replacement scope/creation.
+            if (Current(load)) { Failure = error.GetType().Name; Retire(); }
+        }
+        finally
+        {
+            if (candidate is not null) Release(candidate);
+            if (pending.TryGetValue(load.Entry.Guid, out var current) && ReferenceEquals(current, load)) pending.Remove(load.Entry.Guid);
+            if (acquired) serial.Release();
+            load.Stop.Dispose(); ActiveLoads--; DisposeSerialIfRetired();
+        }
+    }
+    private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
+    {
+        label.Text = value.Name;
+        actor.UpdateState(renderPosition(value.Position), moving: false, dead: value.Dead, snap: true);
+        // Same NEW static display convention as the finite bootstrap profile.
+        actor.SetSourceHeading(value.Asset == OrdinaryAssetContract.Male1011 ? 0 : 270);
+        actor.SetSourceScale(1);
+    }
+    private static void Release(Node actor)
+    { if (GodotObject.IsInstanceValid(actor)) { actor.GetParent()?.RemoveChild(actor); actor.QueueFree(); } }
+    internal void Retire()
+    {
+        if (!active) return;
+        active = false; scope.Retire();
+        var retiring = pending.Values.ToArray(); pending.Clear();
+        foreach (var load in retiring) load.Stop.Cancel();
+        foreach (var value in shown.Values) Release(value.Actor);
+        shown.Clear(); DisposeSerialIfRetired();
+    }
+    private void DisposeSerialIfRetired()
+    { if (!active && ActiveLoads == 0 && !serialDisposed) { serialDisposed = true; serial.Dispose(); } }
+    public override void _ExitTree() => Retire();
+}

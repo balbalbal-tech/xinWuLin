@@ -1,0 +1,37 @@
+{
+  "status": "PASS_BOUNDED_REAL_GODOT_ADAPTER",
+  "sourceSnapshotSha256": "1496fc3c8b1860f4ff583d455edefe144cda411bbf794622c2aab3d8c879bad2",
+  "pureChecksPerConfiguration": 20,
+  "compiledTargetedNegatives": 5,
+  "headlessChecks": 17,
+  "successfulEngineAttempt": "engine-third",
+  "failedStartupAttempts": [
+    "engine-first",
+    "engine-second"
+  ],
+  "parentConfiguration": "Debug",
+  "parentBuildExitCode": 0,
+  "engineExitCode": 0,
+  "pureDriverExitCode": 0,
+  "negativeAndFinalPureDriverExitCode": 0,
+  "engineArtifacts": [
+    {
+      "path": "adapter-validation/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "bytes": 10536960,
+      "sha256": "2d94fc47c1d530e1a223f65f581b91a30fab838eacaa84e158bcb8d0435f8af6",
+      "gitBlobSha1": "6e0a5c2ae2f60df15421ffba39d69169d8d6abb9"
+    },
+    {
+      "path": "adapter-validation/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb",
+      "bytes": 3101472,
+      "sha256": "464f913e14ed1fa64838ce152612168742e7f0c5f55078fcaccea59ac3a749af",
+      "gitBlobSha1": "707f5e6990c2dcd3742785f3bf338dd13de06859"
+    }
+  ],
+  "dependencyCommit": "7460246832a8100bf2bd2fad5d513769e49c72c4",
+  "newProductionFiles": 3,
+  "modifiedProductionFiles": 1,
+  "qaFiles": 2,
+  "testFiles": 2,
+  "liveNetworkProfileEnabled": false
+}

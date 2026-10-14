@@ -1,0 +1,55 @@
+{
+  "existingFiles": [
+    {
+      "path": "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs",
+      "sha256": "7b7eea322595b76a67216750ee1571237bbc14b60f44f8274339240c696690aa",
+      "bytes": 4861
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs",
+      "sha256": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e",
+      "bytes": 3284
+    },
+    {
+      "path": "shared/MobileWorldProtocol/Common.cs",
+      "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+      "bytes": 8421
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileClockCodec.cs",
+      "sha256": "8bbad01374b5ef5c6ce68a320db3bfa43fb2aa2e7ddace7d4e0e551355d29a44",
+      "bytes": 2485
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileMovementCodec.cs",
+      "sha256": "f79eea561e86b00b2cf844ae7a2e653091fffa4bd324e9401469a195c0004f7c",
+      "bytes": 4924
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+      "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281",
+      "bytes": 11489
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "sha256": "b7df7411aece1f654075b978234c5956ed4fa6a21f82efef60806611087238cd",
+      "bytes": 260
+    },
+    {
+      "path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+      "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6",
+      "bytes": 51563
+    },
+    {
+      "path": "shared/MobileWorldProtocol/WorldModels.cs",
+      "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04",
+      "bytes": 14978
+    }
+  ],
+  "receiverPublicationManifestSha256": "1c90d56316dd16a78c5aac72e1706247fe069e31978e687adfc7aed9f9462ff5",
+  "parentBaselineInputsSha256": "fd0760f8d83aafff447c4bdb513682c6df71ff1ffbefaec49d37f3058e15fbe8",
+  "parentBaselineRelation": "705 frozen receiver parent inputs + official746 codec substitution + only the new adapter files; no full checkout claim",
+  "assetsManifestSha256": "b602f6329a41cec20edb83ff122e55001b57a2c17203875991ca72547727f339",
+  "assetsFiles": 1886,
+  "dependencyOverwrites": 0
+}

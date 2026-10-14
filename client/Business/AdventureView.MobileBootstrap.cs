@@ -259,6 +259,7 @@ internal partial class AdventureView
     }
     private void DropMobileBootstrapActors()
     {
+        DetachOrdinaryObjects();
         _mobileGeometryReady = false;
         foreach (var pending in _mobileActorLoads.Values) pending.Cancellation.Cancel();
         _mobileActorLoads.Clear(); _mobileActors.Clear(); _mobileActorCreations.Clear();

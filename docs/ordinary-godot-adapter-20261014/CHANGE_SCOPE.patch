@@ -1,0 +1,10 @@
+--- a/client/Business/AdventureView.MobileBootstrap.cs
++++ b/client/Business/AdventureView.MobileBootstrap.cs
+@@ -259,6 +259,7 @@
+     }
+     private void DropMobileBootstrapActors()
+     {
++        DetachOrdinaryObjects();
+         _mobileGeometryReady = false;
+         foreach (var pending in _mobileActorLoads.Values) pending.Cancellation.Cancel();
+         _mobileActorLoads.Clear(); _mobileActors.Clear(); _mobileActorCreations.Clear();

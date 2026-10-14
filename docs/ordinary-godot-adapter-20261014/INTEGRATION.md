@@ -1,0 +1,10 @@
+# Minimal next live-profile integration
+
+1. Define an explicit multi-entity profile beside the current bounded bootstrap. Keep the default two-object guards until that profile is negotiated/selected. Choose an explicit capacity; eight is only the controlled acceptance capacity.
+2. On owner-thread map activation, call AdventureView.AttachOrdinaryObjects only after GeometryReady. This returns the production adapter with its existing ordinary registry. Do not add another registry or substitute immutable snapshots for lifetime tokens.
+3. Deliver validated complete application82/83 frames to adapter.Receive. The adapter's admission validates fixed resource contracts before registry mutation, then reconciles real actors. Wire framing/transport admission remain the existing Pump's responsibility. Keep Hero creation/movement/HP in the existing authoritative branch.
+4. Refresh must preserve Entry/CreationIdentity and update actor state;83→sameGUID82 must replace token. Pending async work must always verify current binding, scope, entry and operation identity. The implemented adapter does this, and re-reads latest admitted data at publication.
+5. Reuse present SourceModelLoader, MobileBootstrapAssets.VerifyActor/VerifyLoaded, ActorView.Initialize/UpdateState/SetSourceProps and SourceFonts. There is no missing abstract renderer provider in the delivered path. Only broader asset/configuration support requires new source-qualified providers; do not fall back unknown resources to1011/4075.
+6. Parent DropMobileBootstrapActors now detaches this optional adapter before geometry release. Explicit profile/session teardown must continue through that path. Direct external registry retirement should be followed by Reconcile immediately; use adapter.Receive for normal lifecycle changes.
+
+No live Host producer changes are part of this candidate. A future producer must send evidence-backed object create/remove events; this receiver does not invent server AOI/radius or removal timers. Ordinary numeric wire metadata is retained; Unity configuration, asset side effects beyond implemented Godot behavior, and arbitrary movement/effects remain unsupported.

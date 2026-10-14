@@ -1,0 +1,51 @@
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+ERROR: Could not create directory: '/home/agent/.local/share/godot'.
+   at: make_dir_recursive (core/io/dir_access.cpp:178)
+ERROR: Error attempting to create data dir: /home/agent/.local/share/godot/app_userdata/新武林 · Godot 联机版.
+   at: ensure_user_data_dir (core/os/os.cpp:437)
+ERROR: Could not create directory: 'user://logs'.
+   at: make_dir_recursive (core/io/dir_access.cpp:178)
+
+================================================================
+handle_crash: Program crashed with signal 11
+Engine version: Godot Engine v4.6.3.stable.mono.official (7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3)
+Dumping the backtrace. Please include this when reporting the bug on: https://github.com/godotengine/godot/issues
+[1] /lib/x86_64-linux-gnu/libc.so.6(+0x3fd70) [0x7fbb14977d70] (??:0)
+[2] /tmp/jianxia-godot-toolchain-20261014/godot-4.6.3-mono/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x444e54f] (??:0)
+[3] /tmp/jianxia-godot-toolchain-20261014/godot-4.6.3-mono/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x4ca057a] (??:0)
+[4] /tmp/jianxia-godot-toolchain-20261014/godot-4.6.3-mono/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x431898] (??:0)
+[5] /lib/x86_64-linux-gnu/libc.so.6(+0x29ca8) [0x7fbb14961ca8] (??:0)
+[6] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x85) [0x7fbb14961d65] (??:0)
+[7] /tmp/jianxia-godot-toolchain-20261014/godot-4.6.3-mono/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64() [0x48c05a] (??:0)
+-- END OF C++ BACKTRACE --
+================================================================
+run_engine.sh: line 12:     8 Aborted                 "$G" --headless --path "$PWD/adapter-validation/client" res://QA/OrdinaryObjectsAcceptance.tscn -- --ordinary-qa-output "$1"

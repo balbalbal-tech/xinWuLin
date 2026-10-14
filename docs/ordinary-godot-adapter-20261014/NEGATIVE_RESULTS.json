@@ -1,0 +1,42 @@
+[
+  {
+    "name": "admit_unknown_creature_model",
+    "target": "unknown_asset",
+    "sourceSha256": "d118879df8f6b86e0fde966aa8cbe6f6d3b6364fefdc84401c2cdeb4f223e916",
+    "exitCode": -6,
+    "buildLog": "logs/negative-admit_unknown_creature_model-build.log",
+    "runLog": "logs/negative-admit_unknown_creature_model-run.log"
+  },
+  {
+    "name": "admit_unknown_player_config",
+    "target": "unknown_player_asset",
+    "sourceSha256": "439d8517ad79b58d639116b7fc66519309833157a9782362dcd73e1487fc0719",
+    "exitCode": -6,
+    "buildLog": "logs/negative-admit_unknown_player_config-build.log",
+    "runLog": "logs/negative-admit_unknown_player_config-run.log"
+  },
+  {
+    "name": "ignore_equipment",
+    "target": "equipment_without_asset_provider",
+    "sourceSha256": "d01170ab86764c531ce31e5d81377880dedd53aac2ef6be6dae28c5adc94d724",
+    "exitCode": -6,
+    "buildLog": "logs/negative-ignore_equipment-build.log",
+    "runLog": "logs/negative-ignore_equipment-run.log"
+  },
+  {
+    "name": "ignore_instance",
+    "target": "wrong_instance",
+    "sourceSha256": "a7e8a40d3d35cf138ac7f32e241113f3e3586a44eda9173c3b0c7b7c8bb62e3d",
+    "exitCode": -6,
+    "buildLog": "logs/negative-ignore_instance-build.log",
+    "runLog": "logs/negative-ignore_instance-run.log"
+  },
+  {
+    "name": "ignore_attachment",
+    "target": "unsupported_attachment",
+    "sourceSha256": "b08d355a73a8dfcb341b8d60e4117b5c4e5bfe3a2b3fa1a8a6b2db2b857d9de8",
+    "exitCode": -6,
+    "buildLog": "logs/negative-ignore_attachment-build.log",
+    "runLog": "logs/negative-ignore_attachment-run.log"
+  }
+]
