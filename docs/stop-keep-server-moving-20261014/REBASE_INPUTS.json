@@ -1,0 +1,26 @@
+{
+  "base": "4b4ecfa5017a1c2a1fb0a67a328f14a3fce47a4f",
+  "previous": "fa5de83e228d10a44b7104e17c1cb49b00724848",
+  "v1FrozenManifest": "8770ad555c8a9157f95e0ae7a8d6b7cdb68c3a3547ae1d6b7914f8c53e7fc971",
+  "v1FrozenOverlayUnchanged": true,
+  "sixSourceChangeBodiesIdenticalToV1": true,
+  "changedDependencies": [
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "oldSha256": "62b8e7d0e2c608065de94b292644926c5ed22cbfc70e7250ceeaf3777748cc71",
+      "currentSha256": "70f5754c762013f3993061ea4ee1bbc7bb78e9c93552011e6a79c83a25b990e3",
+      "gitBlobSha1": "5b80052d2ea180b06c797f39462ab3470a012ff9",
+      "officialUrl": "https://github.com/balbalbal-tech/xinWuLin/blob/4b4ecfa5017a1c2a1fb0a67a328f14a3fce47a4f/client/Networking/GameConnection.cs",
+      "localOfficialReceiptSha256": "1ae6e69b9ececc309959e77c7907e9dd4c5cc4afea61dc686ec6169501c840be"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "oldSha256": "d6e3f29d2a5ceb11d2747ee69de007e67a5dde076092f2bd3942337453a329ca",
+      "currentSha256": "2b6215af9b99bd1704c0f8b3ec1a59877681bd0302ebdbe8cb74a01dc0599c02",
+      "gitBlobSha1": "12576ba1476bb387ebb3357697391a6195272ee6",
+      "officialUrl": "https://github.com/balbalbal-tech/xinWuLin/blob/4b4ecfa5017a1c2a1fb0a67a328f14a3fce47a4f/client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "localOfficialReceiptSha256": "f5388b8d456bd7f9f16f4d8abf8c79d755b2c156d87514eb195190760ebce2e5"
+    }
+  ],
+  "reason": "Official Pump generation/liveness fix changed these two dependencies after v1 validation. v2 recompiles and reruns all five suites in both configurations against current inputs; v1 is not relabelled as current."
+}

@@ -4,7 +4,9 @@ public sealed record MobileSpeedSettings(uint SpeedEpoch, uint AckKey, float Spe
 public sealed record MobileSpeedAcknowledgment(uint SpeedEpoch, uint AckKey);
 public sealed record MobileWalkRequest(uint SpeedEpoch, Vector3f Position, Vector3f Direction,
     Vector3f Target, float KeepDistance, uint PathIndex, IReadOnlyList<Vector3f> Points);
-public sealed record MobileStopRequest(uint SpeedEpoch, Vector3f Position, Vector3f Direction, bool OffMesh);
+// Source GameSession.SendHeroMovePathStop names this bit isKeepServerMoving.
+// It is not an OffMesh marker; one OffMesh traversal happens to pass true.
+public sealed record MobileStopRequest(uint SpeedEpoch, Vector3f Position, Vector3f Direction, bool IsKeepServerMoving);
 public sealed record MobileStopNotification(ObjGuid HeroGuid, uint SpeedEpoch, Vector3f Position, Vector3f Direction);
 
 // Exact jian2Code byte layouts. Limits below are NEW bounded parsing policy.
@@ -51,7 +53,7 @@ public static partial class MobileWorldCodec
         return Walk(new(epoch, position, direction, target, keep, index, Array.AsReadOnly(points)));
     }, limits);
     public static Packet EncodeStopRequest(MobileStopRequest v, ProtocolLimits? limits = null) => Encode(49, w =>
-    { MovementVector(v.Position); MovementVector(v.Direction); w.U32(v.SpeedEpoch); w.Vec3(v.Position); w.Vec3(v.Direction); w.Bool(v.OffMesh); }, limits);
+    { MovementVector(v.Position); MovementVector(v.Direction); w.U32(v.SpeedEpoch); w.Vec3(v.Position); w.Vec3(v.Direction); w.Bool(v.IsKeepServerMoving); }, limits);
     public static MobileStopRequest DecodeStopRequest(Packet p, ProtocolLimits? limits = null) => Decode(p, 49, r =>
     { var v = new MobileStopRequest(r.U32(), r.Vec3(), r.Vec3(), r.Bool()); MovementVector(v.Position); MovementVector(v.Direction); return v; }, limits);
     public static Packet EncodeStopNotification(MobileStopNotification v, ProtocolLimits? limits = null) => Encode(49, w =>

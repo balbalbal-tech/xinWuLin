@@ -69,7 +69,7 @@ var finalA = completed.Motion;
 var cb = Walk(completed, new(11, 0, 20));
 var completionThenClick = completed.DrainActions(); Order(completionThenClick, 47, 49, 47);
 var a49 = MobileWorldCodec.DecodeStopRequest(Packets(completionThenClick)[1]);
-Check(a49.Position == finalA.Position && a49.Direction == finalA.Direction && !a49.OffMesh, "49 immutable completion snapshot");
+Check(a49.Position == finalA.Position && a49.Direction == finalA.Direction && !a49.IsKeepServerMoving, "49 immutable completion snapshot");
 Check(!completed.TryComplete(ca) && ReferenceEquals(completed.ActiveOperation, cb), "duplicate Last completion cannot clear B");
 Check(completed.DrainActions().Count == 0, "duplicate completion emits nothing");
 

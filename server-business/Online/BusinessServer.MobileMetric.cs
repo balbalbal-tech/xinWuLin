@@ -40,7 +40,7 @@ public sealed partial class BusinessServer
                 return true;
             }
             var stop=MobileWorldCodec.DecodeStopRequest(new(49,packet.Payload));
-            if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.OffMesh||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
+            if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.IsKeepServerMoving||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(!MobileRepeatedEnabled&&(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0))return true;
             var stopResult=_mobileRegistry.EnqueueMetricStop(runtime,stop.SpeedEpoch);

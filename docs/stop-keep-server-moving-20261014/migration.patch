@@ -1,0 +1,105 @@
+--- a/server-business/Online/BusinessServer.MobileMetric.cs
++++ b/server-business/Online/BusinessServer.MobileMetric.cs
+@@ -40,7 +40,7 @@
+                 return true;
+             }
+             var stop=MobileWorldCodec.DecodeStopRequest(new(49,packet.Payload));
+-            if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.OffMesh||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
++            if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.IsKeepServerMoving||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
+             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
+             if(!MobileRepeatedEnabled&&(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0))return true;
+             var stopResult=_mobileRegistry.EnqueueMetricStop(runtime,stop.SpeedEpoch);
+--- a/shared/MobileWorldProtocol/MobileMovementCodec.cs
++++ b/shared/MobileWorldProtocol/MobileMovementCodec.cs
+@@ -4,7 +4,9 @@
+ public sealed record MobileSpeedAcknowledgment(uint SpeedEpoch, uint AckKey);
+ public sealed record MobileWalkRequest(uint SpeedEpoch, Vector3f Position, Vector3f Direction,
+     Vector3f Target, float KeepDistance, uint PathIndex, IReadOnlyList<Vector3f> Points);
+-public sealed record MobileStopRequest(uint SpeedEpoch, Vector3f Position, Vector3f Direction, bool OffMesh);
++// Source GameSession.SendHeroMovePathStop names this bit isKeepServerMoving.
++// It is not an OffMesh marker; one OffMesh traversal happens to pass true.
++public sealed record MobileStopRequest(uint SpeedEpoch, Vector3f Position, Vector3f Direction, bool IsKeepServerMoving);
+ public sealed record MobileStopNotification(ObjGuid HeroGuid, uint SpeedEpoch, Vector3f Position, Vector3f Direction);
+ 
+ // Exact jian2Code byte layouts. Limits below are NEW bounded parsing policy.
+@@ -51,7 +53,7 @@
+         return Walk(new(epoch, position, direction, target, keep, index, Array.AsReadOnly(points)));
+     }, limits);
+     public static Packet EncodeStopRequest(MobileStopRequest v, ProtocolLimits? limits = null) => Encode(49, w =>
+-    { MovementVector(v.Position); MovementVector(v.Direction); w.U32(v.SpeedEpoch); w.Vec3(v.Position); w.Vec3(v.Direction); w.Bool(v.OffMesh); }, limits);
++    { MovementVector(v.Position); MovementVector(v.Direction); w.U32(v.SpeedEpoch); w.Vec3(v.Position); w.Vec3(v.Direction); w.Bool(v.IsKeepServerMoving); }, limits);
+     public static MobileStopRequest DecodeStopRequest(Packet p, ProtocolLimits? limits = null) => Decode(p, 49, r =>
+     { var v = new MobileStopRequest(r.U32(), r.Vec3(), r.Vec3(), r.Bool()); MovementVector(v.Position); MovementVector(v.Direction); return v; }, limits);
+     public static Packet EncodeStopNotification(MobileStopNotification v, ProtocolLimits? limits = null) => Encode(49, w =>
+--- a/tests/MobileCriticalPacketContracts/Program.cs
++++ b/tests/MobileCriticalPacketContracts/Program.cs
+@@ -27,7 +27,35 @@
+ Exact(MobileWorldCodec.EncodeStopRequest(new(epoch,p,d,true)),49,request);Exact(MobileWorldCodec.EncodeStopNotification(new(hero,epoch,p,d)),49,notification);
+ Check(request.Length==29&&notification.Length==36,"direction-specific 49 lengths");
+ Reject(()=>MobileWorldCodec.DecodeStopRequest(new(49,notification)),"notification cannot decode as request");Reject(()=>MobileWorldCodec.DecodeStopNotification(new(49,request)),"request cannot decode as notification");
+-foreach(byte b in new byte[]{1,2,127,255}){request[^1]=b;Check(MobileWorldCodec.DecodeStopRequest(new(49,request)).OffMesh,"all nonzero bool bytes");}
++foreach(byte b in new byte[]{1,2,127,255}){request[^1]=b;Check(MobileWorldCodec.DecodeStopRequest(new(49,request)).IsKeepServerMoving,"all nonzero bool bytes");}
++// Source-name migration preserves constructor position, deconstruction and exact49 wire.
++var namedStop = new MobileStopRequest(SpeedEpoch: epoch, Position: p, Direction: d, IsKeepServerMoving: true);
++Exact(MobileWorldCodec.EncodeStopRequest(namedStop),49,Convert.FromHexString("785634120000a03f000020c000007040000080c00000a0400000c0c001"));
++var (namedEpoch, namedPosition, namedDirection, namedKeepMoving) = namedStop;
++Check(namedEpoch == epoch && namedPosition == p && namedDirection == d && namedKeepMoving, "named constructor and deconstruction preserve field order");
++Check(namedStop == new MobileStopRequest(epoch,p,d,true), "record equality unchanged");
++var renamedFalse = namedStop with { IsKeepServerMoving = false };
++Check(!renamedFalse.IsKeepServerMoving && namedStop.IsKeepServerMoving, "record with preserves original and changes only final flag");
++foreach(bool keep in new[]{false,true})
++{
++ var expectedStop = Bytes(w=>{w.Write(epoch);Vec(w,p);Vec(w,d);w.Write((byte)(keep?1:0));});
++ Exact(MobileWorldCodec.EncodeStopRequest(namedStop with { IsKeepServerMoving=keep }),49,expectedStop);
++ Check(MobileWorldCodec.DecodeStopRequest(new(49,expectedStop)).IsKeepServerMoving==keep,"both semantic flag values roundtrip");
++}
++for(int rawFlag=0;rawFlag<256;rawFlag++)
++{
++ var flagBytes=Bytes(w=>{w.Write(epoch);Vec(w,p);Vec(w,d);w.Write((byte)rawFlag);});
++ var flagRequest=MobileWorldCodec.DecodeStopRequest(new(49,flagBytes));
++ Check(flagRequest.IsKeepServerMoving==(rawFlag!=0),"source Read(bool) accepts every nonzero byte");
++ Check(MobileWorldCodec.EncodeStopRequest(flagRequest).Payload[^1]==(rawFlag==0?0:1),"source Write(bool) canonicalizes true to1");
++}
++string stopJson=JsonSerializer.Serialize(namedStop);
++using(var stopDocument=JsonDocument.Parse(stopJson))
++{
++ var fields=stopDocument.RootElement.EnumerateObject().Select(x=>x.Name).ToArray();
++ Check(fields.Length==4 && fields.Count(x=>x=="IsKeepServerMoving")==1 && !fields.Contains("OffMesh"),"JSON has one canonical flag, no duplicate legacy alias");
++}
++Check(JsonSerializer.Deserialize<MobileStopRequest>(stopJson)==namedStop,"canonical record JSON roundtrip");
+ foreach(float bad in new[]{0f,-1f,float.NaN,float.PositiveInfinity,float.NegativeInfinity})Reject(()=>MobileWorldCodec.DecodeSpeedSettings(new(56,Bytes(w=>{w.Write(epoch);w.Write(key);w.Write(bad);}))),"invalid inbound speed");
+ foreach(ushort op in new ushort[]{48,50,51,52,53,54})Reject(()=>MobileWorldCodec.DecodeWalkRequest(new(op,walkBytes)),"unsupported opcode cannot alias 47");
+ // Independent minimal creation oracle, with sentinel values in fixed arrays and every fixed Locatable field.
+--- a/tests/MobileMetricWire/Program.cs
++++ b/tests/MobileMetricWire/Program.cs
+@@ -28,7 +28,7 @@
+ }
+ Reject(()=>MobileWorldCodec.EncodeWalkRequest(new(1,zero,dir,zero,0,uint.MaxValue,[])),"path index overflow");
+ Reject(()=>MobileWorldCodec.EncodeWalkRequest(new(1,zero,dir,zero,0,0,new Vector3f[4097])),"points cap");
+-var stop=MobileWorldCodec.EncodeStopRequest(new(1,zero,dir,false));stop.Payload[^1]=2;Check(MobileWorldCodec.DecodeStopRequest(stop).OffMesh,"nonzero boolean remains offmesh, never translated to stop");
++var stop=MobileWorldCodec.EncodeStopRequest(new(1,zero,dir,false));stop.Payload[^1]=2;Check(MobileWorldCodec.DecodeStopRequest(stop).IsKeepServerMoving,"nonzero boolean keeps server moving, never translated to ordinary stop");
+ var nav=MobileOnePathState.LoadNavigation(args[1]);
+ var origin=new Vector3f(75.316f,0,78.8006f);Check(nav.Contains(origin.X,origin.Z),"real nav origin");
+ Vector3f target=default;bool found=false;foreach(var t in new[]{new Vector3f(origin.X+2,0,origin.Z),new Vector3f(origin.X,0,origin.Z+2),new Vector3f(origin.X-2,0,origin.Z)})if(nav.ContainsSegment(new(origin.X,0,origin.Z),new(t.X,0,t.Z))){target=t;found=true;break;}
+--- a/tests/MobileMovementClient/Program.cs
++++ b/tests/MobileMovementClient/Program.cs
+@@ -66,7 +66,7 @@
+     Check(one.Finished && one.RequestStop() is null && !one.CanClick, "terminal no echo no next path");
+     one.ApplyStop(new(hero, speed.SpeedEpoch, destination, d)); Check(one.Finished, "redundant idle49 harmless");
+     var two = new MobileOnePathState(hero, origin, d); two.SetNavigation(nav); two.Install(speed); two.AcknowledgmentQueued(); two.TryWalk(destination);
+-    Check(two.RequestStop() is { Payload.Length: 29 } genuine && !MobileWorldCodec.DecodeStopRequest(genuine).OffMesh && two.RequestStop() is null, "genuine stop exactly once");
++    Check(two.RequestStop() is { Payload.Length: 29 } genuine && !MobileWorldCodec.DecodeStopRequest(genuine).IsKeepServerMoving && two.RequestStop() is null, "genuine stop exactly once");
+     two.Retire(); two.Advance(1); Check(two.TryWalk(origin) is null, "disposed no async mutation");
+ }
+ Console.WriteLine($"PASS MobileMovementClient {count} checks");
+--- a/tests/MobileRepeatedClient/Program.cs
++++ b/tests/MobileRepeatedClient/Program.cs
+@@ -69,7 +69,7 @@
+ var cb = Walk(completed, new(11, 0, 20));
+ var completionThenClick = completed.DrainActions(); Order(completionThenClick, 47, 49, 47);
+ var a49 = MobileWorldCodec.DecodeStopRequest(Packets(completionThenClick)[1]);
+-Check(a49.Position == finalA.Position && a49.Direction == finalA.Direction && !a49.OffMesh, "49 immutable completion snapshot");
++Check(a49.Position == finalA.Position && a49.Direction == finalA.Direction && !a49.IsKeepServerMoving, "49 immutable completion snapshot");
+ Check(!completed.TryComplete(ca) && ReferenceEquals(completed.ActiveOperation, cb), "duplicate Last completion cannot clear B");
+ Check(completed.DrainActions().Count == 0, "duplicate completion emits nothing");
+ 

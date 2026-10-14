@@ -1,0 +1,109 @@
+{
+  "fixedRef": "4b4ecfa5017a1c2a1fb0a67a328f14a3fce47a4f",
+  "unchangedDependencies": 455,
+  "method": "455 byte/blob identities inherit frozen v1 baseline. Independently traversed all changed existing trees across three official transitions; only two fresh-read dependencies modified. No455 fresh-fetch claim.",
+  "chain": [
+    {
+      "parent": "fa5de83e228d10a44b7104e17c1cb49b00724848",
+      "commit": "c44aa44c4a1aae3b05f5f9deaf9652feb013c991",
+      "modifiedExistingBlobs": [],
+      "addedEntryCount": 3,
+      "evidence": [
+        {
+          "path": "/tmp/jianxia-worldset-frame-notifier-git-publication-20261014/PUBLISHED_RECEIPT.json",
+          "sha256": "497a26585d2bae1e94a40fbc6ce96f0a7e49e186d5f5fab3f2c0ea9533ef5f1e"
+        },
+        {
+          "path": "/tmp/jianxia-worldset-frame-notifier-git-publication-20261014/RECOVERY_BASE_TREES.json",
+          "sha256": "40956930a1594de4a523b501297a19cf71304f975fc767dcd94aa6041fec03a4"
+        },
+        {
+          "path": "/tmp/jianxia-worldset-frame-notifier-git-publication-20261014/OFFICIAL_NEW_TREES.json",
+          "sha256": "e29b75cebfce7804b4e3432adc0c89027ff08058b4ac5382fefd41e54f77247c"
+        }
+      ]
+    },
+    {
+      "parent": "c44aa44c4a1aae3b05f5f9deaf9652feb013c991",
+      "commit": "5665377ca2948280b2fcab9e0c34c842f0d9875a",
+      "modifiedExistingBlobs": [],
+      "addedEntryCount": 3,
+      "evidence": [
+        {
+          "path": "/tmp/jianxia-core-frame-gate-git-publication-20261014/PUBLISHED_RECEIPT.json",
+          "sha256": "7f64d38ccd172bcb806ee3b46c6479d3ccd4403a5ce63ef0bced543797fe20a0"
+        },
+        {
+          "path": "/tmp/jianxia-core-frame-gate-git-publication-20261014/RECOVERY_BASE_TREES.json",
+          "sha256": "c7c2bd844a4471b8d7aa94cbd79b976a102750b3c291dfd0adc1305d07620195"
+        },
+        {
+          "path": "/tmp/jianxia-core-frame-gate-git-publication-20261014/OFFICIAL_NEW_TREES.json",
+          "sha256": "501a097eb369444cd65009e2efa1bcb2c151a6342637db69b88217b367a7afaf"
+        }
+      ]
+    },
+    {
+      "parent": "5665377ca2948280b2fcab9e0c34c842f0d9875a",
+      "commit": "4b4ecfa5017a1c2a1fb0a67a328f14a3fce47a4f",
+      "modifiedExistingBlobs": [
+        "client/Networking/GameConnection.cs",
+        "client/Networking/MobileBootstrap/MobileBootstrapClient.cs"
+      ],
+      "addedEntryCount": 2,
+      "evidence": [
+        {
+          "path": "/tmp/jianxia-connection-map-channel-git-publication-20261014/PUBLISHED_RECEIPT.json",
+          "sha256": "7c649e3cda69337decbb8b272b31adbe460f571a749bae9eb74717f073926e2a"
+        },
+        {
+          "path": "/tmp/jianxia-connection-map-channel-git-publication-20261014/RECOVERY_BASE_TREES.json",
+          "sha256": "badf5ebed8ee2c8a6a5cc6a949c2f57761f26a3d7326e661b942697aa33e535f"
+        },
+        {
+          "path": "/tmp/jianxia-connection-map-channel-git-publication-20261014/OFFICIAL_NEW_TREES.json",
+          "sha256": "6f7758123366f34f3e2ad126f7e9a60a481c6716991673b3d78c223b839ca354"
+        }
+      ]
+    }
+  ],
+  "freshSixPreimages": [
+    {
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "gitBlobSha1": "277c279d57bce6f785f84d59e00986b77cf91631",
+      "sha256": "c9e429bb04b29f478baf057aab11f0ec5813374a0007f8f81197e8bb380638fe",
+      "receiptSha256": "3b4a3288591b4f9fd4988ee27f018788c3cb9a37a2201c47b9c7593eeb5466ef"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileMovementCodec.cs",
+      "gitBlobSha1": "35b4f22187acd4399101a7201c8306f9f445b914",
+      "sha256": "565dfda1d44c72479b4b5693ccb3d9f103b6c9e940c7f8427dbcc7eddaf333b2",
+      "receiptSha256": "b042f213c5149835e935022929d9aef5ec0b20a73acf220ed5a1c64128573172"
+    },
+    {
+      "path": "tests/MobileCriticalPacketContracts/Program.cs",
+      "gitBlobSha1": "7a8b45c6350cebd7f3e3b1446e9a90a97b719bc5",
+      "sha256": "a54c9714e4f71e04ed89f95ebf3fd86f54b371b84c7a3c8b878e9cc16d37d05f",
+      "receiptSha256": "9cc307801b097e6c07120094b71e0a12220a732418721412166cff04e33a2e57"
+    },
+    {
+      "path": "tests/MobileMetricWire/Program.cs",
+      "gitBlobSha1": "4b45e813c617a51fb2d8b858adf80ffa6c62c2f3",
+      "sha256": "7dbf8f3977d5101a441e3f2e5e6a0fd3ef0c4d65e82ea753a102aaf3140c6849",
+      "receiptSha256": "b39d9c3b5cb43d4253c04e81afabcf00497859d12d4660c5c9bc23d2300a6513"
+    },
+    {
+      "path": "tests/MobileMovementClient/Program.cs",
+      "gitBlobSha1": "3d140cdaea0e4ce947387aa2718a91e4a7c36c5b",
+      "sha256": "298371fb1120015b47314f580b34d678c47104d212e7609f32c393a14ae3e9b8",
+      "receiptSha256": "5d7cbc6cbb75b4e9f9ef3fc1394307df979c9e5e5fd052effa2ab0c5c1aee580"
+    },
+    {
+      "path": "tests/MobileRepeatedClient/Program.cs",
+      "gitBlobSha1": "48b0ebeafd2a5c03a4290b05e8257cce75bd7aad",
+      "sha256": "35b2d52c2d6b6206defd19c6f1bc415253753ed21ac3a1bcf38de5614119fb0a",
+      "receiptSha256": "af90220bf40dd95ed92d915a639e84f5ac630966fbf01be2f03a164cb00b5535"
+    }
+  ],
+  "writerReceiptSha256": "bf30c2234a9b6fce741bd1d04308a4898f43b06c0ebed96971e3b0d42e7e1144"
+}

@@ -66,7 +66,7 @@ if (args.Length > 0)
     Check(one.Finished && one.RequestStop() is null && !one.CanClick, "terminal no echo no next path");
     one.ApplyStop(new(hero, speed.SpeedEpoch, destination, d)); Check(one.Finished, "redundant idle49 harmless");
     var two = new MobileOnePathState(hero, origin, d); two.SetNavigation(nav); two.Install(speed); two.AcknowledgmentQueued(); two.TryWalk(destination);
-    Check(two.RequestStop() is { Payload.Length: 29 } genuine && !MobileWorldCodec.DecodeStopRequest(genuine).OffMesh && two.RequestStop() is null, "genuine stop exactly once");
+    Check(two.RequestStop() is { Payload.Length: 29 } genuine && !MobileWorldCodec.DecodeStopRequest(genuine).IsKeepServerMoving && two.RequestStop() is null, "genuine stop exactly once");
     two.Retire(); two.Advance(1); Check(two.TryWalk(origin) is null, "disposed no async mutation");
 }
 Console.WriteLine($"PASS MobileMovementClient {count} checks");

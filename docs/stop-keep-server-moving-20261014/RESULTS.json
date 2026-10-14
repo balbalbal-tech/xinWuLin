@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "test": "MobileCriticalPacketContracts",
+      "configuration": "Debug",
+      "result": "{\"status\":\"PASS\",\"checks\":1893,\"scope\":\"independent binary oracles and bounds; no SDK host, network, renderer, or opcode 48 implementation\"}",
+      "buildSha256": "4284b003c17c35a74506404c38752bcd9da3a4b74f0100ad3e19bda45879f6df",
+      "runSha256": "cd5310636cc2ade502414fb442850978adc49d5b66b24d84b6581a45b7af6243"
+    },
+    {
+      "test": "MobileMovementClient",
+      "configuration": "Debug",
+      "result": "PASS MobileMovementClient 183 checks",
+      "buildSha256": "8d961ebfea9293283f58aabfffec3691d67a9cce101242540669dc11f0c37730",
+      "runSha256": "20f3a4c4b445d7739c28d92fc6a3c34bbd5fb24b0d617a6d2560c3382cb05100"
+    },
+    {
+      "test": "MobileRepeatedClient",
+      "configuration": "Debug",
+      "result": "PASS MobileRepeatedClient 550 checks; synthetic clear-segment unit fixture; no facade/server/GS integration claim",
+      "buildSha256": "94a80c526a7d50250560214c5f9c3981042ae01b76675cf28dbae4ecabb4c287",
+      "runSha256": "62c8458474f550e256b40d4652a60f103c8a941a7e760366e63ce9e5dde686bf"
+    },
+    {
+      "test": "MobileMetricWire",
+      "configuration": "Debug",
+      "result": "{\"status\":\"PASS\",\"checks\":196,\"fixtures\":5,\"scope\":\"wire fixture and standalone production one-path state; not authenticated host or renderer\"}",
+      "buildSha256": "3a803210445c6d668c62387cb16d1b569c00b7606df2a456d9eb646a38e7f049",
+      "runSha256": "2e4db6798f1a3e7be9f0f9d8937f1ee26bb17fc665264cc3215753845e5aa027"
+    },
+    {
+      "test": "MobileRepeatedProfile",
+      "configuration": "Debug",
+      "result": "{\"status\":\"PASS\",\"checks\":70}",
+      "buildSha256": "7b8e1b2bb9678160b847a850728bc6b2db1758b045b52a92f1a874b0941b5555",
+      "runSha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1"
+    },
+    {
+      "test": "MobileCriticalPacketContracts",
+      "configuration": "Release",
+      "result": "{\"status\":\"PASS\",\"checks\":1893,\"scope\":\"independent binary oracles and bounds; no SDK host, network, renderer, or opcode 48 implementation\"}",
+      "buildSha256": "22c9b9518ac82f4f480fbc76617264eeb340654f857307ce4f8029d727f47efc",
+      "runSha256": "cd5310636cc2ade502414fb442850978adc49d5b66b24d84b6581a45b7af6243"
+    },
+    {
+      "test": "MobileMovementClient",
+      "configuration": "Release",
+      "result": "PASS MobileMovementClient 183 checks",
+      "buildSha256": "c05638587762757f9b5016692d14b20f7c5c76d3946a0664e0f071e83c3246c3",
+      "runSha256": "20f3a4c4b445d7739c28d92fc6a3c34bbd5fb24b0d617a6d2560c3382cb05100"
+    },
+    {
+      "test": "MobileRepeatedClient",
+      "configuration": "Release",
+      "result": "PASS MobileRepeatedClient 550 checks; synthetic clear-segment unit fixture; no facade/server/GS integration claim",
+      "buildSha256": "a9cc0995be4b6b2dc611de2792f71c6555b13c30b01289b54293ae11b739345d",
+      "runSha256": "62c8458474f550e256b40d4652a60f103c8a941a7e760366e63ce9e5dde686bf"
+    },
+    {
+      "test": "MobileMetricWire",
+      "configuration": "Release",
+      "result": "{\"status\":\"PASS\",\"checks\":196,\"fixtures\":5,\"scope\":\"wire fixture and standalone production one-path state; not authenticated host or renderer\"}",
+      "buildSha256": "55efdf77e96eab5caf80629d8755d11bacf8b9be2fc6f57dc0927f4896b99113",
+      "runSha256": "2e4db6798f1a3e7be9f0f9d8937f1ee26bb17fc665264cc3215753845e5aa027"
+    },
+    {
+      "test": "MobileRepeatedProfile",
+      "configuration": "Release",
+      "result": "{\"status\":\"PASS\",\"checks\":70}",
+      "buildSha256": "0a9bf92f4bcc3925079cadcbdf4f41795351487c0d543a92cb487e2a7c2364f8",
+      "runSha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1"
+    }
+  ],
+  "liveHostRepeated": true,
+  "originalDriftTraceUnchanged": true,
+  "gameplayBehaviorChanged": false,
+  "externalSourceAndJsonPropertyNameChange": true,
+  "scope": "Semantic field name correction only; no48/54 admission, no49 producer, no prediction/correction change."
+}

@@ -28,7 +28,7 @@ foreach(float bad in new[]{float.NaN,float.PositiveInfinity,float.NegativeInfini
 }
 Reject(()=>MobileWorldCodec.EncodeWalkRequest(new(1,zero,dir,zero,0,uint.MaxValue,[])),"path index overflow");
 Reject(()=>MobileWorldCodec.EncodeWalkRequest(new(1,zero,dir,zero,0,0,new Vector3f[4097])),"points cap");
-var stop=MobileWorldCodec.EncodeStopRequest(new(1,zero,dir,false));stop.Payload[^1]=2;Check(MobileWorldCodec.DecodeStopRequest(stop).OffMesh,"nonzero boolean remains offmesh, never translated to stop");
+var stop=MobileWorldCodec.EncodeStopRequest(new(1,zero,dir,false));stop.Payload[^1]=2;Check(MobileWorldCodec.DecodeStopRequest(stop).IsKeepServerMoving,"nonzero boolean keeps server moving, never translated to ordinary stop");
 var nav=MobileOnePathState.LoadNavigation(args[1]);
 var origin=new Vector3f(75.316f,0,78.8006f);Check(nav.Contains(origin.X,origin.Z),"real nav origin");
 Vector3f target=default;bool found=false;foreach(var t in new[]{new Vector3f(origin.X+2,0,origin.Z),new Vector3f(origin.X,0,origin.Z+2),new Vector3f(origin.X-2,0,origin.Z)})if(nav.ContainsSegment(new(origin.X,0,origin.Z),new(t.X,0,t.Z))){target=t;found=true;break;}

@@ -27,7 +27,35 @@ var notification=Bytes(w=>{w.Write(hero.Raw);w.Write(epoch);Vec(w,p);Vec(w,d);})
 Exact(MobileWorldCodec.EncodeStopRequest(new(epoch,p,d,true)),49,request);Exact(MobileWorldCodec.EncodeStopNotification(new(hero,epoch,p,d)),49,notification);
 Check(request.Length==29&&notification.Length==36,"direction-specific 49 lengths");
 Reject(()=>MobileWorldCodec.DecodeStopRequest(new(49,notification)),"notification cannot decode as request");Reject(()=>MobileWorldCodec.DecodeStopNotification(new(49,request)),"request cannot decode as notification");
-foreach(byte b in new byte[]{1,2,127,255}){request[^1]=b;Check(MobileWorldCodec.DecodeStopRequest(new(49,request)).OffMesh,"all nonzero bool bytes");}
+foreach(byte b in new byte[]{1,2,127,255}){request[^1]=b;Check(MobileWorldCodec.DecodeStopRequest(new(49,request)).IsKeepServerMoving,"all nonzero bool bytes");}
+// Source-name migration preserves constructor position, deconstruction and exact49 wire.
+var namedStop = new MobileStopRequest(SpeedEpoch: epoch, Position: p, Direction: d, IsKeepServerMoving: true);
+Exact(MobileWorldCodec.EncodeStopRequest(namedStop),49,Convert.FromHexString("785634120000a03f000020c000007040000080c00000a0400000c0c001"));
+var (namedEpoch, namedPosition, namedDirection, namedKeepMoving) = namedStop;
+Check(namedEpoch == epoch && namedPosition == p && namedDirection == d && namedKeepMoving, "named constructor and deconstruction preserve field order");
+Check(namedStop == new MobileStopRequest(epoch,p,d,true), "record equality unchanged");
+var renamedFalse = namedStop with { IsKeepServerMoving = false };
+Check(!renamedFalse.IsKeepServerMoving && namedStop.IsKeepServerMoving, "record with preserves original and changes only final flag");
+foreach(bool keep in new[]{false,true})
+{
+ var expectedStop = Bytes(w=>{w.Write(epoch);Vec(w,p);Vec(w,d);w.Write((byte)(keep?1:0));});
+ Exact(MobileWorldCodec.EncodeStopRequest(namedStop with { IsKeepServerMoving=keep }),49,expectedStop);
+ Check(MobileWorldCodec.DecodeStopRequest(new(49,expectedStop)).IsKeepServerMoving==keep,"both semantic flag values roundtrip");
+}
+for(int rawFlag=0;rawFlag<256;rawFlag++)
+{
+ var flagBytes=Bytes(w=>{w.Write(epoch);Vec(w,p);Vec(w,d);w.Write((byte)rawFlag);});
+ var flagRequest=MobileWorldCodec.DecodeStopRequest(new(49,flagBytes));
+ Check(flagRequest.IsKeepServerMoving==(rawFlag!=0),"source Read(bool) accepts every nonzero byte");
+ Check(MobileWorldCodec.EncodeStopRequest(flagRequest).Payload[^1]==(rawFlag==0?0:1),"source Write(bool) canonicalizes true to1");
+}
+string stopJson=JsonSerializer.Serialize(namedStop);
+using(var stopDocument=JsonDocument.Parse(stopJson))
+{
+ var fields=stopDocument.RootElement.EnumerateObject().Select(x=>x.Name).ToArray();
+ Check(fields.Length==4 && fields.Count(x=>x=="IsKeepServerMoving")==1 && !fields.Contains("OffMesh"),"JSON has one canonical flag, no duplicate legacy alias");
+}
+Check(JsonSerializer.Deserialize<MobileStopRequest>(stopJson)==namedStop,"canonical record JSON roundtrip");
 foreach(float bad in new[]{0f,-1f,float.NaN,float.PositiveInfinity,float.NegativeInfinity})Reject(()=>MobileWorldCodec.DecodeSpeedSettings(new(56,Bytes(w=>{w.Write(epoch);w.Write(key);w.Write(bad);}))),"invalid inbound speed");
 foreach(ushort op in new ushort[]{48,50,51,52,53,54})Reject(()=>MobileWorldCodec.DecodeWalkRequest(new(op,walkBytes)),"unsupported opcode cannot alias 47");
 // Independent minimal creation oracle, with sentinel values in fixed arrays and every fixed Locatable field.
