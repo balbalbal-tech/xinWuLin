@@ -14,14 +14,26 @@ public static class FiniteWalkStep
     {
         ArgumentNullException.ThrowIfNull(snapshot); ArgumentNullException.ThrowIfNull(world);
         ArgumentNullException.ThrowIfNull(evidence); ArgumentNullException.ThrowIfNull(evidence.DispatchVisit);
-        WalkInitialState root=snapshot;
+        var expectedRoot=WalkRootComparison.CopySnapshot(snapshot);
+        WalkInitialState root=expectedRoot;
+        var effects=new List<WalkStepEffect>();
+        New_OwnedOccupancyState? occupancy=null;
         var trace=new List<StepTraceEvent>();
         Known<int> cache=evidence.TriggerCache110C;
         int successful=0, selectedSpeed=0, substep=0;
         void Mark(string stage, uint pc, int? sourceReturn=null, ProbeResult? probe=null,
             Recovered_OccupancyResult? occupancy=null, int? triggerBefore=null, int? triggerAfter=null)
             => trace.Add(new(stage,pc,root,substep,sourceReturn,probe,occupancy,triggerBefore,triggerAfter));
-        StepPlan Finish(StepPlanStatus status) => new(status,snapshot,evidence,selectedSpeed,successful,root,cache,null,trace);
+        void RootWrite<T>(uint pc,RootField field,T before,T after) where T:struct
+            =>effects.Add(new RootFieldEffect<T>(pc,field,before,after));
+        void OccupancyWrites(uint pc,Recovered_OccupancyResult result)
+        {
+            foreach(var access in result.Accesses)
+                if(access.Kind==Recovered_OccupancyAccessKind.Write)
+                    effects.Add(new OccupancyByteEffect(pc,access.RegionByteOffset,access.Before!.Value,access.After!.Value));
+        }
+        StepPlan Finish(StepPlanStatus status) => new(status,snapshot,evidence,selectedSpeed,successful,root,cache,null,trace,
+            world,occupancy is null?world:world.WithOccupancy(occupancy.CopyPlane(0x1170),occupancy.CopyPlane(0x1370),occupancy.CopyPlane(0x1570)),effects,expectedRoot);
         try
         {
             ValidateBoundary(snapshot,world,evidence);
@@ -31,8 +43,8 @@ public static class FiniteWalkStep
             if (selectedSpeed==0) selectedSpeed=Attribute(root,0x99,0x5bcde7);
             if (selectedSpeed<0) Fail(0x5bbd96,StepUnsupportedKind.Profile,"Negative speed outside this finite on-foot profile");
             int speed=selectedSpeed>32?31:selectedSpeed;
-            var occupancy=world.CreateShadow();
-            var terrain=new ShadowTerrain(world,occupancy);
+            occupancy=world.CreateShadow();
+            var terrain=new OwnedSnapshotTerrain(world,occupancy);
             Mark("StepPlanEntry",0x5bbd96);
             // At most two source substeps: 32=>31+1, >32=>31. Zero has no call.
             int count=speed/31+(speed%31==0?0:1);
@@ -50,13 +62,16 @@ public static class FiniteWalkStep
                 Mark("PoolLookupIdentity",0x4bb42e);
                 if (dx*dx+dy*dy<256)
                 {
-                    root=root with { Context=Known<MovementContext>.Of(context with { Word10=0,Word14=0,Word1C=0 }) };
+                    var nearContext=context with { Word10=0,Word14=0,Word1C=0 };
+                    root=root with { Context=Known<MovementContext>.Of(nearContext) };
+                    RootWrite(0x5e9f00,RootField.Context,context,nearContext);
                     Mark("NearContextReset",0x5e9f00);
                     // 6005ae writes the preserved low direction byte even on resolver0.
                     root=root with { Location=Known<SourceLocation>.Of(location) };
+                    RootWrite(0x6005ae,RootField.Direction,location.Direction,location.Direction);
                     Mark("DirectionStore",0x6005ae);
                     Mark("SourceStepReturn0",0x5fff78,0);
-                    root=Stop(root,MarkStop);
+                    root=Stop(root,MarkStop,effects);
                     return Finish(StepPlanStatus.StoppedNearTarget);
                 }
                 int direction;
@@ -71,31 +86,56 @@ public static class FiniteWalkStep
                     Fail((uint)probe.SourceSite,StepUnsupportedKind.MissingKnownValue,probe.Reason);
                 if (probe.SourceCode!=0)
                     Fail(0x5e9fc5,StepUnsupportedKind.ObstacleBranch,"Nonzero barrier enters unsupported obstacle search",probe.SourceCode);
-                root=root with { Context=Known<MovementContext>.Of(context with { Word14=0 }) };
+                var clearContext=context with { Word14=0 };
+                root=root with { Context=Known<MovementContext>.Of(clearContext) };
+                RootWrite(0x5e9f98,RootField.Context,context,clearContext);
                 Mark("DirectClearProbe",0x5e9fa8,1,probe);
+                sbyte beforeDirection=location.Direction;
                 location=location with { Direction=(sbyte)direction };
                 root=root with { Location=Known<SourceLocation>.Of(location) };
+                RootWrite(0x6005ae,RootField.Direction,beforeDirection,location.Direction);
                 Mark("DirectionStore",0x6005ae);
                 var old=location;
                 location=location with { OffsetX=location.OffsetX+deltaX };
                 root=root with { Location=Known<SourceLocation>.Of(location) };
+                RootWrite(0x5fff3d,RootField.OffsetX,old.OffsetX,location.OffsetX);
                 Mark("OffsetXWrite",0x5fff3d);
                 location=location with { OffsetY=location.OffsetY+deltaY };
                 root=root with { Location=Known<SourceLocation>.Of(location) };
+                RootWrite(0x5fff56,RootField.OffsetY,old.OffsetY,location.OffsetY);
                 Mark("OffsetYWrite",0x5fff56);
                 if ((Read(root.Flags138,0x5fff72,"flags138")&0x400)==0)
                 {
                     var remove=Recovered_MovementOccupancy.RemoveAt6d048c(occupancy,old.CellX,old.CellY,0);
-                    RequireOccupancy(remove,0x6d048c); Mark("OccupancyRemoveOld",0x6d048c,occupancy:remove);
+                    RequireOccupancy(remove,0x6d048c); OccupancyWrites(0x6d048c,remove);
+                    Mark("OccupancyRemoveOld",0x6d048c,occupancy:remove);
                 }
-                if (location.OffsetX<0) location=location with { CellX=location.CellX-1,OffsetX=location.OffsetX+32768 };
-                else if (location.OffsetX>32768) location=location with { CellX=location.CellX+1,OffsetX=location.OffsetX-32768 };
+                if (location.OffsetX<0 || location.OffsetX>32768)
+                {
+                    bool negative=location.OffsetX<0;
+                    var previous=location;
+                    location=location with { CellX=location.CellX+(negative?-1:1) };
+                    RootWrite(negative?0x600011u:0x600055u,RootField.CellX,previous.CellX,location.CellX);
+                    location=location with { OffsetX=location.OffsetX+(negative?32768:-32768) };
+                    RootWrite(negative?0x60002bu:0x60006fu,RootField.OffsetX,previous.OffsetX,location.OffsetX);
+                }
+                int previousBaseX=location.BaseX;
                 location=location with { BaseX=checked(world.OriginX+location.CellX*32) };
+                effects.Add(new LocationProjectionEffect(0x5ffff2,LocationProjectionAxis.X,location.CellX,previousBaseX,location.BaseX));
                 root=root with { Location=Known<SourceLocation>.Of(location) };
                 Mark("NormalizeX",0x5ffff2);
-                if (location.OffsetY<0) location=location with { CellY=location.CellY-1,OffsetY=location.OffsetY+32768 };
-                else if (location.OffsetY>32768) location=location with { CellY=location.CellY+1,OffsetY=location.OffsetY-32768 };
+                if (location.OffsetY<0 || location.OffsetY>32768)
+                {
+                    bool negative=location.OffsetY<0;
+                    var previous=location;
+                    location=location with { CellY=location.CellY+(negative?-1:1) };
+                    RootWrite(negative?0x600094u:0x6000d8u,RootField.CellY,previous.CellY,location.CellY);
+                    location=location with { OffsetY=location.OffsetY+(negative?32768:-32768) };
+                    RootWrite(negative?0x6000aeu:0x6000f2u,RootField.OffsetY,previous.OffsetY,location.OffsetY);
+                }
+                int previousBaseY=location.BaseY;
                 location=location with { BaseY=checked(world.OriginY+location.CellY*32) };
+                effects.Add(new LocationProjectionEffect(0x600075,LocationProjectionAxis.Y,location.CellY,previousBaseY,location.BaseY));
                 root=root with { Location=Known<SourceLocation>.Of(location) };
                 Mark("NormalizeY",0x600075);
                 if (location.CellX is <0 or >15 || location.CellY is <0 or >31)
@@ -105,7 +145,8 @@ public static class FiniteWalkStep
                 if ((Read(root.Flags138,0x6002b9,"flags138")&0x400)==0)
                 {
                     var add=Recovered_MovementOccupancy.AddAt6cfab6(occupancy,location.CellX,location.CellY,0,0);
-                    RequireOccupancy(add,0x6cfab6); Mark("OccupancyAddNew",0x6cfab6,occupancy:add);
+                    RequireOccupancy(add,0x6cfab6); OccupancyWrites(0x6cfab6,add);
+                    Mark("OccupancyAddNew",0x6cfab6,occupancy:add);
                 }
                 Mark("SourceStepReturn1",0x600589,1); successful++;
                 // A[b9]<=0 was required; no substitution for the unknown positive callee.
@@ -115,12 +156,17 @@ public static class FiniteWalkStep
                 int before=Read(cache,0x5f0998,"trigger cache110c");
                 Mark("TriggerQueryZero",0x6cf6ca,triggerBefore:before,triggerAfter:0);
                 if (before!=0)
-                { cache=Known<int>.Of(0); Mark("TriggerCacheWriteZero",0x5f09aa,triggerBefore:before,triggerAfter:0); }
+                {
+                    cache=Known<int>.Of(0); effects.Add(new TriggerCacheEffect(0x5f09aa,before,0));
+                    Mark("TriggerCacheWriteZero",0x5f09aa,triggerBefore:before,triggerAfter:0);
+                }
             }
             int flags=Read(root.Flags1448,0x5a9398,"flags1448");
             root=root with { Flags1448=Known<int>.Of(flags|0x1000000) };
+            RootWrite(0x5a9398,RootField.Flags1448,flags,flags|0x1000000);
             Mark("SetMovementFlag1000000",0x5a9398);
             root=root with { Flags1448=Known<int>.Of((flags|0x1000000)&~0x400) };
+            RootWrite(0x5a9398,RootField.Flags1448,flags|0x1000000,(flags|0x1000000)&~0x400);
             Mark("ClearMovementFlag400",0x5a9398);
             return Finish(speed==0?StepPlanStatus.NoSubstepsSpeedZero:StepPlanStatus.Moved);
         }
@@ -128,13 +174,13 @@ public static class FiniteWalkStep
         {
             // Only the pre-existing dispatch prefix remains authoritative. No partial planned
             // writes are returned as applicable, even if a later substep discovered unknown data.
-            return new(StepPlanStatus.Unsupported,snapshot,evidence,selectedSpeed,0,snapshot,
-                evidence.TriggerCache110C,error.Boundary,[]);
+            return new(StepPlanStatus.Unsupported,snapshot,evidence,selectedSpeed,0,expectedRoot,
+                evidence.TriggerCache110C,error.Boundary,[],world,world,[],expectedRoot);
         }
         catch (OverflowException)
         {
-            return new(StepPlanStatus.Unsupported,snapshot,evidence,selectedSpeed,0,snapshot,
-                evidence.TriggerCache110C,new(0,StepUnsupportedKind.Arithmetic,"NEW finite checked arithmetic domain exceeded"),[]);
+            return new(StepPlanStatus.Unsupported,snapshot,evidence,selectedSpeed,0,expectedRoot,
+                evidence.TriggerCache110C,new(0,StepUnsupportedKind.Arithmetic,"NEW finite checked arithmetic domain exceeded"),[],world,world,[],expectedRoot);
         }
         void MarkStop(string stage, uint pc, WalkInitialState value) { root=value; Mark(stage,pc); }
     }
@@ -188,13 +234,21 @@ public static class FiniteWalkStep
             c.OperandAt0x08<world.OriginY || (long)c.OperandAt0x08>= (long)world.OriginY+1024)
             Fail(0x5e9ea4,StepUnsupportedKind.CrossRegion,"Target must lie in the half-open native-unit same-region rectangle");
     }
-    private static WalkInitialState Stop(WalkInitialState root,Action<string,uint,WalkInitialState> mark)
+    private static WalkInitialState Stop(WalkInitialState root,Action<string,uint,WalkInitialState> mark,List<WalkStepEffect> effects)
     {
-        root=root with { Counter18B0=Known<int>.Of(0),Idle18C4=Known<int>.Of(0) }; mark("StopCounters",0x5b63aa,root);
+        var counters=new StopCounterValues(root.Counter18B0,root.Idle18C4);
+        root=root with { Counter18B0=Known<int>.Of(0),Idle18C4=Known<int>.Of(0) };
+        effects.Add(new RootFieldEffect<StopCounterValues>(0x5b63aa,RootField.StopCounters,counters,new(root.Counter18B0,root.Idle18C4)));
+        mark("StopCounters",0x5b63aa,root);
+        var pair=new ActionPairValues(root.Action140,root.Callback148,root.Callback150);
         root=root with { Action140=Known<int>.Of(0),Callback148=Known<ulong>.Of(WalkDispatcher.IdleCallback),Callback150=Known<long>.Of(0) };
+        effects.Add(new RootFieldEffect<ActionPairValues>(0x5ab0ce,RootField.ActionPair,pair,new(root.Action140,root.Callback148,root.Callback150)));
         mark("InstallIdleActionPair",0x5ab0ce,root);
         // A[c2]&1==0 and actual no-companion relation were checked before planning.
-        root=root with { DispatchFlag158=Known<byte>.Of(1) }; mark("IdleActionInstalled",0x5ab19e,root);
+        var dispatchFlag=root.DispatchFlag158;
+        root=root with { DispatchFlag158=Known<byte>.Of(1) };
+        effects.Add(new RootFieldEffect<Known<byte>>(0x5ab19e,RootField.DispatchFlag158,dispatchFlag,root.DispatchFlag158));
+        mark("IdleActionInstalled",0x5ab19e,root);
         return root;
     }
     private static void RequireLocalProbe(SourceLocation location,int dx,int dy)
@@ -222,15 +276,4 @@ public static class FiniteWalkStep
     private static void Fail(uint pc,StepUnsupportedKind kind,string reason,int? sourceCode=null) => throw new UnsupportedException(new(pc,kind,reason,sourceCode));
     private sealed class UnsupportedException(StepUnsupported boundary):Exception(boundary.Reason)
     { public StepUnsupported Boundary { get; }=boundary; }
-    private sealed class ShadowTerrain(WalkWorldSnapshot world,New_OwnedOccupancyState occupancy):IReadOnlyMovementTerrain
-    {
-        public int RegionCount=>world.RegionCount;
-        public Observed<int> ReadNeighbor(int regionIndex,NeighborAxis axis)=>Observed<int>.Unknown;
-        public Observed<uint> ReadStaticCell(int regionIndex,int gridX,int gridY)
-        { uint? value=world.Static(gridX,gridY); return regionIndex==world.Region && value.HasValue?Observed<uint>.Known(value.Value):Observed<uint>.Unknown; }
-        public Observed<byte> ReadOverlay1170(int regionIndex,int gridX,int gridY)=>Overlay(0x1170,regionIndex,gridX,gridY);
-        public Observed<byte> ReadOverlay1570(int regionIndex,int gridX,int gridY)=>Overlay(0x1570,regionIndex,gridX,gridY);
-        private Observed<byte> Overlay(int plane,int regionIndex,int gridX,int gridY)
-        { byte? value=occupancy.CopyPlane(plane)[gridY*16+gridX]; return regionIndex==world.Region && value.HasValue?Observed<byte>.Known(value.Value):Observed<byte>.Unknown; }
-    }
 }

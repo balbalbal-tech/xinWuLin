@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "date": "2026-10-14",
+  "scope": "NEW managed finite WalkDispatch -> StepPlan -> authoritative Apply; no GS execution/emulation, heartbeat/mobile/live-world claim",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "baselineDispatchCommit": "6d344b3875c3de24bca9f7cb316c175f7c79b5dc",
+  "baselineStepFiles": [
+    {
+      "path": "server/GS/WalkStep/FiniteWalkStep.cs",
+      "sha256": "ab8b9e979f255a6e72274419ff3105f826cc7e2d9bfdc9663d7d57b5fca6fdba"
+    },
+    {
+      "path": "server/GS/WalkStep/WalkStepContracts.cs",
+      "sha256": "ac9bac2e7dd0358630c501772ca9788f88bf73fe19f2f49c86150eb0bc9624b4"
+    },
+    {
+      "path": "server/GS/WalkStep/SourceDirectionMath.cs",
+      "sha256": "18353edd2195d1be3f65dd4ba441311a2cd7a9fd9fc88e113eabe0cf0e99c1f8"
+    },
+    {
+      "path": "tests/GsWalkStep/Program.cs",
+      "sha256": "63fdd3c1cc6b08a60e569cca13bd57fe7c3f76372d54233f464003e95cbbc870"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "path": "docs/gs-walk-dispatch/README.md",
+      "sites": [
+        "5b698e",
+        "5b699f",
+        "6005ae"
+      ]
+    },
+    {
+      "path": "docs/gs-walk-step/WALK_STEP_CONTRACT.md",
+      "sites": [
+        "5bbd96",
+        "5e9f98",
+        "5fff3d",
+        "5fff56",
+        "5ffff2",
+        "600075",
+        "5f09aa"
+      ]
+    },
+    {
+      "path": "server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs",
+      "sites": [
+        "6d048c",
+        "6cfab6"
+      ]
+    }
+  ],
+  "newSafetyRules": [
+    "One managed root and one privately owned region backing; one-use observation seed",
+    "Shared FIFO/root/authority gate with nonwrapping revisions and FIFO ABA version",
+    "Opaque exact-reference continuation with full root/world/FIFO/cache/supplemental fences",
+    "Typed ordered effects with dry validation and preallocated commit operations",
+    "Unsupported step discards planned writes, preserving committed dispatcher prefix",
+    "Upstream host remains responsible for valid accepted command boundary and NPC stamp"
+  ],
+  "validation": {
+    "status": "Implementation author performed no SDK or GS execution. Independent gated validation results are recorded separately in TEST_VALIDATION when sealed.",
+    "primaryAcceptance": "idle x31,y64 plus exactly one far command2 speed2; clear establishment probe10 -> action1 -> plan -> same-root Apply x33,y64; old occupancy1->0,new0->1; notification pre-step",
+    "baselineDispatchAssertions": 225,
+    "baselineStepAssertions": 7278,
+    "baselineStepPlans": 75
+  },
+  "baselineStepCommit": "b38720b4a95f20bd23a07b2692d6908f76895a15"
+}

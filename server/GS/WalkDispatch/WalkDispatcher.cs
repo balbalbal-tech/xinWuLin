@@ -10,12 +10,39 @@ public static class WalkDispatcher
     public const ulong WalkCallback = 0x5bcb1e;
 
     public static WalkVisitResult ContinueAtCommandBoundary(AcceptedCoreFrame frame,
-        WalkState state, CommandBoundaryEvidence evidence)
+        WalkState state, CommandBoundaryEvidence evidence, IWalkEstablishmentResolver? resolver = null)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        lock (state.Gate)
+        {
+            state.AssertStandalone();
+            return ContinueCore(frame, state, evidence, resolver, owned: false);
+        }
+    }
+
+    internal static WalkVisitResult DispatchOwned(AcceptedCoreFrame frame, WalkState state,
+        CommandBoundaryEvidence evidence, object owner, IWalkEstablishmentResolver? resolver = null)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        lock (state.Gate)
+        {
+            state.AssertOwner(owner);
+            return ContinueCore(frame, state, evidence, resolver, owned: true);
+        }
+    }
+
+    private static WalkVisitResult ContinueCore(AcceptedCoreFrame frame, WalkState state,
+        CommandBoundaryEvidence evidence, IWalkEstablishmentResolver? resolver, bool owned)
     {
         ArgumentNullException.ThrowIfNull(frame); ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(evidence);
         if (state.Visiting) throw new InvalidOperationException("NEW nonreentrant single-owner boundary");
+        // NEW conservative reservation: refuse before even CurrentCopy if a possible pop
+        // cannot advance its queue fence. Both owned and standalone entries use this.
+        if (state.Queue.Count > 0 && state.Queue.MutationVersion == long.MaxValue)
+            throw new InvalidOperationException("NEW raw FIFO mutation version exhausted before dispatch writes.");
         state.Visiting = true;
+        var visitToken = new object();
         var trace = new List<WalkTraceEvent>();
         var dispatch = DispatchStatus.NoHead;
         var action = ActionStatus.NotInvoked;
@@ -49,7 +76,7 @@ public static class WalkDispatcher
                 bool established;
                 if (head.KindAt0x00 == 1) { Stop(state, Mark); established = true; }
                 else if (state.Queue.Count > 1) { Mark("RemainingCountDiscard"); established = false; }
-                else established = EstablishNear(state, Mark);
+                else established = EstablishNear(state, Mark, resolver, visitToken, owned);
                 // In this finite slice helpers never replace C; restoring the LOCAL NEW C
                 // when 158==0 is therefore an identity assignment, never restoring old C.
                 if (Read(state.Data.DispatchFlag158, 0x5ae845, "+158") == 0)
@@ -103,7 +130,7 @@ public static class WalkDispatcher
         finally { state.Visiting = false; }
     }
 
-    private static bool EstablishNear(WalkState s, Action<string> mark)
+    private static bool EstablishNear(WalkState s, Action<string> mark, IWalkEstablishmentResolver? resolver, object visitToken, bool owned)
     {
         if (Attribute(s, 0x177, 0x5b65ec) > 0) Fail(0x5b65f5, "Positive A177 establishment accumulation unsupported");
         s.Data = s.Data with { Counter18CC = Known<int>.Of(0) }; mark("Reset18CC");
@@ -125,9 +152,44 @@ public static class WalkDispatcher
         // Bound each difference before multiplication to avoid Int64 overflow.
         if (dx < -46340 || dx > 46340 || dy < -46340 || dy > 46340 || dx*dx + dy*dy > int.MaxValue)
             Fail(0x5ea5f0, "NEW finite signed-int32 distance domain exceeded", UnsupportedKind.ArithmeticDomain);
-        if (dx*dx + dy*dy >= 256) Fail(0x5e9f27, "UnsupportedDirectionBranch: non-near resolver requires direction/terrain dependencies", UnsupportedKind.DirectionResolver);
-        s.Data = s.Data with { Context = Known<MovementContext>.Of(context with { Word10=0, Word14=0, Word1C=0 }) };
-        mark("NearResolverReturnedZero"); // Native caller ignores numerical zero and retains direction.
+        if (dx*dx + dy*dy >= 256)
+        {
+            if (resolver is null) Fail(0x5e9f27, "UnsupportedDirectionBranch: non-near resolver requires direction/terrain dependencies", UnsupportedKind.DirectionResolver);
+            var dataAtRequest = s.Data;
+            var request = new WalkEstablishmentRequest(s.Snapshot(), (int)fx, (int)fy,
+                visitToken, s.Queue.MutationVersion);
+            var result = resolver!.Resolve(request);
+            // NEW exact prefix/request fence before any resolver-derived root write.
+            if (result is null || !ReferenceEquals(result.Request, request) ||
+                !ReferenceEquals(s.Data, dataAtRequest) || s.Queue.MutationVersion != request.QueueMutationVersion)
+                Fail(0x5b698e, "Resolver response is not bound to the exact active prefix", UnsupportedKind.DirectionResolver);
+            if (result is WalkEstablishmentResolution.Unsupported unsupported)
+                Fail(unsupported.PC, unsupported.Reason, UnsupportedKind.DirectionResolver);
+            if (result is not WalkEstablishmentResolution.Supported)
+                Fail(0x5b698e, "Unsupported resolver response kind", UnsupportedKind.DirectionResolver);
+            var supported = (WalkEstablishmentResolution.Supported)result;
+            if (supported.ContextBefore != context || supported.DirectionBefore != location.Direction ||
+                supported.ContextAfter != (context with { Word14 = 0 }) ||
+                supported.DirectionAfter < 0 || supported.DirectionAfter >= 64 ||
+                supported.ProbeEvidence.Step != 10 || supported.ProbeEvidence.QueryResult != 0 ||
+                string.IsNullOrWhiteSpace(supported.ProbeEvidence.Basis))
+                Fail(0x5b698e, "Resolver changed fields outside the direct-clear profile", UnsupportedKind.DirectionResolver);
+            // Source 5b698e ignores the numeric helper result, including zero or negative.
+            s.Data = s.Data with { Context = Known<MovementContext>.Of(supported.ContextAfter) };
+            mark("ClearEstablishmentContext14");
+            s.Data = s.Data with { Location = Known<SourceLocation>.Of(location with { Direction = supported.DirectionAfter }) };
+            mark("EstablishmentDirectionStore"); // 5b699f -> 6005ae, unconditionally.
+        }
+        else
+        {
+            s.Data = s.Data with { Context = Known<MovementContext>.Of(context with { Word10=0, Word14=0, Word1C=0 }) };
+            mark("NearResolverReturnedZero"); // Native caller ignores numerical zero and retains direction.
+            if (owned || resolver is not null)
+            {
+                s.Data = s.Data with { Location = Known<SourceLocation>.Of(location) };
+                mark("EstablishmentDirectionStore"); // Explicit source same-value store in opt-in trace.
+            }
+        }
         if (Read(s.Data.Action140, 0x5b69ab, "+140") == 1)
         { s.Data = s.Data with { DispatchFlag158 = Known<byte>.Of(1) }; mark("RefreshAction1"); }
         else Install(s, 1, mark);
@@ -183,6 +245,7 @@ public static class WalkDispatcher
         if (!value.IsKnown) Fail(pc, "Unknown " + field, UnsupportedKind.MissingKnownValue);
         return value.Value;
     }
+    [System.Diagnostics.CodeAnalysis.DoesNotReturn]
     private static void Fail(uint pc, string reason, UnsupportedKind kind = UnsupportedKind.Profile) => throw new FiniteBoundaryException(pc, reason, kind);
     private sealed class FiniteBoundaryException(uint pc, string reason, UnsupportedKind kind) : Exception(reason)
     { public uint PC { get; } = pc; public UnsupportedKind Kind { get; } = kind; }

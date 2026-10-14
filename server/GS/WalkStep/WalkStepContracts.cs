@@ -37,6 +37,15 @@ public sealed class WalkWorldSnapshot
     internal uint? Static(int x, int y) => staticCells[x*32+y];
     internal int? Trigger(int x, int y) => triggerCells[x*32+y];
     internal New_OwnedOccupancyState CreateShadow() => new(overlay1170,overlay1370,overlay1570,Provenance);
+    public uint?[] CopyStaticCells() => (uint?[])staticCells.Clone();
+    public int?[] CopyTriggerCells() => (int?[])triggerCells.Clone();
+    internal WalkWorldSnapshot WithOccupancy(ReadOnlySpan<byte?> p1170,ReadOnlySpan<byte?> p1370,ReadOnlySpan<byte?> p1570)
+        =>new(Identity,Revision,Map,Region,RegionCount,OriginX,OriginY,staticCells,triggerCells,p1170,p1370,p1570,Provenance);
+    internal bool EqualAll(WalkWorldSnapshot other) =>
+        Identity==other.Identity && Revision==other.Revision && Map==other.Map && Region==other.Region &&
+        RegionCount==other.RegionCount && OriginX==other.OriginX && OriginY==other.OriginY && Provenance==other.Provenance &&
+        staticCells.SequenceEqual(other.staticCells) && triggerCells.SequenceEqual(other.triggerCells) &&
+        overlay1170.SequenceEqual(other.overlay1170) && overlay1370.SequenceEqual(other.overlay1370) && overlay1570.SequenceEqual(other.overlay1570);
     public byte?[] CopyOverlay(int plane) => (byte?[])(plane switch {
         0x1170=>overlay1170, 0x1370=>overlay1370, 0x1570=>overlay1570,
         _=>throw new ArgumentOutOfRangeException(nameof(plane)) }).Clone();
@@ -73,6 +82,12 @@ public sealed class StepPlan
     public StepPlanStatus Status { get; }
     public bool CanApply => Status != StepPlanStatus.Unsupported;
     public WalkSnapshot ExpectedRoot { get; }
+    // Exact input objects are internal provenance anchors; public root observations are defensive.
+    internal WalkSnapshot BoundarySnapshot { get; }
+    internal WalkWorldSnapshot BoundaryWorld { get; }
+    internal WalkWorldSnapshot ExpectedWorld => BoundaryWorld;
+    public WalkWorldSnapshot FinalWorld { get; }
+    public IReadOnlyList<WalkStepEffect> Effects { get; }
     public string RootIdentity { get; }
     public long ExpectedRootRevision { get; }
     public string WorldIdentity { get; }
@@ -87,13 +102,16 @@ public sealed class StepPlan
     public IReadOnlyList<StepTraceEvent> Trace { get; }
     internal StepPlan(StepPlanStatus status, WalkSnapshot initial, WalkStepEvidence evidence,
         int speed, int successful, WalkInitialState finalRoot, Known<int> finalTrigger,
-        StepUnsupported? unsupported, List<StepTraceEvent> trace)
+        StepUnsupported? unsupported, List<StepTraceEvent> trace,
+        WalkWorldSnapshot world,WalkWorldSnapshot finalWorld,List<WalkStepEffect> effects,WalkSnapshot? expectedRoot=null)
     {
-        Status=status; ExpectedRoot=initial; RootIdentity=evidence.RootIdentity;
+        Status=status; BoundarySnapshot=initial; BoundaryWorld=world;
+        ExpectedRoot=WalkRootComparison.CopySnapshot(expectedRoot??initial); RootIdentity=evidence.RootIdentity;
+        FinalWorld=finalWorld; Effects=Array.AsReadOnly(effects.ToArray());
         ExpectedRootRevision=evidence.RootRevision; WorldIdentity=evidence.WorldIdentity;
         ExpectedWorldRevision=evidence.WorldRevision; Frame=evidence.DispatchVisit.Frame;
-        SelectedSpeed=speed; SuccessfulSubsteps=successful; FinalRoot=finalRoot;
+        SelectedSpeed=speed; SuccessfulSubsteps=successful; FinalRoot=WalkRootComparison.Copy(finalRoot,ExpectedRoot.Attributes);
         InitialTriggerCache110C=evidence.TriggerCache110C; FinalTriggerCache110C=finalTrigger;
-        Unsupported=unsupported; Trace=Array.AsReadOnly(trace.ToArray());
+        Unsupported=unsupported; Trace=Array.AsReadOnly(trace.Select(item=>item with { Root=WalkRootComparison.Copy(item.Root,ExpectedRoot.Attributes) }).ToArray());
     }
 }

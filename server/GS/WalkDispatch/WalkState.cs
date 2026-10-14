@@ -46,7 +46,7 @@ public sealed record WalkSnapshot : WalkInitialState
     public int QueueCount { get; }
 }
 /// <summary>One shared authority. Queue is the caller's existing raw FIFO, not a copy.
-/// Caller must serialize all access to it, including outside this module.</summary>
+/// NEW queue-shared serialization; a claimed state rejects standalone dispatch.</summary>
 public sealed class WalkState
 {
     public WalkState(Recovered_RawNpcCommandQueue queue, WalkInitialState initial)
@@ -59,7 +59,54 @@ public sealed class WalkState
     public Recovered_RawNpcCommandQueue Queue { get; }
     internal WalkInitialState Data;
     internal bool Visiting;
-    public WalkSnapshot Snapshot() => new(Data, Queue.Count);
+    internal object Gate => Queue.SyncRoot;
+    private object? _owner;
+    internal void ClaimOwner(object owner)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        lock (Gate)
+        {
+            if (_owner is not null || Visiting) throw new InvalidOperationException("WalkState already owned or visiting.");
+            _owner = owner;
+        }
+    }
+    internal void AssertOwner(object owner)
+    {
+        if (!ReferenceEquals(_owner, owner) || owner is null)
+            throw new InvalidOperationException("Wrong WalkState authority binding.");
+    }
+    internal void AssertStandalone()
+    {
+        if (_owner is not null) throw new InvalidOperationException("WalkState is exclusively authority-owned.");
+    }
+    internal WalkInitialState ReadOwned(object owner)
+    {
+        AssertOwner(owner);
+        if (!System.Threading.Monitor.IsEntered(Gate)) throw new InvalidOperationException("Owner gate required.");
+        return Data;
+    }
+    // NEW narrow commit boundary. Authority prevalidates typed effects and prepares immutable
+    // records before invoking this. It may only change fields the recovered step writes.
+    internal void ApplyPreparedRootEffects(object owner, WalkInitialState prepared)
+    {
+        AssertOwner(owner);
+        ArgumentNullException.ThrowIfNull(prepared);
+        if (!System.Threading.Monitor.IsEntered(Gate)) throw new InvalidOperationException("Owner gate required.");
+        if (prepared.SourceId != Data.SourceId || prepared.OwnerIndex != Data.OwnerIndex ||
+            prepared.Kind15C != Data.Kind15C || prepared.Flags138 != Data.Flags138 ||
+            prepared.Field14CC != Data.Field14CC ||
+            prepared.Counter18CC != Data.Counter18CC || prepared.FieldEFC != Data.FieldEFC ||
+            prepared.C != Data.C || prepared.D != Data.D || prepared.S != Data.S ||
+            prepared.Player != Data.Player || !ReferenceEquals(prepared.Attributes, Data.Attributes) ||
+            prepared.Location.IsKnown != Data.Location.IsKnown ||
+            (prepared.Location.IsKnown && (prepared.Location.Value.Map != Data.Location.Value.Map ||
+                prepared.Location.Value.Region != Data.Location.Value.Region)) ||
+            prepared.Context.IsKnown != Data.Context.IsKnown ||
+            (prepared.Context.IsKnown && prepared.Context.Value.Word18 != Data.Context.Value.Word18))
+            throw new InvalidOperationException("Prepared root effects contain a non-step field change.");
+        Data = prepared;
+    }
+    public WalkSnapshot Snapshot() { lock (Gate) return new(Data, Queue.Count); }
 }
 public sealed record CommandBoundaryEvidence(long Frame, uint SourceId, string Basis);
 public enum UnsupportedKind { MissingKnownValue, Profile, DirectionResolver, ActionStep, IdleRegeneration, ArithmeticDomain }

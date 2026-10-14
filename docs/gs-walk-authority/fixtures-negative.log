@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/verify_fixtures.py", line 11, in <module>
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==sha, f'Pinned source/fixture mismatch: {name}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Pinned source/fixture mismatch: fixtures.json

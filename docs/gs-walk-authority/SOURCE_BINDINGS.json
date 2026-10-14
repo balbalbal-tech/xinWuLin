@@ -1,0 +1,637 @@
+{
+  "NuGet.Config": {
+    "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "bytes": 74,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/neutral-validation-root/NuGet.Config"
+  },
+  "docs/gs-walk-authority/EVIDENCE.json": {
+    "sha256": "3b3b264aa73dce26e0f3104cda8481beb8a9369d66fddb3338a5118d3021fbb9",
+    "bytes": 2634,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/docs/gs-walk-authority/EVIDENCE.json"
+  },
+  "docs/gs-walk-authority/OWNER_HOOKS.md": {
+    "sha256": "1772eba2ea428d20b951f657a8e1f314c6dba7d38ff7bd6439fe355820b5b63b",
+    "bytes": 3617,
+    "source": "/tmp/jianxia-gs-walk-authority-hooks-20261014/overlay/docs/gs-walk-authority/OWNER_HOOKS.md"
+  },
+  "docs/gs-walk-authority/WALK_AUTHORITY_CONTRACT.md": {
+    "sha256": "030e9d879b21e9d63f8147bfaae4a7fefd216b51a4f75a91d86599734e353c26",
+    "bytes": 8124,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/docs/gs-walk-authority/WALK_AUTHORITY_CONTRACT.md"
+  },
+  "docs/gs-walk-step/DIRECTION_TABLES.json": {
+    "sha256": "7caea2a96535f5379c90695c689a30b77ec5b303f81ae8d305150735f6c2b166",
+    "bytes": 1308,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/DIRECTION_TABLES.json"
+  },
+  "docs/gs-walk-step/EVIDENCE.json": {
+    "sha256": "2e0b9cac6ebd7f6e722a1a0ec4e4ae1f19439fc9f78e3d2609640418216ecc75",
+    "bytes": 35027,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/EVIDENCE.json"
+  },
+  "docs/gs-walk-step/NEUTRAL_COMMANDS.txt": {
+    "sha256": "2a0662db9914839f05e478b7d2c83b4c90dc286775f741e553696c08c5620697",
+    "bytes": 1591,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/NEUTRAL_COMMANDS.txt"
+  },
+  "docs/gs-walk-step/SOURCE_BINDINGS.json": {
+    "sha256": "2933108438a23e1eaa81ce28fdefc3d2f57afb09f844c8667b9ce278f89c4b7d",
+    "bytes": 16694,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/SOURCE_BINDINGS.json"
+  },
+  "docs/gs-walk-step/VALIDATION.json": {
+    "sha256": "c8863b7bc814fdd3101197ccabf0b80e17cf2ca552cde12d000235d65a0e93ac",
+    "bytes": 2440,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/VALIDATION.json"
+  },
+  "docs/gs-walk-step/WALK_STEP_CONTRACT.md": {
+    "sha256": "674c8884b8249aabc0ba80a274161ccd175b083ae3aced127d9758dc21388731",
+    "bytes": 21785,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/WALK_STEP_CONTRACT.md"
+  },
+  "docs/gs-walk-step/build-logs/evidence-full-elf.log": {
+    "sha256": "c2b6fe0248867fb5f83b3c0298804fb845e06f6fd4192d9386694d43163f0f90",
+    "bytes": 115,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/evidence-full-elf.log"
+  },
+  "docs/gs-walk-step/build-logs/fixtures-negative.log": {
+    "sha256": "4f4afee3dae8f4be33f6d2fa70f1ad71edead0ffe27c65dadcaa40f9bc0c1a86",
+    "bytes": 106,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/fixtures-negative.log"
+  },
+  "docs/gs-walk-step/build-logs/module-debug-final.log": {
+    "sha256": "cf649ff871bca98f7f5af0065fecdeb33f8a8296d3b3ee7a29c5667ea1889f77",
+    "bytes": 1958,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/module-debug-final.log"
+  },
+  "docs/gs-walk-step/build-logs/module-debug.log": {
+    "sha256": "a80a20fa2812a5fec99fb7ce2fa5d66863daf5d5bc533ce55ab978594e89151c",
+    "bytes": 2340,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/module-debug.log"
+  },
+  "docs/gs-walk-step/build-logs/module-restore.log": {
+    "sha256": "166e09849ac52df7d6566c2516e993eb3e34488078bdbe14ebfe47831139d670",
+    "bytes": 1517,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/module-restore.log"
+  },
+  "docs/gs-walk-step/build-logs/runner-tamper-negative.log": {
+    "sha256": "5e871732f9fcbe9f7073edab13cebe25aaab47c2aa926f9eb774676e3580020c",
+    "bytes": 536,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/runner-tamper-negative.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-Debug-final.log": {
+    "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+    "bytes": 182,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-Debug-final.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-Release-final.log": {
+    "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+    "bytes": 182,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-Release-final.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-build-Debug-final.log": {
+    "sha256": "f361c22e83748b52ed8a2a2acea426d67f0ca2bacf54743bc6af253f9d290368",
+    "bytes": 2125,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-build-Debug-final.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-build-Release-final.log": {
+    "sha256": "4b655132e4f9481a62ee74ffda3c60c3aca7340f36664401da7674c1f8b8ea77",
+    "bytes": 2147,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-build-Release-final.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-build-debug.log": {
+    "sha256": "da39b0b08ebc694ce03249627743c8f16330fa6cdc6adf04522694e8ba337025",
+    "bytes": 2125,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-build-debug.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-build-release.log": {
+    "sha256": "9f3d9e8506a01ca296de30f11b3e7e75fa3c1826cde84ff0f72e883c401dceac",
+    "bytes": 2147,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-build-release.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-debug-final.log": {
+    "sha256": "b57850c3d3571b519b978ce25edddcae245b3cd109380ab79480e0892f0dfe32",
+    "bytes": 400,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-debug-final.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-debug-pass.log": {
+    "sha256": "e51cf7c64d13a7717e1079c9245101fa703cd744b2c9d3c2ff966af90a0ef6d6",
+    "bytes": 729,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-debug-pass.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-debug.log": {
+    "sha256": "cdd15f79b6151d72765b70ca48aa366cd9ed70015c007c150eac8d4eec15f6f1",
+    "bytes": 554,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-debug.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-release.log": {
+    "sha256": "e51cf7c64d13a7717e1079c9245101fa703cd744b2c9d3c2ff966af90a0ef6d6",
+    "bytes": 729,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-release.log"
+  },
+  "docs/gs-walk-step/build-logs/tests-restore.log": {
+    "sha256": "3044c870dcb42045a6967ca415d87004fe985cd1cd80fa2542caac222597a201",
+    "bytes": 1642,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/docs/gs-walk-step/build-logs/tests-restore.log"
+  },
+  "server/GS/ActorCommands/AssemblyInfo.cs": {
+    "sha256": "11ca9c93b1a2d16103893a5deb97eebbc8b27eb6f37ef07b4261a168c4e6e9d2",
+    "bytes": 155,
+    "source": "/tmp/jianxia-gs-walk-authority-hooks-20261014/overlay/server/GS/ActorCommands/AssemblyInfo.cs"
+  },
+  "server/GS/ActorCommands/GsFoundation.ActorCommands.csproj": {
+    "sha256": "5d2d69295b1de75b841ef35e88e7f0e698bc361161fed4b53ff8dce70a0f8683",
+    "bytes": 843,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/ActorCommands/GsFoundation.ActorCommands.csproj"
+  },
+  "server/GS/ActorCommands/Recovered_RawNpcCommand.cs": {
+    "sha256": "4a448275182cd6f0bc3d0301ef7b6c42cc60fcbfea3de58cc7373b5b5e90c2ae",
+    "bytes": 659,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/ActorCommands/Recovered_RawNpcCommand.cs"
+  },
+  "server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs": {
+    "sha256": "540117bf5bd04d58820ec2b04f310feb429d9787dbf992626ffcc47c10f30813",
+    "bytes": 5872,
+    "source": "/tmp/jianxia-gs-walk-authority-hooks-20261014/overlay/server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs"
+  },
+  "server/GS/Configuration/KIniFile.cs": {
+    "sha256": "315fb9102882884cc07c9714a2174a770b85b31456758ca24e73f8c68f03955f",
+    "bytes": 7006,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Configuration/KIniFile.cs"
+  },
+  "server/GS/Configuration/KTabFile.cs": {
+    "sha256": "78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2",
+    "bytes": 8028,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Configuration/KTabFile.cs"
+  },
+  "server/GS/Configuration/Recovered.GsConfiguration.csproj": {
+    "sha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d",
+    "bytes": 705,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Configuration/Recovered.GsConfiguration.csproj"
+  },
+  "server/GS/Configuration/Recovered_ByteContract.cs": {
+    "sha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0",
+    "bytes": 3018,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Configuration/Recovered_ByteContract.cs"
+  },
+  "server/GS/Configuration/Recovered_KIniResources.cs": {
+    "sha256": "aaf4eec6b0d41dcbf3f16d26751611cd68a5575d5e60abf68acfcea4a2ac3bca",
+    "bytes": 21885,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Configuration/Recovered_KIniResources.cs"
+  },
+  "server/GS/Lifecycle/Entities.cs": {
+    "sha256": "9ddf67ac72a67ebb98cef779348d41d2a0214d1d34e691fe0ad4891fae578d6a",
+    "bytes": 3955,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Lifecycle/Entities.cs"
+  },
+  "server/GS/Lifecycle/GsFoundation.Lifecycle.csproj": {
+    "sha256": "2208b18ca3b40c82766b9cad8542e4a7d6d043b86999a908d083c751991815d1",
+    "bytes": 907,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Lifecycle/GsFoundation.Lifecycle.csproj"
+  },
+  "server/GS/Lifecycle/Lifecycle.cs": {
+    "sha256": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5",
+    "bytes": 10956,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Lifecycle/Lifecycle.cs"
+  },
+  "server/GS/Lifecycle/WorldLoop.cs": {
+    "sha256": "291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653",
+    "bytes": 7960,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Lifecycle/WorldLoop.cs"
+  },
+  "server/GS/Maps/Recovered.GsMaps.csproj": {
+    "sha256": "2d671c7f0bf7f199ec2d831d570c346084e47cbff674cc064bbdd96b7e7486dc",
+    "bytes": 960,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Maps/Recovered.GsMaps.csproj"
+  },
+  "server/GS/Maps/Recovered_MapInputs.cs": {
+    "sha256": "7a363e94d27cc5b384e61749487f29b44240b36edceed2abb815466e69b580fc",
+    "bytes": 14419,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/Maps/Recovered_MapInputs.cs"
+  },
+  "server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj": {
+    "sha256": "22c9f92f3dce632323c6f0134af4f29bea61b65f7f12fd5182af220888939784",
+    "bytes": 1107,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj"
+  },
+  "server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs": {
+    "sha256": "ff3e86e18526654b521ff443a79bacb83668c91542b9d1503ed38c1e3ffc0f9d",
+    "bytes": 12428,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs"
+  },
+  "server/GS/MovementOccupancy/GsFoundation.MovementOccupancy.csproj": {
+    "sha256": "5ca667f2cb44ab5823b3bf707d2ce2462e783a7d8216e99b6a1f759b9f35dc62",
+    "bytes": 714,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MovementOccupancy/GsFoundation.MovementOccupancy.csproj"
+  },
+  "server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs": {
+    "sha256": "ba342b4af5f0fade2962980a52e5f15340eec7fca172b5081bb37f9d597f8d88",
+    "bytes": 7208,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs"
+  },
+  "server/GS/MovementProbe/GsFoundation.MovementProbe.csproj": {
+    "sha256": "78d83829285d372663bd8f5e05fafc796633f0c2c02655f4df3779ef657bdfc8",
+    "bytes": 962,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MovementProbe/GsFoundation.MovementProbe.csproj"
+  },
+  "server/GS/MovementProbe/MovementProbeContracts.cs": {
+    "sha256": "56e4151589d829e6eeffe198eba0a258e7f44ef3e4ae849700e591f6123699ac",
+    "bytes": 2341,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MovementProbe/MovementProbeContracts.cs"
+  },
+  "server/GS/MovementProbe/Recovered_DynamicBarrier.cs": {
+    "sha256": "80c15dad5f4ce7a89a4ca167cee7783606bb4b35618d11f0940e687173f49856",
+    "bytes": 2192,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MovementProbe/Recovered_DynamicBarrier.cs"
+  },
+  "server/GS/MovementProbe/Recovered_MovementProbe.cs": {
+    "sha256": "da48963dda201d5fb4e03d374eb9af14f21b36c66ba9d915f608c5814d83c1b0",
+    "bytes": 5180,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/MovementProbe/Recovered_MovementProbe.cs"
+  },
+  "server/GS/RegionGrid/Recovered.GsRegionGrid.csproj": {
+    "sha256": "8655190a8d83deb1f6b91e1c25fb237192f282cefa0fc03497addcaa2093dbdf",
+    "bytes": 920,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/RegionGrid/Recovered.GsRegionGrid.csproj"
+  },
+  "server/GS/RegionGrid/Recovered_RegionGrid.cs": {
+    "sha256": "296082e02369a5e62aded81323bb5f5053a6d6de665877cd953edc22d7ec8d5d",
+    "bytes": 10679,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/RegionGrid/Recovered_RegionGrid.cs"
+  },
+  "server/GS/WalkDispatch/AssemblyInfo.cs": {
+    "sha256": "83ae1c815d884afe3892da40bbdad14c512a3c87d5c7d737a533ef682e4c8501",
+    "bytes": 95,
+    "source": "/tmp/jianxia-gs-walk-authority-hooks-20261014/overlay/server/GS/WalkDispatch/AssemblyInfo.cs"
+  },
+  "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj": {
+    "sha256": "33c0ba1157595f015fbb55e49344530ca7ed1588eac2c514148653923ce2421a",
+    "bytes": 1424,
+    "source": "/tmp/jianxia-gs-walk-step-candidate-20261014/neutral-validation-root/server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj"
+  },
+  "server/GS/WalkDispatch/WalkDispatcher.cs": {
+    "sha256": "497b53ba8a472bb538301c670d645e32beba7651c5d081ce9b8eba30b10cd959",
+    "bytes": 15671,
+    "source": "/tmp/jianxia-gs-walk-authority-hooks-20261014/overlay/server/GS/WalkDispatch/WalkDispatcher.cs"
+  },
+  "server/GS/WalkDispatch/WalkEstablishmentContracts.cs": {
+    "sha256": "27609f7f44e2bc31d7a04e6683238a80c4d1cd1e124c59f09c2a791ee766b51a",
+    "bytes": 3156,
+    "source": "/tmp/jianxia-gs-walk-authority-hooks-20261014/overlay/server/GS/WalkDispatch/WalkEstablishmentContracts.cs"
+  },
+  "server/GS/WalkDispatch/WalkState.cs": {
+    "sha256": "3ce82e4ed7635025e5703f2a358f8003354076a9a0825188b64c488b754863e8",
+    "bytes": 6482,
+    "source": "/tmp/jianxia-gs-walk-authority-hooks-20261014/overlay/server/GS/WalkDispatch/WalkState.cs"
+  },
+  "server/GS/WalkStep/FiniteWalkAuthority.cs": {
+    "sha256": "5e378a3dfb9c0ffbd5259947bd244d13e0665ec309f8453b65b52bd20f60ef3b",
+    "bytes": 9601,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/FiniteWalkAuthority.cs"
+  },
+  "server/GS/WalkStep/FiniteWalkStep.cs": {
+    "sha256": "5ffde905a0cd65714215682053cded9303103feb1fa20242c3ebe9fa75a39e55",
+    "bytes": 20768,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/FiniteWalkStep.cs"
+  },
+  "server/GS/WalkStep/GsFoundation.WalkStep.csproj": {
+    "sha256": "86247e77f29052977da415c27065eeb60e69b61f26b5042a66bc5bb1f86c44e2",
+    "bytes": 1625,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/server/GS/WalkStep/GsFoundation.WalkStep.csproj"
+  },
+  "server/GS/WalkStep/OwnedSnapshotTerrain.cs": {
+    "sha256": "3c75805fd0fe0cbbe19792f4eff8c5a9aff95cab3edee37f21104abb7aaf96b7",
+    "bytes": 1227,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/OwnedSnapshotTerrain.cs"
+  },
+  "server/GS/WalkStep/OwnedWalkEstablishmentResolver.cs": {
+    "sha256": "a3648f8a88fced0b1aaf63cae7eff8d16b5e9abb64ac3ba685e0d8d56d3ad2d3",
+    "bytes": 5988,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/OwnedWalkEstablishmentResolver.cs"
+  },
+  "server/GS/WalkStep/OwnedWalkWorld.cs": {
+    "sha256": "c2cea99ef66b01a0f3c58054553b8c7df8d4614024c788c330702983fa617727",
+    "bytes": 2390,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/OwnedWalkWorld.cs"
+  },
+  "server/GS/WalkStep/README.md": {
+    "sha256": "1c6df18b1ded03e124bd5d60fb7795e651736d2a6fbe290a3f93b8de0156551c",
+    "bytes": 7238,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/server/GS/WalkStep/README.md"
+  },
+  "server/GS/WalkStep/SourceDirectionMath.cs": {
+    "sha256": "18353edd2195d1be3f65dd4ba441311a2cd7a9fd9fc88e113eabe0cf0e99c1f8",
+    "bytes": 2623,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/server/GS/WalkStep/SourceDirectionMath.cs"
+  },
+  "server/GS/WalkStep/WalkAuthorityContracts.cs": {
+    "sha256": "be70ad55e6b9a5a4114bfc7efcf8405c23a99985439494fa215da8dc6566652a",
+    "bytes": 2404,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/WalkAuthorityContracts.cs"
+  },
+  "server/GS/WalkStep/WalkStepContracts.cs": {
+    "sha256": "cc1ebc0a2ee2502c7d985797dc9c049696a469f99fc4f940a905d67cc1189e68",
+    "bytes": 7566,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/WalkStepContracts.cs"
+  },
+  "server/GS/WalkStep/WalkStepEffects.cs": {
+    "sha256": "562facdb8fad44299d1ea16fe941d4497603092b5ad9cd5e89d5d43ecea073a3",
+    "bytes": 19192,
+    "source": "/tmp/jianxia-gs-walk-authority-candidate-20261014/overlay/server/GS/WalkStep/WalkStepEffects.cs"
+  },
+  "tests/GsWalkAuthority/GsWalkAuthority.Tests.csproj": {
+    "sha256": "84ab683ef1008bd939b5fae95317f5cb73edc6e7114fefe3496bebd8154c3682",
+    "bytes": 1133,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/GsWalkAuthority.Tests.csproj"
+  },
+  "tests/GsWalkAuthority/NuGet.Config": {
+    "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "bytes": 74,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/NuGet.Config"
+  },
+  "tests/GsWalkAuthority/Program.cs": {
+    "sha256": "de5bb53cb82f70460eae47acc76ff9ac85abb4de74ee33c524dcac5c712744c1",
+    "bytes": 39770,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/Program.cs"
+  },
+  "tests/GsWalkAuthority/README.md": {
+    "sha256": "a79bb7f08c6f9f8e2b06a979c5aaf6d32245bf6c59045649d892dd5707628747",
+    "bytes": 2112,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/README.md"
+  },
+  "tests/GsWalkAuthority/evidence/WALK_DISPATCH_CONTRACT.md": {
+    "sha256": "24089a6dd3f1de0ad604e4ec03ebbbf4ac6e050239a2ec4244f2e4bf60ae4497",
+    "bytes": 27140,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/evidence/WALK_DISPATCH_CONTRACT.md"
+  },
+  "tests/GsWalkAuthority/evidence/WALK_STEP_CONTRACT.md": {
+    "sha256": "674c8884b8249aabc0ba80a274161ccd175b083ae3aced127d9758dc21388731",
+    "bytes": 21785,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/evidence/WALK_STEP_CONTRACT.md"
+  },
+  "tests/GsWalkAuthority/fixtures.json": {
+    "sha256": "db4915c41790c05530ac354fc1e60a45e2d5f0df72c3ed134d0937e946705a47",
+    "bytes": 1145,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/fixtures.json"
+  },
+  "tests/GsWalkAuthority/verify_fixtures.py": {
+    "sha256": "1574cca65f70b31fab319ecb8aa432dd9090ce98125f227140a1a832e30671f4",
+    "bytes": 1383,
+    "source": "/tmp/jianxia-gs-walk-authority-tests-20261014/overlay/tests/GsWalkAuthority/verify_fixtures.py"
+  },
+  "tests/GsWalkDispatch/GsWalkDispatch.csproj": {
+    "sha256": "c06c8a37991072ca275026eca3b4826227baa39d57ff0a6d6687cb543d1b7b3d",
+    "bytes": 668,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/GsWalkDispatch.csproj"
+  },
+  "tests/GsWalkDispatch/NuGet.Config": {
+    "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "bytes": 74,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/NuGet.Config"
+  },
+  "tests/GsWalkDispatch/Program.cs": {
+    "sha256": "2a30f57fb79b4ebf9f64662a6295bdf44494fcd42c827c28c80e46e4583fc74a",
+    "bytes": 10949,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/Program.cs"
+  },
+  "tests/GsWalkDispatch/README.md": {
+    "sha256": "b39481b004a97739a9ae5c4ead923463bb85fd76b2c8be3f5029a9703419da09",
+    "bytes": 4387,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/README.md"
+  },
+  "tests/GsWalkDispatch/evidence-pins.json": {
+    "sha256": "149071080bc2fbea86bbc851d1ae191c7fe7587a8acbd0b7827ad0f5ca708e4a",
+    "bytes": 1096,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence-pins.json"
+  },
+  "tests/GsWalkDispatch/evidence/5aa094.asm": {
+    "sha256": "97466e0bda8cb0e5ae12b36d458321391182ce56a44bdfd21d2d8e8fa6fd08b8",
+    "bytes": 47292,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5aa094.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5aaec6.asm": {
+    "sha256": "52149ac42f7857b615e34b9237021c30064da98b11d87b46c8828b0bd0f149b6",
+    "bytes": 10058,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5aaec6.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5ae43e.asm": {
+    "sha256": "17851c3f38acbac6203a920365f06a459761d5c1d140a8ca25fa979bdf9e3053",
+    "bytes": 14597,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5ae43e.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5ae9ee.asm": {
+    "sha256": "bb5d029f17c7e6fb1f4cb69973d382caa2d0567216cdc7acd18528f7af6d3d44",
+    "bytes": 35012,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5ae9ee.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5af3cc.asm": {
+    "sha256": "a154674c3b93bfb85f73f4561418360dedbbbb579945581054603504b66b8c6f",
+    "bytes": 25926,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5af3cc.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5b6276.asm": {
+    "sha256": "f92474bb52116b4416afda6d8c09baee1f36fff0443e31cd49a9a18ee3e67760",
+    "bytes": 4862,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5b6276.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5b63e0.asm": {
+    "sha256": "6df6d2e7bcfe5e733af9b634f503e24fc4500430f8b27187cc24caa0e180781b",
+    "bytes": 21049,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5b63e0.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5bbd96.asm": {
+    "sha256": "b7592c7c922cd0a9e8c665b1343b50ff528f6fbf4e89f4781a5b0c6191bf688c",
+    "bytes": 9899,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5bbd96.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5bc85e.asm": {
+    "sha256": "8f44c4ab6649251492f28679008f003de88417c29f3b0e3769daca0354132dba",
+    "bytes": 9375,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5bc85e.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5bcb1e.asm": {
+    "sha256": "55c9a69b9cc917d53acb93b9762723f359aafa927581b12f362ead0fd5d7a8b0",
+    "bytes": 10076,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5bcb1e.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5e9ea4.asm": {
+    "sha256": "ba6d5e2b6d1bc1611223fbcf1ee5089780b153fa558868b39183aed9361b904a",
+    "bytes": 28936,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5e9ea4.asm"
+  },
+  "tests/GsWalkDispatch/evidence/5ea5f0.asm": {
+    "sha256": "d2ac15f5f95b8cb35f33fae04efc324b76c6a10556627857f5884ea610e629d1",
+    "bytes": 2170,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/5ea5f0.asm"
+  },
+  "tests/GsWalkDispatch/evidence/ranges.json": {
+    "sha256": "322612d260e2ae592280f6791471eeafd5d9bb97b552c7afb15c385d71d14b57",
+    "bytes": 38113,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/evidence/ranges.json"
+  },
+  "tests/GsWalkDispatch/verify_evidence.py": {
+    "sha256": "ebd7319f563b5aaf063d3f4988cf4f17ba37718118218157d08424fe37943e8e",
+    "bytes": 3923,
+    "source": "/tmp/jianxia-gs-walk-dispatch-publication-20261014/overlay/tests/GsWalkDispatch/verify_evidence.py"
+  },
+  "tests/GsWalkStep/GsWalkStep.Tests.csproj": {
+    "sha256": "35bd1667b1925ab9e30e712173ccf292bd3893bfeff0362c950ed6bf67874808",
+    "bytes": 1123,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/GsWalkStep.Tests.csproj"
+  },
+  "tests/GsWalkStep/NuGet.Config": {
+    "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef",
+    "bytes": 113,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/NuGet.Config"
+  },
+  "tests/GsWalkStep/Program.cs": {
+    "sha256": "63fdd3c1cc6b08a60e569cca13bd57fe7c3f76372d54233f464003e95cbbc870",
+    "bytes": 28909,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/Program.cs"
+  },
+  "tests/GsWalkStep/README.md": {
+    "sha256": "b6a5d30b3ec11b30742596b4a3bb48442791f6c133cd1387db8ad6c31e64ec8f",
+    "bytes": 3892,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/README.md"
+  },
+  "tests/GsWalkStep/author_fixtures.py": {
+    "sha256": "7010a940857da532871138d0ba9b9223ffacadb56d39e60dae16e9d2451b055a",
+    "bytes": 3898,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/author_fixtures.py"
+  },
+  "tests/GsWalkStep/evidence-pins.json": {
+    "sha256": "1e6b0788821c5b48d8c28b5bc1faf41fb826399fc6648238934973f5574e20d1",
+    "bytes": 2247,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence-pins.json"
+  },
+  "tests/GsWalkStep/evidence/DIRECTION_TABLES.json": {
+    "sha256": "7caea2a96535f5379c90695c689a30b77ec5b303f81ae8d305150735f6c2b166",
+    "bytes": 1308,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/DIRECTION_TABLES.json"
+  },
+  "tests/GsWalkStep/evidence/EVIDENCE.json": {
+    "sha256": "bc150d11014f6849fe4c7c8fc504cf2dcf5549cf3eec11b830914a6341458893",
+    "bytes": 37043,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/EVIDENCE.json"
+  },
+  "tests/GsWalkStep/evidence/WALK_STEP_CONTRACT.md": {
+    "sha256": "674c8884b8249aabc0ba80a274161ccd175b083ae3aced127d9758dc21388731",
+    "bytes": 21785,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/WALK_STEP_CONTRACT.md"
+  },
+  "tests/GsWalkStep/evidence/asm/4bb42e.asm": {
+    "sha256": "f924f56591332d553fc52ccb12e3c77e34dc650996a7148c53fc61b49a92640f",
+    "bytes": 1201,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/4bb42e.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/4c16d0.asm": {
+    "sha256": "6dcd9f480353b9407f4819eda838ed3b3259baaa26a8a2fd998133c0eb2df514",
+    "bytes": 1428,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/4c16d0.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/4d48bc.asm": {
+    "sha256": "dd58c1157c060b09baf3dd5252b40f4dc3b90a7775881d64648613cbc08d6aff",
+    "bytes": 442,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/4d48bc.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/506118.asm": {
+    "sha256": "503a0e46e3b7bce4e0a8e32311bc6f9f7a75cf8fbf770af93cf7001a1326ccf0",
+    "bytes": 2118,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/506118.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/516d81.asm": {
+    "sha256": "5329c1ae48b217bba01e12dd43d39732228af399707bb9d597d0d6c489afcaf5",
+    "bytes": 6375,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/516d81.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5bbd96.asm": {
+    "sha256": "4657558d2cb298704f92f78704e9ee2f2958f04495501a164c1bca78ff323699",
+    "bytes": 9885,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5bbd96.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5bcb1e.asm": {
+    "sha256": "30e439ec1102dd9ea8c70fa034b5bc7a1712b7331b42bb3e089a58d0028511bd",
+    "bytes": 10062,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5bcb1e.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5d7854.asm": {
+    "sha256": "39dd25c0e82e04f2c18e45bbedcf9f13f2c95d8ea16a3219fa0be17ecf16d1a3",
+    "bytes": 838,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5d7854.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5d787e.asm": {
+    "sha256": "b6c5517cb8190a05e8e4846fc2d639be1706bcee37a6ebb3f4cc56510c54beda",
+    "bytes": 838,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5d787e.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5e9ea4.asm": {
+    "sha256": "74bbad502afd428ff31ae93bf848f01b9029ab53745e0c961877ac7fae8b105f",
+    "bytes": 28922,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5e9ea4.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5ea5f0.asm": {
+    "sha256": "912a66b791225e552f53afc688695d07db2e33373cec67d1fcef45502ad1302c",
+    "bytes": 2156,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5ea5f0.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5ea652.asm": {
+    "sha256": "2ab8a4f62825419e5796f1ed71a04fe4c180f23ca3df3cf70fb73887ba3e4bbe",
+    "bytes": 2485,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5ea652.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5f08da.asm": {
+    "sha256": "929e94c6ab54a9dcc74a11249e340ed426443387278fc77dbd905b3ea1d5cb11",
+    "bytes": 4940,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5f08da.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5ffd12.asm": {
+    "sha256": "368c41edf51f674d93579d5bcc9852780029a7397dc883e17e3043c0fa5baed0",
+    "bytes": 2131,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5ffd12.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/5ffd94.asm": {
+    "sha256": "b32dea745650abbb11886584fd22361447a31f8a32070b0913ed6d613fd08d5a",
+    "bytes": 29115,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/5ffd94.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/6005ae.asm": {
+    "sha256": "ab4e14933ca08a80b3ac6cdd11ab0796afdd5d0d7e22ff3d9d138161ab172796",
+    "bytes": 614,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/6005ae.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/6cf6ca.asm": {
+    "sha256": "418ee7c29c3efafb47d62a8911e5c28072e7e5bb69c34d1b765b3804cd2040b5",
+    "bytes": 1475,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/6cf6ca.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/6cf854.asm": {
+    "sha256": "66ee0db4cac68962def7970f09cb65820fb53554801da4e8112b8ce422a5505f",
+    "bytes": 5872,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/6cf854.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/6d99d0.asm": {
+    "sha256": "29fa5232ef082f58cd2b83a56ed7a4bf4ff86f0acb1c09b37f12dfe7b717891b",
+    "bytes": 3277,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/6d99d0.asm"
+  },
+  "tests/GsWalkStep/evidence/asm/6da1f2.asm": {
+    "sha256": "f5d4dd64043dc3e132f188c9d9fa9943d43305ddb0f418d6d11fd2621c3eaca6",
+    "bytes": 10360,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/evidence/asm/6da1f2.asm"
+  },
+  "tests/GsWalkStep/fixtures.json": {
+    "sha256": "b46e68db6be2607b15144ddc0f34a48cb2e3c8743b10e722bf3347ca9697093c",
+    "bytes": 8611,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/fixtures.json"
+  },
+  "tests/GsWalkStep/verify_evidence.py": {
+    "sha256": "fdb938d9b68cc7e2b9667d10a76c2cd774e6550249c259408edf8c88b0c1b93e",
+    "bytes": 4367,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/verify_evidence.py"
+  },
+  "tests/GsWalkStep/verify_fixtures.py": {
+    "sha256": "1d93b710389f8700b801a46503fb584400bc827751ac56b04f9d059a7aa34c5c",
+    "bytes": 4146,
+    "source": "/tmp/jianxia-gs-walk-step-publication-20261014/overlay/tests/GsWalkStep/verify_fixtures.py"
+  }
+}

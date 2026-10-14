@@ -1,0 +1,10 @@
+{
+  "schema": "gs-walk-authority-independent-literals-v1",
+  "oracle": "Hand-derived from pinned original ELF static contracts. No candidate code computes expected values.",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "primary": {"startX":31,"startY":64,"targetX":100,"targetY":64,"speed":2,"establishmentProbe":10,"direction":48,"endX":33,"endCellX":1,"endOffsetX":1024,"oldByteOffset":4496,"newByteOffset":4497,"oldBefore":1,"oldAfter":0,"newBefore":0,"newAfter":1},
+  "partial": {"startX":64,"targetX":80,"speed":32,"successfulSubsteps":1,"endX":95,"endCellX":2,"endOffsetX":31744,"finalAction":0,"idleCounter":0,"flags1448":1024},
+  "boundary": {"startX":1,"speed":31,"endCellX":0,"endOffsetX":32768,"probeCellX":1},
+  "context": {"before":[11,22,33,44],"clear":[11,0,33,44],"near":[0,0,33,0]},
+  "speedCases": [{"speed":0,"distance":0,"substeps":0},{"speed":1,"distance":1,"substeps":1},{"speed":30,"distance":30,"substeps":1},{"speed":31,"distance":31,"substeps":1},{"speed":32,"distance":32,"substeps":2},{"speed":33,"distance":31,"substeps":1},{"speed":65535,"distance":31,"substeps":1}]
+}

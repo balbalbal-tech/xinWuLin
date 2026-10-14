@@ -1,0 +1,117 @@
+{
+  "neutralRoot": "/tmp/jianxia-gs-walk-authority-tests-20261014/neutral-validation-root",
+  "sdk": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+  "sdkSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "sourceBindings": "SOURCE_BINDINGS.json",
+  "sourceBindingsSha256": "eeb51d0531f505ef194b633fa11cb1a463fc5ab3f53441113e4e0e9c6f980f76",
+  "testManifestSha256": "96a7e76e84e30f0fcc10c8f7e49aaf31be369e70d62a61a31176c6ab916234ea",
+  "programSha256": "de5bb53cb82f70460eae47acc76ff9ac85abb4de74ee33c524dcac5c712744c1",
+  "results": [
+    {
+      "suite": "authority",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 27 authority cases / 510 assertions; actual existing Breathe and same-root/same-world Apply; synthetic observations, NO original GS execution, full native heartbeat or mobile admission claim",
+      "buildLog": "authority-build-Debug-final.log",
+      "buildLogSha256": "b5b8ead77f5f583aa0879e1a21bb76877819e47dd25dd28132fb80a344b920a1",
+      "runLog": "authority-run-Debug-final.log",
+      "runLogSha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c"
+    },
+    {
+      "suite": "WalkDispatch",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 225 assertions; finite source-semantic synthetic state tests, no real walking or live GS proof",
+      "buildLog": "GsWalkDispatch-build-Debug.log",
+      "buildLogSha256": "2c47d9e55ea687c620ae0d9ffee615c951d933c900839dd3e27a3390cc0ebbc8",
+      "runLog": "GsWalkDispatch-run-Debug.log",
+      "runLogSha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd"
+    },
+    {
+      "suite": "WalkStep",
+      "configuration": "Debug",
+      "status": "PASS",
+      "summary": "PASS 7278 checks / 75 finite plans; independent literal/static oracle; actual dispatcher checkpoint + pure step planner; NO applied walking/live integration or original GS execution",
+      "buildLog": "GsWalkStep-build-Debug.log",
+      "buildLogSha256": "c68a65b21bf7a4620c84b7b401f85fa628b7afd05eb7e3e8950835241ff5c8e8",
+      "runLog": "GsWalkStep-run-Debug.log",
+      "runLogSha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb"
+    },
+    {
+      "suite": "authority",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 27 authority cases / 510 assertions; actual existing Breathe and same-root/same-world Apply; synthetic observations, NO original GS execution, full native heartbeat or mobile admission claim",
+      "buildLog": "authority-build-Release-final.log",
+      "buildLogSha256": "ab2ea2352e2677beedcc062af2ae32c5a9763c32c9146db60d407d613bc4e365",
+      "runLog": "authority-run-Release-final.log",
+      "runLogSha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c"
+    },
+    {
+      "suite": "WalkDispatch",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 225 assertions; finite source-semantic synthetic state tests, no real walking or live GS proof",
+      "buildLog": "GsWalkDispatch-build-Release.log",
+      "buildLogSha256": "a05b45b359dfa0c9370b0cf2b2755a5f12c49d7f2838936d831f9a4c8b9d9b94",
+      "runLog": "GsWalkDispatch-run-Release.log",
+      "runLogSha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd"
+    },
+    {
+      "suite": "WalkStep",
+      "configuration": "Release",
+      "status": "PASS",
+      "summary": "PASS 7278 checks / 75 finite plans; independent literal/static oracle; actual dispatcher checkpoint + pure step planner; NO applied walking/live integration or original GS execution",
+      "buildLog": "GsWalkStep-build-Release.log",
+      "buildLogSha256": "e4e9060b5f747d6d8f79252547e1f5f580138da95c092317067b7041057c34ce",
+      "runLog": "GsWalkStep-run-Release.log",
+      "runLogSha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb"
+    }
+  ],
+  "primaryActualApply": {
+    "Before": {
+      "X": 31,
+      "OldCount": 1,
+      "NewCount": 0,
+      "RootRevision": 20,
+      "WorldRevision": 10
+    },
+    "After": {
+      "X": 33,
+      "CellX": 1,
+      "OffsetX": 1024,
+      "OldCount": 0,
+      "NewCount": 1,
+      "RootRevision": 22,
+      "WorldRevision": 11
+    },
+    "NotificationPreStepX": 31,
+    "QueueRemaining": 0,
+    "EstablishmentProbe": 10,
+    "SelectedSpeed": 2
+  },
+  "publishedBaselinesByteUnchanged": true,
+  "rawQueueOriginalStandaloneSuite": {
+    "status": "NOT RUN",
+    "reason": "No standalone original raw queue test project was recovered in local restored/published inputs; no claim of original baseline execution. The 27-case suite includes raw slots/stale operands/reset/full/empty/version/ABA/alias checks; unchanged dispatch225 and step7278/75 both ran."
+  },
+  "negativeChecks": [
+    {
+      "case": "Portable verifier rejects changed endX",
+      "expected": "nonzero",
+      "log": "fixtures-negative.log",
+      "sha256": "c22dafe321c081399b672912c362eb7cba5723c5a4f3d84ad546e32f4d9b8a67"
+    },
+    {
+      "case": "Managed runner rejects changed endX before cases",
+      "exitCode": 134,
+      "expected": true,
+      "log": "authority-fixture-negative.log",
+      "sha256": "c63db40e7d978417ebfaa7a7099e16327ee9d449a265faac0334353845eb9ce9"
+    }
+  ],
+  "originalGsExecutedOrEmulated": false,
+  "gitOrLibraryOperations": false,
+  "attributesReferenceIssue": "Found by static review before initial SDK; owner corrected; primary actual Apply and equivalent-value Attributes dictionary test both passed in Debug and Release.",
+  "sdkProcessesStopped": true
+}
