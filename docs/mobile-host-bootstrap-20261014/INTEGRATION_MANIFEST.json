@@ -1,0 +1,220 @@
+{
+  "status": "PASS_FINAL_REVIEWED_SOURCE_AND_ACTUAL_RECEIPTS",
+  "repository": "balbalbal-tech/xinWuLin",
+  "baselineCommit": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+  "reviewedFileCount": 20,
+  "baselineChangedFileCount": 6,
+  "hostOverlayReviewedFileCount": 19,
+  "hostOverlayChangedExistingFiles": 5,
+  "files": [
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "5cd3b703f9c7de0f4ddf722a3ff343a173235c30e25c030c12039cc92a96409e",
+      "bytes": 69852,
+      "baseline": {
+        "path": "server-business/Online/BusinessServer.cs",
+        "blobSha": "27bbae74e73b366fa2df410c2a7f7d73cb6ec8ea",
+        "ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server-business/Online/BusinessServer.cs",
+        "verifiedGitBlob": true,
+        "bytes": 68884,
+        "sha256": "7061a33d3ffee78f789d75249ffc2a7f9ca42dd1dc0ca2d13860463a9fe8744f"
+      },
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "sha256": "7ae45cbbec915d80f997b1b1fa937ac91169b9bb20da8d36fbfa077b9f29c0d3",
+      "bytes": 10953,
+      "baseline": {
+        "path": "server-business/Online/BusinessServer.Adventure.cs",
+        "blobSha": "e38dcf07605f2cbc9a54604a2c82055b92083499",
+        "ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server-business/Online/BusinessServer.Adventure.cs",
+        "verifiedGitBlob": true,
+        "bytes": 10845,
+        "sha256": "754f1b3fefe0a343d4c9c33b3ae7f74d37c4abdbe553128a1ded3d0c18c91e11"
+      },
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "sha256": "a216a276d7635b276905b2dc45894b6e9b700e9dc8025f419affec2f21852d88",
+      "bytes": 2347,
+      "baseline": {
+        "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+        "blobSha": "818fffcb17eac75b00b61149e1e3eb6a4e3f13a9",
+        "ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server-business/Online/Jianxia2.BusinessHost.csproj",
+        "verifiedGitBlob": true,
+        "bytes": 2110,
+        "sha256": "dae1c63f955b88506c0cfde8e8738187bd1291926c60763f5c7c9be69aa422a8"
+      },
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "sha256": "e9a45ad3994804f66077a73d6c3af805ab86d8680e77332f25b4509669e987b0",
+      "bytes": 9888,
+      "baseline": {
+        "path": "client/Networking/GameConnection.cs",
+        "blobSha": "16fb3b52f2f63b242019587dec7a8476359ee80e",
+        "ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/client/Networking/GameConnection.cs",
+        "verifiedGitBlob": true,
+        "bytes": 8411,
+        "sha256": "246643f45e01667c9760bcf98f7c7171d9db6364d24b6b9d0f32180e931392bf"
+      },
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "sha256": "a2ece9d096cd722e441369f1b7ec8dde7045e523abda531a49db454adb0d5a57",
+      "bytes": 487,
+      "baseline": {
+        "path": "client/Jianxia2.Client.csproj",
+        "blobSha": "9f17570d953c07649b791e9b71300790c33706ad",
+        "ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/client/Jianxia2.Client.csproj",
+        "verifiedGitBlob": true,
+        "bytes": 400,
+        "sha256": "6bd8249ebeb3f133e73b1e023438019aff1e864be90d0a92fdf505347ddaf578"
+      },
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "sha256": "e78bb6a67e45904dda9f9b81eab7e6bb8a542cd8e155642af63d71a1555abf24",
+      "bytes": 363,
+      "baseline": {
+        "path": "shared/Jianxia2.Shared.csproj",
+        "blobSha": "174152579a5eddd6f0df34fed3d50c7c5035c4fb",
+        "ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/shared/Jianxia2.Shared.csproj",
+        "verifiedGitBlob": true,
+        "bytes": 186,
+        "sha256": "b74e2ed65b0ed73188135dd3ff266ab11d29d0d4b990a473f6e467ec097aa497"
+      },
+      "delivery": "prerequisite_from_three_foundation_batches"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "d13a4e12354c87788754c285d4b2a80a5dc5196275154c97fa5f9d811b3b0870",
+      "bytes": 15281,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "186928a5ae56e87ed9733d191ff2afbcc78b110e98f1f553c8890303437ebbf5",
+      "bytes": 11337,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/ClientOnlyTests.cs",
+      "sha256": "b13d2c7a7439948fe1d74d666c33475c93f2f36a2a3ee429a5a42ad082557392",
+      "bytes": 9349,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "sha256": "2123e7db8c59837b78ee5f4e4bdfe2658bfbd8817040fe49156ae8e38b8948f3",
+      "bytes": 865,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/Program.cs",
+      "sha256": "0c930a4920b261c93003c7c47f4816012bd65f73b0536e27763f260d64cf4edf",
+      "bytes": 16070,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/README.md",
+      "sha256": "411a3ddbb9533b6fb74a0ed53d0abbe9416eeee00e1cad7dbe6fee1f6578dd9d",
+      "bytes": 7399,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/NEW_TEST_INPUTS.json",
+      "sha256": "cc0e5222c01e4d4e525c7ad8bb5548b1cfa674e1156ee6cde8a06c85976db756",
+      "bytes": 1181,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/display-projection.json",
+      "sha256": "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e",
+      "bytes": 26625,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/source-index.json",
+      "sha256": "dbb2e467fab555e2f4769463dea6c8acbc22a832e5d4651106b0bd8906b9194a",
+      "bytes": 11176,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/test-projection.json",
+      "sha256": "f9542071fedb02c83500ae44eb44795d0849601dd3c0c9510185eb55103ba8b2",
+      "bytes": 555,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/verification.json",
+      "sha256": "4edde7aeecff2f3e2479f118dbb920539440405d71fcf10e226cf60ed3c30ab7",
+      "bytes": 174,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/reproduce.py",
+      "sha256": "9a2bde7ec1449b4a035ba1f1c85677074ea18e71bbbaecce05fdbbbf47b5ded6",
+      "bytes": 4880,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/verify_results.py",
+      "sha256": "258fd4e36b389fb00d92f017348f8b8023a28fbfd771f488d2acbaf5cee97407",
+      "bytes": 4173,
+      "delivery": "host_overlay"
+    },
+    {
+      "path": "tests/MobileBootstrapHost/expected-tests.json",
+      "sha256": "5ee7784ae350828bff5220cbe6d7625fe0532720d95296364145c8bf9a259646",
+      "bytes": 3070,
+      "delivery": "host_overlay"
+    }
+  ],
+  "sharedStages": [
+    {
+      "snapshot": "01-world.csproj",
+      "bytes": 260,
+      "sha256": "14cc3cef0fd65492cf5035bc952a2bda4b1e4664ec409ff9b0191d12922baf6b",
+      "delivery": "separate foundation batch; not in Host overlay"
+    },
+    {
+      "snapshot": "02-movement.csproj",
+      "bytes": 311,
+      "sha256": "55fe560fc9cf0c0565e354685f51043ccd6849199a573969832aea57c3e2a5cc",
+      "delivery": "separate foundation batch; not in Host overlay"
+    },
+    {
+      "snapshot": "03-attribute.csproj",
+      "bytes": 363,
+      "sha256": "e78bb6a67e45904dda9f9b81eab7e6bb8a542cd8e155642af63d71a1555abf24",
+      "delivery": "separate foundation batch; not in Host overlay"
+    }
+  ],
+  "reviewSha256": "8e5234ff14324810b0878fc463a47d48cc6b36464a571e222c2d73a54ac19c3c",
+  "actualReceiptSha256": "ccdfe86d76c74ad3495a8f6fe94ec24086358679f989ab30e5a3ef3d02c8f1d9",
+  "actualTests": {
+    "Debug": {
+      "realHost": 37,
+      "syntheticClient": 21
+    },
+    "Release": {
+      "realHost": 37,
+      "syntheticClient": 21
+    }
+  },
+  "Godot": "Project reference XML/path checks only; no full Godot SDK build or render acceptance",
+  "packagingSdkRun": false,
+  "productionSourceChangesDuringPackaging": false
+}

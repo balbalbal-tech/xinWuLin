@@ -1,0 +1,224 @@
+{
+  "utc": "2026-10-14T02:36:29.381775+00:00",
+  "kind": "NEW_LOCAL_BUILD_FROM_VERIFIED_OFFICIAL_LUA_AND_FIXED_MAIN_BRIDGES",
+  "repository": "balbalbal-tech/xinWuLin",
+  "commit": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+  "official_source_url": "https://www.lua.org/ftp/lua-5.5.1.tar.gz",
+  "official_archive_sha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "command": [
+    "/usr/bin/gcc",
+    "-std=gnu99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-fPIC",
+    "-shared",
+    "-DLUA_USE_LINUX",
+    "-Wl,-z,defs",
+    "-Wl,-z,relro,-z,now",
+    "-I/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lapi.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lcode.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lctype.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldebug.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldo.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldump.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lfunc.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lgc.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/llex.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lmem.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lobject.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lopcodes.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lparser.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lstate.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lstring.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ltable.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ltm.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lundump.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lvm.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lzio.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lauxlib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lbaselib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lcorolib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldblib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/liolib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lmathlib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/loadlib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/loslib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lstrlib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ltablib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lutf8lib.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/linit.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/bridges/business_lua.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/bridges/growth_lua.c",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/bridges/wanted_lua.c",
+    "-o",
+    "/tmp/jianxia-runtime-dependencies-20261014/native-build/libbusiness_lua.so",
+    "-lm",
+    "-ldl"
+  ],
+  "exit_code": 0,
+  "bridges": [
+    {
+      "source": "/tmp/jianxia-current-runtime-20261014/server-business/ModernLua/native/business_lua.c",
+      "local_copy": "/tmp/jianxia-runtime-dependencies-20261014/native-build/bridges/business_lua.c",
+      "bytes": 13971,
+      "sha256": "a6489c988fb988e649354e6e11437c1f731aa59f092d167d0814499f56c14b67",
+      "git_blob_sha1": "da791dcdada206d86b43454d9133060e76c4c449"
+    },
+    {
+      "source": "/tmp/jianxia-current-runtime-20261014/server-business/ModernLua/native/growth_lua.c",
+      "local_copy": "/tmp/jianxia-runtime-dependencies-20261014/native-build/bridges/growth_lua.c",
+      "bytes": 9716,
+      "sha256": "b10e7fd4c2d80ffeeea9e0ba0c0e69ee9803a905bf343d03bd35bb70becb083b",
+      "git_blob_sha1": "d3d8c8ba89a0596a884c920f010b84dd80ff3fbd"
+    },
+    {
+      "source": "/tmp/jianxia-current-runtime-20261014/server-business/ModernLua/native/wanted_lua.c",
+      "local_copy": "/tmp/jianxia-runtime-dependencies-20261014/native-build/bridges/wanted_lua.c",
+      "bytes": 15815,
+      "sha256": "df23cf19f9126e29104af930648a8c8c1dacb883175acd93afd00b20ecdf4b90",
+      "git_blob_sha1": "2ec5c90bc14b8c4ea0294cd75061a0d8bf6342d9"
+    }
+  ],
+  "lua_library_units": [
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lapi.c",
+      "sha256": "d744084bfec5049f6eaa509f4f353886a8c4fa8c8ef875d9f5bd3783caa46e09"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lcode.c",
+      "sha256": "9ad73605143555e094f00bd87b0dadb3002c440e7ed743bdd09637e73466cbb6"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lctype.c",
+      "sha256": "2b8e4894b6cff2afc111c1c996de4b78b4db2cf0c83d485d396806baa9e5b28b"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldebug.c",
+      "sha256": "a15af90335bee18c4c4b04195bf20c7f2481b8b3af88f7ade4d92be3f3584b74"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldo.c",
+      "sha256": "6dd1265ccbc686073580a49de19e7fb5af80133d5decee104fc012dbfaaab3b8"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldump.c",
+      "sha256": "8571aa21018d50033e32ad2ee28ecf28db303125d472a8fdf6bb9bc57335d978"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lfunc.c",
+      "sha256": "033d3511a16e3c0947a69c12d47f54a7d48acf41060355e72779f6459c7f75f3"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lgc.c",
+      "sha256": "fdbeb7246deebb353fc0d462a9712a7e34983b37340be4877c621535e3b1baa3"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/llex.c",
+      "sha256": "f24fe0ca1cd3c1050c8b229c26a4d31b4abd21bf3b352234efb6b0d7059e1c56"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lmem.c",
+      "sha256": "7a63908f22ac826f3eb6826bd106d4eed40a7df749da8a87c06713e980fad099"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lobject.c",
+      "sha256": "c5bb25d52e84294289b34ed20f1004fa6ed9bf9a5012ccb81c67eba43163a48b"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lopcodes.c",
+      "sha256": "fc4036555d17e68bbf4d49de9e0762c0da42886ad7caed10cc9862ed7926ba18"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lparser.c",
+      "sha256": "918436a59eb67e22e08cc0aede69926a9af9ee106c97ce6bd9568b05c728a8c6"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lstate.c",
+      "sha256": "19335bd0c9c3ea691cf0cbadcae4b40c08116aa8477bf661c7fa951e5874af1e"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lstring.c",
+      "sha256": "440700ccb68929ae30339b0837c5e8063e53760a6ce65dca281d9d8e8ffde559"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ltable.c",
+      "sha256": "a271ba45de53d05c7b47cf8ad86628f2c35c85e920c9d29f6c7e133c5b7664f2"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ltm.c",
+      "sha256": "86e85bbb147f63fbbc67dc451f401fe4bb9b7ecc8c05e003f664dfe9717d860b"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lundump.c",
+      "sha256": "4567fbd6689304ae675337805ddb5d13ecda6df0323655bf498978da1a93862c"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lvm.c",
+      "sha256": "632ca1fc6400301e3b11195d4830e948e6b4a50b6262187307eb8afe1f769c22"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lzio.c",
+      "sha256": "9495c7396d04a857e4e6ae917a72ab6906855d30f7dc851527a87cc16d01fcc1"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lauxlib.c",
+      "sha256": "12479bc0ada905452185278dc681d72eb865e1fc247a0143227c210bc3f9dd78"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lbaselib.c",
+      "sha256": "c86efd0ab819c08a4d253d2071ba6ef58bd63d0d1a8b8b383c3bc6b661167028"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lcorolib.c",
+      "sha256": "14ab32084fafe825b6dca8c2d69fbbfd68e6a5c442acf4b18cc78f9dc15a820a"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ldblib.c",
+      "sha256": "af19f54caa086a202d017a46233d7ee20c3709ae1a30548ac0ebcff5ef3023a9"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/liolib.c",
+      "sha256": "7e941581f34a8443e4ffbe690e9ee68332c7431a3a27e1d35b2312437459241c"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lmathlib.c",
+      "sha256": "27336bfd629d7472dc6e0807a805483e2c8e30828257465e4f466559de7f6e4b"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/loadlib.c",
+      "sha256": "234e1f3495fe86344ad9e3014b05f4f5a7b9e57370062c01c6b415add7efd9e9"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/loslib.c",
+      "sha256": "3ed70ea013b0c7a5a758db435f76fe5a99e87f07ea02ed19b2012fb728f8aa13"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lstrlib.c",
+      "sha256": "a8de67c6e3dfb773fdc0a599f887f559864a7061c1e633ec48a4e093fbd5dd72"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/ltablib.c",
+      "sha256": "4bde576ca5012b03161d4bf38b4d8fc2aab1bbed1993eb6e629620f1f5eb0f4c"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/lutf8lib.c",
+      "sha256": "7c44f0b2a6ce5f54991baa1bcb643bf563e2dcd7a59be0cd0b0eefe0936ea04a"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/source/lua-5.5.1/src/linit.c",
+      "sha256": "76225baba77ef9abfc8e06919cb83e34b7c6f65292a200bffa95513782984696"
+    }
+  ],
+  "lua_cli_compiled": false,
+  "historical_binary_byte_equality_claimed": false,
+  "original_gs_executed": false,
+  "output": {
+    "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/libbusiness_lua.so",
+    "bytes": 358336,
+    "sha256": "bc11d3d25ae0ebb02032b9a0c576bb4d2095d5a09b07c7e32cceef6a50d3ae51",
+    "mode": "0644"
+  }
+}

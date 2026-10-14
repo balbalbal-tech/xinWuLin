@@ -1,0 +1,7 @@
+--- shared/Jianxia2.Shared.csproj@4478d39
++++ shared/Jianxia2.Shared.csproj@reviewed-candidate
+@@ -1,3 +1,4 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
++  <ItemGroup><Compile Remove="MobileWorldProtocol/**/*.cs" /><Compile Remove="MobileMovementProtocol/**/*.cs" /><Compile Remove="MobileAttributeProtocol/**/*.cs" /></ItemGroup>
+ </Project>

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "negativeCases": 13,
+  "rejected": [
+    "changed_projection_model",
+    "changed_projection_source",
+    "changed_frozen_collection",
+    "host_missing",
+    "host_duplicate",
+    "host_reordered",
+    "host_extra",
+    "host_count",
+    "client_missing",
+    "client_duplicate",
+    "client_reordered",
+    "client_extra",
+    "client_count"
+  ],
+  "frozenHostTests": 37,
+  "frozenClientTests": 21
+}

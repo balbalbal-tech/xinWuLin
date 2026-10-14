@@ -99,6 +99,7 @@ public sealed partial class BusinessServer
     }
     private void AdventureWorld(Peer peer,string requestId)
     {
+        if(peer.MobileBootstrap)return;
         if(_adventureNavigation is null||_adventureMovement is null||peer.Character is not uint id||
             !_store.State.AdventurePlayers.TryGetValue(id,out var self))
         {Result(peer,AdventureOp.WorldRequest,requestId,false,"adventure_character_required");return;}
@@ -127,6 +128,7 @@ public sealed partial class BusinessServer
         if(_adventureMovement is null)return;
         foreach(var peer in _peers.Values.ToArray())
         {
+            if(peer.MobileBootstrap)continue;
             if(peer.Character is not uint id||!_store.State.AdventurePlayers.ContainsKey(id)||!HasLiveIdentity(peer)||
                 !_selected.TryGetValue(id,out long owner)||owner!=peer.Id)continue;
             var capture=peer.Capture;peer.Capture=null;
@@ -141,7 +143,7 @@ public sealed partial class BusinessServer
         ExpireStarterTrainingSessions(); ExpireNoviceHuntingSessions();
         foreach(uint id in changed)
         {
-            if(!_selected.TryGetValue(id,out long owner)||!_peers.TryGetValue(owner,out var peer)||!HasLiveIdentity(peer))continue;
+            if(!_selected.TryGetValue(id,out long owner)||!_peers.TryGetValue(owner,out var peer)||!HasLiveIdentity(peer)||peer.MobileBootstrap)continue;
             var state=_adventureMovement.State(id,peer.Id);
             if(state is null)continue;
             var capture=peer.Capture;peer.Capture=null;

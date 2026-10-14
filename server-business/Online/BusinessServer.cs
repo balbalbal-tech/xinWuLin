@@ -20,7 +20,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false,bool FactionTravelEnabled=false,string? ShaolinNavigationPath=null,bool Quest283Enabled=false,bool CombatTestEnabled=false,string? CombatTestMapRoot=null,string? CombatTestItemRoot=null,string? CombatTestRulesPath=null,MobileBootstrapOptions? MobileBootstrap=null);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -61,6 +61,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private readonly OrdinaryExperienceCatalog? _experienceCatalog;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
+        ValidateMobileBootstrapOptions(options);
         if(options.AdventurePathEnabled&&options.AdventureNavigationPath is null)throw new InvalidDataException("path_navigation_required");
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
         if(options.StarterStoryEnabled&&options.StarterStoryRoot is null)throw new InvalidDataException("starter_source_data_required");
@@ -222,9 +223,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _factionTravel=new(_store,_npc,_adventureMaps,(caller,request)=>
                 _peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?
                     TravelAuthority(owner,caller.CharacterId,request,true):"not_selected",TravelSourcesSaved,_time);
+        InitializeMobileBootstrap(options.MobileBootstrap);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
     }
-    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);if(_wantedLifecycle is not null||_adventureMovement is not null)_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
+    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;StartMobileBootstrapLoop();_accept=Task.Run(AcceptLoop);if(_mobileOptions is null&&(_wantedLifecycle is not null||_adventureMovement is not null))_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
     private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
     private async Task AcceptLoop()
     {
@@ -235,7 +237,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 var client=await _listener.AcceptTcpClientAsync(_stop.Token);
                 try{client.NoDelay=true;AfterAccept?.Invoke();}catch{client.Dispose();throw;}Peer? peer=null;
                 lock(_gate){if(!_disposed&&_peers.Count<16){peer=new(checked(++_nextPeer),client,ObserveUnpublishedRecovery,(op,ct)=>BeforeOutboundWriteForTest?.Invoke(op,ct)??Task.CompletedTask,
-                    (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask,()=>Now);_peers.Add(peer.Id,peer);}}
+                    (op,ct)=>AfterOutboundCheckForTest?.Invoke(op,ct)??Task.CompletedTask,()=>Now,_mobileOptions is not null);_peers.Add(peer.Id,peer);}}
                 if(peer is null){client.Dispose();continue;}
                 // An async method can execute synchronously up to its first
                 // incomplete await. Never enter a peer loop while holding gate.
@@ -260,7 +262,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                     limited=++p.Count>60;
                     if(!limited)
                     {
-                        try{BeforeHandle?.Invoke(packet);Handle(p,packet);}
+                        try{BeforeHandle?.Invoke(packet);if(!TryHandleMobileProfile(p,packet))Handle(p,packet);}
                         catch(Exception ex){dispatchFault=ExceptionDispatchInfo.Capture(ex);}
                     }
                 }
@@ -480,14 +482,14 @@ public sealed partial class BusinessServer:IAsyncDisposable
         else if(!exists||!PasswordCredentials.Verify(password,account!.Salt,account.PasswordHash,account.Iterations)){AuthFailure(p,id,"invalid_credentials");return;}
         Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();if(p.TokenHash is not null)RevokeTicket(p.TokenHash);
         string token=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));string hash=TokenHash(token);_tickets.Add(hash,new(user,checked(Now+2*60*60*1000)));p.Account=user;p.TokenHash=hash;
-        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Success=true,Username=user,Token=token,Characters=Characters(user)});
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,Username=user,Token=token,Characters=Characters(user)});
     }
     private void Resume(Peer p,ResumeRequest request,string id)
     {
         if(request.Token is not{Length:>=20 and <=128}||!_tickets.TryGetValue(TokenHash(request.Token),out var ticket)||ticket.Expires<=Now){AuthFailure(p,id,"invalid_session");return;}
-        Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();p.Account=ticket.Account;p.TokenHash=TokenHash(request.Token);Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Success=true,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+        Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();p.Account=ticket.Account;p.TokenHash=TokenHash(request.Token);Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Success=true,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
     }
-    private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Error=code});
+    private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=AuthenticationRuntimeMode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
     private List<CharacterSummary> Characters(string user)=>_store.State.Characters.Values.Where(c=>c.Account==user).OrderBy(c=>c.Id).Select(c=>
     {
@@ -499,6 +501,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void Select(Peer p,CharacterSelectRequest request,string id)
     {
         if(!_store.State.Characters.TryGetValue(request.CharacterId,out var c)||c.Account!=p.Account){Result(p,Op.CharacterSelect,id,false,"character_not_owned");return;}
+        if(!MobileSelectionSupported(p,c.Id)){Result(p,Op.CharacterSelect,id,false,"mobile_bootstrap_character_unsupported");return;}
         Unselect(p);if(ObserveUnpublishedRecovery())return;p.ClearReplies();
         if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);if(ObserveUnpublishedRecovery())return;old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
         p.WholeSelectionEpoch=checked(++_wholeSelectionEpoch);p.Character=c.Id;_selected[c.Id]=p.Id;
@@ -509,14 +512,17 @@ public sealed partial class BusinessServer:IAsyncDisposable
         // travel history. Legacy trusted/Wanted actors may independently own GS204.
         p.TravelMap=_store.State.AdventurePlayers.TryGetValue(c.Id,out var traveling)&&
             FactionTravel.FactionTravelPolicy.Away(traveling)?204:0;
-        if(_store.State.AdventurePlayers.ContainsKey(c.Id)){_adventureMovement!.Bind(c.Id,p.Id);BindTravelSelection(p,c.Id);}
+        if(!p.MobileBootstrap&&_store.State.AdventurePlayers.ContainsKey(c.Id)){_adventureMovement!.Bind(c.Id,p.Id);BindTravelSelection(p,c.Id);}
         // Bind only after every selection prerequisite succeeds, and before
         // the first actor-bearing view. A failed preflight grants no capability.
         p.AuthorizeQuest283Publication(_tickets[p.TokenHash!]);
-        Result(p,Op.CharacterSelect,id,true,"");State(p,"");PublishOrdinaryGrowthChanged(p);PublishOrdinaryCraftingChanged(p);PublishActiveSkillMutations();PublishAdventureWorlds();
+        Result(p,Op.CharacterSelect,id,true,"");
+        if(p.MobileBootstrap){BeginMobileSelection(p,c.Id);return;}
+        State(p,"");PublishOrdinaryGrowthChanged(p);PublishOrdinaryCraftingChanged(p);PublishActiveSkillMutations();PublishAdventureWorlds();
     }
     private void Unselect(Peer p)
     {
+        RetireMobileSelection(p);
         p.SkillSync = null; p.WorldSyncSkillSession = null; p.WorldSyncScope = null;
         p.RevokeQuest283PublicationAuthority();
         if(ObserveUnpublishedRecovery()){DetachPeerForRecovery(p);return;}
@@ -586,8 +592,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
     private sealed record OutboundFrame(byte[] Bytes,bool RecoverySafe,bool TravelSafe,object SelectionStamp,bool ActorBound,Ticket? ExactTicket);
-    private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow)
+    private sealed class Peer(long id,TcpClient client,Func<bool> observeRecovery,Func<ushort,CancellationToken,Task> beforeWrite,Func<ushort,CancellationToken,Task> afterCheck,Func<long> utcNow,bool mobileBootstrap=false)
     {
+        internal readonly bool MobileBootstrap=mobileBootstrap;
+        internal MobileSelection? MobileWorld;
         internal long WholeSelectionEpoch;
         internal string? WorldSyncSkillSession;
         internal CombatTestWorldScope? WorldSyncScope;
@@ -666,6 +674,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal void Enqueue(byte[] frame,bool recoverySafe=false,bool travelSafe=false,bool actorFree=false)
         {
             if(Stop.IsCancellationRequested)return;
+            if(MobileBootstrap&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2))))return;
             bool knownActorFree=KnownActorFreeRefusal(frame);
             if(actorFree&&!knownActorFree)throw new InvalidOperationException("actor_free_contract_mismatch");
             actorFree=knownActorFree;
@@ -745,6 +754,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             // Preserve accept errors first, then every peer fault in task order.
             if(_accept is not null)try{await _accept;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
             if(_lifecycleTick is not null)try{await _lifecycleTick;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            if(_mobileLoop is not null)try{await _mobileLoop;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
             Task[] tasks;lock(_gate)tasks=_tasks.ToArray();Task joined=Task.WhenAll(tasks);
             try{await joined;}catch(Exception ex)
             {

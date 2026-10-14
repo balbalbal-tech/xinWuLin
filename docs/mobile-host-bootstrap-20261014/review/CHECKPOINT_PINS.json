@@ -1,0 +1,229 @@
+{
+  "status": "READ_ONLY_REVIEW_CHECKPOINT_PENDING_FACADE_AND_GUARD_FIX",
+  "manifest_sha256": "34cc9f2c386a41be4a03cb4d3c5e74b88545c659bf7c55b6c64c68308e14e4bd",
+  "files": [
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "actual_sha256": "5cd3b703f9c7de0f4ddf722a3ff343a173235c30e25c030c12039cc92a96409e",
+      "manifest_sha256": "5cd3b703f9c7de0f4ddf722a3ff343a173235c30e25c030c12039cc92a96409e",
+      "matches": true,
+      "baseline_sha256": "7061a33d3ffee78f789d75249ffc2a7f9ca42dd1dc0ca2d13860463a9fe8744f",
+      "baseline_git_blob": "27bbae74e73b366fa2df410c2a7f7d73cb6ec8ea",
+      "baseline_matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "actual_sha256": "7ae45cbbec915d80f997b1b1fa937ac91169b9bb20da8d36fbfa077b9f29c0d3",
+      "manifest_sha256": "7ae45cbbec915d80f997b1b1fa937ac91169b9bb20da8d36fbfa077b9f29c0d3",
+      "matches": true,
+      "baseline_sha256": "754f1b3fefe0a343d4c9c33b3ae7f74d37c4abdbe553128a1ded3d0c18c91e11",
+      "baseline_git_blob": "e38dcf07605f2cbc9a54604a2c82055b92083499",
+      "baseline_matches": true
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "actual_sha256": "a216a276d7635b276905b2dc45894b6e9b700e9dc8025f419affec2f21852d88",
+      "manifest_sha256": "a216a276d7635b276905b2dc45894b6e9b700e9dc8025f419affec2f21852d88",
+      "matches": true,
+      "baseline_sha256": "dae1c63f955b88506c0cfde8e8738187bd1291926c60763f5c7c9be69aa422a8",
+      "baseline_git_blob": "818fffcb17eac75b00b61149e1e3eb6a4e3f13a9",
+      "baseline_matches": true
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "actual_sha256": "e9a45ad3994804f66077a73d6c3af805ab86d8680e77332f25b4509669e987b0",
+      "manifest_sha256": "e9a45ad3994804f66077a73d6c3af805ab86d8680e77332f25b4509669e987b0",
+      "matches": true,
+      "baseline_sha256": "246643f45e01667c9760bcf98f7c7171d9db6364d24b6b9d0f32180e931392bf",
+      "baseline_git_blob": "16fb3b52f2f63b242019587dec7a8476359ee80e",
+      "baseline_matches": true
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "actual_sha256": "a2ece9d096cd722e441369f1b7ec8dde7045e523abda531a49db454adb0d5a57",
+      "manifest_sha256": "a2ece9d096cd722e441369f1b7ec8dde7045e523abda531a49db454adb0d5a57",
+      "matches": true,
+      "baseline_sha256": "6bd8249ebeb3f133e73b1e023438019aff1e864be90d0a92fdf505347ddaf578",
+      "baseline_git_blob": "9f17570d953c07649b791e9b71300790c33706ad",
+      "baseline_matches": true
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "actual_sha256": "14cc3cef0fd65492cf5035bc952a2bda4b1e4664ec409ff9b0191d12922baf6b",
+      "manifest_sha256": "14cc3cef0fd65492cf5035bc952a2bda4b1e4664ec409ff9b0191d12922baf6b",
+      "matches": true,
+      "baseline_sha256": "b74e2ed65b0ed73188135dd3ff266ab11d29d0d4b990a473f6e467ec097aa497",
+      "baseline_git_blob": "174152579a5eddd6f0df34fed3d50c7c5035c4fb",
+      "baseline_matches": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "actual_sha256": "d13a4e12354c87788754c285d4b2a80a5dc5196275154c97fa5f9d811b3b0870",
+      "manifest_sha256": "d13a4e12354c87788754c285d4b2a80a5dc5196275154c97fa5f9d811b3b0870",
+      "matches": true
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "actual_sha256": "9474eeae77830920aa9836853ebbb3ee98752d9ee8000db52fce11b2602989f1",
+      "manifest_sha256": "9474eeae77830920aa9836853ebbb3ee98752d9ee8000db52fce11b2602989f1",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/ClientOnlyTests.cs",
+      "actual_sha256": "d41c33263fde3991677936fcba72cdb0451f1c876a43d24348436b024b01d739",
+      "manifest_sha256": "d41c33263fde3991677936fcba72cdb0451f1c876a43d24348436b024b01d739",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "actual_sha256": "2123e7db8c59837b78ee5f4e4bdfe2658bfbd8817040fe49156ae8e38b8948f3",
+      "manifest_sha256": "2123e7db8c59837b78ee5f4e4bdfe2658bfbd8817040fe49156ae8e38b8948f3",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/Program.cs",
+      "actual_sha256": "0c930a4920b261c93003c7c47f4816012bd65f73b0536e27763f260d64cf4edf",
+      "manifest_sha256": "0c930a4920b261c93003c7c47f4816012bd65f73b0536e27763f260d64cf4edf",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/README.md",
+      "actual_sha256": "d256d1df9ca778ccc94a6da0bacbb38dad4208f9244e50e8f1263ccaae2768b7",
+      "manifest_sha256": "d256d1df9ca778ccc94a6da0bacbb38dad4208f9244e50e8f1263ccaae2768b7",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/NEW_TEST_INPUTS.json",
+      "actual_sha256": "cc0e5222c01e4d4e525c7ad8bb5548b1cfa674e1156ee6cde8a06c85976db756",
+      "manifest_sha256": "cc0e5222c01e4d4e525c7ad8bb5548b1cfa674e1156ee6cde8a06c85976db756",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/display-projection.json",
+      "actual_sha256": "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e",
+      "manifest_sha256": "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/source-index.json",
+      "actual_sha256": "dbb2e467fab555e2f4769463dea6c8acbc22a832e5d4651106b0bd8906b9194a",
+      "manifest_sha256": "dbb2e467fab555e2f4769463dea6c8acbc22a832e5d4651106b0bd8906b9194a",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/test-projection.json",
+      "actual_sha256": "f9542071fedb02c83500ae44eb44795d0849601dd3c0c9510185eb55103ba8b2",
+      "manifest_sha256": "f9542071fedb02c83500ae44eb44795d0849601dd3c0c9510185eb55103ba8b2",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/verification.json",
+      "actual_sha256": "4edde7aeecff2f3e2479f118dbb920539440405d71fcf10e226cf60ed3c30ab7",
+      "manifest_sha256": "4edde7aeecff2f3e2479f118dbb920539440405d71fcf10e226cf60ed3c30ab7",
+      "matches": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/reproduce.py",
+      "actual_sha256": "430a5fe2e106be834c0f8df1e9ccad28605722cae140cd679e7df217e2a84d3b",
+      "manifest_sha256": "430a5fe2e106be834c0f8df1e9ccad28605722cae140cd679e7df217e2a84d3b",
+      "matches": true
+    }
+  ],
+  "actual_reports": [
+    {
+      "configuration": "debug",
+      "sha256": "1c956fdf620475c17293af3ae9c753ac0bc133c98838c6ecc9b75a5d0ab18a5d",
+      "status": "PASS",
+      "count": 37,
+      "unique_names": 37,
+      "names": [
+        "mobile_profile_never_starts_old100ms_lifecycle_ticker",
+        "production_game_connection_first",
+        "production_game_connection_second",
+        "real_host_json_auth_profile",
+        "normal_wire_creation_two_distinct_characters",
+        "select_only44_no_hero_or_creature_before45",
+        "old_loader_callback_rejected_current45_sent",
+        "second_receiver_current45_sent",
+        "two_receivers_self_hero_only_no_dynamic_player_membership",
+        "hero_source_config_model_known_properties_and_explicit_headless_prototype_input",
+        "source_gate55ms_rejected_no_sample_no_cursor_progress",
+        "source_gate56ms_accepted_one_visit_no_catchup",
+        "repeated_same_time_polls_cannot_advance_or_publish",
+        "same_fixed_creature_for_two_receivers_no_player_mutual_visibility_claim",
+        "creature_exact_verified_source_ids",
+        "duplicate45_does_not_create_or_reset_shared_cursor",
+        "later_source_samples_do_not_repeat82_bootstrap",
+        "one_receiver_leave_preserves_other_receivers_shared_creature",
+        "explicit_fixture_object_retire83_only_not_source_expiry_claim",
+        "retired_static_subject_not_recreated_by_later_samples",
+        "mobile_owner_no_legacy_world_double_send",
+        "mobile_bootstrap44_42_hero82_order",
+        "45_nonempty_rejected_without_json_fallback",
+        "legacy_world_input_rejected_mobile_profile",
+        "45_before_auth_selection_rejected",
+        "write_fence_probe_ready",
+        "same_ticket_revoker_connected",
+        "same_exact_ticket_resumed",
+        "same_exact_ticket_revoked_by_real_logout",
+        "queued_binary_hero82_cannot_start_after_ticket_revocation",
+        "legacy_profile_real_connection",
+        "legacy_json_auth_unchanged",
+        "legacy_normal_creation_unchanged",
+        "legacy_selection_unchanged",
+        "legacy_world_stays_json_no_mobile_double_send",
+        "mobile_facade_rejects_legacy_profile_no_downgrade",
+        "test_links_real_production_game_connection_source"
+      ],
+      "projection_sha256": "f9542071fedb02c83500ae44eb44795d0849601dd3c0c9510185eb55103ba8b2"
+    },
+    {
+      "configuration": "release",
+      "sha256": "e9ef342089721387e920c1aed6f3f2c4267fb42aac43e90cf3b5fdee12340781",
+      "status": "PASS",
+      "count": 37,
+      "unique_names": 37,
+      "names": [
+        "mobile_profile_never_starts_old100ms_lifecycle_ticker",
+        "production_game_connection_first",
+        "production_game_connection_second",
+        "real_host_json_auth_profile",
+        "normal_wire_creation_two_distinct_characters",
+        "select_only44_no_hero_or_creature_before45",
+        "old_loader_callback_rejected_current45_sent",
+        "second_receiver_current45_sent",
+        "two_receivers_self_hero_only_no_dynamic_player_membership",
+        "hero_source_config_model_known_properties_and_explicit_headless_prototype_input",
+        "source_gate55ms_rejected_no_sample_no_cursor_progress",
+        "source_gate56ms_accepted_one_visit_no_catchup",
+        "repeated_same_time_polls_cannot_advance_or_publish",
+        "same_fixed_creature_for_two_receivers_no_player_mutual_visibility_claim",
+        "creature_exact_verified_source_ids",
+        "duplicate45_does_not_create_or_reset_shared_cursor",
+        "later_source_samples_do_not_repeat82_bootstrap",
+        "one_receiver_leave_preserves_other_receivers_shared_creature",
+        "explicit_fixture_object_retire83_only_not_source_expiry_claim",
+        "retired_static_subject_not_recreated_by_later_samples",
+        "mobile_owner_no_legacy_world_double_send",
+        "mobile_bootstrap44_42_hero82_order",
+        "45_nonempty_rejected_without_json_fallback",
+        "legacy_world_input_rejected_mobile_profile",
+        "45_before_auth_selection_rejected",
+        "write_fence_probe_ready",
+        "same_ticket_revoker_connected",
+        "same_exact_ticket_resumed",
+        "same_exact_ticket_revoked_by_real_logout",
+        "queued_binary_hero82_cannot_start_after_ticket_revocation",
+        "legacy_profile_real_connection",
+        "legacy_json_auth_unchanged",
+        "legacy_normal_creation_unchanged",
+        "legacy_selection_unchanged",
+        "legacy_world_stays_json_no_mobile_double_send",
+        "mobile_facade_rejects_legacy_profile_no_downgrade",
+        "test_links_real_production_game_connection_source"
+      ],
+      "projection_sha256": "f9542071fedb02c83500ae44eb44795d0849601dd3c0c9510185eb55103ba8b2"
+    }
+  ],
+  "sdk_run_by_reviewer": false
+}

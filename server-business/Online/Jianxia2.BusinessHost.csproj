@@ -17,4 +17,8 @@
   <ItemGroup><Content Include="OrdinaryCrafting/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><Content Include="FactionTravel/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><Content Include="CombatTestMap/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /><Content Include="CombatTestItems/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+    <ProjectReference Include="../../server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,28 @@
+{
+  "status": "PASS_RELOCATABLE_PACKAGE_STATIC_AND_ACTUAL_IDENTITY_GATES",
+  "reviewedFinalSources": 20,
+  "hostPayloadReviewedSources": 19,
+  "requiredExistingFilesVerified": 295,
+  "actualAcceptedTestsEach": {
+    "realHostTcp": 37,
+    "syntheticProductionFacade": 21
+  },
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "packagingSdkInvoked": false,
+  "nativeExecutedDuringPackaging": false,
+  "reviewedCSharpProjectWrapperFixtureBytesChanged": false,
+  "purePythonChecks": [
+    "overlay-only manifest/hash/exact actual collection",
+    "fresh relocated normal repository layout with cwd=/",
+    "same relocation under python -O",
+    "tested runtime tree with full dependencies"
+  ],
+  "guardNegativesEach": 13,
+  "sharedPayloadRepeated": false,
+  "GodotSdkBuild": "NOT_RUN; static project references only",
+  "historicalReviewerSourceSeal": "review/FINAL_REVIEW_RESULT.json",
+  "externalPackagedSourceReviewSha256": "8e5234ff14324810b0878fc463a47d48cc6b36464a571e222c2d73a54ac19c3c"
+}

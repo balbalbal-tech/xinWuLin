@@ -6,5 +6,5 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Jianxia2.Client</RootNamespace>
   </PropertyGroup>
-  <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj" /><ProjectReference Include="../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" /></ItemGroup>
 </Project>

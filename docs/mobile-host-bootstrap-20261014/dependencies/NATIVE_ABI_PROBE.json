@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-14T02:38:09.369713+00:00",
+  "library": "/tmp/jianxia-runtime-dependencies-20261014/native-build/libbusiness_lua.so",
+  "sha256": "bc11d3d25ae0ebb02032b9a0c576bb4d2095d5a09b07c7e32cceef6a50d3ae51",
+  "elf": "ELF64 little-endian x86-64 ET_DYN",
+  "version": "Lua 5.5.1",
+  "feature_api_versions": {
+    "growth_lua_api_version": 1,
+    "growth_lua_ordinary_api_version": 1,
+    "wanted_lua_death_api_version": 1,
+    "wanted_lua_warrant_api_version": 1
+  },
+  "managed_required_exports": [
+    "business_lua_close",
+    "business_lua_create",
+    "business_lua_create_dialog",
+    "business_lua_error",
+    "business_lua_load",
+    "business_lua_memory",
+    "business_lua_run",
+    "business_lua_run_dialog",
+    "business_lua_run_transfer",
+    "business_lua_version",
+    "growth_lua_api_version",
+    "growth_lua_close",
+    "growth_lua_create",
+    "growth_lua_error",
+    "growth_lua_load",
+    "growth_lua_memory",
+    "growth_lua_ordinary_api_version",
+    "growth_lua_run_level_up",
+    "growth_lua_run_ordinary_level_up",
+    "growth_lua_run_timer",
+    "wanted_lua_close",
+    "wanted_lua_create",
+    "wanted_lua_death_api_version",
+    "wanted_lua_error",
+    "wanted_lua_load",
+    "wanted_lua_memory",
+    "wanted_lua_run",
+    "wanted_lua_run_death",
+    "wanted_lua_run_warrant_travel",
+    "wanted_lua_warrant_api_version"
+  ],
+  "all_30_managed_exports_present": true,
+  "bridge_lifecycle_smoke": [
+    {
+      "prefix": "business",
+      "create_load_memory_run_close": "PASS",
+      "memory_bytes": 6810
+    },
+    {
+      "prefix": "growth",
+      "create_load_memory_run_close": "PASS",
+      "memory_bytes": 8661
+    },
+    {
+      "prefix": "wanted",
+      "create_load_memory_run_close": "PASS",
+      "memory_bytes": 15715
+    }
+  ],
+  "business_dialog_and_transfer_abi": "PASS",
+  "business_int64_callback_roundtrip": [
+    [
+      2,
+      35184372088837,
+      1099511627785,
+      1099511627791,
+      0,
+      0
+    ]
+  ],
+  "executed_scope": "Fresh official Lua + fixed-main project bridges only, narrow generated ABI smoke programs",
+  "original_gs_executed": false,
+  "dotnet_executed": false,
+  "full_host_acceptance": false
+}

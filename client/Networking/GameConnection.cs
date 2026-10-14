@@ -101,6 +101,33 @@ public sealed class GameConnection : IDisposable
         catch(Exception e) when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
         {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"send_io_error","发送失败，连接已关闭");}
     }
+    // Source-shaped binary payload; same connection generation, cancellation and
+    // serialized writer as JSON. Profile/phase admission belongs to the owning
+    // session. Copy caller-owned bytes before any asynchronous wait.
+    public Task SendPacketAsync(Packet packet)
+    {
+        ArgumentNullException.ThrowIfNull(packet);
+        byte[] frame=FrameCodec.Encode(packet.Opcode,packet.Payload);
+        TcpClient? client;CancellationTokenSource? cancel;int generation;
+        lock(_lifecycleGate){client=_client;cancel=_cancel;generation=_generation;}
+        return client is null||cancel is null||cancel.IsCancellationRequested?Task.CompletedTask:
+            SendPacketCoreAsync(client,cancel,generation,frame);
+    }
+    private async Task SendPacketCoreAsync(TcpClient client,CancellationTokenSource cancel,int generation,byte[] frame)
+    {
+        try
+        {
+            await _sendLock.WaitAsync(cancel.Token);
+            try
+            {
+                if(generation!=_generation||cancel.IsCancellationRequested)return;
+                await client.GetStream().WriteAsync(frame,cancel.Token);MarkSent(generation);
+            }
+            finally{_sendLock.Release();}
+        }
+        catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
+        {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"binary_send_io_error","二进制发送失败，连接已关闭");}
+    }
     private readonly object _pathOrder=new();
     private Task _pathTail=Task.CompletedTask;
     // Preserve concrete shape and explicit FIFO among path commands/heartbeats.

@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "clientFixtureTestsEach": 21,
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "realHostTestsEach": 37,
+  "nativeSha256": "bc11d3d25ae0ebb02032b9a0c576bb4d2095d5a09b07c7e32cceef6a50d3ae51",
+  "mapsSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "sourceDisplayProjectionSha256": "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e",
+  "testProjectionSha256": "f9542071fedb02c83500ae44eb44795d0849601dd3c0c9510185eb55103ba8b2",
+  "commands": [
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "--version"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "build",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "-c",
+      "Debug",
+      "--configfile",
+      "/tmp/jianxia-final-host-all-codecs-reproduction-20261014/NuGet.Config",
+      "-m:1",
+      "-p:BuildInParallel=false",
+      "-p:UseSharedCompilation=false",
+      "--disable-build-servers"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "--client-only"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "/tmp/jianxia-current-runtime-20261014",
+      "/tmp/jianxia-runtime-dependencies-20261014/maps/maps_s.pak",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/projection/test-projection.json",
+      "/tmp/jianxia-final-host-all-codecs-reproduction-20261014/host-debug"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "build",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "-c",
+      "Release",
+      "--configfile",
+      "/tmp/jianxia-final-host-all-codecs-reproduction-20261014/NuGet.Config",
+      "-m:1",
+      "-p:BuildInParallel=false",
+      "-p:UseSharedCompilation=false",
+      "--disable-build-servers"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "--client-only"
+    ],
+    [
+      "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "/tmp/jianxia-current-runtime-20261014",
+      "/tmp/jianxia-runtime-dependencies-20261014/maps/maps_s.pak",
+      "/tmp/jianxia-current-runtime-20261014/tests/MobileBootstrapHost/projection/test-projection.json",
+      "/tmp/jianxia-final-host-all-codecs-reproduction-20261014/host-release"
+    ]
+  ],
+  "scope": "Real managed Host/TCP/native bridge and production GameConnection; headless-only bounded bootstrap; no Godot render claim"
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "frozen_cases": 53,
+  "frozen_manifest_sha256": "07753b5f521b4194121a2907ef5790a9929f6b0df1ffb304c34972f01bfeec48",
+  "negative_tests": {
+    "delete_case": "rejected_by_frozen_hash+exact_case_collection",
+    "duplicate_case": "rejected_by_frozen_hash+exact_case_collection",
+    "rename_case": "rejected_by_frozen_hash+exact_case_collection",
+    "reorder_cases": "rejected_by_frozen_hash+exact_case_collection",
+    "change_expected_hash": "rejected_by_frozen_hash"
+  }
+}
+{
+  "passed": true,
+  "sourceFiles": 44,
+  "frozenCases": 53,
+  "reviewFiles": 19,
+  "independentSourceFields": 6624,
+  "sdkRun": false
+}

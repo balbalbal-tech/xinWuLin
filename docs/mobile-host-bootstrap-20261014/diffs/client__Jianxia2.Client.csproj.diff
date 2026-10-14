@@ -1,0 +1,9 @@
+--- client/Jianxia2.Client.csproj@4478d39
++++ client/Jianxia2.Client.csproj@reviewed-candidate
+@@ -6,5 +6,5 @@
+     <ImplicitUsings>enable</ImplicitUsings>
+     <RootNamespace>Jianxia2.Client</RootNamespace>
+   </PropertyGroup>
+-  <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj" /></ItemGroup>
++  <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj" /><ProjectReference Include="../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" /></ItemGroup>
+ </Project>

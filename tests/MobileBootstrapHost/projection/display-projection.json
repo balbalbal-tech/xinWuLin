@@ -1,0 +1,785 @@
+{
+  "formatVersion": 1,
+  "scope": "Mobile display/schema projection only; no GS synchronization, spawn, stats, inventory or skill authority.",
+  "sourceAuthority": {
+    "mobileRepository": "balbalbal-tech/jian2Code",
+    "mobileCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+    "assetRepository": "balbalbal-tech/jianxia2",
+    "assetCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "fixedExportRepository": "balbalbal-tech/xinWuLin",
+    "fixedExportCommit": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+    "exportProvenance": {
+      "sourceRepository": "balbalbal-tech/jianxia2",
+      "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+      "scriptSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+      "schemaCatalogue": "docs/runtime-data/worlddb-catalogue.json"
+    },
+    "verificationBoundary": "Export and schema Git blobs self-verified. This task did not obtain or re-decode worlddb.bin; export provenance is preserved, not re-created proof of every source row."
+  },
+  "schemaRows": [
+    {
+      "name": "auto_player_attribute",
+      "status": "schema_validated",
+      "rowBoundariesValidated": true,
+      "sourceClass": "PlayerAttribute",
+      "source": "Assets/Scripts/Assembly-CSharp/Data/PlayerAttribute.cs",
+      "sourceSha256": "a715e6778c51303a272d7325e9e5e2afc6618e7edb839bfc94f3bf4a870d1b21",
+      "driver": "Hash",
+      "keyField": "Id",
+      "offset": 9473,
+      "storedBytes": 7,
+      "storedSha256": "d2abf9c54aaa956926b1ef7f6fa5c1b66172413c0f0553a029800d5d0d0a8e19",
+      "compression": "deflate",
+      "decodedBytes": 1,
+      "decodedSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "declaredRows": 0,
+      "decodedRows": 0,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "char_prototype",
+      "status": "schema_validated",
+      "rowBoundariesValidated": true,
+      "sourceClass": "CharPrototype",
+      "source": "Assets/Scripts/Assembly-CSharp/Data/CharPrototype.cs",
+      "sourceSha256": "210fa93af4b135b2e888051d851a97ad55a9332615ae8e42e5a71b14697c98e3",
+      "driver": "Hash",
+      "keyField": "charTypeId",
+      "offset": 54056,
+      "storedBytes": 37298,
+      "storedSha256": "edc1361e2f2884df4ab47ac21e81aaf87bef125053877504a80af1422eecd611",
+      "compression": "deflate",
+      "decodedBytes": 647365,
+      "decodedSha256": "aa7a16f2ee64eb50c2ab9db6d2bf8dddeeecec0b323de32cba5638bdd816990b",
+      "declaredRows": 3376,
+      "decodedRows": 3376,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "auto_create_role",
+      "status": "schema_validated",
+      "rowBoundariesValidated": true,
+      "sourceClass": "JX_Create_role",
+      "source": "Assets/Scripts/Assembly-CSharp/Data/JX_Create_role.cs",
+      "sourceSha256": "5b9f7454017515455a9f2bee955e7f99cf455be40617ad71f5add786521e15e7",
+      "driver": "Hash",
+      "keyField": "Id",
+      "offset": 3106902,
+      "storedBytes": 2153,
+      "storedSha256": "9011e33438540200d1739aceb2bb6c96ffc27bfdba26ddff96ac0d9949c8d351",
+      "compression": "deflate",
+      "decodedBytes": 13407,
+      "decodedSha256": "2f74f620131fb7986a4cd715fb7a1297244c570a3400dab719690108b408f10d",
+      "declaredRows": 70,
+      "decodedRows": 70,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    }
+  ],
+  "hero": {
+    "createConfigId": 1011,
+    "modelId": 0,
+    "modelMeaning": "Source-defined assembled player body sentinel, conditional on a non-null CharPrototype with charRace=0.",
+    "charPrototypeId": null,
+    "charPrototypeStatus": "UNRESOLVED. No auto_create_role field maps 1011 to a CharPrototype. 900 appears only in reconstruction FakeServer code/comment, not an independently obtained original row. A caller may explicitly supply a NEW headless test projection, with no Unity render claim.",
+    "roleRow": {
+      "Id": 1011,
+      "sectId": 1,
+      "genreId": 1,
+      "sizeId": 1,
+      "modHr": [
+        0,
+        1135
+      ],
+      "modHd": [
+        1037,
+        1136
+      ],
+      "modBd": [
+        1069,
+        1137
+      ],
+      "modLe": [
+        1101,
+        1138
+      ],
+      "modWeapon": [
+        0,
+        3001
+      ],
+      "birthMap": 1,
+      "birthPos": [
+        -21.231700897216797,
+        0.0,
+        -29.521089553833008,
+        0.0
+      ],
+      "actionId1": [
+        "cc_sl1_m1",
+        "cj_stand_m1"
+      ],
+      "actionId2": [
+        "relax1_m1",
+        "stand_relax_m1"
+      ],
+      "actionId4": [
+        11001,
+        11002,
+        11003
+      ],
+      "actionId5": [
+        11017
+      ],
+      "actionId6": null,
+      "item": [
+        1001
+      ],
+      "itemNum": [
+        1
+      ],
+      "InitialSkills": [
+        1038,
+        11027,
+        11033
+      ],
+      "genreNum": 3,
+      "genreOrder": 1
+    },
+    "defaultBodyModels": {
+      "modHr": {
+        "native": {
+          "Id": 1135,
+          "strFile": "mod_m1_1010_0",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 0.0,
+          "deviation": null,
+          "frames": null,
+          "combination": [
+            1,
+            1136
+          ],
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/Resources/Model/mod_m1_1010_0.prefab",
+          "sha256": "4ea1e45c789dffc7da6acddf2f32cf3181de7a1c58c2eeec6b03fc4507513217"
+        },
+        "defaultAnimation": null,
+        "prefabAlternatives": [
+          {
+            "source": "Assets/AssetUse/Role/mod_m1_1010_0.prefab",
+            "sha256": "4ea1e45c789dffc7da6acddf2f32cf3181de7a1c58c2eeec6b03fc4507513217"
+          },
+          {
+            "source": "Assets/Resources/Model/mod_m1_1010_0.prefab",
+            "sha256": "4ea1e45c789dffc7da6acddf2f32cf3181de7a1c58c2eeec6b03fc4507513217"
+          }
+        ],
+        "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+      },
+      "modHd": {
+        "native": {
+          "Id": 1136,
+          "strFile": "mod_m1_1010_1",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 0.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/Resources/Model/mod_m1_1010_1.prefab",
+          "sha256": "e7b08edca030351fe2d6c023df618d2021faf63a44cff60befad08e623b00d22"
+        },
+        "defaultAnimation": null,
+        "prefabAlternatives": [
+          {
+            "source": "Assets/AssetUse/Role/mod_m1_1010_1.prefab",
+            "sha256": "e7b08edca030351fe2d6c023df618d2021faf63a44cff60befad08e623b00d22"
+          },
+          {
+            "source": "Assets/Resources/Model/mod_m1_1010_1.prefab",
+            "sha256": "e7b08edca030351fe2d6c023df618d2021faf63a44cff60befad08e623b00d22"
+          }
+        ],
+        "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+      },
+      "modBd": {
+        "native": {
+          "Id": 1137,
+          "strFile": "mod_m1_1010_2",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 0.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/Resources/Model/mod_m1_1010_2.prefab",
+          "sha256": "5096ba43a1e09795d4a7a5e2f209669b6b6b8196001dce87306f951e9a42d5d5"
+        },
+        "defaultAnimation": null,
+        "prefabAlternatives": [
+          {
+            "source": "Assets/AssetUse/Role/mod_m1_1010_2.prefab",
+            "sha256": "5096ba43a1e09795d4a7a5e2f209669b6b6b8196001dce87306f951e9a42d5d5"
+          },
+          {
+            "source": "Assets/Resources/Model/mod_m1_1010_2.prefab",
+            "sha256": "5096ba43a1e09795d4a7a5e2f209669b6b6b8196001dce87306f951e9a42d5d5"
+          }
+        ],
+        "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+      },
+      "modLe": {
+        "native": {
+          "Id": 1138,
+          "strFile": "mod_m1_1010_3",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 0.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/Resources/Model/mod_m1_1010_3.prefab",
+          "sha256": "30ed31cfa434cdcbe192a628cb2e8c92d32f44aeef5278834aca02f7a6b8377b"
+        },
+        "defaultAnimation": null,
+        "prefabAlternatives": [
+          {
+            "source": "Assets/AssetUse/Role/mod_m1_1010_3.prefab",
+            "sha256": "30ed31cfa434cdcbe192a628cb2e8c92d32f44aeef5278834aca02f7a6b8377b"
+          },
+          {
+            "source": "Assets/Resources/Model/mod_m1_1010_3.prefab",
+            "sha256": "30ed31cfa434cdcbe192a628cb2e8c92d32f44aeef5278834aca02f7a6b8377b"
+          }
+        ],
+        "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+      }
+    },
+    "roleDataUse": "For display reference only. birthMap/birthPos/item/InitialSkills are NOT authoritative server initial state or grants.",
+    "source": [
+      {
+        "file": "source/unity_roles.json",
+        "lines": [
+          11,
+          255
+        ],
+        "selector": "roles[native.Id=1011]",
+        "gitBlobSha1": "7fd63214f6eb31804c8e4bb051815bae513f3197",
+        "sha256": "66a9e2789762039a8880b47afb049220214576959c8492ebdb0a0b2af5d89168",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server/data/unity_roles.json#L11-L255"
+      },
+      {
+        "file": "source/Player.cs",
+        "lines": [
+          60,
+          67
+        ],
+        "selector": null,
+        "gitBlobSha1": "f70318128a01700f2da4e65e6fe8f6eaa96332f5",
+        "sha256": "992091c9cd948bbd272974502884ca2b552a28952947488f9e1bcbdc85bd9488",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Player.cs#L60-L67"
+      },
+      {
+        "file": "source/JX_Create_role.cs",
+        "lines": [
+          5,
+          79
+        ],
+        "selector": null,
+        "gitBlobSha1": "4c721cf15b77847c593cf5e5acca10c51821988b",
+        "sha256": "06f63402517799332ce52c401b8250337b9598a48ce211f61a3c194bced9b224",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/JX_Create_role.cs#L5-L79"
+      },
+      {
+        "file": "source/PlayerController.cs",
+        "lines": [
+          835,
+          910
+        ],
+        "selector": null,
+        "gitBlobSha1": "30f8eb78144505e3ccb2a467a0fc74167e3a520d",
+        "sha256": "26685fa37f9b5ea1f440471b841c643a0e8e8bd1ecb23853bf2155dc3ae3d2ba",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PlayerController.cs#L835-L910"
+      },
+      {
+        "file": "source/Unit.cs",
+        "lines": [
+          199,
+          213
+        ],
+        "selector": null,
+        "gitBlobSha1": "e30459dedfde20f00a4f7235e646b54f3b385311",
+        "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L199-L213"
+      },
+      {
+        "file": "source/asset-FakeServer.cs",
+        "lines": [
+          189,
+          215
+        ],
+        "selector": null,
+        "gitBlobSha1": "0df70cdac93b92fadfeb619eee591019a6277163",
+        "sha256": "caa29d2f93162788b98bbf5c3b5de6011d9351eed5d97d9cd464d62eeeae375e",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/FakeServer/FakeServer.cs#L189-L215"
+      }
+    ],
+    "nullPrototypeOutcome": "The byte parser stores tblCharPrototype.GetEntry(id) without checking null; PlayerController.ReloadPrototype dereferences GetProto().charRace at line837. Parse success does not imply Unity render success."
+  },
+  "creatures": [
+    {
+      "spawnId": 24849,
+      "charPrototypeId": 1116,
+      "modelId": 4075,
+      "name": "野叟（游戏指引）",
+      "weaponLModelId": 0,
+      "weaponRModelId": 3035,
+      "modelScale": 1.0,
+      "sourcePositionXYZ": [
+        74.41600036621094,
+        0.0,
+        79.4822998046875
+      ],
+      "sourceHeadingDegrees": 270.0,
+      "wireDirectionXYZ": null,
+      "directionStatus": "No spawn.o to opcode82 direction-vector conversion proved. Caller must explicitly label any chosen vector as NEW test projection.",
+      "sourceSpawnLevel": 0,
+      "sourceTemplateLevel": 80,
+      "levelStatus": "Template80/spawn0 are distinct; neither establishes the historical GS instance level. Filling Values32[4]=80 is NEW template display projection.",
+      "absoluteHp": null,
+      "hpStatus": "Unsupported by this display extraction. Do not convert GS life ratio255 into invented HP100.",
+      "model": {
+        "native": {
+          "Id": 4075,
+          "strFile": "npc_10045",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/AssetUse/NPC/npc_10045.prefab",
+          "sha256": "755f042dfb1ca27d2023719d5316f1ffcc65aeebe1303a5ab48b96ea07e61c4c"
+        },
+        "defaultAnimation": {
+          "source": "Assets/Resources/stand_176.anim",
+          "guid": "1ac3d4d08456c7a41886da001e684790",
+          "name": "stand_176",
+          "sha256": "96e81bbb66eb0620b06f1e1f1880ef879029ae5283f07e727dc537febb6da8b4"
+        }
+      },
+      "rightWeapon": {
+        "native": {
+          "Id": 3035,
+          "strFile": "wea_npc_10040_spear",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/Resources/wea_npc_10040_spear.prefab",
+          "sha256": "d4293c7e63016ab440fc140b35f6fb5a5742bca5939115b3b48ebf72c5e7b4d5"
+        },
+        "defaultAnimation": null
+      },
+      "rawSpawn": {
+        "spawnId": 24849,
+        "flags": {
+          "isRespawn": true,
+          "isPlaceholder": false
+        },
+        "entry": 1116,
+        "level": 0,
+        "round": 0,
+        "map_id": 25,
+        "map_type": 1,
+        "x": 74.41600036621094,
+        "y": 0.0,
+        "z": 79.4822998046875,
+        "o": 270.0,
+        "idleType": 0,
+        "wayPointId": 0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "rawPrototype": {
+        "charTypeId": 1116,
+        "charFlags": {
+          "isUndead": true,
+          "isLossless": false,
+          "isJoinCombat": false,
+          "isFastTurn": false,
+          "isKeepDir": false,
+          "isActivity": false,
+          "isDeadEffect": false,
+          "isClientInvisible": false,
+          "isIgnoreInvisible": false,
+          "isOutCombatRevive": false,
+          "isShowUIAlways": true,
+          "isShowMinimap": true,
+          "isSenseCreature": false,
+          "isSensePlayer": false,
+          "isTeamLoot": false,
+          "isNoLootExp": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isHideHPBar": true,
+          "isTransfer": false,
+          "isSuperArmor": false,
+          "isGanJinShaJue": false
+        },
+        "charRace": 1,
+        "charCamp": 0,
+        "charElite": 1,
+        "charForce": 1001,
+        "charLoot": 0,
+        "charSpecial": 0,
+        "level": 80,
+        "elemType": 0,
+        "idleType": 1,
+        "favorType": 0,
+        "modelId": 4075,
+        "weaponLModelId": 0,
+        "weaponRModelId": 3035,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "iconId": 0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "speedWalk": 0.0,
+        "speedRun": 0.0,
+        "speedWalkTurn": 0.0,
+        "speedRunTurn": 0.0,
+        "patrolRange": 0.0,
+        "boundRadius": 0.0,
+        "senseRadius": 0.0,
+        "combatRadius": 0.0,
+        "interactiveBestDist": 1.0,
+        "combatBestDist": 0.800000011920929,
+        "combatRangeMin": 0.10000000149011612,
+        "combatRangeMax": 1.0,
+        "minPatrolTime": 0,
+        "maxPatrolTime": 0,
+        "minRespawnTime": 60000,
+        "maxRespawnTime": 60000,
+        "deadDisappearTime": 60000,
+        "lootSetIDs": null,
+        "defeatFactor": 0.0,
+        "aiScriptId": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "deadScriptIds": null,
+        "deadScriptArgs": null,
+        "playScriptIds": null,
+        "playScriptArgs": null,
+        "charRemark": null,
+        "spellElemType": 0,
+        "NameOffsetVar": 0.0
+      },
+      "source": [
+        {
+          "file": "source/unity_npcs.json",
+          "lines": [
+            3488,
+            3641
+          ],
+          "selector": "npcs[spawn.spawnId=24849]",
+          "gitBlobSha1": "6596c830c0046d7ecbd22cc47f6a33db263fec19",
+          "sha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server/data/unity_npcs.json#L3488-L3641"
+        }
+      ]
+    },
+    {
+      "spawnId": 24860,
+      "charPrototypeId": 1449,
+      "modelId": 4134,
+      "name": "李丰收（桑耕）",
+      "weaponLModelId": 0,
+      "weaponRModelId": 0,
+      "modelScale": 1.0,
+      "sourcePositionXYZ": [
+        125.55599975585938,
+        0.0,
+        52.40060043334961
+      ],
+      "sourceHeadingDegrees": 270.0,
+      "wireDirectionXYZ": null,
+      "directionStatus": "No spawn.o to opcode82 direction-vector conversion proved. Caller must explicitly label any chosen vector as NEW test projection.",
+      "sourceSpawnLevel": 0,
+      "sourceTemplateLevel": 80,
+      "levelStatus": "Template80/spawn0 are distinct; neither establishes the historical GS instance level. Filling Values32[4]=80 is NEW template display projection.",
+      "absoluteHp": null,
+      "hpStatus": "Unsupported by this display extraction. Do not convert GS life ratio255 into invented HP100.",
+      "model": {
+        "native": {
+          "Id": 4134,
+          "strFile": "npc_10088",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/AssetUse/NPC/npc_10088.prefab",
+          "sha256": "16324477f3a4bb37d121b8674326530db32f60748743ca44bd568bb2cc90ba21"
+        },
+        "defaultAnimation": {
+          "source": "Assets/Resources/stand_138.anim",
+          "guid": "87cb5e23eebc59b4fbf87cbb07b472c0",
+          "name": "stand_138",
+          "sha256": "162159822c8adf893a2c231d08dbc6cce9f694513508d7aceb7e39a361a5201b"
+        }
+      },
+      "rightWeapon": null,
+      "rawSpawn": {
+        "spawnId": 24860,
+        "flags": {
+          "isRespawn": true,
+          "isPlaceholder": false
+        },
+        "entry": 1449,
+        "level": 0,
+        "round": 0,
+        "map_id": 25,
+        "map_type": 1,
+        "x": 125.55599975585938,
+        "y": 0.0,
+        "z": 52.40060043334961,
+        "o": 270.0,
+        "idleType": 0,
+        "wayPointId": 0,
+        "stageIndex": 0,
+        "trait": 0
+      },
+      "rawPrototype": {
+        "charTypeId": 1449,
+        "charFlags": {
+          "isUndead": true,
+          "isLossless": false,
+          "isJoinCombat": false,
+          "isFastTurn": false,
+          "isKeepDir": false,
+          "isActivity": false,
+          "isDeadEffect": false,
+          "isClientInvisible": false,
+          "isIgnoreInvisible": false,
+          "isOutCombatRevive": false,
+          "isShowUIAlways": true,
+          "isShowMinimap": true,
+          "isSenseCreature": false,
+          "isSensePlayer": false,
+          "isTeamLoot": false,
+          "isNoLootExp": false,
+          "is2DModel": false,
+          "isHideName": false,
+          "isHideHPBar": true,
+          "isTransfer": false,
+          "isSuperArmor": false,
+          "isGanJinShaJue": false
+        },
+        "charRace": 1,
+        "charCamp": 0,
+        "charElite": 1,
+        "charForce": 1001,
+        "charLoot": 0,
+        "charSpecial": 0,
+        "level": 80,
+        "elemType": 0,
+        "idleType": 1,
+        "favorType": 0,
+        "modelId": 4134,
+        "weaponLModelId": 0,
+        "weaponRModelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "iconId": 0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "speedWalk": 0.0,
+        "speedRun": 0.0,
+        "speedWalkTurn": 0.0,
+        "speedRunTurn": 0.0,
+        "patrolRange": 0.0,
+        "boundRadius": 0.0,
+        "senseRadius": 0.0,
+        "combatRadius": 0.0,
+        "interactiveBestDist": 1.0,
+        "combatBestDist": 0.800000011920929,
+        "combatRangeMin": 0.10000000149011612,
+        "combatRangeMax": 1.0,
+        "minPatrolTime": 0,
+        "maxPatrolTime": 0,
+        "minRespawnTime": 60000,
+        "maxRespawnTime": 60000,
+        "deadDisappearTime": 60000,
+        "lootSetIDs": null,
+        "defeatFactor": 0.0,
+        "aiScriptId": 0,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "deadScriptIds": null,
+        "deadScriptArgs": null,
+        "playScriptIds": null,
+        "playScriptArgs": null,
+        "charRemark": null,
+        "spellElemType": 0,
+        "NameOffsetVar": 0.0
+      },
+      "source": [
+        {
+          "file": "source/unity_npcs.json",
+          "lines": [
+            5126,
+            5261
+          ],
+          "selector": "npcs[spawn.spawnId=24860]",
+          "gitBlobSha1": "6596c830c0046d7ecbd22cc47f6a33db263fec19",
+          "sha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+          "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server/data/unity_npcs.json#L5126-L5261"
+        }
+      ]
+    }
+  ],
+  "map": {
+    "mobileMapId": 25,
+    "instanceTypeId": 1,
+    "instanceTypeEnum": "XMapInfo.EMAPTYPE.MAP_TYPE_WORLD",
+    "exportedHostMapId": 10025,
+    "sceneId": 25,
+    "sceneFile": "worlds/maincity/10025_quanzhou",
+    "instanceUid": null,
+    "uidStatus": "Session/instance identity is Host policy, not inferred from mapId.",
+    "rawExport": {
+      "map": {
+        "Id": 25,
+        "type": 1,
+        "subType": 2,
+        "pkFlags": 0,
+        "flags": {
+          "isDungeon": false,
+          "isMainCity": true,
+          "isFastTeleport": false,
+          "isCampHostileMap": false,
+          "cantUseItemExceptMedicine": false,
+          "cantShiTuChuanSong": false,
+          "cantFuQiChuanSong": false,
+          "cantUseJiNengShi": false,
+          "cantUseZhuXieSkill": false,
+          "cantUseZhenPaiSkill": false
+        },
+        "strName": "泉州",
+        "sceneId": 25,
+        "viewing_distance": 8.0,
+        "line_init_num": 1,
+        "min_level": 0,
+        "max_level": 0,
+        "min_player": 0,
+        "max_player": 999,
+        "pop_map_type": 1,
+        "pop_map_id": 25,
+        "pop_pos_x": 76.0,
+        "pop_pos_y": 0.0,
+        "pop_pos_z": 73.0,
+        "pop_o": 0.0,
+        "pop_r": 0.0
+      },
+      "scene": {
+        "sceneId": 25,
+        "strSceneFile": "worlds/maincity/10025_quanzhou",
+        "world_min_x": 0.2599950134754181,
+        "world_min_y": 16.323200225830078,
+        "world_min_z": 0.7300029993057251,
+        "world_max_x": 153.86000061035156,
+        "world_max_y": 17.323200225830078,
+        "world_max_z": 92.93000030517578,
+        "minimap_min_x": 0.25587499141693115,
+        "minimap_min_y": 0.0,
+        "minimap_min_z": 0.7290459871292114,
+        "minimap_max_x": 153.86099243164062,
+        "minimap_max_y": 0.0,
+        "minimap_max_z": 92.9281997680664
+      },
+      "clientMapId": 10025
+    },
+    "source": [
+      {
+        "file": "source/unity_npcs.json",
+        "lines": [
+          77,
+          142
+        ],
+        "selector": "maps[map.Id=25]",
+        "gitBlobSha1": "6596c830c0046d7ecbd22cc47f6a33db263fec19",
+        "sha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+        "url": "https://github.com/balbalbal-tech/xinWuLin/blob/4478d39d2cbd7e628f10d76b64909dc1b8dceaa8/server/data/unity_npcs.json#L77-L142"
+      },
+      {
+        "file": "source/XMapInfo.cs",
+        "lines": [
+          1,
+          17
+        ],
+        "selector": null,
+        "gitBlobSha1": "e061ba908db4b395d54826e7839237156fb9d073",
+        "sha256": "ab9b1bf3eae0924cf15bbc0e2f472f179f20905ea58b43a61461bfbb20255f87",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/XMapInfo.cs#L1-L17"
+      },
+      {
+        "file": "source/InstGUID.cs",
+        "lines": [
+          3,
+          17
+        ],
+        "selector": null,
+        "gitBlobSha1": "5aa1ffe357481b541798b5acd94604bbf5fa88dc",
+        "sha256": "f9928ddf6baa9189094eef9d05410bae06578091d9cc2ad3b00d4e35fff6f838",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/InstGUID.cs#L3-L17"
+      },
+      {
+        "file": "source/GameSessionHandler.cs",
+        "lines": [
+          592,
+          609
+        ],
+        "selector": null,
+        "gitBlobSha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+        "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L592-L609"
+      }
+    ],
+    "mappingWarning": "Mobile opcode44 loads tblMapInfo.GetEntry(InstGUID.MAPID). 10025 is an exported Host clientMapId, not the original mobile table key25."
+  },
+  "runtimeBoundary": [
+    "No actual Unity render run performed.",
+    "No original CharPrototype900 row recovered in bounded source/export inspection.",
+    "No inferred angle-to-vector conversion, gameplay stat formula, item/skill grant, object identity bridge, scheduler or packet sequence is defined.",
+    "Empty strings/zero IDs and finite wire consumption do not establish resource dependencies."
+  ]
+}
