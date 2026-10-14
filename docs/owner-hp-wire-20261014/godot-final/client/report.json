@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "kind": "fixture checker -\u003E real socket -\u003E Godot HP widget",
+  "checks": [
+    "explicit fixture flag no movement profile",
+    "actual auth select45 enter42 create82 complete",
+    "actual original hero mesh instantiated",
+    "HP-only no hero replacement or model reload",
+    "actual write-before1003 overlay",
+    "HUD explicitly labels fixture not combat",
+    "existing HP bar actual fill reads overlay",
+    "Godot leave clears HP overlay"
+  ],
+  "initialHpText": "100/100",
+  "updatedHpText": "75/100",
+  "hpRatio": 0.75,
+  "hpWidgetFill": 0.75,
+  "heroCreationIdentityPreserved": true,
+  "actorReferencePreserved": true,
+  "createCount": 2,
+  "mapLoadCount": 1,
+  "actualGodotVersion": "4.6.3-stable (official)",
+  "displayServer": "headless",
+  "visualPixelInspection": false,
+  "scope": "Engine-loaded actual scene, mesh and existing label/bar application. No combat, original Player cadence, saved HP or arbitrary replay detection."
+}

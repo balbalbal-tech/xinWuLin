@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" />
+    <Compile Include="../../client/Networking/GameConnection.cs" Link="ProductionClient/GameConnection.cs" />
+    <Compile Include="../../client/Networking/ConnectionKeepalive.cs" Link="ProductionClient/ConnectionKeepalive.cs" />
+    <Compile Include="../../client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="ProductionClient/MobileBootstrapPresentation.cs" />
+    <Compile Include="../../client/Networking/MobileBootstrap/MobileBootstrapClient.cs" Link="ProductionClient/MobileBootstrapClient.cs" />
+    <Compile Include="../../client/Networking/MobileBootstrap/MobileOnePathState.cs" Link="ProductionClient/MobileOnePathState.cs" />
+    <Compile Include="../../client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="ProductionClient/MobileRepeatedPathState.cs" />
+  </ItemGroup>
+</Project>
+

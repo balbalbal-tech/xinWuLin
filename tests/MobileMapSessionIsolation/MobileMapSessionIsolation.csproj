@@ -16,4 +16,5 @@
     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="Production/MobileRepeatedPathState.cs" />
     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
   </ItemGroup>
+<ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
 </Project>

@@ -1,0 +1,22 @@
+PASS raw state written before1003
+PASS independent30B golden preserves creation and raw64
+PASS existing encoder agrees independent golden
+PASS notification failure is explicit
+PASS notification failure preserves write prefix without later write
+PASS raw overlay refuses otherGUID
+PASS retired raw overlay unreadable
+PASS HP fixture requires actual presentation schema
+PASS HP fixture never relaxes repeated-profile recreation policy
+NEW owner-HP wire admission: explicit server-only test fixture; no live Player scheduling or combat HP.
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS socket write precedes1003
+Unhandled exception. System.InvalidOperationException: presentation HP reads applied overlay
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String name) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 18
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 87
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 175
+   at Program.<Main>(String[] args)

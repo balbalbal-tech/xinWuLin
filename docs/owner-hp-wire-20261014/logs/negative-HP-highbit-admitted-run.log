@@ -1,0 +1,74 @@
+PASS raw state written before1003
+PASS independent30B golden preserves creation and raw64
+PASS existing encoder agrees independent golden
+PASS notification failure is explicit
+PASS notification failure preserves write prefix without later write
+PASS raw overlay refuses otherGUID
+PASS retired raw overlay unreadable
+PASS HP fixture requires actual presentation schema
+PASS HP fixture never relaxes repeated-profile recreation policy
+NEW owner-HP wire admission: explicit server-only test fixture; no live Player scheduling or combat HP.
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS socket write precedes1003
+PASS presentation HP reads applied overlay
+PASS actual85 updates HP without creation or map reload
+PASS actual HP-only85 notification
+PASS actual RunOnce slot1to2 native17B golden and normal clear
+PASS actual Host85 frame equals independent30B golden
+PASS actual45 then42 then82 then85 wire ordering
+PASS equal fixture HP emits no native or85 packet
+PASS actual83 retires overlay
+PASS sameGUID82 fresh identity initial HP
+PASS actual leave
+PASS leave43 retires overlay
+PASS stale producer envelope cannot enqueue after leave
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS reselection begins without prior HP overlay
+PASS disconnect retires overlay
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS local leave retires before queued85 arrives
+PASS queued known85 while Leaving never revives old scope
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects other-guid before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects other-field before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects two-fields before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+Unhandled exception. System.InvalidOperationException: strict HP85 admission rejects high-bit before writes
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String name) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 18
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 132
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 175
+   at Program.<Main>(String[] args)

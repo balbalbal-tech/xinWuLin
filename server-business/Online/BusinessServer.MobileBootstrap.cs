@@ -30,7 +30,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false);
 
 public sealed partial class BusinessServer
 {
@@ -54,7 +54,7 @@ public sealed partial class BusinessServer
     private string? _mobileLastFailure;
     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
     internal int? MobileLastSampleCounter18D4 { get; private set; }
-    private string AuthenticationRuntimeMode=>_mobileOptions is null?BusinessStore.Mode:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
+    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
@@ -66,6 +66,7 @@ public sealed partial class BusinessServer
         internal bool SpeedReady,PathAccepted,StopQueued;
         internal ulong LastTerminalIdentity;
         internal bool Ready,CreatureKnown;
+        internal bool OwnerHpAdmission;
         internal int ReceiverIndex;
         internal NewMobileRuntimeHandle? Runtime;
         internal StableSourceSubject? Subject;
@@ -81,6 +82,8 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.EnableOwnerHpAdmission&&mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
+            throw new InvalidDataException("owner_hp_fixture_requires_independent_static_profile");
         if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission))
             throw new InvalidDataException("mobile_bootstrap_unknown_audience");
         if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
@@ -100,6 +103,7 @@ public sealed partial class BusinessServer
     private void InitializeMobileBootstrap(MobileBootstrapOptions? options,string? navigationPath)
     {
         _mobileOptions=options;if(options is null)return;
+        if(options.EnableOwnerHpAdmission)Console.WriteLine("NEW owner-HP wire admission: explicit server-only test fixture; no live Player scheduling or combat HP.");
         var projection=options.Projection;
         if(MobileMetricEnabled){_mobileMetricNavigation=MetricNavigation.Load(navigationPath!);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1);}
         else if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
@@ -179,7 +183,7 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric)=>(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false)=>(ownerHpAdmission&&op==85)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
@@ -208,6 +212,7 @@ public sealed partial class BusinessServer
             if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,checked((int)peer.Id),false)))
                 throw new InvalidOperationException("mobile_receiver_attach_failed");
             selected.ReceiverIndex=index;selected.Ready=true;
+            selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
             SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildMobileHero(selected)),selected.Hero));
             if(MobileMetricEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));

@@ -1,0 +1,337 @@
+{
+  "status": "PASS for explicit fixture and bounded regressions",
+  "suiteRuns": [
+    {
+      "configuration": "Debug",
+      "test": "MobileAttributeAdmission",
+      "buildLog": "logs/restored-MobileAttributeAdmission-build-Debug.log",
+      "runLog": "logs/restored-MobileAttributeAdmission-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"checks\":128,\"passed\":[\"raw state written before1003\",\"independent30B golden preserves creation and raw64\",\"existing encoder agrees independent golden\",\"notification failure is explicit\",\"notification failure preserves write prefix without later write\",\"raw overlay refuses otherGUID\",\"retired raw overlay unreadable\",\"HP fixture requires actual presentation schema\",\"HP fixture never relaxes repeated-profile recreation policy\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"socket write precedes1003\",\"presentation HP reads applied overlay\",\"actual85 updates HP without creation or map reload\",\"actual HP-only85 notification\",\"actual RunOnce slot1to2 native17B golden and normal clear\",\"actual Host85 frame equals independent30B golden\",\"actual45 then42 then82 then85 wire ordering\",\"equal fixture HP emits no native or85 packet\",\"actual83 retires overlay\",\"sameGUID82 fresh identity initial HP\",\"actual leave\",\"leave43 retires overlay\",\"stale producer envelope cannot enqueue after leave\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"reselection begins without prior HP overlay\",\"disconnect retires overlay\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"local leave retires before queued85 arrives\",\"queued known85 while Leaving never revives old scope\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects other-guid before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects other-field before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects two-fields before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects high-bit before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects empty-mask before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects trailing before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects truncated before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects removed-hero before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"callback disconnect sees committed write\",\"callback disconnect cannot republish retired creation\",\"callback retired scope stays empty\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"callback leave sees committed write\",\"callback leave cannot republish retired creation\",\"callback retired scope stays empty\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"callback sameGUID-recreate sees committed write\",\"callback sameGUID-recreate cannot republish retired creation\",\"callback new sameGUID creation retains its initial HP\",\"ordinary client socket connect\",\"ordinary client rejects fixture server at authentication\",\"forbidden85 socket fixture connected\",\"ordinary parser rejects85 through actual socket\"],\"scope\":\"Explicit fixture checker -\\u003E real Host socket -\\u003E mobile85 -\\u003E existing presentation overlay. No real Player cadence, combat, persistence mutation, or wire epoch inference.\"}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileAttributeAdmissionServer",
+      "buildLog": "logs/final-MobileAttributeAdmissionServer-build-Debug.log",
+      "runLog": "logs/final-MobileAttributeAdmissionServer-run-Debug.log",
+      "result": "RESULT 33 passed, 0 failed"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileBootstrapPresentation",
+      "buildLog": "logs/final-MobileBootstrapPresentation-build-Debug.log",
+      "runLog": "logs/final-MobileBootstrapPresentation-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"kind\":\"PURE_PRESENTATION_ONLY\",\"tests\":78,\"passed\":[\"map_copies_full_owner_binding\",\"wire_gs_and_resource_map_ids_are_distinct\",\"map_position_not_double_transformed\",\"reject_map_identity_3\",\"reject_map_identity_4\",\"reject_map_identity_5\",\"reject_map_identity_6\",\"reject_map_identity_7\",\"reject_map_identity_8\",\"reject_zero_selected_character\",\"reject_nonfinite_load_component_10\",\"reject_nonfinite_load_component_11\",\"reject_nonfinite_load_component_12\",\"reject_nonfinite_load_component_13\",\"enter_matches_full_map_binding\",\"reject_enter_scope_or_position_15\",\"reject_enter_scope_or_position_16\",\"reject_enter_scope_or_position_17\",\"reject_enter_scope_or_position_18\",\"appearance1011_model0_maps_directly_to_godot_asset\",\"prototype900_is_metadata_and_position_not_transformed\",\"source_slots4_3_4_22_projected_without_invented_denominator\",\"hero_projection_detached_from_mutable_packet_graph\",\"nonzero_prototype_not_dereferenced_as_resource_or_unity_row\",\"int64_hp_ratio_is_finite_and_overflow_safe\",\"dead_and_zero_hp_use_wire_values\",\"foreign_server_hero_guid_rejected\",\"nonhero_player_body_rejected\",\"unknown_create_config_rejected\",\"nonzero_wire_hero_model_rejected\",\"zero_prototype_rejected_without_lookup\",\"hero_wrong_instance_rejected\",\"hero_nonfinite_position_rejected\",\"hero_nonfinite_direction_rejected\",\"hero_position_must_match_enter\",\"visible_equipment_rejected\",\"owned_bag_item_rejected\",\"owned_equipment_rejected\",\"owned_bank_item_rejected\",\"unsupported_functions_rejected\",\"unsupported_quest_state_rejected\",\"player_path_flag_rejected\",\"player_path_points_rejected_even_without_flag\",\"moving_hero_rejected\",\"turning_hero_rejected\",\"move_path_rejected_even_when_stopped\",\"interactive_state_rejected\",\"combat_state_rejected\",\"unit_buff_state_rejected\",\"unit_cooldown_state_rejected\",\"attached_entity_state_rejected\",\"wrong_32bit_slot_count_rejected\",\"wrong_64bit_slot_count_rejected\",\"invalid_level_rejected\",\"zero_max_hp_rejected\",\"negative_max_hp_rejected\",\"negative_hp_rejected\",\"hp_above_max_rejected\",\"negative_experience_rejected\",\"overlong_render_name_rejected\",\"control_character_in_render_name_rejected\",\"hero_view_dto_has_no_fabricated_gameplay_stats\",\"npc_exact_source_tuple_projected\",\"npc_finite_model_spear_and_fixed_heading_mapping\",\"npc_projection_detached_from_packet_graph\",\"npc_foreign_server_guid_rejected\",\"npc_uid_collision_other_type_rejected\",\"npc_wrong_spawn_rejected\",\"npc_wrong_prototype_rejected\",\"npc_wrong_model_rejected\",\"npc_wrong_source_position_rejected\",\"npc_wrong_instance_rejected\",\"npc_arbitrary_resource_or_name_rejected\",\"npc_sampling_byte_not_admitted_as_absolute_hp\",\"moving_npc_rejected\",\"npc_dto_has_no_invented_absolute_hp\",\"full_guid_identity_distinguishes_type_and_server\",\"empty_snapshot_dictionary_not_mutable_authority\"],\"productionHostRun\":false,\"godotRun\":false,\"visualAcceptance\":false}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileBootstrapGodotControl",
+      "buildLog": "logs/final-MobileBootstrapGodotControl-build-Debug.log",
+      "runLog": "logs/final-MobileBootstrapGodotControl-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"kind\":\"CLIENT_GODOT_PROTOCOL_FIXTURE_ONLY\",\"tests\":72,\"passed\":[\"ui_cannot_create_second_ping_owner\",\"selection_before_auth_rejected\",\"typed_auth_has_original_request_opcode\",\"auth_control_decoded_once_and_consumed_once\",\"typed_owner_preserves_existing_list_wire_schema\",\"unmatched_typed_control_not_published\",\"typed_list_correlated_without_raw_packet\",\"typed_creation_catalog_preserved\",\"creation_id_transmitted_unchanged\",\"typed_create_result_preserved\",\"wrong_request_opcode_does_not_consume_pending_selection\",\"selection_refusal_retains_typed_reason_and_auth_state\",\"44_commits_geometry_descriptor_without_entities\",\"map_projection_contains_full_facade_generation_binding\",\"slow_geometry_waits_one_second_before_ping\",\"keepalive_active_while_geometry_loading\",\"wrong_id_pong_cannot_ack_loading_owner\",\"success_result_is_not_pong_or_ui_control\",\"ping_retry_not_early\",\"same_id_single_retry_uses_same_production_socket\",\"correlated_pong_decoded_once_and_never_replayed_to_ui\",\"geometry_completion_exact_epoch_and_once_only\",\"empty45_does_not_require_hero_or_npc\",\"hero82_ready_without_delayed_npc82\",\"older_snapshot_not_mutated_by_later_npc\",\"foreign_server83_does_not_alias_current_npc\",\"npc83_updates_new_snapshot_only_and_preserves_hero\",\"ordinary_pending_capacity_is_still_bounded\",\"full_control_pending_capacity_does_not_block_keepalive\",\"full_capacity_same_id_keepalive_retry_succeeds\",\"deadline_not_before_total_ten_seconds\",\"total_ten_second_keepalive_deadline_fails_closed\",\"queued_late_pong_cannot_revive_expired_owner\",\"auth_success_retires_pre_auth_probe\",\"old_auth_pong_does_not_ack_new_auth_owner\",\"new_auth_probe_accepts_only_current_pong\",\"lifecycle_local_retire_before_reply_1014\",\"stale_known82_after_local_retire_ignored_1014\",\"failed_lifecycle_closes_without_invisible_selection_reuse_1014\",\"lifecycle_local_retire_before_reply_1004\",\"stale_known82_after_local_retire_ignored_1004\",\"failed_lifecycle_closes_without_invisible_selection_reuse_1004\",\"successful_leave_returns_to_authenticated_list_phase\",\"rapid_reselect_rejects_old_geometry_epoch\",\"failed_geometry_never_sends45\",\"failed_geometry_socket_has_zero45\",\"replacement_facade_equal_numeric_epoch_has_distinct_binding\",\"disconnected_facade_callback_cannot_send45\",\"legacy_opcode_fails_closed_2005_authenticated\",\"legacy_opcode_fails_closed_2005_leaving\",\"legacy_opcode_fails_closed_2013_authenticated\",\"legacy_opcode_fails_closed_2013_leaving\",\"legacy_opcode_fails_closed_2014_authenticated\",\"legacy_opcode_fails_closed_2014_leaving\",\"legacy_opcode_fails_closed_2703_authenticated\",\"legacy_opcode_fails_closed_2703_leaving\",\"legacy_opcode_fails_closed_1901_authenticated\",\"legacy_opcode_fails_closed_1901_leaving\",\"legacy_opcode_fails_closed_65500_authenticated\",\"legacy_opcode_fails_closed_65500_leaving\",\"strict_malformed_pong_never_acknowledges_unknown\",\"strict_malformed_pong_never_acknowledges_duplicate\",\"strict_malformed_pong_never_acknowledges_null_error\",\"strict_malformed_pong_never_acknowledges_string_success\",\"strict_malformed_pong_never_acknowledges_wrong_version\",\"create_result_embedded_request_opcode_checked\",\"session_replacement_retires_map_and_connection\",\"legacy_decoded_success_result_not_pong\",\"decoded_old_connection_generation_rejected\",\"decoded_old_auth_generation_rejected\",\"legacy_helper_retry_same_object_and_id\",\"legacy_packet_wrapper_accepts_retry_ack_without_ambiguous_rtt\"],\"productionHostRun\":false,\"godotRun\":false,\"visualAcceptance\":false}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileMovementClient",
+      "buildLog": "logs/final-MobileMovementClient-build-Debug.log",
+      "runLog": "logs/final-MobileMovementClient-run-Debug.log",
+      "result": "PASS MobileMovementClient 174 checks"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileRepeatedClient",
+      "buildLog": "logs/final-MobileRepeatedClient-build-Debug.log",
+      "runLog": "logs/final-MobileRepeatedClient-run-Debug.log",
+      "result": "PASS MobileRepeatedClient 550 checks; synthetic clear-segment unit fixture; no facade/server/GS integration claim"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileRunAnimation",
+      "buildLog": "logs/final-MobileRunAnimation-build-Debug.log",
+      "runLog": "logs/final-MobileRunAnimation-run-Debug.log",
+      "result": "PASS 58 checks; production selector/configuration with engine boundary doubles, not renderer."
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileClockContract",
+      "buildLog": "logs/final-MobileClockContract-build-Debug.log",
+      "runLog": "logs/final-MobileClockContract-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"checks\":225,\"scope\":\"payload codec \\u002B independent byte oracle \\u002B production keepalive \\u002B production client TCP admission; host predicates are source-slice tests, not live host; no runtime clock/timer enabled\"}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileNativePing",
+      "buildLog": "logs/final-MobileNativePing-build-Debug.log",
+      "runLog": "logs/final-MobileNativePing-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"checks\":64,\"passed\":[\"source strict threshold 1000/1001\",\"pending never retries or times out\",\"old generation ignored\",\"full elapsed RTT, no half adjustment\",\"AppTime-shaped wall-clock offset, not seconds confusion\",\"NEW unsolicited duplicate ignored when no pending\",\"retire clears clock ownership\",\"source zero lastSend may immediately probe on reconnect\",\"stale callback cannot complete new connection\",\"native opted-in actual Host connect\",\"native not sent at exactly1000 while JSON operates\",\"native pending independent of successful JSON1401\",\"preauth native pong needs no character\",\"native4 actual server Unix milliseconds, not seconds\",\"actual complete RTT and offset installed\",\"diagnostic clock advances from local wall, UTC labeled\",\"register actual host\",\"authentication does not retire connection clock\",\"exact lastSend\\u002B1000 does not send\",\"strict next gap admits one3\",\"JSON probe pending alongside native\",\"binary4 never acknowledges1400\",\"create actual persisted Hero\",\"select\",\"clock survives selection/load\",\"ready45\",\"clock survives actual in-map admission\",\"local leave does not cancel connection-owned3\",\"native4 accepted while leave in flight and survives leave\",\"logout on same socket preserves native owner\",\"disconnect retires pending and clock\",\"reconnect\",\"old4 cannot seed new connection\",\"new probe uses new host time/generation\",\"safety coexistence connect\",\"native clock initially synchronized before held JSON reply\",\"JSON pending not replaced by native clock state\",\"existing JSON timeout still retires native-enabled connection\",\"real host closes unsupported/malformed native 3\",\"real host closes unsupported/malformed native 5\",\"real host closes unsupported/malformed native 6\",\"real host closes unsupported/malformed native 7\",\"connection-only4 cannot bypass recovery send latch\",\"rate test replies contain only4\",\"existing input60 budget bounds native replies\",\"nonmobile host never produces native4\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\"],\"scope\":\"actual production Host\\u002Bfacade TCP, native3/4 opted in, real Lua-backed Host; original GS/Unity not executed; no native watchdog or5/6/7 admission\"}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileRepeatedProfile",
+      "buildLog": "logs/final-MobileRepeatedProfile-build-Debug.log",
+      "runLog": "logs/final-MobileRepeatedProfile-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"checks\":70}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileDisconnectFaultCleanup",
+      "buildLog": "logs/affected-MobileDisconnectFaultCleanup-build-Debug.log",
+      "runLog": "logs/affected-MobileDisconnectFaultCleanup-run-Debug.log",
+      "result": "PASS 50 actual Host TCP fault-cleanup checks; checkpoint and cancellation failure boundaries explicit; no production changes."
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileMapSessionIsolation",
+      "buildLog": "logs/affected-MobileMapSessionIsolation-build-Debug.log",
+      "runLog": "logs/affected-MobileMapSessionIsolation-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"kind\":\"DETERMINISTIC_FACADE_MAP_SCOPE_SYNTHETIC_TCP\",\"tests\":23,\"passed\":[\"geometry_completion_admitted_1014\",\"ready45_waiting_behind_writer_1014\",\"map_retires_before_writer_release_1014\",\"retired_geometry_callback_rejected_1014\",\"retired_queued45_never_reaches_wire_1014\",\"lifecycle_reply_stays_correlated_1014\",\"replacement_map_rejects_previous_epoch_1014\",\"replacement_map_accepts_current_epoch_1014\",\"replacement_scope_sends_exact_empty45_1014\",\"replacement_map_enters_normally_1014\",\"geometry_completion_admitted_1004\",\"ready45_waiting_behind_writer_1004\",\"map_retires_before_writer_release_1004\",\"retired_geometry_callback_rejected_1004\",\"retired_queued45_never_reaches_wire_1004\",\"lifecycle_reply_stays_correlated_1004\",\"replacement_map_rejects_previous_epoch_1004\",\"replacement_map_accepts_current_epoch_1004\",\"replacement_scope_sends_exact_empty45_1004\",\"replacement_map_enters_normally_1004\",\"delayed_auth_during_logout_cannot_revive_session\",\"delayed_auth_after_logout_cannot_revive_session\",\"new_auth_owner_unaffected_by_retired_reply\"],\"productionHostRun\":false,\"godotRun\":false,\"visualAcceptance\":false}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileBootstrapHost",
+      "buildLog": "logs/affected-MobileBootstrapHost-build-Debug.log",
+      "runLog": "logs/affected-MobileBootstrapHost-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"tests\":37,\"report\":\"/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/results-affected-MobileBootstrapHost-Debug/RESULT.json\"}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileTransportLifecycle",
+      "buildLog": "logs/affected-MobileTransportLifecycle-build-Debug.log",
+      "runLog": "logs/affected-MobileTransportLifecycle-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"checks\":72,\"scope\":\"real TCP framing/reconnect plus explicitly injected writer faults; synthetic protocol peer for facade lifecycle; no Host/GS/correction producer claim\"}"
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileDisconnectLifecycle",
+      "buildLog": "logs/affected-MobileDisconnectLifecycle-build-Debug.log",
+      "runLog": "logs/affected-MobileDisconnectLifecycle-run-Debug.log",
+      "result": "PASS 70 real TCP lifecycle checks; no production changes; auth silence fixture explicitly synthetic."
+    },
+    {
+      "configuration": "Debug",
+      "test": "MobileMetricWire",
+      "buildLog": "logs/affected-MobileMetricWire-build-Debug.log",
+      "runLog": "logs/affected-MobileMetricWire-run-Debug.log",
+      "result": "{\"status\":\"PASS\",\"checks\":196,\"fixtures\":5,\"scope\":\"wire fixture and standalone production one-path state; not authenticated host or renderer\"}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileAttributeAdmission",
+      "buildLog": "logs/restored-MobileAttributeAdmission-build-Release.log",
+      "runLog": "logs/restored-MobileAttributeAdmission-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"checks\":128,\"passed\":[\"raw state written before1003\",\"independent30B golden preserves creation and raw64\",\"existing encoder agrees independent golden\",\"notification failure is explicit\",\"notification failure preserves write prefix without later write\",\"raw overlay refuses otherGUID\",\"retired raw overlay unreadable\",\"HP fixture requires actual presentation schema\",\"HP fixture never relaxes repeated-profile recreation policy\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"socket write precedes1003\",\"presentation HP reads applied overlay\",\"actual85 updates HP without creation or map reload\",\"actual HP-only85 notification\",\"actual RunOnce slot1to2 native17B golden and normal clear\",\"actual Host85 frame equals independent30B golden\",\"actual45 then42 then82 then85 wire ordering\",\"equal fixture HP emits no native or85 packet\",\"actual83 retires overlay\",\"sameGUID82 fresh identity initial HP\",\"actual leave\",\"leave43 retires overlay\",\"stale producer envelope cannot enqueue after leave\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"reselection begins without prior HP overlay\",\"disconnect retires overlay\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"local leave retires before queued85 arrives\",\"queued known85 while Leaving never revives old scope\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects other-guid before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects other-field before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects two-fields before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects high-bit before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects empty-mask before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects trailing before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects truncated before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"strict HP85 admission rejects removed-hero before writes\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"callback disconnect sees committed write\",\"callback disconnect cannot republish retired creation\",\"callback retired scope stays empty\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"callback leave sees committed write\",\"callback leave cannot republish retired creation\",\"callback retired scope stays empty\",\"actual socket connected\",\"actual auth registration\",\"actual server creation fixture account\",\"actual character selection\",\"actual45 ready\",\"actual42 then82 admitted\",\"callback sameGUID-recreate sees committed write\",\"callback sameGUID-recreate cannot republish retired creation\",\"callback new sameGUID creation retains its initial HP\",\"ordinary client socket connect\",\"ordinary client rejects fixture server at authentication\",\"forbidden85 socket fixture connected\",\"ordinary parser rejects85 through actual socket\"],\"scope\":\"Explicit fixture checker -\\u003E real Host socket -\\u003E mobile85 -\\u003E existing presentation overlay. No real Player cadence, combat, persistence mutation, or wire epoch inference.\"}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileAttributeAdmissionServer",
+      "buildLog": "logs/final-MobileAttributeAdmissionServer-build-Release.log",
+      "runLog": "logs/final-MobileAttributeAdmissionServer-run-Release.log",
+      "result": "RESULT 33 passed, 0 failed"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileBootstrapPresentation",
+      "buildLog": "logs/final-MobileBootstrapPresentation-build-Release.log",
+      "runLog": "logs/final-MobileBootstrapPresentation-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"kind\":\"PURE_PRESENTATION_ONLY\",\"tests\":78,\"passed\":[\"map_copies_full_owner_binding\",\"wire_gs_and_resource_map_ids_are_distinct\",\"map_position_not_double_transformed\",\"reject_map_identity_3\",\"reject_map_identity_4\",\"reject_map_identity_5\",\"reject_map_identity_6\",\"reject_map_identity_7\",\"reject_map_identity_8\",\"reject_zero_selected_character\",\"reject_nonfinite_load_component_10\",\"reject_nonfinite_load_component_11\",\"reject_nonfinite_load_component_12\",\"reject_nonfinite_load_component_13\",\"enter_matches_full_map_binding\",\"reject_enter_scope_or_position_15\",\"reject_enter_scope_or_position_16\",\"reject_enter_scope_or_position_17\",\"reject_enter_scope_or_position_18\",\"appearance1011_model0_maps_directly_to_godot_asset\",\"prototype900_is_metadata_and_position_not_transformed\",\"source_slots4_3_4_22_projected_without_invented_denominator\",\"hero_projection_detached_from_mutable_packet_graph\",\"nonzero_prototype_not_dereferenced_as_resource_or_unity_row\",\"int64_hp_ratio_is_finite_and_overflow_safe\",\"dead_and_zero_hp_use_wire_values\",\"foreign_server_hero_guid_rejected\",\"nonhero_player_body_rejected\",\"unknown_create_config_rejected\",\"nonzero_wire_hero_model_rejected\",\"zero_prototype_rejected_without_lookup\",\"hero_wrong_instance_rejected\",\"hero_nonfinite_position_rejected\",\"hero_nonfinite_direction_rejected\",\"hero_position_must_match_enter\",\"visible_equipment_rejected\",\"owned_bag_item_rejected\",\"owned_equipment_rejected\",\"owned_bank_item_rejected\",\"unsupported_functions_rejected\",\"unsupported_quest_state_rejected\",\"player_path_flag_rejected\",\"player_path_points_rejected_even_without_flag\",\"moving_hero_rejected\",\"turning_hero_rejected\",\"move_path_rejected_even_when_stopped\",\"interactive_state_rejected\",\"combat_state_rejected\",\"unit_buff_state_rejected\",\"unit_cooldown_state_rejected\",\"attached_entity_state_rejected\",\"wrong_32bit_slot_count_rejected\",\"wrong_64bit_slot_count_rejected\",\"invalid_level_rejected\",\"zero_max_hp_rejected\",\"negative_max_hp_rejected\",\"negative_hp_rejected\",\"hp_above_max_rejected\",\"negative_experience_rejected\",\"overlong_render_name_rejected\",\"control_character_in_render_name_rejected\",\"hero_view_dto_has_no_fabricated_gameplay_stats\",\"npc_exact_source_tuple_projected\",\"npc_finite_model_spear_and_fixed_heading_mapping\",\"npc_projection_detached_from_packet_graph\",\"npc_foreign_server_guid_rejected\",\"npc_uid_collision_other_type_rejected\",\"npc_wrong_spawn_rejected\",\"npc_wrong_prototype_rejected\",\"npc_wrong_model_rejected\",\"npc_wrong_source_position_rejected\",\"npc_wrong_instance_rejected\",\"npc_arbitrary_resource_or_name_rejected\",\"npc_sampling_byte_not_admitted_as_absolute_hp\",\"moving_npc_rejected\",\"npc_dto_has_no_invented_absolute_hp\",\"full_guid_identity_distinguishes_type_and_server\",\"empty_snapshot_dictionary_not_mutable_authority\"],\"productionHostRun\":false,\"godotRun\":false,\"visualAcceptance\":false}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileBootstrapGodotControl",
+      "buildLog": "logs/final-MobileBootstrapGodotControl-build-Release.log",
+      "runLog": "logs/final-MobileBootstrapGodotControl-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"kind\":\"CLIENT_GODOT_PROTOCOL_FIXTURE_ONLY\",\"tests\":72,\"passed\":[\"ui_cannot_create_second_ping_owner\",\"selection_before_auth_rejected\",\"typed_auth_has_original_request_opcode\",\"auth_control_decoded_once_and_consumed_once\",\"typed_owner_preserves_existing_list_wire_schema\",\"unmatched_typed_control_not_published\",\"typed_list_correlated_without_raw_packet\",\"typed_creation_catalog_preserved\",\"creation_id_transmitted_unchanged\",\"typed_create_result_preserved\",\"wrong_request_opcode_does_not_consume_pending_selection\",\"selection_refusal_retains_typed_reason_and_auth_state\",\"44_commits_geometry_descriptor_without_entities\",\"map_projection_contains_full_facade_generation_binding\",\"slow_geometry_waits_one_second_before_ping\",\"keepalive_active_while_geometry_loading\",\"wrong_id_pong_cannot_ack_loading_owner\",\"success_result_is_not_pong_or_ui_control\",\"ping_retry_not_early\",\"same_id_single_retry_uses_same_production_socket\",\"correlated_pong_decoded_once_and_never_replayed_to_ui\",\"geometry_completion_exact_epoch_and_once_only\",\"empty45_does_not_require_hero_or_npc\",\"hero82_ready_without_delayed_npc82\",\"older_snapshot_not_mutated_by_later_npc\",\"foreign_server83_does_not_alias_current_npc\",\"npc83_updates_new_snapshot_only_and_preserves_hero\",\"ordinary_pending_capacity_is_still_bounded\",\"full_control_pending_capacity_does_not_block_keepalive\",\"full_capacity_same_id_keepalive_retry_succeeds\",\"deadline_not_before_total_ten_seconds\",\"total_ten_second_keepalive_deadline_fails_closed\",\"queued_late_pong_cannot_revive_expired_owner\",\"auth_success_retires_pre_auth_probe\",\"old_auth_pong_does_not_ack_new_auth_owner\",\"new_auth_probe_accepts_only_current_pong\",\"lifecycle_local_retire_before_reply_1014\",\"stale_known82_after_local_retire_ignored_1014\",\"failed_lifecycle_closes_without_invisible_selection_reuse_1014\",\"lifecycle_local_retire_before_reply_1004\",\"stale_known82_after_local_retire_ignored_1004\",\"failed_lifecycle_closes_without_invisible_selection_reuse_1004\",\"successful_leave_returns_to_authenticated_list_phase\",\"rapid_reselect_rejects_old_geometry_epoch\",\"failed_geometry_never_sends45\",\"failed_geometry_socket_has_zero45\",\"replacement_facade_equal_numeric_epoch_has_distinct_binding\",\"disconnected_facade_callback_cannot_send45\",\"legacy_opcode_fails_closed_2005_authenticated\",\"legacy_opcode_fails_closed_2005_leaving\",\"legacy_opcode_fails_closed_2013_authenticated\",\"legacy_opcode_fails_closed_2013_leaving\",\"legacy_opcode_fails_closed_2014_authenticated\",\"legacy_opcode_fails_closed_2014_leaving\",\"legacy_opcode_fails_closed_2703_authenticated\",\"legacy_opcode_fails_closed_2703_leaving\",\"legacy_opcode_fails_closed_1901_authenticated\",\"legacy_opcode_fails_closed_1901_leaving\",\"legacy_opcode_fails_closed_65500_authenticated\",\"legacy_opcode_fails_closed_65500_leaving\",\"strict_malformed_pong_never_acknowledges_unknown\",\"strict_malformed_pong_never_acknowledges_duplicate\",\"strict_malformed_pong_never_acknowledges_null_error\",\"strict_malformed_pong_never_acknowledges_string_success\",\"strict_malformed_pong_never_acknowledges_wrong_version\",\"create_result_embedded_request_opcode_checked\",\"session_replacement_retires_map_and_connection\",\"legacy_decoded_success_result_not_pong\",\"decoded_old_connection_generation_rejected\",\"decoded_old_auth_generation_rejected\",\"legacy_helper_retry_same_object_and_id\",\"legacy_packet_wrapper_accepts_retry_ack_without_ambiguous_rtt\"],\"productionHostRun\":false,\"godotRun\":false,\"visualAcceptance\":false}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileMovementClient",
+      "buildLog": "logs/final-MobileMovementClient-build-Release.log",
+      "runLog": "logs/final-MobileMovementClient-run-Release.log",
+      "result": "PASS MobileMovementClient 174 checks"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileRepeatedClient",
+      "buildLog": "logs/final-MobileRepeatedClient-build-Release.log",
+      "runLog": "logs/final-MobileRepeatedClient-run-Release.log",
+      "result": "PASS MobileRepeatedClient 550 checks; synthetic clear-segment unit fixture; no facade/server/GS integration claim"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileRunAnimation",
+      "buildLog": "logs/final-MobileRunAnimation-build-Release.log",
+      "runLog": "logs/final-MobileRunAnimation-run-Release.log",
+      "result": "PASS 58 checks; production selector/configuration with engine boundary doubles, not renderer."
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileClockContract",
+      "buildLog": "logs/final-MobileClockContract-build-Release.log",
+      "runLog": "logs/final-MobileClockContract-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"checks\":225,\"scope\":\"payload codec \\u002B independent byte oracle \\u002B production keepalive \\u002B production client TCP admission; host predicates are source-slice tests, not live host; no runtime clock/timer enabled\"}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileNativePing",
+      "buildLog": "logs/final-MobileNativePing-build-Release.log",
+      "runLog": "logs/final-MobileNativePing-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"checks\":64,\"passed\":[\"source strict threshold 1000/1001\",\"pending never retries or times out\",\"old generation ignored\",\"full elapsed RTT, no half adjustment\",\"AppTime-shaped wall-clock offset, not seconds confusion\",\"NEW unsolicited duplicate ignored when no pending\",\"retire clears clock ownership\",\"source zero lastSend may immediately probe on reconnect\",\"stale callback cannot complete new connection\",\"native opted-in actual Host connect\",\"native not sent at exactly1000 while JSON operates\",\"native pending independent of successful JSON1401\",\"preauth native pong needs no character\",\"native4 actual server Unix milliseconds, not seconds\",\"actual complete RTT and offset installed\",\"diagnostic clock advances from local wall, UTC labeled\",\"register actual host\",\"authentication does not retire connection clock\",\"exact lastSend\\u002B1000 does not send\",\"strict next gap admits one3\",\"JSON probe pending alongside native\",\"binary4 never acknowledges1400\",\"create actual persisted Hero\",\"select\",\"clock survives selection/load\",\"ready45\",\"clock survives actual in-map admission\",\"local leave does not cancel connection-owned3\",\"native4 accepted while leave in flight and survives leave\",\"logout on same socket preserves native owner\",\"disconnect retires pending and clock\",\"reconnect\",\"old4 cannot seed new connection\",\"new probe uses new host time/generation\",\"safety coexistence connect\",\"native clock initially synchronized before held JSON reply\",\"JSON pending not replaced by native clock state\",\"existing JSON timeout still retires native-enabled connection\",\"real host closes unsupported/malformed native 3\",\"real host closes unsupported/malformed native 5\",\"real host closes unsupported/malformed native 6\",\"real host closes unsupported/malformed native 7\",\"connection-only4 cannot bypass recovery send latch\",\"rate test replies contain only4\",\"existing input60 budget bounds native replies\",\"nonmobile host never produces native4\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\",\"malformed fixture connect\",\"every malformed4 fails and retires owner\"],\"scope\":\"actual production Host\\u002Bfacade TCP, native3/4 opted in, real Lua-backed Host; original GS/Unity not executed; no native watchdog or5/6/7 admission\"}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileRepeatedProfile",
+      "buildLog": "logs/final-MobileRepeatedProfile-build-Release.log",
+      "runLog": "logs/final-MobileRepeatedProfile-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"checks\":70}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileDisconnectFaultCleanup",
+      "buildLog": "logs/affected-MobileDisconnectFaultCleanup-build-Release.log",
+      "runLog": "logs/affected-MobileDisconnectFaultCleanup-run-Release.log",
+      "result": "PASS 50 actual Host TCP fault-cleanup checks; checkpoint and cancellation failure boundaries explicit; no production changes."
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileMapSessionIsolation",
+      "buildLog": "logs/affected-MobileMapSessionIsolation-build-Release.log",
+      "runLog": "logs/affected-MobileMapSessionIsolation-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"kind\":\"DETERMINISTIC_FACADE_MAP_SCOPE_SYNTHETIC_TCP\",\"tests\":23,\"passed\":[\"geometry_completion_admitted_1014\",\"ready45_waiting_behind_writer_1014\",\"map_retires_before_writer_release_1014\",\"retired_geometry_callback_rejected_1014\",\"retired_queued45_never_reaches_wire_1014\",\"lifecycle_reply_stays_correlated_1014\",\"replacement_map_rejects_previous_epoch_1014\",\"replacement_map_accepts_current_epoch_1014\",\"replacement_scope_sends_exact_empty45_1014\",\"replacement_map_enters_normally_1014\",\"geometry_completion_admitted_1004\",\"ready45_waiting_behind_writer_1004\",\"map_retires_before_writer_release_1004\",\"retired_geometry_callback_rejected_1004\",\"retired_queued45_never_reaches_wire_1004\",\"lifecycle_reply_stays_correlated_1004\",\"replacement_map_rejects_previous_epoch_1004\",\"replacement_map_accepts_current_epoch_1004\",\"replacement_scope_sends_exact_empty45_1004\",\"replacement_map_enters_normally_1004\",\"delayed_auth_during_logout_cannot_revive_session\",\"delayed_auth_after_logout_cannot_revive_session\",\"new_auth_owner_unaffected_by_retired_reply\"],\"productionHostRun\":false,\"godotRun\":false,\"visualAcceptance\":false}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileBootstrapHost",
+      "buildLog": "logs/affected-MobileBootstrapHost-build-Release.log",
+      "runLog": "logs/affected-MobileBootstrapHost-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"tests\":37,\"report\":\"/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/results-affected-MobileBootstrapHost-Release/RESULT.json\"}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileTransportLifecycle",
+      "buildLog": "logs/affected-MobileTransportLifecycle-build-Release.log",
+      "runLog": "logs/affected-MobileTransportLifecycle-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"checks\":72,\"scope\":\"real TCP framing/reconnect plus explicitly injected writer faults; synthetic protocol peer for facade lifecycle; no Host/GS/correction producer claim\"}"
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileDisconnectLifecycle",
+      "buildLog": "logs/affected-MobileDisconnectLifecycle-build-Release.log",
+      "runLog": "logs/affected-MobileDisconnectLifecycle-run-Release.log",
+      "result": "PASS 70 real TCP lifecycle checks; no production changes; auth silence fixture explicitly synthetic."
+    },
+    {
+      "configuration": "Release",
+      "test": "MobileMetricWire",
+      "buildLog": "logs/affected-MobileMetricWire-build-Release.log",
+      "runLog": "logs/affected-MobileMetricWire-run-Release.log",
+      "result": "{\"status\":\"PASS\",\"checks\":196,\"fixtures\":5,\"scope\":\"wire fixture and standalone production one-path state; not authenticated host or renderer\"}"
+    }
+  ],
+  "godot": {
+    "status": "PASS",
+    "kind": "fixture checker -> real socket -> Godot HP widget",
+    "checks": [
+      "explicit fixture flag no movement profile",
+      "actual auth select45 enter42 create82 complete",
+      "actual original hero mesh instantiated",
+      "HP-only no hero replacement or model reload",
+      "actual write-before1003 overlay",
+      "HUD explicitly labels fixture not combat",
+      "existing HP bar actual fill reads overlay",
+      "Godot leave clears HP overlay"
+    ],
+    "initialHpText": "100/100",
+    "updatedHpText": "75/100",
+    "hpRatio": 0.75,
+    "hpWidgetFill": 0.75,
+    "heroCreationIdentityPreserved": true,
+    "actorReferencePreserved": true,
+    "createCount": 2,
+    "mapLoadCount": 1,
+    "actualGodotVersion": "4.6.3-stable (official)",
+    "displayServer": "headless",
+    "visualPixelInspection": false,
+    "scope": "Engine-loaded actual scene, mesh and existing label/bar application. No combat, original Player cadence, saved HP or arbitrary replay detection."
+  },
+  "windows": {
+    "status": "PASS scoped Linux PowerShell checks only",
+    "windowsRun": false,
+    "sdkRunByThisWorker": false,
+    "powershellVersion": "7.6.7",
+    "assetSha256": "6896f9e3a6b0a354bf470835a96da76d2f801cd50dcf047ad7c4563bf93bf431",
+    "checks": {
+      "astErrors": 0,
+      "quoteCases": 5,
+      "rejectedArgumentCases": 3,
+      "linuxGuardExit": 1,
+      "linuxGuardCreatedRunDirectory": false,
+      "linuxGuardChildProcesses": 0
+    },
+    "sourcePins": {
+      "source/tests/MobileAttributeAdmission/run-godot.ps1": "e3bd4be8ffdf7d6ef12637826cbdf4943d6cbf569ff57f81d93135731eeaebb3",
+      "source/tests/MobileAttributeAdmission/WINDOWS_ACCEPTANCE.md": "614a84d6a26ba48b37a1c05960b202646c8b9dbaa8a5d5ae337f806435f1f4e3"
+    },
+    "evidencePins": {
+      "windows-launcher-validation/POWERSHELL_PROVENANCE.json": "5fed72430c546620b491ce77d5d8c726d85c654977fe2eebe88af2f532baa272",
+      "windows-launcher-validation/initial-readonly-home-failure.log": "269ed8045d5573321efcc4bdf229faa9878a11ffdaf474fae40d0b897d8a7a93",
+      "windows-launcher-validation/linux-guard.log": "cbe1dbc467bf0b1c8a054ba8fd0b6be2c8a93303b2f704e8050d28eeb4094907",
+      "windows-launcher-validation/validate.ps1": "a464616643f9d72c4d8e0b498fbe1d23339d442c91278359f6a460e9e2228a44",
+      "windows-launcher-validation/validation.log": "12d596196afee8ce44c758e066d15beb1210387b56031385cd2d4f3bcbe9a43e"
+    }
+  },
+  "negativeControls": [
+    {
+      "mutation": "notify-before-write",
+      "path": "client/Networking/MobileBootstrap/MobileAttributeState.cs",
+      "expectedFailure": "raw state written before1003",
+      "buildExit": 0,
+      "runExit": -6,
+      "mutatedSourceSha256": "7f7447205e01c998cc292b4c33db9723537b92aa891a0e75c2a3dd5af4bfe2cf",
+      "testDllSha256": "87a140a64a8cfc60d9621ca57f166b4fe92f3e08a91ac03d79b03bb19f264f3c"
+    },
+    {
+      "mutation": "retire-noop",
+      "path": "client/Networking/MobileBootstrap/MobileAttributeState.cs",
+      "expectedFailure": "retired raw overlay unreadable",
+      "buildExit": 0,
+      "runExit": -6,
+      "mutatedSourceSha256": "2a1703a6810b03bda4bf4ef89782a9b71b08713745336e92da02ff603334630e",
+      "testDllSha256": "b9ff0d0d4a2dd043b1f2abdb6bb4f8700cea298a91b9ab1ce4bccb3d76b126a0"
+    },
+    {
+      "mutation": "callback-republishes-retired",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "expectedFailure": "callback disconnect cannot republish retired creation",
+      "buildExit": 0,
+      "runExit": -6,
+      "mutatedSourceSha256": "44dfea603fec9c8c78825021efb528460ce5c6c2bda52d2d516724973004d601",
+      "testDllSha256": "49a771bca2e6d3ba42706c2c8c509653efbe746ebeab9e0891ffb107c8a83ba7"
+    },
+    {
+      "mutation": "HUD-uses-initial-HP",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "expectedFailure": "presentation HP reads applied overlay",
+      "buildExit": 0,
+      "runExit": -6,
+      "mutatedSourceSha256": "3e360e7d6afa9bf16c2d01f0a3461c75a5b84017f4484a5d933b69b579e7c04c",
+      "testDllSha256": "4502a836787961f258aa4570d609e254639531b352616aa012c4c230e30e798f"
+    },
+    {
+      "mutation": "HP-highbit-admitted",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "expectedFailure": "strict HP85 admission rejects high-bit before writes",
+      "buildExit": 0,
+      "runExit": -6,
+      "mutatedSourceSha256": "e94b0b12c2d683bca2b49c802bf2039fbd0d963273c573208e21c9e777fc010b",
+      "testDllSha256": "df5cd52b4f1706dd495819b6da664a2f272d09b75ac6f04ac964749d1aa5ac05"
+    },
+    {
+      "mutation": "profile-without-schema",
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "expectedFailure": "HP fixture requires actual presentation schema",
+      "buildExit": 0,
+      "runExit": -6,
+      "mutatedSourceSha256": "4d222ebcdeefbc5058ebe0977591efd3db7e2d02751a03bd7aa7f1e156ab4db6",
+      "testDllSha256": "9553b1b3f423f64449b36d1847b421442ff1ca4de291f14ee298742e4b78292e"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "mutation": "notify-before-write",
+    "path": "client/Networking/MobileBootstrap/MobileAttributeState.cs",
+    "expectedFailure": "raw state written before1003",
+    "buildExit": 0,
+    "runExit": -6,
+    "mutatedSourceSha256": "7f7447205e01c998cc292b4c33db9723537b92aa891a0e75c2a3dd5af4bfe2cf",
+    "testDllSha256": "87a140a64a8cfc60d9621ca57f166b4fe92f3e08a91ac03d79b03bb19f264f3c"
+  },
+  {
+    "mutation": "retire-noop",
+    "path": "client/Networking/MobileBootstrap/MobileAttributeState.cs",
+    "expectedFailure": "retired raw overlay unreadable",
+    "buildExit": 0,
+    "runExit": -6,
+    "mutatedSourceSha256": "2a1703a6810b03bda4bf4ef89782a9b71b08713745336e92da02ff603334630e",
+    "testDllSha256": "b9ff0d0d4a2dd043b1f2abdb6bb4f8700cea298a91b9ab1ce4bccb3d76b126a0"
+  },
+  {
+    "mutation": "callback-republishes-retired",
+    "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+    "expectedFailure": "callback disconnect cannot republish retired creation",
+    "buildExit": 0,
+    "runExit": -6,
+    "mutatedSourceSha256": "44dfea603fec9c8c78825021efb528460ce5c6c2bda52d2d516724973004d601",
+    "testDllSha256": "49a771bca2e6d3ba42706c2c8c509653efbe746ebeab9e0891ffb107c8a83ba7"
+  },
+  {
+    "mutation": "HUD-uses-initial-HP",
+    "path": "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+    "expectedFailure": "presentation HP reads applied overlay",
+    "buildExit": 0,
+    "runExit": -6,
+    "mutatedSourceSha256": "3e360e7d6afa9bf16c2d01f0a3461c75a5b84017f4484a5d933b69b579e7c04c",
+    "testDllSha256": "4502a836787961f258aa4570d609e254639531b352616aa012c4c230e30e798f"
+  },
+  {
+    "mutation": "HP-highbit-admitted",
+    "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+    "expectedFailure": "strict HP85 admission rejects high-bit before writes",
+    "buildExit": 0,
+    "runExit": -6,
+    "mutatedSourceSha256": "e94b0b12c2d683bca2b49c802bf2039fbd0d963273c573208e21c9e777fc010b",
+    "testDllSha256": "df5cd52b4f1706dd495819b6da664a2f272d09b75ac6f04ac964749d1aa5ac05"
+  },
+  {
+    "mutation": "profile-without-schema",
+    "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+    "expectedFailure": "HP fixture requires actual presentation schema",
+    "buildExit": 0,
+    "runExit": -6,
+    "mutatedSourceSha256": "4d222ebcdeefbc5058ebe0977591efd3db7e2d02751a03bd7aa7f1e156ab4db6",
+    "testDllSha256": "9553b1b3f423f64449b36d1847b421442ff1ca4de291f14ee298742e4b78292e"
+  }
+]

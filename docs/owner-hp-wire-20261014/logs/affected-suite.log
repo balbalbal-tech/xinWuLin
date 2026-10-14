@@ -1,0 +1,25 @@
+Debug MobileDisconnectFaultCleanup
+PASS 50 actual Host TCP fault-cleanup checks; checkpoint and cancellation failure boundaries explicit; no production changes.
+Debug MobileMapSessionIsolation
+{"status":"PASS","kind":"DETERMINISTIC_FACADE_MAP_SCOPE_SYNTHETIC_TCP","tests":23,"passed":["geometry_completion_admitted_1014","ready45_waiting_behind_writer_1014","map_retires_before_writer_release_1014","retired_geometry_callback_rejected_1014","retired_queued45_never_reaches_wire_1014","lifecycle_reply_stays_correlated_1014","replacement_map_rejects_previous_epoch_1014","replacement_map_accepts_current_epoch_1014","replacement_scope_sends_exact_empty45_1014","replacement_map_enters_normally_1014","geometry_completion_admitted_1004","ready45_waiting_behind_writer_1004","map_retires_before_writer_release_1004","retired_geometry_callback_rejected_1004","retired_queued45_never_reaches_wire_1004","lifecycle_reply_stays_correlated_1004","replacement_map_rejects_previous_epoch_1004","replacement_map_accepts_current_epoch_1004","replacement_scope_sends_exact_empty45_1004","replacement_map_enters_normally_1004","delayed_auth_during_logout_cannot_revive_session","delayed_auth_after_logout_cannot_revive_session","new_auth_owner_unaffected_by_retired_reply"],"productionHostRun":false,"godotRun":false,"visualAcceptance":false}
+Debug MobileBootstrapHost
+{"status":"PASS","tests":37,"report":"/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/results-affected-MobileBootstrapHost-Debug/RESULT.json"}
+Debug MobileTransportLifecycle
+{"status":"PASS","checks":72,"scope":"real TCP framing/reconnect plus explicitly injected writer faults; synthetic protocol peer for facade lifecycle; no Host/GS/correction producer claim"}
+Debug MobileDisconnectLifecycle
+PASS 70 real TCP lifecycle checks; no production changes; auth silence fixture explicitly synthetic.
+Debug MobileMetricWire
+{"status":"PASS","checks":196,"fixtures":5,"scope":"wire fixture and standalone production one-path state; not authenticated host or renderer"}
+Release MobileDisconnectFaultCleanup
+PASS 50 actual Host TCP fault-cleanup checks; checkpoint and cancellation failure boundaries explicit; no production changes.
+Release MobileMapSessionIsolation
+{"status":"PASS","kind":"DETERMINISTIC_FACADE_MAP_SCOPE_SYNTHETIC_TCP","tests":23,"passed":["geometry_completion_admitted_1014","ready45_waiting_behind_writer_1014","map_retires_before_writer_release_1014","retired_geometry_callback_rejected_1014","retired_queued45_never_reaches_wire_1014","lifecycle_reply_stays_correlated_1014","replacement_map_rejects_previous_epoch_1014","replacement_map_accepts_current_epoch_1014","replacement_scope_sends_exact_empty45_1014","replacement_map_enters_normally_1014","geometry_completion_admitted_1004","ready45_waiting_behind_writer_1004","map_retires_before_writer_release_1004","retired_geometry_callback_rejected_1004","retired_queued45_never_reaches_wire_1004","lifecycle_reply_stays_correlated_1004","replacement_map_rejects_previous_epoch_1004","replacement_map_accepts_current_epoch_1004","replacement_scope_sends_exact_empty45_1004","replacement_map_enters_normally_1004","delayed_auth_during_logout_cannot_revive_session","delayed_auth_after_logout_cannot_revive_session","new_auth_owner_unaffected_by_retired_reply"],"productionHostRun":false,"godotRun":false,"visualAcceptance":false}
+Release MobileBootstrapHost
+{"status":"PASS","tests":37,"report":"/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/results-affected-MobileBootstrapHost-Release/RESULT.json"}
+Release MobileTransportLifecycle
+{"status":"PASS","checks":72,"scope":"real TCP framing/reconnect plus explicitly injected writer faults; synthetic protocol peer for facade lifecycle; no Host/GS/correction producer claim"}
+Release MobileDisconnectLifecycle
+PASS 70 real TCP lifecycle checks; no production changes; auth silence fixture explicitly synthetic.
+Release MobileMetricWire
+{"status":"PASS","checks":196,"fixtures":5,"scope":"wire fixture and standalone production one-path state; not authenticated host or renderer"}
+verified 125 unique DLL/PDB bindings, 959 copies, 4267 source documents; 3 external libraries

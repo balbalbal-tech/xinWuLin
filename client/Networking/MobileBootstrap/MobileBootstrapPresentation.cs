@@ -42,10 +42,16 @@ public sealed record MobileBootstrapSnapshot
     public bool Entered { get; }
     public MobileHeroPresentation? Hero { get; }
     public IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> Npcs { get; }
+    public bool OwnerHpFixture { get; }
+    public long? CurrentHp { get; }
+    public double CurrentHpRatio => Hero is { MaxHp: > 0 } hero && CurrentHp is { } hp ? Math.Clamp((double)hp / hero.MaxHp, 0, 1) : 0;
     public MobileBootstrapSnapshot(MobileMapPresentation? map, bool entered, MobileHeroPresentation? hero,
-        IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> npcs)
+        IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> npcs, MobileAttributeState? attributes = null)
     {
         Map = map; Entered = entered; Hero = hero;
+        OwnerHpFixture = attributes is { Active: true };
+        CurrentHp = hero is null ? null : attributes is { Active: true } && ReferenceEquals(attributes.Scope.CreationIdentity, hero)
+            ? checked((long)attributes.ReadRaw(3)) : hero.Hp;
         Npcs = new ReadOnlyDictionary<ObjGuid, MobileNpcPresentation>(new Dictionary<ObjGuid, MobileNpcPresentation>(npcs));
     }
     // Each admitted 82 creates a fresh immutable projection instance. Reference

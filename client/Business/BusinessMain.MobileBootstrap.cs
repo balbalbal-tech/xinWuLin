@@ -15,6 +15,7 @@ public partial class BusinessMain
     private bool _worldProfileConfigured, _worldProfileRejected, _mobileExiting, _mobileConnecting;
     private bool _mobileOnePathEnabled;
     private bool _mobileRepeatedEnabled;
+    private bool _mobileOwnerHpFixtureEnabled;
     private MobileRepeatedPathState? _mobileRepeatedNavigationOwner;
     private long _mobileMotionTime;
     private MobileOnePathState? _mobileNavigationOwner;
@@ -65,6 +66,11 @@ public partial class BusinessMain
             _mobileOnePathEnabled = args.Contains("--mobile-one-path-v1", StringComparer.Ordinal);
             if (_mobileOnePathEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-one-path-v1") != 1))
                 throw new InvalidDataException("mobile_one_path_profile_invalid");
+            _mobileOwnerHpFixtureEnabled = args.Contains("--mobile-owner-hp-fixture-v1", StringComparer.Ordinal);
+            if (_mobileOwnerHpFixtureEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 ||
+                _mobileOnePathEnabled || _mobileRepeatedEnabled || args.Count(a => a == "--mobile-owner-hp-fixture-v1") != 1))
+                throw new InvalidDataException("mobile_owner_hp_profile_conflict");
+            if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
                 !int.TryParse(args[ports[0].index + 1], out _port) || _port is < 1 or > 65535))
@@ -83,7 +89,7 @@ public partial class BusinessMain
 
     private void InitializeMobileBootstrap()
     {
-        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled, MobileRepeatedUiEnabled = _mobileRepeatedEnabled }; AddChild(_ui);
+        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled, MobileRepeatedUiEnabled = _mobileRepeatedEnabled, MobileOwnerHpFixtureEnabled = _mobileOwnerHpFixtureEnabled }; AddChild(_ui);
         _adventure = new(); AddChild(_adventure);
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
@@ -92,7 +98,7 @@ public partial class BusinessMain
         _ui.AdventureLeaveRequested += LeaveCharacter;
         _adventure.MobileGeometryLoaded += MobileGeometryLoaded;
         _adventure.Changed += MobilePresentationChanged;
-        _ui.ShowBusinessLogin(_mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
+        _ui.ShowBusinessLogin(_mobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度" : _mobileRepeatedEnabled ? "NEW 连续点击有限验证 · 空格停止；预测位置可能偏离服务端" : _mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
     private void MobileRetireConnection()
@@ -113,7 +119,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true);
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled);
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();

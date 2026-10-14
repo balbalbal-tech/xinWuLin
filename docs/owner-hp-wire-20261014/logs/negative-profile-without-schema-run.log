@@ -1,0 +1,12 @@
+PASS raw state written before1003
+PASS independent30B golden preserves creation and raw64
+PASS existing encoder agrees independent golden
+PASS notification failure is explicit
+PASS notification failure preserves write prefix without later write
+PASS raw overlay refuses otherGUID
+PASS retired raw overlay unreadable
+Unhandled exception. System.InvalidOperationException: HP fixture requires actual presentation schema
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String name) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 18
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Reject|1(Action action, String name) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 19
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/owner-hp-wire-candidate/source/tests/MobileAttributeAdmission/Program.cs:line 36
+   at Program.<Main>(String[] args)

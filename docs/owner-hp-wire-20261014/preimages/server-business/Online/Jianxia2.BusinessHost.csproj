@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ModernLua/Jianxia2.BusinessScripts.csproj" /><ProjectReference Include="../../shared/Jianxia2.Shared.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Jianxia2.BusinessHost.Tests" /></ItemGroup>
+  <ItemGroup><Content Include="Adventure/Resources/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="StarterStory/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="CityTour/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="StarterTraining/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="NoviceHunting/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="StarterTown/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server/GS/PassiveAdmission1228/Admission1228.csproj" />
+    <ProjectReference Include="../../server/GS/Lifecycle/GsFoundation.Lifecycle.csproj" />
+    <ProjectReference Include="../../server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj" />
+    <Content Include="CombatSkills/Resources/**/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup><Content Include="OrdinaryCrafting/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="FactionTravel/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><Content Include="CombatTestMap/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /><Content Include="CombatTestItems/Resources/**/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+    <ProjectReference Include="../../server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj" />
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/WalkStep/GsFoundation.WalkStep.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../runtime/MobileMetric/Jianxia2.MobileMetric.csproj" /></ItemGroup>
+</Project>

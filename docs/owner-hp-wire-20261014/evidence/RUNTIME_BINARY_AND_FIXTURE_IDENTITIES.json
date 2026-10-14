@@ -1,0 +1,51 @@
+{
+  "note": "Existing local runtime dependencies used for acceptance. Identities only; no SDK, engine, native library or maps payload distributed. Restore original authorized resources and build native bridge per baseline instructions. Windows requires its own existing DLL, not this Linux .so.",
+  "files": [
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/maps/maps_s.pak",
+      "bytes": 27162910,
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+      "bundled": false
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/libbusiness_lua.so",
+      "bytes": 358336,
+      "sha256": "bc11d3d25ae0ebb02032b9a0c576bb4d2095d5a09b07c7e32cceef6a50d3ae51",
+      "bundled": false
+    },
+    {
+      "path": "/tmp/jianxia-godot-toolchain-20261014/godot-4.6.3-mono/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "bytes": 139471792,
+      "sha256": "cabf9ac16c55f8ca662da62e1f5908d3c35f765e312be62f104097bd8f78b987",
+      "bundled": false
+    },
+    {
+      "path": "tests/MobileBootstrapHost/projection/test-projection.json",
+      "bytes": 555,
+      "sha256": "f9542071fedb02c83500ae44eb44795d0849601dd3c0c9510185eb55103ba8b2",
+      "gitBlobSha1": "221988a21e51696ec658d681597042056db5069c",
+      "bundled": false
+    },
+    {
+      "path": "docs/mobile-bootstrap-godot/godot-static-projection.json",
+      "bytes": 1463,
+      "sha256": "5a3b3c75042a3bd50d4f49266b0c3d86fb93912a43b8fdc6bbd0c0b9fdbd5551",
+      "gitBlobSha1": "900a56d93f6208e24042d7d597a4fbf716669ed1",
+      "bundled": false
+    },
+    {
+      "path": "docs/mobile-movement-protocol-20261014/fixtures/source-fixtures.json",
+      "bytes": 9637,
+      "sha256": "68a5bea8d890612227769f95a36a1070003c89f7fcc8150921f3712eb1b2c5c3",
+      "gitBlobSha1": "62af977ac8353f5774eabeac6f2c45bb02c095d2",
+      "bundled": false
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "gitBlobSha1": "66aceba08f191c3d8a1540faf255c22bf8969b7d",
+      "bundled": false
+    }
+  ]
+}

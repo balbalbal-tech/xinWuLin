@@ -1,0 +1,34 @@
+PASS real checker native34 then mobile85 independent golden
+PASS normal sender negative is not ACK and clears count
+PASS normal sender positive clears count
+PASS sender throw preserves slot cache and pending
+PASS equal first HP causes no sender and reads once
+PASS HP second getter supplies emitted value
+PASS dirty compare second getter may return original cache
+PASS unknown preceding field throws without source slot advance
+PASS unknown later field preserves HP append before slot advance
+PASS unknown raw width never defaults zero
+PASS source negative link exits before missing NPC read
+PASS source missing NPC normal exit leaves checker
+PASS unknown actual NPC pool fails not null fallback
+PASS strict capacity count3 cannot admit HP
+PASS count4 and5 cannot admit HP
+PASS count1 and2 admit HP prefix but refuse unmapped pending
+PASS preceding dirty64 second read consumes three pairs blocks HP
+PASS source self route has fresh owner and captured sender order
+PASS changed second routed link rejects before mobile enqueue
+PASS zero captured sender is never replaced singleton
+PASS high-bit accepted source value fails NEW projection preserves prefix
+PASS common raw32 boundaries use full signed64 mobile bits
+PASS strict projector every truncation
+PASS strict projector trailing bytes
+PASS strict projector wrong provided length
+PASS strict projector wrong opcode and native length
+PASS strict projector wrong NPC identity
+PASS strict projector reversed duplicate and missing pair types
+PASS strict projector checks high type bytes
+PASS strict sender identity and recipient
+PASS source AOI is mandatory unavailable never self substitute
+PASS diagnostic snapshot owns packet and trace copies
+PASS projection does not give Creature or zero GUID Hero schema
+RESULT 33 passed, 0 failed

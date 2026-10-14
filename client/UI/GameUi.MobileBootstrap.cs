@@ -6,9 +6,10 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     private MobileMapPresentation? _mobileHudMap;
+    public bool MobileOwnerHpFixtureEnabled { get; set; }
     public bool MobileRepeatedUiEnabled { get; set; }
     public bool MobileOnePathUiEnabled { get; set; }
-    private string MobileBootstrapScopeNotice => MobileRepeatedUiEnabled ? "NEW 连续点击有限验证：空格停止；无自动纠偏，显示与服务端可能漂移。" : MobileOnePathUiEnabled
+    private string MobileBootstrapScopeNotice => MobileOwnerHpFixtureEnabled ? "HP同步测试数据 / fixture：非真实战斗，不修改保存进度。" : MobileRepeatedUiEnabled ? "NEW 连续点击有限验证：空格停止；无自动纠偏，显示与服务端可能漂移。" : MobileOnePathUiEnabled
         ? "NEW 单路径：每次选角可点击地面移动一次；空格请求停止；战斗未开放。"
         : "NEW 静态联通：行走、战斗、技能和背包未开放。";
 
@@ -46,7 +47,7 @@ public partial class GameUi
         if (snapshot.Entered && snapshot.Hero is { } hero)
         {
             hud.SetText("$playerName", hero.Name); hud.SetText("$HeroLevel", hero.Level.ToString());
-            hud.SetText("$hpLbl", $"{hero.Hp}/{hero.MaxHp}"); hud.SetFill("$myHpSlider/fg", hero.HpRatio);
+            hud.SetText("$hpLbl", $"{snapshot.CurrentHp}/{hero.MaxHp}"); hud.SetFill("$myHpSlider/fg", snapshot.CurrentHpRatio);
             hud.SetText("$lblexp", hero.Experience.ToString());
         }
         else

@@ -1,0 +1,26 @@
+{
+  "status": "PASS scoped Linux PowerShell checks only",
+  "windowsRun": false,
+  "sdkRunByThisWorker": false,
+  "powershellVersion": "7.6.7",
+  "assetSha256": "6896f9e3a6b0a354bf470835a96da76d2f801cd50dcf047ad7c4563bf93bf431",
+  "checks": {
+    "astErrors": 0,
+    "quoteCases": 5,
+    "rejectedArgumentCases": 3,
+    "linuxGuardExit": 1,
+    "linuxGuardCreatedRunDirectory": false,
+    "linuxGuardChildProcesses": 0
+  },
+  "sourcePins": {
+    "source/tests/MobileAttributeAdmission/run-godot.ps1": "e3bd4be8ffdf7d6ef12637826cbdf4943d6cbf569ff57f81d93135731eeaebb3",
+    "source/tests/MobileAttributeAdmission/WINDOWS_ACCEPTANCE.md": "614a84d6a26ba48b37a1c05960b202646c8b9dbaa8a5d5ae337f806435f1f4e3"
+  },
+  "evidencePins": {
+    "windows-launcher-validation/POWERSHELL_PROVENANCE.json": "5fed72430c546620b491ce77d5d8c726d85c654977fe2eebe88af2f532baa272",
+    "windows-launcher-validation/initial-readonly-home-failure.log": "269ed8045d5573321efcc4bdf229faa9878a11ffdaf474fae40d0b897d8a7a93",
+    "windows-launcher-validation/linux-guard.log": "cbe1dbc467bf0b1c8a054ba8fd0b6be2c8a93303b2f704e8050d28eeb4094907",
+    "windows-launcher-validation/validate.ps1": "a464616643f9d72c4d8e0b498fbe1d23339d442c91278359f6a460e9e2228a44",
+    "windows-launcher-validation/validation.log": "12d596196afee8ce44c758e066d15beb1210387b56031385cd2d4f3bcbe9a43e"
+  }
+}
