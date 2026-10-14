@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel>
+    <SourceRoot Condition="'$(SourceRoot)' == ''">../..</SourceRoot>
+    <GameConnectionSource Condition="'$(GameConnectionSource)' == ''">$(SourceRoot)/client/Networking/GameConnection.cs</GameConnectionSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SourceRoot)/shared/Jianxia2.Shared.csproj" />
+    <Compile Include="$(GameConnectionSource)" Link="Production/GameConnection.cs" />
+  </ItemGroup>
+</Project>

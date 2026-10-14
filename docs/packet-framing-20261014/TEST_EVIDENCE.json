@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "utc": "2026-10-14T12:43:16.517466+00:00",
+  "scope": "Receive framing regression only; no production fix claimed; GS not executed",
+  "sdk": "8.0.425",
+  "source_reference": "balbalbal-tech/xinWuLin main 8c19b60f plus final GameConnection 62b8e7d0; supersedes rejected f5106a7a evidence",
+  "inputs_sha256": {
+    "client/Networking/GameConnection.cs": "62b8e7d0e2c608065de94b292644926c5ed22cbfc70e7250ceeaf3777748cc71",
+    "shared/ActiveSkillProtocol.cs": "1f8e6cca994b017b205ab680c27f4802e0680fad399d52a7bf454f5a3dc95a38",
+    "shared/AdventureMovementProtocol.cs": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88",
+    "shared/AdventureProtocol.cs": "27363d09198fa617ba97b0a420cc0182b72741afab9a0be0e978038f57b29460",
+    "shared/BusinessProtocol.cs": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f",
+    "shared/CombatSkillProtocol.cs": "1ee7c2c1afca1c83f03f9af337213e923619f1c0b381c8ee0d4a64e85972a32b",
+    "shared/CombatTestAreaPolicy.cs": "3604fc3e501320b53c99af6146fc75c3a4025d91bd45262fba379202c061f2b0",
+    "shared/CombatTestCombatProtocol.cs": "c3ca91c329266db0869a6a4184e5cd5fafb1bd40628737b91a11bc1ff4d45bd7",
+    "shared/CombatTestItemProtocol.cs": "c5d98b2a98bd13fe4edfa36b3a21e4dbc40a17a3d2860af7ef21057bc02d79e4",
+    "shared/CombatTestProtocol.cs": "2db8010cb106aacacf4c4f14861d5f0aeb21c0b78de06c54bf8affb990cdc8d0",
+    "shared/CombatTestSkillSyncCodec.cs": "ee4401dfa624fe1c5e7ed16a4d70a0b2223aa2d482fed6426d1811a0f040fb1d",
+    "shared/CombatTestSkillSyncProtocol.cs": "02013689ae7bc1ea947ea026e21a2bd30c9e0e64a663a33ad0a8365a685ef2e7",
+    "shared/CombatTestWorldSyncProtocol.cs": "ccfb935b4f28def217c63fbf745dec27e52c0850d722d91d6e772d5f6cb8899e",
+    "shared/FactionTravelProtocol.cs": "1393b2f4033d4efaabc6a1ab482491161f7d7f64cbbc58b3736f1c187ad5cf94",
+    "shared/FrameCodec.cs": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc",
+    "shared/LegacyCodec.cs": "54b61d74e19fdf7f2ac03544e78c786d53facebbe4c675f1907af235febf4e17",
+    "shared/NativeCombatProtocol.cs": "fba57ccec4335282879eac08424dc1743354b6a18caae859d58be93a9999b1b4",
+    "shared/NavigationMesh.cs": "8506abeb6502efbcabdcded26d31907b8ec48b9d44234a4ef27bf0d417a7b576",
+    "shared/NavigationSemantics.cs": "cdedde3cbd4bdfee3d1a298dd464709fa0c68e3e978ae8fc9507e37fc1cf240a",
+    "shared/NoviceHuntingProtocol.cs": "c085bf73cc4df5fbcbacc1e835052d9f8e22743e254961464882c77f5a6ff82c",
+    "shared/OrdinaryCombatProtocol.cs": "1a882cd304968e71c5c9caa56110ac8db273f284e7c94014866db8db2ce38c04",
+    "shared/OrdinaryCraftingProtocol.cs": "d774a49122768ac231373f2fe9d02fc3e39a488f7080639452fbb36352e1c10a",
+    "shared/OrdinaryGrowthProtocol.cs": "fc0299ab4b9f60af0a66fa1fe0999ceeb75c3bf9f4d47e649b29e326416a5071",
+    "shared/OrdinaryStorageNpcIdentity.cs": "ef578c1b44456dc618e87ab8d937575d380fcf083381244cf46a4389f9200e2b",
+    "shared/OrdinaryStorageProtocol.cs": "96cec8cb047ab11e4098ba595113911c1e51632982832c14c1dc94879fa66ba0",
+    "shared/OriginalFragmentReceiver.cs": "5a16ccabd4656b1b6d70c9227b4f759e48a4f8425a3db08bfb1d28d2164940c9",
+    "shared/PasswordCredentials.cs": "3dd3f5a7da7eb92580ff7554413e74ae8572e406d7850c3e8ca8490f8dd25f0f",
+    "shared/PathMovementCodec.cs": "64dfa383387f355e9e55729ec4947f4186d662467112205ff30d03e74de54ddb",
+    "shared/PathMovementProtocol.cs": "e52ba9956427f4b624f2744029fbba6ae72b0a8f1c84ba8ab3612f245b723636",
+    "shared/PathMovementSessionFence.cs": "7893fd4b23d31e9443a2a7a13280599512401fa7593d18e0f5d21a60afac59dc",
+    "shared/PlayerGrowthProtocol.cs": "4a0e6c7e0b60c3834ff75d7fdc6b1ec56c3627d002341ef495e16c48d414d19d",
+    "shared/ProgressionProtocol.cs": "27090aee9154ea538c403248fe008d8b54d087dad16327b8b68fde7caad78d61",
+    "shared/Protocol.cs": "4de4d893a4aa60eb64743ec86cc8393f02a4fbfc92f648abf547bfb4f24ee33f",
+    "shared/Quest283Protocol.cs": "c13a9ca3c96d0d5df3dd46b67932511f49bdd6cc9b8b42748e911724678d2078",
+    "shared/Quest283StoryBridge.cs": "d0f7d5bb641078a595f7017659b834b1fb76e80796a5d529d81b2033abf46b4a",
+    "shared/RuntimeConfigurationProtocol.cs": "e52e4af6e59f65f1cc601cf78afee01371ea177957b80764f39eb1f095771a1e",
+    "shared/SocialProtocol.cs": "9a68f5f06db6f2d1f604c8f824fbf47dbc7117a9fc3c55b007085662dcd34595",
+    "shared/StarterStoryProtocol.cs": "f5e0e8e650719157eefb270c2f6ebb8e561ad97f1dec5d3e047ad8485cf86de9",
+    "shared/StarterTrainingProtocol.cs": "f25ebdff5116f81de8552b370deef2dfc9dc0b1355d872546ed447a15167ef66",
+    "shared/TaskJournalProtocol.cs": "77e4ba9dc7fd64d3bdce6d126fbdba2c58ea30485c72e8dee69041d549123cd4",
+    "shared/TrainingProtocol.cs": "00ae4705894b9e5328f6a36d10d8fbc3f6ac663cb68a5ce109bfd42958f79253",
+    "shared/WantedCombatProtocol.cs": "73d341f966c6f108298ba1652afeecf7f7b0eea9a9cb84f7c12c25cf0fa820f5",
+    "shared/WantedLifecycleProtocol.cs": "3b48c6be75fa4142f8a46169c6bc91ecf6f02e803ce15d9bafbe01af50f93c90",
+    "shared/WantedProtocol.cs": "b1462fb96676f5d7ef9424e63437059260ded8817c249b7743a189eaa3600496",
+    "shared/WantedRecoveryProtocol.cs": "2cede88fd5b37d48c126cae5c9b9d2eb4bf1e57a2168882be4043eccadd0a664",
+    "shared/WantedTurnInProtocol.cs": "16c29d1468d21efacaca98f3c473e1ebfc9f3ce2375e0271a47f060e8b391c4f",
+    "shared/WantedWarrantProtocol.cs": "1aeae0409ae06c2c01c98cdf3a014e45365abce72b01721760bb4ef2b90fc4df",
+    "shared/Jianxia2.Shared.csproj": "e78bb6a67e45904dda9f9b81eab7e6bb8a542cd8e155642af63d71a1555abf24"
+  },
+  "tests_sha256": {
+    "tests/PacketFraming/PacketFraming.csproj": "d12d953292f057d918e95b7e7042092deb72d9a965c8856867141462c03a5e32",
+    "tests/PacketFraming/Program.cs": "35a0872935d3f96e79ad589fa0eb05a10c3f984380b40cc46c34481ba2afc172"
+  },
+  "results": {
+    "Debug": {
+      "checks": 649,
+      "passed": true,
+      "warnings": 0,
+      "errors": 0
+    },
+    "Release": {
+      "checks": 649,
+      "passed": true,
+      "warnings": 0,
+      "errors": 0
+    },
+    "Release_repeat": {
+      "runs": 10,
+      "checks_each": 649,
+      "all_passed": true
+    }
+  },
+  "coverage": [
+    "observed reads of each of 22 incomplete prefixes over real TCP",
+    "three coalesced frames in order plus clean EOF",
+    "zero/max payload and oversize encode",
+    "declared lengths 0..3 rejected",
+    "EOF at offsets 0..12",
+    "5 partial offsets x 2 reconnect causes with old queue clearing",
+    "512 packet queue cap and FIFO under coalesced pressure"
+  ],
+  "limitations": [
+    "No original application fragmentation/reassembly integration claim",
+    "No new retry, resynchronization, timeout or business policy",
+    "512 of 649 assertions check accepted queue entries individually"
+  ],
+  "validation_build_arguments": [
+    "build tests/PacketFraming/PacketFraming.csproj -c Debug|Release --artifacts-path <isolated-artifacts> -p:SourceRoot=<production-source> -p:GameConnectionSource=<frozen-candidate> --configfile <offline-NuGet.Config> -m:1 -nr:false"
+  ],
+  "logs": {
+    "build-debug.log": "d3df7efa71ffb734a9376c20729aeb33c6526604733aa5b03b3d5286a321d06f",
+    "build-release.log": "5213e6c4704c3900eab0c37252fc83d34a74425b68ea8051ba76cfd298e63dd3",
+    "sdk-shutdown.log": "2881c04b9155892ee7347d20ec6d04062cd809122cb6407ac9124f1d28532a64",
+    "test-debug.log": "98aac0b2317b603cbb0ba91953daa345675f35e29e862adadd458eaf329e024a",
+    "test-release-repeat10.log": "7117a38b6d3d6db464d32c3cbdd584bdbead3b54f94825ed56a6ab8807a6757b",
+    "test-release.log": "98aac0b2317b603cbb0ba91953daa345675f35e29e862adadd458eaf329e024a"
+  },
+  "direct_input_paths": {
+    "client/Networking/GameConnection.cs": "/workspace/scratch/82170c2f696a/transport-lifecycle-candidate/overlay/client/Networking/GameConnection.cs",
+    "shared": "/workspace/scratch/82170c2f696a/repeated-profile-validation/source/shared",
+    "test_project": "/workspace/scratch/82170c2f696a/packet-framing-candidate/overlay/tests/PacketFraming/PacketFraming.csproj",
+    "test_program": "/workspace/scratch/82170c2f696a/packet-framing-candidate/overlay/tests/PacketFraming/Program.cs"
+  },
+  "actual_build_commands": [
+    "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet build packet-framing-candidate/overlay/tests/PacketFraming/PacketFraming.csproj -c Debug --artifacts-path /workspace/scratch/82170c2f696a/packet-framing-candidate/artifacts-final -p:SourceRoot=/workspace/scratch/82170c2f696a/repeated-profile-validation/source -p:GameConnectionSource=/workspace/scratch/82170c2f696a/transport-lifecycle-candidate/overlay/client/Networking/GameConnection.cs --configfile /workspace/scratch/82170c2f696a/repeated-profile-validation/source/NuGet.Config -m:1 -nr:false",
+    "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet build packet-framing-candidate/overlay/tests/PacketFraming/PacketFraming.csproj -c Release --artifacts-path /workspace/scratch/82170c2f696a/packet-framing-candidate/artifacts-final -p:SourceRoot=/workspace/scratch/82170c2f696a/repeated-profile-validation/source -p:GameConnectionSource=/workspace/scratch/82170c2f696a/transport-lifecycle-candidate/overlay/client/Networking/GameConnection.cs --configfile /workspace/scratch/82170c2f696a/repeated-profile-validation/source/NuGet.Config -m:1 -nr:false"
+  ],
+  "actual_run_commands": [
+    "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet packet-framing-candidate/artifacts-final/bin/PacketFraming/debug/PacketFraming.dll",
+    "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet packet-framing-candidate/artifacts-final/bin/PacketFraming/release/PacketFraming.dll"
+  ],
+  "commands_working_directory": "/workspace/scratch/82170c2f696a",
+  "environment_script": "/workspace/scratch/82170c2f696a/packet-framing-candidate/env.sh",
+  "environment_script_sha256": "5cce3d837b9fdebdd3212daa5d744206396e79309c9ad12a707fd3215b3d1277",
+  "nuget_config_sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+  "dll_sha256": {
+    "bin/Jianxia2.Shared/debug/Jianxia2.Shared.dll": "4f17feac7381c919ec698a0eeea09a435a2c6984cd9684c43879a50814c90223",
+    "bin/Jianxia2.Shared/release/Jianxia2.Shared.dll": "447e2ff8f36f2acc6933831037bc9be0064d41c01e55aa14a7e88036213a21c2",
+    "bin/PacketFraming/debug/Jianxia2.Shared.dll": "4f17feac7381c919ec698a0eeea09a435a2c6984cd9684c43879a50814c90223",
+    "bin/PacketFraming/debug/PacketFraming.dll": "949d6345c5078b9678bfb341d454f351bfb6a407d1591d939135992786be22fb",
+    "bin/PacketFraming/release/Jianxia2.Shared.dll": "447e2ff8f36f2acc6933831037bc9be0064d41c01e55aa14a7e88036213a21c2",
+    "bin/PacketFraming/release/PacketFraming.dll": "e58f96246350813d1476da47d33b471dd44f459b54b1ededbba339712323c2a1"
+  },
+  "independent_review": {
+    "production_sha256": "62b8e7d0e2c608065de94b292644926c5ed22cbfc70e7250ceeaf3777748cc71",
+    "release_blockers": [],
+    "previous_blocker": "Rejected f5106a7a released the send semaphore before closing a partially failed stream, allowing a queued writer to proceed.",
+    "resolution": "JSON, binary and path sends now track writerHeld and close their captured generation in catch while holding the writer semaphore; final release occurs in finally only after closure. WaitAsync cancellation before acquisition cannot release a permit. Scope cancellation alone still cannot truncate a healthy started binary frame.",
+    "scope": "Read-only diff review plus actual framing Debug/Release runs. QueuedFaultChecks source reviewed; its separate transport runs are owned by the transport worker."
+  }
+}
