@@ -1,0 +1,72 @@
+PASS mandatory references, no permissive defaults
+PASS manager getter returns static object address with one GOT read
+PASS manager getter does not dereference or require object bytes
+PASS manager getter returns observed zero rather than adding guard
+PASS manager getter samples mutable GOT on every separate call
+PASS missing manager GOT fails without synthesized null
+PASS raw subtraction 00000009-00000009 preserves low32
+PASS raw subtraction 00000000-00000001 preserves low32
+PASS raw subtraction 80000000-00000001 preserves low32
+PASS raw subtraction 00000000-80000000 preserves low32
+PASS raw subtraction ffffffff-00000000 preserves low32
+PASS raw subtraction 00000064-00000007 preserves low32
+PASS scalar global identity and counter are captured once before prior read
+PASS scalar prior read mutation does not cause resampling
+PASS scalar uses original Player and ignores task owner
+PASS scalar reached failure prevents store at r64:1e8e4c8
+PASS scalar reached failure prevents store at r32:600024
+PASS scalar reached failure prevents store at r32:100300
+PASS scalar reached failure prevents store at w32:18717c:0000005d
+PASS K1 zero reads only manager once
+FAIL K1 negative nonzero permits fresh valid K2: expected 8, got 7
+FAIL invalid signed K2 -1 uses real getter zero without task reads: expected r32:500000|r32:500000, got r32:500000|r32:1068fc|r32:500000
+FAIL invalid signed K2 -2147483648 uses real getter zero without task reads: expected r32:500000|r32:500000, got r32:500000|r32:1068fc|r32:500000
+FAIL invalid signed K2 65536 uses real getter zero without task reads: expected r32:500000|r32:500000, got r32:500000|r32:1068fc|r32:500000
+FAIL invalid signed K2 2147483647 uses real getter zero without task reads: expected r32:500000|r32:500000, got r32:500000|r32:1068fc|r32:500000
+FAIL K2 zero is valid task0, not another manager guard: expected 13, got 7
+FAIL getter value zero stops before K3: expected r32:500000|r32:500000|r32:106900, got r32:500000|r32:1068fc|r32:500000|r32:106900|config|r32:900010|w32:106900:00000008|r64:147100|r64:147100
+FAIL three independent keys use K2 source and K3 destination exact trace: expected 7, got 101
+FAIL live key mutation across reads needs no preloaded key tape: expected 18, got 7
+PASS getter callback changes K3 and source slot after capture
+FAIL manager argument remains saved across unrelated GOT mutation: expected 8, got 7
+FAIL K3 zero is valid destination despite K1 nonzero: expected 8, got 91
+FAIL invalid signed K3 -1 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:1068fc|r32:500000|r32:106900|config|r32:900010|w32:106900:00000008|r64:147100|r64:147100
+FAIL invalid signed K3 -2147483648 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:1068fc|r32:500000|r32:106900|config|r32:900010|w32:106900:00000008|r64:147100|r64:147100
+FAIL invalid signed K3 65536 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:1068fc|r32:500000|r32:106900|config|r32:900010|w32:106900:00000008|r64:147100|r64:147100
+FAIL invalid signed K3 2147483647 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:1068fc|r32:500000|r32:106900|config|r32:900010|w32:106900:00000008|r64:147100|r64:147100
+FAIL nonzero V -1 increments wrapping to 0: expected 0, got 7
+FAIL nonzero V -2 increments wrapping to -1: expected -1, got 7
+FAIL nonzero V 2147483647 increments wrapping to -2147483648: expected -2147483648, got 7
+FAIL nonzero V -2147483648 increments wrapping to -2147483647: expected -2147483647, got 7
+FAIL nonzero V 1 increments wrapping to 2: expected 2, got 7
+FAIL key65535 boundary is valid for both genuine helpers: expected 22, got 8
+FAIL access0 mismatch uses genuine diagnostics, no store and normal caller continuation: expected 0, got 1
+FAIL access mismatch second configuration observation stays fresh: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
+FAIL needSync0 still stores equal destination and invokes eligible mission: expected (12582928, 131073, 3, 8, 8), got (12582928, 131073, 2, 8, 7)
+FAIL mission sees K3 old value rather than captured K2 old value: expected (12582928, 131073, 3, 8, 91), got (12582928, 131073, 2, 8, 7)
+PASS needSync0 still performs late owner and signed link eligibility loads
+FAIL saved input P determines both task members despite owner substitution: expected 8, got 7
+FAIL config callback cannot replace captured K3 or requested value: expected 8, got 200
+FAIL mission mutation stays committed and later slots observe new owner: expected 123, got 8
+FAIL mission exception keeps store and callback prefix, no retry: expected 3, got 2
+PASS wrapper reached failure preserves prefix at getter
+FAIL wrapper reached failure preserves prefix at K3: expected TestFault
+FAIL wrapper reached failure preserves prefix at old: expected TestFault
+PASS wrapper reached failure preserves prefix at config
+FAIL wrapper reached failure preserves prefix at access: expected TestFault
+FAIL wrapper reached failure preserves prefix at write: expected TestFault
+FAIL wrapper reached failure preserves prefix at owner: expected 8, got 7
+PASS K1 read failure does not run helpers
+FAIL K2 read failure does not form a task read: expected r32:500000|r32:500000, got r32:500000|r32:106900|r32:500000
+FAIL mismatch diagnostic exception does not fabricate normal return or rollback log: expected TestFault
+FAIL mismatch log callback failure preserves its external mutation before diagnostic: expected TestFault
+FAIL missing mission provider state fails after raw store: expected 8, got 7
+FAIL late link read failure remains reached with needSync0: expected 8, got 7
+FAIL actual getter and setter share one strict backing store: expected 102, got 8
+PASS missing task slot is unavailable, not getter zero
+FAIL NEW checked task-address formation occurs after K2: expected r32:500000|r32:500000, got r32:500000
+PASS K1 zero does not prevalidate unreached Player address
+PASS caller queue-prefix mutation is sampled when leaves are subsequently invoked
+PASS caller conditional-prefix mutation precedes scalar sampling
+PASS normal setter rejection does not block a caller-composed later scalar
+RESULT 30 passed, 41 failed

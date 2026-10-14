@@ -1,0 +1,72 @@
+PASS mandatory references, no permissive defaults
+PASS manager getter returns static object address with one GOT read
+PASS manager getter does not dereference or require object bytes
+PASS manager getter returns observed zero rather than adding guard
+PASS manager getter samples mutable GOT on every separate call
+PASS missing manager GOT fails without synthesized null
+PASS raw subtraction 00000009-00000009 preserves low32
+PASS raw subtraction 00000000-00000001 preserves low32
+PASS raw subtraction 80000000-00000001 preserves low32
+PASS raw subtraction 00000000-80000000 preserves low32
+PASS raw subtraction ffffffff-00000000 preserves low32
+PASS raw subtraction 00000064-00000007 preserves low32
+PASS scalar global identity and counter are captured once before prior read
+PASS scalar prior read mutation does not cause resampling
+PASS scalar uses original Player and ignores task owner
+PASS scalar reached failure prevents store at r64:1e8e4c8
+PASS scalar reached failure prevents store at r32:600024
+PASS scalar reached failure prevents store at r32:100300
+PASS scalar reached failure prevents store at w32:18717c:0000005d
+PASS K1 zero reads only manager once
+FAIL K1 negative nonzero permits fresh valid K2: Unavailable live byte 6904
+PASS invalid signed K2 -1 uses real getter zero without task reads
+PASS invalid signed K2 -2147483648 uses real getter zero without task reads
+PASS invalid signed K2 65536 uses real getter zero without task reads
+PASS invalid signed K2 2147483647 uses real getter zero without task reads
+FAIL K2 zero is valid task0, not another manager guard: Unavailable live byte 6904
+PASS getter value zero stops before K3
+FAIL three independent keys use K2 source and K3 destination exact trace: Unavailable live byte 6904
+FAIL live key mutation across reads needs no preloaded key tape: Unavailable live byte 6904
+FAIL getter callback changes K3 and source slot after capture: Unavailable live byte 6904
+FAIL manager argument remains saved across unrelated GOT mutation: Unavailable live byte 6904
+FAIL K3 zero is valid destination despite K1 nonzero: Unavailable live byte 68f8
+FAIL invalid signed K3 -1 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:500000|r32:106900|r32:500000|r64:147100
+FAIL invalid signed K3 -2147483648 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:500000|r32:106900|r32:500000|r64:147100
+FAIL invalid signed K3 65536 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:500000|r32:106900|r32:500000|r64:147100
+FAIL invalid signed K3 2147483647 uses real setter rejection without config: expected r32:500000|r32:500000|r32:106900|r32:500000, got r32:500000|r32:500000|r32:106900|r32:500000|r64:147100
+FAIL nonzero V -1 increments wrapping to 0: Unavailable live byte 6904
+FAIL nonzero V -2 increments wrapping to -1: Unavailable live byte 6904
+FAIL nonzero V 2147483647 increments wrapping to -2147483648: Unavailable live byte 6904
+FAIL nonzero V -2147483648 increments wrapping to -2147483647: Unavailable live byte 6904
+FAIL nonzero V 1 increments wrapping to 2: Unavailable live byte 6904
+FAIL key65535 boundary is valid for both genuine helpers: Unavailable live byte 468f4
+FAIL access0 mismatch uses genuine diagnostics, no store and normal caller continuation: Unavailable live byte 6904
+FAIL access mismatch second configuration observation stays fresh: Unavailable live byte 6904
+FAIL needSync0 still stores equal destination and invokes eligible mission: Unavailable live byte 306904
+FAIL mission sees K3 old value rather than captured K2 old value: Unavailable live byte 306904
+FAIL needSync0 still performs late owner and signed link eligibility loads: Unavailable live byte 306904
+FAIL saved input P determines both task members despite owner substitution: Unavailable live byte 247100
+FAIL config callback cannot replace captured K3 or requested value: Unavailable live byte 6904
+FAIL mission mutation stays committed and later slots observe new owner: Unavailable live byte 306904
+FAIL mission exception keeps store and callback prefix, no retry: Unavailable live byte 306904
+PASS wrapper reached failure preserves prefix at getter
+PASS wrapper reached failure preserves prefix at K3
+FAIL wrapper reached failure preserves prefix at old: Unavailable live byte 6904
+FAIL wrapper reached failure preserves prefix at config: Unavailable live byte 6904
+FAIL wrapper reached failure preserves prefix at access: Unavailable live byte 6904
+FAIL wrapper reached failure preserves prefix at write: Unavailable live byte 6904
+FAIL wrapper reached failure preserves prefix at owner: expected 8, got 7
+PASS K1 read failure does not run helpers
+PASS K2 read failure does not form a task read
+FAIL mismatch diagnostic exception does not fabricate normal return or rollback log: Unavailable live byte 6904
+FAIL mismatch log callback failure preserves its external mutation before diagnostic: Unavailable live byte 6904
+FAIL missing mission provider state fails after raw store: expected 8, got 7
+FAIL late link read failure remains reached with needSync0: expected 8, got 7
+FAIL actual getter and setter share one strict backing store: Unavailable live byte 6900
+PASS missing task slot is unavailable, not getter zero
+PASS NEW checked task-address formation occurs after K2
+PASS K1 zero does not prevalidate unreached Player address
+FAIL caller queue-prefix mutation is sampled when leaves are subsequently invoked: Unavailable live byte 6904
+PASS caller conditional-prefix mutation precedes scalar sampling
+FAIL normal setter rejection does not block a caller-composed later scalar: Unavailable live byte 6904
+RESULT 33 passed, 38 failed

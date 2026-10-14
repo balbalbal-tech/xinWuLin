@@ -1,0 +1,150 @@
+{
+  "mode": "static-only; no GS execution, SDK, Git writes or Host changes",
+  "elfPath": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "fixedMain": "48b0558e107ff5dc37b63e76cad5bd821e56f7ce",
+  "asmRanges": [
+    {
+      "path": "source/4e22ae.asm",
+      "start": "0x4e22ae",
+      "endExclusive": "0x4e22e0",
+      "contiguousInstructionBytes": 50,
+      "decodedBytesSha256": "ae188ee799dc5a36a02a7b8049afccc04a5275f144544ee0de4ccae50645a740"
+    },
+    {
+      "path": "source/4ba3c7.asm",
+      "start": "0x4ba3c7",
+      "endExclusive": "0x4ba3d4",
+      "contiguousInstructionBytes": 13,
+      "decodedBytesSha256": "38dff005ef62c8d1a947fd270df6602aaadb09f6dbcec1cb329f864d979a938c"
+    },
+    {
+      "path": "source/9e6a6a.asm",
+      "start": "0x9e6a6a",
+      "endExclusive": "0x9e6adc",
+      "contiguousInstructionBytes": 114,
+      "decodedBytesSha256": "014765824447d26b811e58d298fd480179ecb7d2ec4777e509bf96c2bf20d2c2"
+    },
+    {
+      "path": "source/7e61e2.asm",
+      "start": "0x7e61e2",
+      "endExclusive": "0x7e6212",
+      "contiguousInstructionBytes": 48,
+      "decodedBytesSha256": "e3d8be4ca617b92812d4600c70c2c7a5081789333472f12540272b0bf4b230a3"
+    },
+    {
+      "path": "source/work_a_callsite.asm",
+      "start": "0x4dc2f0",
+      "endExclusive": "0x4dc31f",
+      "contiguousInstructionBytes": 47,
+      "decodedBytesSha256": "8b1730f68ee70dde35c4d8551f73933e3c2223a036611df177eb79789049d965"
+    },
+    {
+      "path": "source/work_b_callsite.asm",
+      "start": "0x4dc368",
+      "endExclusive": "0x4dc3aa",
+      "contiguousInstructionBytes": 66,
+      "decodedBytesSha256": "038acc75c26595bd9ce61fce59229b929f5448490bde3fed09d732298a48d592"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-prechecker-prefix-study/REPORT.md",
+      "sha256": "b0132f70b1c3acba2be1655cbe44169e3334a5222d3c3b94c2e42b6b34cc1e01"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-prechecker-prefix-study/PINS.json",
+      "sha256": "c4832eaa953358ad5a3e3406126f5bc44f7f9edb16aeb9ac0fb8ff674e02905d"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-task-setter-study/REPORT.md",
+      "sha256": "55c5c1da83bf3800c152727b6efaf7726d151b1e1cfdcc5ec343177a00933762"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-task-setter-precision-addendum/ADDENDUM.md",
+      "sha256": "c00f54bdea7384a4dc43760cf77cff426407ac40c66c4f686706a2c52fbac0e8"
+    }
+  ],
+  "files": [
+    {
+      "path": "ASM_RANGES.json",
+      "bytes": 1402,
+      "sha256": "92f2399a6a215401299eef8e1371c15cfc5440427c923b1f390785cc398d2180"
+    },
+    {
+      "path": "MAIN_GS_MODULES.json",
+      "bytes": 13718,
+      "sha256": "b89fa7c1faa1193329dfe6a7ef71b14d91f6c63e8c3a02381d8bfa0a5854a3a5"
+    },
+    {
+      "path": "MAIN_REUSE.json",
+      "bytes": 2122,
+      "sha256": "3b3b9aba896b3905d64bbe83aeb4cc894dca45998c92f901767cfb54eda4d936"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 11463,
+      "sha256": "873b1671800defbf5671f12aef64cc76b35cbdb32a1dc153c293a133342d2259"
+    },
+    {
+      "path": "extract_static.py",
+      "bytes": 1890,
+      "sha256": "d3ca7538495c2cfe79327ce7baf0bdaa3374d71acfcfa2fba1973591c317e246"
+    },
+    {
+      "path": "main/ClockReference/Recovered_LegacyClockReference.cs",
+      "bytes": 9992,
+      "sha256": "626b649f17ef311d19be43c3fdbfa349f9c1fe6fdef630d96ebb6fc37c0a39f8"
+    },
+    {
+      "path": "main/PlayerLifetime/New_PlayerLifetime.cs",
+      "bytes": 7423,
+      "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9"
+    },
+    {
+      "path": "main/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36"
+    },
+    {
+      "path": "main/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+      "bytes": 7413,
+      "sha256": "9bd7e93405d6007ad5db098b73c89e3a6ffdd1431c711b3f557c9fe7a6b273a4"
+    },
+    {
+      "path": "source/4ba3c7.asm",
+      "bytes": 471,
+      "sha256": "6137f9e5e08bb2e7c5fe7b53474cab1c006b22d1d31897bac1e29c2399111d62"
+    },
+    {
+      "path": "source/4e22ae.asm",
+      "bytes": 1097,
+      "sha256": "c13209b448c1c90b6efc0845517755ceb0b47c07b654819231024c2d81ac16e2"
+    },
+    {
+      "path": "source/7e61e2.asm",
+      "bytes": 1195,
+      "sha256": "07e7da28094417cd1f473167feef013cbc4993737b9c0c2427f226d38d9a3099"
+    },
+    {
+      "path": "source/9e6a6a.asm",
+      "bytes": 2186,
+      "sha256": "f8a66ecd01b012a60356abedb9d78dfc2c5fcc08b4c15dd7b3e565cad9345c7e"
+    },
+    {
+      "path": "source/GOT_SYMBOLS.txt",
+      "bytes": 359,
+      "sha256": "51e219602fb9c2d1127739ff13db95cb1e17b7ad58f6295aefbfc3e9b149df18"
+    },
+    {
+      "path": "source/work_a_callsite.asm",
+      "bytes": 949,
+      "sha256": "c4eb8d6865c8768ad7e92b42768dfb0637e17ab5be30203ef3e266cc46e72dd1"
+    },
+    {
+      "path": "source/work_b_callsite.asm",
+      "bytes": 1282,
+      "sha256": "71b5da39fe3123c09a9cf30d0f9797731d14e4937f937fa72868e5a4db5afaf9"
+    }
+  ]
+}
