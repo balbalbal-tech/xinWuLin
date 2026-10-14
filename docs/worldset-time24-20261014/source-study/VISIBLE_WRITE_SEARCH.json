@@ -1,0 +1,380 @@
+{
+  "sourceAssembly": "/tmp/jianxia-gs-owner-correction-study-20261014/full-static.asm",
+  "sourceAssemblySha256": "651204a48a3b2f0e75c2311696d5baee3094170c937bcb21c072536967aedb31",
+  "physicalLines": 3973834,
+  "gotCommentReferences": 4952,
+  "method": "text lexical candidate scan. Offset24 writes with global GOT mention in previous25 physical lines; nearby20..27 writes/address formation in previous18 lines; exact GOT->mov rdi,rax->call sequence; exact absolute RIP comments1f67ec0..7; named direct call targets. No transitive alias analysis.",
+  "exact24Candidates": [
+    {
+      "line": "6e827d:\t89 50 24             \tmov    DWORD PTR [rax+0x24],edx",
+      "context": [
+        "  6e8210:\te8 b3 38 d6 ff       \tcall   44bac8 <_ZNSt14basic_ofstreamIcSt11char_traitsIcEED1Ev@plt>\n",
+        "  6e8215:\t48 8b 05 ac 62 7a 01 \tmov    rax,QWORD PTR [rip+0x17a62ac]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  6e821c:\t8b 50 1c             \tmov    edx,DWORD PTR [rax+0x1c]\n",
+        "  6e821f:\t8b 45 cc             \tmov    eax,DWORD PTR [rbp-0x34]\n",
+        "  6e8222:\t69 c0 38 04 00 00    \timul   eax,eax,0x438\n",
+        "  6e8228:\t01 c2                \tadd    edx,eax\n",
+        "  6e822a:\t48 8b 85 78 fd ff ff \tmov    rax,QWORD PTR [rbp-0x288]\n",
+        "  6e8231:\t89 90 0c 2d 00 00    \tmov    DWORD PTR [rax+0x2d0c],edx\n",
+        "  6e8237:\t48 8b 05 aa 36 7a 01 \tmov    rax,QWORD PTR [rip+0x17a36aa]        # 1e8b8e8 <g_GlobalMissionArray@@Base-0x904678>\n",
+        "  6e823e:\t48 89 c7             \tmov    rdi,rax\n",
+        "  6e8241:\te8 d8 68 00 00       \tcall   6eeb1e <_ZN12KSubWorldSetD1Ev@@Base+0x7e08>\n",
+        "  6e8246:\te8 8d 2b d6 ff       \tcall   44add8 <clock@plt>\n",
+        "  6e824b:\t2b 45 b4             \tsub    eax,DWORD PTR [rbp-0x4c]\n",
+        "  6e824e:\t89 45 88             \tmov    DWORD PTR [rbp-0x78],eax\n",
+        "  6e8251:\t48 8b 05 70 62 7a 01 \tmov    rax,QWORD PTR [rip+0x17a6270]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  6e8258:\t8b 40 1c             \tmov    eax,DWORD PTR [rax+0x1c]\n",
+        "  6e825b:\t83 e0 0f             \tand    eax,0xf\n",
+        "  6e825e:\t85 c0                \ttest   eax,eax\n",
+        "  6e8260:\t75 63                \tjne    6e82c5 <_ZN12KSubWorldSetD1Ev@@Base+0x15af>\n",
+        "  6e8262:\tbf 00 00 00 00       \tmov    edi,0x0\n",
+        "  6e8267:\te8 6c 37 d6 ff       \tcall   44b9d8 <time@plt>\n",
+        "  6e826c:\t48 89 45 a8          \tmov    QWORD PTR [rbp-0x58],rax\n",
+        "  6e8270:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n",
+        "  6e8274:\t89 c2                \tmov    edx,eax\n",
+        "  6e8276:\t48 8b 05 4b 62 7a 01 \tmov    rax,QWORD PTR [rip+0x17a624b]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  6e827d:\t89 50 24             \tmov    DWORD PTR [rax+0x24],edx\n"
+      ]
+    },
+    {
+      "line": "70f50e:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax",
+      "context": [
+        "  70f4a7:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n",
+        "  70f4ab:\tc7 40 24 00 00 00 00 \tmov    DWORD PTR [rax+0x24],0x0\n",
+        "  70f4b2:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n",
+        "  70f4b6:\t8b 55 40             \tmov    edx,DWORD PTR [rbp+0x40]\n",
+        "  70f4b9:\t89 50 38             \tmov    DWORD PTR [rax+0x38],edx\n",
+        "  70f4bc:\t48 c7 45 e0 00 00 00 \tmov    QWORD PTR [rbp-0x20],0x0\n",
+        "  70f4c3:\t00 \n",
+        "  70f4c4:\t83 7d 30 00          \tcmp    DWORD PTR [rbp+0x30],0x0\n",
+        "  70f4c8:\t0f 8e 96 00 00 00    \tjle    70f564 <_ZN8KBuySellD1Ev@@Base+0x1321a>\n",
+        "  70f4ce:\t48 8b 05 f3 ef 77 01 \tmov    rax,QWORD PTR [rip+0x177eff3]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  70f4d5:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n",
+        "  70f4dc:\t8b 55 30             \tmov    edx,DWORD PTR [rbp+0x30]\n",
+        "  70f4df:\t89 d6                \tmov    esi,edx\n",
+        "  70f4e1:\t48 89 c7             \tmov    rdi,rax\n",
+        "  70f4e4:\te8 45 bf da ff       \tcall   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>\n",
+        "  70f4e9:\t48 89 45 e0          \tmov    QWORD PTR [rbp-0x20],rax\n",
+        "  70f4ed:\t48 83 7d e0 00       \tcmp    QWORD PTR [rbp-0x20],0x0\n",
+        "  70f4f2:\t74 70                \tje     70f564 <_ZN8KBuySellD1Ev@@Base+0x1321a>\n",
+        "  70f4f4:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n",
+        "  70f4f8:\t8b 55 30             \tmov    edx,DWORD PTR [rbp+0x30]\n",
+        "  70f4fb:\t89 50 28             \tmov    DWORD PTR [rax+0x28],edx\n",
+        "  70f4fe:\t48 8b 45 e0          \tmov    rax,QWORD PTR [rbp-0x20]\n",
+        "  70f502:\t48 89 c7             \tmov    rdi,rax\n",
+        "  70f505:\te8 c0 a9 da ff       \tcall   4b9eca <Decrypt@@Base+0xc6fb>\n",
+        "  70f50a:\t48 8b 55 d8          \tmov    rdx,QWORD PTR [rbp-0x28]\n",
+        "  70f50e:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax\n"
+      ]
+    },
+    {
+      "line": "f3ae52:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax",
+      "context": [
+        "  f3ade3:\t48 89 7d c8          \tmov    QWORD PTR [rbp-0x38],rdi\n",
+        "  f3ade7:\t48 89 75 c0          \tmov    QWORD PTR [rbp-0x40],rsi\n",
+        "  f3adeb:\tc7 45 dc 01 00 00 00 \tmov    DWORD PTR [rbp-0x24],0x1\n",
+        "  f3adf2:\t48 c7 45 e0 00 00 00 \tmov    QWORD PTR [rbp-0x20],0x0\n",
+        "  f3adf9:\t00 \n",
+        "  f3adfa:\t48 c7 45 e8 00 00 00 \tmov    QWORD PTR [rbp-0x18],0x0\n",
+        "  f3ae01:\t00 \n",
+        "  f3ae02:\t48 83 7d c0 00       \tcmp    QWORD PTR [rbp-0x40],0x0\n",
+        "  f3ae07:\t0f 84 7e 01 00 00    \tje     f3af8b <_ZN11KPetLevelUpD1Ev@@Base+0x1e8a5>\n",
+        "  f3ae0d:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n",
+        "  f3ae11:\t48 89 c6             \tmov    rsi,rax\n",
+        "  f3ae14:\t48 8b 05 ad 36 f5 00 \tmov    rax,QWORD PTR [rip+0xf536ad]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  f3ae1b:\t48 8d 78 28          \tlea    rdi,[rax+0x28]\n",
+        "  f3ae1f:\te8 0e 38 59 ff       \tcall   4ce632 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xf5b8>\n",
+        "  f3ae24:\t48 89 45 e8          \tmov    QWORD PTR [rbp-0x18],rax\n",
+        "  f3ae28:\t48 83 7d e8 00       \tcmp    QWORD PTR [rbp-0x18],0x0\n",
+        "  f3ae2d:\t74 4b                \tje     f3ae7a <_ZN11KPetLevelUpD1Ev@@Base+0x1e794>\n",
+        "  f3ae2f:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n",
+        "  f3ae33:\tc6 80 94 00 00 00 01 \tmov    BYTE PTR [rax+0x94],0x1\n",
+        "  f3ae3a:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n",
+        "  f3ae3e:\tc6 40 28 01          \tmov    BYTE PTR [rax+0x28],0x1\n",
+        "  f3ae42:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n",
+        "  f3ae46:\t48 89 c7             \tmov    rdi,rax\n",
+        "  f3ae49:\te8 a6 20 5a ff       \tcall   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>\n",
+        "  f3ae4e:\t48 8b 55 c0          \tmov    rdx,QWORD PTR [rbp-0x40]\n",
+        "  f3ae52:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax\n"
+      ]
+    },
+    {
+      "line": "f3ae7e:\tc7 40 24 00 00 00 00 \tmov    DWORD PTR [rax+0x24],0x0",
+      "context": [
+        "  f3ae14:\t48 8b 05 ad 36 f5 00 \tmov    rax,QWORD PTR [rip+0xf536ad]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  f3ae1b:\t48 8d 78 28          \tlea    rdi,[rax+0x28]\n",
+        "  f3ae1f:\te8 0e 38 59 ff       \tcall   4ce632 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xf5b8>\n",
+        "  f3ae24:\t48 89 45 e8          \tmov    QWORD PTR [rbp-0x18],rax\n",
+        "  f3ae28:\t48 83 7d e8 00       \tcmp    QWORD PTR [rbp-0x18],0x0\n",
+        "  f3ae2d:\t74 4b                \tje     f3ae7a <_ZN11KPetLevelUpD1Ev@@Base+0x1e794>\n",
+        "  f3ae2f:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n",
+        "  f3ae33:\tc6 80 94 00 00 00 01 \tmov    BYTE PTR [rax+0x94],0x1\n",
+        "  f3ae3a:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n",
+        "  f3ae3e:\tc6 40 28 01          \tmov    BYTE PTR [rax+0x28],0x1\n",
+        "  f3ae42:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n",
+        "  f3ae46:\t48 89 c7             \tmov    rdi,rax\n",
+        "  f3ae49:\te8 a6 20 5a ff       \tcall   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>\n",
+        "  f3ae4e:\t48 8b 55 c0          \tmov    rdx,QWORD PTR [rbp-0x40]\n",
+        "  f3ae52:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax\n",
+        "  f3ae55:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n",
+        "  f3ae59:\t48 8b 50 40          \tmov    rdx,QWORD PTR [rax+0x40]\n",
+        "  f3ae5d:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n",
+        "  f3ae61:\t48 89 90 a8 29 09 00 \tmov    QWORD PTR [rax+0x929a8],rdx\n",
+        "  f3ae68:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n",
+        "  f3ae6c:\t48 89 c7             \tmov    rdi,rax\n",
+        "  f3ae6f:\te8 de 85 5a ff       \tcall   4e3452 <_ZN12KNpcTemplateD1Ev@@Base+0xaca8>\n",
+        "  f3ae74:\t48 89 45 e0          \tmov    QWORD PTR [rbp-0x20],rax\n",
+        "  f3ae78:\teb 16                \tjmp    f3ae90 <_ZN11KPetLevelUpD1Ev@@Base+0x1e7aa>\n",
+        "  f3ae7a:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n",
+        "  f3ae7e:\tc7 40 24 00 00 00 00 \tmov    DWORD PTR [rax+0x24],0x0\n"
+      ]
+    }
+  ],
+  "near20To27Candidates": [
+    {
+      "line": "4b052b:\tc7 40 20 00 00 00 00 \tmov    DWORD PTR [rax+0x20],0x0",
+      "context": [
+        "  4b04d1:\tb8 00 00 00 00       \tmov    eax,0x0\n",
+        "  4b04d6:\te8 c1 fd aa 00       \tcall   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>\n",
+        "  4b04db:\t48 8d 3d 5a d7 ea 00 \tlea    rdi,[rip+0xead75a]        # 135dc3c <IID_IUnknown@@Base+0x63c>\n",
+        "  4b04e2:\te8 40 0e 00 00       \tcall   4b1327 <Decrypt@@Base+0x3b58>\n",
+        "  4b04e7:\t48 8d 45 a8          \tlea    rax,[rbp-0x58]\n",
+        "  4b04eb:\t48 89 c7             \tmov    rdi,rax\n",
+        "  4b04ee:\te8 e5 b4 f9 ff       \tcall   44b9d8 <time@plt>\n",
+        "  4b04f3:\t89 c7                \tmov    edi,eax\n",
+        "  4b04f5:\te8 9e bc f9 ff       \tcall   44c198 <srand@plt>\n",
+        "  4b04fa:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n",
+        "  4b04fe:\t89 c7                \tmov    edi,eax\n",
+        "  4b0500:\te8 af 23 ab 00       \tcall   f628b4 <_ZN8KMemListD1Ev@@Base+0x1c72>\n",
+        "  4b0505:\t48 8b 05 bc df 9d 01 \tmov    rax,QWORD PTR [rip+0x19ddfbc]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b050c:\tc7 80 00 ef 12 00 00 \tmov    DWORD PTR [rax+0x12ef00],0x0\n",
+        "  4b0513:\t00 00 00 \n",
+        "  4b0516:\t48 8b 05 ab df 9d 01 \tmov    rax,QWORD PTR [rip+0x19ddfab]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b051d:\tc7 40 1c 00 00 00 00 \tmov    DWORD PTR [rax+0x1c],0x0\n",
+        "  4b0524:\t48 8b 05 9d df 9d 01 \tmov    rax,QWORD PTR [rip+0x19ddf9d]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b052b:\tc7 40 20 00 00 00 00 \tmov    DWORD PTR [rax+0x20],0x0\n"
+      ]
+    },
+    {
+      "line": "4b13c8:\t89 50 20             \tmov    DWORD PTR [rax+0x20],edx",
+      "context": [
+        "  4b137a:\t55                   \tpush   rbp\n",
+        "  4b137b:\t48 89 e5             \tmov    rbp,rsp\n",
+        "  4b137e:\t48 83 ec 10          \tsub    rsp,0x10\n",
+        "  4b1382:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n",
+        "  4b1386:\t89 75 f4             \tmov    DWORD PTR [rbp-0xc],esi\n",
+        "  4b1389:\t48 8b 05 38 d1 9d 01 \tmov    rax,QWORD PTR [rip+0x19dd138]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b1390:\t8b 80 08 ef 12 00    \tmov    eax,DWORD PTR [rax+0x12ef08]\n",
+        "  4b1396:\t3b 45 f4             \tcmp    eax,DWORD PTR [rbp-0xc]\n",
+        "  4b1399:\t74 56                \tje     4b13f1 <Decrypt@@Base+0x3c22>\n",
+        "  4b139b:\tb8 00 00 00 00       \tmov    eax,0x0\n",
+        "  4b13a0:\t83 7d f4 00          \tcmp    DWORD PTR [rbp-0xc],0x0\n",
+        "  4b13a4:\t89 c2                \tmov    edx,eax\n",
+        "  4b13a6:\t0f 49 55 f4          \tcmovns edx,DWORD PTR [rbp-0xc]\n",
+        "  4b13aa:\t48 8b 05 17 d1 9d 01 \tmov    rax,QWORD PTR [rip+0x19dd117]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b13b1:\t89 90 08 ef 12 00    \tmov    DWORD PTR [rax+0x12ef08],edx\n",
+        "  4b13b7:\t48 8b 05 0a d1 9d 01 \tmov    rax,QWORD PTR [rip+0x19dd10a]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b13be:\t8b 50 1c             \tmov    edx,DWORD PTR [rax+0x1c]\n",
+        "  4b13c1:\t48 8b 05 00 d1 9d 01 \tmov    rax,QWORD PTR [rip+0x19dd100]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b13c8:\t89 50 20             \tmov    DWORD PTR [rax+0x20],edx\n"
+      ]
+    },
+    {
+      "line": "67df81:\t89 50 20             \tmov    DWORD PTR [rax+0x20],edx",
+      "context": [
+        "  67df39:\t49 89 c0             \tmov    r8,rax\n",
+        "  67df3c:\t48 89 d1             \tmov    rcx,rdx\n",
+        "  67df3f:\t48 8d 15 91 fd d2 00 \tlea    rdx,[rip+0xd2fd91]        # 13adcd7 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x4a7d7>\n",
+        "  67df46:\tbe 01 00 00 00       \tmov    esi,0x1\n",
+        "  67df4b:\t48 8b 05 16 ea 80 01 \tmov    rax,QWORD PTR [rip+0x180ea16]        # 1e8c968 <g_KickLog@@Base-0xdb338>\n",
+        "  67df52:\t48 89 c7             \tmov    rdi,rax\n",
+        "  67df55:\tb8 00 00 00 00       \tmov    eax,0x0\n",
+        "  67df5a:\te8 f7 17 8e 00       \tcall   f5f756 <_ZN8KLogFileD1Ev@@Base+0x5b6>\n",
+        "  67df5f:\t8b 45 fc             \tmov    eax,DWORD PTR [rbp-0x4]\n",
+        "  67df62:\tc9                   \tleave\n",
+        "  67df63:\tc3                   \tret\n",
+        "  67df64:\t55                   \tpush   rbp\n",
+        "  67df65:\t48 89 e5             \tmov    rbp,rsp\n",
+        "  67df68:\t48 83 ec 10          \tsub    rsp,0x10\n",
+        "  67df6c:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n",
+        "  67df70:\t48 8b 05 51 05 81 01 \tmov    rax,QWORD PTR [rip+0x1810551]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  67df77:\t8b 50 1c             \tmov    edx,DWORD PTR [rax+0x1c]\n",
+        "  67df7a:\t48 8b 05 47 05 81 01 \tmov    rax,QWORD PTR [rip+0x1810547]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  67df81:\t89 50 20             \tmov    DWORD PTR [rax+0x20],edx\n"
+      ]
+    },
+    {
+      "line": "6e827d:\t89 50 24             \tmov    DWORD PTR [rax+0x24],edx",
+      "context": [
+        "  6e8231:\t89 90 0c 2d 00 00    \tmov    DWORD PTR [rax+0x2d0c],edx\n",
+        "  6e8237:\t48 8b 05 aa 36 7a 01 \tmov    rax,QWORD PTR [rip+0x17a36aa]        # 1e8b8e8 <g_GlobalMissionArray@@Base-0x904678>\n",
+        "  6e823e:\t48 89 c7             \tmov    rdi,rax\n",
+        "  6e8241:\te8 d8 68 00 00       \tcall   6eeb1e <_ZN12KSubWorldSetD1Ev@@Base+0x7e08>\n",
+        "  6e8246:\te8 8d 2b d6 ff       \tcall   44add8 <clock@plt>\n",
+        "  6e824b:\t2b 45 b4             \tsub    eax,DWORD PTR [rbp-0x4c]\n",
+        "  6e824e:\t89 45 88             \tmov    DWORD PTR [rbp-0x78],eax\n",
+        "  6e8251:\t48 8b 05 70 62 7a 01 \tmov    rax,QWORD PTR [rip+0x17a6270]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  6e8258:\t8b 40 1c             \tmov    eax,DWORD PTR [rax+0x1c]\n",
+        "  6e825b:\t83 e0 0f             \tand    eax,0xf\n",
+        "  6e825e:\t85 c0                \ttest   eax,eax\n",
+        "  6e8260:\t75 63                \tjne    6e82c5 <_ZN12KSubWorldSetD1Ev@@Base+0x15af>\n",
+        "  6e8262:\tbf 00 00 00 00       \tmov    edi,0x0\n",
+        "  6e8267:\te8 6c 37 d6 ff       \tcall   44b9d8 <time@plt>\n",
+        "  6e826c:\t48 89 45 a8          \tmov    QWORD PTR [rbp-0x58],rax\n",
+        "  6e8270:\t48 8b 45 a8          \tmov    rax,QWORD PTR [rbp-0x58]\n",
+        "  6e8274:\t89 c2                \tmov    edx,eax\n",
+        "  6e8276:\t48 8b 05 4b 62 7a 01 \tmov    rax,QWORD PTR [rip+0x17a624b]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  6e827d:\t89 50 24             \tmov    DWORD PTR [rax+0x24],edx\n"
+      ]
+    },
+    {
+      "line": "70f50e:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax",
+      "context": [
+        "  70f4c4:\t83 7d 30 00          \tcmp    DWORD PTR [rbp+0x30],0x0\n",
+        "  70f4c8:\t0f 8e 96 00 00 00    \tjle    70f564 <_ZN8KBuySellD1Ev@@Base+0x1321a>\n",
+        "  70f4ce:\t48 8b 05 f3 ef 77 01 \tmov    rax,QWORD PTR [rip+0x177eff3]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  70f4d5:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n",
+        "  70f4dc:\t8b 55 30             \tmov    edx,DWORD PTR [rbp+0x30]\n",
+        "  70f4df:\t89 d6                \tmov    esi,edx\n",
+        "  70f4e1:\t48 89 c7             \tmov    rdi,rax\n",
+        "  70f4e4:\te8 45 bf da ff       \tcall   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>\n",
+        "  70f4e9:\t48 89 45 e0          \tmov    QWORD PTR [rbp-0x20],rax\n",
+        "  70f4ed:\t48 83 7d e0 00       \tcmp    QWORD PTR [rbp-0x20],0x0\n",
+        "  70f4f2:\t74 70                \tje     70f564 <_ZN8KBuySellD1Ev@@Base+0x1321a>\n",
+        "  70f4f4:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n",
+        "  70f4f8:\t8b 55 30             \tmov    edx,DWORD PTR [rbp+0x30]\n",
+        "  70f4fb:\t89 50 28             \tmov    DWORD PTR [rax+0x28],edx\n",
+        "  70f4fe:\t48 8b 45 e0          \tmov    rax,QWORD PTR [rbp-0x20]\n",
+        "  70f502:\t48 89 c7             \tmov    rdi,rax\n",
+        "  70f505:\te8 c0 a9 da ff       \tcall   4b9eca <Decrypt@@Base+0xc6fb>\n",
+        "  70f50a:\t48 8b 55 d8          \tmov    rdx,QWORD PTR [rbp-0x28]\n",
+        "  70f50e:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax\n"
+      ]
+    },
+    {
+      "line": "831920:\tc6 40 25 00          \tmov    BYTE PTR [rax+0x25],0x0",
+      "context": [
+        "  8318d0:\t8b 90 78 01 00 00    \tmov    edx,DWORD PTR [rax+0x178]\n",
+        "  8318d6:\t48 8b 05 eb cb 65 01 \tmov    rax,QWORD PTR [rip+0x165cbeb]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  8318dd:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n",
+        "  8318e4:\t89 d6                \tmov    esi,edx\n",
+        "  8318e6:\t48 89 c7             \tmov    rdi,rax\n",
+        "  8318e9:\te8 40 9b c8 ff       \tcall   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>\n",
+        "  8318ee:\t48 89 45 f8          \tmov    QWORD PTR [rbp-0x8],rax\n",
+        "  8318f2:\t48 83 7d f8 00       \tcmp    QWORD PTR [rbp-0x8],0x0\n",
+        "  8318f7:\t0f 84 01 01 00 00    \tje     8319fe <_ZN12CTongProcess17c2sKickTongMemberEiPhi@@Base+0x1a0>\n",
+        "  8318fd:\t48 8b 45 f0          \tmov    rax,QWORD PTR [rbp-0x10]\n",
+        "  831901:\t48 05 a0 01 00 00    \tadd    rax,0x1a0\n",
+        "  831907:\t48 89 c7             \tmov    rdi,rax\n",
+        "  83190a:\te8 a1 dc 00 00       \tcall   83f5b0 <_ZN12CTongProcess18c2sTotemBtnClickedEiPhi@@Base+0x6376>\n",
+        "  83190f:\t85 c0                \ttest   eax,eax\n",
+        "  831911:\t0f 94 c0             \tsete   al\n",
+        "  831914:\t84 c0                \ttest   al,al\n",
+        "  831916:\t0f 85 e5 00 00 00    \tjne    831a01 <_ZN12CTongProcess17c2sKickTongMemberEiPhi@@Base+0x1a3>\n",
+        "  83191c:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n",
+        "  831920:\tc6 40 25 00          \tmov    BYTE PTR [rax+0x25],0x0\n"
+      ]
+    },
+    {
+      "line": "831e5c:\tc6 40 25 00          \tmov    BYTE PTR [rax+0x25],0x0",
+      "context": [
+        "  831e0c:\t8b 90 78 01 00 00    \tmov    edx,DWORD PTR [rax+0x178]\n",
+        "  831e12:\t48 8b 05 af c6 65 01 \tmov    rax,QWORD PTR [rip+0x165c6af]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  831e19:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n",
+        "  831e20:\t89 d6                \tmov    esi,edx\n",
+        "  831e22:\t48 89 c7             \tmov    rdi,rax\n",
+        "  831e25:\te8 04 96 c8 ff       \tcall   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>\n",
+        "  831e2a:\t48 89 45 f0          \tmov    QWORD PTR [rbp-0x10],rax\n",
+        "  831e2e:\t48 83 7d f0 00       \tcmp    QWORD PTR [rbp-0x10],0x0\n",
+        "  831e33:\t0f 84 ae 03 00 00    \tje     8321e7 <_ZN12CTongProcess16c2sAppointMemberEiPhi@@Base+0x459>\n",
+        "  831e39:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n",
+        "  831e3d:\t48 05 a0 01 00 00    \tadd    rax,0x1a0\n",
+        "  831e43:\t48 89 c7             \tmov    rdi,rax\n",
+        "  831e46:\te8 65 d7 00 00       \tcall   83f5b0 <_ZN12CTongProcess18c2sTotemBtnClickedEiPhi@@Base+0x6376>\n",
+        "  831e4b:\t85 c0                \ttest   eax,eax\n",
+        "  831e4d:\t0f 94 c0             \tsete   al\n",
+        "  831e50:\t84 c0                \ttest   al,al\n",
+        "  831e52:\t0f 85 92 03 00 00    \tjne    8321ea <_ZN12CTongProcess16c2sAppointMemberEiPhi@@Base+0x45c>\n",
+        "  831e58:\t48 8b 45 e0          \tmov    rax,QWORD PTR [rbp-0x20]\n",
+        "  831e5c:\tc6 40 25 00          \tmov    BYTE PTR [rax+0x25],0x0\n"
+      ]
+    },
+    {
+      "line": "8322b6:\tc6 40 25 00          \tmov    BYTE PTR [rax+0x25],0x0",
+      "context": [
+        "  832266:\t8b 90 78 01 00 00    \tmov    edx,DWORD PTR [rax+0x178]\n",
+        "  83226c:\t48 8b 05 55 c2 65 01 \tmov    rax,QWORD PTR [rip+0x165c255]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  832273:\t48 8b 80 e8 a9 12 00 \tmov    rax,QWORD PTR [rax+0x12a9e8]\n",
+        "  83227a:\t89 d6                \tmov    esi,edx\n",
+        "  83227c:\t48 89 c7             \tmov    rdi,rax\n",
+        "  83227f:\te8 aa 91 c8 ff       \tcall   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>\n",
+        "  832284:\t48 89 45 e8          \tmov    QWORD PTR [rbp-0x18],rax\n",
+        "  832288:\t48 83 7d e8 00       \tcmp    QWORD PTR [rbp-0x18],0x0\n",
+        "  83228d:\t0f 84 fa 00 00 00    \tje     83238d <_ZN12CTongProcess19c2sTongMasterDemiseEiPhi@@Base+0x18b>\n",
+        "  832293:\t48 8b 45 e0          \tmov    rax,QWORD PTR [rbp-0x20]\n",
+        "  832297:\t48 05 a0 01 00 00    \tadd    rax,0x1a0\n",
+        "  83229d:\t48 89 c7             \tmov    rdi,rax\n",
+        "  8322a0:\te8 0b d3 00 00       \tcall   83f5b0 <_ZN12CTongProcess18c2sTotemBtnClickedEiPhi@@Base+0x6376>\n",
+        "  8322a5:\t85 c0                \ttest   eax,eax\n",
+        "  8322a7:\t0f 94 c0             \tsete   al\n",
+        "  8322aa:\t84 c0                \ttest   al,al\n",
+        "  8322ac:\t0f 85 de 00 00 00    \tjne    832390 <_ZN12CTongProcess19c2sTongMasterDemiseEiPhi@@Base+0x18e>\n",
+        "  8322b2:\t48 8b 45 d8          \tmov    rax,QWORD PTR [rbp-0x28]\n",
+        "  8322b6:\tc6 40 25 00          \tmov    BYTE PTR [rax+0x25],0x0\n"
+      ]
+    },
+    {
+      "line": "f3ae52:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax",
+      "context": [
+        "  f3ae02:\t48 83 7d c0 00       \tcmp    QWORD PTR [rbp-0x40],0x0\n",
+        "  f3ae07:\t0f 84 7e 01 00 00    \tje     f3af8b <_ZN11KPetLevelUpD1Ev@@Base+0x1e8a5>\n",
+        "  f3ae0d:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n",
+        "  f3ae11:\t48 89 c6             \tmov    rsi,rax\n",
+        "  f3ae14:\t48 8b 05 ad 36 f5 00 \tmov    rax,QWORD PTR [rip+0xf536ad]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  f3ae1b:\t48 8d 78 28          \tlea    rdi,[rax+0x28]\n",
+        "  f3ae1f:\te8 0e 38 59 ff       \tcall   4ce632 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xf5b8>\n",
+        "  f3ae24:\t48 89 45 e8          \tmov    QWORD PTR [rbp-0x18],rax\n",
+        "  f3ae28:\t48 83 7d e8 00       \tcmp    QWORD PTR [rbp-0x18],0x0\n",
+        "  f3ae2d:\t74 4b                \tje     f3ae7a <_ZN11KPetLevelUpD1Ev@@Base+0x1e794>\n",
+        "  f3ae2f:\t48 8b 45 c8          \tmov    rax,QWORD PTR [rbp-0x38]\n",
+        "  f3ae33:\tc6 80 94 00 00 00 01 \tmov    BYTE PTR [rax+0x94],0x1\n",
+        "  f3ae3a:\t48 8b 45 c0          \tmov    rax,QWORD PTR [rbp-0x40]\n",
+        "  f3ae3e:\tc6 40 28 01          \tmov    BYTE PTR [rax+0x28],0x1\n",
+        "  f3ae42:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n",
+        "  f3ae46:\t48 89 c7             \tmov    rdi,rax\n",
+        "  f3ae49:\te8 a6 20 5a ff       \tcall   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>\n",
+        "  f3ae4e:\t48 8b 55 c0          \tmov    rdx,QWORD PTR [rbp-0x40]\n",
+        "  f3ae52:\t89 42 24             \tmov    DWORD PTR [rdx+0x24],eax\n"
+      ]
+    }
+  ],
+  "address24FormationCandidates": [],
+  "wholeGlobalImmediateCallCandidates": [
+    {
+      "line": "4b9ae3:\te8 54 57 00 00       \tcall   4bf23c <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x1c2>",
+      "context": [
+        "  4b9ad9:\t48 8b 05 e8 49 9d 01 \tmov    rax,QWORD PTR [rip+0x19d49e8]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>\n",
+        "  4b9ae0:\t48 89 c7             \tmov    rdi,rax\n",
+        "  4b9ae3:\te8 54 57 00 00       \tcall   4bf23c <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x1c2>\n"
+      ]
+    }
+  ],
+  "absoluteAddressCommentCandidates": [],
+  "directCalls": {
+    "6e7f4e": [
+      "67b698:\te8 b1 c8 06 00       \tcall   6e7f4e <_ZN12KSubWorldSetD1Ev@@Base+0x1238>"
+    ],
+    "6d9762": [
+      "6e8306:\te8 57 14 ff ff       \tcall   6d9762 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0xf458>"
+    ],
+    "6ce6a4": [
+      "6d97fd:\te8 a2 4e ff ff       \tcall   6ce6a4 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0x439a>"
+    ],
+    "4dc0c2": [
+      "6cedf8:\te8 c5 d2 e0 ff       \tcall   4dc0c2 <_ZN12KNpcTemplateD1Ev@@Base+0x3918>"
+    ],
+    "4bf23c": [
+      "4b9ae3:\te8 54 57 00 00       \tcall   4bf23c <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x1c2>"
+    ]
+  }
+}

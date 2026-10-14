@@ -1,0 +1,567 @@
+{
+  "note": "Read-only PE CodeView and SHA256-bound portable PDB closure; each document checksum matched retained source bytes. No new SDK run. Dependencies separately matched fixed-main blob identities.",
+  "assemblies": [
+    {
+      "path": "tests/GsWorldSetTime24/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "sha256": "526fd8cf72a484f691183ee739d4445b6890faca66983f638c975529487da479",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "b94268b113a7474fb50143c58da20e118e591684",
+      "pdbSha256": "7bf4b5a804ab5f97c32fe7368ed3a321d90fa9ae2a4ded2d0dc170c4fbb4704d",
+      "documents": [
+        {
+          "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+          "bytes": 7921,
+          "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+          "gitSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+          "bytes": 992,
+          "sha256": "9035b89b821b7eae44723dd6b92c357f57ae947dccbd0e9e24df1f872bebd146",
+          "gitSha1": "ce3e29ba035af0a3d960762f8732e4ff913dce82",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsWorldSetTime24/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "sha256": "2a8edb27155c9e40cfd86b91862e92587aaf1c114cc6d70215dce1592dd3012f",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "fad57222c66c5b4eae66eab26a2db4fcb61a5ada",
+      "pdbSha256": "ee43e49afa9fdf8ec0d6190a2476cf4ecbe0337318f171f37841ae34b2f84e69",
+      "documents": [
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+          "bytes": 6204,
+          "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+          "gitSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+          "bytes": 1025,
+          "sha256": "0da587e5cd9d130bbdebab673043a8078fba326cc341be3a64feb4b8922e024d",
+          "gitSha1": "15ff0b5af731be1aed6ee4552527e139634f4e1b",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsWorldSetTime24/bin/Debug/net8.0/GsFoundation.WorldSetTime24.dll",
+      "sha256": "847e7c6d5a08916a7b98d158dbd0587700c2d7d88dce69e4d8d4d31059821eda",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "0da55a90d9a8a64f94897945e59c0b0a09eb458b",
+      "pdbSha256": "555e5982c208b4c13c1d6c877c3e48f4bce7686164111578666816b39b516cc5",
+      "documents": [
+        {
+          "path": "server/GS/WorldSetTime24/Recovered_WorldSetTime24.cs",
+          "bytes": 1879,
+          "sha256": "c9a86c19c318c74fee43deeab65f839efcca561003438de4dea21463b47dcfb1",
+          "gitSha1": "5fce6116017f2f4b8b4f6729238ca694d73e26d4",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/WorldSetTime24/obj/Debug/net8.0/GsFoundation.WorldSetTime24.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/WorldSetTime24/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/WorldSetTime24/obj/Debug/net8.0/GsFoundation.WorldSetTime24.AssemblyInfo.cs",
+          "bytes": 992,
+          "sha256": "ad2fb2eeed1af91296baeb9f75dd1cf0743560e77a3570ae847d82cf85ba5812",
+          "gitSha1": "17e5caadd1e0313f89bcabbf6c3664a70b07555c",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsWorldSetTime24/bin/Debug/net8.0/GsWorldSetTime24.dll",
+      "sha256": "c63ad2420cbf6c0a95e42609346a4e06b8cef1f029fa81661bfcec9b968b8863",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "5872b13a9878f640a30699fdb5039cdd43cddfa9",
+      "pdbSha256": "f82ba34500a341e1566d889877fd1b97970bb16b5986b223e9580b0c470e0309",
+      "documents": [
+        {
+          "path": "tests/GsWorldSetTime24/Program.cs",
+          "bytes": 13480,
+          "sha256": "98bf80ff5dfd54d0477e19966686287a38b6f1d98d4a6a43623fbb026fadf864",
+          "gitSha1": "f6136c53a25555ac9292f1d404dcc4c6cfaeddda",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsWorldSetTime24/obj/Debug/net8.0/GsWorldSetTime24.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsWorldSetTime24/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsWorldSetTime24/obj/Debug/net8.0/GsWorldSetTime24.AssemblyInfo.cs",
+          "bytes": 959,
+          "sha256": "30894226fa5bc452c7f0efff976c327f9477cb59b06db82eb5eca5e4a041b355",
+          "gitSha1": "c39d9dd20025b5d382c699c9cc8dc17e354b5d2a",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsWorldSetTime24/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "sha256": "7d9818887b45ffe683ebed4b6b5c5a4d63a9b99c11ad198d5ff24566a6057c68",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "627f5f64b5e4094f956579e3251923a73a7769f3",
+      "pdbSha256": "837c8adbe0da9ad344496b47730ec20515a3c7ded6a8e79ce7fbdd57b6b1568d",
+      "documents": [
+        {
+          "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+          "bytes": 7921,
+          "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+          "gitSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+          "bytes": 994,
+          "sha256": "493f6d3ef9fa21360f8efc2da90d0d0ce8e7bfb97bc64a41709993428cd88e7b",
+          "gitSha1": "00bec64010c0d309dd2b70495bdad4c4f592bd51",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsWorldSetTime24/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "sha256": "793d18651d6b9a49818299316776fe990c3e34a7a536b50b92a27b225e32ca68",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "8fe9a74905894b4babd21629a5a31a3c38a041b8",
+      "pdbSha256": "9e858c7c0fe4f64ad6c02f5006101aca6f9ba078bbb225790a57bc987d4598e0",
+      "documents": [
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+          "bytes": 6204,
+          "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+          "gitSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+          "bytes": 1027,
+          "sha256": "94ab75ed37c599f7962d98569e9064ccb400358f4a5f46c9a7190cb24cfadd28",
+          "gitSha1": "dfc0b02e41d1cbe713f0b2b9c47c4bf0e74ec51a",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsWorldSetTime24/bin/Release/net8.0/GsFoundation.WorldSetTime24.dll",
+      "sha256": "6df5ebe0ca62fbdc500f7f11ca7707b60cfa3d6851103d39f14ae49264777f06",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "cbf1b8f6d3096e4588b695e8e693443f0ed29aaa",
+      "pdbSha256": "e00c1afa429c754a91fbf218f9f67798da7b03f75d4ecd47b2c2f033343bb58b",
+      "documents": [
+        {
+          "path": "server/GS/WorldSetTime24/Recovered_WorldSetTime24.cs",
+          "bytes": 1879,
+          "sha256": "c9a86c19c318c74fee43deeab65f839efcca561003438de4dea21463b47dcfb1",
+          "gitSha1": "5fce6116017f2f4b8b4f6729238ca694d73e26d4",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/WorldSetTime24/obj/Release/net8.0/GsFoundation.WorldSetTime24.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/WorldSetTime24/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/WorldSetTime24/obj/Release/net8.0/GsFoundation.WorldSetTime24.AssemblyInfo.cs",
+          "bytes": 994,
+          "sha256": "301e07aca63a05c0ed4d2b5394af595e49f98436d4a5449126641d7b5e3f6bdc",
+          "gitSha1": "6df4a3088f47699759fa93534e68a7f3d23dcb0f",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsWorldSetTime24/bin/Release/net8.0/GsWorldSetTime24.dll",
+      "sha256": "f0fe3396369c0d6481fffa5c65c8dd2c337060820d245aa6dfe342edff0093b9",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "5e4029f694d757439fbee60c549f15fb90747896",
+      "pdbSha256": "67611e2121223a9eeed518ed63792ae58527e56942809cd9d113da525eac755b",
+      "documents": [
+        {
+          "path": "tests/GsWorldSetTime24/Program.cs",
+          "bytes": 13480,
+          "sha256": "98bf80ff5dfd54d0477e19966686287a38b6f1d98d4a6a43623fbb026fadf864",
+          "gitSha1": "f6136c53a25555ac9292f1d404dcc4c6cfaeddda",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsWorldSetTime24/obj/Release/net8.0/GsWorldSetTime24.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsWorldSetTime24/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsWorldSetTime24/obj/Release/net8.0/GsWorldSetTime24.AssemblyInfo.cs",
+          "bytes": 961,
+          "sha256": "bdac8188247675bdcdb9412be7f940d0905e55cfd2586ce43691012728910bca",
+          "gitSha1": "4c794af0eab7de38c7b6272e4cab46de8c5aaa33",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    }
+  ],
+  "uniqueDocuments": [
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "bytes": 7921,
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+      "gitSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+      "bytes": 992,
+      "sha256": "9035b89b821b7eae44723dd6b92c357f57ae947dccbd0e9e24df1f872bebd146",
+      "gitSha1": "ce3e29ba035af0a3d960762f8732e4ff913dce82",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+      "gitSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+      "bytes": 1025,
+      "sha256": "0da587e5cd9d130bbdebab673043a8078fba326cc341be3a64feb4b8922e024d",
+      "gitSha1": "15ff0b5af731be1aed6ee4552527e139634f4e1b",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/WorldSetTime24/Recovered_WorldSetTime24.cs",
+      "bytes": 1879,
+      "sha256": "c9a86c19c318c74fee43deeab65f839efcca561003438de4dea21463b47dcfb1",
+      "gitSha1": "5fce6116017f2f4b8b4f6729238ca694d73e26d4",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/WorldSetTime24/obj/Debug/net8.0/GsFoundation.WorldSetTime24.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/WorldSetTime24/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/WorldSetTime24/obj/Debug/net8.0/GsFoundation.WorldSetTime24.AssemblyInfo.cs",
+      "bytes": 992,
+      "sha256": "ad2fb2eeed1af91296baeb9f75dd1cf0743560e77a3570ae847d82cf85ba5812",
+      "gitSha1": "17e5caadd1e0313f89bcabbf6c3664a70b07555c",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsWorldSetTime24/Program.cs",
+      "bytes": 13480,
+      "sha256": "98bf80ff5dfd54d0477e19966686287a38b6f1d98d4a6a43623fbb026fadf864",
+      "gitSha1": "f6136c53a25555ac9292f1d404dcc4c6cfaeddda",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsWorldSetTime24/obj/Debug/net8.0/GsWorldSetTime24.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsWorldSetTime24/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsWorldSetTime24/obj/Debug/net8.0/GsWorldSetTime24.AssemblyInfo.cs",
+      "bytes": 959,
+      "sha256": "30894226fa5bc452c7f0efff976c327f9477cb59b06db82eb5eca5e4a041b355",
+      "gitSha1": "c39d9dd20025b5d382c699c9cc8dc17e354b5d2a",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+      "bytes": 994,
+      "sha256": "493f6d3ef9fa21360f8efc2da90d0d0ce8e7bfb97bc64a41709993428cd88e7b",
+      "gitSha1": "00bec64010c0d309dd2b70495bdad4c4f592bd51",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+      "bytes": 1027,
+      "sha256": "94ab75ed37c599f7962d98569e9064ccb400358f4a5f46c9a7190cb24cfadd28",
+      "gitSha1": "dfc0b02e41d1cbe713f0b2b9c47c4bf0e74ec51a",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/WorldSetTime24/obj/Release/net8.0/GsFoundation.WorldSetTime24.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/WorldSetTime24/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/WorldSetTime24/obj/Release/net8.0/GsFoundation.WorldSetTime24.AssemblyInfo.cs",
+      "bytes": 994,
+      "sha256": "301e07aca63a05c0ed4d2b5394af595e49f98436d4a5449126641d7b5e3f6bdc",
+      "gitSha1": "6df4a3088f47699759fa93534e68a7f3d23dcb0f",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsWorldSetTime24/obj/Release/net8.0/GsWorldSetTime24.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsWorldSetTime24/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsWorldSetTime24/obj/Release/net8.0/GsWorldSetTime24.AssemblyInfo.cs",
+      "bytes": 961,
+      "sha256": "bdac8188247675bdcdb9412be7f940d0905e55cfd2586ce43691012728910bca",
+      "gitSha1": "4c794af0eab7de38c7b6272e4cab46de8c5aaa33",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+There are 39 section headers, starting at offset 0x195b148:
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .interp           PROGBITS        0000000000400238 000238 00001c 00   A  0   0  1
+  [ 2] .note.ABI-tag     NOTE            0000000000400254 000254 000020 00   A  0   0  4
+  [ 3] .note.go.buildid  NOTE            0000000000400274 000274 000064 00   A  0   0  4
+  [ 4] .note.gnu.build-id NOTE            00000000004002d8 0002d8 000024 00   A  0   0  4
+  [ 5] .gnu.hash         GNU_HASH        0000000000400300 000300 0050b0 00   A  6   0  8
+  [ 6] .dynsym           DYNSYM          00000000004053b0 0053b0 011478 18   A  7   1  8
+  [ 7] .dynstr           STRTAB          0000000000416828 016828 021184 00   A  0   0  1
+  [ 8] .gnu.version      VERSYM          00000000004379ac 0379ac 00170a 02   A  6   0  2
+  [ 9] .gnu.version_r    VERNEED         00000000004390b8 0390b8 000160 00   A  7   8  8
+  [10] .rela.dyn         RELA            0000000000439218 039218 00fb88 18   A  6   0  8
+  [11] .rela.plt         RELA            0000000000448da0 048da0 001fe0 18   A  6  13  8
+  [12] .init             PROGBITS        000000000044ad80 04ad80 000018 00  AX  0   0  4
+  [13] .plt              PROGBITS        000000000044ad98 04ad98 001550 10  AX  0   0  4
+  [14] .text             PROGBITS        000000000044c2f0 04c2f0 f07ea8 00  AX  0   0 16
+  [15] google_malloc     PROGBITS        00000000013541c0 f541c0 001d58 00  AX  0   0 64
+  [16] malloc_hook       PROGBITS        0000000001355f20 f55f20 000726 00  AX  0   0 16
+  [17] .fini             PROGBITS        0000000001356648 f56648 00000e 00  AX  0   0  4
+  [18] .rodata           PROGBITS        0000000001356660 f56660 4ab54c 00   A  0   0 32
+  [19] CryptoPP_Align16  PROGBITS        0000000001801bb0 1401bb0 000100 00   A  0   0 16
+  [20] .eh_frame_hdr     PROGBITS        0000000001801cb0 1401cb0 046914 00   A  0   0  4
+  [21] .eh_frame         PROGBITS        00000000018485c8 14485c8 12fe84 00   A  0   0  8
+  [22] .gcc_except_table PROGBITS        000000000197844c 157844c 0a42e2 00   A  0   0  4
+  [23] .tbss             NOBITS          0000000001c1c740 161c740 000064 00 WAT  0   0 64
+  [24] .init_array       INIT_ARRAY      0000000001c1c740 161c740 000008 00  WA  0   0  8
+  [25] .ctors            PROGBITS        0000000001c1c748 161c748 000b40 00  WA  0   0  8
+  [26] .dtors            PROGBITS        0000000001c1d288 161d288 000010 00  WA  0   0  8
+  [27] .jcr              PROGBITS        0000000001c1d298 161d298 000008 00  WA  0   0  8
+  [28] .data.rel.ro      PROGBITS        0000000001c1d2a0 161d2a0 26c030 00  WA  0   0 32
+  [29] .dynamic          DYNAMIC         0000000001e892d0 18892d0 000220 10  WA  7   0  8
+  [30] .got              PROGBITS        0000000001e894f0 18894f0 005070 08  WA  0   0  8
+  [31] .got.plt          PROGBITS        0000000001e8e560 188e560 000ab8 08  WA  0   0  8
+  [32] .data             PROGBITS        0000000001e8f020 188f020 095b68 00  WA  0   0 32
+  [33] .go.buildinfo     PROGBITS        0000000001f24b90 1924b90 000020 00  WA  0   0 16
+  [34] .noptrdata        PROGBITS        0000000001f24bc0 1924bc0 036380 00  WA  0   0 32
+  [35] .bss              NOBITS          0000000001f5af40 195af40 2c3f668 00  WA  0   0 32
+  [36] .noptrbss         NOBITS          0000000004b9a5c0 195af40 003568 00  WA  0   0 32
+  [37] .comment          PROGBITS        0000000000000000 195af40 000087 01  MS  0   0  1
+  [38] .shstrtab         STRTAB          0000000000000000 195afc7 00017e 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), l (large), p (processor specific)

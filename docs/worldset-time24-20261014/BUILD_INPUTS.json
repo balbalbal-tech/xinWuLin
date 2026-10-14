@@ -1,0 +1,66 @@
+[
+  {
+    "path": "NuGet.Config",
+    "bytes": 113,
+    "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef",
+    "gitBlobSha1": "9a611e303cfe42b16b3b09fcbfd33a3e505b5f72"
+  },
+  {
+    "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+    "bytes": 708,
+    "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187",
+    "gitBlobSha1": "287b20adc9740175232c1a9767d65982f52dd3b1",
+    "projectReferences": []
+  },
+  {
+    "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+    "bytes": 7921,
+    "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+    "gitBlobSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332"
+  },
+  {
+    "path": "server/GS/PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj",
+    "bytes": 398,
+    "sha256": "2ac83dea81f04f05794429d50b893fc2e69115c2b50c0e35312dde002e812d86",
+    "gitBlobSha1": "4f4633563bd2ee260462c0f8a7ac4c81cb9bc3ad",
+    "projectReferences": [
+      "../IntrusiveLists/GsFoundation.IntrusiveLists.csproj"
+    ]
+  },
+  {
+    "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+    "bytes": 6204,
+    "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+    "gitBlobSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368"
+  },
+  {
+    "path": "server/GS/WorldSetTime24/GsFoundation.WorldSetTime24.csproj",
+    "bytes": 427,
+    "sha256": "6569f0fd572e9625fc7861d70a5ae45ad4a7480d6b93ad65239ad6f93049d300",
+    "gitBlobSha1": "1906d2cad35daf35f22d291a91e33a24bc91655a",
+    "projectReferences": [
+      "../PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj"
+    ]
+  },
+  {
+    "path": "server/GS/WorldSetTime24/Recovered_WorldSetTime24.cs",
+    "bytes": 1879,
+    "sha256": "c9a86c19c318c74fee43deeab65f839efcca561003438de4dea21463b47dcfb1",
+    "gitBlobSha1": "5fce6116017f2f4b8b4f6729238ca694d73e26d4"
+  },
+  {
+    "path": "tests/GsWorldSetTime24/GsWorldSetTime24.csproj",
+    "bytes": 446,
+    "sha256": "c94837f0c25ea0201393498fff19a8a017afc2b7b25de3c3ffd04c985eb4d382",
+    "gitBlobSha1": "705b09a6e509411860d2c255db4343b5458cc671",
+    "projectReferences": [
+      "../../server/GS/WorldSetTime24/GsFoundation.WorldSetTime24.csproj"
+    ]
+  },
+  {
+    "path": "tests/GsWorldSetTime24/Program.cs",
+    "bytes": 13480,
+    "sha256": "98bf80ff5dfd54d0477e19966686287a38b6f1d98d4a6a43623fbb026fadf864",
+    "gitBlobSha1": "f6136c53a25555ac9292f1d404dcc4c6cfaeddda"
+  }
+]

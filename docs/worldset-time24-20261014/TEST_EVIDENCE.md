@@ -1,0 +1,13 @@
+# Isolated verification scope
+
+The executable harness has 51 cases per configuration. All assertions operate through the exact published `IExternal_PlayerCallbackMemory` interface and mandatory time interface. The memory fixture is a strict byte-addressed test provider: unavailable bytes throw; no missing bytes default to zero. It is not a runtime live-state provider.
+
+Coverage includes eight non-gate bit patterns, six admitted bit patterns (zero and signed-negative patterns included), eleven full64 time values, reference checks, fresh frame/global reads across calls, repeated identical samples, provider mutation of the GOT/frame, no raw24 read or changed-value suppression, unavailable reads and writes, time exceptions with/without committed prefix effects, second-GOT failure, write-before-commit and commit-then-throw failures, checked-address overflow at each reached point, an explicitly mapped zero base, continuation ordering/full64 retention, later continuation failure, and backwards wall time.
+
+Exact traces require the gate pass order `R64(GOT), R32(frameBase+1c), TIME, R64(GOT), W32(storeBase+24, low32(T))`. Gate misses permit only the first two observations. The time provider can change the destination GOT, proving the second base is freshly read. Failure assertions require the exact reached prefix, no successful return, and preservation of already committed effects.
+
+Eighteen separately compiled source mutations are required to be rejected by named assertions: wrong masks, inverted gate, invented positivity, time before gate, cached global, wrong frame/store fields, omitted store, checked narrowing, truncated full result, -1-as-skip, swallowed time/write failure, double time call, fabricated zero sample, clamped negative time and null after store. The runner restores original source in `finally`. The final original sources are then rebuilt in both configurations; mutation output binaries are not the final artifacts.
+
+`logs/run-Debug.log` and `logs/run-Release.log` must end `RESULT 51 passed, 0 failed`; both corresponding builds must have zero warnings/errors. `logs/negatives.json` must contain 18 compiled/test-rejected mutations and confirm restoration. `BUILD_INPUTS.json`, `PDB_CLOSURE.json` and `ARTIFACTS.json` bind those actual final runs to exact retained inputs and binaries. SDK 8.0.425 is run serially with external package sources disabled, `-m:1 -nr:false -p:UseSharedCompilation=false`, and explicit build-server shutdown.
+
+These isolated tests prove this finite operation's behavior for the supplied cases. They do not execute the original GS or prove real WorldSet/Host scheduling, source callee implementation, complete alias exclusion or live initialization.

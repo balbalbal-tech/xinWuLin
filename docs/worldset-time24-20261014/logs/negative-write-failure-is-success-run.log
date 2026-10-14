@@ -1,0 +1,64 @@
+PASS non-gate 00000001 performs no time call or store
+PASS non-gate 00000002 performs no time call or store
+PASS non-gate 0000000f performs no time call or store
+PASS non-gate 00000011 performs no time call or store
+PASS non-gate 0000001f performs no time call or store
+PASS non-gate 7fffffff performs no time call or store
+PASS non-gate 80000001 performs no time call or store
+PASS non-gate ffffffff performs no time call or store
+PASS gate 00000000 uses low bits without signed positivity
+PASS gate 00000010 uses low bits without signed positivity
+PASS gate 00000020 uses low bits without signed positivity
+PASS gate 7ffffff0 uses low bits without signed positivity
+PASS gate 80000000 uses low bits without signed positivity
+PASS gate fffffff0 uses low bits without signed positivity
+PASS full time 0 is returned and only low32 stored
+PASS full time 1 is returned and only low32 stored
+PASS full time -1 is returned and only low32 stored
+PASS full time 2147483647 is returned and only low32 stored
+PASS full time -2147483648 is returned and only low32 stored
+PASS full time 4294967295 is returned and only low32 stored
+PASS full time 4294967296 is returned and only low32 stored
+PASS full time 81985529216486895 is returned and only low32 stored
+PASS full time -81985529216486895 is returned and only low32 stored
+PASS full time 9223372036854775807 is returned and only low32 stored
+PASS full time -9223372036854775808 is returned and only low32 stored
+PASS mandatory memory rejects null before provider
+PASS mandatory time rejects null even on non-gate before memory
+PASS fresh frame across calls observes non-gate then gate
+PASS fresh frame across calls observes gate then non-gate
+PASS repeated equal time is still sampled and written on each gate
+PASS time provider changes global and fresh destination receives store
+PASS first global pointer is fresh for each invocation
+PASS time mutation of frame does not re-evaluate captured gate
+PASS source gate is based on returned frame read not an earlier cache
+PASS no old raw24 read or equality suppression
+PASS frame read captures base even if getter changes GOT
+PASS unknown initial GOT fails before frame and time
+PASS unknown frame fails before time
+PASS time exception propagates before second global read and store
+PASS time exception preserves provider prefix mutation
+PASS second global read failure occurs after time without write
+FAIL write failure cannot return success or reach continuation: System.Exception: expected InvalidOperationException
+   at Program.Throws[T](Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 17
+   at Program.<>c.<Main>b__15_16() in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 136
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 19
+FAIL write commit then throw preserves commit but does not return success: System.Exception: expected InvalidOperationException
+   at Program.Throws[T](Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 17
+   at Program.<>c.<Main>b__15_17() in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 142
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 19
+FAIL unknown destination is actual write failure after time: System.Exception: expected KeyNotFoundException
+   at Program.Throws[T](Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 17
+   at Program.<>c.<Main>b__15_18() in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 147
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 19
+PASS non-gate does not validate future destination
+PASS checked frame address overflow fails before field read or time
+FAIL checked store address overflow fails after time and fresh GOT: System.Exception: expected OverflowException
+   at Program.Throws[T](Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 17
+   at Program.<>c.<Main>b__15_21() in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 163
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/worldset-time24-candidate/source/tests/GsWorldSetTime24/Program.cs:line 19
+PASS zero opaque base with supplied storage has no invented null guard
+PASS full T continuation seam is after store and does not invoke localtime itself
+PASS later continuation failure retains prior low32 store including minus one
+PASS backwards time is sampled without clamp or monotonic substitution
+RESULT 47 passed, 4 failed
