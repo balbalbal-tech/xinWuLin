@@ -1,0 +1,20 @@
+[
+  {
+    "mutation": "threshold-equality",
+    "exit": 134,
+    "expected": "strict equality 16200 returns before owner",
+    "mutated_sha256": "5f459f0572e1c29611ea4c900e245092fd73b2697c4db93db8d2f0a41af31eae"
+  },
+  {
+    "mutation": "stale-frame",
+    "exit": 134,
+    "expected": "16201 actual enqueue and fresh post-queue frame",
+    "mutated_sha256": "285d862d536860450df01a79cd4b009ee8de07743d9fa88959df7cc63c145ffb"
+  },
+  {
+    "mutation": "skip-unlink",
+    "exit": 134,
+    "expected": "candidate must be a detached non-sentinel node",
+    "mutated_sha256": "4632c242d74d6755f33d205dd153bcbaa9123b63c0283ae43d8c4207a5aa470b"
+  }
+]

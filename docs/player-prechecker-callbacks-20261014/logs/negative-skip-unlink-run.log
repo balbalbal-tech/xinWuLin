@@ -1,0 +1,6 @@
+Unhandled exception. System.InvalidOperationException: NEW safety: candidate must be a detached non-sentinel node.
+   at Jianxia2.Server.GS.IntrusiveLists.Recovered_KNode.ValidateInsertion(Recovered_KNode candidate) in /workspace/scratch/82170c2f696a/player-callbacks-candidate/source/server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs:line 75
+   at Jianxia2.Server.GS.IntrusiveLists.Recovered_KNode.Recovered_InsertBeforeAt4d4770(Recovered_KNode candidate) in /workspace/scratch/82170c2f696a/player-callbacks-candidate/source/server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs:line 47
+   at Jianxia2.Server.GS.IntrusiveLists.Recovered_DualSentinelList.Recovered_AppendAt4d4810(Recovered_KNode candidate) in /workspace/scratch/82170c2f696a/player-callbacks-candidate/source/server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs:line 131
+   at Jianxia2.Server.GS.PlayerPreCheckerCallbacks.Recovered_PlayerPreCheckerCallbacks.Run4e7024(UInt64 player) in /workspace/scratch/82170c2f696a/player-callbacks-candidate/source/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs:line 109
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/player-callbacks-candidate/source/tests/GsPlayerPreCheckerCallbacks/Program.cs:line 32
