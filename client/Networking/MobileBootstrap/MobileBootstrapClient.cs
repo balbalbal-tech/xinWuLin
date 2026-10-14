@@ -308,7 +308,9 @@ public sealed class MobileBootstrapClient : IDisposable
     {
         if (Phase != MobileBootstrapPhase.Loading || LoadingMap is null || expectedScopeEpoch != ScopeEpoch) return false;
         var ready = MobileWorldCodec.EncodeLoadMapFinish(); Phase = MobileBootstrapPhase.AwaitingEnter;
-        _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload)); return true;
+        // A geometry completion can wait behind another socket writer. Retiring
+        // this map must cancel that queued 45 before a later leave/reselect.
+        _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload), _movementScope.Token); return true;
     }
     public bool RequestOnePath(Vector3f target)
     {
