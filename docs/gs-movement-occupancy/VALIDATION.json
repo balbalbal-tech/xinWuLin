@@ -1,0 +1,99 @@
+{
+  "status": "PASS_BOUNDED_PURE_OCCUPANCY",
+  "sdk": "8.0.425",
+  "supportedModes": [
+    0,
+    1,
+    2
+  ],
+  "cases": 94,
+  "steps": 100,
+  "checksPerConfiguration": 3791,
+  "configurations": [
+    {
+      "name": "Debug",
+      "result": "PASS 94 independent cases / 100 mutation steps / 3791 checks; no original GS execution or live integration",
+      "resultSha256": "31932044235304711a059e39404d85e2321479d1143aaef5c3bc63efd43b2631",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "buildLogSha256": "fbc9cc8578dfd9c2474aeee5133d20d4267d6ebfd9ea95bc3279a6d312d13524"
+    },
+    {
+      "name": "Release",
+      "result": "PASS 94 independent cases / 100 mutation steps / 3791 checks; no original GS execution or live integration",
+      "resultSha256": "31932044235304711a059e39404d85e2321479d1143aaef5c3bc63efd43b2631",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "buildLogSha256": "16baa33f82d9f127cbee48a86eb0f39a8eec2c3b61f33cbd9b9e615688a52675"
+    }
+  ],
+  "sourceFunctions": 2,
+  "sourceBytes": 5025,
+  "evidenceTamperNegatives": 13,
+  "originalGsExecuted": false,
+  "liveIntegration": false,
+  "unsupported": [
+    "mode3",
+    "live activation and Ready",
+    "type4 live lifecycle",
+    "movement callers"
+  ],
+  "testedFiles": [
+    {
+      "path": "server/GS/MovementOccupancy/GsFoundation.MovementOccupancy.csproj",
+      "sha256": "5ca667f2cb44ab5823b3bf707d2ce2462e783a7d8216e99b6a1f759b9f35dc62"
+    },
+    {
+      "path": "server/GS/MovementOccupancy/README.md",
+      "sha256": "7a7ba34ac4fccb0a1ba07350b3dee2bf575df18537b4f3f8fd3a5e67d771f867"
+    },
+    {
+      "path": "server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs",
+      "sha256": "ba342b4af5f0fade2962980a52e5f15340eec7fca172b5081bb37f9d597f8d88"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/GsMovementOccupancy.Tests.csproj",
+      "sha256": "cab3c712f45a3442c1c02a74dee0278f77a3e30606ca3d66b3ecc05d477d0575"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/NuGet.Config",
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/Program.cs",
+      "sha256": "80d8f112e20ddca58f561f66efc2b51ec7cc06e01bae9c83669a89758982dd25"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/README.md",
+      "sha256": "85a7f2f608b21bdc9f724589e60b3852ba42db175933be442bef84cea426a481"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/author_fixtures.py",
+      "sha256": "8317013d8d67c435254a9d03a2a6066a89ffb61d4328c0df7ecba2581226a2c2"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/evidence/6cfab6.asm",
+      "sha256": "dbb3f56c4e331c8cee1e0bd3a24cdf94f3d7b97088baa7ccf553a140e50a39df"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/evidence/6cfab6.bin",
+      "sha256": "89f69edf7978dddcf3d8c26459f0368dc84b0791b9e33957c82d66006985ea69"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/evidence/6d048c.asm",
+      "sha256": "ab57daa041c8f57d93aaeaed4aa288ddbc139821f9a6a9fec377739e55ac492c"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/evidence/6d048c.bin",
+      "sha256": "dc005f327be096e2eb350d88e7f42c29c6d95a60de0b0638c1f03b906e0c663c"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/fixtures.json",
+      "sha256": "3ac377161e2fb0d91346b472f07c01bf4fb398528d139e63f52c18642250f175"
+    },
+    {
+      "path": "tests/GsMovementOccupancy/verify_evidence.py",
+      "sha256": "757d813fb378facfc207a3043fb519942f56f19b45f4a2c243f6e9d756a1a94f"
+    }
+  ]
+}

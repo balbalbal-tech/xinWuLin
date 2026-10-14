@@ -1,0 +1,7088 @@
+{
+  "schema": 1,
+  "scope": "Synthetic isolated owned-region observations; not live activation",
+  "cases": [
+    {
+      "id": "m0_add_0",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_add_254",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 254
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 254,
+              "after": 254
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 254,
+              "after": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_add_255",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 255
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 255,
+              "after": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_remove_0",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_remove_1",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_remove_255",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 255
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 255,
+              "after": 254
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_duplicate_count",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 1,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 2,
+              "after": 2
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 2,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_unknown",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 4514,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_add_0",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_add_254",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 254
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 254,
+              "after": 254
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 254,
+              "after": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_add_255",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 255
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 255,
+              "after": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_remove_0",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 0,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_remove_1",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_remove_255",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 255
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 255,
+              "after": 254
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_duplicate_count",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 1,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 2,
+              "after": 2
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 2,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_unknown",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5026,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_interior",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        },
+        {
+          "offset": 5554,
+          "value": 0
+        },
+        {
+          "offset": 5522,
+          "value": 0
+        },
+        {
+          "offset": 5538,
+          "value": 0
+        },
+        {
+          "offset": 5555,
+          "value": 0
+        },
+        {
+          "offset": 5523,
+          "value": 0
+        },
+        {
+          "offset": 5539,
+          "value": 0
+        },
+        {
+          "offset": 5553,
+          "value": 0
+        },
+        {
+          "offset": 5521,
+          "value": 0
+        },
+        {
+          "offset": 5537,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_interior",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 1
+        },
+        {
+          "offset": 5554,
+          "value": 1
+        },
+        {
+          "offset": 5522,
+          "value": 1
+        },
+        {
+          "offset": 5538,
+          "value": 1
+        },
+        {
+          "offset": 5555,
+          "value": 1
+        },
+        {
+          "offset": 5523,
+          "value": 1
+        },
+        {
+          "offset": 5539,
+          "value": 1
+        },
+        {
+          "offset": 5553,
+          "value": 1
+        },
+        {
+          "offset": 5521,
+          "value": 1
+        },
+        {
+          "offset": 5537,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_bottom_left",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4464,
+          "value": 0
+        },
+        {
+          "offset": 5504,
+          "value": 0
+        },
+        {
+          "offset": 5488,
+          "value": 0
+        },
+        {
+          "offset": 5505,
+          "value": 0
+        },
+        {
+          "offset": 5489,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 0,
+          "y": 0,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4464,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4464,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5504,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5504,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5488,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5488,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5505,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5505,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5489,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5489,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_bottom_left",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4464,
+          "value": 1
+        },
+        {
+          "offset": 5504,
+          "value": 1
+        },
+        {
+          "offset": 5488,
+          "value": 1
+        },
+        {
+          "offset": 5505,
+          "value": 1
+        },
+        {
+          "offset": 5489,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 0,
+          "y": 0,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4464,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4464,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5504,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5504,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5488,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5488,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5505,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5505,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5489,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5489,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_top_right",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4975,
+          "value": 0
+        },
+        {
+          "offset": 5983,
+          "value": 0
+        },
+        {
+          "offset": 5999,
+          "value": 0
+        },
+        {
+          "offset": 5982,
+          "value": 0
+        },
+        {
+          "offset": 5998,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 15,
+          "y": 31,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4975,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4975,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5983,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5983,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5999,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5999,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5982,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5982,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5998,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5998,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_top_right",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4975,
+          "value": 1
+        },
+        {
+          "offset": 5983,
+          "value": 1
+        },
+        {
+          "offset": 5999,
+          "value": 1
+        },
+        {
+          "offset": 5982,
+          "value": 1
+        },
+        {
+          "offset": 5998,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 15,
+          "y": 31,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4975,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4975,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5983,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5983,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5999,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5999,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5982,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5982,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5998,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5998,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_bottom_right",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4479,
+          "value": 0
+        },
+        {
+          "offset": 5519,
+          "value": 0
+        },
+        {
+          "offset": 5503,
+          "value": 0
+        },
+        {
+          "offset": 5518,
+          "value": 0
+        },
+        {
+          "offset": 5502,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 15,
+          "y": 0,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4479,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4479,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5519,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5519,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5503,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5503,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5518,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5518,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5502,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5502,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_bottom_right",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4479,
+          "value": 1
+        },
+        {
+          "offset": 5519,
+          "value": 1
+        },
+        {
+          "offset": 5503,
+          "value": 1
+        },
+        {
+          "offset": 5518,
+          "value": 1
+        },
+        {
+          "offset": 5502,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 15,
+          "y": 0,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4479,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4479,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5519,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5519,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5503,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5503,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5518,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5518,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5502,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5502,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_top_left",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4960,
+          "value": 0
+        },
+        {
+          "offset": 5968,
+          "value": 0
+        },
+        {
+          "offset": 5984,
+          "value": 0
+        },
+        {
+          "offset": 5969,
+          "value": 0
+        },
+        {
+          "offset": 5985,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 0,
+          "y": 31,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4960,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4960,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5968,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5968,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5984,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5984,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5969,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5969,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5985,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5985,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_top_left",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4960,
+          "value": 1
+        },
+        {
+          "offset": 5968,
+          "value": 1
+        },
+        {
+          "offset": 5984,
+          "value": 1
+        },
+        {
+          "offset": 5969,
+          "value": 1
+        },
+        {
+          "offset": 5985,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 0,
+          "y": 31,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4960,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4960,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5968,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5968,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5984,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5984,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5969,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5969,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5985,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5985,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_left_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4512,
+          "value": 0
+        },
+        {
+          "offset": 5552,
+          "value": 0
+        },
+        {
+          "offset": 5520,
+          "value": 0
+        },
+        {
+          "offset": 5536,
+          "value": 0
+        },
+        {
+          "offset": 5553,
+          "value": 0
+        },
+        {
+          "offset": 5521,
+          "value": 0
+        },
+        {
+          "offset": 5537,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 0,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4512,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4512,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5552,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5552,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5520,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5520,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5536,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5536,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_left_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4512,
+          "value": 1
+        },
+        {
+          "offset": 5552,
+          "value": 1
+        },
+        {
+          "offset": 5520,
+          "value": 1
+        },
+        {
+          "offset": 5536,
+          "value": 1
+        },
+        {
+          "offset": 5553,
+          "value": 1
+        },
+        {
+          "offset": 5521,
+          "value": 1
+        },
+        {
+          "offset": 5537,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 0,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4512,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4512,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5552,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5552,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5520,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5520,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5536,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5536,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_right_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4527,
+          "value": 0
+        },
+        {
+          "offset": 5567,
+          "value": 0
+        },
+        {
+          "offset": 5535,
+          "value": 0
+        },
+        {
+          "offset": 5551,
+          "value": 0
+        },
+        {
+          "offset": 5566,
+          "value": 0
+        },
+        {
+          "offset": 5534,
+          "value": 0
+        },
+        {
+          "offset": 5550,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 15,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4527,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4527,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5567,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5567,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5535,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5535,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5551,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5551,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5566,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5566,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5534,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5534,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5550,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5550,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_right_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4527,
+          "value": 1
+        },
+        {
+          "offset": 5567,
+          "value": 1
+        },
+        {
+          "offset": 5535,
+          "value": 1
+        },
+        {
+          "offset": 5551,
+          "value": 1
+        },
+        {
+          "offset": 5566,
+          "value": 1
+        },
+        {
+          "offset": 5534,
+          "value": 1
+        },
+        {
+          "offset": 5550,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 15,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4527,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4527,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5567,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5567,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5535,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5535,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5551,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5551,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5566,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5566,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5534,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5534,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5550,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5550,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_bottom_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4466,
+          "value": 0
+        },
+        {
+          "offset": 5506,
+          "value": 0
+        },
+        {
+          "offset": 5490,
+          "value": 0
+        },
+        {
+          "offset": 5507,
+          "value": 0
+        },
+        {
+          "offset": 5491,
+          "value": 0
+        },
+        {
+          "offset": 5505,
+          "value": 0
+        },
+        {
+          "offset": 5489,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 0,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4466,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4466,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5506,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5506,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5490,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5490,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5507,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5507,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5491,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5491,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5505,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5505,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5489,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5489,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_bottom_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4466,
+          "value": 1
+        },
+        {
+          "offset": 5506,
+          "value": 1
+        },
+        {
+          "offset": 5490,
+          "value": 1
+        },
+        {
+          "offset": 5507,
+          "value": 1
+        },
+        {
+          "offset": 5491,
+          "value": 1
+        },
+        {
+          "offset": 5505,
+          "value": 1
+        },
+        {
+          "offset": 5489,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 0,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4466,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4466,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5506,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5506,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5490,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5490,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5507,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5507,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5491,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5491,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5505,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5505,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5489,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5489,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_top_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4962,
+          "value": 0
+        },
+        {
+          "offset": 5970,
+          "value": 0
+        },
+        {
+          "offset": 5986,
+          "value": 0
+        },
+        {
+          "offset": 5971,
+          "value": 0
+        },
+        {
+          "offset": 5987,
+          "value": 0
+        },
+        {
+          "offset": 5969,
+          "value": 0
+        },
+        {
+          "offset": 5985,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 31,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4962,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4962,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5970,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5970,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5986,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5986,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5971,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5971,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5987,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5987,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5969,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5969,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5985,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5985,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_top_edge",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4962,
+          "value": 1
+        },
+        {
+          "offset": 5970,
+          "value": 1
+        },
+        {
+          "offset": 5986,
+          "value": 1
+        },
+        {
+          "offset": 5971,
+          "value": 1
+        },
+        {
+          "offset": 5987,
+          "value": 1
+        },
+        {
+          "offset": 5969,
+          "value": 1
+        },
+        {
+          "offset": 5985,
+          "value": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 31,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4962,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4962,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5970,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5970,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5986,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5986,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5971,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5971,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5987,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5987,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5969,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5969,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5985,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5985,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_center_terminal_unknown_footprint",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 255
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 255,
+              "after": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_center_terminal_unknown_footprint",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_saturation_noninverse",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 10
+        },
+        {
+          "offset": 5554,
+          "value": 0
+        },
+        {
+          "offset": 5522,
+          "value": 254
+        },
+        {
+          "offset": 5538,
+          "value": 255
+        },
+        {
+          "offset": 5555,
+          "value": 0
+        },
+        {
+          "offset": 5523,
+          "value": 254
+        },
+        {
+          "offset": 5539,
+          "value": 255
+        },
+        {
+          "offset": 5553,
+          "value": 0
+        },
+        {
+          "offset": 5521,
+          "value": 254
+        },
+        {
+          "offset": 5537,
+          "value": 255
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 10,
+              "after": 10
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 10,
+              "after": 11
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 254,
+              "after": 254
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 254,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 254,
+              "after": 254
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 254,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 254,
+              "after": 254
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 254,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 255,
+              "after": 255
+            }
+          ]
+        },
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 11,
+              "after": 11
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 11,
+              "after": 10
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 255,
+              "after": 254
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 255,
+              "after": 254
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 255,
+              "after": 254
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 255,
+              "after": 254
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 255,
+              "after": 254
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 255,
+              "after": 254
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_empty_skips",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 1
+        },
+        {
+          "offset": 5554,
+          "value": 0
+        },
+        {
+          "offset": 5522,
+          "value": 0
+        },
+        {
+          "offset": 5538,
+          "value": 0
+        },
+        {
+          "offset": 5555,
+          "value": 0
+        },
+        {
+          "offset": 5523,
+          "value": 0
+        },
+        {
+          "offset": 5539,
+          "value": 0
+        },
+        {
+          "offset": 5553,
+          "value": 0
+        },
+        {
+          "offset": 5521,
+          "value": 0
+        },
+        {
+          "offset": 5537,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 1,
+              "after": 1
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 1,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 0,
+              "after": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_center",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 4514,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_0",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5554,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_1",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5522,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_2",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5538,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_3",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5555,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_4",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5523,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_5",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5539,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_6",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        },
+        {
+          "offset": 5539,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5553,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_7",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        },
+        {
+          "offset": 5539,
+          "value": 7
+        },
+        {
+          "offset": 5553,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5521,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_add_unknown_visit_8",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        },
+        {
+          "offset": 5539,
+          "value": 7
+        },
+        {
+          "offset": 5553,
+          "value": 7
+        },
+        {
+          "offset": 5521,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5537,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 7,
+              "after": 8
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_center",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 4514,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_0",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5554,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_1",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5522,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_2",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5538,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_3",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5555,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_4",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5523,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_5",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5539,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_6",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        },
+        {
+          "offset": 5539,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5553,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_7",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        },
+        {
+          "offset": 5539,
+          "value": 7
+        },
+        {
+          "offset": 5553,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5521,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_remove_unknown_visit_8",
+      "missingState": false,
+      "defaults": [
+        null,
+        null,
+        null
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 7
+        },
+        {
+          "offset": 5554,
+          "value": 7
+        },
+        {
+          "offset": 5522,
+          "value": 7
+        },
+        {
+          "offset": 5538,
+          "value": 7
+        },
+        {
+          "offset": 5555,
+          "value": 7
+        },
+        {
+          "offset": 5523,
+          "value": 7
+        },
+        {
+          "offset": 5539,
+          "value": 7
+        },
+        {
+          "offset": 5553,
+          "value": 7
+        },
+        {
+          "offset": 5521,
+          "value": 7
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedUnknownByte",
+          "sourceReturn": null,
+          "unknownOffset": 5537,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 7,
+              "after": 7
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 7,
+              "after": 6
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": null,
+              "after": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_xneg",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": -1,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_x16",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 16,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_yneg",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": -1,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_y32",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 32,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_extreme",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": -2147483648,
+          "y": 2147483647,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_mode_-2147483648",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": -2147483648,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_mode_-1",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": -1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_mode_4",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 4,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_invalid_mode_2147483647",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2147483647,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_mode3_unsupported",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 3,
+          "value": 0,
+          "status": "NewUnsupportedMode3",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_mode3_invalid_coordinate",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 16,
+          "y": 3,
+          "mode": 3,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_m0_missing",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "NewUnsupportedMissingState",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_m1_missing",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "NewUnsupportedMissingState",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "add_m2_missing",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedMissingState",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_xneg",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": -1,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_x16",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 16,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_yneg",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": -1,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_y32",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 32,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_extreme",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": -2147483648,
+          "y": 2147483647,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_mode_-2147483648",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": -2147483648,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_mode_-1",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": -1,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_mode_4",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 4,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_invalid_mode_2147483647",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2147483647,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_mode3_unsupported",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 3,
+          "value": 0,
+          "status": "NewUnsupportedMode3",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_mode3_invalid_coordinate",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 16,
+          "y": 3,
+          "mode": 3,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_m0_missing",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 0,
+          "status": "NewUnsupportedMissingState",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_m1_missing",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 0,
+          "status": "NewUnsupportedMissingState",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "remove_m2_missing",
+      "missingState": true,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "NewUnsupportedMissingState",
+          "sourceReturn": null,
+          "unknownOffset": null,
+          "accesses": []
+        }
+      ]
+    },
+    {
+      "id": "m2_value_ignored",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        },
+        {
+          "offset": 5554,
+          "value": 0
+        },
+        {
+          "offset": 5522,
+          "value": 0
+        },
+        {
+          "offset": 5538,
+          "value": 0
+        },
+        {
+          "offset": 5555,
+          "value": 0
+        },
+        {
+          "offset": 5523,
+          "value": 0
+        },
+        {
+          "offset": 5539,
+          "value": 0
+        },
+        {
+          "offset": 5553,
+          "value": 0
+        },
+        {
+          "offset": 5521,
+          "value": 0
+        },
+        {
+          "offset": 5537,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": -2147483648,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_same_grid_remove0_then_add",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        },
+        {
+          "offset": 5554,
+          "value": 255
+        },
+        {
+          "offset": 5522,
+          "value": 255
+        },
+        {
+          "offset": 5538,
+          "value": 255
+        },
+        {
+          "offset": 5555,
+          "value": 255
+        },
+        {
+          "offset": 5523,
+          "value": 255
+        },
+        {
+          "offset": 5539,
+          "value": 255
+        },
+        {
+          "offset": 5553,
+          "value": 255
+        },
+        {
+          "offset": 5521,
+          "value": 255
+        },
+        {
+          "offset": 5537,
+          "value": 255
+        }
+      ],
+      "steps": [
+        {
+          "op": "remove",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 0,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 0,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 255,
+              "after": 255
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 255,
+              "after": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_r8_-2147483648",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": -2147483648,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m0_r8_2147483647",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 0,
+          "value": 2147483647,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_r8_-2147483648",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": -2147483648,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1_r8_2147483647",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 5026,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 1,
+          "value": 2147483647,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 5026,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5026,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_r8_-2147483648",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        },
+        {
+          "offset": 5554,
+          "value": 0
+        },
+        {
+          "offset": 5522,
+          "value": 0
+        },
+        {
+          "offset": 5538,
+          "value": 0
+        },
+        {
+          "offset": 5555,
+          "value": 0
+        },
+        {
+          "offset": 5523,
+          "value": 0
+        },
+        {
+          "offset": 5539,
+          "value": 0
+        },
+        {
+          "offset": 5553,
+          "value": 0
+        },
+        {
+          "offset": 5521,
+          "value": 0
+        },
+        {
+          "offset": 5537,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": -2147483648,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2_r8_2147483647",
+      "missingState": false,
+      "defaults": [
+        73,
+        91,
+        109
+      ],
+      "initial": [
+        {
+          "offset": 4514,
+          "value": 0
+        },
+        {
+          "offset": 5554,
+          "value": 0
+        },
+        {
+          "offset": 5522,
+          "value": 0
+        },
+        {
+          "offset": 5538,
+          "value": 0
+        },
+        {
+          "offset": 5555,
+          "value": 0
+        },
+        {
+          "offset": 5523,
+          "value": 0
+        },
+        {
+          "offset": 5539,
+          "value": 0
+        },
+        {
+          "offset": 5553,
+          "value": 0
+        },
+        {
+          "offset": 5521,
+          "value": 0
+        },
+        {
+          "offset": 5537,
+          "value": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "add",
+          "x": 2,
+          "y": 3,
+          "mode": 2,
+          "value": 2147483647,
+          "status": "SourceReturned",
+          "sourceReturn": 1,
+          "unknownOffset": null,
+          "accesses": [
+            {
+              "kind": "Read",
+              "offset": 4514,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 4514,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5554,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5554,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5522,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5522,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5538,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5538,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5555,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5555,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5523,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5523,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5539,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5539,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5553,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5553,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5521,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5521,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "kind": "Read",
+              "offset": 5537,
+              "before": 0,
+              "after": 0
+            },
+            {
+              "kind": "Write",
+              "offset": 5537,
+              "before": 0,
+              "after": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
