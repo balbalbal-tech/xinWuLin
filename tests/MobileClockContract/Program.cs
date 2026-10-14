@@ -45,7 +45,7 @@ Check(Op.Ping==1400&&Op.Pong==1401,"current JSON keepalive namespace remains sep
 var keepalive=new ConnectionKeepalive();Check(keepalive.Update(0,1,1,true) is null,"initial JSON probe waits existing policy");var pending=keepalive.Update(ConnectionKeepalive.IntervalMs,1,1,true)!;Check(pending is not null,"existing JSON probe owns correlation");
 foreach(var(p,_) in examples){Check(!keepalive.Handle(new LegacyPacket(p.Opcode,p.Payload),1100,1,1)&&ReferenceEquals(keepalive.Pending,pending)&&keepalive.AckCount==0,"binary clock never acknowledges JSON keepalive");}
 var ack=WireJson.Encode(new ActionResult{RequestId=pending!.RequestId,RequestOpcode=Op.Ping,Success=true});Check(!keepalive.Handle(new LegacyPacket(4,ack),1100,1,1)&&keepalive.Pending is not null,"valid JSON payload on native4 cannot alias1401");Check(keepalive.Handle(new LegacyPacket(Op.Pong,ack),1100,1,1)&&keepalive.Pending is null&&keepalive.AckCount==1,"actual correlated1401 retains existing behavior");
-foreach(ushort op in new ushort[]{3,4,5,6,7}){Check(!HostClockAdmission.Inbound(op)&&!HostClockAdmission.Outbound(op,false)&&!HostClockAdmission.Outbound(op,true),"actual host gate source excludes native clocks "+op);}
+foreach(ushort op in new ushort[]{3,4,5,6,7}){Check(!HostClockAdmission.Inbound(op)&&HostClockAdmission.Outbound(op,false)==(op==4)&&HostClockAdmission.Outbound(op,true)==(op==4),"native clocks excluded from JSON control; only4 explicitly allowed outbound "+op);}
 Check(HostClockAdmission.Inbound(Op.Ping)&&HostClockAdmission.Outbound(Op.Pong,false),"actual host source retains JSON keepalive gates");
 // Binary codec availability does not enable dispatch. Exercise actual client
 // socket/receive/Pump, both current bounded profiles, using a synthetic peer.

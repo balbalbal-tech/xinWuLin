@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": [
+    "real BusinessMain constructor explicitly enables native clock",
+    "real HUD receives owner.ClockPresentation",
+    "existing timeLabel used",
+    "HUD arrangement unchanged"
+  ],
+  "scope": "source integration assertions; full Godot compile separately, no rendered UI claim"
+}

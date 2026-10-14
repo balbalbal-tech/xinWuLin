@@ -113,7 +113,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled);
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true);
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();
@@ -268,7 +268,7 @@ public partial class BusinessMain
             }
             _adventure.ApplyMobileBootstrap(snapshot);
             _adventure.ApplyMobileMotion(owner.RepeatedPath is { } rp ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion);
-            _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, _adventure.MobileNpcStatus);
+            _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, _adventure.MobileNpcStatus, owner.ClockPresentation);
             if (!_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }

@@ -180,10 +180,22 @@ public sealed partial class BusinessServer
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
     private static bool MobileOutboundAllowed(ushort op,bool metric)=>(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
-        Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 42 or 43 or 44 or 82 or 83;
+        Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
+        if(packet.Opcode==3)
+        {
+            // NEW hybrid-profile permission: source client starts probing at
+            // connection, before auth/map. This reveals only server wall time.
+            try
+            {
+                MobileWorldCodec.DecodePing(new(3,packet.Payload));
+                SendMobile(peer,MobileWorldCodec.EncodePong(new(_time.GetUtcNow().ToUnixTimeMilliseconds())));
+            }
+            catch(ProtocolException){peer.Close();}
+            return true;
+        }
         if(MobileControlInbound(packet.Opcode))return false; // Its one parser is existing strict JSON.
         if(MobileMetricEnabled&&packet.Opcode is 47 or 49 or 57)return HandleMobileMetricInput(peer,packet);
         if(packet.Opcode!=45){peer.Close();return true;} // No alternate parser or unsupported gameplay.
@@ -339,8 +351,8 @@ public sealed partial class BusinessServer
     private static void SendMobile(Peer peer,MobilePacket packet)
     {
         if(!peer.MobileBootstrap)throw new InvalidOperationException("mobile_outbound_profile_mismatch");
-        // No request replay capture for source world events. All frames still
-        // traverse exact-ticket/selection authorization at actual write start.
+        // No request replay capture. World frames retain exact-ticket/selection
+        // authorization; native4 is explicitly connection-only for mobile peers.
         peer.Enqueue(FrameCodec.Encode(packet.Opcode,packet.Payload));
     }
     // NEW explicit authoritative fixture-retirement boundary, not an emulated

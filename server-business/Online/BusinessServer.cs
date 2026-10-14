@@ -622,7 +622,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             // retain their original selection identity and cannot be revived.
             lock(_sendGate){_quest283SelectionStamp=new();_quest283SendAuthority=null;}
         }
-        private static bool ConnectionOnlyReply(ushort op)=>op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult
+        private bool ConnectionOnlyReply(ushort op)=>(MobileBootstrap&&op==4)||op is Op.Result or Op.Pong or Op.AuthResult or Op.CharacterListResult
             or AdventureOp.CreationCatalog or AdventureOp.CreateResult;
 
         internal readonly long Id=id;internal readonly TcpClient Client=client;internal readonly NetworkStream Stream=client.GetStream();internal readonly CancellationTokenSource Stop=new();

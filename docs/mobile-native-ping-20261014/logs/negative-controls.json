@@ -1,0 +1,29 @@
+[
+  {
+    "name": "missing-mobile-exception",
+    "source": "server-business/Online/BusinessServer.cs",
+    "mutant_sha256": "4051568562e022c43f68578d2ea2340a6341247b5c3792e918f483ab85671ebf",
+    "final_source_sha256": "44269a5d9130b0dca80ddaf62c18f2779dd86e00675e4b42154c92de18e18cbb",
+    "exit_code": 134,
+    "expected_failure": "TimeoutException",
+    "log": "/workspace/scratch/82170c2f696a/native-ping-candidate/logs/run-negative-missing-mobile-exception.log"
+  },
+  {
+    "name": "seconds-instead-of-ms",
+    "source": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+    "mutant_sha256": "882a02ff92525743bd43f4c8731aff7b5bece6136638d62bb0ef47a26d899348",
+    "final_source_sha256": "ff5dccd71029371b7c51f7d2744deaed0874986eced9fd62ec0640caf1400421",
+    "exit_code": 134,
+    "expected_failure": "native4 actual server Unix milliseconds, not seconds",
+    "log": "/workspace/scratch/82170c2f696a/native-ping-candidate/logs/run-negative-seconds-instead-of-ms.log"
+  },
+  {
+    "name": "binary-clears-json",
+    "source": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+    "mutant_sha256": "8c9fdfd7e5e4b4e629ee290fb6c1f2c222026a1f9e42f74c7e05ffc7b2c731d1",
+    "final_source_sha256": "57fabfdea8299480d3a6cf8b93bba2194b4c0bbaa6f97826aa4881c676845096",
+    "exit_code": 134,
+    "expected_failure": "binary4 never acknowledges1400",
+    "log": "/workspace/scratch/82170c2f696a/native-ping-candidate/logs/run-negative-binary-clears-json.log"
+  }
+]

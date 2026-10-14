@@ -1,0 +1,13 @@
+CHECK source strict threshold 1000/1001
+CHECK pending never retries or times out
+CHECK old generation ignored
+CHECK full elapsed RTT, no half adjustment
+CHECK AppTime-shaped wall-clock offset, not seconds confusion
+CHECK NEW unsolicited duplicate ignored when no pending
+CHECK retire clears clock ownership
+CHECK source zero lastSend may immediately probe on reconnect
+CHECK stale callback cannot complete new connection
+CHECK native opted-in actual Host connect
+CHECK native not sent at exactly1000 while JSON operates
+Unhandled exception. System.TimeoutException: The operation has timed out.
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/native-ping-candidate/source/tests/MobileNativePing/Program.cs:line 29

@@ -1,0 +1,16 @@
+CHECK source strict threshold 1000/1001
+CHECK pending never retries or times out
+CHECK old generation ignored
+CHECK full elapsed RTT, no half adjustment
+CHECK AppTime-shaped wall-clock offset, not seconds confusion
+CHECK NEW unsolicited duplicate ignored when no pending
+CHECK retire clears clock ownership
+CHECK source zero lastSend may immediately probe on reconnect
+CHECK stale callback cannot complete new connection
+CHECK native opted-in actual Host connect
+CHECK native not sent at exactly1000 while JSON operates
+CHECK native pending independent of successful JSON1401
+CHECK preauth native pong needs no character
+Unhandled exception. System.Exception: native4 actual server Unix milliseconds, not seconds
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean ok, String name) in /workspace/scratch/82170c2f696a/native-ping-candidate/source/tests/MobileNativePing/Program.cs:line 14
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/native-ping-candidate/source/tests/MobileNativePing/Program.cs:line 30

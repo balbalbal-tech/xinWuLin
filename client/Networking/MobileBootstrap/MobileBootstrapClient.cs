@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Globalization;
 using System.Collections.ObjectModel;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Shared;
@@ -24,6 +25,10 @@ public sealed class MobileBootstrapClient : IDisposable
     public bool RequireGodotPresentation { get; }
     public bool EnableOnePath { get; }
     public bool EnableRepeatedPath { get; }
+    public bool EnableNativeClock { get; }
+    public MobileNativeClock NativeClock { get; } = new();
+    public MobileNativeClockPresentation ClockPresentation => NativeClock.Snapshot(_unixMilliseconds());
+    private readonly Func<long> _unixMilliseconds;
     public MobileRepeatedPathState? RepeatedPath { get; private set; }
     public long NoPendingProofBarriers { get; private set; }
     private bool MovementEnabled => EnableOnePath || EnableRepeatedPath;
@@ -63,17 +68,18 @@ public sealed class MobileBootstrapClient : IDisposable
     private uint _selectingCharacter;
     private bool _selectionAccepted;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false)
-    { if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null)
+    { if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
 
     public async Task<bool> ConnectAsync(string host, int port)
     {
-        RetireScope(); _pending.Clear(); ClearControlReplies(); Failure = "";
+        NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); Failure = "";
         long generation = ++ConnectionGeneration; AuthenticationGeneration++;
         bool result = await Connection.ConnectAsync(host, port);
         if (generation != ConnectionGeneration) return false;
         Phase = result ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Disconnected;
-        DriveKeepalive();
+        if(result && EnableNativeClock) NativeClock.Bind(generation);
+        DriveNativeClock(); DriveKeepalive();
         return result;
     }
 
@@ -111,7 +117,7 @@ public sealed class MobileBootstrapClient : IDisposable
         if (Connection.Notices.TryDequeue(out _)) { Disconnect(); return; }
         // Deadline is checked before accepting queued Pongs. Ordinary traffic and
         // a late scheduler cannot revive an expired owner or extend its deadline.
-        DriveKeepalive();
+        DriveKeepalive(); DriveNativeClock();
         while (Phase != MobileBootstrapPhase.Failed && Connection.Incoming.TryDequeue(out var packet))
         {
             if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
@@ -126,6 +132,17 @@ public sealed class MobileBootstrapClient : IDisposable
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
             { Fail(e is ProtocolException ? "mobile_world_invalid_payload" : e.Message); }
+        }
+    }
+
+    private void DriveNativeClock()
+    {
+        if(!EnableNativeClock || Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected || !Connection.Connected)return;
+        if(NativeClock.TryPing(ConnectionGeneration,_milliseconds()))
+        {
+            var ping=MobileWorldCodec.EncodePing();
+            // Connection-owned writer capture; deliberately no map cancellation token.
+            _=Connection.SendPacketAsync(new(ping.Opcode,ping.Payload));
         }
     }
 
@@ -218,6 +235,10 @@ public sealed class MobileBootstrapClient : IDisposable
     {
         switch (packet.Opcode)
         {
+            case 4 when EnableNativeClock:
+                var pong=MobileWorldCodec.DecodePong(packet);
+                NativeClock.ApplyPong(ConnectionGeneration,_milliseconds(),_unixMilliseconds(),pong.ServerUnixMilliseconds);
+                return; // Never consume a JSON pending request or acknowledge1400.
             case 44:
                 var load = MobileWorldCodec.DecodeLoadMap(packet);
                 if (Phase != MobileBootstrapPhase.Selecting || !_selectionAccepted || load.HeroGuid.TypeId != 11 ||
@@ -368,7 +389,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     public void Disconnect()
     {
-        RetireScope(); _pending.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
+        NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
         Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
         while (Connection.Notices.TryDequeue(out _)) { }
     }
@@ -380,7 +401,7 @@ public sealed class MobileBootstrapClient : IDisposable
         Presentation = MobileBootstrapSnapshot.Empty; _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }
     private void Fail(string reason)
-    { Failure = reason; RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    { Failure = reason; NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
     private void RetireOtherControls(string keepId)
     {
         ushort opcode = _pending[keepId]; _pending.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();
@@ -408,4 +429,63 @@ public sealed class MobileBootstrapClient : IDisposable
     private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
         AdventureOp.CreationCatalog or AdventureOp.CreateResult;
     public void Dispose() { Disconnect(); Connection.Dispose(); }
+}
+
+
+public sealed record MobileNativeClockPresentation(bool Synchronized, bool Pending,
+    long LatencyMilliseconds, long? ServerUnixMilliseconds)
+{
+    // NEW diagnostic HUD adapter. Opcode5/timezone is not enabled: label UTC.
+    public string DisplayText
+    {
+        get
+        {
+            string clock="UTC 等待同步";
+            if(ServerUnixMilliseconds is long value)
+            {
+                try { clock="UTC "+DateTimeOffset.FromUnixTimeMilliseconds(value).ToString("HH:mm:ss",CultureInfo.InvariantCulture); }
+                catch(ArgumentOutOfRangeException) { clock="UTC 超出显示范围"; }
+            }
+            return clock+"\n"+(Pending?"延迟 ≥ ":"延迟 ")+LatencyMilliseconds.ToString(CultureInfo.InvariantCulture)+" ms";
+        }
+    }
+}
+
+/// <summary>Connection-owned source3/4 measurement; no retry, timeout, authority,
+/// nonce or JSON acknowledgment. Pump scheduling is the NEW coroutine adapter.</summary>
+public sealed class MobileNativeClock
+{
+    private long _generation,_lastSend,_offset;
+    public bool Active { get; private set; }
+    public bool Pending { get; private set; }
+    public long SentCount { get; private set; }
+    public long PongCount { get; private set; }
+    public long LatencyMilliseconds { get; private set; }
+    public long? LastServerUnixMilliseconds { get; private set; }
+    public void Bind(long connectionGeneration)
+    { Retire();Active=true;_generation=connectionGeneration; } // Original ResetLatencyTime initializes lastSend=0.
+    public void Retire()
+    { Active=Pending=false;_generation=_lastSend=_offset=SentCount=PongCount=LatencyMilliseconds=0;LastServerUnixMilliseconds=null; }
+    public bool TryPing(long generation,long monotonicMilliseconds)
+    {
+        if(!Active||generation!=_generation)return false;
+        long elapsed=unchecked(monotonicMilliseconds-_lastSend);
+        if(Pending){LatencyMilliseconds=Math.Max(LatencyMilliseconds,elapsed);return false;}
+        if(elapsed<=1000)return false; // Source strictly >1 second, not >= and not exact1Hz.
+        _lastSend=monotonicMilliseconds;Pending=true;SentCount++;return true;
+    }
+    public bool ApplyPong(long generation,long monotonicMilliseconds,long localUnixMilliseconds,long serverUnixMilliseconds)
+    {
+        // NEW bounded adapter: ignore unsolicited or obsolete-connection samples.
+        // Native4 has no nonce: a same-connection old4 during a later pending
+        // request cannot be distinguished and is NOT claimed replay-safe.
+        if(!Active||generation!=_generation||!Pending)return false;
+        _offset=unchecked(serverUnixMilliseconds-localUnixMilliseconds);
+        LastServerUnixMilliseconds=serverUnixMilliseconds;
+        LatencyMilliseconds=unchecked(monotonicMilliseconds-_lastSend); // Full observed elapsed time, never RTT/2.
+        Pending=false;PongCount++;return true;
+    }
+    public MobileNativeClockPresentation Snapshot(long localUnixMilliseconds)=>new(
+        Active&&LastServerUnixMilliseconds.HasValue,Active&&Pending,LatencyMilliseconds,
+        Active&&LastServerUnixMilliseconds.HasValue?unchecked(localUnixMilliseconds+_offset):null);
 }

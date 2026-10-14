@@ -39,9 +39,10 @@ public partial class GameUi
         SetMobileBootstrapNotice("正在载入泉州原场景…可按 Esc 返回角色列表");
     }
 
-    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus)
+    public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null)
     {
         if (Page != "adventure" || _mobileHudMap is null || snapshot.Map != _mobileHudMap || _adventureHud is not { } hud) return;
+        if (clock is not null) hud.SetText("$timeLabel", clock.DisplayText);
         if (snapshot.Entered && snapshot.Hero is { } hero)
         {
             hud.SetText("$playerName", hero.Name); hud.SetText("$HeroLevel", hero.Level.ToString());

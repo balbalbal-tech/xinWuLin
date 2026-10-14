@@ -1,0 +1,92 @@
+CHECK source strict threshold 1000/1001
+CHECK pending never retries or times out
+CHECK old generation ignored
+CHECK full elapsed RTT, no half adjustment
+CHECK AppTime-shaped wall-clock offset, not seconds confusion
+CHECK NEW unsolicited duplicate ignored when no pending
+CHECK retire clears clock ownership
+CHECK source zero lastSend may immediately probe on reconnect
+CHECK stale callback cannot complete new connection
+CHECK native opted-in actual Host connect
+CHECK native not sent at exactly1000 while JSON operates
+CHECK native pending independent of successful JSON1401
+CHECK preauth native pong needs no character
+CHECK native4 actual server Unix milliseconds, not seconds
+CHECK actual complete RTT and offset installed
+CHECK diagnostic clock advances from local wall, UTC labeled
+CHECK register actual host
+CHECK authentication does not retire connection clock
+CHECK exact lastSend+1000 does not send
+CHECK strict next gap admits one3
+CHECK JSON probe pending alongside native
+CHECK binary4 never acknowledges1400
+CHECK create actual persisted Hero
+CHECK select
+CHECK clock survives selection/load
+CHECK ready45
+CHECK clock survives actual in-map admission
+CHECK local leave does not cancel connection-owned3
+CHECK native4 accepted while leave in flight and survives leave
+CHECK logout on same socket preserves native owner
+CHECK disconnect retires pending and clock
+CHECK reconnect
+CHECK old4 cannot seed new connection
+CHECK new probe uses new host time/generation
+CHECK real host closes unsupported/malformed native 3
+CHECK real host closes unsupported/malformed native 5
+CHECK real host closes unsupported/malformed native 6
+CHECK real host closes unsupported/malformed native 7
+CHECK connection-only4 cannot bypass recovery send latch
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK rate test only native4
+CHECK existing input60 budget bounds native replies
+CHECK nonmobile host never produces native4
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+CHECK malformed fixture connect
+CHECK every malformed4 fails and retires owner
+{"status":"PASS","checks":91,"passed":["source strict threshold 1000/1001","pending never retries or times out","old generation ignored","full elapsed RTT, no half adjustment","AppTime-shaped wall-clock offset, not seconds confusion","NEW unsolicited duplicate ignored when no pending","retire clears clock ownership","source zero lastSend may immediately probe on reconnect","stale callback cannot complete new connection","native opted-in actual Host connect","native not sent at exactly1000 while JSON operates","native pending independent of successful JSON1401","preauth native pong needs no character","native4 actual server Unix milliseconds, not seconds","actual complete RTT and offset installed","diagnostic clock advances from local wall, UTC labeled","register actual host","authentication does not retire connection clock","exact lastSend\u002B1000 does not send","strict next gap admits one3","JSON probe pending alongside native","binary4 never acknowledges1400","create actual persisted Hero","select","clock survives selection/load","ready45","clock survives actual in-map admission","local leave does not cancel connection-owned3","native4 accepted while leave in flight and survives leave","logout on same socket preserves native owner","disconnect retires pending and clock","reconnect","old4 cannot seed new connection","new probe uses new host time/generation","real host closes unsupported/malformed native 3","real host closes unsupported/malformed native 5","real host closes unsupported/malformed native 6","real host closes unsupported/malformed native 7","connection-only4 cannot bypass recovery send latch","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","rate test only native4","existing input60 budget bounds native replies","nonmobile host never produces native4","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner","malformed fixture connect","every malformed4 fails and retires owner"],"scope":"actual production Host\u002Bfacade TCP, native3/4 opted in, real Lua-backed Host; original GS/Unity not executed; no native watchdog or5/6/7 admission"}
