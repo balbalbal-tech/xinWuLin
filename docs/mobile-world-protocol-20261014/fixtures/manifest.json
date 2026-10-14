@@ -1,0 +1,528 @@
+{
+  "origin": "hand-transcribed pinned source reads, independent of C# codec/generated contract",
+  "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "ids": {
+    "hero": "ffff000bfedcba98",
+    "player": "fedc000b12345678",
+    "creature": "abcd000a87654321",
+    "instance": "cdef0141abcdef01"
+  },
+  "fixtures": [
+    {
+      "name": "creature_minimal",
+      "file": "creature_minimal.bin",
+      "opcode": 82,
+      "bytes": 382,
+      "sha256": "b3d833eb53d2eaa00ab2abed8dd63b3a4af3e4609d0606093f02333e71c8325f",
+      "kind": "Creature",
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "creature_rich",
+      "file": "creature_rich.bin",
+      "opcode": 82,
+      "bytes": 669,
+      "sha256": "08ca2f0bfbdc79a3d6c13f4df0607f075dead58baa329c93fdab12958e2212cd",
+      "kind": "Creature",
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "player_minimal",
+      "file": "player_minimal.bin",
+      "opcode": 82,
+      "bytes": 910,
+      "sha256": "819c50af2b186f845a5d45c494453dde24be82f819f0f977f51b5a5b71b86340",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "player_rich",
+      "file": "player_rich.bin",
+      "opcode": 82,
+      "bytes": 1660,
+      "sha256": "631954dcde603dd8f944206044deb34c942d05bf4078b5d6ad02e4c4a6376f26",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "hero_minimal",
+      "file": "hero_minimal.bin",
+      "opcode": 82,
+      "bytes": 963,
+      "sha256": "6d872f6f7dc98f1f60229da26d1b869a0f5d20e2f11a15061810f574d531e5ea",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "hero_rich",
+      "file": "hero_rich.bin",
+      "opcode": 82,
+      "bytes": 2722,
+      "sha256": "bb3147460d213f4c4e528757bba5202ff9f66b95fd9452bf8584c76f07c96a40",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "item_bit_0",
+      "file": "item_bit_0.bin",
+      "opcode": 82,
+      "bytes": 950,
+      "sha256": "f5ef6ea894cee573176e99ec0e61d20f0dbb8bdecc11b69cb1e910f1a6f7ed57",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 0
+    },
+    {
+      "name": "item_bit_1",
+      "file": "item_bit_1.bin",
+      "opcode": 82,
+      "bytes": 946,
+      "sha256": "0e65d625248f4d316d354970639f96a79628a708a47e2d686f29b393b2d5f6bd",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 1
+    },
+    {
+      "name": "item_bit_2",
+      "file": "item_bit_2.bin",
+      "opcode": 82,
+      "bytes": 946,
+      "sha256": "da2458db654d5e4b02dbab6f00be4610d925b1afc20db64e6ba44c7b14acaecf",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 2
+    },
+    {
+      "name": "item_bit_3",
+      "file": "item_bit_3.bin",
+      "opcode": 82,
+      "bytes": 953,
+      "sha256": "8e9e3deee26b6ce812a176a69a6b76f9cd80c70af68dff88a8f7516099753e52",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 3
+    },
+    {
+      "name": "item_bit_4",
+      "file": "item_bit_4.bin",
+      "opcode": 82,
+      "bytes": 994,
+      "sha256": "e2ed678eaef713d866f9483326591a49a8db94034bd543064886578cc994779f",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 4
+    },
+    {
+      "name": "item_bit_8",
+      "file": "item_bit_8.bin",
+      "opcode": 82,
+      "bytes": 977,
+      "sha256": "637882886d1a7547770917a53bab5d298b7170f962d905fdadcfab95107b3dfc",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 8
+    },
+    {
+      "name": "item_bit_10",
+      "file": "item_bit_10.bin",
+      "opcode": 82,
+      "bytes": 954,
+      "sha256": "342e89e596d5c34be613d541a3e338b1d9fa2717a24851d2a23d18e815d17f4c",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 10
+    },
+    {
+      "name": "item_bit_11",
+      "file": "item_bit_11.bin",
+      "opcode": 82,
+      "bytes": 950,
+      "sha256": "5dbbd2f0040b4f2c7d4b95d4e1ffc876f66960206c640b0e1e46af10aca88b02",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 11
+    },
+    {
+      "name": "item_bit_13",
+      "file": "item_bit_13.bin",
+      "opcode": 82,
+      "bytes": 964,
+      "sha256": "de5bde331dae400f3e02b3f874b45dc36b52a890937af831336865bb4e2ba256",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 13
+    },
+    {
+      "name": "item_bit_14",
+      "file": "item_bit_14.bin",
+      "opcode": 82,
+      "bytes": 954,
+      "sha256": "932e7e0d0cb5126f8f62a0554999a9d1260a077aeae15b5246fab0d9eb37b0ef",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 14
+    },
+    {
+      "name": "item_bit_15",
+      "file": "item_bit_15.bin",
+      "opcode": 82,
+      "bytes": 946,
+      "sha256": "b8db208f54e0d18dd2f108db1db0a26f3034c1f579a26b292f7592f3dd5f2547",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 15
+    },
+    {
+      "name": "item_bit_17",
+      "file": "item_bit_17.bin",
+      "opcode": 82,
+      "bytes": 974,
+      "sha256": "e6805d289522ddf9783e181c8e160552642311a10eef1593e35cb891b5d3acc6",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 17
+    },
+    {
+      "name": "item_bit_16",
+      "file": "item_bit_16.bin",
+      "opcode": 82,
+      "bytes": 955,
+      "sha256": "cfd0012cec31442fbc92ee9ac94f1ece0427d7d8a1b8a5d5301688c8b4868e7d",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 16
+    },
+    {
+      "name": "item_bit_20",
+      "file": "item_bit_20.bin",
+      "opcode": 82,
+      "bytes": 952,
+      "sha256": "0cc8092503ee19e811f75e9f2b33086a40f6a2f12233b2e56f82dbdfdb43e26a",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 20
+    },
+    {
+      "name": "item_bit_21",
+      "file": "item_bit_21.bin",
+      "opcode": 82,
+      "bytes": 946,
+      "sha256": "6f74180d7963beba2b334bca7a075cb90e378b039efa28957f36ae56f936ec21",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 21
+    },
+    {
+      "name": "item_bit_18",
+      "file": "item_bit_18.bin",
+      "opcode": 82,
+      "bytes": 972,
+      "sha256": "7781ff567aade1b87d1ec603c5e21520189dbae13be10f4bcf1a4872baae4fec",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 18
+    },
+    {
+      "name": "item_bit_19",
+      "file": "item_bit_19.bin",
+      "opcode": 82,
+      "bytes": 963,
+      "sha256": "70232d8a888b5611d6d350ebc7235d290eca54c6a687ddacefe157a78fa27747",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 19
+    },
+    {
+      "name": "item_bit_22",
+      "file": "item_bit_22.bin",
+      "opcode": 82,
+      "bytes": 968,
+      "sha256": "7e941012a433c5d8524ffa84898797d2aa9bce6e54cd791a28e810df810ca630",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 22
+    },
+    {
+      "name": "item_bit_23",
+      "file": "item_bit_23.bin",
+      "opcode": 82,
+      "bytes": 960,
+      "sha256": "9916eb4ce963799381b0a961f63cf92dda220fe9c800adc13b4714bbc48395ec",
+      "kind": "Player",
+      "session_hero_guid": "ffff000bfedcba98",
+      "item_bit": 23
+    },
+    {
+      "name": "quest_bit_17_parent",
+      "file": "quest_bit_17_parent.bin",
+      "opcode": 82,
+      "bytes": 1060,
+      "sha256": "72d77f01537b2e935ff45a497a933afb691569e0f88e1ec324f7ddf8be0f4774",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 17,
+      "parent": true
+    },
+    {
+      "name": "quest_bit_17_no_parent",
+      "file": "quest_bit_17_no_parent.bin",
+      "opcode": 82,
+      "bytes": 1027,
+      "sha256": "0a60249a9e3ec6624f12e0998b0bb50b37ea4837d783b33f114b0fd1e9f24175",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 17,
+      "parent": false
+    },
+    {
+      "name": "quest_bit_18_parent",
+      "file": "quest_bit_18_parent.bin",
+      "opcode": 82,
+      "bytes": 1067,
+      "sha256": "8766a1470f87dc341b41491d5b694f5d795480a2cfe83698e902d04e7ffcb970",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 18,
+      "parent": true
+    },
+    {
+      "name": "quest_bit_18_no_parent",
+      "file": "quest_bit_18_no_parent.bin",
+      "opcode": 82,
+      "bytes": 1027,
+      "sha256": "92173400cae3ea135d36c26fd28528cfe338bfc97b9f4af32a721489b4295fb2",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 18,
+      "parent": false
+    },
+    {
+      "name": "quest_bit_19_parent",
+      "file": "quest_bit_19_parent.bin",
+      "opcode": 82,
+      "bytes": 1067,
+      "sha256": "8d7638a5d4ebf26f382a749fa56d5a5b73e82b463d9cc9898497db99d42ea01d",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 19,
+      "parent": true
+    },
+    {
+      "name": "quest_bit_19_no_parent",
+      "file": "quest_bit_19_no_parent.bin",
+      "opcode": 82,
+      "bytes": 1027,
+      "sha256": "cacb55e96e48282eaac563c3448917e79358c091ec3a9ee49eaa5e3a8ac7b5c8",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 19,
+      "parent": false
+    },
+    {
+      "name": "quest_bit_20_parent",
+      "file": "quest_bit_20_parent.bin",
+      "opcode": 82,
+      "bytes": 1031,
+      "sha256": "5c8a2efd8f73429262c9c5da3a8f781be249318bef2d3eaae73e482302f641c1",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 20,
+      "parent": true
+    },
+    {
+      "name": "quest_bit_20_no_parent",
+      "file": "quest_bit_20_no_parent.bin",
+      "opcode": 82,
+      "bytes": 1027,
+      "sha256": "a9dc3f4581319b4ca8418362307f3ac6c19bf29aca72eb768bcb2771fba9e3b6",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 20,
+      "parent": false
+    },
+    {
+      "name": "quest_bit_21_parent",
+      "file": "quest_bit_21_parent.bin",
+      "opcode": 82,
+      "bytes": 1035,
+      "sha256": "5740e675473db1e204a3c0b30589d51d50b1b70983c011ac708539f751957db1",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 21,
+      "parent": true
+    },
+    {
+      "name": "quest_bit_21_no_parent",
+      "file": "quest_bit_21_no_parent.bin",
+      "opcode": 82,
+      "bytes": 1027,
+      "sha256": "0a2b4c470e8e6179346f9da38f4ea875e0835cb4ac398f008951c973dba388e7",
+      "kind": "Hero",
+      "session_hero_guid": "ffff000bfedcba98",
+      "quest_bit": 21,
+      "parent": false
+    },
+    {
+      "name": "enter_map",
+      "file": "enter_map.bin",
+      "opcode": 42,
+      "bytes": 40,
+      "sha256": "c3f014db3ecdb66851b3696ef62908ed5d42cead5b92a0d361e5c5937aaadf40",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "leave_map",
+      "file": "leave_map.bin",
+      "opcode": 43,
+      "bytes": 16,
+      "sha256": "4a9b48ad480b49e2968187edfdba1c124da0dd6ec40e6b801193d99dc3c2252b",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "load_map",
+      "file": "load_map.bin",
+      "opcode": 44,
+      "bytes": 32,
+      "sha256": "a268bf117cd3c315047ea016cda470e2aadb0e3cd7b8fd98b5bce5676bf026e7",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "load_map_finish",
+      "file": "load_map_finish.bin",
+      "opcode": 45,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "remove_object",
+      "file": "remove_object.bin",
+      "opcode": 83,
+      "bytes": 8,
+      "sha256": "ab620e9512742fec71e20e22ce47b1f7dd8bf1825ed716740d5d13f54a339cf4",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_login",
+      "file": "character_login.bin",
+      "opcode": 33,
+      "bytes": 4,
+      "sha256": "019ff067d1a16db3baac83046d02107fea2076bc295a893ae0bded4a8feef37d",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_login_success",
+      "file": "character_login_success.bin",
+      "opcode": 34,
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_list",
+      "file": "character_list.bin",
+      "opcode": 32,
+      "bytes": 378,
+      "sha256": "35a3fc4ade0ac5fba68e85035dd7f4fbffdfe355c79e811b4685dfa0acad2bab",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "hello",
+      "file": "hello.bin",
+      "opcode": 1,
+      "bytes": 4,
+      "sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "hello_response",
+      "file": "hello_response.bin",
+      "opcode": 2,
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "mmorpg_login",
+      "file": "mmorpg_login.bin",
+      "opcode": 22,
+      "bytes": 73,
+      "sha256": "e0cb640f94b485ffc4cd14f90edd87e09e9a737ee7301d8ffc154ed1b07e50ed",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "mmorpg_login_response",
+      "file": "mmorpg_login_response.bin",
+      "opcode": 23,
+      "bytes": 15,
+      "sha256": "da6d62188af320a9cce28b39a4bc1c52328fe338038e43239c768078babf9be2",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_create",
+      "file": "character_create.bin",
+      "opcode": 27,
+      "bytes": 20,
+      "sha256": "bbfaa01c5bb2c3cf3fb4caf851e9764a46cd6b0680b02942b161196853479ca9",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_create_success",
+      "file": "character_create_success.bin",
+      "opcode": 28,
+      "bytes": 12,
+      "sha256": "e64d48d84dec2252413e8ba81174898151b0749e41cbbcf7335ab6d4e7afdcfe",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_create_success_no_area",
+      "file": "character_create_success_no_area.bin",
+      "opcode": 28,
+      "bytes": 8,
+      "sha256": "5837b1579f8aa95192f4b1c57a93e94eb2e59466a0d7114ac0cbac91e27c4b62",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_list_request",
+      "file": "character_list_request.bin",
+      "opcode": 31,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_logout",
+      "file": "character_logout.bin",
+      "opcode": 35,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    },
+    {
+      "name": "character_queue",
+      "file": "character_queue.bin",
+      "opcode": 37,
+      "bytes": 4,
+      "sha256": "efbe2f505a2756a0891b40d01d0a7135774bbd38cdc526def968d28a7e309452",
+      "kind": null,
+      "session_hero_guid": "ffff000bfedcba98"
+    }
+  ]
+}

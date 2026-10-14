@@ -1,0 +1,150 @@
+{
+  "pass": true,
+  "cases": 35,
+  "fieldComparisons": 6555,
+  "actualSha256": "f027a319b1020287af165cbe54b72c713d406d8c9d083b0bcde34e0729033b5d",
+  "expectedSha256": "9ce6de674b60a060fbdaf74dbe3dd44be2bee8e7a3ac97c321d4d867ca702dfa",
+  "details": [
+    {
+      "case": "creature_minimal",
+      "checkedFields": 73
+    },
+    {
+      "case": "creature_rich",
+      "checkedFields": 130
+    },
+    {
+      "case": "player_minimal",
+      "checkedFields": 153
+    },
+    {
+      "case": "player_rich",
+      "checkedFields": 331
+    },
+    {
+      "case": "hero_minimal",
+      "checkedFields": 175
+    },
+    {
+      "case": "hero_rich",
+      "checkedFields": 611
+    },
+    {
+      "case": "item_bit_0",
+      "checkedFields": 162
+    },
+    {
+      "case": "item_bit_1",
+      "checkedFields": 162
+    },
+    {
+      "case": "item_bit_2",
+      "checkedFields": 162
+    },
+    {
+      "case": "item_bit_3",
+      "checkedFields": 164
+    },
+    {
+      "case": "item_bit_4",
+      "checkedFields": 177
+    },
+    {
+      "case": "item_bit_8",
+      "checkedFields": 171
+    },
+    {
+      "case": "item_bit_10",
+      "checkedFields": 167
+    },
+    {
+      "case": "item_bit_11",
+      "checkedFields": 163
+    },
+    {
+      "case": "item_bit_13",
+      "checkedFields": 168
+    },
+    {
+      "case": "item_bit_14",
+      "checkedFields": 166
+    },
+    {
+      "case": "item_bit_15",
+      "checkedFields": 162
+    },
+    {
+      "case": "item_bit_17",
+      "checkedFields": 169
+    },
+    {
+      "case": "item_bit_16",
+      "checkedFields": 165
+    },
+    {
+      "case": "item_bit_20",
+      "checkedFields": 165
+    },
+    {
+      "case": "item_bit_21",
+      "checkedFields": 162
+    },
+    {
+      "case": "item_bit_18",
+      "checkedFields": 168
+    },
+    {
+      "case": "item_bit_19",
+      "checkedFields": 166
+    },
+    {
+      "case": "item_bit_22",
+      "checkedFields": 169
+    },
+    {
+      "case": "item_bit_23",
+      "checkedFields": 167
+    },
+    {
+      "case": "quest_bit_17_parent",
+      "checkedFields": 200
+    },
+    {
+      "case": "quest_bit_17_no_parent",
+      "checkedFields": 189
+    },
+    {
+      "case": "quest_bit_18_parent",
+      "checkedFields": 202
+    },
+    {
+      "case": "quest_bit_18_no_parent",
+      "checkedFields": 189
+    },
+    {
+      "case": "quest_bit_19_parent",
+      "checkedFields": 199
+    },
+    {
+      "case": "quest_bit_19_no_parent",
+      "checkedFields": 189
+    },
+    {
+      "case": "quest_bit_20_parent",
+      "checkedFields": 190
+    },
+    {
+      "case": "quest_bit_20_no_parent",
+      "checkedFields": 189
+    },
+    {
+      "case": "quest_bit_21_parent",
+      "checkedFields": 191
+    },
+    {
+      "case": "quest_bit_21_no_parent",
+      "checkedFields": 189
+    }
+  ],
+  "scope": "C# decoder actual output full consumed-field comparison; static source review handles other 18 packets"
+}

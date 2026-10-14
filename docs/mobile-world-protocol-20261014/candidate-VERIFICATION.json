@@ -1,0 +1,39 @@
+{
+  "status": "codec tests and independent review passed; coverage guard passed",
+  "source_ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "target_base_ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+  "fixtures": 53,
+  "assertions_each_configuration": 36577,
+  "build_configurations": [
+    "checked-overflow Debug",
+    "standard Release"
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "sdk": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+  "sdk_ownership": "released to root after final runs",
+  "file_count_excluding_build_outputs": 75,
+  "known_boundaries": [
+    "No runtime Unity/nativeLZ4 validation",
+    "No old GS execution",
+    "No server/client integration or schedule assertions",
+    "No other82 object types",
+    "No nonzero28/34 FormatArgs encoding",
+    "No fabricated36 body"
+  ],
+  "initial_sdk_issue": "default DOTNET_CLI_HOME read-only; resolved with candidate-local DOTNET_CLI_HOME before successful offline restore",
+  "independent_review": {
+    "fixtures": 53,
+    "source_fields": 6624,
+    "creation_selectors_vs_actual_csharp": 6555,
+    "result": "PASS"
+  },
+  "coverage_seal": {
+    "manifest_hash": "07753b5f521b4194121a2907ef5790a9929f6b0df1ffb304c34972f01bfeec48",
+    "exact_cases": 53,
+    "negative_mutations": 5,
+    "result": "PASS",
+    "formal_entrypoint": "tests/MobileWorldProtocol/reproduce.py",
+    "wrapper_full_sdk_rerun": false
+  }
+}

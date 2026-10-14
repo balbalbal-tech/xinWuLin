@@ -1,0 +1,3236 @@
+{
+  "repository": "balbalbal-tech/jian2Code",
+  "ref": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "target_repository": "balbalbal-tech/xinWuLin",
+  "target_base_ref": "4478d39d2cbd7e628f10d76b64909dc1b8dceaa8",
+  "status": "source contract proposed for root acceptance; no shared implementation",
+  "authority": "Mobile source owns field layouts, IDs, parser branches; GS separately informs sync timing/mechanism, explicitly adapted. Neither historical NEW32/36 nor PC packets are wire substitutes.",
+  "notation": {
+    "field_order": "arrays/objects listed in exact byte consumption order; inherited base precedes child",
+    "array_count": "count_prefix appears once before elements; null+fixed_count has no prefix; condition omits entire count and elements when false",
+    "bool8": "one byte; original reader accepts any nonzero as true; emit canonical0/1",
+    "string16": "u16 byte length then UTF8 bytes; zero decodes null",
+    "bytes16": "u16 byte length then bytes; zero decodes null",
+    "string7": "7bit continuation u32 byte length then UTF8 bytes; zero decodes null",
+    "varu32_7bit": "low7 bits per byte, high continuation bit; parser shifts by multiples of7",
+    "endian": "source uses native BitConverter/unsafe stores; little-endian is selected supported-target adaptation, not endian-independent source guarantee",
+    "vec3": "f32 x,y,z",
+    "vec4": "f32 x,y,z,w"
+  },
+  "frame": {
+    "plain_frame": "u16 totalLengthIncluding4 + u16 opcode + payload",
+    "transport_warning": "Original KConnection unconditionally native LZ4 streaming before plain framing; native stream details remain unresolved. This contract is application/frame-compatible evidence only, not original-client direct TCP proof.",
+    "evidence": [
+      {
+        "file": "NetPacket.cs",
+        "lines": [
+          60,
+          93
+        ],
+        "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetPacket.cs#L60-L93",
+        "sha256": "825320c589afd97ffd25ca48d16ade2c554439d1db48f2a09099b38a38d506c3",
+        "git_blob_sha1": "084c11af170ce7f9e918a5a6da34bfb9438565c1"
+      }
+    ]
+  },
+  "types": {
+    "ObjGUID": {
+      "fields": [
+        {
+          "name": "raw",
+          "type": "u64"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "ObjGUID.cs",
+          "lines": [
+            3,
+            23
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjGUID.cs#L3-L23",
+          "sha256": "0dc4165370dd777e6b5ebfdd1332558e0a6c30d865bf556b0251a02cc68aa632",
+          "git_blob_sha1": "3150d479a48ba5a404d9743eab320d8aa5f2e3ba"
+        },
+        {
+          "file": "NetBuffer.cs",
+          "lines": [
+            282,
+            286
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L282-L286",
+          "sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297",
+          "git_blob_sha1": "5066d1481a217826712b850f7ca2def92b40352d"
+        }
+      ],
+      "overlapping_view": {
+        "UID": "low32",
+        "TID": "bits32..47",
+        "SID": "bits48..63"
+      },
+      "zero_is_null": true
+    },
+    "InstGUID": {
+      "fields": [
+        {
+          "name": "raw",
+          "type": "u64"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "InstGUID.cs",
+          "lines": [
+            3,
+            21
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/InstGUID.cs#L3-L21",
+          "sha256": "f9928ddf6baa9189094eef9d05410bae06578091d9cc2ad3b00d4e35fff6f838",
+          "git_blob_sha1": "5aa1ffe357481b541798b5acd94604bbf5fa88dc"
+        },
+        {
+          "file": "NetBuffer.cs",
+          "lines": [
+            288,
+            292
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/NetBuffer.cs#L288-L292",
+          "sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297",
+          "git_blob_sha1": "5066d1481a217826712b850f7ca2def92b40352d"
+        }
+      ],
+      "overlapping_view": {
+        "UID": "low32",
+        "MAPID": "bits32..47",
+        "TID": "bits48..63"
+      }
+    },
+    "LocatableTail": {
+      "fields": [
+        {
+          "name": "instanceGuidConsumedDiscarded",
+          "type": "InstGUID"
+        },
+        {
+          "name": "position",
+          "type": "vec3"
+        },
+        {
+          "name": "direction",
+          "type": "vec3"
+        },
+        {
+          "name": "modelId",
+          "type": "u32"
+        },
+        {
+          "name": "spawnElapsedMilliseconds",
+          "type": "u32"
+        },
+        {
+          "name": "lifeTimeMilliseconds",
+          "type": "i32"
+        },
+        {
+          "name": "masterGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "masterName",
+          "type": "string16",
+          "when": "masterGuid.raw != 0"
+        },
+        {
+          "name": "attachGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "attachNode",
+          "type": "string16",
+          "when": "attachGuid.raw != 0"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Locatable.cs",
+          "lines": [
+            60,
+            84
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Locatable.cs#L60-L84",
+          "sha256": "033593894ccf0d34dd05ff18bc33381042cbb010b919ddaffa1fb7c49628e4ab",
+          "git_blob_sha1": "18478bd30a30904e594bb28b6b3617e08c233482"
+        }
+      ],
+      "notes": [
+        "Lifetime value is added to computed spawnTime; -1 leaves m_lastLifeTime unchanged (not explicitly cleared). Field name lifeTimeMilliseconds is descriptive, original local is value2."
+      ]
+    },
+    "UnitMove": {
+      "fields": [
+        {
+          "name": "isMoving",
+          "type": "bool8"
+        },
+        {
+          "name": "facePosition",
+          "type": "vec3",
+          "when": "isMoving"
+        },
+        {
+          "name": "targetPosition",
+          "type": "vec3",
+          "when": "isMoving"
+        },
+        {
+          "name": "keepDistance",
+          "type": "f32",
+          "when": "isMoving"
+        },
+        {
+          "name": "movePathIndex",
+          "type": "u32",
+          "when": "isMoving"
+        },
+        {
+          "name": "points",
+          "type": "vec3[]",
+          "count_prefix": "u32",
+          "when": "isMoving"
+        },
+        {
+          "name": "isTurning",
+          "type": "bool8"
+        },
+        {
+          "name": "targetDirection",
+          "type": "vec3",
+          "when": "isTurning"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "PathMoveComponent.cs",
+          "lines": [
+            86,
+            121
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L86-L121",
+          "sha256": "670f208c0bc238c15c78c5cf414694abb1c6a13dda77c4a660cfa1079d4b6ba4",
+          "git_blob_sha1": "4f59ed5325eed9569ea3477f2724b20145ecc9b6"
+        }
+      ]
+    },
+    "PlayerPath": {
+      "fields": [
+        {
+          "name": "targetPosition",
+          "type": "vec3"
+        },
+        {
+          "name": "keepDistance",
+          "type": "f32"
+        },
+        {
+          "name": "movePathIndex",
+          "type": "u32"
+        },
+        {
+          "name": "points",
+          "type": "vec3[]",
+          "count_prefix": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "PathMoveComponent.cs",
+          "lines": [
+            160,
+            178
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/PathMoveComponent.cs#L160-L178",
+          "sha256": "670f208c0bc238c15c78c5cf414694abb1c6a13dda77c4a660cfa1079d4b6ba4",
+          "git_blob_sha1": "4f59ed5325eed9569ea3477f2724b20145ecc9b6"
+        }
+      ],
+      "notes": [
+        "No facePosition, unlike UnitMove."
+      ]
+    },
+    "Buff": {
+      "fields": [
+        {
+          "name": "buffKey",
+          "type": "u32"
+        },
+        {
+          "name": "casterGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "spellInstanceGuid",
+          "type": "u64"
+        },
+        {
+          "name": "spellId",
+          "type": "u32"
+        },
+        {
+          "name": "spellLevel",
+          "type": "u32"
+        },
+        {
+          "name": "effectIndex",
+          "type": "u32"
+        },
+        {
+          "name": "isInAura",
+          "type": "bool8"
+        },
+        {
+          "name": "duration",
+          "type": "u64"
+        },
+        {
+          "name": "surplusTime",
+          "type": "u64"
+        },
+        {
+          "name": "extraArgs",
+          "type": "string16"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Unit.cs",
+          "lines": [
+            216,
+            226
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L216-L226",
+          "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+          "git_blob_sha1": "e30459dedfde20f00a4f7235e646b54f3b385311"
+        },
+        {
+          "file": "BuffDataInfo.cs",
+          "lines": [
+            61,
+            76
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BuffDataInfo.cs#L61-L76",
+          "sha256": "f8f1a451c2bb218dd6f8b8183548b66d7f3aaab902b5b84986fd08ac0f04ab2b",
+          "git_blob_sha1": "bee3237031481ea3b02fde5c06875b260318a05e"
+        }
+      ]
+    },
+    "Cooldown": {
+      "fields": [
+        {
+          "name": "cooldownKey",
+          "type": "u32"
+        },
+        {
+          "name": "recoveryTime",
+          "type": "u64"
+        },
+        {
+          "name": "storageMax",
+          "type": "u32"
+        },
+        {
+          "name": "elapsedStartTime",
+          "type": "i64"
+        },
+        {
+          "name": "moreCount",
+          "type": "f32"
+        },
+        {
+          "name": "cdTime",
+          "type": "i32"
+        },
+        {
+          "name": "cdPctTime",
+          "type": "i32"
+        },
+        {
+          "name": "extraMax",
+          "type": "f32"
+        },
+        {
+          "name": "extraRecover",
+          "type": "f32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Unit.cs",
+          "lines": [
+            228,
+            241
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L228-L241",
+          "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+          "git_blob_sha1": "e30459dedfde20f00a4f7235e646b54f3b385311"
+        },
+        {
+          "file": "SpellCooldownInfo.cs",
+          "lines": [
+            22,
+            33
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellCooldownInfo.cs#L22-L33",
+          "sha256": "3df73315fb79a0b93577c24d73284c8afbf5d727977912d42938e532252c6ea0",
+          "git_blob_sha1": "7664721d481451ce937fb5a91d5399f2a55c9d8f"
+        }
+      ]
+    },
+    "CooldownGroups": {
+      "fields": [
+        {
+          "name": "groups",
+          "type": "CooldownGroup[]",
+          "count_prefix": null,
+          "fixed_count": 3
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Unit.cs",
+          "lines": [
+            228,
+            241
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L228-L241",
+          "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+          "git_blob_sha1": "e30459dedfde20f00a4f7235e646b54f3b385311"
+        }
+      ],
+      "notes": [
+        "Three independent u16 counts; group index is implicit 0,1,2 and absent from wire."
+      ]
+    },
+    "CooldownGroup": {
+      "fields": [
+        {
+          "name": "cooldowns",
+          "type": "Cooldown[]",
+          "count_prefix": "u16"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Unit.cs",
+          "lines": [
+            228,
+            241
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L228-L241",
+          "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+          "git_blob_sha1": "e30459dedfde20f00a4f7235e646b54f3b385311"
+        }
+      ]
+    },
+    "UnitTail": {
+      "fields": [
+        {
+          "name": "charPrototypeId",
+          "type": "u32"
+        },
+        {
+          "name": "isDead",
+          "type": "bool8"
+        },
+        {
+          "name": "isInCombat",
+          "type": "bool8"
+        },
+        {
+          "name": "move",
+          "type": "UnitMove"
+        },
+        {
+          "name": "buffs",
+          "type": "Buff[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "cooldownGroups",
+          "type": "CooldownGroups"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Unit.cs",
+          "lines": [
+            199,
+            241
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L199-L241",
+          "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+          "git_blob_sha1": "e30459dedfde20f00a4f7235e646b54f3b385311"
+        }
+      ]
+    },
+    "CreatureTail": {
+      "fields": [
+        {
+          "name": "spawnId",
+          "type": "u32"
+        },
+        {
+          "name": "nameOverride",
+          "type": "string16"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Creature.cs",
+          "lines": [
+            27,
+            36
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Creature.cs#L27-L36",
+          "sha256": "9baa089753169c87b57b75e7bc2fe5f160179eb24cf7ead02c107bcd7dc393f9",
+          "git_blob_sha1": "ad316caa2339ce8fdf09041285f33bbe67311ceb"
+        }
+      ],
+      "notes": [
+        "Null/empty override leaves the prototype-derived name unchanged."
+      ]
+    },
+    "ItemInSlot": {
+      "fields": [
+        {
+          "name": "slot",
+          "type": "u32"
+        },
+        {
+          "name": "item",
+          "type": "ItemProp"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Player.cs",
+          "lines": [
+            87,
+            100
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Player.cs#L87-L100",
+          "sha256": "992091c9cd948bbd272974502884ca2b552a28952947488f9e1bcbdc85bd9488",
+          "git_blob_sha1": "f70318128a01700f2da4e65e6fe8f6eaa96332f5"
+        },
+        {
+          "file": "ItemStorage.cs",
+          "lines": [
+            173,
+            193
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemStorage.cs#L173-L193",
+          "sha256": "475caba1742d9d9537e8c34962bfc881f32df6be15a1260f529804ee02e5f764",
+          "git_blob_sha1": "deb9cb3319fafe17b25fe48b3c45059f2af3c1ae"
+        }
+      ]
+    },
+    "Interactive": {
+      "fields": [
+        {
+          "name": "isInteracting",
+          "type": "bool8"
+        },
+        {
+          "name": "lastInteractingTime",
+          "type": "u64"
+        },
+        {
+          "name": "actionId",
+          "type": "u32",
+          "when": "isInteracting"
+        },
+        {
+          "name": "isFollower",
+          "type": "bool8",
+          "when": "isInteracting"
+        },
+        {
+          "name": "otherGuid",
+          "type": "ObjGUID",
+          "when": "isInteracting"
+        },
+        {
+          "name": "textAppearance",
+          "type": "string16",
+          "when": "isInteracting"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "InteractiveData.cs",
+          "lines": [
+            22,
+            48
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/InteractiveData.cs#L22-L48",
+          "sha256": "5e00c39b58b5c9b6571dcdcbd66118ef060b206dd957ee71ca2ea0becc043381",
+          "git_blob_sha1": "2ea8ee7f9d5aa9dfbf9f78afd070cd7038f8d615"
+        }
+      ],
+      "notes": [
+        "Wire boundary is closed; inner TextUnpacker/GameTools appearance text grammar is not audited. No extra binary fields inferred from text parsing."
+      ]
+    },
+    "PlayerTail": {
+      "fields": [
+        {
+          "name": "slogan",
+          "type": "string16"
+        },
+        {
+          "name": "name",
+          "type": "string16"
+        },
+        {
+          "name": "createConfigId",
+          "type": "u32"
+        },
+        {
+          "name": "guildId",
+          "type": "u32"
+        },
+        {
+          "name": "guildName",
+          "type": "string16"
+        },
+        {
+          "name": "guildTitle",
+          "type": "i8"
+        },
+        {
+          "name": "guildNickname",
+          "type": "string16"
+        },
+        {
+          "name": "hasPlayerNavPath",
+          "type": "bool8"
+        },
+        {
+          "name": "playerNavPath",
+          "type": "PlayerPath",
+          "when": "hasPlayerNavPath"
+        },
+        {
+          "name": "visibleEquipment",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "interactive",
+          "type": "Interactive"
+        },
+        {
+          "name": "equippedTitleId",
+          "type": "u32"
+        },
+        {
+          "name": "titleUsesNickname",
+          "type": "bool8"
+        },
+        {
+          "name": "titleNickname",
+          "type": "string16",
+          "when": "titleUsesNickname"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Player.cs",
+          "lines": [
+            60,
+            100
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Player.cs#L60-L100",
+          "sha256": "992091c9cd948bbd272974502884ca2b552a28952947488f9e1bcbdc85bd9488",
+          "git_blob_sha1": "f70318128a01700f2da4e65e6fe8f6eaa96332f5"
+        }
+      ]
+    },
+    "Inventory": {
+      "fields": [
+        {
+          "name": "bagCapacity",
+          "type": "u32"
+        },
+        {
+          "name": "bankCapacity",
+          "type": "u32"
+        },
+        {
+          "name": "lifeBagCapacity",
+          "type": "u32"
+        },
+        {
+          "name": "seaPearlBagCapacity",
+          "type": "u32"
+        },
+        {
+          "name": "elementSealBagCapacity",
+          "type": "u32"
+        },
+        {
+          "name": "equipment",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "bag",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "bank",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "lifeBag",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "seaPearlBag",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "elementSealBag",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "wardrobeBag",
+          "type": "ItemInSlot[]",
+          "count_prefix": "u16"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "ItemStorage.cs",
+          "lines": [
+            156,
+            193
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemStorage.cs#L156-L193",
+          "sha256": "475caba1742d9d9537e8c34962bfc881f32df6be15a1260f529804ee02e5f764",
+          "git_blob_sha1": "deb9cb3319fafe17b25fe48b3c45059f2af3c1ae"
+        }
+      ],
+      "fixed_slot_capacities": {
+        "equipment": 42,
+        "bag": 128,
+        "bank": 350,
+        "lifeBag": 300,
+        "seaPearlBag": 300,
+        "elementSealBag": 300,
+        "wardrobeBag": 128
+      },
+      "notes": [
+        "Seven independent u16 counts. Inventory equipment is separate from PlayerTail visibleEquipment. Capacities do not replace list counts."
+      ]
+    },
+    "Modifier": {
+      "fields": [
+        {
+          "name": "spellId",
+          "type": "u32"
+        },
+        {
+          "name": "castCostHP",
+          "type": "i64"
+        },
+        {
+          "name": "castCostHPPct",
+          "type": "f32"
+        },
+        {
+          "name": "castCostMP",
+          "type": "i64"
+        },
+        {
+          "name": "castCostMPPct",
+          "type": "f32"
+        },
+        {
+          "name": "castDist",
+          "type": "f32"
+        },
+        {
+          "name": "castDistPct",
+          "type": "f32"
+        },
+        {
+          "name": "missileSpeed",
+          "type": "f32"
+        },
+        {
+          "name": "castSpeed",
+          "type": "f32"
+        },
+        {
+          "name": "effectRange0",
+          "type": "f32"
+        },
+        {
+          "name": "effectRange1",
+          "type": "f32"
+        },
+        {
+          "name": "effectLevel",
+          "type": "i32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Unit.cs",
+          "lines": [
+            243,
+            253
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L243-L253",
+          "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+          "git_blob_sha1": "e30459dedfde20f00a4f7235e646b54f3b385311"
+        },
+        {
+          "file": "SpellModifierInfo.cs",
+          "lines": [
+            23,
+            36
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/SpellModifierInfo.cs#L23-L36",
+          "sha256": "5c15d26cf95a6913b2d36f4b2d49f1bae539d80479c3357927b1a93f16704cd4",
+          "git_blob_sha1": "924182d8e8e489a249126cc21909f31601e6f979"
+        }
+      ]
+    },
+    "Replacement": {
+      "fields": [
+        {
+          "name": "discarded0",
+          "type": "u32"
+        },
+        {
+          "name": "discarded1",
+          "type": "u32"
+        },
+        {
+          "name": "discarded2",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Unit.cs",
+          "lines": [
+            255,
+            264
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Unit.cs#L255-L264",
+          "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+          "git_blob_sha1": "e30459dedfde20f00a4f7235e646b54f3b385311"
+        }
+      ],
+      "notes": [
+        "All three fields are consumed and discarded; do not invent semantic names."
+      ]
+    },
+    "HeroTail": {
+      "fields": [
+        {
+          "name": "inventory",
+          "type": "Inventory"
+        },
+        {
+          "name": "quests",
+          "type": "QuestStorage"
+        },
+        {
+          "name": "unlockedFunctions",
+          "type": "u32[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "heroBuffs",
+          "type": "Buff[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "heroCooldownGroups",
+          "type": "CooldownGroups"
+        },
+        {
+          "name": "modifiers",
+          "type": "Modifier[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "replacements",
+          "type": "Replacement[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "isStealthLogin",
+          "type": "bool8"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Hero.cs",
+          "lines": [
+            745,
+            756
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Hero.cs#L745-L756",
+          "sha256": "0b3cd6f1e3bb732db664125ff1c05156648491742952707179537a78e4a022f7",
+          "git_blob_sha1": "7ca6c6997b795a30b1afe93e4d0eac9f6233a7a9"
+        },
+        {
+          "file": "GameState.cs",
+          "lines": [
+            215,
+            224
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameState.cs#L215-L224",
+          "sha256": "a018948ccd09d4c21c0166456d068eb94b67d8d9462438a52e40a2e7de014faf",
+          "git_blob_sha1": "60ecb620a664c0c78f6fbef7baffb5bb920573f3"
+        }
+      ],
+      "notes": [
+        "Buffs/cooldowns are consumed AGAIN after UnitTail. There is no fullHero bool on wire."
+      ]
+    },
+    "KeyDouble": {
+      "fields": [
+        {
+          "name": "key",
+          "type": "u32"
+        },
+        {
+          "name": "value",
+          "type": "f64"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            225,
+            240
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L225-L240",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ]
+    },
+    "ByteU32": {
+      "fields": [
+        {
+          "name": "key",
+          "type": "u8"
+        },
+        {
+          "name": "value",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            242,
+            249
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L242-L249",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ]
+    },
+    "U32Pair": {
+      "fields": [
+        {
+          "name": "first",
+          "type": "u32"
+        },
+        {
+          "name": "second",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            255,
+            270
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L255-L270",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ]
+    },
+    "StringPair": {
+      "fields": [
+        {
+          "name": "key",
+          "type": "string16"
+        },
+        {
+          "name": "value",
+          "type": "string16"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            198,
+            211
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L198-L211",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ]
+    },
+    "U16Byte": {
+      "fields": [
+        {
+          "name": "key",
+          "type": "u16"
+        },
+        {
+          "name": "value",
+          "type": "u8"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            328,
+            340
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L328-L340",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ]
+    },
+    "MountEquipAttribute": {
+      "fields": [
+        {
+          "name": "first",
+          "type": "u32"
+        },
+        {
+          "name": "second",
+          "type": "u32"
+        },
+        {
+          "name": "third",
+          "type": "u8"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            368,
+            379
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L368-L379",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ]
+    },
+    "LingShi": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "u32"
+        },
+        {
+          "name": "lingQi",
+          "type": "u32"
+        },
+        {
+          "name": "propertyText",
+          "type": "string16"
+        },
+        {
+          "name": "level",
+          "type": "u32"
+        },
+        {
+          "name": "attributes",
+          "type": "f64[]",
+          "count_prefix": "u8"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            384,
+            410
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L384-L410",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ]
+    },
+    "ItemProp": {
+      "fields": [
+        {
+          "name": "serialNumber",
+          "type": "u32"
+        },
+        {
+          "name": "guid",
+          "type": "u32"
+        },
+        {
+          "name": "typeId",
+          "type": "u32"
+        },
+        {
+          "name": "count",
+          "type": "u32"
+        },
+        {
+          "name": "owner",
+          "type": "u32"
+        },
+        {
+          "name": "creator",
+          "type": "u32"
+        },
+        {
+          "name": "status",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_item_prop.cs",
+          "lines": [
+            177,
+            471
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L177-L471",
+          "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+          "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+        }
+      ],
+      "ordered_conditional_blocks": [
+        {
+          "when": "status bit 0 set",
+          "bit": 0,
+          "fields": [
+            {
+              "name": "expireTime",
+              "type": "i64"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                186,
+                189
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L186-L189",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 1 set",
+          "bit": 1,
+          "fields": [
+            {
+              "name": "consumableUseCount",
+              "type": "u32"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                190,
+                193
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L190-L193",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 2 set",
+          "bit": 2,
+          "fields": [
+            {
+              "name": "transactionCount",
+              "type": "u32"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                194,
+                197
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L194-L197",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 3 set",
+          "bit": 3,
+          "fields": [
+            {
+              "name": "stringArgs",
+              "type": "StringPair[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                198,
+                211
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L198-L211",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 4 set",
+          "bit": 4,
+          "fields": [
+            {
+              "name": "forgeLevel",
+              "type": "u32"
+            },
+            {
+              "name": "forgePoint",
+              "type": "u32"
+            },
+            {
+              "name": "durability",
+              "type": "u32"
+            },
+            {
+              "name": "durabilityMax",
+              "type": "u32"
+            },
+            {
+              "name": "durableStatus",
+              "type": "u16[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "attributes",
+              "type": "KeyDouble[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "randomAttributes",
+              "type": "KeyDouble[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "unlockHole",
+              "type": "bool8"
+            },
+            {
+              "name": "starGems",
+              "type": "ByteU32[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                212,
+                250
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L212-L250",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 8 set",
+          "bit": 8,
+          "fields": [
+            {
+              "name": "rareBookLevel",
+              "type": "u32"
+            },
+            {
+              "name": "rareBookExp",
+              "type": "u64"
+            },
+            {
+              "name": "rareBookAddition",
+              "type": "U32Pair[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "rareBookQuality",
+              "type": "U32Pair[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "rareBookEssentials",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                251,
+                278
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L251-L278",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 10 set",
+          "bit": 10,
+          "fields": [
+            {
+              "name": "zhengWuAttribute",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "zhengWuCount",
+              "type": "u8[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "zhengWuExp",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                279,
+                302
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L279-L302",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 11 set",
+          "bit": 11,
+          "fields": [
+            {
+              "name": "durabilityAgain11",
+              "type": "u32"
+            },
+            {
+              "name": "durabilityMaxAgain11",
+              "type": "u32"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                303,
+                307
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L303-L307",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 13 set",
+          "bit": 13,
+          "fields": [
+            {
+              "name": "durabilityAgain13",
+              "type": "u32"
+            },
+            {
+              "name": "durabilityMaxAgain13",
+              "type": "u32"
+            },
+            {
+              "name": "guMuHunger",
+              "type": "u32"
+            },
+            {
+              "name": "guMuAbility",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "guMuRate",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                308,
+                327
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L308-L327",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 14 set",
+          "bit": 14,
+          "fields": [
+            {
+              "name": "tianYiLevel",
+              "type": "u32"
+            },
+            {
+              "name": "tianYiFailCount",
+              "type": "u32"
+            },
+            {
+              "name": "tianYiAttrs",
+              "type": "U16Byte[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                328,
+                340
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L328-L340",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 15 set",
+          "bit": 15,
+          "fields": [
+            {
+              "name": "swordLevel",
+              "type": "u32"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                341,
+                344
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L341-L344",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 17 set",
+          "bit": 17,
+          "fields": [
+            {
+              "name": "martenLevel",
+              "type": "u32"
+            },
+            {
+              "name": "martenSpirituality",
+              "type": "u32"
+            },
+            {
+              "name": "martenTrainingDegree",
+              "type": "u32"
+            },
+            {
+              "name": "martenQuality",
+              "type": "u32"
+            },
+            {
+              "name": "martenHunger",
+              "type": "u32"
+            },
+            {
+              "name": "martenHungerTime",
+              "type": "u32"
+            },
+            {
+              "name": "martenHungerTipsTime",
+              "type": "u32"
+            },
+            {
+              "name": "martenSpellId",
+              "type": "u32"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                345,
+                355
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L345-L355",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 16 set",
+          "bit": 16,
+          "fields": [
+            {
+              "name": "glyphsLevel",
+              "type": "u32"
+            },
+            {
+              "name": "glyphsQuality",
+              "type": "u32"
+            },
+            {
+              "name": "glyphsAttrIds",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                356,
+                367
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L356-L367",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 20 set",
+          "bit": 20,
+          "fields": [
+            {
+              "name": "mountEquipAttrs",
+              "type": "MountEquipAttribute[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                368,
+                379
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L368-L379",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 21 set",
+          "bit": 21,
+          "fields": [
+            {
+              "name": "fengShiFuId",
+              "type": "u32"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                380,
+                383
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L380-L383",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 18 set",
+          "bit": 18,
+          "fields": [
+            {
+              "name": "lingShi",
+              "type": "LingShi[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                384,
+                410
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L384-L410",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 19 set",
+          "bit": 19,
+          "fields": [
+            {
+              "name": "lingQi",
+              "type": "u32"
+            },
+            {
+              "name": "lingShiAttrType",
+              "type": "u32"
+            },
+            {
+              "name": "lingLv",
+              "type": "u32"
+            },
+            {
+              "name": "lingShiRatios",
+              "type": "f64[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                411,
+                423
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L411-L423",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 22 set",
+          "bit": 22,
+          "fields": [
+            {
+              "name": "elementSealLevel",
+              "type": "u32"
+            },
+            {
+              "name": "elementSealRefineLevel",
+              "type": "u32"
+            },
+            {
+              "name": "elementSealRefineRate",
+              "type": "u32"
+            },
+            {
+              "name": "elementZAttrIds",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "elementFAttrIdAndLevels",
+              "type": "U32Pair[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                424,
+                446
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L424-L446",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        },
+        {
+          "when": "status bit 23 set",
+          "bit": 23,
+          "fields": [
+            {
+              "name": "seaPearlRefineTime",
+              "type": "u32"
+            },
+            {
+              "name": "seaPearlIds",
+              "type": "u32[]",
+              "count_prefix": "u8"
+            },
+            {
+              "name": "seaPearlIdAndLevels",
+              "type": "U32Pair[]",
+              "count_prefix": "u8"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "inst_item_prop.cs",
+              "lines": [
+                447,
+                470
+              ],
+              "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_item_prop.cs#L447-L470",
+              "sha256": "5f105488d01d8bc8ff76bfca20e130ab514eefb3b587ad441d0fa86eb18bad90",
+              "git_blob_sha1": "8ee4e0bf517199c23e0f039c2414aad85c7b9974"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Each condition is independent; not switch/else-if. Bits not tested by Load consume no additional bytes. Status labels are not substituted for source bit numbers. Repeated durability fields overwrite same client fields but are present independently on wire."
+      ]
+    },
+    "QuestConditionProgress": {
+      "fields": [
+        {
+          "name": "progress",
+          "type": "i64"
+        },
+        {
+          "name": "userData",
+          "type": "i64"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_quest_prop.cs",
+          "lines": [
+            46,
+            57
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_quest_prop.cs#L46-L57",
+          "sha256": "d9690cb997b2bc355f83725b4b7f6975a35779026615afba19f4c4d8bdaaa119",
+          "git_blob_sha1": "ab3cbb00b7b511acbb338ac6959d54ebad666451"
+        }
+      ]
+    },
+    "QuestByteLong": {
+      "fields": [
+        {
+          "name": "key",
+          "type": "u8"
+        },
+        {
+          "name": "value",
+          "type": "i64"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_quest_prop.cs",
+          "lines": [
+            58,
+            68
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_quest_prop.cs#L58-L68",
+          "sha256": "d9690cb997b2bc355f83725b4b7f6975a35779026615afba19f4c4d8bdaaa119",
+          "git_blob_sha1": "ab3cbb00b7b511acbb338ac6959d54ebad666451"
+        }
+      ]
+    },
+    "QuestProp": {
+      "fields": [
+        {
+          "name": "discardedFirst",
+          "type": "u32"
+        },
+        {
+          "name": "questTypeId",
+          "type": "u32"
+        },
+        {
+          "name": "status",
+          "type": "u32"
+        },
+        {
+          "name": "acceptTime",
+          "type": "i64"
+        },
+        {
+          "name": "expireTime",
+          "type": "i64"
+        },
+        {
+          "name": "conditionProgress",
+          "type": "QuestConditionProgress[]",
+          "count_prefix": "u8"
+        },
+        {
+          "name": "arguments",
+          "type": "QuestByteLong[]",
+          "count_prefix": "u8"
+        },
+        {
+          "name": "stringArguments",
+          "type": "StringPair[]",
+          "count_prefix": "u8"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "inst_quest_prop.cs",
+          "lines": [
+            39,
+            80
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/inst_quest_prop.cs#L39-L80",
+          "sha256": "d9690cb997b2bc355f83725b4b7f6975a35779026615afba19f4c4d8bdaaa119",
+          "git_blob_sha1": "ab3cbb00b7b511acbb338ac6959d54ebad666451"
+        }
+      ]
+    },
+    "QuestObjInst": {
+      "fields": [
+        {
+          "name": "objectType",
+          "type": "u32"
+        },
+        {
+          "name": "objectId",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "QuestObjInst.cs",
+          "lines": [
+            7,
+            11
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestObjInst.cs#L7-L11",
+          "sha256": "d3f1e6e21ea3129470d905a9ca8f9fcd2eb2480a5476d907e19e8d54e23ee3dd",
+          "git_blob_sha1": "e0c89c0f01f7c22f499d3c27514098f2c227dcc8"
+        }
+      ]
+    },
+    "QuestCondition": {
+      "fields": [
+        {
+          "name": "conditionType",
+          "type": "u32"
+        },
+        {
+          "name": "conditionIds",
+          "type": "u32[]",
+          "count_prefix": "varu32_7bit"
+        },
+        {
+          "name": "conditionNum",
+          "type": "u64"
+        },
+        {
+          "name": "conditionArgs",
+          "type": "u32[]",
+          "count_prefix": "varu32_7bit"
+        },
+        {
+          "name": "conditionFlags",
+          "type": "bool8[]",
+          "count_prefix": "varu32_7bit"
+        },
+        {
+          "name": "navInfo",
+          "type": "QuestObjInst"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "QuestCondition.cs",
+          "lines": [
+            17,
+            25
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestCondition.cs#L17-L25",
+          "sha256": "6dc1abe5c1d57eb2a3d3eb0074acb2c69cab87a680e23c11a523cd43b4780c98",
+          "git_blob_sha1": "f64ffa2cd0a085f3ab123c6a6850c26fed22e184"
+        },
+        {
+          "file": "BinaryHelper.cs",
+          "lines": [
+            219,
+            235
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BinaryHelper.cs#L219-L235",
+          "sha256": "3543e9070f5cdfadc595ab00836a5e95be6901ff0237a585e3a07bbb90437550",
+          "git_blob_sha1": "2e3a57887acfbe8bc090ca150d6180cf05dac002"
+        }
+      ]
+    },
+    "QuestChequeReward": {
+      "fields": [
+        {
+          "name": "chequeType",
+          "type": "u8"
+        },
+        {
+          "name": "chequeValue",
+          "type": "u64"
+        },
+        {
+          "name": "isExtra",
+          "type": "bool8"
+        },
+        {
+          "name": "chance",
+          "type": "f32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "QuestCheque.cs",
+          "lines": [
+            7,
+            11
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestCheque.cs#L7-L11",
+          "sha256": "b40b918194910e093c2723b486b28c44105d915a77e1cc7408c51f2da0dcd3e5",
+          "git_blob_sha1": "28652eb4e9f1acff4de004c95a63969864b418c7"
+        },
+        {
+          "file": "QuestChequeReward.cs",
+          "lines": [
+            7,
+            12
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestChequeReward.cs#L7-L12",
+          "sha256": "a1aa732dff0d6eba791b86371f29ea1b03a9d92a17f2f7c2bf6a719da95d78bd",
+          "git_blob_sha1": "7b24089ffeaeb5c76fc4af57fb254d4d7d2be2f5"
+        }
+      ]
+    },
+    "QuestItemReward": {
+      "fields": [
+        {
+          "name": "itemTypeId",
+          "type": "u32"
+        },
+        {
+          "name": "itemCount",
+          "type": "u32"
+        },
+        {
+          "name": "reqCareer",
+          "type": "u32"
+        },
+        {
+          "name": "reqGender",
+          "type": "u32"
+        },
+        {
+          "name": "isExtra",
+          "type": "bool8"
+        },
+        {
+          "name": "isBinding",
+          "type": "bool8"
+        },
+        {
+          "name": "chance",
+          "type": "f32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "QuestItem.cs",
+          "lines": [
+            11,
+            17
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestItem.cs#L11-L17",
+          "sha256": "a46bd325b28adabecc9d6ce4f5954ea51832e51e3b51a2a69482bbbfe746c953",
+          "git_blob_sha1": "9bb60dfbaa2c849d075a9db9f1467690621a24f9"
+        },
+        {
+          "file": "QuestItemReward.cs",
+          "lines": [
+            9,
+            15
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestItemReward.cs#L9-L15",
+          "sha256": "c80d84f5b76de339308a964b89e576bd2937280c038181d43e8d57f5aea995bb",
+          "git_blob_sha1": "f479fd4e0da045f894ac95bd83e7d4109815f9df"
+        }
+      ]
+    },
+    "QuestPrivateTail": {
+      "fields": [],
+      "evidence": [
+        {
+          "file": "QuestStorage.cs",
+          "lines": [
+            129,
+            185
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestStorage.cs#L129-L185",
+          "sha256": "384cc47e1978ffb653c2c821d72d0369f43262118a7ed7532b396cc0f998db67",
+          "git_blob_sha1": "e1058ad5284095747980ef5785423612db5bf356"
+        }
+      ],
+      "ordered_conditional_blocks": [
+        {
+          "when": "questProp.status & 0x20000 != 0",
+          "fields": [
+            {
+              "name": "conditions",
+              "type": "QuestCondition[]",
+              "count_prefix": "u8"
+            }
+          ]
+        },
+        {
+          "when": "questProp.status & 0x40000 != 0",
+          "fields": [
+            {
+              "name": "chequeRewards",
+              "type": "QuestChequeReward[]",
+              "count_prefix": "u16"
+            },
+            {
+              "name": "itemRewards",
+              "type": "QuestItemReward[]",
+              "count_prefix": "u16"
+            }
+          ]
+        },
+        {
+          "when": "questProp.status & 0x80000 != 0",
+          "fields": [
+            {
+              "name": "beforeDialogues",
+              "type": "u32[]",
+              "count_prefix": null,
+              "fixed_count": 5
+            },
+            {
+              "name": "afterDialogues",
+              "type": "u32[]",
+              "count_prefix": null,
+              "fixed_count": 5
+            }
+          ]
+        },
+        {
+          "when": "questProp.status & 0x100000 != 0",
+          "fields": [
+            {
+              "name": "subClass",
+              "type": "u32"
+            }
+          ]
+        },
+        {
+          "when": "questProp.status & 0x200000 != 0",
+          "fields": [
+            {
+              "name": "verifier",
+              "type": "QuestObjInst"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Entire private tail is present only when questProp.status bit16 (0x10000) is set. Other bits alone do not invoke this parser. No full QuestPrototype record is serialized here."
+      ]
+    },
+    "QuestRecord": {
+      "fields": [
+        {
+          "name": "questProp",
+          "type": "QuestProp"
+        },
+        {
+          "name": "privateTail",
+          "type": "QuestPrivateTail",
+          "when": "questProp.status & 0x10000 != 0"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "QuestStorage.cs",
+          "lines": [
+            114,
+            127
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestStorage.cs#L114-L127",
+          "sha256": "384cc47e1978ffb653c2c821d72d0369f43262118a7ed7532b396cc0f998db67",
+          "git_blob_sha1": "e1058ad5284095747980ef5785423612db5bf356"
+        }
+      ]
+    },
+    "QuestWatch": {
+      "fields": [
+        {
+          "name": "questTypeId",
+          "type": "u32"
+        },
+        {
+          "name": "questStatus",
+          "type": "i8"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "QuestStorage.cs",
+          "lines": [
+            67,
+            87
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestStorage.cs#L67-L87",
+          "sha256": "384cc47e1978ffb653c2c821d72d0369f43262118a7ed7532b396cc0f998db67",
+          "git_blob_sha1": "e1058ad5284095747980ef5785423612db5bf356"
+        }
+      ]
+    },
+    "QuestStorage": {
+      "fields": [
+        {
+          "name": "quests",
+          "type": "QuestRecord[]",
+          "count_prefix": "u16"
+        },
+        {
+          "name": "watchedStatuses",
+          "type": "QuestWatch[]",
+          "count_prefix": "u16"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "QuestStorage.cs",
+          "lines": [
+            54,
+            88
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/QuestStorage.cs#L54-L88",
+          "sha256": "384cc47e1978ffb653c2c821d72d0369f43262118a7ed7532b396cc0f998db67",
+          "git_blob_sha1": "e1058ad5284095747980ef5785423612db5bf356"
+        }
+      ]
+    },
+    "CharacterPreview": {
+      "fields": [
+        {
+          "name": "playerId",
+          "type": "u32"
+        },
+        {
+          "name": "nickname",
+          "type": "string7"
+        },
+        {
+          "name": "charTypeId",
+          "type": "u32"
+        },
+        {
+          "name": "createConfigId",
+          "type": "u32"
+        },
+        {
+          "name": "career",
+          "type": "u8"
+        },
+        {
+          "name": "gender",
+          "type": "u8"
+        },
+        {
+          "name": "experience",
+          "type": "i64"
+        },
+        {
+          "name": "level",
+          "type": "u32"
+        },
+        {
+          "name": "vipLevel",
+          "type": "u32"
+        },
+        {
+          "name": "createTime",
+          "type": "i64"
+        },
+        {
+          "name": "lastOnlineTime",
+          "type": "i64"
+        },
+        {
+          "name": "effectItems",
+          "type": "string7"
+        },
+        {
+          "name": "lastMapId",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "InstPlayerPreviewInfo.cs",
+          "lines": [
+            42,
+            56
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/InstPlayerPreviewInfo.cs#L42-L56",
+          "sha256": "c6e89402277c0cb2e87cf2a909b22a0c3b8c471b78afcf583fc7745c82654027",
+          "git_blob_sha1": "7732300fc10a482121d544d67bd83721c4436e29"
+        },
+        {
+          "file": "IpcAppearance.cs",
+          "lines": [
+            7,
+            11
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/IpcAppearance.cs#L7-L11",
+          "sha256": "b9a19f21ce92af072ce990aaea669a32734a2eea8343e6be68b4b4e2d84450f1",
+          "git_blob_sha1": "798a96422bc8e2df30d4825b3a971eee7fff42b4"
+        },
+        {
+          "file": "IpcPreviewValue.cs",
+          "lines": [
+            5,
+            8
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/IpcPreviewValue.cs#L5-L8",
+          "sha256": "cdb1c719cdea7e9ec52a39b2b3a57819571f82d81298b086f5aa476f46e3861e",
+          "git_blob_sha1": "b58acd2579f12f07114e710a91164e5ec840fc41"
+        },
+        {
+          "file": "BinaryHelper.cs",
+          "lines": [
+            83,
+            94
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BinaryHelper.cs#L83-L94",
+          "sha256": "3543e9070f5cdfadc595ab00836a5e95be6901ff0237a585e3a07bbb90437550",
+          "git_blob_sha1": "2e3a57887acfbe8bc090ca150d6180cf05dac002"
+        }
+      ]
+    }
+  },
+  "packets": [
+    {
+      "opcode": 1,
+      "direction": "C2S",
+      "name": "CMSG_HELLO",
+      "fields": [
+        {
+          "name": "version",
+          "type": "i32",
+          "observed_value": 1
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            314,
+            320
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L314-L320",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        }
+      ]
+    },
+    {
+      "opcode": 2,
+      "direction": "S2C",
+      "name": "SMSG_HELLO",
+      "fields": [
+        {
+          "name": "error",
+          "type": "i32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            336,
+            350
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L336-L350",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ]
+    },
+    {
+      "opcode": 22,
+      "direction": "C2S",
+      "name": "CMSG_MMORPG_LOGIN",
+      "fields": [
+        {
+          "name": "deviceModel",
+          "type": "string16"
+        },
+        {
+          "name": "operatingSystem",
+          "type": "string16"
+        },
+        {
+          "name": "graphicsDeviceName",
+          "type": "string16"
+        },
+        {
+          "name": "graphicsDeviceVersion",
+          "type": "string16"
+        },
+        {
+          "name": "platform",
+          "type": "string16"
+        },
+        {
+          "name": "channelType",
+          "type": "u32"
+        },
+        {
+          "name": "languageType",
+          "type": "i32"
+        },
+        {
+          "name": "gsId",
+          "type": "u32"
+        },
+        {
+          "name": "accountId",
+          "type": "u32"
+        },
+        {
+          "name": "token",
+          "type": "bytes16_or_string16"
+        },
+        {
+          "name": "accountSession",
+          "type": "string16"
+        },
+        {
+          "name": "isReconnect",
+          "type": "bool8"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            329,
+            361
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L329-L361",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        }
+      ],
+      "notes": [
+        "Normal token comes from AccountToken string16; reconnect token is bytes16. Both same u16 byte-count boundary. No credential values included."
+      ]
+    },
+    {
+      "opcode": 23,
+      "direction": "S2C",
+      "name": "SMSG_MMORPG_LOGIN_RESP",
+      "fields": [
+        {
+          "name": "discardedAccountField",
+          "type": "u32"
+        },
+        {
+          "name": "error",
+          "type": "i32"
+        },
+        {
+          "name": "errorText",
+          "type": "string16"
+        },
+        {
+          "name": "reconnectToken",
+          "type": "bytes16"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            447,
+            479
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L447-L479",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ]
+    },
+    {
+      "opcode": 27,
+      "direction": "C2S",
+      "name": "CMSG_CHARACTER_CREATE",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string16"
+        },
+        {
+          "name": "createConfigId",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            363,
+            370
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L363-L370",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        }
+      ]
+    },
+    {
+      "opcode": 28,
+      "direction": "S2C",
+      "name": "SMSG_CHARACTER_CREATE_RESP",
+      "fields": [
+        {
+          "name": "error",
+          "type": "i32"
+        },
+        {
+          "name": "playerId",
+          "type": "u32",
+          "when": "error == 0"
+        },
+        {
+          "name": "areaId",
+          "type": "u32",
+          "when": "error == 0 and bytes remain"
+        },
+        {
+          "name": "formatArgs",
+          "type": "unclosed_error_tail",
+          "when": "error != 0"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            481,
+            503
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L481-L503",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ],
+      "status": "success branch closed; nonzero error tail not audited"
+    },
+    {
+      "opcode": 31,
+      "direction": "C2S",
+      "name": "CMSG_CHARACTER_LIST",
+      "fields": [],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            379,
+            383
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L379-L383",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        }
+      ]
+    },
+    {
+      "opcode": 32,
+      "direction": "S2C",
+      "name": "SMSG_CHARACTER_LIST_RESP",
+      "fields": [
+        {
+          "name": "previews",
+          "type": "CharacterPreview[]",
+          "count_prefix": null,
+          "repeat_until": "payload EOF"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            510,
+            524
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L510-L524",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ],
+      "notes": [
+        "No outer count; not the frozen NEW32 historical bridge packet."
+      ]
+    },
+    {
+      "opcode": 33,
+      "direction": "C2S",
+      "name": "CMSG_CHARACTER_LOGIN",
+      "fields": [
+        {
+          "name": "playerId",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            385,
+            391
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L385-L391",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        }
+      ]
+    },
+    {
+      "opcode": 34,
+      "direction": "S2C",
+      "name": "SMSG_CHARACTER_LOGIN_RESP",
+      "fields": [
+        {
+          "name": "error",
+          "type": "i32"
+        },
+        {
+          "name": "formatArgs",
+          "type": "unclosed_error_tail",
+          "when": "error != 0"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            526,
+            540
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L526-L540",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        },
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            1433,
+            1455
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L1433-L1455",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        }
+      ],
+      "status": "error==0 branch closed; nonzero tails depend on FormatArgs/local DB text"
+    },
+    {
+      "opcode": 35,
+      "direction": "C2S",
+      "name": "CMSG_CHARACTER_LOGOUT",
+      "fields": [],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            393,
+            397
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L393-L397",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        }
+      ]
+    },
+    {
+      "opcode": 36,
+      "direction": "S2C",
+      "name": "SMSG_CHARACTER_LOGOUT_RESP",
+      "fields": [
+        {
+          "name": "unconsumedPayload",
+          "type": "unknown"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            542,
+            546
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L542-L546",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ],
+      "status": "consumer reads no payload; not proof original server payload empty",
+      "notes": [
+        "Not the frozen NEW36 packet; namespace must remain distinct."
+      ]
+    },
+    {
+      "opcode": 37,
+      "direction": "S2C",
+      "name": "SMSG_CHARACTER_QUEUE",
+      "fields": [
+        {
+          "name": "queuedPlayers",
+          "type": "u32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            548,
+            561
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L548-L561",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ]
+    },
+    {
+      "opcode": 42,
+      "direction": "S2C",
+      "name": "SMSG_PLAYER_ENTER_MAP",
+      "fields": [
+        {
+          "name": "heroGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "instanceGuidConsumedDiscarded",
+          "type": "InstGUID"
+        },
+        {
+          "name": "position",
+          "type": "vec3"
+        },
+        {
+          "name": "directionConsumedDiscarded",
+          "type": "vec3"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            563,
+            580
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L563-L580",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ],
+      "payload_size": 40
+    },
+    {
+      "opcode": 43,
+      "direction": "S2C",
+      "name": "SMSG_PLAYER_LEAVE_MAP",
+      "fields": [
+        {
+          "name": "heroGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "instanceGuidConsumedDiscarded",
+          "type": "InstGUID"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            582,
+            593
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L582-L593",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ],
+      "payload_size": 16,
+      "notes": [
+        "IsInWorld=false regardless of GUID; only movement/buff cleanup compares arg to Hero.Guid with SID zeroed. Do not globalize GetGuid4Gs into a wire mapping."
+      ]
+    },
+    {
+      "opcode": 44,
+      "direction": "S2C",
+      "name": "SMSG_PLAYER_LOAD_MAP",
+      "fields": [
+        {
+          "name": "heroGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "instanceGuid",
+          "type": "InstGUID"
+        },
+        {
+          "name": "loadPosition",
+          "type": "vec4"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            595,
+            613
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L595-L613",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        },
+        {
+          "file": "GameState.cs",
+          "lines": [
+            98,
+            115
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameState.cs#L98-L115",
+          "sha256": "a018948ccd09d4c21c0166456d068eb94b67d8d9462438a52e40a2e7de014faf",
+          "git_blob_sha1": "60ecb620a664c0c78f6fbef7baffb5bb920573f3"
+        }
+      ],
+      "payload_size": 32
+    },
+    {
+      "opcode": 45,
+      "direction": "C2S",
+      "name": "CMSG_PLAYER_LOAD_MAP_FINISH",
+      "fields": [],
+      "evidence": [
+        {
+          "file": "GameSession.cs",
+          "lines": [
+            399,
+            403
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs#L399-L403",
+          "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+          "git_blob_sha1": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1"
+        },
+        {
+          "file": "LoadComplete.cs",
+          "lines": [
+            13,
+            43
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/LoadComplete.cs#L13-L43",
+          "sha256": "1c735780628ea97bf791d621f30cbd29a15bb6cc3ab1941b4e331d64e97e4fe9",
+          "git_blob_sha1": "438ea3f021a63edd8bfd379ce330e04c1061c919"
+        }
+      ],
+      "payload_size": 0
+    },
+    {
+      "opcode": 82,
+      "direction": "S2C",
+      "name": "SMSG_CREATE_OBJECT",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "body",
+          "type": "CreateBodyByExistingObjectOrGuid"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            964,
+            969
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L964-L969",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        },
+        {
+          "file": "AppGame.cs",
+          "lines": [
+            975,
+            1031
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/AppGame.cs#L975-L1031",
+          "sha256": "63e8edcbd7c0e88ac0ef39d3ab0690ff06f857b386a0cfa08448b71a45d8a047",
+          "git_blob_sha1": "1d1666b862a1d3f22a4cf9fd9a493e34bc41859f"
+        },
+        {
+          "file": "HeroController.cs",
+          "lines": [
+            107,
+            116
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/HeroController.cs#L107-L116",
+          "sha256": "2c91ff34f87dab65740f6f9bbe46a4dafd2a84ede5402f355c431c0020407fb5",
+          "git_blob_sha1": "1ac3955964aba00a5c891c2774fd2f17d1437737"
+        },
+        {
+          "file": "ObjectProperty.cs",
+          "lines": [
+            34,
+            93
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L34-L93",
+          "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b",
+          "git_blob_sha1": "83f3bb9585a9e471574ed34253591c5e2b219dd8"
+        },
+        {
+          "file": "ObjectProperty.cs",
+          "lines": [
+            156,
+            166
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L156-L166",
+          "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b",
+          "git_blob_sha1": "83f3bb9585a9e471574ed34253591c5e2b219dd8"
+        },
+        {
+          "file": "ObjectDef.cs",
+          "lines": [
+            3,
+            20
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectDef.cs#L3-L20",
+          "sha256": "925ea6c0534ff8e9b10d3b4c6919881cd2b05dd86bfac6197c3e60d477b9ad71",
+          "git_blob_sha1": "30aa1477ee086f13586a2968f07ce690d91d02c4"
+        }
+      ],
+      "branches": {
+        "Creature": {
+          "when": "new GUID.TID == 10; or existing Creature",
+          "fields": [
+            {
+              "name": "values32",
+              "type": "i32[]",
+              "count_prefix": null,
+              "fixed_count": 25
+            },
+            {
+              "name": "values64",
+              "type": "i64[]",
+              "count_prefix": null,
+              "fixed_count": 24
+            },
+            {
+              "name": "locatable",
+              "type": "LocatableTail"
+            },
+            {
+              "name": "unit",
+              "type": "UnitTail"
+            },
+            {
+              "name": "creature",
+              "type": "CreatureTail"
+            }
+          ]
+        },
+        "Player": {
+          "when": "new GUID.TID == 11 and GUID != Hero.Instance.Guid; or existing Player non-Hero",
+          "fields": [
+            {
+              "name": "values32",
+              "type": "i32[]",
+              "count_prefix": null,
+              "fixed_count": 38
+            },
+            {
+              "name": "values64",
+              "type": "i64[]",
+              "count_prefix": null,
+              "fixed_count": 80
+            },
+            {
+              "name": "locatable",
+              "type": "LocatableTail"
+            },
+            {
+              "name": "unit",
+              "type": "UnitTail"
+            },
+            {
+              "name": "player",
+              "type": "PlayerTail"
+            }
+          ]
+        },
+        "FullHero": {
+          "when": "new GUID.TID == 11 and GUID == Hero.Instance.Guid; or existing Hero exact GUID equality",
+          "fields": [
+            {
+              "name": "values32",
+              "type": "i32[]",
+              "count_prefix": null,
+              "fixed_count": 38
+            },
+            {
+              "name": "values64",
+              "type": "i64[]",
+              "count_prefix": null,
+              "fixed_count": 80
+            },
+            {
+              "name": "locatable",
+              "type": "LocatableTail"
+            },
+            {
+              "name": "unit",
+              "type": "UnitTail"
+            },
+            {
+              "name": "player",
+              "type": "PlayerTail"
+            },
+            {
+              "name": "hero",
+              "type": "HeroTail"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "No body length, property counts, property masks, branch tag, fullHero flag, count of objects, generation or requestId in payload. One object per82. Other object TIDs are real source branches but outside this bounded audit and must not be encoded as Creature."
+      ]
+    },
+    {
+      "opcode": 83,
+      "direction": "S2C",
+      "name": "SMSG_REMOVE_OBJECT",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            971,
+            976
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L971-L976",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        }
+      ],
+      "payload_size": 8
+    },
+    {
+      "opcode": 84,
+      "direction": "S2C",
+      "name": "SMSG_VALUE32_UPDATE",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "dirtyMask",
+          "type": "raw_bytes",
+          "byte_count": "ceil(known target propertyCount32/8)"
+        },
+        {
+          "name": "values",
+          "type": "i32[]",
+          "repeat": "ascending set bit indexes below known target property count; no count"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            978,
+            1009
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L978-L1009",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        },
+        {
+          "file": "ObjectProperty.cs",
+          "lines": [
+            168,
+            198
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L168-L198",
+          "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b",
+          "git_blob_sha1": "83f3bb9585a9e471574ed34253591c5e2b219dd8"
+        },
+        {
+          "file": "BitMask.cs",
+          "lines": [
+            1,
+            81
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L1-L81",
+          "sha256": "f81c062eae938ba472a419c444cfd43b460e427ae9c420eb1dcdf071c7a2c545",
+          "git_blob_sha1": "a8c5d562a0a2423a28f39028bc28310724fecb84"
+        }
+      ],
+      "notes": [
+        "See companion attribute contract for independent validation and consumer side effects. Missing target consumes only GUID in original handler."
+      ]
+    },
+    {
+      "opcode": 85,
+      "direction": "S2C",
+      "name": "SMSG_VALUE64_UPDATE",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "dirtyMask",
+          "type": "raw_bytes",
+          "byte_count": "ceil(known target propertyCount64/8)"
+        },
+        {
+          "name": "values",
+          "type": "i64[]",
+          "repeat": "ascending set bit indexes below known target property count; no count"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            978,
+            1009
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L978-L1009",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        },
+        {
+          "file": "ObjectProperty.cs",
+          "lines": [
+            168,
+            198
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L168-L198",
+          "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b",
+          "git_blob_sha1": "83f3bb9585a9e471574ed34253591c5e2b219dd8"
+        },
+        {
+          "file": "BitMask.cs",
+          "lines": [
+            1,
+            81
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L1-L81",
+          "sha256": "f81c062eae938ba472a419c444cfd43b460e427ae9c420eb1dcdf071c7a2c545",
+          "git_blob_sha1": "a8c5d562a0a2423a28f39028bc28310724fecb84"
+        }
+      ],
+      "notes": [
+        "See companion attribute contract for independent validation and consumer side effects. Missing target consumes only GUID in original handler."
+      ]
+    },
+    {
+      "opcode": 86,
+      "direction": "S2C",
+      "name": "SMSG_ONE_VALUE32_UPDATE",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "propertyIndex",
+          "type": "u16"
+        },
+        {
+          "name": "value",
+          "type": "i32"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            978,
+            1009
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L978-L1009",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        },
+        {
+          "file": "ObjectProperty.cs",
+          "lines": [
+            168,
+            198
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L168-L198",
+          "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b",
+          "git_blob_sha1": "83f3bb9585a9e471574ed34253591c5e2b219dd8"
+        },
+        {
+          "file": "BitMask.cs",
+          "lines": [
+            1,
+            81
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L1-L81",
+          "sha256": "f81c062eae938ba472a419c444cfd43b460e427ae9c420eb1dcdf071c7a2c545",
+          "git_blob_sha1": "a8c5d562a0a2423a28f39028bc28310724fecb84"
+        }
+      ],
+      "notes": [
+        "See companion attribute contract for independent validation and consumer side effects. Missing target consumes only GUID in original handler."
+      ]
+    },
+    {
+      "opcode": 87,
+      "direction": "S2C",
+      "name": "SMSG_ONE_VALUE64_UPDATE",
+      "fields": [
+        {
+          "name": "objectGuid",
+          "type": "ObjGUID"
+        },
+        {
+          "name": "propertyIndex",
+          "type": "u16"
+        },
+        {
+          "name": "value",
+          "type": "i64"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "GameSessionHandler.cs",
+          "lines": [
+            978,
+            1009
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSessionHandler.cs#L978-L1009",
+          "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+          "git_blob_sha1": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0"
+        },
+        {
+          "file": "ObjectProperty.cs",
+          "lines": [
+            168,
+            198
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectProperty.cs#L168-L198",
+          "sha256": "ba8c9b02f31c329f86f285ad9c26611c720a3a90ed0125695925a1a5781de01b",
+          "git_blob_sha1": "83f3bb9585a9e471574ed34253591c5e2b219dd8"
+        },
+        {
+          "file": "BitMask.cs",
+          "lines": [
+            1,
+            81
+          ],
+          "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/BitMask.cs#L1-L81",
+          "sha256": "f81c062eae938ba472a419c444cfd43b460e427ae9c420eb1dcdf071c7a2c545",
+          "git_blob_sha1": "a8c5d562a0a2423a28f39028bc28310724fecb84"
+        }
+      ],
+      "notes": [
+        "See companion attribute contract for independent validation and consumer side effects. Missing target consumes only GUID in original handler."
+      ]
+    }
+  ],
+  "create_sizes": {
+    "all_optional_fields_false_and_empty": {
+      "Creature_payload": 382,
+      "Player_payload": 910,
+      "FullHero_payload": 963,
+      "plain_frame_overhead": 4
+    },
+    "warnings": [
+      "Empty strings/zero IDs are parse-size boundaries, not evidence of runnable Unity entities. Valid map/prototype/createConfig/model data and runtime assets are required.",
+      "Minimum FullHero includes every mandatory extension count and field; forbids truncating to Player/Creature."
+    ]
+  },
+  "known_unclosed": [
+    "Nonzero28/34 FormatArgs tails and semantic inner text of Interactive are outside this audit.",
+    "Other82 object-type bodies outside Creature/Player/Hero are not flattened.",
+    "NativeLZ4 original stream and actual Unity scene runtime not tested.",
+    "No mobile total-order or cadence claim; load-ready order is implementation adaptation requiring separate GS evidence."
+  ]
+}

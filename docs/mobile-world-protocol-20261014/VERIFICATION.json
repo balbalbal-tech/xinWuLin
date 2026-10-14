@@ -1,0 +1,27 @@
+{
+  "status": "PASS: actual repository-layout checked Debug/Release SDK and independent source/fixture/reviewer checks",
+  "priorCandidate": {
+    "configurations": [
+      "checked Debug",
+      "Release"
+    ],
+    "fixtures": 53,
+    "assertionsEach": 36577,
+    "buildWarnings": 0,
+    "buildErrors": 0
+  },
+  "unchangedCSharpFiles": 5,
+  "unchangedCsprojFiles": 2,
+  "sourceFiles": 44,
+  "archivedReviewFiles": 19,
+  "independentSourceFields": 6624,
+  "fixtureGuardMutationsRejected": 5,
+  "formalEntrypoint": "docs/mobile-world-protocol-20261014/reproduce.py",
+  "sdkRunDuringPackaging": false,
+  "repositoryLayoutSdkGate": {
+    "status": "PASS",
+    "receipt": "REPO_LAYOUT_VALIDATION.json",
+    "executionOwner": "Host integration worker",
+    "testedPublicationManifestSha256": "efc6ea4f500fbbead7875d24fa2233f63ce1e6af0589244bd8ffdf3f8331bca2"
+  }
+}

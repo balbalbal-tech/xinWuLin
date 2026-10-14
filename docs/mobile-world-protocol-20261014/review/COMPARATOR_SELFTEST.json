@@ -1,0 +1,46 @@
+{
+  "pass": true,
+  "rejected": 8,
+  "probes": [
+    {
+      "name": "missing_case",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: missing/reordered/extra case"
+    },
+    {
+      "name": "extra_case",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: missing/reordered/extra case"
+    },
+    {
+      "name": "reorder_case",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: missing/reordered/extra case"
+    },
+    {
+      "name": "guid_truncation",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: ('hero_rich', 'Guid.Raw', 4275878552, 18446462650253359768)"
+    },
+    {
+      "name": "same_width_field_swap",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: ('player_rich', 'Body.Player.CreateConfigId', 202, 201)"
+    },
+    {
+      "name": "signed64_hp_change",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: ('hero_rich', 'Body.Values64[0]', 0, -9223372036854775808)"
+    },
+    {
+      "name": "private_parent_ignored",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: ('quest_bit_17_parent', 'Body.Hero.Quests.Quests[0].PrivateTail.Conditions.Count', 0, 1)"
+    },
+    {
+      "name": "bool_type_changed",
+      "exitCode": 1,
+      "lastErrorLine": "AssertionError: ('player_rich', 'Body.Player.Interactive.IsFollower', 'type', <class 'int'>, <class 'bool'>)"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source_files_git_blob_sha1_and_sha256_verified": 44,
+  "source_reference_ranges_verified": 110,
+  "whole_prior_files_reconciled": 34,
+  "packet_enum_names_verified": 23,
+  "create_minimum_payload_bytes": {
+    "Creature": 382,
+    "Player": 910,
+    "FullHero": 963
+  },
+  "minimum_plain_frames": {
+    "Creature": 386,
+    "Player": 914,
+    "FullHero": 967
+  },
+  "fixed_nested_byte_sizes": {
+    "Buff_including_key_and_empty_string": 51,
+    "Cooldown_including_key": 44,
+    "Modifier_including_key": 56
+  },
+  "not_tested": [
+    "Unity runtime",
+    "actual client packet execution",
+    "native LZ4 transport",
+    "GS execution",
+    "new shared implementation"
+  ]
+}

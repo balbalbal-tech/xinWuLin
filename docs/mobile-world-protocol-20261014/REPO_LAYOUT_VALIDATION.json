@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "testDateUtc": "2026-10-14",
+  "executionOwner": "Host integration worker with exclusive SDK ownership",
+  "sdk": "dotnet8.0.425",
+  "testedRepositoryLayout": "/tmp/jianxia-current-runtime-20261014",
+  "testedPublicationManifestSha256": "efc6ea4f500fbbead7875d24fa2233f63ce1e6af0589244bd8ffdf3f8331bca2",
+  "command": "python3 docs/mobile-world-protocol-20261014/reproduce.py --dotnet /tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet --output /tmp/jianxia-overlay-world-sdk-gate-20261014",
+  "offlineRestorePassed": true,
+  "buildPolicy": [
+    "-m:1",
+    "-p:UseSharedCompilation=false",
+    "-p:BuildInParallel=false",
+    "--disable-build-servers",
+    "MSBUILDDISABLENODEREUSE=1",
+    "DOTNET_CLI_USE_MSBUILD_SERVER=0"
+  ],
+  "configurations": [
+    {
+      "configuration": "checked-overflow Debug",
+      "buildPassed": true,
+      "warnings": 0,
+      "errors": 0,
+      "fixtures": 53,
+      "assertions": 36577,
+      "independentCreationCases": 35,
+      "independentCreationFields": 6555,
+      "actualSemanticsSha256": "f027a319b1020287af165cbe54b72c713d406d8c9d083b0bcde34e0729033b5d",
+      "independentExpectedSha256": "9ce6de674b60a060fbdaf74dbe3dd44be2bee8e7a3ac97c321d4d867ca702dfa"
+    },
+    {
+      "configuration": "Release",
+      "buildPassed": true,
+      "warnings": 0,
+      "errors": 0,
+      "fixtures": 53,
+      "assertions": 36577,
+      "independentCreationCases": 35,
+      "independentCreationFields": 6555,
+      "actualSemanticsSha256": "f027a319b1020287af165cbe54b72c713d406d8c9d083b0bcde34e0729033b5d",
+      "independentExpectedSha256": "9ce6de674b60a060fbdaf74dbe3dd44be2bee8e7a3ac97c321d4d867ca702dfa"
+    }
+  ],
+  "guardsBeforeAndAfter": {
+    "passed": true,
+    "frozenFixtureCases": 53,
+    "fixtureMutationRejections": 5,
+    "rawSourceGitBlobs": 44,
+    "archivedReviewFiles": 19,
+    "independentSourceFields": 6624
+  },
+  "exactRuntimeInputHashes": [
+    {
+      "path": "shared/MobileWorldProtocol/Common.cs",
+      "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+      "bytes": 8421
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+      "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281",
+      "bytes": 11489
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldProtocol.csproj",
+      "sha256": "b7df7411aece1f654075b978234c5956ed4fa6a21f82efef60806611087238cd",
+      "bytes": 260
+    },
+    {
+      "path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+      "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6",
+      "bytes": 51563
+    },
+    {
+      "path": "shared/MobileWorldProtocol/WorldModels.cs",
+      "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04",
+      "bytes": 14978
+    },
+    {
+      "path": "tests/MobileWorldProtocol/MobileWorldProtocol.Tests.csproj",
+      "sha256": "43ab61071b898645b4b173cfe004c9b42810c5d00c758a519dd3590d61272d86",
+      "bytes": 473
+    },
+    {
+      "path": "tests/MobileWorldProtocol/Program.cs",
+      "sha256": "6d97a5b559614387be2ded978b4fa28a26c1c807e03924b7ccc5a8d42e5c759c",
+      "bytes": 14353
+    },
+    {
+      "path": "docs/mobile-world-protocol-20261014/reproduce.py",
+      "sha256": "280cf9210876f4f188443d4bb6e2ad8bcab63bfd28ad705561cbeabda59735c1",
+      "bytes": 3299
+    },
+    {
+      "path": "docs/mobile-world-protocol-20261014/verify_evidence.py",
+      "sha256": "17dc9fb0c81e4fd0c95282b8e46867f4e763006ac4e7ac4835008663eda207ed",
+      "bytes": 2259
+    },
+    {
+      "path": "docs/mobile-world-protocol-20261014/check_frozen_fixtures.py",
+      "sha256": "003abb882f32079374b1ca6a3c2d5e48337aa42e4fb70244ffc3a74427938381",
+      "bytes": 3118
+    },
+    {
+      "path": "docs/mobile-world-protocol-20261014/freeze_source_fixtures.py",
+      "sha256": "d40c6af8620b64fb07f2fbab369e5a3b233a3e628d0d7751c3f05a00ab6a953c",
+      "bytes": 7449
+    },
+    {
+      "path": "docs/mobile-world-protocol-20261014/fixtures/manifest.json",
+      "sha256": "07753b5f521b4194121a2907ef5790a9929f6b0df1ffb304c34972f01bfeec48",
+      "bytes": 15706
+    },
+    {
+      "path": "docs/mobile-world-protocol-20261014/NuGet.Config",
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef",
+      "bytes": 113
+    }
+  ],
+  "outerLog": {
+    "localEvidencePath": "/tmp/jianxia-current-runtime-20261014/validation/world-overlay-wrapper.log",
+    "sha256": "5a1d27fed369aebf6d80b5af870bca0199cb11ec00f27d078f9dca0ce99f060e",
+    "bytes": 3451
+  },
+  "localEvidenceHashes": [
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/Debug/artifacts/decoded-semantics.json",
+      "sha256": "f027a319b1020287af165cbe54b72c713d406d8c9d083b0bcde34e0729033b5d",
+      "bytes": 252064
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/Debug/semantic-comparison.json",
+      "sha256": "7736dce5a02eddf54a5b874203824fcfb4c6365a7630dc016c277dccf3c496e3",
+      "bytes": 2884
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/Release/artifacts/decoded-semantics.json",
+      "sha256": "f027a319b1020287af165cbe54b72c713d406d8c9d083b0bcde34e0729033b5d",
+      "bytes": 252064
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/Release/semantic-comparison.json",
+      "sha256": "7736dce5a02eddf54a5b874203824fcfb4c6365a7630dc016c277dccf3c496e3",
+      "bytes": 2884
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/build-Debug.log",
+      "sha256": "e2e052c54f653d3fe5ee6590ee9357ff18d2c50d5d8f95f0cc2a5bf42ee9bf08",
+      "bytes": 349
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/build-Release.log",
+      "sha256": "d7cfcf5ffce7cfe2e0085ccbd5ec72a372b7d75b8f9a0fb163305fe492235599",
+      "bytes": 353
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/restore.log",
+      "sha256": "f220b81f2e9522384cdf4ad082fd8503bfc9735f09f5c2a18493a6f8ff25364b",
+      "bytes": 272
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/semantic-Debug.log",
+      "sha256": "72ae281828dcce3dc2c67f0028bd8572a30a419cb1176d3731aea3aed0a2ae32",
+      "bytes": 339
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/semantic-Release.log",
+      "sha256": "72ae281828dcce3dc2c67f0028bd8572a30a419cb1176d3731aea3aed0a2ae32",
+      "bytes": 339
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/test-Debug.log",
+      "sha256": "cd84c20a4d9796c36f547a118d9889377c66f72d95b9b5274582e33d1ec9c604",
+      "bytes": 163
+    },
+    {
+      "localEvidencePath": "/tmp/jianxia-overlay-world-sdk-gate-20261014/test-Release.log",
+      "sha256": "cd84c20a4d9796c36f547a118d9889377c66f72d95b9b5274582e33d1ec9c604",
+      "bytes": 163
+    }
+  ],
+  "receiptScope": "Actual repo-layout standalone world schema tests. This receipt does not claim Unity/nativeLZ4/gameplay/Host TCP/Shared aggregate coverage. The SDK run belongs to Host owner; receipt author only read evidence and hashes.",
+  "postTestChanges": "Publication documentation/receipt only; no tested C#, csproj, wrapper, fixture, source or review bytes changed.",
+  "logsPolicy": "Only this compact receipt is published; listed local runtime log/semantic files are not copied into the repository."
+}
