@@ -1,0 +1,204 @@
+using System.Collections.ObjectModel;
+using Jianxia2.Server.GS.Actors;
+using Jianxia2.Server.GS.MobileRegionSampling;
+using Jianxia2.Server.GS.WalkDispatch;
+namespace Jianxia2.Server.GS.WalkStep;
+
+/// <summary>NEW bounded managed admission owner. BusinessHost must supply authenticated,
+/// durable eligible identity under its gate. This component owns real root/player slots,
+/// exact selection lifetimes and its opt-in idle region, and never grants movement.</summary>
+public sealed class NewMobileRuntimeRegistry : IDisposable
+{
+    private readonly object gate=new();
+    private readonly Recovered_NpcFreshConstruction?[] rootSlots=new Recovered_NpcFreshConstruction?[2];
+    private readonly Entry?[] roots=new Entry?[2]; // root slot zero remains invalid
+    private readonly Player?[] players=new Player?[1];
+    private long generation;
+    private static long nextIdentity=0x40000000;
+    private bool disposed;
+    private sealed class Player
+    {
+        internal readonly int Index=0,Field6008=0,Field6010=0,Active=1;
+        internal readonly uint Flags8720C=0,Flags8721C=0,Control5B20=0,Control5B24=0;
+        internal readonly byte Companion=255;
+    }
+    private sealed class Region
+    {
+        internal readonly int OriginX,OriginY;
+        internal readonly object Member;
+        internal readonly uint?[] Terrain=new uint?[512]; // UNKNOWN: no nav authority
+        internal readonly int?[] Triggers=Enumerable.Repeat<int?>(0,512).ToArray(); // NEW configured no-trigger policy
+        internal readonly byte?[] Occupancy=Enumerable.Repeat<byte?>(0,512).ToArray();
+        internal readonly byte?[] Other=Enumerable.Repeat<byte?>(0,512).ToArray();
+        internal Region(object member,int x,int y,int cx,int cy)
+        {Member=member;OriginX=x;OriginY=y;Occupancy[cy*16+cx]=1;}
+        internal WalkWorldSnapshot Seed(string identity)=>new(identity,0,100,0,1,OriginX,OriginY,
+            Terrain,Triggers,Occupancy,Other,Other,NewMobileRuntimeProfile.WorldPolicy+": explicitly configured empty trigger plane, unknown terrain, no movement");
+    }
+    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,Region region,FiniteWalkAuthority authority,ulong token)
+    {
+        internal readonly NewMobileRuntimeHandle Handle=handle;
+        internal readonly Recovered_NpcFreshConstruction Root=root;
+        internal readonly Player Player=player;
+        internal readonly Region Region=region;
+        internal readonly FiniteWalkAuthority Authority=authority;
+        internal readonly ulong Topology=token;
+        internal readonly object FifoIdentityToken=new();
+        internal bool Published,Frozen;
+        internal long LastFrame;
+    }
+    public NewMobileRuntimeRegistry(int capacity=1)
+    {if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");}
+    public NewMobileRuntimeHandle Prepare(NewMobileAdmissionInput input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        ArgumentException.ThrowIfNullOrWhiteSpace(input.AccountId);ArgumentException.ThrowIfNullOrWhiteSpace(input.CharacterId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(input.PeerId);
+        if(input.CharacterGeneration<1 || input.SelectionEpoch<1 || input.Hp<1 || input.Hp>input.MaxHp || input.MaxHp>1000000 ||
+            input.Direction is <0 or >=64 || input.XQ16<0 || input.YQ16<0 || input.XQ16%64!=0 || input.YQ16%64!=0 ||
+            input.XQ16/64>int.MaxValue || input.YQ16/64>int.MaxValue)
+            throw new ArgumentException("NEW mobile identity/resources/position outside exact idle profile.",nameof(input));
+        lock(gate)
+        {
+            ObjectDisposedException.ThrowIf(disposed,this);
+            if(roots[1] is not null || rootSlots[1] is not null || players[0] is not null)throw new InvalidOperationException("Bounded runtime slot is reserved or live.");
+            long nextGeneration=checked(generation+1);
+            long serial=Interlocked.Increment(ref nextIdentity);
+            if(serial>uint.MaxValue)throw new OverflowException("NEW source identity space exhausted; identities never reused.");
+            var handle=new NewMobileRuntimeHandle(this,input,1,nextGeneration,checked((uint)serial));
+            var player=new Player();
+            int fx=checked((int)(input.XQ16/64)),fy=checked((int)(input.YQ16/64));
+            int x=fx>>10,y=fy>>10,originX=x/512*512,originY=y/1024*1024;
+            int cx=(x-originX)/32,cy=(y-originY)/32;
+            var built=Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c();
+            var root=built.State??throw new InvalidOperationException(built.NewFailure);
+            FiniteWalkAuthority? authority=null;
+            try
+            {
+                root.Recovered_StoreIdentityAt4d4878(handle.SourceId);root.Recovered_SetupIndexAt5ae3ee(1);
+                root.NewInitializeUnpublishedMobile(new(player.Index,input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction));
+                var region=new Region(root,originX,originY,cx,cy);
+                // Every known root value below is actual typed-writer/constructor readback.
+                var initial=ReadInitial(root,player,region);
+                rootSlots[1]=root;players[0]=player; // reserve actual slots before binding; not publicly live
+                if(!ReferenceEquals(rootSlots[root.CurrentIndexAt0c],root) || !ReferenceEquals(players[initial.OwnerIndex.Value],player))
+                    throw new InvalidOperationException("Reserved pools do not resolve the exact root/player.");
+                var seed=new WalkRootSeed {Identity=handle.Identity,Basis=NewMobileRuntimeProfile.Definition,
+                    RootPoolIndex0C=K(root.CurrentIndexAt0c),PoolCount=K(rootSlots.Length),PoolSlotRootIdentity=K(handle.Identity),
+                    ContextOwnerRootIdentity=K(handle.Identity),OwnsCurrentOccupancy=K(ReferenceEquals(region.Member,root)),
+                    TriggerCache110C=K(I(root,0x110c))};
+                // Strict reconciliation is mandatory: neither observation-import API is used.
+                authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
+                ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
+                var entry=new Entry(handle,root,player,region,authority,topology);
+                roots[1]=entry;players[0]=player;generation=nextGeneration;
+                return handle;
+            }
+            catch {rootSlots[1]=null;players[0]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
+        }
+    }
+    public void Publish(NewMobileRuntimeHandle handle)
+    {lock(gate){var e=Resolve(handle,false);if(e.Published)throw new InvalidOperationException("Already published.");e.Published=true;}}
+    public bool IsLive(NewMobileRuntimeHandle handle)
+    {lock(gate){return !disposed && ReferenceEquals(handle.Registry,this) && ReferenceEquals(roots[1]?.Handle,handle) && roots[1]!.Published && !roots[1]!.Frozen;}}
+    private Entry Resolve(NewMobileRuntimeHandle handle,bool published=true)
+    {
+        ArgumentNullException.ThrowIfNull(handle);ObjectDisposedException.ThrowIf(disposed,this);
+        var e=roots[1];
+        if(!ReferenceEquals(handle.Registry,this) || e is null || !ReferenceEquals(e.Handle,handle) ||
+            e.Handle.SlotGeneration!=generation || !ReferenceEquals(rootSlots[1],e.Root) || !ReferenceEquals(players[0],e.Player) ||
+            !ReferenceEquals(e.Region.Member,e.Root) || (published&&(!e.Published||e.Frozen)))
+            throw new InvalidOperationException("Exact live registry/root/player/region selection lifetime required.");
+        return e;
+    }
+    public WalkAuthoritySnapshot Capture(NewMobileRuntimeHandle handle)
+    {lock(gate){return Resolve(handle).Authority.Snapshot();}}
+    public FiniteHeartbeatResult ContinueIdle(NewMobileRuntimeHandle handle,AcceptedCoreFrame frame)
+    {
+        ArgumentNullException.ThrowIfNull(frame);
+        lock(gate)
+        {
+            var e=Resolve(handle);
+            if(frame.Context.Frame<=e.LastFrame)throw new InvalidOperationException("Idle admission cannot replay or reverse an accepted frame.");
+            var s=e.Authority.Snapshot();
+            if(s.Root.QueueCount!=0 || s.Root.Action140!=K(0) || s.Root.Callback148!=K(WalkDispatcher.IdleCallback))
+            {e.Frozen=true;throw new InvalidOperationException("Idle-only registry refuses command/movement state.");}
+            e.LastFrame=frame.Context.Frame; // do not retry a partially committed invocation
+            var p=e.Player;
+            var o=new FiniteHeartbeatObservations {RootLifetime=e.Root,ExpectedRevision=s.RootRevision,
+                Provenance=NewMobileRuntimeProfile.Id+"/actual-registry-readback",RootAddress=K(e.Topology),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR),
+                Player=new(){PlayerLifetime=p,PoolSlotPlayerLifetime=players[p.Index]!,Index13C=K(p.Index),PoolCount=K(players.Length),
+                    Field6008=K(p.Field6008),Field6010=K(p.Field6010),Active0C=K(p.Active),Flags8720C=K(p.Flags8720C),Flags8721C=K(p.Flags8721C)}};
+            try
+            {
+                var result=e.Authority.ContinueHeldFiniteHeartbeatAndApply(frame,o);
+                if(result.Disposition!=FiniteHeartbeatDisposition.SourceReturned || result.BoundaryPc!=0x5aaec4)e.Frozen=true;
+                return result;
+            }
+            catch {e.Frozen=true;throw;}
+        }
+    }
+    public SourceSubjectState ReadSampleState(NewMobileRuntimeHandle handle)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle);var s=e.Authority.Snapshot().Root;var l=s.Location.Value;
+            int hp=I(e.Root,0x1c8),max=I(e.Root,0x1c4);
+            return new(I(e.Root,0x138),I(e.Root,0x1c0+4*0xc1),I(e.Root,0x1358),I(e.Root,0x135c),I(e.Root,0x133c),
+                new(l.BaseX+(l.OffsetX>>10),l.BaseY+(l.OffsetY>>10),(byte)l.Direction,I(e.Root,0x140),checked((byte)((long)hp*255/max))));
+        }
+    }
+    public NewMobileRuntimeInspection Inspect(NewMobileRuntimeHandle handle)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle,false);var r=e.Root;var s=e.Authority.Snapshot();
+            return new(r,e.FifoIdentityToken,e.Player,e.Region,1,0,handle.SlotGeneration,e.Published,
+                ReferenceEquals(rootSlots[1],r),ReferenceEquals(players[0],e.Player),r.NewMobileAttributeOwnerIsSelf,r.NewMobileSameAttributeConstruction,e.Authority.NewOwnsMobileFifo(r,r.NewMobileQueueIdentity),
+                I(r,0x14d8),I(r,0x14d0),I(r,0x1c8),I(r,0x1c4),I(r,0x1fc),I(r,0x1f8),I(r,0x204),I(r,0x200),
+                s.World.CopyOverlay(0x1170).Sum(v=>(int)(v??0)),e.Player.Active,e.Player.Flags8720C,e.Player.Flags8721C,
+                I(r,0x18d4),e.Topology,NewMobileRuntimeProfile.WorldPolicy,NewMobileRuntimeProfile.Hash);
+        }
+    }
+    public void Retire(NewMobileRuntimeHandle handle)
+    {
+        lock(gate)
+        {
+            var e=Resolve(handle,false);
+            e.Published=false;e.Frozen=true;
+            e.Authority.InvalidateHeldRegistration(); // invalidate BEFORE unlink/reuse/dispose
+            roots[1]=null;rootSlots[1]=null;players[0]=null;
+            e.Authority.DisposeHeldRoot();
+        }
+    }
+    public void Dispose()
+    {lock(gate){if(disposed)return;if(roots[1] is {} e)Retire(e.Handle);disposed=true;}}
+    private static Known<T> K<T>(T value)=>Known<T>.Of(value);
+    private static int I(Recovered_NpcFreshConstruction root,int offset)=>unchecked((int)root.ReadKnownDword(offset));
+    private static ulong Bits(Recovered_NpcFreshConstruction root,int offset,int width)
+    {
+        ulong value=0;var bytes=root.CopyCurrentRange(offset,width);
+        for(int i=0;i<width;i++){if(!bytes[i].IsKnown || bytes[i].Value is null)throw new InvalidOperationException("Missing initialized scalar readback.");value|=(ulong)bytes[i].Value!.Value<<(8*i);}return value;
+    }
+    private static WalkInitialState ReadInitial(Recovered_NpcFreshConstruction root,Player p,Region region)
+    {
+        int D(int offset)=>I(root,offset);
+        Recovered_RawNpcCommand C(int offset)=>new(D(offset),D(offset+4),D(offset+8),D(offset+12),D(offset+16),D(offset+20));
+        var attributes=new Dictionary<int,int>();for(int i=0;i<0x7cc/4;i++)attributes.Add(i,D(0x1c0+4*i));
+        int cx=D(0x80),cy=D(0x84);
+        return new(){SourceId=K(root.CurrentIdentityAt08),OwnerIndex=K(D(0x13c)),Flags138=K(D(0x138)),Kind15C=K(D(0x15c)),Action140=K(D(0x140)),
+            Callback148=K(Bits(root,0x148,8)),Callback150=K(unchecked((long)Bits(root,0x150,8))),DispatchFlag158=K((byte)Bits(root,0x158,1)),
+            Flags1448=K(D(0x1448)),Field14CC=K(unchecked((short)Bits(root,0x14cc,2))),Counter18B0=K(D(0x18b0)),Idle18C4=K(D(0x18c4)),
+            Counter18CC=K(D(0x18cc)),FieldEFC=K(D(0xefc)),C=K(C(0x12f0)),D=K(C(0x1308)),S=K(C(0x1320)),
+            Location=K(new SourceLocation(D(0x74),D(0x7c),cx,cy,D(0x8c),D(0x90),unchecked((sbyte)Bits(root,0x94,1)),region.OriginX+cx*32,region.OriginY+cy*32)),
+            Context=K(new MovementContext(D(0x128),D(0x12c),D(0x130),D(0x134))),Player=K(new PlayerRelation(p.Index,p.Control5B20,p.Control5B24,p.Companion)),
+            Attributes=new ReadOnlyDictionary<int,int>(attributes)};
+    }
+}
+
+public sealed partial class FiniteWalkAuthority
+{
+    // Internal actual-reference check; a mutable raw FIFO never escapes through diagnostics.
+    internal bool NewOwnsMobileFifo(Recovered_NpcFreshConstruction candidate,object fifo)
+    {lock(state.Gate){return ReferenceEquals(heldRoot,candidate)&&ReferenceEquals(state.Queue,fifo);}}
+}

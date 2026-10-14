@@ -516,8 +516,16 @@ public sealed partial class BusinessServer:IAsyncDisposable
         // Bind only after every selection prerequisite succeeds, and before
         // the first actor-bearing view. A failed preflight grants no capability.
         p.AuthorizeQuest283Publication(_tickets[p.TokenHash!]);
+        if(p.MobileBootstrap)
+        {
+            try { BeginMobileSelection(p,c.Id); }
+            catch(Exception ex) when(ex is IOException or InvalidDataException or InvalidOperationException)
+            {
+                _mobileLastFailure=ex.Message;Unselect(p);Result(p,Op.CharacterSelect,id,false,"mobile_runtime_admission_failed");return;
+            }
+            Result(p,Op.CharacterSelect,id,true,"");SendMobileSelectionLoad(p);return;
+        }
         Result(p,Op.CharacterSelect,id,true,"");
-        if(p.MobileBootstrap){BeginMobileSelection(p,c.Id);return;}
         State(p,"");PublishOrdinaryGrowthChanged(p);PublishOrdinaryCraftingChanged(p);PublishActiveSkillMutations();PublishAdventureWorlds();
     }
     private void Unselect(Peer p)
@@ -782,6 +790,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 try{_wantedTurnIn?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedWarrant?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedLifecycle?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_mobileRegistry?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_worlds.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

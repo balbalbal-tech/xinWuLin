@@ -67,7 +67,7 @@ public sealed record RegionVisitResult(bool RegionVisited, int CursorBefore, int
 /// Source-derived cursor and current-region ordinary receiver slice only.
 /// Source: 6ce6a4 candidate6ce88b..6ce986 BEFORE NPC update6ce992;
 /// 64a1ae broadcast gate and budget;6d1478 receiver gate/budget.
-/// NEW restrictions: immutable, valid unique primary membership; no expiry,
+/// NEW restrictions: valid unique primary membership with explicit between-visit mutation; no expiry,
 /// secondary list, objects, missiles, players' own update stage, auxiliary or
 /// neighboring receivers; pure state readers; serialized nonreentrant calls.
 /// The omitted stages must be empty for the modeled activation tail. This
@@ -75,7 +75,7 @@ public sealed record RegionVisitResult(bool RegionVisited, int CursorBefore, int
 /// </summary>
 public sealed class StableCurrentRegionSampler
 {
-    private readonly StableSourceSubject[] _subjects;
+    private readonly List<StableSourceSubject> _subjects;
     private readonly List<SourceReceiver> _receivers;
     private bool _visiting;
 
@@ -91,11 +91,11 @@ public sealed class StableCurrentRegionSampler
         if (hasNeighborReceivers || hasAuxiliaryReceivers || hasOtherRegionStages)
             throw new NotSupportedException("Current-region ordinary receivers and empty omitted stages only; never approximate full AOI");
         ArgumentNullException.ThrowIfNull(subjects);
-        _subjects = subjects.ToArray();
+        _subjects = subjects.ToList();
         if (_subjects.Any(s => s is null)) throw new ArgumentException("Null subject", nameof(subjects));
-        if (_subjects.Select(s => s.SourceNpcId).Distinct().Count() != _subjects.Length)
+        if (_subjects.Select(s => s.SourceNpcId).Distinct().Count() != _subjects.Count)
             throw new ArgumentException("Duplicate source identity is outside stable unique membership", nameof(subjects));
-        int limit = checked(_subjects.Length * 2);
+        int limit = checked(_subjects.Count * 2);
         if (initialSharedCursor < 0 || (limit == 0 ? initialSharedCursor != 0 : initialSharedCursor >= limit))
             throw new ArgumentOutOfRangeException(nameof(initialSharedCursor), "Provide a normal stable cursor; Ready never resets it");
         _receivers = initialLinkedReceivers?.ToList() ?? [];
@@ -112,6 +112,35 @@ public sealed class StableCurrentRegionSampler
     public int ActivationValue { get; private set; }
     public int SharedCursor { get; private set; }
     public int LinkedReceiverCount => _receivers.Count;
+
+    public int SubjectCount => _subjects.Count;
+    /// <summary>NEW bounded primary-list admission seam. Append never resets the
+    /// shared cursor or receivers; the caller owns serialization and lifetime.</summary>
+    public bool TryAddSubject(StableSourceSubject subject)
+    {
+        RequireBetweenVisits(); ArgumentNullException.ThrowIfNull(subject);
+        if (_subjects.Count >= 1800 || _subjects.Any(s => s.SourceNpcId == subject.SourceNpcId)) return false;
+        _subjects.Add(subject); return true;
+    }
+    /// <summary>Remove by exact object identity, not recycled numeric identity.
+    /// Preserve the cursor's subject and parity when possible; when removing its
+    /// current subject visit the successor at the same parity, wrapping at end.</summary>
+    public bool TryRemoveSubject(StableSourceSubject subject)
+    {
+        RequireBetweenVisits();
+        int index = _subjects.FindIndex(s => ReferenceEquals(s, subject));
+        if (index < 0) return false;
+        int ordinal = SharedCursor / 2, parity = SharedCursor & 1;
+        _subjects.RemoveAt(index);
+        if (_subjects.Count == 0) SharedCursor = 0;
+        else
+        {
+            if (index < ordinal) ordinal--;
+            if (ordinal >= _subjects.Count) ordinal = 0;
+            SharedCursor = ordinal * 2 + parity;
+        }
+        return true;
+    }
 
     /// <summary>Source current-region part of receiver attach and activation.
     /// Caller guarantees it is not linked in another region. The eight-neighbor
@@ -168,7 +197,7 @@ public sealed class StableCurrentRegionSampler
         var updates = new List<uint>();
         try
         {
-            for (int i = 0; i < _subjects.Length; i++)
+            for (int i = 0; i < _subjects.Count; i++)
             {
                 var subject = _subjects[i];
                 // NEW pure supplied view at this subject's visit, after any
@@ -201,7 +230,7 @@ public sealed class StableCurrentRegionSampler
                 onNpcUpdate(subject, frame.Context);
             }
             SharedCursor++;
-            if (SharedCursor >= _subjects.Length * 2) SharedCursor = 0;
+            if (SharedCursor >= _subjects.Count * 2) SharedCursor = 0;
             // Remaining stages are explicitly empty in this bounded module.
             if (ActivationValue is >= 1 and <= 18) ActivationValue--;
             return new(true, before, SharedCursor, ActivationValue,

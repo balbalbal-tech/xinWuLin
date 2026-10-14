@@ -1,6 +1,7 @@
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Server.GS.Lifecycle;
+using Jianxia2.Server.GS.WalkStep;
 using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Shared;
 using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
@@ -26,7 +27,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
     }
     private static bool Finite(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z);
 }
-public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap }
+public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
     MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture);
 
@@ -40,7 +41,13 @@ public sealed partial class BusinessServer
     private Task? _mobileLoop;
     private bool _mobileStaticRetired;
     private long _mobileAcceptedFrames,_mobileRejectedPolls,_mobileSamples,_mobileNpcUpdates;
-    private string AuthenticationRuntimeMode=>_mobileOptions is null?BusinessStore.Mode:MobileBootstrapRuntimeMode;
+    private bool MobileIdleEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission;
+    private NewMobileRuntimeRegistry? _mobileRegistry;
+    private long _mobileHeartbeats,_mobileLastHeartbeatFrame,_mobileSampleReads,_mobileLastSampleFrame;
+    private string? _mobileLastFailure;
+    internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
+    internal int? MobileLastSampleCounter18D4 { get; private set; }
+    private string AuthenticationRuntimeMode=>_mobileOptions is null?BusinessStore.Mode:MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
@@ -49,6 +56,8 @@ public sealed partial class BusinessServer
         internal readonly Vector3f Position=position;
         internal bool Ready,CreatureKnown;
         internal int ReceiverIndex;
+        internal NewMobileRuntimeHandle? Runtime;
+        internal StableSourceSubject? Subject;
     }
     private sealed class MobileFrameClock(TimeProvider time):IFrameClock
     {
@@ -61,9 +70,9 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
-        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
+        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission))
             throw new InvalidDataException("mobile_bootstrap_unknown_audience");
-        if(mobile.Audience==MobileBootstrapAudience.GodotStaticBootstrap)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
+        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
         if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
@@ -81,8 +90,9 @@ public sealed partial class BusinessServer
     {
         _mobileOptions=options;if(options is null)return;
         var projection=options.Projection;
-        // NEW fixed single-subject primary membership. No dynamic player insert,
-        // neighbor AOI, expiry producer, AI or alternate NPC update stage.
+        if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
+        // Static fixture remains first. The opt-in idle player is appended only
+        // between visits; no neighbor AOI, AI or alternate NPC update stage.
         var subject=new StableSourceSubject(projection.CreatureSpawnId,0,()=>new SourceSubjectState(
             0,_mobileStaticRetired?2:0,0,0,0,new(projection.NativeX,projection.NativeY,projection.NativeDirection64,0,255)));
         _mobileSampler=new(0,0,0,0,0,[subject]);
@@ -105,11 +115,7 @@ public sealed partial class BusinessServer
             {
                 if(_disposed)break;
                 if(ObserveUnpublishedRecovery())continue;
-                var result=_mobileCore!.Breathe();
-                if(!result.Advanced){_mobileRejectedPolls++;continue;}
-                _mobileAcceptedFrames++;
-                _mobileSampler!.Visit(AcceptedCoreFrame.From(result,_mobileClock!.ElapsedMilliseconds),
-                    PublishMobileSample,(_,_)=>_mobileNpcUpdates++);
+                PollMobileBootstrapCore();
             }
         }
         catch(OperationCanceledException)when(_stop.IsCancellationRequested){}
@@ -119,6 +125,43 @@ public sealed partial class BusinessServer
             // selected profile is healthy. Preserve its fault for Dispose/Wait.
             _stop.Cancel();_listener.Stop();throw;
         }
+    }
+    // Both production timer and controlled-clock tests use this one Breathe path.
+    internal void PollMobileBootstrapOnce() { lock(_gate) { if(!_disposed&&!ObserveUnpublishedRecovery())PollMobileBootstrapCore(); } }
+    private void PollMobileBootstrapCore()
+    {
+        if(!AllBusinessSaved)return;
+        // Expired/revoked authenticated selection is ordinary retirement, not a
+        // source heartbeat failure. Unlink only here, before entering Visit.
+        foreach(var peer in _peers.Values.ToArray())
+            if(peer.MobileWorld?.Runtime is not null&&!MobileAuthority(peer))
+            {RetireMobileSelection(peer);peer.Close();}
+        var result=_mobileCore!.Breathe();
+        if(!result.Advanced){_mobileRejectedPolls++;return;}
+        _mobileAcceptedFrames++;
+        var frame=AcceptedCoreFrame.From(result,_mobileClock!.ElapsedMilliseconds);
+        _mobileSampler!.Visit(frame,PublishMobileSample,(subject,_)=>
+        {
+            _mobileNpcUpdates++;
+            var peer=_peers.Values.SingleOrDefault(p=>ReferenceEquals(p.MobileWorld?.Subject,subject));
+            if(peer?.MobileWorld is not{Runtime:{} runtime} scope)return;
+            if(!MobileAuthority(peer)||!_mobileRegistry!.IsLive(runtime))throw new InvalidOperationException("mobile_runtime_stale_subject");
+            var heartbeat=_mobileRegistry.ContinueIdle(runtime,frame);
+            MobileLastHeartbeatResult=heartbeat;
+            _mobileHeartbeats++;_mobileLastHeartbeatFrame=result.Frame;
+            if(heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||heartbeat.BoundaryPc!=0x5aaec4)
+            {
+                _mobileLastFailure=heartbeat.Reason;
+                // Invalidate now; membership cleanup happens only between visits.
+                _mobileRegistry.Retire(runtime);scope.Runtime=null;peer.Close();
+                throw new InvalidOperationException("mobile_idle_heartbeat_refused:"+heartbeat.Reason);
+            }
+        });
+    }
+    internal (bool Live,long Heartbeats,long LastFrame,string? LastFailure,NewMobileRuntimeHandle? Handle,long SampleReads,long LastSampleFrame) MobileAdmissionDiagnostics
+    {
+        get { lock(_gate) { var h=_peers.Values.Select(p=>p.MobileWorld?.Runtime).FirstOrDefault(h=>h is not null);
+            return(h is not null&&_mobileRegistry!.IsLive(h),_mobileHeartbeats,_mobileLastHeartbeatFrame,_mobileLastFailure,h,_mobileSampleReads,_mobileLastSampleFrame); } }
     }
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
@@ -136,7 +179,7 @@ public sealed partial class BusinessServer
             if(!MobileAuthority(peer)||peer.MobileWorld is not{} selected){peer.Close();return true;}
             if(selected.Ready)return true; // NEW bounded duplicate-Ready policy: no republish/no cursor reset.
             int index=Enumerable.Range(1,1799).First(i=>!_peers.Values.Any(p=>p.MobileWorld?.ReceiverIndex==i));
-            if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Character,checked((int)peer.Id),false)))
+            if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,checked((int)peer.Id),false)))
                 throw new InvalidOperationException("mobile_receiver_attach_failed");
             selected.ReceiverIndex=index;selected.Ready=true;
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,new(0,0,1))));
@@ -153,6 +196,12 @@ public sealed partial class BusinessServer
     private bool MobileSelectionSupported(Peer peer,uint id)
     {
         if(!peer.MobileBootstrap)return true;
+        if(MobileIdleEnabled)
+        {
+            if(!AllBusinessSaved||!MobileRuntimePolicy.BaseEligible(_store.State,id)||!_adventureNavigation!.Contains(_store.State.AdventurePlayers[id].Position))return false;
+            if(_peers.Values.Any(p=>p!=peer&&p.MobileWorld?.Runtime is{} h&&h.Input.CharacterId!=id.ToString(System.Globalization.CultureInfo.InvariantCulture)))return false;
+            return _store.State.MobileRuntimeRecords.ContainsKey(id)||_store.State.AdventurePlayers[id].Position==AdventureInitialPolicy.Spawn;
+        }
         // Empty/full-state projection is truthful only for this initial policy;
         // never erase an existing developed character's owned inventory/skills.
         if(!_store.State.AdventurePlayers.TryGetValue(id,out var p)||!_store.State.Gameplay.Actors.TryGetValue(id,out var a))return false;
@@ -171,12 +220,41 @@ public sealed partial class BusinessServer
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
         var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,25,_mobileOptions!.Projection.InstanceType),new(pos.X,pos.Y,pos.Z));
+        if(MobileIdleEnabled)
+        {
+            var record=_store.EnrollMobileRuntime(id);
+            var position=MobileRuntimePolicy.Mirror(record);
+            var runtime=_mobileRegistry!.Prepare(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
+                peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,checked((int)p.Hp),checked((int)p.MaxHp),position.XQ16,position.YQ16));
+            try
+            {
+                var subject=new StableSourceSubject(runtime.SourceId,1,()=>
+                {
+                    if(!ReferenceEquals(peer.MobileWorld,scope)||!MobileAuthority(peer)||!_mobileRegistry.IsLive(runtime))
+                        throw new InvalidOperationException("mobile_sample_stale_lifetime");
+                    _mobileSampleReads++;_mobileLastSampleFrame=_mobileAcceptedFrames;
+                    var state=_mobileRegistry.ReadSampleState(runtime);
+                    MobileLastSampleCounter18D4=_mobileRegistry.Inspect(runtime).SourceCounter18D4;
+                    return state;
+                });
+                _mobileRegistry.Publish(runtime);
+                if(!_mobileSampler!.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
+                scope.Runtime=runtime;scope.Subject=subject;
+            }
+            catch {_mobileRegistry.Retire(runtime);throw;}
+        }
         peer.MobileWorld=scope;
+    }
+    private void SendMobileSelectionLoad(Peer peer)
+    {
+        var scope=peer.MobileWorld!;var pos=scope.Position;
         SendMobile(peer,MobileWorldCodec.EncodeLoadMap(new(scope.Hero,scope.Instance,new(pos.X,pos.Y,pos.Z,0))));
     }
     private void RetireMobileSelection(Peer peer)
     {
         if(peer.MobileWorld is not{} scope)return;
+        if(scope.Runtime is{} runtime){_mobileRegistry!.Retire(runtime);scope.Runtime=null;}
+        if(scope.Subject is{} subject)_mobileSampler!.TryRemoveSubject(subject);
         if(scope.ReceiverIndex!=0)_mobileSampler!.TryDetachReceiver(scope.ReceiverIndex);
         // Leaving receiver must not remove the shared static creature from any
         // other observer. Client retires its own scope on leave/reconnect.

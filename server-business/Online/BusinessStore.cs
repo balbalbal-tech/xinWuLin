@@ -46,6 +46,7 @@ internal sealed class OnlineState
     public Dictionary<uint,StoredPlayerGrowth> PlayerGrowth{get;set;}=[];
     // Explicit fresh-player policy; old imports receive no inferred actor values.
     public Dictionary<uint,StoredAdventurePlayer> AdventurePlayers{get;set;}=[];
+    public Dictionary<uint,StoredMobileRuntime> MobileRuntimeRecords{get;set;}=[];
     public Dictionary<string,StoredAdventureCreation> AdventureCreations{get;set;}=[];
     // Optional combat ownership is separate from life skills. Missing means none.
     public StoredCombatSkillWorld? CombatSkillWorld{get;set;}
@@ -117,6 +118,7 @@ internal sealed partial class BusinessStore:IDisposable
         WantedRecoveryService.Validate(s);
         PlayerGrowthService.Validate(s);
         AdventureCreationService.Validate(s);
+        MobileRuntimePolicy.Validate(s);
         OrdinaryGrowth.OrdinaryGrowthService.Validate(s);
         OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
         StarterStory.StarterStoryService.Validate(s);
