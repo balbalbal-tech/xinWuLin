@@ -1,0 +1,72 @@
+{
+  "mobile": [
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/GameSession.cs",
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "gitBlob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "verified": true
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/GameSessionHandler.cs",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "gitBlob": "ef5b39ffab35c8c9971403ab4e5480fc86dd59b0",
+      "verified": true
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/MoveProver.cs",
+      "sha256": "9604dcc5c41c4c345520b0938aa6b5be3559dd598d57110c606b971db509a2a2",
+      "gitBlob": "f7dbf5788c7504f3da2418869d02547aa1fe6f14",
+      "verified": true
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/AppTime.cs",
+      "sha256": "6fcba2d0ff4e1415a3222b71b963bbd6b0ef3c66669e45e6c558fe352e068eac",
+      "gitBlob": "45191fb1c1fc6ef3a05da6d95fe0bd8e3afa0339",
+      "verified": true
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/GAME_OPCODE.cs",
+      "sha256": "9d1d310a323f483bda5baad7e8e18bfc49a3d4a0326be3d9bf0d080acbf065ad",
+      "gitBlob": "57e61d5a063624ec673b4f1e6d925f5397f53ade",
+      "verified": true
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/NetBuffer.cs",
+      "sha256": "5abff502dc020ab65f53145f3f3dcf69fc392ae7bbeecab100bd3101e409e297",
+      "gitBlob": "5066d1481a217826712b850f7ca2def92b40352d",
+      "verified": true
+    }
+  ],
+  "gs": [
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-transport-20261013/evidence/487eb6.asm",
+      "start": "0x487eb6",
+      "endExclusive": "0x488068",
+      "sha256": "d8f0f7f6955ce25e24c77ecb4cf42b914f15f79b0f378fce2abf477d3b2efbb6",
+      "bytesMatchElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-transport-20261013/evidence/49bd7a.asm",
+      "start": "0x49bd7a",
+      "endExclusive": "0x49bde8",
+      "sha256": "021c1a3ece65ea3117b5d05aed2a9e0e1fe6a93d7098836a50dd849d86d2b6c6",
+      "bytesMatchElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-transport-20261013/evidence/453f28.asm",
+      "start": "0x453f28",
+      "endExclusive": "0x454149",
+      "sha256": "8d9ad171e5b5512e6dd6e0c42d609d97e3be2af84d37f2979b8247f918b45250",
+      "bytesMatchElf": true
+    }
+  ],
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "host": {
+    "path": "/workspace/scratch/82170c2f696a/clock-heartbeat-source-study/current-host.cs",
+    "sha256": "0348a48badad3694bd0dd49abf4f2a6436c1d87229d5907e9e2548dafcbbbc6f",
+    "commit": "69e66b4b6fff6a2747425b25787a53b7f2bbb221",
+    "repositoryPath": "server-business/Online/BusinessServer.MobileBootstrap.cs"
+  },
+  "validation": "PASS_STATIC_ONLY",
+  "runtimeTestsRun": false
+}

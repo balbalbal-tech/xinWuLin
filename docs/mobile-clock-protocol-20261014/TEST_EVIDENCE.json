@@ -1,0 +1,105 @@
+{
+  "sealed_utc": "2026-10-14T15:20:28.989951+00:00",
+  "scope": "source-shaped payload codecs3/4/5/6/7, no runtime admission",
+  "production_files": [
+    {
+      "path": "shared/MobileWorldProtocol/MobileClockCodec.cs",
+      "sha256": "8bbad01374b5ef5c6ce68a320db3bfa43fb2aa2e7ddace7d4e0e551355d29a44",
+      "bytes": 2485
+    }
+  ],
+  "results": {
+    "Debug": {
+      "status": "PASS",
+      "checks": 225
+    },
+    "Release": {
+      "status": "PASS",
+      "checks": 225
+    },
+    "source_structural": {
+      "status": "PASS",
+      "checks": 16
+    }
+  },
+  "sdk": {
+    "version": "8.0.425",
+    "path": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet"
+  },
+  "commands": [
+    {
+      "cwd": "/workspace/scratch/82170c2f696a/clock-protocol-candidate",
+      "command": "bash run-validation.sh",
+      "script": {
+        "path": "docs/mobile-clock-protocol-20261014/run-validation.sh",
+        "sha256": "55a411576d0326a2858fce56d518e3051d0f0b4751af656008b318129739a4f8",
+        "bytes": 623
+      }
+    },
+    {
+      "cwd": "/workspace/scratch/82170c2f696a",
+      "command": "python3 clock-protocol-candidate/overlay/tests/MobileClockContract/source_contract.py /tmp/jianxia-mobile-movement-contract-20261014/source > clock-protocol-candidate/logs/source-contract.json"
+    },
+    {
+      "cwd": "/workspace/scratch/82170c2f696a",
+      "command": "python3 clock-protocol-candidate/overlay/tests/MobileClockContract/generate_host_admission.py clock-heartbeat-source-study/current-host.cs clock-protocol-candidate/overlay/tests/MobileClockContract/HostClockAdmission.cs > clock-protocol-candidate/logs/host-predicate-generation.json"
+    }
+  ],
+  "input_manifest": {
+    "path": "docs/mobile-clock-protocol-20261014/COMPILE_INPUTS.json",
+    "sha256": "13ac7147b9252e03fa8c347bc6f7a6b2cfd5e0fa0d43ee6ec1f86e33ebf278e1",
+    "bytes": 9760
+  },
+  "prebuild_inputs_unchanged": true,
+  "outputs": {
+    "path": "docs/mobile-clock-protocol-20261014/DLL_PINS.json",
+    "sha256": "0bd3e091f75e47d029d654f881cff2703e627f9d4398125fe491e624f164c1e4",
+    "bytes": 3484
+  },
+  "logs": [
+    {
+      "path": "docs/mobile-clock-protocol-20261014/logs/build-server-shutdown.log",
+      "sha256": "2881c04b9155892ee7347d20ec6d04062cd809122cb6407ac9124f1d28532a64",
+      "bytes": 156
+    },
+    {
+      "path": "docs/mobile-clock-protocol-20261014/logs/clock-Debug.log",
+      "sha256": "f41e98069bc796d8ea70b4cb873a4f867d57b9e2a369a7da1959d7490a1c3e90",
+      "bytes": 731
+    },
+    {
+      "path": "docs/mobile-clock-protocol-20261014/logs/clock-Release.log",
+      "sha256": "5ef4be32c753597ba963c0751f7a8c0d1e88c5edaed89d524cd275c2f0baa3ea",
+      "bytes": 240
+    },
+    {
+      "path": "docs/mobile-clock-protocol-20261014/logs/host-predicate-generation.json",
+      "sha256": "ef6af749f236b99bec74d1578f2a065d5c09c99a6a9a166dea380d87959107d7",
+      "bytes": 317
+    },
+    {
+      "path": "docs/mobile-clock-protocol-20261014/logs/source-contract.json",
+      "sha256": "8595b9cd814a49713879e21f758ab462a43ab255f8e52e9bedab6f2aeceb8c95",
+      "bytes": 1214
+    }
+  ],
+  "source_pins": {
+    "path": "docs/mobile-clock-protocol-20261014/SOURCE_PINS.json",
+    "sha256": "5c5e25d7c4452950d478d0097229225a2622269086afd4656bf3c12a7916f725",
+    "bytes": 3020
+  },
+  "host_predicate_source": {
+    "path": "/workspace/scratch/82170c2f696a/clock-heartbeat-source-study/current-host.cs",
+    "sha256": "0348a48badad3694bd0dd49abf4f2a6436c1d87229d5907e9e2548dafcbbbc6f",
+    "bytes": 25267
+  },
+  "source_ref": "jian2Code28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "host_source_ref": "69e66b4b6fff6a2747425b25787a53b7f2bbb221",
+  "limits": [
+    "No original Unity or GS execution; no host clock/thread/timer was enabled.",
+    "Production client and actual ConnectionKeepalive run against a local TCP synthetic peer.",
+    "Host admission tests execute two verbatim source predicates with wrappers; they are not live-host packet handling.",
+    "Pure7 payload codecs preserve raw floating-point values; there is no claim of server-side acceptance or gameplay authority.",
+    "Runtime opcode admission remains unchanged for3..7; JSON1400/1401 control behavior remains separate."
+  ]
+}
