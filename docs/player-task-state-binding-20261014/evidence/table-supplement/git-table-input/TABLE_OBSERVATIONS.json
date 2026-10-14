@@ -1,0 +1,120 @@
+{
+  "fileBytes": 139423,
+  "sha256": "703bb89236cf50c6eca0d72a5ed34180d9c9630925aed6c1c1244820ea66cbcd",
+  "gitBlobSha1": "c9d93bd498498e5870c5fec3647bc56a99939987",
+  "logicalRowsBySplitlines": 5902,
+  "headerAscii": [
+    "TaskId",
+    "RecycleVersion",
+    "AccessCode",
+    "ClientModify",
+    "ClearFlag",
+    "_belong_system",
+    "_remark"
+  ],
+  "prefixKeyRows": [
+    {
+      "row": 828,
+      "key": 825,
+      "fields": [
+        "825",
+        "0",
+        "0",
+        "0",
+        ""
+      ]
+    },
+    {
+      "row": 829,
+      "key": 826,
+      "fields": [
+        "826",
+        "0",
+        "0",
+        "0",
+        ""
+      ]
+    },
+    {
+      "row": 2600,
+      "key": 2597,
+      "fields": [
+        "2597",
+        "0",
+        "0",
+        "0",
+        ""
+      ]
+    },
+    {
+      "row": 2601,
+      "key": 2598,
+      "fields": [
+        "2598",
+        "0",
+        "0",
+        "0",
+        ""
+      ]
+    }
+  ],
+  "duplicateKeyRows": [],
+  "highByteNumericCells": [],
+  "invalidKeyRows": [],
+  "transportNote": "fetch_file encoding=base64 encoded its decoded UTF-8 text rather than original GBK bytes. Re-encoding that Unicode text as GBK reproduces the exact official 139423-byte blob SHA1; GB18030 produces identical bytes. No lossy replacement accepted.",
+  "transportDecodedBytes": 139709,
+  "transportDecodedSha256": "cb7ebec89e6a26b7212f72a23851ea0893cef1db2110a8a8cb49dbd458d99602",
+  "derivedScope": "Read-only raw-byte table inspection. No native parser/GS execution and no claim that a live server has loaded this fixed revision.",
+  "taskIdsContiguousRangeInclusive": [
+    0,
+    5899
+  ],
+  "accessCodeCounts": {
+    "0": 5652,
+    "21": 45,
+    "1": 52,
+    "3": 15,
+    "2": 18,
+    "33557788": 1,
+    "4": 1,
+    "5": 1,
+    "6": 5,
+    "7": 1,
+    "8": 5,
+    "9": 3,
+    "10": 11,
+    "11": 1,
+    "12": 1,
+    "13": 1,
+    "14": 3,
+    "15": 2,
+    "16": 4,
+    "17": 7,
+    "18": 2,
+    "19": 2,
+    "20": 2,
+    "22": 1,
+    "23": 2,
+    "24": 1,
+    "25": 4,
+    "26": 10,
+    "27": 1,
+    "28": 8,
+    "29": 2,
+    "30": 5,
+    "31": 3,
+    "32": 2,
+    "33": 3,
+    "34": 1,
+    "35": 2,
+    "36": 1,
+    "39": 1,
+    "40": 4,
+    "41": 7,
+    "42": 3,
+    "43": 1,
+    "44": 1,
+    "20171011": 2
+  },
+  "nonPlainNumericCells": []
+}

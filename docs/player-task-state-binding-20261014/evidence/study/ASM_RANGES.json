@@ -1,0 +1,156 @@
+[
+  {
+    "file": "source/task_construct_reset.asm",
+    "start": "0x7e6104",
+    "endExclusive": "0x7e61e2",
+    "verifiedContiguousBytes": 222,
+    "decodedBytesSha256": "03bd0d88da28c75e223e2bb9fa59361c260d7605b3b24e25e0423be1d1a53d0a"
+  },
+  {
+    "file": "source/task_get.asm",
+    "start": "0x7e61e2",
+    "endExclusive": "0x7e6212",
+    "verifiedContiguousBytes": 48,
+    "decodedBytesSha256": "e3d8be4ca617b92812d4600c70c2c7a5081789333472f12540272b0bf4b230a3"
+  },
+  {
+    "file": "source/task_configured_access_write.asm",
+    "start": "0x7e6c44",
+    "endExclusive": "0x7e6c96",
+    "verifiedContiguousBytes": 82,
+    "decodedBytesSha256": "3840a23027ad25c5f0e5dd19834e9689b66720782f750f08d243fa11236dcbef"
+  },
+  {
+    "file": "source/config_singleton_ctor_dtor.asm",
+    "start": "0x7e6cd4",
+    "endExclusive": "0x7e6da4",
+    "verifiedContiguousBytes": 208,
+    "decodedBytesSha256": "08467e5273388a53bf7fbf1867bf0bb5bd740826cd3e45587ada8ca56329c0cb"
+  },
+  {
+    "file": "source/config_load.asm",
+    "start": "0x7e6da4",
+    "endExclusive": "0x7e7044",
+    "verifiedContiguousBytes": 672,
+    "decodedBytesSha256": "dbda4289b3f55aeb88b89ec08d1bee34367d15f6fc79ed384ff1787fa6450831"
+  },
+  {
+    "file": "source/config_reset_ff.asm",
+    "start": "0x7e70b4",
+    "endExclusive": "0x7e70d8",
+    "verifiedContiguousBytes": 36,
+    "decodedBytesSha256": "ecfce93ab2759e3cc24deb749ec21d5ac46d4ff28e2bdcf75388a4902fe7f121"
+  },
+  {
+    "file": "source/config_access_getters.asm",
+    "start": "0x7ed03c",
+    "endExclusive": "0x7ed086",
+    "verifiedContiguousBytes": 74,
+    "decodedBytesSha256": "cf6592bb620c52ea02b13caa661628e91ff991f422dd9b2b89ca47330eb479d2"
+  },
+  {
+    "file": "source/player_ctor_entry.asm",
+    "start": "0x4d9010",
+    "endExclusive": "0x4d903d",
+    "verifiedContiguousBytes": 45,
+    "decodedBytesSha256": "5cd0a6758db9e20f58154cde198c1f3ec2bd9ae6760c5680d4e6d032ab06fa40"
+  },
+  {
+    "file": "source/player_task_construct_call.asm",
+    "start": "0x4d9217",
+    "endExclusive": "0x4d923b",
+    "verifiedContiguousBytes": 36,
+    "decodedBytesSha256": "bb761d7d11b930d9b305013ed4e3d95f0883b5ca542dec8baea9d67ffaa58e7b"
+  },
+  {
+    "file": "source/player_task_owner_bind.asm",
+    "start": "0x4d950a",
+    "endExclusive": "0x4d9519",
+    "verifiedContiguousBytes": 15,
+    "decodedBytesSha256": "107084b9e18888e8d28ec3b61f3e8a3f2f9112574e0337577a7b8dcefd29182b"
+  },
+  {
+    "file": "source/config_load_callsite.asm",
+    "start": "0x4b0d3b",
+    "endExclusive": "0x4b0d48",
+    "verifiedContiguousBytes": 13,
+    "decodedBytesSha256": "25d25d4442105e597ab69b2742aae993faded0c984432683bff9c9fd140e3719"
+  },
+  {
+    "file": "source/config_clear_callsite.asm",
+    "start": "0x4b122e",
+    "endExclusive": "0x4b123b",
+    "verifiedContiguousBytes": 13,
+    "decodedBytesSha256": "cac8ddfc17b199d6909815951db6116fd3658f0cc2b16e023c8ac4965759df05"
+  },
+  {
+    "file": "source/persisted_task_input_boundary.asm",
+    "start": "0x522654",
+    "endExclusive": "0x522a02",
+    "verifiedContiguousBytes": 942,
+    "decodedBytesSha256": "a4c2da4280631c0b0a8fcc499d8288df03f31e602a1f82472d67bf275662a203"
+  },
+  {
+    "file": "source/persisted_task_caller_fragment.asm",
+    "start": "0x51f0e0",
+    "endExclusive": "0x51f105",
+    "verifiedContiguousBytes": 37,
+    "decodedBytesSha256": "377aca7c09d2ce78d940ebc141a1083033d0cd140aca39ce6073466e9a7ce829"
+  },
+  {
+    "file": "source/table_smartptr.asm",
+    "start": "0x4baace",
+    "endExclusive": "0x4bab58",
+    "verifiedContiguousBytes": 138,
+    "decodedBytesSha256": "e97527f93fe9b3fa93c75dcf6394540bb07e28b4613ebdf3f2358d50729f88f2"
+  },
+  {
+    "file": "source/table_smartptr_release.asm",
+    "start": "0x4bba54",
+    "endExclusive": "0x4bba96",
+    "verifiedContiguousBytes": 66,
+    "decodedBytesSha256": "6a5535055cc8e66d9ae1943778f0cab8822694ff0fef3f28726a0b7e40843bcd"
+  },
+  {
+    "file": "source/table_open_factory.asm",
+    "start": "0xf5a0d4",
+    "endExclusive": "0xf5a22f",
+    "verifiedContiguousBytes": 347,
+    "decodedBytesSha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+  },
+  {
+    "file": "source/table_factory_select.asm",
+    "start": "0xf5a37e",
+    "endExclusive": "0xf5a394",
+    "verifiedContiguousBytes": 22,
+    "decodedBytesSha256": "4185dd832edb33df60bda25bf8730bfd180c7d9a31c13c80b4e9585e2fdee3f5"
+  },
+  {
+    "file": "source/table_height.asm",
+    "start": "0xf5a89a",
+    "endExclusive": "0xf5a8ac",
+    "verifiedContiguousBytes": 18,
+    "decodedBytesSha256": "ffe14a056cae0bd1a2828bc9b91b233d991a1208f6c50cf069b82b9cabe04383"
+  },
+  {
+    "file": "source/table_named_integer.asm",
+    "start": "0xf5ae5c",
+    "endExclusive": "0xf5af1a",
+    "verifiedContiguousBytes": 190,
+    "decodedBytesSha256": "8324c5ffc67678fd92642752f3f5c354de9697118063cc6cb4162a7f9acc46d0"
+  },
+  {
+    "file": "source/table_cell_string.asm",
+    "start": "0xf5b6f0",
+    "endExclusive": "0xf5b7f4",
+    "verifiedContiguousBytes": 260,
+    "decodedBytesSha256": "ad2150d62d2c37f7258e062dcc6b79711e891dddcc07a7dc55fe2b00db8ebf5b"
+  },
+  {
+    "file": "source/table_find_column.asm",
+    "start": "0xf5b918",
+    "endExclusive": "0xf5b9ac",
+    "verifiedContiguousBytes": 148,
+    "decodedBytesSha256": "b1a55545e7622a1d972d9ebd5c7df61c7a0eb5f01603008809b77a0c31f16d3b"
+  }
+]

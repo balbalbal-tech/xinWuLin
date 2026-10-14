@@ -1,0 +1,78 @@
+PASS mandatory factory and composition providers reject null
+PASS task constructor initializes exact data auxiliary flags and owner
+PASS padding remains unknown and never falls through to external zero
+PASS constructor does not eagerly bind enclosing Player
+PASS owner bind requires exact nonzero Player identity
+PASS reset clears poisoned payload but preserves bound owner and padding
+PASS initialize helper clears owner after reset without extra flag write
+PASS auxiliary-only clear preserves task data flags and owner
+PASS task owner does not alias save-queue timer owner
+PASS two adapters share exact writable task and configuration objects
+PASS separate players can explicitly share one configuration object
+PASS overlapping owned regions are rejected
+PASS cross-region accesses fail rather than reaching external provider
+PASS unknown external memory never synthesizes zero
+PASS address overflow and zero source identities fail
+PASS disposed owned task cannot fall back or be reused
+PASS configuration constructor zero is observable but NEW provider gate rejects it
+PASS config resetFF covers both DWORDs and does not fabricate load completion
+PASS observed null open leavesFF and returns0 without release
+PASS factory observesFF before open and unavailable acquisition remains a failure
+PASS NEW provider gate rejects reentry while raw prefix remains observable
+PASS rows begin at3 include height and height is captured once
+PASS height below3 performs no row reads and still releases
+PASS all five named reads retain exact order defaults and flag
+PASS invalid TaskId skips all four subsequent reads
+PASS inclusive valid TaskId bounds and signed access DWORDs
+PASS missing TaskId writes default0 and accepted missing AccessCode writes0
+PASS reader return statuses are ignored while supplied outputs are retained
+FAIL duplicate accepted TaskId later row overwrites both fields: System.Exception: expected 134217726, got 2550136830
+   at Program.Eq[T](T actual, T expected) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 12
+   at Program.<>c.<Main>b__10_28() in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 149
+   at Program.Test(String name, Action body) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 11
+FAIL RecycleVersion occupies low27 bits and ClearFlag controls remaining bits: System.Exception: expected 19088743, got 3911402855
+   at Program.Eq[T](T actual, T expected) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 12
+   at Program.<>c.<Main>b__10_29() in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 153
+   at Program.Test(String name, Action body) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 11
+FAIL ClientModify call result is overwritten and does not set bits: System.Exception: expected 0, got 4160749568
+   at Program.Eq[T](T actual, T expected) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 12
+   at Program.<>c.<Main>b__10_30() in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 156
+   at Program.Test(String name, Action body) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 11
+PASS repeat load resets prior rows before reading replacement table
+PASS normal loader return remains0 with populated table
+PASS height failure releases table and preservesFF
+PASS TaskId failure releases and writes no row
+PASS RecycleVersion failure releases before any entry store
+PASS AccessCode failure retains RecycleVersion prefix only
+PASS ClientModify failure retains access store and version prefix
+PASS ClearFlag failure preserves prior prefix and does not use ClientModify
+PASS later row failure retains completed earlier row
+PASS normal-path release failure propagates and does not report completion
+PASS exception-path release runs once and failure is not swallowed
+PASS loader releases same captured table after callback mutates factory
+PASS source checked access getter returns -1 outside key domain
+PASS destroyed configuration invalidates provider and borrowed memory
+PASS setter sees actual configured access and the same writable task bytes
+PASS setter access mismatch uses real loaded code and leaves task unchanged
+PASS setter cannot use constructed-only config as configured zero
+PASS bound owner still requires mission mapper after committed task store
+PASS failed reload revokes prior NEW provider readiness without rolling back prefix
+PASS release sees committed prefix before NEW completion is recorded
+FAIL metadata stores preserve fresh unaffected bits after table callback mutation: System.Exception: expected 134217727, got 2818572287
+   at Program.Eq[T](T actual, T expected) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 12
+   at Program.<>c.<Main>b__10_51() in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 230
+   at Program.Test(String name, Action body) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 11
+PASS configuration loading never resets or fills Player task values
+PASS unknown task padding becomes known only after an actual shared write
+PASS real source fixture preserves original bytes and official Git blob
+FAIL real source configuration all65536 records match independent expected bytes: System.Exception: expected 19fc447799cbffa749d8541642e0567619af36e4473a857cfd9aabce524f55ec, got de4e376a8a20e8eaa0ef292418786230c19637940218305e060936d9357680eb
+   at Program.Eq[T](T actual, T expected) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 12
+   at Program.<>c.<RunPlaintextTests>b__11_1() in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 251
+   at Program.Test(String name, Action body) in /workspace/scratch/82170c2f696a/player-task-state-binding-candidate/source/tests/GsPlayerTaskStateBinding/Program.cs:line 11
+PASS real source prefix access0 values feed setter without inventing task state
+PASS real source nonzero access row rejects fabricated access0
+PASS real KTabFile by-name adapter chooses first duplicate header
+PASS real KTabFile missing and empty named fields use source defaults
+PASS real KTabFile duplicate data rows overwrite in source order
+PASS strict KTabFile nonASCII numeric refusal preserves prefix and releases
+RESULT 57 passed, 5 failed

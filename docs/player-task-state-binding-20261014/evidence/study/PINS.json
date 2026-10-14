@@ -1,0 +1,377 @@
+{
+  "study": "player-task-state-binding-study",
+  "mode": "static-only; original GS never executed; no SDK, Git writes or Host",
+  "fixedMain": "ba3ee95f840c21762610032d084eac8ac1a353b2",
+  "elfPath": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "asmRanges": [
+    {
+      "file": "source/task_construct_reset.asm",
+      "start": "0x7e6104",
+      "endExclusive": "0x7e61e2",
+      "verifiedContiguousBytes": 222,
+      "decodedBytesSha256": "03bd0d88da28c75e223e2bb9fa59361c260d7605b3b24e25e0423be1d1a53d0a"
+    },
+    {
+      "file": "source/task_get.asm",
+      "start": "0x7e61e2",
+      "endExclusive": "0x7e6212",
+      "verifiedContiguousBytes": 48,
+      "decodedBytesSha256": "e3d8be4ca617b92812d4600c70c2c7a5081789333472f12540272b0bf4b230a3"
+    },
+    {
+      "file": "source/task_configured_access_write.asm",
+      "start": "0x7e6c44",
+      "endExclusive": "0x7e6c96",
+      "verifiedContiguousBytes": 82,
+      "decodedBytesSha256": "3840a23027ad25c5f0e5dd19834e9689b66720782f750f08d243fa11236dcbef"
+    },
+    {
+      "file": "source/config_singleton_ctor_dtor.asm",
+      "start": "0x7e6cd4",
+      "endExclusive": "0x7e6da4",
+      "verifiedContiguousBytes": 208,
+      "decodedBytesSha256": "08467e5273388a53bf7fbf1867bf0bb5bd740826cd3e45587ada8ca56329c0cb"
+    },
+    {
+      "file": "source/config_load.asm",
+      "start": "0x7e6da4",
+      "endExclusive": "0x7e7044",
+      "verifiedContiguousBytes": 672,
+      "decodedBytesSha256": "dbda4289b3f55aeb88b89ec08d1bee34367d15f6fc79ed384ff1787fa6450831"
+    },
+    {
+      "file": "source/config_reset_ff.asm",
+      "start": "0x7e70b4",
+      "endExclusive": "0x7e70d8",
+      "verifiedContiguousBytes": 36,
+      "decodedBytesSha256": "ecfce93ab2759e3cc24deb749ec21d5ac46d4ff28e2bdcf75388a4902fe7f121"
+    },
+    {
+      "file": "source/config_access_getters.asm",
+      "start": "0x7ed03c",
+      "endExclusive": "0x7ed086",
+      "verifiedContiguousBytes": 74,
+      "decodedBytesSha256": "cf6592bb620c52ea02b13caa661628e91ff991f422dd9b2b89ca47330eb479d2"
+    },
+    {
+      "file": "source/player_ctor_entry.asm",
+      "start": "0x4d9010",
+      "endExclusive": "0x4d903d",
+      "verifiedContiguousBytes": 45,
+      "decodedBytesSha256": "5cd0a6758db9e20f58154cde198c1f3ec2bd9ae6760c5680d4e6d032ab06fa40"
+    },
+    {
+      "file": "source/player_task_construct_call.asm",
+      "start": "0x4d9217",
+      "endExclusive": "0x4d923b",
+      "verifiedContiguousBytes": 36,
+      "decodedBytesSha256": "bb761d7d11b930d9b305013ed4e3d95f0883b5ca542dec8baea9d67ffaa58e7b"
+    },
+    {
+      "file": "source/player_task_owner_bind.asm",
+      "start": "0x4d950a",
+      "endExclusive": "0x4d9519",
+      "verifiedContiguousBytes": 15,
+      "decodedBytesSha256": "107084b9e18888e8d28ec3b61f3e8a3f2f9112574e0337577a7b8dcefd29182b"
+    },
+    {
+      "file": "source/config_load_callsite.asm",
+      "start": "0x4b0d3b",
+      "endExclusive": "0x4b0d48",
+      "verifiedContiguousBytes": 13,
+      "decodedBytesSha256": "25d25d4442105e597ab69b2742aae993faded0c984432683bff9c9fd140e3719"
+    },
+    {
+      "file": "source/config_clear_callsite.asm",
+      "start": "0x4b122e",
+      "endExclusive": "0x4b123b",
+      "verifiedContiguousBytes": 13,
+      "decodedBytesSha256": "cac8ddfc17b199d6909815951db6116fd3658f0cc2b16e023c8ac4965759df05"
+    },
+    {
+      "file": "source/persisted_task_input_boundary.asm",
+      "start": "0x522654",
+      "endExclusive": "0x522a02",
+      "verifiedContiguousBytes": 942,
+      "decodedBytesSha256": "a4c2da4280631c0b0a8fcc499d8288df03f31e602a1f82472d67bf275662a203"
+    },
+    {
+      "file": "source/persisted_task_caller_fragment.asm",
+      "start": "0x51f0e0",
+      "endExclusive": "0x51f105",
+      "verifiedContiguousBytes": 37,
+      "decodedBytesSha256": "377aca7c09d2ce78d940ebc141a1083033d0cd140aca39ce6073466e9a7ce829"
+    },
+    {
+      "file": "source/table_smartptr.asm",
+      "start": "0x4baace",
+      "endExclusive": "0x4bab58",
+      "verifiedContiguousBytes": 138,
+      "decodedBytesSha256": "e97527f93fe9b3fa93c75dcf6394540bb07e28b4613ebdf3f2358d50729f88f2"
+    },
+    {
+      "file": "source/table_smartptr_release.asm",
+      "start": "0x4bba54",
+      "endExclusive": "0x4bba96",
+      "verifiedContiguousBytes": 66,
+      "decodedBytesSha256": "6a5535055cc8e66d9ae1943778f0cab8822694ff0fef3f28726a0b7e40843bcd"
+    },
+    {
+      "file": "source/table_open_factory.asm",
+      "start": "0xf5a0d4",
+      "endExclusive": "0xf5a22f",
+      "verifiedContiguousBytes": 347,
+      "decodedBytesSha256": "6c2ca17fd1352e3aa9b8375716e9eb9b31cd81bc103342779b250e7b3471a388"
+    },
+    {
+      "file": "source/table_factory_select.asm",
+      "start": "0xf5a37e",
+      "endExclusive": "0xf5a394",
+      "verifiedContiguousBytes": 22,
+      "decodedBytesSha256": "4185dd832edb33df60bda25bf8730bfd180c7d9a31c13c80b4e9585e2fdee3f5"
+    },
+    {
+      "file": "source/table_height.asm",
+      "start": "0xf5a89a",
+      "endExclusive": "0xf5a8ac",
+      "verifiedContiguousBytes": 18,
+      "decodedBytesSha256": "ffe14a056cae0bd1a2828bc9b91b233d991a1208f6c50cf069b82b9cabe04383"
+    },
+    {
+      "file": "source/table_named_integer.asm",
+      "start": "0xf5ae5c",
+      "endExclusive": "0xf5af1a",
+      "verifiedContiguousBytes": 190,
+      "decodedBytesSha256": "8324c5ffc67678fd92642752f3f5c354de9697118063cc6cb4162a7f9acc46d0"
+    },
+    {
+      "file": "source/table_cell_string.asm",
+      "start": "0xf5b6f0",
+      "endExclusive": "0xf5b7f4",
+      "verifiedContiguousBytes": 260,
+      "decodedBytesSha256": "ad2150d62d2c37f7258e062dcc6b79711e891dddcc07a7dc55fe2b00db8ebf5b"
+    },
+    {
+      "file": "source/table_find_column.asm",
+      "start": "0xf5b918",
+      "endExclusive": "0xf5b9ac",
+      "verifiedContiguousBytes": 148,
+      "decodedBytesSha256": "b1a55545e7622a1d972d9ebd5c7df61c7a0eb5f01603008809b77a0c31f16d3b"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-task-setter-study/REPORT.md",
+      "sha256": "55c5c1da83bf3800c152727b6efaf7726d151b1e1cfdcc5ec343177a00933762"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-task-setter-study/PINS.json",
+      "sha256": "3479536054dbc6b979e408fde720d47ce6fdda3f97c985d2d10319cbef1fa136"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-task-setter-precision-addendum/ADDENDUM.md",
+      "sha256": "c00f54bdea7384a4dc43760cf77cff426407ac40c66c4f686706a2c52fbac0e8"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-prechecker-prefix-study/REPORT.md",
+      "sha256": "b0132f70b1c3acba2be1655cbe44169e3334a5222d3c3b94c2e42b6b34cc1e01"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-task-setter-candidate/source/server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+      "sha256": "9bd7e93405d6007ad5db098b73c89e3a6ffdd1431c711b3f557c9fe7a6b273a4"
+    }
+  ],
+  "files": [
+    {
+      "path": "ASM_RANGES.json",
+      "sha256": "f0972288a01743517a81a8046e5e3204be662937d764e54edb7d3522569d513e",
+      "bytes": 5307
+    },
+    {
+      "path": "MAIN_REUSE.json",
+      "sha256": "eef8a2577cbddcc05cf9f913a106e5423bc398dbf1adce6478e62d5ef1bc5c2b",
+      "bytes": 2820
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "9887a6bef7a9f9d93fbc1c84910398140e8f541b593df113d47bfe53feebd542",
+      "bytes": 16036
+    },
+    {
+      "path": "TABLE_SEARCH.json",
+      "sha256": "d2419cb75b1b343e29151f7f416b1975b65c85c33b47ea6dad9f03138d3f2704",
+      "bytes": 12625
+    },
+    {
+      "path": "extract_static.py",
+      "sha256": "6e62d8b2798036f493625d4ec8446b254f46e61d090457d66bea773ae2f00904",
+      "bytes": 2645
+    },
+    {
+      "path": "main/Configuration/KTabFile.cs",
+      "sha256": "78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2",
+      "bytes": 8028
+    },
+    {
+      "path": "main/GS_MODULES.json",
+      "sha256": "4f0e4af29476d486b22c27d0b67817714070021866b4005e6960113d3dcd1001",
+      "bytes": 13605
+    },
+    {
+      "path": "main/PlayerChild3a8/Recovered_PlayerChild3a8.cs",
+      "sha256": "d137ec3f5e9e1e1c1a1458d974ce54a654dfd336d331481f72a7d72be8498c16",
+      "bytes": 14946
+    },
+    {
+      "path": "main/PlayerCohort6838/Player6838Facts.cs",
+      "sha256": "15b4c3e8805dfdc00008c20115571a41b758f229e12eac7b3ad283613c12fc02",
+      "bytes": 907
+    },
+    {
+      "path": "main/PlayerCohort6838/Recovered_Player6838Members.cs",
+      "sha256": "db199b99bfe46bc9da9c7259adc2134ee3ac5c00ab1e8a729f3dfb95ac161d0d",
+      "bytes": 13758
+    },
+    {
+      "path": "main/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs",
+      "sha256": "b173b72a59f38b8039013757a752f1bd19a1a27d5f0be142290ce0f51f118dee",
+      "bytes": 23510
+    },
+    {
+      "path": "main/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs",
+      "sha256": "da9702552bbc2bb76764f6063cea5662449138c21fc0a3185f587ac8f4c93f0a",
+      "bytes": 2766
+    },
+    {
+      "path": "source/config_access_getters.asm",
+      "sha256": "9041ea7834d65c8ed80d8b1fc11f3f4b8e3dcb40c6aa6bea2d880aa5e37a6254",
+      "bytes": 1702
+    },
+    {
+      "path": "source/config_clear_callsite.asm",
+      "sha256": "f8a8cebc78952c0b7e5e66308b1f11ca444d02fee77ed215fd84fdfe18360166",
+      "bytes": 409
+    },
+    {
+      "path": "source/config_load.asm",
+      "sha256": "d8b482893eabbd132d8cdff0b68c0080b355f59100b68dd9b1bc16f846777033",
+      "bytes": 10836
+    },
+    {
+      "path": "source/config_load_callsite.asm",
+      "sha256": "9d6507b51f915367cf43bf45faa98768cfd4d429b535572279524314000edba0",
+      "bytes": 407
+    },
+    {
+      "path": "source/config_reset_ff.asm",
+      "sha256": "42720459f68f675f58cdf85574d787ddf212bee49a629dea04e8d0d622359251",
+      "bytes": 741
+    },
+    {
+      "path": "source/config_singleton_ctor_dtor.asm",
+      "sha256": "c30f9caa8e160c093c5ba3d34e501b9861e357744bc73c16ee6f8cbe3ed8a151",
+      "bytes": 3986
+    },
+    {
+      "path": "source/config_strings.txt",
+      "sha256": "efbb5340afd56ff16271a945702d104628de618846ced18a083d663efa5b83c7",
+      "bytes": 514
+    },
+    {
+      "path": "source/persisted_task_caller_fragment.asm",
+      "sha256": "e06ec1635dbf71ad7ead7ad70d654b41f783d0a62b0ef8283335529ab0dcd623",
+      "bytes": 871
+    },
+    {
+      "path": "source/persisted_task_input_boundary.asm",
+      "sha256": "ee7b78da16b690f173e255a1fc73f96f64747dc4009b1255d4bb7a6b72e055b1",
+      "bytes": 14137
+    },
+    {
+      "path": "source/player_ctor_entry.asm",
+      "sha256": "1571f5ffd8e5b373d56ddd8d66c71e05599435d5991f065d299a60e170310481",
+      "bytes": 1001
+    },
+    {
+      "path": "source/player_task_construct_call.asm",
+      "sha256": "530efc40b5003c907a2df63f8521f6c2f602d53e6c92bcf6a7188eefd2364ece",
+      "bytes": 697
+    },
+    {
+      "path": "source/player_task_owner_bind.asm",
+      "sha256": "a152bad98e80892cc9ce054bbceb75500b854eb14fb78c51ea0cc3b98c4cfa19",
+      "bytes": 388
+    },
+    {
+      "path": "source/program-headers.txt",
+      "sha256": "9df8c211bcbcf09f063ac5a4a07dd2c337882822e42616ec68c4e2fe4aa24208",
+      "bytes": 1718
+    },
+    {
+      "path": "source/relevant-symbols.txt",
+      "sha256": "c1a789ef3dd76d0055b8c7af3fe3545ae9364d0d874fa9f0dbc95f0b535d3cbe",
+      "bytes": 679
+    },
+    {
+      "path": "source/tab_vtable.txt",
+      "sha256": "60c4c10d48dddf30e3dd1f3a9563c18f0efd6c13abba5850ee5297d14be0a78f",
+      "bytes": 582
+    },
+    {
+      "path": "source/table_cell_string.asm",
+      "sha256": "40683412ace94ad305e696399b829b5d7c89c6f3630cb2330d046680f228a0e8",
+      "bytes": 5494
+    },
+    {
+      "path": "source/table_factory_select.asm",
+      "sha256": "6fbc257314dada2a905df378d424d8ee949e2b5cc498cedf1e79c478b5dcbb09",
+      "bytes": 742
+    },
+    {
+      "path": "source/table_find_column.asm",
+      "sha256": "c89dc4b8638760a00443c2e4ff17f3fff216611b31e617a531fb606671704833",
+      "bytes": 2689
+    },
+    {
+      "path": "source/table_height.asm",
+      "sha256": "491eebddf887f7184c7b0ca251b32542bcc0df1b6f64b29b01dd22a2c7f4a937",
+      "bytes": 627
+    },
+    {
+      "path": "source/table_named_integer.asm",
+      "sha256": "5317302e64915f096eaed5055abc2a8fdec91a38cc21741bdec48c635e2747a6",
+      "bytes": 3951
+    },
+    {
+      "path": "source/table_open_factory.asm",
+      "sha256": "9ff4a46e9ae33e8680bc70f5484a96a076a55c97cc980fa95a94e2a21bd3acfe",
+      "bytes": 6881
+    },
+    {
+      "path": "source/table_smartptr.asm",
+      "sha256": "f40659bb202925f485120286b0579669f9c7c32c2647dcc48d1f1fd6e7f1baa4",
+      "bytes": 2800
+    },
+    {
+      "path": "source/table_smartptr_release.asm",
+      "sha256": "29f0d8d921fad2af055f5d5c944ebd13e6dd5d934036d955db57b53491c79c24",
+      "bytes": 1346
+    },
+    {
+      "path": "source/task_configured_access_write.asm",
+      "sha256": "8b8d7c2366814321e9d39459217b1ad1a49f72499a9eb614a0f4dd1cda8e7592",
+      "bytes": 1813
+    },
+    {
+      "path": "source/task_construct_reset.asm",
+      "sha256": "c99209b599f7f8ca9972c2cdc4efb5fe193bbfa1453ef34acd97b26718efce88",
+      "bytes": 3377
+    },
+    {
+      "path": "source/task_get.asm",
+      "sha256": "07e7da28094417cd1f473167feef013cbc4993737b9c0c2427f226d38d9a3099",
+      "bytes": 1195
+    }
+  ]
+}
