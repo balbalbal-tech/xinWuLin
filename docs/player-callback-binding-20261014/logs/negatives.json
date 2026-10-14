@@ -1,0 +1,20 @@
+[
+  {
+    "mutation": "constructor-order",
+    "exit": 134,
+    "expected": "constructor timer-before-owner order",
+    "mutated_sha256": "54ff89cb81b99e103a893e1e9037c7eba48985901a0d755b91a8d5715a2dd890"
+  },
+  {
+    "mutation": "bind-clock-before-owner",
+    "exit": 134,
+    "expected": "bind owner first then fresh frame",
+    "mutated_sha256": "6a1d45db54000d32f10c985cf2057f37883ba1e9300d9cdc735f6c8d5a6e53cc"
+  },
+  {
+    "mutation": "skip-range-check",
+    "exit": 134,
+    "expected": "partial projected Player range overlap rejected",
+    "mutated_sha256": "86af7eb05e0dffd57f88c97df14e620ba391869e76ff1fc10e0642732feb79b2"
+  }
+]
