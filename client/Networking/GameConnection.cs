@@ -86,20 +86,18 @@ public sealed class GameConnection : IDisposable
         TcpClient? client;CancellationTokenSource? cancel;int generation;
         lock(_lifecycleGate){client=_client;cancel=_cancel;generation=_generation;}
         if(client is null || cancel is null || cancel.IsCancellationRequested)return;
+        bool writerHeld=false;
         try
         {
-            await _sendLock.WaitAsync(cancel.Token);
-            try
-            {
-                if(generation!=_generation||cancel.IsCancellationRequested)return;
-                object? outgoing=value;if(value is Versioned v && string.IsNullOrEmpty(v.RequestId))outgoing=v with{RequestId=Guid.NewGuid().ToString("N")};
-                await FrameCodec.WriteJsonAsync(client.GetStream(),opcode,outgoing,cancel.Token);
-                MarkSent(generation);
-            }
-            finally {_sendLock.Release();}
+            await _sendLock.WaitAsync(cancel.Token);writerHeld=true;
+            if(generation!=_generation||cancel.IsCancellationRequested)return;
+            object? outgoing=value;if(value is Versioned v && string.IsNullOrEmpty(v.RequestId))outgoing=v with{RequestId=Guid.NewGuid().ToString("N")};
+            await FrameCodec.WriteJsonAsync(client.GetStream(),opcode,outgoing,cancel.Token);
+            MarkSent(generation);
         }
         catch(Exception e) when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
         {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"send_io_error","发送失败，连接已关闭");}
+        finally {if(writerHeld)_sendLock.Release();}
     }
     // Source-shaped binary payload; same connection generation, cancellation and
     // serialized writer as JSON. Profile/phase admission belongs to the owning
@@ -115,19 +113,27 @@ public sealed class GameConnection : IDisposable
     }
     private async Task SendPacketCoreAsync(TcpClient client,CancellationTokenSource cancel,int generation,byte[] frame,CancellationToken scopeCancellation)
     {
+        bool writerHeld=false,writeStarted=false;
         try
         {
             using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel.Token, scopeCancellation);
-            await _sendLock.WaitAsync(linked.Token);
-            try
-            {
-                if(generation!=_generation||cancel.IsCancellationRequested||scopeCancellation.IsCancellationRequested)return;
-                await client.GetStream().WriteAsync(frame,cancel.Token);MarkSent(generation);
-            }
-            finally{_sendLock.Release();}
+            await _sendLock.WaitAsync(linked.Token);writerHeld=true;
+            if(generation!=_generation||cancel.IsCancellationRequested||scopeCancellation.IsCancellationRequested)return;
+            writeStarted=true;
+            await client.GetStream().WriteAsync(frame,cancel.Token);MarkSent(generation);
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
-        {if(!cancel.IsCancellationRequested && !scopeCancellation.IsCancellationRequested)CloseGeneration(generation,"binary_send_io_error","二进制发送失败，连接已关闭");}
+        {
+            // Scope cancellation is harmless only while waiting for the writer.
+            // Started frames use connection cancellation alone, so later map
+            // retirement cannot excuse a partial-frame failure. Close while
+            // holding the shared writer: no queued JSON/binary/path frame may
+            // start on this stream between failure and connection retirement.
+            if(!cancel.IsCancellationRequested &&
+                (writeStarted || e is not OperationCanceledException || !scopeCancellation.IsCancellationRequested))
+                CloseGeneration(generation,"binary_send_io_error","二进制发送失败，连接已关闭");
+        }
+        finally {if(writerHeld)_sendLock.Release();}
     }
     private readonly object _pathOrder=new();
     private Task _pathTail=Task.CompletedTask;
@@ -146,21 +152,19 @@ public sealed class GameConnection : IDisposable
     {
         await prior;
         if(generation!=_generation||cancel.IsCancellationRequested)return;
+        bool writerHeld=false;
         try
         {
-            await _sendLock.WaitAsync(cancel.Token);
-            try
+            await _sendLock.WaitAsync(cancel.Token);writerHeld=true;
+            if(generation==_generation&&!cancel.IsCancellationRequested)
             {
-                if(generation==_generation&&!cancel.IsCancellationRequested)
-                {
-                    await FrameCodec.WriteAsync(client.GetStream(),packet.Opcode,packet.Payload,cancel.Token);
-                    MarkSent(generation);
-                }
+                await FrameCodec.WriteAsync(client.GetStream(),packet.Opcode,packet.Payload,cancel.Token);
+                MarkSent(generation);
             }
-            finally{_sendLock.Release();}
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
         {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"path_send_io_error","路径发送失败，连接已关闭");}
+        finally {if(writerHeld)_sendLock.Release();}
     }
     private void MarkSent(int generation)
     { lock(_lifecycleGate)if(generation==_generation)Interlocked.Exchange(ref _lastSentMs,Environment.TickCount64); }
