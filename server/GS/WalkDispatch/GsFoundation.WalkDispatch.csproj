@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/walk-dispatch/obj/module/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/walk-dispatch/bin/module/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GsActorCommandsProject Condition="'$(GsActorCommandsProject)' == ''">$(MSBuildThisFileDirectory)../ActorCommands/GsFoundation.ActorCommands.csproj</GsActorCommandsProject>
+    <GsMobileRegionSamplingProject Condition="'$(GsMobileRegionSamplingProject)' == ''">$(MSBuildThisFileDirectory)../MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj</GsMobileRegionSamplingProject>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="*.cs" /><ProjectReference Include="$(GsActorCommandsProject)" /><ProjectReference Include="$(GsMobileRegionSamplingProject)" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

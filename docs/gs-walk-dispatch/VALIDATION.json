@@ -1,0 +1,60 @@
+{
+  "sdk": "official .NET 8.0.425, clear feeds, serial, no servers",
+  "build_debug": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "independent_tests": {
+    "debug_assertions": 225,
+    "release_assertions": 225,
+    "kind": "synthetic source-semantic, not real walking/live GS"
+  },
+  "source_file_hashes_verified": {
+    "server/GS/ActorCommands/Recovered_RawNpcCommand.cs": "4a448275182cd6f0bc3d0301ef7b6c42cc60fcbfea3de58cc7373b5b5e90c2ae",
+    "server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs": "9cdd387c66d5f310e89ddb2ab690eaa1f9e61f1a759d50967194a0be4883699a",
+    "server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs": "2cab9a5a7423e25b24ec7e6730a4cdad191599bce6c6da399e73ec294b41f3ae",
+    "server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs": "ff3e86e18526654b521ff443a79bacb83668c91542b9d1503ed38c1e3ffc0f9d",
+    "server/GS/Lifecycle/Lifecycle.cs": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5",
+    "server/GS/Lifecycle/Entities.cs": "9ddf67ac72a67ebb98cef779348d41d2a0214d1d34e691fe0ad4891fae578d6a"
+  },
+  "static_evidence": "See evidence.log; independent verifier with full pinned ELF",
+  "initial_test_compile_error": "CS8752 test-only target-typed new/params; corrected by test author before both passing runs",
+  "unexecuted": [
+    "original GS",
+    "emulation",
+    "Godot",
+    "live socket/mobile controller",
+    "actual action step"
+  ],
+  "neutral_layout_validation": {
+    "root": "neutral-validation-root",
+    "production_project": "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj",
+    "test_project": "tests/GsWalkDispatch/GsWalkDispatch.csproj",
+    "project_path_overrides": false,
+    "debug_assertions": 225,
+    "release_assertions": 225,
+    "feeds": "tests/GsWalkDispatch/NuGet.Config (clear)",
+    "unchanged_dependencies": [
+      "ActorCommands",
+      "MobileRegionSampling",
+      "Lifecycle"
+    ],
+    "logs": [
+      "neutral-restore.log",
+      "neutral-debug.log",
+      "neutral-release.log"
+    ]
+  },
+  "actualNeutralLogs": [
+    {
+      "name": "neutral-debug.log",
+      "sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "assertions": 225
+    },
+    {
+      "name": "neutral-release.log",
+      "sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "assertions": 225
+    }
+  ]
+}
