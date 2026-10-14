@@ -1,0 +1,167 @@
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
+using Packet = Jianxia2.MobileWorldProtocol.Packet;
+
+namespace Jianxia2.Client.Networking.MobileBootstrap;
+
+/// <summary>Opaque, local-only callback ownership. Never serialized into stock 47/49.</summary>
+public sealed class MobilePathOperation
+{
+    internal MobilePathOperation() { }
+}
+
+public sealed record MobileRepeatedMotion(Vector3f Position, Vector3f Direction, bool Moving);
+
+/// <summary>
+/// An immutable snapshot of an ordered writer action. FlushProof is a barrier before each
+/// movement packet, not a newly invented wire packet. The writer must implement that barrier
+/// if proof54 is enabled. No operation tag exists here: a legally queued49 survives replacement.
+/// </summary>
+public sealed class MobilePathWriterAction
+{
+    private readonly Packet? _packet;
+    public bool FlushProof => _packet is null;
+    public Packet? Packet => _packet is null ? null : new(_packet.Opcode, (byte[])_packet.Payload.Clone());
+    internal MobilePathWriterAction(Packet? packet) { _packet = packet; }
+}
+
+/// <summary>
+/// NEW bounded repeated-clear-segment predictor, not server authority and not connected to UI.
+/// ALL access belongs to the constructing thread (normally Godot's main thread). Marshal input,
+/// frame callbacks and lifecycle events there; do not await or call user callbacks within a
+/// transition. Drain on that same thread and append the ENTIRE batch to one scope's ordered
+/// writer synchronously, before yielding or handling another event. The writer must not filter
+/// queued actions by the latest operation. Retire also requires retiring that external writer.
+/// </summary>
+public sealed class MobileRepeatedPathState
+{
+    private readonly int _thread = Environment.CurrentManagedThreadId;
+    private readonly Queue<MobilePathWriterAction> _outbox = new();
+    private const int MaximumPendingActions = 256; // NEW local backpressure, not GS capacity5.
+    private readonly ObjGuid _hero;
+    private NavigationMesh? _navigation;
+    private MobileSpeedSettings? _settings;
+    private MobilePathOperation? _active;
+    private Vector3f _target, _direction;
+    private double _x, _z, _time;
+    private bool _ready, _retired, _hasStarted;
+
+    public MobileRepeatedPathState(ObjGuid hero, Vector3f position, Vector3f direction)
+    {
+        if (hero.TypeId != 11 || !Domain(position) || !Direction(direction))
+            throw new InvalidDataException("repeated_motion_initial");
+        _hero = hero; _x = position.X; _z = position.Z; _direction = direction;
+    }
+    public ObjGuid HeroGuid { get { AssertThread(); return _hero; } }
+    public MobilePathOperation? ActiveOperation { get { AssertThread(); return _active; } }
+    public MobileRepeatedMotion Motion { get { AssertThread(); return new(Position, _direction, _active is not null); } }
+    public bool CanClick { get { AssertThread(); return !_retired && _ready && _navigation is not null; } }
+    public bool IsRetired { get { AssertThread(); return _retired; } }
+    private Vector3f Position => new((float)_x, 0, (float)_z);
+
+    public void SetNavigation(NavigationMesh navigation)
+    {
+        AssertThread();
+        if (_retired || _hasStarted || navigation is null || !navigation.IsNative || !navigation.Contains((float)_x, (float)_z))
+            throw new InvalidOperationException("repeated_navigation_state");
+        _navigation = navigation;
+    }
+
+    /// <summary>Queues57 after installation. Readiness is explicitly acknowledged by the future facade.</summary>
+    public void Install(MobileSpeedSettings settings)
+    {
+        AssertThread();
+        if (_retired || _settings is not null || settings is null || settings.Speed != 4f)
+            throw new InvalidDataException("repeated_speed_policy");
+        var packet = MobileWorldCodec.EncodeSpeedAcknowledgment(new(settings.SpeedEpoch, settings.AckKey));
+        EnsureRoom(1); _settings = settings; _outbox.Enqueue(new(packet));
+    }
+    public void AcknowledgmentQueued()
+    {
+        AssertThread();
+        if (_retired || _settings is null || _ready || _outbox.Count != 0)
+            throw new InvalidOperationException("repeated_speed_ack_state");
+        _ready = true; // caller has synchronously appended drained57 to this scope's writer
+    }
+
+    /// <summary>Direct AutoWay-style replace: capture current P/D, append47, replace ownership, no49(A).</summary>
+    public MobilePathOperation? TryWalk(Vector3f target)
+    {
+        AssertThread();
+        if (!CanClick || !Domain(target)) return null;
+        double dx = target.X - _x, dz = target.Z - _z, distance = Math.Sqrt(dx * dx + dz * dz);
+        var origin = Position;
+        if (distance > 256 || !_navigation!.ContainsSegment(new(origin.X, 0, origin.Z), new(target.X, 0, target.Z))) return null;
+        // Zero length is a complete transaction:47 then49 at the same P/D, before the next click.
+        EnsureRoom(distance == 0 ? 4 : 2);
+        var start = MobileWorldCodec.EncodeWalkRequest(new(_settings!.SpeedEpoch, origin, _direction, target, 0, 0, new[] { target }));
+        var zeroStop = distance == 0 ? EncodeStop() : null;
+        var operation = new MobilePathOperation();
+        AppendMovement(start);
+        _active = operation; _target = target; _time = 0; _hasStarted = true;
+        if (distance > 0) _direction = new((float)(dx / distance), 0, (float)(dz / distance));
+        else { AppendMovement(zeroStop!); ClearActive(); }
+        return operation;
+    }
+
+    /// <summary>Explicit stop snapshots current prediction synchronously; no owner terminal ACK wait.</summary>
+    public bool RequestStop()
+    {
+        AssertThread();
+        if (_retired || _active is null) return false;
+        Finish(); return true;
+    }
+
+    /// <summary>
+    /// Optional deferred completion entry: obsolete callbacks are harmless. Only an operation
+    /// already at its target can complete; completion does not teleport to a caller-reported P.
+    /// Advance normally completes synchronously, so its later duplicate callback is a no-op.
+    /// </summary>
+    public bool TryComplete(MobilePathOperation operation)
+    {
+        AssertThread();
+        if (_retired || _active is null || !ReferenceEquals(operation, _active) || _x != _target.X || _z != _target.Z) return false;
+        Finish(); return true;
+    }
+
+    /// <summary>NEW metric model: speed4, 18Hz, immediate direction, exact endpoint; not GS near16/turning.</summary>
+    public void Advance(MobilePathOperation operation, double seconds)
+    {
+        AssertThread();
+        if (_retired || _active is null || !ReferenceEquals(operation, _active) || !double.IsFinite(seconds) || seconds < 0) return;
+        EnsureRoom(2); // fail before changing P/D if an eventual completion cannot be queued
+        _time += Math.Min(seconds, 1); int steps = (int)Math.Floor(_time * 18); _time -= steps / 18d;
+        for (int i = 0; i < steps && _active is not null; i++)
+        {
+            double dx = _target.X - _x, dz = _target.Z - _z, distance = Math.Sqrt(dx * dx + dz * dz), budget = _settings!.Speed / 18d;
+            if (distance <= budget) { _x = _target.X; _z = _target.Z; Finish(); }
+            else { _x += dx / distance * budget; _z += dz / distance * budget; }
+        }
+    }
+
+    /// <summary>Transfer FIFO ownership once. Writer delay must not re-order or discard old legal49.</summary>
+    public IReadOnlyList<MobilePathWriterAction> DrainActions()
+    {
+        AssertThread(); var batch = Array.AsReadOnly(_outbox.ToArray()); _outbox.Clear(); return batch;
+    }
+    public void Retire()
+    {
+        AssertThread(); _retired = true; _ready = false; ClearActive(); _navigation = null;
+        _settings = null; _outbox.Clear(); // old scope's untransferred packets must never reach new selection
+    }
+    private void Finish()
+    {
+        EnsureRoom(2); var stop = EncodeStop();
+        AppendMovement(stop); // irrevocably ordered before any later47 in this live scope
+        ClearActive(); // First/Move/Last-equivalent completion is atomic; no external callback gap
+    }
+    private Packet EncodeStop() => MobileWorldCodec.EncodeStopRequest(new(_settings!.SpeedEpoch, Position, _direction, false));
+    private void ClearActive() { _active = null; _target = default; _time = 0; }
+    private void AppendMovement(Packet packet) { _outbox.Enqueue(new(null)); _outbox.Enqueue(new(packet)); }
+    private void EnsureRoom(int count)
+    { if (_outbox.Count > MaximumPendingActions - count) throw new InvalidOperationException("repeated_writer_backpressure"); }
+    private void AssertThread()
+    { if (Environment.CurrentManagedThreadId != _thread) throw new InvalidOperationException("repeated_wrong_thread"); }
+    private static bool Domain(Vector3f p) => float.IsFinite(p.X) && float.IsFinite(p.Z) && p.Y == 0 && p.X >= 0 && p.Z >= 0 && p.X <= 100000 && p.Z <= 100000;
+    private static bool Direction(Vector3f p) => float.IsFinite(p.X) && float.IsFinite(p.Z) && p.Y == 0 && Math.Abs(p.X) <= 1.001 && Math.Abs(p.Z) <= 1.001;
+}
