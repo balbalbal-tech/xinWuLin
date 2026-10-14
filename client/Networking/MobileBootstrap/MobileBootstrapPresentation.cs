@@ -48,6 +48,14 @@ public sealed record MobileBootstrapSnapshot
         Map = map; Entered = entered; Hero = hero;
         Npcs = new ReadOnlyDictionary<ObjGuid, MobileNpcPresentation>(new Dictionary<ObjGuid, MobileNpcPresentation>(npcs));
     }
+    // Each admitted 82 creates a fresh immutable projection instance. Reference
+    // identity preserves an 83 -> 82 replacement even when Pump coalesces both
+    // into one published snapshot, including byte-identical replacements.
+    // This is a local creation identity, never a fabricated wire generation.
+    public bool ContainsCreation(ObjGuid guid, object projection) => Entered &&
+        (Hero is { } hero && hero.Guid == guid && ReferenceEquals(hero, projection) ||
+         Npcs.TryGetValue(guid, out var npc) && ReferenceEquals(npc, projection));
+
     public static MobileBootstrapSnapshot Empty { get; } = new(null, false, null,
         new Dictionary<ObjGuid, MobileNpcPresentation>());
 }

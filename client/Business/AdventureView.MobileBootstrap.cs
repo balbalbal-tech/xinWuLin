@@ -19,6 +19,7 @@ internal partial class AdventureView
     private MobileBootstrapSnapshot? _mobileSnapshot;
     private MobileBootstrapViewBinding? _mobileBinding;
     private readonly Dictionary<ObjGuid, ActorView> _mobileActors = [];
+    private readonly Dictionary<ObjGuid, object> _mobileActorCreations = [];
     private readonly Dictionary<ObjGuid, MobileActorLoad> _mobileActorLoads = [];
     private sealed record MobileActorLoad(CancellationTokenSource Cancellation, object Projection);
 
@@ -128,11 +129,11 @@ internal partial class AdventureView
             if (snapshot.Hero is { } hero) live.Add(hero.Guid);
             foreach (var npc in snapshot.Npcs.Values) live.Add(npc.Guid);
         }
-        foreach (var guid in _mobileActorLoads.Keys.Where(guid => !live.Contains(guid)).ToArray())
+        foreach (var guid in _mobileActorLoads.Keys.Where(guid => !live.Contains(guid) || !snapshot.ContainsCreation(guid, _mobileActorLoads[guid].Projection)).ToArray())
         { var old = _mobileActorLoads[guid]; _mobileActorLoads.Remove(guid); old.Cancellation.Cancel(); }
-        foreach (var guid in _mobileActors.Keys.Where(guid => !live.Contains(guid)).ToArray())
+        foreach (var guid in _mobileActors.Keys.Where(guid => !live.Contains(guid) || !_mobileActorCreations.TryGetValue(guid, out var creation) || !snapshot.ContainsCreation(guid, creation)).ToArray())
         {
-            var actor = _mobileActors[guid]; _mobileActors.Remove(guid);
+            var actor = _mobileActors[guid]; _mobileActors.Remove(guid); _mobileActorCreations.Remove(guid);
             if (ReferenceEquals(actor, _player)) _player = null;
             ReleaseScene(actor);
         }
@@ -153,8 +154,8 @@ internal partial class AdventureView
     private bool MobileActorCurrent(MobileBootstrapViewBinding binding, ObjGuid guid, MobileActorLoad pending) =>
         MobileCurrent(binding) && GeometryReady && _mobileActorLoads.TryGetValue(guid, out var current) &&
         ReferenceEquals(current, pending) && _mobileSnapshot is { Entered: true } snapshot &&
-        (pending.Projection is MobileHeroPresentation hero ? snapshot.Hero == hero && guid == binding.HeroGuid :
-         pending.Projection is MobileNpcPresentation npc && snapshot.Npcs.TryGetValue(guid, out var live) && live == npc);
+        (pending.Projection is not MobileHeroPresentation || guid == binding.HeroGuid) &&
+        snapshot.ContainsCreation(guid, pending.Projection);
 
     private async Task LoadMobileActor(MobileBootstrapViewBinding binding, ObjGuid guid, MobileActorLoad pending, string project)
     {
@@ -191,13 +192,19 @@ internal partial class AdventureView
             if (!IsInsideTree()) return;
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             stop.ThrowIfCancellationRequested(); if (!MobileActorCurrent(binding, guid, pending)) return;
-            _mobileActors.Add(guid, candidate); candidate.Visible = true;
+            _mobileActors.Add(guid, candidate); _mobileActorCreations.Add(guid, pending.Projection); candidate.Visible = true;
             if (hero) _player = candidate;
             candidate = null;
             ProcessMobileCamera();
         }
         catch (OperationCanceledException) { }
-        catch (Exception error) { FailMobilePresentation(binding, "mobile_actor_failed", error); }
+        catch (Exception error)
+        {
+            // An obsolete asset task may fail without observing cancellation.
+            // Only the still-current creation may fail this map presentation.
+            if (MobileActorCurrent(binding, guid, pending))
+                FailMobilePresentation(binding, "mobile_actor_failed", error);
+        }
         finally
         {
             if (candidate is not null) ReleaseScene(candidate);
@@ -254,7 +261,7 @@ internal partial class AdventureView
     {
         _mobileGeometryReady = false;
         foreach (var pending in _mobileActorLoads.Values) pending.Cancellation.Cancel();
-        _mobileActorLoads.Clear(); _mobileActors.Clear();
+        _mobileActorLoads.Clear(); _mobileActors.Clear(); _mobileActorCreations.Clear();
     }
     private void RetireMobileBootstrapBinding()
     {

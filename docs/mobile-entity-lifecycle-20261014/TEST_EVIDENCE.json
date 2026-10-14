@@ -1,0 +1,152 @@
+{
+  "sealed_utc": "2026-10-14T14:07:20.397206+00:00",
+  "baseline": "f5106b00",
+  "production_changes": [
+    "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+    "client/Business/AdventureView.MobileBootstrap.cs"
+  ],
+  "SDK": "8.0.425",
+  "GodotSDK": "4.6.3",
+  "results": {
+    "original_view_Debug": "EXPECTED FAIL: sameGUID replacement starts exactly one new actor load",
+    "client_TCP_Debug": "PASS 55",
+    "client_TCP_Release": "PASS 55",
+    "view_boundary_Debug": "PASS 36",
+    "view_boundary_Release": "PASS 36",
+    "pre_review_late_exception_Debug": "EXPECTED FAIL: late old-creation failure before reconciliation cannot fail replacement",
+    "Godot_Debug": "BUILD PASS, 0 warnings, 0 errors",
+    "Godot_ExportRelease": "BUILD PASS, 0 warnings, 0 errors"
+  },
+  "command": {
+    "cwd": "/workspace/scratch/82170c2f696a/entity-lifecycle-candidate",
+    "shell": "bash run-validation.sh; then bash run-late-failure-control.sh",
+    "full_script": {
+      "path": "docs/mobile-entity-lifecycle-20261014/run-validation.sh",
+      "sha256": "cf133372d7eb0ea0787af3e1e87377afb7cf7d726be112b3f13fa84a45fc05f6",
+      "bytes": 2139
+    },
+    "late_failure_script": {
+      "path": "docs/mobile-entity-lifecycle-20261014/run-late-failure-control.sh",
+      "sha256": "36ea137549dddecfd2d362f29d3f6ef46f531402f2a0ad86de7cb8bccd9a6548",
+      "bytes": 1649
+    },
+    "late_failure_baseline": {
+      "path": "docs/mobile-entity-lifecycle-20261014/review-baseline-AdventureView.txt",
+      "sha256": "835602d58b9a82b0e16e3849807b39b1ae31c92fc6c1c2f0ffc5e060768640ed",
+      "bytes": 15696
+    }
+  },
+  "direct_input_manifest": {
+    "path": "docs/mobile-entity-lifecycle-20261014/COMPILE_INPUTS.json",
+    "sha256": "3b8d8d5c611c86a4578bc686e290f40617ee8e0d15fc38002923472e0f8c45df",
+    "bytes": 135015
+  },
+  "output_manifest": {
+    "path": "docs/mobile-entity-lifecycle-20261014/DLL_PINS.json",
+    "sha256": "588735312710ee116229cdb856ccd2ff589f0173dc819761d080988f149c0201",
+    "bytes": 8107
+  },
+  "logs": [
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/Godot-Debug.log",
+      "sha256": "bf479ba923ea38d328cdb0580cfb10d8a552cbe6f89aca8e81afb116a0f309de",
+      "bytes": 734
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/Godot-ExportRelease.log",
+      "sha256": "04d4785a6e3478a60cb25d96e6e205a3fa99469b230147bf2e1aafb12ae54efb",
+      "bytes": 758
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/MobileEntityLifecycle-Debug.log",
+      "sha256": "8b56831fb21b2b1352b8dc06485bdcf66075a06579f89de4acb04ccc0e026cf9",
+      "bytes": 2267
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/MobileEntityLifecycle-Release.log",
+      "sha256": "8b56831fb21b2b1352b8dc06485bdcf66075a06579f89de4acb04ccc0e026cf9",
+      "bytes": 2267
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/MobileEntityViewLifecycle-Debug.log",
+      "sha256": "2e7c3e763489ee34d2bd7bdda7993dc5188b299c15e2e3b689d2f034f70730f8",
+      "bytes": 133
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/MobileEntityViewLifecycle-Release.log",
+      "sha256": "2e7c3e763489ee34d2bd7bdda7993dc5188b299c15e2e3b689d2f034f70730f8",
+      "bytes": 133
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/attempt1-fixture-profile-mismatch.log",
+      "sha256": "f01e9389fde606ed273004c6730373e2792242b5209cf1b8a8760fbf0eaaf3fb",
+      "bytes": 1128
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/attempt1-red-view-Debug.log",
+      "sha256": "19246857c3496d53b798ccf1a201c7dfe4d993ff39d26e9fac4c0bbcdd69471d",
+      "bytes": 946
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/attempt2-fixture-wrong-thread.log",
+      "sha256": "6d7dc9107500a94e721beb9d4f391d9f19c4b9d647356b6d33c5b6600d574e95",
+      "bytes": 1520
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/build-server-shutdown.log",
+      "sha256": "2881c04b9155892ee7347d20ec6d04062cd809122cb6407ac9124f1d28532a64",
+      "bytes": 156
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/green-source-generation.json",
+      "sha256": "9235b28760ab4b1ef81a2c7ebde7326d43307b29fb9be2123fe5ae393a6124c5",
+      "bytes": 527
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/red-exit-code.txt",
+      "sha256": "e726b440cc164001999e718b51780d80314709efe06e7857282377be9111127b",
+      "bytes": 4
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/red-late-failure-Debug.log",
+      "sha256": "4c977c351c2a21e3d3993bce61ce6e822af01f1a18185fb7227b39898bcbe77b",
+      "bytes": 472
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/red-late-failure-exit-code.txt",
+      "sha256": "e726b440cc164001999e718b51780d80314709efe06e7857282377be9111127b",
+      "bytes": 4
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/red-late-failure-source-generation.json",
+      "sha256": "1920db65f0a29f6414c59358c7542d92ac6b72adf378e685d9cc7cd53fe984d5",
+      "bytes": 519
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/red-source-generation.json",
+      "sha256": "91717e3e2075cd2bc83bdf71b6408fb1dcbfbce5c0f8ee24e1846d5908186ce7",
+      "bytes": 561
+    },
+    {
+      "path": "docs/mobile-entity-lifecycle-20261014/logs/red-view-Debug.log",
+      "sha256": "a074e5a0febbb559c3891a4cce4b837785c75e6093ea906e50192af885e75728",
+      "bytes": 455
+    }
+  ],
+  "source_comparison": {
+    "path": "docs/mobile-entity-lifecycle-20261014/SOURCE_MANIFEST.json",
+    "sha256": "afffce266fb20d8577cddf909826d6fbe2367062a36445aececbb2f8af16d999",
+    "bytes": 779
+  },
+  "fixture_corrections": [
+    "First TCP attempt used static bootstrap RuntimeMode for movement profiles and was correctly rejected. Fixture now uses exact expected new-mobile-metric-v1/new-mobile-repeated-v1 modes.",
+    "Second TCP attempt used ordinary async console scheduling and violated repeated state main-thread ownership. Fixture now runs its async operations on an explicit single-thread synchronization context. No production thread guard was weakened."
+  ],
+  "limits": [
+    "Original/green renderer regression compiles verbatim three-method plus actual asset-loader exception-body source slices with engine boundary doubles. It does not execute a rendered Godot scene.",
+    "Whole Godot client compilation separately validates all integration source, but compilation is not live rendering acceptance.",
+    "TCP peer is synthetic; no production Host/Lua/GS or live user session was used.",
+    "No duplicate82 compatibility expansion, wire generation, remote player admission, or movement-enabled Hero reconstruction was added.",
+    "run-validation.sh performs the red run first and expects a specific assertion failure; baseline red is not a build failure."
+  ]
+}

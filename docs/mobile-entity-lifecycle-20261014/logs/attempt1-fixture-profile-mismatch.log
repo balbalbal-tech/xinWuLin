@@ -1,0 +1,9 @@
+Unhandled exception. System.InvalidOperationException: unexpected_fixture_failure:mobile_runtime_profile_mismatch
+   at Fixture.Until(Func`1 condition) in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Fixture.cs:line 47
+   at Fixture.Reply() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Fixture.cs:line 53
+   at Fixture.Authenticate() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Fixture.cs:line 60
+   at Program.<>c__DisplayClass0_0.<<<Main>$>g__Enter|3>d.MoveNext() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Program.cs:line 11
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Program.cs:line 45
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Program.cs:line 48
+   at Program.<Main>(String[] args)

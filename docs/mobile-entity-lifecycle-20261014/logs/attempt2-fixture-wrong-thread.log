@@ -1,0 +1,9 @@
+Unhandled exception. System.InvalidOperationException: repeated_wrong_thread
+   at Jianxia2.Client.Networking.MobileBootstrap.MobileRepeatedPathState.AssertThread() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs:line 165
+   at Jianxia2.Client.Networking.MobileBootstrap.MobileRepeatedPathState.Retire() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs:line 150
+   at Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient.RetireScope() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/client/Networking/MobileBootstrap/MobileBootstrapClient.cs:line 377
+   at Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient.Disconnect() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/client/Networking/MobileBootstrap/MobileBootstrapClient.cs:line 371
+   at Jianxia2.Client.Networking.MobileBootstrap.MobileBootstrapClient.Dispose() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/client/Networking/MobileBootstrap/MobileBootstrapClient.cs:line 410
+   at Fixture.DisposeAsync() in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Fixture.cs:line 93
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/entity-lifecycle-candidate/source/tests/MobileEntityLifecycle/Program.cs:line 48
+   at Program.<Main>(String[] args)

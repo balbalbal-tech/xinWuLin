@@ -1,0 +1,22 @@
+{
+  "base_ref": "f5106b00",
+  "composition": "repeated-profile-validation/source + transport-lifecycle-candidate/overlay + map-session-isolation-candidate/overlay + mobile-run-animation-candidate/overlay; direct relevant inputs pinned here",
+  "files": {
+    "entity-lifecycle-candidate/source/client/Networking/GameConnection.cs": {
+      "sha256": "62b8e7d0e2c608065de94b292644926c5ed22cbfc70e7250ceeaf3777748cc71",
+      "bytes": 10744
+    },
+    "entity-lifecycle-candidate/source/client/Networking/MobileBootstrap/MobileBootstrapClient.cs": {
+      "sha256": "db009e66065c86d6b7dbe9e32719e07d3b90cb31a417f71e15441685956b1075",
+      "bytes": 25798
+    },
+    "repeated-profile-validation/source/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs": {
+      "sha256": "4780647400915bd4189dd0a487738a33d1260a5e890de0df8cd9a0632fcbbf83",
+      "bytes": 9423
+    },
+    "mobile-run-animation-candidate/overlay/client/Business/AdventureView.MobileBootstrap.cs": {
+      "sha256": "f0d9910a63a8105eb20da8d6966b7fb22bed2e53ed44dce8a83f596fc64c51f2",
+      "bytes": 15494
+    }
+  }
+}
