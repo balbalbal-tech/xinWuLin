@@ -43,10 +43,10 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
     private readonly New_CompactNpcFacts? compactCurrent;
     private readonly Dictionary<int,New_CompactNpcFacts> compactHistory=[];
     private New_CompactNpcFacts? compactPreResetHistory;
-    private Recovered_NpcCurrentByte ReadCurrent(int offset)=>compactCurrent is null?current[offset]:compactCurrent.Read(offset);
+    private Recovered_NpcCurrentByte ReadCurrent(int offset) => currentAuthority is not null && currentAuthority.TryRead(offset,out var value) ? value : compactCurrent is null?current[offset]:compactCurrent.Read(offset);
     private void WriteCurrent(int offset,Recovered_NpcCurrentByte value)
     { if(compactCurrent is null)current[offset]=value;else compactCurrent.Write(offset,value); }
-    private Recovered_NpcCurrentByte[] CopyFacts(int offset,int length)=>compactCurrent is null?current.AsSpan(offset,length).ToArray():compactCurrent.Copy(offset,length);
+    private Recovered_NpcCurrentByte[] CopyFacts(int offset,int length) => currentAuthority is null ? (compactCurrent is null?current.AsSpan(offset,length).ToArray():compactCurrent.Copy(offset,length)) : Enumerable.Range(offset,length).Select(ReadCurrent).ToArray();
     private readonly Dictionary<(string,ulong),object> addresses=[];
     private readonly Dictionary<int,object> currentReferences=[];
     private readonly Dictionary<int,Recovered_NpcCurrentByte[]> history=[];
@@ -79,7 +79,7 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
     public int CurrentIndexAt0c=>unchecked((int)ReadKnownDword(12));
     public int CurrentKindAt15c=>unchecked((int)ReadKnownDword(0x15c));
     public uint CurrentFrameStampAt18e8=>ReadKnownDword(0x18e8);
-    public string CurrentVirtualType { get { RequireLive();return ReadCurrent(0).ReferenceTag=="symbol:_ZTV4KNpc"?"KNpc":throw new InvalidOperationException("Unknown source virtual type."); } }
+    public string CurrentVirtualType { get { lock(NewSerialGate) { RequireLive();return ReadCurrent(0).ReferenceTag=="symbol:_ZTV4KNpc"?"KNpc":throw new InvalidOperationException("Unknown source virtual type."); } } }
     public Recovered_NpcMemoryAccounting ReadManagedAccounting()=>accounting;
     private static void Require(bool x,string reason) { if(!x)throw new InvalidOperationException("NEW private fresh invariant: "+reason); }
     private void RequireLive() { if(!completed||disposed)throw new ObjectDisposedException(nameof(Recovered_NpcFreshConstruction)); }
@@ -210,24 +210,24 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
         if(ef8 is not null){ef8.Dispose();ef8=null;cleanup.Add("NEW release held EF8 owned regions");}
         accounting=accounting with{LiveLogicalBytes=0};disposed=true;
     }
-    public void Dispose(){RequireLive();NewReleaseOwnedResources();}
+    public void Dispose(){ lock(NewSerialGate) { NewRequireUnclaimed();RequireLive();NewReleaseOwnedResources(); } }
     public string[] CopyNewOwnerReleaseEvents()=>cleanup.ToArray();
     internal Recovered_NpcFreshConstruction ReadOwnerAt(int offset)
-    {RequireLive();return currentReferences.TryGetValue(offset,out var value)&&value is Recovered_NpcFreshConstruction owner?owner:throw new InvalidOperationException("Current typed owner is not known.");}
-    internal bool ReadNullAt(int offset){RequireLive();return IsKnownNull(offset);}
+    { lock(NewSerialGate) { RequireLive();return currentReferences.TryGetValue(offset,out var value)&&value is Recovered_NpcFreshConstruction owner?owner:throw new InvalidOperationException("Current typed owner is not known."); } }
+    internal bool ReadNullAt(int offset){ lock(NewSerialGate) { RequireLive();return IsKnownNull(offset); } }
     public Recovered_NpcCurrentByte[] CopyCurrentRange(int offset,int length)
-    {RequireLive();if(offset<0||length<0||offset>RepresentedExtent-length)throw new ArgumentOutOfRangeException(nameof(offset));return CopyFacts(offset,length);}
+    { lock(NewSerialGate) { RequireLive();if(offset<0||length<0||offset>RepresentedExtent-length)throw new ArgumentOutOfRangeException(nameof(offset));return CopyFacts(offset,length); } }
     public uint ReadKnownDword(int offset)
-    {
+    { lock(NewSerialGate) { 
         RequireLive();if(offset<0||offset>RepresentedExtent-4)throw new ArgumentOutOfRangeException(nameof(offset));uint value=0;
         for(int i=0;i<4;i++){var b=ReadCurrent(offset+i);if(!b.IsKnown||b.Value is null)throw new InvalidOperationException("Source byte is unknown or a typed reference.");value|=(uint)b.Value.Value<<(8*i);}return value;
-    }
+     } }
     public Recovered_NpcCurrentByte[] CopyConstructorHistory(int sourceChildOffset)
     {if(!completed)throw new InvalidOperationException("No completed constructor history.");if(compactCurrent is not null)return compactHistory.TryGetValue(sourceChildOffset,out var c)?c.CopyAll():throw new ArgumentOutOfRangeException(nameof(sourceChildOffset));return history.TryGetValue(sourceChildOffset,out var h)?(Recovered_NpcCurrentByte[])h.Clone():throw new ArgumentOutOfRangeException(nameof(sourceChildOffset));}
     public Recovered_NpcCurrentByte[] CopyPreResetConstructorHistory()
     {if(!completed)throw new InvalidOperationException("No completed constructor history.");return compactPreResetHistory?.CopyAll()??(Recovered_NpcCurrentByte[])preResetHistory.Clone();}
     public Recovered_NpcInitializationObservation[] CopyInitializationFacts()=>observations.ToArray();
-    public byte[] CopyCurrentIndexBacking(){RequireLive();return child14d8!.Recovered_CopyBackingBytes();}
+    public byte[] CopyCurrentIndexBacking(){lock(NewSerialGate){RequireLive();return child14d8!.Recovered_CopyBackingBytes();}}
     internal (Recovered_AttributeConstruction Before,Recovered_FreshAttributeReset After) ActualAttributeForTests=>(attribute,attributeAfterReset);
     internal object ResolveHeldAddressForTests(string tag,ulong offset)=>addresses[(tag,offset)];
     internal bool SameAttributeForTests=>attributeAfterReset.Recovered_HoldsSameConstruction(attribute);

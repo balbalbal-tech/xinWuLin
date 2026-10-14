@@ -1,0 +1,39 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "name": "heartbeat",
+      "start": "0x5aa094",
+      "endExclusive": "0x5aaec6",
+      "sha256": "7d97c497cf396ed1630c4ba4ac3a32c03294869288f97846f3c110c16e602f75"
+    },
+    {
+      "name": "region-caller",
+      "start": "0x6ce6a4",
+      "endExclusive": "0x6ce9fd",
+      "sha256": "5543ddc02b1b1775f43a21ac7bda027e23eb908eabe4e1ba249d8ebadb58d626"
+    },
+    {
+      "name": "ai-timer",
+      "start": "0x58b392",
+      "endExclusive": "0x58b442",
+      "sha256": "9be478bab8f5a97b5943ff59447f2dbaf617e3e6fdbdb52cee7d11fbb6b25bb8"
+    },
+    {
+      "name": "global-frame",
+      "start": "0x4d4a8a",
+      "endExclusive": "0x4d4a9e",
+      "sha256": "9d43199a050ecc2733fc57538f7394b1f005d38e7fc5092e54876dec8c7db66c"
+    }
+  ],
+  "anchors": {
+    "0x5aa0ce": "8990e8180000",
+    "0x5aa968": "8990b0180000",
+    "0x58b3c0": "0f97c0",
+    "0x58b432": "8910",
+    "0x5aaa6a": "e85d490000",
+    "0x5aaad8": "ffd0",
+    "0x5aaaf4": "e821500000",
+    "0x6ce992": "e8fdb6edff"
+  }
+}

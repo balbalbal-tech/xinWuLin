@@ -6,7 +6,7 @@ namespace Jianxia2.Server.GS.WalkStep;
 
 /// <summary>NEW managed finite command-boundary owner. One WalkState.Data and one owned region.
 /// It never creates a frame, ticks a heartbeat, samples regions, or admits an actor.</summary>
-public sealed class FiniteWalkAuthority
+public sealed partial class FiniteWalkAuthority
 {
     private readonly WalkState state;
     private readonly object owner=new();
@@ -19,7 +19,8 @@ public sealed class FiniteWalkAuthority
     private PendingWalk? pending;
     private sealed record PendingWalk(WalkApplyTicket Ticket,StepPlan Plan,WalkVisitResult Visit,
         WalkAuthoritySnapshot Snapshot,WalkRootSeed Observations);
-    public FiniteWalkAuthority(WalkState state,WalkWorldSeed world,WalkRootSeed root)
+    public FiniteWalkAuthority(WalkState state,WalkWorldSeed world,WalkRootSeed root):this(state,world,root,null){}
+    private FiniteWalkAuthority(WalkState state,WalkWorldSeed world,WalkRootSeed root,Recovered_NpcFreshConstruction? held)
     {
         ArgumentNullException.ThrowIfNull(state); ArgumentNullException.ThrowIfNull(world); ArgumentNullException.ThrowIfNull(root);
         ArgumentException.ThrowIfNullOrWhiteSpace(root.Identity); ArgumentException.ThrowIfNullOrWhiteSpace(root.Basis);
@@ -28,14 +29,27 @@ public sealed class FiniteWalkAuthority
         // Allocate before either exclusive claim. A failed second-state claim never consumes the seed.
         this.world=new OwnedWalkWorld(world.Initial);
         resolver=new OwnedWalkEstablishmentResolver(state,owner,this.root);
+        // Prepare the bridge and its delegate before any exclusive ownership commit.
+        // No allocation or user callback remains after the first claim below.
+        var heldBridge=held is null?null:new HeldCurrentBridge(this);
         lock(state.Gate) lock(world.ClaimGate)
         {
             if(world.Owner is not null) throw new InvalidOperationException("World seed already bound to an authority.");
+            if(held is not null)
+            {
+                held.NewAssertUnclaimed();
+                if(!ReferenceEquals(held.NewHeldQueue,state.Queue))throw new InvalidOperationException("Held FIFO differs from state FIFO.");
+            }
             state.ClaimOwner(owner); world.Owner=owner;
+            if(held is not null)
+            {
+                held.NewClaimCurrentAuthority(heldBridge!);
+                heldRoot=held;registrationLive=true;
+            }
         }
     }
     public Recovered_RawCommandStoreResult Enqueue(Recovered_RawNpcCommand command)
-    { lock(state.Gate) { RefuseReentry(); return state.Queue.Recovered_StoreRaw(command); } }
+    { lock(state.Gate) { RefuseReentry(); RequireLiveHeldBinding(); return state.Queue.Recovered_StoreRaw(command); } }
     public WalkAuthoritySnapshot Snapshot()
     { lock(state.Gate) { RefuseReentry(); return Capture(); } }
     public WalkPreparation PrepareAtCommandBoundary(AcceptedCoreFrame frame,CommandBoundaryEvidence boundary)
@@ -43,7 +57,7 @@ public sealed class FiniteWalkAuthority
         lock(state.Gate)
         {
             Enter();
-            try { return Prepare(frame,boundary); }
+            try { RequireUnboundBoundary(); return Prepare(frame,boundary); }
             catch { pending=null; throw; }
             finally { busy=false; }
         }
@@ -53,7 +67,7 @@ public sealed class FiniteWalkAuthority
         lock(state.Gate)
         {
             Enter();
-            try { return ApplyCore(ticket); }
+            try { RequireUnboundBoundary(); return ApplyCore(ticket); }
             catch { pending=null; throw; }
             finally { busy=false; }
         }
@@ -65,6 +79,7 @@ public sealed class FiniteWalkAuthority
             Enter();
             try
             {
+                RequireUnboundBoundary();
                 var preparation=Prepare(frame,boundary);
                 return new(preparation,preparation.Ticket is null?null:ApplyCore(preparation.Ticket));
             }
@@ -72,10 +87,11 @@ public sealed class FiniteWalkAuthority
             finally { busy=false; }
         }
     }
-    private WalkPreparation Prepare(AcceptedCoreFrame frame,CommandBoundaryEvidence boundary)
+    private WalkPreparation Prepare(AcceptedCoreFrame frame,CommandBoundaryEvidence? boundary,ReachedCommandBoundary? reached=null)
     {
         pending=null; // Even an unsupported later visit supersedes older work.
-        ArgumentNullException.ThrowIfNull(frame); ArgumentNullException.ThrowIfNull(boundary);
+        ArgumentNullException.ThrowIfNull(frame);
+        if(reached is null) ArgumentNullException.ThrowIfNull(boundary);
         if(revision>long.MaxValue-2) throw new OverflowException("Root revision exhausted before dispatch/commit.");
         state.AssertOwner(owner);
         if(state.Queue.Count>0 && state.Queue.MutationVersion==long.MaxValue)
@@ -85,7 +101,7 @@ public sealed class FiniteWalkAuthority
         WalkVisitResult visit;
         // Reserve/consume the dispatch revision even if a source prefix later becomes unsupported.
         revision++;
-        try { visit=WalkDispatcher.DispatchOwned(frame,state,boundary,owner,resolver); }
+        try { visit=reached is null ? WalkDispatcher.DispatchOwned(frame,state,boundary!,owner,resolver) : WalkDispatcher.DispatchReached(frame,state,reached,owner,resolver); }
         finally { resolver.End(); }
         if(visit.ActionStatus!=ActionStatus.Unsupported || visit.Boundary is not { Kind:UnsupportedKind.ActionStep, PC:0x5bbd96 } || visit.Trace.Count==0)
             return new(visit,null,null,resolver.LastResolution);

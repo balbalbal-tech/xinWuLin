@@ -13,6 +13,6 @@
     <GsMovementProbeProject Condition="'$(GsMovementProbeProject)' == ''">$(MSBuildThisFileDirectory)../MovementProbe/GsFoundation.MovementProbe.csproj</GsMovementProbeProject>
     <GsMovementOccupancyProject Condition="'$(GsMovementOccupancyProject)' == ''">$(MSBuildThisFileDirectory)../MovementOccupancy/GsFoundation.MovementOccupancy.csproj</GsMovementOccupancyProject>
   </PropertyGroup>
-  <ItemGroup><Compile Include="*.cs" /><ProjectReference Include="$(GsWalkDispatchProject)" /><ProjectReference Include="$(GsMovementProbeProject)" /><ProjectReference Include="$(GsMovementOccupancyProject)" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj" /><Compile Include="*.cs" /><ProjectReference Include="$(GsWalkDispatchProject)" /><ProjectReference Include="$(GsMovementProbeProject)" /><ProjectReference Include="$(GsMovementOccupancyProject)" /></ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

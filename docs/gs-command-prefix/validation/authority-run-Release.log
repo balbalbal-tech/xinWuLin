@@ -1,0 +1,29 @@
+PRIMARY_ACTUAL_APPLY {"Before":{"X":31,"OldCount":1,"NewCount":0,"RootRevision":20,"WorldRevision":10},"After":{"X":33,"CellX":1,"OffsetX":1024,"OldCount":0,"NewCount":1,"RootRevision":22,"WorldRevision":11},"NotificationPreStepX":31,"QueueRemaining":0,"EstablishmentProbe":10,"SelectedSpeed":2}
+PASS SOURCE primary fresh idle command reaches actual owned movement
+PASS SOURCE backlog discard uses new current C
+PASS SOURCE continuation with no FIFO command
+PASS SOURCE fresh near installs, notifies, then stops without idle
+PASS SOURCE speed32 successful prefix then near return0
+PASS SOURCE speed zero and literal31 splitting
+PASS SOURCE strict offset boundary and same-cell remove/add
+PASS SOURCE known occupancy skip
+PASS SOURCE saturation and ignored zero-remove return
+PASS SOURCE command1 and establishment speed failure prefixes
+PASS NEW unsupported later step discards plan, keeps dispatch
+PASS NEW clear establishment unknown/obstacle/domain refusal
+PASS NEW opaque tickets replay/foreign/missing/superseded
+PASS NEW record-with cannot substitute plan or root
+PASS NEW queue version ABA and aliases
+PASS SOURCE raw queue words plus NEW version bookkeeping
+PASS NEW defensive seed/snapshot copies and exclusive claims
+PASS NEW public dispatcher cannot bypass authority
+PASS SOURCE actual rejected Breathe has no accepted event
+PASS NEW lower boundary does not invent numeric frame dedup
+PASS SOURCE default null resolver remains unsupported
+PASS SOURCE unknown profile and action pair fail closed
+PASS NEW serialized alias mutation and snapshot reads
+PASS NEW exact root/world/cache comparator fault injection
+PASS NEW revision overflow rejects before writes
+PASS NEW invalid ordered effects reject before writes
+PASS SOURCE resolver seam ignores numeric result, validates request
+PASS 27 authority cases / 510 assertions; actual existing Breathe and same-root/same-world Apply; synthetic observations, NO original GS execution, full native heartbeat or mobile admission claim

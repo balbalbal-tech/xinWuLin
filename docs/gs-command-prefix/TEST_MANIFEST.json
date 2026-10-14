@@ -1,0 +1,152 @@
+{
+  "status": "PASS bounded local validation; not full heartbeat or live gameplay acceptance",
+  "sourceManifestSha256": "0e2f2b7e38be6181d72b89985a212a91c4627dab67a2ead4439643d026edfc47",
+  "effectiveInputsSha256": "f5063de90569ef72b8d61cb7c2793d3d184aec4e277116780f898cbddbab8999",
+  "dependencyInputsSha256": "2e4fc9f0f41360070100ac5816648ae4eabbb76d619cd3641d882bffec05902f",
+  "dependencyOfficialVerificationSha256": "11eb4b8771785511ed439725f77ea769b51276dcee1c4339cee8b2d0619c6e58",
+  "sdkExecutableSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+  "configs": [
+    "Debug",
+    "Release"
+  ],
+  "results": {
+    "prefix": "23 cases /494 assertions",
+    "authority": "27 cases /510 assertions unchanged",
+    "dispatch": "225 assertions unchanged",
+    "step": "7278 checks /75 plans unchanged"
+  },
+  "normalRelativeProjectBindings": true,
+  "originalGsExecutedLoadedOrEmulated": false,
+  "dedicatedHeldRegressionProjectsFound": false,
+  "sdkProcessCountAtRelease": 0,
+  "tests": [
+    {
+      "path": "tests/GsCommandPrefix/GsCommandPrefix.Tests.csproj",
+      "sha256": "cd15a037f2a7e7e7aba585839328b40b655a67951ca1a5a72524d6c56af4b846",
+      "bytes": 1063
+    },
+    {
+      "path": "tests/GsCommandPrefix/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "tests/GsCommandPrefix/Program.cs",
+      "sha256": "fb4c276b11503e44e80960d9969056b3c73495dc972f9c804ad753e72d458ef8",
+      "bytes": 27613
+    },
+    {
+      "path": "tests/GsCommandPrefix/README.md",
+      "sha256": "50cd09c3bd415b8bed0800c98c355765148a88eab9e3c67ca409ed0064c331c0",
+      "bytes": 5019
+    },
+    {
+      "path": "tests/GsCommandPrefix/evidence/EVIDENCE.json",
+      "sha256": "d9f2c51966eb92abf232238965e8cb4d87d645128f3a643ea4f7f525d03c1447",
+      "bytes": 59524
+    },
+    {
+      "path": "tests/GsCommandPrefix/evidence-pins.json",
+      "sha256": "ee25a12406e9d918dd66492cf53b900be7760d1b37915282e17d2943d8539efe",
+      "bytes": 1093
+    },
+    {
+      "path": "tests/GsCommandPrefix/verify_evidence.py",
+      "sha256": "0f97b3575c2378bd80d7cdf5d59203e78f1aa53307f18225b0af0bd454757e18",
+      "bytes": 1068
+    }
+  ],
+  "logs": [
+    {
+      "path": "validation/prefix-build-Debug.log",
+      "sha256": "2a4f7fc6fa85e6f2e98637e1b16231a40cfcdc8d50debd4be55eb4fe6a488d55",
+      "bytes": 5064
+    },
+    {
+      "path": "validation/prefix-run-Debug.log",
+      "sha256": "980bb375a34ae7053b5d19c1875e38ec112573623f5f9e51e227e1aa29aea5ad",
+      "bytes": 1367
+    },
+    {
+      "path": "validation/prefix-build-Release.log",
+      "sha256": "ae5a752c1a711e19a1eca86dbc17d45ad07b315e559dcb1681f36f9e9925f01b",
+      "bytes": 8923
+    },
+    {
+      "path": "validation/prefix-run-Release.log",
+      "sha256": "980bb375a34ae7053b5d19c1875e38ec112573623f5f9e51e227e1aa29aea5ad",
+      "bytes": 1367
+    },
+    {
+      "path": "validation/authority-build-Debug.log",
+      "sha256": "042de0f914278b338b9d39710dde02e0b2d46ecdec259348c722f6e6cfd613fa",
+      "bytes": 8969
+    },
+    {
+      "path": "validation/authority-run-Debug.log",
+      "sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "bytes": 1986
+    },
+    {
+      "path": "validation/authority-build-Release.log",
+      "sha256": "a7971bf0208798838e452ea13bad2e1ccc87162db3f3ba9a33606329619900a2",
+      "bytes": 8926
+    },
+    {
+      "path": "validation/authority-run-Release.log",
+      "sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "bytes": 1986
+    },
+    {
+      "path": "validation/dispatch-build-Debug.log",
+      "sha256": "a27860d6a72dd66d69a388d2fe4603c5383f3c769f25ed0a198bc1d27af344f9",
+      "bytes": 1085
+    },
+    {
+      "path": "validation/dispatch-run-Debug.log",
+      "sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "bytes": 100
+    },
+    {
+      "path": "validation/dispatch-build-Release.log",
+      "sha256": "a74ef6ecba22257c817ae237547fb78091e61d670f28544cdbf03d9b5bea20a4",
+      "bytes": 1708
+    },
+    {
+      "path": "validation/dispatch-run-Release.log",
+      "sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "bytes": 100
+    },
+    {
+      "path": "validation/step-build-Debug.log",
+      "sha256": "5f6a556dd773dc957bdea4a26466698b54fb64f88bfb4e84e950fb34eacbb921",
+      "bytes": 8948
+    },
+    {
+      "path": "validation/step-run-Debug.log",
+      "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "bytes": 182
+    },
+    {
+      "path": "validation/step-build-Release.log",
+      "sha256": "6e2420aabd4bbe5c90f960cd4f8c5db1aa3f93cd30b7fda52581743eabb0b337",
+      "bytes": 8905
+    },
+    {
+      "path": "validation/step-run-Release.log",
+      "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "bytes": 182
+    },
+    {
+      "path": "validation/static-checks.log",
+      "sha256": "d53ebe71e51ac81558249210256e37fa5123e41d3424e98fcc0d89df4f3e27ce",
+      "bytes": 300
+    },
+    {
+      "path": "validation/SDK_PROCESS_QUIESCENCE.txt",
+      "sha256": "068f4925d34e4841caecc4dcb7344c1d5ad875896675174cebe657c6d8d48912",
+      "bytes": 145
+    }
+  ],
+  "portableEvidenceDefaultVerified": true
+}

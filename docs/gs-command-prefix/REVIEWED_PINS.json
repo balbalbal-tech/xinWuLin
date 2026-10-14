@@ -1,0 +1,139 @@
+{
+  "result": "PASS bounded static review; SDK validation separate",
+  "manifest": {
+    "path": "SOURCE_MANIFEST.json",
+    "sha256": "0e2f2b7e38be6181d72b89985a212a91c4627dab67a2ead4439643d026edfc47",
+    "bytes": 2726
+  },
+  "candidateFiles": [
+    {
+      "path": "server/GS/ActorCommands/AssemblyInfo.cs",
+      "sha256": "49f371b023bea5fe2ae79f90c654beb85f919890cf65d4c46f73095216e945d4",
+      "bytes": 224
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs",
+      "sha256": "f4ee62ef4fefcab2d5c2f7b5e099b98646250a0284947b10cadeb4413d60850f",
+      "bytes": 6262
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/New_HeldCurrentAuthority.cs",
+      "sha256": "3251a51e7d1636ea91ad7f01fcc5465db642a06a400227879f3cab1317eb82c4",
+      "bytes": 2806
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs",
+      "sha256": "ee78c41efea7b4376f93e1142c0cdb98a7fe48eae8166e52f6b9e7c4de2592bf",
+      "bytes": 20839
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs",
+      "sha256": "6636e95ba37c9915c513b73fcaa182c6d0914c83e7bc407681047c58eaf75c33",
+      "bytes": 6863
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIdentityStore.cs",
+      "sha256": "52db1586fb7b336d8b45098d61201e7e9553e3469ac24f04ca4045eb39bc7ff3",
+      "bytes": 1456
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIndexSetup.cs",
+      "sha256": "0f3f84e959d437d879dce46109f508e43a85f754588a2f8d1eada0b910292b17",
+      "bytes": 3557
+    },
+    {
+      "path": "server/GS/WalkDispatch/ReachedCommandBoundary.cs",
+      "sha256": "95c4a8fb6ddb43b65360abd23d7809256b4ef64b9a62454c30464b80edab973a",
+      "bytes": 1593
+    },
+    {
+      "path": "server/GS/WalkDispatch/WalkDispatcher.cs",
+      "sha256": "ec9a447db84849ea38627bb49cc55289e8ba3103d8ed7dd3bab2176cffc46703",
+      "bytes": 16670
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteHeldCommandPrefix.cs",
+      "sha256": "da60be6cf9d907b8aba4cb67f9c0d8a4236ed51ef662c73e01087c5017953b7c",
+      "bytes": 12348
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteWalkAuthority.cs",
+      "sha256": "d5ca20cb588a0fbde413e2e574cde0ff759bad2a20d849f0226a068d91ea6ea1",
+      "bytes": 10692
+    },
+    {
+      "path": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "sha256": "2f98f9b52959cf1f8a0eb875e9037fd68fb4aa2c2d6b40bd0bb0ceaa3601e8d8",
+      "bytes": 1720
+    },
+    {
+      "path": "server/GS/WalkStep/HeldPrefixContracts.cs",
+      "sha256": "7055dcdc8018e277d3501692bcf7f72c9b8238b8eaa2fb287f70daf0b9c13a46",
+      "bytes": 1049
+    },
+    {
+      "path": "server/GS/WalkStep/HeldRootCurrentBridge.cs",
+      "sha256": "45553c4ca4e0621d04d887b1b5823bd334408c45969ce1d9052b5c75e3bb3ce2",
+      "bytes": 5296
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "COMMAND_BOUNDARY_CONTRACT.md",
+      "sha256": "f786b8721020e8148cb266aa2138d01cedcf9cf1ab222ce0216b98ca258744d8",
+      "bytes": 15144
+    },
+    {
+      "path": "EVIDENCE.json",
+      "sha256": "d9f2c51966eb92abf232238965e8cb4d87d645128f3a643ea4f7f525d03c1447",
+      "bytes": 59524
+    },
+    {
+      "path": "asm/heartbeat.asm",
+      "sha256": "44e10b2331700c5a5cff40d56e9af0b23227e59da4d66d281e33db76732d0766",
+      "bytes": 47382
+    },
+    {
+      "path": "asm/ai-timer.asm",
+      "sha256": "7b170e0bac5575b7dfb2a461b7db98f6b7d502cb5fd5872c797ce3d7c4347082",
+      "bytes": 2793
+    },
+    {
+      "path": "asm/attributes.asm",
+      "sha256": "ea192d9d17385205e2a862194c41d27e1afc49a21be21ee8674256efde79a94e",
+      "bytes": 766
+    },
+    {
+      "path": "asm/flags138.asm",
+      "sha256": "bc7049ebed7d950b96b17decf24b9338ca376f32879decb763d1b87efdfcfcf8",
+      "bytes": 685
+    },
+    {
+      "path": "asm/global-frame.asm",
+      "sha256": "13f90ab0324a1ba312448a19f8afc6499cd6f16c73ac7707bb74945baad293cc",
+      "bytes": 534
+    }
+  ],
+  "additionalInspectedDependencies": [
+    {
+      "path": "/tmp/jianxia-gs-walk-authority-tests-20261014/neutral-validation-root/server/GS/WalkDispatch/WalkState.cs",
+      "sha256": "3ce82e4ed7635025e5703f2a358f8003354076a9a0825188b64c488b754863e8",
+      "bytes": 6482
+    },
+    {
+      "path": "/tmp/jianxia-godot-mobile-integration-20261014/server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs",
+      "sha256": "6862bee70a39a78b7f664723b55787e828cfbc94a5c78c689413358f2cf9083c",
+      "bytes": 20456
+    },
+    {
+      "path": "/tmp/jianxia-godot-mobile-integration-20261014/server/GS/NpcChild1388/Recovered_NpcChild1388.cs",
+      "sha256": "cf2fb3304d654fab963d8d3d849e67c978dd0f05f65cc4b4a1e101b64135fce2",
+      "bytes": 3727
+    },
+    {
+      "path": "/tmp/jianxia-godot-mobile-integration-20261014/server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs",
+      "sha256": "7ee257a8bf963e673f455f26600cfb61c0f8c8506279ab031cf799f6fcb528de",
+      "bytes": 5674
+    }
+  ]
+}

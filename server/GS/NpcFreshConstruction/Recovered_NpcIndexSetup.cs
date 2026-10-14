@@ -15,7 +15,7 @@ public sealed partial class Recovered_NpcFreshConstruction
     /// then this same root after index setup. Reads the authoritative current store.</summary>
     public Recovered_NpcFreshConstruction? CurrentOwnerAt118
     {
-        get { RequireLive(); return IsKnownNull(0x118) ? null : ReadOwnerAt(0x118); }
+        get { lock(NewSerialGate) { RequireLive(); return IsKnownNull(0x118) ? null : ReadOwnerAt(0x118); } }
     }
 
     /// <summary>Complete local 0x5ae3ee/0x5e9e48 writes, on this existing held root.
@@ -23,7 +23,8 @@ public sealed partial class Recovered_NpcFreshConstruction
     /// Caller serializes operations, reads and disposal on each root. NEW trace capacity
     /// and ordinal checks happen before writes; no native atomicity claim is made.</summary>
     public void Recovered_SetupIndexAt5ae3ee(int index)
-    {
+    { lock(NewSerialGate) { 
+        NewRequireUnclaimed();
         RequireLive();
         // NEW managed bookkeeping can fail before the first source-mapped write.
         long operation=checked(indexSetupOperations+1);
@@ -45,7 +46,7 @@ public sealed partial class Recovered_NpcFreshConstruction
         WriteIndexSetupDword(operation,0x5e9e9a,0x134,0);
         WriteIndexSetupDword(operation,0x5ae435,0x14d8,bits);
         indexSetupOperations=operation;
-    }
+     } }
 
     private void WriteIndexSetupDword(long operation,int site,int offset,uint bits)
     {

@@ -31,11 +31,19 @@ public static class WalkDispatcher
         }
     }
 
+    internal static WalkVisitResult DispatchReached(AcceptedCoreFrame frame,WalkState state,
+        ReachedCommandBoundary reached,object owner,IWalkEstablishmentResolver? resolver=null)
+    {
+        state.AssertOwner(owner);
+        reached.Consume(owner,state,frame);
+        return ContinueCore(frame,state,null,resolver,owned:true,reachedPrefix:true);
+    }
+
     private static WalkVisitResult ContinueCore(AcceptedCoreFrame frame, WalkState state,
-        CommandBoundaryEvidence evidence, IWalkEstablishmentResolver? resolver, bool owned)
+        CommandBoundaryEvidence? evidence, IWalkEstablishmentResolver? resolver, bool owned, bool reachedPrefix=false)
     {
         ArgumentNullException.ThrowIfNull(frame); ArgumentNullException.ThrowIfNull(state);
-        ArgumentNullException.ThrowIfNull(evidence);
+        if(evidence is null && !reachedPrefix) throw new ArgumentNullException(nameof(evidence));
         if (state.Visiting) throw new InvalidOperationException("NEW nonreentrant single-owner boundary");
         // NEW conservative reservation: refuse before even CurrentCopy if a possible pop
         // cannot advance its queue fence. Both owned and standalone entries use this.
@@ -53,15 +61,18 @@ public static class WalkDispatcher
         {
             // NEW boundary attestation; no independent NPC stamp or blanket heartbeat bypass.
             uint id = Read(state.Data.SourceId, 0x5aaa6a, "+08 source ID");
-            if (evidence.Frame != frame.Context.Frame || evidence.SourceId != id || string.IsNullOrWhiteSpace(evidence.Basis))
+            if (evidence is not null && (evidence.Frame != frame.Context.Frame || evidence.SourceId != id || string.IsNullOrWhiteSpace(evidence.Basis)))
                 Fail(0x5aaa6a, "Missing matching held-root command-boundary evidence");
+            if(!reachedPrefix || state.Queue.Count>0)
+            {
             int oldAction = Read(state.Data.Action140, 0x5ae9ee, "+140 action");
             if (oldAction is not (0 or 1)) Fail(0x5ae9ee, "Current action outside finite 0/1 domain");
             if ((Read(state.Data.Flags138, 0x4b9eee, "+138 flags") & 0x200) == 0)
                 Fail(0x4b9eee, "Only explicitly known player roots supported");
             if (Read(state.Data.Kind15C, 0x5aeba2, "+15c kind") == 7)
                 Fail(0x5aeba2, "Kind7 readiness owner-control branch unsupported");
-            CheckPair(state);
+            if(!reachedPrefix) CheckPair(state);
+            }
             if (state.Queue.Recovered_TryPeekRaw(out var head))
             {
                 if (head.KindAt0x00 is not (1 or 2)) Fail(0x5ae9ee, "Only command1/2 readiness supported");
@@ -92,6 +103,13 @@ public static class WalkDispatcher
                 else dispatch = DispatchStatus.ConsumedWithoutEstablish;
             }
             dispatchFinished = true;
+            // Real prefix route selects only the POST-dispatch pair. A source-null
+            // callback does not read the adjustment or invoke an action.
+            if(reachedPrefix && Read(state.Data.Callback148,0x5aaa73,"+148 callback")==0)
+            {
+                Mark("NullActionCallback");
+                return new(frame.Context.Frame,dispatch,ActionStatus.NotInvoked,consumed,null,trace.AsReadOnly());
+            }
             CheckPair(state);
             int selected = Read(state.Data.Action140, 0x5aaa6f, "+140 action");
             Mark("ActionInvocation"); // select once; never recurse if action1 stops to action0

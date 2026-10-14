@@ -12,6 +12,9 @@ public sealed class Recovered_RawNpcCommandQueue
     public const int NativeSlotBytes = 24;
     // NEW CLR zero initialization; native reset/constructor does not zero all slots.
     private readonly Recovered_RawNpcCommand[] _slots = new Recovered_RawNpcCommand[Capacity];
+    // NEW source-knownness metadata: CLR allocation zeros are not native facts.
+    // A complete source store establishes all six words; pop/clear preserve that fact.
+    private readonly bool[] _sourceKnownSlots = new bool[Capacity];
     private int _count;
     private int _head;
 
@@ -52,6 +55,7 @@ public sealed class Recovered_RawNpcCommandQueue
             ReserveMutation();
             int tail = (_head + _count) % Capacity;
             _slots[tail] = command;
+            _sourceKnownSlots[tail] = true;
             _count++;
             _mutationVersion++;
             return Recovered_RawCommandStoreResult.StoredLocally;
@@ -133,6 +137,9 @@ public sealed class Recovered_RawNpcCommandQueue
             return (Recovered_RawNpcCommand[])_slots.Clone();
         }
     }
+
+    internal bool[] CopySourceKnownSlots()
+    { lock(SyncRoot) return (bool[])_sourceKnownSlots.Clone(); }
 
     private void Recovered_CheckCursors()
     {

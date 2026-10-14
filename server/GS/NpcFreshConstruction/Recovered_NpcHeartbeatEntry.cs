@@ -44,6 +44,18 @@ public sealed partial class Recovered_NpcFreshConstruction
     /// observation substitutes both original global+0x1c loads if the second is reached.
     /// Caller serializes reads, operations and disposal; no clock is read internally.</summary>
     public Recovered_HeldNpcHeartbeatResult Recovered_EnterHeartbeatAt5aa094(uint observedStableGlobalFrame)
+    { lock(NewSerialGate) { 
+        NewRequireUnclaimed();
+        return EnterHeartbeatCore(observedStableGlobalFrame);
+     } }
+
+    internal Recovered_HeldNpcHeartbeatResult New_EnterOwnedHeartbeat(object owner,uint observedStableGlobalFrame)
+    {
+        NewAssertAuthority(owner);
+        return EnterHeartbeatCore(observedStableGlobalFrame);
+    }
+
+    private Recovered_HeldNpcHeartbeatResult EnterHeartbeatCore(uint observedStableGlobalFrame)
     {
         RequireLive();
         // NEW bounded diagnostic storage reservation occurs before source observations
