@@ -1,0 +1,455 @@
+{
+  "note": "Read-only PE CodeView and SHA256-bound portable PDB closure; each document checksum matched retained source bytes. No new SDK run. Dependencies separately matched fixed-main blob identities.",
+  "assemblies": [
+    {
+      "path": "tests/OrdinaryObjects/bin/Debug/net8.0/MobileWorldProtocol.dll",
+      "sha256": "f0cdc96881bd68f118f63f615420ce54daf537d0782fca7f66c4c5425910d63e",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "feb5b97c60e2194488eaf7e010b0b252d26b3e86",
+      "pdbSha256": "a0eccf984f76dff988536dc25a7ae21dd930887c8ad0d79b1880f7a86be7f9f3",
+      "documents": [
+        {
+          "path": "shared/MobileWorldProtocol/Common.cs",
+          "bytes": 8421,
+          "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+          "gitSha1": "07b4949baab3dffa375359ee4b376f875deb9728",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/MobileClockCodec.cs",
+          "bytes": 2485,
+          "sha256": "8bbad01374b5ef5c6ce68a320db3bfa43fb2aa2e7ddace7d4e0e551355d29a44",
+          "gitSha1": "efa0bb5a9ed67d20dc213bf0df394e61e2bec5f0",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/MobileMovementCodec.cs",
+          "bytes": 4924,
+          "sha256": "f79eea561e86b00b2cf844ae7a2e653091fffa4bd324e9401469a195c0004f7c",
+          "gitSha1": "869e15598cd3fd862fdb6d366962829ac8d5fb1e",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+          "bytes": 11489,
+          "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281",
+          "gitSha1": "7573a931a9b2e292e459287dc37b9de5e82a9cc6",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+          "bytes": 51563,
+          "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6",
+          "gitSha1": "069f1872a9626f3847f00d0b402e51a7a9d915cf",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/WorldModels.cs",
+          "bytes": 14978,
+          "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04",
+          "gitSha1": "3d0b1774dcf6d3974bdbd445997156bbd612e168",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/obj/Debug/net8.0/MobileWorldProtocol.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/obj/Debug/net8.0/MobileWorldProtocol.AssemblyInfo.cs",
+          "bytes": 968,
+          "sha256": "13d54620cdf940cec2cba6b6ca0f37718d09d311ed19ddbf4ce1f690c23b404f",
+          "gitSha1": "59ab2d459e9c28c5db13dd0d9a041cb6264ff944",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/OrdinaryObjects/bin/Debug/net8.0/OrdinaryObjects.dll",
+      "sha256": "2ebd21b904d81683b3aa5d1f2ae3bff7c43be08caa5ab4d855b14efb68cc8363",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "363f078588cbd0408793cfeabae10258c29705e3",
+      "pdbSha256": "5bec91793a2b76341c8127f5f12279d13e9efa2868cf0a26a21eab755ed87ee9",
+      "documents": [
+        {
+          "path": "tests/OrdinaryObjects/Program.cs",
+          "bytes": 14591,
+          "sha256": "7024b124d3d518994c7b5abbb6890164643453ea4ed7275e782ce06418e0a6c4",
+          "gitSha1": "045b0f906df102efc46acffcf101ce7811fd5b85",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs",
+          "bytes": 4861,
+          "sha256": "7b7eea322595b76a67216750ee1571237bbc14b60f44f8274339240c696690aa",
+          "gitSha1": "19b083d48bcd6d82637d715b63851d13f8259b17",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs",
+          "bytes": 3284,
+          "sha256": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e",
+          "gitSha1": "c985513ef99a5820099fde2d591d0e6148ece9a9",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/OrdinaryObjects/obj/Debug/net8.0/OrdinaryObjects.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/OrdinaryObjects/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/OrdinaryObjects/obj/Debug/net8.0/OrdinaryObjects.AssemblyInfo.cs",
+          "bytes": 956,
+          "sha256": "1d6399ac41e8efe51557877664c2147d624776c6467379cae1bb3e32a9335d15",
+          "gitSha1": "45f9582a43cd3c7474e6144ff17b0503e3cb22df",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/OrdinaryObjects/bin/Release/net8.0/MobileWorldProtocol.dll",
+      "sha256": "8b922e4622bd384ca848a5ad551f80e04879c9099f3d6b72fe6eceb379e69a01",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "ec2cac903391904daed2d7d09758c42cf4c5efde",
+      "pdbSha256": "2b877f5f8b5ec2d3b6968503313a77a99ae95a538ba2d3def22c5f6ed6aea588",
+      "documents": [
+        {
+          "path": "shared/MobileWorldProtocol/Common.cs",
+          "bytes": 8421,
+          "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+          "gitSha1": "07b4949baab3dffa375359ee4b376f875deb9728",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/MobileClockCodec.cs",
+          "bytes": 2485,
+          "sha256": "8bbad01374b5ef5c6ce68a320db3bfa43fb2aa2e7ddace7d4e0e551355d29a44",
+          "gitSha1": "efa0bb5a9ed67d20dc213bf0df394e61e2bec5f0",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/MobileMovementCodec.cs",
+          "bytes": 4924,
+          "sha256": "f79eea561e86b00b2cf844ae7a2e653091fffa4bd324e9401469a195c0004f7c",
+          "gitSha1": "869e15598cd3fd862fdb6d366962829ac8d5fb1e",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+          "bytes": 11489,
+          "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281",
+          "gitSha1": "7573a931a9b2e292e459287dc37b9de5e82a9cc6",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+          "bytes": 51563,
+          "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6",
+          "gitSha1": "069f1872a9626f3847f00d0b402e51a7a9d915cf",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/WorldModels.cs",
+          "bytes": 14978,
+          "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04",
+          "gitSha1": "3d0b1774dcf6d3974bdbd445997156bbd612e168",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/obj/Release/net8.0/MobileWorldProtocol.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "shared/MobileWorldProtocol/obj/Release/net8.0/MobileWorldProtocol.AssemblyInfo.cs",
+          "bytes": 970,
+          "sha256": "e52d3764c2cbb857819fb6a76d55d5dc99449f2c798858cd21dbb834a9ecada0",
+          "gitSha1": "8b2205ac9d848a1781eea3c7606f03c19d7faf28",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/OrdinaryObjects/bin/Release/net8.0/OrdinaryObjects.dll",
+      "sha256": "3a86346204beb5168d49f974b59a470c1176911d512684c43c893ab084582f8c",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "b52b24d8155b794ab6dc5d45d8c60262597e009d",
+      "pdbSha256": "a8a6bb2446c19daf2eb612fe14afa32a9f1fae13e9fd94cc2d61d910910a709b",
+      "documents": [
+        {
+          "path": "tests/OrdinaryObjects/Program.cs",
+          "bytes": 14591,
+          "sha256": "7024b124d3d518994c7b5abbb6890164643453ea4ed7275e782ce06418e0a6c4",
+          "gitSha1": "045b0f906df102efc46acffcf101ce7811fd5b85",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs",
+          "bytes": 4861,
+          "sha256": "7b7eea322595b76a67216750ee1571237bbc14b60f44f8274339240c696690aa",
+          "gitSha1": "19b083d48bcd6d82637d715b63851d13f8259b17",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs",
+          "bytes": 3284,
+          "sha256": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e",
+          "gitSha1": "c985513ef99a5820099fde2d591d0e6148ece9a9",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/OrdinaryObjects/obj/Release/net8.0/OrdinaryObjects.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/OrdinaryObjects/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/OrdinaryObjects/obj/Release/net8.0/OrdinaryObjects.AssemblyInfo.cs",
+          "bytes": 958,
+          "sha256": "5da4bcfa61b49fc3e7ac5873c35606f05a8b7e103d74679edead6c660b06a292",
+          "gitSha1": "f4eb5290631aca040d461676a4eabe6708123c5e",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    }
+  ],
+  "uniqueDocuments": [
+    {
+      "path": "shared/MobileWorldProtocol/Common.cs",
+      "bytes": 8421,
+      "sha256": "b4aa0dd8f56a24f7088431a0299e6a0457b164a76816e80b1720488f481b6c3d",
+      "gitSha1": "07b4949baab3dffa375359ee4b376f875deb9728",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileClockCodec.cs",
+      "bytes": 2485,
+      "sha256": "8bbad01374b5ef5c6ce68a320db3bfa43fb2aa2e7ddace7d4e0e551355d29a44",
+      "gitSha1": "efa0bb5a9ed67d20dc213bf0df394e61e2bec5f0",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileMovementCodec.cs",
+      "bytes": 4924,
+      "sha256": "f79eea561e86b00b2cf844ae7a2e653091fffa4bd324e9401469a195c0004f7c",
+      "gitSha1": "869e15598cd3fd862fdb6d366962829ac8d5fb1e",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileWorldCodec.cs",
+      "bytes": 11489,
+      "sha256": "56f6a230c930e45b24cdb45af697c8d730b4801a51de0a79f25f845a22b85281",
+      "gitSha1": "7573a931a9b2e292e459287dc37b9de5e82a9cc6",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/NestedWorldCodec.cs",
+      "bytes": 51563,
+      "sha256": "32ffa80065c192df5e021cac71563aed7c3123755e7ebf18452cc409407017f6",
+      "gitSha1": "069f1872a9626f3847f00d0b402e51a7a9d915cf",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/WorldModels.cs",
+      "bytes": 14978,
+      "sha256": "75c692c4157eff71110379dc13f70d5f62aafa25a13888ab85a69b0587e2fb04",
+      "gitSha1": "3d0b1774dcf6d3974bdbd445997156bbd612e168",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/obj/Debug/net8.0/MobileWorldProtocol.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/obj/Debug/net8.0/MobileWorldProtocol.AssemblyInfo.cs",
+      "bytes": 968,
+      "sha256": "13d54620cdf940cec2cba6b6ca0f37718d09d311ed19ddbf4ce1f690c23b404f",
+      "gitSha1": "59ab2d459e9c28c5db13dd0d9a041cb6264ff944",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/OrdinaryObjects/Program.cs",
+      "bytes": 14591,
+      "sha256": "7024b124d3d518994c7b5abbb6890164643453ea4ed7275e782ce06418e0a6c4",
+      "gitSha1": "045b0f906df102efc46acffcf101ce7811fd5b85",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs",
+      "bytes": 4861,
+      "sha256": "7b7eea322595b76a67216750ee1571237bbc14b60f44f8274339240c696690aa",
+      "gitSha1": "19b083d48bcd6d82637d715b63851d13f8259b17",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs",
+      "bytes": 3284,
+      "sha256": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e",
+      "gitSha1": "c985513ef99a5820099fde2d591d0e6148ece9a9",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/OrdinaryObjects/obj/Debug/net8.0/OrdinaryObjects.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/OrdinaryObjects/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/OrdinaryObjects/obj/Debug/net8.0/OrdinaryObjects.AssemblyInfo.cs",
+      "bytes": 956,
+      "sha256": "1d6399ac41e8efe51557877664c2147d624776c6467379cae1bb3e32a9335d15",
+      "gitSha1": "45f9582a43cd3c7474e6144ff17b0503e3cb22df",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/obj/Release/net8.0/MobileWorldProtocol.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "shared/MobileWorldProtocol/obj/Release/net8.0/MobileWorldProtocol.AssemblyInfo.cs",
+      "bytes": 970,
+      "sha256": "e52d3764c2cbb857819fb6a76d55d5dc99449f2c798858cd21dbb834a9ecada0",
+      "gitSha1": "8b2205ac9d848a1781eea3c7606f03c19d7faf28",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/OrdinaryObjects/obj/Release/net8.0/OrdinaryObjects.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/OrdinaryObjects/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/OrdinaryObjects/obj/Release/net8.0/OrdinaryObjects.AssemblyInfo.cs",
+      "bytes": 958,
+      "sha256": "5da4bcfa61b49fc3e7ac5873c35606f05a8b7e103d74679edead6c660b06a292",
+      "gitSha1": "f4eb5290631aca040d461676a4eabe6708123c5e",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    }
+  ]
+}

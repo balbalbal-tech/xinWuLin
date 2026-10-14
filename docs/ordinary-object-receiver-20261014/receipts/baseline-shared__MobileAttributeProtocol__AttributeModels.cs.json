@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "using Jianxia2.MobileWorldProtocol;\n\nnamespace Jianxia2.MobileAttributeProtocol;\n\n/// <summary>Actual ObjectProperty.InitBuffer schema, not inferred from a PC ID.</summary>\npublic enum ObjectPropertyType : ushort\n{\n    Static = 2, Effect = 3, Aura = 4, Pet = 6, Sword = 7, Marten = 8,\n    Summon = 9, Creature = 10, Player = 11, AutoPlayer = 12, Hero = 13\n}\n\n/// <summary>Index is u16 on single-value wire; raw bits preserve integer/float unions.</summary>\npublic readonly record struct AttributeValue(ushort Index, ulong RawBits)\n{\n    public int AsSigned32()\n    {\n        if (RawBits > uint.MaxValue) throw new ArgumentOutOfRangeException(nameof(RawBits));\n        return unchecked((int)(uint)RawBits);\n    }\n\n    public long AsSigned64() => unchecked((long)RawBits);\n}\n\npublic readonly record struct AttributeShape(int WordBits, int ValueCount, int MaskBytes, bool Masked);\n\n/// <summary>\n/// Owned decoded bytes/values. Single loaders do not raise ObjectProperty callbacks.\n/// The model contains no NPC mapping, slot, cache, route, transport or client mutation.\n/// </summary>\npublic sealed class AttributeUpdate\n{\n    private readonly byte[]? mask;\n    public ushort Opcode { get; }\n    public ObjGuid Guid { get; }\n    public ObjectPropertyType ObjectType { get; }\n    public IReadOnlyList<AttributeValue> Values { get; }\n    public ReadOnlyMemory<byte>? Mask => mask is null ? (ReadOnlyMemory<byte>?)null : new ReadOnlyMemory<byte>(mask);\n\n    public AttributeUpdate(ushort opcode, ObjGuid guid, ObjectPropertyType objectType,\n        IEnumerable<AttributeValue> values, ReadOnlyMemory<byte>? mask = null)\n    {\n        ArgumentNullException.ThrowIfNull(values);\n        Opcode = opcode;\n        Guid = guid;\n        ObjectType = objectType;\n        Values = Array.AsReadOnly(values.ToArray());\n        this.mask = mask?.ToArray();\n    }\n\n    /// <summary>IDs only; does not execute source multicast callbacks or Unity actions.</summary>\n    public uint[] GetNotificationIds()\n    {\n        if (Opcode is not 84 and not 85) return [];\n        uint add = Opcode == 85 ? 1000u : 0u;\n        return Values.Select(v => add + v.Index).ToArray();\n    }\n}\n",
+    "encoding": "utf-8",
+    "sha": "aa5dceb888b494791a29951c08de09c3a00f61cd",
+    "display_url": "https://github.com/balbalbal-tech/xinWuLin/blob/fa5de83e228d10a44b7104e17c1cb49b00724848/shared/MobileAttributeProtocol/AttributeModels.cs",
+    "display_title": "AttributeModels.cs"
+  },
+  "isError": false
+}

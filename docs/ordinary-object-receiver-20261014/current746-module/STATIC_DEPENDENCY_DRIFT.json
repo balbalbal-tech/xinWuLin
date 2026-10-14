@@ -1,0 +1,32 @@
+{
+  "status": "PASS_STATIC_IMPACT_ONLY",
+  "publicationManifest": "d7e49920ba99a0e81ece233caa14186cf8a13af74236a08866dc85f71142444a",
+  "currentCommit": "7460246832a8100bf2bd2fad5d513769e49c72c4",
+  "freshDirectDependencyBodies": 7,
+  "unchangedDirectDependencies": 6,
+  "changedDirectDependencies": [
+    "shared/MobileWorldProtocol/MobileMovementCodec.cs"
+  ],
+  "changeExactlyIdentifierAndTwoComments": true,
+  "newReceiverSourcesReferenceChangedTypeOrField": false,
+  "baselineClientSourceFilesScanned": 646,
+  "oldFieldReferencesInBaselineClient": 0,
+  "stopConstructorsArePositional": [
+    {
+      "path": "client/Networking/MobileBootstrap/MobileRepeatedPathState.cs",
+      "lines": [
+        "private Packet EncodeStop() => MobileWorldCodec.EncodeStopRequest(new(_settings!.SpeedEpoch, Position, _direction, false));"
+      ]
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileOnePathState.cs",
+      "lines": [
+        "return MobileWorldCodec.EncodeStopRequest(new(Settings!.SpeedEpoch, Motion.Position, _direction, false));"
+      ]
+    }
+  ],
+  "actualParentCompilationCommit": "4b4ecfa5017a1c2a1fb0a67a328f14a3fce47a4f",
+  "parentCompilationAt746Performed": false,
+  "original42x2TestsRemainOldBaseline": true,
+  "recommendation": "Source-level compatibility supported; cannot call all7 pins unchanged. Preserve current7 byte identities and this drift report; root decides if targeted rebuild/reseal required."
+}

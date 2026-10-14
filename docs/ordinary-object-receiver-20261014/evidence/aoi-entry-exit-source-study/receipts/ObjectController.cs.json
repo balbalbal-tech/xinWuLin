@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "using System;\r\nusing UnityEngine;\r\n\r\npublic class ObjectController : MonoAdapter\r\n{\r\n\tprivate ObjectBehaviour m_behaviour;\r\n\r\n\tpublic ObjectBehaviour behaviour => m_behaviour;\r\n\r\n\tpublic void Initialize(ObjectBehaviour clsInst)\r\n\t{\r\n\t\tm_behaviour = clsInst;\r\n\t\tInitialize((MonoBehaviour)(object)clsInst);\r\n\t}\r\n\r\n\tpublic static T GetController<T>(Component go) where T : ObjectController\r\n\t{\r\n\t\tObjectBehaviour component = go.GetComponent<ObjectBehaviour>();\r\n\t\tif (!Object.op_Implicit((Object)(object)component))\r\n\t\t{\r\n\t\t\treturn null;\r\n\t\t}\r\n\t\treturn component.Instance as T;\r\n\t}\r\n\r\n\tpublic static T GetController<T>(GameObject go) where T : ObjectController\r\n\t{\r\n\t\tObjectBehaviour component = go.GetComponent<ObjectBehaviour>();\r\n\t\tif (!Object.op_Implicit((Object)(object)component))\r\n\t\t{\r\n\t\t\treturn null;\r\n\t\t}\r\n\t\treturn component.Instance as T;\r\n\t}\r\n\r\n\tpublic static T GetControllerInParent<T>(GameObject go) where T : ObjectController\r\n\t{\r\n\t\tObjectBehaviour componentInParent = go.GetComponentInParent<ObjectBehaviour>();\r\n\t\tif (!Object.op_Implicit((Object)(object)componentInParent))\r\n\t\t{\r\n\t\t\treturn null;\r\n\t\t}\r\n\t\treturn componentInParent.Instance as T;\r\n\t}\r\n\r\n\tpublic void Show()\r\n\t{\r\n\t\tif (!base.gameObject.activeSelf)\r\n\t\t{\r\n\t\t\tbase.gameObject.SetActive(true);\r\n\t\t}\r\n\t}\r\n\r\n\tpublic void Hide()\r\n\t{\r\n\t\tif (base.gameObject.activeSelf)\r\n\t\t{\r\n\t\t\tbase.gameObject.SetActive(false);\r\n\t\t}\r\n\t}\r\n\r\n\t[Obsolete(\"This method is obsolete.\")]\r\n\tpublic new void Invoke(string methodName, float time)\r\n\t{\r\n\t}\r\n\r\n\t[Obsolete(\"This method is obsolete.\")]\r\n\tpublic void CancelInvoke(string coroutine)\r\n\t{\r\n\t}\r\n\r\n\t[Obsolete(\"This method is obsolete.\")]\r\n\tpublic void CancelInvoke()\r\n\t{\r\n\t}\r\n}\r\n",
+    "encoding": "utf-8",
+    "sha": "0ed34d7fce089fec08107a763df8b4666a8b21b0",
+    "display_url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ObjectController.cs",
+    "display_title": "ObjectController.cs"
+  },
+  "isError": false
+}

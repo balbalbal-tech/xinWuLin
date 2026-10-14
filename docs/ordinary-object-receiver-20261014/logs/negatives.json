@@ -1,0 +1,62 @@
+{
+  "restored": true,
+  "originalSha256": "43429b05ebc6ae5e565da1134afb22e136a1a137b73645a4241e02eb5faf952e",
+  "mutations": [
+    {
+      "mutation": "ignore-refresh",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "real82 existing Player refresh preserves creation identity",
+      "sourceSha256": "48be4f31fc47e3c0f8ec572d376ac324c14838a1d05d404f88871f5015938ab9"
+    },
+    {
+      "mutation": "configure-again",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "existing lifecycle only read Player",
+      "sourceSha256": "2756c06f08451b37c090420dc54bd018b0e3715e5373a5a184a27d4df5e7de5a"
+    },
+    {
+      "mutation": "post-again",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "existing lifecycle only read Creature",
+      "sourceSha256": "1b16ffd869426c7dcd915cb5baef2e3bd9e4bd91ce78134db9203e090d62306d"
+    },
+    {
+      "mutation": "player-as-creature",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "new lifecycle order Player",
+      "sourceSha256": "09713844bc1382c16ba23a6691d39b29cad3d8a1dbc63ad2983258cc5cabd91e"
+    },
+    {
+      "mutation": "destroy-before-unregister",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "remove unregister before unload destroy",
+      "sourceSha256": "4280f093f41496b81780bdbc97b0dacc53a29f14fb73c82e6501725e9c3c8615"
+    },
+    {
+      "mutation": "omit-post",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "new lifecycle order Creature",
+      "sourceSha256": "f973c61c44ffef4c456a03f307a351f7425e4ddb2fe02644eab2abbcbb9a5cc6"
+    },
+    {
+      "mutation": "swallow-refresh",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "existing read failure keeps provider partial effects no retry",
+      "sourceSha256": "710a64cd341d8471de8898a40e716d550adf23e07eff15cb267b9e46c23b46b7"
+    },
+    {
+      "mutation": "skip-unload",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "remove unregister before unload destroy",
+      "sourceSha256": "72438c43c199b2f1accf77b7d30e52686a148fdb176a68325644b6b76ef9e65a"
+    }
+  ]
+}

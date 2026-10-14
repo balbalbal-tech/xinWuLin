@@ -1,0 +1,90 @@
+using Jianxia2.MobileWorldProtocol;
+namespace Jianxia2.Client.Networking.OrdinaryObjects;
+
+/// Concrete NEW headless wire-snapshot adapter. It reuses the official full82
+/// decoder and preserves controller/creation identity across refresh. It is not
+/// Unity ReadFromCreatePacket side effects, rendering, movement or a live profile.
+/// All parser/capacity/retirement rules here are reconstruction choices.
+public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntime<New_OrdinaryObject>
+{
+    private readonly Dictionary<ObjGuid, New_OrdinaryObject> entries = new();
+    private readonly Recovered_OrdinaryObjectReceiver<New_OrdinaryObject> receiver;
+    private readonly ObjGuid hero;
+    private readonly int capacity;
+    public object ScopeIdentity { get; } = new();
+    public bool Active { get; private set; } = true;
+    public int Count => entries.Count;
+    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity)
+    {
+        if (hero.TypeId != 11 || capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
+        this.hero = hero; this.capacity = capacity; receiver = new(this, hero);
+    }
+    public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
+    public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
+    public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
+    public void Retire()
+    {
+        if (!Active) return;
+        Active = false;
+        foreach (var entity in entries.Values) entity.Alive = false;
+        entries.Clear();
+    }
+    private void CheckActive() { if (!Active) throw new InvalidOperationException("Ordinary registry scope is retired."); }
+    private byte[] ReadValidated(ObjGuid guid, PacketReader body)
+    {
+        var writer = new PacketWriter(); writer.Guid(guid); writer.Raw(body.Raw(body.Remaining));
+        byte[] bytes = writer.ToArray();
+        _ = MobileWorldCodec.DecodeCreateObject(new(82, bytes), hero);
+        return bytes;
+    }
+    public New_OrdinaryObject CreateAndLoad(ObjGuid guid, OrdinaryObjectKind kind, PacketReader body)
+    {
+        CheckActive();
+        if (entries.Count >= capacity) throw new InvalidOperationException("NEW ordinary registry capacity exhausted.");
+        return new(guid, kind, ScopeIdentity, hero, ReadValidated(guid, body));
+    }
+    public void ReadFromCreatePacket(New_OrdinaryObject existing, PacketReader body)
+    {
+        RequireCurrent(existing);
+        byte[] next = ReadValidated(existing.Guid, body); // NEW transactional wire decode.
+        existing.ReplaceWireSnapshot(next);
+    }
+    public void Register(New_OrdinaryObject entity)
+    {
+        CheckActive();
+        if (!ReferenceEquals(entity.ScopeIdentity, ScopeIdentity) || !entity.Alive || entries.Count >= capacity)
+            throw new InvalidOperationException("Cannot register outside live bounded scope.");
+        entries.Add(entity.Guid, entity);
+    }
+    private void RequireCurrent(New_OrdinaryObject entity)
+    {
+        CheckActive();
+        if (!ReferenceEquals(entity.ScopeIdentity, ScopeIdentity) || !entries.TryGetValue(entity.Guid, out var current) || !ReferenceEquals(current, entity))
+            throw new InvalidOperationException("Stale ordinary object identity.");
+    }
+    public void Configure(New_OrdinaryObject entity) { RequireCurrent(entity); entity.ConfigureCount++; }
+    public void PostInit(New_OrdinaryObject entity) { RequireCurrent(entity); entity.PostInitCount++; }
+    public void Unregister(New_OrdinaryObject entity) { RequireCurrent(entity); entries.Remove(entity.Guid); }
+    public bool HasLiveGameObject(New_OrdinaryObject entity) => entity.Alive;
+    public void UnloadAssetBundle(New_OrdinaryObject entity) { entity.UnloadCount++; }
+    public void DestroyImmediate(New_OrdinaryObject entity) { entity.Alive = false; }
+}
+
+public sealed class New_OrdinaryObject
+{
+    private byte[] wire;
+    private readonly ObjGuid hero;
+    public ObjGuid Guid { get; }
+    public OrdinaryObjectKind Kind { get; }
+    public object ScopeIdentity { get; }
+    public object CreationIdentity { get; } = new();
+    public bool Alive { get; internal set; } = true;
+    public int RefreshCount { get; private set; }
+    public int ConfigureCount { get; internal set; }
+    public int PostInitCount { get; internal set; }
+    public int UnloadCount { get; internal set; }
+    internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes)
+    { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; }
+    internal void ReplaceWireSnapshot(byte[] bytes) { wire = bytes; RefreshCount++; }
+    public CreateObjectMessage Snapshot() => MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
+}

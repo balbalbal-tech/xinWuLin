@@ -1,0 +1,29 @@
+# Ordinary Creature/remote-Player82/83 receiver candidate
+
+2026-10-14. Reusable receive-side component, not a live gameplay/AOI integration. The existing two-object bootstrap profile, its rejection guards, Host producer, Pump and Godot presentation are unchanged.
+
+## Source and implementation
+
+Source study aoi-entry-exit-source-study/REPORT.md SHA2567b80ab3a296f3402dc7f2a0f30a6afdaacab7abaef7c81fb872d94375e8a75f0, PINS1337a4f2de7c8bc04b7ec973221736cd55a82b118a7dde718879259f7cdc864d. It rechecks27 complete GS FDEs/33519bytes,24 original jian2Code files at28a9d045635b830e32b03ef55364de13c1c4f6d8, and actual Host/client sources at main fa5de83e228d10a44b7104e17c1cb49b00724848. Ordinary distance exit and PC-client unknown25→Notify26 behavior remain unproved; neither is invented here.
+
+Recovered_OrdinaryObjectReceiver implements the source AppGame ordinary82/83 ordering through required synchronous runtime operations. Existing ordinary object: call its ReadFromCreatePacket once and return the SAME controller, without factory/Register/Configure/PostInit. New ordinary object: CreateAndLoad (both GUIDs, body reader, scene parent)→Register→Configure→PostInit. Remove: lookup→Unregister→live-game-object check→UnloadAssetBundle→DestroyImmediate. Missing removal only performs lookup. Exceptions propagate without retry/rollback; prior provider effects remain. Hero and non10/11 types are explicitly outside this bounded entry. Existing strict83 framing and fixed Hero identity are declared NEW restrictions.
+
+New_DecodedOrdinaryRegistry is a concrete production headless adapter, using the unchanged official MobileWorldCodec to consume complete opcode82/83 application payloads. It supports remote Player and Creature, explicit positive capacity, multiple simultaneous entries, stable Entry/CreationIdentity across refresh, new identity after delete/recreate, scope retirement, and owned typed snapshots. Its atomic full-wire decode then snapshot swap is NEW semantics, NOT Unity in-place reader side effects or malformed-packet partial writes. It does not render, resolve DB assets, instantiate equipment, drive paths, emit UI/audio events or cancel actual Godot asset loads. INTEGRATION.md names those exact remaining engine hooks and ready-to-reuse readers.
+
+Only two production .cs files under client/Networking/OrdinaryObjects and two test files are new source/project changes. Tests directly compile-link the production sources and reference the existing MobileWorldProtocol project. No new nested library project is placed under client or shared, avoiding generated obj files entering either parent default glob. Seven existing protocol dependency files are fixed/blob-verified and are not publication overwrites.
+
+## Validation
+
+Final minimal-layout Debug and Release each pass42/42 with zero warnings/errors. Tests include an independent BinaryWriter complete Player82 golden (not the production encoder), full codec-generated Player/Creature payloads with nested fields, existing-object refresh with stable identity and no reconfiguration, explicit multi-entity capacity, refresh-at-capacity, unknown/duplicate83, delete/recreate same GUID, distinct server GUIDs, stale-entry rejection, scope retirement, snapshot ownership, NEW malformed-input atomicity, exact lifecycle operation order and exception prefixes.
+
+Eight production-source mutations each compile and fail a required named assertion: ignore refresh, configure again, post-init again, Player as Creature, destroy before unregister, omit first post-init, swallow refresh exception, skip unload. Source is restored in finally; final dual-configuration builds/runs are repeated after restoration. The restored production/test/dependency bytes equal the stable11-file REVIEW_SOURCE_PINS snapshot. Read-only PE/PDB auditing binds4 final DLL/PDB pairs and21 source documents. No SDK processes outside this candidate are killed or shut down.
+
+Actual parent Godot client .NET compilation is separately recorded in CLIENT_BUILD_RESULT.json and its retained log. The isolated C#-only baseline is copied from the previously validated HP baseline/overlay, with703 inputs hashed and checked against frozen provenance or fresh official receipts; the two new production sources are then added. No asset import, Godot execution or gameplay test is implied by this compilation.
+
+## Integration boundary
+
+This candidate is not wired into the game. The existing fixture profile continues to reject remote Player, duplicate82 and entity count above2. A separate opt-in profile and qualified server producers remain necessary. AdventureView currently uses projection-reference identity: the future adapter must bind actor lifetime to stable Entry/CreationIdentity, NOT each newly decoded Snapshot.83 must retire/cancel old loads; equal-GUID recreation gets a new token. Registry access must be serialized on the Pump owner thread. Historical snapshots remain readable after retirement, so publication must recheck Active/Alive plus scope/creation identity. Do not add another abstract registry instead of connecting this one.
+
+Retained local audit manifest and exact publication overlay are separate. Build outputs/PDB/caches and the large client compilation tree remain local audit material, not files to commit. There is no Git publication, Host admission, AOI producer, TTL, new wire epoch, original GS execution, or claim of a rendered remote player.
+
+The real Godot parent build succeeded with zero warnings/errors. CLIENT_PDB_CHECK additionally binds its DLL/PDB and confirms both added production documents match the final source. The Godot PDB contains2078 documents;1429 generated virtual paths are not retained and are explicitly reported unavailable, not claimed as a complete source-file checksum closure. Candidate standalone4-DLL/PDB/21-document closure remains fully retained and verified.

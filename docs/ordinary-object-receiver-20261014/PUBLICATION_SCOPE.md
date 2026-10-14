@@ -1,0 +1,1 @@
+Exact new-file overlay: two production sources and two test files; seven existing protocol inputs are references only. Local retained manifest is archival, not a commit list. No binary, cache, bin/obj or large client compile tree is published. Current game profile and Pump unchanged. Godot generated virtual PDB paths are disclosed, not claimed fully retained.

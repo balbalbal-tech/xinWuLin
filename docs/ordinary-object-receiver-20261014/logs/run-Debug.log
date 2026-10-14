@@ -1,0 +1,43 @@
+PASS independent BinaryWriter Player82 golden
+PASS real82 remote Player fields and ordinary schema
+PASS real82 existing Player refresh preserves creation identity
+PASS real82 existing Creature refresh preserves creation identity
+PASS explicit capacity supports three ordinary entities
+PASS capacity full allows refresh but rejects new
+PASS real83 delete then same GUID creates distinct lifetime
+PASS unknown and duplicate83 are no op
+PASS NEW retired scope cannot receive stale82 or83
+PASS NEW scope replacement separates equal GUID
+PASS stale entry cannot configure replacement same GUID
+PASS equal UID different server GUID is independent
+PASS unknown83 preserves other registered entities
+PASS NEW malformed refresh retains prior snapshot
+PASS NEW malformed create does not register
+PASS NEW strict83 trailing bytes has no deletion effect
+PASS wire input and returned snapshot are independently owned
+PASS Hero82 explicitly outside ordinary profile
+PASS Hero83 explicitly outside ordinary profile
+PASS unsupported TID explicitly rejected
+PASS wrong opcode has no provider effect
+PASS truncated GUID has no provider effect
+PASS new lifecycle order Creature
+PASS existing lifecycle only read Creature
+PASS new lifecycle order Player
+PASS existing lifecycle only read Player
+PASS remove unregister before unload destroy
+PASS remove dead game object skips unload destroy
+PASS remove absent only lookup
+PASS new exception exact prefix 0
+PASS new exception exact prefix 1
+PASS new exception exact prefix 2
+PASS new exception exact prefix 3
+PASS new exception exact prefix 4
+PASS remove exception exact prefix 0
+PASS remove exception exact prefix 1
+PASS remove exception exact prefix 2
+PASS remove exception exact prefix 3
+PASS remove exception exact prefix 4
+PASS existing read failure keeps provider partial effects no retry
+PASS NEW capacity must be explicit positive
+PASS NEW runtime constructor guard
+RESULT ordinary objects 42/42

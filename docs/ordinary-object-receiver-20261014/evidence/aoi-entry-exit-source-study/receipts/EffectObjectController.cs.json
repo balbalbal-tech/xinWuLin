@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "using UnityEngine;\r\n\r\npublic class EffectObjectController : LocatableController\r\n{\r\n\tprivate SpellEffect m_spellEffect;\r\n\r\n\tpublic override void ConfigComponent()\r\n\t{\r\n\t\tbase.ConfigComponent();\r\n\t\tbase.gameObject.tag = \"NPC\";\r\n\t\tbase.gameObject.layer = LayerMask.NameToLayer(\"NpcLayer\");\r\n\t}\r\n\r\n\tprotected override void Start()\r\n\t{\r\n\t\t//IL_0041: Unknown result type (might be due to invalid IL or missing references)\r\n\t\t//IL_0047: Unknown result type (might be due to invalid IL or missing references)\r\n\t\tbase.Start();\r\n\t\tstring effectArgs = GetLocatable<EffectObject>().effectArgs;\r\n\t\tif (effectArgs != null)\r\n\t\t{\r\n\t\t\tint currentKey = SpellEffectMgr.Instance.GetCurrentKey();\r\n\t\t\tParserCache.SfxCfg[] array = ParserCache.Instance.Parse_SfxCfg(effectArgs);\r\n\t\t\tm_spellEffect = new SpellEffect(base.Guid, array[0], 1, currentKey, 0, ObjGUID.ObjGUID_NULL);\r\n\t\t\tm_spellEffect.Init();\r\n\t\t}\r\n\t}\r\n\r\n\tprotected override void OnDestroy()\r\n\t{\r\n\t\tbase.OnDestroy();\r\n\t\tif (m_spellEffect != null)\r\n\t\t{\r\n\t\t\tm_spellEffect.Destroy();\r\n\t\t\tm_spellEffect = null;\r\n\t\t}\r\n\t}\r\n\r\n\tpublic override void LoadFormPacket(NetPacket recvPacket)\r\n\t{\r\n\t\tm_locatable = new EffectObject();\r\n\t\tm_locatable.ReadFromCreatePacket(recvPacket);\r\n\t}\r\n}\r\n",
+    "encoding": "utf-8",
+    "sha": "b85d8607cca6a2c61bd733229d8ddaa9e81dca32",
+    "display_url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/EffectObjectController.cs",
+    "display_title": "EffectObjectController.cs"
+  },
+  "isError": false
+}
