@@ -1,0 +1,14 @@
+[
+  {
+    "mutation": "greater-equal",
+    "exit": 134,
+    "expected": "special frame equality reaches tail",
+    "mutated_sha256": "e41ea6eedaf09644bbdac8cd6b1904e1cf9b26f89a8661035f26bfe1edfa6d46"
+  },
+  {
+    "mutation": "early-negative-link",
+    "exit": 134,
+    "expected": "link -2 reaches tail",
+    "mutated_sha256": "af91c702b67ac7e1e6e5dc29b7cafb2cfa7b1a1070472114e16195f4e133e7f2"
+  }
+]
