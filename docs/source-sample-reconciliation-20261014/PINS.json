@@ -1,0 +1,165 @@
+{
+  "method": "Read existing documents, narrow source/ASM ranges and ELF file bytes only. No target execution, emulation, SDK or new disassembly dump.",
+  "mobileCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elf": {
+    "path": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "files": [
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/AppGame.cs",
+      "sha256": "63e8edcbd7c0e88ac0ef39d3ab0690ff06f857b386a0cfa08448b71a45d8a047",
+      "bytes": 54039
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/Hero.cs",
+      "sha256": "0b3cd6f1e3bb732db664125ff1c05156648491742952707179537a78e4a022f7",
+      "bytes": 22794
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/HeroController.cs",
+      "sha256": "2c91ff34f87dab65740f6f9bbe46a4dafd2a84ede5402f355c431c0020407fb5",
+      "bytes": 20999
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/Unit.cs",
+      "sha256": "84aa2db23b01f65780a53c22e3f380748f69b8c2968d78f3f30eaeff18810466",
+      "bytes": 25740
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/UnitController.cs",
+      "sha256": "1d6c574d41365a005c80c613b950b4e9eddb2327b8594065e9aa0b1906754ea4",
+      "bytes": 7129
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/PathMoveComponent.cs",
+      "sha256": "670f208c0bc238c15c78c5cf414694abb1c6a13dda77c4a660cfa1079d4b6ba4",
+      "bytes": 18125
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/SmoothMoveComponent.cs",
+      "sha256": "d0723af14596fe8d69749dbcac21469d9101a13512298ce312c174c071412847",
+      "bytes": 9040
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/GameSessionHandler.cs",
+      "sha256": "2329071b5668f01793da473ec17d8ae3673cfa25af97af1aca419414ae96c1d7",
+      "bytes": 162975
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/source/GameSession.cs",
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "bytes": 56694
+    },
+    {
+      "path": "/tmp/jianxia-mobile-movement-contract-20261014/MOVEMENT_WIRE_CONTRACT.json",
+      "sha256": "97e805e19bd8f1f87c689a3cfd18150fbee62ef64afe17749ef62ccb1047952c",
+      "bytes": 44159
+    },
+    {
+      "path": "/tmp/jianxia-gs-sync-lifecycle-contract-20261014/CONTRACT.md",
+      "sha256": "b8b47b7c0da903329d825a019aeebed0eac2552951d6f809b26a46cb323bc585",
+      "bytes": 18246
+    },
+    {
+      "path": "/tmp/jianxia-gs-owner-correction-study-20261014/OWNER_CORRECTION_EVIDENCE.md",
+      "sha256": "3620ee5ec30f91a62805ef8c1a6db71933267ff2a347029fc1e9c9ad6834279a",
+      "bytes": 15714
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/REPORT.md",
+      "sha256": "f699c84ed4a51181a11c818bd6df44a600f8e5e78cb74567c87103cb9ebb2642",
+      "bytes": 13961
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-visibility-lifecycle-20261013/REPORT.md",
+      "sha256": "a5633e1331bfa1da037579e69fc883c6d2b2b52b27566ace0edda7c189f9d595",
+      "bytes": 14704
+    },
+    {
+      "path": "/tmp/jianxia-mobile-region-sampling-candidate-20261014/README.md",
+      "sha256": "61da2904df81d246408c6a7f58f358862b818b3dde8b3652cfe15727f7e40f73",
+      "bytes": 7516
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/gs-position-request-study/REPORT.md",
+      "sha256": "9f386595fc32c93d5e7380eb1feefde1f90b3c7eeb901178634405ea4576e515",
+      "bytes": 8319
+    }
+  ],
+  "asmByteChecks": [
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/6ce6a4.asm",
+      "sha256": "66d62ab11ae9d89207a39230ed861361fbf0fb0c5f4276cb489c9e394ba11587",
+      "start": "0x6ce6a4",
+      "endExclusive": "0x6ceffb",
+      "bytes": 2391,
+      "codeSha256": "43cd72133b19566fdfd7e00bee6d57ecfb9ffb770d2f5fe9097fbacaba3e9a1b",
+      "matchesPinnedElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/6495a0.asm",
+      "sha256": "bc1684d2a7bbcaf9f80cdf0864c261ba01451edbace79fa5df2b13fc8095ee0f",
+      "start": "0x6495a0",
+      "endExclusive": "0x64a109",
+      "bytes": 2921,
+      "codeSha256": "61db92073253e4b9f697e3c2d561ba45b2aea6281a05ba673eede0561e62ac5c",
+      "matchesPinnedElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/6648f8.asm",
+      "sha256": "1e764208025aafb665503f41dc78458c642a295b10a8a7fdb109ed4a6ad7ff20",
+      "start": "0x6648f8",
+      "endExclusive": "0x66813f",
+      "bytes": 14407,
+      "codeSha256": "e94d9327ba163dfeeaf6a71d9352c5dadb80bed3656c57ab15560718e7adf374",
+      "matchesPinnedElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/5d0c1a.asm",
+      "sha256": "830fbb03be932096af34c1755b15fd9127c24591e90470f5e6672aa3ece80619",
+      "start": "0x5d0c1a",
+      "endExclusive": "0x5d0d24",
+      "bytes": 266,
+      "codeSha256": "57c3f72630e65be5c8cc0cd160364009d29f44b527ebe7881db9974fd8dcf939",
+      "matchesPinnedElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/5d0dfc.asm",
+      "sha256": "b80389946b55eeebc738c4e974a942d11e7fde95498c998d3a72991b297b73ce",
+      "start": "0x5d0dfc",
+      "endExclusive": "0x5d0f6b",
+      "bytes": 367,
+      "codeSha256": "b41d838550cd03869d0924d92273d33aea18a9241ce4a282d2ec6b57d6f47583",
+      "matchesPinnedElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/64844a.asm",
+      "sha256": "dd0c4d4a6509cac771fe009612543ecaf8eebe54ec753e79b7cf9ea7572fc0ab",
+      "start": "0x64844a",
+      "endExclusive": "0x64863a",
+      "bytes": 496,
+      "codeSha256": "1950b75ecde36bbea466c3125137faef67472853f617ceb356977e9c98f77038",
+      "matchesPinnedElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/6d1478.asm",
+      "sha256": "d77d0217a1693b8c52de0a6055619312ea30378d3aca67d7bda8b0f39a4fc2d7",
+      "start": "0x6d1478",
+      "endExclusive": "0x6d16a4",
+      "bytes": 556,
+      "codeSha256": "53bc541f4cd70199579b78ea3aa0180139ec0c263465705620599995329a31f5",
+      "matchesPinnedElf": true
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-first-world-sync-20261013/asm/64a1ae.asm",
+      "sha256": "636f883819e1ec04c956774829bb71ed65563278fb3b494037b8aa80fbbc3fa2",
+      "start": "0x64a1ae",
+      "endExclusive": "0x64a69f",
+      "bytes": 1265,
+      "codeSha256": "9c9bc768313369fe9654d6eea378c71d8a5d586fb55ed58121688e7cc7dad4d4",
+      "matchesPinnedElf": true
+    }
+  ]
+}
