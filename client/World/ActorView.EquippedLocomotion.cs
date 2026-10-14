@@ -5,6 +5,19 @@ namespace Jianxia2.Client.World;
 public partial class ActorView
 {
     private int _sourceEquipmentThirdClass;
+    private bool _directSourceLocomotion;
+
+    // Animation selection only: mobile presentation already owns position.
+    // Attaching a motion buffer here would introduce a second movement owner.
+    internal void ConfigureDirectSourceLocomotion()
+    {
+        if (_directSourceLocomotion) return;
+        if (!NativePresentation) throw new InvalidOperationException("Source locomotion requires native presentation");
+        _directSourceLocomotion = true;
+        // Invalidate only the cached locomotion alias, never a skill lease.
+        if (_playing is "idle" or "run") _playing = "";
+    }
+
     internal string SourceLocomotionDiagnostic { get; private set; } = "unselected";
 
     private void SetLocomotionEquipment(uint unityItem)
@@ -19,7 +32,7 @@ public partial class ActorView
 
     private string ResolveSourceLocomotion(string name)
     {
-        if (!UsesSourceLocomotion || name is not ("idle" or "run")) return name;
+        if ((!UsesSourceLocomotion && !_directSourceLocomotion) || name is not ("idle" or "run")) return name;
         int body = SourceEquippedLocomotion.Body(ModelPath);
         if (body == 0) return name; // This finite source export is only for these two avatars.
         var selection = SourceEquippedLocomotion.Select(body, _sourceEquipmentThirdClass, name == "run");
