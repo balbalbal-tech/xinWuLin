@@ -1,0 +1,161 @@
+{
+  "mode": "static-only plus pure integer-expression audit; no original GS execution/emulator, SDK, Git writes or Host",
+  "elfPath": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "fixedMain": "66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4",
+  "asmRanges": [
+    {
+      "path": "source/4e4864.asm",
+      "start": "0x4e4864",
+      "endExclusive": "0x4e48fc",
+      "contiguousInstructionBytes": 152,
+      "decodedBytesSha256": "dbfff0c3a66ca95b8bd62a457df53d2300cb93a582fa4ad26998551f44092d15"
+    },
+    {
+      "path": "source/4e3452.asm",
+      "start": "0x4e3452",
+      "endExclusive": "0x4e34a6",
+      "contiguousInstructionBytes": 84,
+      "decodedBytesSha256": "c4b1d21ae9f294de8b46f6353990834a4865a0c221f2c12c78272ca64016791b"
+    },
+    {
+      "path": "source/4d48e2.asm",
+      "start": "0x4d48e2",
+      "endExclusive": "0x4d4906",
+      "contiguousInstructionBytes": 36,
+      "decodedBytesSha256": "31692a1a011085ce3e8f3bdd701cc9386aed0c58722cb99b3ecd0c5d1f9f36ca"
+    },
+    {
+      "path": "source/4bb42e.asm",
+      "start": "0x4bb42e",
+      "endExclusive": "0x4bb46b",
+      "contiguousInstructionBytes": 61,
+      "decodedBytesSha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "path": "source/4cddf6.asm",
+      "start": "0x4cddf6",
+      "endExclusive": "0x4cde1e",
+      "contiguousInstructionBytes": 40,
+      "decodedBytesSha256": "89fc04215142bb5216377944d673e23b54572e12d58165d6c3ef121c2d259239"
+    },
+    {
+      "path": "source/caller_counter_context.asm",
+      "start": "0x4dc3a0",
+      "endExclusive": "0x4dc46b",
+      "contiguousInstructionBytes": 203,
+      "decodedBytesSha256": "e89e367e3cab5ef413db7bf19a26840993f48c696602da4fda09d0f3a8dbfd7e"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-prechecker-prefix-study/REPORT.md",
+      "sha256": "b0132f70b1c3acba2be1655cbe44169e3334a5222d3c3b94c2e42b6b34cc1e01"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-prechecker-prefix-study/PINS.json",
+      "sha256": "c4832eaa953358ad5a3e3406126f5bc44f7f9edb16aeb9ac0fb8ff674e02905d"
+    },
+    {
+      "path": "/workspace/scratch/82170c2f696a/player-prechecker-leaf-study/PINS.json",
+      "sha256": "5ac762b169f9bd733fc1f9d9aaadd74f5d7a2fa13d9184efbaad208ca87b0e6d"
+    }
+  ],
+  "files": [
+    {
+      "path": "ARITHMETIC_AUDIT.json",
+      "bytes": 1238,
+      "sha256": "1d91aeb1533816995a80d2ea7296fdd1174746527b9c0129c4e7f737b1d85218"
+    },
+    {
+      "path": "ASM_RANGES.json",
+      "bytes": 1401,
+      "sha256": "99babb1eca6a1da69e513a3b78eb114b0633b359487a918997d31f8bbaee2378"
+    },
+    {
+      "path": "MAIN_REUSE.json",
+      "bytes": 3972,
+      "sha256": "3e7845326e62570ac81f9180176d483ef95eeb0ba2ae052c333193cda5bb96fb"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 12215,
+      "sha256": "a057b88bb0801dbd75513dc480ff19e28421e9ebd0b475c8e215cf89b2834ef6"
+    },
+    {
+      "path": "extract_static.py",
+      "bytes": 2317,
+      "sha256": "6e24582c154004c523583a89cdcb46b5e78de4597e5f61a3f7f778f7a81339ac"
+    },
+    {
+      "path": "main/ActorPool/Recovered_ActorIdentity.cs",
+      "bytes": 1158,
+      "sha256": "a7757101df067cc6c7a2e83154e9731261c4de11f370e090d7f8db95c69e9f51"
+    },
+    {
+      "path": "main/ActorPool/Recovered_SegmentedActorIndexPool.cs",
+      "bytes": 7366,
+      "sha256": "af3752a773d5b0cc99567f41fc9e326519ba6d1d6374b3d3c0d1838a2b761d5d"
+    },
+    {
+      "path": "main/HeartbeatMaintenance/FiniteMaintenance.cs",
+      "bytes": 13730,
+      "sha256": "96c3249571f56f64377cb6c2a97dbd952a449ca8f2027e6ecf61e778f7c43938"
+    },
+    {
+      "path": "main/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "bytes": 611,
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+    },
+    {
+      "path": "main/PlayerMomentum/Recovered_PlayerMomentum.cs",
+      "bytes": 11454,
+      "sha256": "23994281945d22f29ce2304a4456939c4d15885598040dd105b0a9311a1a0c77"
+    },
+    {
+      "path": "main/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36"
+    },
+    {
+      "path": "main/WalkDispatch/WalkDispatcher.cs",
+      "bytes": 17915,
+      "sha256": "138454738bbe78326cf33792526fa4c41ffb3bb054302b0afe825edffb349f2b"
+    },
+    {
+      "path": "main/WalkDispatch/WalkState.cs",
+      "bytes": 6501,
+      "sha256": "02cef4a0c73099698c252df1a57615f82c10801c7329e73685c41bc57663226f"
+    },
+    {
+      "path": "source/4bb42e.asm",
+      "bytes": 1473,
+      "sha256": "daa0716a76ef4eeafb383d37f9aef2338bd83322d7f43e39cf786eaf36704326"
+    },
+    {
+      "path": "source/4cddf6.asm",
+      "bytes": 871,
+      "sha256": "a1aaf638c18213d42603c75eb76d9d88628d5aea5fa03ff5d1d876790ac41446"
+    },
+    {
+      "path": "source/4d48e2.asm",
+      "bytes": 866,
+      "sha256": "520ebc51e441cfd4de860bc2bfb84142458685a76cefd3ade8ba3b93b964717a"
+    },
+    {
+      "path": "source/4e3452.asm",
+      "bytes": 1638,
+      "sha256": "7812e868856ed5ecb3d0ac337be79c4ef9630f580f158bc9e7c220b16915419d"
+    },
+    {
+      "path": "source/4e4864.asm",
+      "bytes": 2693,
+      "sha256": "d827f7dadcd4fe11666de34954ce0e4075168648a6feb44fb56f0d02714c6ffb"
+    },
+    {
+      "path": "source/caller_counter_context.asm",
+      "bytes": 3624,
+      "sha256": "8250e0d73a5289b45ea12c395dfc0d2f0dbaf74ccded9d3dc977e33f2f76ccf1"
+    }
+  ]
+}

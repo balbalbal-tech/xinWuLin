@@ -1,0 +1,164 @@
+[
+  {
+    "mutation": "reject-pool-zero",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "pool slot0 is a real eligible entry",
+    "sourceSha256": "2c9aab097e98ae15a34c2e31b2fa4fa955616b374aefe66a36a7a77f9d7ea772",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "d9aae2d0fa613d68e1cbd28998d10144a2df2a18f6fcfd87ae3758fb5e79d861"
+  },
+  {
+    "mutation": "unsigned-count",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "pool signed negative count rejects without table read",
+    "sourceSha256": "9669c320b25ce84fbca130ec6b2f55e6a9acec4d1bf3830256874a4e8ff1247b",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "7ca3c12db31611b170102f5a3759e3edfc89792d3d069fa80a01faa02c3ef960"
+  },
+  {
+    "mutation": "inclusive-pool-bound",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "pool index equal count is excluded",
+    "sourceSha256": "85e09c8d958b737edc73ea72a0f84ea0a6dbbcdf5447fed26946ac960023fd25",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "211b201ec5a0daf5b30a468bcf57bd6885283c76b5962ddc6bc00227b7d3b20c"
+  },
+  {
+    "mutation": "pool-stride4",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "pool positive index uses8 byte stride without membership checks",
+    "sourceSha256": "e9f59e76ae04d0bf34f5118e3bfef407a09b68fa936fe97ff2bde8744c5e57e7",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "321ec0e6546c10d89657eaa43b92d5bae311a1795dd96b67682d2a39b673dd44"
+  },
+  {
+    "mutation": "null-table-shortcut",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "zero table adds no null guard before actual pointer read",
+    "sourceSha256": "a98ce2d0f7db9770a46b4d4c86d4f6689c9c184d0ce8bee40bef52225c840576",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "4af7e24ede8b20635a87850b7e6fffe956a4eaba8095479e342429393b9096a0"
+  },
+  {
+    "mutation": "cache-first-index",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "resolver uses fresh second positive index instead of first",
+    "sourceSha256": "dc2a27cc2b617386bd30694d3dde0bf4098d0e64abde0472a1c13cd880c7087e",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "cfb3d0d0b54c4895305ebb7ef3dcb208cfe4b2cfc856f3e710f700774731c0b9"
+  },
+  {
+    "mutation": "second-index-early-guard",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "resolver second negative index still reads global and pool pointer",
+    "sourceSha256": "d61b02f84695b524eab82026966a1a9ff0e25cd1b6356e43794920eddc87e2ab",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "46b8c925747871421eb99bd13d1177feb69bd991eb8727929bbb323be69a3ac9"
+  },
+  {
+    "mutation": "mask-bit-index",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar mask0x8 skips both coefficients and level",
+    "sourceSha256": "8c4e1976299f9fecbf712825709b980ffa4cc510caa404c172081eb26a049bbb",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "aa2820173ef63d8aec61dabb72d64c96f2e3cb12a4acfc094382a2a399da16ce"
+  },
+  {
+    "mutation": "noncanonical-mask",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "flag mask helper returns canonical0 and1",
+    "sourceSha256": "f60d6967fec5881a7defae876d1b53b0af60032a69bcf2f2ead51bfca464941d",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "fda1a60e5e17b3cb6dccb460e41115d6365459a58f84ea3cca47d9a39f5fc887"
+  },
+  {
+    "mutation": "skip-zero-mask-read",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "zero mask still performs flags DWORD read",
+    "sourceSha256": "08843c42d47debb6e3c6844715852567d620cdf016a354e8401b74378b45590b",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "f8f2b565f33ac37f3c88ff3b762e06a39753f7af96177bc223ac030fdfee2c02"
+  },
+  {
+    "mutation": "cache-coefficient-global",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar exact trace retains two fresh coefficient globals and WORD level",
+    "sourceSha256": "a20d3515c33e9ba2e4a58486a889dd10efced857b002e81206a3614163012102",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "85cdcfb296a42e148d669c4bdfb858c47509040308232bc2e667b19d1f1d2b7a"
+  },
+  {
+    "mutation": "scale-before-base",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar exact trace retains two fresh coefficient globals and WORD level",
+    "sourceSha256": "5c2fe9ce6c78f32b81711b77aee72a2beef996d00899c18225192fd05e12dc26",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "f748677e257fc814b114d4a81c0a176e99462a417c452a4a99d2bcc363bc20f1"
+  },
+  {
+    "mutation": "unsigned-level",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar negative division boundaries preserve signed16",
+    "sourceSha256": "502131f86e16cda3d7f03649e14f4281c0703812a0578ecdd0e18b74943898fd",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "31c4956b67c7e7ed4d7ec5573c484ee9c3e649afae96f19e43b5518e0bca1c48"
+  },
+  {
+    "mutation": "wide-level-read",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar exact trace retains two fresh coefficient globals and WORD level",
+    "sourceSha256": "22bc56db16a150aff8712954437f31e3a6ee4c5e79ef39dc03aed1fe285ab18e",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "79bd9fbb55cf33b23c9e08047a2e60d93cc1e948acac1aa334b5cdd67caee06f"
+  },
+  {
+    "mutation": "reresolve-level-npc",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar retains resolved NPC without a third Player index read",
+    "sourceSha256": "5224ddebd091fed48535d7c1da1b17f3162d8eacc3715c04b5c57a646ae000e4",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "b5a456126ef575e1a4ce70a1e67f9cb517f210472c6897a3c8c6ccab2623dcf1"
+  },
+  {
+    "mutation": "negative-floor",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar negative small levels truncate toward zero",
+    "sourceSha256": "59b6abcb186938f2e6bbf555adb8648fbb9bfd682a2cc92f067a5c837ea31290",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "e75e4807e27b2bbdccefb42cd9676487764a0072f81bf799c498081e96013e58"
+  },
+  {
+    "mutation": "checked-scalar",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar multiplication and addition wrap32 without clamp",
+    "sourceSha256": "dd2a41eeef22683e308fad723b10bb82b93bb45c1705fa4783410b87bf8acd3a",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "e8e6881cf6a7734f5062ed1815da8191962e0f1aa823d3fad34df0adb7b33a56"
+  },
+  {
+    "mutation": "clamp-scalar",
+    "buildExit": 0,
+    "runExit": 1,
+    "expectedFailure": "scalar multiplication and addition wrap32 without clamp",
+    "sourceSha256": "28dd49a07a1b04e6b2b66b5490cbab34767e128ba61551170f71d0f7ff10a5e2",
+    "testDllSha256": "581c91a69bf28c8e540cab100b32573548176cf6a58b0dc8a96493dd713a4a58",
+    "mutatedModuleDllSha256": "9bcccd3a2da0ab92f3d5eb75c862d2f0b0fcb85cb82bbd43f26f202b221b3e2b"
+  }
+]

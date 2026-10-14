@@ -1,0 +1,76 @@
+{
+  "scope": "Pure finite integer-expression comparison, not binary execution, emulator, game runtime or SDK test.",
+  "domainCount": 65536,
+  "mismatches": 0,
+  "identity": "decoded multiply/shift/sign-correction equals signed16 / 5, truncated toward zero",
+  "examples": [
+    {
+      "signed16": -32768,
+      "quotient": -6553
+    },
+    {
+      "signed16": -32767,
+      "quotient": -6553
+    },
+    {
+      "signed16": -11,
+      "quotient": -2
+    },
+    {
+      "signed16": -10,
+      "quotient": -2
+    },
+    {
+      "signed16": -9,
+      "quotient": -1
+    },
+    {
+      "signed16": -6,
+      "quotient": -1
+    },
+    {
+      "signed16": -5,
+      "quotient": -1
+    },
+    {
+      "signed16": -4,
+      "quotient": 0
+    },
+    {
+      "signed16": -1,
+      "quotient": 0
+    },
+    {
+      "signed16": 0,
+      "quotient": 0
+    },
+    {
+      "signed16": 1,
+      "quotient": 0
+    },
+    {
+      "signed16": 4,
+      "quotient": 0
+    },
+    {
+      "signed16": 5,
+      "quotient": 1
+    },
+    {
+      "signed16": 6,
+      "quotient": 1
+    },
+    {
+      "signed16": 9,
+      "quotient": 1
+    },
+    {
+      "signed16": 10,
+      "quotient": 2
+    },
+    {
+      "signed16": 32767,
+      "quotient": 6553
+    }
+  ]
+}

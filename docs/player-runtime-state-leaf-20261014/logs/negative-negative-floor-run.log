@@ -1,0 +1,70 @@
+PASS mandatory exact-width provider rejects null
+PASS pool negative index returns0 before any read including invalid pool
+PASS pool signed negative count rejects without table read
+PASS pool count0 excludes slot0
+PASS pool index equal count is excluded
+PASS pool index greater than count is excluded
+PASS pool maximum signed count still excludes equal maximum index
+PASS pool slot0 is a real eligible entry
+PASS pool positive index uses8 byte stride without membership checks
+PASS pool actual null entry returns0
+PASS pool zero identity adds no null guard before required count read
+PASS zero table adds no null guard before actual pointer read
+PASS missing pool count fails rather than returning null
+PASS missing pool table fails after successful count
+PASS missing table entry fails after count and table pointer
+PASS checked pool address overflow precedes unreadable count
+PASS checked table slot overflow retains prior count table reads
+PASS flag mask helper returns canonical0 and1
+PASS zero mask still performs flags DWORD read
+PASS high bit flag mask has unsigned bitwise identity
+PASS missing flags remain failure for zero mask
+PASS flag address overflow is explicit NEW refusal
+PASS resolver initial nonpositive index performs only one read
+PASS resolver second negative index still reads global and pool pointer
+PASS resolver second zero index resolves slot0
+PASS resolver uses fresh second positive index instead of first
+PASS negative second index cannot hide unavailable global
+PASS negative second index cannot hide unavailable pool pointer
+PASS second index read failure prevents all globals
+PASS first index read failure is not a guard zero result
+PASS resolver null global is still used for exact pool field read
+PASS resolver checked global offset overflow retains both index loads
+PASS resolver checked Player offset overflow is early refusal
+PASS scalar absent NPC skips flags coefficients and level
+PASS scalar real null table entry skips all later reads
+PASS scalar mask0x8 skips both coefficients and level
+PASS scalar unrelated bit0x100 does not act as mask0x8
+PASS scalar exact trace retains two fresh coefficient globals and WORD level
+PASS scalar uses newly resolved NPC not any visit saved NPC
+PASS scalar retains resolved NPC without a third Player index read
+FAIL scalar negative small levels truncate toward zero: System.Exception: expected 7, got -84
+   at Program.Eq[T](T a, T b) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 9
+   at Program.<>c.<Main>b__18_40() in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 59
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 8
+FAIL scalar negative division boundaries preserve signed16: System.Exception: expected -6553, got -6554
+   at Program.Eq[T](T a, T b) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 9
+   at Program.<>c.<Main>b__18_41() in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 60
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 8
+FAIL scalar multiplication and addition wrap32 without clamp: System.Exception: expected 6553, got -2147477094
+   at Program.Eq[T](T a, T b) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 9
+   at Program.<>c.<Main>b__18_42() in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 61
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 8
+PASS computed scalar zero still reaches every required coefficient and level read
+PASS base read failure prevents scale global and level
+PASS scale global failure occurs after captured base
+PASS scale field failure prevents exact WORD level read
+PASS missing level WORD fails after both coefficient observations
+FAIL full signed16 quotient domain equals decoded arithmetic identity: System.Exception: expected -6553, got -6554
+   at Program.Eq[T](T a, T b) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 9
+   at Program.<>c.<Main>b__18_48() in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 69
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 8
+FAIL full signed16 domain with wrap coefficients matches wide independent arithmetic: System.Exception: expected -45872, got 2147437769
+   at Program.Eq[T](T a, T b) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 9
+   at Program.<>c.<Main>b__18_49() in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 74
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/player-runtime-state-leaf-candidate/source/tests/GsPlayerRuntimeStateLeaf/Program.cs:line 8
+PASS pool maximum valid index uses full64 slot address arithmetic
+PASS scalar missing flags fails before coefficient globals
+PASS scalar base global failure follows resolver and flags
+PASS checked coefficient address overflow retains the exact reached prefix
+RESULT 49 passed, 5 failed
