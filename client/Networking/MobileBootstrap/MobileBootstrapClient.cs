@@ -22,6 +22,11 @@ public sealed class MobileBootstrapClient : IDisposable
     public const string ExpectedRuntimeMode = "gs-business-lua55-mobile-decompressed-bootstrap-v1";
     public Guid InstanceId { get; } = Guid.NewGuid();
     public bool RequireGodotPresentation { get; }
+    public bool EnableOnePath { get; }
+    public MobileOnePathState? OnePath { get; private set; }
+    private CancellationTokenSource _movementScope = new();
+    private Task _movementTail = Task.CompletedTask;
+    private bool _movementInitialized;
     public long ConnectionGeneration { get; private set; }
     public long AuthenticationGeneration { get; private set; }
     // Diagnostics only in UI mode: external callers must not drain or write it.
@@ -54,8 +59,8 @@ public sealed class MobileBootstrapClient : IDisposable
     private uint _selectingCharacter;
     private bool _selectionAccepted;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null)
-    { RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false)
+    { EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
 
     public async Task<bool> ConnectAsync(string host, int port)
     {
@@ -112,7 +117,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && packet.Opcode is 42 or 43 or 44 or 82 or 83) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || EnableOnePath && packet.Opcode is 49 or 56)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -153,7 +158,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
                 _pending.Remove(auth.RequestId);
-                if (auth.RuntimeMode != ExpectedRuntimeMode) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.RuntimeMode != (EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
                     RetireScope(); _pending.Clear(); ClearControlReplies(); AuthenticationGeneration++;
@@ -246,13 +251,30 @@ public sealed class MobileBootstrapClient : IDisposable
                         Presentation = new(Presentation.Map, true, Presentation.Hero, CopyNpcs());
                     }
                 }
-                _objects.Add(obj.Guid, obj); CreateCount++; return;
+                _objects.Add(obj.Guid, obj);
+                if (EnableOnePath && obj.Guid == HeroGuid && obj.Body is HeroCreateBody)
+                {
+                    if (_movementInitialized) throw new InvalidDataException("mobile_one_path_hero_recreation");
+                    _movementInitialized = true;
+                    OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
+                }
+                CreateCount++; return;
+            case 56:
+                if (!EnableOnePath || Phase != MobileBootstrapPhase.InMap || OnePath is null)
+                    throw new InvalidDataException("mobile_speed_before_hero_or_optin");
+                QueueMovement(OnePath.Install(MobileWorldCodec.DecodeSpeedSettings(packet)));
+                OnePath.AcknowledgmentQueued(); return;
+            case 49:
+                if (!EnableOnePath || Phase != MobileBootstrapPhase.InMap || OnePath is null)
+                    throw new InvalidDataException("mobile_stop_before_hero_or_optin");
+                OnePath.ApplyStop(MobileWorldCodec.DecodeStopNotification(packet)); return;
             case 83:
                 if (Phase != MobileBootstrapPhase.InMap) throw new InvalidDataException("mobile_remove_outside_map");
                 var removed = MobileWorldCodec.DecodeRemoveObject(packet);
                 if (_objects.Remove(removed))
                 {
                     RemoveCount++; _npcs.Remove(removed);
+                    if (removed == HeroGuid) { OnePath?.Retire(); OnePath = null; _movementScope.Cancel(); }
                     if (RequireGodotPresentation)
                         Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs());
                 }
@@ -274,6 +296,27 @@ public sealed class MobileBootstrapClient : IDisposable
         var ready = MobileWorldCodec.EncodeLoadMapFinish(); Phase = MobileBootstrapPhase.AwaitingEnter;
         _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload)); return true;
     }
+    public bool RequestOnePath(Vector3f target)
+    {
+        if (Phase != MobileBootstrapPhase.InMap || OnePath?.TryWalk(target) is not { } packet) return false;
+        QueueMovement(packet); return true;
+    }
+    public bool RequestOnePathStop()
+    {
+        if (Phase != MobileBootstrapPhase.InMap || OnePath?.RequestStop() is not { } packet) return false;
+        QueueMovement(packet); return true;
+    }
+    private void QueueMovement(MobilePacket packet)
+    {
+        var stop = _movementScope.Token;
+        _movementTail = SendMovementAfter(_movementTail, packet, stop);
+    }
+    private async Task SendMovementAfter(Task prior, MobilePacket packet, CancellationToken stop)
+    {
+        await prior;
+        if (stop.IsCancellationRequested) return;
+        await Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), stop);
+    }
     public void FailPresentation(string reason)
     {
         if (!RequireGodotPresentation) throw new InvalidOperationException("mobile_presentation_not_enabled");
@@ -288,6 +331,8 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     private void RetireScope()
     {
+        OnePath?.Retire(); OnePath = null; _movementInitialized = false;
+        _movementScope.Cancel(); _movementScope.Dispose(); _movementScope = new();
         ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();
         Presentation = MobileBootstrapSnapshot.Empty; _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
     }

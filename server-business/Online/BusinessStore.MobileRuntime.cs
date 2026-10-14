@@ -42,12 +42,12 @@ internal static class MobileRuntimePolicy
     internal static AdventurePosition Mirror(StoredMobileRuntime r) => new(100,
         checked((long)Math.Round(((r.MetricXMillionths/1_000_000d-AdventureNavigation.AnchorX)/AdventureNavigation.ScaleX+1607)*AdventurePosition.Scale,MidpointRounding.ToEven)),
         checked((long)Math.Round(((r.MetricZMillionths/1_000_000d-AdventureNavigation.AnchorZ)/AdventureNavigation.ScaleY+2970)*AdventurePosition.Scale,MidpointRounding.ToEven)));
-    internal static bool BaseEligible(OnlineState s,uint id)
+    internal static bool BaseEligible(OnlineState s,uint id,bool preserveActualHp=false)
     {
         if(!s.AdventurePlayers.TryGetValue(id,out var p)||!s.Gameplay.Actors.TryGetValue(id,out var a)||
            !s.Characters.TryGetValue(id,out var c)||c.ProvenanceKind!=AdventureInitialPolicy.ProvenanceKind)return false;
         return AdventureInitialPolicy.ProfileValid(p)&&p.AppearanceId==1011&&p.Gender=="male"&&p.Experience==0&&p.Sect==0&&p.Route==0&&
-            p.Hp==100&&p.MaxHp==100&&a.Level==1&&a.Potential==0&&a.Skills.Count==0&&a.Economy?.Cash==0&&
+            (preserveActualHp?p.Hp>0&&p.Hp<=p.MaxHp&&p.MaxHp<=int.MaxValue:p.Hp==100&&p.MaxHp==100)&&a.Level==1&&a.Potential==0&&a.Skills.Count==0&&a.Economy?.Cash==0&&
             a.Economy.Skill3Recipes is{Count:0}&&a.Travel?.FightState==0&&a.Travel.PartyId is null&&
             p.Inventory.Items.Count==0&&p.Inventory.Equipment.Count==0&&p.Inventory.BagSlots.All(v=>v==0)&&
             p.CombatResources is null&&p.OrdinaryGrowth is null&&p.NoviceHunting is null&&p.OrdinaryCrafting is null&&

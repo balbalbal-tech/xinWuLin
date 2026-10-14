@@ -223,7 +223,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _factionTravel=new(_store,_npc,_adventureMaps,(caller,request)=>
                 _peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?
                     TravelAuthority(owner,caller.CharacterId,request,true):"not_selected",TravelSourcesSaved,_time);
-        InitializeMobileBootstrap(options.MobileBootstrap);
+        InitializeMobileBootstrap(options.MobileBootstrap,options.AdventureNavigationPath);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
     }
     public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;StartMobileBootstrapLoop();_accept=Task.Run(AcceptLoop);if(_mobileOptions is null&&(_wantedLifecycle is not null||_adventureMovement is not null))_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
@@ -682,7 +682,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal void Enqueue(byte[] frame,bool recoverySafe=false,bool travelSafe=false,bool actorFree=false)
         {
             if(Stop.IsCancellationRequested)return;
-            if(MobileBootstrap&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2))))return;
+            if(MobileBootstrap&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0))return;
             bool knownActorFree=KnownActorFreeRefusal(frame);
             if(actorFree&&!knownActorFree)throw new InvalidOperationException("actor_free_contract_mismatch");
             actorFree=knownActorFree;

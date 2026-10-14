@@ -13,6 +13,7 @@ internal sealed record MobileBootstrapViewBinding(Guid FacadeId, long Connection
 
 internal partial class AdventureView
 {
+    private MobileMotionPresentation? _mobileMotion;
     private bool _mobileMode, _mobileGeometryReady, _mobileNpcSeen;
     private MobileMapPresentation? _mobileMap;
     private MobileBootstrapSnapshot? _mobileSnapshot;
@@ -213,9 +214,29 @@ internal partial class AdventureView
             throw new InvalidDataException("mobile_render_position_nonfinite");
         return new(position.X, position.Y, position.Z);
     }
+    internal bool TryMobileDestination(Vector2 screen, out Vec3 destination)
+    {
+        destination = default;
+        if (!HeroReady || _camera is null) return false;
+        Vector3 origin = _camera.ProjectRayOrigin(screen), direction = _camera.ProjectRayNormal(screen);
+        if (Math.Abs(direction.Y) < .000001f) return false;
+        float distance = -origin.Y / direction.Y;
+        if (!float.IsFinite(distance) || distance < 0) return false;
+        Vector3 hit = origin + direction * distance;
+        destination = new(hit.X, 0, -hit.Z); // undo renderer reflection exactly once
+        return float.IsFinite(hit.X) && float.IsFinite(hit.Z);
+    }
+    internal void ApplyMobileMotion(MobileMotionPresentation? motion)
+    {
+        _mobileMotion = motion;
+        if (motion is null || !HeroReady || _player is null || _map is null || _mobileSnapshot?.Hero is not { } hero) return;
+        _player.UpdateState(_map.RenderActorPosition(MobilePosition(motion.Position)), motion.Moving, hero.IsDead, snap: true);
+        _player.SetSourceHeading(Mathf.RadToDeg(Mathf.Atan2(motion.Direction.X, motion.Direction.Z)));
+    }
     private void ProcessMobileCamera()
     {
         if (!HeroReady || _player is null || _camera is null) return;
+        ApplyMobileMotion(_mobileMotion);
         Vector3 focus = _player.Position;
         _camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z);
     }
@@ -236,6 +257,6 @@ internal partial class AdventureView
     }
     private void RetireMobileBootstrapBinding()
     {
-        _mobileMode = false; _mobileMap = null; _mobileSnapshot = null; _mobileBinding = null; _mobileNpcSeen = false;
+        _mobileMotion = null; _mobileMode = false; _mobileMap = null; _mobileSnapshot = null; _mobileBinding = null; _mobileNpcSeen = false;
     }
 }

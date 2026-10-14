@@ -1,3 +1,4 @@
+using Jianxia2.MobileMetric;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Server.GS.Lifecycle;
@@ -27,7 +28,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
     }
     private static bool Finite(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z);
 }
-public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission }
+public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
     MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture);
 
@@ -42,18 +43,27 @@ public sealed partial class BusinessServer
     private bool _mobileStaticRetired;
     private long _mobileAcceptedFrames,_mobileRejectedPolls,_mobileSamples,_mobileNpcUpdates;
     private bool MobileIdleEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission;
+    private bool MobileMetricEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission;
+    private bool MobileRuntimeEnabled => MobileIdleEnabled||MobileMetricEnabled;
+    private MetricNavigation? _mobileMetricNavigation;
+    private uint _mobileNextSpeedEpoch;
     private NewMobileRuntimeRegistry? _mobileRegistry;
+    internal NewMobileMetricHeartbeatResult? MobileLastMetricHeartbeatResult { get; private set; }
     private long _mobileHeartbeats,_mobileLastHeartbeatFrame,_mobileSampleReads,_mobileLastSampleFrame;
     private string? _mobileLastFailure;
     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
     internal int? MobileLastSampleCounter18D4 { get; private set; }
-    private string AuthenticationRuntimeMode=>_mobileOptions is null?BusinessStore.Mode:MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
+    private string AuthenticationRuntimeMode=>_mobileOptions is null?BusinessStore.Mode:MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
         internal readonly ObjGuid Hero=hero;
         internal readonly InstGuid Instance=instance;
-        internal readonly Vector3f Position=position;
+        internal Vector3f Position=position;
+        internal Vector3f Direction=new(0,0,1);
+        internal uint SpeedEpoch,AckKey;
+        internal bool SpeedReady,PathAccepted,StopQueued;
+        internal ulong LastTerminalIdentity;
         internal bool Ready,CreatureKnown;
         internal int ReceiverIndex;
         internal NewMobileRuntimeHandle? Runtime;
@@ -70,9 +80,9 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
-        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission))
+        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission))
             throw new InvalidDataException("mobile_bootstrap_unknown_audience");
-        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
+        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
         if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
@@ -86,11 +96,12 @@ public sealed partial class BusinessServer
             o.CombatTestMapRoot is not null||o.CombatTestItemRoot is not null||o.CombatTestRulesPath is not null)
             throw new InvalidDataException("mobile_bootstrap_requires_bounded_map100_profile");
     }
-    private void InitializeMobileBootstrap(MobileBootstrapOptions? options)
+    private void InitializeMobileBootstrap(MobileBootstrapOptions? options,string? navigationPath)
     {
         _mobileOptions=options;if(options is null)return;
         var projection=options.Projection;
-        if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
+        if(MobileMetricEnabled){_mobileMetricNavigation=MetricNavigation.Load(navigationPath!);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation);}
+        else if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
         // Static fixture remains first. The opt-in idle player is appended only
         // between visits; no neighbor AOI, AI or alternate NPC update stage.
         var subject=new StableSourceSubject(projection.CreatureSpawnId,0,()=>new SourceSubjectState(
@@ -146,6 +157,7 @@ public sealed partial class BusinessServer
             var peer=_peers.Values.SingleOrDefault(p=>ReferenceEquals(p.MobileWorld?.Subject,subject));
             if(peer?.MobileWorld is not{Runtime:{} runtime} scope)return;
             if(!MobileAuthority(peer)||!_mobileRegistry!.IsLive(runtime))throw new InvalidOperationException("mobile_runtime_stale_subject");
+            if(MobileMetricEnabled){ContinueMobileMetric(peer,scope,runtime,frame,result.Frame);return;}
             var heartbeat=_mobileRegistry.ContinueIdle(runtime,frame);
             MobileLastHeartbeatResult=heartbeat;
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=result.Frame;
@@ -166,12 +178,13 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op)=>op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric)=>(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
         if(MobileControlInbound(packet.Opcode))return false; // Its one parser is existing strict JSON.
+        if(MobileMetricEnabled&&packet.Opcode is 47 or 49 or 57)return HandleMobileMetricInput(peer,packet);
         if(packet.Opcode!=45){peer.Close();return true;} // No alternate parser or unsupported gameplay.
         try
         {
@@ -182,8 +195,9 @@ public sealed partial class BusinessServer
             if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,checked((int)peer.Id),false)))
                 throw new InvalidOperationException("mobile_receiver_attach_failed");
             selected.ReceiverIndex=index;selected.Ready=true;
-            SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,new(0,0,1))));
+            SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
             SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildMobileHero(selected)),selected.Hero));
+            if(MobileMetricEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
             // Creature discovery is exclusively an accepted source sample event.
         }
         catch(ProtocolException){peer.Close();}
@@ -196,6 +210,13 @@ public sealed partial class BusinessServer
     private bool MobileSelectionSupported(Peer peer,uint id)
     {
         if(!peer.MobileBootstrap)return true;
+        if(MobileMetricEnabled)
+        {
+            if(!AllBusinessSaved||!MobileMetricStorePolicy.Eligible(_store.State,id))return false;
+            if(_peers.Values.Any(p=>p!=peer&&p.MobileWorld?.Runtime is not null))return false;
+            if(_store.State.MobileMetricRecords.TryGetValue(id,out var saved))return _mobileMetricNavigation!.Contains(MobileMetricStorePolicy.Point(saved));
+            return _store.State.MobileRuntimeRecords.ContainsKey(id)||_store.State.AdventurePlayers[id].Position==AdventureInitialPolicy.Spawn;
+        }
         if(MobileIdleEnabled)
         {
             if(!AllBusinessSaved||!MobileRuntimePolicy.BaseEligible(_store.State,id)||!_adventureNavigation!.Contains(_store.State.AdventurePlayers[id].Position))return false;
@@ -220,12 +241,27 @@ public sealed partial class BusinessServer
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
         var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,25,_mobileOptions!.Projection.InstanceType),new(pos.X,pos.Y,pos.Z));
-        if(MobileIdleEnabled)
+        if(MobileRuntimeEnabled)
         {
-            var record=_store.EnrollMobileRuntime(id);
-            var position=MobileRuntimePolicy.Mirror(record);
-            var runtime=_mobileRegistry!.Prepare(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
-                peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,checked((int)p.Hp),checked((int)p.MaxHp),position.XQ16,position.YQ16));
+            NewMobileRuntimeHandle runtime;
+            if(MobileMetricEnabled)
+            {
+                if(_mobileNextSpeedEpoch==uint.MaxValue)throw new InvalidOperationException("metric_speed_epoch_exhausted");
+                scope.SpeedEpoch=++_mobileNextSpeedEpoch;
+                scope.AckKey=BitConverter.ToUInt32(System.Security.Cryptography.RandomNumberGenerator.GetBytes(4)); // Random challenge paired with nonreused epoch.
+                var record=_store.EnrollMobileMetric(id);var point=MobileMetricStorePolicy.Point(record);var facing=MobileMetricStorePolicy.Facing(record);
+                var position=MobileMetricStorePolicy.Mirror(point);
+                scope.Position=MetricWire(point);scope.Direction=MetricWire(facing);
+                runtime=_mobileRegistry!.PrepareMetric(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
+                    peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,record.Resources.Hp,record.Resources.MaxHp,position.XQ16,position.YQ16),
+                    point,facing,scope.SpeedEpoch,record.Resources.ToRuntime());
+            }
+            else
+            {
+                var record=_store.EnrollMobileRuntime(id);var position=MobileRuntimePolicy.Mirror(record);
+                runtime=_mobileRegistry!.Prepare(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
+                    peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,checked((int)p.Hp),checked((int)p.MaxHp),position.XQ16,position.YQ16));
+            }
             try
             {
                 var subject=new StableSourceSubject(runtime.SourceId,1,()=>
@@ -233,7 +269,7 @@ public sealed partial class BusinessServer
                     if(!ReferenceEquals(peer.MobileWorld,scope)||!MobileAuthority(peer)||!_mobileRegistry.IsLive(runtime))
                         throw new InvalidOperationException("mobile_sample_stale_lifetime");
                     _mobileSampleReads++;_mobileLastSampleFrame=_mobileAcceptedFrames;
-                    var state=_mobileRegistry.ReadSampleState(runtime);
+                    var state=MobileMetricEnabled?_mobileRegistry.ReadMetricSampleState(runtime):_mobileRegistry.ReadSampleState(runtime);
                     MobileLastSampleCounter18D4=_mobileRegistry.Inspect(runtime).SourceCounter18D4;
                     return state;
                 });
@@ -266,7 +302,7 @@ public sealed partial class BusinessServer
         var actor=_store.State.Gameplay.Actors[scope.Character];
         var body=new HeroCreateBody
         {
-            Locatable=new(){InstanceGuidConsumedDiscarded=scope.Instance,Position=scope.Position,Direction=new(0,0,1),ModelId=projection.HeroModelId},
+            Locatable=new(){InstanceGuidConsumedDiscarded=scope.Instance,Position=scope.Position,Direction=scope.Direction,ModelId=projection.HeroModelId},
             Unit=new(){CharPrototypeId=projection.HeroPrototypeId,IsDead=player.Hp<=0},
             Player=new(){Name=_store.State.Characters[scope.Character].Name,CreateConfigId=projection.HeroCreateConfigId},
             Hero=new(){Inventory=new(){BagCapacity=checked((uint)(player.Inventory.Width*player.Inventory.Height))}}

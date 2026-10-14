@@ -1,0 +1,71 @@
+using System.Text.Json;
+using Jianxia2.Shared;
+namespace Jianxia2.MobileMetric;
+
+// NEW finite binary64 mobile X/Z, never a native GS position or offset.
+public readonly record struct MetricPoint(double X, double Z)
+{
+    public bool IsValid => double.IsFinite(X) && double.IsFinite(Z) && Math.Abs(X) <= 100000 && Math.Abs(Z) <= 100000;
+    public Vec3 ToWire() => IsValid ? new((float)X, 0, (float)Z) : throw new InvalidOperationException("invalid_metric_position");
+    public static double Distance(MetricPoint a, MetricPoint b) => Math.Sqrt((a.X-b.X)*(a.X-b.X)+(a.Z-b.Z)*(a.Z-b.Z));
+}
+
+public sealed class MetricRoute
+{
+    private readonly MetricPoint[] _points;
+    public MetricPoint Origin { get; }
+    public MetricPoint Destination => _points[^1];
+    public IReadOnlyList<MetricPoint> Waypoints { get; }
+    public double Length { get; }
+    internal MetricNavigation Navigation { get; }
+    internal MetricRoute(MetricNavigation navigation, MetricPoint origin, MetricPoint[] points, double length)
+    { Navigation=navigation; Origin=origin; _points=(MetricPoint[])points.Clone(); Waypoints=Array.AsReadOnly(_points); Length=length; }
+}
+
+// Runtime validates the real Unity polygon provider format and scene, not one export hash.
+// Source-file hashes/commits belong to test provenance, never resource admission.
+public sealed class MetricNavigation
+{
+    public const int MaximumWaypoints=256;
+    public const string SceneIdentity="Assets/AssetUse/Scene/10025_quanzhou.unity";
+    public const double MaximumPathLength=256, TargetQuantizationBound=.006;
+    private readonly NavigationMesh _mesh;
+    private MetricNavigation(NavigationMesh mesh) => _mesh=mesh;
+    public static MetricNavigation Load(string path)
+    {
+        // Shared decoder bounds both source and decompressed payload to64MiB.
+        using var doc=JsonDocument.Parse(NavigationMesh.ReadPayload(path));
+        var nav=doc.RootElement.GetProperty("navigation"); var src=nav.GetProperty("source");
+        if(doc.RootElement.GetProperty("schemaVersion").GetInt32()!=1 || nav.GetProperty("kind").GetString()!="unity-native-navmesh-v16" ||
+           src.GetProperty("scene").GetString()!=SceneIdentity) throw new InvalidDataException("metric_navigation_schema_or_scene");
+        // Validates finite bounded vertices, indices, nonempty convex polygons, valid
+        // portals and resource/query budgets. Polygon count is not an identity pin.
+        var mesh=NavigationMesh.FromJson(nav);
+        if(!mesh.IsNative) throw new InvalidDataException("metric_navigation_domain");
+        return new(mesh);
+    }
+    public bool Contains(MetricPoint point) => point.IsValid && _mesh.Contains((float)point.X,(float)point.Z);
+    public bool ContainsSegment(MetricPoint from,MetricPoint to) => from.IsValid && to.IsValid && _mesh.ContainsSegment(from.ToWire(),to.ToWire());
+    public bool TryPlan(MetricPoint from,MetricPoint requestedTarget,out MetricRoute? route,out string code)
+    {
+        route=null; code="invalid_metric_target";
+        if(!from.IsValid || !requestedTarget.IsValid) return false;
+        Vec3 targetWire=requestedTarget.ToWire(); MetricPoint target=new(targetWire.X,targetWire.Z);
+        if(!Contains(from) || !Contains(target)) { code="metric_not_walkable"; return false; }
+        var raw=_mesh.FindPath(from.ToWire(),targetWire);
+        if(raw is null || raw.Count==0 || raw.Count>MaximumWaypoints) { code="metric_path_unavailable"; return false; }
+        var points=new List<MetricPoint>(); var previous=from; double length=0;
+        foreach(var p in raw)
+        {
+            var next=new MetricPoint(p.X,p.Z);
+            if(!p.IsFinite || p.Y!=0 || !ContainsSegment(previous,next)) { code="metric_path_segment_invalid"; return false; }
+            if(next==previous) continue;
+            length+=MetricPoint.Distance(previous,next);
+            if(length>MaximumPathLength) { code="metric_path_budget"; return false; }
+            points.Add(next); previous=next;
+        }
+        if(previous!=target) { code="metric_path_wrong_endpoint"; return false; }
+        if(points.Count==0) points.Add(target);
+        route=new(this,from,points.ToArray(),length); code=""; return true;
+    }
+}

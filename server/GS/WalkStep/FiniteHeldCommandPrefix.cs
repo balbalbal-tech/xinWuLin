@@ -71,7 +71,7 @@ public sealed partial class FiniteWalkAuthority
         lock(state.Gate)
         {
             RefuseReentry();if(heldRoot is null)throw new InvalidOperationException("No held-root binding.");
-            registrationLive=false;pending=null;
+            registrationLive=false;pending=null;RetireMetric();
         }
     }
     public void DisposeHeldRoot()
@@ -80,14 +80,15 @@ public sealed partial class FiniteWalkAuthority
         {
             RefuseReentry();if(heldRoot is null)throw new InvalidOperationException("No held-root binding.");
             if(heldDisposed)return;
-            registrationLive=false;pending=null;heldRoot.NewDisposeOwned(owner);heldDisposed=true;
+            registrationLive=false;pending=null;RetireMetric();heldRoot.NewDisposeOwned(owner);heldDisposed=true;
         }
     }
 
     /// <summary>Entry5aa094 -> finite positive alive prefix -> one dispatch/action on the
     /// SAME Data. Stops after callback at5aaada; it never runs the maintenance tail,
     /// accepts gameplay, advances a clock, or deduplicates an upstream region sampler.</summary>
-    public HeldPrefixResult ContinueHeldPrefixAndApply(AcceptedCoreFrame frame) => ContinueHeldPrefixCore(frame,false);
+    public HeldPrefixResult ContinueHeldPrefixAndApply(AcceptedCoreFrame frame)
+    { if(metric is not null)throw new InvalidOperationException("Metric owner requires complete metric heartbeat.");return ContinueHeldPrefixCore(frame,false); }
     private HeldPrefixResult ContinueHeldPrefixCore(AcceptedCoreFrame frame,bool alreadyEntered)
     {
         ArgumentNullException.ThrowIfNull(frame);

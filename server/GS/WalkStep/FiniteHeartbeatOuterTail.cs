@@ -49,7 +49,13 @@ public sealed partial class FiniteWalkAuthority
         Mark(0x5aad05,"read.attribute.c1",0x1c0+4*0xc1,old);
         bool trigger=false;
         Mark(0x4b9eee,"read.trigger.flags138",0x138,unchecked((long)ReadHeld(0x138,4,0x4b9eee)));
-        if(player)
+        if(player && metric is not null)
+        {
+            ReadCurrentMetricWorld();
+            Mark(0x5ffbe0,"NEW.metric-world.owned-membership",-1);
+            Mark(0x6cf6ca,"NEW.metric-world.explicit-no-gameplay-triggers",-1,0);
+        }
+        else if(player)
         {
             var location=K(state.Data.Location,0x5ffbe0,"current location");
             // NEW ordinary in-world bound; source negative/null region path not admitted.

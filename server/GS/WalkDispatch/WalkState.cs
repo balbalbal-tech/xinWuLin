@@ -112,7 +112,7 @@ public sealed record CommandBoundaryEvidence(long Frame, uint SourceId, string B
 public enum UnsupportedKind { MissingKnownValue, Profile, DirectionResolver, ActionStep, IdleRegeneration, ArithmeticDomain }
 public sealed record UnsupportedBoundary(uint PC, string Reason, UnsupportedKind Kind = UnsupportedKind.Profile);
 public enum DispatchStatus { NoHead, UnsupportedBeforePop, UnsupportedAfterPop, ConsumedWithoutEstablish, EstablishedWithNotificationDisposition }
-public enum ActionStatus { NotInvoked, IdleIncremented, Stopped, Unsupported }
+public enum ActionStatus { NotInvoked, IdleIncremented, Stopped, Unsupported, NewMetricAdvanced }
 public sealed record WalkTraceEvent(string Stage, WalkSnapshot Snapshot);
 public sealed record WalkVisitResult(long Frame, DispatchStatus DispatchStatus, ActionStatus ActionStatus,
     int Consumed, UnsupportedBoundary? Boundary, IReadOnlyList<WalkTraceEvent> Trace);

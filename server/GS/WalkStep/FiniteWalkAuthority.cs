@@ -49,7 +49,7 @@ public sealed partial class FiniteWalkAuthority
         }
     }
     public Recovered_RawCommandStoreResult Enqueue(Recovered_RawNpcCommand command)
-    { lock(state.Gate) { RefuseReentry(); RequireLiveHeldBinding(); return state.Queue.Recovered_StoreRaw(command); } }
+    { lock(state.Gate) { RefuseReentry(); RequireLiveHeldBinding(); if(metric is not null)throw new InvalidOperationException("Metric commands require typed metadata."); return state.Queue.Recovered_StoreRaw(command); } }
     public WalkAuthoritySnapshot Snapshot()
     { lock(state.Gate) { RefuseReentry(); return Capture(); } }
     public WalkPreparation PrepareAtCommandBoundary(AcceptedCoreFrame frame,CommandBoundaryEvidence boundary)
@@ -101,10 +101,11 @@ public sealed partial class FiniteWalkAuthority
         WalkVisitResult visit;
         // Reserve/consume the dispatch revision even if a source prefix later becomes unsupported.
         revision++;
-        try { visit=reached is null ? WalkDispatcher.DispatchOwned(frame,state,boundary!,owner,resolver) : WalkDispatcher.DispatchReached(frame,state,reached,owner,resolver); }
+        try { visit=reached is null ? WalkDispatcher.DispatchOwned(frame,state,boundary!,owner,resolver) : WalkDispatcher.DispatchReached(frame,state,reached,owner,resolver,metricAdapter); }
         finally { resolver.End(); }
         if(visit.ActionStatus!=ActionStatus.Unsupported || visit.Boundary is not { Kind:UnsupportedKind.ActionStep, PC:0x5bbd96 } || visit.Trace.Count==0)
             return new(visit,null,null,resolver.LastResolution);
+        if(metric is not null)throw new InvalidOperationException("Metric mode cannot enter native stepping.");
         var expected=visit.Trace[^1].Snapshot;
         var captured=Capture(expected);
         var evidence=new WalkStepEvidence
@@ -123,6 +124,7 @@ public sealed partial class FiniteWalkAuthority
     }
     private WalkApplyResult ApplyCore(WalkApplyTicket? ticket)
     {
+        if(metric is not null)throw new InvalidOperationException("Metric mode cannot apply native plans.");
         WalkApplyResult Rejected(WalkApplyDisposition disposition)=>new(disposition,Capture());
         if(ticket is null) return Rejected(WalkApplyDisposition.Unsupported);
         if(!ReferenceEquals(ticket.Owner,owner)) return Rejected(WalkApplyDisposition.ForeignTicket);
@@ -171,7 +173,7 @@ public sealed partial class FiniteWalkAuthority
     private WalkAuthoritySnapshot Capture(WalkSnapshot? exactBoundary=null)
     {
         var queue=state.Queue.Capture();
-        return new(exactBoundary??state.Snapshot(),world.Capture(),revision,triggerCache,
+        return new(exactBoundary??state.Snapshot(),metric is null?world.Capture():UnavailableNativeWorld(),revision,triggerCache,
             queue.MutationVersion,queue.RawHeadIndex,Array.AsReadOnly(queue.Pending.ToArray()));
     }
     private void RefuseReentry()

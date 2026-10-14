@@ -104,29 +104,30 @@ public sealed class GameConnection : IDisposable
     // Source-shaped binary payload; same connection generation, cancellation and
     // serialized writer as JSON. Profile/phase admission belongs to the owning
     // session. Copy caller-owned bytes before any asynchronous wait.
-    public Task SendPacketAsync(Packet packet)
+    public Task SendPacketAsync(Packet packet, CancellationToken scopeCancellation = default)
     {
         ArgumentNullException.ThrowIfNull(packet);
         byte[] frame=FrameCodec.Encode(packet.Opcode,packet.Payload);
         TcpClient? client;CancellationTokenSource? cancel;int generation;
         lock(_lifecycleGate){client=_client;cancel=_cancel;generation=_generation;}
         return client is null||cancel is null||cancel.IsCancellationRequested?Task.CompletedTask:
-            SendPacketCoreAsync(client,cancel,generation,frame);
+            SendPacketCoreAsync(client,cancel,generation,frame,scopeCancellation);
     }
-    private async Task SendPacketCoreAsync(TcpClient client,CancellationTokenSource cancel,int generation,byte[] frame)
+    private async Task SendPacketCoreAsync(TcpClient client,CancellationTokenSource cancel,int generation,byte[] frame,CancellationToken scopeCancellation)
     {
         try
         {
-            await _sendLock.WaitAsync(cancel.Token);
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancel.Token, scopeCancellation);
+            await _sendLock.WaitAsync(linked.Token);
             try
             {
-                if(generation!=_generation||cancel.IsCancellationRequested)return;
+                if(generation!=_generation||cancel.IsCancellationRequested||scopeCancellation.IsCancellationRequested)return;
                 await client.GetStream().WriteAsync(frame,cancel.Token);MarkSent(generation);
             }
             finally{_sendLock.Release();}
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException)
-        {if(!cancel.IsCancellationRequested)CloseGeneration(generation,"binary_send_io_error","二进制发送失败，连接已关闭");}
+        {if(!cancel.IsCancellationRequested && !scopeCancellation.IsCancellationRequested)CloseGeneration(generation,"binary_send_io_error","二进制发送失败，连接已关闭");}
     }
     private readonly object _pathOrder=new();
     private Task _pathTail=Task.CompletedTask;

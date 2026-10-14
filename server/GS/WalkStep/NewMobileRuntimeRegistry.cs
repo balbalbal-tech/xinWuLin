@@ -1,3 +1,4 @@
+using Jianxia2.MobileMetric;
 using System.Collections.ObjectModel;
 using Jianxia2.Server.GS.Actors;
 using Jianxia2.Server.GS.MobileRegionSampling;
@@ -7,18 +8,23 @@ namespace Jianxia2.Server.GS.WalkStep;
 /// <summary>NEW bounded managed admission owner. BusinessHost must supply authenticated,
 /// durable eligible identity under its gate. This component owns real root/player slots,
 /// exact selection lifetimes and its opt-in idle region, and never grants movement.</summary>
-public sealed class NewMobileRuntimeRegistry : IDisposable
+public sealed partial class NewMobileRuntimeRegistry : IDisposable
 {
     private readonly object gate=new();
     private readonly Recovered_NpcFreshConstruction?[] rootSlots=new Recovered_NpcFreshConstruction?[2];
     private readonly Entry?[] roots=new Entry?[2]; // root slot zero remains invalid
-    private readonly Player?[] players=new Player?[1];
+    private readonly Player?[] players;
+    private readonly MetricNavigation? navigation;
+    public NewMobileAdmissionMode Mode {get;}
+    private int PlayerSlot=>Mode==NewMobileAdmissionMode.MetricV1?1:0;
     private long generation;
     private static long nextIdentity=0x40000000;
     private bool disposed;
     private sealed class Player
     {
-        internal readonly int Index=0,Field6008=0,Field6010=0,Active=1;
+        internal readonly int Index;
+        internal Player(int index){Index=index;}
+        internal readonly int Field6008=0,Field6010=0,Active=1;
         internal readonly uint Flags8720C=0,Flags8721C=0,Control5B20=0,Control5B24=0;
         internal readonly byte Companion=255;
     }
@@ -48,25 +54,32 @@ public sealed class NewMobileRuntimeRegistry : IDisposable
         internal long LastFrame;
     }
     public NewMobileRuntimeRegistry(int capacity=1)
-    {if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");}
+    {if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");players=new Player?[1];Mode=NewMobileAdmissionMode.IdleV1;}
+    public NewMobileRuntimeRegistry(MetricNavigation navigation)
+    {this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));players=new Player?[2];Mode=NewMobileAdmissionMode.MetricV1;}
     public NewMobileRuntimeHandle Prepare(NewMobileAdmissionInput input)
+    {
+        if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
+        return PrepareCore(input,null,null,null,0);
+    }
+    private NewMobileRuntimeHandle PrepareCore(NewMobileAdmissionInput input,MetricPoint? point,MetricFacing? facing,NewMobileResourceState? resources,uint speedEpoch)
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentException.ThrowIfNullOrWhiteSpace(input.AccountId);ArgumentException.ThrowIfNullOrWhiteSpace(input.CharacterId);
         ArgumentException.ThrowIfNullOrWhiteSpace(input.PeerId);
         if(input.CharacterGeneration<1 || input.SelectionEpoch<1 || input.Hp<1 || input.Hp>input.MaxHp || input.MaxHp>1000000 ||
-            input.Direction is <0 or >=64 || input.XQ16<0 || input.YQ16<0 || input.XQ16%64!=0 || input.YQ16%64!=0 ||
+            input.Direction is <0 or >=64 || input.XQ16<0 || input.YQ16<0 || (Mode==NewMobileAdmissionMode.IdleV1 && (input.XQ16%64!=0 || input.YQ16%64!=0)) ||
             input.XQ16/64>int.MaxValue || input.YQ16/64>int.MaxValue)
             throw new ArgumentException("NEW mobile identity/resources/position outside exact idle profile.",nameof(input));
         lock(gate)
         {
             ObjectDisposedException.ThrowIf(disposed,this);
-            if(roots[1] is not null || rootSlots[1] is not null || players[0] is not null)throw new InvalidOperationException("Bounded runtime slot is reserved or live.");
+            if(roots[1] is not null || rootSlots[1] is not null || players[PlayerSlot] is not null)throw new InvalidOperationException("Bounded runtime slot is reserved or live.");
             long nextGeneration=checked(generation+1);
             long serial=Interlocked.Increment(ref nextIdentity);
             if(serial>uint.MaxValue)throw new OverflowException("NEW source identity space exhausted; identities never reused.");
             var handle=new NewMobileRuntimeHandle(this,input,1,nextGeneration,checked((uint)serial));
-            var player=new Player();
+            var player=new Player(PlayerSlot);
             int fx=checked((int)(input.XQ16/64)),fy=checked((int)(input.YQ16/64));
             int x=fx>>10,y=fy>>10,originX=x/512*512,originY=y/1024*1024;
             int cx=(x-originX)/32,cy=(y-originY)/32;
@@ -76,25 +89,27 @@ public sealed class NewMobileRuntimeRegistry : IDisposable
             try
             {
                 root.Recovered_StoreIdentityAt4d4878(handle.SourceId);root.Recovered_SetupIndexAt5ae3ee(1);
-                root.NewInitializeUnpublishedMobile(new(player.Index,input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction));
+                root.NewInitializeUnpublishedMobile(new(player.Index,input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
+                    resources?.Counter18D4,resources?.Word18B4??0,resources?.Idle18C4??0,resources?.Counter18B0??0,resources?.Counter18CC??0));
                 var region=new Region(root,originX,originY,cx,cy);
                 // Every known root value below is actual typed-writer/constructor readback.
                 var initial=ReadInitial(root,player,region);
-                rootSlots[1]=root;players[0]=player; // reserve actual slots before binding; not publicly live
+                rootSlots[1]=root;players[PlayerSlot]=player; // reserve actual slots before binding; not publicly live
                 if(!ReferenceEquals(rootSlots[root.CurrentIndexAt0c],root) || !ReferenceEquals(players[initial.OwnerIndex.Value],player))
                     throw new InvalidOperationException("Reserved pools do not resolve the exact root/player.");
-                var seed=new WalkRootSeed {Identity=handle.Identity,Basis=NewMobileRuntimeProfile.Definition,
+                var seed=new WalkRootSeed {Identity=handle.Identity,Basis=Mode==NewMobileAdmissionMode.MetricV1?NewMobileMetricProfile.Definition:NewMobileRuntimeProfile.Definition,
                     RootPoolIndex0C=K(root.CurrentIndexAt0c),PoolCount=K(rootSlots.Length),PoolSlotRootIdentity=K(handle.Identity),
                     ContextOwnerRootIdentity=K(handle.Identity),OwnsCurrentOccupancy=K(ReferenceEquals(region.Member,root)),
                     TriggerCache110C=K(I(root,0x110c))};
                 // Strict reconciliation is mandatory: neither observation-import API is used.
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
+                if(Mode==NewMobileAdmissionMode.MetricV1)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
                 var entry=new Entry(handle,root,player,region,authority,topology);
-                roots[1]=entry;players[0]=player;generation=nextGeneration;
+                roots[1]=entry;players[PlayerSlot]=player;generation=nextGeneration;
                 return handle;
             }
-            catch {rootSlots[1]=null;players[0]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
+            catch {rootSlots[1]=null;players[PlayerSlot]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
         }
     }
     public void Publish(NewMobileRuntimeHandle handle)
@@ -106,7 +121,7 @@ public sealed class NewMobileRuntimeRegistry : IDisposable
         ArgumentNullException.ThrowIfNull(handle);ObjectDisposedException.ThrowIf(disposed,this);
         var e=roots[1];
         if(!ReferenceEquals(handle.Registry,this) || e is null || !ReferenceEquals(e.Handle,handle) ||
-            e.Handle.SlotGeneration!=generation || !ReferenceEquals(rootSlots[1],e.Root) || !ReferenceEquals(players[0],e.Player) ||
+            e.Handle.SlotGeneration!=generation || !ReferenceEquals(rootSlots[1],e.Root) || !ReferenceEquals(players[PlayerSlot],e.Player) ||
             !ReferenceEquals(e.Region.Member,e.Root) || (published&&(!e.Published||e.Frozen)))
             throw new InvalidOperationException("Exact live registry/root/player/region selection lifetime required.");
         return e;
@@ -119,6 +134,7 @@ public sealed class NewMobileRuntimeRegistry : IDisposable
         lock(gate)
         {
             var e=Resolve(handle);
+            if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires ContinueMetric.");
             if(frame.Context.Frame<=e.LastFrame)throw new InvalidOperationException("Idle admission cannot replay or reverse an accepted frame.");
             var s=e.Authority.Snapshot();
             if(s.Root.QueueCount!=0 || s.Root.Action140!=K(0) || s.Root.Callback148!=K(WalkDispatcher.IdleCallback))
@@ -142,7 +158,7 @@ public sealed class NewMobileRuntimeRegistry : IDisposable
     {
         lock(gate)
         {
-            var e=Resolve(handle);var s=e.Authority.Snapshot().Root;var l=s.Location.Value;
+            var e=Resolve(handle);if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires ReadMetricSampleState.");var s=e.Authority.Snapshot().Root;var l=s.Location.Value;
             int hp=I(e.Root,0x1c8),max=I(e.Root,0x1c4);
             return new(I(e.Root,0x138),I(e.Root,0x1c0+4*0xc1),I(e.Root,0x1358),I(e.Root,0x135c),I(e.Root,0x133c),
                 new(l.BaseX+(l.OffsetX>>10),l.BaseY+(l.OffsetY>>10),(byte)l.Direction,I(e.Root,0x140),checked((byte)((long)hp*255/max))));
@@ -153,11 +169,11 @@ public sealed class NewMobileRuntimeRegistry : IDisposable
         lock(gate)
         {
             var e=Resolve(handle,false);var r=e.Root;var s=e.Authority.Snapshot();
-            return new(r,e.FifoIdentityToken,e.Player,e.Region,1,0,handle.SlotGeneration,e.Published,
-                ReferenceEquals(rootSlots[1],r),ReferenceEquals(players[0],e.Player),r.NewMobileAttributeOwnerIsSelf,r.NewMobileSameAttributeConstruction,e.Authority.NewOwnsMobileFifo(r,r.NewMobileQueueIdentity),
+            return new(r,e.FifoIdentityToken,e.Player,Mode==NewMobileAdmissionMode.MetricV1?e.Authority.MetricWorldLifetime:e.Region,1,e.Player.Index,handle.SlotGeneration,e.Published,
+                ReferenceEquals(rootSlots[1],r),ReferenceEquals(players[PlayerSlot],e.Player),r.NewMobileAttributeOwnerIsSelf,r.NewMobileSameAttributeConstruction,e.Authority.NewOwnsMobileFifo(r,r.NewMobileQueueIdentity),
                 I(r,0x14d8),I(r,0x14d0),I(r,0x1c8),I(r,0x1c4),I(r,0x1fc),I(r,0x1f8),I(r,0x204),I(r,0x200),
-                s.World.CopyOverlay(0x1170).Sum(v=>(int)(v??0)),e.Player.Active,e.Player.Flags8720C,e.Player.Flags8721C,
-                I(r,0x18d4),e.Topology,NewMobileRuntimeProfile.WorldPolicy,NewMobileRuntimeProfile.Hash);
+                Mode==NewMobileAdmissionMode.MetricV1?e.Authority.MetricMemberCount:s.World.CopyOverlay(0x1170).Sum(v=>(int)(v??0)),e.Player.Active,e.Player.Flags8720C,e.Player.Flags8721C,
+                I(r,0x18d4),e.Topology,Mode==NewMobileAdmissionMode.MetricV1?NewMobileMetricProfile.WorldPolicy:NewMobileRuntimeProfile.WorldPolicy,Mode==NewMobileAdmissionMode.MetricV1?NewMobileMetricProfile.Hash:NewMobileRuntimeProfile.Hash);
         }
     }
     public void Retire(NewMobileRuntimeHandle handle)
@@ -167,7 +183,7 @@ public sealed class NewMobileRuntimeRegistry : IDisposable
             var e=Resolve(handle,false);
             e.Published=false;e.Frozen=true;
             e.Authority.InvalidateHeldRegistration(); // invalidate BEFORE unlink/reuse/dispose
-            roots[1]=null;rootSlots[1]=null;players[0]=null;
+            roots[1]=null;rootSlots[1]=null;players[PlayerSlot]=null;
             e.Authority.DisposeHeldRoot();
         }
     }

@@ -1,0 +1,58 @@
+using Jianxia2.MobileMetric;
+using Jianxia2.Server.GS.MobileRegionSampling;
+using Jianxia2.Server.GS.WalkDispatch;
+namespace Jianxia2.Server.GS.WalkStep;
+public sealed partial class NewMobileRuntimeRegistry
+{
+ public NewMobileRuntimeHandle PrepareMetric(NewMobileAdmissionInput input,MetricPoint position,MetricFacing facing,uint speedEpoch,NewMobileResourceState resources)
+ {
+  ArgumentNullException.ThrowIfNull(input);ArgumentNullException.ThrowIfNull(resources);
+  if(!uint.TryParse(input.CharacterId,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out var character) || character==0 || character.ToString(System.Globalization.CultureInfo.InvariantCulture)!=input.CharacterId)throw new ArgumentException("Canonical nonzero metric character identity required.");
+  if(Mode!=NewMobileAdmissionMode.MetricV1 || speedEpoch==0 || !MetricProjection.TryBusinessMirror(position,out var mirror) ||
+   mirror.XQ16<65536 || mirror.YQ16<65536 || mirror.XQ16>100000L*65536 || mirror.YQ16>100000L*65536 || mirror.XQ16!=input.XQ16 || mirror.YQ16!=input.YQ16 || resources.Hp!=input.Hp || resources.MaxHp!=input.MaxHp)
+   throw new ArgumentException("Metric admission mode/epoch/canonical mirror/resources mismatch.");
+  return PrepareCore(input,position,facing,resources,speedEpoch);
+ }
+ public NewMobileMetricSnapshot CaptureMetric(NewMobileRuntimeHandle handle)
+ {lock(gate){return Resolve(handle).Authority.CaptureMetricOwned();}}
+ public NewMobileQueueResult EnqueueMetricWalk(NewMobileRuntimeHandle handle,uint speedEpoch,MetricPoint target)
+ {lock(gate){return Resolve(handle).Authority.QueueMetric(speedEpoch,target,false);}}
+ public NewMobileQueueResult EnqueueMetricStop(NewMobileRuntimeHandle handle,uint speedEpoch)
+ {lock(gate){return Resolve(handle).Authority.QueueMetric(speedEpoch,default,true);}}
+ public NewMobileMetricHeartbeatResult ContinueMetric(NewMobileRuntimeHandle handle,AcceptedCoreFrame frame)
+ {
+  ArgumentNullException.ThrowIfNull(frame);
+  lock(gate)
+  {
+   var e=Resolve(handle);
+   if(Mode!=NewMobileAdmissionMode.MetricV1)throw new InvalidOperationException("Metric registry required.");
+   if(frame.Context.Frame<=e.LastFrame)throw new InvalidOperationException("Metric admission cannot replay or reverse accepted frames.");
+   var s=e.Authority.Snapshot();var p=e.Player;
+   var o=new FiniteHeartbeatObservations {RootLifetime=e.Root,ExpectedRevision=s.RootRevision,
+    Provenance=NewMobileMetricProfile.PolicyId+"/actual-registry-readback",RootAddress=K(e.Topology),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR),
+    Player=new(){PlayerLifetime=p,PoolSlotPlayerLifetime=players[p.Index]!,Index13C=K(p.Index),PoolCount=K(players.Length),
+     Field6008=K(p.Field6008),Field6010=K(p.Field6010),Active0C=K(p.Active),Flags8720C=K(p.Flags8720C),Flags8721C=K(p.Flags8721C)}};
+   e.LastFrame=frame.Context.Frame;
+   try
+   {
+    var result=e.Authority.ContinueHeldMobileMetricHeartbeatAndApply(frame,o);
+    if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned || result.Heartbeat.BoundaryPc!=0x5aaec4)e.Frozen=true;
+    return result;
+   }
+   catch{e.Frozen=true;throw;}
+  }
+ }
+ public SourceSubjectState ReadMetricSampleState(NewMobileRuntimeHandle handle)
+ {
+  lock(gate)
+  {
+   var e=Resolve(handle);var metric=e.Authority.CaptureMetricOwned();
+   if(!MetricProjection.TryBusinessMirror(metric.State.Position,out var mirror))throw new InvalidOperationException("Metric sample projection failed.");
+   // NEW presentation-only facing projection. Never fed back to canonical movement.
+   double angle=Math.Atan2(metric.State.Facing.Z,metric.State.Facing.X);
+   int direction=((int)Math.Round(angle*32/Math.PI,MidpointRounding.AwayFromZero)%64+64)%64;
+   return new(I(e.Root,0x138),I(e.Root,0x1c0+4*0xc1),I(e.Root,0x1358),I(e.Root,0x135c),I(e.Root,0x133c),
+    new(mirror.ScriptX,mirror.ScriptY,(byte)direction,I(e.Root,0x140),checked((byte)((long)metric.Resources.Hp*255/metric.Resources.MaxHp))));
+  }
+ }
+}

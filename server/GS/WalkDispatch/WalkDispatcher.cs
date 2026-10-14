@@ -32,15 +32,15 @@ public static class WalkDispatcher
     }
 
     internal static WalkVisitResult DispatchReached(AcceptedCoreFrame frame,WalkState state,
-        ReachedCommandBoundary reached,object owner,IWalkEstablishmentResolver? resolver=null)
+        ReachedCommandBoundary reached,object owner,IWalkEstablishmentResolver? resolver=null, INewSelectedSpatialAdapter? spatial=null)
     {
         state.AssertOwner(owner);
         reached.Consume(owner,state,frame);
-        return ContinueCore(frame,state,null,resolver,owned:true,reachedPrefix:true);
+        return ContinueCore(frame,state,null,resolver,owned:true,reachedPrefix:true,spatial:spatial);
     }
 
     private static WalkVisitResult ContinueCore(AcceptedCoreFrame frame, WalkState state,
-        CommandBoundaryEvidence? evidence, IWalkEstablishmentResolver? resolver, bool owned, bool reachedPrefix=false)
+        CommandBoundaryEvidence? evidence, IWalkEstablishmentResolver? resolver, bool owned, bool reachedPrefix=false, INewSelectedSpatialAdapter? spatial=null)
     {
         ArgumentNullException.ThrowIfNull(frame); ArgumentNullException.ThrowIfNull(state);
         if(evidence is null && !reachedPrefix) throw new ArgumentNullException(nameof(evidence));
@@ -82,12 +82,13 @@ public static class WalkDispatcher
                 if (!state.Queue.Recovered_TryPopRaw(out var popped) || popped != head)
                     throw new InvalidOperationException("NEW serialization violation: FIFO changed during visit");
                 consumed = 1; Mark("Pop");
+                spatial?.ObservePoppedCommand(state,visitToken,popped);
                 state.Data = state.Data with { D = state.Data.C }; Mark("DequeuedCopy");
                 state.Data = state.Data with { DispatchFlag158 = Known<byte>.Of(0) }; Mark("DispatchEntry");
                 bool established;
-                if (head.KindAt0x00 == 1) { Stop(state, Mark); established = true; }
+                if (head.KindAt0x00 == 1) { if(spatial is null) Stop(state, Mark); else spatial.ApplyPoppedStop(state,visitToken,Mark); established = true; }
                 else if (state.Queue.Count > 1) { Mark("RemainingCountDiscard"); established = false; }
-                else established = EstablishNear(state, Mark, resolver, visitToken, owned);
+                else established = spatial is null ? EstablishNear(state, Mark, resolver, visitToken, owned) : spatial.TryEstablishWalk(state,visitToken,Mark);
                 // In this finite slice helpers never replace C; restoring the LOCAL NEW C
                 // when 158==0 is therefore an identity assignment, never restoring old C.
                 if (Read(state.Data.DispatchFlag158, 0x5ae845, "+158") == 0)
@@ -96,7 +97,8 @@ public static class WalkDispatcher
                 {
                     state.Data = state.Data with { S = state.Data.C }; Mark("SuccessfulCopy");
                     var player = ReadPlayer(state, 0x5af9ff);
-                    _ = Read(state.Data.Location, 0x5afa98, "Notification authoritative position");
+                    if(spatial is null) _ = Read(state.Data.Location, 0x5afa98, "Notification authoritative position");
+                    else spatial.CaptureEstablishedEvent(state,visitToken,Mark);
                     Mark(player.Control5B20 == id ? "SuppressedByPlayerControl" : "CommandNotificationRequested");
                     dispatch = DispatchStatus.EstablishedWithNotificationDisposition;
                 }
@@ -123,12 +125,14 @@ public static class WalkDispatcher
             else
             {
                 if ((Attribute(state, 0xa8, 0x5bcb3d) & 2) != 0)
-                { Stop(state, Mark); action = ActionStatus.Stopped; Mark("ActionStopped"); }
+                { if(spatial is null) Stop(state, Mark); else spatial.ApplyForcedStop(state,visitToken,Mark); action = ActionStatus.Stopped; Mark("ActionStopped"); }
                 else
                 {
                     ClearMode(state, Mark);
                     if (Attribute(state, 0x177, 0x5bcbbe) > 0)
                         Fail(0x5bcbd0, "Positive A177 action accumulation unsupported");
+                    if(spatial is not null)
+                    { action=spatial.ApplySelectedWalk(frame,state,visitToken,Mark); return new(frame.Context.Frame,dispatch,action,consumed,null,trace.AsReadOnly()); }
                     var c = Read(state.Data.C, 0x5bcd91, "Current command");
                     int speed = (int)(unchecked((uint)c.OperandAt0x0c) >> 16);
                     if (speed == 0) speed = Attribute(state, 0x99, 0x5bcdea);
@@ -145,20 +149,12 @@ public static class WalkDispatcher
             Mark("Unsupported");
             return new(frame.Context.Frame, dispatch, action, consumed, new(ex.PC, ex.Message, ex.Kind), trace.AsReadOnly());
         }
-        finally { state.Visiting = false; }
+        finally { spatial?.EndVisit(state,visitToken); state.Visiting = false; }
     }
 
     private static bool EstablishNear(WalkState s, Action<string> mark, IWalkEstablishmentResolver? resolver, object visitToken, bool owned)
     {
-        if (Attribute(s, 0x177, 0x5b65ec) > 0) Fail(0x5b65f5, "Positive A177 establishment accumulation unsupported");
-        s.Data = s.Data with { Counter18CC = Known<int>.Of(0) }; mark("Reset18CC");
-        ClearMode(s, mark);
-        if (Attribute(s, 0x99, 0x5b66d6) <= 0) { mark("SourceSpeedFailure"); return false; }
-        if ((Attribute(s, 0xc1, 0x5b674b) & 8) == 0)
-        {
-            s.Data = s.Data with { FieldEFC = Known<int>.Of(0) }; mark("ClearEFC");
-            RequireNoCompanion(s, 0x5b6780);
-        }
+        if(!NewEstablishmentPrelude(s,mark))return false;
         var location = Read(s.Data.Location, 0x5b68fc, "5ffd12 exact location/base coordinate result");
         var context = Read(s.Data.Context, 0x5e9ea4, "Movement context words");
         var c = Read(s.Data.C, 0x5b698e, "Current command");
@@ -213,6 +209,25 @@ public static class WalkDispatcher
         else Install(s, 1, mark);
         return true;
     }
+    internal static bool NewEstablishmentPrelude(WalkState s,Action<string> mark)
+    {
+        if (Attribute(s, 0x177, 0x5b65ec) > 0) Fail(0x5b65f5, "Positive A177 establishment accumulation unsupported");
+        s.Data = s.Data with { Counter18CC = Known<int>.Of(0) }; mark("Reset18CC");
+        ClearMode(s, mark);
+        if (Attribute(s, 0x99, 0x5b66d6) <= 0) { mark("SourceSpeedFailure"); return false; }
+        if ((Attribute(s, 0xc1, 0x5b674b) & 8) == 0)
+        {
+            s.Data = s.Data with { FieldEFC = Known<int>.Of(0) }; mark("ClearEFC");
+            RequireNoCompanion(s, 0x5b6780);
+        }
+        return true;
+    }
+    internal static void NewInstallWalk(WalkState s,Action<string> mark)
+    {
+        if(Read(s.Data.Action140,0x5b69ab,"+140")==1) { s.Data=s.Data with {DispatchFlag158=Known<byte>.Of(1)};mark("RefreshAction1"); }
+        else Install(s,1,mark);
+    }
+    internal static void NewStop(WalkState s,Action<string> mark)=>Stop(s,mark);
     private static void Stop(WalkState s, Action<string> mark)
     {
         RequireNoCompanion(s, 0x5b62a3);

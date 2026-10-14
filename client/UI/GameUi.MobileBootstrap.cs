@@ -6,7 +6,10 @@ namespace Jianxia2.Client.UI;
 public partial class GameUi
 {
     private MobileMapPresentation? _mobileHudMap;
-    private const string MobileBootstrapScopeNotice = "NEW 静态联通：行走、战斗、技能和背包未开放。";
+    public bool MobileOnePathUiEnabled { get; set; }
+    private string MobileBootstrapScopeNotice => MobileOnePathUiEnabled
+        ? "NEW 单路径：每次选角可点击地面移动一次；空格请求停止；战斗未开放。"
+        : "NEW 静态联通：行走、战斗、技能和背包未开放。";
 
     // Uses the retained MainWindow art, without synthesizing any legacy actor,
     // movement/world revision, inventory bag, saved flag or gameplay binding.
@@ -19,7 +22,7 @@ public partial class GameUi
         CreateAdventureHudShell(); _mobileHudMap = map;
         var hud = _adventureHud!;
         hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
-        hud.SetText("$timeLabel", "泉州 · 静态联通");
+        hud.SetText("$timeLabel", MobileOnePathUiEnabled ? "泉州 · 单路径验证" : "泉州 · 静态联通");
         void Bind(string name, Action action, string qa, string hint)
         {
             if (hud.Bind(name, () => {

@@ -1,0 +1,21 @@
+# NEW mobile metric host adapter
+
+Source integration only; execution results belong to the independent transaction test receipt. No original GS execution, native image loading, or historical PC/mobile equivalence is asserted.
+
+## Explicit opt-in
+
+CLI profile `new-mobile-metric-v1` maps to `GodotSingleHeroMetricAdmission`. Existing static and idle audiences retain their previous behavior. Real scene10025 navigation is loaded through MetricNavigation geometry/schema validation, not a runtime export hash. Same accepted Breathe and sampler subject invokes ContinueMetric; no legacy movement ticker is started.
+
+Authenticated select admits a registry-owned root; 45 publishes42 then82 then56. Only matching57 activates this selection's speed capability. Epoch is nonzero and never reused in a host lifetime, not a truncation of selection epoch; AckKey is a random challenge. Actual output remains exact-ticket/selection-stamp guarded. Only one accepted path per selection lifetime is supported. Outgoing49 does not establish ordering for incoming packets. 48/54 are refused in this specifically chosen Godot subset, whose client does not emit them.
+
+47 and49 are decoded once through the shared codec. P/D are untrusted finite/domain-checked reports, never authority. K must0, all Y0, target must be a real-nav clear segment within256 from canonical current origin; authority independently validates/plans/queues the actual source FIFO. Unsupported off-mesh stop refuses. A rejected route/enqueue closes this bounded test connection, so the client cannot mistake an unacknowledged path for success. A duplicate47 after the accepted path is ignored; further play requires retire/reselect. One bounded stop is queued; redundant idle49 is ignored.
+
+## Durable ownership
+
+StoredMobileMetric is version1, records character/generation, policy hash, R18, navigation schema/scene, explicit no-gameplay-trigger world, interrupted-route-resume-idle policy, migration identity and durable revision. Canonical position and facing use exactly16 lower-case hexadecimal IEEE754 bit digits; NaN/infinity/domain violations reject. Every resource and preserved source scalar field is mandatory, including18D4,18B4,18C4,18B0,18CC. HP is actual bounded positive HP, not reset to100. Session-local planner revision, frames, commands, route, queue, root/player slots and selection capability are not persisted; the durable record revision is independently monotonic.
+
+Fresh enrollment requires the legitimate fresh profile. Explicit metric launch also accepts the existing dedicated idle save marker as migration lineage without rewriting it; static/ordinary/unmarked saves remain inadmissible. Existing idle fixed1e6 records migrate via exact integer/1e6 binary64 conversion, never via inverse Q16 feedback. That old profile did not persist heartbeat counters; migration explicitly initializes the new mandatory counters to0. Thereafter all supported counters round-trip. Reconnect restores the last durable canonical point/facing/resources/counters and starts idle; interrupted movement requires a new click. Derived Q16/actor mirrors use the planner's AwayFromZero versioned projection and actual business domain; they cannot rewrite canonical coordinates.
+
+Each successful full heartbeat prepares one cloned combined BusinessStore snapshot containing metric record, AdventurePlayer position/resources/revision and LearningActor coordinates/revision. Write/flush/replace completes before in-memory business publication and terminal49. Service-held actor/player references remain stable. Terminal events must be unique and agree with final canonical point/facing. No owner47 or48 is sent. Save or late-authority failure latches existing unpublished-recovery machinery, closes packet publication, retires authority, and prevents another callback. Prior source stages remain diagnostic; cold reload uses the last disk state and never retries an accepted frame.
+
+Known scope: no repeated-path generation protocol, portals/triggers, off-mesh movement, stock Unity proof ingestion, multiplayer navigation, death/revival or broad combat profile. This is the named NEW one-path host connection to the same source heartbeat owner.

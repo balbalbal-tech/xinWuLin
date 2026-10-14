@@ -13,6 +13,9 @@ public partial class BusinessMain
     internal BusinessWorldProfile? WorldProfileOverride { get; init; }
     private BusinessWorldProfile _worldProfile;
     private bool _worldProfileConfigured, _worldProfileRejected, _mobileExiting, _mobileConnecting;
+    private bool _mobileOnePathEnabled;
+    private long _mobileMotionTime;
+    private MobileOnePathState? _mobileNavigationOwner;
     private bool MobileBootstrapEnabled => _worldProfileConfigured && _worldProfile == BusinessWorldProfile.MobileDecompressedBootstrapV1;
     private bool LegacyGameplayEnabled => _worldProfileConfigured && !_worldProfileRejected && _worldProfile == BusinessWorldProfile.Legacy;
     private MobileBootstrapClient? _mobile;
@@ -54,6 +57,9 @@ public partial class BusinessMain
         try
         {
             _worldProfile = ParseWorldProfile(args, WorldProfileOverride);
+            _mobileOnePathEnabled = args.Contains("--mobile-one-path-v1", StringComparer.Ordinal);
+            if (_mobileOnePathEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 || args.Count(a => a == "--mobile-one-path-v1") != 1))
+                throw new InvalidDataException("mobile_one_path_profile_invalid");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
                 !int.TryParse(args[ports[0].index + 1], out _port) || _port is < 1 or > 65535))
@@ -72,7 +78,7 @@ public partial class BusinessMain
 
     private void InitializeMobileBootstrap()
     {
-        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true }; AddChild(_ui);
+        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = true, MobileBootstrapUiEnabled = true, MobileOnePathUiEnabled = _mobileOnePathEnabled }; AddChild(_ui);
         _adventure = new(); AddChild(_adventure);
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
@@ -81,7 +87,7 @@ public partial class BusinessMain
         _ui.AdventureLeaveRequested += LeaveCharacter;
         _adventure.MobileGeometryLoaded += MobileGeometryLoaded;
         _adventure.Changed += MobilePresentationChanged;
-        _ui.ShowBusinessLogin("移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
+        _ui.ShowBusinessLogin(_mobileOnePathEnabled ? "移动包单路径验证 · 每次选角可点击移动一次；空格主动停止" : "移动包静态引导 · 注册或登录后创建男侠1011；暂未开放移动与战斗");
     }
 
     private void MobileRetireConnection()
@@ -102,7 +108,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true);
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled);
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();
@@ -227,6 +233,17 @@ public partial class BusinessMain
         { MobileConnectionLost("移动包引导连接已关闭：" + BoundedMobileReason(owner.Failure)); return; }
         while (ReferenceEquals(owner, _mobile) && owner.ControlReplies.TryDequeue(out var reply)) MobileHandleControl(reply);
         if (!ReferenceEquals(owner, _mobile)) return;
+        long now = System.Environment.TickCount64;
+        if (owner.OnePath is { } motion)
+        {
+            if (!ReferenceEquals(_mobileNavigationOwner, motion))
+            {
+                motion.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath("res://assets/maps/10025_quanzhou/navigation.json.gz")));
+                _mobileNavigationOwner = motion; _mobileMotionTime = now;
+            }
+            motion.Advance(Math.Max(0, now - _mobileMotionTime) / 1000d);
+        }
+        _mobileMotionTime = now;
         var snapshot = owner.Presentation;
         if (snapshot.Map is { } map)
         {
@@ -236,6 +253,7 @@ public partial class BusinessMain
                 _ui.ShowMobileBootstrapWorld(map);
             }
             _adventure.ApplyMobileBootstrap(snapshot);
+            _adventure.ApplyMobileMotion(owner.OnePath?.Motion);
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, _adventure.MobileNpcStatus);
             if (!_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
@@ -358,7 +376,14 @@ public partial class BusinessMain
             else if (_ui.ModalOpen) _ui.CloseModal();
             GetViewport().SetInputAsHandled();
         }
-        // No ground/Space/target/skill/NPC input dispatch exists in this profile.
+        if (!_mobileOnePathEnabled || _ui.ModalOpen || _mobile?.Phase != MobileBootstrapPhase.InMap || !_adventure.HeroReady) return;
+        if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } click &&
+            _adventure.TryMobileDestination(click.Position, out var destination))
+        {
+            if (_mobile.RequestOnePath(new(destination.X, 0, destination.Z))) GetViewport().SetInputAsHandled();
+        }
+        else if (e is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Space } && _mobile.RequestOnePathStop())
+            GetViewport().SetInputAsHandled();
     }
     private static string BoundedMobileReason(string? reason) => string.IsNullOrEmpty(reason) ? "连接中断" :
         new string(reason.Where(c => !char.IsControl(c)).Take(160).ToArray());

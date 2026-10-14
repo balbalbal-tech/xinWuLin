@@ -1,0 +1,200 @@
+using Jianxia2.MobileMetric;
+using Jianxia2.Server.GS.Actors;
+using Jianxia2.Server.GS.MobileRegionSampling;
+using Jianxia2.Server.GS.WalkDispatch;
+namespace Jianxia2.Server.GS.WalkStep;
+
+public enum NewMobileAdmissionMode { IdleV1, MetricV1 }
+public static class NewMobileMetricProfile
+{
+ public const string PolicyId="new-mobile-metric-v1";
+ public const string WorldPolicy="new-mobile-owned-navmesh10025-no-gameplay-triggers-v1";
+ public const string Definition="new-mobile-metric-v1;speed=4/18;R=18;map=100;scene=10025;nav=validated-provider;trigger=explicit-none;resources=restored-bounded;one-path-per-selection;mirror=away-from-zero;interrupted-path=resume-idle";
+ public static string Hash {get;}=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Definition))).ToLowerInvariant();
+}
+public sealed record NewMobileResourceState(int Hp,int MaxHp,int Mp,int MaxMp,int Third,int MaxThird,
+ int Counter18D4=2,ushort Word18B4=0,int Idle18C4=0,int Counter18B0=0,int Counter18CC=0);
+public sealed record NewMobileMetricSnapshot(MetricState State,NewMobileResourceState Resources,long RootRevision,ulong WorldRevision,string PolicyId,string WorldPolicy);
+public sealed record NewMobileMetricEvent(string Kind,ulong Identity,MetricPoint Position,MetricFacing Facing);
+public sealed record NewMobileMetricHeartbeatResult(FiniteHeartbeatResult Heartbeat,NewMobileMetricSnapshot Snapshot,IReadOnlyList<NewMobileMetricEvent> Events);
+public sealed record NewMobileQueueResult(bool Accepted,string Code);
+
+public sealed partial class FiniteWalkAuthority
+{
+ private MetricState? metric;
+ private MetricNavigation? metricNavigation;
+ private MetricSpatialAdapter? metricAdapter;
+ private readonly Dictionary<ulong,MetricQueued> metricLedger=new();
+ private readonly Dictionary<object,MetricPoint> metricMembers=new();
+ private sealed record MetricQueued(ulong Token,int Kind,MetricPoint Target,long InsertVersion);
+ private ulong metricToken,metricWorldRevision,metricEventIdentity;
+ private uint metricSpeedEpoch;
+ private bool metricPathUsed;
+ private AcceptedCoreFrame? metricFrame;
+ private readonly List<NewMobileMetricEvent> metricEvents=new();
+ internal void BindMetric(MetricNavigation navigation,MetricLifetime lifetime,MetricPoint point,MetricFacing facing,uint speedEpoch)
+ {
+  lock(state.Gate)
+  {
+   RefuseReentry();RequireLiveHeldBinding();
+   if(metric is not null || heldRoot is null || speedEpoch==0 || state.Queue.Count!=0)throw new InvalidOperationException("Invalid metric binding.");
+   RequireMirror(point);var initial=MetricState.Initial(lifetime,point,facing,navigation);
+   metricNavigation=navigation;metricSpeedEpoch=speedEpoch;metricMembers.Add(heldRoot,point);metric=initial;
+   metricAdapter=new MetricSpatialAdapter(this);
+   // Explicitly unknown live native spatial bytes. Historical construction seed is not authority.
+   state.Data=state.Data with {Location=default,Context=default};
+  }
+ }
+ private WalkWorldSnapshot UnavailableNativeWorld()=>new(root.Identity+"/native-world-unavailable-in-metric-mode",revision,-1,-1,0,0,0,new uint?[512],new int?[512],new byte?[512],new byte?[512],new byte?[512],"NEW metric mode: native world/occupancy unavailable; use CaptureMetric and owned metric membership");
+ private void RetireMetric(){metricLedger.Clear();metricMembers.Clear();metricFrame=null;}
+ private static void RequireMirror(MetricPoint point)
+ {if(!MetricProjection.TryBusinessMirror(point,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
+ internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop)
+ {
+  lock(state.Gate)
+  {
+   RefuseReentry();RequireLiveHeldBinding();
+   if(metric is null || metricNavigation is null || epoch!=metricSpeedEpoch)return new(false,"metric_epoch_or_mode");
+   if(stop)
+   {
+    if(metricLedger.Values.Any(x=>x.Kind==1))return new(false,"metric_stop_pending");
+    if(!metric.Moving && !metricLedger.Values.Any(x=>x.Kind==2))return new(false,"metric_already_idle");
+   }
+   else
+   {
+    if(metricPathUsed || metric.Moving || metricLedger.Count!=0)return new(false,"metric_one_path_per_selection");
+    if(!metricNavigation.TryPlan(metric.Position,target,out var route,out var code))return new(false,code);
+    try {RequireMirror(target);foreach(var p in route!.Waypoints)RequireMirror(p);}catch(InvalidOperationException){return new(false,"metric_mirror_domain");}
+   }
+   if(metricToken==ulong.MaxValue)throw new OverflowException("Metric command token exhausted.");
+   ulong token=metricToken+1;int kind=stop?1:2;
+   // NEW opaque local token, not GS coordinates or speeds. Source kind is unchanged.
+   var raw=new Recovered_RawNpcCommand(kind,unchecked((int)(uint)token),unchecked((int)(uint)(token>>32)),0,0x4d455452,1);
+   metricLedger.EnsureCapacity(5);
+   var metadata=new MetricQueued(token,kind,target,checked(state.Queue.MutationVersion+1));
+   var stored=state.Queue.Recovered_StoreRaw(raw);
+   if(stored!=Recovered_RawCommandStoreResult.StoredLocally)return new(false,"metric_fifo_full");
+   metricLedger.Add(token,metadata);metricToken=token;
+   if(!stop)metricPathUsed=true;
+   return new(true,"queued_actual_source_fifo");
+  }
+ }
+ private void ReserveMetricFrame(AcceptedCoreFrame frame)
+ {
+  if(metric is null)return;
+  if(metric.Revision>ulong.MaxValue-3 || metricWorldRevision>ulong.MaxValue-3 || metricEventIdentity>ulong.MaxValue-3 || metricToken==ulong.MaxValue)
+   throw new OverflowException("Metric revisions exhausted before source prefix.");
+  ReadCurrentMetricWorld();metricEvents.EnsureCapacity(3);metricFrame=frame;metricEvents.Clear();
+ }
+ private void ReadCurrentMetricWorld()
+ {
+  if(metric is null || metricNavigation is null || heldRoot is null || !registrationLive || metricMembers.Count!=1 ||
+   !metricMembers.TryGetValue(heldRoot,out var point) || point!=metric.Position || !metricNavigation.Contains(point))
+   throw new InvalidOperationException("NEW metric membership/navigation authority invalid.");
+  RequireMirror(point);
+ }
+ private readonly record struct MetricCommitFence(long RootRevision,ulong WorldRevision,AcceptedCoreFrame Frame,MetricLifetime Lifetime,ulong MetricRevision);
+ private MetricCommitFence ValidateMetricPlan(MetricActionPlan plan)
+ {
+  if(metric is null || !ReferenceEquals(plan.Expected,metric) || plan.Proposed.Lifetime!=metric.Lifetime || metricFrame is null ||
+   !busy || !state.Visiting || !registrationLive || !ReferenceEquals(metricAdapter?.Authority,this))throw new InvalidOperationException("Private metric CAS failed.");
+  ReadCurrentMetricWorld();RequireMirror(plan.Proposed.Position);
+  if(!metricNavigation!.Contains(plan.Proposed.Position) || plan.Proposed.Revision!=checked(metric.Revision+1))throw new InvalidOperationException("Metric proposal outside navigation/revision.");
+  return new(revision,metricWorldRevision,metricFrame,metric.Lifetime,metric.Revision);
+ }
+ private void CommitMetric(MetricActionPlan plan,MetricCommitFence fence)
+ {
+  if(revision!=fence.RootRevision || metricWorldRevision!=fence.WorldRevision || !ReferenceEquals(metricFrame,fence.Frame) ||
+    metric!.Lifetime!=fence.Lifetime || metric.Revision!=fence.MetricRevision ||
+    state.Data.Action140.Value!=(plan.Proposed.Moving?1:0))throw new InvalidOperationException("Metric typed commit fence changed.");
+  _=ValidateMetricPlan(plan);
+  var terminal=plan.BecameIdle?new NewMobileMetricEvent("stopped",checked(metricEventIdentity+1),plan.Proposed.Position,plan.Proposed.Facing):null;
+  metric=plan.Proposed;metricMembers[heldRoot!]=metric.Position;metricWorldRevision++;
+  if(terminal is not null){metricEventIdentity=terminal.Identity;metricEvents.Add(terminal);}
+ }
+ internal object MetricWorldLifetime=>metricMembers;
+ internal int MetricMemberCount {get {lock(state.Gate){ReadCurrentMetricWorld();return metricMembers.Count;}}}
+ internal NewMobileMetricSnapshot CaptureMetricOwned()
+ {
+  lock(state.Gate){RefuseReentry();RequireLiveHeldBinding();return CaptureMetricCore();}
+ }
+ private NewMobileMetricSnapshot CaptureMetricCore()
+ {
+  ReadCurrentMetricWorld();int A(int i)=>state.Data.Attributes[i];
+  return new(metric!,new(A(2),A(1),A(0xf),A(0xe),A(0x11),A(0x10),unchecked((int)heldRoot!.ReadKnownDword(0x18d4)),
+   (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,NewMobileMetricProfile.PolicyId,NewMobileMetricProfile.WorldPolicy);
+ }
+ public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)
+ {
+  lock(state.Gate)
+  {
+   RefuseReentry();if(metric is null)throw new InvalidOperationException("Metric binding required.");
+   try
+   {
+    var heartbeat=ContinueHeartbeatCore(frame,observations);
+    if(heartbeat.Disposition==FiniteHeartbeatDisposition.SourceReturned && heartbeat.BoundaryPc==0x5aaec4 &&
+      (metric.Moving!=(state.Data.Action140.Value==1)))throw new InvalidOperationException("Metric route/source action pair disagree.");
+    return new(heartbeat,CaptureMetricCore(),Array.AsReadOnly(metricEvents.ToArray()));
+   }
+   finally{metricFrame=null;}
+  }
+ }
+ private sealed class MetricSpatialAdapter(FiniteWalkAuthority authority):INewSelectedSpatialAdapter
+ {
+  internal FiniteWalkAuthority Authority=>authority;
+  private object? token;
+  private MetricQueued? popped;
+  private void Check(WalkState s,object visit)
+  {
+   if(!ReferenceEquals(s,authority.state) || !s.Visiting || !authority.busy || authority.metricFrame is null || !authority.registrationLive)
+    throw new InvalidOperationException("Invalid metric dispatch visit.");
+   if(token is null)token=visit;else if(!ReferenceEquals(token,visit))throw new InvalidOperationException("Foreign metric visit.");
+  }
+  public void ObservePoppedCommand(WalkState s,object visit,Recovered_RawNpcCommand raw)
+  {
+   Check(s,visit);ulong id=unchecked((uint)raw.OperandAt0x04)|((ulong)unchecked((uint)raw.OperandAt0x08)<<32);
+   if(raw.OperandAt0x0c!=0 || raw.OperandAt0x10!=0x4d455452 || raw.OperandAt0x14!=1 ||
+     !authority.metricLedger.Remove(id,out popped) || popped.Kind!=raw.KindAt0x00 || popped.InsertVersion>=s.Queue.MutationVersion)
+    throw new InvalidOperationException("Actual pop has no matching metric metadata.");
+  }
+  public bool TryEstablishWalk(WalkState s,object visit,Action<string> mark)
+  {
+   Check(s,visit);var q=popped??throw new InvalidOperationException("Missing popped walk metadata.");
+   if(q.Kind!=2)throw new InvalidOperationException("Wrong popped kind.");
+   if(!WalkDispatcher.NewEstablishmentPrelude(s,mark))return false;
+   if(!authority.metricNavigation!.TryPlan(authority.metric!.Position,q.Target,out var route,out var code))throw new InvalidOperationException(code);
+   foreach(var point in route!.Waypoints)RequireMirror(point);
+   if(!MetricAction.TryEstablish(authority.metric,new(authority.metric.Lifetime,q.Token,2),route,out var plan,out code))throw new InvalidOperationException(code);
+   var fence=authority.ValidateMetricPlan(plan!);WalkDispatcher.NewInstallWalk(s,mark);authority.CommitMetric(plan!,fence);mark("NEW.metric.established-no-position-write");return true;
+  }
+  public void ApplyPoppedStop(WalkState s,object visit,Action<string> mark)
+  {
+   Check(s,visit);var q=popped??throw new InvalidOperationException("Missing popped stop.");
+   if(q.Kind!=1 || !MetricAction.TryStop(authority.metric!,new(authority.metric!.Lifetime,q.Token,1),out var plan,out _))throw new InvalidOperationException("Invalid metric stop plan.");
+   var fence=authority.ValidateMetricPlan(plan!);WalkDispatcher.NewStop(s,mark);authority.CommitMetric(plan!,fence);mark("NEW.metric.stop");
+  }
+  public void ApplyForcedStop(WalkState s,object visit,Action<string> mark)
+  {
+   Check(s,visit);
+   // A8 source stop needs an internal non-FIFO monotonic planner sequence.
+   if(authority.metricToken==ulong.MaxValue)throw new OverflowException("Metric stop sequence exhausted.");
+   ulong sequence=++authority.metricToken;
+   if(!MetricAction.TryStop(authority.metric!,new(authority.metric!.Lifetime,sequence,1),out var plan,out var code))throw new InvalidOperationException(code);
+   var fence=authority.ValidateMetricPlan(plan!);WalkDispatcher.NewStop(s,mark);authority.CommitMetric(plan!,fence);
+  }
+  public void CaptureEstablishedEvent(WalkState s,object visit,Action<string> mark)
+  {
+   Check(s,visit);var m=authority.metric!;authority.metricEvents.Add(new("established",++authority.metricEventIdentity,m.Position,m.Facing));mark("NEW.metric.establishment-event-before-callback");
+  }
+  public ActionStatus ApplySelectedWalk(AcceptedCoreFrame frame,WalkState s,object visit,Action<string> mark)
+  {
+   Check(s,visit);if(!ReferenceEquals(frame,authority.metricFrame))throw new InvalidOperationException("Metric source frame mismatch.");
+   if(!MetricAction.TryAcceptedCallback(authority.metric!,new(authority.metric!.Lifetime,checked((ulong)frame.Context.Frame)),out var plan,out var code))throw new InvalidOperationException(code);
+   var fence=authority.ValidateMetricPlan(plan!);
+   if(plan!.BecameIdle)WalkDispatcher.NewStop(s,mark);
+   if(plan.DistanceConsumed>0)s.Data=s.Data with {Flags1448=Known<int>.Of(s.Data.Flags1448.Value|0x1000000)};
+   authority.CommitMetric(plan,fence);mark("NEW.metric.accepted-callback");return plan.BecameIdle?ActionStatus.Stopped:ActionStatus.NewMetricAdvanced;
+  }
+  public void EndVisit(WalkState s,object visit){if(token is not null && !ReferenceEquals(token,visit))throw new InvalidOperationException("Foreign metric retirement.");popped=null;token=null;}
+ }
+}

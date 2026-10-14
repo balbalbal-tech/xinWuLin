@@ -31,6 +31,11 @@ public sealed partial class FiniteWalkAuthority
     /// are NEW safety policy; unsupported later stages retain committed earlier stages.</summary>
     public FiniteHeartbeatResult ContinueHeldFiniteHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)
     {
+        if(metric is not null)throw new InvalidOperationException("Metric owner requires named metric heartbeat.");
+        return ContinueHeartbeatCore(frame,observations);
+    }
+    private FiniteHeartbeatResult ContinueHeartbeatCore(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)
+    {
         ArgumentNullException.ThrowIfNull(frame);ArgumentNullException.ThrowIfNull(observations);
         lock(state.Gate)
         {
@@ -46,6 +51,7 @@ public sealed partial class FiniteWalkAuthority
                 Need(ReferenceEquals(observations.RootLifetime,heldRoot) && observations.ExpectedRevision==revision &&
                     !string.IsNullOrWhiteSpace(observations.Provenance),0,"Pre-invocation lifetime/revision/provenance mismatch.");
                 if(revision>long.MaxValue-8)throw new OverflowException("Revision reservation exhausted before full invocation.");
+                ReserveMetricFrame(frame);
                 prefix=ContinueHeldPrefixCore(frame,true);
                 if(prefix.Disposition==HeldPrefixDisposition.SourceReturned)
                     return Finish(FiniteHeartbeatDisposition.SourceReturned,prefix.BoundaryPc,prefix.Reason);

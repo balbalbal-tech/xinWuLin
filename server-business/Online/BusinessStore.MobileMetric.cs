@@ -1,0 +1,133 @@
+using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.MobileMetric;
+using Jianxia2.Server.GS.WalkStep;
+
+namespace Jianxia2.BusinessHost;
+
+internal sealed record StoredMobileMetricResources
+{
+    [JsonRequired] public required int Hp {get;init;}
+    [JsonRequired] public required int MaxHp {get;init;}
+    [JsonRequired] public required int Mp {get;init;}
+    [JsonRequired] public required int MaxMp {get;init;}
+    [JsonRequired] public required int Third {get;init;}
+    [JsonRequired] public required int MaxThird {get;init;}
+    [JsonRequired] public required int Counter18D4 {get;init;}
+    [JsonRequired] public required ushort Word18B4 {get;init;}
+    [JsonRequired] public required int Idle18C4 {get;init;}
+    [JsonRequired] public required int Counter18B0 {get;init;}
+    [JsonRequired] public required int Counter18CC {get;init;}
+    internal NewMobileResourceState ToRuntime()=>new(Hp,MaxHp,Mp,MaxMp,Third,MaxThird,Counter18D4,Word18B4,Idle18C4,Counter18B0,Counter18CC);
+    internal static StoredMobileMetricResources From(NewMobileResourceState r)=>new(){Hp=r.Hp,MaxHp=r.MaxHp,Mp=r.Mp,MaxMp=r.MaxMp,Third=r.Third,MaxThird=r.MaxThird,
+        Counter18D4=r.Counter18D4,Word18B4=r.Word18B4,Idle18C4=r.Idle18C4,Counter18B0=r.Counter18B0,Counter18CC=r.Counter18CC};
+}
+// NEW lossless canonical record; route/FIFO/frame/lifetime are deliberately session-local.
+internal sealed record StoredMobileMetric
+{
+    [JsonRequired] public required uint CharacterId { get; init; }
+    [JsonRequired] public required long CharacterGeneration { get; init; }
+    [JsonRequired] public required int Version { get; init; }
+    [JsonRequired] public required string Policy { get; init; }
+    [JsonRequired] public required string PolicySha256 { get; init; }
+    [JsonRequired] public required int GlobalR { get; init; }
+    [JsonRequired] public required string WorldPolicy { get; init; }
+    [JsonRequired] public required string Scene { get; init; }
+    [JsonRequired] public required string NavigationSchema { get; init; }
+    [JsonRequired] public required string ResumePolicy { get; init; }
+    [JsonRequired] public required string Migration { get; init; }
+    [JsonRequired] public required long Revision { get; init; }
+    [JsonRequired] public required string XBits { get; init; }
+    [JsonRequired] public required string ZBits { get; init; }
+    [JsonRequired] public required string FacingXBits { get; init; }
+    [JsonRequired] public required string FacingZBits { get; init; }
+    [JsonRequired] public required StoredMobileMetricResources Resources { get; init; }
+}
+internal static class MobileMetricStorePolicy
+{
+    internal const string Resume="new-interrupted-route-resume-idle-v1";
+    internal const string NavSchema="unity-native-navmesh-v16/schema1";
+    internal static string Bits(double value)=>BitConverter.DoubleToUInt64Bits(value).ToString("x16",CultureInfo.InvariantCulture);
+    internal static double Number(string value)
+    {
+        if(value is not {Length:16}||!value.All(c=>char.IsAsciiHexDigit(c))||value!=value.ToLowerInvariant())throw new InvalidDataException("metric_bits_encoding");
+        double result=BitConverter.UInt64BitsToDouble(ulong.Parse(value,NumberStyles.HexNumber,CultureInfo.InvariantCulture));
+        if(!double.IsFinite(result))throw new InvalidDataException("metric_bits_nonfinite");return result;
+    }
+    internal static MetricPoint Point(StoredMobileMetric r)=>new(Number(r.XBits),Number(r.ZBits));
+    internal static MetricFacing Facing(StoredMobileMetric r)=>new(Number(r.FacingXBits),Number(r.FacingZBits));
+    internal static AdventurePosition Mirror(MetricPoint point)
+    {
+        if(!MetricProjection.TryBusinessMirror(point,out var m))throw new InvalidDataException("metric_mirror_invalid");
+        var p=new AdventurePosition(100,m.XQ16,m.YQ16);
+        if(!AdventureInitialPolicy.PositionDomain(p))throw new InvalidDataException("metric_business_position_domain");return p;
+    }
+    internal static bool Eligible(OnlineState s,uint id)=>MobileRuntimePolicy.BaseEligible(s,id,preserveActualHp:true);
+    internal static void Validate(OnlineState s)
+    {
+        if(s.MobileMetricRecords is null)throw new InvalidDataException("metric_records_missing");
+        foreach(var (id,r) in s.MobileMetricRecords)
+        {
+            if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");
+            var p=s.AdventurePlayers[id];var v=r.Resources;
+            if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||r.Policy!=NewMobileMetricProfile.PolicyId||r.PolicySha256!=NewMobileMetricProfile.Hash||r.GlobalR!=18||r.WorldPolicy!=NewMobileMetricProfile.WorldPolicy||
+                r.Scene!=MetricNavigation.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1")||
+                r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r))!=p.Position||v is null||
+                v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||v.Hp<=0||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
+                throw new InvalidDataException("metric_record_incompatible");
+        }
+    }
+    internal static StoredMobileMetric Create(OnlineState s,uint id)
+    {
+        if(!Eligible(s,id))throw new InvalidDataException("metric_enrollment_ineligible");
+        var p=s.AdventurePlayers[id];MetricPoint point;NewMobileResourceState resources;string migration;
+        if(s.MobileRuntimeRecords.TryGetValue(id,out var idle))
+        {
+            point=MetricProjection.ImportInitialFixedMillion(idle.MetricXMillionths,idle.MetricZMillionths);
+            resources=new(idle.Hp,idle.MaxHp,idle.Mp,idle.MaxMp,idle.ThirdResource,idle.MaxThirdResource);migration="idle-fixed1e6-to-binary64-v1";
+        }
+        else
+        {
+            if(p.Position!=AdventureInitialPolicy.Spawn||p.Hp!=100||p.MaxHp!=100)throw new InvalidDataException("metric_fresh_enrollment_required");
+            var old=MobileRuntimePolicy.Metric(p.Position);point=MetricProjection.ImportInitialFixedMillion(old.X,old.Z);
+            resources=new(checked((int)p.Hp),checked((int)p.MaxHp),100,100,100,100);migration="fresh-fixed1e6-v1";
+        }
+        return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=NewMobileMetricProfile.PolicyId,PolicySha256=NewMobileMetricProfile.Hash,GlobalR=18,WorldPolicy=NewMobileMetricProfile.WorldPolicy,
+            Scene=MetricNavigation.SceneIdentity,NavigationSchema=NavSchema,ResumePolicy=Resume,Migration=migration,Revision=1,
+            XBits=Bits(point.X),ZBits=Bits(point.Z),FacingXBits=Bits(0),FacingZBits=Bits(1),Resources=StoredMobileMetricResources.From(resources)};
+    }
+}
+internal sealed partial class BusinessStore
+{
+    private OnlineState CloneMetricState()=>JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
+    private void CommitMetricRecord(uint id,StoredMobileMetric record)
+    {
+        var next=CloneMetricState();next.MobileRuntimeRecords.Remove(id);next.MobileMetricRecords[id]=record;
+        var p=next.AdventurePlayers[id];var a=next.Gameplay.Actors[id];var mirror=MobileMetricStorePolicy.Mirror(MobileMetricStorePolicy.Point(record));
+        p.Position=mirror;p.Hp=record.Resources.Hp;p.MaxHp=record.Resources.MaxHp;p.Revision=checked(p.Revision+1);
+        a.Map=mirror.Map;a.X=mirror.ScriptX;a.Y=mirror.ScriptY;a.Revision=checked(a.Revision+1);
+        State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);
+        Write(next); // One combined durable replacement precedes publication, including migration.
+        var live=State.AdventurePlayers[id];var actor=State.Gameplay.Actors[id];
+        live.Position=p.Position;live.Hp=p.Hp;live.MaxHp=p.MaxHp;live.Revision=p.Revision;
+        actor.Map=a.Map;actor.X=a.X;actor.Y=a.Y;actor.Revision=a.Revision;
+        State.MobileRuntimeRecords.Remove(id);State.MobileMetricRecords[id]=record;
+    }
+    internal StoredMobileMetric EnrollMobileMetric(uint id)
+    {
+        Validate(State);
+        if(State.MobileMetricRecords.TryGetValue(id,out var existing))return existing;
+        var record=MobileMetricStorePolicy.Create(State,id);CommitMetricRecord(id,record);return record;
+    }
+    internal StoredMobileMetric SaveMobileMetric(uint id,NewMobileMetricSnapshot snapshot)
+    {
+        var before=State.MobileMetricRecords[id];
+        if(snapshot.PolicyId!=before.Policy||snapshot.WorldPolicy!=before.WorldPolicy||snapshot.State.Lifetime.Character!=id||
+            snapshot.State.Lifetime.Generation!=checked((ulong)before.CharacterGeneration))throw new InvalidOperationException("metric_snapshot_owner_policy");
+        var record=before with {Revision=checked(before.Revision+1),XBits=MobileMetricStorePolicy.Bits(snapshot.State.Position.X),ZBits=MobileMetricStorePolicy.Bits(snapshot.State.Position.Z),
+            FacingXBits=MobileMetricStorePolicy.Bits(snapshot.State.Facing.X),FacingZBits=MobileMetricStorePolicy.Bits(snapshot.State.Facing.Z),Resources=StoredMobileMetricResources.From(snapshot.Resources)};
+        CommitMetricRecord(id,record);return record;
+    }
+}

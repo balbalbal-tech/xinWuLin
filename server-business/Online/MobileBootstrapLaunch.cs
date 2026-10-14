@@ -10,6 +10,7 @@ namespace Jianxia2.BusinessHost;
 public static class MobileBootstrapLaunch
 {
     public const string Profile="godot-static-bootstrap-v1";
+    public const string MetricProfile="new-mobile-metric-v1";
     public const string IdleProfile="godot-single-hero-idle-admission-v1";
     public const string ProjectionSchema="mobile-bootstrap-godot-source-projection-v1";
     public const string SaveSchema="mobile-bootstrap-separate-save-v1";
@@ -42,10 +43,10 @@ public static class MobileBootstrapLaunch
         }
         foreach(string key in allowed.Where(k=>k!="--port"))
             if(!values.ContainsKey(key))throw new ArgumentException("mobile_bootstrap_required_option:"+key);
-        if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
+        if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile or MetricProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
         if(values.TryGetValue("--port",out string? port)&&(!int.TryParse(port,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int parsed)||parsed is <0 or >65535))
             throw new ArgumentException("mobile_bootstrap_invalid_port");
-        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
+        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
     }
 
     public static MobileBootstrapProjection ReadProjection(string path)
@@ -89,7 +90,7 @@ public static class MobileBootstrapLaunch
     /// bearing this exact profile marker. It never adopts, imports or rewrites a save.</summary>
     public static void PrepareSaveDirectory(string path,MobileBootstrapAudience audience=MobileBootstrapAudience.GodotStaticBootstrap)
     {
-        string profile=audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission?IdleProfile:Profile;
+        string profile=audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?MetricProfile:audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission?IdleProfile:Profile;
         if(!Path.IsPathRooted(path))throw new ArgumentException("mobile_bootstrap_absolute_separate_save_required");
         path=Path.GetFullPath(path);
         string marker=Path.Combine(path,SaveMarker);
@@ -100,8 +101,10 @@ public static class MobileBootstrapLaunch
             using var parsed=JsonDocument.Parse(bytes,new JsonDocumentOptions{MaxDepth=4});
             RejectDuplicates(parsed.RootElement);
             var saved=JsonSerializer.Deserialize<SaveProfile>(bytes,Json);
-            if(saved is null||saved.Schema!=SaveSchema||saved.Profile!=profile||saved.SourceSha256!=DisplaySourceSha256)
+            if(saved is null||saved.Schema!=SaveSchema||!(saved.Profile==profile||audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission&&saved.Profile==IdleProfile)||saved.SourceSha256!=DisplaySourceSha256)
                 throw new InvalidDataException("mobile_bootstrap_save_profile_mismatch");
+            // Metric opt-in may read an existing dedicated idle marker for the
+            // named in-store migration. Do not rewrite marker before store validation.
             return;
         }
         Directory.CreateDirectory(path);
