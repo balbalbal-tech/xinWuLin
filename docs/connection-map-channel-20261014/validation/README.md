@@ -1,0 +1,1 @@
+These are retained author validation scripts executed from the candidate root, whose working source is source/. They are provenance, not paths that should be executed from this documentation directory. Normal repository reproduction uses tests/MobileReceiveBoundary/MobileReceiveBoundary.csproj as described in REPORT.md. No native GS binary is executed.

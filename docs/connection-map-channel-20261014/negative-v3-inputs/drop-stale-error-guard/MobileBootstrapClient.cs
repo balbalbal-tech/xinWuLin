@@ -1,0 +1,534 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using System.Collections.ObjectModel;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.MobileAttributeProtocol;
+using Jianxia2.Shared;
+using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
+using LegacyPacket = Jianxia2.Shared.Packet;
+
+namespace Jianxia2.Client.Networking.MobileBootstrap;
+
+public enum MobileBootstrapPhase { Disconnected, Connected, Authenticated, Selecting, Loading, AwaitingEnter, InMap, Leaving, Failed }
+
+/// <summary>Already decoded and correlated by the facade. Never replay through a legacy Packet handler.</summary>
+public sealed record MobileControlReply(ushort Opcode, ushort RequestOpcode, Versioned Value)
+{
+    public string RequestId => Value.RequestId;
+}
+
+/// <summary>Production, Godot-free sole socket/control/world owner for the explicit
+/// NEW decompressed mobile profile. The renderer profile is immutable for its lifetime.</summary>
+public sealed class MobileBootstrapClient : IDisposable
+{
+    public const string ExpectedRuntimeMode = "gs-business-lua55-mobile-decompressed-bootstrap-v1";
+    public Guid InstanceId { get; } = Guid.NewGuid();
+    public bool RequireGodotPresentation { get; }
+    public bool EnableOnePath { get; }
+    public bool EnableRepeatedPath { get; }
+    public bool EnableNativeClock { get; }
+    public bool EnableOwnerHpAdmission { get; }
+    public MobileAttributeState? HeroAttributes { get; private set; }
+    public MobileNativeClock NativeClock { get; } = new();
+    public MobileNativeClockPresentation ClockPresentation => NativeClock.Snapshot(_unixMilliseconds());
+    private readonly Func<long> _unixMilliseconds;
+    public MobileRepeatedPathState? RepeatedPath { get; private set; }
+    public long NoPendingProofBarriers { get; private set; }
+    private bool MovementEnabled => EnableOnePath || EnableRepeatedPath;
+    public MobileOnePathState? OnePath { get; private set; }
+    private CancellationTokenSource _movementScope = new();
+    private Task _movementTail = Task.CompletedTask;
+    private bool _movementInitialized;
+    public long ConnectionGeneration { get; private set; }
+    public long AuthenticationGeneration { get; private set; }
+    // Diagnostics only in UI mode: external callers must not drain or write it.
+    public GameConnection Connection { get; } = new();
+    public MobileBootstrapPhase Phase { get; private set; } = MobileBootstrapPhase.Disconnected;
+    public string Failure { get; private set; } = "";
+    public long ScopeEpoch { get; private set; }
+    public PlayerLoadMap? LoadingMap { get; private set; }
+    public PlayerEnterMap? EnteredMap { get; private set; }
+    public ObjGuid HeroGuid => EnteredMap?.HeroGuid ?? default;
+    // Legacy headless inspection surface. Renderers consume immutable Presentation only.
+    public IReadOnlyDictionary<ObjGuid, CreateObjectMessage> Objects => _objects;
+    public readonly ConcurrentQueue<MobileControlReply> ControlReplies = new();
+    public IReadOnlyList<ushort> ObservedOpcodes => _observed;
+    public MobileBootstrapSnapshot Presentation { get; private set; } = MobileBootstrapSnapshot.Empty;
+    public long CreateCount { get; private set; }
+    public long RemoveCount { get; private set; }
+    public long LoadCount { get; private set; }
+    public long ControlDecodeCount { get; private set; }
+    public long KeepaliveSentCount => _keepalive.SentCount;
+    public long KeepaliveAckCount => _keepalive.AckCount;
+    public int KeepaliveAttempts => _keepalive.Attempts;
+    public string? KeepalivePendingRequestId => _keepalive.Pending?.RequestId;
+    private readonly Dictionary<ObjGuid, CreateObjectMessage> _objects = [];
+    private readonly Dictionary<string, ushort> _pending = [];
+    private readonly List<ushort> _observed = [];
+    private readonly Dictionary<ObjGuid, MobileNpcPresentation> _npcs = [];
+    private readonly ConnectionKeepalive _keepalive = new();
+    private readonly Func<long> _milliseconds;
+    private uint _selectingCharacter;
+    private bool _selectionAccepted;
+
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false)
+    { if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+
+    public async Task<bool> ConnectAsync(string host, int port)
+    {
+        NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); Failure = "";
+        long generation = ++ConnectionGeneration; AuthenticationGeneration++;
+        bool result = await Connection.ConnectAsync(host, port);
+        if (generation != ConnectionGeneration) return false;
+        Phase = result ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Disconnected;
+        if(result && EnableNativeClock) NativeClock.Bind(generation);
+        DriveNativeClock(); DriveKeepalive();
+        return result;
+    }
+
+    public string SendControl(ushort opcode, Versioned value)
+    {
+        if (!Connection.Connected || Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected)
+            throw new InvalidOperationException("mobile_client_not_connected");
+        if (!ControlInboundRequest(opcode) || (RequireGodotPresentation && opcode == Op.Ping))
+            throw new InvalidOperationException("mobile_client_profile_forbids_request");
+        if (_pending.Count >= 32 && opcode is not (Op.CharacterLeave or Op.Logout)) throw new InvalidOperationException("mobile_client_pending_capacity");
+        if (value is null || value.Version != 1 || !ValidRequestId(value.RequestId))
+            throw new InvalidOperationException("mobile_control_metadata_invalid");
+        if (RequireGodotPresentation && !AdmitPresentationControl(opcode, value))
+            throw new InvalidOperationException("mobile_client_control_phase_or_shape");
+        string id = value.RequestId.Length == 0 ? Guid.NewGuid().ToString("N") : value.RequestId;
+        if (!_pending.TryAdd(id, opcode)) throw new InvalidOperationException("mobile_client_duplicate_pending_id");
+        if (opcode == Op.CharacterSelect)
+        {
+            if (value is not CharacterSelectRequest select || Phase != MobileBootstrapPhase.Authenticated)
+            { _pending.Remove(id); throw new InvalidOperationException("mobile_client_selection_phase"); }
+            RetireScope(); _selectingCharacter = select.CharacterId; Phase = MobileBootstrapPhase.Selecting;
+        }
+        else if (opcode is Op.CharacterLeave or Op.Logout)
+        {
+            RetireScope(); RetireOtherControls(id); Phase = MobileBootstrapPhase.Leaving;
+            if (opcode == Op.Logout) AuthenticationGeneration++;
+        }
+        _ = Connection.SendAsync(opcode, value with { RequestId = id });
+        return id;
+    }
+
+    public void Pump()
+    {
+        if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
+        long pumpGeneration = ConnectionGeneration;
+        if (Connection.Notices.TryDequeue(out _)) { Disconnect(); return; }
+        // Deadline is checked before accepting queued Pongs. Ordinary traffic and
+        // a late scheduler cannot revive an expired owner or extend its deadline.
+        DriveKeepalive(); DriveNativeClock();
+        while (pumpGeneration == ConnectionGeneration && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected))
+        {
+            // A receive fault can arrive during the preceding packet callback.
+            // Re-admit at every packet boundary, as original Session.Update's
+            // IsRunning guard does. Do not drain a replacement connection from
+            // this old Pump invocation, or retire that replacement owner.
+            var receive = Connection.TakeIncoming(out var incoming);
+            if (receive == ReceiveQueueStatus.Closed) { Disconnect(); return; }
+            if (receive == ReceiveQueueStatus.Empty) return;
+            var packet = incoming!;
+            if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
+            try
+            {
+                if (ControlOutboundReply(packet.Opcode)) { HandleControl(packet); continue; }
+                // Known mobile events may already be queued when the local scope
+                // retires. Ignore only that finite set; a legacy/unknown opcode
+                // remains a profile violation even while leave is in flight.
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || EnableOwnerHpAdmission && packet.Opcode == 85)) continue;
+                HandleWorld(new(packet.Opcode, packet.Payload));
+            }
+            catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
+            {
+                // A callback can replace the connection and then throw. Its old
+                // error belongs to the admitted old packet, not the new owner.
+                // Preserve the old write prefix, but never Fail the replacement.
+                if (Environment.TickCount64 == long.MinValue) return;
+                Fail(e is ProtocolException ? "mobile_world_invalid_payload" : e.Message);
+            }
+        }
+    }
+
+    private void DriveNativeClock()
+    {
+        if(!EnableNativeClock || Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected || !Connection.Connected)return;
+        if(NativeClock.TryPing(ConnectionGeneration,_milliseconds()))
+        {
+            var ping=MobileWorldCodec.EncodePing();
+            // Connection-owned writer capture; deliberately no map cancellation token.
+            _=Connection.SendPacketAsync(new(ping.Opcode,ping.Payload));
+        }
+    }
+
+    private void DriveKeepalive()
+    {
+        if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
+        var request = _keepalive.Update(_milliseconds(), ConnectionGeneration, AuthenticationGeneration, Connection.Connected);
+        if (_keepalive.Failure.Length != 0) { Fail(_keepalive.Failure); return; }
+        // Separate from ordinary pending capacity. This permits exactly one
+        // identical-ID retry without weakening SendControl's duplicate guard.
+        if (request is not null) _ = Connection.SendAsync(Op.Ping, request);
+    }
+
+    private T ReadControl<T>(LegacyPacket packet) where T : Versioned
+    {
+        ControlDecodeCount++;
+        var value = packet.Json<T>();
+        if (value.Version != 1 || !ValidRequestId(value.RequestId)) throw new InvalidDataException("mobile_control_metadata_invalid");
+        return value;
+    }
+    private static bool ValidRequestId(string? id) => id is not null && id.Length <= 64 &&
+        id.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-' or '.');
+    private bool Correlate(string id, ushort expected)
+    {
+        if (!_pending.TryGetValue(id, out ushort actual) || actual != expected) return false;
+        _pending.Remove(id); return true;
+    }
+    private void HandleControl(LegacyPacket packet)
+    {
+        Versioned value; ushort requestOpcode;
+        switch (packet.Opcode)
+        {
+            case Op.AuthResult:
+                var auth = ReadControl<AuthResult>(packet);
+                if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
+                _pending.Remove(auth.RequestId);
+                if (auth.RuntimeMode != (EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.Success)
+                {
+                    RetireScope(); _pending.Clear(); ClearControlReplies(); AuthenticationGeneration++;
+                    Phase = MobileBootstrapPhase.Authenticated;
+                }
+                value = auth; break;
+            case Op.Result:
+            case Op.Pong:
+                ControlDecodeCount++;
+                if (!ConnectionKeepalive.TryDecodeResult(packet, out var result) || !ValidRequestId(result.RequestId))
+                    throw new InvalidDataException("mobile_control_metadata_invalid");
+                if (packet.Opcode == Op.Result && result.RequestId.Length == 0 && result.Error == "session_replaced")
+                { Fail("mobile_session_replaced"); return; }
+                bool keepaliveOwned = result.RequestId == _keepalive.Pending?.RequestId && result.RequestOpcode == Op.Ping;
+                bool consumed = _keepalive.HandleDecoded(packet.Opcode, result, _milliseconds(), ConnectionGeneration, AuthenticationGeneration);
+                if (_keepalive.Failure.Length != 0) { Fail(_keepalive.Failure); return; }
+                if (keepaliveOwned || (consumed && !_pending.ContainsKey(result.RequestId))) return;
+                requestOpcode = result.RequestOpcode;
+                // Headless diagnostic Ping remains compatible. Godot UI cannot
+                // submit a second Ping owner and consumes automatic Pongs here.
+                if (packet.Opcode == Op.Pong && requestOpcode != Op.Ping) return;
+                if (!Correlate(result.RequestId, requestOpcode)) return;
+                if (requestOpcode == Op.CharacterSelect)
+                {
+                    if (Phase != MobileBootstrapPhase.Selecting) return;
+                    _selectionAccepted = result.Success;
+                    if (!result.Success) { RetireScope(); Phase = MobileBootstrapPhase.Authenticated; }
+                }
+                if (requestOpcode is Op.CharacterLeave or Op.Logout)
+                {
+                    if (!result.Success) { Fail("mobile_lifecycle_control_failed"); return; }
+                    RetireScope(); _pending.Clear(); ClearControlReplies();
+                    Phase = requestOpcode == Op.Logout ? MobileBootstrapPhase.Connected : MobileBootstrapPhase.Authenticated;
+                }
+                value = result; break;
+            case Op.CharacterListResult:
+                var list = ReadControl<CharacterListResult>(packet); requestOpcode = Op.CharacterList;
+                if (!Correlate(list.RequestId, requestOpcode)) return; value = list; break;
+            case AdventureOp.CreationCatalog:
+                var catalog = ReadControl<AdventureCreationCatalog>(packet); requestOpcode = AdventureOp.CreationCatalogRequest;
+                if (!Correlate(catalog.RequestId, requestOpcode)) return; value = catalog; break;
+            case AdventureOp.CreateResult:
+                var created = ReadControl<AdventureCreateResult>(packet); requestOpcode = AdventureOp.Create;
+                if (created.RequestOpcode != requestOpcode) throw new InvalidDataException("mobile_control_request_opcode_invalid");
+                if (!Correlate(created.RequestId, requestOpcode)) return; value = created; break;
+            default: throw new InvalidDataException("mobile_control_opcode_unavailable");
+        }
+        if (ControlReplies.Count >= 64) throw new InvalidOperationException("mobile_control_reply_capacity");
+        ControlReplies.Enqueue(new(packet.Opcode, requestOpcode, value));
+    }
+
+    private void HandleWorld(MobilePacket packet)
+    {
+        switch (packet.Opcode)
+        {
+            case 4 when EnableNativeClock:
+                var pong=MobileWorldCodec.DecodePong(packet);
+                NativeClock.ApplyPong(ConnectionGeneration,_milliseconds(),_unixMilliseconds(),pong.ServerUnixMilliseconds);
+                return; // Never consume a JSON pending request or acknowledge1400.
+            case 44:
+                var load = MobileWorldCodec.DecodeLoadMap(packet);
+                if (Phase != MobileBootstrapPhase.Selecting || !_selectionAccepted || load.HeroGuid.TypeId != 11 ||
+                    load.HeroGuid.Uid != _selectingCharacter || load.InstanceGuid.MapId != 25)
+                    throw new InvalidDataException("mobile_load_owner_or_phase");
+                if (RequireGodotPresentation)
+                    Presentation = new(MobileBootstrapPresentation.ProjectMap(InstanceId, ConnectionGeneration, ScopeEpoch, load, _selectingCharacter), false, null, EmptyNpcs());
+                LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
+            case 42:
+                var enter = MobileWorldCodec.DecodeEnterMap(packet);
+                if (Phase != MobileBootstrapPhase.AwaitingEnter || LoadingMap is not { } expected ||
+                    enter.HeroGuid != expected.HeroGuid || enter.InstanceGuid != expected.InstanceGuid)
+                    throw new InvalidDataException("mobile_enter_owner_or_phase");
+                if (RequireGodotPresentation)
+                {
+                    MobileBootstrapPresentation.ValidateEnter(Presentation.Map!, enter);
+                    Presentation = new(Presentation.Map, true, null, EmptyNpcs());
+                }
+                EnteredMap = enter; Phase = MobileBootstrapPhase.InMap; return;
+            case 82:
+                if (Phase != MobileBootstrapPhase.InMap || EnteredMap is null) throw new InvalidDataException("mobile_create_before_enter");
+                var obj = MobileWorldCodec.DecodeCreateObject(packet, HeroGuid);
+                if (obj.Body is PlayerCreateBody && obj.Guid != HeroGuid) throw new InvalidDataException("mobile_dynamic_player_membership_unsupported");
+                if (_objects.ContainsKey(obj.Guid)) throw new InvalidDataException("mobile_duplicate_create");
+                if (_objects.Count >= 2) throw new InvalidDataException("mobile_bootstrap_entity_capacity");
+                if (obj.Body.Locatable.InstanceGuidConsumedDiscarded != EnteredMap.InstanceGuid)
+                    throw new InvalidDataException("mobile_object_instance_scope");
+                if (RequireGodotPresentation)
+                {
+                    if (obj.Body is HeroCreateBody heroBody)
+                    {
+                        var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj);
+                        if (EnableOwnerHpAdmission)
+                            HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64);
+                        Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes);
+                    }
+                    else
+                    {
+                        _npcs.Add(obj.Guid, MobileBootstrapPresentation.ProjectNpc(EnteredMap, obj));
+                        Presentation = new(Presentation.Map, true, Presentation.Hero, CopyNpcs(), HeroAttributes);
+                    }
+                }
+                _objects.Add(obj.Guid, obj);
+                if (MovementEnabled && obj.Guid == HeroGuid && obj.Body is HeroCreateBody)
+                {
+                    if (_movementInitialized) throw new InvalidDataException("mobile_one_path_hero_recreation");
+                    _movementInitialized = true;
+                    if (EnableRepeatedPath) RepeatedPath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
+                    else OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
+                }
+                CreateCount++; return;
+            case 85 when EnableOwnerHpAdmission:
+                if (Phase != MobileBootstrapPhase.InMap || Presentation.Hero is not { } currentHero ||
+                    HeroAttributes is not { Active: true } attributes ||
+                    !ReferenceEquals(attributes.Scope.CreationIdentity, currentHero) ||
+                    attributes.Scope.FacadeId != InstanceId || attributes.Scope.ConnectionGeneration != ConnectionGeneration ||
+                    attributes.Scope.MapEpoch != ScopeEpoch || !_objects.TryGetValue(HeroGuid, out var knownHero) || knownHero.Body is not HeroCreateBody)
+                    throw new InvalidDataException("mobile_owner_hp_unknown_creation");
+                var update = AttributeCodec.Decode(packet, ObjectPropertyType.Hero);
+                if(update.Guid != HeroGuid || update.Values.Count != 1 || update.Values[0].Index != 3 || update.Values[0].RawBits > int.MaxValue)
+                    throw new InvalidDataException("mobile_owner_hp_profile_payload");
+                attributes.Apply(update);
+                // Synchronous property callbacks may retire/replace the facade
+                // scope. Keep the committed raw write, never republish its hero.
+                if (Phase != MobileBootstrapPhase.InMap || !attributes.Active ||
+                    !ReferenceEquals(HeroAttributes, attributes) || !ReferenceEquals(Presentation.Hero, currentHero) ||
+                    attributes.Scope.FacadeId != InstanceId || attributes.Scope.ConnectionGeneration != ConnectionGeneration ||
+                    attributes.Scope.MapEpoch != ScopeEpoch || !ReferenceEquals(attributes.Scope.CreationIdentity, currentHero)) return;
+                Presentation = new(Presentation.Map, true, currentHero, Presentation.Npcs, attributes);
+                return;
+            case 56:
+                if (EnableRepeatedPath)
+                {
+                    if (Phase != MobileBootstrapPhase.InMap || RepeatedPath is null) throw new InvalidDataException("repeated_speed_before_hero");
+                    RepeatedPath.Install(MobileWorldCodec.DecodeSpeedSettings(packet));
+                    QueueRepeatedBatch(); RepeatedPath.AcknowledgmentQueued(); return;
+                }
+                if (!EnableOnePath || Phase != MobileBootstrapPhase.InMap || OnePath is null)
+                    throw new InvalidDataException("mobile_speed_before_hero_or_optin");
+                QueueMovement(OnePath.Install(MobileWorldCodec.DecodeSpeedSettings(packet)));
+                OnePath.AcknowledgmentQueued(); return;
+            case 49:
+                // No exceptional owner-stop producer is admitted by this bounded profile.
+                // An incoming49 is a visible violation, never an ACK of the newest path.
+                if (EnableRepeatedPath) throw new InvalidDataException("repeated_unexpected_owner_stop");
+                if (!EnableOnePath || Phase != MobileBootstrapPhase.InMap || OnePath is null)
+                    throw new InvalidDataException("mobile_stop_before_hero_or_optin");
+                OnePath.ApplyStop(MobileWorldCodec.DecodeStopNotification(packet)); return;
+            case 83:
+                if (Phase != MobileBootstrapPhase.InMap) throw new InvalidDataException("mobile_remove_outside_map");
+                var removed = MobileWorldCodec.DecodeRemoveObject(packet);
+                if (_objects.Remove(removed))
+                {
+                    RemoveCount++; _npcs.Remove(removed);
+                    if (removed == HeroGuid) { HeroAttributes?.Retire(); HeroAttributes = null; OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementScope.Cancel(); }
+                    if (RequireGodotPresentation)
+                        Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs(), HeroAttributes);
+                }
+                return;
+            case 43:
+                var leave = MobileWorldCodec.DecodeLeaveMap(packet);
+                if (EnteredMap is null || leave.HeroGuid != HeroGuid || leave.InstanceGuid != EnteredMap.InstanceGuid)
+                    throw new InvalidDataException("mobile_leave_scope");
+                RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Authenticated; return;
+            default: throw new InvalidDataException("mobile_profile_forbids_world_opcode");
+        }
+    }
+
+    // Renderer must additionally bind InstanceId, ConnectionGeneration and its own
+    // load epoch. Equal numeric ScopeEpoch on a replacement facade is insufficient.
+    public bool CompleteMapLoad(long expectedScopeEpoch)
+    {
+        if (Phase != MobileBootstrapPhase.Loading || LoadingMap is null || expectedScopeEpoch != ScopeEpoch) return false;
+        var ready = MobileWorldCodec.EncodeLoadMapFinish(); Phase = MobileBootstrapPhase.AwaitingEnter;
+        // A geometry completion can wait behind another socket writer. Retiring
+        // this map must cancel that queued 45 before a later leave/reselect.
+        _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload), _movementScope.Token); return true;
+    }
+    public bool RequestOnePath(Vector3f target)
+    {
+        if (Phase != MobileBootstrapPhase.InMap || OnePath?.TryWalk(target) is not { } packet) return false;
+        QueueMovement(packet); return true;
+    }
+    public bool RequestOnePathStop()
+    {
+        if (Phase != MobileBootstrapPhase.InMap || OnePath?.RequestStop() is not { } packet) return false;
+        QueueMovement(packet); return true;
+    }
+    public bool RequestRepeatedPath(Vector3f target)
+    {
+        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.TryWalk(target) is null) return false;
+        QueueRepeatedBatch(); return true;
+    }
+    public bool RequestRepeatedStop()
+    {
+        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.RequestStop() != true) return false;
+        QueueRepeatedBatch(); return true;
+    }
+    public void AdvanceRepeated(double seconds)
+    {
+        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.ActiveOperation is not { } operation) return;
+        RepeatedPath.Advance(operation, seconds); QueueRepeatedBatch();
+    }
+    private void QueueRepeatedBatch()
+    {
+        // Synchronous owner-thread transaction: append the entire immutable batch
+        // before returning to Godot input. No await/callback gap and no operation filtering.
+        foreach (var action in RepeatedPath!.DrainActions())
+        {
+            if (action.FlushProof) { NoPendingProofBarriers++; continue; }
+            QueueMovement(action.Packet!);
+        }
+        // This profile has no proof collector and no pending proof. Barriers are
+        // explicitly satisfied by that invariant, not by fabricating54 or a send.
+    }
+    private void QueueMovement(MobilePacket packet)
+    {
+        var stop = _movementScope.Token;
+        _movementTail = SendMovementAfter(_movementTail, packet, stop);
+    }
+    private async Task SendMovementAfter(Task prior, MobilePacket packet, CancellationToken stop)
+    {
+        await prior;
+        if (stop.IsCancellationRequested) return;
+        await Connection.SendPacketAsync(new(packet.Opcode, packet.Payload), stop);
+    }
+    public void FailPresentation(string reason)
+    {
+        if (!RequireGodotPresentation) throw new InvalidOperationException("mobile_presentation_not_enabled");
+        Fail(reason is { Length: > 0 and <= 128 } && reason.All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
+            ? reason : "mobile_presentation_failed");
+    }
+    public void Disconnect()
+    {
+        NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); ConnectionGeneration++; AuthenticationGeneration++;
+        Connection.Disconnect(false); Phase = MobileBootstrapPhase.Disconnected;
+        while (Connection.Notices.TryDequeue(out _)) { }
+    }
+    private void RetireScope()
+    {
+        HeroAttributes?.Retire(); HeroAttributes = null;
+        OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementInitialized = false;
+        _movementScope.Cancel(); _movementScope.Dispose(); _movementScope = new();
+        ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();
+        Presentation = MobileBootstrapSnapshot.Empty; _selectionAccepted = false; _selectingCharacter = 0; _keepalive.Retire();
+    }
+    private void Fail(string reason)
+    { Failure = reason; NativeClock.Retire(); RetireScope(); _pending.Clear(); ClearControlReplies(); Phase = MobileBootstrapPhase.Failed; Connection.Disconnect(false); }
+    private void RetireOtherControls(string keepId)
+    {
+        ushort opcode = _pending[keepId]; _pending.Clear(); _pending.Add(keepId, opcode); ClearControlReplies();
+    }
+    private static IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> EmptyNpcs() => MobileBootstrapSnapshot.Empty.Npcs;
+    private IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> CopyNpcs() =>
+        new ReadOnlyDictionary<ObjGuid, MobileNpcPresentation>(new Dictionary<ObjGuid, MobileNpcPresentation>(_npcs));
+    private void ClearControlReplies() { while (ControlReplies.TryDequeue(out _)) { } }
+    private bool AdmitPresentationControl(ushort opcode, Versioned value) => opcode switch
+    {
+        Op.AuthLogin or Op.AuthRegister => Phase == MobileBootstrapPhase.Connected && value is AuthRequest &&
+            !_pending.Values.Any(op => op is Op.AuthLogin or Op.AuthRegister or Op.AuthResume),
+        Op.AuthResume => Phase == MobileBootstrapPhase.Connected && value is ResumeRequest &&
+            !_pending.Values.Any(op => op is Op.AuthLogin or Op.AuthRegister or Op.AuthResume),
+        Op.CharacterList or AdventureOp.CreationCatalogRequest => Phase == MobileBootstrapPhase.Authenticated && value is EmptyRequest,
+        AdventureOp.Create => Phase == MobileBootstrapPhase.Authenticated && value is AdventureCreateRequest { AppearanceId: 1011, Gender: "male" },
+        Op.CharacterSelect => Phase == MobileBootstrapPhase.Authenticated && value is CharacterSelectRequest { CharacterId: > 0 },
+        Op.CharacterLeave => value is EmptyRequest && Phase is MobileBootstrapPhase.Selecting or MobileBootstrapPhase.Loading or
+            MobileBootstrapPhase.AwaitingEnter or MobileBootstrapPhase.InMap,
+        Op.Logout => value is EmptyRequest,
+        _ => false
+    };
+    private static bool ControlInboundRequest(ushort op) => op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or Op.Logout or
+        Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or AdventureOp.CreationCatalogRequest or AdventureOp.Create;
+    private static bool ControlOutboundReply(ushort op) => op is Op.AuthResult or Op.Result or Op.Pong or Op.CharacterListResult or
+        AdventureOp.CreationCatalog or AdventureOp.CreateResult;
+    public void Dispose() { Disconnect(); Connection.Dispose(); }
+}
+
+
+public sealed record MobileNativeClockPresentation(bool Synchronized, bool Pending,
+    long LatencyMilliseconds, long? ServerUnixMilliseconds)
+{
+    // NEW diagnostic HUD adapter. Opcode5/timezone is not enabled: label UTC.
+    public string DisplayText
+    {
+        get
+        {
+            string clock="UTC 等待同步";
+            if(ServerUnixMilliseconds is long value)
+            {
+                try { clock="UTC "+DateTimeOffset.FromUnixTimeMilliseconds(value).ToString("HH:mm:ss",CultureInfo.InvariantCulture); }
+                catch(ArgumentOutOfRangeException) { clock="UTC 超出显示范围"; }
+            }
+            return clock+"\n"+(Pending?"延迟 ≥ ":"延迟 ")+LatencyMilliseconds.ToString(CultureInfo.InvariantCulture)+" ms";
+        }
+    }
+}
+
+/// <summary>Connection-owned source3/4 measurement; no retry, timeout, authority,
+/// nonce or JSON acknowledgment. Pump scheduling is the NEW coroutine adapter.</summary>
+public sealed class MobileNativeClock
+{
+    private long _generation,_lastSend,_offset;
+    public bool Active { get; private set; }
+    public bool Pending { get; private set; }
+    public long SentCount { get; private set; }
+    public long PongCount { get; private set; }
+    public long LatencyMilliseconds { get; private set; }
+    public long? LastServerUnixMilliseconds { get; private set; }
+    public void Bind(long connectionGeneration)
+    { Retire();Active=true;_generation=connectionGeneration; } // Original ResetLatencyTime initializes lastSend=0.
+    public void Retire()
+    { Active=Pending=false;_generation=_lastSend=_offset=SentCount=PongCount=LatencyMilliseconds=0;LastServerUnixMilliseconds=null; }
+    public bool TryPing(long generation,long monotonicMilliseconds)
+    {
+        if(!Active||generation!=_generation)return false;
+        long elapsed=unchecked(monotonicMilliseconds-_lastSend);
+        if(Pending){LatencyMilliseconds=Math.Max(LatencyMilliseconds,elapsed);return false;}
+        if(elapsed<=1000)return false; // Source strictly >1 second, not >= and not exact1Hz.
+        _lastSend=monotonicMilliseconds;Pending=true;SentCount++;return true;
+    }
+    public bool ApplyPong(long generation,long monotonicMilliseconds,long localUnixMilliseconds,long serverUnixMilliseconds)
+    {
+        // NEW bounded adapter: ignore unsolicited or obsolete-connection samples.
+        // Native4 has no nonce: a same-connection old4 during a later pending
+        // request cannot be distinguished and is NOT claimed replay-safe.
+        if(!Active||generation!=_generation||!Pending)return false;
+        _offset=unchecked(serverUnixMilliseconds-localUnixMilliseconds);
+        LastServerUnixMilliseconds=serverUnixMilliseconds;
+        LatencyMilliseconds=unchecked(monotonicMilliseconds-_lastSend); // Full observed elapsed time, never RTT/2.
+        Pending=false;PongCount++;return true;
+    }
+    public MobileNativeClockPresentation Snapshot(long localUnixMilliseconds)=>new(
+        Active&&LastServerUnixMilliseconds.HasValue,Active&&Pending,LatencyMilliseconds,
+        Active&&LastServerUnixMilliseconds.HasValue?unchecked(localUnixMilliseconds+_offset):null);
+}

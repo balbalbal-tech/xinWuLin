@@ -1,0 +1,130 @@
+PASS raw state written before1003
+PASS independent30B golden preserves creation and raw64
+PASS existing encoder agrees independent golden
+PASS notification failure is explicit
+PASS notification failure preserves write prefix without later write
+PASS raw overlay refuses otherGUID
+PASS retired raw overlay unreadable
+PASS HP fixture requires actual presentation schema
+PASS HP fixture never relaxes repeated-profile recreation policy
+NEW owner-HP wire admission: explicit server-only test fixture; no live Player scheduling or combat HP.
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS socket write precedes1003
+PASS presentation HP reads applied overlay
+PASS actual85 updates HP without creation or map reload
+PASS actual HP-only85 notification
+PASS actual RunOnce slot1to2 native17B golden and normal clear
+PASS actual Host85 frame equals independent30B golden
+PASS actual45 then42 then82 then85 wire ordering
+PASS equal fixture HP emits no native or85 packet
+PASS actual83 retires overlay
+PASS sameGUID82 fresh identity initial HP
+PASS actual leave
+PASS leave43 retires overlay
+PASS stale producer envelope cannot enqueue after leave
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS reselection begins without prior HP overlay
+PASS disconnect retires overlay
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS local leave retires before queued85 arrives
+PASS queued known85 while Leaving never revives old scope
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects other-guid before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects other-field before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects two-fields before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects high-bit before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects empty-mask before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects trailing before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects truncated before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS strict HP85 admission rejects removed-hero before writes
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS callback disconnect sees committed write
+PASS callback disconnect cannot republish retired creation
+PASS callback retired scope stays empty
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS callback leave sees committed write
+PASS callback leave cannot republish retired creation
+PASS callback retired scope stays empty
+PASS actual socket connected
+PASS actual auth registration
+PASS actual server creation fixture account
+PASS actual character selection
+PASS actual45 ready
+PASS actual42 then82 admitted
+PASS callback sameGUID-recreate sees committed write
+PASS callback sameGUID-recreate cannot republish retired creation
+PASS callback new sameGUID creation retains its initial HP
+PASS ordinary client socket connect
+PASS ordinary client rejects fixture server at authentication
+PASS forbidden85 socket fixture connected
+PASS ordinary parser rejects85 through actual socket
+{"status":"PASS","checks":128,"passed":["raw state written before1003","independent30B golden preserves creation and raw64","existing encoder agrees independent golden","notification failure is explicit","notification failure preserves write prefix without later write","raw overlay refuses otherGUID","retired raw overlay unreadable","HP fixture requires actual presentation schema","HP fixture never relaxes repeated-profile recreation policy","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","socket write precedes1003","presentation HP reads applied overlay","actual85 updates HP without creation or map reload","actual HP-only85 notification","actual RunOnce slot1to2 native17B golden and normal clear","actual Host85 frame equals independent30B golden","actual45 then42 then82 then85 wire ordering","equal fixture HP emits no native or85 packet","actual83 retires overlay","sameGUID82 fresh identity initial HP","actual leave","leave43 retires overlay","stale producer envelope cannot enqueue after leave","actual character selection","actual45 ready","actual42 then82 admitted","reselection begins without prior HP overlay","disconnect retires overlay","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","local leave retires before queued85 arrives","queued known85 while Leaving never revives old scope","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects other-guid before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects other-field before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects two-fields before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects high-bit before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects empty-mask before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects trailing before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects truncated before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","strict HP85 admission rejects removed-hero before writes","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","callback disconnect sees committed write","callback disconnect cannot republish retired creation","callback retired scope stays empty","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","callback leave sees committed write","callback leave cannot republish retired creation","callback retired scope stays empty","actual socket connected","actual auth registration","actual server creation fixture account","actual character selection","actual45 ready","actual42 then82 admitted","callback sameGUID-recreate sees committed write","callback sameGUID-recreate cannot republish retired creation","callback new sameGUID creation retains its initial HP","ordinary client socket connect","ordinary client rejects fixture server at authentication","forbidden85 socket fixture connected","ordinary parser rejects85 through actual socket"],"scope":"Explicit fixture checker -\u003E real Host socket -\u003E mobile85 -\u003E existing presentation overlay. No real Player cadence, combat, persistence mutation, or wire epoch inference."}

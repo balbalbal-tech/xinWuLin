@@ -1,0 +1,2545 @@
+{
+  "base": "a0b12ebdda81859176835e93fa4a1ff8842bcc6c",
+  "candidateDependencyBaseline": "6878b0d09b2ee02ed761c7eb71114d15914faf07",
+  "commit": "fa5de83e228d10a44b7104e17c1cb49b00724848",
+  "tree": "12c2f7be5c59dd98d8a4578ffe8caa6fdbc264ec",
+  "singleParentConfirmed": true,
+  "allUnrelatedTreeEntriesPreserved": true,
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "bytes": 26757,
+      "sha256": "9c01972a61677df952d50c3972c79ff874c6b53ec761080d98433e3b19a16077",
+      "gitBlobSha1": "9f6f72e09fc003bc6e40eac0e5eba0ebc23ec7eb",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/Business/BusinessMain.MobileBootstrap.cs",
+      "binary": false,
+      "preimageGitBlobSha1": "ee5bcc6f1bfb1da38458325650e53b0afaf56cce",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "bytes": 608,
+      "sha256": "54ef7f5e0524942e4156dae72fc02f3cbb9733719d83ffc39eff5743698ddf8b",
+      "gitBlobSha1": "80efcf291a9a14a2e59a0df5a7ed5eb8be11324d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/Jianxia2.Client.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "30fb51ed75e02cb9441901c49d3112a7e483f903",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileAttributeState.cs",
+      "bytes": 2719,
+      "sha256": "5d1dd86d47857b9e3f23c76b75c1b9ce578657b68a40be4040f0224073c67522",
+      "gitBlobSha1": "fe18a0815aef991e4d1ab49df12fa931795773e2",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/Networking/MobileBootstrap/MobileAttributeState.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 33216,
+      "sha256": "d6e3f29d2a5ceb11d2747ee69de007e67a5dde076092f2bd3942337453a329ca",
+      "gitBlobSha1": "b064fafac900a299d00c12fc9c8d9868194b4b05",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "binary": false,
+      "preimageGitBlobSha1": "92e51f07cf698c1e975a879e4ff3b6fc9e0987b8",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "bytes": 10493,
+      "sha256": "72f8589fc9c75d4ad176eaea8047d011b54be090c20952c2ecd84d8e96d179d9",
+      "gitBlobSha1": "85777188479979a5dbcf1b90c03e2e6b6a2711eb",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "binary": false,
+      "preimageGitBlobSha1": "c32de117742d20c590abf44b8e246d685800e8fd",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/QA/BusinessMain.OwnerHpWireAcceptance.cs",
+      "bytes": 5772,
+      "sha256": "c9538c6c2da8288b5989259824043ed5ec0f66282cac5066a3e45ffc22f78e86",
+      "gitBlobSha1": "702c1c04f38837001d9bf1b7d96aa719ffcd71e1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/QA/BusinessMain.OwnerHpWireAcceptance.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/QA/OwnerHpWireAcceptance.cs",
+      "bytes": 1421,
+      "sha256": "da2fb5f56cc0b363f432367e91bb741262c27512b5710e5f493ff5e62c22a08c",
+      "gitBlobSha1": "9a61e658ae214949498a5f84c09895a9f7ea621a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/QA/OwnerHpWireAcceptance.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/QA/OwnerHpWireAcceptance.tscn",
+      "bytes": 184,
+      "sha256": "38dac3c1bb8bfa928bb9c5879ca85f7ffcbd8190c4aa466bf242f2b478d37e9d",
+      "gitBlobSha1": "f71a3e4cf4def01f354aeea08c4fdf3a3cf84caf",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/QA/OwnerHpWireAcceptance.tscn",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "client/UI/GameUi.MobileBootstrap.cs",
+      "bytes": 9958,
+      "sha256": "6f668f8cdd86f721104b3e979f2649ba8316893799a08a6f19a5598a24973be2",
+      "gitBlobSha1": "cbaf2bb38b99ee9d3293e3599306806bfa7a4883",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/client/UI/GameUi.MobileBootstrap.cs",
+      "binary": false,
+      "preimageGitBlobSha1": "a5e6540c2396dc22d5ab0eafaf705d72f85885d9",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/BUILD_INPUTS.json",
+      "bytes": 307681,
+      "sha256": "0abb1b22693507d254e0e1dd3aa9061547c3c135c3c613df39cb1a0dad84a2d0",
+      "gitBlobSha1": "f4ee3a6f768702d9d0691e4971b2413e45bc4596",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/BUILD_INPUTS.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/CHANGE_SCOPE.json",
+      "bytes": 9747,
+      "sha256": "11824abea4481b71205ec5e8c90704b26bbebfb21761f07c1e2a91e25aa7db69",
+      "gitBlobSha1": "009d9dd63a7ad86b1073c0fa5fa7286935c07340",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/CHANGE_SCOPE.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/DEPENDENCIES.json",
+      "bytes": 365821,
+      "sha256": "4737396d1ff58b634cdabb0f4b4b86ca4c5992c2f126bd86a4eeb70681d2801a",
+      "gitBlobSha1": "8f8fa4f6d310c4798d191b3eb90225a1783751ee",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/DEPENDENCIES.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/FROZEN_INPUTS_UNCHANGED.json",
+      "bytes": 440,
+      "sha256": "5259e17f8962a8f2f665a20e193df7b2a24a5137dd7a78cf2fdc66689582d6d0",
+      "gitBlobSha1": "6de03e1cf172cbf228f584e213e68269e534feaf",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/FROZEN_INPUTS_UNCHANGED.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_CLOSURE.json",
+      "bytes": 148100,
+      "sha256": "6910e12171693db705447be7bb56c0096b95784cff27f7fa11797aa405d6e7c7",
+      "gitBlobSha1": "af95de6643277b0cd2faede43f2f5fac468f5df5",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_CLOSURE.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_COPIES_000.json",
+      "bytes": 120318,
+      "sha256": "ad2da0a070bffd0a60d185043af30b9fc48d9be0c6685559f0c137aaeed37161",
+      "gitBlobSha1": "33aa764efb5fdbe00e81e7fd3ddfcddd8832cae4",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_COPIES_000.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_COPIES_001.json",
+      "bytes": 116493,
+      "sha256": "b1899a945092b4e67cda5c9814aa823fc5e471efa092d5f9c194f996cf68d288",
+      "gitBlobSha1": "04733f21d414613b6b4c67f1b09e38ca37962d46",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_COPIES_001.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_COPIES_002.json",
+      "bytes": 116431,
+      "sha256": "1cf230e9fd4642fbace83d426a8b3f03c4d8d2cbcae60fa49ab031d138434f88",
+      "gitBlobSha1": "1f49cec0559c5216739dc49fcce910dc348193ea",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_COPIES_002.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_COPIES_003.json",
+      "bytes": 95360,
+      "sha256": "38f069fe8117b798ed8f7d837c427ba8f54d6e52c8028e75f091665c0b6cd7e9",
+      "gitBlobSha1": "44668f693845ddc6e2919acbc4569f3d62a8a48c",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_COPIES_003.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_000.json",
+      "bytes": 113802,
+      "sha256": "38a33c36c1c651fdad245a97f621d650b48aabc163d67e98f61e51a325553468",
+      "gitBlobSha1": "b81d32cfe903038bac87f3267b5aea58de8a6e59",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_000.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_001.json",
+      "bytes": 133267,
+      "sha256": "ac2b432fc8a32668c74e9e8aa571deae89a6d0af86559f0464cf134befd36b69",
+      "gitBlobSha1": "27d14bb91fd84eb254d0095bd8bfa36b5b657499",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_001.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_002.json",
+      "bytes": 166218,
+      "sha256": "36980d6ade0821a7bcd890a22794dc2c6923d231d012362e0a05ff6a2e50880e",
+      "gitBlobSha1": "d8623f330f1c54e4208d8faad6f8fd03ed83c8d2",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_002.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_003.json",
+      "bytes": 169000,
+      "sha256": "5b46c7bd544fd7c7376e0eac40e797512a98fc4c10e5e83e4fe88819d620b67f",
+      "gitBlobSha1": "a8d334c9e8750ba954170f89211efd22750e6e93",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_003.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_004.json",
+      "bytes": 167480,
+      "sha256": "85d0b2a6a94713c305a600ffb1f5fc8ba65ca7420d6993df70aeee0fa5608628",
+      "gitBlobSha1": "0e9617e1db9e09c1a8c280e6388b3232b6ce29ba",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_004.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_005.json",
+      "bytes": 158812,
+      "sha256": "07d2e93cee76a01399c0756c4ec174fafeb0e50e8b1d70a27df1c2b7fd1085ce",
+      "gitBlobSha1": "97bd5d13567abd302c48dbf04237fad845a63492",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_005.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_006.json",
+      "bytes": 169681,
+      "sha256": "568f48c1f354acd92df39a82bf6a021415fc792d1a23e2e55ed28d21ee65254e",
+      "gitBlobSha1": "1e68156abe3d0606281c7f63bd8bbbc15c021552",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_006.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_007.json",
+      "bytes": 172900,
+      "sha256": "4893d65f02cb18cc59d36e7afb61ffca957d776b6dbd7551d02ddb48cf79f4b1",
+      "gitBlobSha1": "c28745ee3ee188b7402946302aa9f5aeb7c9d1f8",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_007.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_008.json",
+      "bytes": 166690,
+      "sha256": "45325381b2a0a6e11aea655bedecfe0f71e4d03f9fc1e9b19eaa7badbeee4a12",
+      "gitBlobSha1": "13d3c4b68022468bf80b4daa538ff227d7ba03b3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_008.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_009.json",
+      "bytes": 130711,
+      "sha256": "59a1ce647b373352cff98556c04736ae11af5918b6366a276a3ffb542c511726",
+      "gitBlobSha1": "24a19dcbace4f3a4bdc26c8497f6673bca9c9a28",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_009.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/PDB_DOCUMENTS_010.json",
+      "bytes": 83281,
+      "sha256": "40a2f00d6d046147b3fcd1a3cc71c2a841ebb1b3b0a9c6d1f301c5c1282bf866",
+      "gitBlobSha1": "d9e11b6fc97c0b1aa25329f092a61cefffcadef2",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/PDB_DOCUMENTS_010.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/RECOVERY.md",
+      "bytes": 5563,
+      "sha256": "296338e9a769ad0f730cbaa6f49c5cce94e8939bd07e272136bb0a1dd6961803",
+      "gitBlobSha1": "dd76a88b456e94384e9d531e6f92dd0ad41d406a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/RECOVERY.md",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/SERVER_HANDOFF.md",
+      "bytes": 3377,
+      "sha256": "d078c279ee06b9a91f2027d98641c4468f4f20791aad0d9eff832fd99def9b98",
+      "gitBlobSha1": "f92e7a190091f30168b5f7c152c5b71ea36e0d9b",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/SERVER_HANDOFF.md",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/SERVER_SOURCE_PINS.json",
+      "bytes": 780,
+      "sha256": "24bcc48ddf8f0120595b3066fdc60f20b0b48055f1fc1463e1ff69e6648aad60",
+      "gitBlobSha1": "afe9726024b74037b079f12e3855c8dbfafb2794",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/SERVER_SOURCE_PINS.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/TEST_RESULTS.json",
+      "bytes": 47107,
+      "sha256": "8bc88c3eaea0dd5dde4ef2f22d8e153c97640f95d72427f1937b129892dae06e",
+      "gitBlobSha1": "5268ff3fd2662da66989409ec49496d8197f88cb",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/TEST_RESULTS.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/audit_baseline.py",
+      "bytes": 1736,
+      "sha256": "eaa551453a39af80b22c3705ac877fcafe8960d302272a20f3c10c5dbaf37664",
+      "gitBlobSha1": "baa206689d08c396c2ceb632415f3cf474018ef2",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/audit_baseline.py",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/audit_outputs.py",
+      "bytes": 5993,
+      "sha256": "5cb7130738bf649ff4e9ee42ab686b567dc7e813f445ad5d83f96600cb8f193b",
+      "gitBlobSha1": "709495a3d0cdf9ee3a1e73cfc5cac3d0a477be5b",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/audit_outputs.py",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/build-godot.sh",
+      "bytes": 714,
+      "sha256": "e80dbb3682ec5338eb06e8c81d664ae3d9a43bdbac6a9d7cee6a1be0c9f31ce0",
+      "gitBlobSha1": "3a115b9e203134aab049d3bd940533088d219033",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/build-godot.sh",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/env.sh",
+      "bytes": 345,
+      "sha256": "6b9d3049270a9c72c22b5463bcce10a879b1982808f645c60a43c67a1e79be53",
+      "gitBlobSha1": "d100436527b09f2af778cadcb31857874b0e0fdf",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/env.sh",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/BASELINE_GAPS.json",
+      "bytes": 38,
+      "sha256": "7d433bcf3b52af968e7e188d95c4cc7b7fa6c056ff287ebb66d48bccf627fd99",
+      "gitBlobSha1": "6cddadd34b14712cfedb971534381d88b443e792",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/BASELINE_GAPS.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/BASELINE_INDEX.json",
+      "bytes": 892177,
+      "sha256": "6bbf1471fd8e5437dd4fbf3d49aaa83beda98b76595cb6d39bf84742c599095b",
+      "gitBlobSha1": "d1f3844606c4484642be76b1fbcf0716accb4fce",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/BASELINE_INDEX.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/BASELINE_MATCHED.json",
+      "bytes": 269280,
+      "sha256": "e58a954cfe105d39f6766b68638d1a7b46e42ec8438fcdd6528b32cabef602e5",
+      "gitBlobSha1": "4b8c004b6c1fdf6294329c18f2e83e0211f4efaf",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/BASELINE_MATCHED.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/BASELINE_RUNTIME_INPUTS.json",
+      "bytes": 260646,
+      "sha256": "bff74c0a8413005cf16686da70f16c30462d0c5391d1b3236bfc9276e1d9dd33",
+      "gitBlobSha1": "00e1aac5f0ca225b861b4c30e6eb4c4a731e5039",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/BASELINE_RUNTIME_INPUTS.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/MOVEMENT_FIXTURES_READBACK.json",
+      "bytes": 10761,
+      "sha256": "54bf4a8fd12b32ec00d36feb45df8fe63db56ee18db915ca4d28642210d2ea01",
+      "gitBlobSha1": "adc4f5e6d6664f9ac2a6693a476052135f1aa327",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/MOVEMENT_FIXTURES_READBACK.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/PROJECTION_READBACK.json",
+      "bytes": 1878,
+      "sha256": "d85d0688be1a60ce46f1f607f8aac2fd8a6a009adfcd658ed9245b036732719b",
+      "gitBlobSha1": "1da4a2932007f612a07fc2a59755121b9424728d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/PROJECTION_READBACK.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/RETAINED_GODOT_ASSETS.json",
+      "bytes": 380816,
+      "sha256": "15e62546f5b1af97465c773e66f03020ce8cd5f119f0ada8b939ff607f4617f7",
+      "gitBlobSha1": "6fd649fa802a234258e7f46704c9e0d589ed6312",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/RETAINED_GODOT_ASSETS.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/RUNTIME_BINARY_AND_FIXTURE_IDENTITIES.json",
+      "bytes": 2212,
+      "sha256": "d6eae2066ae1c697f9c4e0bd6882734a905fcce003dbab8877a1a4e8353cafae",
+      "gitBlobSha1": "60c378349d3100c5333b85203b77201aa1a7742b",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/RUNTIME_BINARY_AND_FIXTURE_IDENTITIES.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-ActiveSkillMonsterSource-tree.json",
+      "bytes": 426,
+      "sha256": "7241f43122dfba1152a985f30c015518936b0ff3a8bc99416938caaa940c7c9a",
+      "gitBlobSha1": "cddb215d1b2329857788f235bc6496297b9f0adb",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-ActiveSkillMonsterSource-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-Business-tree.json",
+      "bytes": 31446,
+      "sha256": "a5a83fc20abcb7fcb882fc09860cb806c25ab509ed48e64d08a8aa7ef0d26763",
+      "gitBlobSha1": "5cad1871521647b2c2f7bd8fa71044f1d9d9adf6",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-Business-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-FemaleSource-tree.json",
+      "bytes": 26580,
+      "sha256": "b9dc950ece368aa60e09b183c7fc0f43c7690576be38f827916f80eda25cad22",
+      "gitBlobSha1": "720dbd520fd57e463faf188b8ebd9bdc8d68e86a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-FemaleSource-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-LocomotionSource-tree.json",
+      "bytes": 2557,
+      "sha256": "1a273dd253846d30081aabe02031086f83b4a1aee5f5725e193a92b331d0f862",
+      "gitBlobSha1": "83ef3eb40586d1b9c479d1f501af83ba00ab19ad",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-LocomotionSource-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-Networking-tree.json",
+      "bytes": 2138,
+      "sha256": "d941f527604e5dfbf7222e064d00762b29ae768357f16f4355ae395bdb7adc48",
+      "gitBlobSha1": "e1c36eabc2ff54de01fe961f2e3c290cb636a859",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-Networking-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-QA-tree.json",
+      "bytes": 204137,
+      "sha256": "ac2ef8984ab397259f7c689ca1977ad6c88da242ed1b095128b04ad1a6a88f0e",
+      "gitBlobSha1": "a65ebc687eea704342aafd361d1986600e546521",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-QA-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-SkillVisual-tree.json",
+      "bytes": 83167,
+      "sha256": "13648562bbd21878a14c2c53a701f857e03d659b05f6e2501dbc4762d450c018",
+      "gitBlobSha1": "c34d787c3144a23b531e99115d308e20a42703f7",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-SkillVisual-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-StarterTrainingSource-tree.json",
+      "bytes": 4291,
+      "sha256": "bd01ca9fdca568d56556824660f4293e4329ccda6608a7c2e2c3db2ebe853ac9",
+      "gitBlobSha1": "e4f7da1be70fb65b7dbbd1706dcc9f782d322890",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-StarterTrainingSource-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-UI-tree.json",
+      "bytes": 15346,
+      "sha256": "1ff900ecb4c305810de19c5ed88886561db817a6a5c0b86b539f7299578333d6",
+      "gitBlobSha1": "f62f5cee0f4426b1e5ef8f5e63b34e130618213e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-UI-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-World-tree.json",
+      "bytes": 10631,
+      "sha256": "752fa9e41247423a19ad2d99269f35941530fa37ebbaaf2c7fa0ebeb956aff16",
+      "gitBlobSha1": "189a3e75f72b7cd1051a1355b3f93b72474a3a1f",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-World-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/client-root-tree.json",
+      "bytes": 3921,
+      "sha256": "ad8c793d5e3799f99689081d8c03bc8461802db3de68e7e4841c4af40b3814ff",
+      "gitBlobSha1": "085a639b8a15056854f06f3fa625c27da46b0929",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/client-root-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/root-tree.json",
+      "bytes": 6251,
+      "sha256": "152cefe0c761ba2cf38665ae4640297dc88eb703b9c84c4acee6e4d66b5c400b",
+      "gitBlobSha1": "c8d7a077339a07805100929d1d0a21eae3aeae42",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/root-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/runtime-tree.json",
+      "bytes": 1397,
+      "sha256": "3c283e8ff7e8aaeee53b896af4295c88410fb3b21862d936caccf35e19bfdc4f",
+      "gitBlobSha1": "856e9cb12d574cfb2b81b0e575135092cf005f83",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/runtime-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/server-business-tree.json",
+      "bytes": 145888,
+      "sha256": "ebf3c88a29015df076fa9e55375d2c73785cd5a03fa6a81e79560a427c698b9a",
+      "gitBlobSha1": "b015313e871b1433af378fadcfe61aaf1d904098",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/server-business-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/server-tree.json",
+      "bytes": 156061,
+      "sha256": "9faa53b5ca5e3663b7144e9115886a70487aac58500701aba3f8568b148c2da1",
+      "gitBlobSha1": "933934571a0f1c97386c199691279260e9f4de17",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/server-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/shared-tree.json",
+      "bytes": 16117,
+      "sha256": "aa0cc245a80c973a0467d731c4c6af2558f42ea8f4c1f2740cb754b14a55d29f",
+      "gitBlobSha1": "919808a687f2c3d81f4f7be373f25667795779e7",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/shared-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-GsCommandPrefix-tree.json",
+      "bytes": 5666,
+      "sha256": "1b143c99ced64ac2c6fa25d1dad29ff99ce708a8c0d92f537bca08a1b29e6e8f",
+      "gitBlobSha1": "e180ac3259993cdcf5e3a9fb10e908fb6d6b8709",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-GsCommandPrefix-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-GsFiniteHeartbeat-tree.json",
+      "bytes": 1110,
+      "sha256": "11894bbf31bf2f2c0c6552a61df007d9063ad79da2b7337906d5ccf113f4383c",
+      "gitBlobSha1": "d0dfcb374ea892882c520a68c95ad23f0eefd27c",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-GsFiniteHeartbeat-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-GsHeartbeatMaintenance-tree.json",
+      "bytes": 890,
+      "sha256": "cc1c6152d880aa0f470c5629b8a0afda6dc7b17d58a6f0fa95f161274b678724",
+      "gitBlobSha1": "a530446c0561f751c696297bf16296ceaffc9988",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-GsHeartbeatMaintenance-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-GsIdleContinuation-tree.json",
+      "bytes": 885,
+      "sha256": "be895b75e9ec3c36359a0b52ab74e3615d90923e8183f7ffc5f4c951839b331b",
+      "gitBlobSha1": "f24d2a3e00efd3e95b4b783da31fd0659fa1972f",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-GsIdleContinuation-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-GsWalkAuthority-tree.json",
+      "bytes": 2276,
+      "sha256": "5104d9dee3d6d8e3ee048669a648ab453bc8166e500d02cf14d077122fa43ed0",
+      "gitBlobSha1": "41f722f9013db1f4672361afc43b8ef002f302db",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-GsWalkAuthority-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-GsWalkDispatch-tree.json",
+      "bytes": 4829,
+      "sha256": "1d07fa57d1904770e7b5fb1af748dc6e1418fad44357686be0f788187f8163f2",
+      "gitBlobSha1": "b7a5db8ffaeddb7cb15231fd548f8b5f6729abb7",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-GsWalkDispatch-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-GsWalkStep-tree.json",
+      "bytes": 8179,
+      "sha256": "10f8fbfde4be753f3433c791bc036bfa409c2999ef574d3112f5fab7110478f5",
+      "gitBlobSha1": "817c7325f5f230a0d98577c78c9a65c1d8916b15",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-GsWalkStep-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-IndependentMetric-tree.json",
+      "bytes": 653,
+      "sha256": "46c403f2f429e48221cf5d7803001593622907ef27a2392ac376ea695df1a18a",
+      "gitBlobSha1": "4b042b1e7f5f872c33d17a1ae640b59136a0dc0d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-IndependentMetric-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapCli-tree.json",
+      "bytes": 655,
+      "sha256": "f6570aa97ad6b34edfe4cbb0a74505c36bc065839de464568112edae9764c6f0",
+      "gitBlobSha1": "1aab066a8cd8da345e640588fda6c7c4462408d9",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapCli-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapGodotControl-tree.json",
+      "bytes": 665,
+      "sha256": "01fdc2265406271f9f56fb6a23e0e64a1e2e2ed6dc5721e38311303a89f5e19b",
+      "gitBlobSha1": "76bffe2b989dffbc4b1e1dd556e77c5d08290283",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapGodotControl-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapHost-tree.json",
+      "bytes": 3247,
+      "sha256": "c2a706023ff66295cc86fdfaf85dc105f98c643dbcb9295bcab519baef1a257a",
+      "gitBlobSha1": "188e9fde6cad6d05e63669c8eb9bd2d4f758b809",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapHost-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapPresentation-tree.json",
+      "bytes": 665,
+      "sha256": "06294b53919a35c2d91acfc50058ecfe7bf7a630eaa0a2bbd90205db78b288bd",
+      "gitBlobSha1": "379661aa2b97892335468015e1b5162fd08be334",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileBootstrapPresentation-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileClockContract-tree.json",
+      "bytes": 1819,
+      "sha256": "1b4976f15a18831ca31e40027ef8e0f0c4682af7e4ca54dfea040f38a244f3b0",
+      "gitBlobSha1": "a8ffaa0c4599a974e059b24ccf8b029e28dc840d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileClockContract-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileCriticalPacketContracts-tree.json",
+      "bytes": 896,
+      "sha256": "a611f94e5d593c1e1d486bb472612f774371c5fea9237ab4e8f581df38776d92",
+      "gitBlobSha1": "fc2938301adb09943a955d093939a1338d098978",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileCriticalPacketContracts-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileDisconnectFaultCleanup-tree.json",
+      "bytes": 664,
+      "sha256": "7723a881f651e892bebce383cea58ddeda13914d0b2273758cb52bf7122e3b52",
+      "gitBlobSha1": "d893f33c806f94fe98773dd2656f5f4af91c5301",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileDisconnectFaultCleanup-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileDisconnectLifecycle-tree.json",
+      "bytes": 662,
+      "sha256": "31e4ed3cac688a72385194e9f4782284ba1953cdf866940ab0acfd717538c8ae",
+      "gitBlobSha1": "28fad68c49782704f84c8dd42ddc79f84a905831",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileDisconnectLifecycle-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileMapSessionIsolation-tree.json",
+      "bytes": 662,
+      "sha256": "180bb518f9909415fdb535ef7a2acdc1ced5e9f7a2771f2cd7d87558ba80d292",
+      "gitBlobSha1": "8b95b217d2ee0d3e398c898b5cf62d686220ac6d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileMapSessionIsolation-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileMetricAction-tree.json",
+      "bytes": 896,
+      "sha256": "6aa79c2515f7446a77916cae08fb14a2db6b2ecf9e51b5a4854cfed6fcb540eb",
+      "gitBlobSha1": "73f1704eab85e6d50def27b1057cc8420f8e97f1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileMetricAction-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileMetricPersistence-tree.json",
+      "bytes": 659,
+      "sha256": "bbc47dbf7c8feb4c437210e9f1dab848ec3791486796ba321241b7ec7909ba86",
+      "gitBlobSha1": "26352206df06fc0b075b7f8995b58457bd650751",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileMetricPersistence-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileMetricRepeated-tree.json",
+      "bytes": 657,
+      "sha256": "248953a5500b1f4289c9050db70bfa3aefb2bb3515fb30c730c0811e3eaf9ef6",
+      "gitBlobSha1": "8efd16ee40c4b9a798cda1fbe0d387ec66214680",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileMetricRepeated-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileMetricTransaction-tree.json",
+      "bytes": 1810,
+      "sha256": "038ff855c01a26d475535382badc2c6e69afd128ba032358e5b1419871fb45fd",
+      "gitBlobSha1": "391a12a3dac06a44252992b21d4ced42d1586a26",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileMetricTransaction-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileMetricWire-tree.json",
+      "bytes": 652,
+      "sha256": "7e73ee23eb236cfe85396e7ddc99afb0929e6a7ea9a9144acebd15d12d987c9b",
+      "gitBlobSha1": "aa138944ff794e1e68192809c344164dcfbfb25d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileMetricWire-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileMovementClient-tree.json",
+      "bytes": 656,
+      "sha256": "86116452563520d8a6bd99ac8fb42bee3050c4fd80ed87646e0f340612419933",
+      "gitBlobSha1": "3bf2be52a7f733dd3769c366d637da8640545773",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileMovementClient-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileNativePing-tree.json",
+      "bytes": 653,
+      "sha256": "2eca6531acb15fa6984792f615f80f1bfd372666eca7320b879ad9222a6bb18b",
+      "gitBlobSha1": "442b18522a8994407da42297ba1b1136d81e45d3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileNativePing-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileRepeatedClient-tree.json",
+      "bytes": 657,
+      "sha256": "ed862d348da6b0914e631a98ce54f1898b98e988060da11309357ecf7f23add6",
+      "gitBlobSha1": "ce6a8a3649212ac44b5b1bf5701e073c7a9f1629",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileRepeatedClient-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileRepeatedProfile-tree.json",
+      "bytes": 884,
+      "sha256": "3ff2484d62ccbee923394c38a8d60f79e4ec7c91e9484261f720b61a53c9d833",
+      "gitBlobSha1": "0b20327ce10e33fab1a326846b8e033e46f4d29c",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileRepeatedProfile-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileRunAnimation-tree.json",
+      "bytes": 877,
+      "sha256": "8ee359e07212d3c05926882cce9158f3ffe6a1464693241225e1a41e2f90ccec",
+      "gitBlobSha1": "e7f45bbce0a1880c7f94f4b2ed52b551a74262a5",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileRunAnimation-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileRuntimeAdmission-tree.json",
+      "bytes": 1576,
+      "sha256": "65859fa5994b5224067b9ad30ff9e7647a0b1b2e31f00afbf918e5952f385771",
+      "gitBlobSha1": "aeff8c5f458951ca67ac89174faf11848f5370c3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileRuntimeAdmission-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-MobileTransportLifecycle-tree.json",
+      "bytes": 1125,
+      "sha256": "e01bf80cc5248b0b5e1db8ac1309d01046d989dd790ba514fa481f97c30b4c2a",
+      "gitBlobSha1": "a989f1cb854c0ee4ca5c8a48ef2b6e958f6165d0",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-MobileTransportLifecycle-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-PacketFraming-tree.json",
+      "bytes": 650,
+      "sha256": "0ef8191e842b5f7957d3de90d53fd339bb7922c7f0b76607f162e9123c33d881",
+      "gitBlobSha1": "d446d2f3a23067ca2e5ab50ac8bf1f72ca517c1f",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-PacketFraming-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/evidence/tests-root-tree.json",
+      "bytes": 106166,
+      "sha256": "ada2ab31bc3580f5a5f130d3086414ab7fdeaa24ba62a023bfc8115cba9bf296",
+      "gitBlobSha1": "4e471a36d8e8af38cbd710142e12239a08ad483d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/evidence/tests-root-tree.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/godot-final/client/report.json",
+      "bytes": 980,
+      "sha256": "785a7fa2c1cadba320369c502e0fc5c4aa87211a36af3e1d61ca7e4c20f7eaac",
+      "gitBlobSha1": "79f0d1afc7d19ecc1c0303addad8ca23ffcc2755",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/godot-final/client/report.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/godot-final/godot.log",
+      "bytes": 828,
+      "sha256": "174bd6dde68e6dce46f87d88410760b84af4bd4e7b66dbfe6cc60acdc40eb3c0",
+      "gitBlobSha1": "1905024a0c165150d0e4a0202336e201120ae87e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/godot-final/godot.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/godot-final/host/result-1.json",
+      "bytes": 781,
+      "sha256": "b9e2d7b5aa099a2d680968c224512a7da09a8f41ca2bd9539ac6faa29f76bc94",
+      "gitBlobSha1": "498020c7216c530f37fdab1b0fc14b508cfdfe41",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/godot-final/host/result-1.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/godot-final/host.log",
+      "bytes": 600,
+      "sha256": "c16c9066a3dd5063fe3cb12c622f87efe0e564104db246d7e26cdbffeeb3b540",
+      "gitBlobSha1": "a47750181590e01e7a6680922dc0118d57ae06fe",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/godot-final/host.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/Godot-Debug.log",
+      "bytes": 1227,
+      "sha256": "ec23c8ea889930a4d1a0f2098a190d52fa6c21a4b783caae3c6658b375adb3ec",
+      "gitBlobSha1": "d4bccff6e80120d428f996ce0a24b6cab7360470",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/Godot-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/Godot-final-Debug.log",
+      "bytes": 1156,
+      "sha256": "ad4f401c071c8c955bea5e11bb0425f47d89baf40b6d0f8984bf4c6b05b2e6ab",
+      "gitBlobSha1": "fea8f9659a54177c3b45f59ca6738edeb30af44b",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/Godot-final-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/Godot-final-ExportRelease.log",
+      "bytes": 898,
+      "sha256": "e7b1270a2103d9f382e876454a059d5fb0992820f857d343f0b7f36226fdacec",
+      "gitBlobSha1": "23b2053085f58398e9d486213c6305d4f02f7461",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/Godot-final-ExportRelease.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-build-Debug.log",
+      "bytes": 8587,
+      "sha256": "0a5d6c340f1c2803a1b07e578b090358b89e5c5a234e68a925c56cc82d90a194",
+      "gitBlobSha1": "6ad28b73ff246c44cc163e65f16518a238151e9e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-build-Release.log",
+      "bytes": 8677,
+      "sha256": "09f33a2ba9879be833ea98640ec3eac187e8767e36e451ddbf22aec4a9e92403",
+      "gitBlobSha1": "be6703c205cc76764efea94733cc9af854560d87",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-run-Debug.log",
+      "bytes": 151,
+      "sha256": "9c055528bfcd08332e80d9d19f4883065cb2600ebd8848a3c6f625d8d1a98dd5",
+      "gitBlobSha1": "94137068a3b68aeaeaedeff72fcf85985952149a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-run-Release.log",
+      "bytes": 153,
+      "sha256": "7d3e69933b048b2f46014a12444e60eb09a2e41c51bb2e0ae2828dc9fa141a53",
+      "gitBlobSha1": "cd48bb1d588df36ba052a77e591842955aa7a99d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileBootstrapHost-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-build-Debug.log",
+      "bytes": 8605,
+      "sha256": "1e2ffce1a8936fdfa5444aacfbbde982058e3fc1760fc2c87f3daaa81abe9af1",
+      "gitBlobSha1": "289d8e80986c62c4e75eb974e411cfe3620c69fb",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-build-Release.log",
+      "bytes": 8695,
+      "sha256": "e4526e3e9c89e46c1a69e86633197de77fbb33644489f92faf49cd11a9e7d132",
+      "gitBlobSha1": "8adcb5049145b57cfc35bd3180811f993363fca1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-run-Debug.log",
+      "bytes": 126,
+      "sha256": "b00e9910cbf6d7c0632d6890ea3bc2a683188fe342c05753094b7737a2ce1b45",
+      "gitBlobSha1": "4cad1e202dbafc757ad27b8d68890861716f5060",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-run-Release.log",
+      "bytes": 126,
+      "sha256": "b00e9910cbf6d7c0632d6890ea3bc2a683188fe342c05753094b7737a2ce1b45",
+      "gitBlobSha1": "4cad1e202dbafc757ad27b8d68890861716f5060",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectFaultCleanup-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-build-Debug.log",
+      "bytes": 8755,
+      "sha256": "907539cdd71b65d03ca35f35ec55aa280520b6c6e065800f9bb0fdf949879874",
+      "gitBlobSha1": "c9fcc2a5d9f2876e60f40ce6a92c8bd6fadd91d1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-build-Release.log",
+      "bytes": 8689,
+      "sha256": "c61b82c31435697691c3583335356bae839635eac47492c690374218535f2360",
+      "gitBlobSha1": "c7a3df403dbf9b60f5840859b84e74907c76ea18",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-run-Debug.log",
+      "bytes": 101,
+      "sha256": "5ed4be1bc149dba1bc95e2fcd801cfddb69c717c405a6dbfa6a2d9227f509c69",
+      "gitBlobSha1": "b3e12b1f67db33080fbda8541eec9bef069ff6fc",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-run-Release.log",
+      "bytes": 101,
+      "sha256": "5ed4be1bc149dba1bc95e2fcd801cfddb69c717c405a6dbfa6a2d9227f509c69",
+      "gitBlobSha1": "b3e12b1f67db33080fbda8541eec9bef069ff6fc",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileDisconnectLifecycle-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-build-Debug.log",
+      "bytes": 781,
+      "sha256": "dff02b4891207f4675bce8c339a58aae2845d2e472b1276fd6408133699e1f65",
+      "gitBlobSha1": "d5d2a649ad0cb361ca7ed603e5c0aee3530319d6",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-build-Release.log",
+      "bytes": 789,
+      "sha256": "2f013c658c6d431ce30f2ddedc2a377a8a3fbf92ce7e0c7f957d5e41970659d4",
+      "gitBlobSha1": "fe0fb4b3608d48b5b4db04946a0e9a68b450bbfa",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-run-Debug.log",
+      "bytes": 1136,
+      "sha256": "4d206ad10d9ceb36c2142cca33457a8513c9edb06fb9038739a76d31364d32fc",
+      "gitBlobSha1": "bf65557a8c232cf09b2bc78f58a26e8df359dfab",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-run-Release.log",
+      "bytes": 1136,
+      "sha256": "4d206ad10d9ceb36c2142cca33457a8513c9edb06fb9038739a76d31364d32fc",
+      "gitBlobSha1": "bf65557a8c232cf09b2bc78f58a26e8df359dfab",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMapSessionIsolation-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-build-Debug.log",
+      "bytes": 890,
+      "sha256": "bd68c529e727f6d520ddba25d8481fb5bd9feb13381bfa9aa292789b8b83286e",
+      "gitBlobSha1": "f873d28d8a50a3dc71000582c502f2ef8c1a68e1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-build-Release.log",
+      "bytes": 762,
+      "sha256": "d8838bcfbd30221a31d803be09fd6d65600e0e810042cd849f2c2a6f97f43f96",
+      "gitBlobSha1": "2bdf7c5f5bf797c6d7c717db5d3d2904dd596bc5",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-run-Debug.log",
+      "bytes": 144,
+      "sha256": "2e4db6798f1a3e7be9f0f9d8937f1ee26bb17fc665264cc3215753845e5aa027",
+      "gitBlobSha1": "f82711efe8bb99ed63e08befbf5c4371a7ac73db",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-run-Release.log",
+      "bytes": 144,
+      "sha256": "2e4db6798f1a3e7be9f0f9d8937f1ee26bb17fc665264cc3215753845e5aa027",
+      "gitBlobSha1": "f82711efe8bb99ed63e08befbf5c4371a7ac73db",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileMetricWire-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-build-Debug.log",
+      "bytes": 930,
+      "sha256": "c84859b23c21238d977d4f870f9e6a484a2529f80614b872f8a883ed47088056",
+      "gitBlobSha1": "1f50324d7cdf0dbe3d3dc0262f765a3fd6345e2c",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-build-Release.log",
+      "bytes": 786,
+      "sha256": "5c5bed2ee3bf37063e89834b21d55064d1cee98b650339a1efb1e7c5114ac032",
+      "gitBlobSha1": "8284a8e8099632f09803d4db80c977b648a5389f",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-run-Debug.log",
+      "bytes": 190,
+      "sha256": "ebb389d1460b2511bbb28afcb212b0a11e2f6b5a792653fb73083c6f6253d18b",
+      "gitBlobSha1": "2fdf706ebe6636a9147b6bbf904bdd79b2293ed4",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-run-Release.log",
+      "bytes": 190,
+      "sha256": "ebb389d1460b2511bbb28afcb212b0a11e2f6b5a792653fb73083c6f6253d18b",
+      "gitBlobSha1": "2fdf706ebe6636a9147b6bbf904bdd79b2293ed4",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-MobileTransportLifecycle-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-progress.log",
+      "bytes": 1643,
+      "sha256": "8024ad451fe55bc9bd136ba2e5d1a6820d8307268cc325e9d3a4e41426e1e11a",
+      "gitBlobSha1": "0d0e335f7b7df567ffdc6d9e8805db63606802e1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-progress.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/affected-suite.log",
+      "bytes": 4162,
+      "sha256": "e8105811420dd4ed1e197364be8c5281638d7372ea545d4d9ee9b88d25218eb3",
+      "gitBlobSha1": "3cb5885dc8793457e10dad57f6c779c7108d338a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/affected-suite.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/build-Debug.log",
+      "bytes": 8597,
+      "sha256": "da43b59cd2f14b7368666c195ebfe7180ca87d20627a1343a2c0ab6506cd1ca7",
+      "gitBlobSha1": "6f4f52733b2003dd1e49eea098be40206867c20e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-build-Debug.log",
+      "bytes": 8597,
+      "sha256": "b125bdd9addcf65ba3cca23cf231cca0f65f1a797b9326204f229bbbc6dbfe02",
+      "gitBlobSha1": "46b1b4dfc06b532426f71f229f7d866ed8e13357",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-build-Release.log",
+      "bytes": 8687,
+      "sha256": "da2920fe1d5a5bc9cc3d70c372138bcee40b104c137e4bdd1199b2e645a2b2e6",
+      "gitBlobSha1": "96c6839c2bd23c00d60e7f58862c8cd80f932e54",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-run-Debug.log",
+      "bytes": 9460,
+      "sha256": "55474ca2847b643929ac7b8baea6c02800d9c677067afd72d105eb9a3fdbb94e",
+      "gitBlobSha1": "39fae169472c9c404d4a0dde384e7da3c90e356f",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-run-Release.log",
+      "bytes": 9543,
+      "sha256": "4e836a9d93017951d54f5054789d34e6427ce9d0285a85c29c51fc59c2cab094",
+      "gitBlobSha1": "8271fd8bcb7137f5ace9c21c9dfa1d4830fb0539",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmission-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-build-Debug.log",
+      "bytes": 8609,
+      "sha256": "b4b4eb0a3c2533eefefe3d490a66fb3d7c8e4a15860b4b9714e70904d0ac307a",
+      "gitBlobSha1": "221d32f71545908f7b4ed3fc72f8831cc026b12e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-build-Release.log",
+      "bytes": 8699,
+      "sha256": "04966fa7ab2b8935db861326b65dca70408ad0c8b6f1ef4234cd112f8606347f",
+      "gitBlobSha1": "d9ae8d4c41a0fa732bb058d9eee99493dc07edd7",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-run-Debug.log",
+      "bytes": 1787,
+      "sha256": "244c2462f37dac09c575d9f17b9b968b1145ccc97474c5d488916aad379f72aa",
+      "gitBlobSha1": "c8ff8cb3323e984189ce764d14b4975d10c72907",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-run-Release.log",
+      "bytes": 1787,
+      "sha256": "244c2462f37dac09c575d9f17b9b968b1145ccc97474c5d488916aad379f72aa",
+      "gitBlobSha1": "c8ff8cb3323e984189ce764d14b4975d10c72907",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileAttributeAdmissionServer-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-build-Debug.log",
+      "bytes": 945,
+      "sha256": "e005237c507a3ccf4bfc9a9cc2e744c0b25e55f0d224709011246bdf1f400361",
+      "gitBlobSha1": "3524d47e9d865a4f8e0f8147767aa0137c3d1f4a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-build-Release.log",
+      "bytes": 795,
+      "sha256": "6487dc61c875b1b2264caf089360b030b7d583fb7983d4112f5787982d9206a3",
+      "gitBlobSha1": "2b5cb8c6a79da42c1fe23e84d06787ffb5514d90",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-run-Debug.log",
+      "bytes": 3474,
+      "sha256": "491b7ea802f6657c273bc53c2870b01b81715f3e2799d6da23deb9de305c33eb",
+      "gitBlobSha1": "11c2528f3c0aac68133ab9b24b66ec8f166b5e3d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-run-Release.log",
+      "bytes": 3474,
+      "sha256": "491b7ea802f6657c273bc53c2870b01b81715f3e2799d6da23deb9de305c33eb",
+      "gitBlobSha1": "11c2528f3c0aac68133ab9b24b66ec8f166b5e3d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapGodotControl-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-build-Debug.log",
+      "bytes": 945,
+      "sha256": "184df5d4b48a6bb6226d6660b26c47e4a18d70d6226751232e4005bae4e52918",
+      "gitBlobSha1": "7fe04d7aca576be9261fe5f3fe2146dd66633cc7",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-build-Release.log",
+      "bytes": 795,
+      "sha256": "bd45f48921ceb3aa2128a5e261967cc37f41940ff135d49aad31b9198403ecdf",
+      "gitBlobSha1": "3e83fed544384729d062cf5f46aae42ee7a1bf61",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-run-Debug.log",
+      "bytes": 2870,
+      "sha256": "e2737e23187034d6e02207ff18dfcef3c6b8f9c4057d81a09389f82a771c7832",
+      "gitBlobSha1": "04a40e78729539a3582d447157be79082fa4b403",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-run-Release.log",
+      "bytes": 2870,
+      "sha256": "e2737e23187034d6e02207ff18dfcef3c6b8f9c4057d81a09389f82a771c7832",
+      "gitBlobSha1": "04a40e78729539a3582d447157be79082fa4b403",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileBootstrapPresentation-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileClockContract-build-Debug.log",
+      "bytes": 905,
+      "sha256": "2d4f54f96c90fe7639790ff028dc247b612765f7f34eab5e1614fd98693fd37f",
+      "gitBlobSha1": "e8ce0d938475f81f1daa669468db66ce364482c3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileClockContract-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileClockContract-build-Release.log",
+      "bytes": 771,
+      "sha256": "40c756643e833d0b72ab848ce92a5e1fc74c759691c82d221c8d572eec4fb736",
+      "gitBlobSha1": "d2efd6b15a7714b4462e37dbe803a731b9dc8c68",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileClockContract-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileClockContract-run-Debug.log",
+      "bytes": 240,
+      "sha256": "5ef4be32c753597ba963c0751f7a8c0d1e88c5edaed89d524cd275c2f0baa3ea",
+      "gitBlobSha1": "f718d1eef124b4febf9e142958f49c885593e5b6",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileClockContract-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileClockContract-run-Release.log",
+      "bytes": 240,
+      "sha256": "5ef4be32c753597ba963c0751f7a8c0d1e88c5edaed89d524cd275c2f0baa3ea",
+      "gitBlobSha1": "f718d1eef124b4febf9e142958f49c885593e5b6",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileClockContract-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-build-Debug.log",
+      "bytes": 742,
+      "sha256": "e53b923f720a724208090f274a12b1cec6aab8e437e51b2b0512f4abcc364432",
+      "gitBlobSha1": "b1c19f87b3e1ee57f9138e716416ba6405ca3b4d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-build-Release.log",
+      "bytes": 604,
+      "sha256": "0f55c7ca796a43e41c3c9d4bd4ac9d667061bb220dc8b5771d6673e88db1322d",
+      "gitBlobSha1": "e599fa4df79eaa4ba206aa627484b60acde7d6e0",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-run-Debug.log",
+      "bytes": 37,
+      "sha256": "2a7db2f8a0369d936ef91b128c42122b67775454429d8ea5cadee3c304c066f2",
+      "gitBlobSha1": "98fec92db268e1c968646d3bea6acac8351d02e3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-run-Release.log",
+      "bytes": 37,
+      "sha256": "2a7db2f8a0369d936ef91b128c42122b67775454429d8ea5cadee3c304c066f2",
+      "gitBlobSha1": "98fec92db268e1c968646d3bea6acac8351d02e3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileMovementClient-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileNativePing-build-Debug.log",
+      "bytes": 8720,
+      "sha256": "26033d48ab42b791ed938e71c1934a99593d7882b1b0ccce3eb74c18eb2bfdf1",
+      "gitBlobSha1": "2261b08d8305aab6ae872274eecf0c9cf95dfebd",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileNativePing-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileNativePing-build-Release.log",
+      "bytes": 8671,
+      "sha256": "fe9f829311ac4e8d452e0d56181949d31078847cf0053a1907177c7e0ca00ffd",
+      "gitBlobSha1": "ad373325074a71308417f3128da36783f7faecf3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileNativePing-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileNativePing-run-Debug.log",
+      "bytes": 5577,
+      "sha256": "b4655415a82fc55143e7d34b994b77cb507cdf45b5b255c2c36b48864cf5e7df",
+      "gitBlobSha1": "557971645c93334d854921cadec0ccc09c9f9283",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileNativePing-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileNativePing-run-Release.log",
+      "bytes": 5577,
+      "sha256": "b4655415a82fc55143e7d34b994b77cb507cdf45b5b255c2c36b48864cf5e7df",
+      "gitBlobSha1": "557971645c93334d854921cadec0ccc09c9f9283",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileNativePing-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-build-Debug.log",
+      "bytes": 742,
+      "sha256": "d822d43cb1427478d4c927c002953d720ac7e33985c5c4c5fe487ad26426d03a",
+      "gitBlobSha1": "4026a09498138c7712d6fec33a06898192a5a349",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-build-Release.log",
+      "bytes": 604,
+      "sha256": "d75f9964cab68a30c12c97e688f9fa1ffae2836be8521f632708a6385ab358e6",
+      "gitBlobSha1": "36ab26f5fcea525a3b4c7665e17e0e7a80efb7b1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-run-Debug.log",
+      "bytes": 114,
+      "sha256": "62c8458474f550e256b40d4652a60f103c8a941a7e760366e63ce9e5dde686bf",
+      "gitBlobSha1": "6d86e7c1acdf784feb01ea05ed9cc862a1d0aefc",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-run-Release.log",
+      "bytes": 114,
+      "sha256": "62c8458474f550e256b40d4652a60f103c8a941a7e760366e63ce9e5dde686bf",
+      "gitBlobSha1": "6d86e7c1acdf784feb01ea05ed9cc862a1d0aefc",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedClient-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-build-Debug.log",
+      "bytes": 8739,
+      "sha256": "8a8818786aa933e040ead55afe48cb3ae35d920ee7fb79754027773a6065dc08",
+      "gitBlobSha1": "6e3245d0b15c63c26aa7b56d867b9258a5183f36",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-build-Release.log",
+      "bytes": 8681,
+      "sha256": "2d540aa0bd95548706d8a680b31b4fcce612640440501566e5bccf806d80be74",
+      "gitBlobSha1": "31d2967595eaf5cf7f62dc9b738efc62141df872",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-run-Debug.log",
+      "bytes": 30,
+      "sha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1",
+      "gitBlobSha1": "48ecfad2f2721f3167c6e82a9100e9634f487432",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-run-Release.log",
+      "bytes": 30,
+      "sha256": "15f44f85b589cdc6e536c3ed73d630763c3d5a5835d9a61e2433456062ab1ef1",
+      "gitBlobSha1": "48ecfad2f2721f3167c6e82a9100e9634f487432",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRepeatedProfile-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-build-Debug.log",
+      "bytes": 402,
+      "sha256": "254e3564a37150573b8b25417563d76c5e8af2fc8ad7f838a09f88cab47e1508",
+      "gitBlobSha1": "a4ec5c1642d8af47859c3214ac552aa86a1d94c4",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-build-Release.log",
+      "bytes": 310,
+      "sha256": "b06b7c7b219760bd0b318ccd84c7a12881dec816acf85b0b9de43cd7f9823245",
+      "gitBlobSha1": "0edffbdf12a4b7462203c392d6bb2f65152b45f6",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-run-Debug.log",
+      "bytes": 94,
+      "sha256": "2a08d9770585bf15bd3a0dd4eb4327a5a1839ac6b435517b0cfc4c0d321a8479",
+      "gitBlobSha1": "820a9084cb3b07c7f177a6643e3f696bb98c3f91",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-run-Release.log",
+      "bytes": 94,
+      "sha256": "2a08d9770585bf15bd3a0dd4eb4327a5a1839ac6b435517b0cfc4c0d321a8479",
+      "gitBlobSha1": "820a9084cb3b07c7f177a6643e3f696bb98c3f91",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-MobileRunAnimation-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/final-primary-progress.log",
+      "bytes": 9559,
+      "sha256": "68dc421b87bb35262e9879913d3a8963cf9a075e6d439b32550a3ad189c12307",
+      "gitBlobSha1": "00e371d853aa8709f5b77264a44405b127bcf178",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/final-primary-progress.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/godot-final-summary.log",
+      "bytes": 980,
+      "sha256": "785a7fa2c1cadba320369c502e0fc5c4aa87211a36af3e1d61ca7e4c20f7eaac",
+      "gitBlobSha1": "79f0d1afc7d19ecc1c0303addad8ca23ffcc2755",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/godot-final-summary.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/initial-build.log",
+      "bytes": 15889,
+      "sha256": "56fdfbad0d200821ee7390b0d36a16c5c8e5fbdd37894319d1515c28d4277b88",
+      "gitBlobSha1": "d97a99c85831ada22deb73233ec02570de62c699",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/initial-build.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-HP-highbit-admitted-build.log",
+      "bytes": 8597,
+      "sha256": "dac728c2d11423991e274e18d26c66be40be6dc1d71db80f8e49c04048036fbf",
+      "gitBlobSha1": "eb4ec68c08f2de7c6feac5c5562fd8aacd716f33",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-HP-highbit-admitted-build.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-HP-highbit-admitted-run.log",
+      "bytes": 3305,
+      "sha256": "6ba696353d2ddfeacefb307b2dd5c744e6cc54d5dbbe9fca44cd6af476456e0e",
+      "gitBlobSha1": "a6480283d289762943866bdcb6378c9d734fca94",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-HP-highbit-admitted-run.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-HUD-uses-initial-HP-build.log",
+      "bytes": 8597,
+      "sha256": "55397e03dd15ab7311ebe68cbb05d5c02efa8e68b1c6752b038f64476184fb90",
+      "gitBlobSha1": "40519341ab52a84281fd04d3872f3ffa5b423306",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-HUD-uses-initial-HP-build.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-HUD-uses-initial-HP-run.log",
+      "bytes": 1388,
+      "sha256": "c6297f261872cfc627b72af56becc53c379e99c4ac1a7751e377107066285de8",
+      "gitBlobSha1": "bacdcfe4209b97f921a5cb691485db6615fd0003",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-HUD-uses-initial-HP-run.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-callback-republishes-retired-build.log",
+      "bytes": 8597,
+      "sha256": "2f0647fb9ecc6421cfddbb8915c9e7e7833aa1df49b8707e85f25734920f00ee",
+      "gitBlobSha1": "345e8a3678d2352adac81f2786fd8acbd130dbc5",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-callback-republishes-retired-build.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-callback-republishes-retired-run.log",
+      "bytes": 4574,
+      "sha256": "cbb5d09407172be4dba20beb5b86fa386dca584ad423bad405a522998ce04445",
+      "gitBlobSha1": "a57665e4f7c4753c96b847447858dda2fba1b03d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-callback-republishes-retired-run.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-notify-before-write-build.log",
+      "bytes": 8597,
+      "sha256": "b0bf93b02e30d0a37ef384d5656a6df90a632a9ac91778d9b15639140b14554a",
+      "gitBlobSha1": "d652456409f2cb9630d1b1dd6d4621ef4fe0e4fe",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-notify-before-write-build.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-notify-before-write-run.log",
+      "bytes": 880,
+      "sha256": "643df83f23d81895267cd9c3c030d91fc1a1e7e03eb769789959a9d4283b0586",
+      "gitBlobSha1": "5e698d752862697503d8cb812d8dc36027465472",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-notify-before-write-run.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-profile-without-schema-build.log",
+      "bytes": 8597,
+      "sha256": "526d61063c0f1f1a48082bb26b9c2c239ad5472e7e4a4fb0ba50360905056c1c",
+      "gitBlobSha1": "6ad7067956f2c9d5cb07d291f8834bd03473710d",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-profile-without-schema-build.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-profile-without-schema-run.log",
+      "bytes": 1006,
+      "sha256": "d85e9fa685847c2401375ba9cd0713a34607d0faa113166d085d3448d24651b9",
+      "gitBlobSha1": "5b5ec88f1f104ce14b921af4db2392d0c5b9b361",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-profile-without-schema-run.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-progress.log",
+      "bytes": 209,
+      "sha256": "acdc333bd6cebcbc81e8b844339e6ad7331faee3dd08a8c9df0bfe8289a01d0a",
+      "gitBlobSha1": "d61a3d1d77d876eb52ec45c5c748578e87bc3382",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-progress.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-retire-noop-build.log",
+      "bytes": 8597,
+      "sha256": "d2648e3fddf9ac34881092907693b9e1c322d79d6565eb20788afb08dbf5d2c9",
+      "gitBlobSha1": "334b994cc794de5e0239f3986b989d856e20c6c6",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-retire-noop-build.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negative-retire-noop-run.log",
+      "bytes": 954,
+      "sha256": "acaf450ab26d5f9f459532effc620bd92c3de9d6b787bafdadc93869cabfbe1b",
+      "gitBlobSha1": "37e950b0380fab824e855876a9a5e5c67d93dccf",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negative-retire-noop-run.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/negatives.json",
+      "bytes": 2483,
+      "sha256": "e3bcf3668d5af00c3e4930ad13621ce0bc8e32e6a2a623a8fdb4c7003ca945fb",
+      "gitBlobSha1": "17c2bad5a26de9ee669cbf2f96b5150073ad3a11",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/negatives.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-build-Debug.log",
+      "bytes": 8597,
+      "sha256": "140ad9a5fe57a5e7246ad53a7af0a8fc4b456c4e1fa32ccec0ac5e2d3461765b",
+      "gitBlobSha1": "619b358f4a4853e2973d578c6fa981985d50bc96",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-build-Release.log",
+      "bytes": 8687,
+      "sha256": "7f383a5be94c8eebad2381c821d6a400f300c3eeb7dac88d0c0cdb2d9f9dfafc",
+      "gitBlobSha1": "e2a8ac3261fff8b0afb4c4282e78089be165a990",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-build-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-run-Debug.log",
+      "bytes": 9543,
+      "sha256": "4e836a9d93017951d54f5054789d34e6427ce9d0285a85c29c51fc59c2cab094",
+      "gitBlobSha1": "8271fd8bcb7137f5ace9c21c9dfa1d4830fb0539",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-run-Release.log",
+      "bytes": 9543,
+      "sha256": "4e836a9d93017951d54f5054789d34e6427ce9d0285a85c29c51fc59c2cab094",
+      "gitBlobSha1": "8271fd8bcb7137f5ace9c21c9dfa1d4830fb0539",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/restored-MobileAttributeAdmission-run-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/run-Debug.log",
+      "bytes": 5151,
+      "sha256": "38d5eb03f722eb274d5e2e01482c337e3524514cdd3e2863f20e4610ae233842",
+      "gitBlobSha1": "81a96fe0757c5a2859b2280fc51e621945989d82",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/server-build-Debug.log",
+      "bytes": 8775,
+      "sha256": "41cefe5225aab9b18fa15abf412d30fdcf525f477744db219f9a107bfbe78b1e",
+      "gitBlobSha1": "2f6718a40516572a2005f7711431744b6acc8918",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/server-build-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/server-run-Debug.log",
+      "bytes": 1787,
+      "sha256": "244c2462f37dac09c575d9f17b9b968b1145ccc97474c5d488916aad379f72aa",
+      "gitBlobSha1": "c8ff8cb3323e984189ce764d14b4975d10c72907",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/server-run-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/shutdown.log",
+      "bytes": 156,
+      "sha256": "2881c04b9155892ee7347d20ec6d04062cd809122cb6407ac9124f1d28532a64",
+      "gitBlobSha1": "b11e214ebba067f15a09fb0222b0e8d20165612b",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/shutdown.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/suite-Debug.log",
+      "bytes": 14548,
+      "sha256": "cc87046bc77862ebd258967b18b3aabd7d284cc85fb68f702a1fb2f6857627bc",
+      "gitBlobSha1": "ac14d4ddfd202900eac315f8618eb645c4eea430",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/suite-Debug.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/logs/suite-Release.log",
+      "bytes": 14608,
+      "sha256": "6e3753b6363389d7ea30558703f087febebab5f809f2d6fdd7db4644291daaf7",
+      "gitBlobSha1": "ac80a455e28f7bf32c4857da22131d9caa9434bb",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/logs/suite-Release.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/negative.py",
+      "bytes": 3888,
+      "sha256": "915bab630fb3f14159c23fda1820ed00ce24d9fe6d2f56fc02d390695a361f3d",
+      "gitBlobSha1": "f533f509d2a20cddeb2e2381a93fb1d83326b42e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/negative.py",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/client/Business/BusinessMain.MobileBootstrap.cs",
+      "bytes": 25914,
+      "sha256": "4c18d8bec4a53c586fdc350d1fb4a4022e4d2116a0386ed0ca2147673598535f",
+      "gitBlobSha1": "ee5bcc6f1bfb1da38458325650e53b0afaf56cce",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/client/Business/BusinessMain.MobileBootstrap.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/client/Jianxia2.Client.csproj",
+      "bytes": 487,
+      "sha256": "a2ece9d096cd722e441369f1b7ec8dde7045e523abda531a49db454adb0d5a57",
+      "gitBlobSha1": "30fb51ed75e02cb9441901c49d3112a7e483f903",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/client/Jianxia2.Client.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 30427,
+      "sha256": "57fabfdea8299480d3a6cf8b93bba2194b4c0bbaa6f97826aa4881c676845096",
+      "gitBlobSha1": "92e51f07cf698c1e975a879e4ff3b6fc9e0987b8",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "bytes": 9988,
+      "sha256": "e6685371d6c5d831be4d9d9309e440d4ba9f35b80ad02c621897cf4cf6d10a62",
+      "gitBlobSha1": "c32de117742d20c590abf44b8e246d685800e8fd",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/client/UI/GameUi.MobileBootstrap.cs",
+      "bytes": 9768,
+      "sha256": "33d12ba80d39a133f319453c17b3ac0eb42f00bf32ff48d26f3738876784f618",
+      "gitBlobSha1": "a5e6540c2396dc22d5ab0eafaf705d72f85885d9",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/client/UI/GameUi.MobileBootstrap.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 25783,
+      "sha256": "ff5dccd71029371b7c51f7d2744deaed0874986eced9fd62ec0640caf1400421",
+      "gitBlobSha1": "bf0aea82f331a4274e5b06a9e72101ee28a53485",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/server-business/Online/BusinessServer.cs",
+      "bytes": 70970,
+      "sha256": "44269a5d9130b0dca80ddaf62c18f2779dd86e00675e4b42154c92de18e18cbb",
+      "gitBlobSha1": "1162a311cf0cf20decd3f5943b8dfe34b7c793b3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/server-business/Online/BusinessServer.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "bytes": 2569,
+      "sha256": "b77a8533ee6e430bb249220eefa78789964eeca9d4c39ca5c43d07be207affe5",
+      "gitBlobSha1": "c3075c845847b9084edbff654b9492b10264bb9c",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj",
+      "bytes": 1529,
+      "sha256": "427d994409b27d3fb89059e281f0573cc153f1b9cf30549c4f7b88fa3347463f",
+      "gitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "bytes": 1416,
+      "sha256": "afc081d7007a585adeffb9eb17dd9934f37f5c1748da1a943e9d356715ccd68e",
+      "gitBlobSha1": "b120ef4f4c4cafae10e42f4e556c6806c2ccb082",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj",
+      "bytes": 1529,
+      "sha256": "427d994409b27d3fb89059e281f0573cc153f1b9cf30549c4f7b88fa3347463f",
+      "gitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileClockContract/MobileClockContract.csproj",
+      "bytes": 1529,
+      "sha256": "427d994409b27d3fb89059e281f0573cc153f1b9cf30549c4f7b88fa3347463f",
+      "gitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileClockContract/MobileClockContract.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileDisconnectFaultCleanup/MobileDisconnectFaultCleanup.csproj",
+      "bytes": 659,
+      "sha256": "e02a816fc3c664e6fa59f2513796e846119d720214983ece112f6f7593d1768f",
+      "gitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileDisconnectFaultCleanup/MobileDisconnectFaultCleanup.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileDisconnectLifecycle/MobileDisconnectLifecycle.csproj",
+      "bytes": 659,
+      "sha256": "e02a816fc3c664e6fa59f2513796e846119d720214983ece112f6f7593d1768f",
+      "gitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileDisconnectLifecycle/MobileDisconnectLifecycle.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileMapSessionIsolation/MobileMapSessionIsolation.csproj",
+      "bytes": 1529,
+      "sha256": "427d994409b27d3fb89059e281f0573cc153f1b9cf30549c4f7b88fa3347463f",
+      "gitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileMapSessionIsolation/MobileMapSessionIsolation.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileMetricWire/MobileMetricWire.csproj",
+      "bytes": 667,
+      "sha256": "db0b5b90a07b3dfb7c706c8ad0d0297028ceee91f67eada9051ff7ebe3702086",
+      "gitBlobSha1": "dc41be06ee51ef790825e44d5ab6c7c97afddd1e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileMetricWire/MobileMetricWire.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileNativePing/MobileNativePing.csproj",
+      "bytes": 659,
+      "sha256": "e02a816fc3c664e6fa59f2513796e846119d720214983ece112f6f7593d1768f",
+      "gitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileNativePing/MobileNativePing.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileRepeatedProfile/MobileRepeatedProfile.csproj",
+      "bytes": 659,
+      "sha256": "e02a816fc3c664e6fa59f2513796e846119d720214983ece112f6f7593d1768f",
+      "gitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileRepeatedProfile/MobileRepeatedProfile.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/preimages/tests/MobileTransportLifecycle/MobileTransportLifecycle.csproj",
+      "bytes": 667,
+      "sha256": "db0b5b90a07b3dfb7c706c8ad0d0297028ceee91f67eada9051ff7ebe3702086",
+      "gitBlobSha1": "dc41be06ee51ef790825e44d5ab6c7c97afddd1e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/preimages/tests/MobileTransportLifecycle/MobileTransportLifecycle.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/results/Debug/actual-checker-result.json",
+      "bytes": 781,
+      "sha256": "b9e2d7b5aa099a2d680968c224512a7da09a8f41ca2bd9539ac6faa29f76bc94",
+      "gitBlobSha1": "498020c7216c530f37fdab1b0fc14b508cfdfe41",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/results/Debug/actual-checker-result.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/results/Debug/report.json",
+      "bytes": 5305,
+      "sha256": "f7b1369ceec1b42889913572d267bc35bb157945701a341a3ebcb8132f6ed354",
+      "gitBlobSha1": "db554dcf0a4351817dad4c9df45bdd7a0b52bbdf",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/results/Debug/report.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/results/Debug/wire-trace.json",
+      "bytes": 23528,
+      "sha256": "4c72c043b427ece9f20b7361d222e39722ba0f301a92adec4ac233661fb93c02",
+      "gitBlobSha1": "f8d849ffa77083c4938244592386d16722d69ff7",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/results/Debug/wire-trace.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/results/Release/actual-checker-result.json",
+      "bytes": 781,
+      "sha256": "b9e2d7b5aa099a2d680968c224512a7da09a8f41ca2bd9539ac6faa29f76bc94",
+      "gitBlobSha1": "498020c7216c530f37fdab1b0fc14b508cfdfe41",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/results/Release/actual-checker-result.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/results/Release/report.json",
+      "bytes": 5305,
+      "sha256": "f7b1369ceec1b42889913572d267bc35bb157945701a341a3ebcb8132f6ed354",
+      "gitBlobSha1": "db554dcf0a4351817dad4c9df45bdd7a0b52bbdf",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/results/Release/report.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/results/Release/wire-trace.json",
+      "bytes": 23528,
+      "sha256": "28c6046a0ef65261217493b9b01487c9e183cb4ba6090ef7c82f114d28f01c3b",
+      "gitBlobSha1": "a1a0abeca2c22ba3365da96994a7377f54f344db",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/results/Release/wire-trace.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/run-affected-regressions.sh",
+      "bytes": 1573,
+      "sha256": "8eeef78947aa2f33e1f0b2ccb01f507e626d85f291f62a8083c91070cac22066",
+      "gitBlobSha1": "7328c5c41d55b6e72d9bf63ddef19a2499b68c73",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/run-affected-regressions.sh",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/run-final-primary.sh",
+      "bytes": 851,
+      "sha256": "72654eaee0df95f06701b78e82f5abb1e58a819c5d8f5a290b162c06c49ffedb",
+      "gitBlobSha1": "1da732d6f8002fb7c51c81778f3c72fa1e2a4c39",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/run-final-primary.sh",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/run-godot.sh",
+      "bytes": 986,
+      "sha256": "8c9188e333161978f99585e434cbc3a903ff69466ccf400d01c8e02b873b3cbd",
+      "gitBlobSha1": "69a23bea250873e890a978e015b446dc24fcce3e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/run-godot.sh",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/run-suite.sh",
+      "bytes": 1376,
+      "sha256": "416ce5c9971e5fb3bb467854df68d2a1ad31d5208bd78cfeaaa0e7a1a761ae63",
+      "gitBlobSha1": "38e8e3fb5e6c46ef9d01f6470d9f7d60e9be2442",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/run-suite.sh",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/seal_candidate.py",
+      "bytes": 10193,
+      "sha256": "949024c9126387babac0b2d644f77ca864873567b74196c09eccfff7f5abc15e",
+      "gitBlobSha1": "96acdf5845c6a9aa7e5f86dde1b26be669af60d2",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/seal_candidate.py",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/snapshot_inputs.py",
+      "bytes": 887,
+      "sha256": "4030b8eccabb2be627f7357d40e1704210c1b3757fbebe20ac9d43519fa1e04a",
+      "gitBlobSha1": "2f01d2ada2a24bcf61c5eecd8442778a63f409f1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/snapshot_inputs.py",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/windows-launcher-validation/POWERSHELL_PROVENANCE.json",
+      "bytes": 2110,
+      "sha256": "5fed72430c546620b491ce77d5d8c726d85c654977fe2eebe88af2f532baa272",
+      "gitBlobSha1": "131b56eb5ec26fa63b5241eb18f5a506157cde04",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/windows-launcher-validation/POWERSHELL_PROVENANCE.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/windows-launcher-validation/VALIDATION.json",
+      "bytes": 1353,
+      "sha256": "81f1a5d993fa330eec9b0813197d0c4e4d3d1a0ffd049075ea7f7566c9d071cc",
+      "gitBlobSha1": "01a382f4759bea73e718a03a1feb913770439291",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/windows-launcher-validation/VALIDATION.json",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/windows-launcher-validation/initial-readonly-home-failure.log",
+      "bytes": 1314,
+      "sha256": "269ed8045d5573321efcc4bdf229faa9878a11ffdaf474fae40d0b897d8a7a93",
+      "gitBlobSha1": "71cab268ff6b80189fa79a3dfe53861b5d949e07",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/windows-launcher-validation/initial-readonly-home-failure.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/windows-launcher-validation/linux-guard.log",
+      "bytes": 95,
+      "sha256": "cbe1dbc467bf0b1c8a054ba8fd0b6be2c8a93303b2f704e8050d28eeb4094907",
+      "gitBlobSha1": "da01834aebb12563d7f0e5a848682844367894a1",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/windows-launcher-validation/linux-guard.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/windows-launcher-validation/validate.ps1",
+      "bytes": 1715,
+      "sha256": "a464616643f9d72c4d8e0b498fbe1d23339d442c91278359f6a460e9e2228a44",
+      "gitBlobSha1": "58dcbbd48236bad9dcd83f9a12ff800d2acf65dc",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/windows-launcher-validation/validate.ps1",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "docs/owner-hp-wire-20261014/windows-launcher-validation/validation.log",
+      "bytes": 201,
+      "sha256": "12d596196afee8ce44c758e066d15beb1210387b56031385cd2d4f3bcbe9a43e",
+      "gitBlobSha1": "b2e36038a72762c6ecb914271c4868b8f3ca7c41",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/docs/owner-hp-wire-20261014/windows-launcher-validation/validation.log",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileAttributeAdmission.cs",
+      "bytes": 10948,
+      "sha256": "acb96fa327f76f06a0d21868f113daffb6677797d5098bd2bb3eb02475df5f38",
+      "gitBlobSha1": "c3cff8dc232badda5d6539f47e1360fffe277a88",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/server-business/Online/BusinessServer.MobileAttributeAdmission.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 26493,
+      "sha256": "6022de64081ade6b7153c6acadd90f4fc049aa981beec92b0898a70e24e22df7",
+      "gitBlobSha1": "2cb6b848bf3181c22d963e5124bd32e493bd2b28",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "binary": false,
+      "preimageGitBlobSha1": "bf0aea82f331a4274e5b06a9e72101ee28a53485",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 71006,
+      "sha256": "3cd51459cab191fd67d54b1de15ddef1e09cf1329cb841472a1770ae2b53b1ee",
+      "gitBlobSha1": "b4b2fa2cc33f68c9b5e0daa54cc55e55b60a100e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/server-business/Online/BusinessServer.cs",
+      "binary": false,
+      "preimageGitBlobSha1": "1162a311cf0cf20decd3f5943b8dfe34b7c793b3",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "bytes": 2797,
+      "sha256": "b124ca0145bf8fd0405c4a509df3102a1ff2e1046f8cb865e221a308bc879a43",
+      "gitBlobSha1": "29644d48fcb2c4f1196daccd7657c570e474206e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "c3075c845847b9084edbff654b9492b10264bb9c",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileAttributeAdmission/MobileAttributeAdmission.csproj",
+      "bytes": 663,
+      "sha256": "9461d37ea6210b0777f009f9d937cae210c47d03b7bca472ecb0da9724efa7ff",
+      "gitBlobSha1": "bb8dab7f08731cdc6b27ecb57d71a83a1f9d9505",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileAttributeAdmission/MobileAttributeAdmission.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileAttributeAdmission/Program.cs",
+      "bytes": 16782,
+      "sha256": "587226eec62e4a731f5fc891af66a0fb175a1dbe9e5bce816cca152f2d37ef7e",
+      "gitBlobSha1": "aab441822609ff14893fb5c81b88c746f6382cb0",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileAttributeAdmission/Program.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileAttributeAdmission/WINDOWS_ACCEPTANCE.md",
+      "bytes": 4876,
+      "sha256": "614a84d6a26ba48b37a1c05960b202646c8b9dbaa8a5d5ae337f806435f1f4e3",
+      "gitBlobSha1": "728d7ec26fe3cd59e77fcc4ee63c74913266b86b",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileAttributeAdmission/WINDOWS_ACCEPTANCE.md",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileAttributeAdmission/WireTap.cs",
+      "bytes": 2509,
+      "sha256": "5ec789a6a8ee228733c15712f4fb5fd42a4485bcc1c81dbd1ba84cd8b12e7565",
+      "gitBlobSha1": "5de5f1b24bb8cdb60fd44e8d1a256eae02f18bd3",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileAttributeAdmission/WireTap.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileAttributeAdmission/run-godot.ps1",
+      "bytes": 9692,
+      "sha256": "e3bd4be8ffdf7d6ef12637826cbdf4943d6cbf569ff57f81d93135731eeaebb3",
+      "gitBlobSha1": "7f511621f2a8894c7555646507da4e14dd134c46",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileAttributeAdmission/run-godot.ps1",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileAttributeAdmissionServer/MobileAttributeAdmissionServer.csproj",
+      "bytes": 487,
+      "sha256": "de5159687d584696fc0deae83fa0c4ef2eeb1d5aabd40a0886c55156e37ae05f",
+      "gitBlobSha1": "fc73249b7275f39478816efd8696773164784c83",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileAttributeAdmissionServer/MobileAttributeAdmissionServer.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileAttributeAdmissionServer/Program.cs",
+      "bytes": 8888,
+      "sha256": "14e7b06c6efb15d635b3ec438a9098a13ec086aebc793948a8e298bea07ecabf",
+      "gitBlobSha1": "bb44f12260c69d3eb22b0865e4a8ba926e31263f",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileAttributeAdmissionServer/Program.cs",
+      "binary": false,
+      "preimageGitBlobSha1": null,
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj",
+      "bytes": 1794,
+      "sha256": "51fa00d11781f33ba13a97aea2d281a63a6eacaa94ea038ba097f171b3289de1",
+      "gitBlobSha1": "98d36a963f3982067cd1168155af497182ef439a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "bytes": 1665,
+      "sha256": "81bc39a9a75999795764eb8249d183cddd8d0118bb0c3ae68082cd4db1b519d4",
+      "gitBlobSha1": "7cac229373f48c14adb9d4c94fa77282244ba442",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileBootstrapHost/MobileBootstrapHost.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "b120ef4f4c4cafae10e42f4e556c6806c2ccb082",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj",
+      "bytes": 1794,
+      "sha256": "51fa00d11781f33ba13a97aea2d281a63a6eacaa94ea038ba097f171b3289de1",
+      "gitBlobSha1": "98d36a963f3982067cd1168155af497182ef439a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileClockContract/MobileClockContract.csproj",
+      "bytes": 1794,
+      "sha256": "51fa00d11781f33ba13a97aea2d281a63a6eacaa94ea038ba097f171b3289de1",
+      "gitBlobSha1": "98d36a963f3982067cd1168155af497182ef439a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileClockContract/MobileClockContract.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileDisconnectFaultCleanup/MobileDisconnectFaultCleanup.csproj",
+      "bytes": 781,
+      "sha256": "f8dbe2495cce50e8aa45c34f11b398e577c5a846270057e6f973525b0b7aedeb",
+      "gitBlobSha1": "aafdf3c323427e9f88c6b667e8d91bcf40640b65",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileDisconnectFaultCleanup/MobileDisconnectFaultCleanup.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileDisconnectLifecycle/MobileDisconnectLifecycle.csproj",
+      "bytes": 781,
+      "sha256": "f8dbe2495cce50e8aa45c34f11b398e577c5a846270057e6f973525b0b7aedeb",
+      "gitBlobSha1": "aafdf3c323427e9f88c6b667e8d91bcf40640b65",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileDisconnectLifecycle/MobileDisconnectLifecycle.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileMapSessionIsolation/MobileMapSessionIsolation.csproj",
+      "bytes": 1794,
+      "sha256": "51fa00d11781f33ba13a97aea2d281a63a6eacaa94ea038ba097f171b3289de1",
+      "gitBlobSha1": "98d36a963f3982067cd1168155af497182ef439a",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileMapSessionIsolation/MobileMapSessionIsolation.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "0503a9ae43cf63046816c773d943b5ab4b285758",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileMetricWire/MobileMetricWire.csproj",
+      "bytes": 789,
+      "sha256": "2a29954d428d899c51538f544bf4a6c0b12ec39b4e209db0b8f24f0d27acc7c8",
+      "gitBlobSha1": "3092d96999ef581cff31a8df257b20511ada986e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileMetricWire/MobileMetricWire.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "dc41be06ee51ef790825e44d5ab6c7c97afddd1e",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileNativePing/MobileNativePing.csproj",
+      "bytes": 781,
+      "sha256": "f8dbe2495cce50e8aa45c34f11b398e577c5a846270057e6f973525b0b7aedeb",
+      "gitBlobSha1": "aafdf3c323427e9f88c6b667e8d91bcf40640b65",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileNativePing/MobileNativePing.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileRepeatedProfile/MobileRepeatedProfile.csproj",
+      "bytes": 781,
+      "sha256": "f8dbe2495cce50e8aa45c34f11b398e577c5a846270057e6f973525b0b7aedeb",
+      "gitBlobSha1": "aafdf3c323427e9f88c6b667e8d91bcf40640b65",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileRepeatedProfile/MobileRepeatedProfile.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "3bed9a6f3728b8d79a7b923bff6a15411cf364d8",
+      "remoteBytesEqual": true
+    },
+    {
+      "path": "tests/MobileTransportLifecycle/MobileTransportLifecycle.csproj",
+      "bytes": 789,
+      "sha256": "2a29954d428d899c51538f544bf4a6c0b12ec39b4e209db0b8f24f0d27acc7c8",
+      "gitBlobSha1": "3092d96999ef581cff31a8df257b20511ada986e",
+      "source": "/workspace/scratch/82170c2f696a/owner-hp-wire-candidate/overlay/tests/MobileTransportLifecycle/MobileTransportLifecycle.csproj",
+      "binary": false,
+      "preimageGitBlobSha1": "dc41be06ee51ef790825e44d5ab6c7c97afddd1e",
+      "remoteBytesEqual": true
+    }
+  ],
+  "officialBaseDependencyBytesVerified": 1132,
+  "freshDependencyNetworkFetchesDuringThisPublication": 0,
+  "dependencyVerificationMethod": "1132 unchanged compile dependencies matched retained baseline6878b0d official tree content addresses and local bytes; unchanged-ancestor proof binds them through a0b12eb; complete new-tree comparison preserves all non-payload entries at published commit. Not1132 fresh network file fetches.",
+  "existingPreimagesOfficialByteReadbackCount": 19,
+  "verificationMethod": "54 complete official nonrecursive trees cover every changed ancestor; exact253 payload paths, sizes, modes, blob identities; every published unique blob read back byte-for-byte; every unrelated entry preserved by hash."
+}

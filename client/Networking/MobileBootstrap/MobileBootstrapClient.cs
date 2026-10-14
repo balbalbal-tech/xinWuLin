@@ -116,13 +116,22 @@ public sealed class MobileBootstrapClient : IDisposable
 
     public void Pump()
     {
-        if (Phase == MobileBootstrapPhase.Failed) return;
+        if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
+        long pumpGeneration = ConnectionGeneration;
         if (Connection.Notices.TryDequeue(out _)) { Disconnect(); return; }
         // Deadline is checked before accepting queued Pongs. Ordinary traffic and
         // a late scheduler cannot revive an expired owner or extend its deadline.
         DriveKeepalive(); DriveNativeClock();
-        while (Phase != MobileBootstrapPhase.Failed && Connection.Incoming.TryDequeue(out var packet))
+        while (pumpGeneration == ConnectionGeneration && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected))
         {
+            // A receive fault can arrive during the preceding packet callback.
+            // Re-admit at every packet boundary, as original Session.Update's
+            // IsRunning guard does. Do not drain a replacement connection from
+            // this old Pump invocation, or retire that replacement owner.
+            var receive = Connection.TakeIncoming(out var incoming);
+            if (receive == ReceiveQueueStatus.Closed) { Disconnect(); return; }
+            if (receive == ReceiveQueueStatus.Empty) return;
+            var packet = incoming!;
             if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
             try
             {
@@ -134,7 +143,13 @@ public sealed class MobileBootstrapClient : IDisposable
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
-            { Fail(e is ProtocolException ? "mobile_world_invalid_payload" : e.Message); }
+            {
+                // A callback can replace the connection and then throw. Its old
+                // error belongs to the admitted old packet, not the new owner.
+                // Preserve the old write prefix, but never Fail the replacement.
+                if (pumpGeneration != ConnectionGeneration) return;
+                Fail(e is ProtocolException ? "mobile_world_invalid_payload" : e.Message);
+            }
         }
     }
 

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "drop-closed-admission",
+    "changedSourceSha256": "9746fd48f12e507386cecddfdcbd2e13b47fcb35334492e008135a8add078e75",
+    "inputs": [
+      {
+        "path": "client/Networking/GameConnection.cs",
+        "retainedPath": "negative-v3-inputs/drop-closed-admission/GameConnection.cs",
+        "bytes": 11471,
+        "sha256": "9746fd48f12e507386cecddfdcbd2e13b47fcb35334492e008135a8add078e75"
+      },
+      {
+        "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+        "retainedPath": "negative-v3-inputs/drop-closed-admission/MobileBootstrapClient.cs",
+        "bytes": 34239,
+        "sha256": "2b6215af9b99bd1704c0f8b3ec1a59877681bd0302ebdbe8cb74a01dc0599c02"
+      },
+      {
+        "path": "tests/MobileReceiveBoundary/Program.cs",
+        "retainedPath": "negative-v3-inputs/drop-closed-admission/Program.cs",
+        "bytes": 11444,
+        "sha256": "a924e3aa720eeba421febb80056af3b1fd31c8e9f78ae27bc4e2348478d24994"
+      },
+      {
+        "path": "tests/MobileReceiveBoundary/MobileReceiveBoundary.csproj",
+        "retainedPath": "negative-v3-inputs/drop-closed-admission/MobileReceiveBoundary.csproj",
+        "bytes": 663,
+        "sha256": "9461d37ea6210b0777f009f9d937cae210c47d03b7bca472ecb0da9724efa7ff"
+      }
+    ],
+    "compiled": true,
+    "exitCode": -6,
+    "targetAssertion": "closed transport forbids second queued packet eof",
+    "result": "KILLED",
+    "buildLog": "logs/negative-v3-drop-closed-admission-build.log",
+    "runLog": "logs/negative-v3-drop-closed-admission-run.log"
+  },
+  {
+    "name": "drop-pump-generation",
+    "changedSourceSha256": "980d96b636ead71e97cbb007413f5303aa8407337ef9534c5234093a7630b742",
+    "inputs": [
+      {
+        "path": "client/Networking/GameConnection.cs",
+        "retainedPath": "negative-v3-inputs/drop-pump-generation/GameConnection.cs",
+        "bytes": 11558,
+        "sha256": "70f5754c762013f3993061ea4ee1bbc7bb78e9c93552011e6a79c83a25b990e3"
+      },
+      {
+        "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+        "retainedPath": "negative-v3-inputs/drop-pump-generation/MobileBootstrapClient.cs",
+        "bytes": 34197,
+        "sha256": "980d96b636ead71e97cbb007413f5303aa8407337ef9534c5234093a7630b742"
+      },
+      {
+        "path": "tests/MobileReceiveBoundary/Program.cs",
+        "retainedPath": "negative-v3-inputs/drop-pump-generation/Program.cs",
+        "bytes": 11444,
+        "sha256": "a924e3aa720eeba421febb80056af3b1fd31c8e9f78ae27bc4e2348478d24994"
+      },
+      {
+        "path": "tests/MobileReceiveBoundary/MobileReceiveBoundary.csproj",
+        "retainedPath": "negative-v3-inputs/drop-pump-generation/MobileReceiveBoundary.csproj",
+        "bytes": 663,
+        "sha256": "9461d37ea6210b0777f009f9d937cae210c47d03b7bca472ecb0da9724efa7ff"
+      }
+    ],
+    "compiled": true,
+    "exitCode": -6,
+    "targetAssertion": "old Pump does not consume replacement queue",
+    "result": "KILLED",
+    "buildLog": "logs/negative-v3-drop-pump-generation-build.log",
+    "runLog": "logs/negative-v3-drop-pump-generation-run.log"
+  },
+  {
+    "name": "drop-stale-error-guard",
+    "changedSourceSha256": "34a075be36dbcb3dd88b4a4fec427e30e3725f877af3c5ed0a585f3bcce53805",
+    "inputs": [
+      {
+        "path": "client/Networking/GameConnection.cs",
+        "retainedPath": "negative-v3-inputs/drop-stale-error-guard/GameConnection.cs",
+        "bytes": 11558,
+        "sha256": "70f5754c762013f3993061ea4ee1bbc7bb78e9c93552011e6a79c83a25b990e3"
+      },
+      {
+        "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+        "retainedPath": "negative-v3-inputs/drop-stale-error-guard/MobileBootstrapClient.cs",
+        "bytes": 34241,
+        "sha256": "34a075be36dbcb3dd88b4a4fec427e30e3725f877af3c5ed0a585f3bcce53805"
+      },
+      {
+        "path": "tests/MobileReceiveBoundary/Program.cs",
+        "retainedPath": "negative-v3-inputs/drop-stale-error-guard/Program.cs",
+        "bytes": 11444,
+        "sha256": "a924e3aa720eeba421febb80056af3b1fd31c8e9f78ae27bc4e2348478d24994"
+      },
+      {
+        "path": "tests/MobileReceiveBoundary/MobileReceiveBoundary.csproj",
+        "retainedPath": "negative-v3-inputs/drop-stale-error-guard/MobileReceiveBoundary.csproj",
+        "bytes": 663,
+        "sha256": "9461d37ea6210b0777f009f9d937cae210c47d03b7bca472ecb0da9724efa7ff"
+      }
+    ],
+    "compiled": true,
+    "exitCode": -6,
+    "targetAssertion": "old Pump does not retire replacement invalid-operation",
+    "result": "KILLED",
+    "buildLog": "logs/negative-v3-drop-stale-error-guard-build.log",
+    "runLog": "logs/negative-v3-drop-stale-error-guard-run.log"
+  }
+]

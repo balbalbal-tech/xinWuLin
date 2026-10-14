@@ -1,0 +1,41 @@
+{
+  "baseCommit": "fa5de83e228d10a44b7104e17c1cb49b00724848",
+  "productionModified": [
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "bytes": 11558,
+      "sha256": "70f5754c762013f3993061ea4ee1bbc7bb78e9c93552011e6a79c83a25b990e3"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 34239,
+      "sha256": "2b6215af9b99bd1704c0f8b3ec1a59877681bd0302ebdbe8cb74a01dc0599c02"
+    }
+  ],
+  "testAdded": [
+    {
+      "path": "tests/MobileReceiveBoundary/MobileReceiveBoundary.csproj",
+      "bytes": 663,
+      "sha256": "9461d37ea6210b0777f009f9d937cae210c47d03b7bca472ecb0da9724efa7ff"
+    },
+    {
+      "path": "tests/MobileReceiveBoundary/Program.cs",
+      "bytes": 11444,
+      "sha256": "a924e3aa720eeba421febb80056af3b1fd31c8e9f78ae27bc4e2348478d24994"
+    }
+  ],
+  "preimages": [
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "bytes": 10744,
+      "sha256": "62b8e7d0e2c608065de94b292644926c5ed22cbfc70e7250ceeaf3777748cc71",
+      "gitBlobSha1": "117c225fb37aaa13f1cb32291a70944315a708db"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 33216,
+      "sha256": "d6e3f29d2a5ceb11d2747ee69de007e67a5dde076092f2bd3942337453a329ca",
+      "gitBlobSha1": "b064fafac900a299d00c12fc9c8d9868194b4b05"
+    }
+  ]
+}

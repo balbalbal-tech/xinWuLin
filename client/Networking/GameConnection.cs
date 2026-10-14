@@ -21,6 +21,20 @@ public sealed class GameConnection : IDisposable
     public readonly ConcurrentQueue<Packet> Incoming=new();
     public readonly ConcurrentQueue<string> Notices=new();
     public bool Connected=>_client?.Connected==true && _cancel is {IsCancellationRequested:false};
+    // Main-thread admission boundary for queued packets. Closure/cancellation and
+    // dequeue share the transport gate. A packet admitted before closure may
+    // finish its callback; no later packet is admitted after that closure.
+    // Empty is distinct from closed: an idle live socket must retain its owner.
+    public ReceiveQueueStatus TakeIncoming(out Packet? packet)
+    {
+        lock (_lifecycleGate)
+        {
+            packet = null;
+            if (_client is null || _cancel is null || _cancel.IsCancellationRequested ||
+                !_client.Connected || !Notices.IsEmpty) return ReceiveQueueStatus.Closed;
+            return Incoming.TryDequeue(out packet) ? ReceiveQueueStatus.Packet : ReceiveQueueStatus.Empty;
+        }
+    }
     public async Task<bool> ConnectAsync(string host,int port)
     {
         int generation;TcpClient client;CancellationTokenSource cancel;
@@ -197,3 +211,5 @@ public sealed class GameConnection : IDisposable
         // against their captured cancelled connection, then GC reclaims it.
     }
 }
+
+public enum ReceiveQueueStatus { Empty, Packet, Closed }
