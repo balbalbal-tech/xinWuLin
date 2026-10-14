@@ -1,0 +1,8 @@
+Unhandled exception. System.InvalidOperationException: Prepared root effects contain a non-step field change.
+   at Jianxia2.Server.GS.WalkDispatch.WalkState.ApplyPreparedRootEffects(Object owner, WalkInitialState prepared) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/server/GS/WalkDispatch/WalkState.cs:line 106
+   at Jianxia2.Server.GS.WalkStep.FiniteWalkAuthority.ApplyFiniteOuterTail(FiniteHeartbeatObservations o, List`1 trace) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/server/GS/WalkStep/FiniteHeartbeatOuterTail.cs:line 87
+   at Jianxia2.Server.GS.WalkStep.FiniteWalkAuthority.ContinueHeldFiniteHeartbeatAndApply(AcceptedCoreFrame frame, FiniteHeartbeatObservations observations) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/server/GS/WalkStep/FiniteHeartbeatAuthority.cs:line 89
+   at Program.Fixture.Run(Int32 rate) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 75
+   at Program.LongRun() in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 128
+   at Program.Case(String name, Action f) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 21
+   at Program.Main() in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 113

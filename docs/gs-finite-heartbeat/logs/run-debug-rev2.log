@@ -1,0 +1,7 @@
+PASS SOURCE all real accepted frames 1..10800, idle182 and maintenance cadences
+Unhandled exception. System.Exception: finite result: Only explicitly known player roots supported: expected SourceReturned, actual UnsupportedPrefixOrAction
+   at Program.Eq[T](T e, T a, String label) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 18
+   at Program.Completed(FiniteHeartbeatResult r) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 110
+   at Program.Movement() in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 148
+   at Program.Case(String name, Action f) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 21
+   at Program.Main() in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 114

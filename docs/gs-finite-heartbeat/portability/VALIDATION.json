@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "mode": "default",
+      "returncode": 0,
+      "result": "PASS 88 packaged pins and 71 exact static ranges; package-only; original ELF not required or opened; no SDK or GS behavior execution"
+    },
+    {
+      "mode": "optional-elf",
+      "returncode": 0,
+      "result": "PASS 88 packaged pins and 71 exact static ranges; plus explicitly supplied original ELF hash/PT_LOAD/range comparison; no SDK or GS behavior execution"
+    }
+  ],
+  "pins": 88,
+  "ranges": 71,
+  "csharp_changed": false,
+  "sdk_rerun": false,
+  "reason": "Only Python verifier/pins and immutable static evidence packaging changed; historical C# run evidence remains unchanged",
+  "historical_path_mapping": "NORMALIZED_EVIDENCE_PATHS.json",
+  "original_gs_execution_loading_emulation": false
+}

@@ -1,0 +1,1375 @@
+{
+  "candidate_manifest": "4f469e8c4c31364faaae71a2a80162f128361750b2e9d41adaf0d60f855274cf",
+  "files": [
+    {
+      "path": "NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "docs/gs-finite-heartbeat/IMPLEMENTATION.md",
+      "sha256": "40df8c1dc423581bc2f83a5729d3473fb461c56c8195f4880a06ef76534fdda8",
+      "bytes": 6867
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/README.md",
+      "sha256": "d0e04bf40438a835abaf4560c18456885c2b7e0e1710df7e77aaa99d605df93d",
+      "bytes": 4893
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/SOURCE_PINS.json",
+      "sha256": "9af3cfec4c1e292b4da3f3998f98eb79fcf042ffc2a2588c0665b4ee61d9c5e2",
+      "bytes": 6936
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/EFFECT_MAINTENANCE_CONTRACT.md",
+      "sha256": "ba2ee5fb4c3a2eece4e0f2d199e77df41282c69b74e5c1e1d23d40ac24e29d33",
+      "bytes": 9629
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/EVIDENCE.json",
+      "sha256": "c1a86021f642541821c16a23820e143042d8d21bf3fc3f825056ab74c8b6ac44",
+      "bytes": 27962
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/attribute-constructor.asm",
+      "sha256": "46d3fee8041b126b5161e89e554f86d233584782ce5074044c0a5b0008be98e2",
+      "bytes": 6414
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/attribute-maintenance.asm",
+      "sha256": "f2416c488a96f1c33e6c65d7de7befcf154e98c62e2dd5d2822ff519c06b0c35",
+      "bytes": 33527
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/effect-producers.asm",
+      "sha256": "bbddfa568a5962202289f7248bee3ce83174b97195312ffd060d4b9fea5a3b51",
+      "bytes": 83450
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/list-constructor.asm",
+      "sha256": "323b369c31fe8db9e4a31d6284410122a5cd7b7aae3f19045b9db35382d464c1",
+      "bytes": 1995
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/list-first.asm",
+      "sha256": "30aef8109ee04d8d1358cc184691f6a4c1d8cef6e189a6e2bd31f202b202ef89",
+      "bytes": 588
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/list-next.asm",
+      "sha256": "a0a1f05cce8e5837e81d3b323f6d78f0bf99756658b273e72e77b77002795a12",
+      "bytes": 1104
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/locals-tail-helpers.asm",
+      "sha256": "cd7ba1eec751a11b1d30858b14b735cf743c311a8c0d6e85efe9d3ed4ebf6280",
+      "bytes": 9024
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/root-attribute-constructor-call.asm",
+      "sha256": "42dc80a54ea3dba483a25e34ca18e8fce0c231797a1eb5259eca551d5a73c2e4",
+      "bytes": 363
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-allocator-leaf.asm",
+      "sha256": "69b6bcb7de5e3b2c5ee323d130f18333065b7b244d93364608b105065d5de27c",
+      "bytes": 384
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-begin-end.asm",
+      "sha256": "a8b8e2e504596ac14b5403d24a33e090002de1d5cf0a5940ab478f9283e917a4",
+      "bytes": 1558
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor-base.asm",
+      "sha256": "5262a295041ce9149346fc1ebef19c4abd6dda820113f3ba9bef3bc1366615c2",
+      "bytes": 588
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor-wrapper.asm",
+      "sha256": "f988071c07352877167f868f9bf7aef4b83d0e1f927300698b5e81eb73e6206a",
+      "bytes": 588
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor.asm",
+      "sha256": "fbc5af9e7ecfb7c48ff872aea984de4c8d5a6d00c89c54f05494474e77646d76",
+      "bytes": 2146
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-header-init.asm",
+      "sha256": "6424e1fbad1a5faaac68b2bcae57ea86e95c73ac427f101a301155f659ad3486",
+      "bytes": 1604
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-iterator-ctor.asm",
+      "sha256": "5c4e098b83d3ad4af57628f6ec5ce21cdf4ab62601b7bb5c920b4c3b3fd9d7c6",
+      "bytes": 634
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-value-reset.asm",
+      "sha256": "90f56fb2f9a4c51c0240173ec246692eee2863ab8260465a634a0fe3c8dba9a0",
+      "bytes": 632
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-allocator-leaf.asm",
+      "sha256": "9060cae6e624692c4bf307ddbe137c474d9fb4feff96eb85bac9d1551a82fc02",
+      "bytes": 384
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-allocator.asm",
+      "sha256": "f10eb640359b08b2b7641b44b4101b40f0625642155343bae1c38c3dcef54e0c",
+      "bytes": 1667
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-base.asm",
+      "sha256": "218be108208a7116db3b5b12018e9772f838b9299404548b18e127a710465b1d",
+      "bytes": 4152
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-init-cleanup.asm",
+      "sha256": "ec753378138366fce112e91d1529eecf16f41b2117a93d4ecf4c08520bb0a7fc",
+      "bytes": 2908
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/EVIDENCE.json",
+      "sha256": "c3dce6673aa547b79265e36cb94c03f4b1cb38ad99180f9ee822467220d18439",
+      "bytes": 51885
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/MAINTENANCE_GATES_CONTRACT.md",
+      "sha256": "8473b340149e1b0a5f44f16090e5caa06209e2c7e733de0ab1d879e3ad92f716",
+      "bytes": 15337
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/attributes-reset.asm",
+      "sha256": "1af0ac742dc8216bbd3dc92237dd0a9cd26cf8fc4ae61897d51d77f3dee9fe6c",
+      "bytes": 559
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/child1240-scan.asm",
+      "sha256": "c9239984bab78219bf7f873479f36387719b22ea55da31e08e9e1e611225a70a",
+      "bytes": 6108
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/decay3-4.asm",
+      "sha256": "b7da6302fda9eb3fe344eb3ce5e339697252010115948c6ebedc73255b160149",
+      "bytes": 6673
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/flags1448.asm",
+      "sha256": "0b755ef8c7a380de0ff1f6f0dd8930c2ef8b0ae55db437e88aaba75d635e28d7",
+      "bytes": 821
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-default.asm",
+      "sha256": "6bd9be2adf127c913fcbd6f9d652c36e99a9f22715d302dc53b6eea53ea89e7d",
+      "bytes": 824
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-script.asm",
+      "sha256": "8dbdde4200dd82c043b91bf43efa3d964db1991248739ed3e1cab3a61661f174",
+      "bytes": 1487
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-setter.asm",
+      "sha256": "c66757dab8a33ed8e2b1141b580b7d594901b87d8c22b422bfbcb85cebdd0ae7",
+      "bytes": 2774
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-shell.asm",
+      "sha256": "8d0a219d40e572aa02fbd80988acdc77ba0990e2949785efff5c614880fab881",
+      "bytes": 820
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/iterator-copy-read.asm",
+      "sha256": "9ca3dd48ff588044bd102c5ecf34d8bfc6cd7798a0b590e8e45017f6228bc223",
+      "bytes": 983
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/iterator-equality.asm",
+      "sha256": "89eac19e74b6364c3238154579ae1d12039352367a9e3ae5829cfc2e3df8b089",
+      "bytes": 1152
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/maintenance.asm",
+      "sha256": "3705beb5faa5ace5a160f148992511d0f2c596227894e537c4471a81e1d6ba89",
+      "bytes": 217124
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/owner.asm",
+      "sha256": "ac88bdf8acfde64cf4293187b7bca90fdfdf3cc8de6332267f50c357c9b312c2",
+      "bytes": 1283
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/pair-vector-size.asm",
+      "sha256": "ede798a448a4f626fee5f30096820b6151ddcfd00d62068a1de47139bbb96f62",
+      "bytes": 903
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/player5fd0-init.asm",
+      "sha256": "455cd89e9b2f457aa9630e4e7299bcc9c4a44a65508133679d7f93b540b2a14c",
+      "bytes": 3400
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/player6008-getter.asm",
+      "sha256": "c307c11739331123d06f5bb58be741d4aa23d4546c4870e89278369fe03e314d",
+      "bytes": 547
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/player6010-getter.asm",
+      "sha256": "94944866091e3aa1c92ca7ba1221d7f429473a20bd70d9b7836362eb13b0fafa",
+      "bytes": 547
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/ring-empty.asm",
+      "sha256": "baeb3e74013b0c06ef6f8a27b2e942b60d7df11ba22722bccaea2c4c3d88f52e",
+      "bytes": 694
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/root18d4-init.asm",
+      "sha256": "dbe5dcca2b29f3c9a448dbee71aa52e9943a40267ee2c5c89b6f79085ba2fa2e",
+      "bytes": 307
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/scalar-writer.asm",
+      "sha256": "56ad5f670c78db07ed9672b7a41cc5d4ab1a171d6101e889d31ef4cf79a69f83",
+      "bytes": 23414
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/template14d0.asm",
+      "sha256": "7c4853c09db3912c6ab3d4d2ff79a5ad062b8f2b8ea0890cc6a8e7fff1d5dc2b",
+      "bytes": 415
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/vector-empty.asm",
+      "sha256": "dcbba2b3ec07a602b3d81faa1f6c09571095135367ec1af049a7030c9bcda04b",
+      "bytes": 1159
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/vector-iterators.asm",
+      "sha256": "0301d5651b0a3195176848174d217c550f1422403041e0055ced9159dd44d6e7",
+      "bytes": 1743
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/verify_source_pins.py",
+      "sha256": "982144e4acab427ef765aa651f30a0ab469e57f5ca4b026a0c2ddfed3ce77b06",
+      "bytes": 791
+    },
+    {
+      "path": "docs/gs-idle-continuation/CANDIDATE_SHA256.json",
+      "sha256": "b87c78e89e8dd27d30a0130211e6359f44c5c0abf72d4acfd6c912e776396786",
+      "bytes": 730
+    },
+    {
+      "path": "docs/gs-idle-continuation/EVIDENCE.json",
+      "sha256": "56e2f440c93603a03b881268eab29233ec1eda0f5f2499fe3dcbebf5f7ab0c70",
+      "bytes": 10336
+    },
+    {
+      "path": "docs/gs-idle-continuation/IDLE_CONTINUATION_CONTRACT.md",
+      "sha256": "5e5aba9268b1192d9b6d251b963e3a2743f83b11ba9bb7adbd99330cd5ef5eca",
+      "bytes": 13346
+    },
+    {
+      "path": "docs/gs-idle-continuation/IMPLEMENTATION.md",
+      "sha256": "29a311ec5b35c99d8e684868fadbb8fdcb9043794a4860d3f60d5a7ff923fe21",
+      "bytes": 4759
+    },
+    {
+      "path": "docs/gs-walk-authority/COMMANDS.txt",
+      "sha256": "890e1f51d4d8e1d8a55dc30751d94bdc01c4c7ee6cb188dc04712fe58923b6e2",
+      "bytes": 1619
+    },
+    {
+      "path": "docs/gs-walk-authority/EVIDENCE.json",
+      "sha256": "3b3b264aa73dce26e0f3104cda8481beb8a9369d66fddb3338a5118d3021fbb9",
+      "bytes": 2634
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkDispatch-build-Debug.log",
+      "sha256": "2c47d9e55ea687c620ae0d9ffee615c951d933c900839dd3e27a3390cc0ebbc8",
+      "bytes": 1005
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkDispatch-build-Release.log",
+      "sha256": "a05b45b359dfa0c9370b0cf2b2755a5f12c49d7f2838936d831f9a4c8b9d9b94",
+      "bytes": 1015
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkDispatch-run-Debug.log",
+      "sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "bytes": 100
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkDispatch-run-Release.log",
+      "sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "bytes": 100
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkStep-build-Debug.log",
+      "sha256": "c68a65b21bf7a4620c84b7b401f85fa628b7afd05eb7e3e8950835241ff5c8e8",
+      "bytes": 2136
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkStep-build-Release.log",
+      "sha256": "e4e9060b5f747d6d8f79252547e1f5f580138da95c092317067b7041057c34ce",
+      "bytes": 2158
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkStep-run-Debug.log",
+      "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "bytes": 182
+    },
+    {
+      "path": "docs/gs-walk-authority/GsWalkStep-run-Release.log",
+      "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "bytes": 182
+    },
+    {
+      "path": "docs/gs-walk-authority/OWNER_HOOKS.md",
+      "sha256": "1772eba2ea428d20b951f657a8e1f314c6dba7d38ff7bd6439fe355820b5b63b",
+      "bytes": 3617
+    },
+    {
+      "path": "docs/gs-walk-authority/RELEASE.md",
+      "sha256": "2c378b1b773e36370d298cc5ea9156291032e7bf187892302e26707bc22f5c1c",
+      "bytes": 1791
+    },
+    {
+      "path": "docs/gs-walk-authority/REVIEW.md",
+      "sha256": "0eb92039e74c0b85708f4999528632ba14dee67b4d022c27c8c7d05b383827a6",
+      "bytes": 10523
+    },
+    {
+      "path": "docs/gs-walk-authority/REVIEWED_SHA256.json",
+      "sha256": "e8e679a37427ba3e3d666a48d5ac15eaf8369e724502177c95ef3ac7628df29d",
+      "bytes": 2834
+    },
+    {
+      "path": "docs/gs-walk-authority/SOURCE_BINDINGS.json",
+      "sha256": "eeb51d0531f505ef194b633fa11cb1a463fc5ab3f53441113e4e0e9c6f980f76",
+      "bytes": 34786
+    },
+    {
+      "path": "docs/gs-walk-authority/TEST_VALIDATION.json",
+      "sha256": "6b44266a8b67a0d65ac75400fc2b379cca3aa3647a5536c5961d3f0b788d264b",
+      "bytes": 5589
+    },
+    {
+      "path": "docs/gs-walk-authority/WALK_AUTHORITY_CONTRACT.md",
+      "sha256": "030e9d879b21e9d63f8147bfaae4a7fefd216b51a4f75a91d86599734e353c26",
+      "bytes": 8124
+    },
+    {
+      "path": "docs/gs-walk-authority/authority-build-Debug-final.log",
+      "sha256": "b5b8ead77f5f583aa0879e1a21bb76877819e47dd25dd28132fb80a344b920a1",
+      "bytes": 2151
+    },
+    {
+      "path": "docs/gs-walk-authority/authority-build-Release-final.log",
+      "sha256": "ab2ea2352e2677beedcc062af2ae32c5a9763c32c9146db60d407d613bc4e365",
+      "bytes": 2173
+    },
+    {
+      "path": "docs/gs-walk-authority/authority-fixture-negative.log",
+      "sha256": "c63db40e7d978417ebfaa7a7099e16327ee9d449a265faac0334353845eb9ce9",
+      "bytes": 526
+    },
+    {
+      "path": "docs/gs-walk-authority/authority-run-Debug-final.log",
+      "sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "bytes": 1986
+    },
+    {
+      "path": "docs/gs-walk-authority/authority-run-Release-final.log",
+      "sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "bytes": 1986
+    },
+    {
+      "path": "docs/gs-walk-authority/fixtures-negative.log",
+      "sha256": "c22dafe321c081399b672912c362eb7cba5723c5a4f3d84ad546e32f4d9b8a67",
+      "bytes": 390
+    },
+    {
+      "path": "docs/gs-walk-step/DIRECTION_TABLES.json",
+      "sha256": "7caea2a96535f5379c90695c689a30b77ec5b303f81ae8d305150735f6c2b166",
+      "bytes": 1308
+    },
+    {
+      "path": "docs/gs-walk-step/EVIDENCE.json",
+      "sha256": "2e0b9cac6ebd7f6e722a1a0ec4e4ae1f19439fc9f78e3d2609640418216ecc75",
+      "bytes": 35027
+    },
+    {
+      "path": "docs/gs-walk-step/NEUTRAL_COMMANDS.txt",
+      "sha256": "2a0662db9914839f05e478b7d2c83b4c90dc286775f741e553696c08c5620697",
+      "bytes": 1591
+    },
+    {
+      "path": "docs/gs-walk-step/SOURCE_BINDINGS.json",
+      "sha256": "2933108438a23e1eaa81ce28fdefc3d2f57afb09f844c8667b9ce278f89c4b7d",
+      "bytes": 16694
+    },
+    {
+      "path": "docs/gs-walk-step/VALIDATION.json",
+      "sha256": "c8863b7bc814fdd3101197ccabf0b80e17cf2ca552cde12d000235d65a0e93ac",
+      "bytes": 2440
+    },
+    {
+      "path": "docs/gs-walk-step/WALK_STEP_CONTRACT.md",
+      "sha256": "674c8884b8249aabc0ba80a274161ccd175b083ae3aced127d9758dc21388731",
+      "bytes": 21785
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/evidence-full-elf.log",
+      "sha256": "c2b6fe0248867fb5f83b3c0298804fb845e06f6fd4192d9386694d43163f0f90",
+      "bytes": 115
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/fixtures-negative.log",
+      "sha256": "4f4afee3dae8f4be33f6d2fa70f1ad71edead0ffe27c65dadcaa40f9bc0c1a86",
+      "bytes": 106
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/module-debug-final.log",
+      "sha256": "cf649ff871bca98f7f5af0065fecdeb33f8a8296d3b3ee7a29c5667ea1889f77",
+      "bytes": 1958
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/module-debug.log",
+      "sha256": "a80a20fa2812a5fec99fb7ce2fa5d66863daf5d5bc533ce55ab978594e89151c",
+      "bytes": 2340
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/module-restore.log",
+      "sha256": "166e09849ac52df7d6566c2516e993eb3e34488078bdbe14ebfe47831139d670",
+      "bytes": 1517
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/runner-tamper-negative.log",
+      "sha256": "5e871732f9fcbe9f7073edab13cebe25aaab47c2aa926f9eb774676e3580020c",
+      "bytes": 536
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-Debug-final.log",
+      "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "bytes": 182
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-Release-final.log",
+      "sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "bytes": 182
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-build-Debug-final.log",
+      "sha256": "f361c22e83748b52ed8a2a2acea426d67f0ca2bacf54743bc6af253f9d290368",
+      "bytes": 2125
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-build-Release-final.log",
+      "sha256": "4b655132e4f9481a62ee74ffda3c60c3aca7340f36664401da7674c1f8b8ea77",
+      "bytes": 2147
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-build-debug.log",
+      "sha256": "da39b0b08ebc694ce03249627743c8f16330fa6cdc6adf04522694e8ba337025",
+      "bytes": 2125
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-build-release.log",
+      "sha256": "9f3d9e8506a01ca296de30f11b3e7e75fa3c1826cde84ff0f72e883c401dceac",
+      "bytes": 2147
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-debug-final.log",
+      "sha256": "b57850c3d3571b519b978ce25edddcae245b3cd109380ab79480e0892f0dfe32",
+      "bytes": 400
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-debug-pass.log",
+      "sha256": "e51cf7c64d13a7717e1079c9245101fa703cd744b2c9d3c2ff966af90a0ef6d6",
+      "bytes": 729
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-debug.log",
+      "sha256": "cdd15f79b6151d72765b70ca48aa366cd9ed70015c007c150eac8d4eec15f6f1",
+      "bytes": 554
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-release.log",
+      "sha256": "e51cf7c64d13a7717e1079c9245101fa703cd744b2c9d3c2ff966af90a0ef6d6",
+      "bytes": 729
+    },
+    {
+      "path": "docs/gs-walk-step/build-logs/tests-restore.log",
+      "sha256": "3044c870dcb42045a6967ca415d87004fe985cd1cd80fa2542caac222597a201",
+      "bytes": 1642
+    },
+    {
+      "path": "server/GS/ActorCommands/AssemblyInfo.cs",
+      "sha256": "49f371b023bea5fe2ae79f90c654beb85f919890cf65d4c46f73095216e945d4",
+      "bytes": 224
+    },
+    {
+      "path": "server/GS/ActorCommands/GsFoundation.ActorCommands.csproj",
+      "sha256": "5d2d69295b1de75b841ef35e88e7f0e698bc361161fed4b53ff8dce70a0f8683",
+      "bytes": 843
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommand.cs",
+      "sha256": "4a448275182cd6f0bc3d0301ef7b6c42cc60fcbfea3de58cc7373b5b5e90c2ae",
+      "bytes": 659
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs",
+      "sha256": "f4ee62ef4fefcab2d5c2f7b5e099b98646250a0284947b10cadeb4413d60850f",
+      "bytes": 6262
+    },
+    {
+      "path": "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "sha256": "64f93460a2a11e5bc300fbcc48d9b4681c4f76b8039f31e8f7b7617a926e57da",
+      "bytes": 855
+    },
+    {
+      "path": "server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs",
+      "sha256": "efd3014785d8c36bfa9ca0eed55b35b1e220b2b8c392036fa3202b4704f1710a",
+      "bytes": 4920
+    },
+    {
+      "path": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05",
+      "bytes": 847
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800",
+      "bytes": 1908
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07",
+      "bytes": 1968
+    },
+    {
+      "path": "server/GS/AllocationArithmetic/GsFoundation.AllocationArithmetic.csproj",
+      "sha256": "45df01c6418a87bdeb7d49094844752f1a35853d973dfe8a6ac43caee7308804",
+      "bytes": 857
+    },
+    {
+      "path": "server/GS/AllocationArithmetic/Recovered_BufferElementCount.cs",
+      "sha256": "cc421f5749b371b7b367777f2d6bfa1986c9f986f4220f65c6243d1daaf2b619",
+      "bytes": 851
+    },
+    {
+      "path": "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+      "sha256": "58cfa56daade1b422ba1380b8e1d3208ab042489915e2f94dd8fb4b4c3f6157d",
+      "bytes": 1320
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs",
+      "sha256": "7ee257a8bf963e673f455f26600cfb61c0f8c8506279ab031cf799f6fcb528de",
+      "bytes": 5674
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "sha256": "c3f1203eb1dbbf64ef7bfeccea24e4cb5c2607c6869ce6df7cd3b113173bb580",
+      "bytes": 4811
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+      "sha256": "a15ff9db7b4370b6d88933fc2cdc2583235078c6569490ac7e8499d56bc12bad",
+      "bytes": 1201
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/NpcFreshConstructionFriend.cs",
+      "sha256": "028b44f55531ac07a85cb4fc767889f5c7012be3aa4ef56249b7b0b5eefbb936",
+      "bytes": 108
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/Recovered_FreshAttributeReset.cs",
+      "sha256": "7cd0a9102d0a0ac5ec317971d675125465adc8a048e1b3306ebc955d16ab9230",
+      "bytes": 8858
+    },
+    {
+      "path": "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+      "sha256": "60d1f90f10f72b639ea6fb9d718246c17aae440ed0dbc405fd5a82aad3bbbfbb",
+      "bytes": 1318
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "sha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf",
+      "bytes": 3326
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "sha256": "24269f9fe7f708308547f7a2cb1f9443e27701400badcf7349aa6eb07e5916bb",
+      "bytes": 4394
+    },
+    {
+      "path": "server/GS/Configuration/KIniFile.cs",
+      "sha256": "315fb9102882884cc07c9714a2174a770b85b31456758ca24e73f8c68f03955f",
+      "bytes": 7006
+    },
+    {
+      "path": "server/GS/Configuration/KTabFile.cs",
+      "sha256": "78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2",
+      "bytes": 8028
+    },
+    {
+      "path": "server/GS/Configuration/Recovered.GsConfiguration.csproj",
+      "sha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d",
+      "bytes": 705
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_ByteContract.cs",
+      "sha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0",
+      "bytes": 3018
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+      "sha256": "aaf4eec6b0d41dcbf3f16d26751611cd68a5575d5e60abf68acfcea4a2ac3bca",
+      "bytes": 21885
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/GsFoundation.Ef8ManagedStorage.csproj",
+      "sha256": "295d61bb7af5553dc719c6d01d4ccea99c5ddd6dbfef09583c0cd2c2dc972567",
+      "bytes": 1079
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/Recovered_Ef8ManagedStorage.cs",
+      "sha256": "860164a611dcc2db1628da4768abcf0fc739f6699311c94a7410d7bbf8bd1b48",
+      "bytes": 7089
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/Recovered_Ef8OwnedArena.cs",
+      "sha256": "4265aea84a2ddd05b5fb2e3fb0e2231d4bb4e53e1fed014dec2fcfa5d2ca6372",
+      "bytes": 4275
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/Recovered_Ef8StorageTypes.cs",
+      "sha256": "f65313280a7e4a9ee2fd30a99f458ffd8fae748911a4f6b73146c52f5ae0a722",
+      "bytes": 6760
+    },
+    {
+      "path": "server/GS/HeartbeatMaintenance/FiniteMaintenance.cs",
+      "sha256": "96c3249571f56f64377cb6c2a97dbd952a449ca8f2027e6ecf61e778f7c43938",
+      "bytes": 13730
+    },
+    {
+      "path": "server/GS/HeartbeatMaintenance/GsFoundation.HeartbeatMaintenance.csproj",
+      "sha256": "f48297e00663c46ef5f876170d33fec5bed8c46913ec0781b12337cead40f45f",
+      "bytes": 1159
+    },
+    {
+      "path": "server/GS/HeartbeatMaintenance/MaintenanceCommitPreparation.cs",
+      "sha256": "294e4a4af7c292e7ef74b22d0befd9d67f17bd2886be9cfed6f6c594437466d9",
+      "bytes": 4235
+    },
+    {
+      "path": "server/GS/HeartbeatMaintenance/MaintenanceContracts.cs",
+      "sha256": "9320671409b1d7bea51a58c53b61840aa61a19b0ff29c6a9923c59efa7fb1d27",
+      "bytes": 4517
+    },
+    {
+      "path": "server/GS/IdleContinuation/FiniteIdleContinuation.cs",
+      "sha256": "c46d9542f30d196977d4be8f022ced8f41a846e22d95bb1afdf3c9e08767584d",
+      "bytes": 5346
+    },
+    {
+      "path": "server/GS/IdleContinuation/IdleCommitPreparation.cs",
+      "sha256": "8373edcb01493154d494389f49c5c3e31228600f22f9bebc833c83dae0331931",
+      "bytes": 3445
+    },
+    {
+      "path": "server/GS/IdleContinuation/IdleContracts.cs",
+      "sha256": "7561db83b4bf03e1ef390d7f0a3d45ae690c0854875120dbd3f58a1d144e8403",
+      "bytes": 1832
+    },
+    {
+      "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187",
+      "bytes": 708
+    },
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+      "bytes": 7921
+    },
+    {
+      "path": "server/GS/Lifecycle/Entities.cs",
+      "sha256": "9ddf67ac72a67ebb98cef779348d41d2a0214d1d34e691fe0ad4891fae578d6a",
+      "bytes": 3955
+    },
+    {
+      "path": "server/GS/Lifecycle/GsFoundation.Lifecycle.csproj",
+      "sha256": "2208b18ca3b40c82766b9cad8542e4a7d6d043b86999a908d083c751991815d1",
+      "bytes": 907
+    },
+    {
+      "path": "server/GS/Lifecycle/Lifecycle.cs",
+      "sha256": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5",
+      "bytes": 10956
+    },
+    {
+      "path": "server/GS/Lifecycle/WorldLoop.cs",
+      "sha256": "291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653",
+      "bytes": 7960
+    },
+    {
+      "path": "server/GS/Maps/Recovered.GsMaps.csproj",
+      "sha256": "2d671c7f0bf7f199ec2d831d570c346084e47cbff674cc064bbdd96b7e7486dc",
+      "bytes": 960
+    },
+    {
+      "path": "server/GS/Maps/Recovered_MapInputs.cs",
+      "sha256": "7a363e94d27cc5b384e61749487f29b44240b36edceed2abb815466e69b580fc",
+      "bytes": 14419
+    },
+    {
+      "path": "server/GS/MobileRegionSampling/GsFoundation.MobileRegionSampling.csproj",
+      "sha256": "22c9f92f3dce632323c6f0134af4f29bea61b65f7f12fd5182af220888939784",
+      "bytes": 1107
+    },
+    {
+      "path": "server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs",
+      "sha256": "ff3e86e18526654b521ff443a79bacb83668c91542b9d1503ed38c1e3ffc0f9d",
+      "bytes": 12428
+    },
+    {
+      "path": "server/GS/MovementOccupancy/GsFoundation.MovementOccupancy.csproj",
+      "sha256": "5ca667f2cb44ab5823b3bf707d2ce2462e783a7d8216e99b6a1f759b9f35dc62",
+      "bytes": 714
+    },
+    {
+      "path": "server/GS/MovementOccupancy/Recovered_MovementOccupancy.cs",
+      "sha256": "ba342b4af5f0fade2962980a52e5f15340eec7fca172b5081bb37f9d597f8d88",
+      "bytes": 7208
+    },
+    {
+      "path": "server/GS/MovementProbe/GsFoundation.MovementProbe.csproj",
+      "sha256": "78d83829285d372663bd8f5e05fafc796633f0c2c02655f4df3779ef657bdfc8",
+      "bytes": 962
+    },
+    {
+      "path": "server/GS/MovementProbe/MovementProbeContracts.cs",
+      "sha256": "56e4151589d829e6eeffe198eba0a258e7f44ef3e4ae849700e591f6123699ac",
+      "bytes": 2341
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_DynamicBarrier.cs",
+      "sha256": "80c15dad5f4ce7a89a4ca167cee7783606bb4b35618d11f0940e687173f49856",
+      "bytes": 2192
+    },
+    {
+      "path": "server/GS/MovementProbe/Recovered_MovementProbe.cs",
+      "sha256": "da48963dda201d5fb4e03d374eb9af14f21b36c66ba9d915f608c5814d83c1b0",
+      "bytes": 5180
+    },
+    {
+      "path": "server/GS/NpcChild1240/GsFoundation.NpcChild1240.csproj",
+      "sha256": "e39df5ed837d4a9f7b8d0b0bc4661ce122d1c545613b3f7bba4c22014e3e53a4",
+      "bytes": 1058
+    },
+    {
+      "path": "server/GS/NpcChild1240/Recovered_NpcChild1240.cs",
+      "sha256": "a2b44ff767c11d14290f28c0c8cffcf971df65a0cf1ecce6b373a0a11545db38",
+      "bytes": 5466
+    },
+    {
+      "path": "server/GS/NpcChild1388/GsFoundation.NpcChild1388.csproj",
+      "sha256": "e700ec6178770e328006fc60d260bd70af5b7f6692f7076b40b5e20caf216484",
+      "bytes": 1042
+    },
+    {
+      "path": "server/GS/NpcChild1388/Recovered_NpcChild1388.cs",
+      "sha256": "cf2fb3304d654fab963d8d3d849e67c978dd0f05f65cc4b4a1e101b64135fce2",
+      "bytes": 3727
+    },
+    {
+      "path": "server/GS/NpcChild14d8/GsFoundation.NpcChild14d8.csproj",
+      "sha256": "3b1001c2864728e7d0010a8afbb0bedc272453b2cf5623f2122c27302dcbed71",
+      "bytes": 1058
+    },
+    {
+      "path": "server/GS/NpcChild14d8/Recovered_NpcChild14d8.cs",
+      "sha256": "4af6a36cd050289c02ce53b9af58ca5a54fb226750bc4b91114fc6e4b35ca6e0",
+      "bytes": 12441
+    },
+    {
+      "path": "server/GS/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj",
+      "sha256": "47b9c8d1780181be8676945bd67e592c576e0596743c9608c8112cd3d1a2b407",
+      "bytes": 875
+    },
+    {
+      "path": "server/GS/NpcConstructionPrerequisites/Recovered_NpcChild1058.cs",
+      "sha256": "cff2821b7d56f4197d0d0d94c4abad56c6aa7ce24ef80f30dd0ea68ef432bd1d",
+      "bytes": 3676
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj",
+      "sha256": "6b7f6253896c7fcb33c07bc1b138604bc37e26d3283c43bfb02b37e7c5762be0",
+      "bytes": 2066
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/New_CompactNpcFacts.cs",
+      "sha256": "cd0f8cc160f43f2a3cb3aebac7a8509ef3e0a0dcaaca6aacb0caac0227629115",
+      "bytes": 3341
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/New_FiniteHeartbeatWrites.cs",
+      "sha256": "fec3ad6f9098a7987b931626058f56e7646aee480bf89d4edf0ab088d51d26d4",
+      "bytes": 1979
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/New_HeldCurrentAuthority.cs",
+      "sha256": "3251a51e7d1636ea91ad7f01fcc5465db642a06a400227879f3cab1317eb82c4",
+      "bytes": 2806
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs",
+      "sha256": "ee78c41efea7b4376f93e1142c0cdb98a7fe48eae8166e52f6b9e7c4de2592bf",
+      "bytes": 20839
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs",
+      "sha256": "6636e95ba37c9915c513b73fcaa182c6d0914c83e7bc407681047c58eaf75c33",
+      "bytes": 6863
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIdentityStore.cs",
+      "sha256": "52db1586fb7b336d8b45098d61201e7e9553e3469ac24f04ca4045eb39bc7ff3",
+      "bytes": 1456
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIndexSetup.cs",
+      "sha256": "0f3f84e959d437d879dce46109f508e43a85f754588a2f8d1eada0b910292b17",
+      "bytes": 3557
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcInitializationPlan.g.cs",
+      "sha256": "a142cdb588083028da91205a54434214f551f8e3b70da30d8caebb18c80aaab4",
+      "bytes": 39489
+    },
+    {
+      "path": "server/GS/NpcLateChildren/GsFoundation.NpcLateChildren.csproj",
+      "sha256": "cb6ac2d8fe46e4b0eedcaa09b15dc1f699fb40d92b72a24fbfa18573f88b645a",
+      "bytes": 1064
+    },
+    {
+      "path": "server/GS/NpcLateChildren/Recovered_NpcChild1928.cs",
+      "sha256": "f27145095127d29b410e126c495a65c9988f33ae42a39702e66130ed593761fe",
+      "bytes": 3401
+    },
+    {
+      "path": "server/GS/RegionGrid/Recovered.GsRegionGrid.csproj",
+      "sha256": "8655190a8d83deb1f6b91e1c25fb237192f282cefa0fc03497addcaa2093dbdf",
+      "bytes": 920
+    },
+    {
+      "path": "server/GS/RegionGrid/Recovered_RegionGrid.cs",
+      "sha256": "296082e02369a5e62aded81323bb5f5053a6d6de665877cd953edc22d7ec8d5d",
+      "bytes": 10679
+    },
+    {
+      "path": "server/GS/WalkDispatch/AssemblyInfo.cs",
+      "sha256": "83ae1c815d884afe3892da40bbdad14c512a3c87d5c7d737a533ef682e4c8501",
+      "bytes": 95
+    },
+    {
+      "path": "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj",
+      "sha256": "33c0ba1157595f015fbb55e49344530ca7ed1588eac2c514148653923ce2421a",
+      "bytes": 1424
+    },
+    {
+      "path": "server/GS/WalkDispatch/ReachedCommandBoundary.cs",
+      "sha256": "95c4a8fb6ddb43b65360abd23d7809256b4ef64b9a62454c30464b80edab973a",
+      "bytes": 1593
+    },
+    {
+      "path": "server/GS/WalkDispatch/WalkDispatcher.cs",
+      "sha256": "ec9a447db84849ea38627bb49cc55289e8ba3103d8ed7dd3bab2176cffc46703",
+      "bytes": 16670
+    },
+    {
+      "path": "server/GS/WalkDispatch/WalkEstablishmentContracts.cs",
+      "sha256": "27609f7f44e2bc31d7a04e6683238a80c4d1cd1e124c59f09c2a791ee766b51a",
+      "bytes": 3156
+    },
+    {
+      "path": "server/GS/WalkDispatch/WalkState.cs",
+      "sha256": "3ce82e4ed7635025e5703f2a358f8003354076a9a0825188b64c488b754863e8",
+      "bytes": 6482
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteHeartbeatAuthority.cs",
+      "sha256": "8538b1f0cd801f837ec484ea10deb50ff2585a552f7e78db73cac88508fc4498",
+      "bytes": 9883
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteHeartbeatCommits.cs",
+      "sha256": "290ba9d88497bb2abb8c7025cb26a07291dda184d98c8d036e3e13be40e877bd",
+      "bytes": 4953
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteHeartbeatContracts.cs",
+      "sha256": "6c994eca65159e0b5e8bab5b097423dbd29b4d5287b6fdf29bd7ef680410fec4",
+      "bytes": 1924
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteHeartbeatOuterTail.cs",
+      "sha256": "5b43711a150031dac74da71e82a186a018bcdb2c83f8ce948b242da8be76b67c",
+      "bytes": 6224
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteHeldCommandPrefix.cs",
+      "sha256": "ea0f73d32545cbdb9e20fefe917a1bab7643de24a0b8347fd6fc65ab212a5750",
+      "bytes": 12523
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteWalkAuthority.cs",
+      "sha256": "d5ca20cb588a0fbde413e2e574cde0ff759bad2a20d849f0226a068d91ea6ea1",
+      "bytes": 10692
+    },
+    {
+      "path": "server/GS/WalkStep/FiniteWalkStep.cs",
+      "sha256": "5ffde905a0cd65714215682053cded9303103feb1fa20242c3ebe9fa75a39e55",
+      "bytes": 20768
+    },
+    {
+      "path": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "sha256": "f0d2bf9a6c8fe4969e40091b420b0f42e1fa1ae0ef4f14274fa990293f2a7c10",
+      "bytes": 1909
+    },
+    {
+      "path": "server/GS/WalkStep/HeldPrefixContracts.cs",
+      "sha256": "7055dcdc8018e277d3501692bcf7f72c9b8238b8eaa2fb287f70daf0b9c13a46",
+      "bytes": 1049
+    },
+    {
+      "path": "server/GS/WalkStep/HeldRootCurrentBridge.cs",
+      "sha256": "45553c4ca4e0621d04d887b1b5823bd334408c45969ce1d9052b5c75e3bb3ce2",
+      "bytes": 5296
+    },
+    {
+      "path": "server/GS/WalkStep/OwnedSnapshotTerrain.cs",
+      "sha256": "3c75805fd0fe0cbbe19792f4eff8c5a9aff95cab3edee37f21104abb7aaf96b7",
+      "bytes": 1227
+    },
+    {
+      "path": "server/GS/WalkStep/OwnedWalkEstablishmentResolver.cs",
+      "sha256": "a3648f8a88fced0b1aaf63cae7eff8d16b5e9abb64ac3ba685e0d8d56d3ad2d3",
+      "bytes": 5988
+    },
+    {
+      "path": "server/GS/WalkStep/OwnedWalkWorld.cs",
+      "sha256": "c2cea99ef66b01a0f3c58054553b8c7df8d4614024c788c330702983fa617727",
+      "bytes": 2390
+    },
+    {
+      "path": "server/GS/WalkStep/README.md",
+      "sha256": "1c6df18b1ded03e124bd5d60fb7795e651736d2a6fbe290a3f93b8de0156551c",
+      "bytes": 7238
+    },
+    {
+      "path": "server/GS/WalkStep/SourceDirectionMath.cs",
+      "sha256": "18353edd2195d1be3f65dd4ba441311a2cd7a9fd9fc88e113eabe0cf0e99c1f8",
+      "bytes": 2623
+    },
+    {
+      "path": "server/GS/WalkStep/WalkAuthorityContracts.cs",
+      "sha256": "be70ad55e6b9a5a4114bfc7efcf8405c23a99985439494fa215da8dc6566652a",
+      "bytes": 2404
+    },
+    {
+      "path": "server/GS/WalkStep/WalkStepContracts.cs",
+      "sha256": "cc1ebc0a2ee2502c7d985797dc9c049696a469f99fc4f940a905d67cc1189e68",
+      "bytes": 7566
+    },
+    {
+      "path": "server/GS/WalkStep/WalkStepEffects.cs",
+      "sha256": "562facdb8fad44299d1ea16fe941d4497603092b5ad9cd5e89d5d43ecea073a3",
+      "bytes": 19192
+    },
+    {
+      "path": "tests/GsCommandPrefix/GsCommandPrefix.Tests.csproj",
+      "sha256": "cd15a037f2a7e7e7aba585839328b40b655a67951ca1a5a72524d6c56af4b846",
+      "bytes": 1063
+    },
+    {
+      "path": "tests/GsCommandPrefix/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "tests/GsCommandPrefix/Program.cs",
+      "sha256": "fb4c276b11503e44e80960d9969056b3c73495dc972f9c804ad753e72d458ef8",
+      "bytes": 27613
+    },
+    {
+      "path": "tests/GsCommandPrefix/README.md",
+      "sha256": "50cd09c3bd415b8bed0800c98c355765148a88eab9e3c67ca409ed0064c331c0",
+      "bytes": 5019
+    },
+    {
+      "path": "tests/GsCommandPrefix/evidence/EVIDENCE.json",
+      "sha256": "d9f2c51966eb92abf232238965e8cb4d87d645128f3a643ea4f7f525d03c1447",
+      "bytes": 59524
+    },
+    {
+      "path": "tests/GsCommandPrefix/evidence-pins.json",
+      "sha256": "ee25a12406e9d918dd66492cf53b900be7760d1b37915282e17d2943d8539efe",
+      "bytes": 1093
+    },
+    {
+      "path": "tests/GsCommandPrefix/verify_evidence.py",
+      "sha256": "0f97b3575c2378bd80d7cdf5d59203e78f1aa53307f18225b0af0bd454757e18",
+      "bytes": 1068
+    },
+    {
+      "path": "tests/GsFiniteHeartbeat/GsFiniteHeartbeat.Tests.csproj",
+      "sha256": "57439725f950c5b63c6b6a218102c44d6fab6e17b1222e34761b84c95c90843f",
+      "bytes": 1067
+    },
+    {
+      "path": "tests/GsFiniteHeartbeat/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "tests/GsFiniteHeartbeat/Program.cs",
+      "sha256": "e3ef45785ad91594a85e8a657e7670b02844065088425c812f764b96c0ecaed4",
+      "bytes": 23337
+    },
+    {
+      "path": "tests/GsFiniteHeartbeat/README.md",
+      "sha256": "cb8f1e0057d8d1181c294550dd1a317e68b8de0aabb6a0ecab59c11d501febef",
+      "bytes": 3172
+    },
+    {
+      "path": "tests/GsHeartbeatMaintenance/GsHeartbeatMaintenance.Tests.csproj",
+      "sha256": "ddea64a1413740cf9ac6da29dc8ca4b9b7c63a22b7bdfed6c2ce9cd2923e0618",
+      "bytes": 756
+    },
+    {
+      "path": "tests/GsHeartbeatMaintenance/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "tests/GsHeartbeatMaintenance/Program.cs",
+      "sha256": "fcd56e0d7c5b7bd6ddb3ff04791e034f742473d1e6e929f16d11beb19df2d58d",
+      "bytes": 12197
+    },
+    {
+      "path": "tests/GsIdleContinuation/GsIdleContinuation.Tests.csproj",
+      "sha256": "41f79d897c5e40aa61416b0fe7821fa1f8515d94ecc976ed7995297c7dd9561f",
+      "bytes": 724
+    },
+    {
+      "path": "tests/GsIdleContinuation/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "tests/GsIdleContinuation/Program.cs",
+      "sha256": "bbcd876553d359e557a3b29166116839156aa9be4a45f7d8ce11a7f4a6bd8c0f",
+      "bytes": 6876
+    },
+    {
+      "path": "tests/GsWalkAuthority/GsWalkAuthority.Tests.csproj",
+      "sha256": "84ab683ef1008bd939b5fae95317f5cb73edc6e7114fefe3496bebd8154c3682",
+      "bytes": 1133
+    },
+    {
+      "path": "tests/GsWalkAuthority/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "tests/GsWalkAuthority/Program.cs",
+      "sha256": "de5bb53cb82f70460eae47acc76ff9ac85abb4de74ee33c524dcac5c712744c1",
+      "bytes": 39770
+    },
+    {
+      "path": "tests/GsWalkAuthority/README.md",
+      "sha256": "a79bb7f08c6f9f8e2b06a979c5aaf6d32245bf6c59045649d892dd5707628747",
+      "bytes": 2112
+    },
+    {
+      "path": "tests/GsWalkAuthority/evidence/WALK_DISPATCH_CONTRACT.md",
+      "sha256": "24089a6dd3f1de0ad604e4ec03ebbbf4ac6e050239a2ec4244f2e4bf60ae4497",
+      "bytes": 27140
+    },
+    {
+      "path": "tests/GsWalkAuthority/evidence/WALK_STEP_CONTRACT.md",
+      "sha256": "674c8884b8249aabc0ba80a274161ccd175b083ae3aced127d9758dc21388731",
+      "bytes": 21785
+    },
+    {
+      "path": "tests/GsWalkAuthority/fixtures.json",
+      "sha256": "db4915c41790c05530ac354fc1e60a45e2d5f0df72c3ed134d0937e946705a47",
+      "bytes": 1145
+    },
+    {
+      "path": "tests/GsWalkAuthority/verify_fixtures.py",
+      "sha256": "1574cca65f70b31fab319ecb8aa432dd9090ce98125f227140a1a832e30671f4",
+      "bytes": 1383
+    },
+    {
+      "path": "tests/GsWalkDispatch/GsWalkDispatch.csproj",
+      "sha256": "c06c8a37991072ca275026eca3b4826227baa39d57ff0a6d6687cb543d1b7b3d",
+      "bytes": 668
+    },
+    {
+      "path": "tests/GsWalkDispatch/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    {
+      "path": "tests/GsWalkDispatch/Program.cs",
+      "sha256": "2a30f57fb79b4ebf9f64662a6295bdf44494fcd42c827c28c80e46e4583fc74a",
+      "bytes": 10949
+    },
+    {
+      "path": "tests/GsWalkDispatch/README.md",
+      "sha256": "b39481b004a97739a9ae5c4ead923463bb85fd76b2c8be3f5029a9703419da09",
+      "bytes": 4387
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5aa094.asm",
+      "sha256": "97466e0bda8cb0e5ae12b36d458321391182ce56a44bdfd21d2d8e8fa6fd08b8",
+      "bytes": 47292
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5aaec6.asm",
+      "sha256": "52149ac42f7857b615e34b9237021c30064da98b11d87b46c8828b0bd0f149b6",
+      "bytes": 10058
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5ae43e.asm",
+      "sha256": "17851c3f38acbac6203a920365f06a459761d5c1d140a8ca25fa979bdf9e3053",
+      "bytes": 14597
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5ae9ee.asm",
+      "sha256": "bb5d029f17c7e6fb1f4cb69973d382caa2d0567216cdc7acd18528f7af6d3d44",
+      "bytes": 35012
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5af3cc.asm",
+      "sha256": "a154674c3b93bfb85f73f4561418360dedbbbb579945581054603504b66b8c6f",
+      "bytes": 25926
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5b6276.asm",
+      "sha256": "f92474bb52116b4416afda6d8c09baee1f36fff0443e31cd49a9a18ee3e67760",
+      "bytes": 4862
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5b63e0.asm",
+      "sha256": "6df6d2e7bcfe5e733af9b634f503e24fc4500430f8b27187cc24caa0e180781b",
+      "bytes": 21049
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5bbd96.asm",
+      "sha256": "b7592c7c922cd0a9e8c665b1343b50ff528f6fbf4e89f4781a5b0c6191bf688c",
+      "bytes": 9899
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5bc85e.asm",
+      "sha256": "8f44c4ab6649251492f28679008f003de88417c29f3b0e3769daca0354132dba",
+      "bytes": 9375
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5bcb1e.asm",
+      "sha256": "55c9a69b9cc917d53acb93b9762723f359aafa927581b12f362ead0fd5d7a8b0",
+      "bytes": 10076
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5e9ea4.asm",
+      "sha256": "ba6d5e2b6d1bc1611223fbcf1ee5089780b153fa558868b39183aed9361b904a",
+      "bytes": 28936
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/5ea5f0.asm",
+      "sha256": "d2ac15f5f95b8cb35f33fae04efc324b76c6a10556627857f5884ea610e629d1",
+      "bytes": 2170
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence/ranges.json",
+      "sha256": "322612d260e2ae592280f6791471eeafd5d9bb97b552c7afb15c385d71d14b57",
+      "bytes": 38113
+    },
+    {
+      "path": "tests/GsWalkDispatch/evidence-pins.json",
+      "sha256": "149071080bc2fbea86bbc851d1ae191c7fe7587a8acbd0b7827ad0f5ca708e4a",
+      "bytes": 1096
+    },
+    {
+      "path": "tests/GsWalkDispatch/verify_evidence.py",
+      "sha256": "ebd7319f563b5aaf063d3f4988cf4f17ba37718118218157d08424fe37943e8e",
+      "bytes": 3923
+    },
+    {
+      "path": "tests/GsWalkStep/GsWalkStep.Tests.csproj",
+      "sha256": "35bd1667b1925ab9e30e712173ccf292bd3893bfeff0362c950ed6bf67874808",
+      "bytes": 1123
+    },
+    {
+      "path": "tests/GsWalkStep/NuGet.Config",
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef",
+      "bytes": 113
+    },
+    {
+      "path": "tests/GsWalkStep/Program.cs",
+      "sha256": "63fdd3c1cc6b08a60e569cca13bd57fe7c3f76372d54233f464003e95cbbc870",
+      "bytes": 28909
+    },
+    {
+      "path": "tests/GsWalkStep/README.md",
+      "sha256": "b6a5d30b3ec11b30742596b4a3bb48442791f6c133cd1387db8ad6c31e64ec8f",
+      "bytes": 3892
+    },
+    {
+      "path": "tests/GsWalkStep/author_fixtures.py",
+      "sha256": "7010a940857da532871138d0ba9b9223ffacadb56d39e60dae16e9d2451b055a",
+      "bytes": 3898
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/DIRECTION_TABLES.json",
+      "sha256": "7caea2a96535f5379c90695c689a30b77ec5b303f81ae8d305150735f6c2b166",
+      "bytes": 1308
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/EVIDENCE.json",
+      "sha256": "bc150d11014f6849fe4c7c8fc504cf2dcf5549cf3eec11b830914a6341458893",
+      "bytes": 37043
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/WALK_STEP_CONTRACT.md",
+      "sha256": "674c8884b8249aabc0ba80a274161ccd175b083ae3aced127d9758dc21388731",
+      "bytes": 21785
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/4bb42e.asm",
+      "sha256": "f924f56591332d553fc52ccb12e3c77e34dc650996a7148c53fc61b49a92640f",
+      "bytes": 1201
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/4c16d0.asm",
+      "sha256": "6dcd9f480353b9407f4819eda838ed3b3259baaa26a8a2fd998133c0eb2df514",
+      "bytes": 1428
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/4d48bc.asm",
+      "sha256": "dd58c1157c060b09baf3dd5252b40f4dc3b90a7775881d64648613cbc08d6aff",
+      "bytes": 442
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/506118.asm",
+      "sha256": "503a0e46e3b7bce4e0a8e32311bc6f9f7a75cf8fbf770af93cf7001a1326ccf0",
+      "bytes": 2118
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/516d81.asm",
+      "sha256": "5329c1ae48b217bba01e12dd43d39732228af399707bb9d597d0d6c489afcaf5",
+      "bytes": 6375
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5bbd96.asm",
+      "sha256": "4657558d2cb298704f92f78704e9ee2f2958f04495501a164c1bca78ff323699",
+      "bytes": 9885
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5bcb1e.asm",
+      "sha256": "30e439ec1102dd9ea8c70fa034b5bc7a1712b7331b42bb3e089a58d0028511bd",
+      "bytes": 10062
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5d7854.asm",
+      "sha256": "39dd25c0e82e04f2c18e45bbedcf9f13f2c95d8ea16a3219fa0be17ecf16d1a3",
+      "bytes": 838
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5d787e.asm",
+      "sha256": "b6c5517cb8190a05e8e4846fc2d639be1706bcee37a6ebb3f4cc56510c54beda",
+      "bytes": 838
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5e9ea4.asm",
+      "sha256": "74bbad502afd428ff31ae93bf848f01b9029ab53745e0c961877ac7fae8b105f",
+      "bytes": 28922
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5ea5f0.asm",
+      "sha256": "912a66b791225e552f53afc688695d07db2e33373cec67d1fcef45502ad1302c",
+      "bytes": 2156
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5ea652.asm",
+      "sha256": "2ab8a4f62825419e5796f1ed71a04fe4c180f23ca3df3cf70fb73887ba3e4bbe",
+      "bytes": 2485
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5f08da.asm",
+      "sha256": "929e94c6ab54a9dcc74a11249e340ed426443387278fc77dbd905b3ea1d5cb11",
+      "bytes": 4940
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5ffd12.asm",
+      "sha256": "368c41edf51f674d93579d5bcc9852780029a7397dc883e17e3043c0fa5baed0",
+      "bytes": 2131
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/5ffd94.asm",
+      "sha256": "b32dea745650abbb11886584fd22361447a31f8a32070b0913ed6d613fd08d5a",
+      "bytes": 29115
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/6005ae.asm",
+      "sha256": "ab4e14933ca08a80b3ac6cdd11ab0796afdd5d0d7e22ff3d9d138161ab172796",
+      "bytes": 614
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/6cf6ca.asm",
+      "sha256": "418ee7c29c3efafb47d62a8911e5c28072e7e5bb69c34d1b765b3804cd2040b5",
+      "bytes": 1475
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/6cf854.asm",
+      "sha256": "66ee0db4cac68962def7970f09cb65820fb53554801da4e8112b8ce422a5505f",
+      "bytes": 5872
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/6d99d0.asm",
+      "sha256": "29fa5232ef082f58cd2b83a56ed7a4bf4ff86f0acb1c09b37f12dfe7b717891b",
+      "bytes": 3277
+    },
+    {
+      "path": "tests/GsWalkStep/evidence/asm/6da1f2.asm",
+      "sha256": "f5d4dd64043dc3e132f188c9d9fa9943d43305ddb0f418d6d11fd2621c3eaca6",
+      "bytes": 10360
+    },
+    {
+      "path": "tests/GsWalkStep/evidence-pins.json",
+      "sha256": "1e6b0788821c5b48d8c28b5bc1faf41fb826399fc6648238934973f5574e20d1",
+      "bytes": 2247
+    },
+    {
+      "path": "tests/GsWalkStep/fixtures.json",
+      "sha256": "b46e68db6be2607b15144ddc0f34a48cb2e3c8743b10e722bf3347ca9697093c",
+      "bytes": 8611
+    },
+    {
+      "path": "tests/GsWalkStep/verify_evidence.py",
+      "sha256": "fdb938d9b68cc7e2b9667d10a76c2cd774e6550249c259408edf8c88b0c1b93e",
+      "bytes": 4367
+    },
+    {
+      "path": "tests/GsWalkStep/verify_fixtures.py",
+      "sha256": "1d93b710389f8700b801a46503fb584400bc827751ac56b04f9d059a7aa34c5c",
+      "bytes": 4146
+    }
+  ]
+}

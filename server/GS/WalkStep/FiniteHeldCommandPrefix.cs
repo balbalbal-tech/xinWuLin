@@ -87,7 +87,8 @@ public sealed partial class FiniteWalkAuthority
     /// <summary>Entry5aa094 -> finite positive alive prefix -> one dispatch/action on the
     /// SAME Data. Stops after callback at5aaada; it never runs the maintenance tail,
     /// accepts gameplay, advances a clock, or deduplicates an upstream region sampler.</summary>
-    public HeldPrefixResult ContinueHeldPrefixAndApply(AcceptedCoreFrame frame)
+    public HeldPrefixResult ContinueHeldPrefixAndApply(AcceptedCoreFrame frame) => ContinueHeldPrefixCore(frame,false);
+    private HeldPrefixResult ContinueHeldPrefixCore(AcceptedCoreFrame frame,bool alreadyEntered)
     {
         ArgumentNullException.ThrowIfNull(frame);
         // NEW checked mapping. The accepted long host counter has no automatic native
@@ -97,7 +98,7 @@ public sealed partial class FiniteWalkAuthority
         uint sourceFrame=checked((uint)frame.Context.Frame);
         lock(state.Gate)
         {
-            Enter();
+            if(!alreadyEntered)Enter();
             var trace=new List<HeldPrefixObservation>(24);
             Recovered_HeldNpcHeartbeatResult? entry=null;
             HeldPrefixResult Finish(HeldPrefixDisposition kind,uint pc,string why,WalkFrameResult? command=null)
@@ -179,7 +180,7 @@ public sealed partial class FiniteWalkAuthority
             }
             catch(PrefixStop ex)
             { Mark(ex.PC,"Unsupported",ex.Offset,null);return Finish(HeldPrefixDisposition.UnsupportedPrefix,ex.PC,ex.Message); }
-            finally {busy=false;}
+            finally {if(!alreadyEntered)busy=false;}
         }
     }
     private sealed class PrefixStop(uint pc,string reason,int offset):Exception(reason)

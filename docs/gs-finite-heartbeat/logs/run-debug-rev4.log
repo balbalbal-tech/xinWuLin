@@ -1,0 +1,20 @@
+PASS SOURCE all real accepted frames 1..10800, idle182 and maintenance cadences
+FAIL SOURCE dispatch notification then one actual movement Apply then maintenance and outer c1
+System.Exception: finite result: Profile requires current flags1448 zero: expected SourceReturned, actual UnsupportedMaintenance
+   at Program.Eq[T](T e, T a, String label) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 18
+   at Program.Completed(FiniteHeartbeatResult r) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 110
+   at Program.Movement() in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 150
+   at Program.Case(String name, Action f) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 21
+PASS SOURCE repeat suppresses entire body while sampler still observes
+FAIL NEW exact pre-call revision/lifetime and current header checks
+System.Exception: stale evidence no stamp: expected 0, actual 1
+   at Program.Eq[T](T e, T a, String label) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 18
+   at Program.Ownership() in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 166
+   at Program.Case(String name, Action f) in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 21
+PASS SOURCE explicit R zero and wrapped divisor zero preserve earlier prefix/action
+PASS SOURCE unsupported idle/maintenance/outer stages retain committed predecessors
+PASS SOURCE legitimate player synchronization and six trigger values
+PASS SOURCE reachable slot11 logical saturation and same owner
+PASS SOURCE legacy API remains postcallback TailPending
+Unhandled exception. System.Exception: 2 integration groups failed
+   at Program.Main() in /tmp/jianxia-gs-finite-heartbeat-tests-20261014/neutral-validation-root/tests/GsFiniteHeartbeat/Program.cs:line 122

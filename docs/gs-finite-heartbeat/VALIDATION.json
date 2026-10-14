@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "source_manifest": "EFFECTIVE_INPUTS_FINAL.json",
+  "candidate_manifest_sha256": "4f469e8c4c31364faaae71a2a80162f128361750b2e9d41adaf0d60f855274cf",
+  "source_contracts": "SOURCE_CONTRACT_PINS.json",
+  "evaluated_bindings_directory": "bindings",
+  "dlls": "ACTUAL_OUTPUT_DLLS.json",
+  "real_full_frames": "Every existing Breathe accepted frame1..10800, never invented accepted result",
+  "results": [
+    {
+      "configuration": "Debug",
+      "suite": "GsFiniteHeartbeat",
+      "result": "PASS 9 finite-heartbeat cases / 264325 assertions; synthetic current imports, finite profile only, not native admission/live host integration",
+      "log": "logs/run-GsFiniteHeartbeat-Debug-final.log",
+      "log_sha256": "72a9885e0e2f434e9d134a1b7f0186c49a34e44dd583532a55ff0acf1e0fc8bb",
+      "build_log": "logs/build-GsFiniteHeartbeat-Debug-final.log",
+      "build_log_sha256": "6e3b7caa214bcf2e38fd64ee1ed8d51308f45b0ceaf287d3aac766fe9644ea74"
+    },
+    {
+      "configuration": "Debug",
+      "suite": "GsHeartbeatMaintenance",
+      "result": "PASS 528 maintenance source-derived assertions; synthetic profile only, no original GS execution/full heartbeat/live proof",
+      "log": "logs/run-GsHeartbeatMaintenance-Debug-final.log",
+      "log_sha256": "5bc881fe5b0c6dab44d3e729156654402f06ac9c73f71ead027fc6e8a4d9563d",
+      "build_log": "logs/build-GsHeartbeatMaintenance-Debug-final.log",
+      "build_log_sha256": "0bea872d77199974e63b74fbbae1d2b81407a4179d2862dde1b4d35ff564a275"
+    },
+    {
+      "configuration": "Debug",
+      "suite": "GsIdleContinuation",
+      "result": "PASS 553 idle source-derived assertions; synthetic finite adapter only, no original GS execution or full heartbeat proof",
+      "log": "logs/run-GsIdleContinuation-Debug-final.log",
+      "log_sha256": "90407941f9b53ed23d206605773704e414a5c1e3470773f8cd4b5a62d69c468f",
+      "build_log": "logs/build-GsIdleContinuation-Debug-final.log",
+      "build_log_sha256": "498c8ec9719529eddbdf6d9789b28ac9b28bbfbab94f79e7d9df87964b4ca677"
+    },
+    {
+      "configuration": "Debug",
+      "suite": "command-prefix",
+      "result": "PASS 23 command-prefix cases / 494 assertions; managed fixtures and static source evidence, never native GS execution or full heartbeat acceptance",
+      "log": "logs/run-command-prefix-Debug.log",
+      "log_sha256": "980bb375a34ae7053b5d19c1875e38ec112573623f5f9e51e227e1aa29aea5ad",
+      "build_log": "logs/build-command-prefix-Debug.log",
+      "build_log_sha256": "7df98d79a9775e3484bc429502c65dc2a809da3c5eb3ccf0cdd041c22b03cb00"
+    },
+    {
+      "configuration": "Debug",
+      "suite": "walk-authority",
+      "result": "PASS 27 authority cases / 510 assertions; actual existing Breathe and same-root/same-world Apply; synthetic observations, NO original GS execution, full native heartbeat or mobile admission claim",
+      "log": "logs/run-walk-authority-Debug.log",
+      "log_sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "build_log": "logs/build-walk-authority-Debug.log",
+      "build_log_sha256": "1ca70726a38d495ed6390fbae68f21c5065eb6640affe0ba22243185de775bf3"
+    },
+    {
+      "configuration": "Debug",
+      "suite": "walk-dispatch",
+      "result": "PASS 225 assertions; finite source-semantic synthetic state tests, no real walking or live GS proof",
+      "log": "logs/run-walk-dispatch-Debug.log",
+      "log_sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "build_log": "logs/build-walk-dispatch-Debug.log",
+      "build_log_sha256": "309a4c00f3cbbac9befe5e850e995d4df9a8a7f194e33d1321cb7312d68fdbdc"
+    },
+    {
+      "configuration": "Debug",
+      "suite": "walk-step",
+      "result": "PASS 7278 checks / 75 finite plans; independent literal/static oracle; actual dispatcher checkpoint + pure step planner; NO applied walking/live integration or original GS execution",
+      "log": "logs/run-walk-step-Debug.log",
+      "log_sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "build_log": "logs/build-walk-step-Debug.log",
+      "build_log_sha256": "0291d0d03b6d8414abfe12f16c1f2f6df2f9597e26b9484a1733bb22e94760a4"
+    },
+    {
+      "configuration": "Release",
+      "suite": "GsFiniteHeartbeat",
+      "result": "PASS 9 finite-heartbeat cases / 264325 assertions; synthetic current imports, finite profile only, not native admission/live host integration",
+      "log": "logs/run-GsFiniteHeartbeat-Release-final.log",
+      "log_sha256": "72a9885e0e2f434e9d134a1b7f0186c49a34e44dd583532a55ff0acf1e0fc8bb",
+      "build_log": "logs/build-GsFiniteHeartbeat-Release-final.log",
+      "build_log_sha256": "327e0b3df71c7a3628f2d9fae749584d13444ec2b3759b0758a643897ce3bffd"
+    },
+    {
+      "configuration": "Release",
+      "suite": "GsHeartbeatMaintenance",
+      "result": "PASS 528 maintenance source-derived assertions; synthetic profile only, no original GS execution/full heartbeat/live proof",
+      "log": "logs/run-GsHeartbeatMaintenance-Release-final.log",
+      "log_sha256": "5bc881fe5b0c6dab44d3e729156654402f06ac9c73f71ead027fc6e8a4d9563d",
+      "build_log": "logs/build-GsHeartbeatMaintenance-Release-final.log",
+      "build_log_sha256": "d1fc5c14db3a6eb419efa909b52a72c4993101d8b3c5550a3bd0bd9bad2205ea"
+    },
+    {
+      "configuration": "Release",
+      "suite": "GsIdleContinuation",
+      "result": "PASS 553 idle source-derived assertions; synthetic finite adapter only, no original GS execution or full heartbeat proof",
+      "log": "logs/run-GsIdleContinuation-Release-final.log",
+      "log_sha256": "90407941f9b53ed23d206605773704e414a5c1e3470773f8cd4b5a62d69c468f",
+      "build_log": "logs/build-GsIdleContinuation-Release-final.log",
+      "build_log_sha256": "2b8ed7634f6bf69fd397a65bdceb2e7d7104da685bb4edc670599d19c875d683"
+    },
+    {
+      "configuration": "Release",
+      "suite": "command-prefix",
+      "result": "PASS 23 command-prefix cases / 494 assertions; managed fixtures and static source evidence, never native GS execution or full heartbeat acceptance",
+      "log": "logs/run-command-prefix-Release.log",
+      "log_sha256": "980bb375a34ae7053b5d19c1875e38ec112573623f5f9e51e227e1aa29aea5ad",
+      "build_log": "logs/build-command-prefix-Release.log",
+      "build_log_sha256": "fb70a2fba31c01002fa865d1de1a594d0f127420adc3a684d1aa5ac924468b6a"
+    },
+    {
+      "configuration": "Release",
+      "suite": "walk-authority",
+      "result": "PASS 27 authority cases / 510 assertions; actual existing Breathe and same-root/same-world Apply; synthetic observations, NO original GS execution, full native heartbeat or mobile admission claim",
+      "log": "logs/run-walk-authority-Release.log",
+      "log_sha256": "0d3bf9f3f5150d26bdd7d53c8c48a1004dab9420e4e308a9a99a58393e856b0c",
+      "build_log": "logs/build-walk-authority-Release.log",
+      "build_log_sha256": "aae61a0518b3e35f031822433769221f1fc003af62f0b231312791c2ef39b71a"
+    },
+    {
+      "configuration": "Release",
+      "suite": "walk-dispatch",
+      "result": "PASS 225 assertions; finite source-semantic synthetic state tests, no real walking or live GS proof",
+      "log": "logs/run-walk-dispatch-Release.log",
+      "log_sha256": "83bcfdb5f9a50c1f1f393e5778f704db1a6db5d6acdc7136462278e13fb038dd",
+      "build_log": "logs/build-walk-dispatch-Release.log",
+      "build_log_sha256": "42d52a2490675db416873b77cbb6c2908751a420dec326250ac793f66bd62e21"
+    },
+    {
+      "configuration": "Release",
+      "suite": "walk-step",
+      "result": "PASS 7278 checks / 75 finite plans; independent literal/static oracle; actual dispatcher checkpoint + pure step planner; NO applied walking/live integration or original GS execution",
+      "log": "logs/run-walk-step-Release.log",
+      "log_sha256": "fba30e8aae9e2b0eb5c91a689fb45510fc13930c0b706f525b0b2999a2f5f2eb",
+      "build_log": "logs/build-walk-step-Release.log",
+      "build_log_sha256": "078cbc811c683b77d715aa830d2deedf6a1a15e9fb9f6547086eef23759915d0"
+    }
+  ],
+  "clean_build": true,
+  "prior_failures_preserved": true,
+  "limitations": [
+    "Synthetic explicit current observations; no native gameplay admission",
+    "Finite supported profile, not live-host/client/network/persistence integration",
+    "Source writer logical-invocation granularity, not temporary internal raw stores",
+    "Pure suites use actual direct source; full suite separately compiles actual project closure"
+  ],
+  "not_run": [
+    "Original GS execution, loading or emulation",
+    "Native player admission",
+    "Live mobile client/network integration",
+    "Git publication",
+    "Library upload"
+  ],
+  "sdk_gate": "released after build-server shutdown; zero remaining SDK processes verified",
+  "sdk_process_evidence": "logs/remaining-sdk-processes.log",
+  "evaluated_compile_bindings": "EVALUATED_COMPILE_BINDINGS.json",
+  "unchanged_baseline_test_files": 66
+}

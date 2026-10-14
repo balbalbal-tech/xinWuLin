@@ -1,0 +1,525 @@
+{
+  "mode": "static source contracts only; original GS never executed loaded or emulated",
+  "files": [
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/COMMAND_BOUNDARY_CONTRACT.md",
+      "sha256": "f786b8721020e8148cb266aa2138d01cedcf9cf1ab222ce0216b98ca258744d8",
+      "bytes": 15144
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/EVIDENCE.json",
+      "sha256": "d9f2c51966eb92abf232238965e8cb4d87d645128f3a643ea4f7f525d03c1447",
+      "bytes": 59524
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/ai-timer.asm",
+      "sha256": "7b170e0bac5575b7dfb2a461b7db98f6b7d502cb5fd5872c797ce3d7c4347082",
+      "bytes": 2793
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/attribute-maintenance.asm",
+      "sha256": "f2416c488a96f1c33e6c65d7de7befcf154e98c62e2dd5d2822ff519c06b0c35",
+      "bytes": 33527
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/attributes.asm",
+      "sha256": "ea192d9d17385205e2a862194c41d27e1afc49a21be21ee8674256efde79a94e",
+      "bytes": 766
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/flags138.asm",
+      "sha256": "bc7049ebed7d950b96b17decf24b9338ca376f32879decb763d1b87efdfcfcf8",
+      "bytes": 685
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/global-frame.asm",
+      "sha256": "13f90ab0324a1ba312448a19f8afc6499cd6f16c73ac7707bb74945baad293cc",
+      "bytes": 534
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/heartbeat.asm",
+      "sha256": "44e10b2331700c5a5cff40d56e9af0b23227e59da4d66d281e33db76732d0766",
+      "bytes": 47382
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/idle-action.asm",
+      "sha256": "4c1f46f3bf68b6bfb01c6ade1c4bcf5441994c8f95e3aaea8945e8d4d7ed7f7f",
+      "bytes": 9411
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/maintenance-full.asm",
+      "sha256": "3705beb5faa5ace5a160f148992511d0f2c596227894e537c4471a81e1d6ba89",
+      "bytes": 217124
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/maintenance-prefix.asm",
+      "sha256": "b899e53518fb2af1510c4da61b0728d8f1804966357fcacbd9bb63ea7db33dbd",
+      "bytes": 987
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/player-skill-tail.asm",
+      "sha256": "94f86edc6ba02a1261c7ae221319bc2546db9dc7622bec5c2bb8a402f348136f",
+      "bytes": 6567
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/pool-lookup.asm",
+      "sha256": "9fe4ea2692ff4294a3b82e8683ff6e4b3e83b968875b5080db0a7a7e28c46388",
+      "bytes": 1305
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/regen-cadence.asm",
+      "sha256": "53f860584492abe45ad6eca4fb1d1670492d6d2c86ed3d78275ea97ab786df68",
+      "bytes": 1129
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/region-caller.asm",
+      "sha256": "9ffe36091e86a2aa2f38a646a54adfff524ed9b5b5873de287c5a8925784d590",
+      "bytes": 11950
+    },
+    {
+      "path": "/tmp/jianxia-gs-command-boundary-contract-20261014/asm/tail-trigger.asm",
+      "sha256": "56065aa0741e7b62e4016e061194ca41ccb972f62c728a1b47a4ea148d38e3b6",
+      "bytes": 3111
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/EVIDENCE.json",
+      "sha256": "56e2f440c93603a03b881268eab29233ec1eda0f5f2499fe3dcbebf5f7ab0c70",
+      "bytes": 10336
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/IDLE_CONTINUATION_CONTRACT.md",
+      "sha256": "5e5aba9268b1192d9b6d251b963e3a2743f83b11ba9bb7adbd99330cd5ef5eca",
+      "bytes": 13346
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/asm/attribute_get.asm",
+      "sha256": "7d35b86eb259fc8cfa3f5e92a54542248ac02f46df23e53ca2a4dda2a9e847d9",
+      "bytes": 651
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/asm/attribute_write.asm",
+      "sha256": "d80ca7c1e636a45926a1fa580247003eead79aedcdf4d450fd832913298b1cad",
+      "bytes": 22050
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/asm/decay_helper.asm",
+      "sha256": "0a37527f3d352490fd2f82ba8a7b30acb2fec4d7bb6d655da13cb3d547865d3f",
+      "bytes": 6606
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/asm/heartbeat_percent_distinct.asm",
+      "sha256": "d965f542e062e805a5dbe771ab5e08bf7c9312cfa9348ccb565b56e540ae1655",
+      "bytes": 2849
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/asm/idle_callback.asm",
+      "sha256": "b360ac61307e4970c263b03bb0211878d05aa7bd750a035999814cc045bfd3b5",
+      "bytes": 9213
+    },
+    {
+      "path": "/tmp/jianxia-gs-idle-continuation-contract-20261014/asm/recompute_boundary.asm",
+      "sha256": "c53fc87f0a943a00c9d58a5b1a4a6dd5f0fadb749b8ba3f1a1005549791ab558",
+      "bytes": 1479
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/EVIDENCE.json",
+      "sha256": "c3dce6673aa547b79265e36cb94c03f4b1cb38ad99180f9ee822467220d18439",
+      "bytes": 51885
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/MAINTENANCE_GATES_CONTRACT.md",
+      "sha256": "8473b340149e1b0a5f44f16090e5caa06209e2c7e733de0ab1d879e3ad92f716",
+      "bytes": 15337
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/5cdd8a.asm",
+      "sha256": "707356351ae43206e2db2842cf0042a0d43c81aa2a566a126e468ad6ce5d988d",
+      "bytes": 9925
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/5d7ccc.asm",
+      "sha256": "649f5583feb6b8be30bdda767a523b4a5a981bf41eb37c959f0af7cede9f28e7",
+      "bytes": 597
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/5d7f3c.asm",
+      "sha256": "baeb3e74013b0c06ef6f8a27b2e942b60d7df11ba22722bccaea2c4c3d88f52e",
+      "bytes": 694
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/5d8074.asm",
+      "sha256": "7d3eac47c87a32460c3ecf0ba20b0157e0d768c7c647d6c91f5d7e9b53a0f6e3",
+      "bytes": 1474
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/5e1db8.asm",
+      "sha256": "2c6a9cc8a4a4f171c10e025d6175ddbec275701b3696ea28685b12adc1684a9b",
+      "bytes": 9428
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/5ffb94.asm",
+      "sha256": "ac88bdf8acfde64cf4293187b7bca90fdfdf3cc8de6332267f50c357c9b312c2",
+      "bytes": 1283
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/60abe0.asm",
+      "sha256": "5be2f72163be734d8d704e5d30cad43019edf6a4f2acc023c2d2c994b3740bec",
+      "bytes": 22194
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/attributes-reset.asm",
+      "sha256": "1af0ac742dc8216bbd3dc92237dd0a9cd26cf8fc4ae61897d51d77f3dee9fe6c",
+      "bytes": 559
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/child1240-scan.asm",
+      "sha256": "c9239984bab78219bf7f873479f36387719b22ea55da31e08e9e1e611225a70a",
+      "bytes": 6108
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/decay3-4.asm",
+      "sha256": "b7da6302fda9eb3fe344eb3ce5e339697252010115948c6ebedc73255b160149",
+      "bytes": 6673
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/flags1448.asm",
+      "sha256": "0b755ef8c7a380de0ff1f6f0dd8930c2ef8b0ae55db437e88aaba75d635e28d7",
+      "bytes": 821
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/global-rate-default.asm",
+      "sha256": "6bd9be2adf127c913fcbd6f9d652c36e99a9f22715d302dc53b6eea53ea89e7d",
+      "bytes": 824
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/global-rate-script.asm",
+      "sha256": "8dbdde4200dd82c043b91bf43efa3d964db1991248739ed3e1cab3a61661f174",
+      "bytes": 1487
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/global-rate-setter.asm",
+      "sha256": "c66757dab8a33ed8e2b1141b580b7d594901b87d8c22b422bfbcb85cebdd0ae7",
+      "bytes": 2774
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/global-rate-shell.asm",
+      "sha256": "8d0a219d40e572aa02fbd80988acdc77ba0990e2949785efff5c614880fab881",
+      "bytes": 820
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/iterator-copy-read.asm",
+      "sha256": "9ca3dd48ff588044bd102c5ecf34d8bfc6cd7798a0b590e8e45017f6228bc223",
+      "bytes": 983
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/iterator-equality.asm",
+      "sha256": "89eac19e74b6364c3238154579ae1d12039352367a9e3ae5829cfc2e3df8b089",
+      "bytes": 1152
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/maintenance.asm",
+      "sha256": "3705beb5faa5ace5a160f148992511d0f2c596227894e537c4471a81e1d6ba89",
+      "bytes": 217124
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/owner.asm",
+      "sha256": "ac88bdf8acfde64cf4293187b7bca90fdfdf3cc8de6332267f50c357c9b312c2",
+      "bytes": 1283
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/pair-vector-size.asm",
+      "sha256": "ede798a448a4f626fee5f30096820b6151ddcfd00d62068a1de47139bbb96f62",
+      "bytes": 903
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/player5fd0-init.asm",
+      "sha256": "455cd89e9b2f457aa9630e4e7299bcc9c4a44a65508133679d7f93b540b2a14c",
+      "bytes": 3400
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/player6008-getter.asm",
+      "sha256": "c307c11739331123d06f5bb58be741d4aa23d4546c4870e89278369fe03e314d",
+      "bytes": 547
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/player6010-getter.asm",
+      "sha256": "94944866091e3aa1c92ca7ba1221d7f429473a20bd70d9b7836362eb13b0fafa",
+      "bytes": 547
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/ring-empty.asm",
+      "sha256": "baeb3e74013b0c06ef6f8a27b2e942b60d7df11ba22722bccaea2c4c3d88f52e",
+      "bytes": 694
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/root18d4-init.asm",
+      "sha256": "dbe5dcca2b29f3c9a448dbee71aa52e9943a40267ee2c5c89b6f79085ba2fa2e",
+      "bytes": 307
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/scalar-writer.asm",
+      "sha256": "56ad5f670c78db07ed9672b7a41cc5d4ab1a171d6101e889d31ef4cf79a69f83",
+      "bytes": 23414
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/template14d0.asm",
+      "sha256": "7c4853c09db3912c6ab3d4d2ff79a5ad062b8f2b8ea0890cc6a8e7fff1d5dc2b",
+      "bytes": 415
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/vector-empty.asm",
+      "sha256": "dcbba2b3ec07a602b3d81faa1f6c09571095135367ec1af049a7030c9bcda04b",
+      "bytes": 1159
+    },
+    {
+      "path": "/tmp/jianxia-gs-maintenance-gates-20261014/asm/vector-iterators.asm",
+      "sha256": "0301d5651b0a3195176848174d217c550f1422403041e0055ced9159dd44d6e7",
+      "bytes": 1743
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/EFFECT_MAINTENANCE_CONTRACT.md",
+      "sha256": "ba2ee5fb4c3a2eece4e0f2d199e77df41282c69b74e5c1e1d23d40ac24e29d33",
+      "bytes": 9629
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/EVIDENCE.json",
+      "sha256": "c1a86021f642541821c16a23820e143042d8d21bf3fc3f825056ab74c8b6ac44",
+      "bytes": 27962
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/attribute-constructor.asm",
+      "sha256": "46d3fee8041b126b5161e89e554f86d233584782ce5074044c0a5b0008be98e2",
+      "bytes": 6414
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/attribute-maintenance.asm",
+      "sha256": "f2416c488a96f1c33e6c65d7de7befcf154e98c62e2dd5d2822ff519c06b0c35",
+      "bytes": 33527
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/constructor-search.asm",
+      "sha256": "a9d874f4b01727350e6dcba9e9cb0cffaf8769b2af049e6c37d20f1215b4fabb",
+      "bytes": 106758
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/effect-producer-search.asm",
+      "sha256": "16b8bde2fa674a7b1c32d8137b97a50b04838ad359f90c96e2f222a41f680563",
+      "bytes": 104109
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/effect-producers.asm",
+      "sha256": "bbddfa568a5962202289f7248bee3ce83174b97195312ffd060d4b9fea5a3b51",
+      "bytes": 83450
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/list-constructor.asm",
+      "sha256": "323b369c31fe8db9e4a31d6284410122a5cd7b7aae3f19045b9db35382d464c1",
+      "bytes": 1995
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/list-first.asm",
+      "sha256": "30aef8109ee04d8d1358cc184691f6a4c1d8cef6e189a6e2bd31f202b202ef89",
+      "bytes": 588
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/list-next.asm",
+      "sha256": "a0a1f05cce8e5837e81d3b323f6d78f0bf99756658b273e72e77b77002795a12",
+      "bytes": 1104
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/locals-tail-helpers.asm",
+      "sha256": "cd7ba1eec751a11b1d30858b14b735cf743c311a8c0d6e85efe9d3ed4ebf6280",
+      "bytes": 9024
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/root-attribute-constructor-call.asm",
+      "sha256": "42dc80a54ea3dba483a25e34ca18e8fce0c231797a1eb5259eca551d5a73c2e4",
+      "bytes": 363
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-allocator-leaf.asm",
+      "sha256": "69b6bcb7de5e3b2c5ee323d130f18333065b7b244d93364608b105065d5de27c",
+      "bytes": 384
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-begin-end.asm",
+      "sha256": "a8b8e2e504596ac14b5403d24a33e090002de1d5cf0a5940ab478f9283e917a4",
+      "bytes": 1558
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-ctor-base.asm",
+      "sha256": "5262a295041ce9149346fc1ebef19c4abd6dda820113f3ba9bef3bc1366615c2",
+      "bytes": 588
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-ctor-wrapper.asm",
+      "sha256": "f988071c07352877167f868f9bf7aef4b83d0e1f927300698b5e81eb73e6206a",
+      "bytes": 588
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-ctor.asm",
+      "sha256": "fbc5af9e7ecfb7c48ff872aea984de4c8d5a6d00c89c54f05494474e77646d76",
+      "bytes": 2146
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-header-init.asm",
+      "sha256": "6424e1fbad1a5faaac68b2bcae57ea86e95c73ac427f101a301155f659ad3486",
+      "bytes": 1604
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-iterator-ctor.asm",
+      "sha256": "5c4e098b83d3ad4af57628f6ec5ce21cdf4ab62601b7bb5c920b4c3b3fd9d7c6",
+      "bytes": 634
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/tree-value-reset.asm",
+      "sha256": "90f56fb2f9a4c51c0240173ec246692eee2863ab8260465a634a0fe3c8dba9a0",
+      "bytes": 632
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/vector-allocator-leaf.asm",
+      "sha256": "9060cae6e624692c4bf307ddbe137c474d9fb4feff96eb85bac9d1551a82fc02",
+      "bytes": 384
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/vector-allocator.asm",
+      "sha256": "f10eb640359b08b2b7641b44b4101b40f0625642155343bae1c38c3dcef54e0c",
+      "bytes": 1667
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/vector-base.asm",
+      "sha256": "218be108208a7116db3b5b12018e9772f838b9299404548b18e127a710465b1d",
+      "bytes": 4152
+    },
+    {
+      "path": "/tmp/jianxia-gs-effect-maintenance-contract-20261014/asm/vector-init-cleanup.asm",
+      "sha256": "ec753378138366fce112e91d1529eecf16f41b2117a93d4ecf4c08520bb0a7fc",
+      "bytes": 2908
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/EVIDENCE.json",
+      "sha256": "1726e86be7ca2f3cc57c3cfbb269056209ed7cb373ec0fc382c2b21468778847",
+      "bytes": 13288
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/HEARTBEAT_TAIL_CONTRACT.md",
+      "sha256": "9090f470dfcce5097e7a36a8aae28843b14db54700163e4798766a199c697fbb",
+      "bytes": 10431
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/1920-init.asm",
+      "sha256": "1090e392af9959efa4336f04e79e51626c3e6c3715c71d39ef76e8711e63064f",
+      "bytes": 307
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/actual-player-region.asm",
+      "sha256": "be6531683a2a06ee20e33b3e16c0512dbaae540b882385db9c2ecafca6e68cfb",
+      "bytes": 2797
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/attributes.asm",
+      "sha256": "ea192d9d17385205e2a862194c41d27e1afc49a21be21ee8674256efde79a94e",
+      "bytes": 766
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/bind-owner-caller.asm",
+      "sha256": "361fa198544881b60c0768557ce5a554531abcd4a5b3ce37a7eae3b42539f6ec",
+      "bytes": 478
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/bind-owner.asm",
+      "sha256": "ca3fad3aaae66063ee1d53771ecf58ccc7a0dbd3dd6e4686d3b6e28714f4fb2d",
+      "bytes": 4348
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/c1-writer-prefix.asm",
+      "sha256": "3739db75523c86861c8dde3c6a94028903c26ec88867a2f28ff56c65bbad8fe2",
+      "bytes": 6542
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/flags-init.asm",
+      "sha256": "9e044cbe3ebb93a0ae2b74fe1e27cbce02024a91e95ecaa617db958d3df89802",
+      "bytes": 307
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/index-setup.asm",
+      "sha256": "cf90eab1fb8ff9d8e9df54ad77a6f43b6beaed17e74a683141ae5ec36007ce3a",
+      "bytes": 1418
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/npc-flags.asm",
+      "sha256": "ad141cd509a4c38b5cbdf3c1006b2ac5d90009cbc5ced7ab642d940b395553cf",
+      "bytes": 952
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/npc-pool.asm",
+      "sha256": "9fe4ea2692ff4294a3b82e8683ff6e4b3e83b968875b5080db0a7a7e28c46388",
+      "bytes": 1305
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/outer-tail.asm",
+      "sha256": "c9cb9f881c1bb71f41fadb6de7edaf9b827bb566e6752d4e1c6e5ee4e2e4f3ce",
+      "bytes": 13925
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/player-active-getter.asm",
+      "sha256": "22dab6b819ddfa2f0a649b8522a834b90860ff7a86673ead55f0313dc6597c0f",
+      "bytes": 510
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/player-flags.asm",
+      "sha256": "86573d7416da5c40872b83b63d0534b8203652f71bf8ade41c3533a6b7743d0d",
+      "bytes": 822
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/player-pool.asm",
+      "sha256": "c5b4557de50af418eacb5a396cbcf4a2278fc75c7047b6b530841e8cd4fbfc65",
+      "bytes": 1269
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/player-state-set-get.asm",
+      "sha256": "c840039d0508a33773c130de9a95a5cdcb3d6e5047a87f59e49970922a4cdf6b",
+      "bytes": 5281
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/region-cell.asm",
+      "sha256": "511bd4ffcebc9467d66c02369ec09fdab7e99cfb772d9d72878095730002067e",
+      "bytes": 1543
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/region-trap-init.asm",
+      "sha256": "39d39bc97b0a5f8f6a034f94d91f9f8efc023f632dc2ed8bc12a24a5e13ec86e",
+      "bytes": 532
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/root-flags.asm",
+      "sha256": "0b755ef8c7a380de0ff1f6f0dd8930c2ef8b0ae55db437e88aaba75d635e28d7",
+      "bytes": 821
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/skill-count-init.asm",
+      "sha256": "b5df87eeca1d8eb4a876a9b5fdd871387e38bd3f4374dd3ad63e6a0eace404c3",
+      "bytes": 306
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/skill-tail.asm",
+      "sha256": "3de66ddd55a578be15ae85e838216b768fe696663556d18f54c56dfbc2d2d1e7",
+      "bytes": 6531
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/state-send.asm",
+      "sha256": "f1f047d8360981c16b4bc355180a3853775fd2d32e0678352ecb691fe242e185",
+      "bytes": 1654
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/trigger.asm",
+      "sha256": "56065aa0741e7b62e4016e061194ca41ccb972f62c728a1b47a4ea148d38e3b6",
+      "bytes": 3111
+    },
+    {
+      "path": "/tmp/jianxia-gs-heartbeat-tail-contract-20261014/asm/writer-return.asm",
+      "sha256": "67bb87b3f33b5b04fe937647317f3533536156e1a2326fcf08736b40790c42e5",
+      "bytes": 365
+    }
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "baseCommit": "34d3bdb3a106c2976e772a85396a4d535b68aa32",
+  "mode": "repo-relative lookup; raw upstream evidence hashes unchanged",
+  "files": [
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "COMMAND_BOUNDARY_CONTRACT.md",
+      "repositoryPath": "docs/gs-command-prefix/COMMAND_BOUNDARY_CONTRACT.md",
+      "bytes": 15144,
+      "sha256": "f786b8721020e8148cb266aa2138d01cedcf9cf1ab222ce0216b98ca258744d8",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "EVIDENCE.json",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/EVIDENCE.json",
+      "bytes": 59524,
+      "sha256": "d9f2c51966eb92abf232238965e8cb4d87d645128f3a643ea4f7f525d03c1447",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/ai-timer.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/ai-timer.asm",
+      "bytes": 2793,
+      "sha256": "7b170e0bac5575b7dfb2a461b7db98f6b7d502cb5fd5872c797ce3d7c4347082",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/attribute-maintenance.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/attribute-maintenance.asm",
+      "bytes": 33527,
+      "sha256": "f2416c488a96f1c33e6c65d7de7befcf154e98c62e2dd5d2822ff519c06b0c35",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/attributes.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/attributes.asm",
+      "bytes": 766,
+      "sha256": "ea192d9d17385205e2a862194c41d27e1afc49a21be21ee8674256efde79a94e",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/flags138.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/flags138.asm",
+      "bytes": 685,
+      "sha256": "bc7049ebed7d950b96b17decf24b9338ca376f32879decb763d1b87efdfcfcf8",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/global-frame.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/global-frame.asm",
+      "bytes": 534,
+      "sha256": "13f90ab0324a1ba312448a19f8afc6499cd6f16c73ac7707bb74945baad293cc",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/heartbeat.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/heartbeat.asm",
+      "bytes": 47382,
+      "sha256": "44e10b2331700c5a5cff40d56e9af0b23227e59da4d66d281e33db76732d0766",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/idle-action.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/idle-action.asm",
+      "bytes": 9411,
+      "sha256": "4c1f46f3bf68b6bfb01c6ade1c4bcf5441994c8f95e3aaea8945e8d4d7ed7f7f",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/maintenance-full.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/maintenance-full.asm",
+      "bytes": 217124,
+      "sha256": "3705beb5faa5ace5a160f148992511d0f2c596227894e537c4471a81e1d6ba89",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/maintenance-prefix.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/maintenance-prefix.asm",
+      "bytes": 987,
+      "sha256": "b899e53518fb2af1510c4da61b0728d8f1804966357fcacbd9bb63ea7db33dbd",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/player-skill-tail.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/player-skill-tail.asm",
+      "bytes": 6567,
+      "sha256": "94f86edc6ba02a1261c7ae221319bc2546db9dc7622bec5c2bb8a402f348136f",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/pool-lookup.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/pool-lookup.asm",
+      "bytes": 1305,
+      "sha256": "9fe4ea2692ff4294a3b82e8683ff6e4b3e83b968875b5080db0a7a7e28c46388",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/regen-cadence.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/regen-cadence.asm",
+      "bytes": 1129,
+      "sha256": "53f860584492abe45ad6eca4fb1d1670492d6d2c86ed3d78275ea97ab786df68",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/region-caller.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/region-caller.asm",
+      "bytes": 11950,
+      "sha256": "9ffe36091e86a2aa2f38a646a54adfff524ed9b5b5873de287c5a8925784d590",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-command-boundary-contract-20261014",
+      "sourceRelativePath": "asm/tail-trigger.asm",
+      "repositoryPath": "tests/GsCommandPrefix/evidence/asm/tail-trigger.asm",
+      "bytes": 3111,
+      "sha256": "56065aa0741e7b62e4016e061194ca41ccb972f62c728a1b47a4ea148d38e3b6",
+      "resolution": "existing-fixed-main"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "EVIDENCE.json",
+      "repositoryPath": "docs/gs-idle-continuation/EVIDENCE.json",
+      "bytes": 10336,
+      "sha256": "56e2f440c93603a03b881268eab29233ec1eda0f5f2499fe3dcbebf5f7ab0c70",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "IDLE_CONTINUATION_CONTRACT.md",
+      "repositoryPath": "docs/gs-idle-continuation/IDLE_CONTINUATION_CONTRACT.md",
+      "bytes": 13346,
+      "sha256": "5e5aba9268b1192d9b6d251b963e3a2743f83b11ba9bb7adbd99330cd5ef5eca",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "asm/attribute_get.asm",
+      "repositoryPath": "docs/gs-idle-continuation/asm/attribute_get.asm",
+      "bytes": 651,
+      "sha256": "7d35b86eb259fc8cfa3f5e92a54542248ac02f46df23e53ca2a4dda2a9e847d9",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "asm/attribute_write.asm",
+      "repositoryPath": "docs/gs-idle-continuation/asm/attribute_write.asm",
+      "bytes": 22050,
+      "sha256": "d80ca7c1e636a45926a1fa580247003eead79aedcdf4d450fd832913298b1cad",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "asm/decay_helper.asm",
+      "repositoryPath": "docs/gs-idle-continuation/asm/decay_helper.asm",
+      "bytes": 6606,
+      "sha256": "0a37527f3d352490fd2f82ba8a7b30acb2fec4d7bb6d655da13cb3d547865d3f",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "asm/heartbeat_percent_distinct.asm",
+      "repositoryPath": "docs/gs-idle-continuation/asm/heartbeat_percent_distinct.asm",
+      "bytes": 2849,
+      "sha256": "d965f542e062e805a5dbe771ab5e08bf7c9312cfa9348ccb565b56e540ae1655",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "asm/idle_callback.asm",
+      "repositoryPath": "docs/gs-idle-continuation/asm/idle_callback.asm",
+      "bytes": 9213,
+      "sha256": "b360ac61307e4970c263b03bb0211878d05aa7bd750a035999814cc045bfd3b5",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-idle-continuation-contract-20261014",
+      "sourceRelativePath": "asm/recompute_boundary.asm",
+      "repositoryPath": "docs/gs-idle-continuation/asm/recompute_boundary.asm",
+      "bytes": 1479,
+      "sha256": "c53fc87f0a943a00c9d58a5b1a4a6dd5f0fadb749b8ba3f1a1005549791ab558",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "EVIDENCE.json",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/EVIDENCE.json",
+      "bytes": 51885,
+      "sha256": "c3dce6673aa547b79265e36cb94c03f4b1cb38ad99180f9ee822467220d18439",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "MAINTENANCE_GATES_CONTRACT.md",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/MAINTENANCE_GATES_CONTRACT.md",
+      "bytes": 15337,
+      "sha256": "8473b340149e1b0a5f44f16090e5caa06209e2c7e733de0ab1d879e3ad92f716",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/5cdd8a.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/5cdd8a.asm",
+      "bytes": 9925,
+      "sha256": "707356351ae43206e2db2842cf0042a0d43c81aa2a566a126e468ad6ce5d988d",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/5d7ccc.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/5d7ccc.asm",
+      "bytes": 597,
+      "sha256": "649f5583feb6b8be30bdda767a523b4a5a981bf41eb37c959f0af7cede9f28e7",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/5d7f3c.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/5d7f3c.asm",
+      "bytes": 694,
+      "sha256": "baeb3e74013b0c06ef6f8a27b2e942b60d7df11ba22722bccaea2c4c3d88f52e",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/5d8074.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/5d8074.asm",
+      "bytes": 1474,
+      "sha256": "7d3eac47c87a32460c3ecf0ba20b0157e0d768c7c647d6c91f5d7e9b53a0f6e3",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/5e1db8.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/5e1db8.asm",
+      "bytes": 9428,
+      "sha256": "2c6a9cc8a4a4f171c10e025d6175ddbec275701b3696ea28685b12adc1684a9b",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/5ffb94.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/5ffb94.asm",
+      "bytes": 1283,
+      "sha256": "ac88bdf8acfde64cf4293187b7bca90fdfdf3cc8de6332267f50c357c9b312c2",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/60abe0.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/60abe0.asm",
+      "bytes": 22194,
+      "sha256": "5be2f72163be734d8d704e5d30cad43019edf6a4f2acc023c2d2c994b3740bec",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/attributes-reset.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/attributes-reset.asm",
+      "bytes": 559,
+      "sha256": "1af0ac742dc8216bbd3dc92237dd0a9cd26cf8fc4ae61897d51d77f3dee9fe6c",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/child1240-scan.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/child1240-scan.asm",
+      "bytes": 6108,
+      "sha256": "c9239984bab78219bf7f873479f36387719b22ea55da31e08e9e1e611225a70a",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/decay3-4.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/decay3-4.asm",
+      "bytes": 6673,
+      "sha256": "b7da6302fda9eb3fe344eb3ce5e339697252010115948c6ebedc73255b160149",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/flags1448.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/flags1448.asm",
+      "bytes": 821,
+      "sha256": "0b755ef8c7a380de0ff1f6f0dd8930c2ef8b0ae55db437e88aaba75d635e28d7",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/global-rate-default.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-default.asm",
+      "bytes": 824,
+      "sha256": "6bd9be2adf127c913fcbd6f9d652c36e99a9f22715d302dc53b6eea53ea89e7d",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/global-rate-script.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-script.asm",
+      "bytes": 1487,
+      "sha256": "8dbdde4200dd82c043b91bf43efa3d964db1991248739ed3e1cab3a61661f174",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/global-rate-setter.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-setter.asm",
+      "bytes": 2774,
+      "sha256": "c66757dab8a33ed8e2b1141b580b7d594901b87d8c22b422bfbcb85cebdd0ae7",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/global-rate-shell.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-shell.asm",
+      "bytes": 820,
+      "sha256": "8d0a219d40e572aa02fbd80988acdc77ba0990e2949785efff5c614880fab881",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/iterator-copy-read.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/iterator-copy-read.asm",
+      "bytes": 983,
+      "sha256": "9ca3dd48ff588044bd102c5ecf34d8bfc6cd7798a0b590e8e45017f6228bc223",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/iterator-equality.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/iterator-equality.asm",
+      "bytes": 1152,
+      "sha256": "89eac19e74b6364c3238154579ae1d12039352367a9e3ae5829cfc2e3df8b089",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/maintenance.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/maintenance.asm",
+      "bytes": 217124,
+      "sha256": "3705beb5faa5ace5a160f148992511d0f2c596227894e537c4471a81e1d6ba89",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/owner.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/owner.asm",
+      "bytes": 1283,
+      "sha256": "ac88bdf8acfde64cf4293187b7bca90fdfdf3cc8de6332267f50c357c9b312c2",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/pair-vector-size.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/pair-vector-size.asm",
+      "bytes": 903,
+      "sha256": "ede798a448a4f626fee5f30096820b6151ddcfd00d62068a1de47139bbb96f62",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/player5fd0-init.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/player5fd0-init.asm",
+      "bytes": 3400,
+      "sha256": "455cd89e9b2f457aa9630e4e7299bcc9c4a44a65508133679d7f93b540b2a14c",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/player6008-getter.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/player6008-getter.asm",
+      "bytes": 547,
+      "sha256": "c307c11739331123d06f5bb58be741d4aa23d4546c4870e89278369fe03e314d",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/player6010-getter.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/player6010-getter.asm",
+      "bytes": 547,
+      "sha256": "94944866091e3aa1c92ca7ba1221d7f429473a20bd70d9b7836362eb13b0fafa",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/ring-empty.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/ring-empty.asm",
+      "bytes": 694,
+      "sha256": "baeb3e74013b0c06ef6f8a27b2e942b60d7df11ba22722bccaea2c4c3d88f52e",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/root18d4-init.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/root18d4-init.asm",
+      "bytes": 307,
+      "sha256": "dbe5dcca2b29f3c9a448dbee71aa52e9943a40267ee2c5c89b6f79085ba2fa2e",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/scalar-writer.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/scalar-writer.asm",
+      "bytes": 23414,
+      "sha256": "56ad5f670c78db07ed9672b7a41cc5d4ab1a171d6101e889d31ef4cf79a69f83",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/template14d0.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/template14d0.asm",
+      "bytes": 415,
+      "sha256": "7c4853c09db3912c6ab3d4d2ff79a5ad062b8f2b8ea0890cc6a8e7fff1d5dc2b",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/vector-empty.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/vector-empty.asm",
+      "bytes": 1159,
+      "sha256": "dcbba2b3ec07a602b3d81faa1f6c09571095135367ec1af049a7030c9bcda04b",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-maintenance-gates-20261014",
+      "sourceRelativePath": "asm/vector-iterators.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/maintenance/asm/vector-iterators.asm",
+      "bytes": 1743,
+      "sha256": "0301d5651b0a3195176848174d217c550f1422403041e0055ced9159dd44d6e7",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "EFFECT_MAINTENANCE_CONTRACT.md",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/EFFECT_MAINTENANCE_CONTRACT.md",
+      "bytes": 9629,
+      "sha256": "ba2ee5fb4c3a2eece4e0f2d199e77df41282c69b74e5c1e1d23d40ac24e29d33",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "EVIDENCE.json",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/EVIDENCE.json",
+      "bytes": 27962,
+      "sha256": "c1a86021f642541821c16a23820e143042d8d21bf3fc3f825056ab74c8b6ac44",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/attribute-constructor.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/attribute-constructor.asm",
+      "bytes": 6414,
+      "sha256": "46d3fee8041b126b5161e89e554f86d233584782ce5074044c0a5b0008be98e2",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/attribute-maintenance.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/attribute-maintenance.asm",
+      "bytes": 33527,
+      "sha256": "f2416c488a96f1c33e6c65d7de7befcf154e98c62e2dd5d2822ff519c06b0c35",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/constructor-search.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/constructor-search.asm",
+      "bytes": 106758,
+      "sha256": "a9d874f4b01727350e6dcba9e9cb0cffaf8769b2af049e6c37d20f1215b4fabb",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/effect-producer-search.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/effect-producer-search.asm",
+      "bytes": 104109,
+      "sha256": "16b8bde2fa674a7b1c32d8137b97a50b04838ad359f90c96e2f222a41f680563",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/effect-producers.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/effect-producers.asm",
+      "bytes": 83450,
+      "sha256": "bbddfa568a5962202289f7248bee3ce83174b97195312ffd060d4b9fea5a3b51",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/list-constructor.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/list-constructor.asm",
+      "bytes": 1995,
+      "sha256": "323b369c31fe8db9e4a31d6284410122a5cd7b7aae3f19045b9db35382d464c1",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/list-first.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/list-first.asm",
+      "bytes": 588,
+      "sha256": "30aef8109ee04d8d1358cc184691f6a4c1d8cef6e189a6e2bd31f202b202ef89",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/list-next.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/list-next.asm",
+      "bytes": 1104,
+      "sha256": "a0a1f05cce8e5837e81d3b323f6d78f0bf99756658b273e72e77b77002795a12",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/locals-tail-helpers.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/locals-tail-helpers.asm",
+      "bytes": 9024,
+      "sha256": "cd7ba1eec751a11b1d30858b14b735cf743c311a8c0d6e85efe9d3ed4ebf6280",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/root-attribute-constructor-call.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/root-attribute-constructor-call.asm",
+      "bytes": 363,
+      "sha256": "42dc80a54ea3dba483a25e34ca18e8fce0c231797a1eb5259eca551d5a73c2e4",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-allocator-leaf.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-allocator-leaf.asm",
+      "bytes": 384,
+      "sha256": "69b6bcb7de5e3b2c5ee323d130f18333065b7b244d93364608b105065d5de27c",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-begin-end.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-begin-end.asm",
+      "bytes": 1558,
+      "sha256": "a8b8e2e504596ac14b5403d24a33e090002de1d5cf0a5940ab478f9283e917a4",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-ctor-base.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor-base.asm",
+      "bytes": 588,
+      "sha256": "5262a295041ce9149346fc1ebef19c4abd6dda820113f3ba9bef3bc1366615c2",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-ctor-wrapper.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor-wrapper.asm",
+      "bytes": 588,
+      "sha256": "f988071c07352877167f868f9bf7aef4b83d0e1f927300698b5e81eb73e6206a",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-ctor.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor.asm",
+      "bytes": 2146,
+      "sha256": "fbc5af9e7ecfb7c48ff872aea984de4c8d5a6d00c89c54f05494474e77646d76",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-header-init.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-header-init.asm",
+      "bytes": 1604,
+      "sha256": "6424e1fbad1a5faaac68b2bcae57ea86e95c73ac427f101a301155f659ad3486",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-iterator-ctor.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-iterator-ctor.asm",
+      "bytes": 634,
+      "sha256": "5c4e098b83d3ad4af57628f6ec5ce21cdf4ab62601b7bb5c920b4c3b3fd9d7c6",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/tree-value-reset.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/tree-value-reset.asm",
+      "bytes": 632,
+      "sha256": "90f56fb2f9a4c51c0240173ec246692eee2863ab8260465a634a0fe3c8dba9a0",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/vector-allocator-leaf.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/vector-allocator-leaf.asm",
+      "bytes": 384,
+      "sha256": "9060cae6e624692c4bf307ddbe137c474d9fb4feff96eb85bac9d1551a82fc02",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/vector-allocator.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/vector-allocator.asm",
+      "bytes": 1667,
+      "sha256": "f10eb640359b08b2b7641b44b4101b40f0625642155343bae1c38c3dcef54e0c",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/vector-base.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/vector-base.asm",
+      "bytes": 4152,
+      "sha256": "218be108208a7116db3b5b12018e9772f838b9299404548b18e127a710465b1d",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-effect-maintenance-contract-20261014",
+      "sourceRelativePath": "asm/vector-init-cleanup.asm",
+      "repositoryPath": "docs/gs-heartbeat-maintenance/effects/asm/vector-init-cleanup.asm",
+      "bytes": 2908,
+      "sha256": "ec753378138366fce112e91d1529eecf16f41b2117a93d4ecf4c08520bb0a7fc",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "EVIDENCE.json",
+      "repositoryPath": "docs/gs-heartbeat-tail/EVIDENCE.json",
+      "bytes": 13288,
+      "sha256": "1726e86be7ca2f3cc57c3cfbb269056209ed7cb373ec0fc382c2b21468778847",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "HEARTBEAT_TAIL_CONTRACT.md",
+      "repositoryPath": "docs/gs-heartbeat-tail/HEARTBEAT_TAIL_CONTRACT.md",
+      "bytes": 10431,
+      "sha256": "9090f470dfcce5097e7a36a8aae28843b14db54700163e4798766a199c697fbb",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/1920-init.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/1920-init.asm",
+      "bytes": 307,
+      "sha256": "1090e392af9959efa4336f04e79e51626c3e6c3715c71d39ef76e8711e63064f",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/actual-player-region.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/actual-player-region.asm",
+      "bytes": 2797,
+      "sha256": "be6531683a2a06ee20e33b3e16c0512dbaae540b882385db9c2ecafca6e68cfb",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/attributes.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/attributes.asm",
+      "bytes": 766,
+      "sha256": "ea192d9d17385205e2a862194c41d27e1afc49a21be21ee8674256efde79a94e",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/bind-owner-caller.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/bind-owner-caller.asm",
+      "bytes": 478,
+      "sha256": "361fa198544881b60c0768557ce5a554531abcd4a5b3ce37a7eae3b42539f6ec",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/bind-owner.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/bind-owner.asm",
+      "bytes": 4348,
+      "sha256": "ca3fad3aaae66063ee1d53771ecf58ccc7a0dbd3dd6e4686d3b6e28714f4fb2d",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/c1-writer-prefix.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/c1-writer-prefix.asm",
+      "bytes": 6542,
+      "sha256": "3739db75523c86861c8dde3c6a94028903c26ec88867a2f28ff56c65bbad8fe2",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/flags-init.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/flags-init.asm",
+      "bytes": 307,
+      "sha256": "9e044cbe3ebb93a0ae2b74fe1e27cbce02024a91e95ecaa617db958d3df89802",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/index-setup.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/index-setup.asm",
+      "bytes": 1418,
+      "sha256": "cf90eab1fb8ff9d8e9df54ad77a6f43b6beaed17e74a683141ae5ec36007ce3a",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/npc-flags.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/npc-flags.asm",
+      "bytes": 952,
+      "sha256": "ad141cd509a4c38b5cbdf3c1006b2ac5d90009cbc5ced7ab642d940b395553cf",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/npc-pool.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/npc-pool.asm",
+      "bytes": 1305,
+      "sha256": "9fe4ea2692ff4294a3b82e8683ff6e4b3e83b968875b5080db0a7a7e28c46388",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/outer-tail.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/outer-tail.asm",
+      "bytes": 13925,
+      "sha256": "c9cb9f881c1bb71f41fadb6de7edaf9b827bb566e6752d4e1c6e5ee4e2e4f3ce",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/player-active-getter.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/player-active-getter.asm",
+      "bytes": 510,
+      "sha256": "22dab6b819ddfa2f0a649b8522a834b90860ff7a86673ead55f0313dc6597c0f",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/player-flags.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/player-flags.asm",
+      "bytes": 822,
+      "sha256": "86573d7416da5c40872b83b63d0534b8203652f71bf8ade41c3533a6b7743d0d",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/player-pool.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/player-pool.asm",
+      "bytes": 1269,
+      "sha256": "c5b4557de50af418eacb5a396cbcf4a2278fc75c7047b6b530841e8cd4fbfc65",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/player-state-set-get.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/player-state-set-get.asm",
+      "bytes": 5281,
+      "sha256": "c840039d0508a33773c130de9a95a5cdcb3d6e5047a87f59e49970922a4cdf6b",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/region-cell.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/region-cell.asm",
+      "bytes": 1543,
+      "sha256": "511bd4ffcebc9467d66c02369ec09fdab7e99cfb772d9d72878095730002067e",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/region-trap-init.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/region-trap-init.asm",
+      "bytes": 532,
+      "sha256": "39d39bc97b0a5f8f6a034f94d91f9f8efc023f632dc2ed8bc12a24a5e13ec86e",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/root-flags.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/root-flags.asm",
+      "bytes": 821,
+      "sha256": "0b755ef8c7a380de0ff1f6f0dd8930c2ef8b0ae55db437e88aaba75d635e28d7",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/skill-count-init.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/skill-count-init.asm",
+      "bytes": 306,
+      "sha256": "b5df87eeca1d8eb4a876a9b5fdd871387e38bd3f4374dd3ad63e6a0eace404c3",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/skill-tail.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/skill-tail.asm",
+      "bytes": 6531,
+      "sha256": "3de66ddd55a578be15ae85e838216b768fe696663556d18f54c56dfbc2d2d1e7",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/state-send.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/state-send.asm",
+      "bytes": 1654,
+      "sha256": "f1f047d8360981c16b4bc355180a3853775fd2d32e0678352ecb691fe242e185",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/trigger.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/trigger.asm",
+      "bytes": 3111,
+      "sha256": "56065aa0741e7b62e4016e061194ca41ccb972f62c728a1b47a4ea148d38e3b6",
+      "resolution": "publication-payload"
+    },
+    {
+      "sourceGroup": "jianxia-gs-heartbeat-tail-contract-20261014",
+      "sourceRelativePath": "asm/writer-return.asm",
+      "repositoryPath": "docs/gs-heartbeat-tail/asm/writer-return.asm",
+      "bytes": 365,
+      "sha256": "67bb87b3f33b5b04fe937647317f3533536156e1a2326fcf08736b40790c42e5",
+      "resolution": "publication-payload"
+    }
+  ]
+}

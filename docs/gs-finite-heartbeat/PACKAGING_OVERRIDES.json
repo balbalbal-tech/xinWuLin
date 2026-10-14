@@ -1,0 +1,25 @@
+{
+  "integrationOverlayOverride": [
+    {
+      "path": "server/GS/HeartbeatMaintenance/FiniteMaintenance.cs",
+      "beforeSha256": "80237b1c4060eaf62a7c94e0023558c081dae5e0fac76c1cbea58b5894a8b3b2",
+      "afterSha256": "96c3249571f56f64377cb6c2a97dbd952a449ca8f2027e6ecf61e778f7c43938"
+    }
+  ],
+  "postSdkStaticPackagingOnly": [
+    {
+      "path": "tests/GsIdleMaintenance/source-contract-pins.json",
+      "beforeSha256": "2f57934e3852f757acfd52421edeab7f2f08a33a7a5d2bcb6165c6de2e8744c0",
+      "afterSha256": "5655803b98d62dac70d11547d62d5f20b662f63ecab599a6dfeb753dc986d516",
+      "reason": "Post-SDK portable static source evidence packaging only; no C# source/project or runtime changes"
+    },
+    {
+      "path": "tests/GsIdleMaintenance/verify_sources.py",
+      "beforeSha256": "00247178e6e68fa66a1f2745781f76a9089c74643e18992670661164b01d7bd9",
+      "afterSha256": "701fb4e463eed63abd46d8467830b3e42faec0a7dc49420e51587074eae38715",
+      "reason": "Post-SDK portable static source evidence packaging only; no C# source/project or runtime changes"
+    }
+  ],
+  "unchangedSourceExpectation": "All published C# and project bytes equal EFFECTIVE_INPUTS_FINAL and evaluated Compile items",
+  "rootIndependentProofSha256": "0869596087c2251f71c22b376e3657ca2363fa1cd9ce4134ad854d0fb15df207"
+}

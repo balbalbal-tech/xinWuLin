@@ -1,0 +1,360 @@
+{
+  "scope": "Packaged immutable static evidence; no original GS execution, loading or emulation",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "default_verification": "Package files, complete range sizes/hashes/address extents; source ELF is optional and never read implicitly",
+  "files": [
+    {
+      "path": "docs/gs-idle-continuation/EVIDENCE.json",
+      "sha256": "56e2f440c93603a03b881268eab29233ec1eda0f5f2499fe3dcbebf5f7ab0c70"
+    },
+    {
+      "path": "docs/gs-idle-continuation/IDLE_CONTINUATION_CONTRACT.md",
+      "sha256": "5e5aba9268b1192d9b6d251b963e3a2743f83b11ba9bb7adbd99330cd5ef5eca"
+    },
+    {
+      "path": "docs/gs-idle-continuation/asm/attribute_get.asm",
+      "sha256": "7d35b86eb259fc8cfa3f5e92a54542248ac02f46df23e53ca2a4dda2a9e847d9"
+    },
+    {
+      "path": "docs/gs-idle-continuation/asm/attribute_write.asm",
+      "sha256": "d80ca7c1e636a45926a1fa580247003eead79aedcdf4d450fd832913298b1cad"
+    },
+    {
+      "path": "docs/gs-idle-continuation/asm/decay_helper.asm",
+      "sha256": "0a37527f3d352490fd2f82ba8a7b30acb2fec4d7bb6d655da13cb3d547865d3f"
+    },
+    {
+      "path": "docs/gs-idle-continuation/asm/heartbeat_percent_distinct.asm",
+      "sha256": "d965f542e062e805a5dbe771ab5e08bf7c9312cfa9348ccb565b56e540ae1655"
+    },
+    {
+      "path": "docs/gs-idle-continuation/asm/idle_callback.asm",
+      "sha256": "b360ac61307e4970c263b03bb0211878d05aa7bd750a035999814cc045bfd3b5"
+    },
+    {
+      "path": "docs/gs-idle-continuation/asm/recompute_boundary.asm",
+      "sha256": "c53fc87f0a943a00c9d58a5b1a4a6dd5f0fadb749b8ba3f1a1005549791ab558"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/EVIDENCE.json",
+      "sha256": "c3dce6673aa547b79265e36cb94c03f4b1cb38ad99180f9ee822467220d18439"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/MAINTENANCE_GATES_CONTRACT.md",
+      "sha256": "8473b340149e1b0a5f44f16090e5caa06209e2c7e733de0ab1d879e3ad92f716"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/5cdd8a.asm",
+      "sha256": "707356351ae43206e2db2842cf0042a0d43c81aa2a566a126e468ad6ce5d988d"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/5d7ccc.asm",
+      "sha256": "649f5583feb6b8be30bdda767a523b4a5a981bf41eb37c959f0af7cede9f28e7"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/5d7f3c.asm",
+      "sha256": "baeb3e74013b0c06ef6f8a27b2e942b60d7df11ba22722bccaea2c4c3d88f52e"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/5d8074.asm",
+      "sha256": "7d3eac47c87a32460c3ecf0ba20b0157e0d768c7c647d6c91f5d7e9b53a0f6e3"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/5e1db8.asm",
+      "sha256": "2c6a9cc8a4a4f171c10e025d6175ddbec275701b3696ea28685b12adc1684a9b"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/5ffb94.asm",
+      "sha256": "ac88bdf8acfde64cf4293187b7bca90fdfdf3cc8de6332267f50c357c9b312c2"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/60abe0.asm",
+      "sha256": "5be2f72163be734d8d704e5d30cad43019edf6a4f2acc023c2d2c994b3740bec"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/attributes-reset.asm",
+      "sha256": "1af0ac742dc8216bbd3dc92237dd0a9cd26cf8fc4ae61897d51d77f3dee9fe6c"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/child1240-scan.asm",
+      "sha256": "c9239984bab78219bf7f873479f36387719b22ea55da31e08e9e1e611225a70a"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/decay3-4.asm",
+      "sha256": "b7da6302fda9eb3fe344eb3ce5e339697252010115948c6ebedc73255b160149"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/flags1448.asm",
+      "sha256": "0b755ef8c7a380de0ff1f6f0dd8930c2ef8b0ae55db437e88aaba75d635e28d7"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-default.asm",
+      "sha256": "6bd9be2adf127c913fcbd6f9d652c36e99a9f22715d302dc53b6eea53ea89e7d"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-script.asm",
+      "sha256": "8dbdde4200dd82c043b91bf43efa3d964db1991248739ed3e1cab3a61661f174"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-setter.asm",
+      "sha256": "c66757dab8a33ed8e2b1141b580b7d594901b87d8c22b422bfbcb85cebdd0ae7"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/global-rate-shell.asm",
+      "sha256": "8d0a219d40e572aa02fbd80988acdc77ba0990e2949785efff5c614880fab881"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/iterator-copy-read.asm",
+      "sha256": "9ca3dd48ff588044bd102c5ecf34d8bfc6cd7798a0b590e8e45017f6228bc223"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/iterator-equality.asm",
+      "sha256": "89eac19e74b6364c3238154579ae1d12039352367a9e3ae5829cfc2e3df8b089"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/maintenance.asm",
+      "sha256": "3705beb5faa5ace5a160f148992511d0f2c596227894e537c4471a81e1d6ba89"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/owner.asm",
+      "sha256": "ac88bdf8acfde64cf4293187b7bca90fdfdf3cc8de6332267f50c357c9b312c2"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/pair-vector-size.asm",
+      "sha256": "ede798a448a4f626fee5f30096820b6151ddcfd00d62068a1de47139bbb96f62"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/player5fd0-init.asm",
+      "sha256": "455cd89e9b2f457aa9630e4e7299bcc9c4a44a65508133679d7f93b540b2a14c"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/player6008-getter.asm",
+      "sha256": "c307c11739331123d06f5bb58be741d4aa23d4546c4870e89278369fe03e314d"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/player6010-getter.asm",
+      "sha256": "94944866091e3aa1c92ca7ba1221d7f429473a20bd70d9b7836362eb13b0fafa"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/ring-empty.asm",
+      "sha256": "baeb3e74013b0c06ef6f8a27b2e942b60d7df11ba22722bccaea2c4c3d88f52e"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/root18d4-init.asm",
+      "sha256": "dbe5dcca2b29f3c9a448dbee71aa52e9943a40267ee2c5c89b6f79085ba2fa2e"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/scalar-writer.asm",
+      "sha256": "56ad5f670c78db07ed9672b7a41cc5d4ab1a171d6101e889d31ef4cf79a69f83"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/template14d0.asm",
+      "sha256": "7c4853c09db3912c6ab3d4d2ff79a5ad062b8f2b8ea0890cc6a8e7fff1d5dc2b"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/vector-empty.asm",
+      "sha256": "dcbba2b3ec07a602b3d81faa1f6c09571095135367ec1af049a7030c9bcda04b"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/maintenance/asm/vector-iterators.asm",
+      "sha256": "0301d5651b0a3195176848174d217c550f1422403041e0055ced9159dd44d6e7"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/EFFECT_MAINTENANCE_CONTRACT.md",
+      "sha256": "ba2ee5fb4c3a2eece4e0f2d199e77df41282c69b74e5c1e1d23d40ac24e29d33"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/EVIDENCE.json",
+      "sha256": "c1a86021f642541821c16a23820e143042d8d21bf3fc3f825056ab74c8b6ac44"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/attribute-constructor.asm",
+      "sha256": "46d3fee8041b126b5161e89e554f86d233584782ce5074044c0a5b0008be98e2"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/attribute-maintenance.asm",
+      "sha256": "f2416c488a96f1c33e6c65d7de7befcf154e98c62e2dd5d2822ff519c06b0c35"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/constructor-search.asm",
+      "sha256": "a9d874f4b01727350e6dcba9e9cb0cffaf8769b2af049e6c37d20f1215b4fabb"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/effect-producer-search.asm",
+      "sha256": "16b8bde2fa674a7b1c32d8137b97a50b04838ad359f90c96e2f222a41f680563"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/effect-producers.asm",
+      "sha256": "bbddfa568a5962202289f7248bee3ce83174b97195312ffd060d4b9fea5a3b51"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/list-constructor.asm",
+      "sha256": "323b369c31fe8db9e4a31d6284410122a5cd7b7aae3f19045b9db35382d464c1"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/list-first.asm",
+      "sha256": "30aef8109ee04d8d1358cc184691f6a4c1d8cef6e189a6e2bd31f202b202ef89"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/list-next.asm",
+      "sha256": "a0a1f05cce8e5837e81d3b323f6d78f0bf99756658b273e72e77b77002795a12"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/locals-tail-helpers.asm",
+      "sha256": "cd7ba1eec751a11b1d30858b14b735cf743c311a8c0d6e85efe9d3ed4ebf6280"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/root-attribute-constructor-call.asm",
+      "sha256": "42dc80a54ea3dba483a25e34ca18e8fce0c231797a1eb5259eca551d5a73c2e4"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-allocator-leaf.asm",
+      "sha256": "69b6bcb7de5e3b2c5ee323d130f18333065b7b244d93364608b105065d5de27c"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-begin-end.asm",
+      "sha256": "a8b8e2e504596ac14b5403d24a33e090002de1d5cf0a5940ab478f9283e917a4"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor-base.asm",
+      "sha256": "5262a295041ce9149346fc1ebef19c4abd6dda820113f3ba9bef3bc1366615c2"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor-wrapper.asm",
+      "sha256": "f988071c07352877167f868f9bf7aef4b83d0e1f927300698b5e81eb73e6206a"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-ctor.asm",
+      "sha256": "fbc5af9e7ecfb7c48ff872aea984de4c8d5a6d00c89c54f05494474e77646d76"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-header-init.asm",
+      "sha256": "6424e1fbad1a5faaac68b2bcae57ea86e95c73ac427f101a301155f659ad3486"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-iterator-ctor.asm",
+      "sha256": "5c4e098b83d3ad4af57628f6ec5ce21cdf4ab62601b7bb5c920b4c3b3fd9d7c6"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/tree-value-reset.asm",
+      "sha256": "90f56fb2f9a4c51c0240173ec246692eee2863ab8260465a634a0fe3c8dba9a0"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-allocator-leaf.asm",
+      "sha256": "9060cae6e624692c4bf307ddbe137c474d9fb4feff96eb85bac9d1551a82fc02"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-allocator.asm",
+      "sha256": "f10eb640359b08b2b7641b44b4101b40f0625642155343bae1c38c3dcef54e0c"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-base.asm",
+      "sha256": "218be108208a7116db3b5b12018e9772f838b9299404548b18e127a710465b1d"
+    },
+    {
+      "path": "docs/gs-heartbeat-maintenance/effects/asm/vector-init-cleanup.asm",
+      "sha256": "ec753378138366fce112e91d1529eecf16f41b2117a93d4ecf4c08520bb0a7fc"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/EVIDENCE.json",
+      "sha256": "1726e86be7ca2f3cc57c3cfbb269056209ed7cb373ec0fc382c2b21468778847"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/HEARTBEAT_TAIL_CONTRACT.md",
+      "sha256": "9090f470dfcce5097e7a36a8aae28843b14db54700163e4798766a199c697fbb"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/1920-init.asm",
+      "sha256": "1090e392af9959efa4336f04e79e51626c3e6c3715c71d39ef76e8711e63064f"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/actual-player-region.asm",
+      "sha256": "be6531683a2a06ee20e33b3e16c0512dbaae540b882385db9c2ecafca6e68cfb"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/attributes.asm",
+      "sha256": "ea192d9d17385205e2a862194c41d27e1afc49a21be21ee8674256efde79a94e"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/bind-owner-caller.asm",
+      "sha256": "361fa198544881b60c0768557ce5a554531abcd4a5b3ce37a7eae3b42539f6ec"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/bind-owner.asm",
+      "sha256": "ca3fad3aaae66063ee1d53771ecf58ccc7a0dbd3dd6e4686d3b6e28714f4fb2d"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/c1-writer-prefix.asm",
+      "sha256": "3739db75523c86861c8dde3c6a94028903c26ec88867a2f28ff56c65bbad8fe2"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/flags-init.asm",
+      "sha256": "9e044cbe3ebb93a0ae2b74fe1e27cbce02024a91e95ecaa617db958d3df89802"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/index-setup.asm",
+      "sha256": "cf90eab1fb8ff9d8e9df54ad77a6f43b6beaed17e74a683141ae5ec36007ce3a"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/npc-flags.asm",
+      "sha256": "ad141cd509a4c38b5cbdf3c1006b2ac5d90009cbc5ced7ab642d940b395553cf"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/npc-pool.asm",
+      "sha256": "9fe4ea2692ff4294a3b82e8683ff6e4b3e83b968875b5080db0a7a7e28c46388"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/outer-tail.asm",
+      "sha256": "c9cb9f881c1bb71f41fadb6de7edaf9b827bb566e6752d4e1c6e5ee4e2e4f3ce"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/player-active-getter.asm",
+      "sha256": "22dab6b819ddfa2f0a649b8522a834b90860ff7a86673ead55f0313dc6597c0f"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/player-flags.asm",
+      "sha256": "86573d7416da5c40872b83b63d0534b8203652f71bf8ade41c3533a6b7743d0d"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/player-pool.asm",
+      "sha256": "c5b4557de50af418eacb5a396cbcf4a2278fc75c7047b6b530841e8cd4fbfc65"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/player-state-set-get.asm",
+      "sha256": "c840039d0508a33773c130de9a95a5cdcb3d6e5047a87f59e49970922a4cdf6b"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/region-cell.asm",
+      "sha256": "511bd4ffcebc9467d66c02369ec09fdab7e99cfb772d9d72878095730002067e"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/region-trap-init.asm",
+      "sha256": "39d39bc97b0a5f8f6a034f94d91f9f8efc023f632dc2ed8bc12a24a5e13ec86e"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/root-flags.asm",
+      "sha256": "0b755ef8c7a380de0ff1f6f0dd8930c2ef8b0ae55db437e88aaba75d635e28d7"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/skill-count-init.asm",
+      "sha256": "b5df87eeca1d8eb4a876a9b5fdd871387e38bd3f4374dd3ad63e6a0eace404c3"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/skill-tail.asm",
+      "sha256": "3de66ddd55a578be15ae85e838216b768fe696663556d18f54c56dfbc2d2d1e7"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/state-send.asm",
+      "sha256": "f1f047d8360981c16b4bc355180a3853775fd2d32e0678352ecb691fe242e185"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/trigger.asm",
+      "sha256": "56065aa0741e7b62e4016e061194ca41ccb972f62c728a1b47a4ea148d38e3b6"
+    },
+    {
+      "path": "docs/gs-heartbeat-tail/asm/writer-return.asm",
+      "sha256": "67bb87b3f33b5b04fe937647317f3533536156e1a2326fcf08736b40790c42e5"
+    }
+  ],
+  "path_base": "repository root, inferred from tests/GsIdleMaintenance location"
+}

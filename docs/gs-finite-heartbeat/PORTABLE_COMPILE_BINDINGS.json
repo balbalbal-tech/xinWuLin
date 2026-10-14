@@ -1,0 +1,473 @@
+{
+  "kind": "repo-relative projection of original evaluated compile bindings; actual output identities unchanged",
+  "bindings": [
+    {
+      "evaluation": "GsFiniteHeartbeat.Tests.csproj-Debug.json",
+      "project": "tests/GsFiniteHeartbeat/GsFiniteHeartbeat.Tests.csproj",
+      "target": "runtime/gs-foundation/finite-heartbeat/bin/tests/Debug/net8.0/GsFiniteHeartbeat.Tests.dll",
+      "target_sha256": "53f5d67dfeb98245843fc71e244aa0e228b9a0b6c7506baa81e8bbcf1a5ac735",
+      "compile": [
+        {
+          "path": "tests/GsFiniteHeartbeat/Program.cs",
+          "sha256": "e3ef45785ad91594a85e8a657e7670b02844065088425c812f764b96c0ecaed4"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkStep/GsFoundation.WalkStep.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsFiniteHeartbeat.Tests.csproj-Release.json",
+      "project": "tests/GsFiniteHeartbeat/GsFiniteHeartbeat.Tests.csproj",
+      "target": "runtime/gs-foundation/finite-heartbeat/bin/tests/Release/net8.0/GsFiniteHeartbeat.Tests.dll",
+      "target_sha256": "d6f00b45989d2038f67da642e6653ba70d5fd7f1cc1dd77b23c25565b406192c",
+      "compile": [
+        {
+          "path": "tests/GsFiniteHeartbeat/Program.cs",
+          "sha256": "e3ef45785ad91594a85e8a657e7670b02844065088425c812f764b96c0ecaed4"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkStep/GsFoundation.WalkStep.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsFoundation.HeartbeatMaintenance.csproj-Debug.json",
+      "project": "server/GS/HeartbeatMaintenance/GsFoundation.HeartbeatMaintenance.csproj",
+      "target": "runtime/gs-foundation/heartbeat-maintenance/bin/module/Debug/net8.0/GsFoundation.HeartbeatMaintenance.dll",
+      "target_sha256": "eb9b30d11e840047a7ada377ee1b7142f223e2e249983e706ff21d7494b67c4e",
+      "compile": [
+        {
+          "path": "server/GS/HeartbeatMaintenance/FiniteMaintenance.cs",
+          "sha256": "96c3249571f56f64377cb6c2a97dbd952a449ca8f2027e6ecf61e778f7c43938"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceCommitPreparation.cs",
+          "sha256": "294e4a4af7c292e7ef74b22d0befd9d67f17bd2886be9cfed6f6c594437466d9"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceContracts.cs",
+          "sha256": "9320671409b1d7bea51a58c53b61840aa61a19b0ff29c6a9923c59efa7fb1d27"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsFoundation.HeartbeatMaintenance.csproj-Release.json",
+      "project": "server/GS/HeartbeatMaintenance/GsFoundation.HeartbeatMaintenance.csproj",
+      "target": "runtime/gs-foundation/heartbeat-maintenance/bin/module/Release/net8.0/GsFoundation.HeartbeatMaintenance.dll",
+      "target_sha256": "686c0478d3983ef7ecba19fa2aa4ebb7b199f36eb7e553b681c3b7134e3bc2c6",
+      "compile": [
+        {
+          "path": "server/GS/HeartbeatMaintenance/FiniteMaintenance.cs",
+          "sha256": "96c3249571f56f64377cb6c2a97dbd952a449ca8f2027e6ecf61e778f7c43938"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceCommitPreparation.cs",
+          "sha256": "294e4a4af7c292e7ef74b22d0befd9d67f17bd2886be9cfed6f6c594437466d9"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceContracts.cs",
+          "sha256": "9320671409b1d7bea51a58c53b61840aa61a19b0ff29c6a9923c59efa7fb1d27"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsFoundation.NpcFreshConstruction.csproj-Debug.json",
+      "project": "server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj",
+      "target": "runtime/gs-foundation/npc-fresh-construction/bin/module/Debug/net8.0/GsFoundation.NpcFreshConstruction.dll",
+      "target_sha256": "191fa8aad86eaad01c802b2a3379c56a952f0b87a15dc61dcb698e9cca0a2103",
+      "compile": [
+        {
+          "path": "server/GS/NpcFreshConstruction/New_CompactNpcFacts.cs",
+          "sha256": "cd0f8cc160f43f2a3cb3aebac7a8509ef3e0a0dcaaca6aacb0caac0227629115"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/New_FiniteHeartbeatWrites.cs",
+          "sha256": "fec3ad6f9098a7987b931626058f56e7646aee480bf89d4edf0ab088d51d26d4"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/New_HeldCurrentAuthority.cs",
+          "sha256": "3251a51e7d1636ea91ad7f01fcc5465db642a06a400227879f3cab1317eb82c4"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs",
+          "sha256": "ee78c41efea7b4376f93e1142c0cdb98a7fe48eae8166e52f6b9e7c4de2592bf"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs",
+          "sha256": "6636e95ba37c9915c513b73fcaa182c6d0914c83e7bc407681047c58eaf75c33"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcIdentityStore.cs",
+          "sha256": "52db1586fb7b336d8b45098d61201e7e9553e3469ac24f04ca4045eb39bc7ff3"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcIndexSetup.cs",
+          "sha256": "0f3f84e959d437d879dce46109f508e43a85f754588a2f8d1eada0b910292b17"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcInitializationPlan.g.cs",
+          "sha256": "a142cdb588083028da91205a54434214f551f8e3b70da30d8caebb18c80aaab4"
+        }
+      ],
+      "project_references": [
+        "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+        "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+        "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+        "server/GS/Ef8ManagedStorage/GsFoundation.Ef8ManagedStorage.csproj",
+        "server/GS/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj",
+        "server/GS/NpcChild1240/GsFoundation.NpcChild1240.csproj",
+        "server/GS/NpcChild1388/GsFoundation.NpcChild1388.csproj",
+        "server/GS/NpcChild14d8/GsFoundation.NpcChild14d8.csproj",
+        "server/GS/NpcLateChildren/GsFoundation.NpcLateChildren.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsFoundation.NpcFreshConstruction.csproj-Release.json",
+      "project": "server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj",
+      "target": "runtime/gs-foundation/npc-fresh-construction/bin/module/Release/net8.0/GsFoundation.NpcFreshConstruction.dll",
+      "target_sha256": "3655b0a953105d135062b55f9dda99390eb38acae7825cb2943947760e442f2c",
+      "compile": [
+        {
+          "path": "server/GS/NpcFreshConstruction/New_CompactNpcFacts.cs",
+          "sha256": "cd0f8cc160f43f2a3cb3aebac7a8509ef3e0a0dcaaca6aacb0caac0227629115"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/New_FiniteHeartbeatWrites.cs",
+          "sha256": "fec3ad6f9098a7987b931626058f56e7646aee480bf89d4edf0ab088d51d26d4"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/New_HeldCurrentAuthority.cs",
+          "sha256": "3251a51e7d1636ea91ad7f01fcc5465db642a06a400227879f3cab1317eb82c4"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs",
+          "sha256": "ee78c41efea7b4376f93e1142c0cdb98a7fe48eae8166e52f6b9e7c4de2592bf"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs",
+          "sha256": "6636e95ba37c9915c513b73fcaa182c6d0914c83e7bc407681047c58eaf75c33"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcIdentityStore.cs",
+          "sha256": "52db1586fb7b336d8b45098d61201e7e9553e3469ac24f04ca4045eb39bc7ff3"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcIndexSetup.cs",
+          "sha256": "0f3f84e959d437d879dce46109f508e43a85f754588a2f8d1eada0b910292b17"
+        },
+        {
+          "path": "server/GS/NpcFreshConstruction/Recovered_NpcInitializationPlan.g.cs",
+          "sha256": "a142cdb588083028da91205a54434214f551f8e3b70da30d8caebb18c80aaab4"
+        }
+      ],
+      "project_references": [
+        "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+        "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+        "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+        "server/GS/Ef8ManagedStorage/GsFoundation.Ef8ManagedStorage.csproj",
+        "server/GS/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj",
+        "server/GS/NpcChild1240/GsFoundation.NpcChild1240.csproj",
+        "server/GS/NpcChild1388/GsFoundation.NpcChild1388.csproj",
+        "server/GS/NpcChild14d8/GsFoundation.NpcChild14d8.csproj",
+        "server/GS/NpcLateChildren/GsFoundation.NpcLateChildren.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsFoundation.WalkStep.csproj-Debug.json",
+      "project": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "target": "runtime/gs-foundation/walk-step/bin/module/Debug/net8.0/GsFoundation.WalkStep.dll",
+      "target_sha256": "d7de790bb9e0df6c0a7e923bc2860e028a953ab0038d434cb861e14b50c6e9f8",
+      "compile": [
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatAuthority.cs",
+          "sha256": "8538b1f0cd801f837ec484ea10deb50ff2585a552f7e78db73cac88508fc4498"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatCommits.cs",
+          "sha256": "290ba9d88497bb2abb8c7025cb26a07291dda184d98c8d036e3e13be40e877bd"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatContracts.cs",
+          "sha256": "6c994eca65159e0b5e8bab5b097423dbd29b4d5287b6fdf29bd7ef680410fec4"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatOuterTail.cs",
+          "sha256": "5b43711a150031dac74da71e82a186a018bcdb2c83f8ce948b242da8be76b67c"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeldCommandPrefix.cs",
+          "sha256": "ea0f73d32545cbdb9e20fefe917a1bab7643de24a0b8347fd6fc65ab212a5750"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteWalkAuthority.cs",
+          "sha256": "d5ca20cb588a0fbde413e2e574cde0ff759bad2a20d849f0226a068d91ea6ea1"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteWalkStep.cs",
+          "sha256": "5ffde905a0cd65714215682053cded9303103feb1fa20242c3ebe9fa75a39e55"
+        },
+        {
+          "path": "server/GS/WalkStep/HeldPrefixContracts.cs",
+          "sha256": "7055dcdc8018e277d3501692bcf7f72c9b8238b8eaa2fb287f70daf0b9c13a46"
+        },
+        {
+          "path": "server/GS/WalkStep/HeldRootCurrentBridge.cs",
+          "sha256": "45553c4ca4e0621d04d887b1b5823bd334408c45969ce1d9052b5c75e3bb3ce2"
+        },
+        {
+          "path": "server/GS/WalkStep/OwnedSnapshotTerrain.cs",
+          "sha256": "3c75805fd0fe0cbbe19792f4eff8c5a9aff95cab3edee37f21104abb7aaf96b7"
+        },
+        {
+          "path": "server/GS/WalkStep/OwnedWalkEstablishmentResolver.cs",
+          "sha256": "a3648f8a88fced0b1aaf63cae7eff8d16b5e9abb64ac3ba685e0d8d56d3ad2d3"
+        },
+        {
+          "path": "server/GS/WalkStep/OwnedWalkWorld.cs",
+          "sha256": "c2cea99ef66b01a0f3c58054553b8c7df8d4614024c788c330702983fa617727"
+        },
+        {
+          "path": "server/GS/WalkStep/SourceDirectionMath.cs",
+          "sha256": "18353edd2195d1be3f65dd4ba441311a2cd7a9fd9fc88e113eabe0cf0e99c1f8"
+        },
+        {
+          "path": "server/GS/WalkStep/WalkAuthorityContracts.cs",
+          "sha256": "be70ad55e6b9a5a4114bfc7efcf8405c23a99985439494fa215da8dc6566652a"
+        },
+        {
+          "path": "server/GS/WalkStep/WalkStepContracts.cs",
+          "sha256": "cc1ebc0a2ee2502c7d985797dc9c049696a469f99fc4f940a905d67cc1189e68"
+        },
+        {
+          "path": "server/GS/WalkStep/WalkStepEffects.cs",
+          "sha256": "562facdb8fad44299d1ea16fe941d4497603092b5ad9cd5e89d5d43ecea073a3"
+        },
+        {
+          "path": "server/GS/IdleContinuation/FiniteIdleContinuation.cs",
+          "sha256": "c46d9542f30d196977d4be8f022ced8f41a846e22d95bb1afdf3c9e08767584d"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleCommitPreparation.cs",
+          "sha256": "8373edcb01493154d494389f49c5c3e31228600f22f9bebc833c83dae0331931"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleContracts.cs",
+          "sha256": "7561db83b4bf03e1ef390d7f0a3d45ae690c0854875120dbd3f58a1d144e8403"
+        }
+      ],
+      "project_references": [
+        "server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj",
+        "server/GS/HeartbeatMaintenance/GsFoundation.HeartbeatMaintenance.csproj",
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj",
+        "server/GS/MovementProbe/GsFoundation.MovementProbe.csproj",
+        "server/GS/MovementOccupancy/GsFoundation.MovementOccupancy.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsFoundation.WalkStep.csproj-Release.json",
+      "project": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "target": "runtime/gs-foundation/walk-step/bin/module/Release/net8.0/GsFoundation.WalkStep.dll",
+      "target_sha256": "a2e03d717a0f0ece4b930d1c7acf6bf198ccf82fbef37159a93ea6a1fde8c01b",
+      "compile": [
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatAuthority.cs",
+          "sha256": "8538b1f0cd801f837ec484ea10deb50ff2585a552f7e78db73cac88508fc4498"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatCommits.cs",
+          "sha256": "290ba9d88497bb2abb8c7025cb26a07291dda184d98c8d036e3e13be40e877bd"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatContracts.cs",
+          "sha256": "6c994eca65159e0b5e8bab5b097423dbd29b4d5287b6fdf29bd7ef680410fec4"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeartbeatOuterTail.cs",
+          "sha256": "5b43711a150031dac74da71e82a186a018bcdb2c83f8ce948b242da8be76b67c"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteHeldCommandPrefix.cs",
+          "sha256": "ea0f73d32545cbdb9e20fefe917a1bab7643de24a0b8347fd6fc65ab212a5750"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteWalkAuthority.cs",
+          "sha256": "d5ca20cb588a0fbde413e2e574cde0ff759bad2a20d849f0226a068d91ea6ea1"
+        },
+        {
+          "path": "server/GS/WalkStep/FiniteWalkStep.cs",
+          "sha256": "5ffde905a0cd65714215682053cded9303103feb1fa20242c3ebe9fa75a39e55"
+        },
+        {
+          "path": "server/GS/WalkStep/HeldPrefixContracts.cs",
+          "sha256": "7055dcdc8018e277d3501692bcf7f72c9b8238b8eaa2fb287f70daf0b9c13a46"
+        },
+        {
+          "path": "server/GS/WalkStep/HeldRootCurrentBridge.cs",
+          "sha256": "45553c4ca4e0621d04d887b1b5823bd334408c45969ce1d9052b5c75e3bb3ce2"
+        },
+        {
+          "path": "server/GS/WalkStep/OwnedSnapshotTerrain.cs",
+          "sha256": "3c75805fd0fe0cbbe19792f4eff8c5a9aff95cab3edee37f21104abb7aaf96b7"
+        },
+        {
+          "path": "server/GS/WalkStep/OwnedWalkEstablishmentResolver.cs",
+          "sha256": "a3648f8a88fced0b1aaf63cae7eff8d16b5e9abb64ac3ba685e0d8d56d3ad2d3"
+        },
+        {
+          "path": "server/GS/WalkStep/OwnedWalkWorld.cs",
+          "sha256": "c2cea99ef66b01a0f3c58054553b8c7df8d4614024c788c330702983fa617727"
+        },
+        {
+          "path": "server/GS/WalkStep/SourceDirectionMath.cs",
+          "sha256": "18353edd2195d1be3f65dd4ba441311a2cd7a9fd9fc88e113eabe0cf0e99c1f8"
+        },
+        {
+          "path": "server/GS/WalkStep/WalkAuthorityContracts.cs",
+          "sha256": "be70ad55e6b9a5a4114bfc7efcf8405c23a99985439494fa215da8dc6566652a"
+        },
+        {
+          "path": "server/GS/WalkStep/WalkStepContracts.cs",
+          "sha256": "cc1ebc0a2ee2502c7d985797dc9c049696a469f99fc4f940a905d67cc1189e68"
+        },
+        {
+          "path": "server/GS/WalkStep/WalkStepEffects.cs",
+          "sha256": "562facdb8fad44299d1ea16fe941d4497603092b5ad9cd5e89d5d43ecea073a3"
+        },
+        {
+          "path": "server/GS/IdleContinuation/FiniteIdleContinuation.cs",
+          "sha256": "c46d9542f30d196977d4be8f022ced8f41a846e22d95bb1afdf3c9e08767584d"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleCommitPreparation.cs",
+          "sha256": "8373edcb01493154d494389f49c5c3e31228600f22f9bebc833c83dae0331931"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleContracts.cs",
+          "sha256": "7561db83b4bf03e1ef390d7f0a3d45ae690c0854875120dbd3f58a1d144e8403"
+        }
+      ],
+      "project_references": [
+        "server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj",
+        "server/GS/HeartbeatMaintenance/GsFoundation.HeartbeatMaintenance.csproj",
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj",
+        "server/GS/MovementProbe/GsFoundation.MovementProbe.csproj",
+        "server/GS/MovementOccupancy/GsFoundation.MovementOccupancy.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsHeartbeatMaintenance.Tests.csproj-Debug.json",
+      "project": "tests/GsHeartbeatMaintenance/GsHeartbeatMaintenance.Tests.csproj",
+      "target": "tests/GsHeartbeatMaintenance/bin/Debug/net8.0/GsHeartbeatMaintenance.Tests.dll",
+      "target_sha256": "40fe89d0f53503490e00de37317f67f654ae981f0bc188ef429fcb21ce4ac1da",
+      "compile": [
+        {
+          "path": "tests/GsHeartbeatMaintenance/Program.cs",
+          "sha256": "fcd56e0d7c5b7bd6ddb3ff04791e034f742473d1e6e929f16d11beb19df2d58d"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/FiniteMaintenance.cs",
+          "sha256": "96c3249571f56f64377cb6c2a97dbd952a449ca8f2027e6ecf61e778f7c43938"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceCommitPreparation.cs",
+          "sha256": "294e4a4af7c292e7ef74b22d0befd9d67f17bd2886be9cfed6f6c594437466d9"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceContracts.cs",
+          "sha256": "9320671409b1d7bea51a58c53b61840aa61a19b0ff29c6a9923c59efa7fb1d27"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsHeartbeatMaintenance.Tests.csproj-Release.json",
+      "project": "tests/GsHeartbeatMaintenance/GsHeartbeatMaintenance.Tests.csproj",
+      "target": "tests/GsHeartbeatMaintenance/bin/Release/net8.0/GsHeartbeatMaintenance.Tests.dll",
+      "target_sha256": "da346c97933ae6bd9ef45c41cbca495aaf078ee930e627e36721940bf76a29c7",
+      "compile": [
+        {
+          "path": "tests/GsHeartbeatMaintenance/Program.cs",
+          "sha256": "fcd56e0d7c5b7bd6ddb3ff04791e034f742473d1e6e929f16d11beb19df2d58d"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/FiniteMaintenance.cs",
+          "sha256": "96c3249571f56f64377cb6c2a97dbd952a449ca8f2027e6ecf61e778f7c43938"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceCommitPreparation.cs",
+          "sha256": "294e4a4af7c292e7ef74b22d0befd9d67f17bd2886be9cfed6f6c594437466d9"
+        },
+        {
+          "path": "server/GS/HeartbeatMaintenance/MaintenanceContracts.cs",
+          "sha256": "9320671409b1d7bea51a58c53b61840aa61a19b0ff29c6a9923c59efa7fb1d27"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsIdleContinuation.Tests.csproj-Debug.json",
+      "project": "tests/GsIdleContinuation/GsIdleContinuation.Tests.csproj",
+      "target": "tests/GsIdleContinuation/bin/Debug/net8.0/GsIdleContinuation.Tests.dll",
+      "target_sha256": "3f4d9d2aea13639106983f4b95bcc029017d4a79f04cb604b6c41212c3f9ee42",
+      "compile": [
+        {
+          "path": "tests/GsIdleContinuation/Program.cs",
+          "sha256": "bbcd876553d359e557a3b29166116839156aa9be4a45f7d8ce11a7f4a6bd8c0f"
+        },
+        {
+          "path": "server/GS/IdleContinuation/FiniteIdleContinuation.cs",
+          "sha256": "c46d9542f30d196977d4be8f022ced8f41a846e22d95bb1afdf3c9e08767584d"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleCommitPreparation.cs",
+          "sha256": "8373edcb01493154d494389f49c5c3e31228600f22f9bebc833c83dae0331931"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleContracts.cs",
+          "sha256": "7561db83b4bf03e1ef390d7f0a3d45ae690c0854875120dbd3f58a1d144e8403"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj"
+      ]
+    },
+    {
+      "evaluation": "GsIdleContinuation.Tests.csproj-Release.json",
+      "project": "tests/GsIdleContinuation/GsIdleContinuation.Tests.csproj",
+      "target": "tests/GsIdleContinuation/bin/Release/net8.0/GsIdleContinuation.Tests.dll",
+      "target_sha256": "4cdb5e54685f672e8c8783e6e41bd710d9a2f822fd96901b7570fe23cd746e44",
+      "compile": [
+        {
+          "path": "tests/GsIdleContinuation/Program.cs",
+          "sha256": "bbcd876553d359e557a3b29166116839156aa9be4a45f7d8ce11a7f4a6bd8c0f"
+        },
+        {
+          "path": "server/GS/IdleContinuation/FiniteIdleContinuation.cs",
+          "sha256": "c46d9542f30d196977d4be8f022ced8f41a846e22d95bb1afdf3c9e08767584d"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleCommitPreparation.cs",
+          "sha256": "8373edcb01493154d494389f49c5c3e31228600f22f9bebc833c83dae0331931"
+        },
+        {
+          "path": "server/GS/IdleContinuation/IdleContracts.cs",
+          "sha256": "7561db83b4bf03e1ef390d7f0a3d45ae690c0854875120dbd3f58a1d144e8403"
+        }
+      ],
+      "project_references": [
+        "server/GS/WalkDispatch/GsFoundation.WalkDispatch.csproj"
+      ]
+    }
+  ]
+}
