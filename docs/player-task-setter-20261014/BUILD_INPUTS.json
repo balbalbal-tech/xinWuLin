@@ -1,0 +1,198 @@
+{
+  "note": "Final retained compiler inputs rechecked byte-for-byte against before-final-build.json. This seal did not invoke the SDK. Generated compiler source is separately covered by PDB_CLOSURE.json. SDK path identifies the retained toolchain used by the archived scripts; no new SDK version query was run.",
+  "sourceRoot": "/workspace/scratch/82170c2f696a/player-task-setter-candidate/source",
+  "fixedMainDependencyRef": "260ac26e1c9de649b2320e49d664c5902c2663c8",
+  "toolchain": {
+    "path": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+    "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+    "expectedSdkVersionFromPath": "8.0.425",
+    "targetFramework": "net8.0"
+  },
+  "sourceFiles": [
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "gitBlobSha1": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a"
+    },
+    {
+      "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "bytes": 708,
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187",
+      "gitBlobSha1": "287b20adc9740175232c1a9767d65982f52dd3b1",
+      "projectReferences": []
+    },
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "bytes": 7921,
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+      "gitBlobSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj",
+      "bytes": 398,
+      "sha256": "2ac83dea81f04f05794429d50b893fc2e69115c2b50c0e35312dde002e812d86",
+      "gitBlobSha1": "4f4633563bd2ee260462c0f8a7ac4c81cb9bc3ad",
+      "projectReferences": [
+        "../IntrusiveLists/GsFoundation.IntrusiveLists.csproj"
+      ]
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+      "gitBlobSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368"
+    },
+    {
+      "path": "server/GS/PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj",
+      "bytes": 420,
+      "sha256": "e2578d846c0f7c815f3c4e2e1d7f32f2c7877df42dee50d670600f4984817699",
+      "gitBlobSha1": "4ffb40c517c976e734f01d7aea249f39e5c18651",
+      "projectReferences": [
+        "../PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj"
+      ]
+    },
+    {
+      "path": "server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+      "bytes": 7413,
+      "sha256": "9bd7e93405d6007ad5db098b73c89e3a6ffdd1431c711b3f557c9fe7a6b273a4",
+      "gitBlobSha1": "2406f5d8135f907579b040f6e5531e539f0797e3"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/GsPlayerTaskSetter.csproj",
+      "bytes": 443,
+      "sha256": "f457478b520b471dd81212ca4fe156a1fb788cfaef8d6dabee6646c9c5ad8177",
+      "gitBlobSha1": "fc567380a8f9fe09d8b552af564c32f91b0d9939",
+      "projectReferences": [
+        "../../server/GS/PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj"
+      ]
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/Program.cs",
+      "bytes": 25042,
+      "sha256": "a60925e828850cb892ee5b0602f9388893b2ff8b049bbb72875a15036e429739",
+      "gitBlobSha1": "1b654a9ce1c698a02785bd848d5c7972ab01ba2a"
+    }
+  ],
+  "newOverlaySourceFiles": [
+    "server/GS/PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj",
+    "server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+    "tests/GsPlayerTaskSetter/GsPlayerTaskSetter.csproj",
+    "tests/GsPlayerTaskSetter/Program.cs"
+  ],
+  "retainedOutputs": [
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "bf7aa3035c1eff47702f68d2539f1c6f2c56076434f96e8d7473ce90286eded0",
+      "gitBlobSha1": "9f79b96c8f4c3f2f5bd3798e2c938ea4de29f606"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12392,
+      "sha256": "dd8d3108f6063b3a8216b65728bcbc8476f5b64b4b1e643eb596acf0b60ada34",
+      "gitBlobSha1": "a12e83f971d74928ad1a15274322e32ed808ce5f"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "d70972bc6b8f29441c627b9e04c5953352dc7f188b0496ec4b4cc92b81fd7f9d",
+      "gitBlobSha1": "d4a612fa901907ad409d73847dd3053c72cb0dc2"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12080,
+      "sha256": "873a5928a43c15b4cd9c63dc03028a27109aa6fbfc6f8ca25976bd74284a5fb7",
+      "gitBlobSha1": "29095fcdd0fe21eeea27db7afc943ed004acbcb8"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8192,
+      "sha256": "78fc6e0e91df4c14acbc46d72de499ef6169e481a39e0fa1af1ba516fc9eedc3",
+      "gitBlobSha1": "927792bd205fc040c5320a6d179bc39d2feb3eb5"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12100,
+      "sha256": "b4c0823a14b600945cd48c0036c62b1d775e05f350c5cc49ca75ce0cfe5f86cf",
+      "gitBlobSha1": "6c5d616a766fe19d078763faf06d30250d7f0804"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsPlayerTaskSetter.dll",
+      "bytes": 40960,
+      "sha256": "ceb2a76ceb81d5fc849bc57cfe3f271cac288720210f2cfb7bc0434fca3fb41f",
+      "gitBlobSha1": "02cfb33b0fd4575012edbf63c367a81a23c75e94"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Debug/net8.0/GsPlayerTaskSetter.pdb",
+      "bytes": 20172,
+      "sha256": "53fa712ac89bdc1880ad6db608b99bcb44844f050167dfd9f4ebddebe1ebd2c1",
+      "gitBlobSha1": "c53622195b30d8318bebe395a5331916a9efa8ce"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "05c2521468c6880cd36a9f1a113eccfdba2dce8953abc69850ba8a31f9146507",
+      "gitBlobSha1": "aa5bd3634bb3ea7d8788b542ffd7ce9212b84710"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12104,
+      "sha256": "e75331a36c0019d650376636f65098d12479a74ff446e3dd3bb34c053486a9b9",
+      "gitBlobSha1": "d9e9821f41b8583eb781b1a8212cd351b8fe71e7"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "cccfb9f4e4fae6a5b3ca8ab4287d7c21075e5a71f4890c28678833e73593f3d9",
+      "gitBlobSha1": "78ab8e5fb73595cf8fe581512e615ecc9cedf9b2"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11792,
+      "sha256": "b931b52d1835ba9c5176409cdebbd8fa77e48137613ab041c0ee8987667d5afa",
+      "gitBlobSha1": "22d11dc13e33649efced972ceaa0a662e9a9b4e8"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 7680,
+      "sha256": "4eb2aa78ddddd5c288251bf1d692823242aaf727ed4c0a79e4af3b0f5e88d128",
+      "gitBlobSha1": "e43994141d12049423bdee5369c7e6ea7ccda1b5"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 11840,
+      "sha256": "7120393565b6e780a998031df4f48cbf8e5ee73690a33e16cd05e622089cfc6a",
+      "gitBlobSha1": "871c4a7cf0fadfbe154874aa14d9e02abf4237ff"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsPlayerTaskSetter.dll",
+      "bytes": 40448,
+      "sha256": "ea21cb9053fdafb24570723665ac9eee7d3c6ec2a62ef97b66fd21ad1bdb5de5",
+      "gitBlobSha1": "18b497a5a1731a042c9adb37690a4847cec12a7c"
+    },
+    {
+      "path": "tests/GsPlayerTaskSetter/bin/Release/net8.0/GsPlayerTaskSetter.pdb",
+      "bytes": 18220,
+      "sha256": "be6cddca8009f49dc3f7e30ee3d146f65f867dc43b58a9c482fb05693cc14308",
+      "gitBlobSha1": "e1704f92fdf54faf511e3f52207d3cf8dcf6849a"
+    }
+  ],
+  "buildControls": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "maxCpuCount": 1,
+    "nodeReuse": false,
+    "useSharedCompilation": false,
+    "offlineNuGetConfig": "NuGet.Config",
+    "warningsAsErrors": true,
+    "checkedArithmetic": true
+  },
+  "commandsArchive": [
+    "run.sh",
+    "negative.py"
+  ],
+  "sourceChangedAfterFinalBuild": false
+}

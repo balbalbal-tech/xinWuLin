@@ -1,0 +1,53 @@
+PASS mandatory providers reject null
+PASS invalid signed keys touch no state
+PASS getter inclusive bounds stride4 signed fresh
+PASS setter inclusive bounds config stride8 and raw signed store
+PASS old read precedes configuration and is captured once
+FAIL mismatch second fresh configuration diagnostic exact order return0: System.Exception: : expected [r32:100ce4,config,r32:c019c8,config,r32:d019c8,log,diagnostic], got [r32:100ce4,config,r32:c019c8,log,diagnostic]
+   at Check.Seq[T](IEnumerable`1 expected, IEnumerable`1 actual, String reason) in /workspace/scratch/82170c2f696a/player-task-setter-candidate/source/tests/GsPlayerTaskSetter/Program.cs:line 12
+   at Program.<>c.<Main>b__3_5() in /workspace/scratch/82170c2f696a/player-task-setter-candidate/source/tests/GsPlayerTaskSetter/Program.cs:line 137
+   at Program.Test(String name, Action body) in /workspace/scratch/82170c2f696a/player-task-setter-candidate/source/tests/GsPlayerTaskSetter/Program.cs:line 90
+PASS mismatch formatter invariant under non-English current culture
+PASS mismatch logger failure prevents diagnostic and store
+PASS mismatch diagnostic failure preserves old and prior log
+PASS missing old live storage fails before configuration
+PASS missing config provider fails before store
+PASS missing config contents never default access0
+PASS same-value write still stores missions and native sync
+PASS needSync0 still missions and link guard but no event or send
+PASS all 36 mission slots dispatched in source order
+PASS nonpositive mapping skips record and resolver
+PASS mapped record uses20 byte stride and signed positivity
+PASS positive mission record is freshly read twice
+PASS fresh negative mission result skips resolver at top level
+PASS null resolver skips current read and callback
+PASS mission callback mutations feed later current but preserve requested event packet
+PASS resolver mutation precedes current capture
+PASS current capture precedes checked collection accessor
+PASS owner reloaded before each slot across mission mutation
+PASS owner becomes null during loop is not an added skip
+PASS global pool reread for every positive mission
+PASS missing mission mapper is failure after committed write
+PASS missing mapped record is failure not empty slot
+PASS missing mission resolver is failure not null object
+PASS mission dispatch exception preserves store stops later slots event sender
+PASS event owner capture before center getter
+PASS null owner still receives changed event but no mission or send
+PASS same-value event omitted despite mission storage change
+PASS needSync negative is nonzero for event and send
+PASS event getter unavailable preserves committed write
+PASS event dispatcher unavailable prevents sender
+PASS event mutation changes send guard live owner
+PASS negative signed link blocks sync but not event
+PASS zero signed link is eligible and native9 bytes are exact
+PASS send guard null and link use distinct owner reads
+PASS needSync0 does not reorder or omit link owner loads
+PASS sender captured before final owner and unguarded signed link
+PASS captured sender retained if final recipient read changes global sender
+PASS sender null final owner fails reached storage not silent skip
+PASS unavailable captured native sender propagates after event
+PASS null sender pointer is unavailable not no-op success
+PASS return1 when permitted store reaches no optional effects
+PASS task owner field independent of save-queue timer owner
+PASS checked invalid address does not synthesize memory
+RESULT 48 passed, 1 failed
