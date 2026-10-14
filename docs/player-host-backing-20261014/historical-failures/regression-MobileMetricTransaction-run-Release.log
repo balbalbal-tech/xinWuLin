@@ -1,0 +1,25 @@
+PASS actual TCP route 0 frames=19 assertions=252
+PASS actual TCP route 1 frames=18 assertions=491
+PASS actual TCP route 2 frames=19 assertions=741
+PASS actual TCP route 3 frames=4 assertions=807
+PASS actual TCP route 4 frames=1 assertions=840
+PASS actual TCP route 5 frames=1 assertions=872
+PASS actual TCP route 6 frames=2 assertions=916
+PASS durable reopen exact canonical resources assertions=920
+PROGRESS accepted durable metric frame 1000
+PROGRESS accepted durable metric frame 2000
+PROGRESS accepted durable metric frame 3000
+PROGRESS accepted durable metric frame 4000
+PROGRESS accepted durable metric frame 5000
+PROGRESS accepted durable metric frame 6000
+PROGRESS accepted durable metric frame 7000
+PROGRESS accepted durable metric frame 8000
+PROGRESS accepted durable metric frame 9000
+PROGRESS accepted durable metric frame 10000
+PASS HP73 restore source Breathe durable frames1..10800 assertions=65726
+PASS action and maintenance save failure retained stages freeze no49 assertions=65924
+Unhandled exception. System.InvalidOperationException: ASSERT:invalid epoch/offmesh/mirror/truncation closes and retires
+   at Assertions.Check(Boolean value, String name) in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/tests/MobileMetricTransaction/Harness.cs:line 51
+   at BoundaryTests.Run(BusinessServerOptions options, Wire wire, UInt32 character, MetricNavigation nav) in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/tests/MobileMetricTransaction/BoundaryTests.cs:line 44
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/tests/MobileMetricTransaction/Program.cs:line 61
+   at Program.<Main>(String[] args)

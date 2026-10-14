@@ -1,0 +1,11 @@
+PASS authenticated create/save/select actual admission readback assertions=22
+PASS real host Breathe frames 1 through 10800 assertions=86427
+PASS leave disposal reselect stale lifetimes assertions=86437
+PASS authenticated ownership capacity replacement late ready assertions=86445
+PASS save failure retry and incompatible profile no mutation assertions=86453
+PASS durable reopen login reselect assertions=86458
+PASS incompatible saved versions hashes resources coordinates reject without mutation assertions=86462
+PASS dynamic sampler exact reference removal append cursor parity and reentry boundaries assertions=86606
+PASS typed fresh admission belowmax HP source defaults and exact registry lifetime boundaries assertions=87165
+PASS real host token expiry and partial tail failure cleanup assertions=87182
+{"status":"PASS","assertions":87182,"groups":10}

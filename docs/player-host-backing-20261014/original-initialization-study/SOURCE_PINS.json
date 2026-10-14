@@ -1,0 +1,114 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalBinaryExecuted": false,
+  "windows": [
+    {
+      "label": "pool-array-construction",
+      "start": "0x4bbbaa",
+      "endExclusive": "0x4bbd36",
+      "bytes": 396,
+      "elfOffset": "0xbbbaa",
+      "sha256": "013f52fb788409467903a62bbd9d90dc3f8c73e8de2e8bbc8a126a0284b3819a",
+      "asmSha256": "2f101a0f02965ae43e38a18451cb9651416b6d382cf768aa6107466f1c9f52dc"
+    },
+    {
+      "label": "player-npc-allocation",
+      "start": "0x4cb2f2",
+      "endExclusive": "0x4cb5e9",
+      "bytes": 759,
+      "elfOffset": "0xcb2f2",
+      "sha256": "3e9f860c1bd2efa5133ae19e25edf1c671aeb59306e52b01e082fd06f1c82b27",
+      "asmSha256": "3156b3291bdd99af08b26b82cde7aebbcca5b3fa84e98c834634251292981e33"
+    },
+    {
+      "label": "player-index-store",
+      "start": "0x4dcf06",
+      "endExclusive": "0x4dcf37",
+      "bytes": 49,
+      "elfOffset": "0xdcf06",
+      "sha256": "d333ce326535037a5cf4fbf4fa2ab544fd48633a9a4972bf590511b50108f93e",
+      "asmSha256": "6e568a31ab04e1805a7c1b1a89e96cca68ab3f5a8b6b5af3e3eeca54a18d1c33"
+    },
+    {
+      "label": "npc-owner-index-leaves",
+      "start": "0x4d48a2",
+      "endExclusive": "0x4d48cd",
+      "bytes": 43,
+      "elfOffset": "0xd48a2",
+      "sha256": "aa678fab0c0acb2b49a4579126a07f8540b0d06c2856673c7f23135e26f9d769",
+      "asmSha256": "70b8d9a086e4879531e813882a8e06aa77074411b3c8a307994cf1824fd54e9f"
+    },
+    {
+      "label": "constructor-npc-first",
+      "start": "0x4d948b",
+      "endExclusive": "0x4d94a8",
+      "bytes": 29,
+      "elfOffset": "0xd948b",
+      "sha256": "93de05c0667137c7ed1cf9979e8cb7149605d1e3ca8d049f5c1ebf1463f436c7",
+      "asmSha256": "8b67bb835b6b96aab785d96eca60a2654186bbcdff910177c86963ee37430844"
+    },
+    {
+      "label": "constructor-npc-repeat",
+      "start": "0x4d9766",
+      "endExclusive": "0x4d9783",
+      "bytes": 29,
+      "elfOffset": "0xd9766",
+      "sha256": "93de05c0667137c7ed1cf9979e8cb7149605d1e3ca8d049f5c1ebf1463f436c7",
+      "asmSha256": "01b1f6f706556661e86440cf7ff65bcb690e3b2effe504d976c65f64750292a9"
+    },
+    {
+      "label": "constructor-link",
+      "start": "0x4d9a74",
+      "endExclusive": "0x4d9a82",
+      "bytes": 14,
+      "elfOffset": "0xd9a74",
+      "sha256": "49613830c2e76982979f9beef2bcde01608d89195c7f51f605d0d33b8ead0135",
+      "asmSha256": "dc5ed2e3e3fa01fae03245ca1051fb0cef7b94d95c3903f91c7947c25598552c"
+    },
+    {
+      "label": "cleanup-npc",
+      "start": "0x4db90a",
+      "endExclusive": "0x4db927",
+      "bytes": 29,
+      "elfOffset": "0xdb90a",
+      "sha256": "93de05c0667137c7ed1cf9979e8cb7149605d1e3ca8d049f5c1ebf1463f436c7",
+      "asmSha256": "f94a7df9920affa2464ebdf03c69bde153b490efd056b7e30281e8c5a8348f1f"
+    },
+    {
+      "label": "cleanup-link",
+      "start": "0x4dbd14",
+      "endExclusive": "0x4dbd22",
+      "bytes": 14,
+      "elfOffset": "0xdbd14",
+      "sha256": "49613830c2e76982979f9beef2bcde01608d89195c7f51f605d0d33b8ead0135",
+      "asmSha256": "0db81b93886448b9958ebbb6b975944b10c1326c0a83045beea291fec81a7e8f"
+    },
+    {
+      "label": "source-link-attach",
+      "start": "0x6487b8",
+      "endExclusive": "0x6488d0",
+      "bytes": 280,
+      "elfOffset": "0x2487b8",
+      "sha256": "20cb906345d45cbc0c334ef72ec7f020b8a92503349b43539e504f11e57db649",
+      "asmSha256": "21f258b7fd686127418643339f19e6442436091849f5d512c37725551a83e06c"
+    },
+    {
+      "label": "source-link-attach-caller",
+      "start": "0x67b924",
+      "endExclusive": "0x67b9eb",
+      "bytes": 199,
+      "elfOffset": "0x27b924",
+      "sha256": "b184f0608d6c45223c64e4556cf15e2b4ec9d4baebaffd46c1988465799aedc3",
+      "asmSha256": "da542c24ea663bab0c9568f3dc7670693af95756a5ec5976bccfb807d0c9bc65"
+    },
+    {
+      "label": "alternative-link-writer",
+      "start": "0x67d52c",
+      "endExclusive": "0x67d66e",
+      "bytes": 322,
+      "elfOffset": "0x27d52c",
+      "sha256": "3af2d21e9b7fc0aee43f55f5606281d74b4e75b58675339e221905a85eccb23f",
+      "asmSha256": "c11bfc333241681a77e2e31cf7ef052466f195accf27db65992c015be6ccd1d9"
+    }
+  ]
+}

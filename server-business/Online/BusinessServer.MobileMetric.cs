@@ -97,7 +97,8 @@ public sealed partial class BusinessServer
             // further callback and no pending actor packet may publish afterward.
             _unpublishedRecoveryRequired=true;
             foreach(var other in _peers.Values)other.EnterRecoveryMode();
-            _mobileRegistry!.Retire(runtime);scope.Runtime=null;peer.Close();
+            try {RetireMobilePlayerConnection(scope);}
+            finally {_mobileRegistry!.Retire(runtime);scope.Runtime=null;peer.Close();}
         }
     }
 }

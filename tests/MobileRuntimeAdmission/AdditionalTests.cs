@@ -76,7 +76,7 @@ internal static class AdditionalTests
    else
    {
     // Explicit fault injection in the actual owned player, never a fake Known.Of admission.
-    i.PlayerLifetime.GetType().GetField("Flags8721C",BindingFlags.NonPublic|BindingFlags.Instance)!.SetValue(i.PlayerLifetime,2u);
+    i.PlayerLifetime.GetType().GetField("legacyFlags8721C",BindingFlags.NonPublic|BindingFlags.Instance)!.SetValue(i.PlayerLifetime,2u);
     Throws(()=>host.PollMobileBootstrapOnce(),"actual host unsupported tail throws");
     Check(!r.IsLive(h)&&host.MobileAdmissionDiagnostics.Handle is null,"failed tail invalidates lifetime before cleanup");
     var result=host.MobileLastHeartbeatResult!;

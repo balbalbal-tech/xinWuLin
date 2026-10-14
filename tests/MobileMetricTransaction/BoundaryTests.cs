@@ -31,6 +31,7 @@ internal static class BoundaryTests
    }
    else
    {
+    var retiringLease=host.CaptureMobilePlayerSender(character);
     var ack=MobileWorldCodec.EncodeSpeedAcknowledgment(new(speed.SpeedEpoch,test==1?speed.AckKey+1:speed.AckKey));await wire.Connection.SendPacketAsync(new(57,ack.Payload));
     if(test!=1)
     {
@@ -41,7 +42,20 @@ internal static class BoundaryTests
       _=>new Packet(47,[0])};
      await wire.Connection.SendPacketAsync(new(bad.Opcode,bad.Payload));
     }
-    await wire.Until(()=>!wire.Connection.Connected);clock.Advance(56);host.PollMobileBootstrapOnce();Check(!reg.IsLive(handle),"invalid epoch/offmesh/mirror/truncation closes and retires");await wire.Connect(host);Check((await wire.Authenticate(false)).Success,"reconnect after invalid input");
+    await wire.Until(()=>!wire.Connection.Connected);
+    Check(!wire.Connection.Connected,"invalid input close is immediately observable before retirement wait");
+    clock.Advance(56);host.PollMobileBootstrapOnce();
+    // Real TCP closure precedes Run's Host-gated Unselect finally. Wait for that
+    // observable stage, with the existing bounded Until deadline, before asserting
+    // retirement. This corrects a test boundary, not production close semantics.
+    await wire.Until(()=>
+    {
+     lock(Read(host,"_gate")!)return !reg.IsLive(handle)&&retiringLease.Retired&&
+      Read(retiringLease.Peer,"MobileWorld") is null&&
+      !((System.Collections.IDictionary)Read(host,"_peers")!).Contains(retiringLease.PeerId);
+    });
+    Check(!reg.IsLive(handle),"invalid epoch/offmesh/mirror/truncation closes and retires");
+    await wire.Connect(host);Check((await wire.Authenticate(false)).Success,"reconnect after invalid input");
    }
    if(reg.IsLive(handle))Check((await wire.Leave()).Success,"boundary leave");old=handle;
   }

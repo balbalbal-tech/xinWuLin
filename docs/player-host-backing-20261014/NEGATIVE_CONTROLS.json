@@ -1,0 +1,72 @@
+[
+  {
+    "name": "unknown-zero-fallback",
+    "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.PlayerBacking.cs",
+    "originalSha256": "3e5709b279ed8063560b6dc636abd4db37dba68d65953d566460dcbeec9c503e",
+    "mutatedSha256": "f9f35498ca491a9009d398e712067661d019087e19d9d78b6ea0c971b26e939c",
+    "before": "if(!known![offset+i])throw new InvalidOperationException(\"NEW Player source byte is unknown.\");",
+    "after": "",
+    "buildExit": 0,
+    "runExit": -6,
+    "target": "Metric unknown never borrows Idle compatibility default",
+    "requiredMarker": "ASSERT:Metric unknown never borrows Idle compatibility default",
+    "targetFailed": true,
+    "elapsedSeconds": 7.538205623626709
+  },
+  {
+    "name": "npc-id-not-pool-index",
+    "path": "server/GS/WalkStep/NewMobileRuntimeRegistry.cs",
+    "originalSha256": "f0735be4a9818b9e3653299bd63cd195b0201bb795d723b6b8d572cbc9e2b96c",
+    "mutatedSha256": "fff8cce53580a28ce52d659bccac01d335adf6db8fdc88a534befb11724f47f3",
+    "before": "player.NewBindNpc(root.CurrentIndexAt0c,topology);",
+    "after": "player.NewBindNpc(unchecked((int)root.CurrentIdentityAt08),topology);",
+    "buildExit": 0,
+    "runExit": -6,
+    "target": "NPC index and registered root address",
+    "requiredMarker": "ASSERT:NPC index and registered root address",
+    "targetFailed": true,
+    "elapsedSeconds": 7.724052667617798
+  },
+  {
+    "name": "upgrade-retired-sender",
+    "path": "server-business/Online/BusinessServer.MobilePlayerBinding.cs",
+    "originalSha256": "0c73be37e66721bf52a74ba1f56ea6631bb628cbf17205348dbc074b5a5ecc14",
+    "mutatedSha256": "7e19be6e9697b75a4d32c8dbaf9dbc5588f2e7ae7c3f05c75401f5ee3f5f9bcc",
+    "before": "var peer=ValidateMobilePlayerSender(lease);",
+    "after": "lease=_mobilePlayerLinks[lease.Link]??lease;\n            var peer=ValidateMobilePlayerSender(lease);",
+    "buildExit": 0,
+    "runExit": -6,
+    "target": "old sender never upgrades into same peer new selection",
+    "requiredMarker": "ASSERT:old sender never upgrades into same peer new selection",
+    "targetFailed": true,
+    "elapsedSeconds": 12.257420063018799
+  },
+  {
+    "name": "publish-failure-leaks-lease",
+    "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+    "originalSha256": "052956cce2aa3d045dada764a7345075b117bb8d9630c076f7bd80b9625f90bb",
+    "mutatedSha256": "2816b2bcab34217d31ab5aec0d12f048c4d1bc09314481eab51ad95b7882ece9",
+    "before": "catch {try {RetireMobilePlayerConnection(scope);}finally {_mobileRegistry.Retire(runtime);}throw;}",
+    "after": "catch {_mobileRegistry.Retire(runtime);throw;}",
+    "buildExit": 0,
+    "runExit": -6,
+    "target": "registered then Publish failure releases lease",
+    "requiredMarker": "ASSERT:registered then Publish failure releases lease",
+    "targetFailed": true,
+    "elapsedSeconds": 11.933749914169312
+  },
+  {
+    "name": "closing-as-source-fault",
+    "path": "server-business/Online/BusinessServer.MobilePlayerBinding.cs",
+    "originalSha256": "0c73be37e66721bf52a74ba1f56ea6631bb628cbf17205348dbc074b5a5ecc14",
+    "mutatedSha256": "59b494b37868ab46b16e797a5750eae60452276fc43b386e41042a8dc759526a",
+    "before": "validatedPeer=peer;return !peer.Stop.IsCancellationRequested;",
+    "after": "validatedPeer=peer;if(peer.Stop.IsCancellationRequested)throw new InvalidOperationException(\"negative_closing_as_source_fault\");return true;",
+    "buildExit": 0,
+    "runExit": -6,
+    "target": "ordinary stopped sample cannot cancel Host",
+    "requiredMarker": "FAIL_TARGET:ordinary stopped sample cannot cancel Host",
+    "targetFailed": true,
+    "elapsedSeconds": 12.250130414962769
+  }
+]

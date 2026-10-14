@@ -69,6 +69,7 @@ public sealed partial class BusinessServer
         internal bool OwnerHpAdmission;
         internal int ReceiverIndex;
         internal NewMobileRuntimeHandle? Runtime;
+        internal MobilePlayerSenderLease? PlayerConnection;
         internal StableSourceSubject? Subject;
     }
     private sealed class MobileFrameClock(TimeProvider time):IFrameClock
@@ -209,7 +210,16 @@ public sealed partial class BusinessServer
             if(!MobileAuthority(peer)||peer.MobileWorld is not{} selected){peer.Close();return true;}
             if(selected.Ready)return true; // NEW bounded duplicate-Ready policy: no republish/no cursor reset.
             int index=Enumerable.Range(1,1799).First(i=>!_peers.Values.Any(p=>p.MobileWorld?.ReceiverIndex==i));
-            if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,checked((int)peer.Id),false)))
+            int receiverLink;
+            if(MobileMetricEnabled)
+            {
+                var lease=selected.PlayerConnection??throw new InvalidOperationException("mobile_player_receiver_unregistered");
+                if(!TryValidateMobilePlayerSender(lease,out var receiverPeer,requireReady:false))return true;
+                if(!ReferenceEquals(receiverPeer,peer))throw new InvalidOperationException("mobile_player_receiver_identity");
+                receiverLink=lease.Link; // source-link domain, never narrow signed64 Peer.Id
+            }
+            else receiverLink=checked((int)peer.Id); // unchanged legacy idle/static profile
+            if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,receiverLink,false)))
                 throw new InvalidOperationException("mobile_receiver_attach_failed");
             selected.ReceiverIndex=index;selected.Ready=true;
             selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
@@ -253,6 +263,10 @@ public sealed partial class BusinessServer
     }
     private void BeginMobileSelection(Peer peer,uint id)
     {
+        if(MobileMetricEnabled&&_mobilePlayerPreparing)throw new InvalidOperationException("mobile_player_preparation_reentry");
+        if(MobileMetricEnabled)_mobilePlayerPreparing=true;
+        try
+        {
         if(!MobileAuthority(peer))throw new InvalidOperationException("mobile_selection_authority");
         var p=_store.State.AdventurePlayers[id];var pos=AdventureNavigation.Project(p.Position);
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
@@ -282,6 +296,7 @@ public sealed partial class BusinessServer
             }
             try
             {
+                if(MobileMetricEnabled)scope.PlayerConnection=RegisterMobilePlayerConnection(peer,scope,runtime);
                 var subject=new StableSourceSubject(runtime.SourceId,1,()=>
                 {
                     if(!ReferenceEquals(peer.MobileWorld,scope)||!MobileAuthority(peer)||!_mobileRegistry.IsLive(runtime))
@@ -291,13 +306,16 @@ public sealed partial class BusinessServer
                     MobileLastSampleCounter18D4=_mobileRegistry.Inspect(runtime).SourceCounter18D4;
                     return state;
                 });
+                if(MobileMetricEnabled)BeforeMobilePlayerPublishForTest?.Invoke(_mobileRegistry,runtime);
                 _mobileRegistry.Publish(runtime);
                 if(!_mobileSampler!.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
                 scope.Runtime=runtime;scope.Subject=subject;
             }
-            catch {_mobileRegistry.Retire(runtime);throw;}
+            catch {try {RetireMobilePlayerConnection(scope);}finally {_mobileRegistry.Retire(runtime);}throw;}
         }
         peer.MobileWorld=scope;
+        }
+        finally {if(MobileMetricEnabled)_mobilePlayerPreparing=false;}
     }
     private void SendMobileSelectionLoad(Peer peer)
     {
@@ -307,7 +325,8 @@ public sealed partial class BusinessServer
     private void RetireMobileSelection(Peer peer)
     {
         if(peer.MobileWorld is not{} scope)return;
-        if(scope.Runtime is{} runtime){_mobileRegistry!.Retire(runtime);scope.Runtime=null;}
+        try {RetireMobilePlayerConnection(scope);}
+        finally {if(scope.Runtime is{} runtime){_mobileRegistry!.Retire(runtime);scope.Runtime=null;}}
         if(scope.Subject is{} subject)_mobileSampler!.TryRemoveSubject(subject);
         if(scope.ReceiverIndex!=0)_mobileSampler!.TryDetachReceiver(scope.ReceiverIndex);
         // Leaving receiver must not remove the shared static creature from any
@@ -349,7 +368,15 @@ public sealed partial class BusinessServer
         _mobileSamples++;
         if(_mobileStaticRetired||sample.SourceNpcId!=_mobileOptions!.Projection.CreatureSpawnId)return;
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
-        if(peer is null||peer.Id!=sample.RecipientLink||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||scope.CreatureKnown)return;
+        if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||scope.CreatureKnown)return;
+        if(MobileMetricEnabled)
+        {
+            var lease=scope.PlayerConnection;
+            if(lease is null||lease.Link!=sample.RecipientLink)return;
+            BeforeMobilePlayerSampleValidationForTest?.Invoke();
+            if(!TryValidateMobilePlayerSender(lease,out var samplePeer)||!ReferenceEquals(samplePeer,peer))return;
+        }
+        else if(peer.Id!=sample.RecipientLink)return; // unchanged legacy link domain
         SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(ObjGuid.Create(sample.SourceNpcId,10),BuildMobileCreature(scope)),scope.Hero));
         scope.CreatureKnown=true;
     }

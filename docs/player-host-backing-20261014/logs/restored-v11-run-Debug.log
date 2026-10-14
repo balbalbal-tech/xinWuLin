@@ -1,0 +1,5 @@
+PASS canonical real registry backing and fail-closed unknowns assertions=87
+PASS actual TCP Host registration reuse capacity and failed publication assertions=161
+PASS metric failure cleanup preserves existing visible failure assertions=169
+PASS actual periodic sample and Ready closing windows preserve other Peers and invariant failures assertions=221
+RESULT 221 assertions, 4 groups, PASS

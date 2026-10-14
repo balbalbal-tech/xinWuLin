@@ -36,3 +36,10 @@ public sealed record NewMobileRuntimeInspection(object RootLifetime,object FifoL
     int ChildIndex,int Template14D0,int Hp,int MaxHp,int Mp,int MaxMp,int Third,int MaxThird,
     int OccupancyCount,int PlayerActive,uint PlayerFlags8720C,uint PlayerFlags8721C,
     int SourceCounter18D4,ulong ManagedTopologyToken,string WorldPolicy,string ProfileHash);
+
+/// <summary>NEW read-only facts from the actual metric Entry.Player backing.
+/// Opaque addresses are registered labels; they are not native pointers. Known
+/// bytes are finite admission facts, not full Player construction/reset/load.</summary>
+public sealed record NewMobilePlayerBackingInspection(object PlayerLifetime,ulong PlayerAddress,
+    object NpcLifetime,ulong NpcAddress,int PlayerPoolIndex,int NpcPoolIndex,long SlotGeneration,
+    int RepresentedExtent,int KnownByteCount,bool ConnectionRegistered);

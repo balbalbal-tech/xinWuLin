@@ -1,0 +1,14 @@
+PASS canonical real registry backing and fail-closed unknowns assertions=87
+PASS actual TCP Host registration reuse capacity and failed publication assertions=161
+PASS metric failure cleanup preserves existing visible failure assertions=169
+FAIL_TARGET:ordinary stopped sample cannot cancel Host
+Unhandled exception. System.InvalidOperationException: negative_closing_as_source_fault
+   at Jianxia2.BusinessHost.BusinessServer.TryValidateMobilePlayerSender(MobilePlayerSenderLease lease, Peer& validatedPeer, Boolean requireReady) in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/server-business/Online/BusinessServer.MobilePlayerBinding.cs:line 102
+   at Jianxia2.BusinessHost.BusinessServer.PublishMobileSample(ObjectSampleForRecipient sample) in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/server-business/Online/BusinessServer.MobileBootstrap.cs:line 377
+   at Jianxia2.Server.GS.MobileRegionSampling.StableCurrentRegionSampler.Visit(AcceptedCoreFrame frame, Action`1 onSample, Action`2 onNpcUpdate) in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/server/GS/MobileRegionSampling/Recovered_StableRegionSampling.cs:line 223
+   at Jianxia2.BusinessHost.BusinessServer.PollMobileBootstrapCore() in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/server-business/Online/BusinessServer.MobileBootstrap.cs:line 160
+   at Jianxia2.BusinessHost.BusinessServer.MobileBootstrapLoop() in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/server-business/Online/BusinessServer.MobileBootstrap.cs:line 135
+   at Jianxia2.BusinessHost.BusinessServer.DisposeAsync() in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/server-business/Online/BusinessServer.cs:line 775
+   at Jianxia2.BusinessHost.BusinessServer.DisposeAsync() in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/server-business/Online/BusinessServer.cs:line 811
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/player-host-backing-candidate/source/tests/MobilePlayerBacking/Program.cs:line 224
+   at Program.<Main>(String[] args)

@@ -1,0 +1,22 @@
+{
+  "commit": "7460246832a8100bf2bd2fad5d513769e49c72c4",
+  "parent": "02498c9df232647c30d5372eedc94e30b72f4873",
+  "officialReceiptSha256": "4bd2d40a849c3f38df868b83fcf741b68f99c7b45e5c11b9b085194dfcc707ae",
+  "approvedManifest": "dff08d0026c30899c155f275d660b5b279aaf7977b858427649ffce0540984ae",
+  "freshProductionBytes": [
+    {
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "sha256": "40fb4019ac56d8f24ab0e72717f92134fa1ae5cff99b4665895bbe03e0e1da24",
+      "gitBlobSha1": "27ded7efa057e7c10e3ee76900187e011b1e1f98",
+      "exactApprovedOverlay": true
+    },
+    {
+      "path": "shared/MobileWorldProtocol/MobileMovementCodec.cs",
+      "sha256": "f79eea561e86b00b2cf844ae7a2e653091fffa4bd324e9401469a195c0004f7c",
+      "gitBlobSha1": "869e15598cd3fd862fdb6d366962829ac8d5fb1e",
+      "exactApprovedOverlay": true
+    }
+  ],
+  "remainingFourTestsBoundByOfficialAllFileReceipt": true,
+  "note": "Reconciles earlier approved-candidate combination with actual published commit; does not relabel the first builds as having had prior official publication evidence."
+}

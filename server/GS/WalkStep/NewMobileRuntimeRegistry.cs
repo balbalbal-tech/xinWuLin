@@ -23,14 +23,6 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     private long generation;
     private static long nextIdentity=0x40000000;
     private bool disposed;
-    private sealed class Player
-    {
-        internal readonly int Index;
-        internal Player(int index){Index=index;}
-        internal readonly int Field6008=0,Field6010=0,Active=1;
-        internal readonly uint Flags8720C=0,Flags8721C=0,Control5B20=0,Control5B24=0;
-        internal readonly byte Companion=255;
-    }
     private sealed class Region
     {
         internal readonly int OriginX,OriginY;
@@ -82,7 +74,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             long serial=Interlocked.Increment(ref nextIdentity);
             if(serial>uint.MaxValue)throw new OverflowException("NEW source identity space exhausted; identities never reused.");
             var handle=new NewMobileRuntimeHandle(this,input,1,nextGeneration,checked((uint)serial));
-            var player=new Player(PlayerSlot);
+            var player=new Player(PlayerSlot,IsMetric);
             int fx=checked((int)(input.XQ16/64)),fy=checked((int)(input.YQ16/64));
             int x=fx>>10,y=fy>>10,originX=x/512*512,originY=y/1024*1024;
             int cx=(x-originX)/32,cy=(y-originY)/32;
@@ -108,11 +100,12 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
+                if(IsMetric)player.NewBindNpc(root.CurrentIndexAt0c,topology);
                 var entry=new Entry(handle,root,player,region,authority,topology);
                 roots[1]=entry;players[PlayerSlot]=player;generation=nextGeneration;
                 return handle;
             }
-            catch {rootSlots[1]=null;players[PlayerSlot]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
+            catch {player.RetireCanonical();rootSlots[1]=null;players[PlayerSlot]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
         }
     }
     public void Publish(NewMobileRuntimeHandle handle)
@@ -185,6 +178,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         {
             var e=Resolve(handle,false);
             e.Published=false;e.Frozen=true;
+            e.Player.RetireCanonical(); // NEW revoke canonical reads/connection before disposal
             e.Authority.InvalidateHeldRegistration(); // invalidate BEFORE unlink/reuse/dispose
             roots[1]=null;rootSlots[1]=null;players[PlayerSlot]=null;
             e.Authority.DisposeHeldRoot();

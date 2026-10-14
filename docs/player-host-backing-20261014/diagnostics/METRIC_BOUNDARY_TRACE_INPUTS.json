@@ -1,0 +1,20 @@
+{
+  "note": "Diagnostic-only copy. The existing immediate assertion/poll remains. Snapshots are captured under Host gate and printed in finally after assertion; observations may still affect scheduling. The normal regression BoundaryTests source remains unchanged.",
+  "files": [
+    {
+      "path": "source/tests/MobileMetricTransaction/BoundaryTests.cs",
+      "bytes": 5586,
+      "sha256": "b547261e6594ee12324fd4b52def10ff2a0abf24edfb3d452a850b943bed6b9d"
+    },
+    {
+      "path": "diagnostics/MetricBoundaryTrace/BoundaryTests.cs",
+      "bytes": 6745,
+      "sha256": "ff5fef8cc915c247ff6a847bb542c70b468c70c783dd2637f0e21dee48188f0b"
+    },
+    {
+      "path": "diagnostics/MetricBoundaryTrace/MetricBoundaryTrace.csproj",
+      "bytes": 1127,
+      "sha256": "6a7390f4099c423450a4fd71eccbbce7f07d640744a78ce789a190eab3e0d165"
+    }
+  ]
+}

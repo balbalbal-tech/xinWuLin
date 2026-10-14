@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": 221,
+  "groups": [
+    "canonical real registry backing and fail-closed unknowns",
+    "actual TCP Host registration reuse capacity and failed publication",
+    "metric failure cleanup preserves existing visible failure",
+    "actual periodic sample and Ready closing windows preserve other Peers and invariant failures"
+  ],
+  "scope": "real metric canonical identity/backing and NEW connection registration; no Player reset/load/checker scheduling"
+}

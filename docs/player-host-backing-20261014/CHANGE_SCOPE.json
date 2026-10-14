@@ -1,0 +1,25 @@
+{
+  "base": "4b4ecfa5017a1c2a1fb0a67a328f14a3fce47a4f",
+  "inputs": "Exact 5 modified production files freshly fetched from official commit; assembled source is not a full main checkout",
+  "files": [
+    "server/GS/WalkStep/NewMobileRuntimeRegistry.cs",
+    "server/GS/WalkStep/NewMobileRuntimeRegistry.PlayerBacking.cs",
+    "server/GS/WalkStep/NewMobileRuntimeContracts.cs",
+    "server-business/Online/BusinessServer.MobileBootstrap.cs",
+    "server-business/Online/BusinessServer.MobileMetric.cs",
+    "server-business/Online/BusinessServer.MobilePlayerBinding.cs",
+    "server-business/Online/BusinessServer.cs",
+    "tests/MobilePlayerBacking/MobilePlayerBacking.csproj",
+    "tests/MobilePlayerBacking/Program.cs",
+    "tests/MobileRuntimeAdmission/AdditionalTests.cs",
+    "tests/MobileMetricTransaction/BoundaryTests.cs"
+  ],
+  "sdkStarted": true,
+  "fullPlayerReset": false,
+  "taskLoad": false,
+  "checkerScheduling": false,
+  "combat": false,
+  "oldSaveMigration": false,
+  "idleCompatibility": "Private legacy flag fault seam retained only for Idle; Metric reads canonical bytes exclusively. Existing test changes only reflected field name.",
+  "metricBoundaryCorrection": "Single controlled real Close proved client disconnected while Host gate blocks Unselect, including after original Poll. Existing immediate close fact and original retirement/reconnect assertions retained; actual Host-gated Unselect+peer removal condition awaited under existing bounded Until deadline. Does not attribute prior single failure."
+}

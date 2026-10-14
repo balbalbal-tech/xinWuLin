@@ -1,0 +1,35 @@
+{
+  "sdk": "8.0.425",
+  "sdkVerification": {
+    "verifiedUtc": "2026-10-14T00:57:52.214684+00:00",
+    "metadataSource": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json",
+    "archiveSource": "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.425/dotnet-sdk-8.0.425-linux-x64.tar.gz",
+    "sdkVersion": "8.0.425",
+    "archiveBytes": 216833108,
+    "archiveSha512": "934b8060a7190e5909ad1fd0785db542f487b3bbf6cdd14826b02095fdd0d0394298b1634085eff302928fccc33f7c1a7253e9b87df555fc36fce819bcd2e798",
+    "safeArchiveMembers": 5559,
+    "installPath": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425",
+    "priorSdkReferenceManifest": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-checker-composition-20261013/SDK_REFERENCES.json",
+    "priorSdkReferenceFilesMatched": 165
+  },
+  "actualRuntimeInputs": [
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/maps/maps_s.pak",
+      "bytes": 27162910,
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+    },
+    {
+      "path": "/tmp/jianxia-runtime-dependencies-20261014/native-build/libbusiness_lua.so",
+      "bytes": 358336,
+      "sha256": "bc11d3d25ae0ebb02032b9a0c576bb4d2095d5a09b07c7e32cceef6a50d3ae51"
+    },
+    {
+      "path": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+      "bytes": 68424,
+      "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931"
+    }
+  ],
+  "nativeAlreadyProvisioned": true,
+  "newSoftwareInstalledByThisLane": false,
+  "originalGsExecuted": false
+}
