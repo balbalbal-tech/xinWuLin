@@ -1,0 +1,642 @@
+{
+  "schema": "gs-walk-step-literal-v1",
+  "oracle": "independent-static-source-no-original-execution",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "tables": {
+    "X": [
+      0,
+      -100,
+      -199,
+      -297,
+      -391,
+      -482,
+      -568,
+      -649,
+      -724,
+      -791,
+      -851,
+      -903,
+      -946,
+      -979,
+      -1004,
+      -1019,
+      -1024,
+      -1019,
+      -1004,
+      -979,
+      -946,
+      -903,
+      -851,
+      -791,
+      -724,
+      -649,
+      -568,
+      -482,
+      -391,
+      -297,
+      -199,
+      -100,
+      0,
+      100,
+      199,
+      297,
+      391,
+      482,
+      568,
+      649,
+      724,
+      791,
+      851,
+      903,
+      946,
+      979,
+      1004,
+      1019,
+      1024,
+      1019,
+      1004,
+      979,
+      946,
+      903,
+      851,
+      791,
+      724,
+      649,
+      568,
+      482,
+      391,
+      297,
+      199,
+      100
+    ],
+    "Y": [
+      1024,
+      1019,
+      1004,
+      979,
+      946,
+      903,
+      851,
+      791,
+      724,
+      649,
+      568,
+      482,
+      391,
+      297,
+      199,
+      100,
+      0,
+      -100,
+      -199,
+      -297,
+      -391,
+      -482,
+      -568,
+      -649,
+      -724,
+      -791,
+      -851,
+      -903,
+      -946,
+      -979,
+      -1004,
+      -1019,
+      -1024,
+      -1019,
+      -1004,
+      -979,
+      -946,
+      -903,
+      -851,
+      -791,
+      -724,
+      -649,
+      -568,
+      -482,
+      -391,
+      -297,
+      -199,
+      -100,
+      0,
+      100,
+      199,
+      297,
+      391,
+      482,
+      568,
+      649,
+      724,
+      791,
+      851,
+      903,
+      946,
+      979,
+      1004,
+      1019
+    ]
+  },
+  "directions": [
+    {
+      "name": "east",
+      "delta": [
+        100,
+        0
+      ],
+      "distance": 100,
+      "q": 0,
+      "direction": 48,
+      "table": [
+        1024,
+        0
+      ]
+    },
+    {
+      "name": "west",
+      "delta": [
+        -100,
+        0
+      ],
+      "distance": 100,
+      "q": 0,
+      "direction": 16,
+      "table": [
+        -1024,
+        0
+      ]
+    },
+    {
+      "name": "north_native",
+      "delta": [
+        0,
+        100
+      ],
+      "distance": 100,
+      "q": 1024,
+      "direction": 0,
+      "table": [
+        0,
+        1024
+      ]
+    },
+    {
+      "name": "south_native",
+      "delta": [
+        0,
+        -100
+      ],
+      "distance": 100,
+      "q": -1024,
+      "direction": 32,
+      "table": [
+        0,
+        -1024
+      ]
+    },
+    {
+      "name": "north_east",
+      "delta": [
+        100,
+        100
+      ],
+      "distance": 141,
+      "q": 726,
+      "direction": 56,
+      "table": [
+        724,
+        724
+      ]
+    },
+    {
+      "name": "north_west",
+      "delta": [
+        -100,
+        100
+      ],
+      "distance": 141,
+      "q": 726,
+      "direction": 8,
+      "table": [
+        -724,
+        724
+      ]
+    },
+    {
+      "name": "south_west",
+      "delta": [
+        -100,
+        -100
+      ],
+      "distance": 141,
+      "q": -726,
+      "direction": 24,
+      "table": [
+        -724,
+        -724
+      ]
+    },
+    {
+      "name": "south_east",
+      "delta": [
+        100,
+        -100
+      ],
+      "distance": 141,
+      "q": -726,
+      "direction": 40,
+      "table": [
+        724,
+        -724
+      ]
+    },
+    {
+      "name": "exact_table_tie_retains5",
+      "delta": [
+        11,
+        18
+      ],
+      "distance": 21,
+      "q": 877,
+      "direction": 59,
+      "table": [
+        482,
+        903
+      ]
+    },
+    {
+      "name": "one_below_tie_selects6",
+      "delta": [
+        47,
+        77
+      ],
+      "distance": 90,
+      "q": 876,
+      "direction": 58,
+      "table": [
+        568,
+        851
+      ]
+    },
+    {
+      "name": "negative_idiv_truncates_zero",
+      "delta": [
+        100,
+        -1
+      ],
+      "distance": 100,
+      "q": -10,
+      "direction": 48,
+      "table": [
+        1024,
+        0
+      ]
+    }
+  ],
+  "speeds": [
+    {
+      "speed": 0,
+      "substeps": []
+    },
+    {
+      "speed": 1,
+      "substeps": [
+        1
+      ]
+    },
+    {
+      "speed": 30,
+      "substeps": [
+        30
+      ]
+    },
+    {
+      "speed": 31,
+      "substeps": [
+        31
+      ]
+    },
+    {
+      "speed": 32,
+      "substeps": [
+        31,
+        1
+      ]
+    },
+    {
+      "speed": 33,
+      "substeps": [
+        31
+      ]
+    },
+    {
+      "speed": 65535,
+      "substeps": [
+        31
+      ]
+    }
+  ],
+  "near": [
+    {
+      "delta": [
+        15,
+        0
+      ],
+      "offsetFraction": 0,
+      "near": true
+    },
+    {
+      "delta": [
+        15,
+        5
+      ],
+      "offsetFraction": 0,
+      "near": true
+    },
+    {
+      "delta": [
+        16,
+        0
+      ],
+      "offsetFraction": 0,
+      "near": false
+    },
+    {
+      "delta": [
+        16,
+        0
+      ],
+      "offsetFraction": 1023,
+      "near": false
+    }
+  ],
+  "boundaries": [
+    {
+      "name": "positive_equality_x",
+      "cell": [
+        2,
+        2
+      ],
+      "offset": [
+        1024,
+        0
+      ],
+      "delta": [
+        31744,
+        0
+      ],
+      "probeCell": [
+        3,
+        2
+      ],
+      "probeOffset": [
+        0,
+        0
+      ],
+      "commitCell": [
+        2,
+        2
+      ],
+      "commitOffset": [
+        32768,
+        0
+      ]
+    },
+    {
+      "name": "negative_x",
+      "cell": [
+        2,
+        2
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "delta": [
+        -1024,
+        0
+      ],
+      "probeCell": [
+        1,
+        2
+      ],
+      "probeOffset": [
+        31744,
+        0
+      ],
+      "commitCell": [
+        1,
+        2
+      ],
+      "commitOffset": [
+        31744,
+        0
+      ]
+    },
+    {
+      "name": "positive_equality_y",
+      "cell": [
+        2,
+        2
+      ],
+      "offset": [
+        0,
+        1024
+      ],
+      "delta": [
+        0,
+        31744
+      ],
+      "probeCell": [
+        2,
+        3
+      ],
+      "probeOffset": [
+        0,
+        0
+      ],
+      "commitCell": [
+        2,
+        2
+      ],
+      "commitOffset": [
+        0,
+        32768
+      ]
+    },
+    {
+      "name": "next_positive_after_equality",
+      "cell": [
+        2,
+        2
+      ],
+      "offset": [
+        32768,
+        0
+      ],
+      "delta": [
+        1024,
+        0
+      ],
+      "probeCell": [
+        3,
+        2
+      ],
+      "probeOffset": [
+        1024,
+        0
+      ],
+      "commitCell": [
+        3,
+        2
+      ],
+      "commitOffset": [
+        1024,
+        0
+      ]
+    },
+    {
+      "name": "diagonal_normalizes_x_then_y",
+      "cell": [
+        2,
+        2
+      ],
+      "offset": [
+        16384,
+        16384
+      ],
+      "delta": [
+        22444,
+        22444
+      ],
+      "probeCell": [
+        3,
+        3
+      ],
+      "probeOffset": [
+        6060,
+        6060
+      ],
+      "commitCell": [
+        3,
+        3
+      ],
+      "commitOffset": [
+        6060,
+        6060
+      ]
+    }
+  ],
+  "context": [
+    {
+      "outcome": "near",
+      "before": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "after": [
+        0,
+        0,
+        33,
+        0
+      ],
+      "beforeDirection": 7,
+      "afterDirection": 7
+    },
+    {
+      "outcome": "clear",
+      "before": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "after": [
+        11,
+        0,
+        33,
+        44
+      ],
+      "beforeDirection": 7,
+      "afterDirection": 48
+    },
+    {
+      "outcome": "source255",
+      "before": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "after": [
+        11,
+        22,
+        33,
+        44
+      ],
+      "beforeDirection": 7,
+      "afterDirection": 7
+    }
+  ],
+  "partial": {
+    "name": "speed32_retains31_before_near_stop",
+    "start": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "target": [
+      80,
+      64
+    ],
+    "speed": 32,
+    "attemptedSteps": [
+      31,
+      1
+    ],
+    "sourceReturns": [
+      1,
+      0
+    ],
+    "successfulSubsteps": 1,
+    "final": [
+      2,
+      2,
+      31744,
+      0
+    ],
+    "direction": 48,
+    "context": [
+      0,
+      0,
+      33,
+      0
+    ],
+    "triggerReads": [
+      [
+        2,
+        2
+      ]
+    ],
+    "oldTriggerCache": 123,
+    "newTriggerCache": 0,
+    "removeAddCounts": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "stopped": true,
+    "finalMovementFlagWrites": false,
+    "nativePosition": [
+      95,
+      64
+    ]
+  }
+}

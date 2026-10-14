@@ -1,0 +1,16 @@
+# Executed from candidate/neutral-validation-root; real repository-relative tree.
+# DOTNET_ROOT=/tmp/jianxia-toolchain-20261014/dotnet-8.0.425
+# DOTNET_CLI_HOME=candidate/validation/dotnet-home (writable)
+# DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+# DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 MSBUILDDISABLENODEREUSE=1
+# dotnet resolves the official 8.0.425 binary above. No ProjectPath overrides.
+python tests/GsWalkStep/verify_evidence.py --elf /tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf
+python tests/GsWalkStep/verify_fixtures.py
+dotnet restore tests/GsWalkStep/GsWalkStep.Tests.csproj --configfile tests/GsWalkStep/NuGet.Config --disable-parallel -p:UseSharedCompilation=false -m:1 -nr:false
+dotnet build tests/GsWalkStep/GsWalkStep.Tests.csproj --no-restore -c Debug -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 -nr:false
+dotnet runtime/gs-foundation/walk-step/bin/tests/Debug/net8.0/GsWalkStep.Tests.dll tests/GsWalkStep/fixtures.json
+dotnet build tests/GsWalkStep/GsWalkStep.Tests.csproj --no-restore -c Release -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 -nr:false
+dotnet runtime/gs-foundation/walk-step/bin/tests/Release/net8.0/GsWalkStep.Tests.dll tests/GsWalkStep/fixtures.json
+# Negative: independently change partial.nativePosition[0] from95 to80 in a temporary copy.
+dotnet runtime/gs-foundation/walk-step/bin/tests/Debug/net8.0/GsWalkStep.Tests.dll ../validation/tampered-fixtures.json
+# Expected rejection: nonzero134 at Independent fixture hash. Original fixture unchanged.

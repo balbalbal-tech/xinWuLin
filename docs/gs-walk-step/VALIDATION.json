@@ -1,0 +1,63 @@
+{
+  "scope": "Immutable finite WalkStep planning checkpoint; no Apply/live gameplay integration",
+  "sdk": "Official dotnet8.0.425; offline emptyfeeds; serial m:1; nr:false; UseSharedCompilation=false; BuildInParallel=false; writable CLI home; no remaining SDK/Godot processes at gate release",
+  "neutralLayout": {
+    "module": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+    "test": "tests/GsWalkStep/GsWalkStep.Tests.csproj",
+    "defaultProjectReferences": true,
+    "pathOverrides": false,
+    "sourceBindings": "SOURCE_BINDINGS.json"
+  },
+  "debug": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "assertions": 7278,
+    "finitePlans": 75,
+    "log": "build-logs/tests-Debug-final.log"
+  },
+  "release": {
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "assertions": 7278,
+    "finitePlans": 75,
+    "log": "build-logs/tests-Release-final.log"
+  },
+  "staticEvidence": {
+    "fullOriginalElfReadOnly": true,
+    "ranges": 20,
+    "rangeBytes": 7935,
+    "tableAndPointerBytes": 528,
+    "log": "build-logs/evidence-full-elf.log"
+  },
+  "negativeTests": {
+    "pythonFixtureTamperCases": 5,
+    "pythonAsmTamperCases": 1,
+    "compiledRunnerFixtureTamperExit": 134,
+    "compiledRunnerFailure": "Independent fixture hash"
+  },
+  "correctedAttempts": [
+    {
+      "kind": "author compile annotation",
+      "detail": "Initial CS8629 trigger.Value flow analysis; added DoesNotReturn to throwing Fail helper, no semantic change"
+    },
+    {
+      "kind": "invocation",
+      "detail": "First dotnet run erroneously passed -m/-nr through to runner; corrected to separate serial dotnet build and direct DLL invocation"
+    },
+    {
+      "kind": "invocation",
+      "detail": "First direct DLL path guessed default test bin; corrected to test project declared runtime output path"
+    },
+    {
+      "kind": "independent test helper",
+      "detail": "Unconditional world version assertion compared world10 to supplied stale expected11; test author corrected to supplied evidence expected version; explicit stale refusal assertions retained"
+    }
+  ],
+  "notRun": [
+    "original GS execution/loading/emulation",
+    "live authority Apply",
+    "Godot",
+    "host/socket/mobile wiring"
+  ],
+  "readOnlyInputs": "Source and world immutable snapshots; exact matching dispatcher ActionStep snapshot; explicit root/world identity and revision preconditions; no mutation or stale-apply guarantee until future owner adapter"
+}
