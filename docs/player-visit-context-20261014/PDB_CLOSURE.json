@@ -1,0 +1,2699 @@
+{
+  "note": "Read-only actual DLL CodeView and SHA256-bound portable PDB closure, including both compile callers; all recorded document checksums matched retained bytes. No SDK run.",
+  "assemblies": [
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.AttributePackets.dll",
+      "sha256": "717c0dcc0661987e5e485911e7e67263c517f06155bd3e4ee8d662fa5d0b9046",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "d21ef4d6d29da24685d13eae0f35d69dbdbbabb6",
+      "pdbSha256": "1713ff8a5af9d7fd4cae2e4ce9316d6e823ee95b9e0e9d8afa0cf81f6287a3ca",
+      "documents": [
+        {
+          "path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+          "bytes": 381,
+          "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9",
+          "gitSha1": "55f3fe493c9a60f46389ed1460ac1ab4fff6e89b",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+          "bytes": 4123,
+          "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee",
+          "gitSha1": "4df09bdc10f0e3197aa1e55c288fddb3c77bd383",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+          "bytes": 4635,
+          "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0",
+          "gitSha1": "aad9065aff396f2fc7f229feed34f1206cfadd0d",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/attribute-packets/obj/module/Debug/net8.0/GsFoundation.AttributePackets.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/attribute-packets/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/attribute-packets/obj/module/Debug/net8.0/GsFoundation.AttributePackets.AssemblyInfo.cs",
+          "bytes": 998,
+          "sha256": "875c813ccdcd8871a57220d8fadffdd31156db4802afc2649381749b625aac25",
+          "gitSha1": "4bbb426ddb6d93c1dae4b6f24249c7571cda85ce",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.CheckerComposition.dll",
+      "sha256": "c02decba6c080d9cc2366e7a92d69b5725ef07ea84e0b9e800f4e1b3517dcd7e",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "26849ca237c13a489ff28f2076104f2f10c2a089",
+      "pdbSha256": "4342bceedbd7227dd26004f3e6267609aa2b0517651d51a0d475298f3c8e8e22",
+      "documents": [
+        {
+          "path": "server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+          "bytes": 6366,
+          "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6",
+          "gitSha1": "1ed7fb9dbc59ecb3accd74e0f9a0f64850f03a13",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CheckerComposition/obj/Debug/net8.0/GsFoundation.CheckerComposition.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CheckerComposition/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CheckerComposition/obj/Debug/net8.0/GsFoundation.CheckerComposition.AssemblyInfo.cs",
+          "bytes": 1004,
+          "sha256": "48a9d49713d8c9c48fba575d831138de4ed735de08b9d1863a8eb5fb6cc72b55",
+          "gitSha1": "028eabe4545663e9bfdfdc70f6ebe519180e3987",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.CheckerDrain.dll",
+      "sha256": "dcde0fa899dcdf4e623226465fb43e1ed852a3288d97ca286e01700c74fe52fe",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "ff6b8185a5cbdd4892e44715faf918b1426949dd",
+      "pdbSha256": "a5c47c1dbe0e4ea06dfe25b96b644a32ef19193a1234120786f2c7a79fe75747",
+      "documents": [
+        {
+          "path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+          "bytes": 6792,
+          "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+          "gitSha1": "36fd4749734916aa79d747a71857db7114d44c7b",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-drain/obj/module/Debug/net8.0/GsFoundation.CheckerDrain.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-drain/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-drain/obj/module/Debug/net8.0/GsFoundation.CheckerDrain.AssemblyInfo.cs",
+          "bytes": 986,
+          "sha256": "0b20686cd792d4f8ff14f338a6297c9f213d68a535b6e9e03024c843aa85195f",
+          "gitSha1": "20288be06c62fdb39d351130008f30dc96d61168",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.CheckerRouting.dll",
+      "sha256": "9a1d588252487a9339611437a21f893426f398b07472cad9a304f01e6a39c522",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "9c6d64ca15fbda4e89d77c9aa4cce9feb62c5685",
+      "pdbSha256": "076822dca9a63b6f2014c8624f0f55e4f35505fa4f0466a3ae1f02b3d8112642",
+      "documents": [
+        {
+          "path": "server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+          "bytes": 10884,
+          "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+          "gitSha1": "17f9eb679700112aeb7b398edbc018c05affcf94",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-routing/obj/module/Debug/net8.0/GsFoundation.CheckerRouting.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-routing/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-routing/obj/module/Debug/net8.0/GsFoundation.CheckerRouting.AssemblyInfo.cs",
+          "bytes": 992,
+          "sha256": "c2c0e448d0e284e807acbf4f03ef1150ea711403ad0913ebe904502b9b59250f",
+          "gitSha1": "6b35f672c15f1984f3329f0a96bc6d2ce6dddf16",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+      "sha256": "dd9d883086e92d175abb60aac5925367d4766847597ac07f09b43bb8ddc35c94",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "2fa0061b3e97c346b156ad6382fd3c3c799b34a3",
+      "pdbSha256": "9eb3ad0055291a09454f524ab172857360bc8ca6e0daa9e5267153b61d93eaea",
+      "documents": [
+        {
+          "path": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+          "bytes": 4756,
+          "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+          "gitSha1": "a3ef88fbc5972ae4e0924a2e8a34fd4bdf3a5d26",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.AssemblyInfo.cs",
+          "bytes": 1019,
+          "sha256": "1f3f8c95aff41cf43cf4987ee7e21f0bbef1440ccc33d815cde90abab487ebba",
+          "gitSha1": "7ba234e72f5bb6380a2eb70f0c9cf1b98eb51f35",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+      "sha256": "f188d0a5dfb47d997eb9dbea64fa10fdfe0de5af671596bcf1f871f0cf25eb40",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "a52d2baf4a796948bfd51b42035e2376596069de",
+      "pdbSha256": "15c87727cc49db4eb7622a5e0c0af6c3d4ec8ac9e8b6f27a9d60586e30ff4e53",
+      "documents": [
+        {
+          "path": "server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+          "bytes": 611,
+          "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad",
+          "gitSha1": "0d5aa14e36b624168840527f36fc95db96b723e1",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+          "bytes": 36130,
+          "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3",
+          "gitSha1": "b72ba0bf1bdac1b3ec5098950ab3b0dfcb6e918c",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/inplace-callers/obj/module/Debug/net8.0/GsFoundation.InplaceAttributeCallers.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/inplace-callers/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/inplace-callers/obj/module/Debug/net8.0/GsFoundation.InplaceAttributeCallers.AssemblyInfo.cs",
+          "bytes": 1019,
+          "sha256": "74b42c8af98f906ab9090f1a8c9f2f85fc76962aa20d25c1d641acba19e170fc",
+          "gitSha1": "9c40faec67c5fd7dbac0164b47d7b228560c2052",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.PlayerCheckerTail.dll",
+      "sha256": "f6135d77be9ecee2ab25ee4813ded95b6445c1cbc6b28b400ed3408ab587ead7",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "fa20cbe97b26c34495d14b31f01afb4544a69fcc",
+      "pdbSha256": "ace83ed29fe95d1b9c852b69df30f5f5a4ee574ec9245241d17ee78fbe3eb913",
+      "documents": [
+        {
+          "path": "server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs",
+          "bytes": 3434,
+          "sha256": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f",
+          "gitSha1": "2f31d7d0de6700f0306239cbded90c21ce55a9fd",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/GsFoundation.PlayerCheckerTail.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/GsFoundation.PlayerCheckerTail.AssemblyInfo.cs",
+          "bytes": 1001,
+          "sha256": "7fab83fa937f6d0d821e148b55ebb56e3eb51f6c9fa31f4b5bb18cded9917ee8",
+          "gitSha1": "523af2b96544708eb3a4535dc5737606bba5747a",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.PlayerLifetime.dll",
+      "sha256": "1c8bd779b41a7c84eb45ba3623d33e85fd0fcd10bbf52cbb1415174f10e6f276",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "572728de436baa48b8b9ce65e4e6455722d609ee",
+      "pdbSha256": "264583a64ab090750f12089984756310250c6fe645cb4ab41d38ce9fda18969e",
+      "documents": [
+        {
+          "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+          "bytes": 7423,
+          "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9",
+          "gitSha1": "897d24477259a80bc37d5b2b478b6cc47285723a",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/GsFoundation.PlayerLifetime.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/GsFoundation.PlayerLifetime.AssemblyInfo.cs",
+          "bytes": 992,
+          "sha256": "582186a1b6055bf8e28f36145ac152bcce726f8f914dfab6bedf5d4e9c9a99c8",
+          "gitSha1": "4e09ec4c7ec388d661da271167e058bc4d4199d9",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.RelationVectorBinding.dll",
+      "sha256": "ac4de68ba6a623c251ba0e40fb034399d7b02bc11c70607ff33c131778c45064",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "ee12d6f9a3574c4c87af67fecbe8d701d87589c7",
+      "pdbSha256": "4016883c92700a0617670a22fd1e0784cfa25bbddcac9ddb131affae7c0ffd87",
+      "documents": [
+        {
+          "path": "server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+          "bytes": 6533,
+          "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516",
+          "gitSha1": "d69e36a3c3bdf9271e58aacc3ca58418f9425873",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+          "bytes": 5028,
+          "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537",
+          "gitSha1": "0a104dcf14035d77c0dbe1a289112cde35091f5e",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+          "bytes": 13729,
+          "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+          "gitSha1": "f1bdee52694df36bd8506b9d4ea16fe1e5bd6445",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+          "bytes": 8828,
+          "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c",
+          "gitSha1": "7a991a7680ee1bf9db900d230a690a309bc4997e",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/relation-binding/obj/module/Debug/net8.0/GsFoundation.RelationVectorBinding.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/relation-binding/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/relation-binding/obj/module/Debug/net8.0/GsFoundation.RelationVectorBinding.AssemblyInfo.cs",
+          "bytes": 1013,
+          "sha256": "fe3113a3ba364248f4d7cceae719444ef4a34f986cff79ebb050751f9d2afea7",
+          "gitSha1": "55008fefa4dd8d83960f8311df617ca1bf675c9b",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "sha256": "49baf59721ba504cbd7338b9101a0d3b083b983307495742572139917adbf1d5",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "8f78208d210f2c489c3586f3e180908ec093aaba",
+      "pdbSha256": "f21eac242f38e6bc5d507457447feb0d1d8d78b7394e8bd32578042a97f3bbeb",
+      "documents": [
+        {
+          "path": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+          "bytes": 16425,
+          "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d",
+          "gitSha1": "4ba716f88668c980846f78a86d6ffd00162add53",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.AssemblyInfo.cs",
+          "bytes": 1028,
+          "sha256": "0a480d5b43c548a2cdf8b6c9554ff7ac8e8aae1b97eb78de78790fe89fe73232",
+          "gitSha1": "00f4afc50fd38f6c215ade1427c08297e6fd80ee",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+      "sha256": "ccd88806e2c1976b461279c327ff1996e8d53b730acd7a51be43b7fb27c7837c",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "30f8f43b33319844bf9fe406bb627175626f5486",
+      "pdbSha256": "0497f1d272e8334b7b87e7a960e27b5c169bc8b9a1d7fe93481e38b0915db22e",
+      "documents": [
+        {
+          "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+          "bytes": 15910,
+          "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+          "gitSha1": "d050a996d9d01197728f451392c1a0601f847e65",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot0-caller/obj/module/Debug/net8.0/GsFoundation.Slot0AttributeCaller.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot0-caller/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot0-caller/obj/module/Debug/net8.0/GsFoundation.Slot0AttributeCaller.AssemblyInfo.cs",
+          "bytes": 1010,
+          "sha256": "2d96c323bddb35b65c7b21710c303fe8d99fa24acd73ba884bdb4953aacc11fa",
+          "gitSha1": "165c2bdda515c887d802111e7e1db8bd37ee1f39",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+      "sha256": "2eb78b3f3adc524c5edfeada5e131d97645d06f3b4abb7e278015407244d4469",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "fff1f31ba632a041a016f61d9108d382ae7589bb",
+      "pdbSha256": "f995760f5a3423af357a42fce825aa12244c3689585e823b1cf0207349ae0b47",
+      "documents": [
+        {
+          "path": "server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+          "bytes": 3910,
+          "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6",
+          "gitSha1": "36e9a67240c76810007c5048a055df92b1aadb5b",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Debug/net8.0/GsFoundation.Slot9AttributeCaller.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Debug/net8.0/GsFoundation.Slot9AttributeCaller.AssemblyInfo.cs",
+          "bytes": 1010,
+          "sha256": "37fd3515dd5c10338488d79d02021fa6365bfb61d4c9c720c6be741c281f39c0",
+          "gitSha1": "675d4848a2de4f385cdeadad1c36dfc782b4a702",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Debug/net8.0/GsPlayerLifetime.dll",
+      "sha256": "88c4ff47418746b56adeefa6a11638227eeaff0a877d1aea84d6754019f9d0ab",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "ef235ad0d83ff7478558492e742626790a4cf384",
+      "pdbSha256": "c3f4de97d7430c71dd198b26e6cfac64fd5aa5104ccb57eebef5dbd85a019f3e",
+      "documents": [
+        {
+          "path": "tests/GsPlayerLifetime/Program.cs",
+          "bytes": 12913,
+          "sha256": "2127454f49f022cd4fcbf22020896ee78333975f9a402530dc232279b6612ba0",
+          "gitSha1": "a66413c22e4a58823bf8309f54be639f82ccd7f6",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerLifetime/obj/Debug/net8.0/GsPlayerLifetime.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerLifetime/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerLifetime/obj/Debug/net8.0/GsPlayerLifetime.AssemblyInfo.cs",
+          "bytes": 959,
+          "sha256": "fff2252e233b3b1293ac47047b81079e0798bc95d432ddebbb606946d8a66da9",
+          "gitSha1": "f8817edf03cecf4022ebed3705e0e19a5471832e",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "sha256": "93da26f2c0d29f64ae0fd12f20e87ea686e7e25e37117099033d7d899595de90",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "de0cca823b54604dac1d7e5c1fd834bfa57d4093",
+      "pdbSha256": "37fc92d61ea715c73f799fd15400b7281ecde9234f595a94e5a4d6bc115983b9",
+      "documents": [
+        {
+          "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+          "bytes": 7921,
+          "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+          "gitSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+          "bytes": 992,
+          "sha256": "9035b89b821b7eae44723dd6b92c357f57ae947dccbd0e9e24df1f872bebd146",
+          "gitSha1": "ce3e29ba035af0a3d960762f8732e4ff913dce82",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Debug/net8.0/GsFoundation.PlayerCallbackBinding.dll",
+      "sha256": "aa4f39c6b6fdf119df3cd50b78f770abbdf3158be1d2e9befc587e79ebdecb27",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "56ed4ba47e587845b855c4ddd180a49e9e0b658b",
+      "pdbSha256": "412935a0ef863467de9184d469dec00be58de68e1bac73c77f94b1abe4ebd61d",
+      "documents": [
+        {
+          "path": "server/GS/PlayerCallbackBinding/Recovered_PlayerCallbackBinding.cs",
+          "bytes": 4872,
+          "sha256": "f2f922a7329b9870ce4ff0e4c03a89915a0a360d2089c77fcab884ac018db4ab",
+          "gitSha1": "01d9820a87a26a818a21614121855a4da2e03451",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCallbackBinding/obj/Debug/net8.0/GsFoundation.PlayerCallbackBinding.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCallbackBinding/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCallbackBinding/obj/Debug/net8.0/GsFoundation.PlayerCallbackBinding.AssemblyInfo.cs",
+          "bytes": 1013,
+          "sha256": "846e842f7e7912ab1b61c3f1c0234dc765676e04f8c5fc69d4859943edf69a50",
+          "gitSha1": "9c853abb1ad9679463d7f80c759f22e1ea9559f2",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Debug/net8.0/GsFoundation.PlayerCheckerTail.dll",
+      "sha256": "f6135d77be9ecee2ab25ee4813ded95b6445c1cbc6b28b400ed3408ab587ead7",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "fa20cbe97b26c34495d14b31f01afb4544a69fcc",
+      "pdbSha256": "ace83ed29fe95d1b9c852b69df30f5f5a4ee574ec9245241d17ee78fbe3eb913",
+      "documents": [
+        {
+          "path": "server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs",
+          "bytes": 3434,
+          "sha256": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f",
+          "gitSha1": "2f31d7d0de6700f0306239cbded90c21ce55a9fd",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/GsFoundation.PlayerCheckerTail.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/GsFoundation.PlayerCheckerTail.AssemblyInfo.cs",
+          "bytes": 1001,
+          "sha256": "7fab83fa937f6d0d821e148b55ebb56e3eb51f6c9fa31f4b5bb18cded9917ee8",
+          "gitSha1": "523af2b96544708eb3a4535dc5737606bba5747a",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Debug/net8.0/GsFoundation.PlayerLifetime.dll",
+      "sha256": "1c8bd779b41a7c84eb45ba3623d33e85fd0fcd10bbf52cbb1415174f10e6f276",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "572728de436baa48b8b9ce65e4e6455722d609ee",
+      "pdbSha256": "264583a64ab090750f12089984756310250c6fe645cb4ab41d38ce9fda18969e",
+      "documents": [
+        {
+          "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+          "bytes": 7423,
+          "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9",
+          "gitSha1": "897d24477259a80bc37d5b2b478b6cc47285723a",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/GsFoundation.PlayerLifetime.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/GsFoundation.PlayerLifetime.AssemblyInfo.cs",
+          "bytes": 992,
+          "sha256": "582186a1b6055bf8e28f36145ac152bcce726f8f914dfab6bedf5d4e9c9a99c8",
+          "gitSha1": "4e09ec4c7ec388d661da271167e058bc4d4199d9",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "sha256": "dac3390d066c68a52e48ac10ace8968b6758b4a75314ffde0be4acccf12f5d84",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "708ec71fbb2a8b40ac180b341ffed859232c1db1",
+      "pdbSha256": "4b22e9ae3d6207528311a2f56676e5f4af4dbf64ed0f3edd25fefb558c428cf1",
+      "documents": [
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+          "bytes": 6204,
+          "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+          "gitSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+          "bytes": 1025,
+          "sha256": "0da587e5cd9d130bbdebab673043a8078fba326cc341be3a64feb4b8922e024d",
+          "gitSha1": "15ff0b5af731be1aed6ee4552527e139634f4e1b",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Debug/net8.0/GsPlayerCallbackBinding.dll",
+      "sha256": "665afa359ea262881cd33f906996c01fcedfaf9a2c00be6f59c6d58db44bbfbe",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "2e0ff840c8090243883ba01a121fb6d226555d91",
+      "pdbSha256": "845d98f7f62ca21eaf502e62a6cb2283da08033fb7d45cd74fb1898e7fdbc889",
+      "documents": [
+        {
+          "path": "tests/GsPlayerCallbackBinding/Program.cs",
+          "bytes": 9345,
+          "sha256": "5f28bb69fe93d74b62c56b2d750603b47aece710ba959c1761ffa0fe123cfd3b",
+          "gitSha1": "dd6e01f0310accf7ffe2ecd803b67f1caaa21ac2",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerCallbackBinding/obj/Debug/net8.0/GsPlayerCallbackBinding.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerCallbackBinding/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerCallbackBinding/obj/Debug/net8.0/GsPlayerCallbackBinding.AssemblyInfo.cs",
+          "bytes": 980,
+          "sha256": "7bf85ead558b6a057a1e760cfecbaf86f324decd65ed3029ff4a868bdcafeb77",
+          "gitSha1": "12778aa1ec1fd81b0ffe21b3a88c48c51646741d",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.AttributePackets.dll",
+      "sha256": "ee64934d0417c90210dc857f1e3923e1083f3bb44f67a1de7fad42f20e8abb76",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "2915e67efc7a574a94aee29ae37bffb7a2b937a8",
+      "pdbSha256": "46b42fa3d953237692ae59a5bf233adfca36d371540c60e80c2716437a2a0d57",
+      "documents": [
+        {
+          "path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+          "bytes": 381,
+          "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9",
+          "gitSha1": "55f3fe493c9a60f46389ed1460ac1ab4fff6e89b",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+          "bytes": 4123,
+          "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee",
+          "gitSha1": "4df09bdc10f0e3197aa1e55c288fddb3c77bd383",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+          "bytes": 4635,
+          "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0",
+          "gitSha1": "aad9065aff396f2fc7f229feed34f1206cfadd0d",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/attribute-packets/obj/module/Release/net8.0/GsFoundation.AttributePackets.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/attribute-packets/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/attribute-packets/obj/module/Release/net8.0/GsFoundation.AttributePackets.AssemblyInfo.cs",
+          "bytes": 1000,
+          "sha256": "a9ac00da69c9ed97a1fdffcf0143f6c9910d73371718587de8b2f92f4fc4ee6d",
+          "gitSha1": "df9cdf9b110cadffc2e687d55a1c80e9a5a5fc25",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.CheckerComposition.dll",
+      "sha256": "92faa0bfe2833028e1f507e0dc90c58f64df24881e9f466e45c863be27e5199e",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "442ced7d2590354988e6f18285b0633fca6bbab3",
+      "pdbSha256": "1522089494df4486be0568b8375304f04c430c9ad93576673a127a0aaf92eae5",
+      "documents": [
+        {
+          "path": "server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+          "bytes": 6366,
+          "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6",
+          "gitSha1": "1ed7fb9dbc59ecb3accd74e0f9a0f64850f03a13",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CheckerComposition/obj/Release/net8.0/GsFoundation.CheckerComposition.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CheckerComposition/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CheckerComposition/obj/Release/net8.0/GsFoundation.CheckerComposition.AssemblyInfo.cs",
+          "bytes": 1006,
+          "sha256": "19c69d2ffe2e6a6e07d177de3406a742af957d3e98ea64e4924d173742c4c36f",
+          "gitSha1": "b3e637176a51564e634fa16886c2d6655b609813",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+      "sha256": "4af0a5b3605102f845c3b1e52b974eed914d4de803afd51696c47dd45effece9",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "f115d15dbe4b1a41b65b9b7a35874d9a1d5c57cd",
+      "pdbSha256": "1bef6130b5b73ed4835c89a6311dafe84b9623819ad8a931078046a857681438",
+      "documents": [
+        {
+          "path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+          "bytes": 6792,
+          "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+          "gitSha1": "36fd4749734916aa79d747a71857db7114d44c7b",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-drain/obj/module/Release/net8.0/GsFoundation.CheckerDrain.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-drain/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-drain/obj/module/Release/net8.0/GsFoundation.CheckerDrain.AssemblyInfo.cs",
+          "bytes": 988,
+          "sha256": "ab5d165faef4ee47aa292a5954b3e6c7ffab0bc9d82eb1e499b060c797464e36",
+          "gitSha1": "60e2e16e650bf49f21b33ceeea409bf0a1062349",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.CheckerRouting.dll",
+      "sha256": "75afa7979422bf87b990083c35f03813c72228ec399d335d9f2f2a2a8f6252b5",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "10108f3320b97a4eae91a9c49571b2b1212ca5ac",
+      "pdbSha256": "9ae34f892e7d68aa00058e1f70971439ca2d8988ca2615bb34be1d54cae72f20",
+      "documents": [
+        {
+          "path": "server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+          "bytes": 10884,
+          "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+          "gitSha1": "17f9eb679700112aeb7b398edbc018c05affcf94",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-routing/obj/module/Release/net8.0/GsFoundation.CheckerRouting.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-routing/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/checker-routing/obj/module/Release/net8.0/GsFoundation.CheckerRouting.AssemblyInfo.cs",
+          "bytes": 994,
+          "sha256": "6948499edfe65775a2d9abdc65a73c6bd18e361590a90bfb72386a156b1d86c3",
+          "gitSha1": "cae08a4bc82fe6fb3435e6e119bedc69fb482be2",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+      "sha256": "40350762ed93d323e69d1553fba2743b1b231134c94eb1d133626419376db170",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "a911526942be624d967461bec873b8add01906a8",
+      "pdbSha256": "67ae1f74fc09a854a55143405423ca7c25e2ef3a0a9b1750fa669ae2827307a0",
+      "documents": [
+        {
+          "path": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+          "bytes": 4756,
+          "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+          "gitSha1": "a3ef88fbc5972ae4e0924a2e8a34fd4bdf3a5d26",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Release/net8.0/GsFoundation.IndexedAttributeHelpers.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Release/net8.0/GsFoundation.IndexedAttributeHelpers.AssemblyInfo.cs",
+          "bytes": 1021,
+          "sha256": "566d0986e25db3eb2e26a5d5c9a799fd9284982ee6b8af9bc140c66f1d2dc10b",
+          "gitSha1": "a4a324e5ce3d5bc946b06007b652f8cee2b6f574",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+      "sha256": "857745ca9167cf5d5453a6cc3dd2b0a2b70bf3ca2f3b90b9ca5e94c76e32b9da",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "e1b45540845ba449a17f784a0c57b28ab8956bf8",
+      "pdbSha256": "fa1a8d81138c2d329d343d74ec961eee966a411e2a1b5716d8b81b72a4838ab4",
+      "documents": [
+        {
+          "path": "server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+          "bytes": 611,
+          "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad",
+          "gitSha1": "0d5aa14e36b624168840527f36fc95db96b723e1",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+          "bytes": 36130,
+          "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3",
+          "gitSha1": "b72ba0bf1bdac1b3ec5098950ab3b0dfcb6e918c",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/inplace-callers/obj/module/Release/net8.0/GsFoundation.InplaceAttributeCallers.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/inplace-callers/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/inplace-callers/obj/module/Release/net8.0/GsFoundation.InplaceAttributeCallers.AssemblyInfo.cs",
+          "bytes": 1021,
+          "sha256": "0cf8b25f2bc58e5bc3be7f756444e327af2edc8522df7c8ce01166d9a1dd27f6",
+          "gitSha1": "3679a3fb58644bdb151742bf65b858ea73615abc",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.PlayerCheckerTail.dll",
+      "sha256": "26995dc068d2874f03be1f8c3fbee5a603a64ad2df7578a596ea969f7f0c992f",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "c8a9eaef04563647a84716e6ebd0fee88cf806ba",
+      "pdbSha256": "b129fa4de27ed9a5daed22b4829c958c8261b89f83f1c881d19ebb45df9f844e",
+      "documents": [
+        {
+          "path": "server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs",
+          "bytes": 3434,
+          "sha256": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f",
+          "gitSha1": "2f31d7d0de6700f0306239cbded90c21ce55a9fd",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/GsFoundation.PlayerCheckerTail.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/GsFoundation.PlayerCheckerTail.AssemblyInfo.cs",
+          "bytes": 1003,
+          "sha256": "3aa5e7923aa96767905f49069e187c4e3bc38c28891daf5ac63e9bb1ffccc399",
+          "gitSha1": "2937866809486cc1d4fc450e85a8222b27538707",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.PlayerLifetime.dll",
+      "sha256": "2b2a91c790429dff9976aace094629681a9f79794844e0e69150b1e97842e1e8",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "7357e64d54f71d42ada7f33e9a3f349de7c4c2c5",
+      "pdbSha256": "046a9b8cb5a1a56fe740ed2fbaa7478af4cf6488bff63157c1ebdb54f4ee8b2a",
+      "documents": [
+        {
+          "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+          "bytes": 7423,
+          "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9",
+          "gitSha1": "897d24477259a80bc37d5b2b478b6cc47285723a",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Release/net8.0/GsFoundation.PlayerLifetime.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Release/net8.0/GsFoundation.PlayerLifetime.AssemblyInfo.cs",
+          "bytes": 994,
+          "sha256": "7e0fe549fdb47dd5fbd5284d4d24a5bf60b96adb87a562884774988c959ec3ef",
+          "gitSha1": "50ddf2a460b3c3194917c06e4e94c502a31b7795",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+      "sha256": "2b0775b8c4c9897ec085bd03e449a69984817d83e0ca22a01e71a87907628b3f",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "fea1a104fe596d40b3232d7579929791bb8ac5b6",
+      "pdbSha256": "bb21a71b3ea551d24997c4c2355ccffb6dd1e2cf5cb2ab865b97567c83b20caf",
+      "documents": [
+        {
+          "path": "server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+          "bytes": 6533,
+          "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516",
+          "gitSha1": "d69e36a3c3bdf9271e58aacc3ca58418f9425873",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+          "bytes": 5028,
+          "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537",
+          "gitSha1": "0a104dcf14035d77c0dbe1a289112cde35091f5e",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+          "bytes": 13729,
+          "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+          "gitSha1": "f1bdee52694df36bd8506b9d4ea16fe1e5bd6445",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+          "bytes": 8828,
+          "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c",
+          "gitSha1": "7a991a7680ee1bf9db900d230a690a309bc4997e",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/relation-binding/obj/module/Release/net8.0/GsFoundation.RelationVectorBinding.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/relation-binding/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/relation-binding/obj/module/Release/net8.0/GsFoundation.RelationVectorBinding.AssemblyInfo.cs",
+          "bytes": 1015,
+          "sha256": "84187fb39595c15e44f6d2d218377e6097250ee63f5b8ea89d91e327bd359f67",
+          "gitSha1": "2c91f7f40fe046582df9404a2e1445838088e804",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "sha256": "791b907c4b1dda121f0c4783560eee42a8114f603028f251573ab1b1ef3a6d58",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "fae97e683b50e24d9d531452b9b374744937c4ee",
+      "pdbSha256": "57bbf7c73daadf69d2df55163a6d8146b6111d44e741228f1224df95db0e3d9e",
+      "documents": [
+        {
+          "path": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+          "bytes": 16425,
+          "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d",
+          "gitSha1": "4ba716f88668c980846f78a86d6ffd00162add53",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.AssemblyInfo.cs",
+          "bytes": 1030,
+          "sha256": "5de947ada8e3dffad805da6f3d9a29905dd8863830c2f1ef36e0c642efdf3407",
+          "gitSha1": "c6fb6507f567970e50da6574a7844e7b5b30a650",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+      "sha256": "093ecc47201e95ba04f33c4141638a74b24da5bc9333907dd8fecd1167fe6b41",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "bbb4f7338fbac64c8626a5a672c9132ccab0b8f4",
+      "pdbSha256": "9e64b68f51fddf8709fa4b3a44a2faa15b4a6617d2922bac178b23c8023048fd",
+      "documents": [
+        {
+          "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+          "bytes": 15910,
+          "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+          "gitSha1": "d050a996d9d01197728f451392c1a0601f847e65",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot0-caller/obj/module/Release/net8.0/GsFoundation.Slot0AttributeCaller.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot0-caller/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot0-caller/obj/module/Release/net8.0/GsFoundation.Slot0AttributeCaller.AssemblyInfo.cs",
+          "bytes": 1012,
+          "sha256": "e22a012f30bc3b96d028ae258a1cdfb1ce8a317e64c1ce06de69322a0e4d2e11",
+          "gitSha1": "54e1bedf955473e761f8734c999058ef5b89a674",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+      "sha256": "60f35ca1407736ef21e37ca8cc2a40c3dc5ba357bea08eb18653a5dc433e1103",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "63bfbfe9a019af409595e160f0bd6cb679385bc0",
+      "pdbSha256": "8f827ed2a90ebcf3df851770e712bb19121f34d7c9b1c0fd2885d81499350c60",
+      "documents": [
+        {
+          "path": "server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+          "bytes": 3910,
+          "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6",
+          "gitSha1": "36e9a67240c76810007c5048a055df92b1aadb5b",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Release/net8.0/GsFoundation.Slot9AttributeCaller.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Release/net8.0/GsFoundation.Slot9AttributeCaller.AssemblyInfo.cs",
+          "bytes": 1012,
+          "sha256": "86928e89958af6279598b9ea7cb712c1ea038f7528f8b478f80312e6be76a286",
+          "gitSha1": "a6d3b8e0502c6d8ca0ae11aaeea7d69e2d943cf6",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerLifetime/bin/Release/net8.0/GsPlayerLifetime.dll",
+      "sha256": "e4d89e010e91b32e6a61eaec9698f17ba1e70f1c86b773998c471e80aefb5bc3",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "eaeb1e350adb5b428c990d0a6872b8464ee9b8ff",
+      "pdbSha256": "7457a33cc72c8bf48dd3d03c3ffcca39dad082d34362390b2c2144ed6bb00465",
+      "documents": [
+        {
+          "path": "tests/GsPlayerLifetime/Program.cs",
+          "bytes": 12913,
+          "sha256": "2127454f49f022cd4fcbf22020896ee78333975f9a402530dc232279b6612ba0",
+          "gitSha1": "a66413c22e4a58823bf8309f54be639f82ccd7f6",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerLifetime/obj/Release/net8.0/GsPlayerLifetime.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerLifetime/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerLifetime/obj/Release/net8.0/GsPlayerLifetime.AssemblyInfo.cs",
+          "bytes": 961,
+          "sha256": "9d4758baa7308dbe7e86729435de8515b71b0f31eb9099d37ea8abba42ca8bd6",
+          "gitSha1": "e690dd450712118a7bdfeb9bb04079629c8a84ab",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "sha256": "45d7517611b2b35e34f94f27850a83e472dd89bfdeee844e010c8aaa9812a1f1",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "e84950f3ac557249b7d9b9aa3c12b34158864ae2",
+      "pdbSha256": "30fbfca4f61c12838d51a29ad1e8f3b289de363a6d1279917442568463161836",
+      "documents": [
+        {
+          "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+          "bytes": 7921,
+          "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+          "gitSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+          "bytes": 994,
+          "sha256": "493f6d3ef9fa21360f8efc2da90d0d0ce8e7bfb97bc64a41709993428cd88e7b",
+          "gitSha1": "00bec64010c0d309dd2b70495bdad4c4f592bd51",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Release/net8.0/GsFoundation.PlayerCallbackBinding.dll",
+      "sha256": "6c6e7c067dc4fa9fe89623c12d3243c186543e720164c96430886fcf9f934655",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "513bec81805f9e438b4cdd12e0f3739d8ea811ed",
+      "pdbSha256": "4a193033ba212923bd363e12c8c37c6b35b6d29a1bbbbd713282e71d835b4a1c",
+      "documents": [
+        {
+          "path": "server/GS/PlayerCallbackBinding/Recovered_PlayerCallbackBinding.cs",
+          "bytes": 4872,
+          "sha256": "f2f922a7329b9870ce4ff0e4c03a89915a0a360d2089c77fcab884ac018db4ab",
+          "gitSha1": "01d9820a87a26a818a21614121855a4da2e03451",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCallbackBinding/obj/Release/net8.0/GsFoundation.PlayerCallbackBinding.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCallbackBinding/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCallbackBinding/obj/Release/net8.0/GsFoundation.PlayerCallbackBinding.AssemblyInfo.cs",
+          "bytes": 1015,
+          "sha256": "cceac4b38cfd95f12721d0a9c8e2a063fcd7dee263935a8057cf955ead7c88bd",
+          "gitSha1": "c5cf9f51dc40ab12d6e30b915160633fed0886d1",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Release/net8.0/GsFoundation.PlayerCheckerTail.dll",
+      "sha256": "26995dc068d2874f03be1f8c3fbee5a603a64ad2df7578a596ea969f7f0c992f",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "c8a9eaef04563647a84716e6ebd0fee88cf806ba",
+      "pdbSha256": "b129fa4de27ed9a5daed22b4829c958c8261b89f83f1c881d19ebb45df9f844e",
+      "documents": [
+        {
+          "path": "server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs",
+          "bytes": 3434,
+          "sha256": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f",
+          "gitSha1": "2f31d7d0de6700f0306239cbded90c21ce55a9fd",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/GsFoundation.PlayerCheckerTail.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/GsFoundation.PlayerCheckerTail.AssemblyInfo.cs",
+          "bytes": 1003,
+          "sha256": "3aa5e7923aa96767905f49069e187c4e3bc38c28891daf5ac63e9bb1ffccc399",
+          "gitSha1": "2937866809486cc1d4fc450e85a8222b27538707",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Release/net8.0/GsFoundation.PlayerLifetime.dll",
+      "sha256": "2b2a91c790429dff9976aace094629681a9f79794844e0e69150b1e97842e1e8",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "7357e64d54f71d42ada7f33e9a3f349de7c4c2c5",
+      "pdbSha256": "046a9b8cb5a1a56fe740ed2fbaa7478af4cf6488bff63157c1ebdb54f4ee8b2a",
+      "documents": [
+        {
+          "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+          "bytes": 7423,
+          "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9",
+          "gitSha1": "897d24477259a80bc37d5b2b478b6cc47285723a",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Release/net8.0/GsFoundation.PlayerLifetime.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerLifetime/obj/Release/net8.0/GsFoundation.PlayerLifetime.AssemblyInfo.cs",
+          "bytes": 994,
+          "sha256": "7e0fe549fdb47dd5fbd5284d4d24a5bf60b96adb87a562884774988c959ec3ef",
+          "gitSha1": "50ddf2a460b3c3194917c06e4e94c502a31b7795",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "sha256": "55959d4799c3d98421797f40c6b36034a5f056cd5e41dffa262023b7500d5811",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "6c9919fdf2d3a648a3d19f50577cc89dfb846bcb",
+      "pdbSha256": "27b59575cb83bc7fcd5f199b31209b366945cadfb4cbbdeefb2df61f3e15bec0",
+      "documents": [
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+          "bytes": 6204,
+          "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+          "gitSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+          "bytes": 1027,
+          "sha256": "94ab75ed37c599f7962d98569e9064ccb400358f4a5f46c9a7190cb24cfadd28",
+          "gitSha1": "dfc0b02e41d1cbe713f0b2b9c47c4bf0e74ec51a",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/bin/Release/net8.0/GsPlayerCallbackBinding.dll",
+      "sha256": "be6da7cb608d5b83fb220fef18b75056ef93e501514e302e05800f8c3fcb05fe",
+      "codeViewPdbIdMatches": true,
+      "embeddedSha256OfPdbWithIdZeroedMatches": true,
+      "pdbId": "1ff81105ff336a468a9e3613338f72b9303f0fad",
+      "pdbSha256": "df510da1fd5fac85331d1c97a1d416aff41da9a86dba85a70f26eb7aa0d3bf2d",
+      "documents": [
+        {
+          "path": "tests/GsPlayerCallbackBinding/Program.cs",
+          "bytes": 9345,
+          "sha256": "5f28bb69fe93d74b62c56b2d750603b47aece710ba959c1761ffa0fe123cfd3b",
+          "gitSha1": "dd6e01f0310accf7ffe2ecd803b67f1caaa21ac2",
+          "generated": false,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerCallbackBinding/obj/Release/net8.0/GsPlayerCallbackBinding.GlobalUsings.g.cs",
+          "bytes": 287,
+          "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+          "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerCallbackBinding/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+          "bytes": 197,
+          "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+          "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        },
+        {
+          "path": "tests/GsPlayerCallbackBinding/obj/Release/net8.0/GsPlayerCallbackBinding.AssemblyInfo.cs",
+          "bytes": 982,
+          "sha256": "61d3fbcac5b600e3c94dfd7533c797ad32a88971c1dc30b2462ad27fc3e85c62",
+          "gitSha1": "7286282d6080ce1935177eaf29d8d502a740d828",
+          "generated": true,
+          "checksumAlgorithm": "SHA256"
+        }
+      ]
+    }
+  ],
+  "uniqueDocuments": [
+    {
+      "path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "bytes": 381,
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9",
+      "gitSha1": "55f3fe493c9a60f46389ed1460ac1ab4fff6e89b",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee",
+      "gitSha1": "4df09bdc10f0e3197aa1e55c288fddb3c77bd383",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "bytes": 4635,
+      "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0",
+      "gitSha1": "aad9065aff396f2fc7f229feed34f1206cfadd0d",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/attribute-packets/obj/module/Debug/net8.0/GsFoundation.AttributePackets.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/attribute-packets/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/attribute-packets/obj/module/Debug/net8.0/GsFoundation.AttributePackets.AssemblyInfo.cs",
+      "bytes": 998,
+      "sha256": "875c813ccdcd8871a57220d8fadffdd31156db4802afc2649381749b625aac25",
+      "gitSha1": "4bbb426ddb6d93c1dae4b6f24249c7571cda85ce",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "bytes": 6366,
+      "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6",
+      "gitSha1": "1ed7fb9dbc59ecb3accd74e0f9a0f64850f03a13",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerComposition/obj/Debug/net8.0/GsFoundation.CheckerComposition.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerComposition/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerComposition/obj/Debug/net8.0/GsFoundation.CheckerComposition.AssemblyInfo.cs",
+      "bytes": 1004,
+      "sha256": "48a9d49713d8c9c48fba575d831138de4ed735de08b9d1863a8eb5fb6cc72b55",
+      "gitSha1": "028eabe4545663e9bfdfdc70f6ebe519180e3987",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+      "gitSha1": "36fd4749734916aa79d747a71857db7114d44c7b",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-drain/obj/module/Debug/net8.0/GsFoundation.CheckerDrain.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-drain/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-drain/obj/module/Debug/net8.0/GsFoundation.CheckerDrain.AssemblyInfo.cs",
+      "bytes": 986,
+      "sha256": "0b20686cd792d4f8ff14f338a6297c9f213d68a535b6e9e03024c843aa85195f",
+      "gitSha1": "20288be06c62fdb39d351130008f30dc96d61168",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+      "bytes": 10884,
+      "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+      "gitSha1": "17f9eb679700112aeb7b398edbc018c05affcf94",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-routing/obj/module/Debug/net8.0/GsFoundation.CheckerRouting.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-routing/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-routing/obj/module/Debug/net8.0/GsFoundation.CheckerRouting.AssemblyInfo.cs",
+      "bytes": 992,
+      "sha256": "c2c0e448d0e284e807acbf4f03ef1150ea711403ad0913ebe904502b9b59250f",
+      "gitSha1": "6b35f672c15f1984f3329f0a96bc6d2ce6dddf16",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "bytes": 4756,
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+      "gitSha1": "a3ef88fbc5972ae4e0924a2e8a34fd4bdf3a5d26",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.AssemblyInfo.cs",
+      "bytes": 1019,
+      "sha256": "1f3f8c95aff41cf43cf4987ee7e21f0bbef1440ccc33d815cde90abab487ebba",
+      "gitSha1": "7ba234e72f5bb6380a2eb70f0c9cf1b98eb51f35",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "bytes": 611,
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad",
+      "gitSha1": "0d5aa14e36b624168840527f36fc95db96b723e1",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+      "bytes": 36130,
+      "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3",
+      "gitSha1": "b72ba0bf1bdac1b3ec5098950ab3b0dfcb6e918c",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/inplace-callers/obj/module/Debug/net8.0/GsFoundation.InplaceAttributeCallers.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/inplace-callers/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/inplace-callers/obj/module/Debug/net8.0/GsFoundation.InplaceAttributeCallers.AssemblyInfo.cs",
+      "bytes": 1019,
+      "sha256": "74b42c8af98f906ab9090f1a8c9f2f85fc76962aa20d25c1d641acba19e170fc",
+      "gitSha1": "9c40faec67c5fd7dbac0164b47d7b228560c2052",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs",
+      "bytes": 3434,
+      "sha256": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f",
+      "gitSha1": "2f31d7d0de6700f0306239cbded90c21ce55a9fd",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/GsFoundation.PlayerCheckerTail.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/obj/Debug/net8.0/GsFoundation.PlayerCheckerTail.AssemblyInfo.cs",
+      "bytes": 1001,
+      "sha256": "7fab83fa937f6d0d821e148b55ebb56e3eb51f6c9fa31f4b5bb18cded9917ee8",
+      "gitSha1": "523af2b96544708eb3a4535dc5737606bba5747a",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "bytes": 7423,
+      "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9",
+      "gitSha1": "897d24477259a80bc37d5b2b478b6cc47285723a",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/GsFoundation.PlayerLifetime.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/obj/Debug/net8.0/GsFoundation.PlayerLifetime.AssemblyInfo.cs",
+      "bytes": 992,
+      "sha256": "582186a1b6055bf8e28f36145ac152bcce726f8f914dfab6bedf5d4e9c9a99c8",
+      "gitSha1": "4e09ec4c7ec388d661da271167e058bc4d4199d9",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+      "bytes": 6533,
+      "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516",
+      "gitSha1": "d69e36a3c3bdf9271e58aacc3ca58418f9425873",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+      "bytes": 5028,
+      "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537",
+      "gitSha1": "0a104dcf14035d77c0dbe1a289112cde35091f5e",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+      "gitSha1": "f1bdee52694df36bd8506b9d4ea16fe1e5bd6445",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "bytes": 8828,
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c",
+      "gitSha1": "7a991a7680ee1bf9db900d230a690a309bc4997e",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/relation-binding/obj/module/Debug/net8.0/GsFoundation.RelationVectorBinding.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/relation-binding/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/relation-binding/obj/module/Debug/net8.0/GsFoundation.RelationVectorBinding.AssemblyInfo.cs",
+      "bytes": 1013,
+      "sha256": "fe3113a3ba364248f4d7cceae719444ef4a34f986cff79ebb050751f9d2afea7",
+      "gitSha1": "55008fefa4dd8d83960f8311df617ca1bf675c9b",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "bytes": 16425,
+      "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d",
+      "gitSha1": "4ba716f88668c980846f78a86d6ffd00162add53",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.AssemblyInfo.cs",
+      "bytes": 1028,
+      "sha256": "0a480d5b43c548a2cdf8b6c9554ff7ac8e8aae1b97eb78de78790fe89fe73232",
+      "gitSha1": "00f4afc50fd38f6c215ade1427c08297e6fd80ee",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "bytes": 15910,
+      "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+      "gitSha1": "d050a996d9d01197728f451392c1a0601f847e65",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot0-caller/obj/module/Debug/net8.0/GsFoundation.Slot0AttributeCaller.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot0-caller/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot0-caller/obj/module/Debug/net8.0/GsFoundation.Slot0AttributeCaller.AssemblyInfo.cs",
+      "bytes": 1010,
+      "sha256": "2d96c323bddb35b65c7b21710c303fe8d99fa24acd73ba884bdb4953aacc11fa",
+      "gitSha1": "165c2bdda515c887d802111e7e1db8bd37ee1f39",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+      "bytes": 3910,
+      "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6",
+      "gitSha1": "36e9a67240c76810007c5048a055df92b1aadb5b",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Debug/net8.0/GsFoundation.Slot9AttributeCaller.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Debug/net8.0/GsFoundation.Slot9AttributeCaller.AssemblyInfo.cs",
+      "bytes": 1010,
+      "sha256": "37fd3515dd5c10338488d79d02021fa6365bfb61d4c9c720c6be741c281f39c0",
+      "gitSha1": "675d4848a2de4f385cdeadad1c36dfc782b4a702",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "bytes": 12913,
+      "sha256": "2127454f49f022cd4fcbf22020896ee78333975f9a402530dc232279b6612ba0",
+      "gitSha1": "a66413c22e4a58823bf8309f54be639f82ccd7f6",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/obj/Debug/net8.0/GsPlayerLifetime.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/obj/Debug/net8.0/GsPlayerLifetime.AssemblyInfo.cs",
+      "bytes": 959,
+      "sha256": "fff2252e233b3b1293ac47047b81079e0798bc95d432ddebbb606946d8a66da9",
+      "gitSha1": "f8817edf03cecf4022ebed3705e0e19a5471832e",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "bytes": 7921,
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+      "gitSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Debug/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+      "bytes": 992,
+      "sha256": "9035b89b821b7eae44723dd6b92c357f57ae947dccbd0e9e24df1f872bebd146",
+      "gitSha1": "ce3e29ba035af0a3d960762f8732e4ff913dce82",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCallbackBinding/Recovered_PlayerCallbackBinding.cs",
+      "bytes": 4872,
+      "sha256": "f2f922a7329b9870ce4ff0e4c03a89915a0a360d2089c77fcab884ac018db4ab",
+      "gitSha1": "01d9820a87a26a818a21614121855a4da2e03451",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCallbackBinding/obj/Debug/net8.0/GsFoundation.PlayerCallbackBinding.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCallbackBinding/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCallbackBinding/obj/Debug/net8.0/GsFoundation.PlayerCallbackBinding.AssemblyInfo.cs",
+      "bytes": 1013,
+      "sha256": "846e842f7e7912ab1b61c3f1c0234dc765676e04f8c5fc69d4859943edf69a50",
+      "gitSha1": "9c853abb1ad9679463d7f80c759f22e1ea9559f2",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+      "gitSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+      "bytes": 1025,
+      "sha256": "0da587e5cd9d130bbdebab673043a8078fba326cc341be3a64feb4b8922e024d",
+      "gitSha1": "15ff0b5af731be1aed6ee4552527e139634f4e1b",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/Program.cs",
+      "bytes": 9345,
+      "sha256": "5f28bb69fe93d74b62c56b2d750603b47aece710ba959c1761ffa0fe123cfd3b",
+      "gitSha1": "dd6e01f0310accf7ffe2ecd803b67f1caaa21ac2",
+      "generated": false,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/obj/Debug/net8.0/GsPlayerCallbackBinding.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/obj/Debug/net8.0/GsPlayerCallbackBinding.AssemblyInfo.cs",
+      "bytes": 980,
+      "sha256": "7bf85ead558b6a057a1e760cfecbaf86f324decd65ed3029ff4a868bdcafeb77",
+      "gitSha1": "12778aa1ec1fd81b0ffe21b3a88c48c51646741d",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/attribute-packets/obj/module/Release/net8.0/GsFoundation.AttributePackets.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/attribute-packets/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/attribute-packets/obj/module/Release/net8.0/GsFoundation.AttributePackets.AssemblyInfo.cs",
+      "bytes": 1000,
+      "sha256": "a9ac00da69c9ed97a1fdffcf0143f6c9910d73371718587de8b2f92f4fc4ee6d",
+      "gitSha1": "df9cdf9b110cadffc2e687d55a1c80e9a5a5fc25",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerComposition/obj/Release/net8.0/GsFoundation.CheckerComposition.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerComposition/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/CheckerComposition/obj/Release/net8.0/GsFoundation.CheckerComposition.AssemblyInfo.cs",
+      "bytes": 1006,
+      "sha256": "19c69d2ffe2e6a6e07d177de3406a742af957d3e98ea64e4924d173742c4c36f",
+      "gitSha1": "b3e637176a51564e634fa16886c2d6655b609813",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-drain/obj/module/Release/net8.0/GsFoundation.CheckerDrain.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-drain/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-drain/obj/module/Release/net8.0/GsFoundation.CheckerDrain.AssemblyInfo.cs",
+      "bytes": 988,
+      "sha256": "ab5d165faef4ee47aa292a5954b3e6c7ffab0bc9d82eb1e499b060c797464e36",
+      "gitSha1": "60e2e16e650bf49f21b33ceeea409bf0a1062349",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-routing/obj/module/Release/net8.0/GsFoundation.CheckerRouting.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-routing/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/checker-routing/obj/module/Release/net8.0/GsFoundation.CheckerRouting.AssemblyInfo.cs",
+      "bytes": 994,
+      "sha256": "6948499edfe65775a2d9abdc65a73c6bd18e361590a90bfb72386a156b1d86c3",
+      "gitSha1": "cae08a4bc82fe6fb3435e6e119bedc69fb482be2",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Release/net8.0/GsFoundation.IndexedAttributeHelpers.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/indexed-attribute-helpers/obj/module/Release/net8.0/GsFoundation.IndexedAttributeHelpers.AssemblyInfo.cs",
+      "bytes": 1021,
+      "sha256": "566d0986e25db3eb2e26a5d5c9a799fd9284982ee6b8af9bc140c66f1d2dc10b",
+      "gitSha1": "a4a324e5ce3d5bc946b06007b652f8cee2b6f574",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/inplace-callers/obj/module/Release/net8.0/GsFoundation.InplaceAttributeCallers.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/inplace-callers/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/inplace-callers/obj/module/Release/net8.0/GsFoundation.InplaceAttributeCallers.AssemblyInfo.cs",
+      "bytes": 1021,
+      "sha256": "0cf8b25f2bc58e5bc3be7f756444e327af2edc8522df7c8ce01166d9a1dd27f6",
+      "gitSha1": "3679a3fb58644bdb151742bf65b858ea73615abc",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/GsFoundation.PlayerCheckerTail.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/obj/Release/net8.0/GsFoundation.PlayerCheckerTail.AssemblyInfo.cs",
+      "bytes": 1003,
+      "sha256": "3aa5e7923aa96767905f49069e187c4e3bc38c28891daf5ac63e9bb1ffccc399",
+      "gitSha1": "2937866809486cc1d4fc450e85a8222b27538707",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/obj/Release/net8.0/GsFoundation.PlayerLifetime.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/obj/Release/net8.0/GsFoundation.PlayerLifetime.AssemblyInfo.cs",
+      "bytes": 994,
+      "sha256": "7e0fe549fdb47dd5fbd5284d4d24a5bf60b96adb87a562884774988c959ec3ef",
+      "gitSha1": "50ddf2a460b3c3194917c06e4e94c502a31b7795",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/relation-binding/obj/module/Release/net8.0/GsFoundation.RelationVectorBinding.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/relation-binding/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/relation-binding/obj/module/Release/net8.0/GsFoundation.RelationVectorBinding.AssemblyInfo.cs",
+      "bytes": 1015,
+      "sha256": "84187fb39595c15e44f6d2d218377e6097250ee63f5b8ea89d91e327bd359f67",
+      "gitSha1": "2c91f7f40fe046582df9404a2e1445838088e804",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/scalar-pair-helpers/obj/module/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.AssemblyInfo.cs",
+      "bytes": 1030,
+      "sha256": "5de947ada8e3dffad805da6f3d9a29905dd8863830c2f1ef36e0c642efdf3407",
+      "gitSha1": "c6fb6507f567970e50da6574a7844e7b5b30a650",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot0-caller/obj/module/Release/net8.0/GsFoundation.Slot0AttributeCaller.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot0-caller/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot0-caller/obj/module/Release/net8.0/GsFoundation.Slot0AttributeCaller.AssemblyInfo.cs",
+      "bytes": 1012,
+      "sha256": "e22a012f30bc3b96d028ae258a1cdfb1ce8a317e64c1ce06de69322a0e4d2e11",
+      "gitSha1": "54e1bedf955473e761f8734c999058ef5b89a674",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Release/net8.0/GsFoundation.Slot9AttributeCaller.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/slot9-attribute-caller/obj/module/Release/net8.0/GsFoundation.Slot9AttributeCaller.AssemblyInfo.cs",
+      "bytes": 1012,
+      "sha256": "86928e89958af6279598b9ea7cb712c1ea038f7528f8b478f80312e6be76a286",
+      "gitSha1": "a6d3b8e0502c6d8ca0ae11aaeea7d69e2d943cf6",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/obj/Release/net8.0/GsPlayerLifetime.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/obj/Release/net8.0/GsPlayerLifetime.AssemblyInfo.cs",
+      "bytes": 961,
+      "sha256": "9d4758baa7308dbe7e86729435de8515b71b0f31eb9099d37ea8abba42ca8bd6",
+      "gitSha1": "e690dd450712118a7bdfeb9bb04079629c8a84ab",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "runtime/gs-foundation/intrusive-lists/obj/module/Release/net8.0/GsFoundation.IntrusiveLists.AssemblyInfo.cs",
+      "bytes": 994,
+      "sha256": "493f6d3ef9fa21360f8efc2da90d0d0ce8e7bfb97bc64a41709993428cd88e7b",
+      "gitSha1": "00bec64010c0d309dd2b70495bdad4c4f592bd51",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCallbackBinding/obj/Release/net8.0/GsFoundation.PlayerCallbackBinding.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCallbackBinding/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerCallbackBinding/obj/Release/net8.0/GsFoundation.PlayerCallbackBinding.AssemblyInfo.cs",
+      "bytes": 1015,
+      "sha256": "cceac4b38cfd95f12721d0a9c8e2a063fcd7dee263935a8057cf955ead7c88bd",
+      "gitSha1": "c5cf9f51dc40ab12d6e30b915160633fed0886d1",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/obj/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.AssemblyInfo.cs",
+      "bytes": 1027,
+      "sha256": "94ab75ed37c599f7962d98569e9064ccb400358f4a5f46c9a7190cb24cfadd28",
+      "gitSha1": "dfc0b02e41d1cbe713f0b2b9c47c4bf0e74ec51a",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/obj/Release/net8.0/GsPlayerCallbackBinding.GlobalUsings.g.cs",
+      "bytes": 287,
+      "sha256": "addb143f8c43b95f1bb73a0cba7c793281935c4ab8ccabbdf6b04d3e0f809e0e",
+      "gitSha1": "8578f3d03de56aa5afbb2e6a3f0a9055b075f7fd",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/obj/Release/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs",
+      "bytes": 197,
+      "sha256": "3509c0134d01417e72dac88c9162978a33a28868b5b416aa946cabdf0d822198",
+      "gitSha1": "dca70aa49cc2f45c6bd25afba2fc2ce2d7f354c4",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/obj/Release/net8.0/GsPlayerCallbackBinding.AssemblyInfo.cs",
+      "bytes": 982,
+      "sha256": "61d3fbcac5b600e3c94dfd7533c797ad32a88971c1dc30b2462ad27fc3e85c62",
+      "gitSha1": "7286282d6080ce1935177eaf29d8d502a740d828",
+      "generated": true,
+      "checksumAlgorithm": "SHA256"
+    }
+  ]
+}

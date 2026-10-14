@@ -1,0 +1,20 @@
+[
+  {
+    "mutation": "discard-time",
+    "exit": 134,
+    "expected": "same immutable visit identity and exact signed64 Region sample",
+    "mutated_sha256": "53788c1d82da4aa6dfd22860a0b61f9e98d75b9c2387146036f6bdc7ae940011"
+  },
+  {
+    "mutation": "omit-saved-npc",
+    "exit": 134,
+    "expected": "saved NPC absent before resolution then carried",
+    "mutated_sha256": "4b551ac8a7495907aef485b87710d41f349dff48e4c01b1bf4e07ad3027bb7ff"
+  },
+  {
+    "mutation": "prefix-zero-npc",
+    "exit": 134,
+    "expected": "prefix cannot read an invented NPC",
+    "mutated_sha256": "8906428c94abb859894f3b52a9803ed39ef8d54df0aca25c9d9a8fa518e2a14a"
+  }
+]

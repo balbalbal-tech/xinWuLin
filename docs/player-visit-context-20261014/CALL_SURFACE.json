@@ -1,0 +1,220 @@
+{
+  "scope": "All C# files in this exact isolated source tree; both known consumer projects were actually compiled/executed. Default-branch search returned no results and is not an exhaustive repo proof.",
+  "calls": [
+    {
+      "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "line": 16,
+      "text": "public interface INew_PlayerBoundaries"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "line": 18,
+      "text": "    New_PlayerBoundaryResult Execute(New_PlayerSegment segment, New_PlayerVisitContext context);"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "line": 20,
+      "text": "    New_PlayerBoundaryResult ExecuteOfflineLivePrelude(ulong player);"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "line": 57,
+      "text": "    private readonly INew_PlayerBoundaries boundaries;"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "line": 60,
+      "text": "        IExternal_PlayerCheckerCall checker, INew_PlayerBoundaries boundaries)"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 19,
+      "text": "Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned&&f.Read32(Fixture.P+0x8731c)==1&&f.Slot==9,\"counter2 decrements then actual checker slot8 advances\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 20,
+      "text": "f=F();f.Set(0x8731c,1);Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CounterRetiredLink&&f.Read32(Fixture.P+0x2fc)==uint.MaxValue&&f.Calls==0&&f.Slot==8,\"counter1 retires link without checker progress\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 21,
+      "text": "f=F();Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned&&f.Slot==9,\"constructor negative counter unchanged, actual checker runs\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 22,
+      "text": "f=F();f.Set(0x2fc,unchecked((uint)-2));Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned&&f.Last==CheckerTickOutcome.NegativeLink&&f.Slot==8,\"link -2 reaches tail but checker rejects without progress\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 23,
+      "text": "f=F();f.Set(0x2fc,uint.MaxValue);Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Exited&&f.Calls==0&&f.Segments.Last()==New_PlayerSegment.OfflineExit4dc710To4dcea0,\"link exactly -1 takes mandatory offline exit\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 24,
+      "text": "f=F();f.Npc=0;Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Exited&&f.Segments.Count==1,\"null NPC exits before subsequent work\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 25,
+      "text": "f=F();f.Npc=null;Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Unavailable&&f.Calls==0,\"unknown NPC provider stops\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 26,
+      "text": "f=F();f.Set(0x8720c,0x10);Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Exited&&f.Segments.Count==2,\"flag0x10 stops at actual gate\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 29,
+      "text": " f=F();f.Unavailable=stage;Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Unavailable&&f.Calls==0&&f.Slot==8,\"missing mandatory boundary stops: \"+stage);"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 31,
+      "text": "f=F();f.Set(0x8720c,0x40000);f.Frame=10;f.Set(0x87208,10);Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned&&!f.Segments.Contains(New_PlayerSegment.Call51ec10At4dc79b),\"special frame equality reaches tail without ordinary callback\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 32,
+      "text": "f=F();f.Set(0x8720c,0x40000);f.Frame=11;f.Set(0x87208,10);Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Exited&&f.Calls==0&&f.Segments.Last()==New_PlayerSegment.SpecialExit4dc69fTo4dcea0,\"strict greater special callback branch exits\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 33,
+      "text": "f=F();f.Set(0x8720c,0xc0000);f.Frame=11;f.Set(0x87208,10);Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned,\"already0x80000 reaches tail\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 34,
+      "text": "f=F();f.Set(0x8720c,0x40000);f.Frame=uint.MaxValue;f.Set(0x87208,0);Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned,\"global frame comparison is signed\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 35,
+      "text": "f=F();f.Set(0x8720c,0x40000);f.Frame=11;f.Set(0x87208,10);f.Unavailable=New_PlayerSegment.SpecialExit4dc69fTo4dcea0;Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Unavailable&&f.Calls==0,\"missing special callback does not pass\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 36,
+      "text": "f=F();f.OnSegment=(s)=>{if(s==New_PlayerSegment.Call51ec10At4dc79b)f.Set(0x8731c,1);};Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CounterRetiredLink,\"tail freshly observes callback counter change\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 37,
+      "text": "f=F();f.OnSegment=(s)=>{if(s==New_PlayerSegment.Call51ec10At4dc79b)f.Set(0x2fc,uint.MaxValue);};Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned&&f.Last==CheckerTickOutcome.NegativeLink&&f.Slot==8,\"checker freshly observes callback link change\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 38,
+      "text": "f=F();f.OnSegment=(s)=>{if(s==New_PlayerSegment.Call51ec10At4dc79b)f.Set(0x178,uint.MaxValue);};Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.CheckerReturned&&f.Last==CheckerTickOutcome.MissingNpc&&f.Slot==8,\"checker freshly resolves NPC after earlier resolution\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 39,
+      "text": "f=F();f.OnSegment=(s)=>{if(s==New_PlayerSegment.Work4dc288To4dc353)f.Set(0x8720c,0x10);};Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Exited&&f.Calls==0,\"gate freshly observes opaque prefix writes\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 42,
+      "text": "f=F();f.Set(0x8731c,2);f.Life.ApplyCleanupStore4db6e4();Check(f.Read32(Fixture.P+0x8731c)==uint.MaxValue,\"cleanup reached store -1\");Throws(()=>f.Life.Visit(123456789L),\"cleaned lifetime cannot visit\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 43,
+      "text": "f=F();f.OnSegment=s=>{if(s==New_PlayerSegment.Call51ec10At4dc79b)throw new InvalidOperationException(\"fixture callback failed\");};Throws(()=>f.Life.Visit(123456789L),\"callback fault propagates\");Check(f.Calls==0&&f.Slot==8,\"callback fault no checker bypass\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 44,
+      "text": "f=F();f.OnSegment=s=>{if(s==New_PlayerSegment.Call51ec10At4dc79b)f.Life.Visit(123456789L);};Throws(()=>f.Life.Visit(123456789L),\"reentry refused\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 45,
+      "text": "f=F();f.Set(0x2fc,uint.MaxValue);f.Unavailable=New_PlayerSegment.OfflineExit4dc710To4dcea0;Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Unavailable&&f.Calls==0,\"missing offline callback stops\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 46,
+      "text": "f=F();f.ForcedResult=New_PlayerBoundaryResult.Exited;Check(f.Life.Visit(123456789L)==New_PlayerVisitResult.Exited&&f.Segments.Count==1&&f.Calls==0,\"explicit prefix exit cannot progress\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 47,
+      "text": "f=F();f.ForcedResult=(New_PlayerBoundaryResult)99;Throws(()=>f.Life.Visit(123456789L),\"invalid boundary outcome rejected\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 48,
+      "text": "f=F();f.Life.Visit(123456789L);Check(f.Segments.SequenceEqual(new[]{New_PlayerSegment.Prefix4dc0c2To4dc257,New_PlayerSegment.Work4dc288To4dc353,New_PlayerSegment.Work4dc368To4dc640,New_PlayerSegment.Call51ec10At4dc79b}),\"ordinary source segment ordering\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 50,
+      "text": "f=F();f.Life.Visit(long.MinValue);var firstContext=f.Contexts[0].Context;"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 53,
+      "text": "f.SetSlot8();f.Life.Visit(long.MaxValue);var secondContext=f.Contexts[4].Context;Check(!ReferenceEquals(firstContext,secondContext)&&secondContext.RegionTimeSeconds==long.MaxValue&&firstContext.RegionTimeSeconds==long.MinValue,\"new context per visit never reuses previous time or identity\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 54,
+      "text": "f=F();bool unavailableNpcThrows=false;f.OnContext=(s,c)=>{if(s==New_PlayerSegment.Prefix4dc0c2To4dc257){try{_=c.SavedNpcAt4dc274;}catch(InvalidOperationException){unavailableNpcThrows=true;}}};f.Life.Visit(55);Check(unavailableNpcThrows,\"prefix cannot read an invented NPC\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 55,
+      "text": "f=F();f.OnSegment=s=>{if(s==New_PlayerSegment.Work4dc288To4dc353){f.Npc=0x700000;f.Set(0x178,uint.MaxValue);}};f.Life.Visit(77);Check(f.Contexts.Skip(1).All(x=>x.Npc==0x600000)&&f.Last==CheckerTickOutcome.MissingNpc,\"saved NPC local survives pool change while checker independently re-resolves\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 56,
+      "text": "f=F();f.Unavailable=New_PlayerSegment.Prefix4dc0c2To4dc257;f.Life.Visit(-1);Check(f.Contexts.Count==1&&!f.Contexts[0].Context.HasSavedNpcAt4dc274,\"unavailable prefix never manufactures resolved NPC\");"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 63,
+      "text": "sealed class Fixture:IRecovered_PlayerCheckerRawMemory,IRecovered_CheckerRawMemory,IExternal_PlayerCheckerCall,INew_PlayerBoundaries,IExternal_CheckerRoutingBoundaries"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 88,
+      "text": " public New_PlayerBoundaryResult Execute(New_PlayerSegment s,New_PlayerVisitContext context)"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 90,
+      "text": " public New_PlayerBoundaryResult ExecuteOfflineLivePrelude(ulong p)=>ExecuteCore(New_PlayerSegment.OfflineLivePreludeTo4dd146,p);"
+    },
+    {
+      "path": "tests/GsPlayerLifetime/Program.cs",
+      "line": 91,
+      "text": " private New_PlayerBoundaryResult ExecuteCore(New_PlayerSegment s,ulong p)"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/Program.cs",
+      "line": 20,
+      "text": "f.Frame=20000;Recovered_PlayerCallbackBinding.BindAt51ebd0(Fixture.M,Fixture.P,f);Check(ReferenceEquals(local.Recovered_FirstAt4f23a8(),node)&&global.ManagedCount==1,\"reuse bind neither drains nor reconstructs queues\");var control=new New_PlayerLifetime(Fixture.P,f,f,f);control.ApplyConstructorStore4d964d();Check(control.Visit(123456789L)==New_PlayerVisitResult.Unavailable&&f.CheckerCalls==0,\"constructed M and queues do not grant reached Player permission\");Check(f.Owner==Fixture.P&&f.Stamp==20000,\"counter constructor event cannot clear callback owner or timer\");control.ApplyCleanupStore4db6e4();Check(f.Owner==Fixture.P&&ReferenceEquals(local.Recovered_FirstAt4f23a8(),node),\"counter cleanup does not invent Unselect owner clear or queue drain\");"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/Program.cs",
+      "line": 25,
+      "text": "sealed class Fixture:IExternal_PlayerBindingMemory,IExternal_PlayerCallbackBoundaries,IRecovered_PlayerCheckerRawMemory,IExternal_PlayerCheckerCall,INew_PlayerBoundaries"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/Program.cs",
+      "line": 41,
+      "text": " public New_PlayerBoundaryResult Execute(New_PlayerSegment s,New_PlayerVisitContext context)=>New_PlayerBoundaryResult.Unavailable;"
+    },
+    {
+      "path": "tests/GsPlayerCallbackBinding/Program.cs",
+      "line": 42,
+      "text": " public New_PlayerBoundaryResult ExecuteOfflineLivePrelude(ulong player)=>New_PlayerBoundaryResult.Unavailable;"
+    }
+  ]
+}
