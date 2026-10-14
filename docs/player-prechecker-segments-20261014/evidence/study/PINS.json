@@ -1,0 +1,137 @@
+{
+  "scope": "Read-only integration design. No original GS/SDK/Host execution; no code changes outside new report evidence directory.",
+  "main": "66e79a9a8b3934abd3297bbdfbb6a36e38afcdb4",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "files": [
+    {
+      "path": "CALL_ALIGNMENT.json",
+      "bytes": 11792,
+      "sha256": "e0616145f4605d59e297bf7691230e381dd98ecb7f424965ac71e0d4c01e3bd8"
+    },
+    {
+      "path": "CANDIDATE_IDENTITIES.json",
+      "bytes": 3765,
+      "sha256": "c8ab1e4265daf7759f7dd65166b539fc0aaee6aff745d99e9fc9ec9aea06cec4"
+    },
+    {
+      "path": "INPUT_IDENTITIES.json",
+      "bytes": 7894,
+      "sha256": "49a9e44af1d59b96733d1911597f1885dc1e736945bf443426e3758995cf560f"
+    },
+    {
+      "path": "MAIN_READBACK.json",
+      "bytes": 4110,
+      "sha256": "5933f7f1ac25982dbc7af1ed6fc2a04c85ee62aa4cadd22289c28f45a4352181"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 31937,
+      "sha256": "2322a2f6c9ac6076b0c031f5b3d5bf11c879f1fbc724d2e5df49009a1029c5fd"
+    },
+    {
+      "path": "candidates/PreCheckerLeaves/Recovered_PlayerPreCheckerLeaves.cs",
+      "bytes": 3448,
+      "sha256": "13f50b76d602dda8b5196c993ecd4e9de536fc50cd7d7c05a6eac997131f361a"
+    },
+    {
+      "path": "candidates/RuntimeStateLeaf/Recovered_PlayerRuntimeStateLeaf.cs",
+      "bytes": 2543,
+      "sha256": "87ff9185bc6e8960f490ac6e34de11cf19125eddcd79c71c76772ba0b2d5008c"
+    },
+    {
+      "path": "candidates/TaskStateBinding/Recovered_PlayerTaskStateBinding.cs",
+      "bytes": 13274,
+      "sha256": "8c64f5709b00b2574b16f8124a334d005ef4192d6b5d0e4522e4ed80d79cb498"
+    },
+    {
+      "path": "main/server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "bytes": 6366,
+      "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6"
+    },
+    {
+      "path": "main/server/GS/ClockReference/Recovered_LegacyClockReference.cs",
+      "bytes": 9992,
+      "sha256": "626b649f17ef311d19be43c3fdbfa349f9c1fe6fdef630d96ebb6fc37c0a39f8"
+    },
+    {
+      "path": "main/server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "bytes": 611,
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad"
+    },
+    {
+      "path": "main/server/GS/Lifecycle/Lifecycle.cs",
+      "bytes": 10956,
+      "sha256": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5"
+    },
+    {
+      "path": "main/server/GS/Lifecycle/WorldLoop.cs",
+      "bytes": 7960,
+      "sha256": "291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653"
+    },
+    {
+      "path": "main/server/GS/PlayerCallbackBinding/Recovered_PlayerCallbackBinding.cs",
+      "bytes": 4872,
+      "sha256": "f2f922a7329b9870ce4ff0e4c03a89915a0a360d2089c77fcab884ac018db4ab"
+    },
+    {
+      "path": "main/server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs",
+      "bytes": 3434,
+      "sha256": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f"
+    },
+    {
+      "path": "main/server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "bytes": 7423,
+      "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9"
+    },
+    {
+      "path": "main/server/GS/PlayerLocalQueueConsumer/Recovered_PlayerLocalQueueConsumer.cs",
+      "bytes": 11290,
+      "sha256": "e755822ce5322e638433adbacbc14c8ced4654bf2d8f4a2af750aa553dba4e3d"
+    },
+    {
+      "path": "main/server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36"
+    },
+    {
+      "path": "main/server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+      "bytes": 7413,
+      "sha256": "9bd7e93405d6007ad5db098b73c89e3a6ffdd1431c711b3f557c9fe7a6b273a4"
+    },
+    {
+      "path": "main/server-business/Online/BusinessServer.Lifecycle.cs",
+      "bytes": 14431,
+      "sha256": "d3639f6e877c5940d9302b0b554564a710f26922b2444f80c6b20359a1bc4794"
+    },
+    {
+      "path": "main/server-business/Online/Jianxia2.BusinessHost.csproj",
+      "bytes": 2569,
+      "sha256": "b77a8533ee6e430bb249220eefa78789964eeca9d4c39ca5c43d07be207affe5"
+    },
+    {
+      "path": "source/4cddf6.asm",
+      "bytes": 871,
+      "sha256": "a1aaf638c18213d42603c75eb76d9d88628d5aea5fa03ff5d1d876790ac41446"
+    },
+    {
+      "path": "source/Prefix.asm",
+      "bytes": 4397,
+      "sha256": "92732d9deca7f064eec4ed2f250797e3601ea0cb9228865ab6d95cdeb90f1d0b"
+    },
+    {
+      "path": "source/WorkA.asm",
+      "bytes": 2382,
+      "sha256": "a11d55acb2a13b23bb0ab569ffd2fddbfd7d0b56d24bdf9ef4d323a9a9feb56c"
+    },
+    {
+      "path": "source/WorkB.asm",
+      "bytes": 8207,
+      "sha256": "08995f755183dc4de2122db0b90356b9a41d2b8fb8de375386f3ab7cc869ba65"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 1854,
+      "sha256": "2d0074fbdd72e277f0da008081e25a6ac4426105080003676a3f15b155d229f1"
+    }
+  ]
+}

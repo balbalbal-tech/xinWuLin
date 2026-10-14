@@ -1,0 +1,151 @@
+{
+  "elfPath": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Static source producer/initial image/bounded write survey only. No original execution, SDK, Host edits or transitive alias closure.",
+  "files": [
+    {
+      "path": "ASM_RANGES.json",
+      "bytes": 3360,
+      "sha256": "219dca72664f61c7a18705879f7af9ca2750f7a6b1bda040ad2bed866bd0b91e"
+    },
+    {
+      "path": "ELF_STORAGE.json",
+      "bytes": 534,
+      "sha256": "913a9120897369d38c5ce3881e41bfcce90042a185b3430e025ebf7ddaf27aa0"
+    },
+    {
+      "path": "INPUT_IDENTITIES.json",
+      "bytes": 2108,
+      "sha256": "74c500bee52042df5fa168a73283dd925ef2ba79c1f6f84f7037147bb3ff2c2e"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 15633,
+      "sha256": "a27f1a7ae5036b18f851c57668f1330175ad7ae0462522a1b023a3aa7e343653"
+    },
+    {
+      "path": "VISIBLE_WRITE_SEARCH.json",
+      "bytes": 26227,
+      "sha256": "c25f3782bb70a875f2575b5280e28edd4a43fc401cbae2a08954e886953d699b"
+    },
+    {
+      "path": "WRITE_CLASSIFICATION.json",
+      "bytes": 2714,
+      "sha256": "8d4bf815995bf497cd9c5d5a2320632ee1f421f563edc8577902688d862e33c2"
+    },
+    {
+      "path": "extract_static.py",
+      "bytes": 4041,
+      "sha256": "b536f4366d81a636f9096fa9846bd297c8bbb09ad1e7c4498b61a560e323048e"
+    },
+    {
+      "path": "scan_visible_writes.py",
+      "bytes": 2606,
+      "sha256": "3a2e467f26897b9f0573e3a99439781dc967e19f365bd11b7696dfa389774984"
+    },
+    {
+      "path": "source/core_gate_and_increment.asm",
+      "bytes": 3184,
+      "sha256": "ce7da7f48b26e0705ccb2f840b352d9fdcf321cf16dbe724b5e605fe4cc37c7d"
+    },
+    {
+      "path": "source/core_message_update_order.asm",
+      "bytes": 2403,
+      "sha256": "a11d46ae94d44ce5495651004027f2547a2959d2cfbf97f3c334b6c5dfb29318"
+    },
+    {
+      "path": "source/frame_baseline_reset.asm",
+      "bytes": 1900,
+      "sha256": "7c44a6a7d2984fd02e74c9bf386db429b0141adaa5eb45318c8252e124c5cfba"
+    },
+    {
+      "path": "source/function_ranges.txt",
+      "bytes": 540,
+      "sha256": "e167597e39dd6c38b1ad15854503305b5bc53b54090b18c8c6e046dcf6f643ac"
+    },
+    {
+      "path": "source/global_ctor_binding.asm",
+      "bytes": 1209,
+      "sha256": "29ef9339e38f9a5daa9fed3eb1937597672602559c6fd24d57dd880eddda5f4f"
+    },
+    {
+      "path": "source/global_ctor_normal_path.asm",
+      "bytes": 11274,
+      "sha256": "5d9289c5d0ff31fb03f0d3730ea82d47fa73f635173cda613afb35947bf8a647"
+    },
+    {
+      "path": "source/global_ctor_normal_return.asm",
+      "bytes": 543,
+      "sha256": "dd16d802291395f4f9006e91e57f1a1493040ac55d7fbf3843cf590f87b5e8d6"
+    },
+    {
+      "path": "source/localtime_plt.asm",
+      "bytes": 474,
+      "sha256": "45a092faab7b7cf0f9101bd75883ea059d3132e63cc050eda489a77a7c5785a3"
+    },
+    {
+      "path": "source/program_headers.txt",
+      "bytes": 1718,
+      "sha256": "9df8c211bcbcf09f063ac5a4a07dd2c337882822e42616ec68c4e2fe4aa24208"
+    },
+    {
+      "path": "source/region_independent_time.asm",
+      "bytes": 2507,
+      "sha256": "2af3a03231915e865359f806b168852353f1d81315b99dd59ff24a970859de14"
+    },
+    {
+      "path": "source/relocations.txt",
+      "bytes": 389,
+      "sha256": "c7e8a4b5a172481fce826e86684868484268fe9975309e362633d8a4ab36c2d5"
+    },
+    {
+      "path": "source/sections.txt",
+      "bytes": 3925,
+      "sha256": "ab42de95277fe475233e51a7c2a53534599d83f45799c85dd6c2a774bff258f7"
+    },
+    {
+      "path": "source/startup_clock_fields.asm",
+      "bytes": 1804,
+      "sha256": "00716b65dd6b8db5e1d08c748c1ec06c4854cc7b89007bec48dca43d9fcc4c79"
+    },
+    {
+      "path": "source/startup_seed_other_global.asm",
+      "bytes": 782,
+      "sha256": "3709b5af6affa77bcdb74411c873264828cc42bd02cedaf341fd7010447dad75"
+    },
+    {
+      "path": "source/symbols.txt",
+      "bytes": 316,
+      "sha256": "74dcc528d7a9b8a679fa4c1bb0cb7564c8ede9d09e62ce5052a3ab621707898c"
+    },
+    {
+      "path": "source/time_plt.asm",
+      "bytes": 464,
+      "sha256": "7e5a2938404f9e3ca36faf5abee354420f1eb53431273f700953f40284e65df9"
+    },
+    {
+      "path": "source/world_region_call.asm",
+      "bytes": 5459,
+      "sha256": "0558e1018e1647635b68c2ea1ef6f449b96fe303b1bca35c2a873806eee40bde"
+    },
+    {
+      "path": "source/worldset_refresh.asm",
+      "bytes": 2941,
+      "sha256": "da2804dd3ca7083fdd19445983fd1311131616a463ab83d8cdc06b5fc08da5f8"
+    },
+    {
+      "path": "source/worldset_world_call.asm",
+      "bytes": 1601,
+      "sha256": "7a2284d35c48795333054d4fe06b16f3c70e631eadf09a463fb32196a9b443e9"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 1965,
+      "sha256": "5a905eca1426c3e2fe2bd907f85a0f02ee6e5ef95252dce271d4b937bbfc01ab"
+    }
+  ],
+  "supersedesInitialPinsSha256": "0d0777dab3f121307d3dd847367796afafe125cac874cd3b31f0b23f4d8a4a5b",
+  "correction": "world_region_call endExclusive0x6d982c closes final jne; all14 windows reject partial/invalid disassembly; local-input classifications do not claim non-aliasing; possible+25-byte overlap under unproven alias explicitly retained",
+  "supersedesIntermediatePinsSha256": "367fc92171ebcfa08d13fe25a234b6e5dde0f36ffa817b70f3c096a521ffeac5",
+  "supersedesAliasWordingPinsSha256": "7dd46326cf3345e86f270be1a93e6009f572dd1134e8dc065238d8c6dd8c7d13"
+}

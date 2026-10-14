@@ -1,0 +1,118 @@
+using Jianxia2.Server.GS.CheckerDrain;
+using Jianxia2.Server.GS.PlayerLifetime;
+using Jianxia2.Server.GS.PlayerLocalQueueConsumer;
+using Jianxia2.Server.GS.PlayerPreCheckerSegments;
+using Jianxia2.Server.GS.PlayerTaskStateBinding;
+using static Fixture;
+
+int passed=0,failed=0;
+void Check(bool ok,string? detail=null){if(!ok)throw new Exception(detail??"assertion failed");}
+void Throws<T>(Action a) where T:Exception {try{a();}catch(T){return;}throw new Exception("expected "+typeof(T).Name);}
+void Test(string name,Action<Fixture> action){try{action(new Fixture());passed++;Console.WriteLine("PASS "+name);}catch(Exception e){failed++;Console.WriteLine($"FAIL {name}: {e}");}}
+void Ordered(Fixture f,params string[] parts){int pos=-1;foreach(var p in parts){pos=f.Trace.FindIndex(pos+1,x=>x==p);Check(pos>=0,"missing/out of order "+p);}}
+int Count(Fixture f,string s)=>f.Trace.Count(x=>x==s);
+void Frame(Fixture f,int n)=>f.Write32(G+0x1c,unchecked((uint)n));
+void CounterDomain(Fixture f){Frame(f,10800);f.Set(0x8720c,0x8000);}
+
+Test("off-boundary arms byte without reading link",f=>{f.Set(0x8720c,0x8000);f.Runner.RunPrefix(f.Context(1,false));Check(f.Trace.SequenceEqual(new[]{"w1:1000bc:1","r4:18720c"}));});
+Test("daily signed64 subtraction wraps",f=>{f.Set(0x8720c,0x8000);f.Runner.RunPrefix(f.Context(long.MinValue,false));Check(f.Read8(P+0xbc)==1);});
+Test("daily exact negative multiple reaches boundary",f=>{f.Set(0x8720c,0x8000);f.Write8(P+0xbc,1);f.Runner.RunPrefix(f.Context(0xb6d0-86400,false));Check(f.Notifications.Single().Kind==0x22);});
+Test("daily clear latch never reads link or functions",f=>{f.Set(0x8720c,0x8000);f.Runner.RunPrefix(f.Context(0xb6d0,false));Check(f.Trace.SequenceEqual(new[]{"r1:1000bc","r4:18720c"}));});
+Test("daily negative guard preserves latch",f=>{f.Set(0x8720c,0x8000);f.Write8(P+0xbc,1);f.Set(0x2fc,-1);f.Runner.RunPrefix(f.Context(0xb6d0,false));Check(f.Notifications.Count==0&&f.Read8(P+0xbc)==1&&!f.Trace.Contains("r8:1e8c9e8"));});
+Test("daily second link precedes function GOT",f=>{f.Set(0x8720c,0x8000);f.Write8(P+0xbc,1);f.Script(P+0x2fc,4,7,uint.MaxValue);f.Runner.RunPrefix(f.Context(0xb6d0,false));Check(f.Notifications.Single()==(GF+0x2950,-1,0x22,0));Ordered(f,"r4:1002fc","r4:1002fc","r8:1e8c9e8","notify:22","w1:1000bc:0");});
+Test("daily counter reads and writes fresh global aliases",f=>{f.Set(0x8720c,0x8000);f.Write8(P+0xbc,1);f.Write32(G+0x172ce0,uint.MaxValue);f.Script(GGot,8,G,0x5000000);f.Runner.RunPrefix(f.Context(0xb6d0,false));Check(f.Read32(0x5000000+0x172ce0)==0&&f.Read32(G+0x172ce0)==uint.MaxValue);});
+Test("daily call failure preserves latch and counter",f=>{f.Set(0x8720c,0x8000);f.Write8(P+0xbc,1);f.ThrowOn="notify:22";Throws<FixtureFailure>(()=>f.Runner.RunPrefix(f.Context(0xb6d0,false)));Check(f.Read8(P+0xbc)==1&&!f.Trace.Contains("r8:1e8e4c8"));});
+Test("task flag8000 skips all task and frame work",f=>{f.Set(0x8720c,0x8000);f.Access(0x33a,7);f.Runner.RunPrefix(f.Context());Check(f.DiagnosticCalls==0&&!f.Trace.Contains("r8:1e8e4c8"));});
+Test("initial zero339 resets33a without frame read",f=>{f.SetTask(0x33a,9);f.Runner.RunPrefix(f.Context());Check(f.GetTask(0x33a)==0&&!f.Trace.Contains("r4:20001c")&&f.TaskEvents.Single().Key==0x33a);});
+Test("nonzero339 off cadence remains unchanged",f=>{f.SetTask(0x339,5);f.SetTask(0x33a,9);f.Runner.RunPrefix(f.Context());Check(f.GetTask(0x339)==5&&f.GetTask(0x33a)==9);});
+Test("negative frame cadence decrements signed task",f=>{Frame(f,-18);f.SetTask(0x339,-1);f.Runner.RunPrefix(f.Context());Check(f.GetTask(0x339)==-2);});
+Test("decrement339 wraps int minimum",f=>{Frame(f,18);f.SetTask(0x339,int.MinValue);f.Runner.RunPrefix(f.Context());Check(f.GetTask(0x339)==int.MaxValue);});
+Test("local zero after denied339 still resets33a",f=>{Frame(f,18);f.SetTask(0x339,1);f.Access(0x339,3);f.SetTask(0x33a,9);f.Runner.RunPrefix(f.Context());Check(f.GetTask(0x339)==1&&f.GetTask(0x33a)==0&&f.DiagnosticCalls==2);});
+Test("local zero survives callback rewriting339",f=>{Frame(f,18);f.SetTask(0x339,1);f.SetTask(0x33a,9);f.OnCall=s=>{if(s=="task-event:339:0")f.SetTask(0x339,77);};f.Runner.RunPrefix(f.Context());Check(f.GetTask(0x339)==77&&f.GetTask(0x33a)==0);});
+Test("same value setter still traverses36 observed mission slots",f=>{f.Task.Recovered_BindOwnerAt4d9512(P);f.MissionSlotsExplicitlyEmpty=true;f.Runner.RunPrefix(f.Context());Check(f.MissionReads==36&&f.SenderCalls==1&&f.TaskEvents.Count==0);});
+Test("missing reached mission fails after task store",f=>{f.Task.Recovered_BindOwnerAt4d9512(P);f.SetTask(0x33a,9);Throws<FixtureFailure>(()=>f.Runner.RunPrefix(f.Context()));Check(f.GetTask(0x33a)==0&&f.MissionReads==1&&f.SenderCalls==0);});
+Test("diagnostic failure stops remaining prefix stores",f=>{Frame(f,18);f.SetTask(0x339,1);f.SetTask(0x33a,9);f.Access(0x339,3);f.ThrowOn="mismatch-diagnostic";Throws<FixtureFailure>(()=>f.Runner.RunPrefix(f.Context()));Check(f.GetTask(0x33a)==9);});
+Test("WorkA requires actual saved NPC context",f=>{Throws<InvalidOperationException>(()=>f.Runner.RunWorkA(f.Context(1,false)));Check(f.Trace.Count==0);});
+Test("WorkA raw link function argument preparation order",f=>{Frame(f,1080);f.Set(0x2fc,-2);f.Write32(G+0x24,uint.MaxValue);f.Runner.RunWorkA(f.Context(77));Check(f.Notifications.Single()==(GF+0x2950,-2,0x46,-1));Ordered(f,"r4:200024","r4:1002fc","r8:1e8c9e8","notify:46","local-first");});
+Test("WorkA negative1080 frame also notifies",f=>{Frame(f,-1080);f.Runner.RunWorkA(f.Context());Check(f.Notifications.Count==1);});
+Test("WorkA notification exception stops queue",f=>{Frame(f,1080);f.ThrowOn="notify:46";Throws<FixtureFailure>(()=>f.Runner.RunWorkA(f.Context()));Check(!f.Trace.Contains("local-first"));});
+Test("WorkA queue manager timed calls preserve source order",f=>{f.Write32(Chat,20);f.SetTask(20,4);f.Write8(P+0x144,1);f.Set(0xb0,1);f.Runner.RunWorkA(f.Context(-99));Check(f.GetTask(20)==5);Ordered(f,"local-first","r8:1e8bc38","r1:100144","r4:1000b0","timed:first:-99","timed:second:-99");});
+Test("WorkA timed byte zero avoids second condition",f=>{f.Runner.RunWorkA(f.Context());Check(!f.Trace.Contains("r4:1000b0")&&!f.Trace.Any(x=>x.StartsWith("timed:")));});
+Test("WorkA zero dword still calls second timed function",f=>{f.Write8(P+0x144,1);f.Runner.RunWorkA(f.Context(8));Check(!f.Trace.Contains("timed:first:8")&&f.Trace.Contains("timed:second:8"));});
+Test("WorkA timed first callback does not recheck byte",f=>{f.Write8(P+0x144,1);f.Set(0xb0,1);f.OnCall=s=>{if(s=="timed:first:9")f.Write8(P+0x144,0);};f.Runner.RunWorkA(f.Context(9));Check(f.Trace.Contains("timed:second:9")&&Count(f,"r1:100144")==1);});
+Test("WorkA first timed exception prevents second",f=>{f.Write8(P+0x144,1);f.Set(0xb0,1);f.ThrowOn="timed:first:9";Throws<FixtureFailure>(()=>f.Runner.RunWorkA(f.Context(9)));Check(!f.Trace.Contains("timed:second:9"));});
+Test("WorkA second timed exception propagates",f=>{f.Write8(P+0x144,1);f.ThrowOn="timed:second:9";Throws<FixtureFailure>(()=>f.Runner.Execute(New_PlayerSegment.Work4dc288To4dc353,f.Context(9)));});
+Test("real queue tag2 appends actual save node before manager",f=>{f.Enqueue(2);f.Write32(Chat,20);f.SetTask(20,1);f.Runner.RunWorkA(f.Context());Check(f.Local.ManagedIsEmpty&&f.Saves.ManagedCount==1&&f.GetTask(20)==2&&f.Read32(P+0x5fc8)==100);});
+Test("real queue unknown tag fails without ReachedEnd",f=>{f.Enqueue(99);Throws<New_UnsupportedPlayerEventException>(()=>f.Runner.Execute(New_PlayerSegment.Work4dc288To4dc353,f.Context()));Check(f.Local.ManagedCount==1&&!f.Trace.Contains("r8:1e8bc38"));});
+Test("explicit queue budget rejects before consuming",f=>{var x=new Fixture(0);x.Enqueue(0);Throws<New_PlayerEventIterationBudgetException>(()=>x.Runner.RunWorkA(x.Context()));Check(x.Local.ManagedCount==1&&!x.Trace.Contains("remove"));});
+Test("queue callback failure retains unlink but no completion timestamp",f=>{f.Enqueue(0);f.ThrowOn="remove";Throws<FixtureFailure>(()=>f.Runner.RunWorkA(f.Context()));Check(f.Local.ManagedIsEmpty&&f.Read32(P+0x5fc8)==0&&!f.Trace.Contains("r8:1e8bc38"));});
+Test("WorkB level comparison is exact signed16 greater54",f=>{f.Set(0x6830,1);f.Put16(N+0xd6,0xffff);f.Runner.RunWorkB(f.Context());Check(!f.Trace.Contains("level-call"));});
+Test("WorkB state unequal1 does not read level",f=>{f.Set(0x6830,2);f.Runner.RunWorkB(f.Context());Check(!f.Trace.Contains("r2:6000d6"));});
+Test("WorkB level55 callback precedes raw elapsed store",f=>{f.Set(0x6830,1);f.Put16(N+0xd6,55);f.Runner.RunWorkB(f.Context());Ordered(f,"r2:6000d6","level-call","r4:200024","r4:100300","w4:18717c:60");});
+Test("WorkB level callback exception leaves elapsed untouched",f=>{f.Set(0x6830,1);f.ThrowOn="level-call";Throws<FixtureFailure>(()=>f.Runner.RunWorkB(f.Context()));Check(f.Read32(P+0x8717c)==999);});
+Test("elapsed raw subtraction wraps32",f=>{f.Write32(G+0x24,1);f.Set(0x300,3);f.Runner.RunWorkB(f.Context());Check(f.Read32(P+0x8717c)==unchecked((uint)-2));});
+Test("WorkB off cadence avoids coefficients and factor",f=>{f.Runner.RunWorkB(f.Context());Check(!f.Trace.Contains("r4:326f64")&&!f.Trace.Contains("r4:192a98"));});
+Test("saved upper NPC differs from freshly resolved scalar NPC",f=>{CounterDomain(f);f.Write32(G+0x126f64,0);f.Write32(G+0x126f68,1);var c=f.Context();f.Set(0x178,2);f.Set(0x92a90,50);f.Runner.RunWorkB(c);Check(f.Read32(P+0x92a90)==60);Ordered(f,"r2:6000d6","r4:326f64","r4:326f68","r2:7000d6");});
+Test("saved NPC level is read fresh at upper call",f=>{CounterDomain(f);f.Set(0x6830,1);f.Write32(G+0x126f64,0);f.Write32(G+0x126f68,1);f.Script(N+0xd6,2,55,65531,60);f.Runner.RunWorkB(f.Context());Check(f.Read32(P+0x92a90)==unchecked((uint)-5)&&f.Trace.Contains("level-call"));});
+Test("scalar zero still stores and clamps existing counter",f=>{CounterDomain(f);f.Set(0x178,0);f.Set(0x92a90,20000);f.Runner.RunWorkB(f.Context());Check(f.Read32(P+0x92a90)==10120&&f.Trace.Contains("w4:192a90:4e20"));});
+Test("upper calculation wraps32 and keeps signed clamp",f=>{CounterDomain(f);f.Write32(G+0x126f64,0x7fffffff);f.Write32(G+0x126f68,0x7fffffff);f.Put16(N+0xd6,61);f.Set(0x178,0);f.Runner.RunWorkB(f.Context());int upper=unchecked(int.MaxValue+int.MaxValue*61);Check(f.Read32(P+0x92a90)==unchecked((uint)upper));});
+Test("factor multiplication wraps before signed division100",f=>{CounterDomain(f);f.Write32(G+0x126f64,int.MaxValue);f.Write32(G+0x126f68,0);f.Write32(G+0x126f54,int.MaxValue);f.Write32(G+0x126f58,0);f.Set(0x92a98,0);f.Runner.RunWorkB(f.Context());Check(f.Read32(P+0x92a90)==unchecked((uint)-1));});
+Test("factor plus1 wraps before multiply100",f=>{CounterDomain(f);f.Set(0x92a98,int.MaxValue);f.Set(0x92a90,3);f.Runner.RunWorkB(f.Context());Check(f.Read32(P+0x92a90)==3);});
+Test("negative product division truncates toward zero",f=>{CounterDomain(f);f.Write32(G+0x126f54,21474837);f.Write32(G+0x126f58,0);f.Set(0x92a98,0);f.Runner.RunWorkB(f.Context());int expected=unchecked(21474837*100)/100;Check(f.Read32(P+0x92a90)==unchecked((uint)expected));});
+Test("counter addition wraps with no lower clamp",f=>{CounterDomain(f);f.Set(0x92a90,int.MaxValue);f.Runner.RunWorkB(f.Context());Check(f.Read32(P+0x92a90)==unchecked((uint)(int.MaxValue+46)));});
+Test("clamp uses fresh post store read",f=>{CounterDomain(f);f.Script(P+0x92a90,4,1,20000);f.Runner.RunWorkB(f.Context());Check(f.Read32(P+0x92a90)==10120);});
+Test("upper equality needs no extra clamp write",f=>{CounterDomain(f);f.Set(0x178,0);f.Set(0x92a90,10120);f.Runner.RunWorkB(f.Context());Check(Count(f,"w4:192a90:2788")==1);});
+Test("date exact calls and day month year read order",f=>{f.Runner.RunWorkB(f.Context(long.MinValue));Ordered(f,$"localtime:{long.MinValue}","r4:b0000c","r4:b00010","r4:b00014","snprintf:2026:10:14","atoi");});
+Test("date year month adjustments wrap32",f=>{f.Write32(Tm+0x10,int.MaxValue);f.Write32(Tm+0x14,int.MaxValue);f.Runner.RunWorkB(f.Context());Check(f.Trace.Contains($"snprintf:{unchecked(int.MaxValue+1900)}:{int.MinValue}:14"));});
+Test("date flag8000 skips entire mandatory date path",f=>{f.Set(0x8720c,0x8000);f.Runner.RunWorkB(f.Context());Check(!f.Trace.Any(x=>x.StartsWith("localtime:")));});
+Test("date comparison is signed and strict",f=>{f.SetTask(0xa26,-1);f.DateValue=-2;f.SetTask(0xa25,7);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==7&&!f.Trace.Contains("notify:tasks"));});
+Test("date equal leaves both task values unchanged",f=>{f.SetTask(0xa26,99);f.DateValue=99;f.SetTask(0xa25,7);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==7&&f.TaskEvents.Count==0);});
+Test("date advances actual setters and task notification",f=>{f.DateValue=20261014;f.SetTask(0xa25,7);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa26)==20261014&&f.GetTask(0xa25)==0);Ordered(f,"atoi","task-event:a26:20261014","task-event:a25:0","notify:tasks");});
+Test("date first setter normal zero still runs second and notify",f=>{f.DateValue=99;f.Access(0xa26,7);f.SetTask(0xa25,7);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa26)==0&&f.GetTask(0xa25)==0&&f.Trace.Contains("notify:tasks")&&f.DiagnosticCalls==2);});
+Test("date second setter normal zero still notifies",f=>{f.DateValue=99;f.Access(0xa25,7);f.SetTask(0xa25,7);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa26)==99&&f.GetTask(0xa25)==7&&f.Trace.Contains("notify:tasks"));});
+Test("date old task is captured before localtime callback",f=>{f.DateValue=5;f.SetTask(0xa26,1);f.OnCall=s=>{if(s=="localtime:1")f.SetTask(0xa26,100);};f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa26)==5);});
+foreach(string stage in new[]{"localtime:1","snprintf:2026:10:14","atoi"})
+Test("date exception stops at "+stage,f=>{f.DateValue=99;f.ThrowOn=stage;Throws<FixtureFailure>(()=>f.Runner.Execute(New_PlayerSegment.Work4dc368To4dc640,f.Context()));Check(f.GetTask(0xa26)==0&&!f.Trace.Contains("notify:tasks")&&f.Read32(P+0x8717c)==96);});
+Test("task event exception preserves date store but stops reset",f=>{f.DateValue=99;f.SetTask(0xa25,7);f.ThrowOn="task-event:a26:99";Throws<FixtureFailure>(()=>f.Runner.RunWorkB(f.Context()));Check(f.GetTask(0xa26)==99&&f.GetTask(0xa25)==7);});
+Test("date notification exception stops final cadence",f=>{Frame(f,90);f.DateValue=99;f.ThrowOn="notify:tasks";Throws<FixtureFailure>(()=>f.Runner.RunWorkB(f.Context()));Check(f.GetTask(0xa25)==0&&f.Read32(P+0x683c)==0);});
+Test("final cadence reads fresh frame after date",f=>{f.OnCall=s=>{if(s=="atoi")Frame(f,90);};f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==5&&f.Read32(P+0x683c)==5);});
+Test("final cadence reads fresh flags after date notification",f=>{Frame(f,90);f.DateValue=99;f.OnCall=s=>{if(s=="notify:tasks")f.Set(0x8720c,0x8000);};f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==0&&Count(f,"notify:tasks")==1);});
+Test("final negative90 frame adds5 with low32 wrap",f=>{Frame(f,-90);f.SetTask(0xa25,int.MaxValue);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==unchecked(int.MaxValue+5)&&f.Read32(P+0x683c)==unchecked((uint)(int.MaxValue+5)));});
+Test("final setter failure normal zero still stores captured field",f=>{Frame(f,90);f.SetTask(0xa25,7);f.Access(0xa25,2);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==7&&f.Read32(P+0x683c)==12&&f.Trace.Contains("notify:tasks"));});
+Test("final field uses captured value after task callback changes",f=>{Frame(f,90);f.OnCall=s=>{if(s=="task-event:a25:5")f.SetTask(0xa25,123);};f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==123&&f.Read32(P+0x683c)==5);});
+Test("both date and90 branches notify separately",f=>{Frame(f,90);f.DateValue=99;f.SetTask(0xa25,8);f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa25)==5&&Count(f,"notify:tasks")==2);});
+Test("full Lifetime reaches real checker slot8",f=>{Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.Slot==9&&f.CheckerCalls==1);});
+Test("outer NPC pool index0 is valid",f=>{f.Set(0x178,0);Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.Slot==9);});
+Test("outer negative index reads global pool before exiting",f=>{f.Set(0x178,-1);Check(f.Life.Visit(1)==New_PlayerVisitResult.Exited&&f.CheckerCalls==0);Ordered(f,"r4:100178","r8:1e8e4c8","r8:32a9e8");Check(!f.Trace.Contains("local-first"));});
+Test("queue flag10 outer gate waits for manager and timed tail",f=>{f.Enqueue(1);f.Write32(Chat,20);f.SetTask(20,1);f.Write8(P+0x144,1);Check(f.Life.Visit(44)==New_PlayerVisitResult.Exited&&f.GetTask(20)==2&&f.Exchange.ManagedCount==1);Check(f.Trace.Contains("timed:second:44")&&!f.Trace.Contains("r4:106830")&&f.CheckerCalls==0);});
+Test("outer null NPC skips both work segments",f=>{f.Put64(Table+8,0);Check(f.Life.Visit(1)==New_PlayerVisitResult.Exited&&!f.Trace.Contains("local-first"));});
+Test("ordinary save callback uses actual persistent queue",f=>{Frame(f,20000);Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.Saves.ManagedCount==1&&f.Read32(P+0x87128)==20000);});
+Test("save callback failure prevents checker and timestamp",f=>{Frame(f,20000);f.ThrowOn="resolve-player";Throws<FixtureFailure>(()=>f.Life.Visit(1));Check(f.CheckerCalls==0&&f.Read32(P+0x87128)==0);});
+Test("remaining special boundary stays mandatory unavailable",f=>{f.Set(0x8720c,0x40000);f.Set(0x87208,0);Check(f.Life.Visit(1)==New_PlayerVisitResult.Unavailable&&f.Trace.Contains("special")&&f.CheckerCalls==0);});
+Test("special equality bypasses ordinary save and reaches checker",f=>{Frame(f,20000);f.Set(0x8720c,0x40000);f.Set(0x87208,20000);Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.Saves.ManagedCount==0);});
+Test("exact minus1 link requires offline boundary",f=>{f.Set(0x2fc,-1);Check(f.Life.Visit(1)==New_PlayerVisitResult.Unavailable&&f.Trace.Contains("offline")&&f.CheckerCalls==0);});
+Test("minus2 link reaches checker negative link guard",f=>{f.Set(0x2fc,-2);Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.LastChecker==CheckerTickOutcome.NegativeLink&&f.Slot==8);});
+Test("counter1 retires without checker",f=>{f.Set(0x8731c,1);Check(f.Life.Visit(1)==New_PlayerVisitResult.CounterRetiredLink&&f.Read32(P+0x2fc)==uint.MaxValue&&f.CheckerCalls==0);});
+Test("counter2 decrements then actual checker advances",f=>{f.Set(0x8731c,2);Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.Read32(P+0x8731c)==1&&f.Slot==9);});
+Test("checker freshly resolves NPC changed by timed callback",f=>{f.Write8(P+0x144,1);f.OnCall=s=>{if(s=="timed:second:1")f.Set(0x178,-1);};Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.LastChecker==CheckerTickOutcome.MissingNpc&&f.Slot==8);});
+Test("unknown segment cannot produce ReachedEnd",f=>{Throws<ArgumentOutOfRangeException>(()=>f.Runner.Execute(New_PlayerSegment.OfflineLivePreludeTo4dd146,f.Context()));});
+Test("OfflineLive unavailable preserves constructor counter",f=>{Check(f.Life.TryOfflineLiveAssignment()==New_PlayerBoundaryResult.Unavailable&&f.Read32(P+0x8731c)==uint.MaxValue&&!f.Trace.Contains("target-rate"));});
+Test("OfflineLive explicit normal prelude reaches original store",f=>{f.RemainingResult=New_PlayerBoundaryResult.ReachedEnd;Check(f.Life.TryOfflineLiveAssignment()==New_PlayerBoundaryResult.ReachedEnd&&f.Read32(P+0x8731c)==540);});
+Test("business exception propagates through Lifetime no checker",f=>{f.Write8(P+0x144,1);f.ThrowOn="timed:second:1";Throws<FixtureFailure>(()=>f.Life.Visit(1));Check(f.CheckerCalls==0);});
+Test("Lifetime reentry remains rejected",f=>{f.Write8(P+0x144,1);f.OnCall=s=>{if(s=="timed:second:1")f.Life.Visit(1);};Throws<InvalidOperationException>(()=>f.Life.Visit(1));Check(f.CheckerCalls==0);});
+Test("shared task views see exact same finite bytes",f=>{f.SetTask(20,123);Check(f.Memory.Read32(P+0x68f8+80)==123&&f.Task.ObserveRelativeByte(80)==123);});
+Test("owned byte WORD and crossing accesses reject",f=>{Throws<InvalidOperationException>(()=>f.Memory.Read8(P+0x68f8));Throws<InvalidOperationException>(()=>f.Memory.Read16(P+0x68f7));Throws<InvalidOperationException>(()=>f.Memory.Write8(Config,1));Throws<InvalidOperationException>(()=>f.Memory.Read32(Config-1));});
+Test("task unknown padding never falls through external bytes",f=>{Throws<InvalidOperationException>(()=>f.Memory.Read32(P+0x68f8+0x40800));});
+Test("external widths alias same known bytes",f=>{f.Memory.Write32(0xeeee00,0x12345678);Check(f.Memory.Read8(0xeeee00)==0x78&&f.Memory.Read16(0xeeee01)==0x3456);Throws<InvalidOperationException>(()=>f.Memory.Read32(0xeeee01));});
+Test("owned regions cannot overlap",f=>{using var c=Recovered_PlayerTaskConfiguration.Recovered_ConstructAt7e6d76(P+0x68f8,new MissingTable());Throws<ArgumentException>(()=>new New_PlayerSegmentMemory(f.Task,c,f));});
+Test("missing config load never becomes zero access provider",f=>{using var c=Recovered_PlayerTaskConfiguration.Recovered_ConstructAt7e6d76(Config,new MissingTable());Throws<InvalidOperationException>(()=>c.GetConfiguration7e6cd4());});
+Test("mandatory null storage and calls rejected",f=>{Throws<ArgumentNullException>(()=>new New_PlayerSegmentMemory(f.Task,f.Configuration,null!));});
+Test("two task notifications each use fresh GF",f=>{Frame(f,90);f.DateValue=99;f.Script(FGot,8,GF,GF+0x10000);f.Runner.RunWorkB(f.Context());Check(f.TaskNotificationReceivers.SequenceEqual(new[]{GF+0x2950,GF+0x12950}));});
+Test("task owner is separate from timer owner",f=>{Frame(f,20000);Check(f.Memory.Read64(P+0x47100)==0&&f.Memory.Read64(P+0x87130)==P);Check(f.Life.Visit(1)==New_PlayerVisitResult.CheckerReturned&&f.Saves.ManagedCount==1&&f.MissionReads==0);});
+Test("same task owner binding drives immediate mission reads",f=>{f.Task.Recovered_BindOwnerAt4d9512(P);f.MissionSlotsExplicitlyEmpty=true;f.SetTask(0x33a,1);f.Runner.RunPrefix(f.Context());Check(f.Memory.Read64(P+0x47100)==P&&f.MissionReads==36);});
+Test("external fake owned bytes cannot replace finite task store",f=>{f.Write32(P+0x68f8+80,999);Check(f.Memory.Read32(P+0x68f8+80)==0);f.SetTask(20,123);Check(f.Read32(P+0x68f8+80)==999&&f.GetTask(20)==123);});
+Test("mandatory business date and remaining provider nulls reject",f=>{var objects=new Jianxia2.Server.GS.PlayerPreCheckerCallbacks.New_PlayerQueueObjects(Array.Empty<KeyValuePair<ulong,Jianxia2.Server.GS.IntrusiveLists.Recovered_KNode>>(),Array.Empty<KeyValuePair<ulong,Jianxia2.Server.GS.IntrusiveLists.Recovered_DualSentinelList>>());var payloads=new New_PlayerEventPayloads(objects,Array.Empty<KeyValuePair<ulong,Jianxia2.Server.GS.IntrusiveLists.Recovered_KNode>>());Throws<ArgumentNullException>(()=>new Recovered_PlayerPreCheckerSegments(f.Memory,null!,f,f,f,f,f,f,f,objects,payloads,1));Throws<ArgumentNullException>(()=>new Recovered_PlayerPreCheckerSegments(f.Memory,f,null!,f,f,f,f,f,f,objects,payloads,1));Throws<ArgumentNullException>(()=>new Recovered_PlayerPreCheckerSegments(f.Memory,f,f,null!,f,f,f,f,f,objects,payloads,1));});
+Test("date positive advances over signed negative old value",f=>{f.SetTask(0xa26,-1);f.DateValue=0;f.Runner.RunWorkB(f.Context());Check(f.GetTask(0xa26)==0&&f.Trace.Contains("notify:tasks"));});
+Console.WriteLine($"RESULT {passed} passed, {failed} failed");return failed==0?0:1;
+sealed class MissingTable:Jianxia2.Server.GS.PlayerTaskStateBinding.IExternal_PlayerTaskTableFactory
+{public Jianxia2.Server.GS.PlayerTaskStateBinding.IExternal_PlayerTaskTable? OpenF5a0d4(string p,int a,int b)=>throw new Exception("unavailable fixture table");}

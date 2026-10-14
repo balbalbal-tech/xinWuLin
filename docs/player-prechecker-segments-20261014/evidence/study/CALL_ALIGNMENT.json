@@ -1,0 +1,308 @@
+{
+  "staticCallsites": 27,
+  "counts": {
+    "published": 9,
+    "candidate": 4,
+    "new_source_leaf": 4,
+    "mandatory": 10
+  },
+  "calls": [
+    {
+      "ordinal": 1,
+      "segment": "Prefix",
+      "segmentStart": "0x4dc0c2",
+      "segmentEndExclusive": "0x4dc257",
+      "site": "0x4dc158",
+      "target": "0x64f77a",
+      "classification": "mandatory",
+      "apiOrBoundary": "Call64f77a: ignored normal return",
+      "sourceGuardAndArguments": "Prefix day-boundary, byte P+bc nonzero, first signed link>=0. Mandatory notification call `(fresh GF+2950, fresh link, 0x22, 0)`; normal return ignored."
+    },
+    {
+      "ordinal": 2,
+      "segment": "Prefix",
+      "segmentStart": "0x4dc0c2",
+      "segmentEndExclusive": "0x4dc257",
+      "site": "0x4dc19e",
+      "target": "0x4d49b8",
+      "classification": "new_source_leaf",
+      "apiOrBoundary": "fresh flags helper",
+      "sourceGuardAndArguments": "Fresh read32 P+8720c, mask8000. Local source helper; nonzero skips only task portion."
+    },
+    {
+      "ordinal": 3,
+      "segment": "Prefix",
+      "segmentStart": "0x4dc0c2",
+      "segmentEndExclusive": "0x4dc257",
+      "site": "0x4dc1c2",
+      "target": "0x7e61e2",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.GetSaveVal7e61e2",
+      "sourceGuardAndArguments": "Flag8000 absent: published getter `(M,339)`; preserve captured signed result V."
+    },
+    {
+      "ordinal": 4,
+      "segment": "Prefix",
+      "segmentStart": "0x4dc0c2",
+      "segmentEndExclusive": "0x4dc257",
+      "site": "0x4dc225",
+      "target": "0x7e6212",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.SetSaveVal7e6212",
+      "sourceGuardAndArguments": "V!=0 and F%18==0: decrement local V with wrap32, published setter `(M,339,V,1,0)`; ignore normal 0/1."
+    },
+    {
+      "ordinal": 5,
+      "segment": "Prefix",
+      "segmentStart": "0x4dc0c2",
+      "segmentEndExclusive": "0x4dc257",
+      "site": "0x4dc252",
+      "target": "0x7e6212",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.SetSaveVal7e6212",
+      "sourceGuardAndArguments": "Captured/local V==0, including initial zero: setter `(M,33a,0,1,0)`; no fresh V read."
+    },
+    {
+      "ordinal": 6,
+      "segment": "WorkA",
+      "segmentStart": "0x4dc288",
+      "segmentEndExclusive": "0x4dc353",
+      "site": "0x4dc2eb",
+      "target": "0x64f77a",
+      "classification": "mandatory",
+      "apiOrBoundary": "Call64f77a: ignored normal return",
+      "sourceGuardAndArguments": "WorkA F%1080==0: mandatory `(fresh GF+2950,link,0x46,raw global+24)`; raw24 read precedes link read. No negative-link guard here."
+    },
+    {
+      "ordinal": 7,
+      "segment": "WorkA",
+      "segmentStart": "0x4dc288",
+      "segmentEndExclusive": "0x4dc353",
+      "site": "0x4dc2f7",
+      "target": "0x4e72c0",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerLocalQueueConsumer.Run4e72c0",
+      "sourceGuardAndArguments": "Unconditional published `Run4e72c0(P, explicit NEW budget)`. Actual persistent queue/mappings and reached providers required."
+    },
+    {
+      "ordinal": 8,
+      "segment": "WorkA",
+      "segmentStart": "0x4dc288",
+      "segmentEndExclusive": "0x4dc353",
+      "site": "0x4dc2fc",
+      "target": "0x4ba3c7",
+      "classification": "candidate",
+      "apiOrBoundary": "Recovered_PlayerPreCheckerLeaves.GetChatController4ba3c7",
+      "sourceGuardAndArguments": "Unconditional candidate `GetChatController4ba3c7()`, one GOT object-address read, saved as C."
+    },
+    {
+      "ordinal": 9,
+      "segment": "WorkA",
+      "segmentStart": "0x4dc288",
+      "segmentEndExclusive": "0x4dc353",
+      "site": "0x4dc30b",
+      "target": "0x9e6a6a",
+      "classification": "candidate",
+      "apiOrBoundary": "Recovered_PlayerPreCheckerLeaves.IncrementConfiguredTask9e6a6a",
+      "sourceGuardAndArguments": "Unconditional candidate `IncrementConfiguredTask9e6a6a(C,P)`; its real internal guards decide."
+    },
+    {
+      "ordinal": 10,
+      "segment": "WorkA",
+      "segmentStart": "0x4dc288",
+      "segmentEndExclusive": "0x4dc353",
+      "site": "0x4dc33b",
+      "target": "0x4e6e18",
+      "classification": "mandatory",
+      "apiOrBoundary": "Call4e6e18(P,T): ignored normal return",
+      "sourceGuardAndArguments": "Fresh byte P+144 nonzero and then DWORD P+b0 nonzero: mandatory `(P,T)`; ignored normal return."
+    },
+    {
+      "ordinal": 11,
+      "segment": "WorkA",
+      "segmentStart": "0x4dc288",
+      "segmentEndExclusive": "0x4dc353",
+      "site": "0x4dc34e",
+      "target": "0x4e6ea8",
+      "classification": "mandatory",
+      "apiOrBoundary": "Call4e6ea8(P,T): ignored normal return",
+      "sourceGuardAndArguments": "The earlier P+144 branch was taken: mandatory `(P,T)` after #10 if #10 reached. Do not re-test P+144 or b0."
+    },
+    {
+      "ordinal": 12,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc38f",
+      "target": "0x4e6c82",
+      "classification": "mandatory",
+      "apiOrBoundary": "Call4e6c82(P): ignored normal return",
+      "sourceGuardAndArguments": "WorkB DWORD P+6830==1, then signed16 **saved old NPC**+d6>54: mandatory `(P)`; ignored normal return."
+    },
+    {
+      "ordinal": 13,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc39b",
+      "target": "0x4e22ae",
+      "classification": "candidate",
+      "apiOrBoundary": "Recovered_PlayerPreCheckerLeaves.StoreElapsedRawCounter4e22ae",
+      "sourceGuardAndArguments": "Unconditional candidate `StoreElapsedRawCounter4e22ae(P)` after #12."
+    },
+    {
+      "ordinal": 14,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc3f3",
+      "target": "0x4cddf6",
+      "classification": "new_source_leaf",
+      "apiOrBoundary": "source arithmetic helper, not currently in RuntimeStateLeaf",
+      "sourceGuardAndArguments": "Fresh F%10800==0: captured signed16 old NPC+d6, then fresh global+28 as this. Local helper reads this+126f3c, then this+126f40; returns wrap32(base+scale*level). Save U."
+    },
+    {
+      "ordinal": 15,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc402",
+      "target": "0x4e4864",
+      "classification": "candidate",
+      "apiOrBoundary": "Recovered_PlayerRuntimeStateLeaf.Scalar4e4864",
+      "sourceGuardAndArguments": "Same branch: candidate `Scalar4e4864(P)` resolves its own **new NPC**, returns signed32 R. Caller accumulation/clamp is new runner code from pinned source."
+    },
+    {
+      "ordinal": 16,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc477",
+      "target": "0x4d49b8",
+      "classification": "new_source_leaf",
+      "apiOrBoundary": "fresh flags helper",
+      "sourceGuardAndArguments": "Always after modulo branch: fresh P flags8000. Local helper."
+    },
+    {
+      "ordinal": 17,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc49b",
+      "target": "0x7e61e2",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.GetSaveVal7e61e2",
+      "sourceGuardAndArguments": "Flag absent: published getter `(M,a26)`; save Dold before date conversion."
+    },
+    {
+      "ordinal": 18,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc4aa",
+      "target": "0x44b868",
+      "classification": "mandatory",
+      "apiOrBoundary": "LocalTime44b868(saved T): tm handle consumed",
+      "sourceGuardAndArguments": "Same branch: mandatory localtime of address/value of the **same saved T**; returns tm identity, not a fresh clock."
+    },
+    {
+      "ordinal": 19,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc4fd",
+      "target": "0x44b588",
+      "classification": "mandatory",
+      "apiOrBoundary": "Snprintf44b588: same9-byte buffer; normal return ignored",
+      "sourceGuardAndArguments": "After zeroing local9 bytes and tm reads: mandatory original format identity `136351d`, capacity9, year/month/day; ordinary result ignored."
+    },
+    {
+      "ordinal": 20,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc509",
+      "target": "0x44b298",
+      "classification": "mandatory",
+      "apiOrBoundary": "Atoi44b298: signed32 return consumed",
+      "sourceGuardAndArguments": "Mandatory conversion of that same output buffer; signed32 D result is consumed."
+    },
+    {
+      "ordinal": 21,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc53c",
+      "target": "0x7e6212",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.SetSaveVal7e6212",
+      "sourceGuardAndArguments": "Signed D>Dold: setter `(M,a26,D,1,0)`; ordinary return ignored."
+    },
+    {
+      "ordinal": 22,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc563",
+      "target": "0x7e6212",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.SetSaveVal7e6212",
+      "sourceGuardAndArguments": "Same captured comparison: setter `(M,a25,0,1,0)` even if #21 returned0."
+    },
+    {
+      "ordinal": 23,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc57d",
+      "target": "0x64926e",
+      "classification": "mandatory",
+      "apiOrBoundary": "Call64926e: ignored normal return",
+      "sourceGuardAndArguments": "Same captured comparison: mandatory `(fresh GF+2950,P)`, after both setters; ordinary return ignored."
+    },
+    {
+      "ordinal": 24,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc5c5",
+      "target": "0x4d49b8",
+      "classification": "new_source_leaf",
+      "apiOrBoundary": "fresh flags helper",
+      "sourceGuardAndArguments": "Fresh F%90==0, sampled after preceding date branch/callbacks: fresh P flags8000. Local helper."
+    },
+    {
+      "ordinal": 25,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc5e5",
+      "target": "0x7e61e2",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.GetSaveVal7e61e2",
+      "sourceGuardAndArguments": "Flag absent: getter `(M,a25)` then captured newValue=wrap32(result+5)."
+    },
+    {
+      "ordinal": 26,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc614",
+      "target": "0x7e6212",
+      "classification": "published",
+      "apiOrBoundary": "Recovered_PlayerTaskSetter.SetSaveVal7e6212",
+      "sourceGuardAndArguments": "Setter `(M,a25,newValue,1,0)`; ordinary return ignored. Then write captured newValue to P+683c, not a fresh task value."
+    },
+    {
+      "ordinal": 27,
+      "segment": "WorkB",
+      "segmentStart": "0x4dc368",
+      "segmentEndExclusive": "0x4dc640",
+      "site": "0x4dc63b",
+      "target": "0x64926e",
+      "classification": "mandatory",
+      "apiOrBoundary": "Call64926e: ignored normal return",
+      "sourceGuardAndArguments": "After direct P+683c store, mandatory `(fresh GF+2950,P)`; ordinary return ignored. End4dc640."
+    }
+  ]
+}

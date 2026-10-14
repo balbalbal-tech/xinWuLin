@@ -1,0 +1,114 @@
+[
+  {
+    "name": "global_ctor_normal_return",
+    "start": "0x4bf77a",
+    "endExclusive": "0x4bf783",
+    "bytes": 9,
+    "instructionCount": 5,
+    "machineBytesSha256": "ae7e0794f883e1195571e8d597e3d20903fc055242b4dfb7be116e72f5c386ea"
+  },
+  {
+    "name": "startup_seed_other_global",
+    "start": "0xf628b4",
+    "endExclusive": "0xf628c6",
+    "bytes": 18,
+    "instructionCount": 7,
+    "machineBytesSha256": "27bb58c7439f6e6092f32c41de04e1eb00e5b77c82a915954c7feecc9e08cf65"
+  },
+  {
+    "name": "worldset_refresh",
+    "start": "0x6e8251",
+    "endExclusive": "0x6e82c5",
+    "bytes": 116,
+    "instructionCount": 30,
+    "machineBytesSha256": "dbdda3d3fba340579a178ba1560dadc99ba91ac00db6e7273b47a186a8cf2407"
+  },
+  {
+    "name": "worldset_world_call",
+    "start": "0x6e82c5",
+    "endExclusive": "0x6e830b",
+    "bytes": 70,
+    "instructionCount": 15,
+    "machineBytesSha256": "1c53084c71247ff0c9a532cbdd5daa6ab6ac3450860018cf8de5d1b03414fe03"
+  },
+  {
+    "name": "core_gate_and_increment",
+    "start": "0x67b442",
+    "endExclusive": "0x67b4d6",
+    "bytes": 148,
+    "instructionCount": 32,
+    "machineBytesSha256": "ec777db466d85ae4139e5e1ed1ada16857e347c1278e239358b71081e27e4267"
+  },
+  {
+    "name": "core_message_update_order",
+    "start": "0x67b638",
+    "endExclusive": "0x67b69d",
+    "bytes": 101,
+    "instructionCount": 21,
+    "machineBytesSha256": "53f24413318ac678751ac72cb2a48a7dc35b46ee86791e452f8f10858e388e21"
+  },
+  {
+    "name": "region_independent_time",
+    "start": "0x6ced99",
+    "endExclusive": "0x6cedfd",
+    "bytes": 100,
+    "instructionCount": 24,
+    "machineBytesSha256": "62ea52f595bd53136e2ae41480b3bbcc4fb1c32ff65d56b79a86eb811c66e471"
+  },
+  {
+    "name": "global_ctor_normal_path",
+    "start": "0x4bf23c",
+    "endExclusive": "0x4bf458",
+    "bytes": 540,
+    "instructionCount": 123,
+    "machineBytesSha256": "eb34c8b764e0ff2cba6ce5d8451ff773a7294cf28bf9a4a8727e5e6e2ff359fd"
+  },
+  {
+    "name": "global_ctor_binding",
+    "start": "0x4b9ad9",
+    "endExclusive": "0x4b9b08",
+    "bytes": 47,
+    "instructionCount": 9,
+    "machineBytesSha256": "815d36737478f46c7b301732d77c65e40abb81eabf1eb2ef69be2d0cdbd4c2f8"
+  },
+  {
+    "name": "startup_clock_fields",
+    "start": "0x4b04e7",
+    "endExclusive": "0x4b0543",
+    "bytes": 92,
+    "instructionCount": 16,
+    "machineBytesSha256": "8406cb9e3d100019e048ee295a1996e933a7f9e315b254349e483394765065e2"
+  },
+  {
+    "name": "time_plt",
+    "start": "0x44b9d8",
+    "endExclusive": "0x44b9e8",
+    "bytes": 16,
+    "instructionCount": 3,
+    "machineBytesSha256": "f96854b4e36edaa90f775df25fe90134b3baf7a5ea587575806648c17c5050ea"
+  },
+  {
+    "name": "localtime_plt",
+    "start": "0x44b868",
+    "endExclusive": "0x44b878",
+    "bytes": 16,
+    "instructionCount": 3,
+    "machineBytesSha256": "cdd3dc30016bc4aef5219461a7ae939e21ec42466a748c7f4fecf21ea7343b63"
+  },
+  {
+    "name": "frame_baseline_reset",
+    "start": "0x67df64",
+    "endExclusive": "0x67dfb8",
+    "bytes": 84,
+    "instructionCount": 16,
+    "machineBytesSha256": "2a1cf8286701373e6f490abcee585e5944aa42e4780c6bd89435b27ef0f5d183"
+  },
+  {
+    "name": "world_region_call",
+    "start": "0x6d9762",
+    "endExclusive": "0x6d982c",
+    "bytes": 202,
+    "instructionCount": 56,
+    "machineBytesSha256": "a02f2cb7cbfbd50dccd7715c8daf381a65d5ac51b6f9a82847939923b2540540"
+  }
+]

@@ -1,0 +1,29 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x44c2f0
+There are 9 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000400040 0x0000000000400040 0x0001f8 0x0001f8 R E 0x8
+  INTERP         0x000238 0x0000000000400238 0x0000000000400238 0x00001c 0x00001c R   0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x161c72e 0x161c72e R E 0x200000
+  LOAD           0x161c740 0x0000000001c1c740 0x0000000001c1c740 0x33e800 0x2f813e8 RW  0x200000
+  DYNAMIC        0x18892d0 0x0000000001e892d0 0x0000000001e892d0 0x000220 0x000220 RW  0x8
+  NOTE           0x000254 0x0000000000400254 0x0000000000400254 0x0000a8 0x0000a8 R   0x4
+  TLS            0x161c740 0x0000000001c1c740 0x0000000001c1c740 0x000000 0x000064 R   0x40
+  GNU_EH_FRAME   0x1401cb0 0x0000000001801cb0 0x0000000001801cb0 0x046914 0x046914 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x8
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .note.ABI-tag .note.go.buildid .note.gnu.build-id .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt .init .plt .text google_malloc malloc_hook .fini .rodata CryptoPP_Align16 .eh_frame_hdr .eh_frame .gcc_except_table 
+   03     .init_array .ctors .dtors .jcr .data.rel.ro .dynamic .got .got.plt .data .go.buildinfo .noptrdata .bss .noptrbss 
+   04     .dynamic 
+   05     .note.ABI-tag .note.go.buildid .note.gnu.build-id 
+   06     .tbss 
+   07     .eh_frame_hdr 
+   08     

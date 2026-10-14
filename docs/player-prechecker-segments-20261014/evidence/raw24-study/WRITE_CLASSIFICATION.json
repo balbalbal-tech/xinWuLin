@@ -1,0 +1,72 @@
+{
+  "initialImage": "ELF zero-fill only, not live state",
+  "codeStoreConfirmed": "0x6e827d",
+  "scope": "lexical candidate set; not exhaustive transitive-alias proof",
+  "candidates": [
+    {
+      "searchGroup": "exact24Candidates",
+      "site": "0x6e827d",
+      "classification": "confirmed global+24 DWORD store, low32 time()"
+    },
+    {
+      "searchGroup": "exact24Candidates",
+      "site": "0x70f50e",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-28"
+    },
+    {
+      "searchGroup": "exact24Candidates",
+      "site": "0xf3ae52",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-40"
+    },
+    {
+      "searchGroup": "exact24Candidates",
+      "site": "0xf3ae7e",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-40"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x4b052b",
+      "classification": "global+20 DWORD: does not overlap24"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x4b13c8",
+      "classification": "global+20 DWORD: does not overlap24"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x67df81",
+      "classification": "global+20 DWORD: does not overlap24"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x6e827d",
+      "classification": "confirmed global+24 DWORD store, low32 time()"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x70f50e",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-28"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x831920",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-18"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x831e5c",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-20"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0x8322b6",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-28"
+    },
+    {
+      "searchGroup": "near20To27Candidates",
+      "site": "0xf3ae52",
+      "classification": "not directly established as a global-GOT-based store in this window: destination base reloaded from local rbp-40"
+    }
+  ]
+}

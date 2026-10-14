@@ -1,0 +1,104 @@
+PASS off-boundary arms byte without reading link
+PASS daily signed64 subtraction wraps
+PASS daily exact negative multiple reaches boundary
+PASS daily clear latch never reads link or functions
+PASS daily negative guard preserves latch
+FAIL daily second link precedes function GOT: System.Exception: assertion failed
+   at Program.<<Main>$>g__Check|0_0(Boolean ok, String detail) in /workspace/scratch/82170c2f696a/player-prechecker-segments-candidate/source/tests/GsPlayerPreCheckerSegments/Program.cs:line 9
+   at Program.<>c.<<Main>$>b__0_12(Fixture f) in /workspace/scratch/82170c2f696a/player-prechecker-segments-candidate/source/tests/GsPlayerPreCheckerSegments/Program.cs:line 22
+   at Program.<<Main>$>g__Test|0_2(String name, Action`1 action, <>c__DisplayClass0_0&) in /workspace/scratch/82170c2f696a/player-prechecker-segments-candidate/source/tests/GsPlayerPreCheckerSegments/Program.cs:line 11
+PASS daily counter reads and writes fresh global aliases
+PASS daily call failure preserves latch and counter
+PASS task flag8000 skips all task and frame work
+PASS initial zero339 resets33a without frame read
+PASS nonzero339 off cadence remains unchanged
+PASS negative frame cadence decrements signed task
+PASS decrement339 wraps int minimum
+PASS local zero after denied339 still resets33a
+PASS local zero survives callback rewriting339
+PASS same value setter still traverses36 observed mission slots
+PASS missing reached mission fails after task store
+PASS diagnostic failure stops remaining prefix stores
+PASS WorkA requires actual saved NPC context
+PASS WorkA raw link function argument preparation order
+PASS WorkA negative1080 frame also notifies
+PASS WorkA notification exception stops queue
+PASS WorkA queue manager timed calls preserve source order
+PASS WorkA timed byte zero avoids second condition
+PASS WorkA zero dword still calls second timed function
+PASS WorkA timed first callback does not recheck byte
+PASS WorkA first timed exception prevents second
+PASS WorkA second timed exception propagates
+PASS real queue tag2 appends actual save node before manager
+PASS real queue unknown tag fails without ReachedEnd
+PASS explicit queue budget rejects before consuming
+PASS queue callback failure retains unlink but no completion timestamp
+PASS WorkB level comparison is exact signed16 greater54
+PASS WorkB state unequal1 does not read level
+PASS WorkB level55 callback precedes raw elapsed store
+PASS WorkB level callback exception leaves elapsed untouched
+PASS elapsed raw subtraction wraps32
+PASS WorkB off cadence avoids coefficients and factor
+PASS saved upper NPC differs from freshly resolved scalar NPC
+PASS saved NPC level is read fresh at upper call
+PASS scalar zero still stores and clamps existing counter
+PASS upper calculation wraps32 and keeps signed clamp
+PASS factor multiplication wraps before signed division100
+PASS factor plus1 wraps before multiply100
+PASS negative product division truncates toward zero
+PASS counter addition wraps with no lower clamp
+PASS clamp uses fresh post store read
+PASS upper equality needs no extra clamp write
+PASS date exact calls and day month year read order
+PASS date year month adjustments wrap32
+PASS date flag8000 skips entire mandatory date path
+PASS date comparison is signed and strict
+PASS date equal leaves both task values unchanged
+PASS date advances actual setters and task notification
+PASS date first setter normal zero still runs second and notify
+PASS date second setter normal zero still notifies
+PASS date old task is captured before localtime callback
+PASS date exception stops at localtime:1
+PASS date exception stops at snprintf:2026:10:14
+PASS date exception stops at atoi
+PASS task event exception preserves date store but stops reset
+PASS date notification exception stops final cadence
+PASS final cadence reads fresh frame after date
+PASS final cadence reads fresh flags after date notification
+PASS final negative90 frame adds5 with low32 wrap
+PASS final setter failure normal zero still stores captured field
+PASS final field uses captured value after task callback changes
+PASS both date and90 branches notify separately
+PASS full Lifetime reaches real checker slot8
+PASS outer NPC pool index0 is valid
+PASS outer negative index reads global pool before exiting
+PASS queue flag10 outer gate waits for manager and timed tail
+PASS outer null NPC skips both work segments
+PASS ordinary save callback uses actual persistent queue
+PASS save callback failure prevents checker and timestamp
+PASS remaining special boundary stays mandatory unavailable
+PASS special equality bypasses ordinary save and reaches checker
+PASS exact minus1 link requires offline boundary
+PASS minus2 link reaches checker negative link guard
+PASS counter1 retires without checker
+PASS counter2 decrements then actual checker advances
+PASS checker freshly resolves NPC changed by timed callback
+PASS unknown segment cannot produce ReachedEnd
+PASS OfflineLive unavailable preserves constructor counter
+PASS OfflineLive explicit normal prelude reaches original store
+PASS business exception propagates through Lifetime no checker
+PASS Lifetime reentry remains rejected
+PASS shared task views see exact same finite bytes
+PASS owned byte WORD and crossing accesses reject
+PASS task unknown padding never falls through external bytes
+PASS external widths alias same known bytes
+PASS owned regions cannot overlap
+PASS missing config load never becomes zero access provider
+PASS mandatory null storage and calls rejected
+PASS two task notifications each use fresh GF
+PASS task owner is separate from timer owner
+PASS same task owner binding drives immediate mission reads
+PASS external fake owned bytes cannot replace finite task store
+PASS mandatory business date and remaining provider nulls reject
+PASS date positive advances over signed negative old value
+RESULT 99 passed, 1 failed

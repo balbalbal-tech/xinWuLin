@@ -1,0 +1,48 @@
+{
+  "elfPath": "/tmp/jianxia-gs-movement-static-recovery-20261014/SO2GameSvrD.unpacked.elf",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "planReportSha256": "2322a2f6c9ac6076b0c031f5b3d5bf11c879f1fbc724d2e5df49009a1029c5fd",
+  "planPinsSha256": "5aec385fb4782235cdb6e65539b9d50e920b37d1c283a4fa426a191a52b70708",
+  "raw24ReportSha256": "a27f1a7ae5036b18f851c57668f1330175ad7ae0462522a1b023a3aa7e343653",
+  "raw24PinsSha256": "accd1d7d4d3a3b9c1b8a60b9110d7a3e0ea65627359ed104ea82eb04baf30989",
+  "ranges": [
+    {
+      "path": "study/source/4cddf6.asm",
+      "start": "0x4cddf6",
+      "endExclusive": "0x4cde1e",
+      "bytes": 40,
+      "decodedBytesSha256": "89fc04215142bb5216377944d673e23b54572e12d58165d6c3ef121c2d259239"
+    },
+    {
+      "path": "study/source/Prefix.asm",
+      "start": "0x4dc0c2",
+      "endExclusive": "0x4dc257",
+      "bytes": 405,
+      "decodedBytesSha256": "786118b60f9c0574de1d956df8db67851eb226a88074fb94730f03c285e20e2e"
+    },
+    {
+      "path": "study/source/WorkA.asm",
+      "start": "0x4dc288",
+      "endExclusive": "0x4dc353",
+      "bytes": 203,
+      "decodedBytesSha256": "7f290cb52aceedcfc57fcf2494fbb22f992041426a68fec62fa552224cb542de"
+    },
+    {
+      "path": "study/source/WorkB.asm",
+      "start": "0x4dc368",
+      "endExclusive": "0x4dc640",
+      "bytes": 728,
+      "decodedBytesSha256": "d327aa525eb2e0ddd5efa2bec0b0afebeb3d3393cea9f0d569fd41c9c4fda398"
+    }
+  ],
+  "raw24SupplementRanges": 14,
+  "raw24SupplementBytes": 1559,
+  "asmRanges": 4,
+  "asmBytes": 1376,
+  "directCallsites": 27,
+  "mandatoryDirectCallsites": 10,
+  "sourceSegmentLocalExitPaths": 0,
+  "sourceFunctionsExecuted": false,
+  "dependencyFiles": 44,
+  "officialReadbackVerified": true
+}

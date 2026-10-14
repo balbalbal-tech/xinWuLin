@@ -1,0 +1,933 @@
+{
+  "sourceRoot": "/workspace/scratch/82170c2f696a/player-prechecker-segments-candidate/source",
+  "fixedDependencyRef": "668a238f48c59a0c6295b00a4d4acbd68ff84512",
+  "sourceFiles": [
+    {
+      "path": "NuGet.Config",
+      "bytes": 74,
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "gitBlobSha1": "cdf4c5e66b7fc93d6bade0b449831b3ff7b3ac6a"
+    },
+    {
+      "path": "server/GS/AttributePackets/GsFoundation.AttributePackets.csproj",
+      "bytes": 849,
+      "sha256": "4653165d6bd1c6fbc4bd13de0ad0a4a73debd2b5abb5187437cadb8eded461a4",
+      "gitBlobSha1": "a9700af473fbf9a326811bd091e7ba0bb187cbca",
+      "projectReferences": [],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_RawAttributePair.cs",
+      "bytes": 381,
+      "sha256": "856c77ae880d5da00cb72516c37fbdb364deecc971ca214c68c77972d99930b9",
+      "gitBlobSha1": "55f3fe493c9a60f46389ed1460ac1ab4fff6e89b"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_S2C34Encoder.cs",
+      "bytes": 4123,
+      "sha256": "5a4ecd7fdc4736ffd2f40acccecb30183243c11c9be4ca0c4a1a61c42cab6aee",
+      "gitBlobSha1": "4df09bdc10f0e3197aa1e55c288fddb3c77bd383"
+    },
+    {
+      "path": "server/GS/AttributePackets/Recovered_ThreePairAttributeHelper.cs",
+      "bytes": 4635,
+      "sha256": "21c5dc66fe6046dcd0de2bcba88af7e6558d38b0b6ae91c561d1ef29a87c9df0",
+      "gitBlobSha1": "aad9065aff396f2fc7f229feed34f1206cfadd0d"
+    },
+    {
+      "path": "server/GS/CacheReset/Recovered_CheckerDataReset.cs",
+      "bytes": 8828,
+      "sha256": "03a066d2798dc85cbf43b8d1056596768a3148eb32f5c83f2aed704db433d06c",
+      "gitBlobSha1": "7a991a7680ee1bf9db900d230a690a309bc4997e"
+    },
+    {
+      "path": "server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj",
+      "bytes": 818,
+      "sha256": "6a7ef29118686945a7d568077218e51b6e8042f9bb6150165bbcfb116937dbc5",
+      "gitBlobSha1": "c0f2809b7c520a7f25f982cccb62bfb6d0962471",
+      "projectReferences": [
+        "../CheckerDrain/GsFoundation.CheckerDrain.csproj",
+        "../CheckerRouting/GsFoundation.CheckerRouting.csproj",
+        "../InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+        "../Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+        "../RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/CheckerComposition/Recovered_CheckerComposition.cs",
+      "bytes": 6366,
+      "sha256": "7d5fa36d488c64289f6410594e48a2c58b6724e9c4e61844017afa51265bfcb6",
+      "gitBlobSha1": "1ed7fb9dbc59ecb3accd74e0f9a0f64850f03a13"
+    },
+    {
+      "path": "server/GS/CheckerDrain/GsFoundation.CheckerDrain.csproj",
+      "bytes": 894,
+      "sha256": "aeeb5f1334a1a297dd550433ad0cb29b3f725ee6f5a80c75434db26897176c58",
+      "gitBlobSha1": "b49ac9b3427aacc575b33228c61e45dd29aef982",
+      "projectReferences": [],
+      "explicitCompileIncludes": [
+        "Recovered_CheckerDrain.cs"
+      ]
+    },
+    {
+      "path": "server/GS/CheckerDrain/Recovered_CheckerDrain.cs",
+      "bytes": 6792,
+      "sha256": "fcb4513952d389e665f10a46ab70f8cea3e5b4a0fad53050502ef170605196b8",
+      "gitBlobSha1": "36fd4749734916aa79d747a71857db7114d44c7b"
+    },
+    {
+      "path": "server/GS/CheckerRouting/GsFoundation.CheckerRouting.csproj",
+      "bytes": 1206,
+      "sha256": "90eb4e78587ce0d23d9f130b5bbc5e40216c65fd7c8ae583e211657a9ff90b1f",
+      "gitBlobSha1": "be20eb0205fd7887fdb0351ec6f76f381d426944",
+      "projectReferences": [
+        "../AttributePackets/GsFoundation.AttributePackets.csproj",
+        "../CheckerDrain/GsFoundation.CheckerDrain.csproj",
+        "../InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+        "../Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+        "../Slot9AttributeCaller/GsFoundation.Slot9AttributeCaller.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/CheckerRouting/Recovered_CheckerRoutingSource.cs",
+      "bytes": 10884,
+      "sha256": "b5d8ac5ed6e31c61e9dead60d0c21a8189b8c0c7f89b69a0548dc023fb732535",
+      "gitBlobSha1": "17f9eb679700112aeb7b398edbc018c05affcf94"
+    },
+    {
+      "path": "server/GS/IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj",
+      "bytes": 865,
+      "sha256": "3c409985e54c32310e57a375982e3b5ca0d32fab890d9a06621db70e9be3a727",
+      "gitBlobSha1": "174ecc59e4aabf939b5dc25b065f510f994e4d85",
+      "projectReferences": [],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/IndexedAttributeHelpers/Recovered_IndexedAttributeHelpers.cs",
+      "bytes": 4756,
+      "sha256": "2867060a71310a29a9a82b53d2d06ed22be8c87f32962cfa80dad65233423e63",
+      "gitBlobSha1": "a3ef88fbc5972ae4e0924a2e8a34fd4bdf3a5d26"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj",
+      "bytes": 978,
+      "sha256": "f64f461ffe10e2ff38e0f9ee4871ccb039ad83afff56afcc13fb1a7b66b3d3c8",
+      "gitBlobSha1": "79df8f04594ed02f9d26badd9ffaca746863ad02",
+      "projectReferences": [
+        "../ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+        "../AttributePackets/GsFoundation.AttributePackets.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/IRecovered_CheckerRawMemory.cs",
+      "bytes": 611,
+      "sha256": "653c247ae881c864096fc2de36b3224b2a4bc66c176fa35918310a0dbb3475ad",
+      "gitBlobSha1": "0d5aa14e36b624168840527f36fc95db96b723e1"
+    },
+    {
+      "path": "server/GS/InplaceAttributeCallers/Recovered_InplaceAttributeCallers.cs",
+      "bytes": 36130,
+      "sha256": "ed38e6cb244d0f17052f1023cb1c5dec6624223380efebb380a57d5fd00583a3",
+      "gitBlobSha1": "b72ba0bf1bdac1b3ec5098950ab3b0dfcb6e918c"
+    },
+    {
+      "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "bytes": 708,
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187",
+      "gitBlobSha1": "287b20adc9740175232c1a9767d65982f52dd3b1",
+      "projectReferences": [],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "bytes": 7921,
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+      "gitBlobSha1": "39e9caf6cb4a5c3cc66b251406b782ff3183e332"
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/GsFoundation.PlayerCheckerTail.csproj",
+      "bytes": 309,
+      "sha256": "287530aff1f481b9599d3900f594167ddb6f94d0bf9816dbd0abd010b1d790f7",
+      "gitBlobSha1": "8bb5d04ff26f78231ceac7dc40bebc7398e2c3d8",
+      "projectReferences": [],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerCheckerTail/Recovered_PlayerCheckerTail.cs",
+      "bytes": 3434,
+      "sha256": "6ac7390d3f1426678e2eb66cab27ff5a401d4e4600c62c3675382c925e37a17f",
+      "gitBlobSha1": "2f31d7d0de6700f0306239cbded90c21ce55a9fd"
+    },
+    {
+      "path": "server/GS/PlayerLifetime/GsFoundation.PlayerLifetime.csproj",
+      "bytes": 404,
+      "sha256": "7b664a737bc2cbb069c7e094fc697ce8d9129261305961062a043033f10fb4ef",
+      "gitBlobSha1": "173374a64416a6c14c9bc4f47059205cbb60a4b1",
+      "projectReferences": [
+        "../PlayerCheckerTail/GsFoundation.PlayerCheckerTail.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerLifetime/New_PlayerLifetime.cs",
+      "bytes": 7423,
+      "sha256": "de7417dda541d14d145e787c0700588df62fd9871865071a91c4b8916dbf17c9",
+      "gitBlobSha1": "897d24477259a80bc37d5b2b478b6cc47285723a"
+    },
+    {
+      "path": "server/GS/PlayerLocalQueueConsumer/GsFoundation.PlayerLocalQueueConsumer.csproj",
+      "bytes": 440,
+      "sha256": "eb38e1080e1d733dd1e8be88245dec169fdbc1f6a2894e0c60364ac1bf9af0bd",
+      "gitBlobSha1": "a24580d310eb643f1e1ea645655f7355cff87cb8",
+      "projectReferences": [
+        "../PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerLocalQueueConsumer/Recovered_PlayerLocalQueueConsumer.cs",
+      "bytes": 11290,
+      "sha256": "e755822ce5322e638433adbacbc14c8ced4654bf2d8f4a2af750aa553dba4e3d",
+      "gitBlobSha1": "ebd0a6f138408855d8ec5feb732f581ff07a4540"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj",
+      "bytes": 398,
+      "sha256": "2ac83dea81f04f05794429d50b893fc2e69115c2b50c0e35312dde002e812d86",
+      "gitBlobSha1": "4f4633563bd2ee260462c0f8a7ac4c81cb9bc3ad",
+      "projectReferences": [
+        "../IntrusiveLists/GsFoundation.IntrusiveLists.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerCallbacks/Recovered_PlayerPreCheckerCallbacks.cs",
+      "bytes": 6204,
+      "sha256": "a7d9568cd781acb2332b9c115e6e59109a0e835050ac3a4082484fc2cd254d36",
+      "gitBlobSha1": "3a13f1dd099177cb3854aff169ef72621b8ce368"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerLeaves/GsFoundation.PlayerPreCheckerLeaves.csproj",
+      "bytes": 409,
+      "sha256": "f28f4169198c32dd4c50fff063466dfd1e024cdd57e450d50320b57d36ce0a0a",
+      "gitBlobSha1": "585d1144cea8472c15a9d02776822729ced1b069",
+      "projectReferences": [
+        "../PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerLeaves/Recovered_PlayerPreCheckerLeaves.cs",
+      "bytes": 3448,
+      "sha256": "13f50b76d602dda8b5196c993ecd4e9de536fc50cd7d7c05a6eac997131f361a",
+      "gitBlobSha1": "a5e05be05b124b9a26b9b61d8b7b6c26d8085d6c"
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerSegments/GsFoundation.PlayerPreCheckerSegments.csproj",
+      "bytes": 804,
+      "sha256": "b46e40d2b2c53b1e919ffa5bfe298f11e56707183bfd4711dbedbb819882155a",
+      "gitBlobSha1": "e2099bb4a5225c1318ca10b702755c639c960723",
+      "projectReferences": [
+        "../PlayerLifetime/GsFoundation.PlayerLifetime.csproj",
+        "../PlayerTaskStateBinding/GsFoundation.PlayerTaskStateBinding.csproj",
+        "../PlayerPreCheckerLeaves/GsFoundation.PlayerPreCheckerLeaves.csproj",
+        "../PlayerRuntimeStateLeaf/GsFoundation.PlayerRuntimeStateLeaf.csproj",
+        "../PlayerLocalQueueConsumer/GsFoundation.PlayerLocalQueueConsumer.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerPreCheckerSegments/Recovered_PlayerPreCheckerSegments.cs",
+      "bytes": 14351,
+      "sha256": "321e147883140554cff44c8494a208abcccfa1e856f69f9172acf701a5c5b6fc",
+      "gitBlobSha1": "4b3b2a77ae44cf3536c1f27ccf66e939373b3df0"
+    },
+    {
+      "path": "server/GS/PlayerRuntimeStateLeaf/GsFoundation.PlayerRuntimeStateLeaf.csproj",
+      "bytes": 416,
+      "sha256": "bed4d0a8ae6b642f611b0e41ccb787d6ed08d20077a59a48b20a9a4578541250",
+      "gitBlobSha1": "acc939ed8165b8dacfa46421963962a1beb38b2e",
+      "projectReferences": [
+        "../InplaceAttributeCallers/GsFoundation.InplaceAttributeCallers.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerRuntimeStateLeaf/Recovered_PlayerRuntimeStateLeaf.cs",
+      "bytes": 2543,
+      "sha256": "87ff9185bc6e8960f490ac6e34de11cf19125eddcd79c71c76772ba0b2d5008c",
+      "gitBlobSha1": "29126b11e8aec3ce98f391f1e39138899cc89c00"
+    },
+    {
+      "path": "server/GS/PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj",
+      "bytes": 420,
+      "sha256": "e2578d846c0f7c815f3c4e2e1d7f32f2c7877df42dee50d670600f4984817699",
+      "gitBlobSha1": "4ffb40c517c976e734f01d7aea249f39e5c18651",
+      "projectReferences": [
+        "../PlayerPreCheckerCallbacks/GsFoundation.PlayerPreCheckerCallbacks.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerTaskSetter/Recovered_PlayerTaskSetter.cs",
+      "bytes": 7413,
+      "sha256": "9bd7e93405d6007ad5db098b73c89e3a6ffdd1431c711b3f557c9fe7a6b273a4",
+      "gitBlobSha1": "2406f5d8135f907579b040f6e5531e539f0797e3"
+    },
+    {
+      "path": "server/GS/PlayerTaskStateBinding/GsFoundation.PlayerTaskStateBinding.csproj",
+      "bytes": 402,
+      "sha256": "b346bf25660d2625d495312fe9bb191c1277bd26084645eddfc5babe99645908",
+      "gitBlobSha1": "9afd6a124492c813c437154e67c5eea552df9a83",
+      "projectReferences": [
+        "../PlayerTaskSetter/GsFoundation.PlayerTaskSetter.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/PlayerTaskStateBinding/Recovered_PlayerTaskStateBinding.cs",
+      "bytes": 13274,
+      "sha256": "8c64f5709b00b2574b16f8124a334d005ef4192d6b5d0e4522e4ed80d79cb498",
+      "gitBlobSha1": "d13e9ea366bd5ba9cdeb9634dad43afcc32ef711"
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj",
+      "bytes": 1095,
+      "sha256": "ef6d3faf9ab4f2f26e6722e4ceeeffbc672a965e8ad5719b12d4466be7166a8f",
+      "gitBlobSha1": "dfda1b41e0724d0a8c6e17532ceb453ee4a838f6",
+      "projectReferences": [],
+      "explicitCompileIncludes": [
+        "../Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+        "../CacheReset/Recovered_CheckerDataReset.cs"
+      ]
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/New_RelationVectorBinding.cs",
+      "bytes": 6533,
+      "sha256": "85265b5ef028eec363a4b1c73d025f2edc760bb00a8277d11130d781d3aa8516",
+      "gitBlobSha1": "d69e36a3c3bdf9271e58aacc3ca58418f9425873"
+    },
+    {
+      "path": "server/GS/RelationVectorBinding/Recovered_BoundSlot7RelationCaller.cs",
+      "bytes": 5028,
+      "sha256": "c96fb0e8cbf1a0e26d02204e5a23600bd9e39546f8ce540fa45f118c68ed4537",
+      "gitBlobSha1": "0a104dcf14035d77c0dbe1a289112cde35091f5e"
+    },
+    {
+      "path": "server/GS/ScalarPairAttributeHelpers/GsFoundation.ScalarPairAttributeHelpers.csproj",
+      "bytes": 973,
+      "sha256": "e9985638b02330b38c666137b4195997f158df1887b86b24688b895e0a29f1cf",
+      "gitBlobSha1": "ebc6ec01f630c48e175953497d0c2769fdc1f75e",
+      "projectReferences": [
+        "../AttributePackets/GsFoundation.AttributePackets.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/ScalarPairAttributeHelpers/Recovered_ScalarPairAttributeHelpers.cs",
+      "bytes": 16425,
+      "sha256": "dc9b234af5b241ba973adca59391fcd3a4cddcc77448dd9bdafb2f96ad79d02d",
+      "gitBlobSha1": "4ba716f88668c980846f78a86d6ffd00162add53"
+    },
+    {
+      "path": "server/GS/Slot0AttributeCaller/GsFoundation.Slot0AttributeCaller.csproj",
+      "bytes": 889,
+      "sha256": "393705348efba894cbad8200cd5b906d25802b00079d04e1e03aaa1eb0ac8a5b",
+      "gitBlobSha1": "14fbeb4e9bfc0946bbc21e6b3e83b165902a790b",
+      "projectReferences": [
+        "../IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "server/GS/Slot0AttributeCaller/Recovered_Slot0AttributeCaller.cs",
+      "bytes": 15910,
+      "sha256": "01219426ab0d5d87969dcd5b4de041ae2ae2c0d48e8e6f562449683e9c7b2639",
+      "gitBlobSha1": "d050a996d9d01197728f451392c1a0601f847e65"
+    },
+    {
+      "path": "server/GS/Slot7RelationCaller/Recovered_Slot7RelationCaller.cs",
+      "bytes": 13729,
+      "sha256": "a8782d1d986c8286a054d54aec4e745e71a658da9e4db788ecbeffd78c0ffa5d",
+      "gitBlobSha1": "f1bdee52694df36bd8506b9d4ea16fe1e5bd6445"
+    },
+    {
+      "path": "server/GS/Slot9AttributeCaller/GsFoundation.Slot9AttributeCaller.csproj",
+      "bytes": 1034,
+      "sha256": "dea9cf130ed309a305ba73293263e1c5fb6271639231e92af4f8e8314c596dcf",
+      "gitBlobSha1": "bed6bd2ad14e84f335e7100b15fe5d89f5b40fb7",
+      "projectReferences": [
+        "../IndexedAttributeHelpers/GsFoundation.IndexedAttributeHelpers.csproj"
+      ],
+      "explicitCompileIncludes": [
+        "Recovered_Slot9AttributeCaller.cs"
+      ]
+    },
+    {
+      "path": "server/GS/Slot9AttributeCaller/Recovered_Slot9AttributeCaller.cs",
+      "bytes": 3910,
+      "sha256": "e7d2b156949c490c85e49ac9f329b9c8a4c02d4787e41c53f8fce4e5f5c27fc6",
+      "gitBlobSha1": "36e9a67240c76810007c5048a055df92b1aadb5b"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/Fixture.cs",
+      "bytes": 13098,
+      "sha256": "fdc1f9ea12a141c5d7f975ea88d0bf521325663132f9d6ef33746a9466034d5c",
+      "gitBlobSha1": "ec7c060ab4427619784f1d0ae5b7263b01214308"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/GsPlayerPreCheckerSegments.csproj",
+      "bytes": 563,
+      "sha256": "9ba2ae8e972e13011a958fde02985e32666c7d8af15e15588b3c453028264145",
+      "gitBlobSha1": "1c249eb30afc0ec47baf70529f7b097f9ef88dc0",
+      "projectReferences": [
+        "../../server/GS/PlayerPreCheckerSegments/GsFoundation.PlayerPreCheckerSegments.csproj",
+        "../../server/GS/CheckerComposition/GsFoundation.CheckerComposition.csproj"
+      ],
+      "explicitCompileIncludes": []
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/Program.cs",
+      "bytes": 23250,
+      "sha256": "ebbaa3b621ad05c521aa77643e1eab1fe39e861c2a5a98b680d31008d4a44fc6",
+      "gitBlobSha1": "01e5287437295fee5481038658aae52bea894f15"
+    }
+  ],
+  "newOverlaySourceAndReadmeFiles": [
+    "server/GS/PlayerPreCheckerSegments/GsFoundation.PlayerPreCheckerSegments.csproj",
+    "server/GS/PlayerPreCheckerSegments/README.md",
+    "server/GS/PlayerPreCheckerSegments/Recovered_PlayerPreCheckerSegments.cs",
+    "tests/GsPlayerPreCheckerSegments/Fixture.cs",
+    "tests/GsPlayerPreCheckerSegments/GsPlayerPreCheckerSegments.csproj",
+    "tests/GsPlayerPreCheckerSegments/Program.cs"
+  ],
+  "retainedOutputs": [
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.AttributePackets.dll",
+      "bytes": 9728,
+      "sha256": "1ce031285a47c63144fa5aa581b8825c1728c07419f2f33cd234283a7374ec14",
+      "gitBlobSha1": "63a4ac256d8d9ce901c59b27a70e6c92aac85b95"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.AttributePackets.pdb",
+      "bytes": 11984,
+      "sha256": "b8a58a62d4909730a1af1edab680c741199fc4b04d40053cea8da1c45782eccf",
+      "gitBlobSha1": "79cb102e7c71b680b59d00fce2b05bf1fde41d2d"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.CheckerComposition.dll",
+      "bytes": 8704,
+      "sha256": "65052bc9fe9df63d80610a1c2dcbabcf14a8b8eb730c57eade39c9d342ea52da",
+      "gitBlobSha1": "9a59a506d81fb1218ad36cb5bd45146ac7ab8d1b"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.CheckerComposition.pdb",
+      "bytes": 12244,
+      "sha256": "94d42c4c281a16ab1565402115253ce7a74ad277596fb0897f1c5a159aec8694",
+      "gitBlobSha1": "3712c3c5ccc28e7710557af9b2a401e2b8c1a756"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.CheckerDrain.dll",
+      "bytes": 7680,
+      "sha256": "3711e4b42d3f07fba6b4ea6b849791902536331a19899006b5208cc2b76d150a",
+      "gitBlobSha1": "f81c73330380a1ec458012bcbd1d70723020aaa9"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.CheckerDrain.pdb",
+      "bytes": 11412,
+      "sha256": "8f2da29a0c9843f6a91473d9c6e68be52a977abd5def5752f737fdd65501f801",
+      "gitBlobSha1": "b8b1eb3bb56cecb6c2277c1cf578c174a40a47a4"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.CheckerRouting.dll",
+      "bytes": 9728,
+      "sha256": "a7f6a8f93ecf7a6e14b125feedb13c02c43e7307875709f0bdbb82e081333392",
+      "gitBlobSha1": "77147e4f115d154e5c659ed920ccb43c7433da3d"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.CheckerRouting.pdb",
+      "bytes": 13020,
+      "sha256": "f2b458696be216ecda11c9a1396c61f93838348cb7f175ea6022e11255797103",
+      "gitBlobSha1": "39f06b3703198624fc8f501eb9d7992c842ebf5b"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+      "bytes": 6656,
+      "sha256": "6779ab7dd98ae580eaa6ee210194295f23ede7ad8116f25b747020e4f5c70bf0",
+      "gitBlobSha1": "4358fc9fcfc54cd40e5d6fdcbdd4d9c3123c3bfe"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.IndexedAttributeHelpers.pdb",
+      "bytes": 11304,
+      "sha256": "8839d098eea5951467ad4919369187565248f9e6d4887e3f75f830d91be8bb31",
+      "gitBlobSha1": "849416e57899bc2bcc7722b42c8e772121101c63"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+      "bytes": 14336,
+      "sha256": "2cff54e7cb8a3172548e6a938b96afe14d95f72f17653cc01eb0371310aafd0a",
+      "gitBlobSha1": "b65d1e0edbe26eea2464918ea6fd569930935670"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.InplaceAttributeCallers.pdb",
+      "bytes": 16460,
+      "sha256": "ced9e9fd79fbeb7eb6a443eafba9d9bf5027ef54a89f7b336779e49ddf903bda",
+      "gitBlobSha1": "b9c4ebaa01bfac2a1e067e00de675cafd9530920"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8704,
+      "sha256": "62fcc3f618810ab3ed27cac61450ac654208834121b5d445c0c99d68e691bf27",
+      "gitBlobSha1": "f111bc5227e438cc4f4138564e4be186cbe45302"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12400,
+      "sha256": "119da11842b9e0ee9de3c992c229a645eee8d2310803cda44b1d844ed1e5ee3a",
+      "gitBlobSha1": "5bae7238adb6d43da3a39c4aa2ca26bace270e53"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerCheckerTail.dll",
+      "bytes": 5120,
+      "sha256": "e781dbd7cd10f24d57b2a7563203433453a9542750ddb3ee7fa7a494ca01d0ed",
+      "gitBlobSha1": "de6206a84ce424c2a47d61e8900f034c189f28e2"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerCheckerTail.pdb",
+      "bytes": 10976,
+      "sha256": "b5831cf9efdb686b15be553909dac1b727f21011c78a8ce0cd9a6ee8d6135c76",
+      "gitBlobSha1": "9e8e47ce81e96cac42ba54b7f79aefe45759e3b8"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerLifetime.dll",
+      "bytes": 8704,
+      "sha256": "99d856f1461947918020990504d036af1347d1c304ef4eed9416e1df6099c7a4",
+      "gitBlobSha1": "ed346528e0655ec1eff9da3bd8c27334d8b6584f"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerLifetime.pdb",
+      "bytes": 12100,
+      "sha256": "f7df00e5fa8d632e7c9912a693c2078a27c2f68595daa5c741c58968d5f151ed",
+      "gitBlobSha1": "27ee5c323d7a25b70627ff9d95565f9b9842f0f8"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll",
+      "bytes": 11264,
+      "sha256": "cdae478ab58f16c2a577ed2157cdd6c6036591dd6403d46977aa9855ffb4cb89",
+      "gitBlobSha1": "9b1b3ff9afb96135fd91e5e8bd0bd4117ee9f49c"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerLocalQueueConsumer.pdb",
+      "bytes": 12736,
+      "sha256": "3e1a679ebbc47bfd29dcd06fca4384c673d30bd70858160786a82a5ac244b793",
+      "gitBlobSha1": "ae0ace3307c6393c4042c3a8bedcbda49c08dad2"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "8382f69983daf3ee8452cd338691172aeb4211c06cb55fedc1e02e9086ecf00e",
+      "gitBlobSha1": "3607303189d5358184623a354e989c0177822312"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 12088,
+      "sha256": "4846ed7cce85feb9295214e7d76c2a7f79982db71975d5a8389bc300a636e388",
+      "gitBlobSha1": "6c9eadf0cda69632ffa0f92f7ef26a0352f4c036"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll",
+      "bytes": 6144,
+      "sha256": "37eced6c4fbac70fba531aa4b4635e67713849a7a0d3f2a7d2104ba2ade2902a",
+      "gitBlobSha1": "a203e0a647ef725b630270c390790056d1015e1e"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerLeaves.pdb",
+      "bytes": 11436,
+      "sha256": "ee97ddcc54981c84663f471c6e61482d28930347b43089dab7986d0da45a7463",
+      "gitBlobSha1": "24d4a490e5b5c1386a1d9e33314d311923714245"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerSegments.dll",
+      "bytes": 13824,
+      "sha256": "78012fd25d4002b7a27c7c9fc4e34eca9ddd92f2a3dbc8730897caa632b2fb3b",
+      "gitBlobSha1": "f44b5ec1b16296bab1e05703793459672a7c8513"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerPreCheckerSegments.pdb",
+      "bytes": 14460,
+      "sha256": "68f5441869a1f38d1d41dbfe7aa80bab0f2058dd5cb0c3ed3cb711a5584c21b3",
+      "gitBlobSha1": "a465dfbdf4ac26c2c98616409de785ef61c0956b"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerRuntimeStateLeaf.dll",
+      "bytes": 5632,
+      "sha256": "a321563f700cdce02190db91f7a6b5858e92bc05a797a69f03b2c6a7e61c78b0",
+      "gitBlobSha1": "bfea8d65f477da52f0e2b3d5506446deb74004e5"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerRuntimeStateLeaf.pdb",
+      "bytes": 11464,
+      "sha256": "544eb06a9da23f74ef591c344d9ea8d6bc2612f3dbf86b410c0029def7af2c86",
+      "gitBlobSha1": "054c456629934e38c399773f1012200fa73b874d"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 8192,
+      "sha256": "0da45da6f731ef6ac3db62f27055ec86f6a3f4904eab362bcf073cf99dfcf470",
+      "gitBlobSha1": "d90ac41b7950fd9869cf4c882aee6a3bad048c43"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 12108,
+      "sha256": "45a52d167f9c6c2d5ec1b2db577cfc3c735092bdd18ee479b630e988fe3026a9",
+      "gitBlobSha1": "c51364fc5bc8fa56f0c47e0517e08b60e064164a"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerTaskStateBinding.dll",
+      "bytes": 12800,
+      "sha256": "5dc84479e896757c038af7097c7bee49033a5b82a1ac69d35f4d08599c7fd58d",
+      "gitBlobSha1": "2d7dabdaa749d4334480813918ebddfe75921481"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.PlayerTaskStateBinding.pdb",
+      "bytes": 13968,
+      "sha256": "427e0778a1125aa5ba98ca5d6cfb2d5822da94f64da80eb148dc39e1110b40ce",
+      "gitBlobSha1": "5ccea220de57af80abbf3e3ae5671176dd749382"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.RelationVectorBinding.dll",
+      "bytes": 25600,
+      "sha256": "66f835b01581c84147e8decdd07e1138193a241ba6304b2a5b56e1789739d0fa",
+      "gitBlobSha1": "82f42ae101f6daedaa5add1ede3be5c95eadccac"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.RelationVectorBinding.pdb",
+      "bytes": 17320,
+      "sha256": "f44af02aec20a5e804552bee896bbfd3ef73e56aef6402504144a2d20f974d58",
+      "gitBlobSha1": "77b6a0c2ec3c59c6e8139fad5d4f4c067997403a"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "bytes": 14336,
+      "sha256": "1415adbf7dc34d4b981d28b8f24f590ee81996c6ed7de64e15d379b60f98bf57",
+      "gitBlobSha1": "794dbf3fd1925123582d1f10f36a1fe3d9d1e991"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.ScalarPairAttributeHelpers.pdb",
+      "bytes": 13164,
+      "sha256": "afc52f9a372f2b2d7bef4fa5b6124faae182ee947bcf349b070f76bd20326c33",
+      "gitBlobSha1": "5a4f48b018bedf75e95eec1eef94ad50607d5bc5"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+      "bytes": 9728,
+      "sha256": "87339b8cf4d29e7f6a3ab28013a6935348be1b041a70df2d51911411173c9e4c",
+      "gitBlobSha1": "09809af880e150522f3aeafaca689ba4dac23247"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.Slot0AttributeCaller.pdb",
+      "bytes": 14256,
+      "sha256": "f5163040d4423334948fe4650e274e5ce9534b77608b9d722d23d5eab9e21f28",
+      "gitBlobSha1": "def504d1568804957eaaa511179c4933a4407d9c"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+      "bytes": 6144,
+      "sha256": "491f56e914e498409062247763f4411cd42268f80a74b042289a0063e88cc88e",
+      "gitBlobSha1": "0ec265a66d9b2a35209d96228bbb580d975f1512"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsFoundation.Slot9AttributeCaller.pdb",
+      "bytes": 11304,
+      "sha256": "fb056b5f058f30a9b4e5969d5d805fe06f77045cb70ff29d402eb5beeee8b8ce",
+      "gitBlobSha1": "afa070dc3d2f2ab94fd73685ee0758daa1f72b99"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsPlayerPreCheckerSegments.dll",
+      "bytes": 62464,
+      "sha256": "0a5be0c3067e63aa4be80b3428ebfbab620c41d1c5f1930884e4f36a7cbc828f",
+      "gitBlobSha1": "6255973f8ac5268723124d5c68d36eb899697011"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Debug/net8.0/GsPlayerPreCheckerSegments.pdb",
+      "bytes": 25560,
+      "sha256": "9d0a44a75d38b3619dffb9d59b4d42b459fa364c2b077787e3eb539a8519faaa",
+      "gitBlobSha1": "fab5f09697bf3d110ff7932f6182f0d33eb5aeb3"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.AttributePackets.dll",
+      "bytes": 9728,
+      "sha256": "abfb6a5665feaf1870f71b842b8e6d0d303e9ce13b58865f3b25139d00866c74",
+      "gitBlobSha1": "d6489f9912db562f09b3422c633a333168ff4ee1"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.AttributePackets.pdb",
+      "bytes": 11752,
+      "sha256": "84424f142c74114542ff1ed194c3566eab61c6d7f94c1ddad1a768d32194d1bd",
+      "gitBlobSha1": "ab154dada626a26f8d0a4d3f579658af27f625f5"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.CheckerComposition.dll",
+      "bytes": 8704,
+      "sha256": "d8dd64755945f0b3fa3e8f2ed67deb68e9aed4fcb07a35bb63f085e8b9161e1c",
+      "gitBlobSha1": "310e4e4437785c441e5297541c9f2d833f035b6c"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.CheckerComposition.pdb",
+      "bytes": 12136,
+      "sha256": "ba3a4b7d90596c7c9da958b3081c8712315a73cefbf1c252b5edaa5296404973",
+      "gitBlobSha1": "33284f95a1cb33789198f7241eaaf85bcb195db4"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.CheckerDrain.dll",
+      "bytes": 7680,
+      "sha256": "85ce74720e255bf6d6e8884869c76b1d2a1feb0343ef5b73937a01176b51175f",
+      "gitBlobSha1": "771326c2d49154091f1f226f3dc2f499c13ca9f7"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.CheckerDrain.pdb",
+      "bytes": 11256,
+      "sha256": "51da82448d824ff821dde69f5c1d0ed33662ff146f71f628293f7a4b18531f43",
+      "gitBlobSha1": "c3a5e229c852bf35289cca69a30bb8ac8f6fbac7"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.CheckerRouting.dll",
+      "bytes": 9216,
+      "sha256": "4878640bfe1f125f6c458b52bbd708bb6a1366ee228bf85391794d9b38f8808a",
+      "gitBlobSha1": "2ccba979b92361aebfaad8fb8e7a1b053ed8e62d"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.CheckerRouting.pdb",
+      "bytes": 12656,
+      "sha256": "e3da808ca5bd260433a8bcd6f0bd33034f43f024d5f81fb0be3a20ee921634d7",
+      "gitBlobSha1": "6f70ee5b3d2cc20bb369bd1ad435c8be9ca3e590"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.dll",
+      "bytes": 6656,
+      "sha256": "ab50cd8c0e5d30785d6a8be0e79d300bb096855beebac4dc80c043ea02ec8eea",
+      "gitBlobSha1": "179eb05d1492aa6830c14ede9f88e697bfef9464"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.IndexedAttributeHelpers.pdb",
+      "bytes": 11188,
+      "sha256": "745c4634c53a439d2242347d02814f7540b64bbc9ab912a31c8c78980dc706f0",
+      "gitBlobSha1": "4eb8ca23ba4dc4be0152a31ce04943b0cdda9ab4"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.dll",
+      "bytes": 12288,
+      "sha256": "4e5a3d2deeee2901a5850b5369487744db1f369023f660934b723be9a9ca7e7b",
+      "gitBlobSha1": "fcd82a8a576e10afc20f945773b2cac7fb8403c2"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.InplaceAttributeCallers.pdb",
+      "bytes": 14480,
+      "sha256": "dcff45f9eba86f144843a17f5396c24724c62b8af7d2e7b9af8fb1a62583ffdc",
+      "gitBlobSha1": "71bd714d8a2c9ee30b8e506b03067da5a175f110"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.IntrusiveLists.dll",
+      "bytes": 8192,
+      "sha256": "1b88687a0678102e8c8270f19dd3f828633e3131f3ceb34b806e0c0919420448",
+      "gitBlobSha1": "5adbfb42d2e1d574f1dfe4d0e1fd3e2aa12af3ab"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.IntrusiveLists.pdb",
+      "bytes": 12112,
+      "sha256": "fc36e2ad9e60e1d7172c0ebf8558ef5b3762482fa21db957a87cd7d2e1bab289",
+      "gitBlobSha1": "bd529bff797dab23b0bc7327811d1339b2e2de26"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerCheckerTail.dll",
+      "bytes": 5120,
+      "sha256": "efe064bfe06aec6f5fc9382d175f7398fb5ba89b0b96f7a218ce3bf7c4deb5b8",
+      "gitBlobSha1": "a1f25b06cd0b946faa92377d359e64c9b9d2c306"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerCheckerTail.pdb",
+      "bytes": 10868,
+      "sha256": "7ab91815e4e63308f8bec90ee225457d50a0e00e4b7a4535c6d2dcc1909cecc3",
+      "gitBlobSha1": "ea3eaea9d6e5c87f5aeedbaf0cf8fff98eb86cb5"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerLifetime.dll",
+      "bytes": 8192,
+      "sha256": "c633ac6aaa4b03ffee522d459afceaed4da74e2c7d5c027cc74b90c1d8b4c296",
+      "gitBlobSha1": "6e6593d9387234f49c8caefbca0ce665c2e90e62"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerLifetime.pdb",
+      "bytes": 11756,
+      "sha256": "14b13f4a44bbed161e1bbe64adce4d2ae43736eaf3a859a41f22e68d2a3f70ad",
+      "gitBlobSha1": "c3853d08e1e3ea322163aaac3baba6610a2333cd"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.dll",
+      "bytes": 10752,
+      "sha256": "faca1b361652a31f047487efb3871bc45941a431c05ab7864c33333c425a671d",
+      "gitBlobSha1": "20947a07f19ce70a47d36085e8cdf19bda5d7bc3"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerLocalQueueConsumer.pdb",
+      "bytes": 12372,
+      "sha256": "1d9939b51ddadf43681cb40805de3b0c2bb9b3620425b3f19d0f5b5635c6e74a",
+      "gitBlobSha1": "29748511a1a38f6961d04752ca4f5638f07774f6"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.dll",
+      "bytes": 8704,
+      "sha256": "30dc85d0cb07c7cefe52e2068d0f8b2e8c4b223d336e870065ad783bb61f443f",
+      "gitBlobSha1": "c7cbeba85cef083053e09988fe1523c7e6cd1b02"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerPreCheckerCallbacks.pdb",
+      "bytes": 11800,
+      "sha256": "30784b24efa83cf66cd4561651412f82ac4e1c93b9f4c0d398532281263043f2",
+      "gitBlobSha1": "2249c36eac241e0226d0ce4fb365f5a9149d7123"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.dll",
+      "bytes": 6144,
+      "sha256": "546ca3d8c71b2a450611579cdf19c323a5bbc8b0a0ead75646785e967f3d9f1f",
+      "gitBlobSha1": "1e6f78ced1f667b5e00974fdb6d4371027f7be90"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerPreCheckerLeaves.pdb",
+      "bytes": 11336,
+      "sha256": "cd29ba9945386ffb1979991ff5bcd62ef2520bfdbbb9f13b282d2c93effa607a",
+      "gitBlobSha1": "7089dca4cd3c409a1a1fa5c31dadfe7ceb9d95b5"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerPreCheckerSegments.dll",
+      "bytes": 13312,
+      "sha256": "88c5a48783b11f35e732ada3df63484f4048e7e79c9c651ba233f6464d072090",
+      "gitBlobSha1": "956d41bc79988ceb6ae8f32360cd0afbab41527c"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerPreCheckerSegments.pdb",
+      "bytes": 13900,
+      "sha256": "58a1d51775265e012530974bc269ca0be969b932c86958fd07a536ab83740a2f",
+      "gitBlobSha1": "af90d5bc3d1fef59eae19cf7260670f05e3b2bc0"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerRuntimeStateLeaf.dll",
+      "bytes": 5632,
+      "sha256": "58c9de3a4336f21693f35c63a60fa8bbe87f1b5ba911c9aa3d67f4867148b758",
+      "gitBlobSha1": "7695a000febba60fb7b0847b9d25008266235cab"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerRuntimeStateLeaf.pdb",
+      "bytes": 11320,
+      "sha256": "6b886ef4dd77e92fc03c536afe7141189380d3301f43f066084be137d2196c18",
+      "gitBlobSha1": "dc20a853ef72fea2b54547de172bb0b79c59b70e"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.dll",
+      "bytes": 7680,
+      "sha256": "e454ec865b95fd468ba859706331e434fa0cadf2e26e33617edc9548d4902fda",
+      "gitBlobSha1": "518c1a6b5a9a54f2f704bfe4fc9be5ab944b90b2"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerTaskSetter.pdb",
+      "bytes": 11848,
+      "sha256": "7471648a60e2c2cb631c04a2df6408678f7c118e7fc1c34a08388d248ace10a9",
+      "gitBlobSha1": "7d6372014bd4e1206ccce40d33a3415f36a4d524"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.dll",
+      "bytes": 12288,
+      "sha256": "a8a026f659578ee38b480ca965e7438a718abb5b884465a14a015c629d88b198",
+      "gitBlobSha1": "6cae9ebf03c1439e5eac8bea9225821ce0ece8e6"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.PlayerTaskStateBinding.pdb",
+      "bytes": 13344,
+      "sha256": "a129ec37c55ef5c5e1e67a7ea91ef8b6baa2b2562a3de6fc784d56416643ac9b",
+      "gitBlobSha1": "2aaff178610c9c6ee1906df48c418b3cde7e7cc5"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.RelationVectorBinding.dll",
+      "bytes": 24064,
+      "sha256": "6e38f1163b0c0066ad52756ee3b8fbacbc71a9ce77a724f7efdd349dfcc25c33",
+      "gitBlobSha1": "d63ff9f18cd2d8a489b83dbdbec65d4bf54f7380"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.RelationVectorBinding.pdb",
+      "bytes": 16284,
+      "sha256": "7913265fb0baae0426df2aabb638a2cd51a7ef0529d82c77228d83074a931bc3",
+      "gitBlobSha1": "0051b3c46193ea180dd4bc459a086cdefb56967a"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.dll",
+      "bytes": 13824,
+      "sha256": "9458ed3a3611374ebbffff09c57789628e7ca3c961731b5e4bb6b555c2ce6310",
+      "gitBlobSha1": "efcea34f49fdf2409b62b28f80fef5066f061e58"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.ScalarPairAttributeHelpers.pdb",
+      "bytes": 12644,
+      "sha256": "c4abf9a98dd8d964712eb5aafecd154377f6985bcf66602d38f2202766e427b2",
+      "gitBlobSha1": "52ab2bf0d3cb0063b3bda5fa574f200b1f0ca912"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.dll",
+      "bytes": 8704,
+      "sha256": "2f9f7fba6027abe5e1c61cc79d40e054c6f35bc97e3925e350c6fb6abdcde13e",
+      "gitBlobSha1": "3e20d9af1d6b5356e4d24b779090a06feaeee22f"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.Slot0AttributeCaller.pdb",
+      "bytes": 13088,
+      "sha256": "9685a67a0dc1f24c82e3453bfbaab7d56aea7a167499f7fd3cef6943ddfa66ed",
+      "gitBlobSha1": "fac8319d845b927156f8ef471d0eaf2cfa0df893"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.dll",
+      "bytes": 6144,
+      "sha256": "533de5d169efab254a336163691cf5a0176a5713a2fb27044fb9cc9cb509a5e7",
+      "gitBlobSha1": "08d77560e3a783f2970dc707234cf1f61e27b49b"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsFoundation.Slot9AttributeCaller.pdb",
+      "bytes": 11180,
+      "sha256": "47c1927f0652ccc860911cf2f2f1e0c5d59f5b195ca05a7ba090cef7f2187018",
+      "gitBlobSha1": "4bc27e1efc917045b95bb98beba85f576e4edd62"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsPlayerPreCheckerSegments.dll",
+      "bytes": 60928,
+      "sha256": "5f06236f293c9a4ac7baaf0e66e25c68fd354b67e9ecdf02638e0b036884fafa",
+      "gitBlobSha1": "0d4c51b30c9709d3cc6ecb4c2e7f83071a1153c5"
+    },
+    {
+      "path": "tests/GsPlayerPreCheckerSegments/bin/Release/net8.0/GsPlayerPreCheckerSegments.pdb",
+      "bytes": 23032,
+      "sha256": "32b239d430909e29175b89bae7fc427deb13bb01a947f8f5794a054714f98eca",
+      "gitBlobSha1": "ffd1d31d2b8042da53764fbb9547cffbcfdbdf7e"
+    }
+  ],
+  "toolchain": {
+    "path": "/tmp/jianxia-toolchain-20261014/dotnet-8.0.425/dotnet",
+    "sha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+    "expectedSdkVersionFromPath": "8.0.425",
+    "targetFramework": "net8.0"
+  },
+  "buildControls": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "maxCpuCount": 1,
+    "nodeReuse": false,
+    "useSharedCompilation": false,
+    "offlineNuGetConfig": "NuGet.Config",
+    "warningsAsErrors": true,
+    "checkedArithmetic": true
+  },
+  "sourceChangedAfterFinalBuild": false,
+  "all44DependencyFilesMatchOfficialBytes": true
+}
