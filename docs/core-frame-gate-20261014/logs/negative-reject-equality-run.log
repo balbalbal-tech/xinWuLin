@@ -1,0 +1,52 @@
+FAIL normal raw 0:0:12:0: InvalidOperationException unexpected 6 clock:0
+PASS normal raw 1:0:12:38
+FAIL normal raw 1:0:1:3e8: InvalidOperationException unexpected 6 clock:0
+PASS normal raw 0:1:0:0
+FAIL normal raw 80000000:0:0:0: InvalidOperationException unexpected 6 clock:0
+PASS normal raw ffffffff:0:0:0
+FAIL normal raw 3:0:64:1e: InvalidOperationException unexpected 6 clock:0
+PASS signed wrapped expression accepts unlike wide compare
+PASS rate18 elapsed55 rejects before56
+PASS dynamic rate zero rejects with history writes
+PASS threshold 999999 does not reread old cpu
+PASS threshold 1000000 forces with exact fresh diagnostic
+PASS old cpu zero prevents force
+PASS fresh second old cpu zero overrides first nonzero
+PASS fresh second old cpu nonzero enables after first zero
+PASS clock minus one keeps low32 and unsigned delta
+PASS cpu subtraction wraps unsigned to force
+PASS recomputed negative diagnostic does not cancel force
+PASS logger mutates history but captured samples overwrite
+PASS split core prefix captures timer then gate
+PASS split elapsed exception stops before gate
+PASS forced exception prefix 0
+PASS forced exception prefix 1
+PASS forced exception prefix 2
+PASS forced exception prefix 3
+PASS forced exception prefix 4
+PASS forced exception prefix 5
+PASS forced exception prefix 6
+PASS forced exception prefix 7
+PASS forced exception prefix 8
+PASS forced exception prefix 9
+PASS forced exception prefix 10
+PASS forced exception prefix 11
+PASS forced exception prefix 12
+PASS forced exception prefix 13
+PASS forced exception prefix 14
+PASS forced exception prefix 15
+PASS forced exception prefix 16
+PASS forced exception prefix 17
+PASS forced exception prefix 18
+PASS forced exception prefix 19
+PASS forced exception prefix 20
+PASS forced exception prefix 21
+PASS forced exception prefix 22
+PASS forced exception prefix 23
+PASS forced exception prefix 24
+PASS normal storage exception not converted to rejection
+PASS NEW unknown memory rejects
+PASS NEW opaque address overflow
+PASS NEW null memory guard
+PASS NEW null calls guard
+FAIL core gate 47/51

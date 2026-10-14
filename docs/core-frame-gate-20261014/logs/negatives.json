@@ -1,0 +1,178 @@
+{
+  "restored": true,
+  "sourceSha256": "e01d1c11331950d419d0796ea3b867b0b4be7c2196bd6aaf368d092ed2085868",
+  "mutations": [
+    {
+      "mutation": "reject-equality",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "normal raw 0:0:12:0",
+      "mutantSha256": "5b5009178d7e7190b3b17f8644fcd5581d3fbd245ac637306ea7be291df77035",
+      "failures": [
+        "FAIL normal raw 0:0:12:0: InvalidOperationException unexpected 6 clock:0",
+        "FAIL normal raw 1:0:1:3e8: InvalidOperationException unexpected 6 clock:0",
+        "FAIL normal raw 80000000:0:0:0: InvalidOperationException unexpected 6 clock:0",
+        "FAIL normal raw 3:0:64:1e: InvalidOperationException unexpected 6 clock:0",
+        "FAIL core gate 47/51"
+      ]
+    },
+    {
+      "mutation": "fixed-rate",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "normal raw 3:0:64:1e",
+      "mutantSha256": "9fac37f6e116aab37fe94e290fece252d571a10ecb48f05281a71432b2e41e3b",
+      "failures": [
+        "FAIL normal raw 3:0:64:1e: InvalidOperationException unexpected 6 clock:0",
+        "FAIL core gate 50/51"
+      ]
+    },
+    {
+      "mutation": "checked-expression",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "normal raw 0:1:0:0",
+      "mutantSha256": "7647fafcd3502584eb4e6b7d897c284ac31fd52dc683edc667dbe9737a735a64",
+      "failures": [
+        "FAIL normal raw 1:0:12:38: OverflowException Arithmetic operation resulted in an overflow.",
+        "FAIL normal raw 0:1:0:0: OverflowException Arithmetic operation resulted in an overflow.",
+        "FAIL normal raw 80000000:0:0:0: OverflowException Arithmetic operation resulted in an overflow.",
+        "FAIL normal raw ffffffff:0:0:0: OverflowException Arithmetic operation resulted in an overflow.",
+        "FAIL recomputed negative diagnostic does not cancel force: OverflowException Arithmetic operation resulted in an overflow.",
+        "FAIL split core prefix captures timer then gate: OverflowException Arithmetic operation resulted in an overflow.",
+        "FAIL core gate 45/51"
+      ]
+    },
+    {
+      "mutation": "inclusive-threshold",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "threshold 999999 does not reread old cpu",
+      "mutantSha256": "986f3b2fdfbc1692d35da85a38f9c845fb556c11b1964f51d84325cd9ae66876",
+      "failures": [
+        "FAIL threshold 999999 does not reread old cpu: InvalidOperationException unexpected 9 r32:26aaaf0",
+        "FAIL core gate 50/51"
+      ]
+    },
+    {
+      "mutation": "omit-fresh-old-cpu",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "fresh second old cpu zero overrides first nonzero",
+      "mutantSha256": "c356e952c7183e27e6fde79ab63824cc7376367fdbef472d2668b330be6a8443",
+      "failures": [
+        "FAIL threshold 1000000 forces with exact fresh diagnostic: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL old cpu zero prevents force: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL fresh second old cpu zero overrides first nonzero: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL fresh second old cpu nonzero enables after first zero: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL cpu subtraction wraps unsigned to force: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL recomputed negative diagnostic does not cancel force: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL logger mutates history but captured samples overwrite: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 9: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 10: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 11: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 12: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 13: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 14: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 15: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 16: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 17: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 18: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 19: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 20: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 21: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 22: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 23: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL forced exception prefix 24: InvalidOperationException unexpected 9 r64:1e8e4c8",
+        "FAIL core gate 28/51"
+      ]
+    },
+    {
+      "mutation": "swap-diagnostic-order",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "threshold 1000000 forces with exact fresh diagnostic",
+      "mutantSha256": "0705b8e9b2910a0c55157dd65881d9641dd1681eb4e0c8d7bee21eaf1ac9ecf4",
+      "failures": [
+        "FAIL threshold 1000000 forces with exact fresh diagnostic: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL fresh second old cpu nonzero enables after first zero: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL cpu subtraction wraps unsigned to force: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL recomputed negative diagnostic does not cancel force: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL logger mutates history but captured samples overwrite: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 17: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 18: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 19: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 20: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 21: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 22: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 23: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL forced exception prefix 24: InvalidOperationException unexpected 17 r32:70020",
+        "FAIL core gate 38/51"
+      ]
+    },
+    {
+      "mutation": "skip-log",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "threshold 1000000 forces with exact fresh diagnostic",
+      "mutantSha256": "14bfd1aec1f1d15573d8aa89c4815492021fd018fa9973a63a2b066100e136fc",
+      "failures": [
+        "FAIL threshold 1000000 forces with exact fresh diagnostic: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL fresh second old cpu nonzero enables after first zero: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL cpu subtraction wraps unsigned to force: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL recomputed negative diagnostic does not cancel force: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL logger mutates history but captured samples overwrite: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL forced exception prefix 22: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL forced exception prefix 23: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL forced exception prefix 24: InvalidOperationException unexpected 22 w32:26aaaf0",
+        "FAIL core gate 43/51"
+      ]
+    },
+    {
+      "mutation": "reverse-history-writes",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "dynamic rate zero rejects with history writes",
+      "mutantSha256": "80f1d83e0f942dbc033260039101463dedb30aced4d223601c4485727d68a62d",
+      "failures": [
+        "FAIL rate18 elapsed55 rejects before56: InvalidOperationException unexpected 9 w32:26aaaf4",
+        "FAIL dynamic rate zero rejects with history writes: InvalidOperationException unexpected 9 w32:26aaaf4",
+        "FAIL threshold 999999 does not reread old cpu: InvalidOperationException unexpected 9 w32:26aaaf4",
+        "FAIL threshold 1000000 forces with exact fresh diagnostic: InvalidOperationException unexpected 23 w32:26aaaf4",
+        "FAIL old cpu zero prevents force: InvalidOperationException unexpected 10 w32:26aaaf4",
+        "FAIL fresh second old cpu zero overrides first nonzero: InvalidOperationException unexpected 10 w32:26aaaf4",
+        "FAIL fresh second old cpu nonzero enables after first zero: InvalidOperationException unexpected 23 w32:26aaaf4",
+        "FAIL clock minus one keeps low32 and unsigned delta: InvalidOperationException unexpected 9 w32:26aaaf4",
+        "FAIL cpu subtraction wraps unsigned to force: InvalidOperationException unexpected 23 w32:26aaaf4",
+        "FAIL recomputed negative diagnostic does not cancel force: InvalidOperationException unexpected 23 w32:26aaaf4",
+        "FAIL logger mutates history but captured samples overwrite: InvalidOperationException unexpected 23 w32:26aaaf4",
+        "FAIL forced exception prefix 23: InvalidOperationException unexpected 23 w32:26aaaf4",
+        "FAIL forced exception prefix 24: InvalidOperationException unexpected 23 w32:26aaaf4",
+        "FAIL core gate 38/51"
+      ]
+    },
+    {
+      "mutation": "checked-clock-narrow",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "clock minus one keeps low32 and unsigned delta",
+      "mutantSha256": "cc32707324e9be0d71f9dbc50a9b291ac7586fb2abcbe42644b2b5a2ad4a39ae",
+      "failures": [
+        "FAIL clock minus one keeps low32 and unsigned delta: OverflowException Arithmetic operation resulted in an overflow.",
+        "FAIL core gate 50/51"
+      ]
+    },
+    {
+      "mutation": "skip-timer-provider",
+      "buildExit": 0,
+      "testExit": 1,
+      "requiredFailure": "split core prefix captures timer then gate",
+      "mutantSha256": "81df38f880095f1b3334c72b83fd839379684fe605a91ef114ab357dca156309",
+      "failures": [
+        "FAIL split core prefix captures timer then gate: InvalidOperationException unexpected 1 r64:1e8e4c8",
+        "FAIL split elapsed exception stops before gate: InvalidOperationException unexpected 1 r64:1e8e4c8",
+        "FAIL core gate 49/51"
+      ]
+    }
+  ]
+}
