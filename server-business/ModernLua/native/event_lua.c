@@ -18,6 +18,8 @@ typedef struct {
     lua_State *L; event_callback callback; void *context;
     size_t used,limit; int active,loaded,initialized,budget,remaining;
     const char *lookup; int32_t fields[7]; char error[512];
+    int gdata_state,gdata_sends; const char *gdata_name,*gdata_target;
+    const unsigned char *gdata_expression; size_t gdata_expression_length,gdata_code_length; char gdata_code[8192];
 } event_lua;
 static event_lua *owner(lua_State *L){return *(event_lua **)lua_getextraspace(L);}
 static void *allocate(void *ud,void *ptr,size_t old,size_t size){
@@ -181,4 +183,48 @@ EXPORT int event_lua_inspect_watch(event_lua *r,const char *event,char *file256,
         else {memset(file256,0,256);memset(fn128,0,128);memcpy(file256,file,a);memcpy(fn128,fn,b);for(int i=0;i<3;i++)fields3[i]=(int32_t)lua_tointeger(r->L,i+3);}
     } else capture(r,status);
     lua_settop(r->L,0);r->active=0;return status;
+}
+
+/* Optional verified-seed Gdata import. set_gdata/Fire are deliberately absent.
+   SendScript2VM below records the actual original get_gdata route; the owning
+   managed scope then synchronously applies it to its exact live target VM. */
+static int gdata_send(lua_State *L){
+    event_lua *r=owner(L);size_t a,b;
+    const char *target=luaL_checklstring(L,1,&a),*code=luaL_checklstring(L,2,&b);
+    if(lua_gettop(L)!=2||!r->active||r->gdata_state!=1||!r->gdata_target||r->gdata_sends||
+       strlen(r->gdata_target)!=a||memcmp(target,r->gdata_target,a)||!b||b>sizeof r->gdata_code||memchr(code,0,b))
+        return luaL_error(L,"gdata_send_route_domain");
+    memcpy(r->gdata_code,code,b);r->gdata_code_length=b;r->gdata_sends=1;return 0;
+}
+static int gdata_environment(lua_State *L){lua_pushcfunction(L,gdata_send);lua_setglobal(L,"SendScript2VM");return 0;}
+static int seed_gdata(lua_State *L){
+    event_lua *r=owner(L);lua_getglobal(L,"GdataImpl");lua_getfield(L,-1,"list");lua_getfield(L,-1,"gDebug");luaL_checktype(L,-1,LUA_TTABLE);
+    /* NEW verified seed; no claim to original export/set_gdata completion. */
+    lua_pushlstring(L,(const char *)r->gdata_expression,r->gdata_expression_length);lua_setfield(L,-2,"str_data");return 0;
+}
+EXPORT int event_lua_gdata_support(event_lua *r,const unsigned char *source,size_t length,const unsigned char *expression,size_t expression_length){
+    if(!r||r->active||r->initialized!=1||r->gdata_state||!source||length>65536||!expression||!expression_length||expression_length>8000)return -1;
+    r->gdata_state=-1;
+    int status=protected_call(r,gdata_environment);
+    if(status!=LUA_OK)return status;
+    status=luaL_loadbufferx(r->L,(const char *)source,length,"@verified-gdata-center","t");
+    if(status==LUA_OK){r->remaining=r->budget;lua_sethook(r->L,hook,LUA_MASKCOUNT,100);status=lua_pcall(r->L,0,0,0);lua_sethook(r->L,NULL,0,0);}
+    if(status!=LUA_OK){capture(r,status);lua_settop(r->L,0);return status;}
+    r->gdata_expression=expression;r->gdata_expression_length=expression_length;
+    status=protected_call(r,seed_gdata);r->gdata_expression=NULL;r->gdata_expression_length=0;
+    if(status==LUA_OK)r->gdata_state=1;
+    return status;
+}
+static int get_gdata(lua_State *L){
+    event_lua *r=owner(L);lua_getglobal(L,"GdataImpl");lua_getfield(L,-1,"get_gdata");lua_pushvalue(L,-2);
+    lua_pushstring(L,r->gdata_name);lua_pushstring(L,r->gdata_target);lua_call(L,3,1);
+    if(lua_type(L,-1)!=LUA_TNUMBER||lua_tointeger(L,-1)!=1||r->gdata_sends!=1)return luaL_error(L,"gdata_get_incomplete");
+    return 0;
+}
+EXPORT int event_lua_gdata_get(event_lua *r,const char *name,const char *target,char *code,size_t capacity,size_t *length){
+    if(!r||r->active||r->initialized!=1||r->gdata_state!=1||!name||strcmp(name,"gDebug")||!target||!strlen(target)||strlen(target)>255||!code||!length||capacity<sizeof r->gdata_code)return -1;
+    *length=0;r->gdata_name=name;r->gdata_target=target;r->gdata_sends=0;r->gdata_code_length=0;
+    int status=protected_call(r,get_gdata);r->gdata_name=NULL;r->gdata_target=NULL;
+    if(status==LUA_OK){memcpy(code,r->gdata_code,r->gdata_code_length);*length=r->gdata_code_length;}
+    memset(r->gdata_code,0,sizeof r->gdata_code);r->gdata_code_length=0;return status;
 }

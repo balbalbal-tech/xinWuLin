@@ -9,7 +9,7 @@ public sealed record PlayerEventDefinition(string Name, int Id, int FilterKeys, 
 
 // Owns the actual initialized Lua objects and the same persistent host registry
 // written by their callbacks. This is not a live EventCenter/PreChecker provider.
-public sealed class PlayerEventDefinitions : IDisposable
+public sealed partial class PlayerEventDefinitions : IDisposable
 {
     private sealed class Registration(string name, int id)
     {

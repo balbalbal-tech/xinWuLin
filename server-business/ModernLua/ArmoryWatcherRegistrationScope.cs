@@ -19,7 +19,7 @@ public sealed class ArmoryWatchRegistration
 // NEW single-process, typed two-VM routing for one verified registration stage.
 // It cannot fire events, complete Isolate initialization, or provide admission
 // counts to Player/PreChecker. Its two VM identities never survive disposal.
-public sealed class ArmoryWatcherRegistrationScope : IDisposable
+public sealed partial class ArmoryWatcherRegistrationScope : IDisposable
 {
     private readonly object _gate=new(), _ownerIdentity=new(), _targetIdentity=new();
     private readonly WatchCallback _callback;
@@ -39,6 +39,9 @@ public sealed class ArmoryWatcherRegistrationScope : IDisposable
         };
 
     public ArmoryWatcherRegistrationScope(string verifiedResourceDirectory,Func<long> readInitializationTime)
+        :this(verifiedResourceDirectory,readInitializationTime,null) {}
+
+    public ArmoryWatcherRegistrationScope(string verifiedResourceDirectory,Func<long> readInitializationTime, ArmoryGdataImportOptions? gdataImport)
     {
         ArgumentNullException.ThrowIfNull(readInitializationTime);
         var source=VerifiedArmoryWatcherEntry.Read(verifiedResourceDirectory);
@@ -46,6 +49,7 @@ public sealed class ArmoryWatcherRegistrationScope : IDisposable
         catch(Exception ex) when(ex is EntryPointNotFoundException or DllNotFoundException)
         {throw new InvalidOperationException("armory_optional_native_api_unavailable",ex);}
         _callback=OnWatch;
+        _gdataOptions=gdataImport;
         try
         {
             _center=new(verifiedResourceDirectory,readInitializationTime);
@@ -53,17 +57,19 @@ public sealed class ArmoryWatcherRegistrationScope : IDisposable
             _module=new(Native.Create(_callback,IntPtr.Zero,2*1024*1024,100000));
             if(_module.IsInvalid)throw new InvalidOperationException("armory_watch_create");
             Check(Native.Load(_module,source.Module,(nuint)source.Module.Length));
+            if(gdataImport is not null) PrepareGdataImport(verifiedResourceDirectory);
             _initializing=true;
             try {Check(Native.Initialize(_module));}finally{_initializing=false;}
             if(_routes.Count!=Expected.Count)throw new InvalidOperationException("armory_registration_incomplete");
             Check(Native.Inspect(_module));
+            if(gdataImport is not null) CompleteGdataImport();
             _initialized=true;
             _=Inspect();
         }
         catch {Dispose();throw;}
-        finally {GC.KeepAlive(_callback);}
+        finally {GC.KeepAlive(_callback);GC.KeepAlive(_getGdataCallback);GC.KeepAlive(_gdataLogCallback);}
     }
-    public string GdataState {get {lock(_gate){Guard();return "ImportsNotLoaded";}}}
+    public string GdataState {get {lock(_gate){Guard();return _gdataImported ? "VerifiedSeedImported" : "ImportsNotLoaded";}}}
     public bool ModuleInitializationCompleted {get {lock(_gate){Guard();return false;}}}
     public bool WatchersLoaded {get {lock(_gate){Guard();return false;}}}
     public IReadOnlyList<ArmoryWatchRegistration> Inspect()
@@ -134,8 +140,10 @@ public sealed class ArmoryWatcherRegistrationScope : IDisposable
     {
         lock(_gate)
         {
-            if(_disposed)return;_disposed=true;_initializing=false;_routes.Clear();_registrationOrder.Clear();
-            try{_module?.Dispose();}finally{_center?.Dispose();GC.KeepAlive(_callback);}
+            if(_disposed)return;
+            if(_diagnosingGdata)throw new InvalidOperationException("armory_gdata_active_call");
+            _disposed=true;_initializing=false;_routes.Clear();_registrationOrder.Clear();
+            try{_module?.Dispose();}finally{_center?.Dispose();GC.KeepAlive(_callback);GC.KeepAlive(_getGdataCallback);GC.KeepAlive(_gdataLogCallback);}
         }
     }
     private sealed class ModuleHandle:SafeHandleZeroOrMinusOneIsInvalid
