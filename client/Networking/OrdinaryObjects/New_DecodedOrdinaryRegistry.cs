@@ -24,6 +24,15 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
+    public bool ReceivePlayerTurn(Packet packet)
+    {
+        CheckActive();
+        var update = MobileWorldCodec.DecodePlayerTurn(packet);
+        if (!remotePlayer || update.Guid == hero || update.Guid.TypeId != 11 || update.Guid.ServerId != 0 || update.Guid.Uid == 0)
+            throw new InvalidDataException("remote_turn_scope");
+        if (!entries.TryGetValue(update.Guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyPlayerTurn(update.AngleY); return true;
+    }
     public bool ReceiveMoveChange(Packet packet)
     {
         CheckActive();
@@ -201,6 +210,13 @@ public sealed class New_OrdinaryObject
             RememberPathHeading(snapshot.Body.Locatable.Direction);
         }
         else {if(path is null)throw new InvalidDataException("ordinary_sync_without_path");path.Sync(packet.Position,packet.Count,snapshot.Body.Locatable.Position,speed);StopTarget=null;StopCorrectionActive=false;}
+    }
+    internal void ApplyPlayerTurn(float angleY)
+    {
+        if (!Alive || !remotePlayer) throw new InvalidOperationException("remote_turn_creation");
+        // Original51 changes RotationReal only. Net direction, path/cursor and Smooth survive.
+        // The next actual path/turn update can overwrite this presentation heading normally.
+        PathHeadingDegrees = angleY;
     }
     internal void ApplyMoveChange(UnitMoveChange update)
     {
