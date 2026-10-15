@@ -106,6 +106,7 @@ public sealed partial class BusinessServer
         internal bool OrdinaryCreatureAttributes;
         internal IReadOnlyList<MobileOrdinaryMapEntry> OrdinaryEntries = Array.Empty<MobileOrdinaryMapEntry>();
         internal StableCurrentRegionSampler Sampler = null!; // Captured at selection, never inferred during retirement.
+        internal MobileRegionPlayerMember? PlayerMember;
         internal int ReceiverIndex;
         internal NewMobileRuntimeHandle? Runtime;
         internal MobilePlayerSenderLease? PlayerConnection;
@@ -342,6 +343,8 @@ public sealed partial class BusinessServer
                 receiverLink=lease.Link; // source-link domain, never narrow signed64 Peer.Id
             }
             else receiverLink=checked((int)peer.Id); // unchanged legacy idle/static profile
+            MobileRegionPlayerMember? playerMember=MobileMetricEnabled?PrepareMobileRegionPlayer(selected,readyLease!):null;
+            bool receiverAddedHere=false;
             StableSourceSubject? addedHere=null;
             try
             {
@@ -358,14 +361,21 @@ public sealed partial class BusinessServer
                 }
                 if(!selected.Sampler.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,receiverLink,false)))
                     throw new InvalidOperationException("mobile_receiver_attach_failed");
-                selected.ReceiverIndex=index;selected.Ready=true; // Membership commit point.
+                receiverAddedHere=true;
+                if(playerMember is not null){playerMember.Owner.Attach(playerMember);selected.PlayerMember=playerMember;}
+                selected.ReceiverIndex=index;selected.Ready=true; // NEW coupled membership commit point.
             }
             finally
             {
                 // Compensate only the NEW subject admission before commit. Do not
                 // rewind shared cursor/activation or remove a competing receiver.
                 // A post-commit send/close retains the normal retirement prefix.
-                if(addedHere is not null&&!selected.Ready)selected.Sampler.TryRemoveSubject(addedHere);
+                if(!selected.Ready)
+                {
+                    try {if(playerMember is not null)playerMember.Owner.Remove(playerMember);}
+                    finally {try {if(receiverAddedHere)selected.Sampler.TryDetachReceiver(index);}
+                        finally {if(addedHere is not null)selected.Sampler.TryRemoveSubject(addedHere);}}
+                }
             }
             selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
@@ -488,6 +498,9 @@ public sealed partial class BusinessServer
         try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope,deferredDepartures);}
         finally
         {
+        try {if(scope.PlayerMember is{} member){member.Owner.Remove(member);scope.PlayerMember=null;}}
+        finally
+        {
         try {RetireMobilePlayerConnection(scope);}
         finally {if(scope.Runtime is{} runtime){scope.Registry.Retire(runtime);scope.Runtime=null;}}
         if(scope.Subject is{} subject)scope.Sampler.TryRemoveSubject(subject);
@@ -495,6 +508,7 @@ public sealed partial class BusinessServer
         // Leaving receiver must not remove the shared static creature from any
         // other observer. Client retires its own scope on leave/reconnect.
         peer.MobileWorld=null;
+        }
         }
     }
     private HeroCreateBody BuildMobileHero(MobileSelection scope)
