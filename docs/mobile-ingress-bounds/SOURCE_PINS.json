@@ -1,0 +1,51 @@
+{
+  "production_source": "globalfatal ce888031 source, after suffix; later unrelated lifecycle/skill catalog work not executed here",
+  "files": [
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "58e5af1720c5213ec04c7d63b1c5fc8da9d5aaa84c75a0a8ed52455cb62affaf"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileReceivePhase.cs",
+      "sha256": "a444b64d2160e8cae11abbc03b17d7309f5c32589b5009e46fa01ed0f0d38a9c"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "sha256": "71be56970d7ca85ec9fb5d777a1a9e03fea8ed29c519bde1bd24ccdfd28b2504"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileMetric.cs",
+      "sha256": "a0fb9875e44a11108668a22b1fb216dd7cb2624906f5fc45cd20e4e799222c4d"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileMetricRegistry.cs",
+      "sha256": "c89fb5c7c6536e67a47e4365085673cc19ab2f886399286dce64bbf2e4e6633b"
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileMetricHeartbeat.cs",
+      "sha256": "b2e23805f082ca91256df4c9a3d62ac6ed99bc3b0bd4ce11225df160b532fa15"
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs",
+      "sha256": "f4ee62ef4fefcab2d5c2f7b5e099b98646250a0284947b10cadeb4413d60850f"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "worldset-msgloop-stage-study/NOTE.md",
+      "sha256": "3ac96c33f8defe6f8f4f44b741e698b55221b699a19827acc519ca52fb31677b"
+    },
+    {
+      "path": "mobile-receive-phase-next/overlay/docs/mobile-receive-phase/NOTE.md",
+      "sha256": "678189cd6d41584834f21e5d687b63c8462f8d2d3112521e2854ee7c95359a0d"
+    },
+    {
+      "path": "queued-command-suffix-next/evidence/queue-entry.asm",
+      "sha256": "f071423aee2f66f34562f3b14b019514e295dd8c69bdf19ea1c60f4194e0f1c6"
+    },
+    {
+      "path": "mobile-refusal-lifecycle-study/REPORT.md",
+      "sha256": "9b1e47f829e3ebff167bf77b73bb123408a7de23310eaa6548874ce72702ba06"
+    }
+  ]
+}
