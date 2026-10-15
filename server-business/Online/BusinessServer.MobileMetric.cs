@@ -9,6 +9,7 @@ using LegacyPacket=Jianxia2.Shared.Packet;
 namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
+    internal Action<uint>? BeforeMobileMetricHeartbeatForTest {get;set;}
     private static Vector3f MetricWire(MetricPoint p)=>new((float)p.X,0,(float)p.Z);
     private static Vector3f MetricWire(MetricFacing p)=>new((float)p.X,0,(float)p.Z);
     private static bool MetricInputDomain(Vector3f p)=>p.Y==0&&float.IsFinite(p.X)&&float.IsFinite(p.Z)&&Math.Abs(p.X)<=100000&&Math.Abs(p.Z)<=100000;
@@ -73,6 +74,7 @@ public sealed partial class BusinessServer
     {
         try
         {
+            BeforeMobileMetricHeartbeatForTest?.Invoke(uint.Parse(runtime.Input.CharacterId));
             var previous=scope.Registry.CaptureMetric(runtime).State.Position;
             var remoteMotion=new List<RemoteMotionDelivery>();
             var result=scope.Registry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled
@@ -106,7 +108,7 @@ public sealed partial class BusinessServer
             // Source stages already committed are diagnostic only. No retry, no
             // further callback and no pending actor packet may publish afterward.
             _unpublishedRecoveryRequired=true;
-            foreach(var other in _peers.Values)other.EnterRecoveryMode();
+            foreach(var other in _peers.Values){other.EnterRecoveryMode();other.Close();}
             try {RetireMobilePlayerConnection(scope);}
             finally {scope.Registry.Retire(runtime);scope.Runtime=null;peer.Close();}
         }
