@@ -85,6 +85,7 @@ public sealed partial class BusinessServer
         internal bool OwnerHpAdmission;
         internal bool OrdinaryCreatureAttributes;
         internal MobileOrdinaryMapEntry? OrdinaryEntry;
+        internal StableCurrentRegionSampler Sampler = null!; // Captured at selection, never inferred during retirement.
         internal int ReceiverIndex;
         internal NewMobileRuntimeHandle? Runtime;
         internal MobilePlayerSenderLease? PlayerConnection;
@@ -175,7 +176,7 @@ public sealed partial class BusinessServer
                 subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);
             }
         }
-        _mobileSampler=new(0,0,0,0,0,MobileMap.AllowsOrdinaryCreature?[subject]:Array.Empty<StableSourceSubject>());
+        _mobileSampler=_mobileOrdinaryMaps?.Find(MobileMap.MobileMapId)?.Sampler??new(0,0,0,0,0,MobileMap.AllowsOrdinaryCreature?[subject]:Array.Empty<StableSourceSubject>());
         if(MobileCrossMapEnabled)Console.WriteLine("NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.");
         else if(MobileMap.MobileMapId==8)Console.WriteLine("NEW mobile fresh map8 / scene8 / resource10008 / GS105 business bridge: Hero repeated movement, no ordinary NPC; no runtime cross-map travel.");
         _mobileClock=new(_time);
@@ -222,7 +223,17 @@ public sealed partial class BusinessServer
         if(!result.Advanced){_mobileRejectedPolls++;return;}
         _mobileAcceptedFrames++;
         var frame=AcceptedCoreFrame.From(result,_mobileClock!.ElapsedMilliseconds);
-        _mobileSampler!.Visit(frame,PublishMobileSample,(subject,_)=>
+        // NEW bounded Host order, not a recovered complete WorldSet order.
+        // Every owned region keeps its existing source activation/cursor; no new timer.
+        if(_mobileOrdinaryMaps is {} maps)
+            foreach(var entry in maps.InMapOrder)VisitMobileRegion(entry.Sampler,frame);
+        else VisitMobileRegion(_mobileSampler!,frame);
+        // Portal membership changes occur only after every region Visit has completed.
+        CompletePendingMobilePortal();
+    }
+    private void VisitMobileRegion(StableCurrentRegionSampler sampler,AcceptedCoreFrame frame)
+    {
+        sampler.Visit(frame,PublishMobileSample,(subject,_)=>
         {
             _mobileNpcUpdates++;
             if(_mobileOrdinaryMaps?.Find(subject) is {} ordinaryEntry)
@@ -238,10 +249,10 @@ public sealed partial class BusinessServer
             var peer=_peers.Values.SingleOrDefault(p=>ReferenceEquals(p.MobileWorld?.Subject,subject));
             if(peer?.MobileWorld is not{Runtime:{} runtime} scope)return;
             if(!MobileAuthority(peer)||!_mobileRegistry!.IsLive(runtime))throw new InvalidOperationException("mobile_runtime_stale_subject");
-            if(MobileMetricEnabled){ContinueMobileMetric(peer,scope,runtime,frame,result.Frame);return;}
+            if(MobileMetricEnabled){ContinueMobileMetric(peer,scope,runtime,frame,frame.Context.Frame);return;}
             var heartbeat=_mobileRegistry.ContinueIdle(runtime,frame);
             MobileLastHeartbeatResult=heartbeat;
-            _mobileHeartbeats++;_mobileLastHeartbeatFrame=result.Frame;
+            _mobileHeartbeats++;_mobileLastHeartbeatFrame=frame.Context.Frame;
             if(heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||heartbeat.BoundaryPc!=0x5aaec4)
             {
                 _mobileLastFailure=heartbeat.Reason;
@@ -250,7 +261,6 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("mobile_idle_heartbeat_refused:"+heartbeat.Reason);
             }
         });
-        CompletePendingMobilePortal();
     }
     internal (bool Live,long Heartbeats,long LastFrame,string? LastFailure,NewMobileRuntimeHandle? Handle,long SampleReads,long LastSampleFrame) MobileAdmissionDiagnostics
     {
@@ -302,7 +312,7 @@ public sealed partial class BusinessServer
                 if(MobileMetricEnabled)
                 {
                     var subject=selected.Subject??throw new InvalidOperationException("mobile_ready_subject_missing");
-                    if(!_mobileSampler!.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
+                    if(!selected.Sampler.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
                     addedHere=subject; // Only this invocation's successful add is owned.
                     AfterMobileReadySubjectAdmissionForTest?.Invoke();
                     // Cancellation can begin without the Host gate. A valid owner
@@ -310,7 +320,7 @@ public sealed partial class BusinessServer
                     if(!TryValidateMobilePlayerSender(readyLease!,out var readyPeer,requireReady:false))return true;
                     if(!ReferenceEquals(readyPeer,peer))throw new InvalidOperationException("mobile_player_receiver_identity");
                 }
-                if(!_mobileSampler!.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,receiverLink,false)))
+                if(!selected.Sampler.TryAttachReceiver(new(index,selected.Runtime?.SourceId??selected.Character,receiverLink,false)))
                     throw new InvalidOperationException("mobile_receiver_attach_failed");
                 selected.ReceiverIndex=index;selected.Ready=true; // Membership commit point.
             }
@@ -319,7 +329,7 @@ public sealed partial class BusinessServer
                 // Compensate only the NEW subject admission before commit. Do not
                 // rewind shared cursor/activation or remove a competing receiver.
                 // A post-commit send/close retains the normal retirement prefix.
-                if(addedHere is not null&&!selected.Ready)_mobileSampler!.TryRemoveSubject(addedHere);
+                if(addedHere is not null&&!selected.Ready)selected.Sampler.TryRemoveSubject(addedHere);
             }
             selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
@@ -372,7 +382,7 @@ public sealed partial class BusinessServer
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)MobileMap.MobileMapId),MobileMap.InstanceType),new(pos.X,pos.Y,pos.Z)){OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&MobileMap.AllowsOrdinaryCreature,OrdinaryEntry=_mobileOrdinaryMaps?.Find(MobileMap.MobileMapId),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)MobileMap.MobileMapId),MobileMap.InstanceType),new(pos.X,pos.Y,pos.Z)){OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&MobileMap.AllowsOrdinaryCreature,OrdinaryEntry=_mobileOrdinaryMaps?.Find(MobileMap.MobileMapId),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=_mobileSampler!};
         if(MobileRuntimeEnabled)
         {
             var registry=_mobileRegistry??throw new InvalidOperationException("mobile_registry_missing");
@@ -413,7 +423,7 @@ public sealed partial class BusinessServer
                 // joins the sampler only at Ready. Residual region activation
                 // from a former receiver must not tick an unready replacement.
                 // Idle retains its existing admission behavior.
-                if(!MobileMetricEnabled&&!_mobileSampler!.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
+                if(!MobileMetricEnabled&&!scope.Sampler.TryAddSubject(subject))throw new InvalidOperationException("mobile_subject_admission_failed");
                 scope.Runtime=runtime;scope.Subject=subject;
             }
             catch {try {RetireMobilePlayerConnection(scope);}finally {if(preparedRuntime is null)registry.Retire(runtime);}throw;}
@@ -432,8 +442,8 @@ public sealed partial class BusinessServer
         if(peer.MobileWorld is not{} scope)return;
         try {RetireMobilePlayerConnection(scope);}
         finally {if(scope.Runtime is{} runtime){_mobileRegistry!.Retire(runtime);scope.Runtime=null;}}
-        if(scope.Subject is{} subject)_mobileSampler!.TryRemoveSubject(subject);
-        if(scope.ReceiverIndex!=0)_mobileSampler!.TryDetachReceiver(scope.ReceiverIndex);
+        if(scope.Subject is{} subject)scope.Sampler.TryRemoveSubject(subject);
+        if(scope.ReceiverIndex!=0)scope.Sampler.TryDetachReceiver(scope.ReceiverIndex);
         // Leaving receiver must not remove the shared static creature from any
         // other observer. Client retires its own scope on leave/reconnect.
         peer.MobileWorld=null;
@@ -533,7 +543,7 @@ public sealed partial class BusinessServer
             {
                 if(_mobileOrdinaryCreature is not{Live:true} creature)return;
                 creature.Retire();
-                if(_mobileOrdinarySubject is{} subject)_mobileSampler!.TryRemoveSubject(subject);
+                if(_mobileOrdinarySubject is{} subject)(_mobileOrdinaryMaps?.Find(25)?.Sampler??_mobileSampler!).TryRemoveSubject(subject);
                 foreach(var peer in _peers.Values)
                     if(MobileAuthority(peer)&&peer.MobileWorld is{CreatureKnown:true,Ready:true,PlayerConnection:{} lease} current&&current.Instance.MapId==25&&
                         TryValidateMobilePlayerSender(lease,out var recipient)&&ReferenceEquals(recipient,peer))

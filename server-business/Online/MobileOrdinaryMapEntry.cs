@@ -15,6 +15,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     internal New_CanonicalCreatureState Creature { get; }
     internal StableSourceSubject Subject { get; }
     internal NewMobileRuntimeRegistry PlayerRegistry { get; }
+    internal StableCurrentRegionSampler Sampler { get; }
 
     private MobileOrdinaryMapEntry(New_CanonicalCreatureState creature, InstGuid instance,
         object regionOwner, NewMobileRuntimeRegistry playerRegistry)
@@ -27,6 +28,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         CreationIdentity = snapshot.CreationIdentity;
         // The callback closes over this one canonical owner, never the Host's active map.
         Subject = new StableSourceSubject(snapshot.Guid.Uid, 0, creature.ReadSamplingState);
+        Sampler = new StableCurrentRegionSampler(0, 0, 0, 0, 0, [Subject]);
     }
 
     internal static MobileOrdinaryMapEntry Create(New_CanonicalCreatureState.Template template,
@@ -56,6 +58,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
 {
     private readonly Dictionary<uint, MobileOrdinaryMapEntry> entries;
     private bool disposed;
+    internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
     internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values)
     {
@@ -69,6 +72,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
                 throw new InvalidOperationException("ordinary_map_entry_duplicate");
             entries.Add(entry.MapId, entry);
         }
+        InMapOrder = Array.AsReadOnly(entries.Values.OrderBy(entry => entry.MapId == 25 ? 0 : 1).ToArray());
         // Ownership transfers only when construction completes; the caller owns
         // cleanup of its already-created entries if construction throws.
     }

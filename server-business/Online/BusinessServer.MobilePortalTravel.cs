@@ -13,11 +13,8 @@ public sealed partial class BusinessServer
     private void ActivateMobilePortalMap(uint id)
     {
         var map=MobileMapDefinition.Resolve(id,true);
-        if(_mobileSampler is not null&&_mobileOrdinaryMaps is not null&&_mobileActiveMap?.MobileMapId!=id)
-        {
-            if(_mobileActiveMap is{} old&&_mobileOrdinaryMaps.Find(old.MobileMapId) is{} prior)_mobileSampler.TryRemoveSubject(prior.Subject);
-            if(_mobileOrdinaryMaps.Find(id) is{} next&&next.Creature.Live&&!_mobileSampler.TryAddSubject(next.Subject))throw new InvalidOperationException("portal_npc_subject_admission");
-        }
+        // Dormant-map NPCs remain in their own region through the source activation tail.
+        if(_mobileOrdinaryMaps?.Find(id) is {} entry)_mobileSampler=entry.Sampler;
         _mobileActiveMap=map;_mobileRegistry=_mobilePortalRegistries[id];_mobileMetricNavigation=_mobilePortalNavigations![id];
     }
     // This capability is private to the synchronous post-replace publication tail.
