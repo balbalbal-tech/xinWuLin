@@ -269,7 +269,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             while(!linked.IsCancellationRequested)
             {
                 using var timeout=CancellationTokenSource.CreateLinkedTokenSource(linked.Token);timeout.CancelAfter(TimeSpan.FromMinutes(5));
-                var packet=await FrameCodec.ReadAsync(p.Stream,timeout.Token);if(packet is null)break;
+                var packet=await FrameCodec.ReadAsync(p.Stream,timeout.Token);if(packet is null){p.RecordCloseReason(MobileCloseReason.EndOfStream);break;}
                 if(p.MobileBootstrap)
                 {
                     if(!await DispatchMobileAtOuterPhaseAsync(p,packet,linked.Token))break;
@@ -290,14 +290,20 @@ public sealed partial class BusinessServer:IAsyncDisposable
                     // Retain and rethrow the original unexpected failure only after
                     // the mutex has exited normally; do not turn it into success.
                     dispatchFault?.Throw();
-                    if(limited){p.Close();break;}
+                    if(limited){p.Close(MobileCloseReason.RateLimited);break;}
                 }
             }
         }
-        catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException or InvalidDataException){}
+        catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException or InvalidDataException)
+        {
+            p.RecordCloseReason(_stop.IsCancellationRequested?MobileCloseReason.ServiceStop:
+                e is InvalidDataException?MobileCloseReason.ProtocolInvalid:
+                e is OperationCanceledException?(p.IsClosing?MobileCloseReason.PeerClosed:MobileCloseReason.ReadTimeout):MobileCloseReason.TransportFailure,e);
+        }
+        catch(Exception e){p.RecordCloseReason(MobileCloseReason.InternalException,e);throw;}
         finally
         {
-            lock(_gate){Unselect(p);_peers.Remove(p.Id);}p.Close();
+            lock(_gate){p.ReportClose();Unselect(p);_peers.Remove(p.Id);}p.Close();
             try{await close;}
             finally{try{await writer;}catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException){}finally{p.Client.Dispose();p.Stop.Dispose();}}
         }
@@ -543,7 +549,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             try { BeginMobileSelection(p,c.Id); }
             catch(Exception ex) when(ex is IOException or InvalidDataException or InvalidOperationException)
             {
-                _mobileLastFailure=ex.Message;Unselect(p);Result(p,Op.CharacterSelect,id,false,"mobile_runtime_admission_failed");return;
+                _mobileLastFailure=ex.Message;p.ReportAdmission(ex);Unselect(p);Result(p,Op.CharacterSelect,id,false,"mobile_runtime_admission_failed");return;
             }
             Result(p,Op.CharacterSelect,id,true,"");SendMobileSelectionLoad(p);return;
         }
@@ -722,7 +728,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 // Missing authority is an actor-publication failure, never a
                 // connection-only fallback. Capture the exact object now.
                 if(actorBound&&exactTicket is null)return;
-                if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(new(frame,recoverySafe,travelSafe,_quest283SelectionStamp,actorBound,exactTicket)))Close();
+                if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(new(frame,recoverySafe,travelSafe,_quest283SelectionStamp,actorBound,exactTicket)))Close(MobileCloseReason.OutboundCapacity);
             }
         }
         internal async Task WriteLoop(CancellationToken ct)
@@ -759,7 +765,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                                 // Revocation and the exact write start serialize on
                                 // the shared ticket, including other resumed peers.
                                 if(ticket.Revoked||utcNow()>=ticket.Expires)
-                                { _travelTerminal=1;Close();continue; }
+                                { _travelTerminal=1;Close(MobileCloseReason.TicketExpired);continue; }
                                 write=Stream.WriteAsync(frame.Bytes,ct);
                             }
                         }
@@ -767,6 +773,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
                     }
                     finally{Interlocked.Add(ref _queuedBytes,-frame.Bytes.Length);}
                 }
+            }
+            catch(Exception error)
+            {
+                RecordCloseReason(error is OperationCanceledException ? MobileCloseReason.PeerClosed :
+                    error is IOException or SocketException or ObjectDisposedException ? MobileCloseReason.TransportFailure : MobileCloseReason.InternalException,error);
+                throw;
             }
             finally
             {
@@ -779,18 +791,24 @@ public sealed partial class BusinessServer:IAsyncDisposable
         // A capacity failure can be detected under the service mutex. Signal only;
         // all cancellation callbacks and socket shutdown run outside that mutex.
         internal bool IsClosing=>_close.Task.IsCompleted;
-        internal void Close()=>_close.TrySetResult();
+        private readonly MobilePeerDiagnostics _diagnostics = new();
+        private MobilePeerPhase DiagnosticPhase => MobileWorld is {Ready:true}?MobilePeerPhase.Ready:
+            MobileWorld is not null?MobilePeerPhase.Loading:Account is not null?MobilePeerPhase.Authenticated:MobilePeerPhase.Connected;
+        internal void RecordCloseReason(MobileCloseReason reason,Exception? error=null)=>_diagnostics.Record(reason,DiagnosticPhase,error);
+        internal void ReportClose()=>_diagnostics.ReportClose(Id,DiagnosticPhase,Console.Error);
+        internal void ReportAdmission(Exception error)=>_diagnostics.ReportAdmission(Id,DiagnosticPhase,error,Console.Error);
+        internal void Close(MobileCloseReason? reason=null){if(reason is {} value)RecordCloseReason(value);_close.TrySetResult();}
         internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();Client.Close();}}
     }
     public async ValueTask DisposeAsync()
     {
-        Peer[] peers;lock(_gate){if(_disposed)return;_disposed=true;peers=_peers.Values.ToArray();}
+        Peer[] peers;lock(_gate){if(_disposed)return;_disposed=true;peers=_peers.Values.ToArray();foreach(var peer in peers)peer.RecordCloseReason(MobileCloseReason.ServiceStop);}
         List<ExceptionDispatchInfo> errors=[];
         try
         {
             try{_stop.Cancel();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
             try{_listener.Stop();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
-            foreach(var p in peers)p.Close();
+            foreach(var p in peers)p.Close(MobileCloseReason.ServiceStop);
             // A failed accept loop does not excuse joining all active peers.
             // Preserve accept errors first, then every peer fault in task order.
             if(_accept is not null)try{await _accept;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

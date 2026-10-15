@@ -64,11 +64,11 @@ public sealed partial class BusinessServer
             if(_disposed||_stop.IsCancellationRequested||peer.IsClosing||peer.Stop.IsCancellationRequested||
                 !_peers.TryGetValue(peer.Id,out var current)||!ReferenceEquals(current,peer)||
                 peer.WholeSelectionEpoch!=item.SelectionEpoch||!ReferenceEquals(peer.MobileWorld,item.Scope))
-            {item.Completion.TrySetResult(false);continue;}
+            {peer.RecordCloseReason(_disposed||_stop.IsCancellationRequested?MobileCloseReason.ServiceStop:MobileCloseReason.ScopeExpired);item.Completion.TrySetResult(false);continue;}
             try
             {
                 if(Now-peer.Window>=1000){peer.Window=Now;peer.Count=0;}
-                if(++peer.Count>60){peer.Close();item.Completion.TrySetResult(false);continue;}
+                if(++peer.Count>60){peer.Close(MobileCloseReason.RateLimited);item.Completion.TrySetResult(false);continue;}
                 BeforeHandle?.Invoke(item.Packet);
                 if(!TryHandleMobileProfile(peer,item.Packet))Handle(peer,item.Packet);
                 item.Completion.TrySetResult(true);

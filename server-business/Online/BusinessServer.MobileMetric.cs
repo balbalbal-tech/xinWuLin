@@ -53,6 +53,7 @@ public sealed partial class BusinessServer
     }
     private void RefuseMetricInput(Peer peer,string reason)
     {
+        peer.RecordCloseReason(peer.MobileWorld is not {Ready:true}?MobileCloseReason.ScopeExpired:MobileCloseReason.InputRejected);
         if(MobileRepeatedEnabled)
         {
             _mobileLastFailure=reason;

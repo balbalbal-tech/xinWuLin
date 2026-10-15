@@ -316,16 +316,16 @@ public sealed partial class BusinessServer
                 MobileWorldCodec.DecodePing(new(3,packet.Payload));
                 SendMobile(peer,MobileWorldCodec.EncodePong(new(_time.GetUtcNow().ToUnixTimeMilliseconds())));
             }
-            catch(ProtocolException){peer.Close();}
+            catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
             return true;
         }
         if(MobileControlInbound(packet.Opcode))return false; // Its one parser is existing strict JSON.
         if(MobileMovementEnabled&&packet.Opcode is 47 or 49 or 57)return HandleMobileMetricInput(peer,packet);
-        if(packet.Opcode!=45){peer.Close();return true;} // No alternate parser or unsupported gameplay.
+        if(packet.Opcode!=45){peer.Close(MobileCloseReason.ProtocolInvalid);return true;} // No alternate parser or unsupported gameplay.
         try
         {
             MobileWorldCodec.DecodeLoadMapFinish(new(45,packet.Payload));
-            if(!MobileAuthority(peer)||peer.MobileWorld is not{} selected){peer.Close();return true;}
+            if(!MobileAuthority(peer)||peer.MobileWorld is not{} selected){peer.Close(MobileCloseReason.ScopeExpired);return true;}
             if(selected.Ready)return true; // NEW bounded duplicate-Ready policy: no republish/no cursor reset.
             int index=Enumerable.Range(1,1799).First(i=>!_peers.Values.Any(p=>p.MobileWorld?.ReceiverIndex==i));
             int receiverLink;
@@ -379,7 +379,7 @@ public sealed partial class BusinessServer
             if(MobileTwoPlayersEnabled)PublishReadyRemotePlayers(peer,selected);
             // Creature discovery is exclusively an accepted source sample event.
         }
-        catch(ProtocolException){peer.Close();}
+        catch(ProtocolException){peer.Close(MobileCloseReason.ProtocolInvalid);}
         return true;
     }
     private bool MobileAuthority(Peer peer)=>peer.MobileBootstrap&&_mobileOptions is not null&&
