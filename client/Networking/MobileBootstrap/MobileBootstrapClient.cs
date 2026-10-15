@@ -160,7 +160,7 @@ public sealed class MobileBootstrapClient : IDisposable
     {
         if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
         long pumpGeneration = ConnectionGeneration;
-        if (Connection.Notices.TryDequeue(out _)) { Disconnect(); return; }
+        if (Connection.Notices.TryDequeue(out _)) { DisconnectTransport(); return; }
         // Deadline is checked before accepting queued Pongs. Ordinary traffic and
         // a late scheduler cannot revive an expired owner or extend its deadline.
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
@@ -174,7 +174,7 @@ public sealed class MobileBootstrapClient : IDisposable
             // IsRunning guard does. Do not drain a replacement connection from
             // this old Pump invocation, or retire that replacement owner.
             var receive = Connection.TakeIncoming(out var incoming);
-            if (receive == ReceiveQueueStatus.Closed) { Disconnect(); return; }
+            if (receive == ReceiveQueueStatus.Closed) { DisconnectTransport(); return; }
             if (receive == ReceiveQueueStatus.Empty) return;
             var packet = incoming!;
             if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
@@ -675,6 +675,17 @@ public sealed class MobileBootstrapClient : IDisposable
         if (!RequireGodotPresentation) throw new InvalidOperationException("mobile_presentation_not_enabled");
         Fail(reason is { Length: > 0 and <= 128 } && reason.All(c => char.IsAsciiLetterOrDigit(c) || c == '_')
             ? reason : "mobile_presentation_failed");
+    }
+    private void DisconnectTransport()
+    {
+        // Capture this connection's fixed local reason before retiring its scope.
+        // A TCP EOF cannot reveal the server's business-side reason.
+        string reason = Connection.CloseReason;
+        Failure = reason is "peer_closed" or "receive_queue_full" or "invalid_frame" or
+            "receive_io_error" or "send_io_error" or "binary_send_io_error" or
+            "path_send_io_error" or "connect_timeout" or "connect_failed"
+            ? reason : "mobile_transport_closed";
+        Disconnect();
     }
     public void Disconnect()
     {
