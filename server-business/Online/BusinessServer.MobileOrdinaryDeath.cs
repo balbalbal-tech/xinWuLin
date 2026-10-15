@@ -9,6 +9,7 @@ public sealed partial class BusinessServer
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("ordinary_death_host_gate");
         var entry=_mobileOrdinaryMaps?.Find(notice);
+        if(_mobileOrdinaryMaps is not null&&entry is null)throw new InvalidOperationException("ordinary_death_unowned_entry");
         var creature=entry?.Creature??_mobileOrdinaryCreature;var owner=entry?.RegionOwner??_mobileOrdinaryRegionOwner;
         var subject=entry?.Subject??_mobileOrdinarySubject;
         if(!MobileOrdinaryCreatureEnabled||(entry is null&&!MobileMap.AllowsOrdinaryCreature)||!ReferenceEquals(creature,notice.Owner)||!notice.Owner.Live||
@@ -21,8 +22,8 @@ public sealed partial class BusinessServer
         (entry?.Sampler??_mobileSampler!).VisitOrdinaryCommandReceivers(subject,receiver=>
         {
             var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==receiver.PlayerIndex);
-            if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true,CreatureKnown:true} scope||
-                scope.Instance!=notice.Instance||entry is not null&&!ReferenceEquals(scope.OrdinaryEntry,entry)||scope.PlayerConnection is not{} lease||lease.Link!=receiver.Link)return;
+            if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||!scope.Knows(notice.Guid.Uid,notice.CreationIdentity)||
+                scope.Instance!=notice.Instance||entry is not null&&!scope.OrdinaryEntries.Any(e=>ReferenceEquals(e,entry))||scope.PlayerConnection is not{} lease||lease.Link!=receiver.Link)return;
             if(!TryValidateMobilePlayerSender(lease,out var recipient)||!ReferenceEquals(recipient,peer))return;
             SendMobile(peer,packet); // exact lease validation + enqueue in the same Host gate
         });

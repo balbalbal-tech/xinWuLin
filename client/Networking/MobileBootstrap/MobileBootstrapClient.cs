@@ -300,7 +300,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
-                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, 1, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8);
+                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
@@ -322,7 +322,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     throw new InvalidDataException("mobile_map_npc_not_configured");
                 if (EnableOrdinaryCreature && incomingGuid != HeroGuid)
                 {
-                    if (incomingGuid != (OrdinaryScope?.ExpectedCreatureGuid ?? default) || !WorldOwnerCurrent ||
+                    if (OrdinaryScope?.AllowsCreature(incomingGuid) != true || !WorldOwnerCurrent ||
                         !_objects.TryGetValue(HeroGuid, out var admittedHero) || admittedHero.Body is not HeroCreateBody ||
                         OrdinaryScope is not { } ordinary || !ordinary.Registry.Active)
                         throw new InvalidDataException("mobile_ordinary_owner_or_hero");
@@ -489,7 +489,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     Phase is MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)
                 {
                     // 43 retains old entities; its following83 must still retire the same creation.
-                    if (removed == removing.ExpectedCreatureGuid)
+                    if (removing.AllowsCreature(removed))
                     {
                         bool existed = removing.Registry.FindController(removed) is not null;
                         removing.Receive(packet); if (existed) RemoveCount++;

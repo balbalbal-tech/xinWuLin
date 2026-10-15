@@ -85,14 +85,15 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             await serial.WaitAsync(stop); acquired = true;
             bool player = load.Asset == OrdinaryAssetContract.Male1011;
             bool westNpc = load.Asset == OrdinaryAssetContract.Creature1797;
-            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop, westNpc), stop);
+            bool eastGuide = load.Asset == OrdinaryAssetContract.Creature1166;
+            var closure = await Task.Run(() => MobileBootstrapAssets.VerifyActor(project, player, stop, westNpc, eastGuide), stop);
             stop.ThrowIfCancellationRequested(); if (!Current(load)) return;
             var projection = scope.Project(load.Entry);
             candidate = new ActorView { Visible = false }; AddChild(candidate);
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
-                player ? TrainingAssets.Model : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
+                player ? TrainingAssets.Model : eastGuide ? MobileBootstrapAssets.EastGuideModel : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
-            if (!player && !westNpc) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
+            if (!player && !westNpc && !eastGuide) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
                 ResourceName = "wea_npc_10040_spear", ModelPath = MobileBootstrapAssets.SpearModel });
             candidate.Name = "OrdinaryActor_" + load.Entry.Guid.Raw.ToString("x16");
             var label = new Label3D { Name = "OrdinaryName", Font = Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font),
@@ -135,7 +136,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Same NEW static display convention as the finite bootstrap profile.
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.
-        actor.SetSourceHeading(value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : value.Asset == OrdinaryAssetContract.Creature1797 ? 180 : 270));
+        actor.SetSourceHeading(value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
         actor.SetSourceScale(1);
     }
     private static void Release(Node actor)

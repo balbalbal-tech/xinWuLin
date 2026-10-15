@@ -1,0 +1,22 @@
+namespace Jianxia2.Shared;
+
+// Finite original mobile configuration identities. Runtime ownership and attribute
+// initialization remain explicit NEW policy; this is not a GS NPC identity map.
+public sealed record MobileOrdinaryDefinition(uint MapId,uint SpawnId,uint PrototypeId,uint ModelId,
+    string Name,float X,float Y,float Z,float HeadingDegrees,int LeftWeapon,int RightWeapon);
+
+public static class MobileOrdinaryDefinitions
+{
+    private static readonly MobileOrdinaryDefinition East = new(25,24849,1116,4075,"野叟（游戏指引）",74.41600036621094f,0,79.4822998046875f,270,0,3035);
+    private static readonly MobileOrdinaryDefinition EastGuide = new(25,24848,1166,4152,"山河幻境接引人",77.2667007446289f,0,83.0531997680664f,180,0,0);
+    private static readonly MobileOrdinaryDefinition West = new(8,45132,1797,4300,"明教接引人司行方",14.93239974975586f,0,10.260000228881836f,180,0,0);
+    private static readonly System.Collections.Generic.IReadOnlyList<MobileOrdinaryDefinition> EastOnly = System.Array.AsReadOnly(new[]{East});
+    private static readonly System.Collections.Generic.IReadOnlyList<MobileOrdinaryDefinition> EastPair = System.Array.AsReadOnly(new[]{East,EastGuide});
+    private static readonly System.Collections.Generic.IReadOnlyList<MobileOrdinaryDefinition> WestOnly = System.Array.AsReadOnly(new[]{West});
+    public static System.Collections.Generic.IReadOnlyList<MobileOrdinaryDefinition> ForMap(uint mapId,bool crossMap) => mapId switch
+    {
+        25 => crossMap ? EastPair : EastOnly,
+        8 => crossMap ? WestOnly : System.Array.Empty<MobileOrdinaryDefinition>(),
+        _ => throw new System.ArgumentOutOfRangeException(nameof(mapId))
+    };
+}

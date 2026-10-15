@@ -16,6 +16,8 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal const string Policy = Profile + "/state-v1";
     internal const string TemplateSha256 = "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5";
     internal const string Map8TemplateSha256 = "7b9a649aa68c17a25fe800baaa8849af69cbb2ab579f455a25c2bf51d4f4413a";
+    internal const string SecondTemplateSha256 = "c622ae8d5500ac0f7e978c8b76349e8d434b9c70c7a83d0cbd6538cd40f61f8f";
+    internal const string SecondTemplateFile = "canonical-creature1166-v1.json";
     internal const string Map8TemplateFile = "canonical-creature1797-v1.json";
     internal const string TemplateFile = "canonical-creature1116-v1.json";
     internal sealed record Template(string Schema, string SourceSha256, string DisplaySha256,
@@ -88,10 +90,10 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null,stopAfterSteps:stopAfterSteps);
     }
 
-    internal static Template ReadTemplate(string path,uint mapId=25)
+    internal static Template ReadTemplate(string path,uint mapId=25,uint spawnId=0)
     {
         var bytes = Jianxia2.BusinessScripts.BoundedFile.Read(path, 8192);
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?TemplateSha256:mapId==8?Map8TemplateSha256:throw new ArgumentOutOfRangeException(nameof(mapId))))
+        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?(spawnId==24848?SecondTemplateSha256:TemplateSha256):mapId==8?Map8TemplateSha256:throw new ArgumentOutOfRangeException(nameof(mapId))))
             throw new InvalidDataException("ordinary_creature_template_identity");
         var value = JsonSerializer.Deserialize<Template>(bytes, new JsonSerializerOptions(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, PropertyNameCaseInsensitive = false,
@@ -101,6 +103,16 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     }
     private static void ValidateTemplate(Template v)
     {
+        if(v.PrototypeId==1166)
+        {
+            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(25,true).Single(x=>x.SpawnId==24848);
+            if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||v.DisplaySha256!="56f7ac656c9d57cc616fb5a4d73f1776e5c54054d652c956cfeffde9a7303655"||
+                v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
+                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=80||v.Race!=1||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
+                v.TemplateWalkSpeed!=0||v.TemplateRunSpeed!=0||v.TemplateWalkTurn!=0||v.TemplateRunTurn!=0)
+                throw new InvalidDataException("ordinary_creature_second_template_contract");
+            return;
+        }
         if(v.PrototypeId==1797)
         {
             if(v.Schema!="new-canonical-creature-template-v1"||v.SpawnId!=45132||v.ModelId!=4300||
@@ -127,7 +139,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         var position=retiredPosition??(motion is {} m?Wire(m.State.Position):new Vector3f(configuration.X,configuration.Y,configuration.Z));
         return new(creation, regionOwner, Guid, instance, revision, live, created,
             configuration, opaque, flags, movement, resources, potentials, relationships,
-            configuration.PrototypeId==1797?new(0,0,-1):new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
+            configuration.SourceHeadingDegrees==180?new(0,0,-1):new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
     }
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
     internal NewMobileMetricSnapshot? CaptureMotion()=>live?runtime.CaptureMotion():null;

@@ -1,23 +1,25 @@
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
+using Packet = Jianxia2.MobileWorldProtocol.Packet;
 namespace Jianxia2.Client.Networking.OrdinaryObjects;
 
 // NEW opt-in finite renderer admission, not recovered GS AOI or an asset resolver.
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1 }
-public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797 }
+public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797, Creature1166 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
     Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false)
 {
-    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false)
+    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false, MobileOrdinaryDefinition? definition = null)
     {
         var body = message.Body; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
         if (message.Guid == hero || message.Guid.Uid == 0 || loc.InstanceGuidConsumedDiscarded != instance ||
             !Finite(loc.Position) || !Finite(loc.Direction)) throw Invalid("identity_or_position");
         bool canonical = policy == OrdinaryAdmissionPolicy.CanonicalCreatureV1;
-        bool west = canonical && allowWestCreature && instance.MapId == 8;
+        definition ??= canonical ? MobileOrdinaryDefinitions.ForMap(instance.MapId, allowWestCreature).FirstOrDefault(d => message.Guid == ObjGuid.Create(d.SpawnId, 10)) : null;
         if (policy is not (OrdinaryAdmissionPolicy.ExistingPreviewV1 or OrdinaryAdmissionPolicy.CanonicalCreatureV1)) throw Invalid("policy");
-        if (canonical && (message.Guid != ObjGuid.Create(west ? 45132u : 24849u, 10) || body is not CreatureCreateBody)) throw Invalid("canonical_creature_identity");
+        if (canonical && (definition is null || definition.MapId != instance.MapId || message.Guid != ObjGuid.Create(definition.SpawnId, 10) || body is not CreatureCreateBody)) throw Invalid("canonical_creature_identity");
         // Existing adapter uses a fixed NEW display heading270. Full82 still requires this fixed direction; admitted64 updates may rotate.
-        if (canonical && !relocated && !allowPath && loc.Direction != (west ? new Vector3f(0, 0, -1) : new Vector3f(-1, 0, 0))) throw Invalid("canonical_direction");
+        if (canonical && !relocated && !allowPath && loc.Direction != (definition!.HeadingDegrees == 180 ? new Vector3f(0, 0, -1) : new Vector3f(-1, 0, 0))) throw Invalid("canonical_direction");
         if (relocated && (!canonical || loc.Direction.Y != 0 || (!allowPath && loc.Direction.X == 0 && loc.Direction.Z == 0)))
             throw Invalid("relocate_direction");
         // NEW bounded lifetime contract: canonical instances start and remain immortal.
@@ -32,13 +34,14 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         if(allowPath) { if(loc.Position.Y!=0||loc.Direction.Y!=0)throw Invalid("path_horizontal_domain"); _ = OrdinaryPathState.From82(message); }
         if (body.Values32.Length != body.PropertyCount32 || body.Values64.Length != body.PropertyCount64 || body.Values32[4] < 1)
             throw Invalid("stats");
-        if (canonical && (body.Values32[23] != 0 || body.Values32[24] != (west ? 0 : 3035))) throw Invalid("canonical_weapons");
+        if (canonical && (body.Values32[23] != definition!.LeftWeapon || body.Values32[24] != definition.RightWeapon)) throw Invalid("canonical_weapons");
         if (message.Guid.TypeId == 10 && body is CreatureCreateBody npc)
         {
-            if (unit.CharPrototypeId != (west ? 1797u : 1116u) || loc.ModelId != (west ? 4300u : 4075u) || npc.Creature.SpawnId != (west ? 45132u : 24849u))
+            if (unit.CharPrototypeId != (definition?.PrototypeId ?? 1116u) || loc.ModelId != (definition?.ModelId ?? 4075u) || npc.Creature.SpawnId != (definition?.SpawnId ?? 24849u))
                 throw Invalid("creature_asset");
-            return new(message.Guid, west ? OrdinaryAssetContract.Creature1797 : OrdinaryAssetContract.Creature1116, loc.Position, NameOf(npc.Creature.NameOverride), unit.IsDead,
-                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : west ? 180f : null);
+            var asset = (unit.CharPrototypeId, loc.ModelId) switch { (1116u,4075u) => OrdinaryAssetContract.Creature1116, (1797u,4300u) => OrdinaryAssetContract.Creature1797, (1166u,4152u) => OrdinaryAssetContract.Creature1166, _ => throw Invalid("unmapped_asset") };
+            return new(message.Guid, asset, loc.Position, NameOf(npc.Creature.NameOverride), unit.IsDead,
+                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : definition?.HeadingDegrees);
         }
         if (message.Guid.TypeId == 11 && body is PlayerCreateBody player && body is not HeroCreateBody)
         {
@@ -71,14 +74,19 @@ public sealed class New_OrdinaryRenderScope
     public OrdinaryAdmissionPolicy AdmissionPolicy { get; }
     public bool AllowPathMotion { get; }
     public bool AllowWestCreature { get; }
+    private readonly IReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition> definitions;
+    public bool AllowsCreature(ObjGuid guid) => definitions.ContainsKey(guid);
     public ObjGuid ExpectedCreatureGuid => ObjGuid.Create(AllowWestCreature ? 45132u : 24849u, 10);
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false)
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false, bool allowWestCreature = false, bool crossMapEntries = false)
     {
         if (admissionPolicy is not (OrdinaryAdmissionPolicy.ExistingPreviewV1 or OrdinaryAdmissionPolicy.CanonicalCreatureV1) ||
-            admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && capacity != 1)
+            admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && capacity is < 1 or > 2)
             throw new ArgumentException("ordinary_admission_policy");
         if(allowPathMotion && (admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1 || instance.MapId!=25))throw new ArgumentException("ordinary_path_policy");
         if (allowWestCreature && (admissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || instance.MapId != 8 || allowPathMotion)) throw new ArgumentException("ordinary_west_policy");
+        IReadOnlyList<MobileOrdinaryDefinition> entries = admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 ? MobileOrdinaryDefinitions.ForMap(instance.MapId, allowWestCreature || crossMapEntries) : Array.Empty<MobileOrdinaryDefinition>();
+        if (admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && (entries.Count != capacity || crossMapEntries && allowPathMotion)) throw new ArgumentException("ordinary_entry_table");
+        definitions = new System.Collections.ObjectModel.ReadOnlyDictionary<ObjGuid, MobileOrdinaryDefinition>(entries.ToDictionary(d => ObjGuid.Create(d.SpawnId,10)));
         AllowWestCreature = allowWestCreature;
         Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; AllowPathMotion=allowPathMotion; Registry = new(hero, capacity, allowPathMotion);
     }
@@ -90,7 +98,7 @@ public sealed class New_OrdinaryRenderScope
         if (packet.Opcode == 82)
         {
             var decoded = MobileWorldCodec.DecodeCreateObject(packet, Hero);
-            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowPathMotion, allowWestCreature: AllowWestCreature);
+            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowPathMotion, allowWestCreature: AllowWestCreature, definition: definitions.GetValueOrDefault(decoded.Guid));
             if (Registry.FindController(decoded.Guid) is { } old && Project(old).Asset != next.Asset)
                 throw new InvalidDataException("ordinary_asset_changed");
             var entry = Registry.Receive82(packet); keys.Add(entry.Guid);
@@ -155,7 +163,7 @@ public sealed class New_OrdinaryRenderScope
     public void AdvanceStopCorrections(float seconds) => Registry.AdvanceStopCorrections(seconds);
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
     {
-        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowPathMotion,AllowWestCreature);
+        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowPathMotion,AllowWestCreature,definitions.GetValueOrDefault(entry.Guid));
         return value with { Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees };
     }
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&

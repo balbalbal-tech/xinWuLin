@@ -4,7 +4,7 @@ using Jianxia2.Server.GS.WalkStep;
 
 namespace Jianxia2.BusinessHost;
 
-// NEW managed ownership for the bounded one-ordinary-NPC-per-map profiles.
+// NEW managed ownership for the bounded at-most-two-ordinary-NPCs-per-map profiles.
 // No template/default values or source/native registration are supplied here.
 internal sealed class MobileOrdinaryMapEntry : IDisposable
 {
@@ -15,7 +15,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     internal New_CanonicalCreatureState Creature { get; }
     internal StableSourceSubject Subject { get; }
     internal NewMobileRuntimeRegistry PlayerRegistry { get; }
-    internal StableCurrentRegionSampler Sampler { get; }
+    internal StableCurrentRegionSampler Sampler { get; private set; } = null!;
 
     private MobileOrdinaryMapEntry(New_CanonicalCreatureState creature, InstGuid instance,
         object regionOwner, NewMobileRuntimeRegistry playerRegistry)
@@ -28,7 +28,6 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         CreationIdentity = snapshot.CreationIdentity;
         // The callback closes over this one canonical owner, never the Host's active map.
         Subject = new StableSourceSubject(snapshot.Guid.Uid, 0, creature.ReadSamplingState);
-        Sampler = new StableCurrentRegionSampler(0, 0, 0, 0, 0, [Subject]);
     }
 
     internal static MobileOrdinaryMapEntry Create(New_CanonicalCreatureState.Template template,
@@ -44,6 +43,13 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         catch { creature.Dispose(); throw; }
     }
 
+    internal void BindMapSampler(StableCurrentRegionSampler sampler)
+    {
+        ArgumentNullException.ThrowIfNull(sampler);
+        if(Sampler is not null)throw new InvalidOperationException("ordinary_map_sampler_already_bound");
+        Sampler=sampler;
+    }
+
     internal bool Owns(New_CanonicalCreatureState.DeathNotice notice) =>
         ReferenceEquals(notice.Owner, Creature) && ReferenceEquals(notice.CreationIdentity, CreationIdentity) &&
         ReferenceEquals(notice.RegionOwner, RegionOwner) && notice.Instance == Instance &&
@@ -53,10 +59,10 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
 }
 
 // Entries remain present while their map is inactive. Switching maps changes
-// sampler membership only; it must not recreate NPC roots, age or health.
+// receiver membership only; it must not recreate NPC roots, age or health.
 internal sealed class MobileOrdinaryMapEntries : IDisposable
 {
-    private readonly Dictionary<uint, MobileOrdinaryMapEntry> entries;
+    private readonly Dictionary<(uint Map,uint Spawn), MobileOrdinaryMapEntry> entries;
     private bool disposed;
     internal IReadOnlyList<MobileOrdinaryMapEntry> InMapOrder { get; }
 
@@ -67,12 +73,19 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         foreach (var entry in values)
         {
             ArgumentNullException.ThrowIfNull(entry);
-            if (entries.ContainsKey(entry.MapId) || entries.Values.Any(prior =>
+            if (entries.ContainsKey((entry.MapId,entry.Subject.SourceNpcId)) || entries.Values.Any(prior =>
                 prior.Creature.Guid == entry.Creature.Guid || ReferenceEquals(prior.Creature, entry.Creature)))
                 throw new InvalidOperationException("ordinary_map_entry_duplicate");
-            entries.Add(entry.MapId, entry);
+            entries.Add((entry.MapId,entry.Subject.SourceNpcId), entry);
         }
-        InMapOrder = Array.AsReadOnly(entries.Values.OrderBy(entry => entry.MapId == 25 ? 0 : 1).ToArray());
+        foreach(var group in entries.Values.GroupBy(e=>e.MapId))
+        {
+            if(group.Count()>2||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
+                throw new InvalidOperationException("ordinary_map_entry_capacity_or_domain");
+            var sampler=new StableCurrentRegionSampler(0,0,0,0,0,group.Select(e=>e.Subject));
+            foreach(var entry in group)entry.BindMapSampler(sampler);
+        }
+        InMapOrder = Array.AsReadOnly(entries.Values.GroupBy(e=>e.MapId).Select(g=>g.First()).OrderBy(entry => entry.MapId == 25 ? 0 : 1).ToArray());
         // Ownership transfers only when construction completes; the caller owns
         // cleanup of its already-created entries if construction throws.
     }
@@ -80,9 +93,25 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     internal MobileOrdinaryMapEntry? Find(uint mapId)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
-        return entries.GetValueOrDefault(mapId);
+        return entries.Values.FirstOrDefault(e=>e.MapId==mapId);
     }
 
+    internal IReadOnlyList<MobileOrdinaryMapEntry> ForMap(uint mapId)
+    {
+        ObjectDisposedException.ThrowIf(disposed,this);
+        return Array.AsReadOnly(entries.Values.Where(e=>e.MapId==mapId).ToArray());
+    }
+    internal MobileOrdinaryMapEntry? Find(uint mapId,uint spawnId)
+    {
+        ObjectDisposedException.ThrowIf(disposed,this);
+        return entries.GetValueOrDefault((mapId,spawnId));
+    }
+
+    internal MobileOrdinaryMapEntry? FindSource(uint sourceId)
+    {
+        ObjectDisposedException.ThrowIf(disposed,this);
+        return entries.Values.FirstOrDefault(e=>e.Subject.SourceNpcId==sourceId);
+    }
     internal MobileOrdinaryMapEntry? Find(StableSourceSubject subject)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
@@ -92,7 +121,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
     internal MobileOrdinaryMapEntry? Find(New_CanonicalCreatureState.DeathNotice notice)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
-        var entry = entries.GetValueOrDefault(notice.Instance.MapId);
+        var entry = entries.GetValueOrDefault((notice.Instance.MapId,notice.Guid.Uid));
         return entry is not null && entry.Owns(notice) ? entry : null;
     }
 
