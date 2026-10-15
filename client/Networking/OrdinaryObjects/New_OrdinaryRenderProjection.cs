@@ -167,12 +167,19 @@ public sealed class New_OrdinaryRenderScope
     }
     public bool ApplyRelocate(ObjGuid guid, Vector3f position, Vector3f direction)
     {
-        if (AdmissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !Registry.Active)
+        if (AdmissionPolicy is not (OrdinaryAdmissionPolicy.CanonicalCreatureV1 or OrdinaryAdmissionPolicy.RemotePlayerV1) || !Registry.Active)
             throw new InvalidOperationException("ordinary_relocate_scope");
+        if (AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 &&
+            (guid == Hero || guid.TypeId != 11 || guid.ServerId != 0 || guid.Uid == 0 || position.Y != 0))
+            throw new InvalidDataException("remote_relocate_identity_or_position");
         if (!float.IsFinite(position.X) || !float.IsFinite(position.Y) || !float.IsFinite(position.Z) ||
             !float.IsFinite(direction.X) || !float.IsFinite(direction.Y) || !float.IsFinite(direction.Z) ||
             direction.Y != 0 || (direction.X == 0 && direction.Z == 0))
             throw new InvalidDataException("ordinary_relocate_transform");
+        // A retained path must stay inside its existing finite horizontal domain.
+        if (AllowPathMotion && (position.Y != 0 || Math.Abs(position.X) > 100000 || Math.Abs(position.Z) > 100000 ||
+            Math.Abs(direction.X) > 100000 || Math.Abs(direction.Z) > 100000))
+            throw new InvalidDataException("ordinary_relocate_path_domain");
         return Registry.ApplyRelocate(guid, position, direction);
     }
     public bool ApplyStopCorrection(ObjGuid guid, Vector3f position, Vector3f direction)

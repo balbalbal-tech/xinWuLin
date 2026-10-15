@@ -315,10 +315,11 @@ public sealed class New_OrdinaryObject
     internal void ApplyRelocate(Vector3f position, Vector3f direction)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
-        path=null;PathHeadingDegrees=null;presentationDirection=new(direction.X,0,direction.Z); // NEW explicit64 supersedes active path.
+        // Original64 sets real and net transforms, but does not stop PathMove
+        // or reset Unit.SmoothMove4Stop. The next active route/correction frame
+        // continues from this new position with its existing cursor/target.
+        ApplyObjectFace(direction);
         relocation = (position, direction);
-        // NEW presentation replacement rule: explicit64 supersedes pending217.
-        StopTarget = null; StopCorrectionActive = false;
     }
     internal void ApplyTurn(ushort opcode, Vector3f position, Vector3f direction, Vector3f target)
     {

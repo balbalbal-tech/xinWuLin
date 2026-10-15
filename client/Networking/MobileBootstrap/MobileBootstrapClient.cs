@@ -452,14 +452,19 @@ public sealed class MobileBootstrapClient : IDisposable
                 if(faceScope is null||!faceScope.Registry.Active)throw new InvalidDataException("ordinary_face_scope");
                 faceScope.Registry.ReceiveObjectFace(packet);return;
             case 64 when EnableOrdinaryCreature:
-                if (!WorldOwnerCurrent || OrdinaryScope is not { } relocateScope || !relocateScope.Registry.Active ||
-                    Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
-                    throw new InvalidDataException("mobile_creature_relocate_scope");
                 var relocateReader = new PacketReader(packet.Payload);
                 var relocateGuid = relocateReader.Guid();
                 var relocatePosition = relocateReader.Vec3();
                 var relocateDirection = relocateReader.Vec3();
                 relocateReader.EnsureEnd();
+                // Original lookup includes remote Player as well as Creature.
+                // Hero's additional AutoWay stop remains outside this consumer.
+                if (relocateGuid == HeroGuid) throw new InvalidDataException("ordinary_relocate_is_self");
+                var relocateScope = relocateGuid.TypeId == 11 && EnableTwoPlayer ? RemotePlayerScope :
+                    relocateGuid.TypeId == 10 ? OrdinaryScope : null;
+                if (!WorldOwnerCurrent || relocateScope is null || !relocateScope.Registry.Active ||
+                    Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_object_relocate_scope");
                 relocateScope.ApplyRelocate(relocateGuid, relocatePosition, relocateDirection);
                 return;
             case 171 or 172 when EnableOrdinaryCreature:
