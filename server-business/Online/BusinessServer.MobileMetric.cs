@@ -70,7 +70,9 @@ public sealed partial class BusinessServer
         try
         {
             var previous=_mobileRegistry!.CaptureMetric(runtime).State.Position;
-            var result=_mobileRegistry.ContinueMetric(runtime,frame);
+            var remoteMotion=new List<RemoteMotionDelivery>();
+            var result=_mobileRegistry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled
+                ?(command,snapshot)=>CaptureRemotePlayerMotion(peer,scope,command,snapshot,remoteMotion):null);
             MobileLastMetricHeartbeatResult=result;MobileLastHeartbeatResult=result.Heartbeat;
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=sourceFrame;
             if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||result.Heartbeat.BoundaryPc!=0x5aaec4)
@@ -83,6 +85,7 @@ public sealed partial class BusinessServer
             scope.Position=MetricWire(result.Snapshot.State.Position);scope.Direction=MetricWire(result.Snapshot.State.Facing);
             // Repeated source events remain in MobileLastMetricHeartbeatResult diagnostics.
             // NEW adapter policy: no ordinary owner47/48/49, not a claim that GS is observer-only.
+            if(MobileTwoPlayersEnabled)PublishRemotePlayerMotion(scope,remoteMotion);
             if(MobileCrossMapEnabled)ObserveMobilePortalArrival(peer,scope,runtime,result.Snapshot,previous);
             if(MobileRepeatedEnabled)return;
             foreach(var e in result.Events)

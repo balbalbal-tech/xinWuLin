@@ -9,16 +9,17 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
 {
     private readonly Dictionary<ObjGuid, New_OrdinaryObject> entries = new();
     private readonly bool allowPath;
+    private readonly bool remotePlayer;
     private readonly Recovered_OrdinaryObjectReceiver<New_OrdinaryObject> receiver;
     private readonly ObjGuid hero;
     private readonly int capacity;
     public object ScopeIdentity { get; } = new();
     public bool Active { get; private set; } = true;
     public int Count => entries.Count;
-    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity, bool allowPath = false)
+    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity, bool allowPath = false, bool remotePlayer = false)
     {
         if (hero.TypeId != 11 || capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
-        this.hero = hero; this.capacity = capacity; this.allowPath = allowPath; receiver = new(this, hero);
+        this.hero = hero; this.capacity = capacity; this.allowPath = allowPath; this.remotePlayer=remotePlayer; receiver = new(this, hero);
     }
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
@@ -87,7 +88,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     {
         CheckActive();
         if (entries.Count >= capacity) throw new InvalidOperationException("NEW ordinary registry capacity exhausted.");
-        return new(guid, kind, ScopeIdentity, hero, ReadValidated(guid, body), allowPath);
+        return new(guid, kind, ScopeIdentity, hero, ReadValidated(guid, body), allowPath, remotePlayer);
     }
     public void ReadFromCreatePacket(New_OrdinaryObject existing, PacketReader body)
     {
@@ -129,6 +130,7 @@ public sealed class New_OrdinaryObject
     private float stopSpeed;
     private int? moveSpeedOverlay, turnSpeedOverlay;
     private readonly bool allowPath;
+    private readonly bool remotePlayer;
     private OrdinaryPathState? path;
     public bool PathMoving => path is { Running: true } && !Snapshot().Body.Unit.IsDead;
     public bool PathDriven => path is not null;
@@ -144,17 +146,17 @@ public sealed class New_OrdinaryObject
     public int ConfigureCount { get; internal set; }
     public int PostInitCount { get; internal set; }
     public int UnloadCount { get; internal set; }
-    internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes, bool allowPath=false)
-    { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; this.allowPath=allowPath; if(allowPath){var initial=MobileWorldCodec.DecodeCreateObject(new(82,wire),hero);path=OrdinaryPathState.From82(initial);RememberPathHeading(initial.Body.Locatable.Direction);} }
+    internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes, bool allowPath=false, bool remotePlayer=false)
+    { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; this.allowPath=allowPath; this.remotePlayer=remotePlayer; if(allowPath){var initial=MobileWorldCodec.DecodeCreateObject(new(82,wire),hero);path=OrdinaryPathState.From82(initial,remotePlayer);RememberPathHeading(initial.Body.Locatable.Direction);} }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero)):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = turnSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
+    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero),remotePlayer):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = turnSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
     internal void ApplyPath(OrdinaryPathPacket packet,bool start)
     {
         if(!Alive)throw new InvalidOperationException("ordinary_creation_retired");
         var snapshot=Snapshot();float speed=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[9]);
         if(start)
         {
-            var next=new OrdinaryPathState(packet,snapshot.Body.Locatable.Position,snapshot.Body.Locatable.Direction,speed,path);
+            var next=new OrdinaryPathState(packet,snapshot.Body.Locatable.Position,snapshot.Body.Locatable.Direction,speed,path,remotePlayer);
             path=next;StopTarget=null;StopCorrectionActive=false;
             relocation=(snapshot.Body.Locatable.Position,snapshot.Body.Locatable.Direction);
             RememberPathHeading(snapshot.Body.Locatable.Direction);
@@ -240,7 +242,17 @@ public sealed class New_OrdinaryObject
     public CreateObjectMessage Snapshot()
     {
         var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
-        if(allowPath) result.Body.Unit.Move=path?.SnapshotMove() ?? new UnitMove();
+        if(allowPath)
+        {
+            var move=path?.SnapshotMove() ?? new UnitMove();
+            if(remotePlayer && result.Body is PlayerCreateBody player)
+            {
+                player.Unit.Move=new UnitMove();
+                player.Player.HasPlayerNavPath=move.IsMoving;
+                player.Player.PlayerNavPath=new PlayerPath {TargetPosition=move.TargetPosition, KeepDistance=move.KeepDistance,MovePathIndex=move.MovePathIndex,Points=move.Points};
+            }
+            else result.Body.Unit.Move=move;
+        }
         if (moveSpeedOverlay.HasValue) result.Body.Values32[9] = moveSpeedOverlay.Value;
         if (turnSpeedOverlay.HasValue) result.Body.Values32[10] = turnSpeedOverlay.Value;
         if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
@@ -292,6 +304,7 @@ internal sealed class OrdinaryPathState
     private uint count;
     private float adjustTime,scale;
     private bool adjusting,turning;
+    private readonly bool instantTurn; // NEW fixed remote-player profile policy; not inferred from prototype.
     private System.Numerics.Vector3 turnTarget;
     internal bool Moving {get;private set;}=true;
     internal bool Running => Moving || turning;
@@ -299,21 +312,26 @@ internal sealed class OrdinaryPathState
     private static System.Numerics.Vector3 V(Vector3f p)=>new(p.X,p.Y,p.Z);
     internal static Vector3f F(System.Numerics.Vector3 p)=>new(p.X,p.Y,p.Z);
     private static System.Numerics.Vector3 Norm(System.Numerics.Vector3 p)=>p.LengthSquared()<1e-10f?default:System.Numerics.Vector3.Normalize(p);
-    internal OrdinaryPathState(OrdinaryPathPacket p,Vector3f position,Vector3f direction,float speed,OrdinaryPathState? previous)
+    internal OrdinaryPathState(OrdinaryPathPacket p,Vector3f position,Vector3f direction,float speed,OrdinaryPathState? previous,bool instantTurn=false)
     {
-        points=p.Points.Select(V).ToArray();face=V(p.Face);target=V(p.Target);keep=p.KeepDistance;start=count=p.Count;
+        this.instantTurn=instantTurn;points=p.Points.Select(V).ToArray();face=V(p.Face);target=V(p.Target);keep=p.KeepDistance;start=count=p.Count;
         if(previous is not null){turning=previous.turning;turnTarget=previous.turnTarget;}
         Sync(p.Position,p.Count,position,speed);
         if(face.Y<2147483648f)StartTurn(face-V(position),V(direction));
     }
-    private OrdinaryPathState(UnitMove move)
+    private OrdinaryPathState(UnitMove move,bool instantTurn=false)
     {
-        points=move.Points.Select(V).ToArray();face=V(move.FacePosition);target=V(move.TargetPosition);keep=move.KeepDistance;
+        this.instantTurn=instantTurn;points=move.Points.Select(V).ToArray();face=V(move.FacePosition);target=V(move.TargetPosition);keep=move.KeepDistance;
         start=count=move.MovePathIndex;Moving=move.IsMoving;turning=move.IsTurning;turnTarget=V(move.TargetDirection);
     }
-    internal static OrdinaryPathState? From82(CreateObjectMessage snapshot)
+    internal static OrdinaryPathState? From82(CreateObjectMessage snapshot,bool remotePlayer=false)
     {
         var move=snapshot.Body.Unit.Move;
+        if(remotePlayer && snapshot.Body is PlayerCreateBody player)
+        {
+            var nav=player.Player.PlayerNavPath;
+            move=new UnitMove {IsMoving=player.Player.HasPlayerNavPath,FacePosition=new(0,float.MaxValue,0),TargetPosition=nav.TargetPosition,KeepDistance=nav.KeepDistance,MovePathIndex=nav.MovePathIndex,Points=nav.Points};
+        }
         float speed=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[9]),turn=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[10]);
         if(!float.IsFinite(speed)||speed<0||!float.IsFinite(turn)||turn<0)throw new InvalidDataException("ordinary_path82_speed");
         if(move.IsMoving)
@@ -325,7 +343,7 @@ internal sealed class OrdinaryPathState
         }
         var d=move.TargetDirection;
         if(move.IsTurning&&(!float.IsFinite(d.X)||!float.IsFinite(d.Y)||!float.IsFinite(d.Z)||d.Y!=0||Math.Abs(d.X)>100000||Math.Abs(d.Z)>100000))throw new InvalidDataException("ordinary_path82_turn");
-        return move.IsMoving||move.IsTurning?new OrdinaryPathState(move):null;
+        return move.IsMoving||move.IsTurning?new OrdinaryPathState(move,remotePlayer):null;
     }
     internal UnitMove SnapshotMove()
     {
@@ -354,12 +372,13 @@ internal sealed class OrdinaryPathState
     private void StartTurn(System.Numerics.Vector3 delta,System.Numerics.Vector3 direction)
     {
         delta.Y=0;if(delta.LengthSquared()<1e-6f){turning=false;return;}
-        if(System.Numerics.Vector3.Cross(delta,turning?turnTarget:direction).LengthSquared()==0)return;
+        if(System.Numerics.Vector3.Cross(delta,turning?turnTarget:direction).LengthSquared()==0 && (!instantTurn || System.Numerics.Vector3.Dot(delta,direction)>=0))return;
         turnTarget=Norm(delta);turning=true;
     }
     private float Turn(float seconds,float turnSpeed,ref System.Numerics.Vector3 direction)
     {
         if(!turning)return seconds;
+        if(instantTurn){direction=turnTarget;turning=false;return seconds;}
         if((direction.X==0&&direction.Z==0)||(turnTarget.X==0&&turnTarget.Z==0)){direction=turnTarget;turning=false;return seconds;}
         if(turnSpeed<=0)return 0; // zero original turn speed must not snap.
         float angle=(MathF.Atan2(turnTarget.X,turnTarget.Z)-MathF.Atan2(direction.X,direction.Z))%(2*MathF.PI);

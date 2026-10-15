@@ -17,6 +17,7 @@ public partial class BusinessMain
     private bool _mobileRepeatedEnabled;
     private bool _mobileOwnerHpFixtureEnabled;
     private bool _mobileOrdinaryCreatureEnabled;
+    private bool _mobileTwoPlayerEnabled;
     private bool _mobileCrossMapEnabled;
     private bool _mobileNpcWalkEnabled;
     private MobileRepeatedPathState? _mobileRepeatedNavigationOwner;
@@ -85,6 +86,8 @@ public partial class BusinessMain
                 args.Count(a => a == "--mobile-crossmap-v1") != 1))
                 throw new InvalidDataException("mobile_crossmap_profile_conflict");
             _mobileNpcWalkEnabled=args.Contains("--mobile-npc-walk-demo-v1",StringComparer.Ordinal);
+            _mobileTwoPlayerEnabled=args.Contains("--mobile-two-player-v1",StringComparer.Ordinal);
+            if(_mobileTwoPlayerEnabled&&(!_mobileOrdinaryCreatureEnabled||!_mobileRepeatedEnabled||_mobileCrossMapEnabled||_mobileNpcWalkEnabled||_mobileOwnerHpFixtureEnabled||args.Count(a=>a=="--mobile-two-player-v1")!=1))throw new InvalidOperationException("mobile_two_player_cli_conflict");
             if(_mobileNpcWalkEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled || _mobileCrossMapEnabled || args.Count(a=>a=="--mobile-npc-walk-demo-v1")!=1))
                 throw new InvalidDataException("mobile_npc_walk_profile_conflict");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
@@ -136,7 +139,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled, enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled);
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled, enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled);
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();
@@ -306,6 +309,11 @@ public partial class BusinessMain
                 }
             }
             _adventure.ApplyMobileMotion(owner.TransitionMotion ?? (owner.RepeatedPath is { } rp ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion));
+            if(owner.RemotePlayerScope is { } remote && _adventure.GeometryReady)
+            {
+                try { if(_adventure.ReconcileRemotePlayers(remote) is not null)throw new InvalidDataException("remote_actor_failed"); }
+                catch(Exception error) when(error is InvalidOperationException or InvalidDataException) { if(ReferenceEquals(owner,_mobile)&&ReferenceEquals(owner.RemotePlayerScope,remote)){ owner.FailPresentation("mobile_remote_presentation_failure"); MobileConnectionLost("远端玩家载入失败，请重新登录后重试"); } return; }
+            }
             _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.EnableOrdinaryCreature ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation);
             if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
@@ -419,6 +427,8 @@ public partial class BusinessMain
                 owner.AuthenticationGeneration == authentication && owner.ScopeEpoch == binding.ScopeEpoch &&
                 ReferenceEquals(owner.OrdinaryScope, scope));
         }
+        if(owner.RemotePlayerScope is { } remote)
+            _adventure.AttachRemotePlayers(remote,()=>ReferenceEquals(_mobile,owner)&&owner.Connection.Connected&&ReferenceEquals(owner.RemotePlayerScope,remote)&&owner.Presentation.Map==map);
         owner.CompleteMapLoad(binding.ScopeEpoch); // Idempotent; empty45 on this exact owner only.
     }
     private void MobilePresentationChanged(string phase, string message)

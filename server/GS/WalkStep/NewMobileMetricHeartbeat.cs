@@ -217,12 +217,14 @@ public sealed partial class FiniteWalkAuthority
    if(!MetricAction.TryStop(authority.metric!,new(authority.metric!.Lifetime,sequence,1),out var plan,out var code))throw new InvalidOperationException(code);
    var fence=authority.ValidateMetricPlan(plan!);WalkDispatcher.NewStop(s,mark);authority.CommitMetric(plan!,fence);
   }
-  public void CaptureEstablishedEvent(WalkState s,object visit,Action<string> mark)
+  public void CaptureEstablishedEvent(WalkState s,object visit,Action<string> mark,bool notificationAllowed)
   {
    Check(s,visit);var m=authority.metric!;authority.metricEvents.Add(new("established",++authority.metricEventIdentity,m.Position,m.Facing));mark("NEW.metric.establishment-event-before-callback");
    int kind=popped?.Kind??throw new InvalidOperationException("Established event lacks the actual popped command.");
    if(kind is not (1 or 2) || !s.Data.C.IsKnown || s.Data.C.Value.KindAt0x00!=kind)throw new InvalidOperationException("Established command identity changed.");
-   authority.metricEstablishedCallback?.Invoke(kind,authority.CaptureMetricCore());
+   // 5afa17..5afa30 is a Player-only source notification gate. Keep the
+   // establishment diagnostic even when the original PC26 broadcast is suppressed.
+   if(notificationAllowed)authority.metricEstablishedCallback?.Invoke(kind,authority.CaptureMetricCore());
   }
   public ActionStatus ApplySelectedWalk(AcceptedCoreFrame frame,WalkState s,object visit,Action<string> mark)
   {

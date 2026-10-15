@@ -251,6 +251,22 @@ public sealed class StableCurrentRegionSampler
         ArgumentNullException.ThrowIfNull(onRecipient);
         if(!_visiting||!ReferenceEquals(_updatingSubject,subject)||subject.SourceTypeAt15C!=0)
             throw new InvalidOperationException("ordinary_command_requires_current_npc_update");
+        VisitCommandReceiverNodes(subject,onRecipient);
+    }
+
+    /// <summary>Player-root PC26 notification at5afa98. Same64844a ordinary
+    /// budget100 and6d1478 receiver gate; no object-sample or cursor advancement.
+    /// The caller must first honor the Player+5b20 source suppression gate.</summary>
+    public void VisitPlayerCommandReceivers(StableSourceSubject subject,Action<SourceReceiver> onRecipient)
+    {
+        ArgumentNullException.ThrowIfNull(onRecipient);
+        if(!_visiting||!ReferenceEquals(_updatingSubject,subject)||subject.SourceTypeAt15C!=1)
+            throw new InvalidOperationException("player_command_requires_current_player_update");
+        VisitCommandReceiverNodes(subject,onRecipient);
+    }
+
+    private void VisitCommandReceiverNodes(StableSourceSubject subject,Action<SourceReceiver> onRecipient)
+    {
         int budget=100;
         foreach(var receiver in _receivers)
         {

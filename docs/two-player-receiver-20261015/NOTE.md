@@ -1,0 +1,15 @@
+# Two-player receiver (bounded NEW profile)
+
+`new-mobile-two-player-repeated-v1`, client `--mobile-two-player-v1` plus the existing ordinary and repeated flags. Fixed map25; crossmap, NPC walk demo and owner-HP fixture combinations are rejected. Existing profiles keep their prior admission. At most one other Player per observer, separate from its Hero and canonical Creature scope.
+
+Source: fixed jian2Code GameSessionHandler3310–3365/4410–4412 reads Player47/48/49; Player60–84 reads full Player82 tail; PathMove160–177 restores PlayerNav remaining points, with face.y=float.MaxValue and startIndex=currentIndex. Player82 has38 I32/80 I64 and no Hero-only tail. The existing complete codec is reused.
+
+47 body is GUID8,U32(read/discard),position12,direction12,target12,keepF32,indexU32,N U32,N Vec3 (60+12N);48 is GUID8,U32,pos12,dir12,indexU32(40B);49 is GUID8,U32,pos12,dir12(36B). They are not owner56/57 or NPC215/216. Internally the shared PathMove/SmoothMove arithmetic takes the decoded fields; no NPC packet is sent. Full payload validation precedes changes; unknown GUID does not create an object. This full-decode behavior is stricter than original early unknown lookup.
+
+NEW finite appearance: CreateConfig1011/model0, existing player_unity_1011 resources, no equipment/guild/title/interaction/buffs or arbitrary remote asset paths. Names, positions, directions and moving PlayerTail paths are received. Lifetime0/age0 follows the current controlled Hero snapshot initialization, not a claim about original server defaults. Full GUID and exact instance are checked. Speed slot9 is4F32 from the actual NEW Metric speed policy; turn slot10 is0. Explicit NEW instant-turn applies only this remote profile. No original CharPrototype/fastTurn binding is claimed. Existing NPC turn policy is unchanged. Safety limits reuse finite horizontal paths, at most256 points and no count overflow.
+
+Moving82 restores remaining PlayerNav directly, without requiring47 or inventing a start event.47 starts with the locally shown transform and source correction;48 adjusts path progress without snapping;49 stops path and smooth-corrects position. No extra ACK.56 remains the owner's handshake. Remote entities reuse the existing Entry/CreationIdentity and asynchronous actor loader guard.82 refresh retains identity;83 retires; sameGUID recreation gets a new identity;43 retains old scope for removals,44/local leave/EOF retires it. Local tokens cannot identify same-GUID stale wire packets.
+
+Validation: one targeted console and normal Godot Debug compilation; no full regression or actual multi-window/visual claim. The separate server paired TCP test is required before claiming two-account end-to-end behavior.
+
+Actual validation: session6369 natural exit0; targeted console14 checks passed; console and normal Godot Debug both0 warnings/errors. These are component checks, not two-process visual proof. Source lightweight review found no blocker. Actual server paired checks are reported separately.49 nonhorizontal/zero direction is rejected as a NEW bounded domain; no complete original direction-sentinel coverage claim.

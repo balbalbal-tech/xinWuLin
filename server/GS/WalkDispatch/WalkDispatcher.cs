@@ -109,7 +109,7 @@ public static class WalkDispatcher
                     bool suppressed=playerRoot && ReadPlayer(state,0x5af9ff).Control5B20==id;
                     if(spatial is null) _ = Read(state.Data.Location, 0x5afa98, "Notification authoritative position");
                     Mark(suppressed ? "SuppressedByPlayerControl" : "CommandNotificationRequested");
-                    if(spatial is not null) spatial.CaptureEstablishedEvent(state,visitToken,Mark);
+                    if(spatial is not null) spatial.CaptureEstablishedEvent(state,visitToken,Mark,!suppressed);
                     dispatch = DispatchStatus.EstablishedWithNotificationDisposition;
                 }
                 else dispatch = DispatchStatus.ConsumedWithoutEstablish;

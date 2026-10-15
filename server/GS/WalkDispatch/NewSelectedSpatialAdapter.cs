@@ -7,7 +7,7 @@ internal interface INewSelectedSpatialAdapter
  bool TryEstablishWalk(WalkState state,object visitToken,Action<string> mark);
  void ApplyPoppedStop(WalkState state,object visitToken,Action<string> mark);
  void ApplyForcedStop(WalkState state,object visitToken,Action<string> mark);
- void CaptureEstablishedEvent(WalkState state,object visitToken,Action<string> mark);
+ void CaptureEstablishedEvent(WalkState state,object visitToken,Action<string> mark,bool notificationAllowed);
  ActionStatus ApplySelectedWalk(AcceptedCoreFrame frame,WalkState state,object visitToken,Action<string> mark);
  void EndVisit(WalkState state,object visitToken);
 }

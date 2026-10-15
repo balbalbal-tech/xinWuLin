@@ -30,7 +30,7 @@ public sealed partial class NewMobileRuntimeRegistry
    catch {if(Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;throw;}
   }
  }
- public NewMobileMetricHeartbeatResult ContinueMetric(NewMobileRuntimeHandle handle,AcceptedCoreFrame frame)
+ public NewMobileMetricHeartbeatResult ContinueMetric(NewMobileRuntimeHandle handle,AcceptedCoreFrame frame,Action<int,NewMobileMetricSnapshot>? onCommandNotification=null)
  {
   ArgumentNullException.ThrowIfNull(frame);
   lock(gate)
@@ -46,7 +46,10 @@ public sealed partial class NewMobileRuntimeRegistry
    e.LastFrame=frame.Context.Frame;
    try
    {
-    var result=e.Authority.ContinueHeldMobileMetricHeartbeatAndApply(frame,o);
+    // Source successful command1/2 notification opportunity, before the selected
+    // action callback. The supplied snapshot is safe to read during this visit;
+    // reentering CaptureMetric on the same authority is deliberately rejected.
+    var result=e.Authority.ContinueHeldMobileMetricHeartbeatAndApply(frame,o,onCommandNotification);
     if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned || result.Heartbeat.BoundaryPc!=0x5aaec4)e.Frozen=true;
     return result;
    }
