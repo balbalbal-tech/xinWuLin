@@ -93,6 +93,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
             candidate.Initialize(load.Entry.Guid.Uid, projection.Name,
                 player ? TrainingAssets.Model : eastGuide ? MobileBootstrapAssets.EastGuideModel : westNpc ? MobileBootstrapAssets.WestNpcModel : MobileBootstrapAssets.NpcModel,
                 player ? Colors.White : Colors.LightGreen, nativePresentation: true);
+            if (player) candidate.ConfigureDirectSourceLocomotion();
             if (!player && !westNpc && !eastGuide) candidate.SetSourceProps(null, new NativeModelState { ModelId = 3035,
                 ResourceName = "wea_npc_10040_spear", ModelPath = MobileBootstrapAssets.SpearModel });
             candidate.Name = "OrdinaryActor_" + load.Entry.Guid.Raw.ToString("x16");

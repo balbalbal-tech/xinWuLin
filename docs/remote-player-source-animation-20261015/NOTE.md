@@ -1,0 +1,9 @@
+# Remote Player source locomotion hookup
+
+One-line correction: after ActorView.Initialize(...nativePresentation:true), only the finite Male1011 Player branch calls ConfigureDirectSourceLocomotion. This is before publishing the Actor and does not attach another movement owner. NPC models and weapon attachments are untouched.
+
+Official preimage ec655eb OrdinaryObjectActorAdapter SHA256 ee5edea8bc394a732844d9e8d741488cde0c390eeb8e03905ed268ff61af896c lacked the call. The existing Hero-only mobile animation fix invokes it through AdventureView.MobileBootstrap; remote Players use a separate adapter. The reused ActorView method requires NativePresentation, invalidates only the idle/run alias cache, and routes to existing SourceEquippedLocomotion. Male1011 selects the existing body1 unarmed source state aliases; remote equipment remains unsupported by admission.
+
+Fixed jian2Code Unit.cs744–795 selects Run for moving OR turning and Normal_Stand when stopped. AnimationComponent.cs337–398 applies weapon3rdClass and slot22 bit2048 (Walk override) before action-table lookup. This finite remote profile currently has empty visible equipment and no Walk-mode update support. It does not claim equipment, mount, combat, or arbitrary Walk-flag synchronization. UnitController.cs78–104 blocks path advancement while dead but keeps smooth correction; the current registry already preserves that split.
+
+Validation: parent Godot C# Debug build succeeded with0warnings/0errors; driver33301 exited naturally0. No runtime or repeated test runs. Its isolated tree reuses the previously compiled two-player baseline, latest219 three network sources and the three freshly read official actor files. This is a targeted compilation, not a claim of a complete current-main tree or rendered engine acceptance. Logs and source hashes stay local.
