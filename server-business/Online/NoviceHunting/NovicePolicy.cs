@@ -43,7 +43,7 @@ internal static class NovicePolicy
     internal static bool TaskDomainValid(StoredAdventurePlayer p)=>p.Tasks is not null &&
         AdventureInitialPolicy.TaskIds.All(p.Tasks.ContainsKey) &&
         p.Tasks.Keys.All(k=>AdventureInitialPolicy.TaskIds.Contains(k)||(p.NoviceHunting is not null&&k==3017)||
-            (p.TaskInitializationVersion==1&&BusinessStore.IsMobileTaskOverrideKey(k))) &&
+            (p.TaskInitializationVersion==1&&(BusinessStore.IsMobileTaskOverrideKey(k)||BusinessStore.IsMobileChatTaskKey(k)))) &&
         (p.NoviceHunting is null || p.Tasks.ContainsKey(3017));
     internal static void Adopt(StoredAdventurePlayer p)
     {

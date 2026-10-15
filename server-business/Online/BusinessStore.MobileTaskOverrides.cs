@@ -7,8 +7,15 @@ internal sealed partial class BusinessStore
     // this is not the original immediate-memory SetSaveVal operation.
     internal void CommitMobileTaskOverride(uint character,long generation,long revision,int key,int expected,int value,Action validateOwner)
     {
-        ArgumentNullException.ThrowIfNull(validateOwner);
         if(!IsMobileTaskOverrideKey(key))throw new ArgumentOutOfRangeException(nameof(key));
+        CommitMobileTaskValue(character,generation,revision,key,expected,value,validateOwner);
+    }
+    internal static bool IsMobileChatTaskKey(int key)=>key==2012;
+    internal void CommitMobileChatTask(uint character,long generation,long revision,int expected,int value,Action validateOwner)
+        =>CommitMobileTaskValue(character,generation,revision,2012,expected,value,validateOwner);
+    private void CommitMobileTaskValue(uint character,long generation,long revision,int key,int expected,int value,Action validateOwner)
+    {
+        ArgumentNullException.ThrowIfNull(validateOwner);
         if(HasPreparedWholeHold||WholeTransitionUnpublished)throw new InvalidOperationException("mobile_task_write_pending");
         validateOwner();
         var live=State.AdventurePlayers[character];
