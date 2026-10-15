@@ -1,0 +1,11 @@
+# Exact YP player target construction
+
+`VerifiedYpPlayerEntries` supplies the complete fixed `\script\missions\yp\vn\player_login.lua` to the existing `New_FixedLuaModuleLoader` and `New_IsolateExternalVmTargets.Prepare`. Its directory contains `player_login.lua`; `Contains` and `Read` use the exact VM path. Reads reject wrong length, changed bytes and unlisted paths. There is no Lua compatibility rewrite for this file.
+
+Source: `balbalbal-tech/gs@5988037fa7f800370581c30c23d3b12a37655a9c`, path `script/missions/yp/vn/player_login.lua`, Git blob `7f6563ab28260f640ee3c515a9397416aac962ec`,221 bytes, SHA256 `ddd2c61ca2d691daa9c579b2703470b9234079cc816d65d3ac7bff7f29c4dd81`. The original module has no construction-time Include or API call. Its `on_player_logout` function really is empty; its original Lua identity is retained rather than replaced with a managed placeholder. `on_player_login` calls `yp_delitem`, whose BigGetItemCount/BigDelItem behavior is not enabled by this patch.
+
+The original oldSys registrations point both login and logout at this same target. This one prepared root cannot bind the complete eight-target external-owner set or skip earlier subscriptions. No event is registered and no handler is executed here. The separate original playerlogout root and event center/context dependencies still need their own complete implementation.
+
+The previously tested source reader existed only in a local candidate; the official target owner was already present. This patch adds the small production reader/resource actually consumed by the real target constructor, without copying the broader unfinished external-source registry.
+
+Validation: driver9817 exited naturally0. Native module compilation used the official managed/native loader baseline checked at `94cef7ab9f2415d310d7345587999a193152ff9b`, with no gcc diagnostics; Debug fixture build had0 warnings/errors.17 checks cover exact source/path, actual loader and target preparation, captured login/logout identities, stable VM ownership, rejection of incomplete Bind, retirement, truncation/appended/changed bytes and failed-source owner invalidation. Full logout execution and complete oldSys subscription construction are not claimed.
