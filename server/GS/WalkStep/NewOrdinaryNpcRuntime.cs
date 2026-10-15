@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Jianxia2.MobileWorldRegions;
 using Jianxia2.MobileMetric;
 using Jianxia2.Server.GS.Actors;
 using Jianxia2.Server.GS.MobileRegionSampling;
@@ -6,6 +7,8 @@ using Jianxia2.Server.GS.WalkDispatch;
 
 namespace Jianxia2.Server.GS.WalkStep;
 
+public sealed record OrdinaryProjectedInspection(New_MobileSourcePointSample SourcePoint,SourceLocation Location,
+    MovementContext Context,WalkWorldSnapshot World,ObjectSampleState Sample,object RootLifetime);
 public sealed record OrdinaryNpcHealth(int Hp,int MaxHp,int Mp,int MaxMp,bool IsDead);
 public sealed record OrdinaryNpcInspection(object RootLifetime,object FifoLifetime,object RegionOwner,bool Live,
     bool PoolResolvesSame,bool SameFifo,bool AttributeOwnerIsSelf,int Kind,int Flags,int QueueCount,
@@ -17,6 +20,7 @@ public sealed record OrdinaryNpcInspection(object RootLifetime,object FifoLifeti
 // finite authority; it is not original native pool or subworld registration.
 public sealed class NewOrdinaryNpcRuntime : IDisposable
 {
+    private readonly New_MobileSourcePointSample? projectedSource;
     private readonly object gate=new();
     private readonly object regionOwner;
     private readonly Recovered_NpcFreshConstruction?[] slots=new Recovered_NpcFreshConstruction?[2];
@@ -34,11 +38,23 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
     private FiniteHeartbeatResult? lastResult;
     private static long serial;
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
+    // Explicit NEW actual-source-point constructor; legacy numeric constructor retains its fixture domain.
+    public static NewOrdinaryNpcRuntime CreateProjected(uint sourceId,int template,object regionOwner,
+        New_MobileSourcePointProjection projection,MetricPoint actualTemplateMetric,sbyte direction,NewMobileRuntimeRegistry playerRegistry)
+    {
+        ArgumentNullException.ThrowIfNull(projection);ArgumentNullException.ThrowIfNull(playerRegistry);
+        playerRegistry.ValidateOrdinarySourceWorld(projection.World);
+        var point=projection.Classify(projection.World.Navigation,actualTemplateMetric)
+            ??throw new NotSupportedException("ordinary_template_source_point_outside_supported_wor");
+        return new(sourceId,template,regionOwner,point.ClassifiedNativeX,point.ClassifiedNativeY,direction,100,100,playerRegistry,null,null,null,point);
+    }
     public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null,int? stopAfterSteps=null)
+        :this(sourceId,template,regionOwner,nativeX,nativeY,direction,hp,maxHp,playerRegistry,walkNavigation,walkOrigin,stopAfterSteps,null) {}
+    private NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp,int maxHp,NewMobileRuntimeRegistry? playerRegistry,MetricNavigation? walkNavigation,MetricPoint? walkOrigin,int? stopAfterSteps, New_MobileSourcePointSample? sourcePoint)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
-        this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
+        projectedSource=sourcePoint;this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
         if(walkDemo!=(walkOrigin is not null))throw new ArgumentException("Both actual navigation and metric origin are required.");
         if(stopAfterSteps is not null && (stopAfterSteps!=2 || !walkDemo))throw new ArgumentException("Controlled stop requires the walk demo and exactly two steps.");
         this.stopAfterSteps=stopAfterSteps;
@@ -50,7 +66,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
         try
         {
             root.Recovered_StoreIdentityAt4d4878(sourceId);root.Recovered_SetupIndexAt5ae3ee(1);
-            root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction);
+            root.NewInitializeUnpublishedOrdinary(template,hp,maxHp,cx,cy,(nativeX-originX-cx*32)*1024,(nativeY-originY-cy*32)*1024,direction,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0);
             slots[1]=root;fifo=root.NewMobileQueueIdentity;
             // This actual owned overlay models only this stationary member. Unknown
             // terrain never becomes passable; no navigation or native occupancy claim.
@@ -60,7 +76,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             // this historical seed is never used as current metric occupancy.
             var empty=Enumerable.Repeat<byte?>(0,512).ToArray();
             string identity=$"{Policy}/{sourceId}/{id}";
-            var world=new WalkWorldSnapshot(identity+"/region",0,100,0,1,originX,originY,new uint?[512],new int?[512],occupancy,empty,empty,Policy+": actual managed stationary overlay, unknown terrain/trigger plane");
+            var world=new WalkWorldSnapshot(identity+"/region",0,sourcePoint?.Projection.World.WorldIndex??100,sourcePoint?.Location.RegionArrayIndex??0,sourcePoint?.Projection.World.Regions.Count??1,originX,originY,new uint?[512],new int?[512],occupancy,empty,empty,Policy+": actual managed stationary overlay, unknown terrain/trigger plane");
             var seed=new WalkRootSeed{Identity=identity,Basis=Policy,RootPoolIndex0C=K(1),PoolCount=K(slots.Length),
                 PoolSlotRootIdentity=K(ReferenceEquals(slots[1],root)?identity:throw new InvalidOperationException()),
                 ContextOwnerRootIdentity=K(ReferenceEquals(root.CurrentOwnerAt118,root)?identity:throw new InvalidOperationException()),
@@ -79,13 +95,31 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
         }
         catch {slots[1]=null;if(claimed is not null)claimed.DisposeHeldRoot();else root.Dispose();throw;}
     }
+    private void ValidateProjectedSource()
+    {
+        if(projectedSource is not{} point)return;
+        var current=point.Projection.Classify(point.Projection.World.Navigation,point.Metric);
+        if(current is null||current.ClassifiedNativeX!=point.ClassifiedNativeX||current.ClassifiedNativeY!=point.ClassifiedNativeY||
+            !ReferenceEquals(current.Location.Region,point.Location.Region))throw new InvalidOperationException("ordinary_projected_source_owner_changed");
+    }
+    public New_MobileSourcePointSample? InspectProjectedSource()
+    {lock(gate){RequireLive();ValidateProjectedSource();return projectedSource;}}
+    public OrdinaryProjectedInspection InspectProjectedState()
+    {
+        lock(gate)
+        {
+            RequireLive();ValidateProjectedSource();var point=projectedSource??throw new NotSupportedException("legacy_ordinary_numeric_fixture_domain");
+            var current=authority.Snapshot();
+            return new(point,current.Root.Location.Value,current.Root.Context.Value,current.World,ReadSamplingState().Sample,root);
+        }
+    }
     public OrdinaryNpcHealth CaptureHealth()
     {lock(gate){RequireLive();var s=authority.Snapshot().Root;var a=s.Attributes;return new(a[2],a[1],a[15],a[14],(s.Flags138.Value&2)!=0);}}
     public SourceSubjectState ReadSamplingState()
     {
         lock(gate)
         {
-            RequireLive();var s=authority.Snapshot().Root;
+            RequireLive();ValidateProjectedSource();var s=authority.Snapshot().Root;
             int hp=s.Attributes[2],max=s.Attributes[1];
             int x,y;byte direction;
             if(walkDemo)

@@ -197,18 +197,18 @@ public sealed partial class BusinessServer
                 var entries=new List<MobileOrdinaryMapEntry>();
                 try
                 {
-                    entries.Add(MobileOrdinaryMapEntry.Create(template,InstGuid.Create(1,25,1),_time,projection.NativeX,projection.NativeY,projection.NativeDirection64,_mobilePortalRegistries[25]));
+                    entries.Add(MobileBoundedPortalLifetimeEnabled?MobileOrdinaryMapEntry.CreateProjected(template,InstGuid.Create(1,25,1),_time,projection.NativeDirection64,_mobilePortalRegistries[25],_mobileTypedMembers[25].World):MobileOrdinaryMapEntry.Create(template,InstGuid.Create(1,25,1),_time,projection.NativeX,projection.NativeY,projection.NativeDirection64,_mobilePortalRegistries[25]));
                     var second=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.SecondTemplateFile),25,24848);
                     var secondPoint=new MetricPoint(second.X,second.Z);
                     if(!_mobilePortalNavigations![25].Contains(secondPoint))throw new InvalidDataException("ordinary_second_spawn_navigation");
                     var secondMirror=MobileMetricStorePolicy.Mirror(secondPoint,MobileMapDefinition.Resolve(25,true));
-                    entries.Add(MobileOrdinaryMapEntry.Create(second,InstGuid.Create(1,25,1),_time,checked((int)secondMirror.ScriptX),checked((int)secondMirror.ScriptY),32,_mobilePortalRegistries[25]));
+                    entries.Add(MobileBoundedPortalLifetimeEnabled?MobileOrdinaryMapEntry.CreateProjected(second,InstGuid.Create(1,25,1),_time,32,_mobilePortalRegistries[25],_mobileTypedMembers[25].World):MobileOrdinaryMapEntry.Create(second,InstGuid.Create(1,25,1),_time,checked((int)secondMirror.ScriptX),checked((int)secondMirror.ScriptY),32,_mobilePortalRegistries[25]));
                     var west=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.Map8TemplateFile),8);
                     var point=new MetricPoint(west.X,west.Z);
                     if(!_mobilePortalNavigations![8].Contains(point))throw new InvalidDataException("ordinary_map8_spawn_navigation");
                     // NEW business bridge for the bounded backing root, not an original GS105 NPC identity.
                     var mirror=MobileMetricStorePolicy.Mirror(point,MobileMapDefinition.Resolve(8,true));
-                    entries.Add(MobileOrdinaryMapEntry.Create(west,InstGuid.Create(1,8,1),_time,checked((int)mirror.ScriptX),checked((int)mirror.ScriptY),32,_mobilePortalRegistries[8]));
+                    entries.Add(MobileBoundedPortalLifetimeEnabled?MobileOrdinaryMapEntry.CreateProjected(west,InstGuid.Create(1,8,1),_time,32,_mobilePortalRegistries[8],_mobileTypedMembers[8].World):MobileOrdinaryMapEntry.Create(west,InstGuid.Create(1,8,1),_time,checked((int)mirror.ScriptX),checked((int)mirror.ScriptY),32,_mobilePortalRegistries[8]));
                     _mobileOrdinaryMaps=new(entries);
                 }
                 catch {foreach(var entry in entries)entry.Dispose();throw;}

@@ -1,4 +1,5 @@
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.MobileWorldRegions;
 using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Server.GS.WalkStep;
 
@@ -41,6 +42,14 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
             nativeX, nativeY, nativeDirection, playerRegistry);
         try { return new(creature, instance, owner, playerRegistry); }
         catch { creature.Dispose(); throw; }
+    }
+
+    internal static MobileOrdinaryMapEntry CreateProjected(New_CanonicalCreatureState.Template template,
+        InstGuid instance,TimeProvider time,byte direction,NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
+    {
+        var owner=new object();
+        var creature=New_CanonicalCreatureState.CreateProjected(template,instance,owner,time,direction,registry,world);
+        try{return new(creature,instance,owner,registry);}catch{creature.Dispose();throw;}
     }
 
     internal void BindMapSampler(StableCurrentRegionSampler sampler)
