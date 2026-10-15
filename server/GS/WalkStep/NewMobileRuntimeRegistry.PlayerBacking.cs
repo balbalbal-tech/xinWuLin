@@ -39,6 +39,7 @@ public sealed partial class NewMobileRuntimeRegistry
             Address=slot.Address;dataLease=slot.Claim(this);data=slot.Children!;bytes=dataLease.Bytes(this);known=dataLease.Known(this);
             try
             {
+            ConstructScriptMenuStorage();
             ConstructCompanionStorage();
             ConstructTeamStorage();
             ConstructEventSwitchStorage();
@@ -109,7 +110,7 @@ public sealed partial class NewMobileRuntimeRegistry
             if(TryReadTaskStorage(offset,width,out ulong taskValue))return taskValue;
             ulong value=0;
             for(int i=0;i<width;i++)
-            {if(!known![offset+i])throw new InvalidOperationException("NEW Player source byte is unknown.");value|=(ulong)(TryReadQueueLinkByte(offset+i,out byte liveLink)?liveLink:bytes![offset+i])<<(8*i);}
+            {if(!known![offset+i])throw new InvalidOperationException("NEW Player source byte is unknown.");value|=(ulong)(TryReadScriptMenuByte(offset+i,out byte scriptByte)?scriptByte:TryReadQueueLinkByte(offset+i,out byte liveLink)?liveLink:bytes![offset+i])<<(8*i);}
             return value;
         }
         internal ulong ReadAbsolute(ulong address,int width)

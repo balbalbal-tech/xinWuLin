@@ -1,0 +1,1074 @@
+[
+  {
+    "start": "0x4d9010",
+    "endExclusive": "0x4da29c",
+    "bytes": 4748,
+    "instructions": 1065,
+    "sha256": "45674c2ef751810efd6b120f822b7c082377d4d183e447fd5741fb8102f9fc5c",
+    "calls": [
+      {
+        "address": "4d9026",
+        "instruction": "call   4f3376 <_ZN19KPlayerRestrictions27_ProcessUseItemRestrictionsEi@@Base+0x56a>"
+      },
+      {
+        "address": "4d9048",
+        "instruction": "call   4f3ebe <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xb18>"
+      },
+      {
+        "address": "4d905a",
+        "instruction": "call   63016c <_ZN11KResListSvrD1Ev@@Base+0x5fbc>"
+      },
+      {
+        "address": "4d906c",
+        "instruction": "call   828760 <_ZN8KPiPCoreD1Ev@@Base+0x1a94a>"
+      },
+      {
+        "address": "4d9086",
+        "instruction": "call   add244 <_ZN7KObjSetI13KWeaponEffectED1Ev@@Base+0x1c>"
+      },
+      {
+        "address": "4d9098",
+        "instruction": "call   4f4032 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xc8c>"
+      },
+      {
+        "address": "4d90aa",
+        "instruction": "call   44af68 <_ZNSsC1Ev@plt>"
+      },
+      {
+        "address": "4d90bc",
+        "instruction": "call   4f2ce2 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9e60>"
+      },
+      {
+        "address": "4d90ce",
+        "instruction": "call   761718 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x31b44>"
+      },
+      {
+        "address": "4d90e0",
+        "instruction": "call   4f3438 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x92>"
+      },
+      {
+        "address": "4d90f2",
+        "instruction": "call   54180c <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xff3e>"
+      },
+      {
+        "address": "4d9104",
+        "instruction": "call   80133c <_ZN8KTrigger14CommandTriggerEP11KCoreObjectji@@Base+0x5f6a>"
+      },
+      {
+        "address": "4d9116",
+        "instruction": "call   868254 <_ZN12CTongProcess18c2sTotemBtnClickedEiPhi@@Base+0x2f01a>"
+      },
+      {
+        "address": "4d9128",
+        "instruction": "call   5100ac <_ZN15KPlayerEventManD1Ev@@Base+0x56>"
+      },
+      {
+        "address": "4d913a",
+        "instruction": "call   a6396c <_ZN16KPlayerTitleData9CreateInsEv@@Base+0xc2b6>"
+      },
+      {
+        "address": "4d914c",
+        "instruction": "call   52f1e4 <_ZN15KPlayerEventManD1Ev@@Base+0x1f18e>"
+      },
+      {
+        "address": "4d915e",
+        "instruction": "call   db8ddc <_ZN20KGlobalValuesGsCacheD1Ev@@Base+0x603c>"
+      },
+      {
+        "address": "4d9170",
+        "instruction": "call   4ffd78 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xc9d2>"
+      },
+      {
+        "address": "4d9182",
+        "instruction": "call   4f247e <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x95fc>"
+      },
+      {
+        "address": "4d9194",
+        "instruction": "call   4f24a4 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9622>"
+      },
+      {
+        "address": "4d91a6",
+        "instruction": "call   4b9cfa <Decrypt@@Base+0xc52b>"
+      },
+      {
+        "address": "4d91b8",
+        "instruction": "call   4f3598 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x1f2>"
+      },
+      {
+        "address": "4d91ca",
+        "instruction": "call   517060 <_ZN15KPlayerEventManD1Ev@@Base+0x700a>"
+      },
+      {
+        "address": "4d91dc",
+        "instruction": "call   4b9cfa <Decrypt@@Base+0xc52b>"
+      },
+      {
+        "address": "4d91ee",
+        "instruction": "call   4f283c <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x99ba>"
+      },
+      {
+        "address": "4d9200",
+        "instruction": "call   aaa044 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x151d6>"
+      },
+      {
+        "address": "4d9212",
+        "instruction": "call   4f41c0 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xe1a>"
+      },
+      {
+        "address": "4d9224",
+        "instruction": "call   7e6104 <_Z25g_MissionTimerCallBackFunPvPc@@Base+0x6e76>"
+      },
+      {
+        "address": "4d9236",
+        "instruction": "call   51eba8 <_ZN15KPlayerEventManD1Ev@@Base+0xeb52>"
+      },
+      {
+        "address": "4d9248",
+        "instruction": "call   a8d350 <_ZN22KMasterPrenticeProcess18_dragon_boat_pointERi@@Base+0x9306>"
+      },
+      {
+        "address": "4d925a",
+        "instruction": "call   4e8970 <_ZN12KNpcTemplateD1Ev@@Base+0x101c6>"
+      },
+      {
+        "address": "4d926c",
+        "instruction": "call   4f4248 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xea2>"
+      },
+      {
+        "address": "4d927e",
+        "instruction": "call   4f2db6 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9f34>"
+      },
+      {
+        "address": "4d9290",
+        "instruction": "call   4f42e0 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xf3a>"
+      },
+      {
+        "address": "4d92a2",
+        "instruction": "call   4f2a98 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9c16>"
+      },
+      {
+        "address": "4d92b4",
+        "instruction": "call   a2491c <_ZN9KChatCtrlD1Ev@@Base+0x3e140>"
+      },
+      {
+        "address": "4d92c6",
+        "instruction": "call   a3cfa4 <_ZN15KBattleRankViewD1Ev@@Base+0x9348>"
+      },
+      {
+        "address": "4d92d8",
+        "instruction": "call   4f367a <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x2d4>"
+      },
+      {
+        "address": "4d92ea",
+        "instruction": "call   a83328 <_ZNSt6vectorISsSaISsEED1Ev@@Base+0x2fe8>"
+      },
+      {
+        "address": "4d92fc",
+        "instruction": "call   4f2e1e <_ZN19KPlayerRestrictions27_ProcessUseItemRestrictionsEi@@Base+0x12>"
+      },
+      {
+        "address": "4d930e",
+        "instruction": "call   92dba8 <_ZN16KAntiBotSignMadeD1Ev@@Base+0x78>"
+      },
+      {
+        "address": "4d9320",
+        "instruction": "call   4f2b8a <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9d08>"
+      },
+      {
+        "address": "4d9332",
+        "instruction": "call   93c30c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0xe021>"
+      },
+      {
+        "address": "4d9344",
+        "instruction": "call   982888 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5459d>"
+      },
+      {
+        "address": "4d9356",
+        "instruction": "call   ab66de <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x21870>"
+      },
+      {
+        "address": "4d9368",
+        "instruction": "call   79d8e4 <_ZN13KItemTemplateD1Ev@@Base+0x138fa>"
+      },
+      {
+        "address": "4d937a",
+        "instruction": "call   bcd1fc <_ZN19KPlayerRegularClearD1Ev@@Base+0x14a84>"
+      },
+      {
+        "address": "4d938c",
+        "instruction": "call   4f44a4 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x10fe>"
+      },
+      {
+        "address": "4d93a6",
+        "instruction": "call   b8b8ac <_ZN7KPetCfgD1Ev@@Base+0x975c>"
+      },
+      {
+        "address": "4d93c0",
+        "instruction": "call   b9789c <_ZN7KPetCfgD1Ev@@Base+0x1574c>"
+      },
+      {
+        "address": "4d93d2",
+        "instruction": "call   c71398 <_ZN10KEquipFeedD1Ev@@Base+0x1fad2>"
+      },
+      {
+        "address": "4d93e4",
+        "instruction": "call   c8784e <_ZN18KEquipEvolutionCfgD1Ev@@Base+0x854c>"
+      },
+      {
+        "address": "4d93f6",
+        "instruction": "call   cb4d98 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x14eaa>"
+      },
+      {
+        "address": "4d9408",
+        "instruction": "call   d037da <_ZN13KSystemNoticeD1Ev@@Base+0x768>"
+      },
+      {
+        "address": "4d941a",
+        "instruction": "call   d0bef8 <_ZN13KSystemNoticeD1Ev@@Base+0x8e86>"
+      },
+      {
+        "address": "4d942c",
+        "instruction": "call   d13b5a <_ZN14KVipCardConfigD1Ev@@Base+0x4e4>"
+      },
+      {
+        "address": "4d943e",
+        "instruction": "call   d1b3d4 <_ZN15KLuckyBoxConfigD1Ev@@Base+0x3d6>"
+      },
+      {
+        "address": "4d9450",
+        "instruction": "call   d2258a <_ZN13KJbzBoxConfigD1Ev@@Base+0x3e4>"
+      },
+      {
+        "address": "4d9462",
+        "instruction": "call   d303e6 <_ZN19KEquipRecycleConfigD1Ev@@Base+0x165a>"
+      },
+      {
+        "address": "4d9474",
+        "instruction": "call   4f452c <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x1186>"
+      },
+      {
+        "address": "4d9486",
+        "instruction": "call   d9eeb4 <_ZN4KMisD1Ev@@Base+0x266e2>"
+      },
+      {
+        "address": "4d9584",
+        "instruction": "call   76193c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x31d68>"
+      },
+      {
+        "address": "4d95ac",
+        "instruction": "call   80139c <_ZN8KTrigger14CommandTriggerEP11KCoreObjectji@@Base+0x5fca>"
+      },
+      {
+        "address": "4d95c6",
+        "instruction": "call   9c1fac <_ZN11KAffairDataD1Ev@@Base+0x786e>"
+      },
+      {
+        "address": "4d95e6",
+        "instruction": "call   4f2ddc <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9f5a>"
+      },
+      {
+        "address": "4d95f2",
+        "instruction": "call   4e478a <_ZN12KNpcTemplateD1Ev@@Base+0xbfe0>"
+      },
+      {
+        "address": "4d9620",
+        "instruction": "call   8e32c6 <_ZN12KSG_ExtPointD1Ev@@Base+0x751a>"
+      },
+      {
+        "address": "4d9632",
+        "instruction": "call   8f26dc <_ZN18KAntiBotSignConfigD1Ev@@Base+0x2e36>"
+      },
+      {
+        "address": "4d9644",
+        "instruction": "call   92dc10 <_ZN16KAntiBotSignMadeD1Ev@@Base+0xe0>"
+      },
+      {
+        "address": "4d9741",
+        "instruction": "call   763d96 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x341c2>"
+      },
+      {
+        "address": "4d9753",
+        "instruction": "call   4f45b4 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x120e>"
+      },
+      {
+        "address": "4d9808",
+        "instruction": "call   761c66 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x32092>"
+      },
+      {
+        "address": "4d9824",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4d9836",
+        "instruction": "call   53a1a0 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x88d2>"
+      },
+      {
+        "address": "4d9848",
+        "instruction": "call   4f27b6 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9934>"
+      },
+      {
+        "address": "4d9862",
+        "instruction": "call   4f2798 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9916>"
+      },
+      {
+        "address": "4d989b",
+        "instruction": "call   4f29fc <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9b7a>"
+      },
+      {
+        "address": "4d98ad",
+        "instruction": "call   801762 <_ZN8KTrigger14CommandTriggerEP11KCoreObjectji@@Base+0x6390>"
+      },
+      {
+        "address": "4d997c",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4d99db",
+        "instruction": "call   510db4 <_ZN15KPlayerEventManD1Ev@@Base+0xd5e>"
+      },
+      {
+        "address": "4d99f2",
+        "instruction": "call   5175f8 <_ZN15KPlayerEventManD1Ev@@Base+0x75a2>"
+      },
+      {
+        "address": "4d9a04",
+        "instruction": "call   4ffdd0 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xca2a>"
+      },
+      {
+        "address": "4d9a2b",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4d9a37",
+        "instruction": "call   4e2856 <_ZN12KNpcTemplateD1Ev@@Base+0xa0ac>"
+      },
+      {
+        "address": "4d9b26",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4d9b4b",
+        "instruction": "call   828876 <_ZN8KPiPCoreD1Ev@@Base+0x1aa60>"
+      },
+      {
+        "address": "4d9b65",
+        "instruction": "call   a6ff56 <_ZN16KPlayerTitleData9CreateInsEv@@Base+0x188a0>"
+      },
+      {
+        "address": "4d9b7e",
+        "instruction": "call   44b848 <_ZNSsaSEPKc@plt>"
+      },
+      {
+        "address": "4d9be9",
+        "instruction": "call   4f45ce <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x1228>"
+      },
+      {
+        "address": "4d9c21",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4d9c6c",
+        "instruction": "call   d9ef10 <_ZN4KMisD1Ev@@Base+0x2673e>"
+      },
+      {
+        "address": "4d9c8b",
+        "instruction": "call   4f4546 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x11a0>"
+      },
+      {
+        "address": "4d9caa",
+        "instruction": "call   d303fc <_ZN19KEquipRecycleConfigD1Ev@@Base+0x1670>"
+      },
+      {
+        "address": "4d9cc9",
+        "instruction": "call   d225c2 <_ZN13KJbzBoxConfigD1Ev@@Base+0x41c>"
+      },
+      {
+        "address": "4d9ce8",
+        "instruction": "call   d1b40c <_ZN15KLuckyBoxConfigD1Ev@@Base+0x40e>"
+      },
+      {
+        "address": "4d9d07",
+        "instruction": "call   d13b70 <_ZN14KVipCardConfigD1Ev@@Base+0x4fa>"
+      },
+      {
+        "address": "4d9d26",
+        "instruction": "call   d0382c <_ZN13KSystemNoticeD1Ev@@Base+0x7ba>"
+      },
+      {
+        "address": "4d9d45",
+        "instruction": "call   cb4e18 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x14f2a>"
+      },
+      {
+        "address": "4d9d64",
+        "instruction": "call   c87868 <_ZN18KEquipEvolutionCfgD1Ev@@Base+0x8566>"
+      },
+      {
+        "address": "4d9d83",
+        "instruction": "call   c713c2 <_ZN10KEquipFeedD1Ev@@Base+0x1fafc>"
+      },
+      {
+        "address": "4d9da2",
+        "instruction": "call   b978c6 <_ZN7KPetCfgD1Ev@@Base+0x15776>"
+      },
+      {
+        "address": "4d9dc1",
+        "instruction": "call   b8b8d8 <_ZN7KPetCfgD1Ev@@Base+0x9788>"
+      },
+      {
+        "address": "4d9de0",
+        "instruction": "call   4f44be <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x1118>"
+      },
+      {
+        "address": "4d9dff",
+        "instruction": "call   79d8fe <_ZN13KItemTemplateD1Ev@@Base+0x13914>"
+      },
+      {
+        "address": "4d9e1e",
+        "instruction": "call   ab67d0 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x21962>"
+      },
+      {
+        "address": "4d9e3d",
+        "instruction": "call   4f2c18 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9d96>"
+      },
+      {
+        "address": "4d9e5c",
+        "instruction": "call   93c32e <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0xe043>"
+      },
+      {
+        "address": "4d9e7b",
+        "instruction": "call   4f2ba6 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9d24>"
+      },
+      {
+        "address": "4d9e98",
+        "instruction": "call   92dbf6 <_ZN16KAntiBotSignMadeD1Ev@@Base+0xc6>"
+      },
+      {
+        "address": "4d9eb7",
+        "instruction": "call   4f2e88 <_ZN19KPlayerRestrictions27_ProcessUseItemRestrictionsEi@@Base+0x7c>"
+      },
+      {
+        "address": "4d9ed6",
+        "instruction": "call   4f36c0 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x31a>"
+      },
+      {
+        "address": "4d9ef5",
+        "instruction": "call   a3cfe4 <_ZN15KBattleRankViewD1Ev@@Base+0x9388>"
+      },
+      {
+        "address": "4d9f14",
+        "instruction": "call   4f2b36 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9cb4>"
+      },
+      {
+        "address": "4d9f33",
+        "instruction": "call   4f2ab4 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9c32>"
+      },
+      {
+        "address": "4d9f50",
+        "instruction": "call   4f3660 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x2ba>"
+      },
+      {
+        "address": "4d9f6f",
+        "instruction": "call   4f3646 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x2a0>"
+      },
+      {
+        "address": "4d9f8e",
+        "instruction": "call   4f362c <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x286>"
+      },
+      {
+        "address": "4d9fad",
+        "instruction": "call   4f2e02 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9f80>"
+      },
+      {
+        "address": "4d9fcc",
+        "instruction": "call   4f41da <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xe34>"
+      },
+      {
+        "address": "4d9feb",
+        "instruction": "call   aaa04e <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x151e0>"
+      },
+      {
+        "address": "4da00a",
+        "instruction": "call   4f28d8 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9a56>"
+      },
+      {
+        "address": "4da029",
+        "instruction": "call   4be8c0 <_ZNSt6vectorIiSaIiEED1Ev@@Base+0x3454>"
+      },
+      {
+        "address": "4da048",
+        "instruction": "call   4f35c4 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x21e>"
+      },
+      {
+        "address": "4da065",
+        "instruction": "call   4be8c0 <_ZNSt6vectorIiSaIiEED1Ev@@Base+0x3454>"
+      },
+      {
+        "address": "4da082",
+        "instruction": "call   4f3530 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x18a>"
+      },
+      {
+        "address": "4da0a1",
+        "instruction": "call   4f3512 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x16c>"
+      },
+      {
+        "address": "4da0c0",
+        "instruction": "call   db8e4c <_ZN20KGlobalValuesGsCacheD1Ev@@Base+0x60ac>"
+      },
+      {
+        "address": "4da0df",
+        "instruction": "call   52f382 <_ZN15KPlayerEventManD1Ev@@Base+0x1f32c>"
+      },
+      {
+        "address": "4da0fe",
+        "instruction": "call   a639a2 <_ZN16KPlayerTitleData9CreateInsEv@@Base+0xc2ec>"
+      },
+      {
+        "address": "4da11d",
+        "instruction": "call   5100de <_ZN15KPlayerEventManD1Ev@@Base+0x88>"
+      },
+      {
+        "address": "4da13c",
+        "instruction": "call   86827e <_ZN12CTongProcess18c2sTotemBtnClickedEiPhi@@Base+0x2f044>"
+      },
+      {
+        "address": "4da15b",
+        "instruction": "call   4f34d2 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x12c>"
+      },
+      {
+        "address": "4da17a",
+        "instruction": "call   4f3474 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xce>"
+      },
+      {
+        "address": "4da199",
+        "instruction": "call   4f3456 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xb0>"
+      },
+      {
+        "address": "4da1b8",
+        "instruction": "call   76185c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x31c88>"
+      },
+      {
+        "address": "4da1d7",
+        "instruction": "call   44c1a8 <_ZNSsD1Ev@plt>"
+      },
+      {
+        "address": "4da1f6",
+        "instruction": "call   4f404c <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xca6>"
+      },
+      {
+        "address": "4da215",
+        "instruction": "call   add278 <_ZN7KObjSetI13KWeaponEffectED1Ev@@Base+0x50>"
+      },
+      {
+        "address": "4da234",
+        "instruction": "call   82880a <_ZN8KPiPCoreD1Ev@@Base+0x1a9f4>"
+      },
+      {
+        "address": "4da253",
+        "instruction": "call   4f33c0 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x1a>"
+      },
+      {
+        "address": "4da270",
+        "instruction": "call   4f33a6 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base>"
+      },
+      {
+        "address": "4da289",
+        "instruction": "call   4bbf96 <_ZNSt6vectorIiSaIiEED1Ev@@Base+0xb2a>"
+      },
+      {
+        "address": "4da297",
+        "instruction": "call   44b828 <_Unwind_Resume@plt>"
+      }
+    ]
+  },
+  {
+    "start": "0x4dacd6",
+    "endExclusive": "0x4db5dd",
+    "bytes": 2311,
+    "instructions": 466,
+    "sha256": "1c220a8a2d57e9a6743e446e8fe4af2dfe8395b0b90636f3a341416911c5f593",
+    "calls": [
+      {
+        "address": "4dacfa",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4dad14",
+        "instruction": "call   53a248 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x897a>"
+      },
+      {
+        "address": "4dae3b",
+        "instruction": "call   541960 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x10092>"
+      },
+      {
+        "address": "4dae55",
+        "instruction": "call   510110 <_ZN15KPlayerEventManD1Ev@@Base+0xba>"
+      },
+      {
+        "address": "4dae6f",
+        "instruction": "call   4f2956 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9ad4>"
+      },
+      {
+        "address": "4dae89",
+        "instruction": "call   a3d13c <_ZN15KBattleRankViewD1Ev@@Base+0x94e0>"
+      },
+      {
+        "address": "4dae9b",
+        "instruction": "call   a25f2c <_ZN9KChatCtrlD1Ev@@Base+0x3f750>"
+      },
+      {
+        "address": "4daf12",
+        "instruction": "call   a836a0 <_ZNSt6vectorISsSaISsEED1Ev@@Base+0x3360>"
+      },
+      {
+        "address": "4daf3c",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4daf56",
+        "instruction": "call   4e89f0 <_ZN12KNpcTemplateD1Ev@@Base+0x10246>"
+      },
+      {
+        "address": "4daf70",
+        "instruction": "call   93c338 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0xe04d>"
+      },
+      {
+        "address": "4daf8a",
+        "instruction": "call   51ebd0 <_ZN15KPlayerEventManD1Ev@@Base+0xeb7a>"
+      },
+      {
+        "address": "4dafa4",
+        "instruction": "call   52f3a2 <_ZN15KPlayerEventManD1Ev@@Base+0x1f34c>"
+      },
+      {
+        "address": "4dafbe",
+        "instruction": "call   db8ebc <_ZN20KGlobalValuesGsCacheD1Ev@@Base+0x611c>"
+      },
+      {
+        "address": "4dafd8",
+        "instruction": "call   517080 <_ZN15KPlayerEventManD1Ev@@Base+0x702a>"
+      },
+      {
+        "address": "4daff2",
+        "instruction": "call   4ffda2 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xc9fc>"
+      },
+      {
+        "address": "4db00c",
+        "instruction": "call   86829c <_ZN12CTongProcess18c2sTotemBtnClickedEiPhi@@Base+0x2f062>"
+      },
+      {
+        "address": "4db049",
+        "instruction": "call   4f2fdc <_ZN19KPlayerRestrictions27_ProcessUseItemRestrictionsEi@@Base+0x1d0>"
+      },
+      {
+        "address": "4db065",
+        "instruction": "call   4f2ddc <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9f5a>"
+      },
+      {
+        "address": "4db077",
+        "instruction": "call   4f46f8 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x1352>"
+      },
+      {
+        "address": "4db091",
+        "instruction": "call   8e322c <_ZN12KSG_ExtPointD1Ev@@Base+0x7480>"
+      },
+      {
+        "address": "4db0ab",
+        "instruction": "call   8f241c <_ZN18KAntiBotSignConfigD1Ev@@Base+0x2b76>"
+      },
+      {
+        "address": "4db0bd",
+        "instruction": "call   92dc10 <_ZN16KAntiBotSignMadeD1Ev@@Base+0xe0>"
+      },
+      {
+        "address": "4db0cf",
+        "instruction": "call   982ad6 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x547eb>"
+      },
+      {
+        "address": "4db1cc",
+        "instruction": "call   4f3a26 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x680>"
+      },
+      {
+        "address": "4db1fa",
+        "instruction": "call   4f4712 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x136c>"
+      },
+      {
+        "address": "4db273",
+        "instruction": "call   aaa058 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x151ea>"
+      },
+      {
+        "address": "4db28f",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4db2ef",
+        "instruction": "call   828876 <_ZN8KPiPCoreD1Ev@@Base+0x1aa60>"
+      },
+      {
+        "address": "4db301",
+        "instruction": "call   a6ff2c <_ZN16KPlayerTitleData9CreateInsEv@@Base+0x18876>"
+      },
+      {
+        "address": "4db31d",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4db339",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4db355",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4db3ad",
+        "instruction": "call   4f4736 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x1390>"
+      },
+      {
+        "address": "4db3c7",
+        "instruction": "call   a8dc0c <_ZN22KMasterPrenticeProcess18_dragon_boat_pointERi@@Base+0x9bc2>"
+      },
+      {
+        "address": "4db3e1",
+        "instruction": "call   623f8c <_ZN16KCharacterConfigD1Ev@@Base+0x6742>"
+      },
+      {
+        "address": "4db3fb",
+        "instruction": "call   ab689a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x21a2c>"
+      },
+      {
+        "address": "4db40d",
+        "instruction": "call   4f475a <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x13b4>"
+      },
+      {
+        "address": "4db443",
+        "instruction": "call   4e9562 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x6e0>"
+      },
+      {
+        "address": "4db45d",
+        "instruction": "call   bcd252 <_ZN19KPlayerRegularClearD1Ev@@Base+0x14ada>"
+      },
+      {
+        "address": "4db46f",
+        "instruction": "call   b8b8e2 <_ZN7KPetCfgD1Ev@@Base+0x9792>"
+      },
+      {
+        "address": "4db481",
+        "instruction": "call   b97988 <_ZN7KPetCfgD1Ev@@Base+0x15838>"
+      },
+      {
+        "address": "4db4a1",
+        "instruction": "call   c8781c <_ZN18KEquipEvolutionCfgD1Ev@@Base+0x851a>"
+      },
+      {
+        "address": "4db4d8",
+        "instruction": "call   d0387e <_ZN13KSystemNoticeD1Ev@@Base+0x80c>"
+      },
+      {
+        "address": "4db505",
+        "instruction": "call   d0bf72 <_ZN13KSystemNoticeD1Ev@@Base+0x8f00>"
+      },
+      {
+        "address": "4db51f",
+        "instruction": "call   d13b7a <_ZN14KVipCardConfigD1Ev@@Base+0x504>"
+      },
+      {
+        "address": "4db539",
+        "instruction": "call   d1b434 <_ZN15KLuckyBoxConfigD1Ev@@Base+0x436>"
+      },
+      {
+        "address": "4db553",
+        "instruction": "call   d225ea <_ZN13KJbzBoxConfigD1Ev@@Base+0x444>"
+      },
+      {
+        "address": "4db56d",
+        "instruction": "call   cb4e72 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x14f84>"
+      },
+      {
+        "address": "4db587",
+        "instruction": "call   d30406 <_ZN19KEquipRecycleConfigD1Ev@@Base+0x167a>"
+      },
+      {
+        "address": "4db58c",
+        "instruction": "call   d6d65a <_ZN12KEventCenterD1Ev@@Base+0xf2>"
+      },
+      {
+        "address": "4db59b",
+        "instruction": "call   d6e97a <_ZN12KEventCenterD1Ev@@Base+0x1412>"
+      },
+      {
+        "address": "4db5b7",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "4db5d1",
+        "instruction": "call   d9ef2a <_ZN4KMisD1Ev@@Base+0x26758>"
+      }
+    ]
+  },
+  {
+    "start": "0x4f2b54",
+    "endExclusive": "0x4f2b78",
+    "bytes": 36,
+    "instructions": 11,
+    "sha256": "0cc87f1882ad24a5e4f94834db43b3645387fb883853a30bd04db4a64939249b",
+    "calls": [
+      {
+        "address": "4f2b71",
+        "instruction": "call   44b268 <memset@plt>"
+      }
+    ]
+  },
+  {
+    "start": "0x4f4378",
+    "endExclusive": "0x4f43ca",
+    "bytes": 82,
+    "instructions": 25,
+    "sha256": "c2254003490c46a901ac61bcf76197260c8bb4100def7e42cf70d40bafe7efb2",
+    "calls": [
+      {
+        "address": "4f4398",
+        "instruction": "call   4f2b54 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9cd2>"
+      }
+    ]
+  },
+  {
+    "start": "0x4f367a",
+    "endExclusive": "0x4f36a6",
+    "bytes": 44,
+    "instructions": 13,
+    "sha256": "3edc993a0a9bdbb5e98bb4fc39d8f4cd0fb28575ec86f3c0daebe1f580235e44",
+    "calls": [
+      {
+        "address": "4f368d",
+        "instruction": "call   4f2b54 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x9cd2>"
+      },
+      {
+        "address": "4f369f",
+        "instruction": "call   4f4378 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xfd2>"
+      }
+    ]
+  },
+  {
+    "start": "0xa6ff2c",
+    "endExclusive": "0xa6ff56",
+    "bytes": 42,
+    "instructions": 12,
+    "sha256": "a9443173f482cd5f16821fafdba752c13e6c828d71958e064108a4f2ec036cfc",
+    "calls": [
+      {
+        "address": "a6ff4f",
+        "instruction": "call   44b268 <memset@plt>"
+      }
+    ]
+  },
+  {
+    "start": "0xa6ff56",
+    "endExclusive": "0xa6ff73",
+    "bytes": 29,
+    "instructions": 9,
+    "sha256": "405fb26377e7b8f918aeabf6e07f5b1b3c5492af78a110eb2cf5bb64793385e0",
+    "calls": []
+  },
+  {
+    "start": "0xa762f8",
+    "endExclusive": "0xa76306",
+    "bytes": 14,
+    "instructions": 6,
+    "sha256": "fd4d82f0ac533aee9dec0b5a439a9a7bc5b56bef555b90813732cdf53a90cdb6",
+    "calls": []
+  },
+  {
+    "start": "0xa76306",
+    "endExclusive": "0xa7637a",
+    "bytes": 116,
+    "instructions": 29,
+    "sha256": "cc4c0a2755ab3cfb6cc1dc3834a4c5c51a5c5e2a45eae1594beb3f3a8155d0f5",
+    "calls": [
+      {
+        "address": "a76373",
+        "instruction": "call   44bfc8 <memcpy@plt>"
+      }
+    ]
+  },
+  {
+    "start": "0x4b170c",
+    "endExclusive": "0x4b1c85",
+    "bytes": 1401,
+    "instructions": 366,
+    "sha256": "bcc2e418066ef94ded1e714175690ee56e92d3b05355d83f5895dcc3178be0bd",
+    "calls": [
+      {
+        "address": "4b1772",
+        "instruction": "call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      },
+      {
+        "address": "4b1790",
+        "instruction": "call   6f641c <_ZN11KSortScriptD1Ev@@Base+0xb30>"
+      },
+      {
+        "address": "4b17ca",
+        "instruction": "call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      },
+      {
+        "address": "4b17f4",
+        "instruction": "call   rax"
+      },
+      {
+        "address": "4b1824",
+        "instruction": "call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>"
+      },
+      {
+        "address": "4b1844",
+        "instruction": "call   rax"
+      },
+      {
+        "address": "4b185e",
+        "instruction": "call   4b9eee <Decrypt@@Base+0xc71f>"
+      },
+      {
+        "address": "4b1873",
+        "instruction": "call   5ffb94 <_ZN8BinSTreeI17KItemDropRateNodeED1Ev@@Base+0x600>"
+      },
+      {
+        "address": "4b18aa",
+        "instruction": "call   aaa0e8 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x1527a>"
+      },
+      {
+        "address": "4b18c6",
+        "instruction": "call   aaa446 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x155d8>"
+      },
+      {
+        "address": "4b18f6",
+        "instruction": "call   aaa11c <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x152ae>"
+      },
+      {
+        "address": "4b1912",
+        "instruction": "call   aaa49a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x1562c>"
+      },
+      {
+        "address": "4b1956",
+        "instruction": "call   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>"
+      },
+      {
+        "address": "4b1966",
+        "instruction": "call   f67ba6 <_ZN8KMemListD1Ev@@Base+0x6f64>"
+      },
+      {
+        "address": "4b1979",
+        "instruction": "call   f67aaa <_ZN8KMemListD1Ev@@Base+0x6e68>"
+      },
+      {
+        "address": "4b1985",
+        "instruction": "call   4b9eca <Decrypt@@Base+0xc6fb>"
+      },
+      {
+        "address": "4b19b4",
+        "instruction": "call   f67ba6 <_ZN8KMemListD1Ev@@Base+0x6f64>"
+      },
+      {
+        "address": "4b19c7",
+        "instruction": "call   f67aaa <_ZN8KMemListD1Ev@@Base+0x6e68>"
+      },
+      {
+        "address": "4b19e9",
+        "instruction": "call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>"
+      },
+      {
+        "address": "4b19fc",
+        "instruction": "call   f67ba6 <_ZN8KMemListD1Ev@@Base+0x6f64>"
+      },
+      {
+        "address": "4b1a0f",
+        "instruction": "call   f67aaa <_ZN8KMemListD1Ev@@Base+0x6e68>"
+      },
+      {
+        "address": "4b1a22",
+        "instruction": "call   f6794e <_ZN8KMemListD1Ev@@Base+0x6d0c>"
+      },
+      {
+        "address": "4b1a3a",
+        "instruction": "call   5f0a9a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xbf1cc>"
+      },
+      {
+        "address": "4b1a7d",
+        "instruction": "call   rbx"
+      },
+      {
+        "address": "4b1aa2",
+        "instruction": "call   4b9d40 <Decrypt@@Base+0xc571>"
+      },
+      {
+        "address": "4b1abd",
+        "instruction": "call   4b9e24 <Decrypt@@Base+0xc655>"
+      },
+      {
+        "address": "4b1ad6",
+        "instruction": "call   5f0a20 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xbf152>"
+      },
+      {
+        "address": "4b1ae9",
+        "instruction": "call   4b9d40 <Decrypt@@Base+0xc571>"
+      },
+      {
+        "address": "4b1b04",
+        "instruction": "call   4b9e60 <Decrypt@@Base+0xc691>"
+      },
+      {
+        "address": "4b1b1a",
+        "instruction": "call   5f0a46 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xbf178>"
+      },
+      {
+        "address": "4b1b5d",
+        "instruction": "call   rbx"
+      },
+      {
+        "address": "4b1b82",
+        "instruction": "call   4b9d40 <Decrypt@@Base+0xc571>"
+      },
+      {
+        "address": "4b1b9d",
+        "instruction": "call   4b9e24 <Decrypt@@Base+0xc655>"
+      },
+      {
+        "address": "4b1bb6",
+        "instruction": "call   5f0a20 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xbf152>"
+      },
+      {
+        "address": "4b1bc9",
+        "instruction": "call   4b9d40 <Decrypt@@Base+0xc571>"
+      },
+      {
+        "address": "4b1be4",
+        "instruction": "call   4b9e60 <Decrypt@@Base+0xc691>"
+      },
+      {
+        "address": "4b1bfa",
+        "instruction": "call   5f0a46 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xbf178>"
+      },
+      {
+        "address": "4b1c12",
+        "instruction": "call   f6798e <_ZN8KMemListD1Ev@@Base+0x6d4c>"
+      },
+      {
+        "address": "4b1c3b",
+        "instruction": "call   44ae58 <__cxa_begin_catch@plt>"
+      },
+      {
+        "address": "4b1c51",
+        "instruction": "call   44ae68 <printf@plt>"
+      },
+      {
+        "address": "4b1c5b",
+        "instruction": "call   44bab8 <__cxa_end_catch@plt>"
+      },
+      {
+        "address": "4b1c67",
+        "instruction": "call   44bab8 <__cxa_end_catch@plt>"
+      },
+      {
+        "address": "4b1c75",
+        "instruction": "call   44b828 <_Unwind_Resume@plt>"
+      }
+    ]
+  }
+]

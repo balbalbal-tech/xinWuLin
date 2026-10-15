@@ -10,6 +10,8 @@ public sealed partial class NewMobileRuntimeRegistry
     private sealed class OwnedPlayerSlot
     {
         internal readonly ulong Address=AllocatePlayerAddress();
+        internal readonly Recovered_PlayerScriptMenuStorage ScriptMenu;
+        internal OwnedPlayerSlot()=>ScriptMenu=new(Address);
         private readonly NewOwnedPlayerData data=new(NewPlayerRepresentedExtent);
         private NewOwnedPlayerData.Lease? lease;
         internal Player? Owner=>lease?.Wrapper as Player;
@@ -18,7 +20,10 @@ public sealed partial class NewMobileRuntimeRegistry
         {
             if(lease is not null)throw new InvalidOperationException("NEW persistent Player slot already leased");
             var children=new PlayerData();
-            lease=data.Claim(player);Children=children;return lease;
+            lease=data.Claim(player);Children=children;
+            // Native allocation4CB372 calls reset4DACD6 even on a first claim.
+            // The constructor ran once above; reuse clears only saved slots/cursor.
+            ScriptMenu.ResetSavedAtA6ff2c();return lease;
         }
         internal void Detach(Player player)
         {
