@@ -1,0 +1,24 @@
+# Network source-gap research snapshot — 2026-10-14
+
+This publication preserves four historical read-only studies byte-for-byte with their original pins, and adds the subsequent fixed-whole-repository flags follow-up. The follow-up narrows/supersedes the earlier I32[22] uncertainty and proposes an explicit NEW policy for six opaque slots; it does not rewrite the historical reports. It adds no implementation, SDK execution, new test result, protocol admission or runtime integration. Their statements refer to the exact inspected snapshots, not an automatically updated main. Original source files, native binaries, assets, whole repository inputs and large test logs are deliberately excluded. SOURCE_INDEX.json records source attribution paths/hashes and local readback checks; it is not a standalone bundle of those referenced sources.
+
+| Study | Existing conclusion | Implementation boundary |
+|---|---|---|
+| Mobile TCP framing | No new reproducible defect in the explicitly decompressed ordinary-frame profile; existing PacketFraming/transport/pressure suites cover the inspected boundaries. | Reuse existing suites when relevant inputs change. No duplicate framing implementation/test project; compression/application-fragment integration remains separate. |
+| Host83 retirement | Current one-shot fixed-Creature recipient and actor-ticket writer fences already exist. | No duplicate wrapper/83 test scope. Owner83 can delete Hero; delayed same-GUID bytes lack a wire generation. Full ordinary observer lifecycle is not established. |
+| Locatable creation | Fixed24849→1116→4075 display provenance and wire fields are established in the bounded report. | Historical master/lifetime/spawn-age/heading conversion remain unknown. Optional NEW canonical fixture policy is a proposal, not a recovered default or implemented producer. Lifetime0 differs from-1. |
+| Mobile82 slots (historical finite scan) | Every Creature25/24 and Player/Hero38/80 slot is mapped/classified against bounded consumers. | Receiver zero initialization is not server initialization. Historical report requires evidence/provider for opaque fields. The later full-source follow-up instead proposes an explicit versioned NEW ReservedOpaqueSixV1=0 instance policy, not original-server defaults or serializer-time gap filling. Hero1011 does not establish CharPrototype; native Third→mobile AP remains unproved. |
+
+The last two reports discuss explicit temporary NEW instance/resource choices separately from source facts. Their proposed canonical state does not establish complete original82 initialization, an AOI rule, synchronization timing or gameplay implementation. The old bootstrap's restricted tuple must not be silently broadened. The reports retain their own dates, evidence scope, earlier test provenance and limitations unchanged.
+
+SLOTS_COMPACT.tsv is a navigation aid derived mechanically from the existing SLOTS.json: names/indices and consumer locations only, no original source excerpts. It does not add classifications beyond REPORT.md and does not claim unlisted consumers are unused. Original SLOTS/mapping-script identities remain in the local source study; required published source identities are preserved in SOURCE_PINS.json.
+
+Candidate publication only. No Git or Library write occurred during packaging. Fresh extraction checks validate package bytes/CRC, not semantic findings or newly executed product tests.
+
+## Current follow-up summary
+
+The fixed jian2Code28a9d045 full-source follow-up closed2024 regular blob identities (2022 C#) and found no dedicated business interpretation of I32[0,3]/I64[0,1,2,20]. Generic receive/update/notifications still exist, including84 refresh side effects. This does not prove original-server zero defaults or rule out external assemblies/serialized hotfix inputs. The full cache and2024-path index are not included.
+
+Independent CREATURE_FLAG defines GOSSIP_DIALOGUE1, PROMPT_DIALOGUE2, FOLLOW_DIALOGUE4, TALK_PAUSE8 and FOLLOW_MASTER_HOSTILE256. This corrects the historical broad U classification of I32[22]: those five named bits are known; undefined bits remain unknown, and named4/8 do not prove concrete implemented actions. NEW no-capability0 is a declared instance choice, not an original default.
+
+The follow-up proposes a versioned controlled-profile ReservedOpaqueSixV1=0 stored at canonical instance initialization, with nonzero imported values rejected or explicitly version-upgraded and no proactive unknown-slot updates. It is a temporary NEW policy with stated risks, not a recovered initializer, implemented feature, runtime test or permission to silently zero unknown data. Prior lifetime, Hero prototype, native Third/AP, old bootstrap admission and no-new-ACK/epoch boundaries remain. Read the follow-up REPORT for the exact finite conclusion and proposed acceptance scope.

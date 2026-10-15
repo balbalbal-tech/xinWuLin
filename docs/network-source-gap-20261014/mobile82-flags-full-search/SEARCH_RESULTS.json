@@ -1,0 +1,286 @@
+{
+  "commit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "tree_truncated": false,
+  "blob_count": 2024,
+  "cs_count": 2022,
+  "total_bytes": 7140802,
+  "all_git_blob_and_size_equal": true,
+  "all_regular_paths": true,
+  "full_index_sha256": "7a4dd69e8c1ec9cfd44c458f3e43de299a50fe86fc7f00b3450fd768759aa3e1",
+  "constant_hits": [
+    {
+      "path": "ObjectDef.cs",
+      "line": 42,
+      "text": "OBJECT_FIELD_FLAGS,"
+    },
+    {
+      "path": "ObjectDef.cs",
+      "line": 73,
+      "text": "UNIT_FIELD_FLAGS = 3,"
+    },
+    {
+      "path": "ObjectDef.cs",
+      "line": 157,
+      "text": "OBJECT64_FIELD_FLAGS,"
+    },
+    {
+      "path": "ObjectDef.cs",
+      "line": 163,
+      "text": "LOBJ64_FIELD_FLAGS = 1,"
+    },
+    {
+      "path": "ObjectDef.cs",
+      "line": 187,
+      "text": "UNIT64_FIELD_FLAGS = 2,"
+    },
+    {
+      "path": "ObjectDef.cs",
+      "line": 237,
+      "text": "CREATURE64_FIELD_FLAGS = 20,"
+    }
+  ],
+  "direct_target_accesses": [],
+  "api_matching_lines": 184,
+  "nonliteral_api_lines": [
+    {
+      "path": "BagItemDataSlot.cs",
+      "line": 259,
+      "text": "SetFlag();"
+    },
+    {
+      "path": "BagItemDataSlot.cs",
+      "line": 272,
+      "text": "SetFlag();"
+    },
+    {
+      "path": "BagItemDataSlot.cs",
+      "line": 311,
+      "text": "SetFlag();"
+    },
+    {
+      "path": "BagItemDataSlot.cs",
+      "line": 326,
+      "text": "private void SetFlag()"
+    },
+    {
+      "path": "CangHaiYiZhuEquipSlot.cs",
+      "line": 73,
+      "text": "SetFlag();"
+    },
+    {
+      "path": "CangHaiYiZhuEquipSlot.cs",
+      "line": 86,
+      "text": "SetFlag();"
+    },
+    {
+      "path": "CangHaiYiZhuEquipSlot.cs",
+      "line": 89,
+      "text": "private void SetFlag()"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 200,
+      "text": "public void SetS32Value(uint index, int value)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 205,
+      "text": "public void SetF32Value(uint index, float value)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 210,
+      "text": "public int GetS32Value(uint index)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 215,
+      "text": "public float GetF32Value(uint index)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 220,
+      "text": "public void SetS64Value(uint index, long value)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 225,
+      "text": "public void SetF64Value(uint index, double value)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 230,
+      "text": "public long GetS64Value(uint index)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 235,
+      "text": "public double GetF64Value(uint index)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 240,
+      "text": "public bool HasFlag(uint index, uint flag)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 242,
+      "text": "return (GetS32Value(index) & flag) == flag;"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 245,
+      "text": "public bool HasOneOfFlag(uint index, uint flag)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 247,
+      "text": "return (GetS32Value(index) & flag) != 0;"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 250,
+      "text": "public void SetFlag(uint index, int newFlag)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 252,
+      "text": "int s32Value = GetS32Value(index);"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 256,
+      "text": "SetS32Value(index, s32Value);"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 260,
+      "text": "public void RemoveFlag(uint index, int oldFlag)"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 262,
+      "text": "int s32Value = GetS32Value(index);"
+    },
+    {
+      "path": "ObjectProperty.cs",
+      "line": 266,
+      "text": "SetS32Value(index, s32Value);"
+    },
+    {
+      "path": "Player.cs",
+      "line": 39,
+      "text": "public ulong OfficialCareerScore => (ulong)GetS64Value(ObjectDef.S64CURRENCY(ObjectDef.CHEQUE2CURRENCY(ChequeType.OfficialCareerScore)));"
+    },
+    {
+      "path": "Player.cs",
+      "line": 178,
+      "text": "return GetS64Value(ObjectDef.S64CURRENCY(moneyType));"
+    },
+    {
+      "path": "RoleBasicAttributeForm.cs",
+      "line": 104,
+      "text": "double num2 = Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.dexterity)) + entry.state_add_dexterity;"
+    },
+    {
+      "path": "RoleBasicAttributeForm.cs",
+      "line": 105,
+      "text": "double num3 = Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.observe)) + entry.state_add_observe;"
+    },
+    {
+      "path": "RoleEquipItemSlot.cs",
+      "line": 185,
+      "text": "SetFlag();"
+    },
+    {
+      "path": "RoleEquipItemSlot.cs",
+      "line": 226,
+      "text": "SetFlag();"
+    },
+    {
+      "path": "RoleEquipItemSlot.cs",
+      "line": 241,
+      "text": "private void SetFlag()"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 139,
+      "text": "m_attribute_value_2_1.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.strength)) - mpalyGenrelevel.state_add_strength, mpalyGenrelevel.state_add_strength);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 140,
+      "text": "m_attribute_value_2_2.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.energy)) - mpalyGenrelevel.state_add_energy, mpalyGenrelevel.state_add_energy);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 141,
+      "text": "m_attribute_value_2_3.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.vitality)) - mpalyGenrelevel.state_add_vitality, mpalyGenrelevel.state_add_vitality);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 142,
+      "text": "m_attribute_value_2_4.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.dexterity)) - mpalyGenrelevel.state_add_dexterity, mpalyGenrelevel.state_add_dexterity);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 143,
+      "text": "m_attribute_value_2_5.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.observe)) - mpalyGenrelevel.state_add_observe, mpalyGenrelevel.state_add_observe);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 152,
+      "text": "m_itemValue_1.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.strength)) - mpalyGenrelevel.state_add_strength, mpalyGenrelevel.state_add_strength);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 153,
+      "text": "m_itemValue_2.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.energy)) - mpalyGenrelevel.state_add_energy, mpalyGenrelevel.state_add_energy);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 154,
+      "text": "m_itemValue_3.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.vitality)) - mpalyGenrelevel.state_add_vitality, mpalyGenrelevel.state_add_vitality);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 155,
+      "text": "m_itemValue_4.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.dexterity)) - mpalyGenrelevel.state_add_dexterity, mpalyGenrelevel.state_add_dexterity);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 156,
+      "text": "m_itemValue_5.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.observe)) - mpalyGenrelevel.state_add_observe, mpalyGenrelevel.state_add_observe);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 242,
+      "text": "m_itemValue_1.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.strength)) + mInputValue_1 - mpalyGenrelevel.state_add_strength, mpalyGenrelevel.state_add_strength);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 245,
+      "text": "m_itemValue_2.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.energy)) + mInputValue_2 - mpalyGenrelevel.state_add_energy, mpalyGenrelevel.state_add_energy);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 248,
+      "text": "m_itemValue_3.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.vitality)) + mInputValue_3 - mpalyGenrelevel.state_add_vitality, mpalyGenrelevel.state_add_vitality);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 251,
+      "text": "m_itemValue_4.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.dexterity)) + mInputValue_4 - mpalyGenrelevel.state_add_dexterity, mpalyGenrelevel.state_add_dexterity);"
+    },
+    {
+      "path": "RolePotentialTypeForm.cs",
+      "line": 254,
+      "text": "m_itemValue_5.text = StringBuilderManager.Format(\"{0}+{1}\", Hero.Instance.GetF64Value(ObjectDef.F64POTENTIAL(PotentialType.observe)) + mInputValue_5 - mpalyGenrelevel.state_add_observe, mpalyGenrelevel.state_add_observe);"
+    },
+    {
+      "path": "SpellDetail.cs",
+      "line": 1416,
+      "text": "num8 += pUnit.GetF64Value(ObjectDef.F64POTENTIAL((PotentialType)i)) * array[i] / 100.0;"
+    }
+  ]
+}
