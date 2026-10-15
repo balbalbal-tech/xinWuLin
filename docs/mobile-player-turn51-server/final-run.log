@@ -1,0 +1,7 @@
+NEW two-player repeated v1: two distinct accounts, map25, independent real Player roots and leases, remote Player82/83/47/48/49; no combat or cross-map.
+[peer-close] peer=1 phase=Ready reason=InputRejected exception=none
+[peer-close] peer=2 phase=Ready reason=PeerClosed exception=none
+[peer-close] peer=3 phase=Ready reason=PeerClosed exception=OperationCanceledException
+BODY COMPLETE 35 assertions
+EXPECTED cold-recovery shutdown refuses unpublished snapshot save
+PASS 35 turn51 codec and actual two-peer TCP checks

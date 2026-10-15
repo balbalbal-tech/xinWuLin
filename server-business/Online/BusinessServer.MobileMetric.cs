@@ -35,6 +35,7 @@ public sealed partial class BusinessServer
             }
             if(!scope.SpeedReady){RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(!scope.Registry.HasQueuedSourceSuffixProvider){RefuseMetricInput(peer,"metric_source_suffix_not_bound");return true;}
+            if(packet.Opcode==51)return HandleMobileIdleTurn(peer,scope,runtime,packet);
             if(packet.Opcode==47)
             {
                 var walk=MobileWorldCodec.DecodeWalkRequest(new(47,packet.Payload));

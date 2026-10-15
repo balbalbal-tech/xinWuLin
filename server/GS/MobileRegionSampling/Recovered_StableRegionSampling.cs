@@ -276,6 +276,17 @@ public sealed class StableCurrentRegionSampler
         VisitCommandReceiverNodes(subject,onRecipient);
     }
 
+    /// <summary>NEW mobile immediate-input handoff at the existing receive stage.
+    /// Reuses the same source64844a/6d1478 list, budget and receiver predicate.
+    /// Caller has resolved the actual Player and committed a changed direction.</summary>
+    public void VisitImmediatePlayerCommandReceivers(StableSourceSubject subject,int sourceFlagsAt138,Action<SourceReceiver> onRecipient)
+    {
+        ArgumentNullException.ThrowIfNull(onRecipient);RequireBetweenVisits();
+        if((sourceFlagsAt138&0x200)==0||!_subjects.Any(x=>ReferenceEquals(x,subject)))
+            throw new InvalidOperationException("immediate_player_requires_actual_membership");
+        VisitCommandReceiverNodes(subject,onRecipient);
+    }
+
     private void VisitCommandReceiverNodes(StableSourceSubject subject,Action<SourceReceiver> onRecipient)
     {
         int budget=100;

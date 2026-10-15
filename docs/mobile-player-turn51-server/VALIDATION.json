@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "final_driver": 7448,
+  "final_exit": 0,
+  "build": "Debug 0 warnings 0 errors; offline m1 nr:false UseSharedCompilation:false",
+  "checks": 35,
+  "body_complete": true,
+  "prior_success": {
+    "driver": 80377,
+    "checks": 27,
+    "exit": 0
+  },
+  "historical_failures": [
+    {
+      "driver": 54884,
+      "exit": 1,
+      "reason": "Old test dependency lacked current MobileObjectName; full fixed official presentation file restored"
+    },
+    {
+      "driver": 5578,
+      "exit": 1,
+      "reason": "Old client transport/attribute test dependencies; complete fixed official files restored"
+    },
+    {
+      "driver": 99332,
+      "exit": 134,
+      "reason": "Fixture finally missed exact expected unpublished snapshot shutdown; production unchanged"
+    }
+  ],
+  "preimage_commit": "318523d69e3b26528c32bc593719ba3cd03e3de2",
+  "coverage": [
+    "paired C2S51 exact8/U32 finite and malformed boundaries",
+    "actual TCP changed canonical facing saved before existing remote51 receiver/projection",
+    "position/FIFO/route preserved, unchanged no notification, pending walk rejects",
+    "stale speed retires sender only",
+    "actual 51-only armed SaveMobileMetric filesystem replacement IOException",
+    "previous save bytes preserved, no remote51, both live peers EOF",
+    "cold-recovery precise shutdown refusal"
+  ],
+  "ui_turn_gesture_implemented": false
+}
