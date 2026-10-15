@@ -9,7 +9,7 @@ public static class FiniteMaintenance
 {
     public static IReadOnlyList<int> RequiredZeroAttributes { get; } = Array.AsReadOnly(new[] {
         3,4,5,6,7,8,9,0xa,0xb,0xc,0xd,0x3d,0x40,0x41,0x62,0x63,0x64,0x65,
-        0x89,0x8d,0x8e,0x8f,0xa8,0xbd,0xc6,0xc7,0xe8,0xed,0xf0,0xf1,0xf2,
+        0x89,0x8d,0x8e,0x8f,0xbd,0xc6,0xc7,0xe8,0xed,0xf0,0xf1,0xf2,
         0x10a,0x10b,0x112,0x117,0x118,0x159,0x15b,0x162,0x188,0x189,0x18d,0x1da });
     public static MaintenancePreparation Prepare(WalkInitialState root,MaintenanceObservations observations,int frame)
     {
@@ -47,6 +47,9 @@ public static class FiniteMaintenance
             Zero(o.Target12B8,0,"12b8"); Zero(o.Target12BC,0,"12bc"); Zero(o.Target12C0,0,"12c0");
             counter=KnownValue(o.Counter18D4,0x5afb1a,"18d4"); word=KnownValue(o.Word18B4,0x5afb1a,"18b4");
             foreach(int i in RequiredZeroAttributes) Need(R(i)==0,0x5afb1a,$"Off-profile A[{i:x}]");
+            // A8=2 is the original forced-walk-stop bit. All three maintenance
+            // A8 gates short circuit exactly as zero; keep the actual bit set.
+            Need(R(0xa8) is 0 or 2,0x5afb1a,"Profile permits only A8 zero or forced-stop bit2");
             Need(R(2)>=1 && R(2)<=R(1),0x5afb1a,"HP not bounded living");
             Need(R(0xf)>=0 && R(0xf)<=R(0xe),0x5afb1a,"MP not bounded");
             Need(R(0x11)>=0 && R(0x11)<=R(0x10),0x5afb1a,"Third resource not bounded");
@@ -128,8 +131,14 @@ public static class FiniteMaintenance
             Regen(0xe,0x8e,0xc,0xf,0x5b06a1); Regen(0x10,0x8f,0xd,0x11,0x5b077d);
             Trace(0x5b077d,"read.14d0",null,o.Field14D0.Value);
             if(o.Field14D0.Value!=0) { Trace(0x4d48e2,"read.flags1448.mask4000",null,flags); Trace(0x5b0bb0,"read.f24",null,o.FieldF24.Value); }
-            if(F(0x5b0bb0)%18==0) A(0xa8,0x5b0bb0);
-            A(0xa8,0x5b0bb0);
+            if(F(0x5b0bb0)%18==0) {
+                int mode=A(0xa8,0x5b0bfa)>>6; // source SAR, not unsigned shift
+                Trace(0x5b0c02,"compare.a8.signed-shift6.eq2",0xa8,mode);
+                Need(mode!=2,0x5b0c15,"A8 coordinate/query/command18 business unsupported");
+            }
+            int targetMask=A(0xa8,0x5b0ccb)&0x20;
+            Trace(0x5b0cd0,"mask.a8.target-list20",0xa8,targetMask);
+            Need(targetMask==0,0x5b0cd5,"A8 target-list/skill business unsupported");
             if(F(0x5b0fe1)%180==0) OneEighty();
             foreach(var (slot,limit) in new[]{(2,1),(0xf,0xe),(0x11,0x10)}) { int value=A(slot,0x5b1bb5), cap=A(limit,0x5b1bb5); if(value>cap) StoreAttr(slot,cap,false,0x5b1bb5); }
             foreach(int slot in new[]{2,0xf,0x11}) if(A(slot,0x5b1bb5)<0) StoreAttr(slot,1,false,0x5b1bb5);
@@ -155,7 +164,11 @@ public static class FiniteMaintenance
             if(f%divisor==0 && player) foreach(int slot in new[]{0xed,0xf0,0xf1,0xf2}) A(slot,0x5b15e3);
         }
         void Eighteen(int t) {
-            A(0x1da,0x5b1df5); A(5,0x5b1df5); A(0x10a,0x5b1df5); A(6,0x5b1df5); A(0xa8,0x5b1df5); A(0x162,0x5b1df5); A(0x18d,0x5b1df5);
+            A(0x1da,0x5b1df5); A(5,0x5b1df5); A(0x10a,0x5b1df5); A(6,0x5b1df5);
+            int hpMask=A(0xa8,0x5b2153)&0x20;
+            Trace(0x5b2158,"mask.a8.extra-hp20",0xa8,hpMask);
+            Need(hpMask==0,0x5b215d,"A8 extra HP calculation unsupported");
+            A(0x162,0x5b1df5); A(0x18d,0x5b1df5);
             if(t==0 || F(0x5b1df5)%unchecked(3*t)==0) { A(0x159,0x5b1df5); A(2,0x5b1df5); }
             foreach(int slot in new[]{7,8,0xe,0x10b,0x112,9,0xa}) A(slot,0x5b1df5);
             A(0x89,0x5b3ad2); A(0x15b,0x5b3ad2);
