@@ -76,7 +76,7 @@ internal sealed class AdventureCreationService
                 actor.Economy is not { Cash: not null, ForgetTask1941: not null, Skill3Recipes: not null } || actor.Travel is null ||
                 !(state.CombatTestWorld?.Players.ContainsKey(id) == true
                     ? CombatTestMap.CombatTestPositionBinding.Valid(state, id)
-                    : MobileMetricStorePolicy.Map8Binding(state,id)||FactionTravel.FactionTravelPolicy.CurrentBindingValid(p)) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
+                    : MobileMetricStorePolicy.PortalBinding(state,id)||MobileMetricStorePolicy.Map8Binding(state,id)||FactionTravel.FactionTravelPolicy.CurrentBindingValid(p)) || actor.Map != p.Position.Map || actor.X != p.Position.ScriptX || actor.Y != p.Position.ScriptY ||
                 p.Tasks is null || !NoviceHunting.NovicePolicy.TaskDomainValid(p) ||
                 p.Tasks.Values.Any(value => value is < int.MinValue or > int.MaxValue))
                 throw new InvalidDataException("adventure_player_schema");

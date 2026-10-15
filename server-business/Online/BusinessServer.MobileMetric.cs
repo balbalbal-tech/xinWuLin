@@ -16,6 +16,7 @@ public sealed partial class BusinessServer
     {
         try
         {
+            if(TryDiscardPortalRetiredInput(peer,packet))return true;
             if(!MobileAuthority(peer)||peer.MobileWorld is not {Ready:true,Runtime:{} runtime} scope||!_mobileRegistry!.IsLive(runtime))
             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(packet.Opcode==57)
@@ -68,7 +69,8 @@ public sealed partial class BusinessServer
     {
         try
         {
-            var result=_mobileRegistry!.ContinueMetric(runtime,frame);
+            var previous=_mobileRegistry!.CaptureMetric(runtime).State.Position;
+            var result=_mobileRegistry.ContinueMetric(runtime,frame);
             MobileLastMetricHeartbeatResult=result;MobileLastHeartbeatResult=result.Heartbeat;
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=sourceFrame;
             if(result.Heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||result.Heartbeat.BoundaryPc!=0x5aaec4)
@@ -81,6 +83,7 @@ public sealed partial class BusinessServer
             scope.Position=MetricWire(result.Snapshot.State.Position);scope.Direction=MetricWire(result.Snapshot.State.Facing);
             // Repeated source events remain in MobileLastMetricHeartbeatResult diagnostics.
             // NEW adapter policy: no ordinary owner47/48/49, not a claim that GS is observer-only.
+            if(MobileCrossMapEnabled)ObserveMobilePortalArrival(peer,scope,runtime,result.Snapshot,previous);
             if(MobileRepeatedEnabled)return;
             foreach(var e in result.Events)
                 if(e.Kind=="stopped"&&e.Identity!=scope.LastTerminalIdentity)

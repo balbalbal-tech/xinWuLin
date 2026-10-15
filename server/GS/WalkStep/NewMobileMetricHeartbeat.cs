@@ -8,7 +8,7 @@ namespace Jianxia2.Server.GS.WalkStep;
 public enum NewMobileAdmissionMode { IdleV1, MetricV1, MetricRepeatedV1 }
 public static class NewMobileMetricProfile
 {
- public static string DefinitionFor(MobileMapDefinition map,bool repeated) => (repeated?NewMobileRepeatedMetricProfile.Definition:Definition).Replace("map=100;scene=10025;",$"map={map.SourceGsMapId};scene={map.ResourceMapId};",StringComparison.Ordinal);
+ public static string DefinitionFor(MobileMapDefinition map,bool repeated) => (repeated?NewMobileRepeatedMetricProfile.Definition:Definition).Replace("map=100;scene=10025;",$"map={map.SourceGsMapId};scene={map.ResourceMapId};",StringComparison.Ordinal)+(map.AllowsPortalTravel?";portal=25-8-radius2-v1":"");
  public static string HashFor(MobileMapDefinition map,bool repeated) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(DefinitionFor(map,repeated)))).ToLowerInvariant();
  public const string PolicyId="new-mobile-metric-v1";
  public const string WorldPolicy="new-mobile-owned-navmesh10025-no-gameplay-triggers-v1";

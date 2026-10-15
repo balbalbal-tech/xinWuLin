@@ -80,11 +80,12 @@ internal sealed partial class BusinessStore:IDisposable
     internal WantedMapEntryPersistence.Movement? PendingWantedMapEntry{get;set;}
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
     private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null)
+    private readonly IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? _portalNavigations;
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null,IReadOnlyDictionary<uint,Jianxia2.MobileMetric.MetricNavigation>? portalNavigations=null)
     {
-        _travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;
+        _travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;_portalNavigations=portalNavigations;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
-        var permittedDomain=(combatTestEnabled&&travelMaps?.CombatTestLoaded==true)||freshMobileNavigation?.Map.MobileMapId==8?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
+        var permittedDomain=(combatTestEnabled&&travelMaps?.CombatTestLoaded==true)||(freshMobileNavigation?.Map.MobileMapId==8||portalNavigations is not null)?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
         if(!_permittedWorlds.IsSubsetOf(permittedDomain)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
         Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
         _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
@@ -194,9 +195,16 @@ internal sealed partial class BusinessStore:IDisposable
     {
         foreach(var (id,r) in state.MobileMetricRecords)
         {
+            if(MobileMetricStorePolicy.MapOf(r).AllowsPortalTravel)
+            {
+                var map=MobileMetricStorePolicy.MapOf(r);
+                if(_portalNavigations is null||!_portalNavigations.TryGetValue(map.MobileMapId,out var nav)||!nav.Map.AllowsPortalTravel||!nav.Contains(MobileMetricStorePolicy.Point(r)))throw new InvalidDataException("mobile_portal_profile_navigation_required");
+                continue;
+            }
             if(MobileMetricStorePolicy.MapOf(r).MobileMapId==8 && (_freshMobileNavigation?.Map.MobileMapId!=8 || !_freshMobileNavigation.Contains(MobileMetricStorePolicy.Point(r))))throw new InvalidDataException("mobile_map8_profile_navigation_required");
         }
-        if(_freshMobileNavigation?.Map.MobileMapId==8 && state.Characters.Keys.Any(id=>!MobileMetricStorePolicy.Map8Binding(state,id)))throw new InvalidDataException("mobile_map8_no_save_migration");
+        if(_portalNavigations is not null && state.Characters.Keys.Any(id=>!MobileMetricStorePolicy.PortalBinding(state,id)))throw new InvalidDataException("mobile_portal_no_save_migration");
+        if(_portalNavigations is null && _freshMobileNavigation?.Map.MobileMapId==8 && state.Characters.Keys.Any(id=>!MobileMetricStorePolicy.Map8Binding(state,id)))throw new InvalidDataException("mobile_map8_no_save_migration");
         if(state.Gameplay.Actors.Values.Any(a=>!_permittedWorlds.Contains(a.Map)))throw new InvalidDataException("online_actor_world_profile_not_enabled");
         foreach(var p in state.AdventurePlayers.Values.Where(p=>p.FactionTravel is not null))
         {

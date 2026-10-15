@@ -13,6 +13,7 @@ public sealed class MobileMapDefinition
     public string NavigationRelativePath { get; }
     public string WorldPolicy { get; }
     public bool AllowsOrdinaryCreature { get; }
+    public bool AllowsPortalTravel { get; private init; }
     public double SpawnX { get; }
     public double SpawnZ { get; }
     public double BusinessAnchorX { get; }
@@ -38,10 +39,28 @@ public sealed class MobileMapDefinition
     private static MobileMapDefinition West { get; } = new(8,105,10008,"quanzhoufuxi",
         "new-mobile-owned-navmesh10008-no-gameplay-triggers-v1",false,
         43.047934,50.666993,1000,1000);
-    public static MobileMapDefinition Resolve(uint mobileMapId) => mobileMapId switch
+    private static MobileMapDefinition Portal(MobileMapDefinition map) => new(map.MobileMapId,map.SourceGsMapId,map.ResourceMapId,map.MobileMapId==25?"quanzhou":"quanzhoufuxi",map.WorldPolicy.Replace("no-gameplay-triggers","portal25-8-radius2",System.StringComparison.Ordinal),map.AllowsOrdinaryCreature,map.BusinessAnchorX,map.BusinessAnchorZ,map.BusinessAnchorGsX,map.BusinessAnchorGsY){AllowsPortalTravel=true};
+    private static MobileMapDefinition PortalEast { get; }=Portal(Default);
+    private static MobileMapDefinition PortalWest { get; }=Portal(West);
+    public static MobileMapDefinition Resolve(uint mobileMapId,bool portalTravel=false) => portalTravel ? mobileMapId switch {25=>PortalEast,8=>PortalWest,_=>throw new System.ArgumentOutOfRangeException(nameof(mobileMapId))} : mobileMapId switch
     {
         25 => Default,
         8 => West,
         _ => throw new System.ArgumentOutOfRangeException(nameof(mobileMapId),"Unsupported mobile map bundle.")
     };
+}
+
+// Original worlddb identities and coordinates. Automatic arrival activation at
+// radius 2 is an explicitly NEW opt-in gameplay rule, not recovered Script16.
+public sealed record MobileWalkPortal(uint SourceMapId,uint SpawnId,uint PrototypeId,string Name,double X,double Z,uint TargetMapId,uint TeleportPointId,double TargetX,double TargetZ)
+{
+    public const double ActivationRadius=2;
+    public static MobileWalkPortal ForMap(uint mapId)=>mapId switch
+    {
+        25=>East,
+        8=>West,
+        _=>throw new System.ArgumentOutOfRangeException(nameof(mapId))
+    };
+    private static readonly MobileWalkPortal East=new(25,283,1165,"泉州-泉州府西",30.767099380493164,79.61900329589844,8,115,67.41000366210938,7.599999904632568);
+    private static readonly MobileWalkPortal West=new(8,234,1117,"泉州府西-泉州",71.30400085449219,4.706500053405762,25,163,32.959999084472656,75.0199966430664);
 }

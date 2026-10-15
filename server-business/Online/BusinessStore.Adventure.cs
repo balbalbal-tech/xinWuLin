@@ -24,13 +24,16 @@ internal sealed partial class BusinessStore
             CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
             PolicySha256 = player.PolicySha256, CreatedUtc = now };
         next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
-        if(_freshMobileNavigation?.Map.MobileMapId==8)
+        if(_freshMobileNavigation?.Map is { } freshMap && (freshMap.MobileMapId==8 || freshMap.AllowsPortalTravel))
         {
-            var map=_freshMobileNavigation.Map;var point=new Jianxia2.MobileMetric.MetricPoint(map.SpawnX,map.SpawnZ);
+            var map=_freshMobileNavigation.Map;var oldMetric=MobileRuntimePolicy.Metric(player.Position);
+            var point=map.MobileMapId==25?Jianxia2.MobileMetric.MetricProjection.ImportInitialFixedMillion(oldMetric.X,oldMetric.Z):new Jianxia2.MobileMetric.MetricPoint(map.SpawnX,map.SpawnZ);
             if(!_freshMobileNavigation.Contains(point))throw new InvalidDataException("mobile_map8_spawn_not_walkable");
+            if(map.MobileMapId==8)player.Position=MobileMetricStorePolicy.Mirror(point,map);
+            var metricRecord=MobileMetricStorePolicy.Create(next,id,true,map);
             player.Position=MobileMetricStorePolicy.Mirror(point,map);player.MovementProfileId=map.WorldPolicy;player.MovementProfileRevision=1;
             actor.Map=player.Position.Map;actor.X=player.Position.ScriptX;actor.Y=player.Position.ScriptY;
-            next.MobileMetricRecords.Add(id,MobileMetricStorePolicy.Create(next,id,true,map));
+            next.MobileMetricRecords.Add(id,metricRecord);
             State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);
         }
         // Write() also removes resolved arrivals. Remove them from this private

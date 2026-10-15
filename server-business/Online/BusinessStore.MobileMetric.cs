@@ -59,8 +59,12 @@ internal static class MobileMetricStorePolicy
     }
     internal static MetricPoint Point(StoredMobileMetric r)=>new(Number(r.XBits),Number(r.ZBits));
     internal static MetricFacing Facing(StoredMobileMetric r)=>new(Number(r.FacingXBits),Number(r.FacingZBits));
-    internal static MobileMapDefinition MapOf(StoredMobileMetric r) => r.WorldPolicy==MobileMapDefinition.Default.WorldPolicy ? MobileMapDefinition.Default : r.WorldPolicy==MobileMapDefinition.Resolve(8).WorldPolicy ? MobileMapDefinition.Resolve(8) : throw new InvalidDataException("metric_world_policy");
-    internal static bool Map8Binding(OnlineState s,uint id) => s.MobileMetricRecords is not null && s.MobileMetricRecords.TryGetValue(id,out var r) && r is not null &&
+    internal static MobileMapDefinition MapOf(StoredMobileMetric r) => new[]{MobileMapDefinition.Default,MobileMapDefinition.Resolve(8),MobileMapDefinition.Resolve(25,true),MobileMapDefinition.Resolve(8,true)}.FirstOrDefault(m=>m.WorldPolicy==r.WorldPolicy)??throw new InvalidDataException("metric_world_policy");
+    internal static bool PortalBinding(OnlineState s,uint id) => s.MobileMetricRecords is not null && s.MobileMetricRecords.TryGetValue(id,out var r) && r is not null &&
+        r.WorldPolicy is "new-mobile-owned-navmesh10025-portal25-8-radius2-v1" or "new-mobile-owned-navmesh10008-portal25-8-radius2-v1" &&
+        r.Migration=="fresh-portal25-8-v1" && s.AdventurePlayers.TryGetValue(id,out var p) && p.MovementProfileId==r.WorldPolicy && p.MovementProfileRevision==1 &&
+        p.Position.Map==MapOf(r).SourceGsMapId && p.FactionTravel is null && s.CombatTestWorld?.Players.ContainsKey(id)!=true;
+    internal static bool Map8Binding(OnlineState s,uint id) => PortalBinding(s,id)&&s.AdventurePlayers[id].Position.Map==105 || s.MobileMetricRecords is not null && s.MobileMetricRecords.TryGetValue(id,out var r) && r is not null &&
         r.WorldPolicy==MobileMapDefinition.Resolve(8).WorldPolicy && r.Migration=="fresh-map8-binary64-v1" &&
         s.AdventurePlayers.TryGetValue(id,out var p) && p.MovementProfileId==r.WorldPolicy && p.MovementProfileRevision==1 &&
         p.Position.Map==105 && p.FactionTravel is null && s.CombatTestWorld?.Players.ContainsKey(id)!=true;
@@ -80,7 +84,7 @@ internal static class MobileMetricStorePolicy
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");
             var p=s.AdventurePlayers[id];var v=r.Resources;var map=MapOf(r);
             if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||!ValidPolicy(r)||r.GlobalR!=18||r.WorldPolicy!=map.WorldPolicy||
-                r.Scene!=map.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||(map.MobileMapId==8 ? !Map8Binding(s,id) : r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1"))||
+                r.Scene!=map.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||(map.AllowsPortalTravel ? !PortalBinding(s,id) : map.MobileMapId==8 ? !Map8Binding(s,id) : r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1"))||
                 r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r),map)!=p.Position||v is null||
                 v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||v.Hp<=0||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
                 throw new InvalidDataException("metric_record_incompatible");
@@ -88,7 +92,7 @@ internal static class MobileMetricStorePolicy
     }
     private static bool ValidPolicy(StoredMobileMetric r) =>
         r.Policy==NewMobileMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),false) && MapOf(r).MobileMapId==25 ||
-        r.Policy==NewMobileRepeatedMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),true) && r.Migration is ("fresh-fixed1e6-v1" or "fresh-map8-binary64-v1");
+        r.Policy==NewMobileRepeatedMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),true) && r.Migration is ("fresh-fixed1e6-v1" or "fresh-map8-binary64-v1" or "fresh-portal25-8-v1");
     internal static StoredMobileMetric Create(OnlineState s,uint id,bool repeated=false,MobileMapDefinition? map=null)
     {
         map ??= MobileMapDefinition.Default;
@@ -111,6 +115,7 @@ internal static class MobileMetricStorePolicy
             var old=MobileRuntimePolicy.Metric(p.Position);point=MetricProjection.ImportInitialFixedMillion(old.X,old.Z);
             resources=new(checked((int)p.Hp),checked((int)p.MaxHp),100,100,100,100);migration="fresh-fixed1e6-v1";
         }
+        if(map.AllowsPortalTravel)migration="fresh-portal25-8-v1";
         return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,PolicySha256=NewMobileMetricProfile.HashFor(map,repeated),GlobalR=18,WorldPolicy=map.WorldPolicy,
             Scene=map.SceneIdentity,NavigationSchema=NavSchema,ResumePolicy=Resume,Migration=migration,Revision=1,
             XBits=Bits(point.X),ZBits=Bits(point.Z),FacingXBits=Bits(0),FacingZBits=Bits(1),Resources=StoredMobileMetricResources.From(resources)};
