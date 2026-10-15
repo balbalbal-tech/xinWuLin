@@ -23,7 +23,7 @@ public sealed partial class NewMobileRuntimeRegistry
             lock(state.Gate)
             {
                 if(state.Disposed)return;
-                if(state.Registries!=0||state.Reservations.Any(x=>x is not null))
+                if(state.Registries!=0||state.Reservations.Any(x=>x is not null)||state.AvatarNpcs.HasReservations)
                     throw new InvalidOperationException("Shared Player pool still has registry owners or reservations");
                 state.Disposed=true;
             }
@@ -37,6 +37,7 @@ public sealed partial class NewMobileRuntimeRegistry
     private sealed class PlayerPoolState
     {
         internal readonly object Gate=new();
+        internal readonly AvatarNpcPoolState AvatarNpcs;
         internal readonly OwnedPlayerSlot?[] Slots;
         internal readonly Player?[] Players;
         internal readonly PlayerReservation?[] Reservations;
@@ -47,7 +48,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal PlayerPoolState(int capacity,bool shared)
         {
             if(capacity is <1 or >2)throw new ArgumentOutOfRangeException(nameof(capacity));
-            Shared=shared;Slots=new OwnedPlayerSlot?[capacity+1];Players=new Player?[capacity+1];Reservations=new PlayerReservation?[capacity+1];
+            AvatarNpcs=new(Gate,capacity);Shared=shared;Slots=new OwnedPlayerSlot?[capacity+1];Players=new Player?[capacity+1];Reservations=new PlayerReservation?[capacity+1];
             var addresses=new ulong[capacity+1];
             for(int i=1;i<=capacity;i++){Slots[i]=new();addresses[i]=Slots[i]!.Address;}
             Pool=new(capacity+1,capacity+1,addresses);

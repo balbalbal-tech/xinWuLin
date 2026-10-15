@@ -1,0 +1,9 @@
+# Bounded shared player-avatar NPC membership
+
+This NEW pool covers only player-avatar roots created by NewMobileRuntimeRegistry instances sharing one PlayerPoolState. Ordinary NPCs still belong to NewOrdinaryNpcRuntime's separate two-slot owner; no original GS-global NPC pool implementation or coverage is claimed.
+
+AvatarNpcPoolState owns real reservations and their actual root references. Shared allocation is bounded first-free NEW policy, independent of each registry's local RootSlot and of Player pool index. Nonshared admission may request its existing allocation index to preserve default order; this still creates an actual reservation in the independent table. A slot is unavailable from Acquire through terminal Release, even before Bind. Bind verifies actual root index/source identity, then records the exact root and selection identity. Resolve revalidates real root fields; Count is the actual shared table's exclusive bound including invalid slot0.
+
+All operations use the same gate as shared Player and Registry ownership. Release validates exact reservation, owner registry, and expected root reference, so stale reservations cannot release a reused numeric slot. It deliberately does not read root fields, because terminal cleanup may already have disposed the root. Failed construction may release an unbound reservation with expectedRoot null; once bound it must supply that exact root.
+
+This component must ship with actual Registry acquisition, bind, seed lookup/count, Player+178 assignment, live resolution and terminal/failed-construction release. It must not be shipped as an unconsumed placeholder. Preparing a transfer reserves only the target local RootSlot and must not allocate another avatar index. No transfer commit, lease rebinding, ordinary NPC migration or Host activation is provided.

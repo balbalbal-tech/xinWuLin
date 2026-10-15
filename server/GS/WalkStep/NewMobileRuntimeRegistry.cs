@@ -36,7 +36,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal WalkWorldSnapshot Seed(string identity)=>new(identity,0,100,0,1,OriginX,OriginY,
             Terrain,Triggers,Occupancy,Other,Other,NewMobileRuntimeProfile.WorldPolicy+": explicitly configured empty trigger plane, unknown terrain, no movement");
     }
-    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,int npcPoolIndex,PlayerReservation? reservation,Region region,FiniteWalkAuthority authority,ulong token)
+    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,int npcPoolIndex,PlayerReservation? reservation,AvatarNpcReservation? npcReservation,Region region,FiniteWalkAuthority authority,ulong token)
     {
         internal readonly NewMobileRuntimeHandle Handle=handle;
         internal readonly NpcEntity Entity=new(handle,root,npcPoolIndex,authority,token);
@@ -44,6 +44,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal readonly Player Player=player;
         internal readonly int PlayerPoolIndex=playerPoolIndex;
         internal readonly PlayerReservation? Reservation=reservation;
+        internal readonly AvatarNpcReservation? NpcReservation=npcReservation;
         internal int RootSlot=>Handle.Slot;
         internal int NpcPoolIndex=>Entity.PoolIndex;
         internal readonly Region Region=region;
@@ -89,11 +90,13 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             // identities are separate, not an implicit root-to-Player conversion.
             int slot=0;
             Player? preparedPlayer=null;
+            AvatarNpcReservation? npcReservation=null;
             try
             {
             slot=IsMetric?(playerPoolState!.Shared?FindAvailableRootSlot():playerSlot):1;
             if(roots[slot] is not null||rootSlots[slot] is not null||players[playerSlot] is not null)
                 throw new InvalidOperationException("Bounded runtime slots are reserved or live.");
+            if(IsMetric)npcReservation=playerPoolState!.AvatarNpcs.Acquire(this,playerPoolState.Shared?null:playerSlot);
             long nextGeneration=checked(slotGenerations[slot]+1);
             long serial=Interlocked.Increment(ref nextIdentity);
             if(serial>uint.MaxValue)throw new OverflowException("NEW source identity space exhausted; identities never reused.");
@@ -117,10 +120,11 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             FiniteWalkAuthority? authority=null;
             try
             {
-                // Current bounded default allocates the same number. NPC identity/index
-                // belongs to the entity; it is not a target registry root-slot conversion.
-                int npcPoolIndex=slot;
+                // Metric avatar identity belongs to the actual bounded shared owner,
+                // independent of this map registry's local root registration slot.
+                int npcPoolIndex=npcReservation?.Index??slot;
                 root.Recovered_StoreIdentityAt4d4878(handle.SourceId);root.Recovered_SetupIndexAt5ae3ee(npcPoolIndex);
+                if(IsMetric)playerPoolState!.AvatarNpcs.Bind(npcReservation!,this,root,handle.Identity);
                 root.NewInitializeUnpublishedMobile(new(player.Index,input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
                     resources?.Counter18D4,resources?.Word18B4??0,resources?.Idle18C4??0,resources?.Counter18B0??0,resources?.Counter18CC??0));
                 var region=new Region(root,originX,originY,cx,cy);
@@ -129,8 +133,15 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 rootSlots[slot]=root;players[playerSlot]=player; // reserve actual slots before binding; not publicly live
                 if(!ReferenceEquals(rootSlots[slot],root) || root.CurrentIndexAt0c!=npcPoolIndex || !ReferenceEquals(players[initial.OwnerIndex.Value],player))
                     throw new InvalidOperationException("Reserved pools do not resolve the exact root/player.");
+                int npcPoolCount=IsMetric?playerPoolState!.AvatarNpcs.Count:rootSlots.Length;
+                string npcIdentity=handle.Identity;
+                if(IsMetric)
+                {
+                    if(!ReferenceEquals(playerPoolState!.AvatarNpcs.Resolve(npcPoolIndex),root))throw new InvalidOperationException("Actual avatar pool lookup failed");
+                    npcIdentity=playerPoolState.AvatarNpcs.IdentityAt(npcPoolIndex)??throw new InvalidOperationException("Avatar pool identity missing");
+                }
                 var seed=new WalkRootSeed {Identity=handle.Identity,Basis=IsMetric?MetricDefinition:NewMobileRuntimeProfile.Definition,
-                    RootPoolIndex0C=K(root.CurrentIndexAt0c),PoolCount=K(rootSlots.Length),PoolSlotRootIdentity=K(handle.Identity),
+                    RootPoolIndex0C=K(root.CurrentIndexAt0c),PoolCount=K(npcPoolCount),PoolSlotRootIdentity=K(npcIdentity),
                     ContextOwnerRootIdentity=K(handle.Identity),OwnsCurrentOccupancy=K(ReferenceEquals(region.Member,root)),
                     TriggerCache110C=K(I(root,0x110c))};
                 // Strict reconciliation is mandatory: neither observation-import API is used.
@@ -138,13 +149,17 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
                 if(IsMetric)player.NewBindNpc(npcPoolIndex,topology);
-                var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,region,authority,topology);
+                var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,npcReservation,region,authority,topology);
                 roots[slot]=entry;players[playerSlot]=player;slotGenerations[slot]=nextGeneration;
                 return handle;
             }
             catch {player.RetireCanonical();rootSlots[slot]=null;players[playerSlot]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
             }
-            catch {if(IsMetric)try {preparedPlayer?.RetireCanonical();}finally {playerPoolState!.Release(reservation!,this);}throw;}
+            catch {if(IsMetric)try {preparedPlayer?.RetireCanonical();}finally
+                {
+                    try {if(npcReservation is not null)playerPoolState!.AvatarNpcs.Release(npcReservation,this,npcReservation.Root);}
+                    finally {playerPoolState!.Release(reservation!,this);}
+                }throw;}
         }
     }
     public void Publish(NewMobileRuntimeHandle handle)
@@ -161,7 +176,12 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             !ReferenceEquals(players[e.PlayerPoolIndex],e.Player) || e.Player.Index!=e.PlayerPoolIndex || e.RootSlot!=slot ||
             !ReferenceEquals(e.Region.Member,e.Root) || (published&&(!e.Published||e.Frozen)))
             throw new InvalidOperationException("Exact live registry/root/player/region selection lifetime required.");
-        if(IsMetric)playerPoolState!.Validate(e.Reservation??throw new InvalidOperationException("Player reservation missing"),this,e.Player);
+        if(IsMetric)
+        {
+            playerPoolState!.Validate(e.Reservation??throw new InvalidOperationException("Player reservation missing"),this,e.Player);
+            playerPoolState.AvatarNpcs.Validate(e.NpcReservation??throw new InvalidOperationException("Avatar reservation missing"),this,e.Root);
+            if(e.NpcPoolIndex!=e.NpcReservation.Index)throw new InvalidOperationException("Avatar index mismatch");
+        }
         e.Entity.AssertRegistration(handle);
         return e;
     }
@@ -226,7 +246,11 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             e.Player.RetireCanonical(); // NEW revoke canonical reads/connection before disposal
             e.Entity.RevokeRegistration(handle); // invalidate BEFORE unlink/reuse/dispose
             roots[handle.Slot]=null;rootSlots[handle.Slot]=null;players[playerSlot]=null;
-            if(IsMetric)playerPoolState!.Release(e.Reservation!,this);
+            if(IsMetric)
+            {
+                playerPoolState!.AvatarNpcs.Release(e.NpcReservation!,this,e.Root);
+                playerPoolState.Release(e.Reservation!,this);
+            }
             e.Entity.DisposeRetired();
         }
     }
