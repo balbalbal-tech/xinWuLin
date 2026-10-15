@@ -135,6 +135,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
         label.Text = value.Name;
+        ApplyRemoteOverheadHealth(actor, value);
         if (value.Asset == OrdinaryAssetContract.Male1011)
         {
             // Full82/417 replace the admitted visible list on this same entry.
@@ -158,6 +159,29 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         // Actor applies the renderer reflection once in SetSourceHeading.
         actor.SetSourceHeading(value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : value.Asset is OrdinaryAssetContract.Creature1797 or OrdinaryAssetContract.Creature1166 ? 180 : 270));
         actor.SetSourceScale(1);
+    }
+    private void ApplyRemoteOverheadHealth(ActorView actor, New_OrdinaryRenderProjection value)
+    {
+        if (scope.AdmissionPolicy != OrdinaryAdmissionPolicy.RemotePlayerV1) return;
+        // Exact admitted82/85 values. No absolute HP is reconstructed from the
+        // server's explicitly proportional observer payload; no dead inference.
+        if (value.Health64 is not { } hp || value.MaximumHealth64 is not { } maximum ||
+            hp < 0 || hp > int.MaxValue || maximum <= 0 || maximum > int.MaxValue)
+        {
+            // MaxHP0 is unavailable, not an invented denominator. Reuse the
+            // same child when valid data returns, without retaining a stale bar.
+            if (actor.OverheadHealth is { } unavailable) { unavailable.Visible = false; unavailable.SetProcess(false); }
+            return;
+        }
+        // Original UIProgressBar.value clamps to[0,1]. Preserve the received
+        // value in the projection; clamp only this existing draw component.
+        int drawHp = (int)Math.Min(hp, maximum), drawMaximum = (int)maximum;
+        var state = actor.OverheadHealth?.State;
+        long revision = state?.Revision ?? -1;
+        if (state is null || state.Hp != drawHp || state.MaxHp != drawMaximum) revision = checked(revision + 1);
+        // Local receipt1 belongs to this Actor instance, already fenced by
+        // Current(entry)/CreationIdentity; it is not a fabricated wire generation.
+        if (actor.SetOverheadHealth(1, revision, drawHp, drawMaximum)) actor.OverheadHealth!.SetProcess(true);
     }
     private static void Release(Node actor)
     { if (GodotObject.IsInstanceValid(actor)) { actor.GetParent()?.RemoveChild(actor); actor.QueueFree(); } }
