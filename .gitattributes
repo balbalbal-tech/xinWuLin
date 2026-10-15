@@ -771,3 +771,7 @@
 "/tests/CombatTestSkillBatchManifest/manifests/sword-remaining-three-own-icons.json" -text
 "/tests/CombatTestSkillBatchManifest/manifests/sword131-generic-single.json" -text
 "/server-business/Online/CombatTestItems/Resources/appearance-weapons.catalog.json" -text
+
+# Preserve exact original event scripts/tables, including nested source resources.
+/server-business/ModernLua/data/player-events/** -text
+/server/GS/PlayerTaskStateBinding/Resources/taskid_status.txt -text
