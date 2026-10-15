@@ -1,0 +1,13 @@
+# AntiPlug真实配置owner：原disabled出口有限恢复
+
+固定GS ELF ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf，静态查看，不执行旧二进制。g_AntiPlugConfig=3000460，原对象2240B；static904bad→ctor8fd814，startup4b0b07→Init8fda50。这里仅拥有WorldSet前置所需的base三字段，不伪造其余成员/vector/图片生成器。
+
+ctor8fd8a0、8fda0c、8fda44分别明确+18/+8ac/+8b8=0，但这不是初始化已成功。Init成功打开settings/antiplugin_config.ini后按8fdacd..8fdba8顺序：base/prisontimefactor默认1440→+8b8；saytimeinterval默认30→wrap32(value*18)→+8ac；switch默认0→+18。switch==0走原成功return1；非零需要8fdc74/8fe51e/8fe65e/8fe9da和90c7fc，未恢复，明确抛unsupported并保留已写base前缀。
+
+实际输入固定gs5988037fa7f800370581c30c23d3b12a37655a9c/settings/antiplugin_config.ini：Gitblob7f2873f1e5021f1677bd06d15208d732201252b0，6109B，SHA256 2ca8f5a0bdeb993844be22cfcdc8519db5248a45b67a409c0c6cc6b4c5336f67。connector返回UTF8转码；严格GBK反编码无replacement且重算Gitblob与官方匹配后使用原字节。实际三键为1440/30/0，复用KIniFile原字节解析器，不删注释、不重新拼配置。
+
+ReadLoadedSwitch8fe8dc有NEW资格门：只有实际INI完成disabled分支才可供将来WorldSet读取；new owner、失败加载、enabled未恢复都拒绝。源裸getter8fe8dc只读+18，资格门是NEW适配，不冒称原getter另有验证。缺文件原log并return0；本接口File异常传播且撤销资格，不冒原诊断实现。加载中异常保留此前字段写，不回滚；安全parser拒绝原atoi溢出未定义域。
+
+未挂Host，无新timer，无反外挂功能声明。WorldSet SyncSys、mission及其它原前置仍mandatory，不能因该owner可实际完成disabled加载就越过它们直接采raw24。启用配置不能偷偷改switch=0或忽略子loader。
+
+执行：89531自然exit0；Debug 0 warnings / 0 errors；14项实际原INI/缺键默认/未完成资格/unsupported/异常前缀检查PASS。
