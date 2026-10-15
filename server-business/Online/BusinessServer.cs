@@ -676,6 +676,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             lock(_sendGate)Volatile.Write(ref _recoveryMode,1);
             ClearReplies();Capture?.Clear();
         }
+        internal ulong MobileNpcRpcSequence;
         internal string? Account,TokenHash;internal uint? Character;internal long Window,AuthWindow;internal int Count,AuthAttempts;internal List<byte[]>? Capture;internal readonly Dictionary<string,Cached> Replies=[];
         // Dictionary enumeration is not FIFO after removals: a new entry can reuse
         // the oldest entry's storage slot and be evicted by the next request. Long
@@ -710,7 +711,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         internal void Enqueue(byte[] frame,bool recoverySafe=false,bool travelSafe=false,bool actorFree=false)
         {
             if(Stop.IsCancellationRequested)return;
-            if(MobileBootstrap&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true}))return;
+            if(MobileBootstrap&&!MobileOutboundAllowed(System.Buffers.Binary.BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)),MobileWorld?.SpeedEpoch>0,MobileWorld?.OwnerHpAdmission==true,MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureAttributes:true},MobileWorld is{Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true},MobileWorld is{Ready:true,RemotePlayers:true},MobileWorld is{Ready:true,EquipmentPreview:true},MobileWorld is{Ready:true,NpcDialogueTest:true}))return;
             bool knownActorFree=KnownActorFreeRefusal(frame);
             if(actorFree&&!knownActorFree)throw new InvalidOperationException("actor_free_contract_mismatch");
             actorFree=knownActorFree;

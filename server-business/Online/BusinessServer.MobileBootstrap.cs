@@ -31,7 +31,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false,bool EnableNpcDialogueTest=false);
 
 public sealed partial class BusinessServer
 {
@@ -103,7 +103,7 @@ public sealed partial class BusinessServer
             knownCreatures.Add(sourceId,creation);
         }
         internal void Forget(uint sourceId)=>knownCreatures.Remove(sourceId);
-        internal bool RemotePlayers,EquipmentPreview;
+        internal bool RemotePlayers,EquipmentPreview,NpcDialogueTest;
         internal readonly Dictionary<uint,MobileSelection> KnownPlayers=new();
         internal bool OwnerHpAdmission;
         internal bool OrdinaryCreatureAttributes;
@@ -126,6 +126,7 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.EnableNpcDialogueTest&&!mobile.EnableBoundedPortalLifetimeTransfer)throw new InvalidDataException("mobile_npc_dialogue_requires_bounded_test");
         if(mobile.Audience is (MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotEquipmentPreviewAdmission) && mobile.Projection.HeroPrototypeId!=900)
             throw new InvalidDataException("mobile_two_player_prototype_900_required");
         if(mobile.NpcFaceOwnerAfterStop && (mobile.NpcStopAfterSteps!=2 || mobile.Audience!=MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission || mobile.MobileMapId!=25))
@@ -325,11 +326,12 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false)=>(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false,bool ordinaryCreatureMotion=false,bool remotePlayers=false,bool equipmentPreview=false,bool npcDialogueTest=false)=>(npcDialogueTest&&op is (41 or 228 or 229 or 230 or 242 or 243))||(equipmentPreview&&op is (99 or 101 or 106 or 417))||(remotePlayers&&op is (47 or 48 or 51))||(ordinaryCreatureMotion&&op is (64 or 215 or 216 or 217))||((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
         if(!peer.MobileBootstrap)return false;
+        if(_mobileOptions?.EnableNpcDialogueTest==true && packet.Opcode is 240 or 241)return HandleMobileNpcDialogue(peer,packet);
         if(MobileEquipmentPreviewEnabled && packet.Opcode is 98 or 100)return HandleMobileEquipmentPreview(peer,packet);
         if(packet.Opcode==3)
         {
@@ -453,7 +455,7 @@ public sealed partial class BusinessServer
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){EquipmentPreview=MobileEquipmentPreviewEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId)??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){NpcDialogueTest=_mobileOptions?.EnableNpcDialogueTest==true,EquipmentPreview=MobileEquipmentPreviewEnabled,RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId)??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
         if(MobileRuntimeEnabled)
         {
             var registry=registryForScope??throw new InvalidOperationException("mobile_registry_missing");
@@ -515,6 +517,7 @@ public sealed partial class BusinessServer
     }
     private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
+        RetireMobileNpcDialogue(peer);
         if(peer.MobileWorld is not{} scope)return;
         try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope,deferredDepartures);}
         finally

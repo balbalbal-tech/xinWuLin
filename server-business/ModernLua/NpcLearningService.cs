@@ -368,6 +368,12 @@ public sealed class NpcLearningService : IDisposable
         }
     }
     public LearningResult Choose(ActorToken actor,NpcToken npc,string sessionId,int revision,string optionToken)
+        =>ChooseCore(actor,npc,sessionId,revision,optionToken,false);
+    // NEW explicit mobile test subset. Original issued option ordering is retained;
+    // unsupported callbacks are rejected before any Lua/business side effect.
+    internal LearningResult ChooseMobileTest(ActorToken actor,NpcToken npc,string sessionId,int revision,string optionToken)
+        =>ChooseCore(actor,npc,sessionId,revision,optionToken,true);
+    private LearningResult ChooseCore(ActorToken actor,NpcToken npc,string sessionId,int revision,string optionToken,bool mobileTest)
     {
         lock(_gate)
         {
@@ -377,6 +383,8 @@ public sealed class NpcLearningService : IDisposable
             if(player.Revision!=session.ActorRevision || player.Map!=session.Map||player.X!=session.X||player.Y!=session.Y || _time.GetElapsedTime(session.IssuedAt)>=TimeSpan.FromMinutes(2))
             {CloseSession(actor.Id);throw new InvalidOperationException("expired_dialogue");}
             if(!session.Options.TryGetValue(optionToken,out Option? option))throw new InvalidOperationException("option_not_issued_to_session");
+            if(mobileTest&&option.Callback is not ("luaLearnLifeSkill" or "LearnYes" or "LearnNo" or "Info" or "lifeskill_Info" or "exit_dialog"))
+                return new(false,!_dirty,"mobile_test_callback_unsupported",null,CopyView(session.View));
             if(!option.Available)return new(false,!_dirty,option.Reason??"feature_not_implemented",null,CopyView(session.View));
             if(IsTransfer(option.Callback))
             {
