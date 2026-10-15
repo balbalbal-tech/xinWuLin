@@ -12,4 +12,5 @@
     <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
   </PropertyGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <ItemGroup><EmbeddedResource Include="Resources/chatctrl.ini" LogicalName="Jianxia2.GS.Configuration.chatctrl.ini" /></ItemGroup>
 </Project>

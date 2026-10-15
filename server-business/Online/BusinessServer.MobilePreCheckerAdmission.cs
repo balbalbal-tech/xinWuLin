@@ -28,6 +28,13 @@ public sealed partial class BusinessServer
                 catch(New_PlayerTaskValueUnavailableException e)when(e.Key==key)
                 {missing.Add($"task:{key}:{e.Reason}");return null;}
             }
+            // WorkA reaches the chat task independently of flag8000. This is
+            // only a readiness read; it never runs 9e6a6a or its task setter.
+            if(MobileChatConfiguration is not {} chat)missing.Add("provider:loaded-chat-controller-configuration");
+            else if(chat.TaskValue!=0 && chat.TaskValue is >=0 and <=65535)
+                _=ReadTask(chat.TaskValue);
+            // Invalid signed keys produce0 in the original getter; key0 is
+            // skipped by the earlier manager-key guard.
             var backing=scope.Registry.InspectPlayerBacking(runtime);
             uint flags=scope.Registry.ReadPlayer32(runtime,backing.PlayerAddress+0x8720c);
             if((flags&0x8000)==0)

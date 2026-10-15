@@ -1,10 +1,12 @@
 using Jianxia2.Server.GS.PlayerTaskStateBinding;
+using Recovered.GS.Configuration;
 
 namespace Jianxia2.BusinessHost;
 
 public sealed partial class BusinessServer
 {
     private New_FixedPlayerTaskConfiguration? _mobileTaskConfiguration;
+    internal New_FixedChatControllerConfiguration? MobileChatConfiguration {get;private set;}
     // The future pre-checker provider borrows this same normally loaded object.
     // No Player task values, setters or update callbacks are inferred here.
     internal Recovered_PlayerTaskConfiguration? MobileTaskConfiguration=>_mobileTaskConfiguration?.Configuration;
@@ -12,7 +14,11 @@ public sealed partial class BusinessServer
     private void InitializeMobileTaskConfiguration()
     {
         if(!MobileMetricEnabled)return;
-        try{_mobileTaskConfiguration=New_FixedPlayerTaskConfiguration.Load();}
+        try
+        {
+            _mobileTaskConfiguration=New_FixedPlayerTaskConfiguration.Load();
+            MobileChatConfiguration=New_FixedChatControllerConfiguration.Load();
+        }
         catch(Exception failure)
         {
             // NEW constructor failure cleanup, before any listener/timer starts.
