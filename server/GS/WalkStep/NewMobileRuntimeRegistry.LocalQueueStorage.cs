@@ -11,8 +11,8 @@ public sealed partial class NewMobileRuntimeRegistry
     {
         // Actual per-allocation objects, never an empty list fabricated on callback.
         // This fresh construction does not import native pending events from a save.
-        private Recovered_DualSentinelList? localEvents;
-        private Recovered_KNode? saveEventNode;
+        private Recovered_DualSentinelList? localEvents { get=>data!.LocalEvents; set=>data!.LocalEvents=value; }
+        private Recovered_KNode? saveEventNode { get=>data!.SaveEventNode; set=>data!.SaveEventNode=value; }
         private void ConstructLocalQueueStorage()
         {
             localEvents=Recovered_DualSentinelList.Recovered_ConstructAt4b9cfa();

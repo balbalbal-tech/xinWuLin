@@ -27,7 +27,8 @@ public sealed partial class NewMobileRuntimeRegistry
         private bool retired;
         private readonly OwnedPlayerSlot? ownedSlot;
         private readonly NewOwnedPlayerData.Lease? dataLease;
-        private int knownByteCount;
+        private readonly PlayerData? data;
+        private int knownByteCount { get=>data!.KnownByteCount; set=>data!.KnownByteCount=value; }
         internal readonly ulong Address;
         internal object? ConnectionRegistration;
         internal Player(int index,bool canonical,OwnedPlayerSlot? slot=null)
@@ -35,7 +36,7 @@ public sealed partial class NewMobileRuntimeRegistry
             legacyIndex=index;
             if(!canonical)return; // legacy idle projection has no new raw interface
             ownedSlot=slot??throw new InvalidOperationException("NEW actual owned Player slot required");
-            Address=slot.Address;dataLease=slot.Claim(this);bytes=dataLease.Bytes(this);known=dataLease.Known(this);
+            Address=slot.Address;dataLease=slot.Claim(this);data=slot.Children!;bytes=dataLease.Bytes(this);known=dataLease.Known(this);
             try
             {
             ConstructTeamStorage();
@@ -118,6 +119,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal void RetireCanonical()
         {
             if(bytes is null||retired)return;
+            dataLease!.RequireCurrent(this); // destruction must never run through a stale wrapper
             retired=true;ConnectionRegistration=null; // revoke wrapper before any child cleanup
             RetireEventSwitchStorage();
             try {RetireMissionStorage();}

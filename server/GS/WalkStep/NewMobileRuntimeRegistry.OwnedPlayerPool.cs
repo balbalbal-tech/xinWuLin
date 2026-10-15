@@ -12,15 +12,27 @@ public sealed partial class NewMobileRuntimeRegistry
         private readonly NewOwnedPlayerData data=new(NewPlayerRepresentedExtent);
         private NewOwnedPlayerData.Lease? lease;
         internal Player? Owner=>lease?.Wrapper as Player;
+        internal PlayerData? Children;
         internal NewOwnedPlayerData.Lease Claim(Player player)
         {
             if(lease is not null)throw new InvalidOperationException("NEW persistent Player slot already leased");
-            return lease=data.Claim(player);
+            var children=new PlayerData();
+            lease=data.Claim(player);Children=children;return lease;
+        }
+        internal void Detach(Player player)
+        {
+            var active=lease??throw new InvalidOperationException("NEW Player wrapper missing");
+            data.Detach(active,player);lease=null;
+        }
+        internal NewOwnedPlayerData.Lease Attach(Player player)
+        {
+            if(Children is null||lease is not null)throw new InvalidOperationException("NEW detached Player data required");
+            return lease=data.Attach(player);
         }
         internal void Release(Player player)
         {
             var active=lease??throw new InvalidOperationException("NEW persistent Player slot owner missing");
-            data.Release(active,player);lease=null;
+            data.Release(active,player);lease=null;Children=null;
         }
     }
     private void InitializeOwnedPlayerPool(int capacity)

@@ -6,7 +6,7 @@ public sealed partial class NewMobileRuntimeRegistry
 {
     private sealed partial class Player
     {
-        private bool saveOwnerBound;
+        private bool saveOwnerBound { get=>data!.SaveOwnerBound; set=>data!.SaveOwnerBound=value; }
         private void ConstructSaveOwnerStorage()
             =>Recovered_PlayerCallbackBinding.InitializeAt51eba8(checked(Address+0x47120),new SaveOwnerMemory(this,null));
         internal void BindSaveOwnerForNewAdmission(Func<uint> freshFrame)

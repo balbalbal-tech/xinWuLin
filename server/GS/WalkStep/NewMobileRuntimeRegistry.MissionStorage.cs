@@ -8,7 +8,7 @@ public sealed partial class NewMobileRuntimeRegistry
     private sealed partial class Player
     {
         private const int MissionMappingOffset=0x3a8+0x68;
-        private int[]? missionCells;
+        private int[]? missionCells { get=>data!.MissionCells; set=>data!.MissionCells=value; }
         // NEW per-wrapper heap mapping in this persistent owned-slot address reservation.
         // It is not native allocation, part of the Player extent or a saved pointer.
         private ulong MissionCellsAddress=>checked(Address+0xf0000);

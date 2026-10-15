@@ -8,7 +8,8 @@ public sealed partial class NewMobileRuntimeRegistry
     public const int NewPlayerCheckerExtent=0x1c0;
     private sealed partial class Player
     {
-        private bool checkerConstructed,checkerOwnerBound;
+        private bool checkerConstructed { get=>data!.CheckerConstructed; set=>data!.CheckerConstructed=value; }
+        private bool checkerOwnerBound { get=>data!.CheckerOwnerBound; set=>data!.CheckerOwnerBound=value; }
         // Opaque fixed-source function identities, never callable/native pointers.
         private static readonly ulong[] CheckerMethods=
             [0x5318ce,0x52fc68,0x52ff94,0x5302f8,0x5305e0,0x530a04,0x530fb6,0x53159a,0x5317c6,0x5317d4];

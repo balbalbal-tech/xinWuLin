@@ -13,9 +13,9 @@ public sealed partial class NewMobileRuntimeRegistry
     private sealed partial class Player
     {
         private const int EventVectorOffset=0x92e40;
-        private byte[]? eventSwitches;
-        private INewPlayerEventSwitchDefinitions? eventDefinitions;
-        private NewPlayerEventSwitchDefinition[]? eventDefinitionSnapshot;
+        private byte[]? eventSwitches { get=>data!.EventSwitches; set=>data!.EventSwitches=value; }
+        private INewPlayerEventSwitchDefinitions? eventDefinitions { get=>data!.EventDefinitions; set=>data!.EventDefinitions=value; }
+        private NewPlayerEventSwitchDefinition[]? eventDefinitionSnapshot { get=>data!.EventDefinitionSnapshot; set=>data!.EventDefinitionSnapshot=value; }
         private ulong EventCellsAddress=>checked(Address+0xf0100); // NEW managed heap reservation, not native pointer restoration.
         private void ConstructEventSwitchStorage()
         {

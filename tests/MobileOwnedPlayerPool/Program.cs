@@ -26,7 +26,7 @@ Check(r.ReadPlayer32(a,addr+0x300)==9);
 oldObject.GetType().GetMethod("Put32",flags)!.Invoke(oldObject,new object[]{0x8731c,2u});
 Check(r.ReadPlayer32(a,addr+0x8731c)==2); // actual mutable bytes, not a synthesized getter
 Reject(()=>r.ReadPlayer32(a,addr+0x87320));
-var task=oldObject.GetType().GetField("taskStorage",flags)!.GetValue(oldObject)!;
+var task=oldObject.GetType().GetProperty("taskStorage",flags)!.GetValue(oldObject)!;
 var saveType=oldObject.GetType().GetNestedType("SaveOwnerMemory",BindingFlags.NonPublic)!;
 var save=Activator.CreateInstance(saveType,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,null,new object?[]{oldObject,(Func<uint>)(()=>7)},null)!;
 var missionType=oldObject.GetType().GetNestedType("MissionMemory",BindingFlags.NonPublic)!;

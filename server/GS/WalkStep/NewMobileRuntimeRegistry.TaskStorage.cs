@@ -4,7 +4,7 @@ public sealed partial class NewMobileRuntimeRegistry
 {
     private sealed partial class Player
     {
-        private Recovered_PlayerTaskStorage? taskStorage;
+        private Recovered_PlayerTaskStorage? taskStorage { get=>data!.TaskStorage; set=>data!.TaskStorage=value; }
         private New_PlayerSparseTaskReadBridge? taskReadBridge;
         private void ConstructTaskStorage()
         {
@@ -19,8 +19,17 @@ public sealed partial class NewMobileRuntimeRegistry
                 throw new InvalidOperationException("NEW registered fresh Player task binding required.");
             // NEW admission mapping of the later explicit enclosing-owner write;
             // it is not an eager part of7e6104 or proof of full Player construction.
-            taskStorage.Recovered_BindOwnerAt4d9512(Address);
-            taskReadBridge=new(taskStorage,configuration,readCurrent);
+            if(!data!.TaskOwnerBound)
+            {taskStorage.Recovered_BindOwnerAt4d9512(Address);data.TaskOwnerBound=true;}
+            object registration=ConnectionRegistration;
+            int ReadUnderWrapper(int key)
+            {
+                Live();if(!ReferenceEquals(ConnectionRegistration,registration))throw new InvalidOperationException("NEW task registration revoked");
+                int value=readCurrent(key);
+                Live();if(!ReferenceEquals(ConnectionRegistration,registration))throw new InvalidOperationException("NEW task registration revoked");
+                return value;
+            }
+            taskReadBridge=new(taskStorage,configuration,ReadUnderWrapper);
             foreach(int key in keys)taskReadBridge.ReadCurrent(key);
         }
         private bool TryReadTaskStorage(int offset,int width,out ulong value)
