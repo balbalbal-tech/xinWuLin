@@ -13,6 +13,7 @@ import struct
 # Optional groups are derived from the checked-out managed imports, not a future
 # ABI list. Historical DLLs may lack an entire group or a later extension.
 def optional_group(name):
+    if name.startswith('local_calendar_'): return 'localCalendar'
     if name.startswith('isolate_init_'): return 'isolateInit'
     if name.startswith('event_lua_preexport_') or name == 'event_lua_register_string_watch': return 'eventPreexport'
     if name.startswith('event_lua_gdata_'): return 'eventGdata'

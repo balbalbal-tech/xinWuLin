@@ -32,7 +32,8 @@ def run_compiler(command, out):
 def build_command(root, source, library):
     bridges = [root / 'server-business/ModernLua/native' / name
                for name in ('business_lua.c', 'wanted_lua.c', 'growth_lua.c',
-                            'event_lua.c', 'armory_watch_lua.c', 'isolate_init_lua.c')]
+                            'event_lua.c', 'armory_watch_lua.c', 'isolate_init_lua.c',
+                            'local_calendar.c')]
     sources = bridges + [f for f in sorted(source.glob('*.c')) if f.name not in EXCLUDED]
     # Compile C, not C++; /MT avoids a separate MSVC runtime DLL deployment.
     # Do NOT set LUA_BUILD_AS_DLL: the Lua core is private in this one bridge DLL.
