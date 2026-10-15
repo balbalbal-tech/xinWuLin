@@ -8,7 +8,7 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
 public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797, Creature1166 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
-    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false)
+    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false)
 {
     public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false, MobileOrdinaryDefinition? definition = null)
     {
@@ -190,15 +190,17 @@ public sealed class New_OrdinaryRenderScope
         // NEW supported-mask domain. Validate every mask byte/value before one atomic apply.
         if(packet.Opcode==84)
         {
-            for(int i=0;i<mask.Length;i++)if((mask[i] & ~(i==1?6:0))!=0)throw new InvalidDataException("remote_attribute32_mask");
-            int? speed=null,turn=null;
+            for(int i=0;i<mask.Length;i++)if((mask[i] & ~(i==1?6:i==2?64:0))!=0)throw new InvalidDataException("remote_attribute32_mask");
+            int? speed=null,turn=null,flags=null;
             foreach(var value in update.Values)
             {
-                int bits=value.AsSigned32();float v=BitConverter.Int32BitsToSingle(bits);
+                int bits=value.AsSigned32();
+                if(value.Index==22){flags=bits;continue;} // Raw I32. Only bit0x800 has a presentation meaning here.
+                float v=BitConverter.Int32BitsToSingle(bits);
                 if(!float.IsFinite(v)||v<0)throw new InvalidDataException("remote_attribute32_value");
                 if(value.Index==9)speed=bits;else if(value.Index==10)turn=bits;else throw new InvalidDataException("remote_attribute32_slot");
             }
-            Registry.ApplyMoveSpeed32(update.Guid,speed,turn);
+            Registry.ApplyMoveSpeed32(update.Guid,speed,turn,flags);
         }
         else if(packet.Opcode==85)
         {
@@ -243,7 +245,7 @@ public sealed class New_OrdinaryRenderScope
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
     {
         var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowPathMotion,AllowWestCreature,definitions.GetValueOrDefault(entry.Guid));
-        return value with { Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees };
+        return value with { Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees, PlayerWalkMode=AdmissionPolicy==OrdinaryAdmissionPolicy.RemotePlayerV1&&(entry.Snapshot().Body.Values32[22]&0x800)!=0 };
     }
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&
         ReferenceEquals(entry.ScopeIdentity, Registry.ScopeIdentity) && ReferenceEquals(Registry.FindController(entry.Guid), entry);

@@ -133,6 +133,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
         label.Text = value.Name;
+        if (value.Asset == OrdinaryAssetContract.Male1011) actor.SetSourcePlayerWalkMode(value.PlayerWalkMode);
         actor.UpdateState(renderPosition(value.Position), moving: value.Moving, dead: value.Dead, snap: true);
         // Same NEW static display convention as the finite bootstrap profile.
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The

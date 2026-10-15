@@ -37,11 +37,11 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if(!entries.TryGetValue(guid,out var entity))return false;
         RequireCurrent(entity);entity.ApplyTurn(opcode,position,direction,target);return true;
     }
-    public bool ApplyMoveSpeed32(ObjGuid guid, int? raw, int? turnRaw = null)
+    public bool ApplyMoveSpeed32(ObjGuid guid, int? raw, int? turnRaw = null, int? flagsRaw = null)
     {
         CheckActive();
         if (!entries.TryGetValue(guid, out var entity)) return false;
-        RequireCurrent(entity); entity.ApplyMoveSpeed32(raw, turnRaw); return true;
+        RequireCurrent(entity); entity.ApplyMoveSpeed32(raw, turnRaw, flagsRaw); return true;
     }
     public bool ApplyHealth64(ObjGuid guid, long? health, long? maximum)
     {
@@ -134,7 +134,7 @@ public sealed class New_OrdinaryObject
     public Vector3f? StopTarget { get; private set; }
     public bool StopCorrectionActive { get; private set; }
     private float stopSpeed;
-    private int? moveSpeedOverlay, turnSpeedOverlay;
+    private int? moveSpeedOverlay, turnSpeedOverlay, playerFlagsOverlay;
     private readonly bool allowPath;
     private readonly bool remotePlayer;
     private OrdinaryPathState? path;
@@ -155,7 +155,7 @@ public sealed class New_OrdinaryObject
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes, bool allowPath=false, bool remotePlayer=false)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; this.allowPath=allowPath; this.remotePlayer=remotePlayer; if(allowPath){var initial=MobileWorldCodec.DecodeCreateObject(new(82,wire),hero);path=OrdinaryPathState.From82(initial,remotePlayer);RememberPathHeading(initial.Body.Locatable.Direction);} }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero),remotePlayer):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = turnSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
+    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero),remotePlayer):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = turnSpeedOverlay = playerFlagsOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
     internal void ApplyPath(OrdinaryPathPacket packet,bool start)
     {
         if(!Alive)throw new InvalidOperationException("ordinary_creation_retired");
@@ -178,11 +178,13 @@ public sealed class New_OrdinaryObject
             BitConverter.Int32BitsToSingle(current.Body.Values32[9]),BitConverter.Int32BitsToSingle(current.Body.Values32[10]));
         relocation=transform;RememberPathHeading(transform.Direction);
     }
-    internal void ApplyMoveSpeed32(int? raw, int? turnRaw)
+    internal void ApplyMoveSpeed32(int? raw, int? turnRaw, int? flagsRaw)
     {
+        if (flagsRaw.HasValue && !remotePlayer) throw new InvalidOperationException("remote_flags_scope");
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
         if (raw.HasValue) moveSpeedOverlay = raw.Value;
         if (turnRaw.HasValue) turnSpeedOverlay = turnRaw.Value;
+        if (flagsRaw.HasValue) playerFlagsOverlay = flagsRaw.Value;
         // Existing217 keeps its captured speed; the next217 reads this snapshot.
     }
     internal void ApplyHealth64(long? health, long? maximum)
@@ -272,6 +274,7 @@ public sealed class New_OrdinaryObject
         }
         if (moveSpeedOverlay.HasValue) result.Body.Values32[9] = moveSpeedOverlay.Value;
         if (turnSpeedOverlay.HasValue) result.Body.Values32[10] = turnSpeedOverlay.Value;
+        if (playerFlagsOverlay.HasValue) result.Body.Values32[22] = playerFlagsOverlay.Value;
         if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
         if (maximumOverlay.HasValue) result.Body.Values64[4] = maximumOverlay.Value;
         if (deadOverlay.HasValue) result.Body.Unit.IsDead = deadOverlay.Value;

@@ -13,12 +13,18 @@ internal static class SourceEquippedLocomotion
         "res://assets/characters/player_unity_10212.gltf" => 2,
         _ => 0
     };
-    internal static Selection Select(int body, int thirdClass, bool running)
+    internal static Selection Select(int body, int thirdClass, bool running, bool walking = false)
     {
-        int state = running ? 3 : 0;
+        int state = running ? (walking ? 2 : 3) : 0;
         int index = body * 10000 + thirdClass * 100 + state;
         string fallback = running ? "locomotion_run" : "locomotion_idle";
         string suffix = body == 1 ? "m1" : "w1";
+        if (running && walking)
+        {
+            // Exact auto_basic_actions10002; only the admitted unarmed Male1011 contract.
+            if (body != 1 || thirdClass != 0) throw new InvalidOperationException("source_walk_contract");
+            return new(index, "z_move_m1", "locomotion_idle", "source_basic_action:10002:z_move_m1");
+        }
         // Explicit finite export of the recovered auto_basic_actions rows.
         // Equipping alone never requests Battle_Stand(1) or Walk(2).
         string? group = (body, thirdClass) switch

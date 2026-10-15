@@ -12,7 +12,7 @@ internal static class EquippedLocomotionClips
     private const string LibraryName = "source_equipped";
     private sealed record Track(string Path, string Kind, UnitySourceCurve[] Components);
     private sealed record Clip(string Name, double Duration, int Rate, Track[] Tracks);
-    private static Dictionary<string, Clip>? _clips;
+    private static Dictionary<string, Clip>? _clips, _walkClips;
     private static IEnumerable<Node> Nodes(Node node)
     { yield return node; foreach (Node child in node.GetChildren()) foreach (Node item in Nodes(child)) yield return item; }
 
@@ -20,7 +20,7 @@ internal static class EquippedLocomotionClips
     {
         string alias = LibraryName + "/" + sourceClip;
         if (player.HasAnimation(alias)) return alias;
-        var clips = _clips ??= Load();
+        var clips = sourceClip == "z_move_m1" ? (_walkClips ??= Load(true)) : (_clips ??= Load(false));
         if (!clips.TryGetValue(sourceClip, out var source)) throw new InvalidDataException("clip_not_exported:" + sourceClip);
         Node root = player.GetNode(player.RootNode);
         var nodes = Nodes(root).OfType<Node3D>().ToArray();
@@ -75,9 +75,9 @@ internal static class EquippedLocomotionClips
         catch { animation.Dispose(); throw; }
     }
 
-    private static Dictionary<string, Clip> Load()
+    private static Dictionary<string, Clip> Load(bool walk)
     {
-        var bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), "LocomotionSource/equipped-clips.json.gz", CancellationToken.None, 128 * 1024);
+        var bytes = AssetFile.Read(ProjectSettings.GlobalizePath("res://"), walk ? "LocomotionSource/player-walk-clip.json.gz" : "LocomotionSource/equipped-clips.json.gz", CancellationToken.None, 128 * 1024);
         using var input = new MemoryStream(bytes);
         using var zip = new GZipStream(input, CompressionMode.Decompress);
         using var output = new MemoryStream();
@@ -88,7 +88,7 @@ internal static class EquippedLocomotionClips
         var root = doc.RootElement;
         if (root.GetProperty("version").GetInt32() != 1) throw new InvalidDataException("clip_bundle_version");
         var result = new Dictionary<string, Clip>(StringComparer.Ordinal);
-        var allowed = new HashSet<string>(StringComparer.Ordinal) { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" };
+        var allowed = walk ? new HashSet<string>(StringComparer.Ordinal) { "z_move_m1" } : new HashSet<string>(StringComparer.Ordinal) { "d_walk_m1", "d_walk_w1", "c_walk_m1", "d_stand2_m1", "d_stand2_w1", "c_stand2_m1" };
         foreach (var value in root.GetProperty("clips").EnumerateArray())
         {
             string name = value.GetProperty("name").GetString()!;

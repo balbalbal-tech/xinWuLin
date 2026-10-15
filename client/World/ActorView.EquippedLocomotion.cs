@@ -6,6 +6,14 @@ public partial class ActorView
 {
     private int _sourceEquipmentThirdClass;
     private bool _directSourceLocomotion;
+    private bool _sourcePlayerWalkMode;
+
+    internal void SetSourcePlayerWalkMode(bool enabled)
+    {
+        if (_sourcePlayerWalkMode == enabled) return;
+        _sourcePlayerWalkMode = enabled;
+        if (_playing is "idle" or "run") _playing = "";
+    }
 
     // Animation selection only: mobile presentation already owns position.
     // Attaching a motion buffer here would introduce a second movement owner.
@@ -35,10 +43,10 @@ public partial class ActorView
         if ((!UsesSourceLocomotion && !_directSourceLocomotion) || name is not ("idle" or "run")) return name;
         int body = SourceEquippedLocomotion.Body(ModelPath);
         if (body == 0) return name; // This finite source export is only for these two avatars.
-        var selection = SourceEquippedLocomotion.Select(body, _sourceEquipmentThirdClass, name == "run");
+        var selection = SourceEquippedLocomotion.Select(body, _sourceEquipmentThirdClass, name == "run", _sourcePlayerWalkMode);
         string lookup = selection.FallbackAlias;
         string diagnostic = selection.Diagnostic;
-        if (_sourceEquipmentThirdClass != 0 && selection.SourceClip.Length > 0)
+        if ((_sourceEquipmentThirdClass != 0 || name == "run" && _sourcePlayerWalkMode) && selection.SourceClip.Length > 0)
         {
             try
             {
