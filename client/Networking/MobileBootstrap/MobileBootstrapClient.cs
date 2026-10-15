@@ -70,6 +70,7 @@ public sealed class MobileBootstrapClient : IDisposable
     private readonly Dictionary<ObjGuid, CreateObjectMessage> _objects = [];
     private readonly Dictionary<string, ushort> _pending = [];
     private readonly MobileControlDeadline _controlDeadline = new();
+    private readonly MobilePhaseDeadline _phaseDeadline = new();
     private readonly List<ushort> _observed = [];
     private readonly Dictionary<ObjGuid, MobileNpcPresentation> _npcs = [];
     private readonly ConnectionKeepalive _keepalive = new();
@@ -134,6 +135,7 @@ public sealed class MobileBootstrapClient : IDisposable
         // Deadline is checked before accepting queued Pongs. Ordinary traffic and
         // a late scheduler cannot revive an expired owner or extend its deadline.
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
+        if (_phaseDeadline.IsExpired(_milliseconds())) { Fail("mobile_world_phase_timeout"); return; }
         DriveKeepalive(); DriveNativeClock();
         while (pumpGeneration == ConnectionGeneration && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected))
         {
@@ -237,6 +239,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 {
                     if (Phase != MobileBootstrapPhase.Selecting) return;
                     _selectionAccepted = result.Success;
+                    if (result.Success) _phaseDeadline.Begin(_milliseconds());
                     if (!result.Success) { RetireScope(); Phase = MobileBootstrapPhase.Authenticated; }
                 }
                 if (requestOpcode is Op.CharacterLeave or Op.Logout)
@@ -301,7 +304,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     MobileBootstrapPresentation.ValidateEnter(Presentation.Map!, enter);
                     Presentation = new(Presentation.Map, true, null, EmptyNpcs());
                 }
-                EnteredMap = enter; Phase = MobileBootstrapPhase.InMap; return;
+                EnteredMap = enter; Phase = MobileBootstrapPhase.InMap; _phaseDeadline.Clear(); return;
             case 82:
                 if (Phase != MobileBootstrapPhase.InMap || EnteredMap is null) throw new InvalidDataException("mobile_create_before_enter");
                 // Route by the fixed GUID prefix; ordinary body validation stays in its one ingress.
@@ -472,7 +475,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 TransitionMotion = RepeatedPath is { } moving
                     ? new(moving.Motion.Position, moving.Motion.Direction, false)
                     : OnePath?.Motion is { } one ? one with { Moving = false } : null;
-                RetireMovement(); Phase = MobileBootstrapPhase.AwaitingLoad; return;
+                RetireMovement(); Phase = MobileBootstrapPhase.AwaitingLoad; _phaseDeadline.Begin(_milliseconds()); return;
             default: throw new InvalidDataException("mobile_profile_forbids_world_opcode");
         }
     }
@@ -483,6 +486,7 @@ public sealed class MobileBootstrapClient : IDisposable
     {
         if (Phase != MobileBootstrapPhase.Loading || LoadingMap is null || expectedScopeEpoch != ScopeEpoch) return false;
         var ready = MobileWorldCodec.EncodeLoadMapFinish(); Phase = MobileBootstrapPhase.AwaitingEnter;
+        _phaseDeadline.Begin(_milliseconds());
         // A geometry completion can wait behind another socket writer. Retiring
         // this map must cancel that queued 45 before a later leave/reselect.
         _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload), _movementScope.Token); return true;
@@ -554,6 +558,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     private void RetireMapScope()
     {
+        _phaseDeadline.Clear(); //44 and every retirement end the previous network wait.
         OrdinaryScope?.Retire(); OrdinaryScope = null;
         HeroAttributes?.Retire(); HeroAttributes = null;
         RetireMovement(); TransitionMotion = null;
@@ -665,4 +670,14 @@ internal sealed class MobileControlDeadline
     internal void Complete(string id) => started.Remove(id);
     internal void Clear() => started.Clear();
     internal bool IsExpired(long now) => started.Values.Any(begin => now >= begin && now - begin >= TimeoutMilliseconds);
+}
+
+// NEW network-phase UX deadline only. Loading assets remains owned by the
+// existing UI loading timeout; map43/selection success wait for44, sent45 for42.
+internal sealed class MobilePhaseDeadline
+{
+    private long? started;
+    internal void Begin(long now) => started = now;
+    internal void Clear() => started = null;
+    internal bool IsExpired(long now) => started is long begin && now >= begin && now - begin >= MobileControlDeadline.TimeoutMilliseconds;
 }
