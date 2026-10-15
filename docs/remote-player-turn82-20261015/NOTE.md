@@ -1,0 +1,11 @@
+# Remote Player82 initial turning
+
+Depends on the immediately preceding unit-turn219 client increment, including normalized direction writes. Two production files, three small changes: preserve Unit turning/target when creating a remote PlayerNav state; reflect current turning/target in snapshots; admit that specific remote82 state. No new wire layout or producer.
+
+Fixed jian2Code source order: Unit.ReadFromCreatePacket199–213 calls PathMove.ReadFromCreatePacket86–121, which reads moving and then independent turning bool/targetVec3. Player.ReadFromCreatePacket60–84 subsequently reads PlayerTail, and its optional StartMoveFromNavPath4Player160–177 replaces moving/path/startIndex while leaving turning/target intact. The managed receiver now preserves this ordering. PlayerNav still uses the received remaining points and received index as startIndex. Independent Unit moving-path82 remains outside this limited remote profile.
+
+82 restores raw target without a219 event or Smooth correction. Existing NEW remote instant-turn applies on the next advance, with direction normalized as original SetNetDirection; original CharPrototype fastTurn binding remains unproved. Dead entities retain turn state but do not advance it.47 keeps the existing target while installing PlayerNav;49 stops both moving and turning as PathMove421–425.219 changes target,220 preserves it,221 clears turning. Current9/10 raw attributes come from the actual82 snapshot; prior overlays clear on refresh. Replacement82 clearing prior Smooth state remains the existing explicit managed replacement policy.
+
+Finite horizontal target checks are NEW safety bounds, validated before replacing the existing Entry. Identity/creation/83/scope retirement and asynchronous renderer guards remain unchanged. No new combat, UI, server scheduler or visual claims.
+
+Validation: single Debug build0 warnings/errors;14 targeted component checks PASS; session69506 natural exit0 at2026-10-15T10:39:23Z. Covers turn-only/moving+turning/dead82, nonunit target normalization,47/49/219/220/221 coexistence,refresh reset,invalid target atomic rejection and fresh creation. No Godot rerun because only existing typed networking methods changed.

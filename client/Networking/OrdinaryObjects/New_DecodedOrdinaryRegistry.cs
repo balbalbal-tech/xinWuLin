@@ -262,7 +262,7 @@ public sealed class New_OrdinaryObject
             var move=path?.SnapshotMove() ?? new UnitMove();
             if(remotePlayer && result.Body is PlayerCreateBody player)
             {
-                player.Unit.Move=new UnitMove();
+                player.Unit.Move=new UnitMove {IsTurning=move.IsTurning,TargetDirection=move.IsTurning?move.TargetDirection:default};
                 player.Player.HasPlayerNavPath=move.IsMoving;
                 player.Player.PlayerNavPath=new PlayerPath {TargetPosition=move.TargetPosition, KeepDistance=move.KeepDistance,MovePathIndex=move.MovePathIndex,Points=move.Points};
             }
@@ -353,7 +353,7 @@ internal sealed class OrdinaryPathState
         if(remotePlayer && snapshot.Body is PlayerCreateBody player)
         {
             var nav=player.Player.PlayerNavPath;
-            move=new UnitMove {IsMoving=player.Player.HasPlayerNavPath,FacePosition=new(0,float.MaxValue,0),TargetPosition=nav.TargetPosition,KeepDistance=nav.KeepDistance,MovePathIndex=nav.MovePathIndex,Points=nav.Points};
+            move=new UnitMove {IsTurning=move.IsTurning,TargetDirection=move.TargetDirection,IsMoving=player.Player.HasPlayerNavPath,FacePosition=new(0,float.MaxValue,0),TargetPosition=nav.TargetPosition,KeepDistance=nav.KeepDistance,MovePathIndex=nav.MovePathIndex,Points=nav.Points};
         }
         float speed=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[9]),turn=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[10]);
         if(!float.IsFinite(speed)||speed<0||!float.IsFinite(turn)||turn<0)throw new InvalidDataException("ordinary_path82_speed");

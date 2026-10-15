@@ -56,7 +56,7 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
                 !string.IsNullOrEmpty(interactive.TextAppearance) || !string.IsNullOrEmpty(p.Slogan) || p.GuildId != 0 ||
                 !string.IsNullOrEmpty(p.GuildName) || p.GuildTitle != 0 || !string.IsNullOrEmpty(p.GuildNickname) ||
                 p.EquippedTitleId != 0 || p.TitleUsesNickname || !string.IsNullOrEmpty(p.TitleNickname)) throw Invalid("player_state");
-            if(remote && (unit.Move.IsMoving||unit.Move.IsTurning))throw Invalid("remote_movement_policy");
+            if(remote && unit.Move.IsMoving)throw Invalid("remote_movement_policy");
             return new(message.Guid, OrdinaryAssetContract.Male1011, loc.Position, NameOf(p.Name), unit.IsDead,
                 remote && (loc.Direction.X!=0||loc.Direction.Z!=0)?MathF.Atan2(loc.Direction.X,loc.Direction.Z)*180/MathF.PI:null);
         }
