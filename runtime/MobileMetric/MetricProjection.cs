@@ -5,6 +5,7 @@ namespace Jianxia2.MobileMetric;
 public readonly record struct MetricBusinessMirror(long XQ16,long YQ16,int ScriptX,int ScriptY);
 public static class MetricProjection
 {
+    public const double MetricUnitsPerScriptX=.32, MetricUnitsPerScriptY=-.16;
     public const double AnchorX=125.55599975585938,AnchorZ=52.40060043334961;
     public static MetricPoint ImportInitialFixedMillion(long x,long z)
     {
@@ -16,7 +17,7 @@ public static class MetricProjection
     public static bool TryBusinessMirror(MetricPoint point,MobileMapDefinition map,out MetricBusinessMirror mirror)
     {
         mirror=default; if(!point.IsValid) return false;
-        double x=map.BusinessAnchorGsX+(point.X-map.BusinessAnchorX)/.32,y=map.BusinessAnchorGsY+(point.Z-map.BusinessAnchorZ)/-.16;
+        double x=map.BusinessAnchorGsX+(point.X-map.BusinessAnchorX)/MetricUnitsPerScriptX,y=map.BusinessAnchorGsY+(point.Z-map.BusinessAnchorZ)/MetricUnitsPerScriptY;
         if(Math.Abs(x)>100000 || Math.Abs(y)>100000) return false;
         long qx=checked((long)Math.Round(x*65536,MidpointRounding.AwayFromZero));
         long qy=checked((long)Math.Round(y*65536,MidpointRounding.AwayFromZero));
