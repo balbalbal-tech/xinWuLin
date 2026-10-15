@@ -154,7 +154,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 171 or 172 or 217)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 84 or 171 or 172 or 217)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -392,6 +392,27 @@ public sealed class MobileBootstrapClient : IDisposable
                 }
                 lifeReader.EnsureEnd(); // NEW strict malformed/trailing guard before effects.
                 lifeScope.ApplyDead(lifeGuid, packet.Opcode == 171);
+                return;
+            case 84 when EnableOrdinaryCreature:
+                if (!WorldOwnerCurrent || OrdinaryScope is not { } speedScope || !speedScope.Registry.Active ||
+                    Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_creature_speed_scope");
+                var speedUpdate = AttributeCodec.Decode(packet, ObjectPropertyType.Creature);
+                // NEW finite support: reject every mask bit except rawF32 slot9,
+                // including padding bits. Decode the whole packet before any write.
+                var speedMask = speedUpdate.Mask!.Value.Span;
+                if (speedMask[0] != 0 || (speedMask[1] & ~2) != 0 || speedMask[2] != 0 || speedMask[3] != 0)
+                    throw new InvalidDataException("mobile_creature_speed_mask");
+                int? speedBits = null;
+                foreach (var value in speedUpdate.Values)
+                {
+                    int raw = unchecked((int)(uint)value.RawBits);
+                    float speed = BitConverter.Int32BitsToSingle(raw);
+                    if (value.Index != 9 || !float.IsFinite(speed) || speed < 0)
+                        throw new InvalidDataException("mobile_creature_speed_value");
+                    speedBits = raw;
+                }
+                speedScope.ApplyMoveSpeed32(speedUpdate.Guid, speedBits);
                 return;
             case 85 when EnableOrdinaryCreature:
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } healthScope || !healthScope.Registry.Active ||

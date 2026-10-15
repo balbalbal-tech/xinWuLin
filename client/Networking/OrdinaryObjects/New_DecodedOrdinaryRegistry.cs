@@ -23,6 +23,12 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
     // Bounded NEW health overlay; unknown GUID never creates a controller.
+    public bool ApplyMoveSpeed32(ObjGuid guid, int? raw)
+    {
+        CheckActive();
+        if (!entries.TryGetValue(guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyMoveSpeed32(raw); return true;
+    }
     public bool ApplyHealth64(ObjGuid guid, long? health, long? maximum)
     {
         CheckActive();
@@ -114,6 +120,7 @@ public sealed class New_OrdinaryObject
     public Vector3f? StopTarget { get; private set; }
     public bool StopCorrectionActive { get; private set; }
     private float stopSpeed;
+    private int? moveSpeedOverlay;
     public long AppliedHealthMessages { get; private set; }
     public ObjGuid Guid { get; }
     public OrdinaryObjectKind Kind { get; }
@@ -127,7 +134,13 @@ public sealed class New_OrdinaryObject
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { wire = bytes; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; RefreshCount++; }
+    { wire = bytes; moveSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; RefreshCount++; }
+    internal void ApplyMoveSpeed32(int? raw)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        if (raw.HasValue) moveSpeedOverlay = raw.Value;
+        // Existing217 keeps its captured speed; the next217 reads this snapshot.
+    }
     internal void ApplyHealth64(long? health, long? maximum)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
@@ -189,6 +202,7 @@ public sealed class New_OrdinaryObject
     public CreateObjectMessage Snapshot()
     {
         var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
+        if (moveSpeedOverlay.HasValue) result.Body.Values32[9] = moveSpeedOverlay.Value;
         if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
         if (maximumOverlay.HasValue) result.Body.Values64[4] = maximumOverlay.Value;
         if (deadOverlay.HasValue) result.Body.Unit.IsDead = deadOverlay.Value;
