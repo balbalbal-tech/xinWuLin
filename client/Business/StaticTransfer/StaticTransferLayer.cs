@@ -29,6 +29,22 @@ internal partial class StaticTransferLayer : Node3D
         }
     }
 
+    // NEW text-only affordance for the paired walk-trigger profile. It does
+    // not instantiate an original effect, NPC, click action or transport packet.
+    internal void MountWalkPortal(uint spawnId, string name, Vector3 position, Font font)
+    {
+        Clear();
+        if (!position.IsFinite()) throw new InvalidDataException("mobile_portal_marker_position");
+        var label = new Label3D {
+            Name = "WalkPortal" + spawnId, Text = name + "\n走近此处传送", Font = font,
+            FontSize = 28, PixelSize = .006f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
+            NoDepthTest = true, RenderPriority = 110, OutlineRenderPriority = 109,
+            Modulate = new Color("f5d884"), OutlineSize = 6,
+            Position = position + new Vector3(0, .08f, -.24f)
+        };
+        AddChild(label); _labels.Add("walk-portal-" + spawnId, label);
+    }
+
     internal void Clear()
     {
         _session.Clear(); _epoch = 0;

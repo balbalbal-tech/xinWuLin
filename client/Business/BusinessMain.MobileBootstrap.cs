@@ -290,6 +290,7 @@ public partial class BusinessMain
                 _ui.ShowMobileBootstrapWorld(map);
             }
             _adventure.ApplyMobileBootstrap(snapshot);
+            _adventure.ApplyMobileWalkPortal(owner.EnableCrossMap);
             if (owner.EnableOrdinaryCreature && owner.OrdinaryScope is { } ordinary && _adventure.GeometryReady)
             {
                 try

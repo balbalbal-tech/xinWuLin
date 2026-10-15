@@ -223,13 +223,13 @@ internal partial class AdventureView : Node3D
     private void DropHeld()
     {
         DropMobileBootstrapActors();
+        ClearStaticTransfers();
         if (!_mobileMode)
         {
         ClearCombatTestEquipment();
         ClearCombatTestVisual();
         ClearCombatTestActors();
         _npcAudio?.StopNpcInteraction();
-        ClearStaticTransfers();
         _pathMovement?.Invalidate("view_retired");DetachPathMovement(); ClearPathAuthorityRecovery();_pathPresentationBinding=null;_pathResetCursor=null;_pathFatalPose=null;
         ClearActiveSkill();
         ClearStarterTraining(); ClearNoviceHunting();

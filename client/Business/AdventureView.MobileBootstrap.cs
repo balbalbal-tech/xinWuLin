@@ -63,6 +63,26 @@ internal partial class AdventureView
         if (GeometryReady) ReconcileMobileActors();
     }
 
+    private MobileBootstrapViewBinding? _mobilePortalBinding;
+    internal void ApplyMobileWalkPortal(bool enabled)
+    {
+        if (!enabled || !_mobileGeometryReady || _mobileBinding is not { } binding ||
+            _mobileMap is not { } map || !MobileCurrent(binding) || _held is null || _map is null)
+        {
+            if (_mobilePortalBinding is not null) { ClearStaticTransfers(); _mobilePortalBinding = null; }
+            return;
+        }
+        if (_mobilePortalBinding == binding) return; // No per-frame label recreation.
+        ClearStaticTransfers();
+        var portal = MobileWalkPortal.ForMap(map.InstanceGuid.MapId);
+        var layer = new Jianxia2.Client.Business.StaticTransfer.StaticTransferLayer { Name = "MobileWalkPortalSourceLabel" };
+        _held.AddChild(layer); _staticTransfers = layer;
+        layer.MountWalkPortal(portal.SpawnId, portal.Name,
+            _map.RenderActorPosition(new Vec3((float)portal.X, 0, (float)portal.Z)),
+            Jianxia2.Client.UI.SourceFonts.Load(TrainingAssets.Font));
+        _mobilePortalBinding = binding;
+    }
+
     private bool MobileCurrent(MobileBootstrapViewBinding binding) => !_exiting && _mobileMode &&
         _epoch == binding.ViewEpoch && _mobileBinding == binding && _mobileMap is { } map &&
         map.FacadeId == binding.FacadeId && map.ConnectionGeneration == binding.ConnectionGeneration &&
@@ -260,6 +280,7 @@ internal partial class AdventureView
     private void DropMobileBootstrapActors()
     {
         DetachOrdinaryObjects();
+        _mobilePortalBinding = null;
         _mobileGeometryReady = false;
         foreach (var pending in _mobileActorLoads.Values) pending.Cancellation.Cancel();
         _mobileActorLoads.Clear(); _mobileActors.Clear(); _mobileActorCreations.Clear();
