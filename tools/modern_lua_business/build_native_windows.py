@@ -29,6 +29,19 @@ def run_compiler(command, out):
     if result.returncode:
         raise SystemExit('MSVC failed; see compiler.log. Use a new output directory after correcting it.')
 
+def build_command(root, source, library):
+    bridges = [root / 'server-business/ModernLua/native' / name
+               for name in ('business_lua.c', 'wanted_lua.c', 'growth_lua.c',
+                            'event_lua.c', 'armory_watch_lua.c')]
+    sources = bridges + [f for f in sorted(source.glob('*.c')) if f.name not in EXCLUDED]
+    # Compile C, not C++; /MT avoids a separate MSVC runtime DLL deployment.
+    # Do NOT set LUA_BUILD_AS_DLL: the Lua core is private in this one bridge DLL.
+    command = ['cl.exe', '/nologo', '/TC', '/std:c11', '/O2', '/MT', '/W3', '/LD',
+               '/D_CRT_SECURE_NO_WARNINGS', '/I' + str(source)]
+    command += [str(f) for f in sources]
+    command += ['/link', '/MACHINE:X64', '/OUT:' + str(library)]
+    return bridges, command
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--archive', type=pathlib.Path, required=True)
@@ -56,24 +69,17 @@ def main():
         tar.extractall(build, filter='data')
     root = pathlib.Path(__file__).resolve().parents[2]
     source = build / 'lua-5.5.1' / 'src'
-    bridges = [root / 'server-business/ModernLua/native' / name
-               for name in ('business_lua.c', 'wanted_lua.c', 'growth_lua.c')]
-    sources = bridges + [f for f in sorted(source.glob('*.c')) if f.name not in EXCLUDED]
     library = out / 'business_lua.dll'
-    # Compile C, not C++; /MT avoids a separate MSVC runtime DLL deployment.
-    # Do NOT set LUA_BUILD_AS_DLL: the Lua core is private in this one bridge DLL.
-    command = ['cl.exe', '/nologo', '/TC', '/std:c11', '/O2', '/MT', '/W3', '/LD',
-               '/D_CRT_SECURE_NO_WARNINGS', '/I' + str(source)]
-    command += [str(f) for f in sources]
-    command += ['/link', '/MACHINE:X64', '/OUT:' + str(library)]
+    bridges, command = build_command(root, source, library)
     run_compiler(command, out)
     subprocess.run([sys.executable, str(root / 'tools/modern_lua_business/probe_native.py'),
-                    '--library', str(library), '--report', str(out / 'probe.json')], check=True)
+                    '--library', str(library), '--report', str(out / 'probe.json'),
+                    '--require-optional'], check=True)
     shutil.copyfile(build / 'lua-5.5.1/doc/readme.html', out / 'LUA-5.5.1-README.html')
     report = {'lua': '5.5.1', 'sourceUrl': URL, 'sourceSha256': SHA256,
               'librarySha256': hashlib.sha256(library.read_bytes()).hexdigest(),
               'bridges': {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in bridges},
-              'command': command, 'windowsNativeProbe': 'passed', 'gameplayTested': False}
+              'command': command, 'optionalBridgeProbe': 'required', 'windowsNativeProbe': 'passed', 'gameplayTested': False}
     (out / 'build.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, indent=2))
 

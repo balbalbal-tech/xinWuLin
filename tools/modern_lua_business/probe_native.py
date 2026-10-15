@@ -10,7 +10,42 @@ import re
 import struct
 
 
-def probe(library):
+# Optional groups are derived from the checked-out managed imports, not a future
+# ABI list. Historical DLLs may lack an entire group or a later extension.
+def optional_group(name):
+    if name.startswith('event_lua_gdata_'): return 'eventGdata'
+    if name in ('event_lua_watch_support', 'event_lua_register_watch', 'event_lua_inspect_watch'): return 'eventWatch'
+    if name.startswith('event_lua_'): return 'eventDefinitions'
+    if name.startswith('armory_gdata_'): return 'armoryGdata'
+    if name.startswith('armory_watch_'): return 'armoryWatch'
+    return None
+
+
+def optional_exports(dll, names, require=False):
+    groups = {}
+    for name in sorted(names):
+        group = optional_group(name)
+        if group:
+            row = groups.setdefault(group, {'present': [], 'missing': []})
+            row['present' if hasattr(dll, name) else 'missing'].append(name)
+    for group, row in groups.items():
+        row['status'] = 'complete' if not row['missing'] else ('partial' if row['present'] else 'absent')
+        row['apiVersions'] = {}
+        for name in row['present']:
+            if name.endswith('_api_version'):
+                f = getattr(dll, name)
+                f.argtypes = []
+                f.restype = ctypes.c_int
+                row['apiVersions'][name] = f()
+                if row['apiVersions'][name] != 1:
+                    raise RuntimeError('optional_bridge_api_version_mismatch: ' + name)
+    if require and (not {'eventDefinitions', 'eventWatch', 'armoryWatch'} <= groups.keys()
+                    or any(row['missing'] for row in groups.values())):
+        raise RuntimeError('optional_bridge_exports_incomplete: ' + json.dumps(groups, sort_keys=True))
+    return groups
+
+
+def probe(library, require_optional=False):
     library = pathlib.Path(library).resolve(strict=True)
     if struct.calcsize('P') != 8:
         raise RuntimeError('x64 Python required')
@@ -23,8 +58,11 @@ def probe(library):
             raise RuntimeError('expected x64 PE DLL')
     root = pathlib.Path(__file__).resolve().parents[2]
     required = set()
+    optional = set()
     for source in (root / 'server-business/ModernLua').rglob('*.cs'):
-        required.update(re.findall(r'EntryPoint\s*=\s*"((?:business|wanted|growth)_lua_\w+)"', source.read_text(encoding='utf-8')))
+        text = source.read_text(encoding='utf-8')
+        required.update(re.findall(r'EntryPoint\s*=\s*"((?:business|wanted|growth)_lua_\w+)"', text))
+        optional.update(name for name in re.findall(r'EntryPoint\s*=\s*"(\w+)"', text) if optional_group(name))
     if not required:
         raise RuntimeError('managed ABI source missing')
     dll = ctypes.CDLL(str(library))  # cdecl matches every managed DllImport.
@@ -46,14 +84,16 @@ def probe(library):
             raise RuntimeError('bridge_api_version_mismatch: ' + name)
     return {'success': True, 'library': str(library), 'sha256': hashlib.sha256(library.read_bytes()).hexdigest(),
             'lua': version, 'exports': sorted(required), 'apiVersions': api,
+            'optionalCapabilities': optional_exports(dll, optional, require_optional),
             'scope': 'load, symbol resolution and pure versions only; no gameplay or callback execution'}
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--library', type=pathlib.Path, required=True)
     p.add_argument('--report', type=pathlib.Path)
+    p.add_argument('--require-optional', action='store_true', help='require all optional imports in this source tree (new builds only)')
     args = p.parse_args()
-    result = probe(args.library)
+    result = probe(args.library, args.require_optional)
     text = json.dumps(result, indent=2) + '\n'
     if args.report:
         with args.report.open('x', encoding='utf-8') as f:
