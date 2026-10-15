@@ -16,6 +16,13 @@ var oldMission=r.BindPlayerTaskMissionMapping(a);var oldMissionInfo=r.InspectPla
 var oldObject=old.PlayerLifetime;var flags=BindingFlags.Instance|BindingFlags.NonPublic;
 var oldRead=oldObject.GetType().GetMethod("Read",flags)!;
 Check(r.ReadPlayer32(a,addr+0x8731c)==uint.MaxValue);
+Check(r.ReadPlayer32(a,addr+0xb0)==0&&r.ReadPlayer8(a,addr+0xbc)==1);
+Check(r.ReadPlayer8(a,addr+0x144)==0&&r.ReadPlayer32(a,addr+0x300)==uint.MaxValue);
+Reject(()=>r.ReadPlayer16(a,addr+0xbc));Reject(()=>r.ReadPlayer16(a,addr+0x144));
+oldObject.GetType().GetMethod("Put8",flags)!.Invoke(oldObject,new object[]{0xbc,(byte)0});
+Check(r.ReadPlayer8(a,addr+0xbc)==0);
+oldObject.GetType().GetMethod("Put32",flags)!.Invoke(oldObject,new object[]{0x300,9u});
+Check(r.ReadPlayer32(a,addr+0x300)==9);
 oldObject.GetType().GetMethod("Put32",flags)!.Invoke(oldObject,new object[]{0x8731c,2u});
 Check(r.ReadPlayer32(a,addr+0x8731c)==2); // actual mutable bytes, not a synthesized getter
 Reject(()=>r.ReadPlayer32(a,addr+0x87320));
@@ -41,6 +48,8 @@ var newObject=current.PlayerLifetime;
 var newMemory=Activator.CreateInstance(missionType,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic,null,new object?[]{newObject},null)!;
 for(int i=0;i<36;i++)Check((int)missionType.GetMethod("Read32")!.Invoke(newMemory,new object[]{newMission.CellsAddress+(ulong)(4*i)})! ==0);
 Reject(()=>r.ReadPlayer32(c,addr+0x2fc));
+Check(r.ReadPlayer8(c,addr+0xbc)==1&&r.ReadPlayer32(c,addr+0x300)==uint.MaxValue);
+Reject(()=>oldRead.Invoke(oldObject,new object[]{0xbc,1}));
 Check(r.ReadPlayer32(c,addr+0x8731c)==uint.MaxValue); // reused slot does not retain prior counter
 Reject(()=>oldRead.Invoke(oldObject,new object[]{0x8731c,4}));
 oldObject.GetType().GetMethod("RetireCanonical",flags)!.Invoke(oldObject,null);

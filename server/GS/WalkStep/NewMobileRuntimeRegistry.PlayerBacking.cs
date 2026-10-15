@@ -47,6 +47,9 @@ public sealed partial class NewMobileRuntimeRegistry
             // 4d964d and cleanup 4db6e4 both write -1; checker-owner reset does not.
             // This remains mutable same-P storage, never a per-tick constant.
             Put32(0x8731c,uint.MaxValue);
+            // Supported NEW admission subset of explicit constructor stores:
+            // 4d952b / 4d96af / 4d97bf / 4d9b87. Byte neighbors stay unknown.
+            Put32(0xb0,0);Put8(0xbc,1);Put8(0x144,0);Put32(0x300,uint.MaxValue);
             // NEW metric admission mapping of actual pool membership. This does
             // not claim execution of 4d9010/4dacd6/4dcf06 or their earlier calls.
             Put32(0x0c,checked((uint)index));Put32(0x5f60,checked((uint)index));Put32(0x5fb8,checked((uint)index));
@@ -70,6 +73,8 @@ public sealed partial class NewMobileRuntimeRegistry
         {Live();if(offset<0||width<1||offset>NewPlayerRepresentedExtent-width)throw new ArgumentOutOfRangeException(nameof(offset));}
         private void Mark(int offset,int width,bool value)
         {for(int i=offset;i<offset+width;i++){if(known![i]!=value)knownByteCount+=value?1:-1;known[i]=value;}}
+        private void Put8(int offset,byte value)
+        {Range(offset,1);bytes![offset]=value;Mark(offset,1,true);}
         private void Put32(int offset,uint value)
         {Range(offset,4);BinaryPrimitives.WriteUInt32LittleEndian(bytes!.AsSpan(offset,4),value);Mark(offset,4,true);}
         private void Put64(int offset,ulong value)
