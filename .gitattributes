@@ -775,3 +775,8 @@
 # Preserve exact original event scripts/tables, including nested source resources.
 /server-business/ModernLua/data/player-events/** -text
 /server/GS/PlayerTaskStateBinding/Resources/taskid_status.txt -text
+
+# Exact recovered Unity physics assets consumed by the fixed identity reader.
+/client/assets/source-physics/characterController.prefab -text
+/client/assets/source-physics/TagManager.asset -text
+/client/assets/source-physics/DynamicsManager.asset -text
