@@ -33,7 +33,7 @@ public sealed partial class New_FixedLuaModuleLoader : IDisposable
             if(_active||_faulted)throw new InvalidOperationException("module_loader_phase_closed");
             if(string.IsNullOrEmpty(exactRoot)||exactRoot.Length>511||exactRoot.Any(c=>c>127||c==0))throw new NotSupportedException("module_root_path_domain");
             _active=true;
-            try{int status=Native.Load(_handle,exactRoot,out int id);if(status!=0){_faulted=true;throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error(_handle)),_failure);}return id;}
+            try{int status=Native.Load(_handle,exactRoot,out int id);if(status!=0){_faulted=true;throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error(_handle)),_failure);}_loadedRoots.TryAdd(id,exactRoot);return id;}
             finally{_active=false;GC.KeepAlive(_source);GC.KeepAlive(_date);GC.KeepAlive(_global);}
         }
     }

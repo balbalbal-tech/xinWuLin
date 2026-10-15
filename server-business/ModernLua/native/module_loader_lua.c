@@ -64,3 +64,107 @@ API int module_loader_count(loader*r){return r?r->count-1:-1;}
 API void module_loader_close(loader*r){if(r&&!r->active){lua_close(r->L);free(r);}}
 
 #include "module_loader_ini.inc"
+
+/* Actual function references for cross-VM registration. These entry points
+   perform dynamic-module lookup and identity validation, never call a handler. */
+static int capture_function_entry(lua_State *L){
+    int module_id=(int)luaL_checkinteger(L,1);const char *name=luaL_checkstring(L,2);
+    lua_getfield(L,LUA_REGISTRYINDEX,"dynamic_environment");lua_pushvalue(L,2);lua_gettable(L,-2);lua_remove(L,-2);
+    if(!lua_isfunction(L,-1)||lua_iscfunction(L,-1))return luaL_error(L,"module_lua_function_required");
+    int fn=lua_gettop(L);lua_getfield(L,LUA_REGISTRYINDEX,"owned_function_references");
+    if(lua_isnil(L,-1)){lua_pop(L,1);lua_newtable(L);lua_pushvalue(L,-1);lua_setfield(L,LUA_REGISTRYINDEX,"owned_function_references");}
+    int table=lua_gettop(L);size_t count=lua_rawlen(L,table);if(count>=64)return luaL_error(L,"module_function_reference_capacity");
+    lua_newtable(L);lua_pushinteger(L,module_id);lua_rawseti(L,-2,1);lua_pushstring(L,name);lua_rawseti(L,-2,2);lua_pushvalue(L,fn);lua_rawseti(L,-2,3);lua_rawseti(L,table,(lua_Integer)count+1);
+    lua_pushinteger(L,(lua_Integer)count+1);return 1;
+}
+static int validate_function_entry(lua_State *L){
+    int module_id=(int)luaL_checkinteger(L,1),reference=(int)luaL_checkinteger(L,3);const char *name=luaL_checkstring(L,2);
+    lua_getfield(L,LUA_REGISTRYINDEX,"owned_function_references");luaL_checktype(L,-1,LUA_TTABLE);lua_rawgeti(L,-1,reference);luaL_checktype(L,-1,LUA_TTABLE);int record=lua_gettop(L);
+    lua_rawgeti(L,record,1);if(luaL_checkinteger(L,-1)!=module_id)return luaL_error(L,"module_function_module_mismatch");lua_pop(L,1);
+    lua_rawgeti(L,record,2);if(strcmp(luaL_checkstring(L,-1),name))return luaL_error(L,"module_function_name_mismatch");lua_pop(L,1);
+    lua_getfield(L,LUA_REGISTRYINDEX,"dynamic_environment");lua_pushvalue(L,2);lua_gettable(L,-2);lua_remove(L,-2);lua_rawgeti(L,record,3);
+    if(!lua_isfunction(L,-1)||!lua_rawequal(L,-1,-2))return luaL_error(L,"module_function_reference_changed");
+    return 0;
+}
+static int function_reference_call(loader*r,int module_id,const char*name,int reference,int*capture){
+    if(!r||r->active||r->failed||module_id<=0||module_id>=r->count||r->modules[module_id].status!=1||!name||!strlen(name)||strlen(name)>127||(!capture&&reference<=0))return -1;
+    int old_current=r->current,old_fallback=r->fallback;r->current=module_id;r->fallback=module_id;r->active=1;r->remaining=3000000;r->error[0]=0;
+    lua_pushcfunction(r->L,capture?capture_function_entry:validate_function_entry);lua_pushinteger(r->L,module_id);lua_pushstring(r->L,name);if(!capture)lua_pushinteger(r->L,reference);
+    lua_sethook(r->L,hook,LUA_MASKCOUNT,100);int status=lua_pcall(r->L,capture?2:3,capture?1:0,0);lua_sethook(r->L,NULL,0,0);
+    if(status)fail_text(r,"function reference");else if(capture)*capture=(int)lua_tointeger(r->L,-1);
+    lua_settop(r->L,0);r->current=old_current;r->fallback=old_fallback;r->active=0;return status;
+}
+API int module_loader_capture_function(loader*r,int module_id,const char*name,int*reference){if(!reference)return -1;return function_reference_call(r,module_id,name,0,reference);}
+API int module_loader_validate_function(loader*r,int module_id,const char*name,int reference){return function_reference_call(r,module_id,name,reference,NULL);}
+
+/* Construction-only E3B51D / E3B60B no-Player branches. No current account is
+   substituted. A live Player index remains unsupported until a real pool and
+   runtime context are bound by a separate implementation. */
+typedef int (*construction_player_fn)(void*,int);
+typedef struct {construction_player_fn callback;void*context;} construction_player_binding;
+static int32_t construction_i32(lua_State*L,int argument){
+    lua_Number value=lua_tonumber(L,argument);
+    /* x86 cvttsd2si normal result and indefinite result, without C cast UB. */
+    if(!(value>=(lua_Number)INT32_MIN&&value<(lua_Number)2147483648.0))return INT32_MIN;
+    return (int32_t)value;
+}
+static int32_t construction_player_index(lua_State*L,int explicit_argument){
+    if(explicit_argument)return construction_i32(L,explicit_argument);
+    /* E3526A uses the actual active-module global, including imports/shadow. */
+    lua_getfield(L,LUA_REGISTRYINDEX,"dynamic_environment");
+    lua_pushliteral(L,"PlayerIndex");lua_gettable(L,-2);lua_remove(L,-2);
+    if(lua_isnil(L,-1)){lua_pop(L,1);return -1;}
+    int32_t index=construction_i32(L,-1);lua_pop(L,1);
+    if(index<=0||index>=1800)return -1;
+    /* A valid index requires the real Player pool and +178/global bound check. */
+    return (int32_t)luaL_error(L,"construction_current_player_requires_runtime_provider");
+}
+static int construction_task_call(lua_State*L){
+    loader*r=owner(L);
+    construction_player_binding*b=lua_touserdata(L,lua_upvalueindex(1));
+    int operation=(int)lua_tointeger(L,lua_upvalueindex(2)),count=lua_gettop(L);
+    if(!r->active||!b||!b->callback||b->callback(b->context,operation))
+        return luaL_error(L,"initialization_without_player_context_closed");
+    if(operation==1){
+        /* GetTask: zero args -> one nil. Key is not converted before resolving
+           a valid Player, so the no-Player branch never reads argument 1. */
+        if(count==0){lua_pushnil(L);return 1;}
+        int32_t index=construction_player_index(L,count>=2?2:0);
+        if(index>0)return luaL_error(L,"construction_explicit_player_requires_runtime_provider");
+        lua_pushnil(L);return 1;
+    }
+    if(operation!=2)return luaL_error(L,"construction_task_operation");
+    /* SetTask returns zero Lua results (not a numeric zero). Its conversions
+       occur after index parsing and before the index>0/pool check. */
+    if(count<2)return 0;
+    int32_t index=construction_player_index(L,count>=4?4:0);
+    int32_t key=construction_i32(L,1),value=construction_i32(L,2);
+    int32_t access=count>=3?construction_i32(L,3):0;
+    (void)key;(void)value;(void)access;
+    if(index>0)return luaL_error(L,"construction_explicit_player_requires_runtime_provider");
+    return 0;
+}
+static int install_construction_player(lua_State*L){
+    loader*r=owner(L);construction_player_binding*input=lua_touserdata(L,1);
+    lua_getfield(L,LUA_REGISTRYINDEX,"construction_player_binding");
+    if(!lua_isnil(L,-1))return luaL_error(L,"construction_player_already_installed");
+    lua_pop(L,1);
+    construction_player_binding*b=lua_newuserdatauv(L,sizeof*b,0);*b=*input;
+    int binding=lua_gettop(L);lua_pushvalue(L,binding);lua_setfield(L,LUA_REGISTRYINDEX,"construction_player_binding");
+    lua_rawgeti(L,LUA_REGISTRYINDEX,r->modules[0].table);
+    const char*names[]={"GetTask","SetTask"};
+    for(int i=0;i<2;i++){
+        lua_pushstring(L,names[i]);lua_pushvalue(L,binding);lua_pushinteger(L,i+1);
+        lua_pushcclosure(L,construction_task_call,2);lua_rawset(L,-3);
+    }
+    return 0;
+}
+API int module_loader_enable_initialization_without_player(loader*r,construction_player_fn callback,void*context){
+    if(!r||r->active||r->failed||r->count!=1||!callback)return -1;
+    construction_player_binding binding={callback,context};
+    r->active=1;r->remaining=3000000;r->error[0]=0;
+    lua_pushcfunction(r->L,install_construction_player);lua_pushlightuserdata(r->L,&binding);
+    lua_sethook(r->L,hook,LUA_MASKCOUNT,100);int status=lua_pcall(r->L,1,0,0);lua_sethook(r->L,NULL,0,0);
+    if(status){fail_text(r,"construction Player context");r->failed=1;}
+    lua_settop(r->L,0);r->active=0;return status;
+}
