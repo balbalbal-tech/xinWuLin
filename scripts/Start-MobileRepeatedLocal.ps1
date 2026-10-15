@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$SkipClientBuild)
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
@@ -18,6 +18,14 @@ if ($CrossMap) {
     $SaveFolder = 'runtime/saves-mobile-crossmap-v1'
     $ClientLauncher = 'Start-MobileCrossMap-Client.bat'
 }
+if ($TwoPlayer) {
+    if ($CrossMap -or $MobileMap -ne 25) { throw 'TwoPlayer is fixed map25 and cannot combine with CrossMap or fixed Map8.' }
+    $OrdinaryCreature = $true
+    $Profile = 'new-mobile-two-player-repeated-v1'
+    $SaveFolder = 'runtime/saves-mobile-two-player-v1'
+    $ClientLauncher = 'Start-MobileTwoPlayer-Client.bat'
+}
+if ($SkipClientBuild -and (-not $TwoPlayer -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second TwoPlayer client after a successful first launch.' }
 $MarkerProfile = $Profile
 if ($CrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
 if ($MobileMap -eq 8) {
@@ -116,7 +124,9 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
-        if ($CrossMap) {
+        if ($TwoPlayer) {
+            Write-Host 'NEW fixed-map25 two-player profile. Use two DIFFERENT accounts. Same character selects replace its prior session.'
+        } elseif ($CrossMap) {
             Write-Host 'NEW cross-map 25/8: paired crossmap client required; fresh separate save, resume saved map; runtime NPC state is not saved.'
         } elseif ($MobileMap -eq 8) {
             Write-Host 'NEW fresh map8 / scene8 / resource10008 / GS105 business bridge. Hero repeated movement, no ordinary NPC.'
@@ -148,14 +158,20 @@ function Start-RepeatedClient {
     $null = Require-BusinessPath (Join-Path $Root 'client/Business/Business.tscn')
     Push-Location $Root
     try {
+        if (-not $SkipClientBuild) {
         & dotnet build client/Jianxia2.Client.csproj -c Debug -m:1 --nologo
         if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
         & $Godot --headless --path (Join-Path $Root 'client') --editor --import --quit
         if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
+        } else {
+            $null = Require-BusinessPath (Join-Path $Root 'client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll')
+            Write-Host 'Reusing the first client build/import. Close both clients and build again after updating source.'
+        }
         $ClientArguments = @('--path', (Join-Path $Root 'client'), 'res://Business/Business.tscn', '--', '--business-port', "$Port")
         $ClientArguments += @('--business-world-profile', 'mobile-decompressed-bootstrap-v1', '--mobile-repeated-v1')
         if ($OrdinaryCreature) { $ClientArguments += '--mobile-ordinary-creature-v1' }
         if ($CrossMap) { $ClientArguments += '--mobile-crossmap-v1' }
+        if ($TwoPlayer) { $ClientArguments += '--mobile-two-player-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { Pop-Location }
@@ -194,7 +210,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($CrossMap) { Write-Host 'See docs/mobile-portal-travel/WINDOWS.md.' }
+    if ($TwoPlayer) { Write-Host 'See docs/windows-mobile-two-player/README.md.' }
+    elseif ($CrossMap) { Write-Host 'See docs/mobile-portal-travel/WINDOWS.md.' }
     elseif ($MobileMap -eq 8) { Write-Host 'See docs/windows-mobile-map8/README.md.' }
     elseif ($OrdinaryCreature) { Write-Host 'See docs/windows-ordinary-repeated/README.md.' }
     else { Write-Host 'See docs/windows-mobile-repeated-20261014/README.md.' }
