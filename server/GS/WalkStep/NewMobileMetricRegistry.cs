@@ -41,7 +41,7 @@ public sealed partial class NewMobileRuntimeRegistry
    var s=e.Authority.Snapshot();var p=e.Player;
    var o=new FiniteHeartbeatObservations {RootLifetime=e.Root,ExpectedRevision=s.RootRevision,
     Provenance=(Mode==NewMobileAdmissionMode.MetricRepeatedV1?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)+"/actual-registry-readback",RootAddress=K(e.Topology),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR),
-    Player=new(){PlayerLifetime=p,PoolSlotPlayerLifetime=players[p.Index]!,Index13C=K(p.Index),PoolCount=K(players.Length),
+    Player=new(){PlayerLifetime=p,PoolSlotPlayerLifetime=players[e.PlayerPoolIndex]!,Index13C=K(p.Index),PoolCount=K(players.Length),
      Field6008=K(p.Field6008),Field6010=K(p.Field6010),Active0C=K(p.Active),Flags8720C=K(p.Flags8720C),Flags8721C=K(p.Flags8721C)}};
    e.LastFrame=frame.Context.Frame;
    try
