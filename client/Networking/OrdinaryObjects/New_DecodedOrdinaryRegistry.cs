@@ -195,6 +195,8 @@ public sealed class New_OrdinaryObject
     internal void ApplyDead(bool dead)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        // Original171 StopMove4Control stops an active path, not a pure turn or Smooth correction.
+        if (dead) path?.StopMoveForDeath();
         deadOverlay = dead;
     }
     internal void ApplyRelocate(Vector3f position, Vector3f direction)
@@ -338,6 +340,10 @@ internal sealed class OrdinaryPathState
     {
         this.instantTurn=instantTurn;points=move.Points.Select(V).ToArray();face=V(move.FacePosition);target=V(move.TargetPosition);keep=move.KeepDistance;
         start=count=move.MovePathIndex;Moving=move.IsMoving;turning=move.IsTurning;turnTarget=V(move.TargetDirection);
+    }
+    internal void StopMoveForDeath()
+    {
+        if (Moving) { Moving = false; turning = false; }
     }
     internal static OrdinaryPathState Empty(bool instantTurn) => new(new UnitMove(),instantTurn);
     internal void ApplyTurn(ushort opcode, Vector3f target)
