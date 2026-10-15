@@ -24,6 +24,15 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
+    public bool ReceiveObjectFace(Packet packet)
+    {
+        CheckActive();
+        var update = MobileWorldCodec.DecodeObjectFace(packet);
+        if (update.Guid == hero || update.Guid.ServerId != 0 || update.Guid.Uid == 0 || update.Guid.TypeId != (remotePlayer ? 11 : 10))
+            throw new InvalidDataException("ordinary_face_scope");
+        if (!entries.TryGetValue(update.Guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyObjectFace(update.Direction); return true;
+    }
     public bool ReceivePlayerTurn(Packet packet)
     {
         CheckActive();
@@ -182,6 +191,10 @@ public sealed class New_OrdinaryObject
     public bool PathDriven => path is not null;
     public uint? PathCount => path?.Count;
     public float? PathHeadingDegrees { get; private set; }
+    // DirectionReal is separate from the Locatable network direction and may be non-unit or zero.
+    private Vector3f? presentationDirection;
+    public Vector3f? LastUnappliedFaceDirection { get; private set; }
+    private bool faceWarningReported;
     public long AppliedHealthMessages { get; private set; }
     public ObjGuid Guid { get; }
     public OrdinaryObjectKind Kind { get; }
@@ -206,7 +219,7 @@ public sealed class New_OrdinaryObject
             next.CopySmoothSyncFrom(old);
         }
         HasRename=false;RenamedName=null;
-        wire=bytes;path=next;PathHeadingDegrees=null;equipmentOverlay=null;
+        wire=bytes;path=next;PathHeadingDegrees=null;presentationDirection=null;LastUnappliedFaceDirection=null;equipmentOverlay=null;
         moveSpeedOverlay=turnSpeedOverlay=playerFlagsOverlay=null;healthOverlay=maximumOverlay=null;deadOverlay=null;
         relocation=remotePlayer&&StopCorrectionActive?(decoded.Body.Locatable.Position,decoded.Body.Locatable.Direction):null;
         if(!remotePlayer){StopTarget=null;StopCorrectionActive=false;} // Existing NEW NPC replacement policy.
@@ -231,7 +244,33 @@ public sealed class New_OrdinaryObject
         if (!Alive || !remotePlayer) throw new InvalidOperationException("remote_turn_creation");
         // Original51 changes RotationReal only. Net direction, path/cursor and Smooth survive.
         // The next actual path/turn update can overwrite this presentation heading normally.
+        float radians = angleY * (MathF.PI / 180f);
+        presentationDirection = new(MathF.Sin(radians), 0, MathF.Cos(radians));
         PathHeadingDegrees = angleY;
+    }
+    internal void ApplyObjectFace(Vector3f direction)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        var current = presentationDirection ?? Snapshot().Body.Locatable.Direction;
+        // Original Vector3 != comparison occurs BEFORE dropping input Y.
+        float dx=current.X-direction.X, dy=current.Y-direction.Y, dz=current.Z-direction.Z;
+        if (dx*dx+dy*dy+dz*dz < .00001f*.00001f) return;
+        var horizontal = new Vector3f(direction.X,0,direction.Z);
+        // NEW finite support boundary: tiny nonzero LookRotation native normalization is unverified.
+        double square=(double)horizontal.X*horizontal.X+(double)horizontal.Z*horizontal.Z;
+        if(square!=0 && square<(.00001f*.00001f))
+        {
+            LastUnappliedFaceDirection=direction;
+            if(!faceWarningReported)
+            {
+                faceWarningReported=true;
+                System.Diagnostics.Trace.TraceWarning("ordinary_face_tiny_direction_unsupported: {0}", Guid);
+            }
+            return; // NEW presentation-only gap: retain prior heading, no transport failure.
+        }
+        LastUnappliedFaceDirection=null;
+        presentationDirection=horizontal;
+        PathHeadingDegrees=horizontal.X==0&&horizontal.Z==0 ? 0 : MathF.Atan2(horizontal.X,horizontal.Z)*(180f/MathF.PI);
     }
     internal void ApplyMoveChange(UnitMoveChange update)
     {
@@ -240,7 +279,7 @@ public sealed class New_OrdinaryObject
         path.Change(update);
     }
     private void RememberPathHeading(Vector3f direction)
-    {if(direction.X!=0||direction.Z!=0)PathHeadingDegrees=MathF.Atan2(direction.X,direction.Z)*(180f/MathF.PI);}
+    {presentationDirection=new(direction.X,0,direction.Z);if(direction.X!=0||direction.Z!=0)PathHeadingDegrees=MathF.Atan2(direction.X,direction.Z)*(180f/MathF.PI);}
     internal void AdvancePath(float seconds)
     {
         if(!Alive||path is null||remotePlayer&&!path.Running)return;var current=Snapshot();if(current.Body.Unit.IsDead)return;
@@ -274,7 +313,7 @@ public sealed class New_OrdinaryObject
     internal void ApplyRelocate(Vector3f position, Vector3f direction)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
-        path=null;PathHeadingDegrees=null; // NEW explicit64 supersedes active path.
+        path=null;PathHeadingDegrees=null;presentationDirection=new(direction.X,0,direction.Z); // NEW explicit64 supersedes active path.
         relocation = (position, direction);
         // NEW presentation replacement rule: explicit64 supersedes pending217.
         StopTarget = null; StopCorrectionActive = false;
@@ -307,6 +346,7 @@ public sealed class New_OrdinaryObject
         }
         if (speed * .3f < distance) speed = distance / .3f;
         relocation = (position, nextDirection);
+        presentationDirection = nextDirection;
         if(!preservePath){path=null;PathHeadingDegrees=null;} // 49/217 stop the path; turn packets do not.
         StopTarget = target; stopSpeed = speed; StopCorrectionActive = true;
     }
