@@ -1,0 +1,211 @@
+[
+  {
+    "start": "0xe3b0de",
+    "endExclusive": "0xe3b51d",
+    "bytes": 1087,
+    "instructions": 271,
+    "sha256": "506ce1cb5e03fdaec7d028b43ea1eeb3590b355edd3913d035fe05c44a9d72fa",
+    "calls": [
+      {
+        "address": "e3b0fd",
+        "instruction": "call   f84cf7 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x33b3>"
+      },
+      {
+        "address": "e3b124",
+        "instruction": "call   f854f9 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3bb5>"
+      },
+      {
+        "address": "e3b14b",
+        "instruction": "call   f856fa <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3db6>"
+      },
+      {
+        "address": "e3b1ab",
+        "instruction": "call   44b008 <strncpy@plt>"
+      },
+      {
+        "address": "e3b1be",
+        "instruction": "call   f64d1c <_ZN8KMemListD1Ev@@Base+0x40da>"
+      },
+      {
+        "address": "e3b1d4",
+        "instruction": "call   f85da0 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x445c>"
+      },
+      {
+        "address": "e3b1e8",
+        "instruction": "call   f856fa <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3db6>"
+      },
+      {
+        "address": "e3b202",
+        "instruction": "call   6f648c <_ZN11KSortScriptD1Ev@@Base+0xba0>"
+      },
+      {
+        "address": "e3b234",
+        "instruction": "call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      },
+      {
+        "address": "e3b24d",
+        "instruction": "call   f5680b <_ZN17KStateChessConfigD1Ev@@Base+0x2945>"
+      },
+      {
+        "address": "e3b261",
+        "instruction": "call   f67d5a <_ZN8KMemListD1Ev@@Base+0x7118>"
+      },
+      {
+        "address": "e3b285",
+        "instruction": "call   f67d0c <_ZN8KMemListD1Ev@@Base+0x70ca>"
+      },
+      {
+        "address": "e3b29e",
+        "instruction": "call   f55a87 <_ZN17KStateChessConfigD1Ev@@Base+0x1bc1>"
+      },
+      {
+        "address": "e3b2b0",
+        "instruction": "call   e85b96 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x7a312>"
+      },
+      {
+        "address": "e3b2bc",
+        "instruction": "call   6e4ac6 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0x1a7bc>"
+      },
+      {
+        "address": "e3b2dd",
+        "instruction": "call   rax"
+      },
+      {
+        "address": "e3b304",
+        "instruction": "call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      },
+      {
+        "address": "e3b31a",
+        "instruction": "call   6d86fe <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0xe3f4>"
+      },
+      {
+        "address": "e3b32c",
+        "instruction": "call   rdx"
+      },
+      {
+        "address": "e3b387",
+        "instruction": "call   13543c0 <_ZdaPv@@Base>"
+      },
+      {
+        "address": "e3b3a2",
+        "instruction": "call   1355000 <_Znam@@Base>"
+      },
+      {
+        "address": "e3b3ea",
+        "instruction": "call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      },
+      {
+        "address": "e3b40d",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "e3b419",
+        "instruction": "call   6d86fe <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0xe3f4>"
+      },
+      {
+        "address": "e3b437",
+        "instruction": "call   rcx"
+      },
+      {
+        "address": "e3b44c",
+        "instruction": "call   6d86fe <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0xe3f4>"
+      },
+      {
+        "address": "e3b45e",
+        "instruction": "call   rdx"
+      },
+      {
+        "address": "e3b48e",
+        "instruction": "call   f8984a <lua_dofile@@Base+0xe6>"
+      },
+      {
+        "address": "e3b4b1",
+        "instruction": "call   rax"
+      },
+      {
+        "address": "e3b4d8",
+        "instruction": "call   f6029c <_ZN8KLogFileD1Ev@@Base+0x10fc>"
+      },
+      {
+        "address": "e3b4f0",
+        "instruction": "call   6d86b4 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0xe3aa>"
+      },
+      {
+        "address": "e3b4fe",
+        "instruction": "call   44b828 <_Unwind_Resume@plt>"
+      },
+      {
+        "address": "e3b50a",
+        "instruction": "call   6d86b4 <_ZNSt3mapISsiSt4lessISsESaISt4pairIKSsiEEED1Ev@@Base+0xe3aa>"
+      }
+    ]
+  },
+  {
+    "start": "0xf84cf7",
+    "endExclusive": "0xf84d20",
+    "bytes": 41,
+    "instructions": 14,
+    "sha256": "7b357dc00bd9beb125887e8ed52cfca507de45932b7c8b9edb76810b1a3e5ec1",
+    "calls": []
+  },
+  {
+    "start": "0xf854f9",
+    "endExclusive": "0xf85536",
+    "bytes": 61,
+    "instructions": 20,
+    "sha256": "bc3b233ddac0b4cec941a2f5ddf48c9d59da2ed8876a63e3aa582ccbe07f7530",
+    "calls": [
+      {
+        "address": "f85514",
+        "instruction": "call   f853d9 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3a95>"
+      }
+    ]
+  },
+  {
+    "start": "0xf856fa",
+    "endExclusive": "0xf8575c",
+    "bytes": 98,
+    "instructions": 31,
+    "sha256": "36761c4cab1f6efa4ff7bd885ff84d9de041651190f31f797d1541f7327fe7ac",
+    "calls": [
+      {
+        "address": "f85715",
+        "instruction": "call   f84c0e <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x32ca>"
+      },
+      {
+        "address": "f8573e",
+        "instruction": "call   f92225 <lua_dostring@@Base+0x88e5>"
+      }
+    ]
+  },
+  {
+    "start": "0xf853d9",
+    "endExclusive": "0xf85413",
+    "bytes": 58,
+    "instructions": 19,
+    "sha256": "743157eb062d317f4a9b89f70d05e7b9858e3858bfccd89dba57c8b0d4f7acc3",
+    "calls": [
+      {
+        "address": "f853f4",
+        "instruction": "call   f84c0e <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x32ca>"
+      }
+    ]
+  },
+  {
+    "start": "0xf92225",
+    "endExclusive": "0xf92297",
+    "bytes": 114,
+    "instructions": 31,
+    "sha256": "2fcad20655e7c25fda5516222a859ae17d8ca2c9c54e8fd3b0e8908ab38a2cc8",
+    "calls": [
+      {
+        "address": "f92266",
+        "instruction": "call   44bfb8 <sprintf@plt>"
+      },
+      {
+        "address": "f92279",
+        "instruction": "call   f8f065 <lua_dostring@@Base+0x5725>"
+      }
+    ]
+  }
+]
