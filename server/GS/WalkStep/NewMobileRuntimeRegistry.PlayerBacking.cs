@@ -34,6 +34,7 @@ public sealed partial class NewMobileRuntimeRegistry
             if(!canonical)return; // legacy idle projection has no new raw interface
             Address=AllocatePlayerAddress();
             bytes=new byte[NewPlayerRepresentedExtent];known=new BitArray(bytes.Length);
+            ConstructMissionStorage();
             ConstructCheckerStorage();
             ConstructLocalQueueStorage();
             ConstructTaskStorage();
@@ -100,6 +101,7 @@ public sealed partial class NewMobileRuntimeRegistry
         {
             if(bytes is null||retired)return;
             RetireTaskStorage();
+            RetireMissionStorage();
             RetireLocalQueueStorage();
             ConnectionRegistration=null;retired=true;known!.SetAll(false);knownByteCount=0;Array.Clear(bytes);
         }

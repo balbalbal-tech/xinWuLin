@@ -1,0 +1,11 @@
+# Fresh Player mission mapping member
+
+Each actual Metric Player now owns its `P+3a8+68` mapping header and a real 36-cell allocation. Header reads use the same canonical Player bytes; lookup uses that exact owned array. There is no per-call empty-array fixture, competing mission list, inferred mission pool or successful dummy event callback.
+
+Source: Player `4d90ce` constructs child `761718`, whose `761751` invokes `743c20` for each small member. Player `4d9584` later calls `76193c`; its `7619da` initializes this member via `743c7c(1,36)`, and `761c38` clears each mapping via `743df2`. The recovered local order is pointer-null/columns/rows/count/tail construction, allocation-pointer publication, explicit 144-byte clear, dimensions, then distinct clear/count zero. `74401a` retains its pointer-first guard, signed bounds, fresh reads, cell reread and left/above duplicate exclusions. `76997c` uses this exact member, not an array of 36 mission IDs.
+
+NEW integration performs these proven independent subobject operations during managed Player allocation. It does not claim completion of the whole `76193c` initializer, native allocation or persisted mission loading. Opaque cells addresses belong to the existing never-reused Player reservation but sit outside its represented inline extent. Unrelated mission record bytes remain unknown. Disposal owns the allocation, retains the source five-store cleanup effects and revokes borrowed providers with that Player lifetime.
+
+The existing business quest/Adventure state has no verified mapping to original mission pool records. `FreshMappingOnly` is an explicit limitation: empty freshly constructed storage does not establish that an old character had no saved missions. No Task setter, event-center dispatch or full Player pre-checker is enabled. Reached mission pool resolution and collection dispatch still throw until their real providers exist.
+
+Validation: session92257 naturally exited0; Debug0 warnings/errors and25 focused checks PASS. The compile/check covers of actual registry allocations, 36 cells, raw header identity, unknown records, unsupported event/pool boundaries and independent retirement/reuse. No original GS is executed.
