@@ -1,0 +1,88 @@
+using Jianxia2.MobileMetric;
+using Jianxia2.Server.GS.CheckerRouting;
+namespace Jianxia2.Server.GS.WalkStep;
+
+public sealed partial class NewMobileRuntimeRegistry
+{
+    // Explicit NEW finite shared Player pool. It is not the original global 1800
+    // pool and does not transfer NPCs, Player wrappers, regions or authorizations.
+    public sealed class SharedPlayerPool : IDisposable
+    {
+        private readonly PlayerPoolState state;
+        public SharedPlayerPool(int capacity=2)=>state=new(capacity,true);
+        public NewMobileRuntimeRegistry CreateRegistry(MetricNavigation navigation,int rootCapacity=2,Func<uint>? readSaveOwnerFrame=null)
+        {
+            lock(state.Gate)
+            {
+                state.RequireLive();
+                return new(navigation,NewMobileAdmissionMode.MetricRepeatedV1,rootCapacity,readSaveOwnerFrame,state);
+            }
+        }
+        public void Dispose()
+        {
+            lock(state.Gate)
+            {
+                if(state.Disposed)return;
+                if(state.Registries!=0||state.Reservations.Any(x=>x is not null))
+                    throw new InvalidOperationException("Shared Player pool still has registry owners or reservations");
+                state.Disposed=true;
+            }
+        }
+    }
+    private sealed class PlayerReservation(NewMobileRuntimeRegistry registry,int index)
+    {
+        internal readonly NewMobileRuntimeRegistry Registry=registry;
+        internal readonly int Index=index;
+    }
+    private sealed class PlayerPoolState
+    {
+        internal readonly object Gate=new();
+        internal readonly OwnedPlayerSlot?[] Slots;
+        internal readonly Player?[] Players;
+        internal readonly PlayerReservation?[] Reservations;
+        internal readonly Recovered_LoadedPlayerPool Pool;
+        internal readonly bool Shared;
+        internal int Registries;
+        internal bool Disposed;
+        internal PlayerPoolState(int capacity,bool shared)
+        {
+            if(capacity is <1 or >2)throw new ArgumentOutOfRangeException(nameof(capacity));
+            Shared=shared;Slots=new OwnedPlayerSlot?[capacity+1];Players=new Player?[capacity+1];Reservations=new PlayerReservation?[capacity+1];
+            var addresses=new ulong[capacity+1];
+            for(int i=1;i<=capacity;i++){Slots[i]=new();addresses[i]=Slots[i]!.Address;}
+            Pool=new(capacity+1,capacity+1,addresses);
+        }
+        internal void RequireLive(){ObjectDisposedException.ThrowIf(Disposed,this);}
+        internal PlayerReservation Acquire(NewMobileRuntimeRegistry registry)
+        {
+            RequireGate();RequireLive();
+            int index=Pool.Acquire(out _);
+            if(index==0)throw new InvalidOperationException("Bounded Player pool is reserved or live");
+            try
+            {
+                if(Reservations[index] is not null||Players[index] is not null)throw new InvalidOperationException("Player pool reservation mismatch");
+                return Reservations[index]=new PlayerReservation(registry,index);
+            }
+            catch{Pool.Release(index);throw;}
+        }
+        internal void Validate(PlayerReservation reservation,NewMobileRuntimeRegistry registry,Player? player)
+        {
+            RequireGate();RequireLive();int index=reservation.Index;
+            if(!ReferenceEquals(reservation.Registry,registry)||index<=0||index>=Reservations.Length||
+               !ReferenceEquals(Reservations[index],reservation)||!ReferenceEquals(Players[index],player))
+                throw new InvalidOperationException("Exact Player reservation owner required");
+        }
+        internal void Release(PlayerReservation reservation,NewMobileRuntimeRegistry registry)
+        {
+            Validate(reservation,registry,null);
+            if(!Pool.Release(reservation.Index))throw new InvalidOperationException("Player pool membership missing");
+            Reservations[reservation.Index]=null;
+        }
+        private void RequireGate(){if(!Monitor.IsEntered(Gate))throw new InvalidOperationException("Shared Player pool gate required");}
+    }
+    private int FindAvailableRootSlot()
+    {
+        for(int i=1;i<roots.Length;i++)if(roots[i] is null&&rootSlots[i] is null)return i;
+        throw new InvalidOperationException("Bounded root registry is reserved or live");
+    }
+}

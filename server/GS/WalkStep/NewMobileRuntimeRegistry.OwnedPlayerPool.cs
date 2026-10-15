@@ -5,6 +5,7 @@ public sealed partial class NewMobileRuntimeRegistry
 {
     private OwnedPlayerSlot?[]? ownedPlayerSlots;
     private Recovered_LoadedPlayerPool? ownedPlayerPool;
+    private PlayerPoolState? playerPoolState;
     // NEW finite storage ownership, not complete native Player construction.
     private sealed class OwnedPlayerSlot
     {
@@ -35,11 +36,9 @@ public sealed partial class NewMobileRuntimeRegistry
             data.Release(active,player);lease=null;Children=null;
         }
     }
-    private void InitializeOwnedPlayerPool(int capacity)
+    private void InitializeOwnedPlayerPool(PlayerPoolState state)
     {
-        ownedPlayerSlots=new OwnedPlayerSlot?[capacity+1];var addresses=new ulong[capacity+1];
-        for(int i=1;i<=capacity;i++){ownedPlayerSlots[i]=new();addresses[i]=ownedPlayerSlots[i]!.Address;}
-        ownedPlayerPool=new(capacity+1,capacity+1,addresses);
+        playerPoolState=state;ownedPlayerSlots=state.Slots;ownedPlayerPool=state.Pool;
     }
     // Find returns persistent backing identity even when no live lease exists.
     // It grants no read/write authority and never resolves an old lifetime wrapper.

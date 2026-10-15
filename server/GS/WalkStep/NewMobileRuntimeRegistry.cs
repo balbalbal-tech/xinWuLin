@@ -10,7 +10,7 @@ namespace Jianxia2.Server.GS.WalkStep;
 /// exact selection lifetimes and its opt-in idle region, and never grants movement.</summary>
 public sealed partial class NewMobileRuntimeRegistry : IDisposable
 {
-    private readonly object gate=new();
+    private readonly object gate;
     private readonly Recovered_NpcFreshConstruction?[] rootSlots;
     private readonly Entry?[] roots; // root slot zero remains invalid
     private readonly Player?[] players;
@@ -36,13 +36,14 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal WalkWorldSnapshot Seed(string identity)=>new(identity,0,100,0,1,OriginX,OriginY,
             Terrain,Triggers,Occupancy,Other,Other,NewMobileRuntimeProfile.WorldPolicy+": explicitly configured empty trigger plane, unknown terrain, no movement");
     }
-    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,Region region,FiniteWalkAuthority authority,ulong token)
+    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,PlayerReservation? reservation,Region region,FiniteWalkAuthority authority,ulong token)
     {
         internal readonly NewMobileRuntimeHandle Handle=handle;
         internal readonly NpcEntity Entity=new(handle,root,authority,token);
         internal Recovered_NpcFreshConstruction Root=>Entity.Root;
         internal readonly Player Player=player;
         internal readonly int PlayerPoolIndex=playerPoolIndex;
+        internal readonly PlayerReservation? Reservation=reservation;
         internal int RootSlot=>Handle.Slot;
         internal readonly Region Region=region;
         internal FiniteWalkAuthority Authority=>Entity.Authority;
@@ -52,9 +53,18 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal long LastFrame;
     }
     public NewMobileRuntimeRegistry(int capacity=1)
-    {if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");players=new Player?[1];rootSlots=new Recovered_NpcFreshConstruction?[2];roots=new Entry?[2];slotGenerations=new long[2];Mode=NewMobileAdmissionMode.IdleV1;}
+    {gate=new();if(capacity!=1)throw new ArgumentOutOfRangeException(nameof(capacity),"First idle profile admits exactly one concurrent Hero.");players=new Player?[1];rootSlots=new Recovered_NpcFreshConstruction?[2];roots=new Entry?[2];slotGenerations=new long[2];Mode=NewMobileAdmissionMode.IdleV1;}
     public NewMobileRuntimeRegistry(MetricNavigation navigation,NewMobileAdmissionMode mode=NewMobileAdmissionMode.MetricV1,int capacity=1,Func<uint>? readSaveOwnerFrame=null)
-    {if(capacity is <1 or >2 || capacity==2&&mode!=NewMobileAdmissionMode.MetricRepeatedV1)throw new ArgumentOutOfRangeException(nameof(capacity),"NEW two-slot admission is opt-in repeated-profile only.");if(mode is not (NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1))throw new ArgumentOutOfRangeException(nameof(mode));this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));this.readSaveOwnerFrame=readSaveOwnerFrame;players=new Player?[capacity+1];rootSlots=new Recovered_NpcFreshConstruction?[capacity+1];roots=new Entry?[capacity+1];slotGenerations=new long[capacity+1];Mode=mode;InitializeOwnedPlayerPool(capacity);}
+        :this(navigation,mode,capacity,readSaveOwnerFrame,new PlayerPoolState(capacity,false)) { }
+    private NewMobileRuntimeRegistry(MetricNavigation navigation,NewMobileAdmissionMode mode,int capacity,Func<uint>? readSaveOwnerFrame,PlayerPoolState state)
+    {
+        if(capacity is <1 or >2 || capacity==2&&mode!=NewMobileAdmissionMode.MetricRepeatedV1)
+            throw new ArgumentOutOfRangeException(nameof(capacity),"NEW bounded repeated-profile root capacity required");
+        if(mode is not (NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1))throw new ArgumentOutOfRangeException(nameof(mode));
+        this.navigation=navigation??throw new ArgumentNullException(nameof(navigation));this.readSaveOwnerFrame=readSaveOwnerFrame;
+        gate=state.Gate;players=state.Players;rootSlots=new Recovered_NpcFreshConstruction?[capacity+1];roots=new Entry?[capacity+1];slotGenerations=new long[capacity+1];Mode=mode;
+        lock(gate){state.RequireLive();InitializeOwnedPlayerPool(state);state.Registries=checked(state.Registries+1);}
+    }
     public NewMobileRuntimeHandle Prepare(NewMobileAdmissionInput input)
     {
         if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires typed PrepareMetric.");
@@ -72,14 +82,15 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         lock(gate)
         {
             ObjectDisposedException.ThrowIf(disposed,this);
-            int playerSlot=IsMetric?ownedPlayerPool!.Acquire(out _):0;
+            PlayerReservation? reservation=IsMetric?playerPoolState!.Acquire(this):null;
+            int playerSlot=reservation?.Index??0;
             // Current NEW default keeps the same numeric allocation order; these
             // identities are separate, not an implicit root-to-Player conversion.
-            int slot=IsMetric?playerSlot:1;
-            if(slot==0)throw new InvalidOperationException("Bounded runtime slots are reserved or live.");
+            int slot=0;
             Player? preparedPlayer=null;
             try
             {
+            slot=IsMetric?(playerPoolState!.Shared?FindAvailableRootSlot():playerSlot):1;
             if(roots[slot] is not null||rootSlots[slot] is not null||players[playerSlot] is not null)
                 throw new InvalidOperationException("Bounded runtime slots are reserved or live.");
             long nextGeneration=checked(slotGenerations[slot]+1);
@@ -123,13 +134,13 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
                 if(IsMetric)player.NewBindNpc(root.CurrentIndexAt0c,topology);
-                var entry=new Entry(handle,root,player,playerSlot,region,authority,topology);
+                var entry=new Entry(handle,root,player,playerSlot,reservation,region,authority,topology);
                 roots[slot]=entry;players[playerSlot]=player;slotGenerations[slot]=nextGeneration;
                 return handle;
             }
             catch {player.RetireCanonical();rootSlots[slot]=null;players[playerSlot]=null;if(authority is not null)authority.DisposeHeldRoot();else root.Dispose();throw;}
             }
-            catch {if(IsMetric)try {preparedPlayer?.RetireCanonical();}finally {ownedPlayerPool!.Release(playerSlot);}throw;}
+            catch {if(IsMetric)try {preparedPlayer?.RetireCanonical();}finally {playerPoolState!.Release(reservation!,this);}throw;}
         }
     }
     public void Publish(NewMobileRuntimeHandle handle)
@@ -146,6 +157,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             !ReferenceEquals(players[e.PlayerPoolIndex],e.Player) || e.Player.Index!=e.PlayerPoolIndex || e.RootSlot!=slot ||
             !ReferenceEquals(e.Region.Member,e.Root) || (published&&(!e.Published||e.Frozen)))
             throw new InvalidOperationException("Exact live registry/root/player/region selection lifetime required.");
+        if(IsMetric)playerPoolState!.Validate(e.Reservation??throw new InvalidOperationException("Player reservation missing"),this,e.Player);
         e.Entity.AssertRegistration(handle);
         return e;
     }
@@ -209,7 +221,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             e.Player.RetireCanonical(); // NEW revoke canonical reads/connection before disposal
             e.Entity.RevokeRegistration(handle); // invalidate BEFORE unlink/reuse/dispose
             roots[handle.Slot]=null;rootSlots[handle.Slot]=null;players[playerSlot]=null;
-            if(IsMetric&&!ownedPlayerPool!.Release(playerSlot))throw new InvalidOperationException("NEW Player membership missing at retirement");
+            if(IsMetric)playerPoolState!.Release(e.Reservation!,this);
             e.Entity.DisposeRetired();
         }
     }
@@ -221,6 +233,11 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             for(int slot=1;slot<roots.Length;slot++)
                 if(roots[slot] is {} e)try{Retire(e.Handle);}catch(Exception error){(failures??=new()).Add(error);}
             disposed=true;
+            if(failures is null&&IsMetric)
+            {
+                playerPoolState!.Registries--;
+                if(!playerPoolState.Shared)playerPoolState.Disposed=true;
+            }
             if(failures is not null)throw new AggregateException("NEW runtime registry disposal failed.",failures);
         }}
     private static Known<T> K<T>(T value)=>Known<T>.Of(value);
