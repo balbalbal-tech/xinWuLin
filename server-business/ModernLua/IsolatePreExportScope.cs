@@ -58,7 +58,7 @@ public sealed partial class IsolatePreExportScope:IDisposable
             foreach(Module m in _modules) _center.CheckIsolateList(m.Id,m.Path,_moduleListViews[m.Identity]);
             foreach(Module m in _modules)
             {
-                _current=m;Check(m,Native.Initialize(m.Handle,m.Id,m.Path));m.Initialized=true;
+                _current=m;Check(m,Native.Initialize(m.Handle,m.Id,m.Path));_center.RecordIsolateInitReturn(m.Id,m.Path,_moduleListViews[m.Identity]);m.Initialized=true;
                 Check(m,Native.Inspect(m.Handle,out int count,out int executes));
                 if(count!=m.WatchCount||count!=(m.Id==4?3:2)||executes!=(m.Id==1?(fullBatch?3:2):(phase3Capable?2:0)))throw new InvalidOperationException("isolate_init_receipt_disagreement");
                 _receipts.Add(new(_identity,m.Identity,m.Path,m.Id,count,"PreStep1Registration"));_current=null;
