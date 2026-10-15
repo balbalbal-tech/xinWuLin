@@ -14,6 +14,7 @@ public sealed class New_MobileWorldRegionOwner : IRegionReceiverTopology
     private readonly Recovered_RectangularRegionTopology _topology;
     private readonly ReadOnlyCollection<New_MobileRegionOwner> _regions;
     private bool _retired;
+    private IRegionReceiverFields? _receiverFields;
     public int WorldIndex { get; }
     public MobileMapDefinition Map { get; }
     public MetricNavigation Navigation { get; }
@@ -21,7 +22,21 @@ public sealed class New_MobileWorldRegionOwner : IRegionReceiverTopology
     public bool IsRetired => _retired;
     public IRegionReceiverFields ReceiverFields
     {
-        get { RequireLive(); throw new NotSupportedException("actual_region_receiver_membership_not_bound"); }
+        get { RequireLive(); return System.Threading.Volatile.Read(ref _receiverFields) ?? throw new NotSupportedException("actual_region_receiver_membership_not_bound"); }
+    }
+    // Explicit NEW provider ownership. Caller serializes provider lifetime with
+    // its actual Registry gate. Never synthesize an empty receiver provider.
+    public void NewBindReceiverFields(IRegionReceiverFields fields)
+    {
+        RequireLive(); ArgumentNullException.ThrowIfNull(fields);
+        if (System.Threading.Interlocked.CompareExchange(ref _receiverFields,fields,null) is not null)
+            throw new InvalidOperationException("world_receiver_fields_already_bound");
+    }
+    public void NewUnbindReceiverFields(IRegionReceiverFields fields)
+    {
+        ArgumentNullException.ThrowIfNull(fields);
+        if (!ReferenceEquals(System.Threading.Interlocked.CompareExchange(ref _receiverFields,null,fields),fields))
+            throw new InvalidOperationException("exact_world_receiver_fields_required");
     }
     public IReadOnlyList<New_MobileRegionOwner> Regions { get { RequireLive(); return _regions; } }
 
