@@ -1,0 +1,20 @@
+using Recovered.GS.Configuration;
+int checks=0;
+void Check(bool b){if(!b)throw new Exception($"check {checks+1}");checks++;}
+var state=new Recovered_GlobalPunishCountdown();
+Check(state.Flag==0&&state.Countdown==0);state.AdvanceAt6e8049();Check(state.Countdown==0);
+state.SetPunishFlagEnable(1.9);Check(state.Flag==1&&state.Countdown==270);
+for(int i=0;i<269;i++)state.AdvanceAt6e8049();Check(state.Flag==1&&state.Countdown==1);
+state.AdvanceAt6e8049();Check(state.Flag==0&&state.Countdown==0);
+state.SetPunishFlagEnable(3);state.AdvanceAt6e8049();state.SetPunishFlagEnable(0);Check(state.Flag==0&&state.Countdown==269);
+state.AdvanceAt6e8049();Check(state.Flag==0&&state.Countdown==268);
+state.SetPunishFlagEnable(1);Check(state.Flag==1&&state.Countdown==270);
+state.SetPunishFlagEnable(-1);Check(state.Flag==0&&state.Countdown==270);
+state.SetPunishFlagEnable(.99);Check(state.Flag==0&&state.Countdown==270);
+Check(Recovered_GlobalPunishCountdown.ConvertLuaNumberToI32(2147483647.9)==int.MaxValue);
+Check(Recovered_GlobalPunishCountdown.ConvertLuaNumberToI32(-2147483648.9)==int.MinValue);
+Check(Recovered_GlobalPunishCountdown.ConvertLuaNumberToI32(2147483648)==int.MinValue);
+Check(Recovered_GlobalPunishCountdown.ConvertLuaNumberToI32(double.NaN)==int.MinValue);
+Check(Recovered_GlobalPunishCountdown.ConvertLuaNumberToI32(double.PositiveInfinity)==int.MinValue);
+state.SetPunishFlagEnable(double.PositiveInfinity);Check(state.Flag==0&&state.Countdown==270);
+Console.WriteLine($"PASS {checks} checks");
