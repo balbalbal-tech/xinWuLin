@@ -1,0 +1,13 @@
+# Same-P fresh team state and scoped GetTeamSize
+
+Original constructor4d9179→4f247e operates atP+5f28. It first writes the member ownerQWORD+10=0, then53a1a0. With that real null owner, the NPC flag callbacks are not reached; reset writes byte+8=0, DWORD+0=0 and DWORD+18=0 in that order. The represented writes areP+5f38(8),5f30(1),5f28(4),5f40(4). Padding remains unknown. This batch maps those supported constructor writes onto each NEW owned Player wrapper admission, including slot reuse; it does not run the whole original Player constructor/login/reset. The later owner binding4dad14→53a248 is a distinct original stage, not claimed executed here.
+
+GetTeamSize E58135 resolves the original current Player and calls53aed8(P+5f28,null,8). In that helper the actual member flag+8 must equal1 and signed teamID+0 must be positive before accessing global team pool+12a9f0. A fresh represented member therefore returns0 from the source branch. It is not a constant single-person team or a count of the two connected clients. A positive team requires a real team pool and currently throws unsupported; it is not replaced with an empty fake pool.
+
+The existing Host-owned synchronous Player scope now supports two explicit read capabilities, task and team. Both retain exact Ready lease/registry/runtime/PlayerLifetime checks before, during and after the native call. GetTeamSize is temporarily bound in the actual loaded module, receives its actual current PlayerIndex, and is restored along with stack, hook, budget and context. GetTask is never redirected to a team callback. The internal scope can be extended to a specifically approved handler later, but no arbitrary handler or generic event execution is enabled now. SetTask remains unsupported.
+
+The Player index is the existing bounded per-map owned-pool mapping, not the original global1800 pool. General team creation/join/leave, team-member enumeration, original pool dispatch and complete Player runner remain unavailable. Existing two-account permissions and gameplay are unchanged.
+
+The small test uses a real TCP fresh role, actual same-P bytes and an already fully constructed original equip_shop VM. It also temporarily injects an explicitly unsupported positive-team raw state solely to verify rejection and VM restoration, then restores the original fresh values. This is not a simulated valid team. Old leases and unknown padding reject; existing durable GetTask checks continue in the same run.
+
+Validation: driver94396 exited normally with0; native produced no diagnostics and Host Debug had0 warnings/errors.43 actual Host/Lua/lifetime checks passed, including the existing durable GetTask reads. Windows was not executed.

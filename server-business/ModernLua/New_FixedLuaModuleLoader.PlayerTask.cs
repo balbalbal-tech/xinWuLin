@@ -5,6 +5,10 @@ public sealed partial class New_FixedLuaModuleLoader
     // Internal synchronous Host capability. No public provider-install API and no
     // retained callback: the caller owns the exact current lease throughout.
     internal int ReadCurrentPlayerTask(int module,int playerIndex,int key,Func<int,int> read)
+    =>ReadCurrentPlayerValue(module,playerIndex,key,read,false);
+    internal int ReadCurrentPlayerTeam(int module,int playerIndex,Func<int,int> read)
+    =>ReadCurrentPlayerValue(module,playerIndex,0,read,true);
+    private int ReadCurrentPlayerValue(int module,int playerIndex,int key,Func<int,int> read,bool team)
     {
         lock(_gate)
         {
@@ -21,7 +25,8 @@ public sealed partial class New_FixedLuaModuleLoader
             _active=true;
             try
             {
-                int status=PlayerTaskNative.Read(_handle,module,playerIndex,key,callback,IntPtr.Zero,out int value);
+                int value;
+                int status=team?PlayerTaskNative.ReadTeam(_handle,module,playerIndex,callback,IntPtr.Zero,out value):PlayerTaskNative.Read(_handle,module,playerIndex,key,callback,IntPtr.Zero,out value);
                 if(failure is not null)throw new InvalidOperationException("player_task_authority_rejected",failure);
                 if(status!=0)throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error(_handle)));
                 return value;
@@ -33,6 +38,8 @@ public sealed partial class New_FixedLuaModuleLoader
     private delegate int PlayerTaskCallback(IntPtr context,int key,out int value);
     private static class PlayerTaskNative
     {
+        [DllImport("fixed_module_lua",EntryPoint="module_loader_read_player_team",CallingConvention=CallingConvention.Cdecl)]
+        internal static extern int ReadTeam(IntPtr vm,int module,int playerIndex,PlayerTaskCallback callback,IntPtr context,out int value);
         [DllImport("fixed_module_lua",EntryPoint="module_loader_read_player_task",CallingConvention=CallingConvention.Cdecl)]
         internal static extern int Read(IntPtr vm,int module,int playerIndex,int key,PlayerTaskCallback callback,IntPtr context,out int value);
     }

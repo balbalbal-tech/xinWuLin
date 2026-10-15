@@ -37,6 +37,7 @@ public sealed partial class NewMobileRuntimeRegistry
             Address=slot.Address;bytes=slot.Bytes;known=slot.Known;slot.Claim(this);
             try
             {
+            ConstructTeamStorage();
             ConstructEventSwitchStorage();
             ConstructMissionStorage();
             ConstructCheckerStorage();

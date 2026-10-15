@@ -4,6 +4,10 @@ public sealed partial class BusinessServer
 {
     // Trusted server-only read, never a C2S operation or authorization boolean.
     internal int ReadMobileLuaTask(MobilePlayerSenderLease lease,New_FixedLuaModuleLoader vm,int module,int key)
+    =>ReadMobileLuaPlayerValue(lease,vm,module,key,false);
+    internal int ReadMobileLuaTeamSize(MobilePlayerSenderLease lease,New_FixedLuaModuleLoader vm,int module)
+    =>ReadMobileLuaPlayerValue(lease,vm,module,0,true);
+    private int ReadMobileLuaPlayerValue(MobilePlayerSenderLease lease,New_FixedLuaModuleLoader vm,int module,int key,bool team)
     {
         lock(_gate)
         {
@@ -20,10 +24,11 @@ public sealed partial class BusinessServer
                     throw new InvalidOperationException("mobile_lua_task_player_stale");
             }
             Validate();
-            int result=vm.ReadCurrentPlayerTask(module,index,key,k=>
+            int Read(int k)
             {
-                Validate();int value=scope.Registry.InspectPlayerCurrentTaskValue(runtime,k);Validate();return value;
-            });
+                Validate();int value=team?scope.Registry.ReadPlayerTeamSize(runtime):scope.Registry.InspectPlayerCurrentTaskValue(runtime,k);Validate();return value;
+            }
+            int result=team?vm.ReadCurrentPlayerTeam(module,index,Read):vm.ReadCurrentPlayerTask(module,index,key,Read);
             Validate();return result;
         }
     }
