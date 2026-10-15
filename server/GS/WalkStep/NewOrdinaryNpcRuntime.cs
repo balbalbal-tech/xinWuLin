@@ -19,7 +19,7 @@ public sealed record OrdinaryNpcInspection(object RootLifetime,object FifoLifeti
 // The explicit shared-pool profile reserves its actual NPC index beside avatars.
 // Legacy fixtures retain a private slot. Constructor children/FIFO and finite
 // authority remain exact-owned; this is not original native allocation/registration.
-public sealed class NewOrdinaryNpcRuntime : IDisposable
+public sealed partial class NewOrdinaryNpcRuntime : IDisposable
 {
     private readonly New_MobileSourcePointSample? projectedSource;
     private readonly object gate;

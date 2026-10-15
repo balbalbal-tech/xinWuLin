@@ -9,7 +9,9 @@ namespace Jianxia2.BusinessHost;
 // No template/default values or source/native registration are supplied here.
 internal sealed class MobileOrdinaryMapEntry : IDisposable
 {
-    internal New_SourceNpcScriptIdentity? SourceScript { get; }
+    private readonly New_SourceNpcScriptIdentity? sourceScript;
+    internal New_SourceNpcScriptIdentity? SourceScript
+    {get{sourceScript?.ValidateCurrentBinding();return sourceScript;}}
     internal uint MapId => Instance.MapId;
     internal InstGuid Instance { get; }
     internal object RegionOwner { get; }
@@ -26,7 +28,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         if(loadedWorld is not null && (loadedWorld.IsRetired || loadedWorld.Map.MobileMapId!=instance.MapId))
             throw new InvalidOperationException("ordinary_map_entry_loaded_world_identity");
         LoadedWorld=loadedWorld;
-        SourceScript=New_SourceNpcScriptIdentity.Bind(creature,instance,loadedWorld);
+        sourceScript=New_SourceNpcScriptIdentity.Bind(creature,instance,loadedWorld);
         Creature = creature; Instance = instance; RegionOwner = regionOwner; PlayerRegistry = playerRegistry;
         var snapshot = creature.Capture();
         if (snapshot.Instance != instance || !ReferenceEquals(snapshot.RegionOwner, regionOwner) ||

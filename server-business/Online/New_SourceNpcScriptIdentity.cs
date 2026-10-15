@@ -17,7 +17,15 @@ internal sealed class New_SourceNpcScriptIdentity
     internal int SourceScriptX=>1607;
     internal int SourceScriptY=>2970;
     internal object CreationIdentity {get;}
-    private New_SourceNpcScriptIdentity(object creation)=>CreationIdentity=creation;
+    private readonly New_CanonicalCreatureState creature;
+    internal uint ScriptId => creature.ReadFixedLearningSourceScriptId();
+    internal void ValidateCurrentBinding()
+    {
+        if(!ReferenceEquals(creature.CreationIdentity,CreationIdentity) || ScriptId!=0x4d26ea8f)
+            throw new InvalidOperationException("learning_npc_source_binding_changed");
+    }
+    private New_SourceNpcScriptIdentity(New_CanonicalCreatureState creature,object creation)
+    {this.creature=creature;CreationIdentity=creation;}
     internal static New_SourceNpcScriptIdentity? Bind(New_CanonicalCreatureState creature,InstGuid instance,New_MobileWorldRegionOwner? world)
     {
         if(creature.Guid.Uid!=24860)return null;
@@ -25,6 +33,9 @@ internal sealed class New_SourceNpcScriptIdentity
         if(instance.MapId!=25||world is null||world.IsRetired||world.Descriptor.MapId!=100||
            state.Configuration.PrototypeId!=1449||state.Configuration.ModelId!=4134||state.Configuration.Name!="李丰收")
             throw new InvalidDataException("learning_npc_source_binding");
-        return new(state.CreationIdentity);
+        creature.BindFixedLearningSourceScript();
+        var binding=new New_SourceNpcScriptIdentity(creature,state.CreationIdentity);
+        binding.ValidateCurrentBinding();
+        return binding;
     }
 }

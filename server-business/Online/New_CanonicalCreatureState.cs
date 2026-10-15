@@ -176,6 +176,8 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         revision++;return Capture();
     }
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
+    internal void BindFixedLearningSourceScript() => runtime.BindFixedLearningSourceScript();
+    internal uint ReadFixedLearningSourceScriptId() => runtime.ReadFixedLearningSourceScriptId();
     internal NewMobileMetricSnapshot? CaptureMotion()=>live?runtime.CaptureMotion():null;
     internal bool QueueWalkDemoAfterDiscovery()=>live&&walkDemo&&runtime.QueueWalkDemoOnce();
     internal static Vector3f Wire(MetricPoint point)=>new(checked((float)point.X),0,checked((float)point.Z));
