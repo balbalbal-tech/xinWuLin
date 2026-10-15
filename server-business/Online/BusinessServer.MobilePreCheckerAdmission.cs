@@ -24,12 +24,12 @@ public sealed partial class BusinessServer
                 missing.Add("provider:loaded-task-configuration");
             int? ReadTask(int key)
             {
-                try{return _mobileRegistry!.InspectPlayerCurrentTaskValue(runtime,key);}
+                try{return scope.Registry.InspectPlayerCurrentTaskValue(runtime,key);}
                 catch(New_PlayerTaskValueUnavailableException e)when(e.Key==key)
                 {missing.Add($"task:{key}:{e.Reason}");return null;}
             }
-            var backing=_mobileRegistry!.InspectPlayerBacking(runtime);
-            uint flags=_mobileRegistry.ReadPlayer32(runtime,backing.PlayerAddress+0x8720c);
+            var backing=scope.Registry.InspectPlayerBacking(runtime);
+            uint flags=scope.Registry.ReadPlayer32(runtime,backing.PlayerAddress+0x8720c);
             if((flags&0x8000)==0)
             {
                 int? countdown=ReadTask(825);

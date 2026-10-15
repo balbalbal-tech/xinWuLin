@@ -9,16 +9,17 @@ internal sealed class MobilePlayerSenderLease
 {
     internal readonly object Host,Peer,Selection,PlayerLifetime;
     internal readonly NewMobileRuntimeHandle Runtime;
+    internal readonly NewMobileRuntimeRegistry Registry;
     internal readonly long PeerId,SelectionEpoch,CharacterGeneration,RegistrationGeneration;
     internal readonly int Link;
     internal readonly uint Character;
     internal readonly ulong PlayerAddress;
     internal bool Retired;
-    internal MobilePlayerSenderLease(object host,object peer,object selection,NewMobileRuntimeHandle runtime,
+    internal MobilePlayerSenderLease(object host,object peer,object selection,NewMobileRuntimeRegistry registry,NewMobileRuntimeHandle runtime,
         object playerLifetime,ulong playerAddress,long peerId,long selectionEpoch,long characterGeneration,
         long registrationGeneration,int link,uint character)
-        =>(Host,Peer,Selection,Runtime,PlayerLifetime,PlayerAddress,PeerId,SelectionEpoch,CharacterGeneration,RegistrationGeneration,Link,Character)=
-          (host,peer,selection,runtime,playerLifetime,playerAddress,peerId,selectionEpoch,characterGeneration,registrationGeneration,link,character);
+        =>(Host,Peer,Selection,Registry,Runtime,PlayerLifetime,PlayerAddress,PeerId,SelectionEpoch,CharacterGeneration,RegistrationGeneration,Link,Character)=
+          (host,peer,selection,registry,runtime,playerLifetime,playerAddress,peerId,selectionEpoch,characterGeneration,registrationGeneration,link,character);
 }
 public sealed partial class BusinessServer
 {
@@ -51,12 +52,12 @@ public sealed partial class BusinessServer
             int link=Array.FindIndex(_mobilePlayerLinks,x=>x is null);
             if(link<0)throw new InvalidOperationException("mobile_player_link_domain_exhausted");
             long generation=checked(_mobilePlayerLinkGeneration+1);
-            var identity=_mobileRegistry!.InspectPlayerBacking(runtime);
+            var identity=selection.Registry.InspectPlayerBacking(runtime);
             if(identity.ConnectionRegistered||identity.PlayerPoolIndex<=0||identity.NpcPoolIndex<=0)
                 throw new InvalidOperationException("mobile_player_registration_backing");
-            var lease=new MobilePlayerSenderLease(this,peer,selection,runtime,identity.PlayerLifetime,identity.PlayerAddress,
+            var lease=new MobilePlayerSenderLease(this,peer,selection,selection.Registry,runtime,identity.PlayerLifetime,identity.PlayerAddress,
                 peer.Id,peer.WholeSelectionEpoch,runtime.Input.CharacterGeneration,generation,link,selection.Character);
-            _mobileRegistry.BindPlayerConnection(runtime,lease,link);
+            selection.Registry.BindPlayerConnection(runtime,lease,link);
             _mobilePlayerLinks[link]=lease;_mobilePlayerLinkGeneration=generation;
             return lease;
         }
@@ -68,7 +69,7 @@ public sealed partial class BusinessServer
         if(selection.PlayerConnection is not{} lease)return;
         selection.PlayerConnection=null;lease.Retired=true; // revoke before lookup/reuse/dispose
         if(ReferenceEquals(_mobilePlayerLinks[lease.Link],lease))_mobilePlayerLinks[lease.Link]=null;
-        _mobileRegistry!.UnbindPlayerConnection(lease.Runtime,lease);
+        lease.Registry.UnbindPlayerConnection(lease.Runtime,lease);
     }
     private void RevokeMobilePlayerConnectionsForShutdown()
     {
@@ -90,11 +91,11 @@ public sealed partial class BusinessServer
             !_peers.TryGetValue(lease.PeerId,out var peer)||!ReferenceEquals(peer,lease.Peer)||
             peer.WholeSelectionEpoch!=lease.SelectionEpoch||!MobileAuthority(peer)||
             peer.MobileWorld is not{Runtime:{} runtime} selection||(requireReady&&!selection.Ready)||!ReferenceEquals(selection,lease.Selection)||
-            selection.Character!=lease.Character||!ReferenceEquals(runtime,lease.Runtime)||!ReferenceEquals(selection.PlayerConnection,lease)||
+            selection.Character!=lease.Character||!ReferenceEquals(selection.Registry,lease.Registry)||!ReferenceEquals(runtime,lease.Runtime)||!ReferenceEquals(selection.PlayerConnection,lease)||
             _store.State.AdventurePlayers[lease.Character].CharacterGeneration!=lease.CharacterGeneration||
-            !_mobileRegistry!.IsPlayerConnectionCurrent(runtime,lease,lease.Link))
+            !lease.Registry.IsPlayerConnectionCurrent(runtime,lease,lease.Link))
             throw new InvalidOperationException("mobile_player_sender_stale_registration");
-        var identity=_mobileRegistry.InspectPlayerBacking(runtime);
+        var identity=lease.Registry.InspectPlayerBacking(runtime);
         if(!ReferenceEquals(identity.PlayerLifetime,lease.PlayerLifetime)||identity.PlayerAddress!=lease.PlayerAddress||
             identity.SlotGeneration!=runtime.SlotGeneration)throw new InvalidOperationException("mobile_player_sender_stale_player");
         // Closing is an ordinary asynchronous lifecycle outcome only after all

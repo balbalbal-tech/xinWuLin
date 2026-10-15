@@ -9,7 +9,7 @@ public sealed partial class BusinessServer
     private readonly Dictionary<uint,NewMobileRuntimeRegistry> _mobilePortalRegistries=new();
     private Peer? _mobilePortalPublishingPeer;
     private sealed record PendingPortal(Peer Peer,MobileSelection Scope,NewMobileRuntimeHandle Runtime,MobileWalkPortal Portal);
-    private PendingPortal? _mobilePendingPortal;
+    private readonly Dictionary<long,PendingPortal> _mobilePendingPortals=new();
     private void ActivateMobilePortalMap(uint id)
     {
         var map=MobileMapDefinition.Resolve(id,true);
@@ -37,19 +37,28 @@ public sealed partial class BusinessServer
     }
     private void ObserveMobilePortalArrival(Peer peer,MobileSelection scope,NewMobileRuntimeHandle runtime,NewMobileMetricSnapshot snapshot,MetricPoint previous)
     {
-        if(snapshot.State.Position==previous||!scope.Ready||!scope.SpeedReady||_mobilePendingPortal is not null)return;
-        var portal=MobileWalkPortal.ForMap(MobileMap.MobileMapId);
+        if(snapshot.State.Position==previous||!scope.Ready||!scope.SpeedReady||_mobilePendingPortals.ContainsKey(peer.Id))return;
+        var portal=MobileWalkPortal.ForMap(scope.Map.MobileMapId);
         if(MetricPoint.Distance(snapshot.State.Position,new(portal.X,portal.Z))>MobileWalkPortal.ActivationRadius)return;
-        if(!_mobileMetricNavigation!.Contains(snapshot.State.Position))throw new InvalidOperationException("portal_source_navigation");
-        _mobilePendingPortal=new(peer,scope,runtime,portal);
+        if(!scope.Navigation.Contains(snapshot.State.Position))throw new InvalidOperationException("portal_source_navigation");
+        _mobilePendingPortals.Add(peer.Id,new(peer,scope,runtime,portal));
     }
     // Called after Visit has returned: sampler mutations never occur during iteration.
     private void CompletePendingMobilePortal()
     {
-        var pending=_mobilePendingPortal;_mobilePendingPortal=null;if(pending is null)return;
-        var peer=pending.Peer;var scope=pending.Scope;var oldRegistry=_mobileRegistry!;
+        var pending=_mobilePendingPortals.Values.ToArray();_mobilePendingPortals.Clear();
+        foreach(var item in pending)
+        {
+            if(_unpublishedRecoveryRequired)break;
+            if(!ReferenceEquals(item.Peer.MobileWorld,item.Scope)||item.Peer.Stop.IsCancellationRequested)continue;
+            CompleteMobilePortal(item);
+        }
+    }
+    private void CompleteMobilePortal(PendingPortal pending)
+    {
+        var peer=pending.Peer;var scope=pending.Scope;var oldRegistry=scope.Registry;
         NewMobileRuntimeHandle? prepared=null;NewMobileRuntimeRegistry? targetRegistry=null;
-        bool attempted=false;
+        bool attempted=false;var departures=new List<RemoteMotionDelivery>();
         try
         {
             if(!MobileAuthority(peer)||peer.Stop.IsCancellationRequested||!ReferenceEquals(peer.MobileWorld,scope)||scope.Runtime!=pending.Runtime||scope.PlayerConnection is not{} lease||lease.Retired)
@@ -79,13 +88,14 @@ public sealed partial class BusinessServer
             }
             Fence();_store.WritePreparedWholeTransition(proposal.Proposal,proposal.Before,Fence);attempted=true;
             // Durable target is authoritative from here. Any exception requires cold reload.
-            peer.RevokeQuest283PublicationAuthority();RetireMobileSelection(peer);
+            peer.RevokeQuest283PublicationAuthority();RetireMobileSelection(peer,departures);
             membership.Publish();proposal.Publish();_wholeSelectionEpoch=epoch;peer.WholeSelectionEpoch=epoch;_mobileNextSpeedEpoch=speed;
             _mobilePortalPublishingPeer=peer;
             BeginMobileSelection(peer,id,prepared);prepared=null;
             peer.MobileWorld!.PreviousPortalSpeedEpoch=scope.SpeedEpoch;peer.MobileWorld.PreviousPortalAckKey=scope.AckKey;
             _mobilePortalPublishingPeer=null;
             _store.CompletePreparedWholePublication();
+            PublishDeferredRemoteDepartures(departures);
             peer.AuthorizeQuest283Publication(_tickets[peer.TokenHash!]);
             SendMobile(peer,leave);SendMobile(peer,load);
         }

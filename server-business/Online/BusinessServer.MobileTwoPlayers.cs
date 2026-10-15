@@ -31,7 +31,7 @@ public sealed partial class BusinessServer
     {
         var stored=_store.State.AdventurePlayers[source.Character];
         if(stored.AppearanceId!=1011||stored.Gender!="male")throw new InvalidOperationException("remote_player_appearance_not_supported");
-        var snapshot=_mobileRegistry!.CaptureMetric(source.Runtime!);
+        var snapshot=source.Registry.CaptureMetric(source.Runtime!);
         var hero=BuildMobileHero(source); // Real selected character name/config/resources, no foreign Hero state.
         hero.Locatable.Position=MetricWire(snapshot.State.Position);hero.Locatable.Direction=MetricWire(snapshot.State.Facing);
         hero.Player.HasPlayerNavPath=snapshot.State.Moving;
@@ -64,7 +64,7 @@ public sealed partial class BusinessServer
             SendRemotePlayerCreate(entering,scope,other);
         }
     }
-    private void PublishRemotePlayerDeparture(MobileSelection leaving)
+    private void PublishRemotePlayerDeparture(MobileSelection leaving,List<RemoteMotionDelivery>? deferred=null)
     {
         // Packet ownership belongs to each current recipient, not the retiring
         // source lease. Same-GUID takeover therefore queues old83 before new82.
@@ -73,22 +73,31 @@ public sealed partial class BusinessServer
             var scope=peer.MobileWorld;
             if(scope is null||ReferenceEquals(scope,leaving)||!scope.KnownPlayers.TryGetValue(leaving.Character,out var known)||!ReferenceEquals(known,leaving))continue;
             scope.KnownPlayers.Remove(leaving.Character);
-            if(ReadyRemoteRecipient(peer,out var current)&&ReferenceEquals(current,scope))
-                SendMobile(peer,MobileWorldCodec.EncodeRemoveObject(leaving.Hero));
+            var packet=MobileWorldCodec.EncodeRemoveObject(leaving.Hero);
+            // During durable publication ordinary authority is deliberately unavailable.
+            // Capture identity only; publish after the whole transition completes.
+            if(deferred is not null)deferred.Add(new(peer,scope,packet));
+            else if(ReadyRemoteRecipient(peer,out var current)&&ReferenceEquals(current,scope))SendMobile(peer,packet);
         }
         leaving.KnownPlayers.Clear();
     }
-    private bool PublishRemotePlayerSample(ObjectSampleForRecipient sample)
+    private void PublishDeferredRemoteDepartures(List<RemoteMotionDelivery> pending)
     {
-        var sourcePeer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.Subject?.SourceNpcId==sample.SourceNpcId);
+        foreach(var item in pending)
+            if(ReferenceEquals(item.Recipient.MobileWorld,item.Target)&&ReadyRemoteRecipient(item.Recipient,out var current)&&ReferenceEquals(current,item.Target))
+                SendMobile(item.Recipient,item.Packet);
+    }
+    private bool PublishRemotePlayerSample(StableCurrentRegionSampler sampler,ObjectSampleForRecipient sample)
+    {
+        var sourcePeer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.Subject?.SourceNpcId==sample.SourceNpcId&&ReferenceEquals(p.MobileWorld.Sampler,sampler));
         if(sourcePeer is null)return false; // Ordinary NPC source continues its separate route.
         if(!ReadyRemoteRecipient(sourcePeer,out var source))return true;
-        var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
+        var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex&&ReferenceEquals(p.MobileWorld.Sampler,sampler));
         if(peer is null||ReferenceEquals(peer,sourcePeer)||!ReadyRemoteRecipient(peer,out var target)||target.Instance!=source.Instance||target.PlayerConnection!.Link!=sample.RecipientLink)return true;
         if(!target.KnownPlayers.TryGetValue(source.Character,out var known))
         {SendRemotePlayerCreate(peer,target,source);return true;}
         if(!ReferenceEquals(known,source))throw new InvalidOperationException("remote_player_sample_stale_creation");
-        var snapshot=_mobileRegistry!.CaptureMetric(source.Runtime!);
+        var snapshot=source.Registry.CaptureMetric(source.Runtime!);
         if(!snapshot.State.Moving)return true; // Original48 requires a valid active Player path.
         var writer=new PacketWriter();writer.Guid(source.Hero);writer.U32(0); // Source client consumes/discards this U32; no invented ACK meaning.
         writer.Vec3(MetricWire(snapshot.State.Position));writer.Vec3(MetricWire(snapshot.State.Facing));writer.U32(checked((uint)snapshot.State.WaypointIndex));
@@ -114,7 +123,7 @@ public sealed partial class BusinessServer
         // until this frame's durable save succeeds (explicit NEW safety policy).
         source.Sampler.VisitPlayerCommandReceivers(subject,receiver=>
         {
-            var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==receiver.PlayerIndex);
+            var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==receiver.PlayerIndex&&ReferenceEquals(p.MobileWorld.Sampler,source.Sampler));
             if(peer is null||ReferenceEquals(peer,sourcePeer)||!ReadyRemoteRecipient(peer,out var target)||
                 target.Instance!=source.Instance||!ReferenceEquals(target.Sampler,source.Sampler)||target.PlayerConnection!.Link!=receiver.Link||
                 !target.KnownPlayers.TryGetValue(source.Character,out var known)||!ReferenceEquals(known,source))return;

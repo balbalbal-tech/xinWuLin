@@ -35,6 +35,8 @@ public sealed class MobileBootstrapClient : IDisposable
     public const string NpcWalkRuntimeMode="new-mobile-ordinary-creature-walk-demo-v1";
     public bool EnableNpcWalk { get; }
     public bool EnableTwoPlayer { get; }
+    public bool EnableTwoPlayerCrossMap { get; }
+    public const string TwoPlayerCrossMapRuntimeMode = "new-mobile-two-player-crossmap-v1";
     public const string TwoPlayerRuntimeMode="new-mobile-two-player-repeated-v1";
     public New_OrdinaryRenderScope? RemotePlayerScope {get;private set;}
     public bool EnableCrossMap { get; }
@@ -90,8 +92,13 @@ public sealed class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false)
-    { if(enableTwoPlayer&&(!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap||enableNpcWalk||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_two_player_conflict"); EnableTwoPlayer=enableTwoPlayer; if(enableNpcWalk && (!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap))throw new ArgumentException("mobile_npc_walk_conflict"); EnableNpcWalk=enableNpcWalk; if (enableCrossMap && (!enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableOnePath || enableOwnerHpAdmission)) throw new ArgumentException("mobile_crossmap_profile_conflict"); EnableCrossMap = enableCrossMap; if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false)
+    {
+        if(enableTwoPlayerCrossMap && (enableTwoPlayer || enableCrossMap || !enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableNpcWalk || enableOwnerHpAdmission || enableOnePath))
+            throw new ArgumentException("mobile_two_player_crossmap_conflict");
+        EnableTwoPlayerCrossMap=enableTwoPlayerCrossMap;
+        enableTwoPlayer |= enableTwoPlayerCrossMap; enableCrossMap |= enableTwoPlayerCrossMap;
+        if(enableTwoPlayer&&(!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap&&!enableTwoPlayerCrossMap||enableNpcWalk||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_two_player_conflict"); EnableTwoPlayer=enableTwoPlayer; if(enableNpcWalk && (!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap))throw new ArgumentException("mobile_npc_walk_conflict"); EnableNpcWalk=enableNpcWalk; if (enableCrossMap && (!enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableOnePath || enableOwnerHpAdmission)) throw new ArgumentException("mobile_crossmap_profile_conflict"); EnableCrossMap = enableCrossMap; if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
 
     public async Task<bool> ConnectAsync(string host, int port)
     {
@@ -219,7 +226,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
                 _pending.Remove(auth.RequestId); _controlDeadline.Complete(auth.RequestId);
-                if (auth.RuntimeMode != (EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.RuntimeMode != (EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
                     RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
@@ -285,7 +292,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 bool initialLoad = Phase == MobileBootstrapPhase.Selecting && _selectionAccepted;
                 bool transition = Phase is MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad;
                 if ((!initialLoad && !transition) || load.HeroGuid != ObjGuid.Create(_selectingCharacter, 11) ||
-                    _selectingCharacter == 0 || !MobileBootstrapPresentation.SupportedInstance(load.InstanceGuid) || (EnableNpcWalk||EnableTwoPlayer) && load.InstanceGuid.MapId!=25 ||
+                    _selectingCharacter == 0 || !MobileBootstrapPresentation.SupportedInstance(load.InstanceGuid) || (EnableNpcWalk||EnableTwoPlayer&&!EnableTwoPlayerCrossMap) && load.InstanceGuid.MapId!=25 ||
                     transition && (!WorldOwnerCurrent || load.HeroGuid != _worldOwner!.Hero))
                     throw new InvalidDataException("mobile_load_owner_or_phase");
                 // NEW bounded support: serial same-instance transitions, or explicit
@@ -304,7 +311,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
                 if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, MobileOrdinaryDefinitions.ForMap(load.InstanceGuid.MapId,EnableCrossMap).Count, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8, EnableCrossMap);
-                if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true);
+                if(EnableTwoPlayer)RemotePlayerScope=new(load.HeroGuid,load.InstanceGuid,1,OrdinaryAdmissionPolicy.RemotePlayerV1,true,allowCrossMapRemote:EnableTwoPlayerCrossMap);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);

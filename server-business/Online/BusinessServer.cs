@@ -91,7 +91,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _adventureMaps=new(_adventureNavigation,options.ShaolinNavigationPath is null?null:FactionTravel.ShaolinTravelProfile.Load(options.ShaolinNavigationPath),_combatTestMap?.Navigation);
         }
         IReadOnlyCollection<int> requestedWorlds=options.WantedLifecycleRoot is null?WantedLifecycleWorlds.Default:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot);
-        if(options.MobileBootstrap?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission)
+        if(options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission)
         {
             _mobilePortalNavigations=new Dictionary<uint,Jianxia2.MobileMetric.MetricNavigation>
             {

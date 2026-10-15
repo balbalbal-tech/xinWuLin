@@ -29,7 +29,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
     }
     private static bool Finite(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z);
 }
-public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission }
+public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
     MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false);
 
@@ -38,8 +38,9 @@ public sealed partial class BusinessServer
     public const string MobileBootstrapRuntimeMode="gs-business-lua55-mobile-decompressed-bootstrap-v1";
     private MobileBootstrapOptions? _mobileOptions;
     private MobileMapDefinition? _mobileActiveMap;
-    private bool MobileTwoPlayersEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission;
-    private bool MobileCrossMapEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission;
+    private bool MobileTwoPlayerCrossMapEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission;
+    private bool MobileTwoPlayersEnabled => MobileTwoPlayerCrossMapEnabled||_mobileOptions?.Audience==MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission;
+    private bool MobileCrossMapEnabled => MobileTwoPlayerCrossMapEnabled||_mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission;
     private MobileMapDefinition MobileMap => _mobileActiveMap??MobileMapDefinition.Resolve(_mobileOptions?.MobileMapId??25,MobileCrossMapEnabled);
     private StableCurrentRegionSampler? _mobileSampler;
     private KCoreServerShell? _mobileCore;
@@ -71,10 +72,13 @@ public sealed partial class BusinessServer
     private string? _mobileLastFailure;
     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
     internal int? MobileLastSampleCounter18D4 { get; private set; }
-    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileTwoPlayersEnabled?MobileBootstrapLaunch.TwoPlayerProfile:MobileNpcWalkDemoEnabled?MobileBootstrapLaunch.NpcWalkDemoProfile:MobileCrossMapEnabled?MobileBootstrapLaunch.CrossMapProfile:MobileOrdinaryCreatureRepeatedEnabled?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
+    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileTwoPlayerCrossMapEnabled?MobileBootstrapLaunch.TwoPlayerCrossMapProfile:MobileTwoPlayersEnabled?MobileBootstrapLaunch.TwoPlayerProfile:MobileNpcWalkDemoEnabled?MobileBootstrapLaunch.NpcWalkDemoProfile:MobileCrossMapEnabled?MobileBootstrapLaunch.CrossMapProfile:MobileOrdinaryCreatureRepeatedEnabled?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
+        internal MobileMapDefinition Map=null!;
+        internal NewMobileRuntimeRegistry Registry=null!;
+        internal MetricNavigation Navigation=null!;
         internal MobilePlayerPreCheckerAdmission? PreCheckerAdmission;
         internal readonly ObjGuid Hero=hero;
         internal readonly InstGuid Instance=instance;
@@ -125,16 +129,17 @@ public sealed partial class BusinessServer
         if(mobile.NpcStopAfterSteps is not null && (mobile.NpcStopAfterSteps!=2 || mobile.Audience!=MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission || mobile.MobileMapId!=25))
             throw new InvalidDataException("mobile_npc_stop_requires_walk_demo_steps2");
         if(mobile.Audience==MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission&&(mobile.MobileMapId!=25||mobile.EnableOwnerHpAdmission||mobile.NpcStopAfterSteps is not null||mobile.NpcFaceOwnerAfterStop))throw new InvalidDataException("mobile_two_player_profile_contract");
-        bool cross=mobile.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission;
+        bool cross=mobile.Audience is MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission;
+        if(mobile.Audience==MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission&&(mobile.Projection.HeroPrototypeId!=900||mobile.EnableOwnerHpAdmission||mobile.NpcStopAfterSteps is not null||mobile.NpcFaceOwnerAfterStop))throw new InvalidDataException("mobile_two_player_crossmap_contract");
         var map=MobileMapDefinition.Resolve(mobile.MobileMapId,cross);
-        if(map.MobileMapId==8 && (mobile.Audience is not (MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission)||string.IsNullOrWhiteSpace(mobile.MobileNavigationPath)))throw new InvalidDataException("mobile_map8_repeated_navigation_required");
+        if(map.MobileMapId==8 && (mobile.Audience is not (MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission)||string.IsNullOrWhiteSpace(mobile.MobileNavigationPath)))throw new InvalidDataException("mobile_map8_repeated_navigation_required");
         if(cross&&string.IsNullOrWhiteSpace(mobile.MobileNavigationPath))throw new InvalidDataException("mobile_portal_both_navigation_required");
         if(!cross&&map.MobileMapId==25 && mobile.MobileNavigationPath is not null)throw new InvalidDataException("mobile_map25_navigation_override_forbidden");
         if(mobile.EnableOwnerHpAdmission&&mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
             throw new InvalidDataException("owner_hp_fixture_requires_independent_static_profile");
-        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission))
+        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission))
             throw new InvalidDataException("mobile_bootstrap_unknown_audience");
-        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
+        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission or MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
         if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
@@ -155,7 +160,7 @@ public sealed partial class BusinessServer
         var projection=options.Projection;
         if(MobileCrossMapEnabled)
         {
-            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
+            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
             ActivateMobilePortalMap(options.MobileMapId);
         }
         else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame);}
@@ -166,7 +171,7 @@ public sealed partial class BusinessServer
             0,_mobileStaticRetired?2:0,0,0,0,new(projection.NativeX,projection.NativeY,projection.NativeDirection64,0,255)));
         if(MobileOrdinaryCreatureEnabled && (MobileMap.AllowsOrdinaryCreature||MobileCrossMapEnabled))
         {
-            Console.WriteLine(MobileTwoPlayersEnabled ? "NEW two-player repeated v1: two distinct accounts, map25, independent real Player roots and leases, remote Player82/83/47/48/49; no combat or cross-map." : MobileCrossMapEnabled ? "NEW cross-map ordinary NPCs: two configured map25 instances and one map8 instance; private per-NPC runtime pools, per-map sampler; no combat or original GS identity claim." : MobileNpcWalkDemoEnabled
+            Console.WriteLine(MobileTwoPlayerCrossMapEnabled ? "NEW two-player crossmap25/8: per-map authority, total two accounts, serial durable portal transitions." : MobileTwoPlayersEnabled ? "NEW two-player repeated v1: two distinct accounts, map25, independent real Player roots and leases, remote Player82/83/47/48/49; no combat or cross-map." : MobileCrossMapEnabled ? "NEW cross-map ordinary NPCs: two configured map25 instances and one map8 instance; private per-NPC runtime pools, per-map sampler; no combat or original GS identity claim." : MobileNpcWalkDemoEnabled
                 ? $"NEW NPC walk-demo: actual nav/FIFO one westward metre; metric4/18 policy, fixed HP, no native occupancy or native speed conversion; map25 only. Stop scenario: {(options.NpcStopAfterSteps==2 ? "queue command1 after two committed movement callbacks" : "disabled, complete route")}."
                 : MobileOrdinaryCreatureRepeatedEnabled
                 ? "NEW ordinary Creature repeated v1: one Hero with bounded repeated clear-segment movement, one stationary runtime-owned Creature; no automatic correction or combat; no original spawn-default claim."
@@ -263,7 +268,7 @@ public sealed partial class BusinessServer
     }
     private void VisitMobileRegion(StableCurrentRegionSampler sampler,AcceptedCoreFrame frame)
     {
-        sampler.Visit(frame,PublishMobileSample,(subject,_)=>
+        sampler.Visit(frame,sample=>PublishMobileSample(sampler,sample),(subject,_)=>
         {
             _mobileNpcUpdates++;
             if(_mobileOrdinaryMaps?.Find(subject) is {} ordinaryEntry)
@@ -279,24 +284,24 @@ public sealed partial class BusinessServer
             }
             var peer=_peers.Values.SingleOrDefault(p=>ReferenceEquals(p.MobileWorld?.Subject,subject));
             if(peer?.MobileWorld is not{Runtime:{} runtime} scope)return;
-            if(!MobileAuthority(peer)||!_mobileRegistry!.IsLive(runtime))throw new InvalidOperationException("mobile_runtime_stale_subject");
+            if(!MobileAuthority(peer)||!scope.Registry.IsLive(runtime))throw new InvalidOperationException("mobile_runtime_stale_subject");
             if(MobileMetricEnabled){ContinueMobileMetric(peer,scope,runtime,frame,frame.Context.Frame);return;}
-            var heartbeat=_mobileRegistry.ContinueIdle(runtime,frame);
+            var heartbeat=scope.Registry.ContinueIdle(runtime,frame);
             MobileLastHeartbeatResult=heartbeat;
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=frame.Context.Frame;
             if(heartbeat.Disposition!=FiniteHeartbeatDisposition.SourceReturned||heartbeat.BoundaryPc!=0x5aaec4)
             {
                 _mobileLastFailure=heartbeat.Reason;
                 // Invalidate now; membership cleanup happens only between visits.
-                _mobileRegistry.Retire(runtime);scope.Runtime=null;peer.Close();
+                scope.Registry.Retire(runtime);scope.Runtime=null;peer.Close();
                 throw new InvalidOperationException("mobile_idle_heartbeat_refused:"+heartbeat.Reason);
             }
         });
     }
     internal (bool Live,long Heartbeats,long LastFrame,string? LastFailure,NewMobileRuntimeHandle? Handle,long SampleReads,long LastSampleFrame) MobileAdmissionDiagnostics
     {
-        get { lock(_gate) { var h=_peers.Values.Select(p=>p.MobileWorld?.Runtime).FirstOrDefault(h=>h is not null);
-            return(h is not null&&_mobileRegistry!.IsLive(h),_mobileHeartbeats,_mobileLastHeartbeatFrame,_mobileLastFailure,h,_mobileSampleReads,_mobileLastSampleFrame); } }
+        get { lock(_gate) { var selected=_peers.Values.Select(p=>p.MobileWorld).FirstOrDefault(s=>s?.Runtime is not null);var h=selected?.Runtime;
+            return(h is not null&&selected!.Registry.IsLive(h),_mobileHeartbeats,_mobileLastHeartbeatFrame,_mobileLastFailure,h,_mobileSampleReads,_mobileLastSampleFrame); } }
     }
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
@@ -408,16 +413,19 @@ public sealed partial class BusinessServer
         if(MobileMetricEnabled)_mobilePlayerPreparing=true;
         try
         {
-        if(MobileCrossMapEnabled)ActivateMobilePortalMap(MobileMetricStorePolicy.MapOf(_store.State.MobileMetricRecords[id]).MobileMapId);
+        var map=MobileCrossMapEnabled?MobileMetricStorePolicy.MapOf(_store.State.MobileMetricRecords[id]):MobileMap;
+        var registryForScope=MobileCrossMapEnabled?_mobilePortalRegistries[map.MobileMapId]:_mobileRegistry;
+        var navigationForScope=MobileCrossMapEnabled?_mobilePortalNavigations![map.MobileMapId]:_mobileMetricNavigation;
+        var samplerForScope=MobileCrossMapEnabled?_mobileOrdinaryMaps!.Find(map.MobileMapId)!.Sampler:_mobileSampler!;
         if(!MobileAuthority(peer))throw new InvalidOperationException("mobile_selection_authority");
-        var p=_store.State.AdventurePlayers[id];var pos=MobileMap.MobileMapId==25?AdventureNavigation.Project(p.Position):new Vec3((float)MobileMap.SpawnX,0,(float)MobileMap.SpawnZ);
+        var p=_store.State.AdventurePlayers[id];var pos=map.MobileMapId==25?AdventureNavigation.Project(p.Position):new Vec3((float)map.SpawnX,0,(float)map.SpawnZ);
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)MobileMap.MobileMapId),MobileMap.InstanceType),new(pos.X,pos.Y,pos.Z)){RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&MobileMap.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(MobileMap.MobileMapId)??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=_mobileSampler!};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)map.MobileMapId),map.InstanceType),new(pos.X,pos.Y,pos.Z)){RemotePlayers=MobileTwoPlayersEnabled,OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&map.AllowsOrdinaryCreature,OrdinaryEntries=_mobileOrdinaryMaps?.ForMap(map.MobileMapId)??Array.Empty<MobileOrdinaryMapEntry>(),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled,Sampler=samplerForScope,Map=map,Registry=registryForScope!,Navigation=navigationForScope!};
         if(MobileRuntimeEnabled)
         {
-            var registry=_mobileRegistry??throw new InvalidOperationException("mobile_registry_missing");
+            var registry=registryForScope??throw new InvalidOperationException("mobile_registry_missing");
             NewMobileRuntimeHandle runtime;
             if(MobileMetricEnabled)
             {
@@ -425,7 +433,7 @@ public sealed partial class BusinessServer
                 scope.SpeedEpoch=preparedRuntime is null?++_mobileNextSpeedEpoch:_mobileNextSpeedEpoch;
                 scope.AckKey=BitConverter.ToUInt32(System.Security.Cryptography.RandomNumberGenerator.GetBytes(4)); // Random challenge paired with nonreused epoch.
                 var record=_store.EnrollMobileMetric(id,MobileRepeatedEnabled);var point=MobileMetricStorePolicy.Point(record);var facing=MobileMetricStorePolicy.Facing(record);
-                var position=MobileMetricStorePolicy.Mirror(point,MobileMap);
+                var position=MobileMetricStorePolicy.Mirror(point,map);
                 scope.Position=MetricWire(point);scope.Direction=MetricWire(facing);
                 runtime=preparedRuntime??registry.PrepareMetric(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
                     peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,record.Resources.Hp,record.Resources.MaxHp,position.XQ16,position.YQ16),
@@ -474,14 +482,14 @@ public sealed partial class BusinessServer
         var scope=peer.MobileWorld!;var pos=scope.Position;
         SendMobile(peer,MobileWorldCodec.EncodeLoadMap(new(scope.Hero,scope.Instance,new(pos.X,pos.Y,pos.Z,0))));
     }
-    private void RetireMobileSelection(Peer peer)
+    private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null)
     {
         if(peer.MobileWorld is not{} scope)return;
-        try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope);}
+        try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope,deferredDepartures);}
         finally
         {
         try {RetireMobilePlayerConnection(scope);}
-        finally {if(scope.Runtime is{} runtime){_mobileRegistry!.Retire(runtime);scope.Runtime=null;}}
+        finally {if(scope.Runtime is{} runtime){scope.Registry.Retire(runtime);scope.Runtime=null;}}
         if(scope.Subject is{} subject)scope.Sampler.TryRemoveSubject(subject);
         if(scope.ReceiverIndex!=0)scope.Sampler.TryDetachReceiver(scope.ReceiverIndex);
         // Leaving receiver must not remove the shared static creature from any
@@ -520,17 +528,17 @@ public sealed partial class BusinessServer
         };
         body.Values32[4]=p.CreatureLevel;return body;
     }
-    private void PublishMobileSample(ObjectSampleForRecipient sample)
+    private void PublishMobileSample(StableCurrentRegionSampler sampler,ObjectSampleForRecipient sample)
     {
         _mobileSamples++;
-        if(MobileTwoPlayersEnabled&&PublishRemotePlayerSample(sample))return;
-        if(!MobileMap.AllowsOrdinaryCreature)return;
+        if(MobileTwoPlayersEnabled&&PublishRemotePlayerSample(sampler,sample))return;
+
         var entry=_mobileOrdinaryMaps?.FindSource(sample.SourceNpcId);
         if(_mobileOrdinaryMaps is not null&&entry is null)return;
         var creature=entry?.Creature??_mobileOrdinaryCreature;var regionOwner=entry?.RegionOwner??_mobileOrdinaryRegionOwner;
         if((MobileOrdinaryCreatureEnabled?creature is not{Live:true}:_mobileStaticRetired)||
             sample.SourceNpcId!=(entry?.Subject.SourceNpcId??_mobileOptions!.Projection.CreatureSpawnId))return;
-        var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
+        var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex&&ReferenceEquals(p.MobileWorld.Sampler,sampler));
         if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||(scope.CreatureKnown&&!MobileOrdinaryCreatureEnabled))return;
         if(entry is not null&&(!scope.OrdinaryEntries.Any(e=>ReferenceEquals(e,entry))||scope.Instance!=entry.Instance))return;
         if(MobileMetricEnabled)

@@ -1,0 +1,67 @@
+{
+  "baseline": "11ca19b510132911df6e50d8d9f48a1c58c0a896",
+  "driverSession": 24472,
+  "driverExit": 0,
+  "checks": 35,
+  "hostDebug": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "godotDebug": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "pairedClient": [
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "sha256": "293a3f5e6331f913805987b0644db8868333e89eabba703653f410f7f9990899",
+      "preimage_sha256": "d3f32840b3de4160b16f0844a2643d5fdc71146551629243b6edd98767bc1daa"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "sha256": "febb78d8bbd8901c57013f818eea1ead7fdfeaf2e4902cb377abd8fcd75a0603",
+      "preimage_sha256": "150881988db0db8187fea3f2afd5c7d49fe7075e15a6682d37f9c0e4d38bb4e5"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs",
+      "sha256": "74efc65d71226c1dbe8b06daade50b96156fd52acaf896ce5708ddd5a2a0d3dc",
+      "preimage_sha256": "6732dd243e94b7e1f495561b2fb9278335e2bf91529fbc67584ab65055998ef0"
+    }
+  ],
+  "evidence": {
+    "build.log": {
+      "sha256": "53de105bd043f44c3522eb14097020cf2b76737cb45abb9dc5ffe34725179f83",
+      "text": null
+    },
+    "test.log": {
+      "sha256": "0e60519dde5cc3582768c62e012e8893abeaba5dbebeae8b05af7b5862b7bc14",
+      "text": null
+    },
+    "godot.log": {
+      "sha256": "2dacc18919d5cc67ba45f318d83af4a4dceb05b90a90d9a954e9437f1b2ba50d",
+      "text": null
+    },
+    "build.exit": {
+      "sha256": "2bc9e40478080df88be0168957803ff0c157d8adbcc140af66f3b7e2bffa2dfe",
+      "text": "exit=0 time=2026-10-15T11:35:37Z\n"
+    },
+    "test.exit": {
+      "sha256": "d0ac416f11ce53c31307f99483bf825e16d75f28d2d1af37bb3a199b9cfeed96",
+      "text": "exit=0 time=2026-10-15T11:35:42Z\n"
+    },
+    "godot.exit": {
+      "sha256": "4b20f54a49e8e37f97e21e15b5109a76c4df0db937eb6e9bf73012d6080d1ad6",
+      "text": "exit=0 time=2026-10-15T11:37:09Z\n"
+    },
+    "final-driver.exit": {
+      "sha256": "4b20f54a49e8e37f97e21e15b5109a76c4df0db937eb6e9bf73012d6080d1ad6",
+      "text": "exit=0 time=2026-10-15T11:37:09Z\n"
+    }
+  },
+  "firstAttempt": "11535: build succeeded; missing projection JSON stopped test before Host startup. Preserved locally in first-build-logs.",
+  "limitations": [
+    "Controlled clock actual Host/TCP; CompleteMapLoad called directly, no actual geometry engine run.",
+    "Godot compile only; no full regression matrix.",
+    "Original whole-transition failure behavior retained; no additional failure-injection matrix."
+  ]
+}

@@ -17,7 +17,7 @@ public sealed partial class BusinessServer
         try
         {
             if(TryDiscardPortalRetiredInput(peer,packet))return true;
-            if(!MobileAuthority(peer)||peer.MobileWorld is not {Ready:true,Runtime:{} runtime} scope||!_mobileRegistry!.IsLive(runtime))
+            if(!MobileAuthority(peer)||peer.MobileWorld is not {Ready:true,Runtime:{} runtime} scope||!scope.Registry.IsLive(runtime))
             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(packet.Opcode==57)
             {
@@ -33,10 +33,10 @@ public sealed partial class BusinessServer
                     !MetricInputDomain(walk.Target)||walk.Points.Any(p=>!MetricInputDomain(p))) {RefuseMetricInput(peer,"metric_input_invalid");return true;}
                 // The original opt-in onepath latch remains isolated; repeated preserves every admitted command.
                 if(!MobileRepeatedEnabled&&scope.PathAccepted)return true;
-                var origin=_mobileRegistry.CaptureMetric(runtime).State.Position;
+                var origin=scope.Registry.CaptureMetric(runtime).State.Position;
                 var target=new MetricPoint(walk.Target.X,walk.Target.Z);
-                if(MetricPoint.Distance(origin,target)>256||!_mobileMetricNavigation!.ContainsSegment(origin,target)){RefuseMetricInput(peer,"metric_input_invalid");return true;}
-                var result=_mobileRegistry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
+                if(MetricPoint.Distance(origin,target)>256||!scope.Navigation.ContainsSegment(origin,target)){RefuseMetricInput(peer,"metric_input_invalid");return true;}
+                var result=scope.Registry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
                 if(result.Accepted)scope.PathAccepted=true;else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
                 return true;
             }
@@ -44,7 +44,7 @@ public sealed partial class BusinessServer
             if(stop.SpeedEpoch!=scope.SpeedEpoch||stop.IsKeepServerMoving||!MetricInputDomain(stop.Position)||!MetricInputDomain(stop.Direction))
             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(!MobileRepeatedEnabled&&(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0))return true;
-            var stopResult=_mobileRegistry.EnqueueMetricStop(runtime,stop.SpeedEpoch);
+            var stopResult=scope.Registry.EnqueueMetricStop(runtime,stop.SpeedEpoch);
             if(stopResult.Accepted)scope.StopQueued=true;
             else if(MobileRepeatedEnabled)RefuseMetricInput(peer,"metric_stop_admission:"+stopResult.Code);
         }
@@ -69,9 +69,9 @@ public sealed partial class BusinessServer
     {
         try
         {
-            var previous=_mobileRegistry!.CaptureMetric(runtime).State.Position;
+            var previous=scope.Registry.CaptureMetric(runtime).State.Position;
             var remoteMotion=new List<RemoteMotionDelivery>();
-            var result=_mobileRegistry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled
+            var result=scope.Registry.ContinueMetric(runtime,frame,MobileTwoPlayersEnabled
                 ?(command,snapshot)=>CaptureRemotePlayerMotion(peer,scope,command,snapshot,remoteMotion):null);
             MobileLastMetricHeartbeatResult=result;MobileLastHeartbeatResult=result.Heartbeat;
             _mobileHeartbeats++;_mobileLastHeartbeatFrame=sourceFrame;
@@ -104,7 +104,7 @@ public sealed partial class BusinessServer
             _unpublishedRecoveryRequired=true;
             foreach(var other in _peers.Values)other.EnterRecoveryMode();
             try {RetireMobilePlayerConnection(scope);}
-            finally {_mobileRegistry!.Retire(runtime);scope.Runtime=null;peer.Close();}
+            finally {scope.Registry.Retire(runtime);scope.Runtime=null;peer.Close();}
         }
     }
 }
