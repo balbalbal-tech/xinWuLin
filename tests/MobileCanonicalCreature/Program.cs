@@ -144,7 +144,7 @@ void Discover(TestClock clock,BusinessServer host,MobileBootstrapClient client)
  host.SetOrdinaryCreatureHealth(origin.CreationIdentity,origin.Revision,73,120);var revised=host.CaptureOrdinaryCreature();
  Reject<InvalidOperationException>(()=>host.SetOrdinaryCreatureHealth(origin.CreationIdentity,origin.Revision,99,120),"stale real Host transaction rejects");
  for(int i=0;i<12;i++)Frame(clock,host,a);Fence(a);
- Check(a.ObservedOpcodes.Count(x=>x==82)==creates&&!a.ObservedOpcodes.Any(x=>x is 84 or 85)&&Body(a).Values64[3]==100,"revision alone emits no fabricated refresh or dirty update");
+ Check(a.ObservedOpcodes.Count(x=>x==82)==creates&&!a.ObservedOpcodes.Any(x=>x==84)&&a.ObservedOpcodes.Any(x=>x==85)&&Body(a).Values64[3]==73&&Body(a).Values64[4]==120,"qualified samples update known health without new82 or generic84");
  Check(ReferenceEquals(aentry,Entry(a))&&host.CaptureOrdinaryCreature()==revised,"known observer and canonical state retain identity");
  uint bi=Register(b,host,"乙观察者");
  Check(!Call<ActionResult>(b,Op.CharacterSelect,new CharacterSelectRequest{CharacterId=bi}).Success,"second concurrent Hero still rejected");

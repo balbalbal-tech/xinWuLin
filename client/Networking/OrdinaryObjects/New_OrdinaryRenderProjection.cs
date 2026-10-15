@@ -91,6 +91,15 @@ public sealed class New_OrdinaryRenderScope
         }
         else throw new InvalidDataException("ordinary_opcode");
     }
+    // Already decoded once by the facade. This is not a second wire ingress.
+    public bool ApplyHealth64(ObjGuid guid, long? health, long? maximum)
+    {
+        if (AdmissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !Registry.Active)
+            throw new InvalidOperationException("ordinary_health_scope");
+        if (health is < 0 or > int.MaxValue || maximum is < 0 or > int.MaxValue)
+            throw new InvalidDataException("ordinary_health_range");
+        return Registry.ApplyHealth64(guid, health, maximum);
+    }
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry) =>
         New_OrdinaryRenderProjection.Project(entry.Snapshot(), Hero, Instance, AdmissionPolicy);
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&

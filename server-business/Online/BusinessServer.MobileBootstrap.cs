@@ -1,4 +1,5 @@
 using Jianxia2.MobileMetric;
+using Jianxia2.MobileAttributeProtocol;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.Server.GS.Lifecycle;
@@ -76,6 +77,7 @@ public sealed partial class BusinessServer
         internal ulong LastTerminalIdentity;
         internal bool Ready,CreatureKnown;
         internal bool OwnerHpAdmission;
+        internal bool OrdinaryCreatureAttributes;
         internal int ReceiverIndex;
         internal NewMobileRuntimeHandle? Runtime;
         internal MobilePlayerSenderLease? PlayerConnection;
@@ -206,7 +208,7 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false)=>(ownerHpAdmission&&op==85)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false)=>((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {
@@ -317,7 +319,7 @@ public sealed partial class BusinessServer
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,25,_mobileOptions!.Projection.InstanceType),new(pos.X,pos.Y,pos.Z));
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,25,_mobileOptions!.Projection.InstanceType),new(pos.X,pos.Y,pos.Z)){OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled};
         if(MobileRuntimeEnabled)
         {
             NewMobileRuntimeHandle runtime;
@@ -418,7 +420,7 @@ public sealed partial class BusinessServer
         if((MobileOrdinaryCreatureEnabled?_mobileOrdinaryCreature is not{Live:true}:_mobileStaticRetired)||
             sample.SourceNpcId!=_mobileOptions!.Projection.CreatureSpawnId)return;
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
-        if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||scope.CreatureKnown)return;
+        if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||(scope.CreatureKnown&&!MobileOrdinaryCreatureEnabled))return;
         if(MobileMetricEnabled)
         {
             var lease=scope.PlayerConnection;
@@ -427,6 +429,19 @@ public sealed partial class BusinessServer
             if(!TryValidateMobilePlayerSender(lease,out var samplePeer)||!ReferenceEquals(samplePeer,peer))return;
         }
         else if(peer.Id!=sample.RecipientLink)return; // unchanged legacy link domain
+        if(scope.CreatureKnown)
+        {
+            // Source opportunity: 6ce986 -> 64a1ae -> 6d1478, before NPC update.
+            // NEW PC/mobile payload bridge: absolute stored HP, never an inverse
+            // of the lossy PC percent. Known-object filtering is Host safety,
+            // not a recovered GS known-set or Player-checker dirty mechanism.
+            var current=_mobileOrdinaryCreature!.Capture();
+            if(!current.Live||!ReferenceEquals(current.RegionOwner,_mobileOrdinaryRegionOwner)||current.Instance!=scope.Instance)return;
+            var update=AttributeCodec.CreateMasked(85,current.Guid,ObjectPropertyType.Creature,
+                [new(3,checked((ulong)current.ResourceState.Hp)),new(4,checked((ulong)current.ResourceState.MaxHp))]);
+            SendMobile(peer,AttributeCodec.Encode(update));
+            return;
+        }
         CreatureCreateBody body;
         if(MobileOrdinaryCreatureEnabled)
         {
@@ -485,7 +500,8 @@ public sealed partial class BusinessServer
             ObjectDisposedException.ThrowIf(_disposed,this);
             (_mobileOrdinaryCreature??throw new InvalidOperationException("ordinary_creature_profile_required")).SetHealth(creation,expectedRevision,hp,maxHp);
             // No send or sample-loop call: the current known receiver remains
-            // known. A later legitimate discovery reads the updated same state.
+            // known. Only a later qualified source sample can publish its current
+            // HP values; mutation/revision alone never starts a send or visit.
         }
     }
     internal (long Accepted,long Rejected,long Samples,long NpcUpdates,int Cursor,int Receivers,bool LegacyTickerActive) MobileBootstrapDiagnostics

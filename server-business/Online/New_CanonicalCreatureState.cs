@@ -111,8 +111,10 @@ internal sealed class New_CanonicalCreatureState
         if (!live) return;
         long next = checked(revision + 1); live = false; revision = next;
     }
+    // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.
+    // These stored resources are immutable and restricted to 0<=HP<=max<=1e6.
     internal SourceSubjectState ReadSamplingState() => new(0, live ? 0 : 2, 0, 0, 0,
-        new(nativeX, nativeY, nativeDirection, 0, checked((byte)(resources.Hp * 255 / resources.MaxHp))));
+        new(nativeX, nativeY, nativeDirection, 0, checked((byte)(resources.MaxHp > 10000 ? resources.Hp / (resources.MaxHp / 100) : resources.Hp * 100 / resources.MaxHp))));
 
     internal bool TryBuildCreate(object expectedRegion, InstGuid expectedInstance, out CreatureCreateBody? body, out string? refusal)
     {

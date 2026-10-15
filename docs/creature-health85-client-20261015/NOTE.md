@@ -1,0 +1,14 @@
+# Creature85 HP integration (bounded development)
+
+Base: official main 644584746cfbdb1c3129b54304d97f29cf3f294d. Three changed production files under source/, paired with the server's qualified-sample producer. Existing explicit ordinary static/repeated profiles gain Creature85; no new profile, CLI flag, packet layout or ACK.
+
+- Facade decodes once with the existing Creature schema (24 I64, 3 mask bytes). Only HP index3 / MaxHP index4, raw0..int.MaxValue, are supported. Partial masks merge; empty mask is harmless. Strict full decoding precedes effects; unknown GUID does not create anything. These stricter malformed/range guards are NEW.
+- Existing entry stores a raw64 health overlay. Snapshot merges it without replacing entry/creation or restarting asset loads. Full82 refresh clears overlay;83/rebuild has a fresh identity. Unit.IsDead is never inferred from HP.
+-43 retains the old map scope and may update its existing Creature.44 retires it; Loading/AwaitingEnter have an empty new registry and valid85 is a no-op. Leaving drops the finite known85 event, EOF/local retirement removes the scope. Local identity cannot identify a delayed wire update after same-GUID recreation.
+- Fixed mobile source: GameSessionHandler978–1010 does GUID lookup and85 generic update; ObjectProperty178–187 stores masked I64 and emits1000+index notifications; UnitIcon2D863–875 consumes HP3/MaxHP4. This bounded Godot snapshot integration adds no general Unity notification emulation. Existing ordinary adapter displays name/position/dead only; no NPC HP bar or health UI is added.
+
+Validation: one Debug targeted console build,0 warnings/errors;25 synthetic real-loopback checks PASS, session35167 exit0. Covers both ordinary profiles, exact73/120, partial merge/HP0 without inferred death, stable creation/movement, unknown/no creation,82 refresh,83/rebuild,43/44,EOF, malformed masks/negative/trailing/truncated payload, nonordinary rejection. First build's test-only target-typed params syntax error is retained in logs/first-build-error.log; corrected with explicit AttributeValue. Production unchanged. No full regression, Godot build/runtime, release build, mutation campaign or new physicalPDB seal. Actual Host producer is verified separately by the server author.
+
+Files: source/client/Networking/MobileBootstrap/MobileBootstrapClient.cs; source/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs; source/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs. Test under tests/CreatureHealth85 references unchanged authoritative baseline dependencies and the three local changes; build artifacts stay in artifacts/.
+
+Published test project uses normal repository SourceRoot=../..; the development harness used an external baseline plus three local-source overrides. This is a path normalization, not an additional test run.

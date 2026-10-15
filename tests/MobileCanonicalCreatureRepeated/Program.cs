@@ -106,7 +106,7 @@ try
  Frame();Check(registry.CaptureMetric(handle).State.Moving,"following47 dispatches normally");
  host.SetOrdinaryCreatureHealth(original.CreationIdentity,original.Revision,0,120);var changed=host.CaptureOrdinaryCreature();
  for(int i=0;i<4;i++)Frame();Fence();
- Check(client.ObservedOpcodes.Count(x=>x==82)==creates&&!client.ObservedOpcodes.Any(x=>x is 84 or 85)&&Body().Values64[3]==100,"movement does not invent revision-driven NPC refresh");
+ Check(client.ObservedOpcodes.Count(x=>x==82)==creates&&!client.ObservedOpcodes.Any(x=>x==84)&&client.ObservedOpcodes.Any(x=>x==85)&&Body().Values64[3]==0&&Body().Values64[4]==120&&!Body().Unit.IsDead,"qualified samples carry health without inventing82 or death-state inference");
  Check(ReferenceEquals(entry,Entry())&&host.CaptureOrdinaryCreature()==changed,"path callbacks preserve canonical NPC identity and health transaction");
  Check(!client.ObservedOpcodes.Any(x=>x is 47 or 48 or 49 or 54 or 64),"no new owner correction, proof or ACK packets");
  var durable=registry.CaptureMetric(handle);var oldMotion=state;

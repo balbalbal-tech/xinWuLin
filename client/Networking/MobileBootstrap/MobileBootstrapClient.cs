@@ -149,7 +149,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || EnableOwnerHpAdmission && packet.Opcode == 85)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -344,6 +344,23 @@ public sealed class MobileBootstrapClient : IDisposable
                     else OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
                 }
                 CreateCount++; return;
+            case 85 when EnableOrdinaryCreature:
+                if (!WorldOwnerCurrent || OrdinaryScope is not { } healthScope || !healthScope.Registry.Active ||
+                    Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_creature_health_scope");
+                var healthUpdate = AttributeCodec.Decode(packet, ObjectPropertyType.Creature);
+                long? healthValue = null, maximumValue = null;
+                foreach (var value in healthUpdate.Values)
+                {
+                    if (value.Index is not (3 or 4) || value.RawBits > int.MaxValue)
+                        throw new InvalidDataException("mobile_creature_health_profile_payload");
+                    if (value.Index == 3) healthValue = (long)value.RawBits;
+                    else maximumValue = (long)value.RawBits;
+                }
+                // Unknown GUID is a decoded no-op, as the source lookup. Local
+                // identity cannot distinguish delayed same-GUID wire updates.
+                healthScope.ApplyHealth64(healthUpdate.Guid, healthValue, maximumValue);
+                return;
             case 85 when EnableOwnerHpAdmission:
                 if (Phase != MobileBootstrapPhase.InMap || Presentation.Hero is not { } currentHero ||
                     HeroAttributes is not { Active: true } attributes ||

@@ -22,6 +22,15 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
+    // Bounded NEW health overlay; unknown GUID never creates a controller.
+    public bool ApplyHealth64(ObjGuid guid, long? health, long? maximum)
+    {
+        CheckActive();
+        if (!entries.TryGetValue(guid, out var entity)) return false;
+        RequireCurrent(entity);
+        entity.ApplyHealth64(health, maximum);
+        return true;
+    }
     public void Retire()
     {
         if (!Active) return;
@@ -74,6 +83,8 @@ public sealed class New_OrdinaryObject
 {
     private byte[] wire;
     private readonly ObjGuid hero;
+    private long? healthOverlay, maximumOverlay;
+    public long AppliedHealthMessages { get; private set; }
     public ObjGuid Guid { get; }
     public OrdinaryObjectKind Kind { get; }
     public object ScopeIdentity { get; }
@@ -85,6 +96,20 @@ public sealed class New_OrdinaryObject
     public int UnloadCount { get; internal set; }
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; }
-    internal void ReplaceWireSnapshot(byte[] bytes) { wire = bytes; RefreshCount++; }
-    public CreateObjectMessage Snapshot() => MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
+    internal void ReplaceWireSnapshot(byte[] bytes)
+    { wire = bytes; healthOverlay = maximumOverlay = null; RefreshCount++; }
+    internal void ApplyHealth64(long? health, long? maximum)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        if (health.HasValue) healthOverlay = health.Value;
+        if (maximum.HasValue) maximumOverlay = maximum.Value;
+        AppliedHealthMessages++;
+    }
+    public CreateObjectMessage Snapshot()
+    {
+        var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
+        if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
+        if (maximumOverlay.HasValue) result.Body.Values64[4] = maximumOverlay.Value;
+        return result; // Unit.IsDead remains the last explicit creation field.
+    }
 }
