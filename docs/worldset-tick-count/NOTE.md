@@ -1,0 +1,11 @@
+# WorldSet CTickCount elapsed wall time
+
+Fixed static GS ELF ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf: four full functions are4ba3a8..4ba3c7(31B constructor),4f2f19..4f2f26(13B singleton getter),4f2f26..4f2fdc(182B elapsed),4f2fdc..4f2fef(19B wrapper). Exported CTickCount::ms_inst is16B at21114a0; GOT1e8add0. Static initialization4b9bf8..4b9c02 passes that real instance to its constructor.
+
+Constructor captures gettimeofday(this,null): seconds+0 and microseconds+8. Elapsed captures a fresh timeval, reads baseline microseconds for signed borrow comparison, conditionally adds1000000 microseconds/subtracts1 second, then freshly rereads baseline microseconds and reads baseline seconds. It returns low32(secondsDelta*1000 + signed microsecondsDelta/1000). This preserves the source split arithmetic, including its negative submillisecond behavior. It is elapsed wall time, not a monotonic clock or frame counter. Backward wall time can wrap the result.
+
+Recovered_WorldSetTickCount reuses the existing mandatory raw-memory interface and preserves those fresh reads. Recovered_OwnedTickCount explicitly owns a single initialized baseline lifetime. New_TimeProviderGetTimeOfDay adapts GetUtcNow to Unix seconds/microseconds; it never calls GetTimestamp, and its precision follows the supplied clock. This is a NEW managed platform adaptation, not syscall failure emulation. Missing timeval data must throw; no default zero baseline is supplied. The source ignores gettimeofday's status, but this bounded managed interface requires complete known values rather than inventing uninitialized stack bytes.
+
+WorldSet6e8032 calls this wrapper after Player-frame notifications and passes its raw DWORD to c3aa84 at6e8039. That SyncSysManager step still requires actual registered sync objects and virtual callbacks. AntiPlug, mission callbacks, and other WorldSet prerequisites also remain mandatory. This module is not bound to current Host and does not change accepted-frame behavior, network packets, raw24 sampling or event-module readiness. Baseline construction is explicit and must not be repeated for each map/frame.
+
+Validation: session50042 natural exit0, Debug0warnings/errors,11 checks for borrow/backward/submillisecond/low32, fresh baseline read order, missing timeval rejection and GetUtcNow-only adaptation.
