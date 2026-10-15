@@ -35,22 +35,23 @@ public sealed class MobileAttributeState
     public ulong[] SnapshotRaw() => Active ? (ulong[])values.Clone() : throw new InvalidOperationException("attribute_scope_retired");
     public int ReadRaw32(ushort index)
     { if(!Active || values32 is null)throw new InvalidOperationException("attribute32_scope_retired");return values32[index]; }
-    public void ApplyPlayerLimited(AttributeUpdate update)
+    public void ApplyPlayerLimited(AttributeUpdate update, bool auraOnly = false)
     {
         if (!Active || applying || values32 is null) throw new InvalidOperationException("attribute_scope_retired_or_reentry");
-        if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85))
+        if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85) || auraOnly && update.Opcode != 84)
             throw new InvalidDataException("attribute_scope_or_schema");
         _=AttributeCodec.Encode(update);
         var mask=update.Mask!.Value.Span;
         for(int i=0;i<mask.Length;i++)
         {
-            byte allowed=update.Opcode==84 && i==1 ? (byte)6 : update.Opcode==85 && i==0 ? (byte)24 : (byte)0;
+            byte allowed=update.Opcode==84 && i==1 ? (auraOnly ? (byte)32 : (byte)38) : !auraOnly && update.Opcode==85 && i==0 ? (byte)24 : (byte)0;
             if((mask[i]&~allowed)!=0)throw new InvalidDataException("hero_attribute_mask");
         }
         foreach(var value in update.Values)
         {
             if(update.Opcode==84)
             {
+                if (value.Index == 13) continue; // Original raw aura bits, not a float or inferred effect.
                 float speed=BitConverter.Int32BitsToSingle(value.AsSigned32());
                 if(value.Index is not (9 or 10)||!float.IsFinite(speed)||speed<0)throw new InvalidDataException("hero_attribute_speed");
             }
@@ -70,7 +71,7 @@ public sealed class MobileAttributeState
     }
     // Original86/87 are direct raw writes: unlike84/85 they do not broadcast
     // property-change notifications. Keep the existing finite Hero slot domain.
-    public void ApplyHeroSingleLimited(AttributeUpdate update)
+    public void ApplyHeroSingleLimited(AttributeUpdate update, bool auraOnly = false)
     {
         ArgumentNullException.ThrowIfNull(update);
         if (!Active || applying) throw new InvalidOperationException("attribute_scope_retired_or_reentry");
@@ -81,17 +82,17 @@ public sealed class MobileAttributeState
         var value = update.Values[0];
         if (update.Opcode == 86)
         {
-            if (values32 is null || value.Index is not (9 or 10))
+            if (values32 is null || (auraOnly ? value.Index != 13 : value.Index is not (9 or 10 or 13)))
                 throw new InvalidDataException("hero_single_attribute32_slot");
             int raw = value.AsSigned32();
             float speed = BitConverter.Int32BitsToSingle(raw);
-            if (!float.IsFinite(speed) || speed < 0)
+            if (value.Index != 13 && (!float.IsFinite(speed) || speed < 0))
                 throw new InvalidDataException("hero_attribute_speed");
             values32[value.Index] = raw;
         }
         else
         {
-            if (value.Index is not (3 or 4) || values32 is null && value.Index != 3 || value.RawBits > int.MaxValue)
+            if (auraOnly || value.Index is not (3 or 4) || values32 is null && value.Index != 3 || value.RawBits > int.MaxValue)
                 throw new InvalidDataException("hero_single_attribute64_slot_or_value");
             values[value.Index] = value.RawBits;
         }

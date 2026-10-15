@@ -54,6 +54,7 @@ public sealed class MobileBootstrapClient : IDisposable
     public MobileRepeatedPathState? RepeatedPath { get; private set; }
     public long NoPendingProofBarriers { get; private set; }
     private bool MovementEnabled => EnableOnePath || EnableRepeatedPath;
+    private bool DynamicMovementAttributes => RequireGodotPresentation && MovementEnabled;
     public MobileOnePathState? OnePath { get; private set; }
     private CancellationTokenSource _movementScope = new();
     private Task _movementTail = Task.CompletedTask;
@@ -405,8 +406,8 @@ public sealed class MobileBootstrapClient : IDisposable
                     {
                         var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EnableEquipmentPreview);
                         if(EnableEquipmentPreview)EquipmentState=new(obj.Guid,heroBody);
-                        if (EnableOwnerHpAdmission || EnableTwoPlayer)
-                            HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer ? heroBody.Values32 : null);
+                        if (EnableOwnerHpAdmission || EnableTwoPlayer || DynamicMovementAttributes)
+                            HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer || DynamicMovementAttributes ? heroBody.Values32 : null);
                         Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes, _renamedObjects);
                     }
                     else
@@ -518,23 +519,23 @@ public sealed class MobileBootstrapClient : IDisposable
                 else if(packet.Opcode==106)equipment.ApplySwap(MobileWorldCodec.DecodeInventorySwap(packet));
                 else equipment.Acknowledge(packet);
                 return;
-            case 86 or 87 when (EnableTwoPlayer || EnableOwnerHpAdmission) && new PacketReader(packet.Payload).Guid() == (_worldOwner?.Hero ?? default):
+            case 86 or 87 when (EnableTwoPlayer || EnableOwnerHpAdmission || packet.Opcode == 86 && DynamicMovementAttributes) && new PacketReader(packet.Payload).Guid() == (_worldOwner?.Hero ?? default):
                 // Original single-property consumers write raw state without the
                 // masked84/85 notification path. No synthetic masked packet.
                 var singleUpdate = AttributeCodec.Decode(packet, ObjectPropertyType.Hero);
                 if (!WorldOwnerCurrent || singleUpdate.Guid != _worldOwner!.Hero)
                     throw new InvalidDataException("mobile_hero_single_attributes_owner");
-                if (EnableTwoPlayer && Phase is MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading) return;
+                if ((EnableTwoPlayer || DynamicMovementAttributes) && Phase is MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading) return;
                 if (Phase != MobileBootstrapPhase.InMap || Presentation.Hero is not { } singleHero ||
                     HeroAttributes is not { Active: true } singleAttributes ||
                     singleAttributes.Scope.FacadeId != InstanceId || singleAttributes.Scope.ConnectionGeneration != ConnectionGeneration ||
                     singleAttributes.Scope.MapEpoch != ScopeEpoch || !ReferenceEquals(singleAttributes.Scope.CreationIdentity, singleHero) ||
                     !_objects.TryGetValue(HeroGuid, out var singleObject) || singleObject.Body is not HeroCreateBody)
                     throw new InvalidDataException("mobile_hero_single_attributes_creation");
-                singleAttributes.ApplyHeroSingleLimited(singleUpdate);
+                singleAttributes.ApplyHeroSingleLimited(singleUpdate, auraOnly: !EnableTwoPlayer && DynamicMovementAttributes);
                 Presentation = new(Presentation.Map, true, singleHero, Presentation.Npcs, singleAttributes, _renamedObjects);
                 return;
-            case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid()==(_worldOwner?.Hero ?? default):
+            case 84 or 85 when (EnableTwoPlayer || packet.Opcode == 84 && DynamicMovementAttributes) && new PacketReader(packet.Payload).Guid()==(_worldOwner?.Hero ?? default):
                 var selfUpdate=AttributeCodec.Decode(packet,ObjectPropertyType.Hero);
                 if(!WorldOwnerCurrent)throw new InvalidDataException("mobile_hero_attributes_owner");
                 // NEW transition boundary:43 retires the previous creation's overlay.
@@ -546,7 +547,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     selfAttributes.Scope.MapEpoch!=ScopeEpoch||!ReferenceEquals(selfAttributes.Scope.CreationIdentity,selfHero)||
                     !_objects.TryGetValue(HeroGuid,out var selfObject)||selfObject.Body is not HeroCreateBody)
                     throw new InvalidDataException("mobile_hero_attributes_creation");
-                selfAttributes.ApplyPlayerLimited(selfUpdate);
+                selfAttributes.ApplyPlayerLimited(selfUpdate, auraOnly: !EnableTwoPlayer);
                 if(selfAttributes.Active&&ReferenceEquals(HeroAttributes,selfAttributes)&&ReferenceEquals(Presentation.Hero,selfHero))
                     Presentation=new(Presentation.Map,true,selfHero,Presentation.Npcs,selfAttributes,_renamedObjects);
                 return;
@@ -686,7 +687,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     ? new(moving.Motion.Position, moving.Motion.Direction, false)
                     : OnePath?.Motion is { } one ? one with { Moving = false } : null;
                 if(EnableEquipmentCrossMap){EquipmentState?.Retire();EquipmentState=null;}
-                if(EnableTwoPlayer){HeroAttributes?.Retire();HeroAttributes=null;}
+                if(EnableTwoPlayer || DynamicMovementAttributes){HeroAttributes?.Retire();HeroAttributes=null;}
                 RetireMovement(); Phase = MobileBootstrapPhase.AwaitingLoad; _phaseDeadline.Begin(_milliseconds()); return;
             default: throw new InvalidDataException("mobile_profile_forbids_world_opcode");
         }
@@ -707,11 +708,12 @@ public sealed class MobileBootstrapClient : IDisposable
     {
         // Original AutoWay.RunAutoFindWay rejects dead Heroes; ClickOnRoad also
         // rejects Unit.IsOutOfMove (mobile I32[13], not native PC flags).
-        // This profile admits these states in82 but no self aura/death updates.
+        // Aura84/86 update the current overlay; death still comes only from82.
         // Do not infer death from HP or apply the start gate to terminal49.
         return Phase == MobileBootstrapPhase.InMap &&
             _objects.TryGetValue(HeroGuid, out var current) && current.Body is HeroCreateBody hero &&
-            !hero.Unit.IsDead && (unchecked((uint)hero.Values32[13]) & 117512160u) == 0;
+            !hero.Unit.IsDead && (unchecked((uint)(HeroAttributes is { Active: true } currentAttributes &&
+                !currentAttributes.OwnerHpFixture ? currentAttributes.ReadRaw32(13) : hero.Values32[13])) & 117512160u) == 0;
     }
     public bool RequestOnePath(Vector3f target)
     {
