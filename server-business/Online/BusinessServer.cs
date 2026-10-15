@@ -237,7 +237,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _factionTravel=new(_store,_npc,_adventureMaps,(caller,request)=>
                 _peers.TryGetValue(caller.OwnerToken,out var owner)&&owner.Account==caller.Account?
                     TravelAuthority(owner,caller.CharacterId,request,true):"not_selected",TravelSourcesSaved,_time);
-        InitializeMobileBootstrap(options.MobileBootstrap,options.AdventureNavigationPath);
+        InitializeMobileBootstrap(options.MobileBootstrap,options.AdventureNavigationPath,options.MapsPackage);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
         InitializeMobileTaskConfiguration();
     }
@@ -843,6 +843,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 try{_wantedLifecycle?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 RevokeMobilePlayerConnectionsForShutdown();
                 try{if(_mobileOrdinaryMaps is not null)_mobileOrdinaryMaps.Dispose();else _mobileOrdinaryCreature?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{DisposeMobileTypedRegions();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{if(_mobilePortalRegistries.Count>0){foreach(var registry in _mobilePortalRegistries.Values)registry.Dispose();}else _mobileRegistry?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_mobilePortalPlayerPool?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_mobileTaskConfiguration?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

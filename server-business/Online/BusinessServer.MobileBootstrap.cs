@@ -159,7 +159,7 @@ public sealed partial class BusinessServer
             o.CombatTestMapRoot is not null||o.CombatTestItemRoot is not null||o.CombatTestRulesPath is not null)
             throw new InvalidDataException("mobile_bootstrap_requires_bounded_map100_profile");
     }
-    private void InitializeMobileBootstrap(MobileBootstrapOptions? options,string? navigationPath)
+    private void InitializeMobileBootstrap(MobileBootstrapOptions? options,string? navigationPath,string mapsPackage)
     {
         _mobileOptions=options;if(options is null)return;
         if(options.EnableOwnerHpAdmission)Console.WriteLine("NEW owner-HP wire admission: explicit server-only test fixture; no live Player scheduling or combat HP.");
@@ -175,6 +175,7 @@ public sealed partial class BusinessServer
             foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,_mobilePortalPlayerPool is{} pool
                 ?pool.CreateRegistry(nav,rootCapacity:capacity,readSaveOwnerFrame:ReadMobileSaveOwnerFrame)
                 :new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
+            InitializeMobileTypedRegions(mapsPackage);
             ActivateMobilePortalMap(options.MobileMapId);
         }
         else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame);}
@@ -270,6 +271,7 @@ public sealed partial class BusinessServer
             {RetireMobileSelection(peer);peer.Close();}
         var result=_mobileCore!.Breathe();
         if(!result.Advanced){_mobileRejectedPolls++;return;}
+        RefreshMobileTypedRegions(); // Actual accepted tick has committed all current Metric positions.
         // Portal membership changes occur only after every region Visit has completed.
         CompletePendingMobilePortal();
     }
@@ -370,6 +372,7 @@ public sealed partial class BusinessServer
                     throw new InvalidOperationException("mobile_receiver_attach_failed");
                 receiverAddedHere=true;
                 if(playerMember is not null){playerMember.Owner.Attach(playerMember);selected.PlayerMember=playerMember;}
+                AttachMobileTypedRegion(selected);
                 selected.ReceiverIndex=index;selected.Ready=true; // NEW coupled membership commit point.
             }
             finally
@@ -379,7 +382,7 @@ public sealed partial class BusinessServer
                 // A post-commit send/close retains the normal retirement prefix.
                 if(!selected.Ready)
                 {
-                    try {if(playerMember is not null)playerMember.Owner.Remove(playerMember);}
+                    try {RetireMobileTypedRegion(selected);if(playerMember is not null)playerMember.Owner.Remove(playerMember); }
                     finally {try {if(receiverAddedHere)selected.Sampler.TryDetachReceiver(index);}
                         finally {if(addedHere is not null)selected.Sampler.TryRemoveSubject(addedHere);}}
                 }
@@ -506,7 +509,7 @@ public sealed partial class BusinessServer
         try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope,deferredDepartures);}
         finally
         {
-        try {if(scope.PlayerMember is{} member){member.Owner.Remove(member);scope.PlayerMember=null;}}
+        try {RetireMobileTypedRegion(scope);if(scope.PlayerMember is{} member){member.Owner.Remove(member);scope.PlayerMember=null;}}
         finally
         {
         try {RetireMobilePlayerConnection(scope);}

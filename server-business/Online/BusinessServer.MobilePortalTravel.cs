@@ -62,6 +62,7 @@ public sealed partial class BusinessServer
         var peer=pending.Peer;var scope=pending.Scope;var oldRegistry=scope.Registry;
         NewMobileRuntimeHandle? prepared=null;NewMobileRuntimeRegistry? targetRegistry=null;
         NewMobileRuntimeRegistry.BoundedTransfer? boundedTransfer=null;
+        NewMobileRuntimeRegistry.TypedRegionDetachedMember? typedTicket=null;
         bool attempted=false;var departures=new List<RemoteMotionDelivery>();
         try
         {
@@ -91,6 +92,7 @@ public sealed partial class BusinessServer
                     !ReferenceEquals(peer.MobileWorld,scope)||scope.Runtime!=pending.Runtime||!ReferenceEquals(scope.PlayerConnection,lease)||lease.Retired||!oldRegistry.IsLive(pending.Runtime))
                     throw new InvalidOperationException("portal_commit_fence");
                 membership.Validate();
+                ValidateMobileTypedRegionForTransfer(scope);
                 if(boundedTransfer is not null)oldRegistry.ValidateBoundedTransfer(boundedTransfer);
             }
             Fence();_store.WritePreparedWholeTransition(proposal.Proposal,proposal.Before,Fence);attempted=true;
@@ -99,6 +101,7 @@ public sealed partial class BusinessServer
             // Experimental network-only lifetime transfer revokes sampler/member/
             // connection scope, but retains the actual Player/NPC and children.
             // Original native companion/action/map-event business remains deferred.
+            typedTicket=DetachMobileTypedRegionForTransfer(scope);
             RetireMobileSelection(peer,departures,preserveRuntime:boundedTransfer is not null);
             if(boundedTransfer is not null)
             {
@@ -108,6 +111,7 @@ public sealed partial class BusinessServer
             membership.Publish();proposal.Publish();_wholeSelectionEpoch=epoch;peer.WholeSelectionEpoch=epoch;_mobileNextSpeedEpoch=speed;
             _mobilePortalPublishingPeer=peer;
             BeginMobileSelection(peer,id,prepared);prepared=null;
+            if(typedTicket is not null){StageMobileTypedRegionTicket(peer.MobileWorld!,typedTicket);typedTicket=null;}
             peer.MobileWorld!.PreviousPortalSpeedEpoch=scope.SpeedEpoch;peer.MobileWorld.PreviousPortalAckKey=scope.AckKey;
             _mobilePortalPublishingPeer=null;
             _store.CompletePreparedWholePublication();
@@ -146,7 +150,7 @@ public sealed partial class BusinessServer
         }
         finally
         {
-            try {boundedTransfer?.Dispose();}
+            try {typedTicket?.Dispose();boundedTransfer?.Dispose();}
             catch(Exception cleanup){_mobileLastFailure+=";reservation_cleanup:"+cleanup.Message;}
         }
     }
