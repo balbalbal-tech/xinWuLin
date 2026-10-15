@@ -10,6 +10,15 @@ public sealed class AcceptedCoreFrame
     private AcceptedCoreFrame(FrameContext context) => Context = context;
     public FrameContext Context { get; }
 
+    /// <summary>NEW handoff from an actual ICoreWorldSet.MainLoop invocation.
+    /// Retains the already incremented Core context; does not prove a recovered WorldSet prefix.</summary>
+    public static AcceptedCoreFrame FromCoreStage(FrameContext context)
+    {
+        if (context.Frame < 1) throw new ArgumentOutOfRangeException(nameof(context));
+        if (context.ElapsedMilliseconds < 0) throw new ArgumentOutOfRangeException(nameof(context));
+        return new(context);
+    }
+
     public static AcceptedCoreFrame From(CoreBreatheResult result, long elapsedMilliseconds)
     {
         if (!result.Advanced) throw new ArgumentException("A rejected core result is not an accepted-frame event", nameof(result));

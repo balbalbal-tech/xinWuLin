@@ -216,7 +216,7 @@ public sealed partial class BusinessServer
         _mobileClock=new(_time);
         // Empty legacy world set: each accepted core event visits only the bounded
         // sampler below, so no NPC receives two updates from two region loops.
-        _mobileCore=new(_mobileClock,new KSubWorldSet(Array.Empty<WorldLoop>()));
+        _mobileCore=new(_mobileClock,new NewMobileRegionCoreStage(this));
     }
     // Read lazily at actual Prepare, after Start initialized Core and before accept.
     private uint ReadMobileSaveOwnerFrame()=>checked((uint)(_mobileCore??throw new InvalidOperationException("mobile_core_not_initialized")).Frame);
@@ -257,13 +257,6 @@ public sealed partial class BusinessServer
             {RetireMobileSelection(peer);peer.Close();}
         var result=_mobileCore!.Breathe();
         if(!result.Advanced){_mobileRejectedPolls++;return;}
-        _mobileAcceptedFrames++;
-        var frame=AcceptedCoreFrame.From(result,_mobileClock!.ElapsedMilliseconds);
-        // NEW bounded Host order, not a recovered complete WorldSet order.
-        // Every owned region keeps its existing source activation/cursor; no new timer.
-        if(_mobileOrdinaryMaps is {} maps)
-            foreach(var entry in maps.InMapOrder)VisitMobileRegion(entry.Sampler,frame);
-        else VisitMobileRegion(_mobileSampler!,frame);
         // Portal membership changes occur only after every region Visit has completed.
         CompletePendingMobilePortal();
     }
