@@ -68,6 +68,8 @@ internal sealed class AdventureCreationService
             state.AdventureCreations.Count != state.AdventurePlayers.Count) throw new InvalidDataException("adventure_store_schema");
         foreach (var (id, p) in state.AdventurePlayers)
         {
+            if (p is not null && p.TaskInitializationVersion != 1)
+                throw new InvalidDataException("adventure_task_initialization_unsupported_new_save_required");
             if (p is null || p.CharacterId != id || !state.Characters.TryGetValue(id, out var owned) || !state.Gameplay.Actors.TryGetValue(id, out var actor) ||
                 owned.ProvenanceKind != AdventureInitialPolicy.ProvenanceKind || owned.ProvenanceDescription != AdventureInitialPolicy.ProvenanceFor(p.Gender) ||
                 p.CharacterGeneration != actor.Generation || !AdventureInitialPolicy.ProfileValid(p) || p.Revision is < 1 or > AdventureInitialPolicy.MaximumRevision ||

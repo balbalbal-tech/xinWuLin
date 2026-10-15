@@ -57,6 +57,10 @@ internal sealed class StoredAdventurePlayer
     [JsonRequired] public int MovementProfileRevision { get; set; }
     [JsonRequired] public StoredAdventureInventory Inventory { get; set; } = new();
     [JsonRequired] public Dictionary<int, long> Tasks { get; set; } = [];
+    // NEW creation policy: version 1 represents the source constructor zero domain,
+    // followed by explicit stored overrides. Missing/unknown versions are unsupported.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? TaskInitializationVersion { get; set; }
     // Absent means a fully validated legacy starter profile, never unknown state.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.CityTour.StoredCityTourAdoption? CityTour { get; set; }

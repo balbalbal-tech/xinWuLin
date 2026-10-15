@@ -20,6 +20,8 @@ internal sealed partial class BusinessStore
             Map = AdventureInitialPolicy.Spawn.Map, X = AdventureInitialPolicy.Spawn.ScriptX, Y = AdventureInitialPolicy.Spawn.ScriptY,
             Economy = new() { Cash = 0, ForgetTask1941 = 0, Skill3Recipes = [] }, Travel = new() { FightState = 0, PartyId = null, InteractionDomain = "owned-npc-only" } };
         var player = AdventureInitialPolicy.NewPlayer(id, now, appearanceId, gender);
+        // Only this future fresh-creation transaction originates the zero-domain policy.
+        player.TaskInitializationVersion = 1;
         var receipt = new StoredAdventureCreation { Account = account, NonceSha256 = nonceHash, RequestSha256 = requestHash, Name = name,
             CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
             PolicySha256 = player.PolicySha256, CreatedUtc = now };

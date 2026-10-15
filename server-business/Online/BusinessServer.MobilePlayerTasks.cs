@@ -35,7 +35,13 @@ public sealed partial class BusinessServer
             else if(!ReferenceEquals(peer.MobileWorld,scope)||!TryValidateMobilePlayerSender(lease,out var recipient,requireReady:false)||!ReferenceEquals(recipient,peer))
                 throw new InvalidOperationException("mobile_task_selection_stale");
             if(key<0||key>65535)throw new ArgumentOutOfRangeException(nameof(key));
-            if(!current.Tasks.TryGetValue(key,out long value))throw new New_PlayerTaskValueUnavailableException(key,"absent-stored-key");
+            if(current.TaskInitializationVersion!=1)throw new InvalidDataException("mobile_task_initialization_version");
+            if(!current.Tasks.TryGetValue(key,out long value))
+            {
+                // This persisted policy is data semantics, never an authorization token.
+                // Exact live identity and lease checks above remain mandatory on every read.
+                return 0;
+            }
             if(value<int.MinValue||value>int.MaxValue)throw new New_PlayerTaskValueUnavailableException(key,"outside-signed32");
             return checked((int)value);
         }
