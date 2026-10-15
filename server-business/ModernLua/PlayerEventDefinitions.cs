@@ -127,6 +127,7 @@ public sealed partial class PlayerEventDefinitions : IDisposable
         value = 0;
         try
         {
+            if (operation == 5) return OnPreExportFire(name, length, count, out value);
             if (_disposed || (_initialized && !_registeringWatch)) throw new InvalidOperationException("event_registration_phase");
             if (_initialized && operation != 3) throw new InvalidOperationException("event_registration_operation");
             if (operation == 4)

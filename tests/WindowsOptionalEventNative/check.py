@@ -20,7 +20,9 @@ class Function:
     def __init__(self, value=1): self.value = value
     def __call__(self): return self.value
 names = {'event_lua_api_version','event_lua_create','event_lua_watch_support',
-         'armory_watch_api_version','armory_watch_create'}
+         'armory_watch_api_version','armory_watch_create',
+         'isolate_init_api_version','isolate_init_create',
+         'event_lua_preexport_support','event_lua_register_string_watch'}
 old = types.SimpleNamespace()
 r = p.optional_exports(old, names)
 check(all(row['status']=='absent' for row in r.values()))
@@ -42,7 +44,7 @@ check(all(row['status']=='complete' for row in p.optional_exports(complete,new_n
 source=(path/'build_native_windows.py').read_text()
 tree=ast.parse(source)
 strings={node.value for node in ast.walk(tree) if isinstance(node,ast.Constant) and isinstance(node.value,str)}
-check({'event_lua.c','armory_watch_lua.c','business_lua.c','wanted_lua.c','growth_lua.c'} <= strings)
+check({'event_lua.c','armory_watch_lua.c','business_lua.c','wanted_lua.c','growth_lua.c','isolate_init_lua.c'} <= strings)
 check('--require-optional' in strings)
 check('optionalBridgeProbe' in strings)
 # New bridges use only table/string library open functions, retained by builder.
@@ -56,7 +58,7 @@ with tempfile.TemporaryDirectory() as temporary:
     folder=pathlib.Path(temporary)
     for name in ('lua.c','luac.c','lstrlib.c','ltablib.c','lapi.c'): (folder/name).touch()
     bridges, command = builder.build_command(root,folder,folder/'business_lua.dll')
-    check(len(bridges)==5 and all(str(bridge) in command for bridge in bridges))
+    check(len(bridges)==6 and all(str(bridge) in command for bridge in bridges))
     check(str(folder/'lstrlib.c') in command and str(folder/'ltablib.c') in command)
     check(str(folder/'lua.c') not in command and str(folder/'luac.c') not in command)
     check('/TC' in command and '/MACHINE:X64' in command and '/DLUA_BUILD_AS_DLL' not in command)

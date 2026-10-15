@@ -228,3 +228,60 @@ EXPORT int event_lua_gdata_get(event_lua *r,const char *name,const char *target,
     if(status==LUA_OK){memcpy(code,r->gdata_code,r->gdata_code_length);*length=r->gdata_code_length;}
     memset(r->gdata_code,0,sizeof r->gdata_code);r->gdata_code_length=0;return status;
 }
+
+/* Optional four-module pre-step1 owner. No general event dispatch is exposed. */
+EXPORT int event_lua_register_string_watch(event_lua *r,const char *event,const char *file,const char *fn,const char *parameter){
+    if(!r||r->active||r->initialized!=1||!event||!file||!fn||strlen(event)>127||strlen(file)>255||strlen(fn)>127||(parameter&&strlen(parameter)>127))return -1;
+    r->error[0]=0;r->active=1;r->remaining=r->budget;
+    lua_pushcfunction(r->L,register_watch);lua_pushstring(r->L,event);lua_pushstring(r->L,file);lua_pushstring(r->L,fn);lua_pushboolean(r->L,parameter!=NULL);lua_pushstring(r->L,parameter);
+    lua_sethook(r->L,hook,LUA_MASKCOUNT,100);int status=lua_pcall(r->L,5,0,0);lua_sethook(r->L,NULL,0,0);
+    if(status!=LUA_OK)capture(r,status);
+    lua_settop(r->L,0);r->active=0;return status;
+}
+static int finite_fire(lua_State *L){
+    event_lua *r=owner(L);size_t n,m;const char *name=luaL_checklstring(L,1,&n),*arg=luaL_checklstring(L,2,&m);
+    if(lua_gettop(L)!=2||!r->active||r->gdata_state!=2||n!=18||memcmp(name,"event_gdata_change",18)||m!=6||memcmp(arg,"gDebug",6))return luaL_error(L,"preexport_fire_domain");
+    lua_getglobal(L,"EventImpl");lua_getfield(L,-1,"events");lua_getfield(L,-1,name);luaL_checktype(L,-1,LUA_TTABLE);
+    lua_getfield(L,-1,"nwatch");if(luaL_checkinteger(L,-1)!=0)return luaL_error(L,"preexport_nonzero_watch_unsupported");lua_pop(L,1);
+    lua_getfield(L,-1,"nid");lua_Integer id=luaL_checkinteger(L,-1);if(id<1||id>INT32_MAX)return luaL_error(L,"preexport_event_id");
+    int64_t result=0;int status=r->callback(r->context,5,(const unsigned char *)name,n,(int32_t)id,&result);
+    if(status||result!=0)return luaL_error(L,"preexport_native_fire_rejected");
+    lua_pushinteger(L,0);return 1;
+}
+static int preexport_environment(lua_State *L){lua_pushcfunction(L,finite_fire);lua_setglobal(L,"FireEvent");return gdata_environment(L);}
+EXPORT int event_lua_preexport_support(event_lua *r,const unsigned char *source,size_t length){
+    if(!r||r->active||r->initialized!=1||r->gdata_state||!source||length>65536)return -1;
+    r->gdata_state=-1;int status=protected_call(r,preexport_environment);if(status!=LUA_OK)return status;
+    status=luaL_loadbufferx(r->L,(const char *)source,length,"@verified-preexport-center","t");
+    if(status==LUA_OK){r->remaining=r->budget;lua_sethook(r->L,hook,LUA_MASKCOUNT,100);status=lua_pcall(r->L,0,0,0);lua_sethook(r->L,NULL,0,0);}
+    if(status!=LUA_OK)capture(r,status);
+    lua_settop(r->L,0);if(status==LUA_OK)r->gdata_state=1;return status;
+}
+static int set_preexport(lua_State *L){
+    const char *method=lua_toboolean(L,1)?"set_gdata":"set_gdata_access_code";
+    lua_getglobal(L,"GdataImpl");lua_getfield(L,-1,method);lua_pushvalue(L,-2);
+    lua_pushvalue(L,2);lua_pushvalue(L,3);lua_pushvalue(L,4);int n=4;
+    if(lua_toboolean(L,1)){lua_pushinteger(L,1);n++;}
+    lua_call(L,n,1);if(luaL_checkinteger(L,-1)!=1)return luaL_error(L,"preexport_set_rejected");return 0;
+}
+EXPORT int event_lua_preexport_set(event_lua *r,int data,const char *name,const char *value,const char *access){
+    if(!r||r->active||r->initialized!=1||r->gdata_state!=1||(data!=0&&data!=1)||!name||strcmp(name,"gDebug")||!value||strlen(value)>8000||!access||strlen(access)>127)return -1;
+    r->active=1;r->gdata_state=2;r->remaining=r->budget;r->error[0]=0;
+    lua_pushcfunction(r->L,set_preexport);lua_pushboolean(r->L,data);lua_pushstring(r->L,name);lua_pushstring(r->L,value);lua_pushstring(r->L,access);
+    lua_sethook(r->L,hook,LUA_MASKCOUNT,100);int status=lua_pcall(r->L,4,0,0);lua_sethook(r->L,NULL,0,0);
+    if(status!=LUA_OK)capture(r,status);
+    lua_settop(r->L,0);r->active=0;r->gdata_state=status==LUA_OK?1:-1;return status;
+}
+static int inspect_preexport(lua_State *L){
+    lua_getglobal(L,"EventImpl");lua_getfield(L,-1,"fire_cnt");if(luaL_checkinteger(L,-1)!=0)return luaL_error(L,"preexport_lua_fire_changed");lua_pop(L,1);
+    lua_getfield(L,-1,"fire_none_talk_cnt");if(luaL_checkinteger(L,-1)!=0)return luaL_error(L,"preexport_lua_fire_none_changed");
+    lua_getglobal(L,"GdataImpl");lua_getfield(L,-1,"list");lua_getfield(L,-1,"gDebug");lua_getfield(L,-1,"access_code");lua_getfield(L,-2,"str_data");return 2;
+}
+EXPORT int event_lua_preexport_inspect(event_lua *r,char *access128,char *data8192){
+    if(!r||r->active||r->initialized!=1||r->gdata_state!=1||!access128||!data8192)return -1;
+    r->active=1;r->remaining=r->budget;r->error[0]=0;lua_pushcfunction(r->L,inspect_preexport);lua_sethook(r->L,hook,LUA_MASKCOUNT,100);
+    int status=lua_pcall(r->L,0,2,0);lua_sethook(r->L,NULL,0,0);
+    if(status==LUA_OK){size_t a,b;const char *x=lua_tolstring(r->L,1,&a),*y=lua_tolstring(r->L,2,&b);if(!x||!y||a>127||b>8191){status=-1;snprintf(r->error,sizeof r->error,"preexport_inspect_domain");}else{memset(access128,0,128);memset(data8192,0,8192);memcpy(access128,x,a);memcpy(data8192,y,b);}}
+    else capture(r,status);
+    lua_settop(r->L,0);r->active=0;return status;
+}

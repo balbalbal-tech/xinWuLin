@@ -1,0 +1,5 @@
+# Windows isolate initialization bridge
+
+Successor to the optional-event Windows builder. The new source isolate_init_lua.c is compiled alongside the existing five bridge sources. Its imports are independently reported as isolateInit; the new event_lua_preexport_* and event_lua_register_string_watch imports are eventPreexport. These are optional for legacy/default probing; new builds require all imports present in their checked-out managed source. isolate_init_api_version remains1, matching the actual managed Version check. The owner event API stays1.
+
+The new source uses luaopen_string, already retained by the Windows source filter. No new Lua runtime library or Host startup invocation is added. The existing command/export-rule test is updated for six bridge sources and both new optional groups;18checks and Python syntax compilation pass. No MSVC build or Windows DLL execution was performed. Pair this change with the isolate-preexport sources; applying only the builder before that new C file exists would make a new native build fail.
