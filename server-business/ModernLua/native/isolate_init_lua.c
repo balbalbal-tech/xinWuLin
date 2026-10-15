@@ -179,3 +179,5 @@ static int inspect_phase3(lua_State *L){
     if(expected){lua_rawgeti(L,-1,1);lua_getfield(L,-1,"has_add_watch");if(luaL_checkinteger(L,-1)!=1)return luaL_error(L,"isolate_phase3_batch_registration");lua_pop(L,1);lua_getfield(L,-1,"list");size_t n=r->id==2?3:1;if(lua_rawlen(L,-1)!=n)return luaL_error(L,"isolate_phase3_batch_rows");for(size_t i=1;i<=n;i++){lua_rawgeti(L,-1,(lua_Integer)i);lua_rawgeti(L,-1,3);if(!lua_isfunction(L,-1))return luaL_error(L,"isolate_phase3_batch_handler");lua_pop(L,1);lua_rawgeti(L,-1,4);if(!lua_isfunction(L,-1))return luaL_error(L,"isolate_phase3_business_reference");lua_pop(L,2);}}
     return 0;
 }
+
+#include "isolate_list_configuration.inc"

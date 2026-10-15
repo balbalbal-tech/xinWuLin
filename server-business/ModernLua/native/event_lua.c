@@ -338,3 +338,5 @@ EXPORT int event_lua_inspect_integer_watch(event_lua *r,const char *event,const 
     r->error[0]=0;r->active=1;r->remaining=r->budget;lua_pushcfunction(r->L,inspect_integer_watch);lua_pushstring(r->L,event);lua_pushstring(r->L,file);lua_pushstring(r->L,fn);lua_pushinteger(r->L,count);lua_pushinteger(r->L,p0);lua_pushinteger(r->L,p1);
     lua_sethook(r->L,hook,LUA_MASKCOUNT,100);int status=lua_pcall(r->L,6,0,0);lua_sethook(r->L,NULL,0,0);if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);r->active=0;return status;
 }
+
+#include "event_isolate_list.inc"

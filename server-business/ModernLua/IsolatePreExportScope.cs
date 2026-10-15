@@ -43,6 +43,7 @@ public sealed partial class IsolatePreExportScope:IDisposable
             _modules.Add(new(2,VerifiedBaseHandlerRegistrationEntry.ModulePath,[..support,..VerifiedBaseHandlerRegistrationEntry.Read(directory)]));
             _modules.Add(new(3,VerifiedArmoryWatcherEntry.ModulePath,[..support,..VerifiedIsolateInitSupport.Armory(directory)]));
             _modules.Add(new(4,VerifiedOldSysRegistrationEntry.ModulePath,[..support,..VerifiedOldSysRegistrationEntry.Read(directory)]));
+            _center.PrepareIsolateList(directory);
             byte[] phase3=phase3Capable?VerifiedIsolatePhase3Support.Read(directory):[];
             byte[] phase3Dependencies=phase3Capable?VerifiedIsolatePhase3Support.ReadDependencies(directory):[];
             foreach(Module m in _modules)
@@ -51,7 +52,13 @@ public sealed partial class IsolatePreExportScope:IDisposable
                 m.Handle=new(Native.Create(m.Callback,IntPtr.Zero,2*1024*1024,200000));if(m.Handle.IsInvalid)throw new InvalidOperationException("isolate_init_create");
                 _current=m;if(phase3Capable)Check(m,CompletionNative.Enable(m.Handle));
                 byte[] source=phase3Capable?(m.Id==1?[..m.Source,..phase3]:[..phase3Dependencies,..m.Source,..phase3]):m.Source;
-                Check(m,Native.Load(m.Handle,source,(nuint)source.Length));Check(m,Native.Initialize(m.Handle,m.Id,m.Path));m.Initialized=true;
+                Check(m,Native.Load(m.Handle,source,(nuint)source.Length));RegisterModuleList(m);_current=null;
+            }
+            _center.SortIsolateList();
+            foreach(Module m in _modules) _center.CheckIsolateList(m.Id,m.Path,_moduleListViews[m.Identity]);
+            foreach(Module m in _modules)
+            {
+                _current=m;Check(m,Native.Initialize(m.Handle,m.Id,m.Path));m.Initialized=true;
                 Check(m,Native.Inspect(m.Handle,out int count,out int executes));
                 if(count!=m.WatchCount||count!=(m.Id==4?3:2)||executes!=(m.Id==1?(fullBatch?3:2):(phase3Capable?2:0)))throw new InvalidOperationException("isolate_init_receipt_disagreement");
                 _receipts.Add(new(_identity,m.Identity,m.Path,m.Id,count,"PreStep1Registration"));_current=null;

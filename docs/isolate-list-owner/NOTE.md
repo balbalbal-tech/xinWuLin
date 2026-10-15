@@ -1,0 +1,13 @@
+# Same-center finite Isolate registration list
+
+The existing four actual module VMs now register their loaded t_isolate_base_cfg values into the existing EventCenter Lua state before their existing initialization calls. This is a bounded NEW four-module admission sequence. No second center or synthetic empty diagnostic table is used.
+
+The fixed original isolate_center_impl.lua (SHA256 d8f04035979ac16903e5e88345500cd5a03cd1dda92dee08f52a8714f71f9e1c) supplies the table constructor, add_isolate/_add_isolate, _check_date, _dec_order_insert and the sorting/ID-assignment prefix of _sort_and_init. Only the last prefix receives a separate wrapper name. The original insertion uses strictly greater priority: equal priorities remain in registration order. Actual configs are export9999, baseHandler/armory/oldSys1, all three dates0. Sorted IDs/paths must match the existing four owner receipts before any module initialization proceeds; disagreement aborts construction.
+
+Only positive-priority, bounded raw-byte view-name, ASCII-name, zero-date current configs are supported. The armory display name retains its original GBK bytes through the native boundary without UTF8 transcoding. Nonzero dates reject before registration; no invented current date or date-policy default. The original list constructor's today_date0 is preserved. The original entire _init, _load_isolate_list and _sort_and_init business tail are not invoked: existing event/Gdata state and stage receipts are preserved, and original load_cnt/init_cnt/has_finish_init remain their constructor state. This is not a claim that full original center startup or general Fire completed.
+
+The list is initialized once; any colliding owner/helper definitions reject rather than overwrite. Actual module configurations are read from each same owned Lua VM, and list inspection rechecks live scope, same module lifetime, count4 and each assigned ID/path. Disposal rejects further access. Header/include files reside next to their two original C translation units; existing Linux/Windows build paths resolve them without an additional library or cross-DLL Lua state.
+
+This prerequisite comes from examining the real baseHandler 05:00 watcher: ShowEvent calls real center show_event and native statistics logger; ShowIsolate calls real center show_isolate. The latter needs this actual registration list. No diagnostic event is dispatched in this batch and no gameplay handler executes.
+
+Validation: driver18089 naturally exited0; native build emitted no warnings, Debug0 warnings/errors;27 actual four-VM/full-export/step2 and list ownership checks PASS. Existing three-key export statistics and four imports remain unchanged. No Windows execution or diagnostic Fire claim.
