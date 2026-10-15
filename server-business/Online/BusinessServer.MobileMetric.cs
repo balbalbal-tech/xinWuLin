@@ -26,6 +26,7 @@ public sealed partial class BusinessServer
                 scope.SpeedReady=true;return true;
             }
             if(!scope.SpeedReady){RefuseMetricInput(peer,"metric_input_invalid");return true;}
+            if(!scope.Registry.HasQueuedSourceSuffixProvider){RefuseMetricInput(peer,"metric_source_suffix_not_bound");return true;}
             if(packet.Opcode==47)
             {
                 var walk=MobileWorldCodec.DecodeWalkRequest(new(47,packet.Payload));
@@ -37,6 +38,7 @@ public sealed partial class BusinessServer
                 var target=new MetricPoint(walk.Target.X,walk.Target.Z);
                 if(MetricPoint.Distance(origin,target)>256||!scope.Navigation.ContainsSegment(origin,target)){RefuseMetricInput(peer,"metric_input_invalid");return true;}
                 var result=scope.Registry.EnqueueMetricWalk(runtime,walk.SpeedEpoch,target);
+                if(result.Accepted&&!result.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
                 if(result.Accepted)scope.PathAccepted=true;else RefuseMetricInput(peer,"metric_walk_admission:"+result.Code);
                 return true;
             }
@@ -45,10 +47,11 @@ public sealed partial class BusinessServer
             {RefuseMetricInput(peer,"metric_input_invalid");return true;}
             if(!MobileRepeatedEnabled&&(!scope.PathAccepted||scope.StopQueued||scope.LastTerminalIdentity!=0))return true;
             var stopResult=scope.Registry.EnqueueMetricStop(runtime,stop.SpeedEpoch);
+            if(stopResult.Accepted&&!stopResult.SourceSuffixExecuted)throw new InvalidOperationException("metric_queued_source_suffix_not_executed");
             if(stopResult.Accepted)scope.StopQueued=true;
             else if(MobileRepeatedEnabled)RefuseMetricInput(peer,"metric_stop_admission:"+stopResult.Code);
         }
-        catch(Exception error) when(error is ProtocolException || (MobileRepeatedEnabled && (error is InvalidOperationException or ArgumentException))){RefuseMetricInput(peer,"metric_input_invalid:"+error.Message);}
+        catch(Exception error) when(error is ProtocolException || ((MobileRepeatedEnabled || peer.MobileWorld?.Registry.HasQueuedSourceSuffixProvider==true) && (error is InvalidOperationException or ArgumentException or OverflowException))){RefuseMetricInput(peer,"metric_input_invalid:"+error.Message);}
         return true;
     }
     private void RefuseMetricInput(Peer peer,string reason)

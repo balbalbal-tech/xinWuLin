@@ -159,6 +159,11 @@ public sealed partial class BusinessServer
             o.CombatTestMapRoot is not null||o.CombatTestItemRoot is not null||o.CombatTestRulesPath is not null)
             throw new InvalidDataException("mobile_bootstrap_requires_bounded_map100_profile");
     }
+    private static NewMobileRuntimeRegistry RequireMobileQueuedSuffixRegistry(NewMobileRuntimeRegistry registry)
+    {
+        if(!registry.HasQueuedSourceSuffixProvider)throw new InvalidOperationException("mobile_queued_source_suffix_provider_required");
+        return registry;
+    }
     private void InitializeMobileBootstrap(MobileBootstrapOptions? options,string? navigationPath,string mapsPackage)
     {
         _mobileOptions=options;if(options is null)return;
@@ -172,13 +177,13 @@ public sealed partial class BusinessServer
                 _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity);
                 Console.WriteLine("EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.");
             }
-            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,_mobilePortalPlayerPool is{} pool
+            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,RequireMobileQueuedSuffixRegistry(_mobilePortalPlayerPool is{} pool
                 ?pool.CreateRegistry(nav,rootCapacity:capacity,readSaveOwnerFrame:ReadMobileSaveOwnerFrame)
-                :new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
+                :new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame)));
             InitializeMobileTypedRegions(mapsPackage);
             ActivateMobilePortalMap(options.MobileMapId);
         }
-        else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame);}
+        else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=RequireMobileQueuedSuffixRegistry(new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));}
         else if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
         // Static fixture remains first. The opt-in idle player is appended only
         // between visits; no neighbor AOI, AI or alternate NPC update stage.

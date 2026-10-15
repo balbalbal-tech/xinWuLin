@@ -28,7 +28,7 @@ public sealed record NewMobileResourceState(int Hp,int MaxHp,int Mp,int MaxMp,in
 public sealed record NewMobileMetricSnapshot(MetricState State,NewMobileResourceState Resources,long RootRevision,ulong WorldRevision,string PolicyId,string WorldPolicy);
 public sealed record NewMobileMetricEvent(string Kind,ulong Identity,MetricPoint Position,MetricFacing Facing);
 public sealed record NewMobileMetricHeartbeatResult(FiniteHeartbeatResult Heartbeat,NewMobileMetricSnapshot Snapshot,IReadOnlyList<NewMobileMetricEvent> Events);
-public sealed record NewMobileQueueResult(bool Accepted,string Code);
+public sealed record NewMobileQueueResult(bool Accepted,string Code,bool SourceSuffixExecuted=false);
 
 public sealed partial class FiniteWalkAuthority
 {
@@ -59,7 +59,7 @@ public sealed partial class FiniteWalkAuthority
  private void RequireMirror(MetricPoint point) => RequireMirror(point,metricNavigation!.Map);
  private static void RequireMirror(MetricPoint point,MobileMapDefinition map)
  {if(!MetricProjection.TryBusinessMirror(point,map,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
- internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop,Func<int,uint?>? readActualPlayerFlags=null)
+ internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop,Func<int,uint?>? readActualPlayerFlags=null,Func<uint>? readSourceGlobalFrame=null)
  {
   lock(state.Gate)
   {
@@ -78,6 +78,7 @@ public sealed partial class FiniteWalkAuthority
     if(!metricNavigation.TryPlan(metric.Position,target,out var route,out var code))return new(false,code);
     try {RequireMirror(target);foreach(var p in route!.Waypoints)RequireMirror(p);}catch(InvalidOperationException){return new(false,"metric_mirror_domain");}
    }
+   if(readSourceGlobalFrame is not null&&revision==long.MaxValue)throw new OverflowException("Queue suffix revision exhausted before FIFO store.");
    if(metricToken==ulong.MaxValue)throw new OverflowException("Metric command token exhausted.");
    ulong token=metricToken+1;int kind=stop?1:2;
    // NEW opaque local token, not GS coordinates or speeds. Source kind is unchanged.
@@ -88,7 +89,8 @@ public sealed partial class FiniteWalkAuthority
    if(stored!=Recovered_RawCommandStoreResult.StoredLocally)return new(false,"metric_fifo_full");
    metricLedger.Add(token,metadata);metricToken=token;
    if(!stop)metricPathUsed=true;
-   return new(true,"queued_actual_source_fifo");
+   if(readSourceGlobalFrame is not null)ApplyMetricQueuedSuffix(token,readSourceGlobalFrame);
+   return new(true,"queued_actual_source_fifo",SourceSuffixExecuted:readSourceGlobalFrame is not null);
   }
  }
  private void ReserveMetricFrame(AcceptedCoreFrame frame)

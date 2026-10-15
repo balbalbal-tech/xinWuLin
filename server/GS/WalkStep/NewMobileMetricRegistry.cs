@@ -30,8 +30,8 @@ public sealed partial class NewMobileRuntimeRegistry
    var actual=new ActualCompanionStopSource(this,e);
    uint? ReadFlags(int index)
    {var address=actual.ResolvePlayer4d4f3c(index);return address==0?null:actual.ReadPlayer32(address,0x8720c);}
-   try {var result=e.Authority.QueueMetric(epoch,target,stop,ReadFlags);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;return result;}
-   catch {if(Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;throw;}
+   try {var result=e.Authority.QueueMetric(epoch,target,stop,ReadFlags,readSaveOwnerFrame);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;return result;}
+   catch {if(Mode==NewMobileAdmissionMode.MetricRepeatedV1 || readSaveOwnerFrame is not null)e.Frozen=true;throw;}
   }
  }
  public NewMobileMetricHeartbeatResult ContinueMetric(NewMobileRuntimeHandle handle,AcceptedCoreFrame frame,Action<int,NewMobileMetricSnapshot>? onCommandNotification=null)
