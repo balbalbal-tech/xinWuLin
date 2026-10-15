@@ -235,7 +235,7 @@ public sealed partial class BusinessServer
         _mobileClock=new(_time);
         // Empty legacy world set: each accepted core event visits only the bounded
         // sampler below, so no NPC receives two updates from two region loops.
-        _mobileCore=new(_mobileClock,new NewMobileRegionCoreStage(this));
+        _mobileCore=new(_mobileClock,new NewMobileRegionCoreStage(this),enableSourceBaselineReset:true);
     }
     // Read lazily at actual Prepare, after Start initialized Core and before accept.
     private uint ReadMobileSaveOwnerFrame()=>checked((uint)(_mobileCore??throw new InvalidOperationException("mobile_core_not_initialized")).Frame);

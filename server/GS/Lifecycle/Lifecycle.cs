@@ -16,7 +16,7 @@ public sealed record FidelityStatus
     public bool OriginalGettimeofdayBaselineBugImplemented { get; } = false;
     public bool CpuClockForcedAdvanceImplemented { get; } = false;
     public bool OriginalInt32OverflowEmulated { get; } = false;
-    public bool Automatic64799FrameBaselineResetImplemented { get; } = false;
+    public bool Automatic64799FrameBaselineResetImplemented { get; init; } = false;
     public bool ExternalServiceProtocolsImplemented { get; } = false;
     public bool NpcExpiryResourceCleanupImplemented { get; } = false;
     public bool WorldRetirementImplemented { get; } = false;
@@ -42,9 +42,9 @@ public readonly record struct ServerBreatheResult(bool ContinueRunning, bool Fra
 
 /// <summary>Named boundary from diagnostics at 0x67b442. No business services,
 /// sockets, threads, combat, or saving are implemented by this class.</summary>
-public sealed class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Action<string, FrameContext>? boundary = null)
+public sealed partial class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Action<string, FrameContext>? boundary = null, bool enableSourceBaselineReset = false)
 {
-    public FidelityStatus Fidelity { get; } = new();
+    public FidelityStatus Fidelity { get; } = new() { Automatic64799FrameBaselineResetImplemented = enableSourceBaselineReset };
     public const long MaximumElapsedMilliseconds = int.MaxValue / 18;
     public const long MaximumGateFrameDelta = int.MaxValue / 1000;
     public const int DefaultFramesPerSecond = 18; // 0x4b000c
@@ -57,7 +57,7 @@ public sealed class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Ac
         if (_initialized || _cleaned) throw new InvalidOperationException("NEW safety policy: initialize once");
         _clockOrigin = _lastClock = clock.ElapsedMilliseconds;
         if (_clockOrigin < 0) throw new InvalidOperationException("NEW clock requires nonnegative elapsed time");
-        Frame = FrameBaseline = 0; _initialized = true;
+        Frame = FrameBaseline = 0; _statisticsFrame = _statisticsElapsed = 0; _initialized = true;
     }
     public CoreBreatheResult Breathe()
     {
@@ -80,6 +80,7 @@ public sealed class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Ac
         try
         {
             Frame = checked(Frame + 1); // Exactly one, never an accumulator while-loop.
+            if (enableSourceBaselineReset) ApplyAcceptedStatisticsAndBaseline(elapsed);
             var context = new FrameContext(Frame, elapsed);
             boundary?.Invoke("UnrestoredBoundary@0x8d5ce0", context);
             worlds.MsgLoop(context); // 0x67b668
@@ -91,10 +92,11 @@ public sealed class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Ac
     }
     public void Cleanup() { if (_stepping) throw new InvalidOperationException("Cannot clean up inside a tick"); _initialized = false; _cleaned = true; }
     /// <summary>Explicit baseline-reset adapter for 0x67df64. The historical
-    /// automatic >64799-frame reset path is NOT implemented.</summary>
+    /// automatic >64799-frame reset path is opt-in; its timer remains NEW monotonic.</summary>
     public void ResetFrameBaseline()
     {
         if (!_initialized || _stepping) throw new InvalidOperationException("Cannot reset at this boundary");
+        if (enableSourceBaselineReset) { ResetSourceBaselineTimer(); return; }
         long now = clock.ElapsedMilliseconds;
         if (now < _lastClock) throw new InvalidOperationException("Clock moved backward");
         FrameBaseline = Frame; _clockOrigin = _lastClock = now;
