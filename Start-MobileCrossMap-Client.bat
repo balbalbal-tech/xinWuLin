@@ -1,0 +1,20 @@
+@echo off
+setlocal DisableDelayedExpansion
+title EXPERIMENTAL cross-map 25/8 + ordinary NPC - Client
+echo EXPERIMENTAL cross-map 25/8 + ordinary NPC - separate save only.
+rem Use the BAT location, not the caller's working directory.
+set "PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+rem A 32-bit cmd must use Sysnative to launch 64-bit PowerShell.
+if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS=%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+if not exist "%PS%" (
+    echo Windows PowerShell was not found. Windows x64 is required.
+    pause
+    exit /b 1
+)
+"%PS%" -NoLogo -NoProfile -File "%~dp0scripts\Start-MobileRepeatedLocal.ps1" -Target Client -CrossMap
+set "RESULT=%ERRORLEVEL%"
+echo.
+if not "%RESULT%"=="0" echo Client startup stopped with error %RESULT%. Read the message above. If script execution is blocked, review your PowerShell policy.
+pause
+exit /b %RESULT%
+

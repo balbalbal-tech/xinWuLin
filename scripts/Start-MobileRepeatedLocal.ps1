@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap)
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
@@ -11,7 +11,15 @@ if ($OrdinaryCreature) {
     $SaveFolder = 'runtime/saves-mobile-ordinary-creature-repeated-v1'
     $ClientLauncher = 'Start-MobileOrdinaryRepeated-Client.bat'
 }
+if ($CrossMap) {
+    if ($MobileMap -ne 25) { throw 'CrossMap launcher starts at map25. Reopen the same save to resume its persisted map; do not combine with fixed Map8.' }
+    $OrdinaryCreature = $true
+    $Profile = 'new-mobile-ordinary-creature-repeated-crossmap-v1'
+    $SaveFolder = 'runtime/saves-mobile-crossmap-v1'
+    $ClientLauncher = 'Start-MobileCrossMap-Client.bat'
+}
 $MarkerProfile = $Profile
+if ($CrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
 if ($MobileMap -eq 8) {
     if (-not $OrdinaryCreature -or $Target -ne 'Server') { throw 'Map8 is a server-only ordinary repeated opt-in. Use the normal ordinary repeated client.' }
     $SaveFolder = 'runtime/saves-mobile-ordinary-creature-repeated-map8-v1'
@@ -78,9 +86,9 @@ function Start-RepeatedServer {
     $BusinessData = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/npc-learning') 'Container'
     $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_quanzhou/navigation.json.gz')
     $MapArguments = @()
-    if ($MobileMap -eq 8) {
+    if ($MobileMap -eq 8 -or $CrossMap) {
         $MapNavigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10008_quanzhoufuxi/navigation.json.gz')
-        $MapArguments = @('--mobile-map', '8', '--mobile-navigation', $MapNavigation)
+        $MapArguments = @('--mobile-map', "$MobileMap", '--mobile-navigation', $MapNavigation)
     }
     $Check = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port)
     try { $Check.Start() } finally { $Check.Stop() }
@@ -108,7 +116,9 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
-        if ($MobileMap -eq 8) {
+        if ($CrossMap) {
+            Write-Host 'NEW cross-map 25/8: paired crossmap client required; fresh separate save, resume saved map; runtime NPC state is not saved.'
+        } elseif ($MobileMap -eq 8) {
             Write-Host 'NEW fresh map8 / scene8 / resource10008 / GS105 business bridge. Hero repeated movement, no ordinary NPC.'
             Write-Host 'Separate fresh launch only; no runtime cross-map travel.'
         } else { Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.' }
@@ -116,7 +126,7 @@ function Start-RepeatedServer {
         Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
         if ($OrdinaryCreature -and $MobileMap -eq 25) {
             Write-Host 'Canonical ordinary NPC + repeated Hero movement. NPC state lasts only for this server process.'
-            Write-Host 'No combat, NPC HP bar or automatic NPC stats refresh is enabled.'
+            Write-Host 'NPC health sampling uses its current runtime state; this launcher does not inject combat or health changes.'
         }
         Write-Host "Profile: $Profile"
         Write-Host "Separate save: $SaveDirectory"
@@ -145,6 +155,7 @@ function Start-RepeatedClient {
         $ClientArguments = @('--path', (Join-Path $Root 'client'), 'res://Business/Business.tscn', '--', '--business-port', "$Port")
         $ClientArguments += @('--business-world-profile', 'mobile-decompressed-bootstrap-v1', '--mobile-repeated-v1')
         if ($OrdinaryCreature) { $ClientArguments += '--mobile-ordinary-creature-v1' }
+        if ($CrossMap) { $ClientArguments += '--mobile-crossmap-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { Pop-Location }
@@ -183,7 +194,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($MobileMap -eq 8) { Write-Host 'See docs/windows-mobile-map8/README.md.' }
+    if ($CrossMap) { Write-Host 'See docs/mobile-portal-travel/WINDOWS.md.' }
+    elseif ($MobileMap -eq 8) { Write-Host 'See docs/windows-mobile-map8/README.md.' }
     elseif ($OrdinaryCreature) { Write-Host 'See docs/windows-ordinary-repeated/README.md.' }
     else { Write-Host 'See docs/windows-mobile-repeated-20261014/README.md.' }
     Write-Host 'Do not edit save markers to bypass errors.'

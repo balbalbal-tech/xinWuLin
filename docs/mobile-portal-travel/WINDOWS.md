@@ -4,6 +4,12 @@
 
 前提：本机已有 .NET SDK、x64 Python、已验证的 `business_lua.dll` 及其配套依赖、实际 `maps_s.pak`；仓库已有 10025/10008 的模型与 `navigation.json.gz`。不下载资产、不迁移旧档。服务端和客户端各开一个 PowerShell 窗口。端口 9001 必须空闲。
 
+## 双击跨图入口
+
+资源与工具已配置后，先双击 `Start-MobileCrossMap-Server.bat`，等 `business-ui listening 127.0.0.1:9001`，再双击 `Start-MobileCrossMap-Client.bat`。脚本复用现有 native ABI 探测、Godot 4.6.3 .NET 路径与资产导入，首次创建独立 `runtime/saves-mobile-crossmap-v1`；不要预建目录或移动旧档进去。以后仍用这一对入口和同一目录，角色按存档地图恢复。初始地图25不代表每次强制回25。
+
+下文长命令是可选的手动方式，示例另用 `saves-mobile-crossmap-playtest-v1`；两个目录是不同进度，不会互相迁移。不要同时启动两台占用9001的服务器。此批仅做 PowerShell 语法与参数分支检查，未在 Windows 实机启动。
+
 ## 先选对网络入口
 
 拉取代码不会自动切换启动配置。两端必须选择同一项；以下入口不能混搭，也不能把旧存档 marker 改名来升级。
