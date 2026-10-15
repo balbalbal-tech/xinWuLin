@@ -168,3 +168,5 @@ API int module_loader_enable_initialization_without_player(loader*r,construction
     if(status){fail_text(r,"construction Player context");r->failed=1;}
     lua_settop(r->L,0);r->active=0;return status;
 }
+
+#include "module_loader_mktime.inc"

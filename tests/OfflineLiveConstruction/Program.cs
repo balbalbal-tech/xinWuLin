@@ -1,0 +1,14 @@
+using Jianxia2.BusinessScripts;
+using Recovered.GS.Configuration;
+var catalog = new New_FixedConstructionSources(args[0],args[1],args[2],args[3]);
+var offline = new VerifiedOfflineLiveEntries(args[5]);
+using var globals = new New_FreshTaskGlobalValues();
+using var ini = new New_VnChangeIniCache(args[4]);
+using var loader = new New_FixedLuaModuleLoader(p => offline.Contains(p) ? offline.Read(p) : catalog.Read(p), globals);
+loader.EnableVerifiedIni(ini);
+loader.EnableVerifiedMkTime();
+int module = loader.Load(VerifiedOfflineLiveEntries.ModulePath);
+var handler = loader.CaptureFunction(module,"handle_event");
+loader.ValidateFunction(handler);
+if(handler.ModulePath != VerifiedOfflineLiveEntries.ModulePath || handler.Function != "handle_event") throw new Exception("function identity");
+Console.WriteLine($"PASS full offlinelive construction, modules={loader.ModuleCount}, actual handle_event reference; business handler not invoked");

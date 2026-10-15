@@ -1,0 +1,19 @@
+# Complete offlinelive construction and scalar MkTime binding
+
+This is oldSys's fourth external root, `\script\global\offlinelive.lua`, registered for event_player_start_offline_live with handle_event. Its full original body and both immediate Includes are retained. ip_head includes awardtemplet and vng_task_control; awardtemplet reaches the verified complete globalfunctions catalog. item_julingwan imports the original task access definitions and actually evaluates MkTime(2013,1,25,0,0,0) at top-level line153. No declaration-only replacement or skipped dependency is used.
+
+The independent fixed reader verifies four exact original resources before loading. Existing globalfunctions/mission/team/tail readers, source identity checks, dynamic Import/Include behavior and real shared INI/global owners are reused. The first real run compiled but stopped at the unbound MkTime call; it was not counted as successful construction.
+
+EnableVerifiedMkTime installs one explicit scalar callback before any module load. The native callback returns zero Lua values for arity other than 3/6 and uses lua_tonumber for the original numeric conversion. The existing published LocalCalendarMkTime performs the source CVTTSD2SI conversion and calls the actual host CRT mktime through local_calendar.c: zeroed tm, tm_isdst=0, local process timezone and original normalization. Native -1 remains -1. No fixed 2013 epoch, zero fallback or managed DateTime inverse is introduced. Windows CRT range/timezone differences remain the published provider boundary. The callback never transfers lua_State across library ownership.
+
+The only shared-native change is a tail include of module_loader_mktime.inc, based on the already verified NoPlayer/function-reference loader. The managed loader keeps its delegate alive for the owner lifetime; callback exceptions are retained and make construction fail. Runtime business dispatch remains unavailable from these references.
+
+Validation: final native loader and Debug build succeeded with zero managed warnings/errors. The actual offlinelive root loaded successfully with 22 imported modules; CaptureFunction(module,"handle_event") and ValidateFunction returned/verified a live function reference. No offline gameplay handler ran, and this independent root success does not reorder oldSys registrations or declare all eight external roots complete. An earlier isolated native build omitted the existing Ini include; the unchanged dependency was restored and the successful final run is the reported result.
+
+Test native library contains official Lua5.5.1 units and the existing local_calendar scalar source. It is a bounded test artifact, not a replacement full production business_lua binary; production native packaging already owns local_calendar.c. The test project depends on the published Configuration, fixed-construction readers, NoPlayer/function-reference loader and LocalCalendarMkTime sources. Runtime arguments provide their actual resource directories, the globalfunctions file, verified INI directory and this four-file resource directory.
+
+Original GS 5988037fa7f800370581c30c23d3b12a37655a9c resources:
+- script/global/offlinelive.lua | 3712 B | Git eddd60dbf1566bc456e5567d002ee0304f1ae032 | SHA256 371b4e0540313f6eb4748018de64720922347d45504023478b525f4882f880e5
+- script/online/viet_event/ip_bonus/ip_head.lua | 6506 B | Git f7b4210dc73606d2ae1bcd5b95ae886dc48bc8ba | SHA256 7cc00023fc3f1d6feacdee8cf7fd981259e0bf7ee5d6cd06de0bcbf92d83d279
+- settings/static_script/meridian/item_julingwan.lua | 8600 B | Git 84b71857ad065bb8e46aff9d68b5e4564d7f1222 | SHA256 ff97eea3da412a15a36a2f476923e487dd42e5b1386353cfada911569bedf9b4
+- script/lib/awardtemplet.lua | 28878 B | Git fc3ffa779b51c06a6e9222685b69617de72e28a0 | SHA256 a17e860c826835f36a43a8f43f01afd642b789b80d9c80352ab84765f2d4dbfa
