@@ -44,6 +44,7 @@ public sealed partial class NewMobileRuntimeRegistry
             ConstructLocalQueueStorage();
             ConstructTaskStorage();
             ConstructSaveOwnerStorage();
+            ConstructStatus6838Storage();
             // NEW admission reset on the persistent owned slot: the source ctor
             // 4d964d and cleanup 4db6e4 both write -1; checker-owner reset does not.
             // This remains mutable same-P storage, never a per-tick constant.
