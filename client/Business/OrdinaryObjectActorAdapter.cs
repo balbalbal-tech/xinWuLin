@@ -130,7 +130,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
         label.Text = value.Name;
-        actor.UpdateState(renderPosition(value.Position), moving: false, dead: value.Dead, snap: true);
+        actor.UpdateState(renderPosition(value.Position), moving: value.Moving, dead: value.Dead, snap: true);
         // Same NEW static display convention as the finite bootstrap profile.
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
         // Actor applies the renderer reflection once in SetSourceHeading.

@@ -22,6 +22,8 @@ public sealed class MetricState
     public MetricFacing Facing { get; }
     public bool Moving => Route is not null;
     public int WaypointIndex { get; }
+    // Immutable remaining route for source-event / creation payload adapters.
+    public IReadOnlyList<MetricPoint> RemainingWaypoints => Route is null ? Array.Empty<MetricPoint>() : Array.AsReadOnly(Route.Waypoints.Skip(WaypointIndex).ToArray());
     internal MetricRoute? Route { get; }
     internal MetricState(MetricLifetime lifetime,ulong revision,ulong frame,ulong command,MetricPoint position,MetricFacing facing,MetricRoute? route,int index)
     { Lifetime=lifetime; Revision=revision; LastAcceptedFrame=frame; LastCommandSequence=command; Position=position; Facing=facing; Route=route; WaypointIndex=index; }

@@ -67,8 +67,9 @@ public static class WalkDispatcher
             {
             int oldAction = Read(state.Data.Action140, 0x5ae9ee, "+140 action");
             if (oldAction is not (0 or 1)) Fail(0x5ae9ee, "Current action outside finite 0/1 domain");
-            if ((Read(state.Data.Flags138, 0x4b9eee, "+138 flags") & 0x200) == 0)
-                Fail(0x4b9eee, "Only explicitly known player roots supported");
+            if ((Read(state.Data.Flags138, 0x4b9eee, "+138 flags") & 0x200) == 0 &&
+                (Read(state.Data.Flags138,0x4b9eee,"+138 flags")!=0 || Read(state.Data.Kind15C,0x5aeba2,"+15c kind")!=0 || spatial is null))
+                Fail(0x4b9eee, "Non-player walk requires bounded kind0 spatial ownership");
             if (Read(state.Data.Kind15C, 0x5aeba2, "+15c kind") == 7)
                 Fail(0x5aeba2, "Kind7 readiness owner-control branch unsupported");
             if(!reachedPrefix) CheckPair(state);
@@ -96,10 +97,19 @@ public static class WalkDispatcher
                 if (established)
                 {
                     state.Data = state.Data with { S = state.Data.C }; Mark("SuccessfulCopy");
-                    var player = ReadPlayer(state, 0x5af9ff);
+                    bool playerRoot=(Read(state.Data.Flags138,0x4b9eee,"+138 flags")&0x200)!=0;
+                    if(!playerRoot && head.KindAt0x00==2)
+                    {
+                        var c=Read(state.Data.C,0x5af9b9,"Current command");
+                        // Source command-notification metadata. Metric route tokens in
+                        // operands1/2 remain a separate explicit NEW spatial adaptation.
+                        state.Data=state.Data with {C=Known<Jianxia2.Server.GS.Actors.Recovered_RawNpcCommand>.Of(c with {OperandAt0x0c=unchecked(Attribute(state,0x99,0x5af9ce)<<16)})};
+                        Mark("OrdinaryCommandSpeedPacked");
+                    }
+                    bool suppressed=playerRoot && ReadPlayer(state,0x5af9ff).Control5B20==id;
                     if(spatial is null) _ = Read(state.Data.Location, 0x5afa98, "Notification authoritative position");
-                    else spatial.CaptureEstablishedEvent(state,visitToken,Mark);
-                    Mark(player.Control5B20 == id ? "SuppressedByPlayerControl" : "CommandNotificationRequested");
+                    Mark(suppressed ? "SuppressedByPlayerControl" : "CommandNotificationRequested");
+                    if(spatial is not null) spatial.CaptureEstablishedEvent(state,visitToken,Mark);
                     dispatch = DispatchStatus.EstablishedWithNotificationDisposition;
                 }
                 else dispatch = DispatchStatus.ConsumedWithoutEstablish;
@@ -215,7 +225,7 @@ public static class WalkDispatcher
         s.Data = s.Data with { Counter18CC = Known<int>.Of(0) }; mark("Reset18CC");
         ClearMode(s, mark);
         if (Attribute(s, 0x99, 0x5b66d6) <= 0) { mark("SourceSpeedFailure"); return false; }
-        if ((Attribute(s, 0xc1, 0x5b674b) & 8) == 0)
+        if ((Read(s.Data.Flags138,0x4b9eee,"+138 flags")&0x200)!=0 && (Attribute(s, 0xc1, 0x5b674b) & 8) == 0)
         {
             s.Data = s.Data with { FieldEFC = Known<int>.Of(0) }; mark("ClearEFC");
             RequireNoCompanion(s, 0x5b6780);
@@ -230,7 +240,7 @@ public static class WalkDispatcher
     internal static void NewStop(WalkState s,Action<string> mark)=>Stop(s,mark);
     private static void Stop(WalkState s, Action<string> mark)
     {
-        RequireNoCompanion(s, 0x5b62a3);
+        if((Read(s.Data.Flags138,0x4b9eee,"+138 flags")&0x200)!=0)RequireNoCompanion(s, 0x5b62a3);
         s.Data = s.Data with { Counter18B0 = Known<int>.Of(0), Idle18C4 = Known<int>.Of(0) };
         mark("StopCounters"); Install(s, 0, mark);
     }

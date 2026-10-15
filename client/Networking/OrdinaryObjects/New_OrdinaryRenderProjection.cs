@@ -5,9 +5,9 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1 }
 public enum OrdinaryAssetContract { Male1011, Creature1116 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
-    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null)
+    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false)
 {
-    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false)
+    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false)
     {
         var body = message.Body; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
         if (message.Guid == hero || message.Guid.Uid == 0 || loc.InstanceGuidConsumedDiscarded != instance ||
@@ -16,18 +16,19 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         if (policy is not (OrdinaryAdmissionPolicy.ExistingPreviewV1 or OrdinaryAdmissionPolicy.CanonicalCreatureV1)) throw Invalid("policy");
         if (canonical && (message.Guid != ObjGuid.Create(24849, 10) || body is not CreatureCreateBody)) throw Invalid("canonical_creature_identity");
         // Existing adapter uses a fixed NEW display heading270. Full82 still requires this fixed direction; admitted64 updates may rotate.
-        if (canonical && !relocated && loc.Direction != new Vector3f(-1, 0, 0)) throw Invalid("canonical_direction");
-        if (relocated && (!canonical || loc.Direction.Y != 0 || (loc.Direction.X == 0 && loc.Direction.Z == 0)))
+        if (canonical && !relocated && !allowPath && loc.Direction != new Vector3f(-1, 0, 0)) throw Invalid("canonical_direction");
+        if (relocated && (!canonical || loc.Direction.Y != 0 || (!allowPath && loc.Direction.X == 0 && loc.Direction.Z == 0)))
             throw Invalid("relocate_direction");
         // NEW bounded lifetime contract: canonical instances start and remain immortal.
         // Elapsed age is the received uint value, never reset for this observer or refreshed locally.
         if ((!canonical && loc.SpawnElapsedMilliseconds != 0) || loc.LifeTimeMilliseconds != (canonical ? -1 : 0) || loc.MasterGuid != default ||
             !string.IsNullOrEmpty(loc.MasterName) || loc.AttachGuid != default || !string.IsNullOrEmpty(loc.AttachNode) ||
             unit.IsInCombat || unit.Buffs.Count != 0 || unit.CooldownGroups.Groups.Length != 3 ||
-            unit.CooldownGroups.Groups.Any(g => g.Cooldowns.Count != 0) || move.IsMoving || move.IsTurning ||
+            unit.CooldownGroups.Groups.Any(g => g.Cooldowns.Count != 0) || (!allowPath && (move.IsMoving || move.IsTurning ||
             move.Points.Count != 0 || move.FacePosition != default || move.TargetPosition != default ||
-            move.TargetDirection != default || move.KeepDistance != 0 || move.MovePathIndex != 0)
+            move.TargetDirection != default || move.KeepDistance != 0 || move.MovePathIndex != 0)))
             throw Invalid("unsupported_state");
+        if(allowPath) { if(loc.Position.Y!=0||loc.Direction.Y!=0)throw Invalid("path_horizontal_domain"); _ = OrdinaryPathState.From82(message); }
         if (body.Values32.Length != body.PropertyCount32 || body.Values64.Length != body.PropertyCount64 || body.Values32[4] < 1)
             throw Invalid("stats");
         if (canonical && (body.Values32[23] != 0 || body.Values32[24] != 3035)) throw Invalid("canonical_weapons");
@@ -67,12 +68,14 @@ public sealed class New_OrdinaryRenderScope
     public InstGuid Instance { get; }
     private readonly HashSet<ObjGuid> keys = [];
     public OrdinaryAdmissionPolicy AdmissionPolicy { get; }
-    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1)
+    public bool AllowPathMotion { get; }
+    public New_OrdinaryRenderScope(ObjGuid hero, InstGuid instance, int capacity, OrdinaryAdmissionPolicy admissionPolicy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool allowPathMotion = false)
     {
         if (admissionPolicy is not (OrdinaryAdmissionPolicy.ExistingPreviewV1 or OrdinaryAdmissionPolicy.CanonicalCreatureV1) ||
             admissionPolicy == OrdinaryAdmissionPolicy.CanonicalCreatureV1 && capacity != 1)
             throw new ArgumentException("ordinary_admission_policy");
-        Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; Registry = new(hero, capacity);
+        if(allowPathMotion && (admissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1 || instance.MapId!=25))throw new ArgumentException("ordinary_path_policy");
+        Hero = hero; Instance = instance; AdmissionPolicy = admissionPolicy; AllowPathMotion=allowPathMotion; Registry = new(hero, capacity, allowPathMotion);
     }
     public IEnumerable<New_OrdinaryObject> Entries => Registry.Active
         ? keys.Select(key => Registry.FindController(key)).OfType<New_OrdinaryObject>().ToArray() : [];
@@ -82,7 +85,7 @@ public sealed class New_OrdinaryRenderScope
         if (packet.Opcode == 82)
         {
             var decoded = MobileWorldCodec.DecodeCreateObject(packet, Hero);
-            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy);
+            var next = New_OrdinaryRenderProjection.Project(decoded, Hero, Instance, AdmissionPolicy, allowPath: AllowPathMotion);
             if (Registry.FindController(decoded.Guid) is { } old && Project(old).Asset != next.Asset)
                 throw new InvalidDataException("ordinary_asset_changed");
             var entry = Registry.Receive82(packet); keys.Add(entry.Guid);
@@ -137,9 +140,17 @@ public sealed class New_OrdinaryRenderScope
             throw new InvalidDataException("ordinary_stop_transform");
         return Registry.ApplyStopCorrection(guid, position, direction);
     }
+    internal bool ApplyPath(OrdinaryPathPacket packet,bool start)
+    {
+        if(!AllowPathMotion||AdmissionPolicy!=OrdinaryAdmissionPolicy.CanonicalCreatureV1||!Registry.Active)throw new InvalidOperationException("ordinary_path_scope");
+        return Registry.ApplyPath(packet,start);
+    }
     public void AdvanceStopCorrections(float seconds) => Registry.AdvanceStopCorrections(seconds);
-    public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry) =>
-        New_OrdinaryRenderProjection.Project(entry.Snapshot(), Hero, Instance, AdmissionPolicy, entry.HasRelocation);
+    public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry)
+    {
+        var value=New_OrdinaryRenderProjection.Project(entry.Snapshot(),Hero,Instance,AdmissionPolicy,entry.HasRelocation,AllowPathMotion);
+        return value with { Moving=entry.PathMoving, HeadingDegrees=entry.PathHeadingDegrees ?? value.HeadingDegrees };
+    }
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&
         ReferenceEquals(entry.ScopeIdentity, Registry.ScopeIdentity) && ReferenceEquals(Registry.FindController(entry.Guid), entry);
     public void Retire() { Registry.Retire(); keys.Clear(); }

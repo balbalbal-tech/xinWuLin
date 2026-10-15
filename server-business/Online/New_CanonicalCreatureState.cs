@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Jianxia2.MobileMetric;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Jianxia2.MobileWorldProtocol;
@@ -31,7 +32,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal sealed record Snapshot(object CreationIdentity, object RegionOwner, ObjGuid Guid, InstGuid Instance,
         long Revision, bool Live, long CreatedTimestamp, Template Configuration, OpaqueSix Opaque,
         Flags InstanceFlags, Motion Movement, Resources ResourceState, Potentials PotentialState,
-        Ownership Relationships, Vector3f Direction, bool IsDead, bool IsInCombat);
+        Ownership Relationships, Vector3f Direction, bool IsDead, bool IsInCombat, Vector3f Position, UnitMove Move);
 
     private readonly object creation = new();
     private readonly object regionOwner;
@@ -47,7 +48,9 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     private readonly OpaqueSix opaque = new(Object32: 0, Unit32: 0, Object64: 0, Locatable64: 0, Unit64: 0, Creature64: 0);
     private readonly Flags flags = new(Locatable: 0, UiName: 0, Aura: 0, NavAdd: 0, NavIgnore: 0,
         Pvp: 0, PkMode: 0, TeamSide: -1, BattleGroup: 0, CurrentSpellGroup: 0, SummonSpellId: 0, CreatureCapabilities: 0);
-    private readonly Motion movement = new(Mode: 0, MoveSpeed: 0, TurnSpeed: 0, ArmsModifier: 0, MagicModifier: 0);
+    private readonly Motion movement;
+    private readonly bool walkDemo;
+    private Vector3f? retiredPosition;
     private readonly Potentials potentials = new(Strength: 0, Energy: 0, Vitality: 0, Dexterity: 0, Observe: 0);
     private readonly Ownership relationships = new(MasterTeam: 0, MasterGuild: 0, DuelTarget: 0);
     private readonly NewOrdinaryNpcRuntime runtime;
@@ -61,14 +64,16 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     }
     internal sealed record DeathNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,
         ObjGuid Guid,InstGuid Instance,string Name,OrdinaryNpcDeathEvent Source);
+    internal sealed record WalkNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,ObjGuid Guid,InstGuid Instance,NewMobileMetricSnapshot Snapshot);
     private long lastDeathTransition;
     private long revision = 1;
     private bool live = true;
     internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
     internal bool Live => live;
+    internal object CreationIdentity => creation;
 
     internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
-        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null)
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null)
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
@@ -76,8 +81,9 @@ internal sealed class New_CanonicalCreatureState : IDisposable
             throw new InvalidDataException("ordinary_creature_region_contract");
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
-        created = time.GetTimestamp();
-        runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry);
+        created = time.GetTimestamp();walkDemo=walkNavigation is not null;
+        movement=new(0,walkDemo?4:0,0,0,0);
+        runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null);
     }
 
     internal static Template ReadTemplate(string path)
@@ -104,16 +110,28 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     }
     internal Snapshot Capture()
     {
-        var resources=ReadResources();
+        var resources=ReadResources();var motion=live?runtime.CaptureMotion():null;
+        var position=retiredPosition??(motion is {} m?Wire(m.State.Position):new Vector3f(configuration.X,configuration.Y,configuration.Z));
         return new(creation, regionOwner, Guid, instance, revision, live, created,
             configuration, opaque, flags, movement, resources, potentials, relationships,
-            new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false);
+            new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
     }
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
-    internal void ContinueHeartbeat(AcceptedCoreFrame frame,Action<DeathNotice>? onDeath=null)
+    internal NewMobileMetricSnapshot? CaptureMotion()=>live?runtime.CaptureMotion():null;
+    internal bool QueueWalkDemoAfterDiscovery()=>live&&walkDemo&&runtime.QueueWalkDemoOnce();
+    internal static Vector3f Wire(MetricPoint point)=>new(checked((float)point.X),0,checked((float)point.Z));
+    internal static UnitMove BuildMove(MetricState? state)
+    {
+        if(state is not {Moving:true})return new(){IsMoving=false,IsTurning=false};
+        var points=state.RemainingWaypoints.Select(Wire).ToList();
+        if(points.Count==0)throw new InvalidOperationException("ordinary_moving_route_missing");
+        return new(){IsMoving=true,FacePosition=points[^1],TargetPosition=points[^1],KeepDistance=0,
+            MovePathIndex=checked((uint)state.WaypointIndex),Points=points,IsTurning=false};
+    }
+    internal void ContinueHeartbeat(AcceptedCoreFrame frame,Action<DeathNotice>? onDeath=null,Action<WalkNotice>? onWalk=null)
     {
         if(!live)return;
-        var before=ReadResources();
+        var before=ReadResources();var motionRevision=runtime.CaptureMotion()?.State.Revision;
         if(revision==long.MaxValue)throw new OverflowException("ordinary_creature_revision_exhausted");
         runtime.Continue(frame,e=>
         {
@@ -121,14 +139,15 @@ internal sealed class New_CanonicalCreatureState : IDisposable
                 throw new InvalidOperationException("ordinary_death_transition_identity");
             lastDeathTransition=e.Transition; // No retry/replay after the committed source event.
             onDeath?.Invoke(new(this,creation,regionOwner,Guid,instance,configuration.Name,e));
-        });
-        if(ReadResources()!=before)revision++;
+        },m=>onWalk?.Invoke(new(this,creation,regionOwner,Guid,instance,m)));
+        if(ReadResources()!=before||runtime.CaptureMotion()?.State.Revision!=motionRevision)revision++;
     }
 
     // Caller is the real Host gate. Compare every precondition before the one
     // immutable backing-attribute replacement; stale updates have no write prefix.
     internal void SetHealth(object expectedCreation, long expectedRevision, long hp, long maxHp)
     {
+        if(walkDemo)throw new InvalidOperationException("ordinary_walk_demo_health_fixed");
         if (!live || !ReferenceEquals(expectedCreation, creation) || expectedRevision != revision)
             throw new InvalidOperationException("ordinary_creature_stale_transaction");
         if (hp < 0 || maxHp < 1 || hp > maxHp || maxHp > 1_000_000)
@@ -143,7 +162,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     {
         if (!live) return;
         long next = checked(revision + 1);
-        retiredResources=ReadResources();retiredDead=runtime.CaptureHealth().IsDead;runtime.Dispose();live = false; revision = next;
+        retiredPosition=Capture().Position;retiredResources=ReadResources();retiredDead=runtime.CaptureHealth().IsDead;runtime.Dispose();live = false; revision = next;
     }
     public void Dispose()=>Retire();
     // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.
@@ -173,12 +192,11 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         var value = new CreatureCreateBody
         {
             Locatable = new() { InstanceGuidConsumedDiscarded = instance,
-                Position = new(configuration.X, configuration.Y, configuration.Z), Direction = s.Direction,
+                Position = s.Position, Direction = s.Direction,
                 ModelId = configuration.ModelId, SpawnElapsedMilliseconds = age, LifeTimeMilliseconds = -1,
                 MasterGuid = default, MasterName = null, AttachGuid = default, AttachNode = null },
             Unit = new() { CharPrototypeId = configuration.PrototypeId, IsDead = s.IsDead, IsInCombat = s.IsInCombat,
-                Move = new() { IsMoving = false, IsTurning = false, FacePosition = default, TargetPosition = default,
-                    KeepDistance = 0, MovePathIndex = 0, Points = [], TargetDirection = default },
+                Move = s.Move,
                 Buffs = [], CooldownGroups = new() { Groups = [new(), new(), new()] } },
             Creature = new() { SpawnId = configuration.SpawnId, NameOverride = configuration.Name }
         };

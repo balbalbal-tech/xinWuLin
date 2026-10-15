@@ -8,21 +8,28 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntime<New_OrdinaryObject>
 {
     private readonly Dictionary<ObjGuid, New_OrdinaryObject> entries = new();
+    private readonly bool allowPath;
     private readonly Recovered_OrdinaryObjectReceiver<New_OrdinaryObject> receiver;
     private readonly ObjGuid hero;
     private readonly int capacity;
     public object ScopeIdentity { get; } = new();
     public bool Active { get; private set; } = true;
     public int Count => entries.Count;
-    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity)
+    public New_DecodedOrdinaryRegistry(ObjGuid hero, int capacity, bool allowPath = false)
     {
         if (hero.TypeId != 11 || capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
-        this.hero = hero; this.capacity = capacity; receiver = new(this, hero);
+        this.hero = hero; this.capacity = capacity; this.allowPath = allowPath; receiver = new(this, hero);
     }
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
     // Bounded NEW health overlay; unknown GUID never creates a controller.
+    internal bool ApplyPath(OrdinaryPathPacket packet, bool start)
+    {
+        CheckActive();if(!allowPath)throw new InvalidOperationException("ordinary_path_disabled");
+        if(!entries.TryGetValue(packet.Guid,out var entity))return false;
+        RequireCurrent(entity);entity.ApplyPath(packet,start);return true;
+    }
     public bool ApplyMoveSpeed32(ObjGuid guid, int? raw)
     {
         CheckActive();
@@ -59,7 +66,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     {
         CheckActive();
         if (!float.IsFinite(seconds) || seconds < 0) throw new InvalidDataException("ordinary_stop_delta");
-        foreach (var entity in entries.Values) entity.AdvanceStopCorrection(seconds);
+        foreach (var entity in entries.Values) { entity.AdvancePath(seconds); entity.AdvanceStopCorrection(seconds); }
     }
     public void Retire()
     {
@@ -80,7 +87,7 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     {
         CheckActive();
         if (entries.Count >= capacity) throw new InvalidOperationException("NEW ordinary registry capacity exhausted.");
-        return new(guid, kind, ScopeIdentity, hero, ReadValidated(guid, body));
+        return new(guid, kind, ScopeIdentity, hero, ReadValidated(guid, body), allowPath);
     }
     public void ReadFromCreatePacket(New_OrdinaryObject existing, PacketReader body)
     {
@@ -121,6 +128,12 @@ public sealed class New_OrdinaryObject
     public bool StopCorrectionActive { get; private set; }
     private float stopSpeed;
     private int? moveSpeedOverlay;
+    private readonly bool allowPath;
+    private OrdinaryPathState? path;
+    public bool PathMoving => path is { Running: true } && !Snapshot().Body.Unit.IsDead;
+    public bool PathDriven => path is not null;
+    public uint? PathCount => path?.Count;
+    public float? PathHeadingDegrees { get; private set; }
     public long AppliedHealthMessages { get; private set; }
     public ObjGuid Guid { get; }
     public OrdinaryObjectKind Kind { get; }
@@ -131,10 +144,32 @@ public sealed class New_OrdinaryObject
     public int ConfigureCount { get; internal set; }
     public int PostInitCount { get; internal set; }
     public int UnloadCount { get; internal set; }
-    internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes)
-    { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; }
+    internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes, bool allowPath=false)
+    { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; this.allowPath=allowPath; if(allowPath){var initial=MobileWorldCodec.DecodeCreateObject(new(82,wire),hero);path=OrdinaryPathState.From82(initial);RememberPathHeading(initial.Body.Locatable.Direction);} }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { wire = bytes; moveSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; RefreshCount++; }
+    { var next=allowPath?OrdinaryPathState.From82(MobileWorldCodec.DecodeCreateObject(new(82,bytes),hero)):null; wire = bytes; path=next; PathHeadingDegrees=null; moveSpeedOverlay = null; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; if(allowPath)RememberPathHeading(Snapshot().Body.Locatable.Direction); RefreshCount++; }
+    internal void ApplyPath(OrdinaryPathPacket packet,bool start)
+    {
+        if(!Alive)throw new InvalidOperationException("ordinary_creation_retired");
+        var snapshot=Snapshot();float speed=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[9]);
+        if(start)
+        {
+            var next=new OrdinaryPathState(packet,snapshot.Body.Locatable.Position,snapshot.Body.Locatable.Direction,speed,path);
+            path=next;StopTarget=null;StopCorrectionActive=false;
+            relocation=(snapshot.Body.Locatable.Position,snapshot.Body.Locatable.Direction);
+            RememberPathHeading(snapshot.Body.Locatable.Direction);
+        }
+        else {if(path is null)throw new InvalidDataException("ordinary_sync_without_path");path.Sync(packet.Position,packet.Count,snapshot.Body.Locatable.Position,speed);}
+    }
+    private void RememberPathHeading(Vector3f direction)
+    {if(direction.X!=0||direction.Z!=0)PathHeadingDegrees=MathF.Atan2(direction.X,direction.Z)*(180f/MathF.PI);}
+    internal void AdvancePath(float seconds)
+    {
+        if(!Alive||path is null)return;var current=Snapshot();if(current.Body.Unit.IsDead)return;
+        var transform=path.Advance(seconds,current.Body.Locatable.Position,current.Body.Locatable.Direction,
+            BitConverter.Int32BitsToSingle(current.Body.Values32[9]),BitConverter.Int32BitsToSingle(current.Body.Values32[10]));
+        relocation=transform;RememberPathHeading(transform.Direction);
+    }
     internal void ApplyMoveSpeed32(int? raw)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
@@ -156,6 +191,7 @@ public sealed class New_OrdinaryObject
     internal void ApplyRelocate(Vector3f position, Vector3f direction)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        path=null;PathHeadingDegrees=null; // NEW explicit64 supersedes active path.
         relocation = (position, direction);
         // NEW presentation replacement rule: explicit64 supersedes pending217.
         StopTarget = null; StopCorrectionActive = false;
@@ -179,6 +215,7 @@ public sealed class New_OrdinaryObject
         }
         if (speed * .3f < distance) speed = distance / .3f;
         relocation = (position, nextDirection);
+        path=null;PathHeadingDegrees=null; // original217 stops path before smooth stop.
         StopTarget = target; stopSpeed = speed; StopCorrectionActive = true;
     }
     private static float Distance(Vector3f a, Vector3f b)
@@ -202,6 +239,7 @@ public sealed class New_OrdinaryObject
     public CreateObjectMessage Snapshot()
     {
         var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
+        if(allowPath) result.Body.Unit.Move=path?.SnapshotMove() ?? new UnitMove();
         if (moveSpeedOverlay.HasValue) result.Body.Values32[9] = moveSpeedOverlay.Value;
         if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
         if (maximumOverlay.HasValue) result.Body.Values64[4] = maximumOverlay.Value;
@@ -214,5 +252,141 @@ public sealed class New_OrdinaryObject
         // Canonical ordinary admission already requires stationary movement.
         // Death never changes HP, position, owner or creation identity.
         return result;
+    }
+}
+
+
+// Source PathMove/SmoothMove arithmetic with explicit finite horizontal limits.
+internal sealed record OrdinaryPathPacket(ObjGuid Guid, Vector3f Position, Vector3f Direction,
+    Vector3f Face, Vector3f Target, float KeepDistance, uint Count, Vector3f[] Points)
+{
+    internal static OrdinaryPathPacket Decode(Packet packet)
+    {
+        var r = new PacketReader(packet.Payload); var guid=r.Guid(); var pos=r.Vec3(); var dir=r.Vec3();
+        CheckVector(pos); CheckVector(dir);
+        Vector3f face=default,target=default;float keep=0;uint count;Vector3f[] points=[];
+        if(packet.Opcode==215)
+        {
+            face=r.Vec3();target=r.Vec3();keep=r.F32();count=r.U32();uint n=r.U32();
+            if(n is 0 or >256 || (ulong)count+n>uint.MaxValue || !float.IsFinite(keep) || keep<0 || keep>100000)
+                throw new InvalidDataException("ordinary_path_shape");
+            if(!float.IsFinite(face.X)||!float.IsFinite(face.Y)||!float.IsFinite(face.Z)||Math.Abs(face.X)>100000||Math.Abs(face.Z)>100000||face.Y<2147483648f&&face.Y!=0)
+                throw new InvalidDataException("ordinary_path_face");
+            CheckVector(target);points=new Vector3f[n];for(int i=0;i<points.Length;i++){points[i]=r.Vec3();CheckVector(points[i]);}
+        }
+        else if(packet.Opcode==216)count=r.U32();else throw new InvalidDataException("ordinary_path_opcode");
+        r.EnsureEnd();return new(guid,pos,dir,face,target,keep,count,points);
+    }
+    private static void CheckVector(Vector3f p)
+    {if(!float.IsFinite(p.X)||!float.IsFinite(p.Y)||!float.IsFinite(p.Z)||p.Y!=0||Math.Abs(p.X)>100000||Math.Abs(p.Z)>100000)throw new InvalidDataException("ordinary_path_vector");}
+}
+
+internal sealed class OrdinaryPathState
+{
+    private readonly System.Numerics.Vector3[] points;
+    private readonly System.Numerics.Vector3 face,target;
+    private readonly uint start;
+    private readonly float keep;
+    private uint count;
+    private float adjustTime,scale;
+    private bool adjusting,turning;
+    private System.Numerics.Vector3 turnTarget;
+    internal bool Moving {get;private set;}=true;
+    internal bool Running => Moving || turning;
+    internal uint Count=>count;
+    private static System.Numerics.Vector3 V(Vector3f p)=>new(p.X,p.Y,p.Z);
+    internal static Vector3f F(System.Numerics.Vector3 p)=>new(p.X,p.Y,p.Z);
+    private static System.Numerics.Vector3 Norm(System.Numerics.Vector3 p)=>p.LengthSquared()<1e-10f?default:System.Numerics.Vector3.Normalize(p);
+    internal OrdinaryPathState(OrdinaryPathPacket p,Vector3f position,Vector3f direction,float speed,OrdinaryPathState? previous)
+    {
+        points=p.Points.Select(V).ToArray();face=V(p.Face);target=V(p.Target);keep=p.KeepDistance;start=count=p.Count;
+        if(previous is not null){turning=previous.turning;turnTarget=previous.turnTarget;}
+        Sync(p.Position,p.Count,position,speed);
+        if(face.Y<2147483648f)StartTurn(face-V(position),V(direction));
+    }
+    private OrdinaryPathState(UnitMove move)
+    {
+        points=move.Points.Select(V).ToArray();face=V(move.FacePosition);target=V(move.TargetPosition);keep=move.KeepDistance;
+        start=count=move.MovePathIndex;Moving=move.IsMoving;turning=move.IsTurning;turnTarget=V(move.TargetDirection);
+    }
+    internal static OrdinaryPathState? From82(CreateObjectMessage snapshot)
+    {
+        var move=snapshot.Body.Unit.Move;
+        float speed=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[9]),turn=BitConverter.Int32BitsToSingle(snapshot.Body.Values32[10]);
+        if(!float.IsFinite(speed)||speed<0||!float.IsFinite(turn)||turn<0)throw new InvalidDataException("ordinary_path82_speed");
+        if(move.IsMoving)
+        {
+            var w=new PacketWriter();w.Guid(snapshot.Guid);w.Vec3(snapshot.Body.Locatable.Position);w.Vec3(snapshot.Body.Locatable.Direction);
+            w.Vec3(move.FacePosition);w.Vec3(move.TargetPosition);w.F32(move.KeepDistance);w.U32(move.MovePathIndex);w.U32((uint)move.Points.Count);
+            foreach(var point in move.Points)w.Vec3(point);
+            _=OrdinaryPathPacket.Decode(new(215,w.ToArray()));
+        }
+        var d=move.TargetDirection;
+        if(move.IsTurning&&(!float.IsFinite(d.X)||!float.IsFinite(d.Y)||!float.IsFinite(d.Z)||d.Y!=0||Math.Abs(d.X)>100000||Math.Abs(d.Z)>100000))throw new InvalidDataException("ordinary_path82_turn");
+        return move.IsMoving||move.IsTurning?new OrdinaryPathState(move):null;
+    }
+    internal UnitMove SnapshotMove()
+    {
+        int offset=Moving?checked((int)(count-start)):points.Length;
+        return new UnitMove {IsMoving=Moving,IsTurning=turning,
+            FacePosition=Moving?F(face):default,TargetPosition=Moving?F(target):default,KeepDistance=Moving?keep:0,
+            MovePathIndex=Moving?count:0,Points=Moving?points.Skip(offset).Select(F).ToList():[],TargetDirection=turning?F(turnTarget):default};
+    }
+    internal void Sync(Vector3f net,uint incoming,Vector3f self,float speed)
+    {
+        if(incoming<start||(ulong)incoming-start>=(ulong)points.Length||!float.IsFinite(speed)||speed<=0)
+            throw new InvalidDataException("ordinary_path_sync_domain");
+        uint next=incoming;var pos=V(self);var point=points[(int)(next-start)];var netDelta=point-V(net);float netDist=netDelta.Length();
+        float selfDist=(point-pos).Length();bool last=(ulong)next+1>=(ulong)start+(ulong)points.Length;
+        if(!last && !(netDist>.1f && (selfDist<.1f?1:System.Numerics.Vector3.Dot(netDelta/netDist,(point-pos)/selfDist))>.9f))
+        {
+            var after=points[(int)(next-start+1)];var segment=after-point;float length=segment.Length();
+            float dot=length<.1f?-1:System.Numerics.Vector3.Dot(segment/length,Norm(pos-point));
+            if(dot>-.1f){selfDist=(after-pos).Length();netDist=length+netDist;next++;}
+        }
+        float time=last?Math.Clamp(netDist/speed,.3f,1f):1f;
+        float factor=Math.Clamp(1+(selfDist-netDist)/(time*speed),.5f,1.5f);
+        if(!float.IsFinite(factor))throw new InvalidDataException("ordinary_path_sync_numeric");
+        count=next;adjustTime=time;scale=factor;adjusting=true;
+    }
+    private void StartTurn(System.Numerics.Vector3 delta,System.Numerics.Vector3 direction)
+    {
+        delta.Y=0;if(delta.LengthSquared()<1e-6f){turning=false;return;}
+        if(System.Numerics.Vector3.Cross(delta,turning?turnTarget:direction).LengthSquared()==0)return;
+        turnTarget=Norm(delta);turning=true;
+    }
+    private float Turn(float seconds,float turnSpeed,ref System.Numerics.Vector3 direction)
+    {
+        if(!turning)return seconds;
+        if((direction.X==0&&direction.Z==0)||(turnTarget.X==0&&turnTarget.Z==0)){direction=turnTarget;turning=false;return seconds;}
+        if(turnSpeed<=0)return 0; // zero original turn speed must not snap.
+        float angle=(MathF.Atan2(turnTarget.X,turnTarget.Z)-MathF.Atan2(direction.X,direction.Z))%(2*MathF.PI);
+        if(angle>MathF.PI)angle-=2*MathF.PI;else if(angle< -MathF.PI)angle+=2*MathF.PI;
+        float rate=MathF.PI/180*turnSpeed,time=Math.Abs(angle)/rate;
+        if(time<=seconds){direction=turnTarget;turning=false;return seconds-time;}
+        float a=seconds*rate*(angle<0?-1:1),sin=MathF.Sin(a),cos=MathF.Cos(a);
+        direction=Norm(new(cos*direction.X+sin*direction.Z,0,-sin*direction.X+cos*direction.Z));return 0;
+    }
+    internal (Vector3f Position,Vector3f Direction) Advance(float seconds,Vector3f current,Vector3f heading,float speed,float turnSpeed)
+    {
+        if(!float.IsFinite(speed)||speed<0||!float.IsFinite(turnSpeed)||turnSpeed<0)throw new InvalidDataException("ordinary_path_speed");
+        var pos=V(current);var dir=V(heading);
+        if(adjusting){if(adjustTime>seconds){adjustTime-=seconds;seconds*=scale;}else{seconds+=adjustTime*scale-adjustTime;adjusting=false;}}
+        seconds=Turn(seconds,turnSpeed,ref dir);
+        if(!Moving||turning||speed<=.01f)return(F(pos),F(dir));
+        bool facing=face.Y<2147483648f;
+        while(seconds>0&&(ulong)count<(ulong)start+(ulong)points.Length)
+        {
+            var next=points[(int)(count-start)];var delta=next-pos;float distance=delta.Length();
+            if(delta.LengthSquared()<1e-6f){pos=next;count++;seconds-=distance/speed;continue;}
+            if(!facing){StartTurn(delta,dir);seconds=Turn(seconds,turnSpeed,ref dir);if(seconds<=0)break;}
+            bool final=keep>0&&(ulong)start+(ulong)points.Length==(ulong)count+1;
+            float remaining=final?(target-pos).Length():0;float amount=speed*seconds;var normal=Norm(delta);
+            if(amount<distance&&(!final||amount<remaining-keep)){pos+=normal*amount;seconds=0;}
+            else {if(final){if(remaining>keep){float move=Math.Min(remaining-keep,Math.Min(distance,amount));pos+=normal*move;seconds-=move/speed;}}else{pos=next;seconds-=distance/speed;}count++;}
+        }
+        if(facing)dir=Norm(face-pos);
+        if((ulong)count>=(ulong)start+(ulong)points.Length)Moving=false;
+        return(F(pos),F(dir));
     }
 }

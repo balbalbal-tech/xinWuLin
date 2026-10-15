@@ -46,6 +46,7 @@ public sealed partial class FiniteWalkAuthority
  private ulong? metricRouteToken;
  private AcceptedCoreFrame? metricFrame;
  private readonly List<NewMobileMetricEvent> metricEvents=new();
+ private Action<NewMobileMetricSnapshot>? metricEstablishedCallback;
  internal void BindMetric(MetricNavigation navigation,MetricLifetime lifetime,MetricPoint point,MetricFacing facing,uint speedEpoch,bool repeated=false)
  {
   lock(state.Gate)
@@ -152,11 +153,12 @@ public sealed partial class FiniteWalkAuthority
   return new(metric!,new(A(2),A(1),A(0xf),A(0xe),A(0x11),A(0x10),unchecked((int)heldRoot!.ReadKnownDword(0x18d4)),
    (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,metricNavigation!.Map.WorldPolicy);
  }
- public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)
+ public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations,Action<NewMobileMetricSnapshot>? onEstablished=null)
  {
   lock(state.Gate)
   {
    RefuseReentry();if(metric is null)throw new InvalidOperationException("Metric binding required.");
+   metricEstablishedCallback=onEstablished;
    try
    {
     var heartbeat=ContinueHeartbeatCore(frame,observations);
@@ -164,7 +166,7 @@ public sealed partial class FiniteWalkAuthority
       (metric.Moving!=(state.Data.Action140.Value==1)))throw new InvalidOperationException("Metric route/source action pair disagree.");
     return new(heartbeat,CaptureMetricCore(),Array.AsReadOnly(metricEvents.ToArray()));
    }
-   finally{metricFrame=null;}
+   finally{metricFrame=null;metricEstablishedCallback=null;}
   }
  }
  private sealed class MetricSpatialAdapter(FiniteWalkAuthority authority):INewSelectedSpatialAdapter
@@ -218,6 +220,7 @@ public sealed partial class FiniteWalkAuthority
   public void CaptureEstablishedEvent(WalkState s,object visit,Action<string> mark)
   {
    Check(s,visit);var m=authority.metric!;authority.metricEvents.Add(new("established",++authority.metricEventIdentity,m.Position,m.Facing));mark("NEW.metric.establishment-event-before-callback");
+   authority.metricEstablishedCallback?.Invoke(authority.CaptureMetricCore());
   }
   public ActionStatus ApplySelectedWalk(AcceptedCoreFrame frame,WalkState s,object visit,Action<string> mark)
   {

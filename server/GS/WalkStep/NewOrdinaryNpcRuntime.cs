@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Jianxia2.MobileMetric;
 using Jianxia2.Server.GS.Actors;
 using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Server.GS.WalkDispatch;
@@ -23,16 +24,19 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
     private readonly FiniteWalkAuthority authority;
     private readonly object fifo;
     private readonly ulong address;
-    private bool disposed,blocked;
+    private bool disposed,blocked,walkQueued;
+    private readonly bool walkDemo;
+    private MetricPoint walkTarget;
     private long lastFrame,completed;
     private FiniteHeartbeatResult? lastResult;
     private static long serial;
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
-    public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null)
+    public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null,MetricNavigation? walkNavigation=null,MetricPoint? walkOrigin=null)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
-        this.regionOwner=regionOwner;
+        this.regionOwner=regionOwner;walkDemo=walkNavigation is not null;
+        if(walkDemo!=(walkOrigin is not null))throw new ArgumentException("Both actual navigation and metric origin are required.");
         long id=Interlocked.Increment(ref serial);
         address=checked((ulong)id*0x10000UL); // NEW logical address for actual self-relative headers.
         int originX=nativeX/512*512,originY=nativeY/1024*1024,cx=(nativeX-originX)/32,cy=(nativeY-originY)/32;
@@ -46,6 +50,9 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             // This actual owned overlay models only this stationary member. Unknown
             // terrain never becomes passable; no navigation or native occupancy claim.
             var occupancy=Enumerable.Repeat<byte?>(0,512).ToArray();occupancy[cy*16+cx]=1;
+            // Actual construction-stage private membership, as in the Hero binding.
+            // BindMetric then makes native space unknown and owns metricMembers;
+            // this historical seed is never used as current metric occupancy.
             var empty=Enumerable.Repeat<byte?>(0,512).ToArray();
             string identity=$"{Policy}/{sourceId}/{id}";
             var world=new WalkWorldSnapshot(identity+"/region",0,100,0,1,originX,originY,new uint?[512],new int?[512],occupancy,empty,empty,Policy+": actual managed stationary overlay, unknown terrain/trigger plane");
@@ -54,7 +61,16 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
                 ContextOwnerRootIdentity=K(ReferenceEquals(root.CurrentOwnerAt118,root)?identity:throw new InvalidOperationException()),
                 OwnsCurrentOccupancy=K(occupancy[cy*16+cx]==1),TriggerCache110C=K(I(0x110c))};
             claimed=FiniteWalkAuthority.BindHeldRoot(root,ReadInitial(originX,originY),new WalkWorldSeed(world),seed);
-            authority=claimed;authority.NewBindOrdinaryDeathDomain(root,slots,playerRegistry);
+            authority=claimed;
+            if(walkDemo)
+            {
+                var point=walkOrigin!.Value;walkTarget=new(point.X-1,point.Z);
+                if(!walkNavigation!.TryPlan(point,walkTarget,out var route,out _) || route!.Waypoints.Count!=1 || route.Waypoints[0]!=walkTarget)
+                    throw new InvalidOperationException("ordinary_walk_demo_requires_direct_valid_navigation");
+                authority.NewInitializeOrdinaryMetricSpeed(root);
+                authority.BindMetric(walkNavigation,new(sourceId,checked((ulong)id),1),point,new(-1,0),1);
+            }
+            else authority.NewBindOrdinaryDeathDomain(root,slots,playerRegistry);
         }
         catch {slots[1]=null;if(claimed is not null)claimed.DisposeHeldRoot();else root.Dispose();throw;}
     }
@@ -64,11 +80,18 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
     {
         lock(gate)
         {
-            RequireLive();var s=authority.Snapshot().Root;var l=s.Location.Value;
+            RequireLive();var s=authority.Snapshot().Root;
             int hp=s.Attributes[2],max=s.Attributes[1];
+            int x,y;byte direction;
+            if(walkDemo)
+            {
+                var m=authority.CaptureMetricOwned().State;
+                if(!MetricProjection.TryBusinessMirror(m.Position,out var mirror))throw new InvalidOperationException("ordinary_metric_projection");
+                x=mirror.ScriptX;y=mirror.ScriptY;direction=checked((byte)(((int)Math.Round(Math.Atan2(m.Facing.Z,m.Facing.X)*32/Math.PI,MidpointRounding.AwayFromZero)%64+64)%64)); // Existing NEW metric output-only direction mirror.
+            }
+            else {var l=s.Location.Value;x=l.BaseX+(l.OffsetX>>10);y=l.BaseY+(l.OffsetY>>10);direction=(byte)l.Direction;}
             return new(s.Flags138.Value,s.Attributes[0xc1],I(0x1358),I(0x135c),I(0x133c),
-                new(l.BaseX+(l.OffsetX>>10),l.BaseY+(l.OffsetY>>10),(byte)l.Direction,s.Action140.Value,
-                    checked((byte)(max>10000?hp/(max/100):hp*100/max))));
+                new(x,y,direction,s.Action140.Value,checked((byte)(max>10000?hp/(max/100):hp*100/max))));
         }
     }
     // Explicit controlled runtime transaction, not a recovered damage/heal/revive writer.
@@ -76,11 +99,12 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
     {
         lock(gate)
         {
-            RequireLive();authority.NewSetStationaryOrdinaryHealth(root,hp,maxHp,controlledLastHitDirection);
+            RequireLive();if(walkDemo)throw new InvalidOperationException("ordinary_walk_demo_health_fixed");
+            authority.NewSetStationaryOrdinaryHealth(root,hp,maxHp,controlledLastHitDirection);
             if(hp>0 && blocked && lastResult?.BoundaryPc==0x5aa992)blocked=false;
         }
     }
-    public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame,Action<OrdinaryNpcDeathEvent>? onDeath=null)
+    public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame,Action<OrdinaryNpcDeathEvent>? onDeath=null,Action<NewMobileMetricSnapshot>? onWalk=null)
     {
         ArgumentNullException.ThrowIfNull(frame);
         lock(gate)
@@ -89,8 +113,10 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             if(blocked)return lastResult;
             if(frame.Context.Frame<=lastFrame)throw new InvalidOperationException("Ordinary NPC accepted-frame replay.");
             var before=authority.Snapshot();lastFrame=frame.Context.Frame;
-            lastResult=authority.ContinueHeldFiniteHeartbeatAndApply(frame,new(){RootLifetime=root,ExpectedRevision=before.RootRevision,
-                Provenance=Policy+"/actual-root-readback",RootAddress=K(address),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR)},e=>
+            var observations=new FiniteHeartbeatObservations{RootLifetime=root,ExpectedRevision=before.RootRevision,
+                Provenance=Policy+"/actual-root-readback",RootAddress=K(address),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR)};
+            if(walkDemo)lastResult=authority.ContinueHeldMobileMetricHeartbeatAndApply(frame,observations,onWalk).Heartbeat;
+            else lastResult=authority.ContinueHeldFiniteHeartbeatAndApply(frame,observations,e=>
                 {
                     if(!ReferenceEquals(e.RootLifetime,root)||e.SourceId!=root.CurrentIdentityAt08)
                         throw new InvalidOperationException("ordinary_death_root_identity");
@@ -101,13 +127,25 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             return lastResult;
         }
     }
+    public NewMobileMetricSnapshot? CaptureMotion()
+    {lock(gate){RequireLive();return walkDemo?authority.CaptureMetricOwned():null;}}
+    public bool QueueWalkDemoOnce()
+    {
+        lock(gate)
+        {
+            RequireLive();if(!walkDemo||walkQueued||blocked)return false;
+            var result=authority.QueueMetric(1,walkTarget,false);
+            if(!result.Accepted)throw new InvalidOperationException("ordinary_walk_demo_queue:"+result.Code);
+            walkQueued=true;return true;
+        }
+    }
     public OrdinaryNpcInspection Inspect()
     {
         lock(gate)
         {
             RequireLive();var s=authority.Snapshot().Root;var death=authority.NewInspectOrdinaryDeath();
             return new(root,fifo,regionOwner,true,ReferenceEquals(slots[1],root),authority.NewOwnsMobileFifo(root,fifo),
-                root.NewMobileAttributeOwnerIsSelf,s.Kind15C.Value,s.Flags138.Value,s.QueueCount,s.Counter18B0.Value,s.Idle18C4.Value,lastFrame,completed,lastResult,death.Action,death.Duration,death.Occupancy,death.Notifications,death.Dead);
+                root.NewMobileAttributeOwnerIsSelf,s.Kind15C.Value,s.Flags138.Value,s.QueueCount,s.Counter18B0.Value,s.Idle18C4.Value,lastFrame,completed,lastResult,death.Action,death.Duration,!walkDemo&&death.Occupancy,death.Notifications,death.Dead);
         }
     }
     public void Dispose()
@@ -139,6 +177,19 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
 
 public sealed partial class FiniteWalkAuthority
 {
+    // Explicit NEW movement capability initialization on the actual held attributes.
+    // A99=1 only satisfies native establishment; metric movement never interprets it as speed.
+    internal void NewInitializeOrdinaryMetricSpeed(Recovered_NpcFreshConstruction expected)
+    {
+        lock(state.Gate)
+        {
+            RefuseReentry();RequireLiveHeldBinding();
+            if(!ReferenceEquals(heldRoot,expected)||metric is not null||state.Data.Flags138!=Known<int>.Of(0)||state.Data.Kind15C!=Known<int>.Of(0)||state.Data.Action140!=Known<int>.Of(0)||state.Queue.Count!=0)
+                throw new InvalidOperationException("Unused ordinary root required for metric demo.");
+            state.Data=state.Data with {Attributes=new ReadOnlyDictionary<int,int>(new Dictionary<int,int>(state.Data.Attributes){[0x99]=1})};
+            revision=checked(revision+1);
+        }
+    }
     internal void NewSetStationaryOrdinaryHealth(Recovered_NpcFreshConstruction expected,int hp,int maxHp,sbyte? controlledLastHitDirection)
     {
         lock(state.Gate)
