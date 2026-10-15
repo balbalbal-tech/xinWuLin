@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Collections.ObjectModel;
 using Jianxia2.MobileWorldProtocol;
 using Jianxia2.MobileAttributeProtocol;
+using Jianxia2.Client.Networking.OrdinaryObjects;
 using Jianxia2.Shared;
 using MobilePacket = Jianxia2.MobileWorldProtocol.Packet;
 using LegacyPacket = Jianxia2.Shared.Packet;
@@ -28,6 +29,9 @@ public sealed class MobileBootstrapClient : IDisposable
     public bool EnableRepeatedPath { get; }
     public bool EnableNativeClock { get; }
     public bool EnableOwnerHpAdmission { get; }
+    public const string OrdinaryCreatureRuntimeMode = "new-mobile-ordinary-creature-v1";
+    public bool EnableOrdinaryCreature { get; }
+    public New_OrdinaryRenderScope? OrdinaryScope { get; private set; }
     public MobileAttributeState? HeroAttributes { get; private set; }
     public MobileNativeClock NativeClock { get; } = new();
     public MobileNativeClockPresentation ClockPresentation => NativeClock.Snapshot(_unixMilliseconds());
@@ -76,8 +80,8 @@ public sealed class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false)
-    { if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false)
+    { if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
 
     public async Task<bool> ConnectAsync(string host, int port)
     {
@@ -202,7 +206,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
                 _pending.Remove(auth.RequestId);
-                if (auth.RuntimeMode != (EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.RuntimeMode != (EnableOrdinaryCreature ? OrdinaryCreatureRuntimeMode : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
                     RetireScope(); _pending.Clear(); ClearControlReplies(); AuthenticationGeneration++;
@@ -281,6 +285,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
+                if (EnableOrdinaryCreature) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, 1, OrdinaryAdmissionPolicy.CanonicalCreatureV1);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
@@ -295,6 +300,19 @@ public sealed class MobileBootstrapClient : IDisposable
                 EnteredMap = enter; Phase = MobileBootstrapPhase.InMap; return;
             case 82:
                 if (Phase != MobileBootstrapPhase.InMap || EnteredMap is null) throw new InvalidDataException("mobile_create_before_enter");
+                // Route by the fixed GUID prefix; ordinary body validation stays in its one ingress.
+                var incomingGuid = new PacketReader(packet.Payload).Guid();
+                if (EnableOrdinaryCreature && incomingGuid != HeroGuid)
+                {
+                    if (incomingGuid != ObjGuid.Create(24849, 10) || !WorldOwnerCurrent ||
+                        !_objects.TryGetValue(HeroGuid, out var admittedHero) || admittedHero.Body is not HeroCreateBody ||
+                        OrdinaryScope is not { } ordinary || !ordinary.Registry.Active)
+                        throw new InvalidDataException("mobile_ordinary_owner_or_hero");
+                    bool existed = ordinary.Registry.FindController(incomingGuid) is not null;
+                    ordinary.Receive(packet);
+                    if (!existed) CreateCount++;
+                    return;
+                }
                 var obj = MobileWorldCodec.DecodeCreateObject(packet, HeroGuid);
                 if (obj.Body is PlayerCreateBody && obj.Guid != HeroGuid) throw new InvalidDataException("mobile_dynamic_player_membership_unsupported");
                 if (_objects.ContainsKey(obj.Guid)) throw new InvalidDataException("mobile_duplicate_create");
@@ -366,6 +384,17 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_remove_outside_map");
                 var removed = MobileWorldCodec.DecodeRemoveObject(packet);
+                if (EnableOrdinaryCreature && removed != HeroGuid && OrdinaryScope is { } removing &&
+                    Phase is MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)
+                {
+                    // 43 retains old entities; its following83 must still retire the same creation.
+                    if (removed == ObjGuid.Create(24849, 10))
+                    {
+                        bool existed = removing.Registry.FindController(removed) is not null;
+                        removing.Receive(packet); if (existed) RemoveCount++;
+                    }
+                    return;
+                }
                 if (_objects.Remove(removed))
                 {
                     RemoveCount++; _npcs.Remove(removed);
@@ -464,6 +493,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     private void RetireMapScope()
     {
+        OrdinaryScope?.Retire(); OrdinaryScope = null;
         HeroAttributes?.Retire(); HeroAttributes = null;
         RetireMovement(); TransitionMotion = null;
         ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();

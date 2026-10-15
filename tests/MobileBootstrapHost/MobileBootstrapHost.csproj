@@ -15,5 +15,5 @@
     <Compile Include="../../client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="ProductionClient/MobileRepeatedPathState.cs" />
   </ItemGroup>
 <ItemGroup><ProjectReference Include="../../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="../../client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
-</Project>
+<ItemGroup><Compile Include="../../client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="../../client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="../../client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup></Project>
 

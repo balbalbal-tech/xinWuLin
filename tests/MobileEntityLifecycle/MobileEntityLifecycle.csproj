@@ -16,4 +16,4 @@
     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="Production/MobileRepeatedPathState.cs" />
     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
   </ItemGroup>
-</Project>
+<ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup><ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup></Project>

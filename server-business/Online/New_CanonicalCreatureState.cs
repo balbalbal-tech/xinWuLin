@@ -1,0 +1,168 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Server.GS.MobileRegionSampling;
+
+namespace Jianxia2.BusinessHost;
+
+// NEW runtime ownership and explicit initialization policy. This is not a raw
+// KNpc, original mobile server initializer, saved NPC, or combat implementation.
+internal sealed class New_CanonicalCreatureState
+{
+    internal const string Profile = "new-mobile-ordinary-creature-v1";
+    internal const string Policy = Profile + "/state-v1";
+    internal const string TemplateSha256 = "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5";
+    internal const string TemplateFile = "canonical-creature1116-v1.json";
+    internal sealed record Template(string Schema, string SourceSha256, string DisplaySha256,
+        uint SpawnId, uint PrototypeId, uint ModelId, string Name, float X, float Y, float Z,
+        float SourceHeadingDegrees, int SourceSpawnLevel, int SourceTemplateLevel,
+        int Race, int Camp, int Element, int LeftWeapon, int RightWeapon,
+        float TemplateWalkSpeed, float TemplateRunSpeed, float TemplateWalkTurn, float TemplateRunTurn);
+    internal sealed record OpaqueSix(int Object32, int Unit32, long Object64, long Locatable64, long Unit64, long Creature64);
+    internal sealed record Flags(int Locatable, int UiName, int Aura, int NavAdd, int NavIgnore,
+        int Pvp, int PkMode, int TeamSide, int BattleGroup, int CurrentSpellGroup, int SummonSpellId, int CreatureCapabilities);
+    internal sealed record Motion(int Mode, float MoveSpeed, float TurnSpeed, float ArmsModifier, float MagicModifier);
+    internal sealed record Resources(long Hp, long MaxHp, long Mp, long MaxMp, long Battle, long Shaqi,
+        long Juqi, long MaxJuqi, long Ap, long MaxAp, long CooldownFlat, long CooldownPercent);
+    internal sealed record Potentials(double Strength, double Energy, double Vitality, double Dexterity, double Observe);
+    internal sealed record Ownership(ulong MasterTeam, ulong MasterGuild, ulong DuelTarget);
+    internal sealed record Snapshot(object CreationIdentity, object RegionOwner, ObjGuid Guid, InstGuid Instance,
+        long Revision, bool Live, long CreatedTimestamp, Template Configuration, OpaqueSix Opaque,
+        Flags InstanceFlags, Motion Movement, Resources ResourceState, Potentials PotentialState,
+        Ownership Relationships, Vector3f Direction, bool IsDead, bool IsInCombat);
+
+    private readonly object creation = new();
+    private readonly object regionOwner;
+    private readonly TimeProvider time;
+    private readonly Template configuration;
+    private readonly InstGuid instance;
+    private readonly long created;
+    private TimeSpan lastBuiltElapsed = TimeSpan.Zero;
+    private readonly int nativeX, nativeY;
+    private readonly byte nativeDirection;
+    // Each named value exists on the instance before any serialization. None is
+    // recovered from zero-filled output arrays or inferred from constructor CLR defaults.
+    private readonly OpaqueSix opaque = new(Object32: 0, Unit32: 0, Object64: 0, Locatable64: 0, Unit64: 0, Creature64: 0);
+    private readonly Flags flags = new(Locatable: 0, UiName: 0, Aura: 0, NavAdd: 0, NavIgnore: 0,
+        Pvp: 0, PkMode: 0, TeamSide: -1, BattleGroup: 0, CurrentSpellGroup: 0, SummonSpellId: 0, CreatureCapabilities: 0);
+    private readonly Motion movement = new(Mode: 0, MoveSpeed: 0, TurnSpeed: 0, ArmsModifier: 0, MagicModifier: 0);
+    private readonly Potentials potentials = new(Strength: 0, Energy: 0, Vitality: 0, Dexterity: 0, Observe: 0);
+    private readonly Ownership relationships = new(MasterTeam: 0, MasterGuild: 0, DuelTarget: 0);
+    private Resources resources = new(Hp: 100, MaxHp: 100, Mp: 0, MaxMp: 0, Battle: 0, Shaqi: 0,
+        Juqi: 0, MaxJuqi: 0, Ap: 0, MaxAp: 0, CooldownFlat: 0, CooldownPercent: 0);
+    private long revision = 1;
+    private bool live = true;
+    internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
+    internal bool Live => live;
+
+    internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection)
+    {
+        ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
+        ValidateTemplate(template);
+        if (instance != InstGuid.Create(1, 25, 1) || nativeDirection > 63)
+            throw new InvalidDataException("ordinary_creature_region_contract");
+        configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
+        this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
+        created = time.GetTimestamp();
+    }
+
+    internal static Template ReadTemplate(string path)
+    {
+        var bytes = Jianxia2.BusinessScripts.BoundedFile.Read(path, 8192);
+        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != TemplateSha256)
+            throw new InvalidDataException("ordinary_creature_template_identity");
+        var value = JsonSerializer.Deserialize<Template>(bytes, new JsonSerializerOptions(JsonSerializerDefaults.Web)
+        { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, PropertyNameCaseInsensitive = false,
+          NumberHandling = JsonNumberHandling.Strict, MaxDepth = 4 })
+            ?? throw new InvalidDataException("ordinary_creature_template_missing");
+        ValidateTemplate(value); return value;
+    }
+    private static void ValidateTemplate(Template v)
+    {
+        if (v.Schema != "new-canonical-creature-template-v1" || v.SpawnId != 24849 || v.PrototypeId != 1116 || v.ModelId != 4075 ||
+            v.SourceSha256 != "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686" ||
+            v.DisplaySha256 != "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e" || v.Name != "野叟（游戏指引）" ||
+            v.X != 74.41600036621094f || v.Y != 0 || v.Z != 79.4822998046875f || v.SourceHeadingDegrees != 270 ||
+            v.SourceSpawnLevel != 0 || v.SourceTemplateLevel != 80 || v.Race != 1 || v.Camp != 0 || v.Element != 0 ||
+            v.LeftWeapon != 0 || v.RightWeapon != 3035 || v.TemplateWalkSpeed != 0 || v.TemplateRunSpeed != 0 ||
+            v.TemplateWalkTurn != 0 || v.TemplateRunTurn != 0)
+            throw new InvalidDataException("ordinary_creature_template_contract");
+    }
+    internal Snapshot Capture() => new(creation, regionOwner, Guid, instance, revision, live, created,
+        configuration, opaque, flags, movement, resources, potentials, relationships,
+        new(-1, 0, 0), resources.Hp == 0, false);
+
+    // Caller is the real Host gate. Compare every precondition before replacing
+    // one immutable resource record, so invalid/stale updates have no write prefix.
+    internal void SetHealth(object expectedCreation, long expectedRevision, long hp, long maxHp)
+    {
+        if (!live || !ReferenceEquals(expectedCreation, creation) || expectedRevision != revision)
+            throw new InvalidOperationException("ordinary_creature_stale_transaction");
+        if (hp < 0 || maxHp < 1 || hp > maxHp || maxHp > 1_000_000)
+            throw new ArgumentOutOfRangeException(nameof(hp), "NEW bounded creature health contract");
+        long next = checked(revision + 1);
+        var changed = resources with { Hp = hp, MaxHp = maxHp };
+        resources = changed; revision = next;
+    }
+    internal void Retire()
+    {
+        if (!live) return;
+        long next = checked(revision + 1); live = false; revision = next;
+    }
+    internal SourceSubjectState ReadSamplingState() => new(0, live ? 0 : 2, 0, 0, 0,
+        new(nativeX, nativeY, nativeDirection, 0, checked((byte)(resources.Hp * 255 / resources.MaxHp))));
+
+    internal bool TryBuildCreate(object expectedRegion, InstGuid expectedInstance, out CreatureCreateBody? body, out string? refusal)
+    {
+        body = null; refusal = null;
+        if (!live || !ReferenceEquals(expectedRegion, regionOwner) || expectedInstance != instance)
+        { refusal = "ordinary_creature_not_current_region"; return false; }
+        // No age reset on rediscovery, TTL, wrap or saturation. A bounded-wire
+        // refusal belongs to this recipient; Host does not throw it through its timer.
+        TimeSpan elapsed = time.GetElapsedTime(created, time.GetTimestamp());
+        if (elapsed < lastBuiltElapsed)
+        { refusal = "ordinary_creature_clock_reversed"; return false; }
+        double milliseconds = elapsed.TotalMilliseconds;
+        if (!double.IsFinite(milliseconds) || milliseconds < 0 || milliseconds > uint.MaxValue)
+        { refusal = "ordinary_creature_age_outside_wire_domain"; return false; }
+        var s = Capture(); uint age = checked((uint)milliseconds);
+        var value = new CreatureCreateBody
+        {
+            Locatable = new() { InstanceGuidConsumedDiscarded = instance,
+                Position = new(configuration.X, configuration.Y, configuration.Z), Direction = s.Direction,
+                ModelId = configuration.ModelId, SpawnElapsedMilliseconds = age, LifeTimeMilliseconds = -1,
+                MasterGuid = default, MasterName = null, AttachGuid = default, AttachNode = null },
+            Unit = new() { CharPrototypeId = configuration.PrototypeId, IsDead = s.IsDead, IsInCombat = s.IsInCombat,
+                Move = new() { IsMoving = false, IsTurning = false, FacePosition = default, TargetPosition = default,
+                    KeepDistance = 0, MovePathIndex = 0, Points = [], TargetDirection = default },
+                Buffs = [], CooldownGroups = new() { Groups = [new(), new(), new()] } },
+            Creature = new() { SpawnId = configuration.SpawnId, NameOverride = configuration.Name }
+        };
+        uint written32 = 0, written64 = 0;
+        void I(int index, int raw) { uint bit = 1u << index; if ((written32 & bit) != 0) throw new InvalidOperationException("ordinary_duplicate32"); value.Values32[index] = raw; written32 |= bit; }
+        void L(int index, long raw) { uint bit = 1u << index; if ((written64 & bit) != 0) throw new InvalidOperationException("ordinary_duplicate64"); value.Values64[index] = raw; written64 |= bit; }
+        void F(int index, float number) => I(index, BitConverter.SingleToInt32Bits(number));
+        void D(int index, double number) => L(index, BitConverter.DoubleToInt64Bits(number));
+        I(0,s.Opaque.Object32); I(1,s.InstanceFlags.Locatable); I(2,s.InstanceFlags.UiName); I(3,s.Opaque.Unit32);
+        I(4,s.Configuration.SourceTemplateLevel); I(5,s.Configuration.Race); I(6,s.Configuration.Camp); I(7,s.Configuration.Element);
+        I(8,s.Movement.Mode); F(9,s.Movement.MoveSpeed); F(10,s.Movement.TurnSpeed); F(11,s.Movement.ArmsModifier); F(12,s.Movement.MagicModifier);
+        I(13,s.InstanceFlags.Aura); I(14,s.InstanceFlags.NavAdd); I(15,s.InstanceFlags.NavIgnore); I(16,s.InstanceFlags.Pvp);
+        I(17,s.InstanceFlags.PkMode); I(18,s.InstanceFlags.TeamSide); I(19,s.InstanceFlags.BattleGroup);
+        I(20,s.InstanceFlags.CurrentSpellGroup); I(21,s.InstanceFlags.SummonSpellId); I(22,s.InstanceFlags.CreatureCapabilities);
+        I(23,s.Configuration.LeftWeapon); I(24,s.Configuration.RightWeapon);
+        L(0,s.Opaque.Object64); L(1,s.Opaque.Locatable64); L(2,s.Opaque.Unit64); L(3,s.ResourceState.Hp); L(4,s.ResourceState.MaxHp);
+        L(5,s.ResourceState.Mp); L(6,s.ResourceState.MaxMp); L(7,s.ResourceState.Battle); L(8,s.ResourceState.Shaqi);
+        L(9,s.ResourceState.Juqi); L(10,s.ResourceState.MaxJuqi); L(11,s.ResourceState.Ap); L(12,s.ResourceState.MaxAp);
+        L(13,s.ResourceState.CooldownFlat); L(14,s.ResourceState.CooldownPercent);
+        D(15,s.PotentialState.Strength); D(16,s.PotentialState.Energy); D(17,s.PotentialState.Vitality); D(18,s.PotentialState.Dexterity); D(19,s.PotentialState.Observe);
+        L(20,s.Opaque.Creature64); L(21,checked((long)s.Relationships.MasterTeam)); L(22,checked((long)s.Relationships.MasterGuild)); L(23,checked((long)s.Relationships.DuelTarget));
+        if (written32 != (1u << 25) - 1 || written64 != (1u << 24) - 1)
+            throw new InvalidOperationException("ordinary_creature_incomplete_properties");
+        // Successful body construction commits a time observation, not delivery.
+        // Keep this watermark even if the later Host enqueue fails or drops.
+        lastBuiltElapsed = elapsed;
+        body = value; return true;
+    }
+}

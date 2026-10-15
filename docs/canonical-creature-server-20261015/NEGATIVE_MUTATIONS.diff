@@ -1,0 +1,43 @@
+--- restored/server-business/Online/BusinessServer.MobileBootstrap.cs
++++ selection-recreates-state/server-business/Online/BusinessServer.MobileBootstrap.cs
+@@ -314,6 +314,7 @@
+         // their proper distinct mobile type domains. Instance UID1 is explicit
+         // fixed-map scope policy, not recovered original server allocation.
+         var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,25,_mobileOptions!.Projection.InstanceType),new(pos.X,pos.Y,pos.Z));
++        if(MobileOrdinaryCreatureEnabled)_mobileOrdinaryCreature=new(_mobileOrdinaryCreature!.Capture().Configuration,scope.Instance,_mobileOrdinaryRegionOwner!,_time,_mobileOptions!.Projection.NativeX,_mobileOptions!.Projection.NativeY,_mobileOptions!.Projection.NativeDirection64);
+         if(MobileRuntimeEnabled)
+         {
+             NewMobileRuntimeHandle runtime;
+--- restored/server-business/Online/BusinessServer.MobileBootstrap.cs
++++ known-observer-republishes/server-business/Online/BusinessServer.MobileBootstrap.cs
+@@ -414,7 +414,7 @@
+         if((MobileOrdinaryCreatureEnabled?_mobileOrdinaryCreature is not{Live:true}:_mobileStaticRetired)||
+             sample.SourceNpcId!=_mobileOptions!.Projection.CreatureSpawnId)return;
+         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
+-        if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||scope.CreatureKnown)return;
++        if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope)return;
+         if(MobileMetricEnabled)
+         {
+             var lease=scope.PlayerConnection;
+--- restored/server-business/Online/BusinessServer.MobileBootstrap.cs
++++ age-refusal-throws/server-business/Online/BusinessServer.MobileBootstrap.cs
+@@ -427,7 +427,7 @@
+         if(MobileOrdinaryCreatureEnabled)
+         {
+             if(!_mobileOrdinaryCreature!.TryBuildCreate(_mobileOrdinaryRegionOwner!,scope.Instance,out var current,out _))
+-            {peer.Close();return;} // finite wire-domain refusal, not a whole-server timer fault
++            {throw new InvalidOperationException("negative_age_refusal_escapes");} // intentional negative control
+             body=current!;
+         }
+         else body=BuildMobileCreature(scope);
+--- restored/server-business/Online/New_CanonicalCreatureState.cs
++++ age-watermark-lost/server-business/Online/New_CanonicalCreatureState.cs
+@@ -122,7 +122,7 @@
+         // No age reset on rediscovery, TTL, wrap or saturation. A bounded-wire
+         // refusal belongs to this recipient; Host does not throw it through its timer.
+         TimeSpan elapsed = time.GetElapsedTime(created, time.GetTimestamp());
+-        if (elapsed < lastBuiltElapsed)
++        if (elapsed < TimeSpan.Zero && lastBuiltElapsed >= TimeSpan.Zero)
+         { refusal = "ordinary_creature_clock_reversed"; return false; }
+         double milliseconds = elapsed.TotalMilliseconds;
+         if (!double.IsFinite(milliseconds) || milliseconds < 0 || milliseconds > uint.MaxValue)

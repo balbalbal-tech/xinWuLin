@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <UseSharedCompilation>false</UseSharedCompilation><BuildInParallel>false</BuildInParallel>
+    <SourceRoot Condition="'$(SourceRoot)' == ''">../..</SourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(SourceRoot)/shared/Jianxia2.Shared.csproj" />
+    <ProjectReference Include="$(SourceRoot)/shared/MobileWorldProtocol/MobileWorldProtocol.csproj" />
+    <Compile Include="$(SourceRoot)/client/Networking/GameConnection.cs" Link="Production/GameConnection.cs" />
+    <Compile Include="$(SourceRoot)/client/Networking/ConnectionKeepalive.cs" Link="Production/ConnectionKeepalive.cs" />
+    <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapClient.cs" Link="Production/MobileBootstrapClient.cs" />
+    <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileOnePathState.cs" Link="Production/MobileOnePathState.cs" />
+    <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="Production/MobileRepeatedPathState.cs" />
+    <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
+  </ItemGroup>
+<ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
+<ItemGroup><Compile Include="$(SourceRoot)/client/QA/MapTransitionFixture.cs" Link="MapTransitionFixture.cs" /></ItemGroup></Project>

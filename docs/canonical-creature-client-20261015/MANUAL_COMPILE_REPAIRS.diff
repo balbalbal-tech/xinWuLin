@@ -1,0 +1,57 @@
+--- before/tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj
++++ after/tests/MobileBootstrapGodotControl/MobileBootstrapGodotControl.csproj
+@@ -17,4 +17,4 @@
+     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
+   </ItemGroup>
+ <ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
+-</Project>
++<ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup></Project>
+--- before/tests/MobileBootstrapHost/MobileBootstrapHost.csproj
++++ after/tests/MobileBootstrapHost/MobileBootstrapHost.csproj
+@@ -15,5 +15,5 @@
+     <Compile Include="../../client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="ProductionClient/MobileRepeatedPathState.cs" />
+   </ItemGroup>
+ <ItemGroup><ProjectReference Include="../../shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="../../client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
+-</Project>
++<ItemGroup><Compile Include="../../client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="../../client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="../../client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup></Project>
+ 
+--- before/tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj
++++ after/tests/MobileBootstrapPresentation/MobileBootstrapPresentation.csproj
+@@ -17,4 +17,4 @@
+     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
+   </ItemGroup>
+ <ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
+-</Project>
++<ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup></Project>
+--- before/tests/MobileClockContract/MobileClockContract.csproj
++++ after/tests/MobileClockContract/MobileClockContract.csproj
+@@ -17,4 +17,4 @@
+     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
+   </ItemGroup>
+ <ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
+-</Project>
++<ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup></Project>
+--- before/tests/MobileEntityLifecycle/MobileEntityLifecycle.csproj
++++ after/tests/MobileEntityLifecycle/MobileEntityLifecycle.csproj
+@@ -16,4 +16,4 @@
+     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileRepeatedPathState.cs" Link="Production/MobileRepeatedPathState.cs" />
+     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
+   </ItemGroup>
+-</Project>
++<ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup><ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup></Project>
+--- before/tests/MobileMapSessionIsolation/MobileMapSessionIsolation.csproj
++++ after/tests/MobileMapSessionIsolation/MobileMapSessionIsolation.csproj
+@@ -17,4 +17,4 @@
+     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
+   </ItemGroup>
+ <ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
+-</Project>
++<ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup></Project>
+--- before/tests/MobileServerMapTransition/MobileServerMapTransition.csproj
++++ after/tests/MobileServerMapTransition/MobileServerMapTransition.csproj
+@@ -17,4 +17,4 @@
+     <Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs" Link="Production/MobileBootstrapPresentation.cs" />
+   </ItemGroup>
+ <ItemGroup><ProjectReference Include="$(SourceRoot)/shared/MobileAttributeProtocol/MobileAttributeProtocol.csproj" /><Compile Include="$(SourceRoot)/client/Networking/MobileBootstrap/MobileAttributeState.cs" Link="Production/MobileAttributeState.cs" /></ItemGroup>
+-<ItemGroup><Compile Include="$(SourceRoot)/client/QA/MapTransitionFixture.cs" Link="MapTransitionFixture.cs" /></ItemGroup></Project>
++<ItemGroup><Compile Include="$(SourceRoot)/client/QA/MapTransitionFixture.cs" Link="MapTransitionFixture.cs" /></ItemGroup><ItemGroup><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs" Link="Production/New_OrdinaryRenderProjection.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs" Link="Production/New_DecodedOrdinaryRegistry.cs" /><Compile Include="$(SourceRoot)/client/Networking/OrdinaryObjects/Recovered_OrdinaryObjectReceiver.cs" Link="Production/Recovered_OrdinaryObjectReceiver.cs" /></ItemGroup></Project>

@@ -16,6 +16,7 @@ public partial class BusinessMain
     private bool _mobileOnePathEnabled;
     private bool _mobileRepeatedEnabled;
     private bool _mobileOwnerHpFixtureEnabled;
+    private bool _mobileOrdinaryCreatureEnabled;
     private MobileRepeatedPathState? _mobileRepeatedNavigationOwner;
     private long _mobileMotionTime;
     private MobileOnePathState? _mobileNavigationOwner;
@@ -70,6 +71,11 @@ public partial class BusinessMain
             if (_mobileOwnerHpFixtureEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 ||
                 _mobileOnePathEnabled || _mobileRepeatedEnabled || args.Count(a => a == "--mobile-owner-hp-fixture-v1") != 1))
                 throw new InvalidDataException("mobile_owner_hp_profile_conflict");
+            _mobileOrdinaryCreatureEnabled = args.Contains("--mobile-ordinary-creature-v1", StringComparer.Ordinal);
+            if (_mobileOrdinaryCreatureEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 ||
+                _mobileOnePathEnabled || _mobileRepeatedEnabled || _mobileOwnerHpFixtureEnabled ||
+                args.Count(a => a == "--mobile-ordinary-creature-v1") != 1))
+                throw new InvalidDataException("mobile_ordinary_profile_conflict");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");
             var ports = args.Select((value, index) => (value, index)).Where(x => x.value == "--business-port").ToArray();
             if (ports.Length > 1 || ports.Length == 1 && (ports[0].index + 1 >= args.Length ||
@@ -119,7 +125,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled);
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled);
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();
@@ -273,8 +279,22 @@ public partial class BusinessMain
                 _ui.ShowMobileBootstrapWorld(map);
             }
             _adventure.ApplyMobileBootstrap(snapshot);
+            if (owner.EnableOrdinaryCreature && owner.OrdinaryScope is { } ordinary && _adventure.GeometryReady)
+            {
+                try
+                {
+                    if (_adventure.ReconcileOrdinaryObjects(ordinary) is not null)
+                        throw new InvalidDataException("mobile_ordinary_asset_failure");
+                }
+                catch (Exception error) when (error is InvalidOperationException or InvalidDataException)
+                {
+                    if (ReferenceEquals(owner, _mobile) && ReferenceEquals(owner.OrdinaryScope, ordinary))
+                    { owner.FailPresentation("mobile_ordinary_presentation_failure"); MobileConnectionLost("普通场景对象载入失败，请重新登录后重试"); }
+                    return;
+                }
+            }
             _adventure.ApplyMobileMotion(owner.TransitionMotion ?? (owner.RepeatedPath is { } rp ? new MobileMotionPresentation(rp.Motion.Position, rp.Motion.Direction, rp.Motion.Moving) : owner.OnePath?.Motion));
-            _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, _adventure.MobileNpcStatus, owner.ClockPresentation);
+            _ui.UpdateMobileBootstrapWorld(snapshot, _adventure.GeometryReady, _adventure.HeroReady, owner.EnableOrdinaryCreature ? _adventure.OrdinaryNpcStatus : _adventure.MobileNpcStatus, owner.ClockPresentation);
             if (owner.Phase != MobileBootstrapPhase.AwaitingLoad && !_adventure.HeroReady && System.Environment.TickCount64 - _mobileLoadStarted > MobileLoadTimeoutMilliseconds)
             { owner.FailPresentation("mobile_ui_loading_timeout"); MobileConnectionLost("静态场景载入超时，请重新登录后重试"); }
         }
@@ -378,6 +398,15 @@ public partial class BusinessMain
             owner.ScopeEpoch != binding.ScopeEpoch || owner.Presentation.Map is not { } map ||
             map.HeroGuid != binding.HeroGuid || map.InstanceGuid != binding.InstanceGuid ||
             _adventure.MobileBinding != binding || !_adventure.MobileReadyFor(binding)) return;
+        if (owner.EnableOrdinaryCreature)
+        {
+            if (owner.OrdinaryScope is not { } scope || !scope.Registry.Active) return;
+            long authentication = owner.AuthenticationGeneration;
+            _adventure.AttachOrdinaryObjects(scope, () => ReferenceEquals(_mobile, owner) &&
+                owner.Connection.Connected && owner.ConnectionGeneration == binding.ConnectionGeneration &&
+                owner.AuthenticationGeneration == authentication && owner.ScopeEpoch == binding.ScopeEpoch &&
+                ReferenceEquals(owner.OrdinaryScope, scope));
+        }
         owner.CompleteMapLoad(binding.ScopeEpoch); // Idempotent; empty45 on this exact owner only.
     }
     private void MobilePresentationChanged(string phase, string message)

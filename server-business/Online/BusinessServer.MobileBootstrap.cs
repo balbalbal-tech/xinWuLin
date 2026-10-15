@@ -28,7 +28,7 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
     }
     private static bool Finite(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z);
 }
-public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission }
+public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
     MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false);
 
@@ -44,7 +44,11 @@ public sealed partial class BusinessServer
     private long _mobileAcceptedFrames,_mobileRejectedPolls,_mobileSamples,_mobileNpcUpdates;
     private bool MobileIdleEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission;
     private bool MobileRepeatedEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission;
-    private bool MobileMetricEnabled => MobileRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission;
+    private bool MobileOrdinaryCreatureEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission;
+    private New_CanonicalCreatureState? _mobileOrdinaryCreature;
+    private object? _mobileOrdinaryRegionOwner;
+    private StableSourceSubject? _mobileOrdinarySubject;
+    private bool MobileMetricEnabled => MobileOrdinaryCreatureEnabled || MobileRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission;
     private bool MobileRuntimeEnabled => MobileIdleEnabled||MobileMetricEnabled;
     private MetricNavigation? _mobileMetricNavigation;
     private uint _mobileNextSpeedEpoch;
@@ -57,7 +61,7 @@ public sealed partial class BusinessServer
     private string? _mobileLastFailure;
     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
     internal int? MobileLastSampleCounter18D4 { get; private set; }
-    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
+    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
@@ -88,9 +92,9 @@ public sealed partial class BusinessServer
         mobile.Projection.Validate();
         if(mobile.EnableOwnerHpAdmission&&mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
             throw new InvalidDataException("owner_hp_fixture_requires_independent_static_profile");
-        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission))
+        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission))
             throw new InvalidDataException("mobile_bootstrap_unknown_audience");
-        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
+        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
         if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
@@ -115,6 +119,17 @@ public sealed partial class BusinessServer
         // between visits; no neighbor AOI, AI or alternate NPC update stage.
         var subject=new StableSourceSubject(projection.CreatureSpawnId,0,()=>new SourceSubjectState(
             0,_mobileStaticRetired?2:0,0,0,0,new(projection.NativeX,projection.NativeY,projection.NativeDirection64,0,255)));
+        if(MobileOrdinaryCreatureEnabled)
+        {
+            Console.WriteLine("NEW ordinary Creature v1: one static Hero, one runtime-owned Creature; movement/combat disabled; no original spawn-default claim.");
+            var template=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.TemplateFile));
+            _mobileOrdinaryRegionOwner=new object();
+            _mobileOrdinaryCreature=new(template,InstGuid.Create(1,25,projection.InstanceType),_mobileOrdinaryRegionOwner,_time,
+                projection.NativeX,projection.NativeY,projection.NativeDirection64);
+            // NEW same-region sampling view, not a recovered KNpc allocation or
+            // native occupancy entry. Its data comes from the one live instance.
+            subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);
+        }
         _mobileSampler=new(0,0,0,0,0,[subject]);
         _mobileClock=new(_time);
         // Empty legacy world set: each accepted core event visits only the bounded
@@ -205,7 +220,7 @@ public sealed partial class BusinessServer
             return true;
         }
         if(MobileControlInbound(packet.Opcode))return false; // Its one parser is existing strict JSON.
-        if(MobileMetricEnabled&&packet.Opcode is 47 or 49 or 57)return HandleMobileMetricInput(peer,packet);
+        if(MobileMetricEnabled&&!MobileOrdinaryCreatureEnabled&&packet.Opcode is 47 or 49 or 57)return HandleMobileMetricInput(peer,packet);
         if(packet.Opcode!=45){peer.Close();return true;} // No alternate parser or unsupported gameplay.
         try
         {
@@ -251,7 +266,7 @@ public sealed partial class BusinessServer
             selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
             SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildMobileHero(selected)),selected.Hero));
-            if(MobileMetricEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
+            if(MobileMetricEnabled&&!MobileOrdinaryCreatureEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
             // Creature discovery is exclusively an accepted source sample event.
         }
         catch(ProtocolException){peer.Close();}
@@ -396,7 +411,8 @@ public sealed partial class BusinessServer
     private void PublishMobileSample(ObjectSampleForRecipient sample)
     {
         _mobileSamples++;
-        if(_mobileStaticRetired||sample.SourceNpcId!=_mobileOptions!.Projection.CreatureSpawnId)return;
+        if((MobileOrdinaryCreatureEnabled?_mobileOrdinaryCreature is not{Live:true}:_mobileStaticRetired)||
+            sample.SourceNpcId!=_mobileOptions!.Projection.CreatureSpawnId)return;
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
         if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||scope.CreatureKnown)return;
         if(MobileMetricEnabled)
@@ -407,7 +423,15 @@ public sealed partial class BusinessServer
             if(!TryValidateMobilePlayerSender(lease,out var samplePeer)||!ReferenceEquals(samplePeer,peer))return;
         }
         else if(peer.Id!=sample.RecipientLink)return; // unchanged legacy link domain
-        SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(ObjGuid.Create(sample.SourceNpcId,10),BuildMobileCreature(scope)),scope.Hero));
+        CreatureCreateBody body;
+        if(MobileOrdinaryCreatureEnabled)
+        {
+            if(!_mobileOrdinaryCreature!.TryBuildCreate(_mobileOrdinaryRegionOwner!,scope.Instance,out var current,out _))
+            {peer.Close();return;} // finite wire-domain refusal, not a whole-server timer fault
+            body=current!;
+        }
+        else body=BuildMobileCreature(scope);
+        SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(ObjGuid.Create(sample.SourceNpcId,10),body),scope.Hero));
         scope.CreatureKnown=true;
     }
     private static void SendMobile(Peer peer,MobilePacket packet)
@@ -423,11 +447,41 @@ public sealed partial class BusinessServer
     {
         lock(_gate)
         {
-            if(_mobileOptions is null||_mobileStaticRetired)return;
+            if(_mobileOptions is null)return;
+            if(MobileOrdinaryCreatureEnabled)
+            {
+                if(_mobileOrdinaryCreature is not{Live:true} creature)return;
+                creature.Retire();
+                if(_mobileOrdinarySubject is{} subject)_mobileSampler!.TryRemoveSubject(subject);
+                foreach(var peer in _peers.Values)
+                    if(MobileAuthority(peer)&&peer.MobileWorld is{CreatureKnown:true,Ready:true,PlayerConnection:{} lease} current&&
+                        TryValidateMobilePlayerSender(lease,out var recipient)&&ReferenceEquals(recipient,peer))
+                    {SendMobile(peer,MobileWorldCodec.EncodeRemoveObject(creature.Guid));current.CreatureKnown=false;}
+                return;
+            }
+            if(_mobileStaticRetired)return;
             _mobileStaticRetired=true;
             foreach(var peer in _peers.Values)
                 if(MobileAuthority(peer)&&peer.MobileWorld is{CreatureKnown:true} scope)
                 {SendMobile(peer,MobileWorldCodec.EncodeRemoveObject(ObjGuid.Create(_mobileOptions.Projection.CreatureSpawnId,10)));scope.CreatureKnown=false;}
+        }
+    }
+    internal New_CanonicalCreatureState.Snapshot CaptureOrdinaryCreature()
+    {
+        lock(_gate)
+        {
+            ObjectDisposedException.ThrowIf(_disposed,this);
+            return (_mobileOrdinaryCreature??throw new InvalidOperationException("ordinary_creature_profile_required")).Capture();
+        }
+    }
+    internal void SetOrdinaryCreatureHealth(object creation,long expectedRevision,long hp,long maxHp)
+    {
+        lock(_gate)
+        {
+            ObjectDisposedException.ThrowIf(_disposed,this);
+            (_mobileOrdinaryCreature??throw new InvalidOperationException("ordinary_creature_profile_required")).SetHealth(creation,expectedRevision,hp,maxHp);
+            // No send or sample-loop call: the current known receiver remains
+            // known. A later legitimate discovery reads the updated same state.
         }
     }
     internal (long Accepted,long Rejected,long Samples,long NpcUpdates,int Cursor,int Receivers,bool LegacyTickerActive) MobileBootstrapDiagnostics
