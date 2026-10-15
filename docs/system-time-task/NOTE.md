@@ -1,0 +1,17 @@
+# KSystemTimeTask: loaded schedule owner
+
+Source: fixed GS ELF ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf. Static only. Lazy singleton getter d5f486 constructs d5f3b8: actual multimap, minute+30=-1/hour+34=-1, pending iterators+38/+40. Startup4b0c93 calls loader d5f528. WorldSet6e82ac calls d5f93a after raw24 and localtime, before EventCenter d6ec8a.
+
+Loader resets first (d5f892), then reads actual plaintext settings/systemtimetask.txt: rows2..height, HOUR/MIN default-1 truncated to bytes, SCRIPT buffer260, row truncated to signed16 for diagnostics, f5680b raw script hash, key hour*100+minute. Equal keys retain file insertion order. Empty rows are not silently dropped. Existing KTabFile and Recovered_KapkArchive.FilenameHash are reused; empty path is the original hash's no-body result12345678. Parsed rows are owned immutable entries, not UTF8-converted script identities.
+
+Fixed repository balbalbal-tech/gs ref5988037fa7f800370581c30c23d3b12a37655a9c resource Gitblob9910e3a06f32ffe789c3a569f66594d481355da6, 2699B, SHA256bd35e2bbced0d165f0ea7f992cadede3d8cdbda91a9ea887257a055de7658f8f. Connector transcoded UTF8 was strictly reencoded GBK and matched the original Gitblob; no replacement/guessed bytes. Resource is nonempty and includes multiple scripts at the same minute.
+
+Advance d5f93a first dispatches one already-pending item; if successful it returns1 immediately. Otherwise identical minute returns0 (even a different hour). Initial negative minute selects the previous minute/hour, then the function advances only one minute toward current HHMM, with exact2359→0000 exception. It captures that minute's equal range and dispatches at most one entry. Backward/unhandled ordering logs before resetting hour=-2/minute=-1. No clock catch-up loop was added.
+
+Dispatch d5fbb8 freshly reads frame, logs entry, then if scriptId!=0 calls mandatory7eda68(scriptId,"main",empty bytes,raw ECX=-1). Only normal completion increments pending iterator. Logging/execution failures leave already-committed minute and the pending entry in place. No automatic retry is added. The callback interface has no default no-op or logger-only executor; production must supply actual script execution or throw. Test callbacks are isolated call-recording doubles, not a Lua execution claim.
+
+NEW bounded domain: successful confirmed-plaintext load is required, localtime hour0..23/minute0..59, caller-synchronized stable schedule with reentrant load/advance rejected. File/parse failures throw and leave reset/partial load state unqualified instead of original logging/return0. Native allocation failure and callback mutation of the schedule are not emulated. Loading success does not claim the referenced scripts are loaded.
+
+Not connected to Host. Full prefix still needs exact Player iteration/native60 transport, global172c48/4c service, owned SyncSys lifecycle, actual AntiPlug and global missions. Subsequent d6ec8a mutates its static seconds/EventCenter+b8 then uses general D6D774 Fire; current restricted gdata zero-watch bridge cannot replace it. Therefore neither raw24 nor Player checker is enabled by this module.
+
+Validation: driver81526 naturally exited0. Debug build zero warnings/errors; 22 checks passed, including actual nonempty table and two equal-minute scripts in source row order, one-item pending drain, minute stepping, midnight, clock regression, execution exception retaining cursor, and failed-load qualification. Callback doubles do not execute the referenced game scripts.
