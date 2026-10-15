@@ -1,0 +1,65 @@
+{
+  "basis": "Earlier frozen canonical server30/client45 union, not a current-main checkout. The original75 and this later movement candidate remain unpublished; no Git action authorized by this seal.",
+  "priorServerManifest": {
+    "path": "canonical-creature-ordinary-candidate/PUBLISH_MANIFEST.json",
+    "bytes": 6556,
+    "sha256": "f5e3449eda9e571c8f8378fa07816adcd58fe191ee4f0cdef1d4730ae881bf06",
+    "gitBlobSha1": "d1450c70b0562de3b9d1774fc1e178b8aec4daa3"
+  },
+  "priorClientManifest": {
+    "path": "canonical-creature-client-candidate/PUBLISH_MANIFEST.json",
+    "bytes": 10233,
+    "sha256": "8e5d67e8c513e6027b6b0304e1ed63a47f02007181840678f8bb6b1114722ca7",
+    "gitBlobSha1": "1ac7a36fb81c0775d8232c362c7173e1051cce0d"
+  },
+  "clientMovementManifest": {
+    "path": "canonical-creature-repeated-client-candidate/PUBLISH_MANIFEST.json",
+    "bytes": 5570,
+    "sha256": "67cff4767aaec5aa05214758a95cdce2d2d6f0772659688c6aae9529ae82b662",
+    "gitBlobSha1": "cfdf672e75c312ef79639389bd4fd77a47e91a88"
+  },
+  "clientInputs": {
+    "manifestSha256": "01dfcf1f581f03839fb8f721456a4aee4872d7bb9aef030d651dbc17636e125a",
+    "files": [
+      {
+        "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+        "bytes": 38867,
+        "sha256": "b46d3b30ca8ac9d1410836b573a8b28b7d2ab6845c732012403f2b9cd36dfa9e",
+        "preimageSha256": "624eb6f815603e71dd2c3297bbe69a80569f6495bf32492b26300ee25505e88b"
+      },
+      {
+        "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+        "bytes": 29198,
+        "sha256": "f334b2d89003bda6347e3b4c0e7ba3bf302fe3f024de5bf3c1fdff5f01c37112",
+        "preimageSha256": "b42b25701f01d92ba1e43d8a6f20a3c8eec9cea95c5939585e6ae9b1c1333c7c"
+      }
+    ]
+  },
+  "engineHostStableManifest": {
+    "path": "engine-host-stable/MANIFEST.json",
+    "bytes": 16063,
+    "sha256": "c623de905560f2132d15e63c16c1e0834d8b9be56220a98dc98723cc5c559340",
+    "gitBlobSha1": "e4e058e816961ca8e05fc57d8b9f17029cb3ce1d"
+  },
+  "actualEngineArtifacts": [
+    {
+      "path": "canonical-creature-repeated-client-candidate/results-host-engine/client/report.json",
+      "bytes": 1355,
+      "sha256": "43ada8a0bbf54d5e153117ef150c28175fc17d8975374c8c90e2bf9e2315666b",
+      "gitBlobSha1": "201a2f3d740f9f0a7966727dece1a363751b48c0"
+    },
+    {
+      "path": "canonical-creature-repeated-client-candidate/results-host-engine/client/movement.json",
+      "bytes": 1780,
+      "sha256": "63fbed6d61678e798788c1874a8fd55aa4c62b9ae1bfeea8ba147ab774500762",
+      "gitBlobSha1": "f5a420f23cb72add13e52d64772e36813ff9f971"
+    },
+    {
+      "path": "canonical-creature-repeated-client-candidate/results-host-engine/TERMINAL.json",
+      "bytes": 58,
+      "sha256": "ac88878121bc023c83d06fe82d829a61e10e5c15df48505811db1ed89f3999ff",
+      "gitBlobSha1": "46a2e976a780077deb6fcd8dc9321118a71c60db"
+    }
+  ],
+  "dependencyScope": "Server TCP suite explicitly compiles new client facade. BusinessMain is the separate paired Godot closure. Only the 7 server-owned files in SOURCE_PINS belong to this source payload; client2 and its QA are separate. Old canonical75 must be present before these deltas. No implied migration or successful prior publication."
+}

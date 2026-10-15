@@ -71,9 +71,11 @@ public partial class BusinessMain
             if (_mobileOwnerHpFixtureEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 ||
                 _mobileOnePathEnabled || _mobileRepeatedEnabled || args.Count(a => a == "--mobile-owner-hp-fixture-v1") != 1))
                 throw new InvalidDataException("mobile_owner_hp_profile_conflict");
+            // Combining the two existing opt-ins selects an exact distinct authenticated profile.
+            // It never upgrades the static ordinary-v1 save or wire contract implicitly.
             _mobileOrdinaryCreatureEnabled = args.Contains("--mobile-ordinary-creature-v1", StringComparer.Ordinal);
             if (_mobileOrdinaryCreatureEnabled && (_worldProfile != BusinessWorldProfile.MobileDecompressedBootstrapV1 ||
-                _mobileOnePathEnabled || _mobileRepeatedEnabled || _mobileOwnerHpFixtureEnabled ||
+                _mobileOnePathEnabled || _mobileOwnerHpFixtureEnabled ||
                 args.Count(a => a == "--mobile-ordinary-creature-v1") != 1))
                 throw new InvalidDataException("mobile_ordinary_profile_conflict");
             if (_mobileOwnerHpFixtureEnabled) GD.Print("HP同步测试数据 / fixture: no combat or saved progress mutation.");

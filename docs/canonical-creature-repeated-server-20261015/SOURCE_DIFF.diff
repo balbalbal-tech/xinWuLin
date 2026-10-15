@@ -1,0 +1,175 @@
+--- before/server-business/Online/BusinessServer.MobileBootstrap.cs
++++ after/server-business/Online/BusinessServer.MobileBootstrap.cs
+@@ -28,7 +28,7 @@
+     }
+     private static bool Finite(Vector3f v)=>float.IsFinite(v.X)&&float.IsFinite(v.Y)&&float.IsFinite(v.Z);
+ }
+-public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission }
++public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission }
+ public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
+     MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false);
+ 
+@@ -43,8 +43,10 @@
+     private bool _mobileStaticRetired;
+     private long _mobileAcceptedFrames,_mobileRejectedPolls,_mobileSamples,_mobileNpcUpdates;
+     private bool MobileIdleEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission;
+-    private bool MobileRepeatedEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission;
+-    private bool MobileOrdinaryCreatureEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission;
++    private bool MobileOrdinaryCreatureRepeatedEnabled => _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission;
++    private bool MobileRepeatedEnabled => MobileOrdinaryCreatureRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission;
++    private bool MobileOrdinaryCreatureEnabled => MobileOrdinaryCreatureRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission;
++    private bool MobileMovementEnabled => MobileRepeatedEnabled || _mobileOptions?.Audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission;
+     private New_CanonicalCreatureState? _mobileOrdinaryCreature;
+     private object? _mobileOrdinaryRegionOwner;
+     private StableSourceSubject? _mobileOrdinarySubject;
+@@ -61,7 +63,7 @@
+     private string? _mobileLastFailure;
+     internal FiniteHeartbeatResult? MobileLastHeartbeatResult { get; private set; }
+     internal int? MobileLastSampleCounter18D4 { get; private set; }
+-    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
++    private string AuthenticationRuntimeMode=>_mobileOptions?.EnableOwnerHpAdmission==true?"new-mobile-owner-hp-fixture-v1":_mobileOptions is null?BusinessStore.Mode:MobileOrdinaryCreatureRepeatedEnabled?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileOrdinaryCreatureEnabled?New_CanonicalCreatureState.Profile:MobileRepeatedEnabled?"new-mobile-repeated-v1":MobileMetricEnabled?"new-mobile-metric-v1":MobileIdleEnabled?"new-mobile-single-hero-idle-host-v1":MobileBootstrapRuntimeMode;
+     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
+     {
+         internal readonly uint Character=character;
+@@ -92,9 +94,9 @@
+         mobile.Projection.Validate();
+         if(mobile.EnableOwnerHpAdmission&&mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
+             throw new InvalidDataException("owner_hp_fixture_requires_independent_static_profile");
+-        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission))
++        if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission))
+             throw new InvalidDataException("mobile_bootstrap_unknown_audience");
+-        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
++        if(mobile.Audience is MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission)MobileBootstrapLaunch.ValidateGodotProjection(mobile.Projection);
+         if(mobile.PollMilliseconds is <1 or >1000||o.AdventureNavigationPath is null||
+             o.WantedSourceRoot is not null||o.WantedCatalogRoot is not null||o.WantedTurnInRoot is not null||
+             o.WantedLifecycleRoot is not null||o.WantedCombatConfig is not null||o.WantedDeathSourceRoot is not null||
+@@ -121,7 +123,9 @@
+             0,_mobileStaticRetired?2:0,0,0,0,new(projection.NativeX,projection.NativeY,projection.NativeDirection64,0,255)));
+         if(MobileOrdinaryCreatureEnabled)
+         {
+-            Console.WriteLine("NEW ordinary Creature v1: one static Hero, one runtime-owned Creature; movement/combat disabled; no original spawn-default claim.");
++            Console.WriteLine(MobileOrdinaryCreatureRepeatedEnabled
++                ? "NEW ordinary Creature repeated v1: one Hero with bounded repeated clear-segment movement, one stationary runtime-owned Creature; no automatic correction or combat; no original spawn-default claim."
++                : "NEW ordinary Creature v1: one static Hero, one runtime-owned Creature; movement/combat disabled; no original spawn-default claim.");
+             var template=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.TemplateFile));
+             _mobileOrdinaryRegionOwner=new object();
+             _mobileOrdinaryCreature=new(template,InstGuid.Create(1,25,projection.InstanceType),_mobileOrdinaryRegionOwner,_time,
+@@ -220,7 +224,7 @@
+             return true;
+         }
+         if(MobileControlInbound(packet.Opcode))return false; // Its one parser is existing strict JSON.
+-        if(MobileMetricEnabled&&!MobileOrdinaryCreatureEnabled&&packet.Opcode is 47 or 49 or 57)return HandleMobileMetricInput(peer,packet);
++        if(MobileMovementEnabled&&packet.Opcode is 47 or 49 or 57)return HandleMobileMetricInput(peer,packet);
+         if(packet.Opcode!=45){peer.Close();return true;} // No alternate parser or unsupported gameplay.
+         try
+         {
+@@ -266,7 +270,7 @@
+             selected.OwnerHpAdmission=_mobileOptions!.EnableOwnerHpAdmission;
+             SendMobile(peer,MobileWorldCodec.EncodeEnterMap(new(selected.Hero,selected.Instance,selected.Position,selected.Direction)));
+             SendMobile(peer,MobileWorldCodec.EncodeCreateObject(new(selected.Hero,BuildMobileHero(selected)),selected.Hero));
+-            if(MobileMetricEnabled&&!MobileOrdinaryCreatureEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
++            if(MobileMovementEnabled)SendMobile(peer,MobileWorldCodec.EncodeSpeedSettings(new(selected.SpeedEpoch,selected.AckKey,4)));
+             // Creature discovery is exclusively an accepted source sample event.
+         }
+         catch(ProtocolException){peer.Close();}
+--- before/server-business/Online/MobileBootstrapLaunch.cs
++++ after/server-business/Online/MobileBootstrapLaunch.cs
+@@ -11,6 +11,7 @@
+ {
+     public const string Profile="godot-static-bootstrap-v1";
+     public const string OrdinaryCreatureProfile=New_CanonicalCreatureState.Profile;
++    public const string OrdinaryCreatureRepeatedProfile="new-mobile-ordinary-creature-repeated-v1";
+     public const string RepeatedProfile="new-mobile-repeated-v1";
+     public const string MetricProfile="new-mobile-metric-v1";
+     public const string IdleProfile="godot-single-hero-idle-admission-v1";
+@@ -45,10 +46,10 @@
+         }
+         foreach(string key in allowed.Where(k=>k!="--port"))
+             if(!values.ContainsKey(key))throw new ArgumentException("mobile_bootstrap_required_option:"+key);
+-        if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile or MetricProfile or RepeatedProfile or OrdinaryCreatureProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
++        if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile or MetricProfile or RepeatedProfile or OrdinaryCreatureProfile or OrdinaryCreatureRepeatedProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
+         if(values.TryGetValue("--port",out string? port)&&(!int.TryParse(port,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int parsed)||parsed is <0 or >65535))
+             throw new ArgumentException("mobile_bootstrap_invalid_port");
+-        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:values["--mobile-bootstrap-profile"]==OrdinaryCreatureProfile?MobileBootstrapAudience.GodotCanonicalCreatureAdmission:values["--mobile-bootstrap-profile"]==RepeatedProfile?MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
++        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:values["--mobile-bootstrap-profile"]==OrdinaryCreatureRepeatedProfile?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission:values["--mobile-bootstrap-profile"]==OrdinaryCreatureProfile?MobileBootstrapAudience.GodotCanonicalCreatureAdmission:values["--mobile-bootstrap-profile"]==RepeatedProfile?MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
+     }
+ 
+     public static MobileBootstrapProjection ReadProjection(string path)
+@@ -92,7 +93,7 @@
+     /// bearing this exact profile marker. It never adopts, imports or rewrites a save.</summary>
+     public static void PrepareSaveDirectory(string path,MobileBootstrapAudience audience=MobileBootstrapAudience.GodotStaticBootstrap)
+     {
+-        string profile=audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission?OrdinaryCreatureProfile:audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission?RepeatedProfile:audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?MetricProfile:audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission?IdleProfile:Profile;
++        string profile=audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission?OrdinaryCreatureRepeatedProfile:audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission?OrdinaryCreatureProfile:audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission?RepeatedProfile:audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?MetricProfile:audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission?IdleProfile:Profile;
+         if(!Path.IsPathRooted(path))throw new ArgumentException("mobile_bootstrap_absolute_separate_save_required");
+         path=Path.GetFullPath(path);
+         string marker=Path.Combine(path,SaveMarker);
+--- before/server-business/Online/BusinessEntry.cs
++++ after/server-business/Online/BusinessEntry.cs
+@@ -85,7 +85,7 @@
+         using var stop=new CancellationTokenSource();Console.CancelKeyPress+=(_,e)=>{e.Cancel=true;stop.Cancel();};
+         using var signal=OperatingSystem.IsWindows()?null:System.Runtime.InteropServices.PosixSignalRegistration.Create(System.Runtime.InteropServices.PosixSignal.SIGTERM,c=>{c.Cancel=true;stop.Cancel();});
+         await using BusinessServer server=new(new(data,save,maps,port,Value("--wanted-source"),Value("--wanted-catalog"),Value("--wanted-turnin-data"),lifecycleRoot,combatConfig,deathRoot,experienceRoot,warrantRoot,args.Contains("--wanted-recovery"),growthRoot,Value("--adventure-navigation"),Value("--starter-story-data"),args.Contains("--enable-starter-story"),Value("--city-tour-data"),CombatSkillRoot:Value("--combat-skills-data"),CombatIsolatedQaEnabled:args.Contains("--enable-isolated-combat-qa"),CombatQaInitialSeed:Value("--combat-qa-seed") is string combatSeed?uint.Parse(combatSeed,System.Globalization.CultureInfo.InvariantCulture):null,ActiveSkillQaEnabled:args.Contains("--enable-active-skill-qa"),ActiveSkillQaInitialSeed:Value("--active-skill-qa-seed") is string activeSeed?uint.Parse(activeSeed,System.Globalization.CultureInfo.InvariantCulture):null,StarterTrainingRoot:Value("--starter-training-data"),StarterTownRoot:Value("--starter-town-data"),StarterTownTeacherGuardPolicy:Value("--starter-town-teacher-policy"),OrdinaryGrowthRoot:Value("--ordinary-growth-data"),OrdinaryGrowthExperienceRoot:Value("--ordinary-growth-experience-data"),NoviceHuntingRoot:Value("--novice-hunting-data"),OrdinaryCraftingRoot:Value("--ordinary-crafting-data"),OrdinaryStorageEnabled:args.Contains("--enable-ordinary-storage"),OrdinaryCombatEnabled:args.Contains("--enable-ordinary-combat"),AdventurePathEnabled:args.Contains("--enable-path-movement-qa"),FactionTravelEnabled:args.Contains("--enable-shaolin-travel"),ShaolinNavigationPath:Value("--shaolin-navigation"),Quest283Enabled:args.Contains("--enable-quest283"),CombatTestEnabled:args.Contains("--enable-combat-test"),CombatTestMapRoot:Value("--combat-test-map-data"),CombatTestItemRoot:Value("--combat-test-item-data"),CombatTestRulesPath:Value("--combat-test-rules"),MobileBootstrap:mobile));await server.StartAsync();
+-        if(mobile is not null)Console.WriteLine($"mobile bootstrap: {mobile.Audience}; {(mobile.Audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?"NEW one-path metric movement4/18 enabled":"movement disabled; NEW managed idle admission only when explicitly opted in")}; Hero prototype is an unused diagnostic");
++        if(mobile is not null)Console.WriteLine($"mobile bootstrap: {mobile.Audience}; {(mobile.Audience is MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission?"NEW repeated clear-segment movement4/18 enabled; no automatic correction":mobile.Audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?"NEW one-path metric movement4/18 enabled":"movement disabled; NEW managed idle admission only when explicitly opted in")}; Hero prototype is an unused diagnostic");
+         Console.WriteLine($"business-ui listening 127.0.0.1:{server.Port}; real account/character ownership; GS 3D projection unavailable; local test credentials only");
+         try{await await Task.WhenAny(Task.Delay(Timeout.Infinite,stop.Token),server.WaitForBackgroundExit());}catch(OperationCanceledException)when(stop.IsCancellationRequested){}return 0;
+     }
+--- before/tests/MobileCanonicalCreatureEngineHost/Program.cs
++++ after/tests/MobileCanonicalCreatureEngineHost/Program.cs
+@@ -1,23 +1,50 @@
++using System.Reflection;
+ using System.Text.Json;
++using Jianxia2.Server.GS.WalkStep;
+ using System.Text.Json.Serialization;
+ using Jianxia2.BusinessHost;
+ 
+ // Local test-process controller only. The actual Host TCP protocol is unchanged.
+ // No auth/character/gameplay fields are injected into either client or server.
+-if(args.Length!=3)throw new ArgumentException("root maps fresh-output");
++bool repeated=args.Length==4&&args[3]=="--ordinary-repeated";
++if(args.Length!=3&&!repeated)throw new ArgumentException("root maps fresh-output [--ordinary-repeated]");
++var audience=repeated?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission:MobileBootstrapAudience.GodotCanonicalCreatureAdmission;
+ string root=Path.GetFullPath(args[0]),maps=Path.GetFullPath(args[1]),output=Path.GetFullPath(args[2]);
+ if(Directory.Exists(output))throw new IOException("fresh-output required");Directory.CreateDirectory(output);
+-string save=Path.Combine(output,"save");MobileBootstrapLaunch.PrepareSaveDirectory(save,MobileBootstrapAudience.GodotCanonicalCreatureAdmission);
++string save=Path.Combine(output,"save");MobileBootstrapLaunch.PrepareSaveDirectory(save,audience);
+ var projection=MobileBootstrapLaunch.ReadProjection(Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"));
+ var options=new BusinessServerOptions(Path.Combine(root,"server-business/ModernLua/data/npc-learning"),save,maps,0,
+  AdventureNavigationPath:Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz"),
+- MobileBootstrap:new(projection,Audience:MobileBootstrapAudience.GodotCanonicalCreatureAdmission));
++ MobileBootstrap:new(projection,Audience:audience));
+ var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow};
+ await using var host=new BusinessServer(options); // Real TimeProvider/System PeriodicTimer.
+ await host.StartAsync();var original=host.CaptureOrdinaryCreature();
+-object State(){var s=host.CaptureOrdinaryCreature();return new{policy=New_CanonicalCreatureState.Policy,revision=s.Revision,hp=s.ResourceState.Hp,maxHp=s.ResourceState.MaxHp,dead=s.IsDead,live=s.Live,createdTimestamp=s.CreatedTimestamp,sameCreation=ReferenceEquals(original.CreationIdentity,s.CreationIdentity)};}
++object? Field(object owner,string name)=>owner.GetType().GetField(name,BindingFlags.NonPublic|BindingFlags.Public|BindingFlags.Instance)!.GetValue(owner);
++object State()
++{
++ // Test-only readback under the actual Host gate. This never changes position,
++ // queue, speed, Ready or time, and creates no new game/network command.
++ lock(Field(host,"_gate")!)
++ {
++  var s=host.CaptureOrdinaryCreature();var diagnostics=host.MobileAdmissionDiagnostics;object? hero=null;
++  if(diagnostics.Live&&diagnostics.Handle is{} handle)
++  {
++   var registry=(NewMobileRuntimeRegistry)Field(host,"_mobileRegistry")!;var metric=registry.CaptureMetric(handle);
++   var lease=((MobilePlayerSenderLease?[])Field(host,"_mobilePlayerLinks")!).SingleOrDefault(x=>x is not null&&ReferenceEquals(x.Runtime,handle));
++   bool ready=lease is not null&&(bool)Field(lease.Selection,"Ready")!;
++   bool leaseLive=lease is not null&&!lease.Retired&&registry.IsPlayerConnectionCurrent(handle,lease,lease.Link);
++   bool closing=lease is not null&&((CancellationTokenSource)Field(lease.Peer,"Stop")!).IsCancellationRequested;
++   hero=new{characterId=handle.Input.CharacterId,selectionEpoch=handle.Input.SelectionEpoch,live=true,ready,leaseLive,closing,
++    policy=metric.PolicyId,position=new{x=metric.State.Position.X,z=metric.State.Position.Z},direction=new{x=metric.State.Facing.X,z=metric.State.Facing.Z},
++    moving=metric.State.Moving,queueCount=registry.Capture(handle).Root.QueueCount,acceptedHeartbeats=diagnostics.Heartbeats,lastAcceptedFrame=diagnostics.LastFrame};
++  }
++  return new{policy=New_CanonicalCreatureState.Policy,revision=s.Revision,hp=s.ResourceState.Hp,maxHp=s.ResourceState.MaxHp,dead=s.IsDead,live=s.Live,
++   position=new{x=s.Configuration.X,y=s.Configuration.Y,z=s.Configuration.Z},createdTimestamp=s.CreatedTimestamp,
++   sameCreation=ReferenceEquals(original.CreationIdentity,s.CreationIdentity),hero};
++ }
++}
+ void Emit(string prefix,object value){Console.WriteLine(prefix+JsonSerializer.Serialize(value,json));Console.Out.Flush();}
+-Emit("ENGINE_HOST_READY ",new{port=host.Port,state=State()});
++Emit("ENGINE_HOST_READY ",new{port=host.Port,profile=repeated?MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile:MobileBootstrapLaunch.OrdinaryCreatureProfile,state=State()});
+ using var deadline=new CancellationTokenSource(TimeSpan.FromMinutes(4));
+ while(true)
+ {

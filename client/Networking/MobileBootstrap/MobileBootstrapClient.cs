@@ -30,6 +30,7 @@ public sealed class MobileBootstrapClient : IDisposable
     public bool EnableNativeClock { get; }
     public bool EnableOwnerHpAdmission { get; }
     public const string OrdinaryCreatureRuntimeMode = "new-mobile-ordinary-creature-v1";
+    public const string OrdinaryCreatureRepeatedRuntimeMode = "new-mobile-ordinary-creature-repeated-v1";
     public bool EnableOrdinaryCreature { get; }
     public New_OrdinaryRenderScope? OrdinaryScope { get; private set; }
     public MobileAttributeState? HeroAttributes { get; private set; }
@@ -81,7 +82,7 @@ public sealed class MobileBootstrapClient : IDisposable
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
     public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false)
-    { if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+    { if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
 
     public async Task<bool> ConnectAsync(string host, int port)
     {
@@ -206,7 +207,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
                 _pending.Remove(auth.RequestId);
-                if (auth.RuntimeMode != (EnableOrdinaryCreature ? OrdinaryCreatureRuntimeMode : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.RuntimeMode != (EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
                     RetireScope(); _pending.Clear(); ClearControlReplies(); AuthenticationGeneration++;

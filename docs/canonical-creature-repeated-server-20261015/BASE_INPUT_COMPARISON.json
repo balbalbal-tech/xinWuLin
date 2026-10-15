@@ -1,0 +1,73 @@
+{
+  "basis": "frozen original canonical server30/client45 union; no claim of fresh main checkout",
+  "baseManifest": "canonical-creature-ordinary-candidate/FINAL_BUILD_INPUTS.json",
+  "baseManifestSha256": "3f2f208e12b90d19a2cd7e04ff92a2e18ddd540c563c7cd5bc47982eaac07755",
+  "sameCount": 454,
+  "changedInputs": [
+    {
+      "path": "client/Business/BusinessMain.MobileBootstrap.cs",
+      "bytes": 29198,
+      "sha256": "f334b2d89003bda6347e3b4c0e7ba3bf302fe3f024de5bf3c1fdff5f01c37112",
+      "gitBlobSha1": "596bef2eb6dcb8715efa1e883a9191322ca80369"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapClient.cs",
+      "bytes": 38867,
+      "sha256": "b46d3b30ca8ac9d1410836b573a8b28b7d2ab6845c732012403f2b9cd36dfa9e",
+      "gitBlobSha1": "95cd4f02d1d59f9982153dce8f7f386d6d46bb70"
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "bytes": 16417,
+      "sha256": "941bebbabc4a7e5fdf4175ea222ae0801831aaacbd415c83710163f9542fd818",
+      "gitBlobSha1": "54d06daf65837a3373dff12020077635ba456b10"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.MobileBootstrap.cs",
+      "bytes": 34767,
+      "sha256": "128835080158e42857d0f8a7fba1ec5f1c3b0456afe7496ec2ad37c646f26848",
+      "gitBlobSha1": "3e13f7c1ba6fad009ed5c2536980458b9a16264e"
+    },
+    {
+      "path": "server-business/Online/MobileBootstrapLaunch.cs",
+      "bytes": 11471,
+      "sha256": "c91b79cf1b7b6d462d00e89600f79d092e63db5984abbed4aa1f8382332efdf7",
+      "gitBlobSha1": "e385973096bcbd3f51a2922af3e4b362bf36892a"
+    },
+    {
+      "path": "tests/MobileCanonicalCreatureEngineHost/Program.cs",
+      "bytes": 5542,
+      "sha256": "73c96e3d9ee6f65beb5fe03bf9a0e723dad4ff7bb32b4b5f5d5a1b01d3312874",
+      "gitBlobSha1": "2c87c3314c4314daed24a94545876d60211649f8"
+    }
+  ],
+  "addedInputs": [
+    {
+      "path": "tests/MobileCanonicalCreatureRepeated/MobileCanonicalCreatureRepeated.csproj",
+      "bytes": 756,
+      "sha256": "95e0515b70352b89c29437e6b7f7f7d9666067f97bb6c6ad5521c93d45798eb6",
+      "gitBlobSha1": "a8da75b7c81a8413231d17460b7c65d173fe5850"
+    },
+    {
+      "path": "tests/MobileCanonicalCreatureRepeated/Program.cs",
+      "bytes": 14948,
+      "sha256": "db718fe63ffeeb67d94ede775b764aebf8c9c6ecc39f9e8909c5181af518295a",
+      "gitBlobSha1": "429db7cd30c70a78e69d645fea0dbbacdd140eec"
+    },
+    {
+      "path": "tests/MobileCanonicalCreatureRepeated/TestClock.cs",
+      "bytes": 902,
+      "sha256": "789ca44d7dbca782416eb58b3f01252a7eb36561d610b3813e40d58a61db58f5",
+      "gitBlobSha1": "f1c264026e474284cccd012acc79861a142ad44f"
+    }
+  ],
+  "specialConfiguration": "NuGet.Config is the same 74-byte historical offline validation config, not repository production input",
+  "productionAlgorithmsUnchanged": [
+    "BusinessServer.MobileMetric.cs",
+    "BusinessStore.MobileMetric.cs",
+    "New_CanonicalCreatureState.cs",
+    "NewMobileMetricHeartbeat.cs",
+    "MobileRepeatedPathState.cs",
+    "StableCurrentRegionSampler"
+  ]
+}

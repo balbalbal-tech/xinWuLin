@@ -1,0 +1,395 @@
+{
+  "status": "PASS_BOUNDED_COMBINED_CANDIDATE_PENDING_FINAL_REVIEW",
+  "sdk": {
+    "sessions": [
+      {
+        "id": 95643,
+        "exit": 0,
+        "stage": "first v1 Debug90"
+      },
+      {
+        "id": 63212,
+        "exit": 0,
+        "stage": "v2 Debug90/Release90 old-static187 old-repeated70 EngineHost build"
+      }
+    ],
+    "sdkReleased": true,
+    "productionSnapshot": "review-server-v2/MANIFEST.json",
+    "testHarnessSnapshot": "review-engine-host-v2/MANIFEST.json"
+  },
+  "runs": [
+    {
+      "stage": "first-Debug",
+      "build": {
+        "path": "results-first-Debug/build.log",
+        "bytes": 17180,
+        "sha256": "cc9f26d0d8c7f30c4414ac968bcc7f1b360c2c3fc46c246aabcd1a381e69fa67",
+        "gitBlobSha1": "49beadbfa75145ad113f8ae2a229fa5ca57e5221"
+      },
+      "buildExit": 0,
+      "runExit": 0,
+      "result": {
+        "status": "PASS",
+        "checks": 90,
+        "trace": [
+          {
+            "firstAge": 280,
+            "secondAge": 1736,
+            "durableHero": {
+              "X": 76.64933333333478,
+              "Z": 78.80059872663678,
+              "IsValid": true
+            },
+            "npc": {
+              "X": 74.416,
+              "Y": 0,
+              "Z": 79.4823
+            }
+          }
+        ],
+        "scope": "actual Host/TCP/production facade; controlled Breathe; no Godot renderer or convergence claim"
+      }
+    },
+    {
+      "stage": "combined-v2-Debug",
+      "build": {
+        "path": "results-combined-v2-Debug/build.log",
+        "bytes": 9241,
+        "sha256": "6e7794dbf9573f10b00661b93bd863bb24c8ff3c1191ac11ea4f3c39566e78ce",
+        "gitBlobSha1": "fab50acfb4d4c5da7fd7c5019e6dff4624c22972"
+      },
+      "buildExit": 0,
+      "runExit": 0,
+      "result": {
+        "status": "PASS",
+        "checks": 90,
+        "trace": [
+          {
+            "firstAge": 280,
+            "secondAge": 1736,
+            "durableHero": {
+              "X": 76.64933333333478,
+              "Z": 78.80059872663678,
+              "IsValid": true
+            },
+            "npc": {
+              "X": 74.416,
+              "Y": 0,
+              "Z": 79.4823
+            }
+          }
+        ],
+        "scope": "actual Host/TCP/production facade; controlled Breathe; no Godot renderer or convergence claim"
+      }
+    },
+    {
+      "stage": "combined-Release",
+      "build": {
+        "path": "results-combined-Release/build.log",
+        "bytes": 9331,
+        "sha256": "4c27eae85e9c302a3a6e70b43410a077a41da6dd2c54c9d849957f92908a5403",
+        "gitBlobSha1": "af58da9ff6c3549b95a80957728695de2ece1398"
+      },
+      "buildExit": 0,
+      "runExit": 0,
+      "result": {
+        "status": "PASS",
+        "checks": 90,
+        "trace": [
+          {
+            "firstAge": 280,
+            "secondAge": 1736,
+            "durableHero": {
+              "X": 76.64933333333478,
+              "Z": 78.80059872663678,
+              "IsValid": true
+            },
+            "npc": {
+              "X": 74.416,
+              "Y": 0,
+              "Z": 79.4823
+            }
+          }
+        ],
+        "scope": "actual Host/TCP/production facade; controlled Breathe; no Godot renderer or convergence claim"
+      }
+    },
+    {
+      "stage": "old-static-Debug",
+      "build": {
+        "path": "results-old-static-Debug/build.log",
+        "bytes": 9391,
+        "sha256": "f8c1d10534628cc1eb90063f45700f069ae4b66526465aefd1bcc683009abbf0",
+        "gitBlobSha1": "828b8d8f98ebd314a16ade18b9f5e836af5ba8e1"
+      },
+      "buildExit": 0,
+      "runExit": 0,
+      "result": {
+        "status": "PASS",
+        "checks": 187,
+        "groups": [
+          "stored49 fields and guarded runtime state",
+          "dedicated profile marker no migration",
+          "actual Host TCP A to B to A canonical discovery",
+          "actual PeriodicTimer age refusal isolation",
+          "actual opcode47 static capability refusal",
+          "actual opcode49 static capability refusal",
+          "actual opcode57 static capability refusal",
+          "actual accepted sample Stop isolation"
+        ],
+        "observations": [
+          {
+            "firstAge": 280,
+            "bAge": 2072,
+            "aReselectAge": 2184,
+            "hp": 73,
+            "maxHp": 120,
+            "serverCreationPreserved": true
+          }
+        ],
+        "scope": "actual Host TCP facade/ordinary registry; no Godot rendering or live HP update claim"
+      }
+    },
+    {
+      "stage": "old-repeated-Debug",
+      "build": {
+        "path": "results-old-repeated-Debug/build.log",
+        "bytes": 9384,
+        "sha256": "286afb9c37557a3cd8f806f003a1e8130c443181b90a0ec5f7654a90d203af03",
+        "gitBlobSha1": "ddb00d8b94bcda9007540075d57a999f76206629"
+      },
+      "buildExit": 0,
+      "runExit": 0,
+      "result": {
+        "status": "PASS",
+        "checks": 70,
+        "trace": [
+          {
+            "phase": "replace",
+            "display": {
+              "X": 75.53822,
+              "Y": 0,
+              "Z": 78.8006
+            },
+            "authority": {
+              "X": 75.31600189208984,
+              "Z": 78.80059814453125,
+              "IsValid": true
+            }
+          },
+          {
+            "phase": "local49",
+            "display": {
+              "X": 75.316,
+              "Y": 0,
+              "Z": 78.8006
+            },
+            "authority": {
+              "X": 75.31600189208984,
+              "Z": 78.80059814453125,
+              "IsValid": true
+            }
+          },
+          {
+            "phase": "natural49-final-cmd1-dispatched",
+            "display": {
+              "X": 77.316,
+              "Y": 0,
+              "Z": 78.8006
+            },
+            "authority": {
+              "X": 75.53822411431207,
+              "Z": 78.80059814453125,
+              "IsValid": true
+            },
+            "residualDistance": 1.7777777777777715,
+            "acceptedFrame": 7
+          }
+        ],
+        "scope": "actual Host TCP facade; display-authority drift recorded, not asserted zero; no Godot renderer claim"
+      }
+    },
+    {
+      "stage": "engine-host-build",
+      "build": {
+        "path": "results-engine-host-build/build.log",
+        "bytes": 9431,
+        "sha256": "e64e0042e505a0307389f77117a93e578e5e9d7df73ff72293fc1065041b6e45",
+        "gitBlobSha1": "1d492fe6b03f3c16a716230bc206aecc5bea703c"
+      },
+      "buildExit": 0
+    }
+  ],
+  "actualHostGodot": {
+    "report": {
+      "status": "PASS",
+      "checks": 19,
+      "passed": [
+        "real TCP authentication accepted exact profile",
+        "real geometry attached same scope before Ready admission",
+        "canonical level team weapons HP values received",
+        "canonical lifetime age direction prototype model received",
+        "actual mesh name and live actor",
+        "actual actor position matches received82 ground projection",
+        "actual Host Ready live lease before click",
+        "verified native terrain has bounded click segment",
+        "actual input handler starts repeated motion",
+        "accepted Host authority and actual Hero Actor both advance independently",
+        "moving Hero preserves static canonical NPC Actor and creation",
+        "actual Space handler queues existing49 and stops prediction",
+        "actual49 reaches stopped canonical authority with empty queue",
+        "committed stopped authority remains away from original spawn",
+        "real canonical health transaction retains creation",
+        "leave retires original entity scope",
+        "reselect uses committed authority position and fresh movement owner",
+        "new discovery carries committed HP dead and continued age into actual Actor",
+        "real Host retirement emits83 and removes actor"
+      ],
+      "actualHost": true,
+      "actualGodot": true,
+      "authStateInjection": false,
+      "inputHandlerComponentTest": true,
+      "windowEventDispatchTested": false,
+      "npcHpBarImplemented": false,
+      "initialAge": 6068,
+      "finalAge": 8899,
+      "actorPosition": {
+        "X": 74.416,
+        "Y": 0.29,
+        "Z": -79.4823
+      }
+    },
+    "movement": {
+      "before": {
+        "policy": "new-mobile-ordinary-creature-v1/state-v1",
+        "revision": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "dead": false,
+        "live": true,
+        "position": {
+          "x": 74.416,
+          "y": 0,
+          "z": 79.4823
+        },
+        "createdTimestamp": 105018097009904,
+        "sameCreation": true,
+        "hero": {
+          "characterId": "1",
+          "selectionEpoch": 1,
+          "live": true,
+          "ready": true,
+          "leaseLive": true,
+          "closing": false,
+          "policy": "new-mobile-metric-repeated-v1",
+          "position": {
+            "x": 75.316,
+            "z": 78.8006
+          },
+          "direction": {
+            "x": 0,
+            "z": 1
+          },
+          "moving": false,
+          "queueCount": 0,
+          "acceptedHeartbeats": 7,
+          "lastAcceptedFrame": 115
+        }
+      },
+      "after": {
+        "policy": "new-mobile-ordinary-creature-v1/state-v1",
+        "revision": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "dead": false,
+        "live": true,
+        "position": {
+          "x": 74.416,
+          "y": 0,
+          "z": 79.4823
+        },
+        "createdTimestamp": 105018097009904,
+        "sameCreation": true,
+        "hero": {
+          "characterId": "1",
+          "selectionEpoch": 1,
+          "live": true,
+          "ready": true,
+          "leaseLive": true,
+          "closing": false,
+          "policy": "new-mobile-metric-repeated-v1",
+          "position": {
+            "x": 75.53822222222213,
+            "z": 78.80059979383701
+          },
+          "direction": {
+            "x": 0.9999999999995697,
+            "z": -9.277334987544908e-07
+          },
+          "moving": true,
+          "queueCount": 0,
+          "acceptedHeartbeats": 9,
+          "lastAcceptedFrame": 117
+        }
+      },
+      "afterStop": {
+        "policy": "new-mobile-ordinary-creature-v1/state-v1",
+        "revision": 1,
+        "hp": 100,
+        "maxHp": 100,
+        "dead": false,
+        "live": true,
+        "position": {
+          "x": 74.416,
+          "y": 0,
+          "z": 79.4823
+        },
+        "createdTimestamp": 105018097009904,
+        "sameCreation": true,
+        "hero": {
+          "characterId": "1",
+          "selectionEpoch": 1,
+          "live": true,
+          "ready": true,
+          "leaseLive": true,
+          "closing": false,
+          "policy": "new-mobile-metric-repeated-v1",
+          "position": {
+            "x": 75.76044444444426,
+            "z": 78.80059958767401
+          },
+          "direction": {
+            "x": 0.9999999999995697,
+            "z": -9.277335018434027e-07
+          },
+          "moving": false,
+          "queueCount": 0,
+          "acceptedHeartbeats": 12,
+          "lastAcceptedFrame": 120
+        }
+      },
+      "prediction": {
+        "X": 75.636,
+        "Z": 78.8006
+      },
+      "authorityAndPredictionNotAssumedEqual": true,
+      "inputHandlerComponentTest": true,
+      "windowEventDispatchTested": false
+    },
+    "terminal": {
+      "engineExit": 0,
+      "hostExit": 0,
+      "status": "PASS"
+    },
+    "source": "Paired client25 evidence; actual timer/Host + Godot, real authentication/create/selection/geometry. Input handler component invocation, not window event routing."
+  },
+  "pdbCounts": {
+    "uniquePairs": 93,
+    "identicalCopies": 132,
+    "physicalPairs": 225,
+    "uniqueDocuments": 664
+  },
+  "historicalV1": "First90 test DLL/PDB archived independently; complete current v2 closure is the final proof. Production source unchanged between v1 and v2.",
+  "negativeControls": "No new mutation campaign; profile gates reuse unchanged Repeated and canonical algorithms. Existing algorithm/negative evidence remains historical and is not counted as a new execution.",
+  "productionCli": "Capability-message predicate source-reviewed only; no new production CLI smoke or Windows execution in this batch."
+}
