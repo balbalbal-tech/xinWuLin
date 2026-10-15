@@ -1,0 +1,63 @@
+{
+  "original_inputs": [
+    {
+      "path": "original-evidence/Session.cs",
+      "origin": "/workspace/scratch/82170c2f696a/path-association-order-study/source/Session.cs",
+      "bytes": 4895,
+      "sha256": "73caa387b9b341d9fffa8f4ba04f06ead0d677e5badb2375dfb2ce1b89f98b12",
+      "fixedMobileCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "533d3739a90255936c05f68dda97c0abe009aaed",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Session.cs"
+    },
+    {
+      "path": "original-evidence/KConnection.cs",
+      "origin": "/tmp/jianxia-mobile-movement-contract-20261014/source/KConnection.cs",
+      "bytes": 8908,
+      "sha256": "43b3aa2ae88c13bf138e0fb9371426f8b9becfd7095a19ebfd9728a4cf52cbfd",
+      "fixedMobileCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "dc102d9cab439bf6dbae347eea88081ecb1c805c",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/KConnection.cs"
+    },
+    {
+      "path": "original-evidence/GameSession.cs",
+      "origin": "/tmp/jianxia-mobile-movement-contract-20261014/source/GameSession.cs",
+      "bytes": 56694,
+      "sha256": "80f177109b33d109d0f5612ae21b22cd71a6fc1098a1e940906fd51a10ae30b8",
+      "fixedMobileCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+      "gitBlob": "25533ad17e459838ba20ece0c2b764f9ce6fb3c1",
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/GameSession.cs"
+    }
+  ],
+  "gs_ranges": [
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-transport-20261013/evidence/487eb6.asm",
+      "start": "0x487eb6",
+      "endExclusive": "0x488068",
+      "sha256": "770d3772c88aeb371224989b5f59afb5954a3f0d9f93bd63e394f0948386dc92",
+      "bytesMatchElf": true,
+      "previous_study_sha256": "d8f0f7f6955ce25e24c77ecb4cf42b914f15f79b0f378fce2abf477d3b2efbb6",
+      "study_hash_match": false
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-transport-20261013/evidence/49bd7a.asm",
+      "start": "0x49bd7a",
+      "endExclusive": "0x49bde8",
+      "sha256": "ceed9fd80ff465ddf79ab6cb785b5284b5b015e4675f3d501fb5fbf815b9c7e7",
+      "bytesMatchElf": true,
+      "previous_study_sha256": "021c1a3ece65ea3117b5d05aed2a9e0e1fe6a93d7098836a50dd849d86d2b6c6",
+      "study_hash_match": false
+    },
+    {
+      "path": "/tmp/jianxia-restored-20261014/network-repo/docs/gs-network-transport-20261013/evidence/453f28.asm",
+      "start": "0x453f28",
+      "endExclusive": "0x454149",
+      "sha256": "544ce9920f72e5da98dce20a7d03efe754747bf873692a27bceeb19ed9295cf4",
+      "bytesMatchElf": true,
+      "previous_study_sha256": "8d9ad171e5b5512e6dd6e0c42d609d97e3be2af84d37f2979b8247f918b45250",
+      "study_hash_match": false
+    }
+  ],
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "checked_instruction_bytes": 1089,
+  "original_gs_execution": false
+}

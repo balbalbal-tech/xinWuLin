@@ -1,11 +1,17 @@
 using System.Collections.Concurrent;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Networking;
 
 /// <summary>A real bounded TCP connection. All Godot state changes happen when the main thread drains these queues.</summary>
 public sealed class GameConnection : IDisposable
 {
+    private readonly Func<long> _milliseconds;
+    private readonly ConditionalWeakTable<Packet, ReceiveStamp> _receiveStamps = new();
+    private sealed record ReceiveStamp(int Generation, long Milliseconds);
+    public GameConnection(Func<long>? monotonicMilliseconds = null)
+    { _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
     private TcpClient? _client;
     private CancellationTokenSource? _cancel;
     private readonly SemaphoreSlim _sendLock=new(1,1);
@@ -36,14 +42,22 @@ public sealed class GameConnection : IDisposable
     public bool IsReceiveGeneration(int generation)
     { lock (_lifecycleGate) return generation == _generation; }
     public ReceiveQueueStatus TakeIncoming(out Packet? packet, int? expectedGeneration = null)
+        => TakeIncoming(out packet, out _, expectedGeneration);
+    // Timestamp belongs to the complete locally received packet and captured
+    // socket generation. Public diagnostic queue insertion cannot mint one.
+    internal ReceiveQueueStatus TakeIncoming(out Packet? packet, out long? receivedAt, int? expectedGeneration = null)
     {
         lock (_lifecycleGate)
         {
-            packet = null;
+            packet = null; receivedAt = null;
             if (expectedGeneration is { } owner && owner != _generation) return ReceiveQueueStatus.OwnerChanged;
             if (_client is null || _cancel is null || _cancel.IsCancellationRequested ||
                 !_client.Connected || !Notices.IsEmpty) return ReceiveQueueStatus.Closed;
-            return Incoming.TryDequeue(out packet) ? ReceiveQueueStatus.Packet : ReceiveQueueStatus.Empty;
+            if (!Incoming.TryDequeue(out packet)) return ReceiveQueueStatus.Empty;
+            if (_receiveStamps.TryGetValue(packet, out var stamp) && stamp.Generation == _generation)
+                receivedAt = stamp.Milliseconds;
+            _receiveStamps.Remove(packet);
+            return ReceiveQueueStatus.Packet;
         }
     }
     public async Task<bool> ConnectAsync(string host,int port)
@@ -87,8 +101,10 @@ public sealed class GameConnection : IDisposable
                 lock(_lifecycleGate)
                 {
                     if(generation!=_generation)return;
-                    Interlocked.Exchange(ref _lastReceivedMs,Environment.TickCount64);
+                    long receivedAt = _milliseconds();
+                    Interlocked.Exchange(ref _lastReceivedMs,receivedAt);
                     if(Incoming.Count>=512){reason="receive_queue_full";throw new InvalidDataException(reason);}
+                    _receiveStamps.Add(packet, new(generation, receivedAt));
                     Incoming.Enqueue(packet);int depth=Incoming.Count;
                     if(depth>_receiveQueuePeak)Volatile.Write(ref _receiveQueuePeak,depth);
                 }
@@ -192,7 +208,7 @@ public sealed class GameConnection : IDisposable
         finally {if(writerHeld)_sendLock.Release();}
     }
     private void MarkSent(int generation)
-    { lock(_lifecycleGate)if(generation==_generation)Interlocked.Exchange(ref _lastSentMs,Environment.TickCount64); }
+    { lock(_lifecycleGate)if(generation==_generation)Interlocked.Exchange(ref _lastSentMs,_milliseconds()); }
     // Checking and closing share the same narrow gate as reconnect. An old send
     // fault cannot pass its check and then close a newly assigned socket.
     private void CloseGeneration(int generation,string reason,string notice)

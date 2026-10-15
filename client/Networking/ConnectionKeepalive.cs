@@ -49,6 +49,13 @@ public sealed class ConnectionKeepalive
         _started = LastPingMs = now; Attempts = 1; SentCount++;
         return Pending;
     }
+    // This only admits an already-arrived FIFO prefix for normal dispatch.
+    // It does NOT acknowledge, retry, reset or extend the current request.
+    internal bool CanDrainTimelyPrefix(long? receivedAt, long connection, long authentication)
+        => receivedAt is long at && _bound && Failure.Length == 0 && Pending is not null &&
+           _connection == connection && _authentication == authentication &&
+           at >= _started && at - _started < 2 * AckTimeoutMs;
+
     // Consume all 1401, and only an exactly correlated 1009 failure. An old or
     // malformed response cannot retire the new owner or a business pending slot.
     public bool Handle(Packet packet, long now, long connection, long authentication)
@@ -70,6 +77,10 @@ public sealed class ConnectionKeepalive
             Pending is { } pending && result.RequestId == pending.RequestId && result.RequestOpcode == Op.Ping;
         if (!current) return opcode == Op.Pong;
         if (opcode == Op.Result && result.Success) return false;
+        if (Failure.Length != 0 || now < _started) return true;
+        // Caller may dispatch a queued reply later than its actual receive time.
+        // A genuinely late reply still cannot revive this deadline.
+        if (now - _started >= 2 * AckTimeoutMs) { Failure = "keepalive_ack_timeout"; return true; }
         if (!result.Success)
         {
             Failure = result.Error switch

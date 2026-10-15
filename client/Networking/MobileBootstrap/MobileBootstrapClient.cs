@@ -61,7 +61,7 @@ public sealed class MobileBootstrapClient : IDisposable
     public long ConnectionGeneration { get; private set; }
     public long AuthenticationGeneration { get; private set; }
     // Diagnostics only in UI mode: external callers must not drain or write it.
-    public GameConnection Connection { get; } = new();
+    public GameConnection Connection { get; }
     public MobileBootstrapPhase Phase { get; private set; } = MobileBootstrapPhase.Disconnected;
     public string Failure { get; private set; } = "";
     public long ScopeEpoch { get; private set; }
@@ -108,7 +108,7 @@ public sealed class MobileBootstrapClient : IDisposable
             throw new ArgumentException("mobile_two_player_crossmap_conflict");
         EnableTwoPlayerCrossMap=enableTwoPlayerCrossMap;
         enableTwoPlayer |= enableTwoPlayerCrossMap; enableCrossMap |= enableTwoPlayerCrossMap;
-        if(enableTwoPlayer&&(!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap&&!enableTwoPlayerCrossMap||enableNpcWalk||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_two_player_conflict"); EnableTwoPlayer=enableTwoPlayer; if(enableNpcWalk && (!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap))throw new ArgumentException("mobile_npc_walk_conflict"); EnableNpcWalk=enableNpcWalk; if (enableCrossMap && (!enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableOnePath || enableOwnerHpAdmission)) throw new ArgumentException("mobile_crossmap_profile_conflict"); EnableCrossMap = enableCrossMap; if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); }
+        if(enableTwoPlayer&&(!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap&&!enableTwoPlayerCrossMap||enableNpcWalk||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_two_player_conflict"); EnableTwoPlayer=enableTwoPlayer; if(enableNpcWalk && (!enableOrdinaryCreature||!enableRepeatedPath||enableCrossMap))throw new ArgumentException("mobile_npc_walk_conflict"); EnableNpcWalk=enableNpcWalk; if (enableCrossMap && (!enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableOnePath || enableOwnerHpAdmission)) throw new ArgumentException("mobile_crossmap_profile_conflict"); EnableCrossMap = enableCrossMap; if (enableOrdinaryCreature && (!requireGodotPresentation || enableOwnerHpAdmission || enableOnePath)) throw new ArgumentException("mobile_ordinary_profile_conflict"); EnableOrdinaryCreature = enableOrdinaryCreature; if (enableOwnerHpAdmission && (!requireGodotPresentation || enableOnePath || enableRepeatedPath)) throw new ArgumentException("mobile_owner_hp_profile_conflict"); EnableOwnerHpAdmission = enableOwnerHpAdmission; if (enableOnePath && enableRepeatedPath) throw new ArgumentException("mobile_movement_profiles_conflict"); EnableNativeClock = enableNativeClock; _unixMilliseconds = unixMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()); EnableRepeatedPath = enableRepeatedPath; EnableOnePath = enableOnePath; RequireGodotPresentation = requireGodotPresentation; _milliseconds = monotonicMilliseconds ?? (() => Environment.TickCount64); Connection = new(_milliseconds); }
 
     public bool RequestEquipment(MobileEquipmentState expected,MobileEquipmentItem item)
     {
@@ -162,26 +162,36 @@ public sealed class MobileBootstrapClient : IDisposable
         if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
         long pumpGeneration = ConnectionGeneration;
         if (Connection.Notices.TryDequeue(out _)) { DisconnectTransport(); return; }
-        // Deadline is checked before accepting queued Pongs. Ordinary traffic and
-        // a late scheduler cannot revive an expired owner or extend its deadline.
+        // Business/phase deadlines remain their independent NEW UX policy.
+        // Keepalive below uses complete-packet receive time, not UI Pump delay.
         if (_controlDeadline.IsExpired(_milliseconds())) { Fail("mobile_control_response_timeout"); return; }
         if (_phaseDeadline.IsExpired(_milliseconds())) { Fail("mobile_world_phase_timeout"); return; }
         if(EquipmentState is {Busy:true} && _milliseconds()-_equipmentRequestedAt>=120_000){Fail("mobile_equipment_timeout");return;}
-        DriveKeepalive(); DriveNativeClock();
+        var receiveLease = Connection.CaptureReceiveLease();
+        DriveNativeClock();
         while (pumpGeneration == ConnectionGeneration && Phase is not (MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected))
         {
             // A receive fault can arrive during the preceding packet callback.
             // Re-admit at every packet boundary, as original Session.Update's
             // IsRunning guard does. Do not drain a replacement connection from
             // this old Pump invocation, or retire that replacement owner.
-            var receive = Connection.TakeIncoming(out var incoming);
+            var receive = Connection.TakeIncoming(out var incoming, out var receivedAt, receiveLease.Generation);
+            if (receive == ReceiveQueueStatus.OwnerChanged) return;
             if (receive == ReceiveQueueStatus.Closed) { DisconnectTransport(); return; }
-            if (receive == ReceiveQueueStatus.Empty) return;
+            if (receive == ReceiveQueueStatus.Empty) { DriveKeepalive(); return; }
+            // Never fish a Pong out of order. Dispatch only the actual FIFO's
+            // deadline-before prefix before evaluating a delayed Pump timeout.
+            // Late/untrusted packets cannot cross this boundary or extend it.
+            if (!_keepalive.CanDrainTimelyPrefix(receivedAt, ConnectionGeneration, AuthenticationGeneration))
+            {
+                DriveKeepalive();
+                if (Phase is MobileBootstrapPhase.Failed or MobileBootstrapPhase.Disconnected) return;
+            }
             var packet = incoming!;
             if (_observed.Count == 4096) _observed.RemoveAt(0); _observed.Add(packet.Opcode);
             try
             {
-                if (ControlOutboundReply(packet.Opcode)) { HandleControl(packet); continue; }
+                if (ControlOutboundReply(packet.Opcode)) { HandleControl(packet, receivedAt); continue; }
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
@@ -234,7 +244,7 @@ public sealed class MobileBootstrapClient : IDisposable
         if (!_pending.TryGetValue(id, out ushort actual) || actual != expected) return false;
         _pending.Remove(id); _controlDeadline.Complete(id); return true;
     }
-    private void HandleControl(LegacyPacket packet)
+    private void HandleControl(LegacyPacket packet, long? receivedAt)
     {
         Versioned value; ushort requestOpcode;
         switch (packet.Opcode)
@@ -258,7 +268,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (packet.Opcode == Op.Result && result.RequestId.Length == 0 && result.Error == "session_replaced")
                 { Fail("mobile_session_replaced"); return; }
                 bool keepaliveOwned = result.RequestId == _keepalive.Pending?.RequestId && result.RequestOpcode == Op.Ping;
-                bool consumed = _keepalive.HandleDecoded(packet.Opcode, result, _milliseconds(), ConnectionGeneration, AuthenticationGeneration);
+                bool consumed = _keepalive.HandleDecoded(packet.Opcode, result, receivedAt ?? _milliseconds(), ConnectionGeneration, AuthenticationGeneration);
                 if (_keepalive.Failure.Length != 0) { Fail(_keepalive.Failure); return; }
                 if (keepaliveOwned || (consumed && !_pending.ContainsKey(result.RequestId))) return;
                 requestOpcode = result.RequestOpcode;
