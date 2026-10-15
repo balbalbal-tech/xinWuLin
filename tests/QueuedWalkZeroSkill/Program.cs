@@ -52,11 +52,11 @@ void Scenario(Known<int> flags,Known<int> action,string? rejection,bool stop,int
   Check(next.LastToken==prior.LastToken+1&&next.PendingCount==1,"ledger bound to actual FIFO");
   if(!checkHeartbeat&&!stop&&skill==0&&type is null&&playerFlags==0&&action.Value==0&&a8==0)
   {
-   write.Invoke(root,new object[]{0x1388,new Recovered_NpcCurrentByte(0x1388,true,1,null,null)});
+   write.Invoke(root,new object[]{0x1388,new Recovered_NpcCurrentByte(0x1388,true,151,null,null)});
+   dataField.SetValue(state,((WalkInitialState)dataField.GetValue(state)!) with{Action140=Known<int>.Of(15)});
    var stale=r.EnqueueMetricWalk(h,1,target);
-   Check(!stale.Accepted&&stale.Code=="metric_queued_skill_outside_zero_domain","skill read is current on repeated admission");
-   Check(r.InspectMetricQueue(h)==next&&state.Queue.MutationVersion==after.MutationVersion,"nonzero refusal retains already queued item");
-   write.Invoke(root,new object[]{0x1388,new Recovered_NpcCurrentByte(0x1388,true,0,null,null)});
+   Check(!stale.Accepted&&stale.Code=="source_5ad343_type14_action","skill and action read are current on repeated admission");
+   Check(r.InspectMetricQueue(h)==next&&state.Queue.MutationVersion==after.MutationVersion,"type14 refusal retains already queued item");
   }
   if(checkHeartbeat)
   {
@@ -100,8 +100,9 @@ Scenario(Known<int>.Of(0),Known<int>.Of(15),null,false);
 Scenario(Known<int>.Of(0),Known<int>.Of(16),null,false);
 Scenario(Known<int>.Of(0),Known<int>.Of(0),"metric_queued_skill_unknown_1388",false,skill:null);
 Scenario(Known<int>.Of(0),Known<int>.Of(0),null,false);
+// The verified catalog now resolves nonzero IDs, so caller Player40000 is reached.
 foreach(int id in new[]{1,14,32767,32768,65535})
- Scenario(Known<int>.Of(0),Known<int>.Of(0),"metric_queued_skill_outside_zero_domain",false,skill:id,playerFlags:0x40000);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5acb23_player40000",false,skill:id,playerFlags:0x40000);
 Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5ad2da_type3_walk",false,type:3,skill:null);
 Scenario(Known<int>.Of(0),Known<int>.Of(0),"metric_queued_walk_unknown_subworld74",false,type:5);
 Scenario(Known<int>.Of(0),Known<int>.Of(0),null,true,skill:null);

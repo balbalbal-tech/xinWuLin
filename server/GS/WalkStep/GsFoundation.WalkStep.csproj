@@ -21,4 +21,5 @@
   <ItemGroup><ProjectReference Include="../PlayerTaskStateBinding/GsFoundation.PlayerTaskStateBinding.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../PlayerLocalQueueConsumer/GsFoundation.PlayerLocalQueueConsumer.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../../../runtime/MobileWorldRegions/Jianxia2.MobileWorldRegions.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Resources/*.gbk.base64" LogicalName="QueuedSkillCatalog.%(Filename)%(Extension)" /></ItemGroup>
 </Project>

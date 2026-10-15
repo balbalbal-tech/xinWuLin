@@ -75,12 +75,12 @@ foreach(bool stop in new[]{false,true})
  Scenario(Known<int>.Of(0),Known<int>.Of(0),"metric_queued_prefix_unknown_C1",stop,0,null);
  Scenario(Known<int>.Of(0),Known<int>.Of(20),"source_5acf44_action20",stop);
  Scenario(Known<int>.Of(0),Known<int>.Of(0),null,stop,checkHeartbeat:true);
- Scenario(Known<int>.Of(0),Known<int>.Of(1),stop?"source_5acb23_player40000":null,stop,playerFlags:0x40000);
+ Scenario(Known<int>.Of(0),Known<int>.Of(1),"source_5acb23_player40000",stop,playerFlags:0x40000);
 }
 Scenario(Known<int>.Of(0),Known<int>.Of(23),"source_5acf7e_action23_stop",true,playerFlags:0x40000);
 Scenario(Known<int>.Of(0),Known<int>.Of(23),"source_5acb23_player40000",false,playerFlags:0x40000);
 Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5ad2da_type3_walk",false,type:3);
-Scenario(Known<int>.Of(0),Known<int>.Of(0),null,false,a8:2); // bit1 is not this common prefix's rejection
+Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5ad390_A8_bit2",false,a8:2); // later restored kind2 tail rejects, after common prefix
 Scenario(Known<int>.Of(0),Known<int>.Of(0),null,false,a8:-64); // signed shift, not unsigned mode
 Console.WriteLine($"PASS {checks} actual root and Player queued pure-guard checks");
 

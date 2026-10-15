@@ -1,0 +1,64 @@
+{
+  "catalog_driver": 2546,
+  "catalog_natural_exit": 0,
+  "catalog_checks": 327,
+  "catalog_signed_lookup_domain": 65536,
+  "regression_driver": 8377,
+  "regression_natural_exit": 0,
+  "regression_checks": {
+    "QueuedWalkZeroSkill": 259,
+    "MetricQueuedPureGuards": 167
+  },
+  "all_builds": {
+    "configuration": "Debug",
+    "warnings": 0,
+    "errors": 0
+  },
+  "production_unchanged_since_catalog_validation": true,
+  "production_inputs": [
+    {
+      "path": "server/GS/WalkStep/FiniteMetricQueuedAdmission.cs",
+      "sha256": "d7f8e111777cffafce0aa8a8f41eeb8a2723b4b9bde0f56151067c1a63611e77",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/GsFoundation.WalkStep.csproj",
+      "sha256": "b14c9e5f8e31ac77eb23e7a8de0172902e7aad97b6cb15c50de1ad50ba2199e8",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/NewActualSkillTypeCatalog.cs",
+      "sha256": "06827cf718a5a6a5f22ba8c1eab519f207fc2f66763e1dec2ad408b368f564d1",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/Recovered_QueuedWalkGuard.cs",
+      "sha256": "5982243a79983454fc522e548d85381cb343f1057e33c6ce259ee6c8cacf3470",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/Resources/skills.gbk.base64",
+      "sha256": "e5e1d3c67d891c92e3986988840945cbb77cf4c8f8c45b144a20a69ed96a981e",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/Resources/skills_compose.gbk.base64",
+      "sha256": "c14e6ed5259770174f55d5f612d7a3fe1f24b09c05ca59222967ee6d219e30c7",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/Resources/skills_gather.gbk.base64",
+      "sha256": "2c1d842ed90329afbbe7fe8771cf2f893afb055c61e9675cfcb8e6e5bf04e663",
+      "verified_source_identical": true
+    }
+  ],
+  "original_elf_executed": false,
+  "host_smoke": "not run in this batch",
+  "original_resource_checks": "three complete original Git blob SHA1 and SHA256 hashes verified; verifier passed",
+  "earlier_catalog_driver": 61856,
+  "rebase": {
+    "official_before_sha256": "2acda342dad5c1b181f57d38bac95eab0566bd67464ab570590a2e6d8b19b74c",
+    "change": "preserve full official project and add only EmbeddedResource; prior-base difference was whitespace only",
+    "focused_rebuild_and_run": "2546 natural0;Debug0/0;327 checks with65536 signed IDs"
+  }
+}

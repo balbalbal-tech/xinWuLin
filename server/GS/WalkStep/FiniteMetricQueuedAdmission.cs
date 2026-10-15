@@ -55,14 +55,15 @@ public sealed partial class FiniteWalkAuthority
         // actual validation path may the caller's Player40000 gate be evaluated.
         if(stop)return PlayerGate(0x40000,"source_5acb23_player40000");
         var walkRefusal=new Recovered_QueuedWalkGuard(new ActualQueuedWalkGuardMemory(this),
-            metricQueuedZeroSkillDomain,heldRoot!,this).Run();
+            metricQueuedSkillDomain,heldRoot!,this).Run();
         return walkRefusal??PlayerGate(0x40000,"source_5acb23_player40000");
     }
-    private NewFiniteZeroSkillDomain? metricQueuedZeroSkillDomain;
+    private NewFixedSkillTypeDomain? metricQueuedSkillDomain;
+    // Existing metric binding hook now binds the verified fixed type catalog.
     private void BindMetricQueuedZeroSkillDomain()
     {
-        if(heldRoot is null)throw new InvalidOperationException("Actual held root required for the finite zero-skill domain.");
-        metricQueuedZeroSkillDomain=new(heldRoot,this);
+        if(heldRoot is null)throw new InvalidOperationException("Actual held root required for the fixed skill-type domain.");
+        metricQueuedSkillDomain=new(heldRoot,this);
     }
     private sealed class ActualQueuedWalkGuardMemory(FiniteWalkAuthority authority):IExternal_QueuedWalkGuardMemory
     {
