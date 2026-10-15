@@ -54,7 +54,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         Pvp: 0, PkMode: 0, TeamSide: -1, BattleGroup: 0, CurrentSpellGroup: 0, SummonSpellId: 0, CreatureCapabilities: 0);
     private readonly Motion movement;
     private readonly bool walkDemo;
-    private Vector3f? retiredPosition;
+    private Vector3f? retiredPosition,retiredDirection;
     private readonly Potentials potentials = new(Strength: 0, Energy: 0, Vitality: 0, Dexterity: 0, Observe: 0);
     private readonly Ownership relationships = new(MasterTeam: 0, MasterGuild: 0, DuelTarget: 0);
     private readonly NewOrdinaryNpcRuntime runtime;
@@ -139,7 +139,15 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         var position=retiredPosition??(motion is {} m?Wire(m.State.Position):new Vector3f(configuration.X,configuration.Y,configuration.Z));
         return new(creation, regionOwner, Guid, instance, revision, live, created,
             configuration, opaque, flags, movement, resources, potentials, relationships,
-            configuration.SourceHeadingDegrees==180?new(0,0,-1):new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
+            retiredDirection??(motion is {} facing?new(checked((float)facing.State.Facing.X),0,checked((float)facing.State.Facing.Z)):configuration.SourceHeadingDegrees==180?new(0,0,-1):new(-1,0,0)),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
+    }
+    internal Snapshot? FaceIdleTarget(AcceptedCoreFrame frame,Func<NewMobileMetricSnapshot?> resolveTarget)
+    {
+        if(!live||!walkDemo)return null;
+        if(revision==long.MaxValue)throw new OverflowException("ordinary_creature_revision_exhausted");
+        var changed=runtime.FaceIdleTarget(frame,resolveTarget);
+        if(changed is null)return null;
+        revision++;return Capture();
     }
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
     internal NewMobileMetricSnapshot? CaptureMotion()=>live?runtime.CaptureMotion():null;
@@ -187,7 +195,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     {
         if (!live) return;
         long next = checked(revision + 1);
-        retiredPosition=Capture().Position;retiredResources=ReadResources();retiredDead=runtime.CaptureHealth().IsDead;runtime.Dispose();live = false; revision = next;
+        var current=Capture();retiredPosition=current.Position;retiredDirection=current.Direction;retiredResources=ReadResources();retiredDead=runtime.CaptureHealth().IsDead;runtime.Dispose();live = false; revision = next;
     }
     public void Dispose()=>Retire();
     // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.

@@ -149,6 +149,15 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             return lastResult;
         }
     }
+    public NewMobileMetricSnapshot? FaceIdleTarget(AcceptedCoreFrame frame,Func<NewMobileMetricSnapshot?> resolveTarget)
+    {
+        lock(gate)
+        {
+            RequireLive();
+            if(!walkDemo||blocked||!stopQueued||lastFrame!=frame.Context.Frame||lastResult?.FullHeartbeatCompleted!=true)return null;
+            return authority.NewFaceIdleOrdinaryMetric(frame,resolveTarget);
+        }
+    }
     public NewMobileMetricSnapshot? CaptureMotion()
     {lock(gate){RequireLive();return walkDemo?authority.CaptureMetricOwned():null;}}
     public bool QueueWalkDemoOnce()

@@ -6,7 +6,7 @@ public readonly record struct MetricFacing(double X,double Z)
 {
     public bool IsValid => double.IsFinite(X) && double.IsFinite(Z) && Math.Abs(X*X+Z*Z-1)<1e-10;
 }
-public enum MetricPlanKind { EstablishWalk, Stop, AcceptedCallback, ReplaceWalk, RetargetCurrent }
+public enum MetricPlanKind { EstablishWalk, Stop, AcceptedCallback, ReplaceWalk, RetargetCurrent, ImmediateFacing }
 
 // Inputs describe caller-verified source FIFO/selected callback boundaries; they are NOT capabilities.
 public readonly record struct MetricCommandBoundary(MetricLifetime Lifetime, ulong CommandSequence, int CommandNumber);
@@ -80,6 +80,15 @@ public static class MetricAction
         ArgumentNullException.ThrowIfNull(state); plan=null; code="metric_stop_boundary";
         if(boundary.Lifetime!=state.Lifetime || boundary.CommandNumber!=1 || boundary.CommandSequence<=state.LastCommandSequence || state.Revision==ulong.MaxValue) return false;
         plan=new(MetricPlanKind.Stop,state,Next(state,state.Position,state.Facing,null,0,state.LastAcceptedFrame,boundary.CommandSequence)); code=""; return true;
+    }
+    // NEW metric spatial adaptation of immediate source command9. No route,
+    // accepted-frame counter, command sequence or position is advanced here.
+    public static bool TryFaceIdle(MetricState state,MetricFacing facing,out MetricActionPlan? plan)
+    {
+        ArgumentNullException.ThrowIfNull(state);plan=null;
+        if(state.Moving||!facing.IsValid||state.Revision==ulong.MaxValue)return false;
+        plan=new(MetricPlanKind.ImmediateFacing,state,Next(state,state.Position,facing,null,0,state.LastAcceptedFrame,state.LastCommandSequence));
+        return true;
     }
     public static bool TryAcceptedCallback(MetricState state,MetricFrameBoundary boundary,out MetricActionPlan? plan,out string code)
     {

@@ -1,4 +1,5 @@
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Server.GS.MobileRegionSampling;
 
 namespace Jianxia2.BusinessHost;
 
@@ -19,6 +20,39 @@ public sealed partial class BusinessServer
         var writer=new PacketWriter();writer.Guid(current.Guid);writer.Vec3(current.Position);
         writer.Vec3(current.Direction);writer.U32(current.Move.MovePathIndex);
         SendMobile(peer,new Packet(216,writer.ToArray()));
+    }
+    private void TryFaceMobileOrdinaryOwnerAfterStop(AcceptedCoreFrame frame)
+    {
+        if(!_mobileOrdinaryFacePending)return;
+        _mobileOrdinaryFacePending=false; // One NEW gameplay attempt per actual stop event.
+        if(!MobileNpcWalkDemoEnabled||_mobileOptions?.NpcFaceOwnerAfterStop!=true||MobileMap.MobileMapId!=25||
+            _mobileOrdinaryCreature is not {Live:true} creature||_mobileOrdinarySubject is not{} subject)return;
+        var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld is {Ready:true,OrdinaryCreatureMotion:true});
+        if(peer?.MobileWorld is not {Runtime:{} runtime,PlayerConnection:{} lease} scope||!MobileAuthority(peer)||
+            scope.Instance!=creature.Capture().Instance||!ReferenceEquals(scope.Sampler,_mobileSampler)||
+            !TryValidateMobilePlayerSender(lease,out var targetPeer)||!ReferenceEquals(targetPeer,peer))return;
+        // The real current Hero is resolved again after source command9's stamps.
+        // No coordinates, target identity or direction are injected from a test sender.
+        var changed=creature.FaceIdleTarget(frame,()=>
+            ReferenceEquals(peer.MobileWorld,scope)&&MobileAuthority(peer)&&_mobileRegistry!.IsLive(runtime)&&
+            TryValidateMobilePlayerSender(lease,out var current)&&ReferenceEquals(current,peer)
+                ?_mobileRegistry.CaptureMetric(runtime):null);
+        if(changed is null)return;
+        if(changed.Move.IsMoving||!changed.Live||!ReferenceEquals(changed.CreationIdentity,creature.CreationIdentity)||
+            !ReferenceEquals(changed.RegionOwner,_mobileOrdinaryRegionOwner)||subject.SourceNpcId!=changed.Configuration.SpawnId)
+            throw new InvalidOperationException("ordinary_immediate_face_identity");
+        // Original changed-only immediate9 -> PC27 opportunity. Explicit NEW64
+        // bridge is bounded to idle, since the client64 consumer cancels a path.
+        var writer=new PacketWriter();writer.Guid(changed.Guid);writer.Vec3(changed.Position);writer.Vec3(changed.Direction);
+        var packet=new Packet(64,writer.ToArray());
+        _mobileSampler!.VisitOrdinaryCommandReceivers(subject,receiver=>
+        {
+            var observer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==receiver.PlayerIndex);
+            if(observer is null||!MobileAuthority(observer)||observer.MobileWorld is not {Ready:true,CreatureKnown:true,OrdinaryCreatureMotion:true} destination||
+                destination.Instance!=changed.Instance||!ReferenceEquals(destination.Sampler,_mobileSampler)||destination.PlayerConnection is not{} sender||sender.Link!=receiver.Link)return;
+            if(!TryValidateMobilePlayerSender(sender,out var recipient)||!ReferenceEquals(recipient,observer))return;
+            SendMobile(observer,packet);
+        });
     }
     private void PublishMobileOrdinaryWalk(New_CanonicalCreatureState.WalkNotice notice)
     {
@@ -46,6 +80,7 @@ public sealed partial class BusinessServer
         // mobile217 bridge uses the already-committed stop position/direction;
         // queue insertion and natural arrival never call this sender.
         var packet=new Packet(notice.CommandKind==2?(ushort)215:(ushort)217,writer.ToArray());
+        if(notice.CommandKind==1&&_mobileOptions?.NpcFaceOwnerAfterStop==true)_mobileOrdinaryFacePending=true;
         _mobileSampler!.VisitOrdinaryCommandReceivers(subject,receiver=>
         {
             var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==receiver.PlayerIndex);
