@@ -1,0 +1,81 @@
+# Windows：手动验证跨图 25 ↔ 8
+
+适用于已同时合入服务端 portal 与客户端 crossmap 的版本。仓库示例为 `D:\xinWuLin`，Godot 为 4.6.3 .NET x64。下面直接调用现有程序；无需新 BAT，也不依赖暂停发布的 Map8 启动器。
+
+前提：本机已有 .NET SDK、x64 Python、已验证的 `business_lua.dll` 及其配套依赖、实际 `maps_s.pak`；仓库已有 10025/10008 的模型与 `navigation.json.gz`。不下载资产、不迁移旧档。服务端和客户端各开一个 PowerShell 窗口。端口 9001 必须空闲。
+
+## 1. 启动独立新档与配对客户端
+
+服务端窗口：修改/输入真实资源路径。`$Save` 首次必须不存在；重启时保留同一路径。不要预建空目录，不要改写 marker。
+
+```powershell
+Set-Location D:\xinWuLin
+$Maps = Read-Host '实际 maps_s.pak 的绝对路径'
+$Native = Read-Host '已验证 business_lua.dll 的绝对路径'
+$Save = 'D:\xinWuLin\runtime\saves-mobile-crossmap-playtest-v1'
+foreach ($p in @($Maps,$Native,'client/assets/maps/10025_quanzhou/navigation.json.gz','client/assets/maps/10008_quanzhoufuxi/navigation.json.gz')) {
+    if (!(Test-Path -LiteralPath $p -PathType Leaf)) { throw "缺少资源：$p" }
+}
+python tools/modern_lua_business/probe_native.py --library $Native
+if ($LASTEXITCODE -ne 0) { throw 'native ABI 检查失败' }
+dotnet build server-business/Online/Jianxia2.BusinessHost.csproj -c Debug -m:1 --nologo
+if ($LASTEXITCODE -ne 0) { throw '服务端编译失败' }
+$Bin = 'server-business/Online/bin/Debug/net8.0'
+$Adjacent = Join-Path $Bin 'business_lua.dll'
+if (Test-Path -LiteralPath $Adjacent) {
+    if ((Get-FileHash $Adjacent).Hash -ne (Get-FileHash $Native).Hash) { throw '输出目录有不同 native DLL；请人工核对，不覆盖' }
+} else { Copy-Item -LiteralPath $Native -Destination $Adjacent -ErrorAction Stop }
+$OldPath = $env:PATH
+try {
+    $env:PATH = (Split-Path $Native -Parent) + ';' + $OldPath
+    dotnet "$Bin/Jianxia2.BusinessHost.dll" `
+      --business-data 'server-business/ModernLua/data/npc-learning' `
+      --maps $Maps --data-dir $Save --port 9001 `
+      --adventure-navigation 'client/assets/maps/10025_quanzhou/navigation.json.gz' `
+      --mobile-bootstrap-profile 'new-mobile-ordinary-creature-repeated-crossmap-v1' `
+      --mobile-bootstrap-projection 'docs/mobile-bootstrap-godot/godot-static-projection.json' `
+      --mobile-map 25 `
+      --mobile-navigation 'client/assets/maps/10008_quanzhoufuxi/navigation.json.gz'
+    if ($LASTEXITCODE -ne 0) { throw "服务端退出：$LASTEXITCODE" }
+} finally { $env:PATH = $OldPath }
+```
+
+看到 `business-ui listening 127.0.0.1:9001` 后，在客户端窗口运行：
+
+```powershell
+Set-Location D:\xinWuLin
+$Godot = 'D:\Godot_v4.6.3-stable_mono_win64\Godot_v4.6.3-stable_mono_win64_console.exe'
+if (!(Test-Path -LiteralPath $Godot -PathType Leaf)) { throw '请将 Godot 路径改为本机实际 .NET 可执行文件' }
+& $Godot --version
+if ($LASTEXITCODE -ne 0) { throw 'Godot 无法启动' }
+dotnet build client/Jianxia2.Client.csproj -c Debug -m:1 --nologo
+if ($LASTEXITCODE -ne 0) { throw '客户端编译失败' }
+& $Godot --headless --path client --editor --import --quit
+if ($LASTEXITCODE -ne 0) { throw 'Godot 资产导入失败' }
+& $Godot --path client res://Business/Business.tscn -- `
+  --business-port 9001 --business-world-profile mobile-decompressed-bootstrap-v1 `
+  --mobile-repeated-v1 --mobile-ordinary-creature-v1 --mobile-crossmap-v1
+if ($LASTEXITCODE -ne 0) { throw "客户端退出：$LASTEXITCODE" }
+```
+
+注册此新档账号并创建角色。四个客户端 profile 参数必须一起使用；客户端不另加地图参数，地图由服务端44决定。独立存档 marker 的 profile 后缀是 `/portal25-8-radius2-v1`，固定25、固定8、旧 ordinary/repeated 档均不可直接使用。
+
+## 2. 实际步行触发往返
+
+用当前移动操作走到地图25入口 `(X≈30.77, Z≈79.62)` 附近2单位内；必须发生服务端实际接受的位置推进。目标为地图8 `(67.41, 7.60)`。地图8返回入口为 `(71.30, 4.71)`，目标地图25 `(32.96, 75.02)`。坐标是世界 X/Z，不是屏幕像素；本说明不承诺已有可见门模型或可点击传送按钮。
+
+观察加载切换、角色恢复移动；地图8不应带入泉州普通NPC，返回25才重新发现它。自动半径2触发属于明确 NEW 临时玩法，不声称原 Script16 已实现。协议路径为43→44→45→42/82/56，客户端不自行改图或上传目标位置覆盖存档。
+
+## 3. 在地图8退出并重开同角色
+
+再次走到8，等角色已进入并可移动。先正常退出客户端，再在服务端窗口 Ctrl+C 停服。用步骤1的相同 `$Save` 和 `--mobile-map 25` 重启，登录原账号选原角色：应回到保存的地图8及保存位置。初始 map25 仅决定新建角色起点，不重置已保存角色。不要同时开两个服务端访问同一个存档目录。
+
+## 出错时保留信息
+
+- `mobile_bootstrap_save_profile_mismatch` / `mobile_portal_no_save_migration`：档案模式不符。首次测试另选不存在的目录；不要改 marker 或删除旧进度。
+- `mobile_portal_both_navigation_required` / `mobile_portal_profile_navigation_required`：核对上述两个导航路径及资源版本，不拿一个地图文件代替另一个。
+- `mobile_crossmap_profile_conflict` / 认证模式不匹配：核对双端是否都已更新，以及客户端四个参数是否齐全。
+- `portal_transition:*` / `ordinary_unpublished_snapshot_shutdown`：保留服务端日志与该档，停止当前进程后从同档冷启动；不要让旧内存覆盖档案或手工改地图字段。
+- `mobile_world_phase_timeout`：保留错误、当前地图及服务端日志，核对双端版本/资源；不要持续重发移动或绕过加载阶段。
+
+本说明参数已对照当前解析器；已有 Linux Debug 编译和47项真实 TCP 检查。Windows 人工运行及完整视觉验收仍由本地验证，不把 TCP 通过当作画面通过。
