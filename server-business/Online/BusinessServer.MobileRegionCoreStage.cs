@@ -21,6 +21,10 @@ public sealed partial class BusinessServer
                 throw new InvalidOperationException("mobile_region_core_clock_mismatch");
             var frame = AcceptedCoreFrame.FromCoreStage(context);
             owner._mobileAcceptedFrames++;
+            // NEW bounded scheduling of the recovered time24 write prefix,
+            // before per-map visits. Full WorldSet prerequisites and localtime
+            // continuations remain unrestored; this does not qualify them.
+            owner.SampleMobileGlobalTime24();
             // Existing NEW fixed map order is retained. No synthetic source prefix callbacks.
             if (owner._mobileOrdinaryMaps is {} maps)
                 foreach (var entry in maps.InMapOrder) owner.VisitMobileRegion(entry.Sampler, frame);
