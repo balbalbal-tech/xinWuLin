@@ -193,8 +193,15 @@ public partial class BusinessMain : Node
     private void ConnectionLost(string message = "连接已断开。请重新登录；状态与保存结果需重新向服务器确认。")
     {
         if (MobileBootstrapEnabled) { MobileConnectionLost(message); return; }
-        if (!_connection.Connected && _connection.CloseReason is not ("not_connected" or "connecting")) RecordConnectionDiagnostic(_connection.CloseReason);
+        // Capture before retirement replaces the connection. Only local, fixed
+        // transport codes reach the UI; never append a remote error or payload.
+        string closeReason = _connection.CloseReason;
+        bool transportClosed = !_connection.Connected;
+        if (transportClosed && closeReason is not ("not_connected" or "connecting")) RecordConnectionDiagnostic(closeReason);
         if (TryFactionTravelConnectionLost()) return;
+        if (transportClosed && closeReason is ("peer_closed" or "receive_queue_full" or "invalid_frame" or
+            "receive_io_error" or "send_io_error" or "binary_send_io_error" or "path_send_io_error" or
+            "connect_timeout" or "connect_failed")) message += "（连接原因：" + closeReason + "）";
         CancelFactionTravelRecovery(true); RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message);
     }
 
