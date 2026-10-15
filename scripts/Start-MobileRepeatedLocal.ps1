@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$SkipClientBuild)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$SkipClientBuild)
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
@@ -32,7 +32,15 @@ if ($TwoPlayerCrossMap) {
     $SaveFolder = 'runtime/saves-mobile-two-player-crossmap-task-v1'
     $ClientLauncher = 'Start-MobileTwoPlayerCrossMap-Client.bat'
 }
-if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second TwoPlayer client after a successful first launch.' }
+if ($EquipmentPreview) {
+    if ($TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $MobileMap -ne 25) { throw 'EquipmentPreview is fixed map25; use it alone without other two-player or cross-map flags.' }
+    $OrdinaryCreature = $true
+    $Profile = 'new-mobile-two-player-equipment-preview-v1'
+    $SaveFolder = 'runtime/saves-mobile-two-player-equipment-preview-v1'
+    $ClientLauncher = 'Start-MobileEquipmentPreview-Client.bat'
+}
+if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap -and -not $EquipmentPreview) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second two-player client after a successful first launch.' }
+$LockedClientBuild = $TwoPlayerCrossMap -or $EquipmentPreview
 $MarkerProfile = $Profile
 if ($CrossMap -or $TwoPlayerCrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
 if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap) {
@@ -131,7 +139,11 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
-        if ($TwoPlayerCrossMap) {
+        if ($EquipmentPreview) {
+            Write-Host 'NEW fixed-map25 two-account equipment preview. Use two DIFFERENT accounts and create fresh characters in this separate save.'
+            Write-Host 'Each new character owns six saved appearance-test items. I or F4 opens the inventory; equipment changes are server-confirmed.'
+            Write-Host 'Appearance only: five verified weapons and male Blue Whale armor. No combat stats or old-save item migration.'
+        } elseif ($TwoPlayerCrossMap) {
             Write-Host 'NEW two-account cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts.'
             Write-Host 'Fresh task-version1 roles only. Unsupported old saves are not migrated or deleted; use the new separate folder.'
         } elseif ($TwoPlayer) {
@@ -170,7 +182,7 @@ function Start-RepeatedClient {
     $ClientBuildLock = Join-Path $Root 'runtime/mobile-two-player-crossmap-client-build.lock'
     Push-Location $Root
     try {
-    if ($TwoPlayerCrossMap) {
+    if ($LockedClientBuild) {
         try {
             if ($SkipClientBuild) { $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read) }
             else { $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None) }
@@ -181,7 +193,7 @@ function Start-RepeatedClient {
         if ($LASTEXITCODE -ne 0) { throw 'Client build failed.' }
         & $Godot --headless --path (Join-Path $Root 'client') --editor --import --quit
         if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
-        if ($TwoPlayerCrossMap) {
+        if ($LockedClientBuild) {
             $ClientBuildLease.Dispose(); $ClientBuildLease = $null
             $ClientBuildLease = [IO.File]::Open($ClientBuildLock, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
         }
@@ -195,6 +207,7 @@ function Start-RepeatedClient {
         if ($CrossMap) { $ClientArguments += '--mobile-crossmap-v1' }
         if ($TwoPlayer) { $ClientArguments += '--mobile-two-player-v1' }
         if ($TwoPlayerCrossMap) { $ClientArguments += '--mobile-two-player-crossmap-v1' }
+        if ($EquipmentPreview) { $ClientArguments += '--mobile-equipment-preview-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { if ($null -ne $ClientBuildLease) { $ClientBuildLease.Dispose() }; Pop-Location }
@@ -233,7 +246,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($TwoPlayerCrossMap) { Write-Host 'See docs/windows-mobile-two-player-crossmap/README.md.' }
+    if ($EquipmentPreview) { Write-Host 'See docs/windows-mobile-equipment-preview/README.md.' }
+    elseif ($TwoPlayerCrossMap) { Write-Host 'See docs/windows-mobile-two-player-crossmap/README.md.' }
     elseif ($TwoPlayer) { Write-Host 'See docs/windows-mobile-two-player/README.md.' }
     elseif ($CrossMap) { Write-Host 'See docs/mobile-portal-travel/WINDOWS.md.' }
     elseif ($MobileMap -eq 8) { Write-Host 'See docs/windows-mobile-map8/README.md.' }
