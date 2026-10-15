@@ -299,6 +299,10 @@ public sealed class MobileBootstrapClient : IDisposable
     {
         switch (packet.Opcode)
         {
+            case 5 when EnableNativeClock:
+                var systemTime=MobileWorldCodec.DecodeSystemTime(packet);
+                NativeClock.ApplySystemTime(ConnectionGeneration,systemTime);
+                return;
             case 4 when EnableNativeClock:
                 var pong=MobileWorldCodec.DecodePong(packet);
                 NativeClock.ApplyPong(ConnectionGeneration,_milliseconds(),_unixMilliseconds(),pong.ServerUnixMilliseconds);
@@ -753,10 +757,23 @@ public sealed class MobileNativeClock
     public long PongCount { get; private set; }
     public long LatencyMilliseconds { get; private set; }
     public long? LastServerUnixMilliseconds { get; private set; }
+    public MobileSystemTime? SystemTime { get; private set; }
+    public long? StartServerDayUnixSeconds { get; private set; }
+    public TimeSpan? ServerTimezoneOffset { get; private set; }
     public void Bind(long connectionGeneration)
     { Retire();Active=true;_generation=connectionGeneration; } // Original ResetLatencyTime initializes lastSend=0.
     public void Retire()
-    { Active=Pending=false;_generation=_lastSend=_offset=SentCount=PongCount=LatencyMilliseconds=0;LastServerUnixMilliseconds=null; }
+    { Active=Pending=false;_generation=_lastSend=_offset=SentCount=PongCount=LatencyMilliseconds=0;LastServerUnixMilliseconds=null;SystemTime=null;StartServerDayUnixSeconds=null;ServerTimezoneOffset=null; }
+    public bool ApplySystemTime(long generation,MobileSystemTime value)
+    {
+        if(!Active||generation!=_generation)return false;
+        // AppTime.SetOffsetServerTZ negates I32 before widening; CalcServerDayTime
+        // uses signed remainder and unchecked I64 arithmetic, not floor/modulo.
+        long day=unchecked(value.ServerStartUnixSeconds-(value.ServerStartUnixSeconds-value.SourceTimezoneOffsetSeconds)%86400);
+        var offset=new TimeSpan((long)unchecked(-value.SourceTimezoneOffsetSeconds)*10_000_000L);
+        SystemTime=value;StartServerDayUnixSeconds=day;ServerTimezoneOffset=offset;
+        return true; // Does not acknowledge ping or set the MoveProver clock.
+    }
     public bool TryPing(long generation,long monotonicMilliseconds)
     {
         if(!Active||generation!=_generation)return false;
