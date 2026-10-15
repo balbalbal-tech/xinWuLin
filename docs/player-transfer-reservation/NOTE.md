@@ -1,0 +1,13 @@
+# Same-pool target root preparation and exact abort
+
+This is a bounded preparation/cancellation core built on the actual shared Player pool. PrepareTransfer accepts an exact live source handle and another registry owned by the same SharedPlayerPool. It reserves a free target-local root slot under the existing shared gate. It does not acquire a third Player slot: two live players can fill P1/P2 while one prepares a target root slot in the other map.
+
+The issued TransferPreparation is an opaque reference object, stored identically in the source's handle-keyed outgoing registry and the target's root-slot-keyed incoming registry. No caller-supplied boolean, slot number, generation claim or constructed token can authorize release. Abort removes each registration only if it still references that exact object. Repeated or stale aborts cannot clear a later reservation. One source handle can have one preparation at a time; ordinary root admission skips reserved slots.
+
+Source retirement cancels its outgoing reservation. Registry disposal cancels its incoming and outgoing reservations under the same gate before retiring local entries. Target disposal leaves the source P and NPC alive. A subsequent preparation or slot reuse cannot be released by the old token. Failure to admit into a reserved target root returns the separately acquired admission P reservation via the existing cleanup path.
+
+Preparation and abort do not freeze, stop, detach or replace the source wrapper, revoke child/callback/connection capabilities, write P+178/180, move NPC/region/context state, construct a target NPC or publish a target handle. The token has no Commit method. It is not a stopped-state proof or migration authority. A future real commit must validate the current exact source, actual NPC/context migration and source-backed stop evidence; no success stub is supplied. Host Portal behavior remains unchanged.
+
+The map25/map8 test uses actual navigation, real published registry entries and retained child view access. It checks full-P-pool preparation, unchanged actual P/NPC identities and fields, duplicate/foreign rejection, exact cancellation across source retirement and target disposal, normal admission exclusion, and released capacity reuse. No new test matrix or live client transfer is claimed.
+
+Validation: driver 60151 naturally exited 0. Both Debug builds had zero warnings/errors. The new 19 exact prepare/abort checks and the existing 16 shared Player pool checks passed. This isolated source continues player-shared-pool-next; separately published stop/metric-spatial work is not consumed by this no-commit core.

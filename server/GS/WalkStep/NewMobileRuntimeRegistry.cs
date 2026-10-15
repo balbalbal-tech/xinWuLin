@@ -218,6 +218,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             var e=Resolve(handle,false);
             int playerSlot=e.PlayerPoolIndex;
             e.Published=false;e.Frozen=true;
+            CancelOutgoingTransfer(e.Handle);
             e.Player.RetireCanonical(); // NEW revoke canonical reads/connection before disposal
             e.Entity.RevokeRegistration(handle); // invalidate BEFORE unlink/reuse/dispose
             roots[handle.Slot]=null;rootSlots[handle.Slot]=null;players[playerSlot]=null;
@@ -229,6 +230,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     {lock(gate)
         {
             if(disposed)return;
+            CancelAllTransferReservations();
             List<Exception>? failures=null;
             for(int slot=1;slot<roots.Length;slot++)
                 if(roots[slot] is {} e)try{Retire(e.Handle);}catch(Exception error){(failures??=new()).Add(error);}

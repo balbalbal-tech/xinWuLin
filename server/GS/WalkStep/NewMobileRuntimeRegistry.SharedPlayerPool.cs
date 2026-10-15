@@ -82,7 +82,7 @@ public sealed partial class NewMobileRuntimeRegistry
     }
     private int FindAvailableRootSlot()
     {
-        for(int i=1;i<roots.Length;i++)if(roots[i] is null&&rootSlots[i] is null)return i;
+        for(int i=1;i<roots.Length;i++)if(roots[i] is null&&rootSlots[i] is null&&!incomingTransfers.ContainsKey(i))return i;
         throw new InvalidOperationException("Bounded root registry is reserved or live");
     }
 }
