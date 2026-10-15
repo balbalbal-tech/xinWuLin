@@ -39,20 +39,33 @@ public sealed record MobileNpcPresentation(ObjGuid Guid, InstGuid InstanceGuid, 
     public bool IsDead => false;
 }
 
+// A local name overlay retains the actual82 creation reference; it never replaces it.
+public sealed record MobileObjectName(object CreationIdentity, string? Name);
+
 public sealed record MobileBootstrapSnapshot
 {
     public MobileMapPresentation? Map { get; }
     public bool Entered { get; }
     public MobileHeroPresentation? Hero { get; }
     public IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> Npcs { get; }
+    private readonly IReadOnlyDictionary<ObjGuid, MobileObjectName> names;
+    public string CurrentName(ObjGuid guid)
+    {
+        object? creation = Hero is { } hero && hero.Guid == guid ? hero : Npcs.GetValueOrDefault(guid);
+        if (creation is not null && names.TryGetValue(guid, out var value) && ReferenceEquals(value.CreationIdentity, creation))
+            return value.Name ?? string.Empty; // Original null/empty name draws an empty label.
+        return creation switch { MobileHeroPresentation h => h.Name, MobileNpcPresentation n => n.Name, _ => string.Empty };
+    }
     public bool OwnerHpFixture { get; }
     public long? CurrentHp { get; }
     public long? CurrentMaxHp { get; }
     public double CurrentHpRatio => CurrentMaxHp is > 0 && CurrentHp is { } hp ? Math.Clamp((double)hp / CurrentMaxHp.Value, 0, 1) : 0;
     public MobileBootstrapSnapshot(MobileMapPresentation? map, bool entered, MobileHeroPresentation? hero,
-        IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> npcs, MobileAttributeState? attributes = null)
+        IReadOnlyDictionary<ObjGuid, MobileNpcPresentation> npcs, MobileAttributeState? attributes = null,
+        IReadOnlyDictionary<ObjGuid, MobileObjectName>? names = null)
     {
         Map = map; Entered = entered; Hero = hero;
+        this.names = new ReadOnlyDictionary<ObjGuid, MobileObjectName>(names is null ? new Dictionary<ObjGuid, MobileObjectName>() : new Dictionary<ObjGuid, MobileObjectName>(names));
         OwnerHpFixture = attributes is { Active: true, OwnerHpFixture: true };
         CurrentHp = hero is null ? null : attributes is { Active: true } && ReferenceEquals(attributes.Scope.CreationIdentity, hero)
             ? checked((long)attributes.ReadRaw(3)) : hero.Hp;

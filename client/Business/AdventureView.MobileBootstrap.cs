@@ -161,6 +161,19 @@ internal partial class AdventureView
         if (snapshot.Hero is { } player) EnsureMobileActor(binding, player.Guid, player);
         foreach (var npc in snapshot.Npcs.Values)
         { _mobileNpcSeen = true; EnsureMobileActor(binding, npc.Guid, npc); }
+        SyncMobileNames(binding, snapshot);
+    }
+
+    private void SyncMobileNames(MobileBootstrapViewBinding binding, MobileBootstrapSnapshot snapshot)
+    {
+        if (!MobileCurrent(binding) || !snapshot.Entered) return;
+        foreach (var (guid, actor) in _mobileActors)
+        {
+            if (!_mobileActorCreations.TryGetValue(guid, out var creation) || !snapshot.ContainsCreation(guid, creation)) continue;
+            var label = actor.GetChildren().OfType<Label3D>().FirstOrDefault();
+            string name = snapshot.CurrentName(guid);
+            if (label is not null && label.Text != name) label.Text = name;
+        }
     }
 
     private void EnsureMobileActor(MobileBootstrapViewBinding binding, ObjGuid guid, object projection)
@@ -215,6 +228,7 @@ internal partial class AdventureView
             _mobileActors.Add(guid, candidate); _mobileActorCreations.Add(guid, pending.Projection); candidate.Visible = true;
             if (hero) _player = candidate;
             candidate = null;
+            if (_mobileSnapshot is { } currentNames) SyncMobileNames(binding, currentNames);
             ProcessMobileCamera();
         }
         catch (OperationCanceledException) { }

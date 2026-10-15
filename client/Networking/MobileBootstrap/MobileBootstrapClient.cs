@@ -47,6 +47,7 @@ public sealed class MobileBootstrapClient : IDisposable
     public MobileEquipmentState? EquipmentState {get;private set;}
     private long _equipmentRequestedAt;
     public MobileAttributeState? HeroAttributes { get; private set; }
+    private readonly Dictionary<ObjGuid, MobileObjectName> _renamedObjects = new();
     public MobileNativeClock NativeClock { get; } = new();
     public MobileNativeClockPresentation ClockPresentation => NativeClock.Snapshot(_unixMilliseconds());
     private readonly Func<long> _unixMilliseconds;
@@ -184,7 +185,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 or 51 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 218 or 219 or 220 or 221)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || RequireGodotPresentation && packet.Opcode == 69 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 or 51 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 218 or 219 or 220 or 221)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -344,6 +345,21 @@ public sealed class MobileBootstrapClient : IDisposable
                     Presentation = new(Presentation.Map, true, null, EmptyNpcs());
                 }
                 EnteredMap = enter; Phase = MobileBootstrapPhase.InMap; _phaseDeadline.Clear(); return;
+            case 69 when RequireGodotPresentation:
+                var rename = MobileWorldCodec.DecodeRename(packet); // Full decode precedes active-scope lookup or mutation.
+                if (!WorldOwnerCurrent || Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_rename_owner_or_phase");
+                if (Phase != MobileBootstrapPhase.InMap) return;
+                if (EnableTwoPlayer && rename.Guid != HeroGuid && rename.Guid.TypeId == 11)
+                { RemotePlayerScope?.Registry.ApplyRename(rename); return; }
+                if (EnableOrdinaryCreature && rename.Guid != HeroGuid)
+                { OrdinaryScope?.Registry.ApplyRename(rename); return; }
+                object? renameCreation = Presentation.Hero is { } namedHero && namedHero.Guid == rename.Guid
+                    ? namedHero : Presentation.Npcs.GetValueOrDefault(rename.Guid);
+                if (renameCreation is null || !_objects.ContainsKey(rename.Guid) || !Presentation.ContainsCreation(rename.Guid, renameCreation)) return;
+                _renamedObjects[rename.Guid] = new(renameCreation, rename.Name);
+                Presentation = new(Presentation.Map, true, Presentation.Hero, Presentation.Npcs, HeroAttributes, _renamedObjects);
+                return;
             case 82:
                 if (Phase != MobileBootstrapPhase.InMap || EnteredMap is null) throw new InvalidDataException("mobile_create_before_enter");
                 // Route by the fixed GUID prefix; ordinary body validation stays in its one ingress.
@@ -381,12 +397,12 @@ public sealed class MobileBootstrapClient : IDisposable
                         if(EnableEquipmentPreview)EquipmentState=new(obj.Guid,heroBody);
                         if (EnableOwnerHpAdmission || EnableTwoPlayer)
                             HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer ? heroBody.Values32 : null);
-                        Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes);
+                        Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes, _renamedObjects);
                     }
                     else
                     {
                         _npcs.Add(obj.Guid, MobileBootstrapPresentation.ProjectNpc(EnteredMap, obj));
-                        Presentation = new(Presentation.Map, true, Presentation.Hero, CopyNpcs(), HeroAttributes);
+                        Presentation = new(Presentation.Map, true, Presentation.Hero, CopyNpcs(), HeroAttributes, _renamedObjects);
                     }
                 }
                 _objects.Add(obj.Guid, obj);
@@ -494,7 +510,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     throw new InvalidDataException("mobile_hero_attributes_creation");
                 selfAttributes.ApplyPlayerLimited(selfUpdate);
                 if(selfAttributes.Active&&ReferenceEquals(HeroAttributes,selfAttributes)&&ReferenceEquals(Presentation.Hero,selfHero))
-                    Presentation=new(Presentation.Map,true,selfHero,Presentation.Npcs,selfAttributes);
+                    Presentation=new(Presentation.Map,true,selfHero,Presentation.Npcs,selfAttributes,_renamedObjects);
                 return;
             case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid().TypeId==11:
                 if(!WorldOwnerCurrent||RemotePlayerScope is not { } playerAttributes||!playerAttributes.Registry.Active||
@@ -556,7 +572,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     !ReferenceEquals(HeroAttributes, attributes) || !ReferenceEquals(Presentation.Hero, currentHero) ||
                     attributes.Scope.FacadeId != InstanceId || attributes.Scope.ConnectionGeneration != ConnectionGeneration ||
                     attributes.Scope.MapEpoch != ScopeEpoch || !ReferenceEquals(attributes.Scope.CreationIdentity, currentHero)) return;
-                Presentation = new(Presentation.Map, true, currentHero, Presentation.Npcs, attributes);
+                Presentation = new(Presentation.Map, true, currentHero, Presentation.Npcs, attributes, _renamedObjects);
                 return;
             case 56:
                 if (EnableRepeatedPath)
@@ -614,10 +630,10 @@ public sealed class MobileBootstrapClient : IDisposable
                 }
                 if (_objects.Remove(removed))
                 {
-                    RemoveCount++; _npcs.Remove(removed);
+                    RemoveCount++; _npcs.Remove(removed); _renamedObjects.Remove(removed);
                     if (removed == HeroGuid) { EquipmentState?.Retire();EquipmentState=null; HeroAttributes?.Retire(); HeroAttributes = null; OnePath?.Retire(); OnePath = null; RepeatedPath?.Retire(); RepeatedPath = null; _movementScope.Cancel(); }
                     if (RequireGodotPresentation)
-                        Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs(), HeroAttributes);
+                        Presentation = new(Presentation.Map, true, removed == HeroGuid ? null : Presentation.Hero, CopyNpcs(), HeroAttributes, _renamedObjects);
                 }
                 return;
             case 43:
@@ -729,7 +745,7 @@ public sealed class MobileBootstrapClient : IDisposable
         EquipmentState?.Retire();EquipmentState=null;
         HeroAttributes?.Retire(); HeroAttributes = null;
         RetireMovement(); TransitionMotion = null;
-        ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear();
+        ScopeEpoch++; LoadingMap = null; EnteredMap = null; _objects.Clear(); _npcs.Clear(); _renamedObjects.Clear();
         Presentation = MobileBootstrapSnapshot.Empty;
     }
     private void RetireScope()

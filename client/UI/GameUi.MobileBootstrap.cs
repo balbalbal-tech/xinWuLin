@@ -47,7 +47,7 @@ public partial class GameUi
         if (clock is not null) hud.SetText("$timeLabel", clock.DisplayText);
         if (snapshot.Entered && snapshot.Hero is { } hero)
         {
-            hud.SetText("$playerName", hero.Name); hud.SetText("$HeroLevel", hero.Level.ToString());
+            hud.SetText("$playerName", snapshot.CurrentName(hero.Guid)); hud.SetText("$HeroLevel", hero.Level.ToString());
             hud.SetText("$hpLbl", $"{snapshot.CurrentHp}/{snapshot.CurrentMaxHp}"); hud.SetFill("$myHpSlider/fg", snapshot.CurrentHpRatio);
             hud.SetText("$lblexp", hero.Experience.ToString());
         }

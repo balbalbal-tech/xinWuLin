@@ -42,6 +42,12 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if (!entries.TryGetValue(update.Guid, out var entity)) return false;
         RequireCurrent(entity); entity.ApplyMoveChange(update); return true;
     }
+    public bool ApplyRename(RenameMessage value)
+    {
+        CheckActive();
+        if (!entries.TryGetValue(value.Guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyRename(value.Name); return true;
+    }
     // Bounded NEW health overlay; unknown GUID never creates a controller.
     internal bool ApplyPath(OrdinaryPathPacket packet, bool start)
     {
@@ -151,6 +157,14 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
 public sealed class New_OrdinaryObject
 {
     private byte[] wire;
+    // Locatable.ReName changes the current name, separate from the saved82 bytes.
+    public bool HasRename { get; private set; }
+    public string? RenamedName { get; private set; }
+    internal void ApplyRename(string? name)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        RenamedName = name; HasRename = true;
+    }
     private Packet? equipmentOverlay;
     private readonly ObjGuid hero;
     private long? healthOverlay, maximumOverlay;
@@ -191,6 +205,7 @@ public sealed class New_OrdinaryObject
             next ??= OrdinaryPathState.Empty(true);
             next.CopySmoothSyncFrom(old);
         }
+        HasRename=false;RenamedName=null;
         wire=bytes;path=next;PathHeadingDegrees=null;equipmentOverlay=null;
         moveSpeedOverlay=turnSpeedOverlay=playerFlagsOverlay=null;healthOverlay=maximumOverlay=null;deadOverlay=null;
         relocation=remotePlayer&&StopCorrectionActive?(decoded.Body.Locatable.Position,decoded.Body.Locatable.Direction):null;
