@@ -135,7 +135,7 @@ public sealed partial class BusinessServer
             var template=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.TemplateFile));
             _mobileOrdinaryRegionOwner=new object();
             _mobileOrdinaryCreature=new(template,InstGuid.Create(1,25,projection.InstanceType),_mobileOrdinaryRegionOwner,_time,
-                projection.NativeX,projection.NativeY,projection.NativeDirection64);
+                projection.NativeX,projection.NativeY,projection.NativeDirection64,playerRegistry:_mobileRegistry);
             // Sampling and finite heartbeat share this instance's actual held
             // root/FIFO. Its managed stationary overlay is not native registration.
             subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);

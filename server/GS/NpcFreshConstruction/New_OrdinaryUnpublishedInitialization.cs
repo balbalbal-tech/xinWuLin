@@ -36,6 +36,11 @@ public sealed partial class Recovered_NpcFreshConstruction
             // MP/third and every other scalar retain the actual reset values, including zero maxima.
             currentReferences[0xc50]=this;
             for(int i=0;i<8;i++)WriteCurrent(0xc50+i,new(0xc50+i,true,null,"npc",0));
+            // NEW no-drop gameplay initialization. 5a9887 uses the value 2 before
+            // template loading may replace it; this does not execute all 5a9844.
+            // The actual fresh null1218/empty1228 and self attribute owner were
+            // established above. 4cbe3a will read this field even with no drops.
+            D(0x1220,2);
             mobileInitialized=true;
         }
     }

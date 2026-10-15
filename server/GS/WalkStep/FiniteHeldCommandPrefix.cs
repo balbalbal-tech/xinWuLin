@@ -147,7 +147,7 @@ public sealed partial class FiniteWalkAuthority
                 state.Data=state.Data with {Counter18B0=Known<int>.Of(unchecked((int)next))};
                 Mark(0x5aa968,"Write",0x18b0,next);
                 int hp=unchecked((int)Read(0x5aa980,0x1c8));
-                if(hp<=0)throw new PrefixStop(0x5aa992,"Dead/admission arithmetic branch not recovered",-1);
+                if(hp<=0)AdmitOrdinaryDeathAt5aa992(sourceFrame,Mark);
                 if((Read(0x5aaa43,0x138)&2)==0)
                 {
                     Mark(0x58b3a8,"StableGlobalFrame",0x1c,sourceFrame);
@@ -163,6 +163,12 @@ public sealed partial class FiniteWalkAuthority
                         heldRoot.NewWriteTimerStampAt58b432(owner,sourceFrame);
                         Mark(0x58b432,"Write",0xef8,sourceFrame);
                     }
+                }
+                if(ordinaryDeathEnabled && (state.Data.Action140.Value is 5 or 6 || state.Queue.Recovered_TryPeekRaw(out var deathHead) && deathHead.KindAt0x00==8))
+                {
+                    ContinueOrdinaryDeathDispatchAndAction(sourceFrame,Mark);
+                    Mark(0x5aaada,"PostActionTailPending",-1,null);
+                    return Finish(HeldPrefixDisposition.TailPending5aaada,0x5aaada,"Finite ordinary death callback completed; PC26 event recorded without mobile mapping.");
                 }
                 var reached=new ReachedCommandBoundary(owner,heldRoot,invocation,state,frame,sourceFrame);
                 if(!reached.Matches(owner,heldRoot,invocation,state,frame))throw new InvalidOperationException("Invocation binding lost.");

@@ -70,7 +70,15 @@ public sealed partial class FiniteWalkAuthority
                 else if(prefix.Disposition!=HeldPrefixDisposition.TailPending5aaada)
                     return Finish(FiniteHeartbeatDisposition.UnsupportedPrefixOrAction,prefix.BoundaryPc,prefix.Reason);
                 stage=FiniteHeartbeatDisposition.UnsupportedMaintenance;
-                Need((ReadHeld(0x1448,4,0x5aaada)&0x80)==0,0x5aaada,"Ordinary finite profile requires actual flag80 clear.");
+                if((ReadHeld(0x1448,4,0x5aaada)&0x80)!=0)
+                {
+                    Need(ordinaryDeathEnabled && (state.Data.Flags138.Value&2)!=0 && state.Data.Action140.Value is 5 or 6,
+                        0x5aaada,"Flag80 skip requires the admitted ordinary death owner.");
+                    trace.Add(new(0x5aaada,"source.flag80.skip-maintenance",0x1448));
+                    stage=FiniteHeartbeatDisposition.UnsupportedOuterTail;
+                    uint deathReturn=ApplyFiniteOuterTail(observations,trace);
+                    return Finish(FiniteHeartbeatDisposition.SourceReturned,deathReturn,"Finite ordinary death action/tail returned; native notification is not transported.");
+                }
                 // Source32 counter is explicitly reinterpreted signed for signed native idiv.
                 int sourceFrame=unchecked((int)(uint)frame.Context.Frame);
                 var observed=CaptureMaintenance(observations);

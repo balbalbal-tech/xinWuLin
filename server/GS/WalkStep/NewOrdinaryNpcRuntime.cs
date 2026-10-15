@@ -5,10 +5,11 @@ using Jianxia2.Server.GS.WalkDispatch;
 
 namespace Jianxia2.Server.GS.WalkStep;
 
-public sealed record OrdinaryNpcHealth(int Hp,int MaxHp,int Mp,int MaxMp);
+public sealed record OrdinaryNpcHealth(int Hp,int MaxHp,int Mp,int MaxMp,bool IsDead);
 public sealed record OrdinaryNpcInspection(object RootLifetime,object FifoLifetime,object RegionOwner,bool Live,
     bool PoolResolvesSame,bool SameFifo,bool AttributeOwnerIsSelf,int Kind,int Flags,int QueueCount,
-    int Counter18B0,int Idle18C4,long LastFrame,long Completed,FiniteHeartbeatResult? LastResult);
+    int Counter18B0,int Idle18C4,long LastFrame,long Completed,FiniteHeartbeatResult? LastResult,
+    int Action,int Duration,bool OwnsOccupancy,long DeathNotifications,bool IsDead);
 
 // NEW bounded managed slot/occupancy ownership for one stationary ordinary NPC.
 // Separate from the Hero registry. It owns actual constructor children/FIFO and one
@@ -27,7 +28,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
     private FiniteHeartbeatResult? lastResult;
     private static long serial;
     public const string Policy="new-stationary-ordinary-npc-heartbeat-v1";
-    public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100)
+    public NewOrdinaryNpcRuntime(uint sourceId,int template,object regionOwner,int nativeX,int nativeY,sbyte direction,int hp=100,int maxHp=100,NewMobileRuntimeRegistry? playerRegistry=null)
     {
         ArgumentNullException.ThrowIfNull(regionOwner);
         if(sourceId==0 || nativeX<0 || nativeY<0)throw new ArgumentOutOfRangeException(nameof(sourceId));
@@ -53,12 +54,12 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
                 ContextOwnerRootIdentity=K(ReferenceEquals(root.CurrentOwnerAt118,root)?identity:throw new InvalidOperationException()),
                 OwnsCurrentOccupancy=K(occupancy[cy*16+cx]==1),TriggerCache110C=K(I(0x110c))};
             claimed=FiniteWalkAuthority.BindHeldRoot(root,ReadInitial(originX,originY),new WalkWorldSeed(world),seed);
-            authority=claimed;
+            authority=claimed;authority.NewBindOrdinaryDeathDomain(root,slots,playerRegistry);
         }
         catch {slots[1]=null;if(claimed is not null)claimed.DisposeHeldRoot();else root.Dispose();throw;}
     }
     public OrdinaryNpcHealth CaptureHealth()
-    {lock(gate){RequireLive();var a=authority.Snapshot().Root.Attributes;return new(a[2],a[1],a[15],a[14]);}}
+    {lock(gate){RequireLive();var s=authority.Snapshot().Root;var a=s.Attributes;return new(a[2],a[1],a[15],a[14],(s.Flags138.Value&2)!=0);}}
     public SourceSubjectState ReadSamplingState()
     {
         lock(gate)
@@ -71,11 +72,11 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
         }
     }
     // Explicit controlled runtime transaction, not a recovered damage/heal/revive writer.
-    public void SetHealth(int hp,int maxHp)
+    public void SetHealth(int hp,int maxHp,sbyte? controlledLastHitDirection=null)
     {
         lock(gate)
         {
-            RequireLive();authority.NewSetStationaryOrdinaryHealth(root,hp,maxHp);
+            RequireLive();authority.NewSetStationaryOrdinaryHealth(root,hp,maxHp,controlledLastHitDirection);
             if(hp>0 && blocked && lastResult?.BoundaryPc==0x5aa992)blocked=false;
         }
     }
@@ -99,9 +100,9 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
     {
         lock(gate)
         {
-            RequireLive();var s=authority.Snapshot().Root;
+            RequireLive();var s=authority.Snapshot().Root;var death=authority.NewInspectOrdinaryDeath();
             return new(root,fifo,regionOwner,true,ReferenceEquals(slots[1],root),authority.NewOwnsMobileFifo(root,fifo),
-                root.NewMobileAttributeOwnerIsSelf,s.Kind15C.Value,s.Flags138.Value,s.QueueCount,s.Counter18B0.Value,s.Idle18C4.Value,lastFrame,completed,lastResult);
+                root.NewMobileAttributeOwnerIsSelf,s.Kind15C.Value,s.Flags138.Value,s.QueueCount,s.Counter18B0.Value,s.Idle18C4.Value,lastFrame,completed,lastResult,death.Action,death.Duration,death.Occupancy,death.Notifications,death.Dead);
         }
     }
     public void Dispose()
@@ -133,7 +134,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
 
 public sealed partial class FiniteWalkAuthority
 {
-    internal void NewSetStationaryOrdinaryHealth(Recovered_NpcFreshConstruction expected,int hp,int maxHp)
+    internal void NewSetStationaryOrdinaryHealth(Recovered_NpcFreshConstruction expected,int hp,int maxHp,sbyte? controlledLastHitDirection)
     {
         lock(state.Gate)
         {
@@ -142,8 +143,11 @@ public sealed partial class FiniteWalkAuthority
                 state.Data.Action140!=Known<int>.Of(0)||state.Data.Callback148!=Known<ulong>.Of(0x5bc85e)||state.Queue.Count!=0)
                 throw new InvalidOperationException("Exact stationary non-player owner required.");
             if(hp<0||maxHp<1||hp>maxHp||maxHp>1_000_000)throw new ArgumentOutOfRangeException(nameof(hp));
+            if(hp==0 && controlledLastHitDirection is not (>=0 and <64))
+                throw new ArgumentException("Controlled HP0 requires explicit NEW last-hit direction",nameof(controlledLastHitDirection));
             long next=checked(revision+1);
             var attributes=new ReadOnlyDictionary<int,int>(new Dictionary<int,int>(state.Data.Attributes){[1]=maxHp,[2]=hp});
+            if(hp==0)heldRoot!.NewSetOrdinaryLastHitDirection(owner,controlledLastHitDirection!.Value);
             state.Data=state.Data with{Attributes=attributes};pending=null;revision=next;
         }
     }

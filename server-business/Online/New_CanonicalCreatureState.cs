@@ -8,7 +8,7 @@ using Jianxia2.Server.GS.WalkStep;
 namespace Jianxia2.BusinessHost;
 
 // NEW runtime ownership and explicit mobile initialization policy. The stationary
-// NPC now owns one recovered fresh root/FIFO; native registration/death remain unsupported.
+// NPC now owns one recovered fresh root/FIFO; native registration and complete respawn remain unsupported.
 internal sealed class New_CanonicalCreatureState : IDisposable
 {
     internal const string Profile = "new-mobile-ordinary-creature-v1";
@@ -52,6 +52,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     private readonly Ownership relationships = new(MasterTeam: 0, MasterGuild: 0, DuelTarget: 0);
     private readonly NewOrdinaryNpcRuntime runtime;
     private Resources? retiredResources;
+    private bool retiredDead;
     private Resources ReadResources()
     {
         if(retiredResources is {} retired)return retired;
@@ -64,7 +65,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal bool Live => live;
 
     internal New_CanonicalCreatureState(Template template, InstGuid instance, object regionOwner,
-        TimeProvider time, int nativeX, int nativeY, byte nativeDirection)
+        TimeProvider time, int nativeX, int nativeY, byte nativeDirection, NewMobileRuntimeRegistry? playerRegistry=null)
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
@@ -73,7 +74,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
         created = time.GetTimestamp();
-        runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection));
+        runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry);
     }
 
     internal static Template ReadTemplate(string path)
@@ -103,7 +104,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         var resources=ReadResources();
         return new(creation, regionOwner, Guid, instance, revision, live, created,
             configuration, opaque, flags, movement, resources, potentials, relationships,
-            new(-1,0,0),resources.Hp==0,false);
+            new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false);
     }
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
     internal void ContinueHeartbeat(AcceptedCoreFrame frame)
@@ -124,14 +125,16 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         if (hp < 0 || maxHp < 1 || hp > maxHp || maxHp > 1_000_000)
             throw new ArgumentOutOfRangeException(nameof(hp), "NEW bounded creature health contract");
         long next = checked(revision + 1);
-        runtime.SetHealth(checked((int)hp),checked((int)maxHp));
+        // NEW no-attacker controlled test input, explicitly direction0 in the
+        // verified 64-direction domain. This is not a simulated skill/hit event.
+        runtime.SetHealth(checked((int)hp),checked((int)maxHp),controlledLastHitDirection:hp==0?(sbyte)0:null);
         revision = next;
     }
     internal void Retire()
     {
         if (!live) return;
         long next = checked(revision + 1);
-        retiredResources=ReadResources();runtime.Dispose();live = false; revision = next;
+        retiredResources=ReadResources();retiredDead=runtime.CaptureHealth().IsDead;runtime.Dispose();live = false; revision = next;
     }
     public void Dispose()=>Retire();
     // 64a2f2..64a3d9: source percent, with its large-max divide-first branch.
