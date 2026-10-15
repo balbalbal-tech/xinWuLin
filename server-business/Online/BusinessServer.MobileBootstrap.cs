@@ -233,7 +233,6 @@ public sealed partial class BusinessServer
             while(await timer.WaitForNextTickAsync(_stop.Token))lock(_gate)
             {
                 if(_disposed)break;
-                if(ObserveUnpublishedRecovery())continue;
                 PollMobileBootstrapCore();
             }
         }
@@ -246,10 +245,11 @@ public sealed partial class BusinessServer
         }
     }
     // Both production timer and controlled-clock tests use this one Breathe path.
-    internal void PollMobileBootstrapOnce() { lock(_gate) { if(!_disposed&&!ObserveUnpublishedRecovery())PollMobileBootstrapCore(); } }
+    internal void PollMobileBootstrapOnce() { lock(_gate) { if(!_disposed)PollMobileBootstrapCore(); } }
     private void PollMobileBootstrapCore()
     {
-        if(!AllBusinessSaved)return;
+        DrainMobileReceivePhase();
+        if(ObserveUnpublishedRecovery()||!AllBusinessSaved)return;
         // Expired/revoked authenticated selection is ordinary retirement, not a
         // source heartbeat failure. Unlink only here, before entering Visit.
         foreach(var peer in _peers.Values.ToArray())

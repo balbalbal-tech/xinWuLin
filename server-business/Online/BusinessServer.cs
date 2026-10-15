@@ -268,21 +268,28 @@ public sealed partial class BusinessServer:IAsyncDisposable
             {
                 using var timeout=CancellationTokenSource.CreateLinkedTokenSource(linked.Token);timeout.CancelAfter(TimeSpan.FromMinutes(5));
                 var packet=await FrameCodec.ReadAsync(p.Stream,timeout.Token);if(packet is null)break;
-                bool limited=false;ExceptionDispatchInfo? dispatchFault=null;
-                lock(_gate)
+                if(p.MobileBootstrap)
                 {
-                    if(Now-p.Window>=1000){p.Window=Now;p.Count=0;}
-                    limited=++p.Count>60;
-                    if(!limited)
-                    {
-                        try{BeforeHandle?.Invoke(packet);if(!TryHandleMobileProfile(p,packet))Handle(p,packet);}
-                        catch(Exception ex){dispatchFault=ExceptionDispatchInfo.Capture(ex);}
-                    }
+                    if(!await DispatchMobileAtOuterPhaseAsync(p,packet,linked.Token))break;
                 }
-                // Retain and rethrow the original unexpected failure only after
-                // the mutex has exited normally; do not turn it into success.
-                dispatchFault?.Throw();
-                if(limited){p.Close();break;}
+                else
+                {
+                    bool limited=false;ExceptionDispatchInfo? dispatchFault=null;
+                    lock(_gate)
+                    {
+                        if(Now-p.Window>=1000){p.Window=Now;p.Count=0;}
+                        limited=++p.Count>60;
+                        if(!limited)
+                        {
+                            try{BeforeHandle?.Invoke(packet);if(!TryHandleMobileProfile(p,packet))Handle(p,packet);}
+                            catch(Exception ex){dispatchFault=ExceptionDispatchInfo.Capture(ex);}
+                        }
+                    }
+                    // Retain and rethrow the original unexpected failure only after
+                    // the mutex has exited normally; do not turn it into success.
+                    dispatchFault?.Throw();
+                    if(limited){p.Close();break;}
+                }
             }
         }
         catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException or InvalidDataException){}
@@ -769,6 +776,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         }
         // A capacity failure can be detected under the service mutex. Signal only;
         // all cancellation callbacks and socket shutdown run outside that mutex.
+        internal bool IsClosing=>_close.Task.IsCompleted;
         internal void Close()=>_close.TrySetResult();
         internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();Client.Close();}}
     }
