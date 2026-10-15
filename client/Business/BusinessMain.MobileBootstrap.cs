@@ -400,7 +400,7 @@ public partial class BusinessMain
             owner.ScopeEpoch != binding.ScopeEpoch || owner.Presentation.Map is not { } map ||
             map.HeroGuid != binding.HeroGuid || map.InstanceGuid != binding.InstanceGuid ||
             _adventure.MobileBinding != binding || !_adventure.MobileReadyFor(binding)) return;
-        if (owner.EnableOrdinaryCreature)
+        if (owner.EnableOrdinaryCreature && map.Definition.AllowsOrdinaryCreature)
         {
             if (owner.OrdinaryScope is not { } scope || !scope.Registry.Active) return;
             long authentication = owner.AuthenticationGeneration;
