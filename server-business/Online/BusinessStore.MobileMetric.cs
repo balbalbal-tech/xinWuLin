@@ -129,7 +129,15 @@ internal sealed partial class BusinessStore
         var next=CloneMetricState();next.MobileRuntimeRecords.Remove(id);next.MobileMetricRecords[id]=record;
         var p=next.AdventurePlayers[id];var a=next.Gameplay.Actors[id];var mirror=MobileMetricStorePolicy.Mirror(MobileMetricStorePolicy.Point(record),MobileMetricStorePolicy.MapOf(record));
         p.Position=mirror;p.Hp=record.Resources.Hp;p.MaxHp=record.Resources.MaxHp;p.Revision=checked(p.Revision+1);
-        a.Map=mirror.Map;a.X=mirror.ScriptX;a.Y=mirror.ScriptY;a.Revision=checked(a.Revision+1);
+        // NEW mirror bookkeeping: an idle/facing/resource-only save changes no
+        // LearningActor field. Preserve its business revision so live dialogues
+        // survive idle ticks. Compare canonical positions as well: sub-cell motion
+        // may quantize to the same script coordinates but must stale old choices.
+        bool actorPositionChanged=a.Map!=mirror.Map||a.X!=mirror.ScriptX||a.Y!=mirror.ScriptY||
+            State.MobileMetricRecords.TryGetValue(id,out var priorMetric)&&
+            MobileMetricStorePolicy.Point(priorMetric)!=MobileMetricStorePolicy.Point(record);
+        a.Map=mirror.Map;a.X=mirror.ScriptX;a.Y=mirror.ScriptY;
+        if(actorPositionChanged)a.Revision=checked(a.Revision+1);
         State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);
         Write(next); // One combined durable replacement precedes publication, including migration.
         var live=State.AdventurePlayers[id];var actor=State.Gameplay.Actors[id];
