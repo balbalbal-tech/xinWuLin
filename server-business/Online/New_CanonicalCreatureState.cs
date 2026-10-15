@@ -59,6 +59,9 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         var h=runtime.CaptureHealth();
         return new(h.Hp,h.MaxHp,h.Mp,h.MaxMp,0,0,0,0,0,0,0,0);
     }
+    internal sealed record DeathNotice(New_CanonicalCreatureState Owner,object CreationIdentity,object RegionOwner,
+        ObjGuid Guid,InstGuid Instance,string Name,OrdinaryNpcDeathEvent Source);
+    private long lastDeathTransition;
     private long revision = 1;
     private bool live = true;
     internal ObjGuid Guid => ObjGuid.Create(configuration.SpawnId, 10);
@@ -107,12 +110,18 @@ internal sealed class New_CanonicalCreatureState : IDisposable
             new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false);
     }
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
-    internal void ContinueHeartbeat(AcceptedCoreFrame frame)
+    internal void ContinueHeartbeat(AcceptedCoreFrame frame,Action<DeathNotice>? onDeath=null)
     {
         if(!live)return;
         var before=ReadResources();
         if(revision==long.MaxValue)throw new OverflowException("ordinary_creature_revision_exhausted");
-        runtime.Continue(frame);
+        runtime.Continue(frame,e=>
+        {
+            if(!live||e.SourceId!=configuration.SpawnId||e.Transition!=lastDeathTransition+1)
+                throw new InvalidOperationException("ordinary_death_transition_identity");
+            lastDeathTransition=e.Transition; // No retry/replay after the committed source event.
+            onDeath?.Invoke(new(this,creation,regionOwner,Guid,instance,configuration.Name,e));
+        });
         if(ReadResources()!=before)revision++;
     }
 

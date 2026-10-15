@@ -5,6 +5,17 @@ using Jianxia2.Server.GS.WalkDispatch;
 
 namespace Jianxia2.Server.GS.WalkStep;
 
+// Constructed only at the successful source command8 notification point.
+public sealed class OrdinaryNpcDeathEvent
+{
+    internal OrdinaryNpcDeathEvent(object root,uint sourceId,uint frame,long transition)
+    {RootLifetime=root;SourceId=sourceId;Frame=frame;Transition=transition;}
+    public object RootLifetime {get;}
+    public uint SourceId {get;}
+    public uint Frame {get;}
+    public long Transition {get;}
+}
+
 public sealed partial class FiniteWalkAuthority
 {
     private bool ordinaryDeathEnabled,ordinaryOccupancyRemoved;
@@ -76,7 +87,7 @@ public sealed partial class FiniteWalkAuthority
             0x5ce1e2,"Exact owned ordinary occupancy required");
         world.ReserveRevision(true);
     }
-    private void ContinueOrdinaryDeathDispatchAndAction(uint frame,Action<uint,string,int,ulong?> mark)
+    private void ContinueOrdinaryDeathDispatchAndAction(uint frame,Action<uint,string,int,ulong?> mark,Action<OrdinaryNpcDeathEvent>? onDeath)
     {
         DeathNeed(ordinaryDeathEnabled,0x5aaa6a,"Ordinary death binding required");
         if(state.Queue.Recovered_TryPeekRaw(out var command))
@@ -107,7 +118,10 @@ public sealed partial class FiniteWalkAuthority
             RemoveOrdinaryOccupancy();mark(0x5ce1e2,"Remove.actual-overlay",-1,null);
             state.Data=state.Data with{Flags1448=Known<int>.Of(state.Data.Flags1448.Value&~0x04000000),C=Known<Recovered_RawNpcCommand>.Of(command),S=Known<Recovered_RawNpcCommand>.Of(command)};
             ordinaryDeathNotifications++;
-            mark(0x5afb01,"PC26.command8.event-recorded.no-mobile-producer",0x1320,8);revision++;
+            mark(0x5afb01,"PC26.command8.success-notification",0x1320,8);revision++;
+            // Synchronous source send point, before the action callback below.
+            // Payload adaptation and observer safety belong to the real Host.
+            onDeath?.Invoke(new(heldRoot!,state.Data.SourceId.Value,frame,ordinaryDeathNotifications));
         }
         int action=state.Data.Action140.Value;
         DeathNeed(state.Data.Flags138==Known<int>.Of(2)&&state.Data.Kind15C==Known<int>.Of(0)&&state.Data.Callback150==Known<long>.Of(0)&&

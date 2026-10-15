@@ -78,6 +78,7 @@ public sealed class StableCurrentRegionSampler
     private readonly List<StableSourceSubject> _subjects;
     private readonly List<SourceReceiver> _receivers;
     private bool _visiting;
+    private StableSourceSubject? _updatingSubject;
 
     public StableCurrentRegionSampler(int regionIndex, int worldGate0C, int worldGate10,
         int activationValue, int initialSharedCursor,
@@ -227,7 +228,9 @@ public sealed class StableCurrentRegionSampler
                     }
                 }
                 updates.Add(subject.SourceNpcId);
-                onNpcUpdate(subject, frame.Context);
+                _updatingSubject=subject;
+                try { onNpcUpdate(subject, frame.Context); }
+                finally { _updatingSubject=null; }
             }
             SharedCursor++;
             if (SharedCursor >= _subjects.Count * 2) SharedCursor = 0;
@@ -237,6 +240,25 @@ public sealed class StableCurrentRegionSampler
                 samples.AsReadOnly(), updates.AsReadOnly());
         }
         finally { _visiting = false; }
+    }
+
+    /// <summary>64935a ->64844a ->6d1478 current-region command notification.
+    /// Uses the actual linked list at the NPC update point; no cursor/sample gate.
+    /// The constructor's admitted domain has no neighboring or auxiliary receivers.
+    /// Every encountered node consumes the shared ordinary budget, including rejects.</summary>
+    public void VisitOrdinaryCommandReceivers(StableSourceSubject subject,Action<SourceReceiver> onRecipient)
+    {
+        ArgumentNullException.ThrowIfNull(onRecipient);
+        if(!_visiting||!ReferenceEquals(_updatingSubject,subject)||subject.SourceTypeAt15C!=0)
+            throw new InvalidOperationException("ordinary_command_requires_current_npc_update");
+        int budget=100;
+        foreach(var receiver in _receivers)
+        {
+            if(budget<=0)break;
+            bool allowed=(receiver.Link>=0&&!receiver.Flag4)||receiver.SourceNpcId==subject.SourceNpcId;
+            if(allowed)onRecipient(receiver);
+            budget--;
+        }
     }
 
     private void RequireBetweenVisits()

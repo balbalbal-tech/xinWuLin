@@ -191,7 +191,7 @@ public sealed partial class BusinessServer
             _mobileNpcUpdates++;
             if(ReferenceEquals(subject,_mobileOrdinarySubject))
             {
-                _mobileOrdinaryCreature!.ContinueHeartbeat(frame);
+                _mobileOrdinaryCreature!.ContinueHeartbeat(frame,PublishMobileOrdinaryDeath);
                 return;
             }
             var peer=_peers.Values.SingleOrDefault(p=>ReferenceEquals(p.MobileWorld?.Subject,subject));
@@ -218,7 +218,7 @@ public sealed partial class BusinessServer
     private static bool MobileControlInbound(ushort op)=>op is Op.AuthRegister or Op.AuthLogin or Op.AuthResume or
         Op.Logout or Op.CharacterList or Op.CharacterSelect or Op.CharacterLeave or Op.Ping or
         AdventureOp.CreationCatalogRequest or AdventureOp.Create;
-    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false)=>((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
+    private static bool MobileOutboundAllowed(ushort op,bool metric,bool ownerHpAdmission=false,bool ordinaryCreatureAttributes=false)=>((ownerHpAdmission||ordinaryCreatureAttributes)&&op==85)||(ordinaryCreatureAttributes&&op==171)||(metric&&op is (49 or 56))||op is Op.AuthResult or Op.Result or Op.CharacterListResult or
         Op.Pong or AdventureOp.CreationCatalog or AdventureOp.CreateResult or 4 or 42 or 43 or 44 or 82 or 83;
     private bool TryHandleMobileProfile(Peer peer,LegacyPacket packet)
     {

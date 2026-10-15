@@ -89,7 +89,7 @@ public sealed partial class FiniteWalkAuthority
     /// accepts gameplay, advances a clock, or deduplicates an upstream region sampler.</summary>
     public HeldPrefixResult ContinueHeldPrefixAndApply(AcceptedCoreFrame frame)
     { if(metric is not null)throw new InvalidOperationException("Metric owner requires complete metric heartbeat.");return ContinueHeldPrefixCore(frame,false); }
-    private HeldPrefixResult ContinueHeldPrefixCore(AcceptedCoreFrame frame,bool alreadyEntered)
+    private HeldPrefixResult ContinueHeldPrefixCore(AcceptedCoreFrame frame,bool alreadyEntered,Action<OrdinaryNpcDeathEvent>? onDeath=null)
     {
         ArgumentNullException.ThrowIfNull(frame);
         // NEW checked mapping. The accepted long host counter has no automatic native
@@ -166,9 +166,9 @@ public sealed partial class FiniteWalkAuthority
                 }
                 if(ordinaryDeathEnabled && (state.Data.Action140.Value is 5 or 6 || state.Queue.Recovered_TryPeekRaw(out var deathHead) && deathHead.KindAt0x00==8))
                 {
-                    ContinueOrdinaryDeathDispatchAndAction(sourceFrame,Mark);
+                    ContinueOrdinaryDeathDispatchAndAction(sourceFrame,Mark,onDeath);
                     Mark(0x5aaada,"PostActionTailPending",-1,null);
-                    return Finish(HeldPrefixDisposition.TailPending5aaada,0x5aaada,"Finite ordinary death callback completed; PC26 event recorded without mobile mapping.");
+                    return Finish(HeldPrefixDisposition.TailPending5aaada,0x5aaada,"Finite ordinary death callback completed after source notification opportunity.");
                 }
                 var reached=new ReachedCommandBoundary(owner,heldRoot,invocation,state,frame,sourceFrame);
                 if(!reached.Matches(owner,heldRoot,invocation,state,frame))throw new InvalidOperationException("Invocation binding lost.");

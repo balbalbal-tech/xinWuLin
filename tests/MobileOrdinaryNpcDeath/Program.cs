@@ -66,7 +66,7 @@ foreach(bool repeated in new[]{true})
   var paused=host.InspectOrdinaryNpcRuntime();
   Check(paused.Counter18B0==boundary.Counter18B0&&paused.LastFrame==boundary.LastFrame&&!paused.OwnsOccupancy,"terminal pause does not replay prefix or remove occupancy twice");
   Check(host.MobileBootstrapDiagnostics.Accepted>accepted&&client.Phase==MobileBootstrapPhase.InMap&&Body().Values64[3]==1,"shared loop/Hero/HP85 remain live after source death");
-  Check(!client.ObservedOpcodes.Any(x=>x is 171 or 172),"PC26 event is not prematurely mapped to171/172");
+  Check(client.ObservedOpcodes.Count(x=>x==171)==1&&!client.ObservedOpcodes.Contains((ushort)172),"successful command8 sends one171 and no invented172");
   c=host.CaptureOrdinaryCreature();bool refused=false;try{host.SetOrdinaryCreatureHealth(c.CreationIdentity,c.Revision,20,120);}catch(InvalidOperationException){refused=true;}
   Check(refused&&host.CaptureOrdinaryCreature()==c,"positiveHP cannot silently revive a committed dead action");
   Check(Call<ActionResult>(Op.CharacterLeave,new EmptyRequest()).Success,"real leave");
@@ -77,4 +77,4 @@ foreach(bool repeated in new[]{true})
  }
  finally{host.DisposeAsync().AsTask().GetAwaiter().GetResult();}
 }
-Console.WriteLine(JsonSerializer.Serialize(new{status="PASS",checks,scope="actual TCP, one repeated ordinary profile, actual TCP/controlled source visits, finite command8/action5/direct command9/action6 safe terminal; no rendering or171/172 producer"}));
+Console.WriteLine(JsonSerializer.Serialize(new{status="PASS",checks,scope="actual TCP, one repeated ordinary profile, actual TCP/controlled source visits, finite command8/action5/direct command9/action6 safe terminal; one171 success notification; no rendering or172 producer"}));

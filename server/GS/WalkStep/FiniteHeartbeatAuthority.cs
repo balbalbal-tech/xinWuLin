@@ -29,12 +29,12 @@ public sealed partial class FiniteWalkAuthority
     /// <summary>Opt-in actual finite ordinary heartbeat. One accepted source frame and
     /// one nonreentrant owner gate span prefix/action/maintenance/tail. Stage preflights
     /// are NEW safety policy; unsupported later stages retain committed earlier stages.</summary>
-    public FiniteHeartbeatResult ContinueHeldFiniteHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)
+    public FiniteHeartbeatResult ContinueHeldFiniteHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations,Action<OrdinaryNpcDeathEvent>? onDeath=null)
     {
         if(metric is not null)throw new InvalidOperationException("Metric owner requires named metric heartbeat.");
-        return ContinueHeartbeatCore(frame,observations);
+        return ContinueHeartbeatCore(frame,observations,onDeath);
     }
-    private FiniteHeartbeatResult ContinueHeartbeatCore(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)
+    private FiniteHeartbeatResult ContinueHeartbeatCore(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations,Action<OrdinaryNpcDeathEvent>? onDeath=null)
     {
         ArgumentNullException.ThrowIfNull(frame);ArgumentNullException.ThrowIfNull(observations);
         lock(state.Gate)
@@ -52,7 +52,7 @@ public sealed partial class FiniteWalkAuthority
                     !string.IsNullOrWhiteSpace(observations.Provenance),0,"Pre-invocation lifetime/revision/provenance mismatch.");
                 if(revision>long.MaxValue-8)throw new OverflowException("Revision reservation exhausted before full invocation.");
                 ReserveMetricFrame(frame);
-                prefix=ContinueHeldPrefixCore(frame,true);
+                prefix=ContinueHeldPrefixCore(frame,true,onDeath);
                 if(prefix.Disposition==HeldPrefixDisposition.SourceReturned)
                     return Finish(FiniteHeartbeatDisposition.SourceReturned,prefix.BoundaryPc,prefix.Reason);
                 if(prefix.Disposition==HeldPrefixDisposition.UnsupportedDispatchOrAction &&
@@ -77,7 +77,7 @@ public sealed partial class FiniteWalkAuthority
                     trace.Add(new(0x5aaada,"source.flag80.skip-maintenance",0x1448));
                     stage=FiniteHeartbeatDisposition.UnsupportedOuterTail;
                     uint deathReturn=ApplyFiniteOuterTail(observations,trace);
-                    return Finish(FiniteHeartbeatDisposition.SourceReturned,deathReturn,"Finite ordinary death action/tail returned; native notification is not transported.");
+                    return Finish(FiniteHeartbeatDisposition.SourceReturned,deathReturn,"Finite ordinary death action/tail returned after source notification opportunity.");
                 }
                 // Source32 counter is explicitly reinterpreted signed for signed native idiv.
                 int sourceFrame=unchecked((int)(uint)frame.Context.Frame);

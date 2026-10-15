@@ -80,7 +80,7 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             if(hp>0 && blocked && lastResult?.BoundaryPc==0x5aa992)blocked=false;
         }
     }
-    public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame)
+    public FiniteHeartbeatResult? Continue(AcceptedCoreFrame frame,Action<OrdinaryNpcDeathEvent>? onDeath=null)
     {
         ArgumentNullException.ThrowIfNull(frame);
         lock(gate)
@@ -90,7 +90,12 @@ public sealed class NewOrdinaryNpcRuntime : IDisposable
             if(frame.Context.Frame<=lastFrame)throw new InvalidOperationException("Ordinary NPC accepted-frame replay.");
             var before=authority.Snapshot();lastFrame=frame.Context.Frame;
             lastResult=authority.ContinueHeldFiniteHeartbeatAndApply(frame,new(){RootLifetime=root,ExpectedRevision=before.RootRevision,
-                Provenance=Policy+"/actual-root-readback",RootAddress=K(address),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR)});
+                Provenance=Policy+"/actual-root-readback",RootAddress=K(address),GlobalR12EF08=K(NewMobileRuntimeProfile.GlobalR)},e=>
+                {
+                    if(!ReferenceEquals(e.RootLifetime,root)||e.SourceId!=root.CurrentIdentityAt08)
+                        throw new InvalidOperationException("ordinary_death_root_identity");
+                    onDeath?.Invoke(e);
+                });
             if(lastResult.FullHeartbeatCompleted)completed++;
             else blocked=true; // Preserve source prefix, contain only this NPC. Sampling remains live.
             return lastResult;
