@@ -87,20 +87,32 @@ function Select-CombatSave {
     throw 'Save selection cancelled; no save was created or changed.'
 }
 
+function Import-LocalConfig {
+    if (-not (Test-Path -LiteralPath $ConfigPath)) { return }
+    $json = Get-Content -LiteralPath $ConfigPath -Raw
+    if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
+    $saved = $json | ConvertFrom-Json
+    foreach ($property in $saved.PSObject.Properties) {
+        if ($property.Name -in @('MobileNpcDialogueTest','MobileNpcDialogue')) {
+            if ($property.Value -isnot [bool]) { throw "$($property.Name) must be a JSON boolean (true or false) in $ConfigPath" }
+            # Preserve the other launcher's explicit setting; never enable it here.
+            $Config[$property.Name] = $property.Value
+            if ($property.Value) {
+                Write-Host "$($property.Name)=true applies only to the mobile EquipmentCrossMap launcher. This ordinary/combat launcher does not enable NPC dialogue; the setting is preserved."
+            }
+        } elseif ($property.Name -in @('Maps','Godot','SaveDirectory')) {
+            if ($property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) { throw "Invalid $($property.Name) path in $ConfigPath" }
+            $Config[$property.Name] = $property.Value
+        } else {
+            throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Supported: Maps, Godot, SaveDirectory, MobileNpcDialogueTest and MobileNpcDialogue."
+        }
+    }
+}
+
 try {
     . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
     Require-WindowsBusiness
-    if (Test-Path -LiteralPath $ConfigPath) {
-        $json = Get-Content -LiteralPath $ConfigPath -Raw
-        if (-not $json.TrimStart().StartsWith('{')) { throw "Expected a JSON object in $ConfigPath" }
-        $saved = $json | ConvertFrom-Json
-        foreach ($property in $saved.PSObject.Properties) {
-            if ($property.Name -notin @('Maps','Godot','SaveDirectory') -or $property.Value -isnot [string] -or [string]::IsNullOrWhiteSpace($property.Value)) {
-                throw "Invalid launcher setting '$($property.Name)' in $ConfigPath. Only Maps, Godot and SaveDirectory paths are supported."
-            }
-            $Config[$property.Name] = $property.Value
-        }
-    }
+    Import-LocalConfig
     Write-Host "xinWuLin $Target | repository: $Root | port: 9001"
     if ($Target -eq 'Server') {
         $selection = Select-CombatSave
