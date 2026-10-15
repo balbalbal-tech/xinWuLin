@@ -265,11 +265,13 @@ public sealed class StableCurrentRegionSampler
 
     /// <summary>Player-root PC26 notification at5afa98. Same64844a ordinary
     /// budget100 and6d1478 receiver gate; no object-sample or cursor advancement.
-    /// The caller must first honor the Player+5b20 source suppression gate.</summary>
-    public void VisitPlayerCommandReceivers(StableSourceSubject subject,Action<SourceReceiver> onRecipient)
+    /// The caller must first resolve the actual Player and honor Player+5b20.
+    /// sourceFlagsAt138 is the held-root observation at that event source point.
+    /// Do not call the sampling reader here: it can reenter a busy authority.</summary>
+    public void VisitPlayerCommandReceivers(StableSourceSubject subject,int sourceFlagsAt138,Action<SourceReceiver> onRecipient)
     {
         ArgumentNullException.ThrowIfNull(onRecipient);
-        if(!_visiting||!ReferenceEquals(_updatingSubject,subject)||subject.SourceTypeAt15C!=1)
+        if(!_visiting||!ReferenceEquals(_updatingSubject,subject)||(sourceFlagsAt138&0x200)==0)
             throw new InvalidOperationException("player_command_requires_current_player_update");
         VisitCommandReceiverNodes(subject,onRecipient);
     }

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "initial_driver": 80350,
+  "initial_exit": 1,
+  "initial_failure": "focused fixture missing using Jianxia2.Shared; Host production compilation succeeded; historical logs retained",
+  "final_driver": 19224,
+  "final_exit": 0,
+  "build": "Debug, 0 warnings, 0 errors, m1, nr:false, UseSharedCompilation:false, Host project dependency compiled",
+  "focused_checks": 55,
+  "coverage": [
+    "source flag predicate independent of kind0/1/5",
+    "sampling reader exactly once and never reentered from notification",
+    "real queued walk admission/FIFO/dispatch callback",
+    "held root flags captured before movement action",
+    "current metric capture retains actual flags"
+  ],
+  "not_claimed": [
+    "type5 walk enabled",
+    "full original Player initialization",
+    "mobile47 given PC23 fields",
+    "wire/runtime multi-peer regression rerun"
+  ],
+  "preimage_commit": "7a8a7fe47a62cf6932e4a52803794c4362eedf8c"
+}

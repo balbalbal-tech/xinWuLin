@@ -128,7 +128,7 @@ public sealed partial class BusinessServer
         // Actual successful dispatch, after C->S and before the action callback.
         // Run the original receiver qualification here; defer only wire publication
         // until this frame's durable save succeeds (explicit NEW safety policy).
-        source.Sampler.VisitPlayerCommandReceivers(subject,receiver=>
+        source.Sampler.VisitPlayerCommandReceivers(subject,snapshot.HeldRootFlagsAt138,receiver=>
         {
             var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==receiver.PlayerIndex&&ReferenceEquals(p.MobileWorld.Sampler,source.Sampler));
             if(peer is null||ReferenceEquals(peer,sourcePeer)||!ReadyRemoteRecipient(peer,out var target)||

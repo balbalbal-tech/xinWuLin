@@ -25,7 +25,12 @@ public static class NewMobileRepeatedMetricProfile
 public sealed record NewMobileMetricQueueInspection(int PendingCount,ulong LastToken,ulong ExecutionSequence,ulong? CurrentToken,ulong? RouteToken,MetricPoint? CurrentTarget);
 public sealed record NewMobileResourceState(int Hp,int MaxHp,int Mp,int MaxMp,int Third,int MaxThird,
  int Counter18D4=2,ushort Word18B4=0,int Idle18C4=0,int Counter18B0=0,int Counter18CC=0);
-public sealed record NewMobileMetricSnapshot(MetricState State,NewMobileResourceState Resources,long RootRevision,ulong WorldRevision,string PolicyId,string WorldPolicy);
+public sealed record NewMobileMetricSnapshot(MetricState State,NewMobileResourceState Resources,long RootRevision,ulong WorldRevision,string PolicyId,string WorldPolicy)
+{
+ // Actual held-root read at this capture point; establishment callbacks receive
+ // this snapshot before the action callback, without reentering CaptureMetric.
+ public int HeldRootFlagsAt138 { get; init; }
+}
 public sealed record NewMobileMetricEvent(string Kind,ulong Identity,MetricPoint Position,MetricFacing Facing);
 public sealed record NewMobileMetricHeartbeatResult(FiniteHeartbeatResult Heartbeat,NewMobileMetricSnapshot Snapshot,IReadOnlyList<NewMobileMetricEvent> Events);
 public sealed record NewMobileQueueResult(bool Accepted,string Code,bool SourceSuffixExecuted=false);
@@ -153,7 +158,7 @@ public sealed partial class FiniteWalkAuthority
  {
   ReadCurrentMetricWorld();int A(int i)=>state.Data.Attributes[i];
   return new(metric!,new(A(2),A(1),A(0xf),A(0xe),A(0x11),A(0x10),unchecked((int)heldRoot!.ReadKnownDword(0x18d4)),
-   (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,metricNavigation!.Map.WorldPolicy);
+   (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,metricNavigation!.Map.WorldPolicy) { HeldRootFlagsAt138=unchecked((int)heldRoot!.ReadKnownDword(0x138)) };
  }
  public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations,Action<int,NewMobileMetricSnapshot>? onEstablished=null)
  {
