@@ -17,7 +17,7 @@ public sealed partial class NewMobileRuntimeRegistry
             if(Interlocked.CompareExchange(ref nextPlayerAddress,next,prior)==prior)return checked((ulong)prior);
         }
     }
-    private sealed class Player
+    private sealed partial class Player
     {
         private readonly int legacyIndex;
         // Idle-only compatibility state; Metric getters never use this fallback.
@@ -34,6 +34,7 @@ public sealed partial class NewMobileRuntimeRegistry
             if(!canonical)return; // legacy idle projection has no new raw interface
             Address=AllocatePlayerAddress();
             bytes=new byte[NewPlayerRepresentedExtent];known=new BitArray(bytes.Length);
+            ConstructCheckerStorage();
             // NEW metric admission mapping of actual pool membership. This does
             // not claim execution of 4d9010/4dacd6/4dcf06 or their earlier calls.
             Put32(0x0c,checked((uint)index));Put32(0x5f60,checked((uint)index));Put32(0x5fb8,checked((uint)index));

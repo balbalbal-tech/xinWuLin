@@ -79,6 +79,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             if(serial>uint.MaxValue)throw new OverflowException("NEW source identity space exhausted; identities never reused.");
             var handle=new NewMobileRuntimeHandle(this,input,slot,nextGeneration,checked((uint)serial));
             var player=new Player(playerSlot,IsMetric);
+            if(IsMetric)player.BindCheckerOwnerForNewAdmission();
             int fx=checked((int)(input.XQ16/64)),fy=checked((int)(input.YQ16/64));
             int x=fx>>10,y=fy>>10,originX=x/512*512,originY=y/1024*1024;
             int cx=(x-originX)/32,cy=(y-originY)/32;
