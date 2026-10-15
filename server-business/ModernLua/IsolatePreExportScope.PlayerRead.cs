@@ -35,9 +35,29 @@ public sealed partial class IsolatePreExportScope
             finally{_current=null;GC.KeepAlive(callback);}
         }
     }
+    // Pure native API capability only. No Player mutation or arbitrary script entry.
+    internal int CalculateSafeSetBit(params double[] arguments)
+    {
+        ArgumentNullException.ThrowIfNull(arguments);
+        if(arguments.Length>3)throw new ArgumentOutOfRangeException(nameof(arguments));
+        lock(_gate)
+        {
+            ObjectDisposedException.ThrowIf(_disposed,this);GuardReceipts();
+            if(!_firstThreeCompleted||_phaseFaulted||_current!=null||_importing||_exporting||_completing||_diagnosticRunning)
+                throw new InvalidOperationException("isolate_player_bit_stage");
+            Module target=_modules.Single(x=>x.Id==2);
+            if(target.Path!=VerifiedBaseHandlerRegistrationEntry.ModulePath||target.Handle.IsClosed)
+                throw new InvalidOperationException("isolate_player_bit_owner");
+            _current=target;
+            try { Check(target,PlayerBitNative.Calculate(target.Handle,arguments,arguments.Length,out int result));return result; }
+            finally { _current=null; }
+        }
+    }
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate int PlayerBitCallback(IntPtr context,int key,out int value);
     private static class PlayerBitNative
     {
+        [DllImport("business_lua",EntryPoint="isolate_init_calculate_set_bit",CallingConvention=CallingConvention.Cdecl)]
+        internal static extern int Calculate(Vm vm,[In]double[] arguments,int count,out int value);
         [DllImport("business_lua",EntryPoint="isolate_init_read_player_bit",CallingConvention=CallingConvention.Cdecl)]
         internal static extern int Read(Vm vm,int player,int bit,PlayerBitCallback callback,IntPtr context,out int value);
     }
