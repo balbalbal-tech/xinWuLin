@@ -31,12 +31,13 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null);
 
 public sealed partial class BusinessServer
 {
     public const string MobileBootstrapRuntimeMode="gs-business-lua55-mobile-decompressed-bootstrap-v1";
     private MobileBootstrapOptions? _mobileOptions;
+    private MobileMapDefinition MobileMap => MobileMapDefinition.Resolve(_mobileOptions?.MobileMapId??25);
     private StableCurrentRegionSampler? _mobileSampler;
     private KCoreServerShell? _mobileCore;
     private MobileFrameClock? _mobileClock;
@@ -94,6 +95,9 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        var map=MobileMapDefinition.Resolve(mobile.MobileMapId);
+        if(map.MobileMapId==8 && (mobile.Audience is not (MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission)||string.IsNullOrWhiteSpace(mobile.MobileNavigationPath)))throw new InvalidDataException("mobile_map8_repeated_navigation_required");
+        if(map.MobileMapId==25 && mobile.MobileNavigationPath is not null)throw new InvalidDataException("mobile_map25_navigation_override_forbidden");
         if(mobile.EnableOwnerHpAdmission&&mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap))
             throw new InvalidDataException("owner_hp_fixture_requires_independent_static_profile");
         if(mobile.Audience is not (MobileBootstrapAudience.HeadlessFixture or MobileBootstrapAudience.GodotStaticBootstrap or MobileBootstrapAudience.GodotSingleHeroIdleAdmission or MobileBootstrapAudience.GodotSingleHeroMetricAdmission or MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission))
@@ -117,13 +121,13 @@ public sealed partial class BusinessServer
         _mobileOptions=options;if(options is null)return;
         if(options.EnableOwnerHpAdmission)Console.WriteLine("NEW owner-HP wire admission: explicit server-only test fixture; no live Player scheduling or combat HP.");
         var projection=options.Projection;
-        if(MobileMetricEnabled){_mobileMetricNavigation=MetricNavigation.Load(navigationPath!);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1);}
+        if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1);}
         else if(MobileIdleEnabled)_mobileRegistry=new NewMobileRuntimeRegistry();
         // Static fixture remains first. The opt-in idle player is appended only
         // between visits; no neighbor AOI, AI or alternate NPC update stage.
         var subject=new StableSourceSubject(projection.CreatureSpawnId,0,()=>new SourceSubjectState(
             0,_mobileStaticRetired?2:0,0,0,0,new(projection.NativeX,projection.NativeY,projection.NativeDirection64,0,255)));
-        if(MobileOrdinaryCreatureEnabled)
+        if(MobileOrdinaryCreatureEnabled && MobileMap.AllowsOrdinaryCreature)
         {
             Console.WriteLine(MobileOrdinaryCreatureRepeatedEnabled
                 ? "NEW ordinary Creature repeated v1: one Hero with bounded repeated clear-segment movement, one stationary runtime-owned Creature; no automatic correction or combat; no original spawn-default claim."
@@ -136,7 +140,8 @@ public sealed partial class BusinessServer
             // root/FIFO. Its managed stationary overlay is not native registration.
             subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);
         }
-        _mobileSampler=new(0,0,0,0,0,[subject]);
+        _mobileSampler=new(0,0,0,0,0,MobileMap.AllowsOrdinaryCreature?[subject]:Array.Empty<StableSourceSubject>());
+        if(MobileMap.MobileMapId==8)Console.WriteLine("NEW mobile fresh map8 / scene8 / resource10008 / GS105 business bridge: Hero repeated movement, no ordinary NPC; no runtime cross-map travel.");
         _mobileClock=new(_time);
         // Empty legacy world set: each accepted core event visits only the bounded
         // sampler below, so no NPC receives two updates from two region loops.
@@ -286,7 +291,7 @@ public sealed partial class BusinessServer
     private bool MobileAuthority(Peer peer)=>peer.MobileBootstrap&&_mobileOptions is not null&&
         !peer.TravelTerminal&&!ObserveUnpublishedRecovery()&&AllBusinessSaved&&HasLiveIdentity(peer)&&
         peer.Character is uint id&&_selected.TryGetValue(id,out var owner)&&owner==peer.Id&&
-        _store.State.AdventurePlayers.TryGetValue(id,out var player)&&player.Position.Map==100;
+        _store.State.AdventurePlayers.TryGetValue(id,out var player)&&player.Position.Map==MobileMap.SourceGsMapId;
     private bool MobileSelectionSupported(Peer peer,uint id)
     {
         if(!peer.MobileBootstrap)return true;
@@ -294,7 +299,7 @@ public sealed partial class BusinessServer
         {
             if(!AllBusinessSaved||!MobileMetricStorePolicy.Eligible(_store.State,id))return false;
             if(_peers.Values.Any(p=>p!=peer&&p.MobileWorld?.Runtime is not null))return false;
-            if(_store.State.MobileMetricRecords.TryGetValue(id,out var saved))return saved.Policy==(MobileRepeatedEnabled?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)&&_mobileMetricNavigation!.Contains(MobileMetricStorePolicy.Point(saved));
+            if(_store.State.MobileMetricRecords.TryGetValue(id,out var saved))return saved.WorldPolicy==MobileMap.WorldPolicy&&saved.Policy==(MobileRepeatedEnabled?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)&&_mobileMetricNavigation!.Contains(MobileMetricStorePolicy.Point(saved));
             return (!MobileRepeatedEnabled&&_store.State.MobileRuntimeRecords.ContainsKey(id))||(!_store.State.MobileRuntimeRecords.ContainsKey(id)&&_store.State.AdventurePlayers[id].Position==AdventureInitialPolicy.Spawn);
         }
         if(MobileIdleEnabled)
@@ -320,11 +325,11 @@ public sealed partial class BusinessServer
         try
         {
         if(!MobileAuthority(peer))throw new InvalidOperationException("mobile_selection_authority");
-        var p=_store.State.AdventurePlayers[id];var pos=AdventureNavigation.Project(p.Position);
+        var p=_store.State.AdventurePlayers[id];var pos=MobileMap.MobileMapId==25?AdventureNavigation.Project(p.Position):new Vec3((float)MobileMap.SpawnX,0,(float)MobileMap.SpawnZ);
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,25,_mobileOptions!.Projection.InstanceType),new(pos.X,pos.Y,pos.Z)){OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)MobileMap.MobileMapId),MobileMap.InstanceType),new(pos.X,pos.Y,pos.Z)){OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&MobileMap.AllowsOrdinaryCreature};
         if(MobileRuntimeEnabled)
         {
             NewMobileRuntimeHandle runtime;
@@ -334,7 +339,7 @@ public sealed partial class BusinessServer
                 scope.SpeedEpoch=++_mobileNextSpeedEpoch;
                 scope.AckKey=BitConverter.ToUInt32(System.Security.Cryptography.RandomNumberGenerator.GetBytes(4)); // Random challenge paired with nonreused epoch.
                 var record=_store.EnrollMobileMetric(id,MobileRepeatedEnabled);var point=MobileMetricStorePolicy.Point(record);var facing=MobileMetricStorePolicy.Facing(record);
-                var position=MobileMetricStorePolicy.Mirror(point);
+                var position=MobileMetricStorePolicy.Mirror(point,MobileMap);
                 scope.Position=MetricWire(point);scope.Direction=MetricWire(facing);
                 runtime=_mobileRegistry!.PrepareMetric(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),p.CharacterGeneration,
                     peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),peer.WholeSelectionEpoch,record.Resources.Hp,record.Resources.MaxHp,position.XQ16,position.YQ16),
@@ -422,6 +427,7 @@ public sealed partial class BusinessServer
     private void PublishMobileSample(ObjectSampleForRecipient sample)
     {
         _mobileSamples++;
+        if(!MobileMap.AllowsOrdinaryCreature)return;
         if((MobileOrdinaryCreatureEnabled?_mobileOrdinaryCreature is not{Live:true}:_mobileStaticRetired)||
             sample.SourceNpcId!=_mobileOptions!.Projection.CreatureSpawnId)return;
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
@@ -448,7 +454,7 @@ public sealed partial class BusinessServer
             return;
         }
         CreatureCreateBody body;
-        if(MobileOrdinaryCreatureEnabled)
+        if(MobileOrdinaryCreatureEnabled && MobileMap.AllowsOrdinaryCreature)
         {
             if(!_mobileOrdinaryCreature!.TryBuildCreate(_mobileOrdinaryRegionOwner!,scope.Instance,out var current,out _))
             {peer.Close();return;} // finite wire-domain refusal, not a whole-server timer fault

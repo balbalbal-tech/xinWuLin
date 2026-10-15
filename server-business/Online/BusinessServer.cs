@@ -91,9 +91,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _adventureMaps=new(_adventureNavigation,options.ShaolinNavigationPath is null?null:FactionTravel.ShaolinTravelProfile.Load(options.ShaolinNavigationPath),_combatTestMap?.Navigation);
         }
         IReadOnlyCollection<int> requestedWorlds=options.WantedLifecycleRoot is null?WantedLifecycleWorlds.Default:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot);
-        if(options.CombatTestEnabled)requestedWorlds=requestedWorlds.Append(105).Distinct().ToHashSet();
+        if(options.MobileBootstrap?.MobileMapId==8)_mobileMetricNavigation=Jianxia2.MobileMetric.MetricNavigation.Load(options.MobileBootstrap.MobileNavigationPath!,Jianxia2.Shared.MobileMapDefinition.Resolve(8));
+        if(options.CombatTestEnabled||options.MobileBootstrap?.MobileMapId==8)requestedWorlds=requestedWorlds.Append(105).Distinct().ToHashSet();
         _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.ShaolinNavigationPath is null?requestedWorlds:requestedWorlds.Append(204).Distinct().ToHashSet());
-        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet(),_adventureMaps,options.CombatTestEnabled);}catch{_worlds.Dispose();throw;}
+        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet(),_adventureMaps,options.CombatTestEnabled,_mobileMetricNavigation);}catch{_worlds.Dispose();throw;}
         try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time,
             entry=>OnlineSnapshotCapacity.NpcAdmission(_store.State,entry));}catch{_store.Dispose();_worlds.Dispose();throw;}
         _training=new(_store,_npc);
@@ -153,7 +154,9 @@ public sealed partial class BusinessServer:IAsyncDisposable
             else if(_store.State.PlayerGrowth.Count!=0)throw new InvalidDataException("player_growth_required_for_loaded_state");
             if(options.AdventureNavigationPath is not null)
             {
-                _adventureCreation=new(_store,_npc,_time,_adventureMaps!.Contains);
+                _adventureCreation=new(_store,_npc,_time,p=>p.Map==105 && _mobileMetricNavigation?.Map.MobileMapId==8
+                    ? _store.State.MobileMetricRecords.Values.Any(r=>MobileMetricStorePolicy.MapOf(r).MobileMapId==8 && MobileMetricStorePolicy.Mirror(MobileMetricStorePolicy.Point(r),_mobileMetricNavigation.Map)==p && _mobileMetricNavigation.Contains(MobileMetricStorePolicy.Point(r)))
+                    : _adventureMaps!.Contains(p));
                 _adventureMovement=new(_store.State,_adventureNavigation!,_store.Save,AdventureMovementAdmission,_time,_adventureMaps);
                 InitializeAdventurePath(options.AdventureNavigationPath!,options.AdventurePathEnabled);
             }

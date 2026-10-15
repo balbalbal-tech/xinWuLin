@@ -24,6 +24,15 @@ internal sealed partial class BusinessStore
             CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
             PolicySha256 = player.PolicySha256, CreatedUtc = now };
         next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
+        if(_freshMobileNavigation?.Map.MobileMapId==8)
+        {
+            var map=_freshMobileNavigation.Map;var point=new Jianxia2.MobileMetric.MetricPoint(map.SpawnX,map.SpawnZ);
+            if(!_freshMobileNavigation.Contains(point))throw new InvalidDataException("mobile_map8_spawn_not_walkable");
+            player.Position=MobileMetricStorePolicy.Mirror(point,map);player.MovementProfileId=map.WorldPolicy;player.MovementProfileRevision=1;
+            actor.Map=player.Position.Map;actor.X=player.Position.ScriptX;actor.Y=player.Position.ScriptY;
+            next.MobileMetricRecords.Add(id,MobileMetricStorePolicy.Create(next,id,true,map));
+            State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);
+        }
         // Write() also removes resolved arrivals. Remove them from this private
         // proposal first so the exact old-owner deletions are prepared before the
         // durable write and can be mirrored without allocation after success.
@@ -42,6 +51,7 @@ internal sealed partial class BusinessStore
         // beyond the trusted prepared HashSet add. No source script is invoked.
         State.Characters.Add(id, owned); State.Gameplay.Actors.Add(id, actor);
         State.AdventurePlayers.Add(id, player); State.AdventureCreations.Add(key, receipt); State.NextCharacterId = nextId;
+        if(next.MobileMetricRecords.TryGetValue(id,out var metric))State.MobileMetricRecords.Add(id,metric);
         foreach (var movement in resolved) State.WantedMapEntries.Remove(movement.CharacterId);
         commitMembership();
         return id;

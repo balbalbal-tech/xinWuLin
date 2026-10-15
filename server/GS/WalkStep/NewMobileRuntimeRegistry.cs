@@ -17,8 +17,8 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
     private readonly MetricNavigation? navigation;
     public NewMobileAdmissionMode Mode {get;}
     private bool IsMetric=>Mode is NewMobileAdmissionMode.MetricV1 or NewMobileAdmissionMode.MetricRepeatedV1;
-    private string MetricDefinition=>Mode==NewMobileAdmissionMode.MetricRepeatedV1?NewMobileRepeatedMetricProfile.Definition:NewMobileMetricProfile.Definition;
-    private string MetricHash=>Mode==NewMobileAdmissionMode.MetricRepeatedV1?NewMobileRepeatedMetricProfile.Hash:NewMobileMetricProfile.Hash;
+    private string MetricDefinition=>NewMobileMetricProfile.DefinitionFor(navigation!.Map,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
+    private string MetricHash=>NewMobileMetricProfile.HashFor(navigation!.Map,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
     private int PlayerSlot=>IsMetric?1:0;
     private long generation;
     private static long nextIdentity=0x40000000;
@@ -169,7 +169,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 ReferenceEquals(rootSlots[1],r),ReferenceEquals(players[PlayerSlot],e.Player),r.NewMobileAttributeOwnerIsSelf,r.NewMobileSameAttributeConstruction,e.Authority.NewOwnsMobileFifo(r,r.NewMobileQueueIdentity),
                 I(r,0x14d8),I(r,0x14d0),I(r,0x1c8),I(r,0x1c4),I(r,0x1fc),I(r,0x1f8),I(r,0x204),I(r,0x200),
                 IsMetric?e.Authority.MetricMemberCount:s.World.CopyOverlay(0x1170).Sum(v=>(int)(v??0)),e.Player.Active,e.Player.Flags8720C,e.Player.Flags8721C,
-                I(r,0x18d4),e.Topology,IsMetric?NewMobileMetricProfile.WorldPolicy:NewMobileRuntimeProfile.WorldPolicy,IsMetric?MetricHash:NewMobileRuntimeProfile.Hash);
+                I(r,0x18d4),e.Topology,IsMetric?navigation!.Map.WorldPolicy:NewMobileRuntimeProfile.WorldPolicy,IsMetric?MetricHash:NewMobileRuntimeProfile.Hash);
         }
     }
     public void Retire(NewMobileRuntimeHandle handle)

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Jianxia2.Shared;
 using System.Text.Json.Serialization;
 using Jianxia2.BusinessScripts;
 using Jianxia2.MobileWorldProtocol;
@@ -33,8 +34,8 @@ public static class MobileBootstrapLaunch
     /// Absence of all mobile options preserves the existing ordinary CLI.</summary>
     public static MobileBootstrapOptions? Parse(string[] args)
     {
-        if(!args.Any(a=>a.StartsWith("--mobile-bootstrap",StringComparison.Ordinal)))return null;
-        string[] allowed=["--mobile-bootstrap-profile","--mobile-bootstrap-projection","--business-data","--maps","--data-dir","--adventure-navigation","--port"];
+        if(!args.Any(a=>a.StartsWith("--mobile-bootstrap",StringComparison.Ordinal)||a is "--mobile-map" or "--mobile-navigation"))return null;
+        string[] allowed=["--mobile-bootstrap-profile","--mobile-bootstrap-projection","--business-data","--maps","--data-dir","--adventure-navigation","--port","--mobile-map","--mobile-navigation"];
         var values=new Dictionary<string,string>(StringComparer.Ordinal);
         for(int i=0;i<args.Length;i+=2)
         {
@@ -44,12 +45,17 @@ public static class MobileBootstrapLaunch
                 throw new ArgumentException("missing_option_value:"+key);
             if(!values.TryAdd(key,args[i+1]))throw new ArgumentException("duplicate_option:"+key);
         }
-        foreach(string key in allowed.Where(k=>k!="--port"))
+        foreach(string key in allowed.Where(k=>k is not ("--port" or "--mobile-map" or "--mobile-navigation")))
             if(!values.ContainsKey(key))throw new ArgumentException("mobile_bootstrap_required_option:"+key);
         if(values["--mobile-bootstrap-profile"] is not (Profile or IdleProfile or MetricProfile or RepeatedProfile or OrdinaryCreatureProfile or OrdinaryCreatureRepeatedProfile))throw new ArgumentException("mobile_bootstrap_unknown_profile");
         if(values.TryGetValue("--port",out string? port)&&(!int.TryParse(port,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out int parsed)||parsed is <0 or >65535))
             throw new ArgumentException("mobile_bootstrap_invalid_port");
-        return new(ReadProjection(values["--mobile-bootstrap-projection"]),Audience:values["--mobile-bootstrap-profile"]==OrdinaryCreatureRepeatedProfile?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission:values["--mobile-bootstrap-profile"]==OrdinaryCreatureProfile?MobileBootstrapAudience.GodotCanonicalCreatureAdmission:values["--mobile-bootstrap-profile"]==RepeatedProfile?MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
+        uint map=values.TryGetValue("--mobile-map",out var selectedMap)?selectedMap switch {"25"=>25u,"8"=>8u,_=>throw new ArgumentException("mobile_map_unsupported")}:25u;
+        _=MobileMapDefinition.Resolve(map);
+        string? navigation=values.GetValueOrDefault("--mobile-navigation");
+        if(map==8 && (values["--mobile-bootstrap-profile"] is not (RepeatedProfile or OrdinaryCreatureRepeatedProfile)||string.IsNullOrWhiteSpace(navigation)))throw new ArgumentException("mobile_map8_repeated_navigation_required");
+        if(map==25&&navigation is not null)throw new ArgumentException("mobile_map25_navigation_override_forbidden");
+        return new(ReadProjection(values["--mobile-bootstrap-projection"]),MobileMapId:map,MobileNavigationPath:navigation,Audience:values["--mobile-bootstrap-profile"]==OrdinaryCreatureRepeatedProfile?MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission:values["--mobile-bootstrap-profile"]==OrdinaryCreatureProfile?MobileBootstrapAudience.GodotCanonicalCreatureAdmission:values["--mobile-bootstrap-profile"]==RepeatedProfile?MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission:values["--mobile-bootstrap-profile"]==MetricProfile?MobileBootstrapAudience.GodotSingleHeroMetricAdmission:values["--mobile-bootstrap-profile"]==IdleProfile?MobileBootstrapAudience.GodotSingleHeroIdleAdmission:MobileBootstrapAudience.GodotStaticBootstrap);
     }
 
     public static MobileBootstrapProjection ReadProjection(string path)
@@ -91,9 +97,12 @@ public static class MobileBootstrapLaunch
 
     /// <summary>The mobile CLI may create a fresh separate directory or reopen one
     /// bearing this exact profile marker. It never adopts, imports or rewrites a save.</summary>
-    public static void PrepareSaveDirectory(string path,MobileBootstrapAudience audience=MobileBootstrapAudience.GodotStaticBootstrap)
+    public static void PrepareSaveDirectory(string path,MobileBootstrapAudience audience=MobileBootstrapAudience.GodotStaticBootstrap,uint mobileMapId=25)
     {
+        _=MobileMapDefinition.Resolve(mobileMapId);
+        if(mobileMapId==8 && audience is not (MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission))throw new ArgumentException("mobile_map8_repeated_required");
         string profile=audience==MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission?OrdinaryCreatureRepeatedProfile:audience==MobileBootstrapAudience.GodotCanonicalCreatureAdmission?OrdinaryCreatureProfile:audience==MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission?RepeatedProfile:audience==MobileBootstrapAudience.GodotSingleHeroMetricAdmission?MetricProfile:audience==MobileBootstrapAudience.GodotSingleHeroIdleAdmission?IdleProfile:Profile;
+        if(mobileMapId==8)profile+="/fresh-mobile8-scene8-resource10008-gs105-v1";
         if(!Path.IsPathRooted(path))throw new ArgumentException("mobile_bootstrap_absolute_separate_save_required");
         path=Path.GetFullPath(path);
         string marker=Path.Combine(path,SaveMarker);

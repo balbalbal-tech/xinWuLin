@@ -30,19 +30,21 @@ public sealed class MetricNavigation
     public const string SceneIdentity="Assets/AssetUse/Scene/10025_quanzhou.unity";
     public const double MaximumPathLength=256, TargetQuantizationBound=.006;
     private readonly NavigationMesh _mesh;
-    private MetricNavigation(NavigationMesh mesh) => _mesh=mesh;
-    public static MetricNavigation Load(string path)
+    public MobileMapDefinition Map { get; }
+    private MetricNavigation(NavigationMesh mesh, MobileMapDefinition map) { _mesh=mesh; Map=map; }
+    public static MetricNavigation Load(string path, MobileMapDefinition? map=null)
     {
+        map ??= MobileMapDefinition.Default;
         // Shared decoder bounds both source and decompressed payload to64MiB.
         using var doc=JsonDocument.Parse(NavigationMesh.ReadPayload(path));
         var nav=doc.RootElement.GetProperty("navigation"); var src=nav.GetProperty("source");
         if(doc.RootElement.GetProperty("schemaVersion").GetInt32()!=1 || nav.GetProperty("kind").GetString()!="unity-native-navmesh-v16" ||
-           src.GetProperty("scene").GetString()!=SceneIdentity) throw new InvalidDataException("metric_navigation_schema_or_scene");
+           src.GetProperty("scene").GetString()!=map.SceneIdentity) throw new InvalidDataException("metric_navigation_schema_or_scene");
         // Validates finite bounded vertices, indices, nonempty convex polygons, valid
         // portals and resource/query budgets. Polygon count is not an identity pin.
         var mesh=NavigationMesh.FromJson(nav);
         if(!mesh.IsNative) throw new InvalidDataException("metric_navigation_domain");
-        return new(mesh);
+        return new(mesh,map);
     }
     public bool Contains(MetricPoint point) => point.IsValid && _mesh.Contains((float)point.X,(float)point.Z);
     public bool ContainsSegment(MetricPoint from,MetricPoint to) => from.IsValid && to.IsValid && _mesh.ContainsSegment(from.ToWire(),to.ToWire());

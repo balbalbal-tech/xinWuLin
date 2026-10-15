@@ -79,11 +79,12 @@ internal sealed partial class BusinessStore:IDisposable
     internal Func<bool>? HasUnpublishedDurableSnapshot{get;set;}
     internal WantedMapEntryPersistence.Movement? PendingWantedMapEntry{get;set;}
     private readonly FactionTravel.AdventureMapCatalog? _travelMaps;
-    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false)
+    private readonly Jianxia2.MobileMetric.MetricNavigation? _freshMobileNavigation;
+    internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null,FactionTravel.AdventureMapCatalog? travelMaps=null,bool combatTestEnabled=false,Jianxia2.MobileMetric.MetricNavigation? freshMobileNavigation=null)
     {
-        _travelMaps=travelMaps;
+        _travelMaps=travelMaps;_freshMobileNavigation=freshMobileNavigation;
         _permittedWorlds=(permittedWorlds??WantedLifecycleWorlds.Default).ToHashSet();
-        var permittedDomain=combatTestEnabled&&travelMaps?.CombatTestLoaded==true?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
+        var permittedDomain=(combatTestEnabled&&travelMaps?.CombatTestLoaded==true)||freshMobileNavigation?.Map.MobileMapId==8?WantedLifecycleWorlds.All.Append(105).ToHashSet():WantedLifecycleWorlds.All;
         if(!_permittedWorlds.IsSubsetOf(permittedDomain)||!_permittedWorlds.IsSupersetOf(WantedLifecycleWorlds.Default))throw new InvalidDataException("online_world_profile_domain");
         Directory.CreateDirectory(directory);if(new[]{"state.json","business-state.json","npc-learning-state.json"}.Any(f=>File.Exists(Path.Combine(directory,f))))throw new InvalidDataException("other_profile_save_directory_rejected");
         _file=Path.Combine(directory,"business-world.json");_lease=new(Path.Combine(directory,"business-world.lock"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
@@ -106,7 +107,7 @@ internal sealed partial class BusinessStore:IDisposable
         if(s.Gameplay.Parties is not{Count:0}||s.Gameplay.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("online_party_profile_unsupported");
         foreach(var p in s.Accounts){var a=p.Value;if(a is null||p.Key!=a.Username||!AccountNameValid(a.Username)||a.Iterations!=PasswordCredentials.Iterations||Convert.FromBase64String(a.Salt).Length!=16||Convert.FromBase64String(a.PasswordHash).Length!=32)throw new InvalidDataException("online_account_schema");}
         HashSet<string> names=new(StringComparer.OrdinalIgnoreCase);
-        foreach(var p in s.Characters){var c=p.Value;if(c is null||c.Id!=p.Key||c.Id<1||c.Id>=s.NextCharacterId||!CharacterNameValid(c.Name)||c.ProvenanceKind is not("new-test-fixture" or "trusted-existing-state" or AdventureInitialPolicy.ProvenanceKind)||c.ProvenanceDescription.Length is <1 or >512||c.AuthorizedBusinessNpcs is null||c.AuthorizedBusinessNpcs.Count>1||c.AuthorizedBusinessNpcs.Any(n=>n!=NpcLearningService.LiFengShou.Token.Key)||!names.Add(c.Name)||!s.Accounts.ContainsKey(c.Account)||!s.Gameplay.Actors.TryGetValue(c.Id,out var a)||a.Generation!=1||a.Travel?.PartyId is not null||!WantedLifecycleWorlds.All.Contains(a.Map)&&!(a.Map==105&&CombatTestMap.CombatTestPositionBinding.Valid(s,c.Id)))throw new InvalidDataException("online_character_ownership");}
+        foreach(var p in s.Characters){var c=p.Value;if(c is null||c.Id!=p.Key||c.Id<1||c.Id>=s.NextCharacterId||!CharacterNameValid(c.Name)||c.ProvenanceKind is not("new-test-fixture" or "trusted-existing-state" or AdventureInitialPolicy.ProvenanceKind)||c.ProvenanceDescription.Length is <1 or >512||c.AuthorizedBusinessNpcs is null||c.AuthorizedBusinessNpcs.Count>1||c.AuthorizedBusinessNpcs.Any(n=>n!=NpcLearningService.LiFengShou.Token.Key)||!names.Add(c.Name)||!s.Accounts.ContainsKey(c.Account)||!s.Gameplay.Actors.TryGetValue(c.Id,out var a)||a.Generation!=1||a.Travel?.PartyId is not null||!WantedLifecycleWorlds.All.Contains(a.Map)&&!(a.Map==105&&(CombatTestMap.CombatTestPositionBinding.Valid(s,c.Id)||MobileMetricStorePolicy.Map8Binding(s,c.Id))))throw new InvalidDataException("online_character_ownership");}
         if(s.Gameplay.Actors.Count!=s.Characters.Count||s.Characters.Values.GroupBy(c=>c.Account).Any(g=>g.Count()>4))throw new InvalidDataException("online_character_membership");
         if(MetadataBytes(s)>MetadataLimit)throw new InvalidDataException("online_metadata_budget");
         TrainingService.Validate(s.Training,s);
@@ -191,6 +192,11 @@ internal sealed partial class BusinessStore:IDisposable
     }
     private void ValidateHeldDomain(OnlineState state)
     {
+        foreach(var (id,r) in state.MobileMetricRecords)
+        {
+            if(MobileMetricStorePolicy.MapOf(r).MobileMapId==8 && (_freshMobileNavigation?.Map.MobileMapId!=8 || !_freshMobileNavigation.Contains(MobileMetricStorePolicy.Point(r))))throw new InvalidDataException("mobile_map8_profile_navigation_required");
+        }
+        if(_freshMobileNavigation?.Map.MobileMapId==8 && state.Characters.Keys.Any(id=>!MobileMetricStorePolicy.Map8Binding(state,id)))throw new InvalidDataException("mobile_map8_no_save_migration");
         if(state.Gameplay.Actors.Values.Any(a=>!_permittedWorlds.Contains(a.Map)))throw new InvalidDataException("online_actor_world_profile_not_enabled");
         foreach(var p in state.AdventurePlayers.Values.Where(p=>p.FactionTravel is not null))
         {

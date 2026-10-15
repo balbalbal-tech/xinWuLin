@@ -278,7 +278,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 bool initialLoad = Phase == MobileBootstrapPhase.Selecting && _selectionAccepted;
                 bool transition = Phase is MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad;
                 if ((!initialLoad && !transition) || load.HeroGuid != ObjGuid.Create(_selectingCharacter, 11) ||
-                    _selectingCharacter == 0 || load.InstanceGuid.MapId != 25 ||
+                    _selectingCharacter == 0 || !MobileBootstrapPresentation.SupportedInstance(load.InstanceGuid) ||
                     transition && (!WorldOwnerCurrent || load.HeroGuid != _worldOwner!.Hero))
                     throw new InvalidDataException("mobile_load_owner_or_phase");
                 // NEW bounded support: only serial transitions in the existing resource domain.
@@ -292,7 +292,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
-                if (EnableOrdinaryCreature) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, 1, OrdinaryAdmissionPolicy.CanonicalCreatureV1);
+                if (EnableOrdinaryCreature && MobileMapDefinition.Resolve(load.InstanceGuid.MapId).AllowsOrdinaryCreature) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, 1, OrdinaryAdmissionPolicy.CanonicalCreatureV1);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
@@ -309,6 +309,9 @@ public sealed class MobileBootstrapClient : IDisposable
                 if (Phase != MobileBootstrapPhase.InMap || EnteredMap is null) throw new InvalidDataException("mobile_create_before_enter");
                 // Route by the fixed GUID prefix; ordinary body validation stays in its one ingress.
                 var incomingGuid = new PacketReader(packet.Payload).Guid();
+                if (RequireGodotPresentation && incomingGuid != HeroGuid &&
+                    !MobileMapDefinition.Resolve(EnteredMap.InstanceGuid.MapId).AllowsOrdinaryCreature)
+                    throw new InvalidDataException("mobile_map_npc_not_configured");
                 if (EnableOrdinaryCreature && incomingGuid != HeroGuid)
                 {
                     if (incomingGuid != ObjGuid.Create(24849, 10) || !WorldOwnerCurrent ||

@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Shared;
 
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
@@ -7,8 +8,9 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 public sealed record MobileMapPresentation(Guid FacadeId, long ConnectionGeneration, long ScopeEpoch,
     ObjGuid HeroGuid, InstGuid InstanceGuid, Vector3f LoadPosition)
 {
-    public uint ResourceMapId => 10025;
-    public uint SourceGsMapId => 100;
+    public MobileMapDefinition Definition => MobileMapDefinition.Resolve(InstanceGuid.MapId);
+    public uint ResourceMapId => Definition.ResourceMapId;
+    public uint SourceGsMapId => checked((uint)Definition.SourceGsMapId);
 }
 
 public sealed record MobileHeroPresentation(ObjGuid Guid, InstGuid InstanceGuid, Vector3f Position,
@@ -82,7 +84,7 @@ public static class MobileBootstrapPresentation
         PlayerLoadMap load, uint selectedCharacter)
     {
         if (load.HeroGuid != ObjGuid.Create(selectedCharacter, 11) || selectedCharacter == 0 ||
-            load.InstanceGuid != InstGuid.Create(1, 25, 1))
+            !SupportedInstance(load.InstanceGuid))
             throw Invalid("map_identity");
         var p = load.LoadPosition;
         if (!Finite(new(p.X, p.Y, p.Z)) || !float.IsFinite(p.W)) throw Invalid("map_position");
@@ -134,6 +136,7 @@ public static class MobileBootstrapPresentation
         if (message.Guid != ObjGuid.Create(24849, 10) || message.Body is not CreatureCreateBody body)
             throw Invalid("npc_identity");
         ValidateCommon(body, entered.InstanceGuid);
+        if (!MobileMapDefinition.Resolve(entered.InstanceGuid.MapId).AllowsOrdinaryCreature) throw Invalid("npc_map_not_configured");
         if (body.Creature.SpawnId != 24849 || body.Unit.CharPrototypeId != 1116 || body.Locatable.ModelId != 4075 ||
             body.Locatable.Position != NpcSourcePosition || body.Locatable.Direction != new Vector3f(0, 0, 1) ||
             body.Creature.NameOverride != "野叟" || body.Unit.IsDead || body.Values32.Length != 25 ||
@@ -146,7 +149,7 @@ public static class MobileBootstrapPresentation
     private static void ValidateCommon(ObjectCreateBody body, InstGuid instance)
     {
         var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
-        if (instance != InstGuid.Create(1, 25, 1) || loc.InstanceGuidConsumedDiscarded != instance)
+        if (!SupportedInstance(instance) || loc.InstanceGuidConsumedDiscarded != instance)
             throw Invalid("object_instance");
         if (!Finite(loc.Position) || !Finite(loc.Direction)) throw Invalid("object_position");
         if (loc.SpawnElapsedMilliseconds != 0 || loc.LifeTimeMilliseconds != 0 || loc.MasterGuid != default ||
@@ -156,6 +159,8 @@ public static class MobileBootstrapPresentation
             move.TargetPosition != default || move.TargetDirection != default || move.KeepDistance != 0 || move.MovePathIndex != 0)
             throw Invalid("object_unsupported_state");
     }
+    internal static bool SupportedInstance(InstGuid instance) => instance.MapId is 25 or 8 &&
+        instance == InstGuid.Create(1, instance.MapId, MobileMapDefinition.Resolve(instance.MapId).InstanceType);
     private static bool Empty(CooldownGroups groups) => groups.Groups.Length == 3 && groups.Groups.All(g => g.Cooldowns.Count == 0);
     private static bool Finite(Vector3f p) => float.IsFinite(p.X) && float.IsFinite(p.Y) && float.IsFinite(p.Z);
     private static string BoundedName(string? name) => name is { Length: > 0 and <= 32 } && !name.Any(char.IsControl)

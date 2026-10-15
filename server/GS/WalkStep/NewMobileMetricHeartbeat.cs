@@ -1,4 +1,5 @@
 using Jianxia2.MobileMetric;
+using Jianxia2.Shared;
 using Jianxia2.Server.GS.Actors;
 using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Server.GS.WalkDispatch;
@@ -7,6 +8,8 @@ namespace Jianxia2.Server.GS.WalkStep;
 public enum NewMobileAdmissionMode { IdleV1, MetricV1, MetricRepeatedV1 }
 public static class NewMobileMetricProfile
 {
+ public static string DefinitionFor(MobileMapDefinition map,bool repeated) => (repeated?NewMobileRepeatedMetricProfile.Definition:Definition).Replace("map=100;scene=10025;",$"map={map.SourceGsMapId};scene={map.ResourceMapId};",StringComparison.Ordinal);
+ public static string HashFor(MobileMapDefinition map,bool repeated) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(DefinitionFor(map,repeated)))).ToLowerInvariant();
  public const string PolicyId="new-mobile-metric-v1";
  public const string WorldPolicy="new-mobile-owned-navmesh10025-no-gameplay-triggers-v1";
  public const string Definition="new-mobile-metric-v1;speed=4/18;R=18;map=100;scene=10025;nav=validated-provider;trigger=explicit-none;resources=restored-bounded;one-path-per-selection;mirror=away-from-zero;interrupted-path=resume-idle";
@@ -49,7 +52,7 @@ public sealed partial class FiniteWalkAuthority
   {
    RefuseReentry();RequireLiveHeldBinding();
    if(metric is not null || heldRoot is null || speedEpoch==0 || state.Queue.Count!=0)throw new InvalidOperationException("Invalid metric binding.");
-   RequireMirror(point);var initial=MetricState.Initial(lifetime,point,facing,navigation);
+   RequireMirror(point,navigation.Map);var initial=MetricState.Initial(lifetime,point,facing,navigation);
    metricRepeated=repeated;metricNavigation=navigation;metricSpeedEpoch=speedEpoch;metricMembers.Add(heldRoot,point);metric=initial;
    metricAdapter=new MetricSpatialAdapter(this);
    // Explicitly unknown live native spatial bytes. Historical construction seed is not authority.
@@ -58,8 +61,9 @@ public sealed partial class FiniteWalkAuthority
  }
  private WalkWorldSnapshot UnavailableNativeWorld()=>new(root.Identity+"/native-world-unavailable-in-metric-mode",revision,-1,-1,0,0,0,new uint?[512],new int?[512],new byte?[512],new byte?[512],new byte?[512],"NEW metric mode: native world/occupancy unavailable; use CaptureMetric and owned metric membership");
  private void RetireMetric(){metricLedger.Clear();metricCurrent=null;metricRouteToken=null;metricMembers.Clear();metricFrame=null;}
- private static void RequireMirror(MetricPoint point)
- {if(!MetricProjection.TryBusinessMirror(point,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
+ private void RequireMirror(MetricPoint point) => RequireMirror(point,metricNavigation!.Map);
+ private static void RequireMirror(MetricPoint point,MobileMapDefinition map)
+ {if(!MetricProjection.TryBusinessMirror(point,map,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
  internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop)
  {
   lock(state.Gate)
@@ -146,7 +150,7 @@ public sealed partial class FiniteWalkAuthority
  {
   ReadCurrentMetricWorld();int A(int i)=>state.Data.Attributes[i];
   return new(metric!,new(A(2),A(1),A(0xf),A(0xe),A(0x11),A(0x10),unchecked((int)heldRoot!.ReadKnownDword(0x18d4)),
-   (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,NewMobileMetricProfile.WorldPolicy);
+   (ushort)ReadHeld(0x18b4,2,0),state.Data.Idle18C4.Value,state.Data.Counter18B0.Value,state.Data.Counter18CC.Value),revision,metricWorldRevision,metricRepeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,metricNavigation!.Map.WorldPolicy);
  }
  public NewMobileMetricHeartbeatResult ContinueHeldMobileMetricHeartbeatAndApply(AcceptedCoreFrame frame,FiniteHeartbeatObservations observations)
  {
@@ -189,7 +193,7 @@ public sealed partial class FiniteWalkAuthority
    if(q.Kind!=2)throw new InvalidOperationException("Wrong popped kind.");
    if(!WalkDispatcher.NewEstablishmentPrelude(s,mark))return false;
    if(!authority.metricNavigation!.TryPlan(authority.metric!.Position,q.Target,out var route,out var code))throw new InvalidOperationException(code);
-   foreach(var point in route!.Waypoints)RequireMirror(point);
+   foreach(var point in route!.Waypoints)authority.RequireMirror(point);
    var boundary=new MetricCommandBoundary(authority.metric.Lifetime,authority.MetricSequence(q.Token),2);
    MetricActionPlan? plan;
    bool accepted=authority.metricRepeated?MetricAction.TryReplace(authority.metric,boundary,route,false,out plan,out code):MetricAction.TryEstablish(authority.metric,boundary,route,out plan,out code);
@@ -226,7 +230,7 @@ public sealed partial class FiniteWalkAuthority
     if(authority.metricRouteToken!=current.Token)
     {
      if(!authority.metricNavigation!.TryPlan(authority.metric!.Position,current.Target,out var route,out var failure))throw new InvalidOperationException(failure);
-     foreach(var point in route!.Waypoints)RequireMirror(point);
+     foreach(var point in route!.Waypoints)authority.RequireMirror(point);
      if(!MetricAction.TryReplace(authority.metric!,new(authority.metric!.Lifetime,authority.MetricSequence(current.Token),2),route,true,out var replacement,out failure))throw new InvalidOperationException(failure);
      var replacementFence=authority.ValidateMetricPlan(replacement!);authority.CommitMetric(replacement!,replacementFence);
      authority.metricRouteToken=current.Token;mark("NEW.metric.current-retarget-without-establishment");

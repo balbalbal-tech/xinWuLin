@@ -1,4 +1,5 @@
 using Godot;
+using Jianxia2.Shared;
 using Jianxia2.Client.World;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -18,17 +19,20 @@ internal static class MobileBootstrapAssets
     private static readonly Regex TexturePath = new("^textures/[0-9a-f]{16}\\.png$", RegexOptions.CultureInvariant);
     internal sealed record ModelClosure(string Path, IReadOnlyList<(string Name, int Bytes, string Hash)> Files);
 
-    internal static string VerifyGeometry(string project, CancellationToken stop)
+    internal static string VerifyGeometry(string project, CancellationToken stop, MobileMapDefinition? definition = null)
     {
+        definition ??= MobileMapDefinition.Default;
+        string mapPath = definition.ResourceDirectory + "/map.json";
         string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
-        byte[] mapBytes = AssetFile.Read(root, MapPath[6..], stop);
+        byte[] mapBytes = AssetFile.Read(root, mapPath[6..], stop);
         using var mapDocument = JsonDocument.Parse(mapBytes);
         var map = mapDocument.RootElement;
-        if (map.GetProperty("schemaVersion").GetInt32() != 1 || map.GetProperty("id").GetInt32() != 10025)
+        if (map.GetProperty("schemaVersion").GetInt32() != 1 || map.GetProperty("id").GetUInt32() != definition.ResourceMapId ||
+            !map.GetProperty("sources").EnumerateArray().Any(source => source.GetString() == definition.SceneIdentity))
             throw new InvalidDataException("mobile_map_identity");
         long total = mapBytes.Length;
         foreach (string sidecar in new[] { "navigation.json.gz", "ground.json.gz", "rendering.json.gz" })
-            total += AssetFile.Read(root, "assets/maps/10025_quanzhou/" + sidecar, stop).Length;
+            total += AssetFile.Read(root, definition.ResourceDirectory[6..] + "/" + sidecar, stop).Length;
         int textures = 0;
         foreach (var texture in map.GetProperty("textures").EnumerateObject())
         {
@@ -40,7 +44,7 @@ internal static class MobileBootstrapAssets
         }
         if (textures == 0 || total > MapBudget) throw new InvalidDataException("mobile_map_resource_closure");
         _ = AssetFile.Read(root, TrainingAssets.Font[6..], stop);
-        return MapPath;
+        return mapPath;
     }
 
     internal static IReadOnlyList<ModelClosure> VerifyActor(string project, bool hero, CancellationToken stop)

@@ -1,4 +1,5 @@
 using System.Globalization;
+using Jianxia2.Shared;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Jianxia2.BusinessHost.Adventure;
@@ -58,11 +59,17 @@ internal static class MobileMetricStorePolicy
     }
     internal static MetricPoint Point(StoredMobileMetric r)=>new(Number(r.XBits),Number(r.ZBits));
     internal static MetricFacing Facing(StoredMobileMetric r)=>new(Number(r.FacingXBits),Number(r.FacingZBits));
-    internal static AdventurePosition Mirror(MetricPoint point)
+    internal static MobileMapDefinition MapOf(StoredMobileMetric r) => r.WorldPolicy==MobileMapDefinition.Default.WorldPolicy ? MobileMapDefinition.Default : r.WorldPolicy==MobileMapDefinition.Resolve(8).WorldPolicy ? MobileMapDefinition.Resolve(8) : throw new InvalidDataException("metric_world_policy");
+    internal static bool Map8Binding(OnlineState s,uint id) => s.MobileMetricRecords is not null && s.MobileMetricRecords.TryGetValue(id,out var r) && r is not null &&
+        r.WorldPolicy==MobileMapDefinition.Resolve(8).WorldPolicy && r.Migration=="fresh-map8-binary64-v1" &&
+        s.AdventurePlayers.TryGetValue(id,out var p) && p.MovementProfileId==r.WorldPolicy && p.MovementProfileRevision==1 &&
+        p.Position.Map==105 && p.FactionTravel is null && s.CombatTestWorld?.Players.ContainsKey(id)!=true;
+    internal static AdventurePosition Mirror(MetricPoint point,MobileMapDefinition? map=null)
     {
-        if(!MetricProjection.TryBusinessMirror(point,out var m))throw new InvalidDataException("metric_mirror_invalid");
-        var p=new AdventurePosition(100,m.XQ16,m.YQ16);
-        if(!AdventureInitialPolicy.PositionDomain(p))throw new InvalidDataException("metric_business_position_domain");return p;
+        map ??= MobileMapDefinition.Default;
+        if(!MetricProjection.TryBusinessMirror(point,map,out var m))throw new InvalidDataException("metric_mirror_invalid");
+        var p=new AdventurePosition(map.SourceGsMapId,m.XQ16,m.YQ16);
+        if(p.XQ16<65536||p.YQ16<65536||p.XQ16>100000L*65536||p.YQ16>100000L*65536)throw new InvalidDataException("metric_business_position_domain");return p;
     }
     internal static bool Eligible(OnlineState s,uint id)=>MobileRuntimePolicy.BaseEligible(s,id,preserveActualHp:true);
     internal static void Validate(OnlineState s)
@@ -71,23 +78,29 @@ internal static class MobileMetricStorePolicy
         foreach(var (id,r) in s.MobileMetricRecords)
         {
             if(r is null||!Eligible(s,id)||s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("metric_profile_incompatible");
-            var p=s.AdventurePlayers[id];var v=r.Resources;
-            if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||!ValidPolicy(r)||r.GlobalR!=18||r.WorldPolicy!=NewMobileMetricProfile.WorldPolicy||
-                r.Scene!=MetricNavigation.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1")||
-                r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r))!=p.Position||v is null||
+            var p=s.AdventurePlayers[id];var v=r.Resources;var map=MapOf(r);
+            if(r.CharacterId!=id||r.CharacterGeneration!=p.CharacterGeneration||r.Version!=1||!ValidPolicy(r)||r.GlobalR!=18||r.WorldPolicy!=map.WorldPolicy||
+                r.Scene!=map.SceneIdentity||r.NavigationSchema!=NavSchema||r.ResumePolicy!=Resume||(map.MobileMapId==8 ? !Map8Binding(s,id) : r.Migration is not("fresh-fixed1e6-v1" or "idle-fixed1e6-to-binary64-v1"))||
+                r.Revision is <1 or >AdventureInitialPolicy.MaximumRevision||!Point(r).IsValid||!Facing(r).IsValid||Mirror(Point(r),map)!=p.Position||v is null||
                 v.Hp!=p.Hp||v.MaxHp!=p.MaxHp||v.Hp<=0||v.Hp>v.MaxHp||v.MaxHp is <1 or >1000000||v.Mp<0||v.Mp>v.MaxMp||v.MaxMp is <1 or >1000000||v.Third<0||v.Third>v.MaxThird||v.MaxThird is <1 or >1000000||v.Idle18C4 is <0 or >181)
                 throw new InvalidDataException("metric_record_incompatible");
         }
     }
     private static bool ValidPolicy(StoredMobileMetric r) =>
-        r.Policy==NewMobileMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.Hash ||
-        r.Policy==NewMobileRepeatedMetricProfile.PolicyId && r.PolicySha256==NewMobileRepeatedMetricProfile.Hash && r.Migration=="fresh-fixed1e6-v1";
-    internal static StoredMobileMetric Create(OnlineState s,uint id,bool repeated=false)
+        r.Policy==NewMobileMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),false) && MapOf(r).MobileMapId==25 ||
+        r.Policy==NewMobileRepeatedMetricProfile.PolicyId && r.PolicySha256==NewMobileMetricProfile.HashFor(MapOf(r),true) && r.Migration is ("fresh-fixed1e6-v1" or "fresh-map8-binary64-v1");
+    internal static StoredMobileMetric Create(OnlineState s,uint id,bool repeated=false,MobileMapDefinition? map=null)
     {
+        map ??= MobileMapDefinition.Default;
         if(repeated && s.MobileRuntimeRecords.ContainsKey(id))throw new InvalidDataException("repeated_fresh_save_required");
         if(!Eligible(s,id))throw new InvalidDataException("metric_enrollment_ineligible");
         var p=s.AdventurePlayers[id];MetricPoint point;NewMobileResourceState resources;string migration;
-        if(s.MobileRuntimeRecords.TryGetValue(id,out var idle))
+        if(map.MobileMapId==8)
+        {
+            if(!repeated||s.MobileRuntimeRecords.ContainsKey(id)||p.Position!=Mirror(new(map.SpawnX,map.SpawnZ),map)||p.Hp!=100||p.MaxHp!=100)throw new InvalidDataException("metric_map8_fresh_required");
+            point=new(map.SpawnX,map.SpawnZ);resources=new(100,100,100,100,100,100);migration="fresh-map8-binary64-v1";
+        }
+        else if(s.MobileRuntimeRecords.TryGetValue(id,out var idle))
         {
             point=MetricProjection.ImportInitialFixedMillion(idle.MetricXMillionths,idle.MetricZMillionths);
             resources=new(idle.Hp,idle.MaxHp,idle.Mp,idle.MaxMp,idle.ThirdResource,idle.MaxThirdResource);migration="idle-fixed1e6-to-binary64-v1";
@@ -98,8 +111,8 @@ internal static class MobileMetricStorePolicy
             var old=MobileRuntimePolicy.Metric(p.Position);point=MetricProjection.ImportInitialFixedMillion(old.X,old.Z);
             resources=new(checked((int)p.Hp),checked((int)p.MaxHp),100,100,100,100);migration="fresh-fixed1e6-v1";
         }
-        return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,PolicySha256=repeated?NewMobileRepeatedMetricProfile.Hash:NewMobileMetricProfile.Hash,GlobalR=18,WorldPolicy=NewMobileMetricProfile.WorldPolicy,
-            Scene=MetricNavigation.SceneIdentity,NavigationSchema=NavSchema,ResumePolicy=Resume,Migration=migration,Revision=1,
+        return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Version=1,Policy=repeated?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId,PolicySha256=NewMobileMetricProfile.HashFor(map,repeated),GlobalR=18,WorldPolicy=map.WorldPolicy,
+            Scene=map.SceneIdentity,NavigationSchema=NavSchema,ResumePolicy=Resume,Migration=migration,Revision=1,
             XBits=Bits(point.X),ZBits=Bits(point.Z),FacingXBits=Bits(0),FacingZBits=Bits(1),Resources=StoredMobileMetricResources.From(resources)};
     }
 }
@@ -109,7 +122,7 @@ internal sealed partial class BusinessStore
     private void CommitMetricRecord(uint id,StoredMobileMetric record)
     {
         var next=CloneMetricState();next.MobileRuntimeRecords.Remove(id);next.MobileMetricRecords[id]=record;
-        var p=next.AdventurePlayers[id];var a=next.Gameplay.Actors[id];var mirror=MobileMetricStorePolicy.Mirror(MobileMetricStorePolicy.Point(record));
+        var p=next.AdventurePlayers[id];var a=next.Gameplay.Actors[id];var mirror=MobileMetricStorePolicy.Mirror(MobileMetricStorePolicy.Point(record),MobileMetricStorePolicy.MapOf(record));
         p.Position=mirror;p.Hp=record.Resources.Hp;p.MaxHp=record.Resources.MaxHp;p.Revision=checked(p.Revision+1);
         a.Map=mirror.Map;a.X=mirror.ScriptX;a.Y=mirror.ScriptY;a.Revision=checked(a.Revision+1);
         State.MobileMetricRecords.EnsureCapacity(State.MobileMetricRecords.Count+1);

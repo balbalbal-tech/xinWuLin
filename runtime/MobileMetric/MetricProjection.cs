@@ -1,3 +1,4 @@
+using Jianxia2.Shared;
 namespace Jianxia2.MobileMetric;
 
 // Output-only NEW business projection. These numbers are NOT GS fixed1024.
@@ -11,10 +12,11 @@ public static class MetricProjection
         if(!p.IsValid) throw new ArgumentOutOfRangeException(nameof(x));
         return p;
     }
-    public static bool TryBusinessMirror(MetricPoint point,out MetricBusinessMirror mirror)
+    public static bool TryBusinessMirror(MetricPoint point,out MetricBusinessMirror mirror) => TryBusinessMirror(point,MobileMapDefinition.Default,out mirror);
+    public static bool TryBusinessMirror(MetricPoint point,MobileMapDefinition map,out MetricBusinessMirror mirror)
     {
         mirror=default; if(!point.IsValid) return false;
-        double x=1607+(point.X-AnchorX)/.32,y=2970+(point.Z-AnchorZ)/-.16;
+        double x=map.BusinessAnchorGsX+(point.X-map.BusinessAnchorX)/.32,y=map.BusinessAnchorGsY+(point.Z-map.BusinessAnchorZ)/-.16;
         if(Math.Abs(x)>100000 || Math.Abs(y)>100000) return false;
         long qx=checked((long)Math.Round(x*65536,MidpointRounding.AwayFromZero));
         long qy=checked((long)Math.Round(y*65536,MidpointRounding.AwayFromZero));

@@ -8,7 +8,7 @@ public sealed partial class NewMobileRuntimeRegistry
  {
   ArgumentNullException.ThrowIfNull(input);ArgumentNullException.ThrowIfNull(resources);
   if(!uint.TryParse(input.CharacterId,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out var character) || character==0 || character.ToString(System.Globalization.CultureInfo.InvariantCulture)!=input.CharacterId)throw new ArgumentException("Canonical nonzero metric character identity required.");
-  if(!IsMetric || speedEpoch==0 || !MetricProjection.TryBusinessMirror(position,out var mirror) ||
+  if(!IsMetric || speedEpoch==0 || !MetricProjection.TryBusinessMirror(position,navigation!.Map,out var mirror) ||
    mirror.XQ16<65536 || mirror.YQ16<65536 || mirror.XQ16>100000L*65536 || mirror.YQ16>100000L*65536 || mirror.XQ16!=input.XQ16 || mirror.YQ16!=input.YQ16 || resources.Hp!=input.Hp || resources.MaxHp!=input.MaxHp)
    throw new ArgumentException("Metric admission mode/epoch/canonical mirror/resources mismatch.");
   return PrepareCore(input,position,facing,resources,speedEpoch);
@@ -58,7 +58,7 @@ public sealed partial class NewMobileRuntimeRegistry
   lock(gate)
   {
    var e=Resolve(handle);var metric=e.Authority.CaptureMetricOwned();
-   if(!MetricProjection.TryBusinessMirror(metric.State.Position,out var mirror))throw new InvalidOperationException("Metric sample projection failed.");
+   if(!MetricProjection.TryBusinessMirror(metric.State.Position,navigation!.Map,out var mirror))throw new InvalidOperationException("Metric sample projection failed.");
    // NEW presentation-only facing projection. Never fed back to canonical movement.
    double angle=Math.Atan2(metric.State.Facing.Z,metric.State.Facing.X);
    int direction=((int)Math.Round(angle*32/Math.PI,MidpointRounding.AwayFromZero)%64+64)%64;

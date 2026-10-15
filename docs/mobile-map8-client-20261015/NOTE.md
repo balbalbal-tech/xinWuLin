@@ -1,0 +1,11 @@
+# Fresh-launch mobile map 25 / 8 client
+
+Six client source changes consume the paired shared MobileMapDefinition. Exact supported instances remain uid 1/type 1, map 25 or 8. Packet44 selects descriptor-backed scene/resource/navigation; 45/42 and existing repeated movement handshake remain unchanged. Same-connection runtime cross-map transitions remain rejected. Map8 has no configured ordinary NPC, creates no ordinary registry, and rejects non-Hero82. UI names the selected map and explicitly states its no-NPC policy.
+
+Dependencies: paired shared/New_MobileMapDefinition.cs SHA256 2f6eacc58613d63db99c6729e9fb1993d802eebeb8a68bbd1b3216bbaf9efb66; phase-watchdog facade preimage cfb5fd20941354d26a3a01005a5d7fb5c13b13c6104d9b347c448d86f2859cb7. Server fresh-save/map selection is delivered separately in the paired feature. Map8 source scene/resource identity is original; mobile8 to GS105 and business anchor are NEW adaptation policy.
+
+Validation 2026-10-15: one Debug console build and 18 synthetic TCP/navigation checks passed; normal Godot Debug build passed, both zero warnings/errors. Driver48941 completed exit0 at07:54:20Z, all stage markers0. First run60448 compiled successfully but exposed the retained facade map25-only guard; it failed134 and is retained locally. The guard now shares exact supported-instance validation, including non-Godot mode. No full regression or engine execution was performed.
+
+The real original map8 navigation payload (48,208 bytes, SHA256 554b8fee65899f0d2719b07ccbf88c0ef31923591c63219510ca8590ba57bb47) was parsed and contains the configured spawn. Full map8 geometry/textures have not been loaded locally; compilation and navigation do not establish full scene readiness. Runtime geometry validation requires descriptor resource id and exact original scene string, the existing sidecars/textures and existing resource budgets. Missing assets fail normally. No resource bundle is duplicated in this patch.
+
+Run targeted test with the path to client/assets/maps/10008_quanzhoufuxi/navigation.json.gz as its sole argument. Published project uses repository-relative SourceRoot; execution used the same source files in an isolated compile tree. Map25 remains the default. Existing 43/44 retirement, async ownership, EOF and watchdog logic are retained.

@@ -257,7 +257,7 @@ public partial class BusinessMain
         {
             if (!ReferenceEquals(_mobileNavigationOwner, motion))
             {
-                motion.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath("res://assets/maps/10025_quanzhou/navigation.json.gz")));
+                motion.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath((owner.Presentation.Map ?? throw new InvalidDataException("mobile_navigation_map_missing")).Definition.ResourceDirectory + "/navigation.json.gz")));
                 _mobileNavigationOwner = motion; _mobileMotionTime = now;
             }
             motion.Advance(Math.Max(0, now - _mobileMotionTime) / 1000d);
@@ -266,7 +266,7 @@ public partial class BusinessMain
         {
             if (!ReferenceEquals(_mobileRepeatedNavigationOwner, repeated))
             {
-                repeated.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath("res://assets/maps/10025_quanzhou/navigation.json.gz")));
+                repeated.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath((owner.Presentation.Map ?? throw new InvalidDataException("mobile_navigation_map_missing")).Definition.ResourceDirectory + "/navigation.json.gz")));
                 _mobileRepeatedNavigationOwner = repeated; _mobileMotionTime = now;
             }
             owner.AdvanceRepeated(delta);

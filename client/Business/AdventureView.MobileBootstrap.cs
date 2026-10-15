@@ -55,7 +55,7 @@ internal partial class AdventureView
             var cancellation = new CancellationTokenSource(); _loading = cancellation;
             Phase = "loading"; _activeLoads++;
             string project = ProjectSettings.GlobalizePath("res://");
-            try { Changed?.Invoke(Phase, "正在载入泉州原场景…可按 Esc 返回角色列表"); }
+            try { Changed?.Invoke(Phase, map.ResourceMapId == 10025 ? "正在载入泉州原场景…可按 Esc 返回角色列表" : $"正在载入场景{map.ResourceMapId}…可按 Esc 返回角色列表"); }
             finally { _ = LoadMobileGeometry(_mobileBinding, map, project, cancellation); }
             return;
         }
@@ -76,7 +76,7 @@ internal partial class AdventureView
         {
             var stop = cancellation.Token;
             await _serial.WaitAsync(stop); entered = true;
-            string path = await Task.Run(() => MobileBootstrapAssets.VerifyGeometry(project, stop), stop);
+            string path = await Task.Run(() => MobileBootstrapAssets.VerifyGeometry(project, stop, map.Definition), stop);
             if (BeforeBuild is { } before) await before(stop);
             stop.ThrowIfCancellationRequested(); if (!MobileCurrent(binding)) return;
             candidate = new Node3D { Name = "MobileBootstrapCandidate", Visible = false };
@@ -85,7 +85,7 @@ internal partial class AdventureView
                 BackgroundMode = Godot.Environment.BGMode.Color, BackgroundColor = new Color("203c3c"),
                 AmbientLightSource = Godot.Environment.AmbientSource.Color, AmbientLightColor = Colors.White, AmbientLightEnergy = 1 } });
             var geometry = new MapLoader(); candidate.AddChild(geometry); geometry.LoadMap(path);
-            if (geometry.MapId != 10025 || geometry.BatchCount <= 0)
+            if (geometry.MapId != map.ResourceMapId || geometry.BatchCount <= 0)
                 throw new InvalidDataException("mobile_geometry_identity");
             var camera = new Camera3D { Name = "MobileBootstrapCamera", Projection = Camera3D.ProjectionType.Orthogonal,
                 Size = 7, Near = .001f, Far = 20.001f, RotationDegrees = new(-90, 0, 0), Current = false };
@@ -97,13 +97,13 @@ internal partial class AdventureView
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             stop.ThrowIfCancellationRequested(); if (!MobileCurrent(binding)) return;
             _held = candidate; candidate = null; _map = geometry; _camera = camera;
-            _held.Name = "MobileBootstrapMap10025"; _held.Visible = true; camera.Current = true;
+            _held.Name = "MobileBootstrapMap" + map.ResourceMapId; _held.Visible = true; camera.Current = true;
             _mobileGeometryReady = true; Phase = "ready";
             // The only geometry completion site. No Hero or NPC exists yet and
             // no legacy World, movement state or NPC receipt gates this event.
             MobileGeometryLoaded?.Invoke(binding);
             if (!MobileCurrent(binding)) return; // completion may synchronously retire this owner
-            Changed?.Invoke(Phase, "泉州场景已载入，等待服务器进入确认");
+            Changed?.Invoke(Phase, map.ResourceMapId == 10025 ? "泉州场景已载入，等待服务器进入确认" : $"场景{map.ResourceMapId}已载入，等待服务器进入确认");
             ReconcileMobileActors();
         }
         catch (OperationCanceledException) { }

@@ -24,7 +24,8 @@ public partial class GameUi
         CreateAdventureHudShell(); _mobileHudMap = map;
         var hud = _adventureHud!;
         hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
-        hud.SetText("$timeLabel", MobileRepeatedUiEnabled ? "泉州 · 连续点击验证" : MobileOnePathUiEnabled ? "泉州 · 单路径验证" : "泉州 · 静态联通");
+        string mapName = map.InstanceGuid.MapId == 25 ? "泉州" : $"地图{map.InstanceGuid.MapId}";
+        hud.SetText("$timeLabel", mapName + (MobileRepeatedUiEnabled ? " · 连续点击验证" : MobileOnePathUiEnabled ? " · 单路径验证" : " · 静态联通"));
         void Bind(string name, Action action, string qa, string hint)
         {
             if (hud.Bind(name, () => {
@@ -37,7 +38,7 @@ public partial class GameUi
         Bind("$Setting1", () => Logout?.Invoke(), "MobileBootstrapLogout", "退出登录");
         _status = new Label { Name = "MobileBootstrapStatus", Visible = false }; _page.AddChild(_status);
         ArrangeMobileBootstrapHud(hud);
-        SetMobileBootstrapNotice("正在载入泉州原场景…可按 Esc 返回角色列表");
+        SetMobileBootstrapNotice($"正在载入{mapName}原场景…可按 Esc 返回角色列表");
     }
 
     public void UpdateMobileBootstrapWorld(MobileBootstrapSnapshot snapshot, bool geometryReady, bool heroReady, string npcStatus, MobileNativeClockPresentation? clock = null)
@@ -55,9 +56,10 @@ public partial class GameUi
             hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
             hud.SetText("$hpLbl", "—"); hud.SetFill("$myHpSlider/fg", 0); hud.SetText("$lblexp", "—");
         }
-        string npc = npcStatus switch { "rendered" => "野叟已显示", "loading" => "野叟资源载入中", "removed" => "野叟已移除", _ => "等待服务器野叟采样" };
-        string phase = !geometryReady ? "泉州场景载入中" : !snapshot.Entered ? "等待服务器进入确认" :
-            !heroReady ? "等待角色资源" : "泉州角色已显示";
+        string npc = !snapshot.Map.Definition.AllowsOrdinaryCreature ? "此地图未配置普通NPC" : npcStatus switch { "rendered" => "野叟已显示", "loading" => "野叟资源载入中", "removed" => "野叟已移除", _ => "等待服务器野叟采样" };
+        string mapName = snapshot.Map.InstanceGuid.MapId == 25 ? "泉州" : $"地图{snapshot.Map.InstanceGuid.MapId}";
+        string phase = !geometryReady ? mapName + "场景载入中" : !snapshot.Entered ? "等待服务器进入确认" :
+            !heroReady ? "等待角色资源" : mapName + "角色已显示";
         SetMobileBootstrapNotice(phase + "；" + npc + "。Esc 返回角色列表");
     }
 
