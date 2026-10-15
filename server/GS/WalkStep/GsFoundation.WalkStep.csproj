@@ -17,4 +17,5 @@
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <ItemGroup><ProjectReference Include="../RelationVectorBinding/GsFoundation.RelationVectorBinding.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../PlayerCallbackBinding/GsFoundation.PlayerCallbackBinding.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../PlayerTaskStateBinding/GsFoundation.PlayerTaskStateBinding.csproj" /></ItemGroup>
 </Project>

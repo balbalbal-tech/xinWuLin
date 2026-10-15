@@ -247,3 +247,29 @@ public sealed class New_PlayerTaskSharedMemory : IExternal_PlayerCallbackMemory
     public void Write32(ulong address,uint value)
     {var region=Find(address,4);if(region is null)external.Write32(address,value);else region.Write32(checked((int)(address-region.Address)),value);}
 }
+
+/// NEW sparse business-state bridge, not native522654 load or7e6212 setter.
+/// Fresh constructor zeros never authorize an absent persisted key. The supplied
+/// owner callback must validate its current lifetime and actual key on every read.
+public sealed class New_PlayerSparseTaskReadBridge
+{
+    private readonly Recovered_PlayerTaskStorage task;
+    private readonly Func<int,int> readCurrent;
+    public Recovered_PlayerTaskConfiguration Configuration {get;}
+    public New_PlayerSparseTaskReadBridge(Recovered_PlayerTaskStorage task,
+        Recovered_PlayerTaskConfiguration configuration,Func<int,int> readCurrent)
+    {
+        this.task=task??throw new ArgumentNullException(nameof(task));
+        Configuration=configuration??throw new ArgumentNullException(nameof(configuration));
+        this.readCurrent=readCurrent??throw new ArgumentNullException(nameof(readCurrent));
+        _=Configuration.GetConfiguration7e6cd4(); // same normally loaded Host instance
+    }
+    public int ReadCurrent(int key)
+    {
+        task.Region.EnsureLive();
+        if(key<0||key>65535)throw new ArgumentOutOfRangeException(nameof(key));
+        int value=readCurrent(key); // mandatory fresh authority/value; no missing=0
+        task.Region.Write32(checked(key*4),unchecked((uint)value));
+        return unchecked((int)task.Region.Read32(checked(key*4)));
+    }
+}

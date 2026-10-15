@@ -36,6 +36,7 @@ public sealed partial class NewMobileRuntimeRegistry
             bytes=new byte[NewPlayerRepresentedExtent];known=new BitArray(bytes.Length);
             ConstructCheckerStorage();
             ConstructLocalQueueStorage();
+            ConstructTaskStorage();
             ConstructSaveOwnerStorage();
             // NEW metric admission mapping of actual pool membership. This does
             // not claim execution of 4d9010/4dacd6/4dcf06 or their earlier calls.
@@ -83,6 +84,7 @@ public sealed partial class NewMobileRuntimeRegistry
             Range(offset,width);
             if(offset<0x300&&offset+width>0x2fc&&ConnectionRegistration is null)
                 throw new InvalidOperationException("NEW Player link is unreadable before successful registration.");
+            if(TryReadTaskStorage(offset,width,out ulong taskValue))return taskValue;
             ulong value=0;
             for(int i=0;i<width;i++)
             {if(!known![offset+i])throw new InvalidOperationException("NEW Player source byte is unknown.");value|=(ulong)(TryReadQueueLinkByte(offset+i,out byte liveLink)?liveLink:bytes![offset+i])<<(8*i);}
@@ -97,6 +99,7 @@ public sealed partial class NewMobileRuntimeRegistry
         internal void RetireCanonical()
         {
             if(bytes is null||retired)return;
+            RetireTaskStorage();
             RetireLocalQueueStorage();
             ConnectionRegistration=null;retired=true;known!.SetAll(false);knownByteCount=0;Array.Clear(bytes);
         }

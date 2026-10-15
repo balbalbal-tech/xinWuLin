@@ -1,0 +1,13 @@
+# Actual Player task object and sparse current-business reads
+
+Each actual Metric Player now owns the existing recovered task object at P+68f8. Original4d9224 calls7e6104 before save-owner member construction. The recovered constructor/reset writes the value/auxiliary regions and flags, preserves unknown padding+40802/+40803, and initially sets owner null. Our NEW admission binding separately applies the proved later4d9512 owner store to the same P. Known constructor bytes do not imply persisted task values are available.
+
+Actual BeginMobileSelection registers the real Player connection lease, binds this task view to the same normally loaded Host task configuration, then reads every explicitly stored key before runtime publication. The new sparse bridge writes/readbacks that current value in the real task region. Every later value read re-resolves the current Store character and dictionary, requiring the Host serialization gate, authenticated selection ownership, exact Peer/selection/lease/runtime/Player identity, slot generation and character generation. Missing keys and values outside signed32 fail explicitly. No captured dictionary is used as value authority. Retired Players revoke the task object/provider.
+
+This is a NEW read-through business-data adaptation. It does not implement original persisted input522654→7e6c44→7e6212. In particular it does not suppress mission callbacks and then claim a completed native load. The source setter's mission/event/transport effects still require their actual providers. No task mutation protocol, new gameplay default, full pre-checker update, self checker or attribute send is enabled here.
+
+The fresh business policy explicitly records44 task keys:2956,2968–3007,3016,3359,3378. It does not define all65536 native task values. Actual pre-checker reads825/2597/2598 remain unavailable and are rejected rather than taking fresh-constructor zeros. Existing saved characters keep their current sparse data and receive no backfill. An actual native task-load and mission-dispatch policy remains necessary before those segments can run.
+
+Validation: Debug0 warnings/errors and17 actual account selection/current-dictionary/missing-key/generation/retirement checks PASS (driver8097 natural exit0). The tested closure includes the actual task-config loader; the later Core WorldSet interface-only seam was not part of this build. No full matrix or engine run.
+
+Missing-provider exceptions are not swallowed. If the full PreChecker were enabled prematurely inside the existing fail-closed Host loop, absent825/2597/2598 could stop that loop. This patch does not enable it; all reached prerequisites must be supplied before future scheduling.

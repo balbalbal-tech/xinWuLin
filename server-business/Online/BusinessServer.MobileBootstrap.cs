@@ -436,7 +436,11 @@ public sealed partial class BusinessServer
             }
             try
             {
-                if(MobileMetricEnabled)scope.PlayerConnection=RegisterMobilePlayerConnection(peer,scope,runtime);
+                if(MobileMetricEnabled)
+                {
+                    scope.PlayerConnection=RegisterMobilePlayerConnection(peer,scope,runtime);
+                    BindMobilePlayerTasks(peer,scope,registry,runtime);
+                }
                 var subject=new StableSourceSubject(runtime.SourceId,1,()=>
                 {
                     if(!ReferenceEquals(peer.MobileWorld,scope)||!MobileAuthority(peer)||!registry.IsLive(runtime))
