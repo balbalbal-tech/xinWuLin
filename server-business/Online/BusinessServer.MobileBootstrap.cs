@@ -298,7 +298,7 @@ public sealed partial class BusinessServer
         if(MobileMetricEnabled)
         {
             if(!AllBusinessSaved||!MobileMetricStorePolicy.Eligible(_store.State,id))return false;
-            if(_peers.Values.Any(p=>p!=peer&&p.MobileWorld?.Runtime is not null))return false;
+            if(_peers.Values.Any(p=>BlocksMobileSelectionTakeover(peer,p,id)))return false;
             if(_store.State.MobileMetricRecords.TryGetValue(id,out var saved))return saved.WorldPolicy==MobileMap.WorldPolicy&&saved.Policy==(MobileRepeatedEnabled?NewMobileRepeatedMetricProfile.PolicyId:NewMobileMetricProfile.PolicyId)&&_mobileMetricNavigation!.Contains(MobileMetricStorePolicy.Point(saved));
             return (!MobileRepeatedEnabled&&_store.State.MobileRuntimeRecords.ContainsKey(id))||(!_store.State.MobileRuntimeRecords.ContainsKey(id)&&_store.State.AdventurePlayers[id].Position==AdventureInitialPolicy.Spawn);
         }

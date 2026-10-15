@@ -1,0 +1,9 @@
+# Existing-character reconnect admission
+
+Source-backed defect: Select checks MobileSelectionSupported before its established same-character Unselect(old)/session_replaced path. The Metric single-runtime precheck rejected any other runtime, including the exact selected owner of the requesting account's own character. A second valid socket could authenticate/resume but could not take over that character while the old socket remained active.
+
+The one predicate now calls a small Host partial helper. It still blocks any other live runtime unless account, peer character, scope character, runtime account/character and _selected peer ID all identify the exact existing owner. This grants no registration and retires no state. The unchanged Select code runs under the Host gate, retires the old scope/root/lease before creating the new one, and sends the existing session_replaced result. Capacity stays one; unrelated characters remain refused. This restores an existing Host takeover operation, not a claim about original GS account policy.
+
+Minimal actual TCP test: A registers two characters and readies one; B resumes A's exact ticket, cannot select the other character, can select the already-owned character; old captured lease rejects sends, A receives session_replaced, and after the actual old Peer finally removes itself B's lease/Pong remains live. No password/token is logged or persisted in this candidate's evidence.
+
+Validation: Debug build passed with zero warnings/errors; actual two-peer TCP proof passed17 checks. Driver58939 naturally exited0, build/test/driver markers all0. Base is the final Map8 source (before the separately pending NPC-death constructor change); publication order is Map8 then takeover then that independent death hunk. No broad regression or timing redesign.
