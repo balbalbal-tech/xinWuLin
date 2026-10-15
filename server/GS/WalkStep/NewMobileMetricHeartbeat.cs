@@ -65,6 +65,8 @@ public sealed partial class FiniteWalkAuthority
   {
    RefuseReentry();RequireLiveHeldBinding();
    if(metric is null || metricNavigation is null || epoch!=metricSpeedEpoch)return new(false,"metric_epoch_or_mode");
+   var sourcePrefixRejection=RejectMetricQueuedSourcePrefix();
+   if(sourcePrefixRejection is not null)return new(false,sourcePrefixRejection);
    if(stop && !metricRepeated)
    {
     if(metricLedger.Values.Any(x=>x.Kind==1))return new(false,"metric_stop_pending");
