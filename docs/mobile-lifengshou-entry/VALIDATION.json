@@ -1,0 +1,66 @@
+{
+  "driver": 93336,
+  "exit": 0,
+  "build": "Debug 0 warnings/errors",
+  "checks": 48,
+  "scope": "Two actual TCP clients in each legacy and Bounded profile; new NPC82 name/model; shared NPC6 separate Player2/null0; original UIDs; source metadata; shutdown; isolated client83/82 recreation and map8 rejection",
+  "notClaimed": [
+    "menu RPC or Lua invocation",
+    "visual engine run",
+    "crossmap portal roundtrip in this fixture",
+    "full current-main regression"
+  ],
+  "failedAttempts": [
+    {
+      "driver": 80891,
+      "exit": 1,
+      "reason": "historical client fixture dependency incomplete; restored exact tested turn51 dependency closure"
+    },
+    {
+      "driver": 98788,
+      "exit": 134,
+      "reason": "old bounded ordinary capacity3 rejected real fourth configuration; fixed limits4/6 and actual receiver-known count"
+    }
+  ],
+  "productionInputs": {
+    "server-business/Online/BusinessServer.MobileBootstrap.cs": "02a03fdb864b879925d2196ed8ce3cb5786513c709b73c1098c13d15addaca4d",
+    "server-business/Online/MobileOrdinaryMapEntry.cs": "4995d175a5c1f7f334540d1683e8a1035b12737e197b8a909f1a3caa76b34efe",
+    "server-business/Online/New_CanonicalCreatureState.cs": "6898c8ff1b04c03822fb059c945a3bb763c5fdae418b025ac0f013ba15fd19ac",
+    "shared/New_MobileOrdinaryDefinitions.cs": "7daf1c2484a8008c8a19ba160ea2a35b6498104655e294993274e6f09526583d",
+    "server/GS/WalkStep/NewMobileRuntimeRegistry.SharedPlayerPool.cs": "ec16c3c2742001cc0d556acfef3d2041ea384b3680181d6a49db9cf8cf2dd8b0",
+    "server/GS/WalkStep/NewMobileRuntimeRegistry.AvatarNpcPool.cs": "d7b832d26b8b98f51c0648cf611afde849ffe428c26cfa2390a98608a1bbbb72",
+    "server-business/Online/New_SourceNpcScriptIdentity.cs": "0acd2dab0c8f79d18c195ad1e391c88371813df46e079a808e87106cab7afd47",
+    "server-business/Online/Adventure/Resources/canonical-creature1449-v1.json": "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad"
+  },
+  "pairedClientInputs": {
+    "client/Networking/OrdinaryObjects/New_OrdinaryRenderProjection.cs": "2865ea7d27fcbe2c369b9005f6501465e5f289531861a26c299bd13242812008",
+    "client/Networking/MobileBootstrap/MobileBootstrapClient.cs": "b47e2899017ae2596e59ed70d32e459aa466935433eb674f3d4d37afd49030cb"
+  },
+  "fixtureDependencies": [
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "sha256": "1aaa7a8357b4b6413713966428fc12af040a83d735eefb32c69f452462a69ab1"
+    },
+    {
+      "path": "client/Networking/ConnectionKeepalive.cs",
+      "sha256": "5edf54114056df93e8647616f7461b59366fd6e4e3f9107a6f5a876f2e8cf387"
+    },
+    {
+      "path": "client/Networking/OrdinaryObjects/New_DecodedOrdinaryRegistry.cs",
+      "sha256": "090f486c42d77da0e0a9bf38eff2df9e6951a2c1b0b03bd9caa4f764d49c18d0"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileAttributeState.cs",
+      "sha256": "ce702699876622f9af63b3a4e3e439c8f3b21a8c35c7b126bc80ba6c616a2adb"
+    },
+    {
+      "path": "client/Networking/MobileBootstrap/MobileBootstrapPresentation.cs",
+      "sha256": "b8724ccd31cac69a1a734f607de915dce5a470dc9517bbb018750e4dd8f4cd3a"
+    }
+  ],
+  "logs": {
+    "build.log": "7086ed7d09988babb403739f74c0b6fc90bfefe093801dc4fa411f6f228e3f9e",
+    "run.log": "147577a02a72162f4d35dce2f56366000f33d0bf090b92a3954746578286f6b2",
+    "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

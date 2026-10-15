@@ -20,6 +20,8 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal const string SecondTemplateSha256 = "c622ae8d5500ac0f7e978c8b76349e8d434b9c70c7a83d0cbd6538cd40f61f8f";
     internal const string SecondTemplateFile = "canonical-creature1166-v1.json";
     internal const string Map8TemplateFile = "canonical-creature1797-v1.json";
+    internal const string LearningTemplateFile = "canonical-creature1449-v1.json";
+    internal const string LearningTemplateSha256 = "28116467a320c16b510f98a3630486353b0946c53ad0fb688f5e810fdb68e1ad";
     internal const string TemplateFile = "canonical-creature1116-v1.json";
     internal sealed record Template(string Schema, string SourceSha256, string DisplaySha256,
         uint SpawnId, uint PrototypeId, uint ModelId, string Name, float X, float Y, float Z,
@@ -107,7 +109,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal static Template ReadTemplate(string path,uint mapId=25,uint spawnId=0)
     {
         var bytes = Jianxia2.BusinessScripts.BoundedFile.Read(path, 8192);
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?(spawnId==24848?SecondTemplateSha256:TemplateSha256):mapId==8?Map8TemplateSha256:throw new ArgumentOutOfRangeException(nameof(mapId))))
+        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?(spawnId==24860?LearningTemplateSha256:spawnId==24848?SecondTemplateSha256:TemplateSha256):mapId==8?Map8TemplateSha256:throw new ArgumentOutOfRangeException(nameof(mapId))))
             throw new InvalidDataException("ordinary_creature_template_identity");
         var value = JsonSerializer.Deserialize<Template>(bytes, new JsonSerializerOptions(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, PropertyNameCaseInsensitive = false,
@@ -117,6 +119,16 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     }
     private static void ValidateTemplate(Template v)
     {
+        if(v.PrototypeId==1449)
+        {
+            var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(25,true,true).Single(x=>x.SpawnId==24860);
+            if(v.Schema!="new-canonical-creature-template-v1"||v.SourceSha256!="2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686"||v.DisplaySha256!="84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e"||
+                v.SpawnId!=d.SpawnId||v.ModelId!=d.ModelId||v.Name!=d.Name||v.X!=d.X||v.Y!=d.Y||v.Z!=d.Z||v.SourceHeadingDegrees!=d.HeadingDegrees||
+                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=80||v.Race!=1||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
+                v.TemplateWalkSpeed!=0||v.TemplateRunSpeed!=0||v.TemplateWalkTurn!=0||v.TemplateRunTurn!=0)
+                throw new InvalidDataException("ordinary_creature_learning_template_contract");
+            return;
+        }
         if(v.PrototypeId==1166)
         {
             var d=Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(25,true).Single(x=>x.SpawnId==24848);

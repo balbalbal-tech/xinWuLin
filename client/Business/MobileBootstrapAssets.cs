@@ -15,6 +15,7 @@ internal static class MobileBootstrapAssets
     internal const string NpcModel = "res://assets/characters/npc_10045.gltf";
     internal const string EastGuideModel = "res://assets/characters/npc_10107.gltf";
     internal const string WestNpcModel = "res://assets/characters/npc_10170.gltf";
+    internal const string LearningNpcModel = "res://assets/characters/npc_10088.gltf";
     internal const string SpearModel = "res://assets/characters/wea_npc_10040_spear.gltf";
     private const string CharacterRoot = "assets/characters/";
     private const int MapBudget = 80 * 1024 * 1024;
@@ -49,11 +50,11 @@ internal static class MobileBootstrapAssets
         return mapPath;
     }
 
-    internal static IReadOnlyList<ModelClosure> VerifyActor(string project, bool hero, CancellationToken stop, bool westNpc = false, bool eastGuide = false)
+    internal static IReadOnlyList<ModelClosure> VerifyActor(string project, bool hero, CancellationToken stop, bool westNpc = false, bool eastGuide = false, bool learningNpc = false)
     {
         string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
-        if (hero && (westNpc || eastGuide) || westNpc && eastGuide) throw new InvalidDataException("mobile_model_contract");
-        string[] models = hero ? [TrainingAssets.Model] : eastGuide ? [EastGuideModel] : westNpc ? [WestNpcModel] : [NpcModel, SpearModel];
+        if ((hero ? 1 : 0) + (westNpc ? 1 : 0) + (eastGuide ? 1 : 0) + (learningNpc ? 1 : 0) > 1) throw new InvalidDataException("mobile_model_contract");
+        string[] models = hero ? [TrainingAssets.Model] : learningNpc ? [LearningNpcModel] : eastGuide ? [EastGuideModel] : westNpc ? [WestNpcModel] : [NpcModel, SpearModel];
         using var manifest = JsonDocument.Parse(AssetFile.Read(root, CharacterRoot + "manifest.json", stop, 16 * 1024 * 1024));
         var rows = manifest.RootElement.GetProperty("models");
         if (rows.ValueKind != JsonValueKind.Array || rows.GetArrayLength() > 4096)
@@ -67,7 +68,7 @@ internal static class MobileBootstrapAssets
     private static ModelClosure ReadModelClosure(string root, string model, CancellationToken stop)
     {
         // Callers cannot supply packet-selected filenames or arbitrary paths.
-        if (model is not (TrainingAssets.Model or NpcModel or WestNpcModel or EastGuideModel or SpearModel)) throw new InvalidDataException("mobile_model_path");
+        if (model is not (TrainingAssets.Model or NpcModel or WestNpcModel or EastGuideModel or LearningNpcModel or SpearModel)) throw new InvalidDataException("mobile_model_path");
         string name = model[SourceModelLoader.AssetRoot.Length..];
         var files = new List<(string Name, int Bytes, string Hash)>();
         byte[] json = AssetFile.Read(root, CharacterRoot + name, stop);

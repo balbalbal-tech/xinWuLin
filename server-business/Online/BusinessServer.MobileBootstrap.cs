@@ -99,7 +99,7 @@ public sealed partial class BusinessServer
         {
             if(knownCreatures.TryGetValue(sourceId,out var prior))
             {if(!ReferenceEquals(prior,creation))throw new InvalidOperationException("ordinary_known_creation_conflict");return;}
-            if(knownCreatures.Count>=2)throw new InvalidOperationException("ordinary_known_capacity");
+            if(knownCreatures.Count>=Math.Max(1,OrdinaryEntries.Count))throw new InvalidOperationException("ordinary_known_capacity");
             knownCreatures.Add(sourceId,creation);
         }
         internal void Forget(uint sourceId)=>knownCreatures.Remove(sourceId);
@@ -174,7 +174,7 @@ public sealed partial class BusinessServer
             int capacity=MobileTwoPlayersEnabled?2:1;
             if(MobileBoundedPortalLifetimeEnabled)
             {
-                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity,ordinaryNpcCapacity:3);
+                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity,ordinaryNpcCapacity:MobileOrdinaryDefinitions.ForMap(25,true,true).Count+MobileOrdinaryDefinitions.ForMap(8,true,true).Count);
                 Console.WriteLine("EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.");
             }
             foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,RequireMobileQueuedSuffixRegistry(_mobilePortalPlayerPool is{} pool
@@ -214,6 +214,11 @@ public sealed partial class BusinessServer
                     // NEW business bridge for the bounded backing root, not an original GS105 NPC identity.
                     var mirror=MobileMetricStorePolicy.Mirror(point,MobileMapDefinition.Resolve(8,true));
                     entries.Add(MobileBoundedPortalLifetimeEnabled?MobileOrdinaryMapEntry.CreateProjected(west,InstGuid.Create(1,8,1),_time,32,_mobilePortalRegistries[8],_mobileTypedMembers[8].World):MobileOrdinaryMapEntry.Create(west,InstGuid.Create(1,8,1),_time,checked((int)mirror.ScriptX),checked((int)mirror.ScriptY),32,_mobilePortalRegistries[8]));
+                    if(MobileBoundedPortalLifetimeEnabled)
+                    {
+                        var learning=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.LearningTemplateFile),25,24860);
+                        entries.Add(MobileOrdinaryMapEntry.CreateProjected(learning,InstGuid.Create(1,25,1),_time,48,_mobilePortalRegistries[25],_mobileTypedMembers[25].World));
+                    }
                     _mobileOrdinaryMaps=new(entries);
                 }
                 catch {foreach(var entry in entries)entry.Dispose();throw;}

@@ -5,10 +5,11 @@ using Jianxia2.Server.GS.WalkStep;
 
 namespace Jianxia2.BusinessHost;
 
-// NEW managed ownership for the bounded at-most-two-ordinary-NPCs-per-map profiles.
+// NEW managed ownership for the bounded selected-configuration ordinary-NPC profiles.
 // No template/default values or source/native registration are supplied here.
 internal sealed class MobileOrdinaryMapEntry : IDisposable
 {
+    internal New_SourceNpcScriptIdentity? SourceScript { get; }
     internal uint MapId => Instance.MapId;
     internal InstGuid Instance { get; }
     internal object RegionOwner { get; }
@@ -25,6 +26,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
         if(loadedWorld is not null && (loadedWorld.IsRetired || loadedWorld.Map.MobileMapId!=instance.MapId))
             throw new InvalidOperationException("ordinary_map_entry_loaded_world_identity");
         LoadedWorld=loadedWorld;
+        SourceScript=New_SourceNpcScriptIdentity.Bind(creature,instance,loadedWorld);
         Creature = creature; Instance = instance; RegionOwner = regionOwner; PlayerRegistry = playerRegistry;
         var snapshot = creature.Capture();
         if (snapshot.Instance != instance || !ReferenceEquals(snapshot.RegionOwner, regionOwner) ||
@@ -93,7 +95,7 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         }
         foreach(var group in entries.Values.GroupBy(e=>e.MapId))
         {
-            if(group.Count()>2||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
+            if(group.Count()>Jianxia2.Shared.MobileOrdinaryDefinitions.ForMap(group.Key,true,true).Count||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
                 throw new InvalidOperationException("ordinary_map_entry_capacity_or_domain");
             var world=group.First().LoadedWorld;
             if(group.Any(e=>!ReferenceEquals(e.LoadedWorld,world)) || world?.IsRetired==true)
