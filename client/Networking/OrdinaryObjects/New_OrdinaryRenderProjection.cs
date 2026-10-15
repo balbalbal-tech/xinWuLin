@@ -8,8 +8,14 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1, RemotePlayerV1 }
 public enum OrdinaryAssetContract { Male1011, Creature1116, Creature1797, Creature1166 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
-    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null)
+    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null, bool Moving = false, bool PlayerWalkMode = false, IReadOnlyList<ItemInSlot>? VisibleEquipment = null, long? Health64 = null, long? MaximumHealth64 = null, int? MoveSpeedRaw32 = null)
 {
+    // Fixed char_prototype900.speedWalk=2.0, independent of appearance1011.
+    // AnimationComponent.PlayAnim505-512 uses this exact float operation order.
+    // Run only; no positive clamp: the original assigns zero/negative rates too.
+    public float? RemotePlayerRunAnimationSpeed => MoveSpeedRaw32 is { } raw
+        ? 1f + (BitConverter.Int32BitsToSingle(raw) - 2f) : null;
+
     public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false, bool allowPath = false, bool allowWestCreature = false, MobileOrdinaryDefinition? definition = null, bool allowCrossMapRemote = false, bool allowEquipment = false)
     {
         var body = message.Body; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
@@ -62,7 +68,7 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
             if(remote && unit.Move.IsMoving)throw Invalid("remote_movement_policy");
             return new(message.Guid, OrdinaryAssetContract.Male1011, loc.Position, NameOf(p.Name), unit.IsDead,
                 remote && (loc.Direction.X!=0||loc.Direction.Z!=0)?MathF.Atan2(loc.Direction.X,loc.Direction.Z)*180/MathF.PI:null, VisibleEquipment:remote?p.VisibleEquipment.AsReadOnly():null,
-                Health64:remote?body.Values64[3]:null, MaximumHealth64:remote?body.Values64[4]:null);
+                Health64:remote?body.Values64[3]:null, MaximumHealth64:remote?body.Values64[4]:null, MoveSpeedRaw32:remote?body.Values32[9]:null);
         }
         throw Invalid("ordinary_type");
     }

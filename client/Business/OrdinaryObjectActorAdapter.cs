@@ -136,6 +136,8 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     {
         label.Text = value.Name;
         ApplyRemoteOverheadHealth(actor, value);
+        if (scope.AdmissionPolicy == OrdinaryAdmissionPolicy.RemotePlayerV1 && value.RemotePlayerRunAnimationSpeed is { } rate)
+            actor.SetRemotePlayerRunAnimationSpeed(rate);
         if (value.Asset == OrdinaryAssetContract.Male1011)
         {
             // Full82/417 replace the admitted visible list on this same entry.

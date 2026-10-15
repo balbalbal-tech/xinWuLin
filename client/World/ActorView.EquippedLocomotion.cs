@@ -7,6 +7,17 @@ public partial class ActorView
     private int _sourceEquipmentThirdClass;
     private bool _directSourceLocomotion;
     private bool _sourcePlayerWalkMode;
+    private float? _remotePlayerRunAnimationSpeed;
+
+    internal void SetRemotePlayerRunAnimationSpeed(float speed)
+    {
+        if (!_directSourceLocomotion || !float.IsFinite(speed))
+            throw new InvalidOperationException("remote_player_run_animation_speed");
+        _remotePlayerRunAnimationSpeed = speed;
+    }
+
+    private float SourceAnimationSpeed(string name) => name == "run" && !_sourcePlayerWalkMode
+        ? _remotePlayerRunAnimationSpeed ?? 1f : 1f;
 
     internal void SetSourcePlayerWalkMode(bool enabled)
     {

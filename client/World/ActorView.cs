@@ -21,6 +21,7 @@ public partial class ActorView : Node3D
     private Label3D? _name;
     private MeshInstance3D? _ring;
     private string _playing="",_weaponDefinition="__unset";
+    private float _playingSpeed=1;
     private Node3D? _weaponAttachment,_mountModel;
     private AnimationPlayer? _mountAnim;
     private bool _mounted;
@@ -254,9 +255,13 @@ public partial class ActorView : Node3D
     private void Play(string name)
     {
         if(_mounted&&_mountAnim is not null){string horse=_moving?"run":"idle";if(_mountAnim.CurrentAnimation!=horse)_mountAnim.Play(horse,.1);if(name=="idle"||name=="run")name="ride_"+name;}
-        if(_anim is null||_playing==name)return;
+        float speed=SourceAnimationSpeed(name);
+        if(_anim is null||_playing==name&&_playingSpeed==speed)return;
         string lookup=ResolveSourceLocomotion(name);
         var actual=_anim.GetAnimationList().FirstOrDefault(x=>x==lookup||x.EndsWith("/"+lookup,StringComparison.Ordinal));
-        if(actual is null)return;_anim.Play(actual,.12);_playing=name;
+        // A changed rate resumes the same Godot track at its current position.
+        // Unchanged rates do not call Play every frame. Per-play customSpeed
+        // leaves direct training/skill Play calls at their existing default1.
+        if(actual is null)return;_anim.Play(actual,_playing==name?0:.12,speed);_playing=name;_playingSpeed=speed;
     }
 }
