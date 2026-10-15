@@ -39,7 +39,7 @@ public sealed class MobileMapDefinition
     private static MobileMapDefinition West { get; } = new(8,105,10008,"quanzhoufuxi",
         "new-mobile-owned-navmesh10008-no-gameplay-triggers-v1",false,
         43.047934,50.666993,1000,1000);
-    private static MobileMapDefinition Portal(MobileMapDefinition map) => new(map.MobileMapId,map.SourceGsMapId,map.ResourceMapId,map.MobileMapId==25?"quanzhou":"quanzhoufuxi",map.WorldPolicy.Replace("no-gameplay-triggers","portal25-8-radius2",System.StringComparison.Ordinal),map.AllowsOrdinaryCreature,map.BusinessAnchorX,map.BusinessAnchorZ,map.BusinessAnchorGsX,map.BusinessAnchorGsY){AllowsPortalTravel=true};
+    private static MobileMapDefinition Portal(MobileMapDefinition map) => new(map.MobileMapId,map.SourceGsMapId,map.ResourceMapId,map.MobileMapId==25?"quanzhou":"quanzhoufuxi",map.WorldPolicy.Replace("no-gameplay-triggers","portal25-8-radius2",System.StringComparison.Ordinal),true,map.BusinessAnchorX,map.BusinessAnchorZ,map.BusinessAnchorGsX,map.BusinessAnchorGsY){AllowsPortalTravel=true};
     private static MobileMapDefinition PortalEast { get; }=Portal(Default);
     private static MobileMapDefinition PortalWest { get; }=Portal(West);
     public static MobileMapDefinition Resolve(uint mobileMapId,bool portalTravel=false) => portalTravel ? mobileMapId switch {25=>PortalEast,8=>PortalWest,_=>throw new System.ArgumentOutOfRangeException(nameof(mobileMapId))} : mobileMapId switch

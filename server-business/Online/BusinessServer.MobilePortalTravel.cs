@@ -13,10 +13,10 @@ public sealed partial class BusinessServer
     private void ActivateMobilePortalMap(uint id)
     {
         var map=MobileMapDefinition.Resolve(id,true);
-        if(_mobileSampler is not null&&_mobileOrdinarySubject is not null&&_mobileActiveMap?.MobileMapId!=id)
+        if(_mobileSampler is not null&&_mobileOrdinaryMaps is not null&&_mobileActiveMap?.MobileMapId!=id)
         {
-            if(id==8)_mobileSampler.TryRemoveSubject(_mobileOrdinarySubject);
-            else if(!_mobileSampler.TryAddSubject(_mobileOrdinarySubject))throw new InvalidOperationException("portal_npc_subject_admission");
+            if(_mobileActiveMap is{} old&&_mobileOrdinaryMaps.Find(old.MobileMapId) is{} prior)_mobileSampler.TryRemoveSubject(prior.Subject);
+            if(_mobileOrdinaryMaps.Find(id) is{} next&&next.Creature.Live&&!_mobileSampler.TryAddSubject(next.Subject))throw new InvalidOperationException("portal_npc_subject_admission");
         }
         _mobileActiveMap=map;_mobileRegistry=_mobilePortalRegistries[id];_mobileMetricNavigation=_mobilePortalNavigations![id];
     }

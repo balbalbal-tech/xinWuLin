@@ -59,6 +59,7 @@ public sealed partial class BusinessServer
     private bool MobileRuntimeEnabled => MobileIdleEnabled||MobileMetricEnabled;
     private MetricNavigation? _mobileMetricNavigation;
     private uint _mobileNextSpeedEpoch;
+    private MobileOrdinaryMapEntries? _mobileOrdinaryMaps;
     private NewMobileRuntimeRegistry? _mobileRegistry;
     internal NewMobileMetricHeartbeatResult? MobileLastMetricHeartbeatResult { get; private set; }
     // Internal deterministic test seam only, default null. Runs inside the same
@@ -83,6 +84,7 @@ public sealed partial class BusinessServer
         internal bool Ready,CreatureKnown,OrdinaryCreatureMotion;
         internal bool OwnerHpAdmission;
         internal bool OrdinaryCreatureAttributes;
+        internal MobileOrdinaryMapEntry? OrdinaryEntry;
         internal int ReceiverIndex;
         internal NewMobileRuntimeHandle? Runtime;
         internal MobilePlayerSenderLease? PlayerConnection;
@@ -146,12 +148,32 @@ public sealed partial class BusinessServer
                 ? "NEW ordinary Creature repeated v1: one Hero with bounded repeated clear-segment movement, one stationary runtime-owned Creature; no automatic correction or combat; no original spawn-default claim."
                 : "NEW ordinary Creature v1: one static Hero, one runtime-owned Creature; movement/combat disabled; no original spawn-default claim.");
             var template=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.TemplateFile));
-            _mobileOrdinaryRegionOwner=new object();
-            _mobileOrdinaryCreature=new(template,InstGuid.Create(1,25,projection.InstanceType),_mobileOrdinaryRegionOwner,_time,
-                projection.NativeX,projection.NativeY,projection.NativeDirection64,playerRegistry:MobileCrossMapEnabled?_mobilePortalRegistries[25]:_mobileRegistry,walkNavigation:MobileNpcWalkDemoEnabled?_mobileMetricNavigation:null);
-            // Sampling and finite heartbeat share this instance's actual held
-            // root/FIFO. Its managed stationary overlay is not native registration.
-            subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);
+            if(MobileCrossMapEnabled)
+            {
+                var entries=new List<MobileOrdinaryMapEntry>();
+                try
+                {
+                    entries.Add(MobileOrdinaryMapEntry.Create(template,InstGuid.Create(1,25,1),_time,projection.NativeX,projection.NativeY,projection.NativeDirection64,_mobilePortalRegistries[25]));
+                    var west=New_CanonicalCreatureState.ReadTemplate(Path.Combine(AppContext.BaseDirectory,"Adventure","Resources",New_CanonicalCreatureState.Map8TemplateFile),8);
+                    var point=new MetricPoint(west.X,west.Z);
+                    if(!_mobilePortalNavigations![8].Contains(point))throw new InvalidDataException("ordinary_map8_spawn_navigation");
+                    // NEW business bridge for the bounded backing root, not an original GS105 NPC identity.
+                    var mirror=MobileMetricStorePolicy.Mirror(point,MobileMapDefinition.Resolve(8,true));
+                    entries.Add(MobileOrdinaryMapEntry.Create(west,InstGuid.Create(1,8,1),_time,checked((int)mirror.ScriptX),checked((int)mirror.ScriptY),32,_mobilePortalRegistries[8]));
+                    _mobileOrdinaryMaps=new(entries);
+                }
+                catch {foreach(var entry in entries)entry.Dispose();throw;}
+                var east=_mobileOrdinaryMaps.Find(25)!;
+                _mobileOrdinaryCreature=east.Creature;_mobileOrdinaryRegionOwner=east.RegionOwner;_mobileOrdinarySubject=east.Subject;
+                subject=_mobileOrdinaryMaps.Find(MobileMap.MobileMapId)!.Subject;
+            }
+            else
+            {
+                _mobileOrdinaryRegionOwner=new object();
+                _mobileOrdinaryCreature=new(template,InstGuid.Create(1,25,projection.InstanceType),_mobileOrdinaryRegionOwner,_time,
+                    projection.NativeX,projection.NativeY,projection.NativeDirection64,playerRegistry:_mobileRegistry,walkNavigation:MobileNpcWalkDemoEnabled?_mobileMetricNavigation:null);
+                subject=_mobileOrdinarySubject=new StableSourceSubject(template.SpawnId,0,_mobileOrdinaryCreature.ReadSamplingState);
+            }
         }
         _mobileSampler=new(0,0,0,0,0,MobileMap.AllowsOrdinaryCreature?[subject]:Array.Empty<StableSourceSubject>());
         if(MobileCrossMapEnabled)Console.WriteLine("NEW mobile portal25/8 radius2 gameplay: source portal endpoints, durable cross-map save, no original Script16 implementation claim.");
@@ -203,6 +225,11 @@ public sealed partial class BusinessServer
         _mobileSampler!.Visit(frame,PublishMobileSample,(subject,_)=>
         {
             _mobileNpcUpdates++;
+            if(_mobileOrdinaryMaps?.Find(subject) is {} ordinaryEntry)
+            {
+                ordinaryEntry.Creature.ContinueHeartbeat(frame,PublishMobileOrdinaryDeath);
+                return;
+            }
             if(ReferenceEquals(subject,_mobileOrdinarySubject))
             {
                 _mobileOrdinaryCreature!.ContinueHeartbeat(frame,PublishMobileOrdinaryDeath,PublishMobileOrdinaryWalk);
@@ -345,7 +372,7 @@ public sealed partial class BusinessServer
         // NEW finite GUID bridge: existing character ID and source spawn ID occupy
         // their proper distinct mobile type domains. Instance UID1 is explicit
         // fixed-map scope policy, not recovered original server allocation.
-        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)MobileMap.MobileMapId),MobileMap.InstanceType),new(pos.X,pos.Y,pos.Z)){OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&MobileMap.AllowsOrdinaryCreature,OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled};
+        var scope=new MobileSelection(id,ObjGuid.Create(id,11),InstGuid.Create(1,checked((ushort)MobileMap.MobileMapId),MobileMap.InstanceType),new(pos.X,pos.Y,pos.Z)){OrdinaryCreatureAttributes=MobileOrdinaryCreatureEnabled&&MobileMap.AllowsOrdinaryCreature,OrdinaryEntry=_mobileOrdinaryMaps?.Find(MobileMap.MobileMapId),OrdinaryCreatureMotion=MobileNpcWalkDemoEnabled};
         if(MobileRuntimeEnabled)
         {
             var registry=_mobileRegistry??throw new InvalidOperationException("mobile_registry_missing");
@@ -445,10 +472,13 @@ public sealed partial class BusinessServer
     {
         _mobileSamples++;
         if(!MobileMap.AllowsOrdinaryCreature)return;
-        if((MobileOrdinaryCreatureEnabled?_mobileOrdinaryCreature is not{Live:true}:_mobileStaticRetired)||
-            sample.SourceNpcId!=_mobileOptions!.Projection.CreatureSpawnId)return;
+        var entry=_mobileOrdinaryMaps?.Find(MobileMap.MobileMapId);
+        var creature=entry?.Creature??_mobileOrdinaryCreature;var regionOwner=entry?.RegionOwner??_mobileOrdinaryRegionOwner;
+        if((MobileOrdinaryCreatureEnabled?creature is not{Live:true}:_mobileStaticRetired)||
+            sample.SourceNpcId!=(entry?.Subject.SourceNpcId??_mobileOptions!.Projection.CreatureSpawnId))return;
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex);
         if(peer is null||!MobileAuthority(peer)||peer.MobileWorld is not{Ready:true} scope||(scope.CreatureKnown&&!MobileOrdinaryCreatureEnabled))return;
+        if(entry is not null&&(!ReferenceEquals(scope.OrdinaryEntry,entry)||scope.Instance!=entry.Instance))return;
         if(MobileMetricEnabled)
         {
             var lease=scope.PlayerConnection;
@@ -463,8 +493,8 @@ public sealed partial class BusinessServer
             // NEW PC/mobile payload bridge: absolute stored HP, never an inverse
             // of the lossy PC percent. Known-object filtering is Host safety,
             // not a recovered GS known-set or Player-checker dirty mechanism.
-            var current=_mobileOrdinaryCreature!.Capture();
-            if(!current.Live||!ReferenceEquals(current.RegionOwner,_mobileOrdinaryRegionOwner)||current.Instance!=scope.Instance)return;
+            var current=creature!.Capture();
+            if(!current.Live||!ReferenceEquals(current.RegionOwner,regionOwner)||current.Instance!=scope.Instance)return;
             var update=AttributeCodec.CreateMasked(85,current.Guid,ObjectPropertyType.Creature,
                 [new(3,checked((ulong)current.ResourceState.Hp)),new(4,checked((ulong)current.ResourceState.MaxHp))]);
             SendMobile(peer,AttributeCodec.Encode(update));
@@ -474,7 +504,7 @@ public sealed partial class BusinessServer
         CreatureCreateBody body;
         if(MobileOrdinaryCreatureEnabled && (MobileMap.AllowsOrdinaryCreature||MobileCrossMapEnabled))
         {
-            if(!_mobileOrdinaryCreature!.TryBuildCreate(_mobileOrdinaryRegionOwner!,scope.Instance,out var current,out _))
+            if(!creature!.TryBuildCreate(regionOwner!,scope.Instance,out var current,out _))
             {peer.Close();return;} // finite wire-domain refusal, not a whole-server timer fault
             body=current!;
         }
@@ -505,7 +535,7 @@ public sealed partial class BusinessServer
                 creature.Retire();
                 if(_mobileOrdinarySubject is{} subject)_mobileSampler!.TryRemoveSubject(subject);
                 foreach(var peer in _peers.Values)
-                    if(MobileAuthority(peer)&&peer.MobileWorld is{CreatureKnown:true,Ready:true,PlayerConnection:{} lease} current&&
+                    if(MobileAuthority(peer)&&peer.MobileWorld is{CreatureKnown:true,Ready:true,PlayerConnection:{} lease} current&&current.Instance.MapId==25&&
                         TryValidateMobilePlayerSender(lease,out var recipient)&&ReferenceEquals(recipient,peer))
                     {SendMobile(peer,MobileWorldCodec.EncodeRemoveObject(creature.Guid));current.CreatureKnown=false;}
                 return;
@@ -519,6 +549,14 @@ public sealed partial class BusinessServer
     }
     internal OrdinaryNpcInspection InspectOrdinaryNpcRuntime()
     {lock(_gate)return (_mobileOrdinaryCreature??throw new InvalidOperationException("ordinary_creature_profile_required")).InspectRuntime();}
+    internal New_CanonicalCreatureState.Snapshot CaptureOrdinaryCreature(uint mapId)
+    {
+        lock(_gate)
+        {
+            ObjectDisposedException.ThrowIf(_disposed,this);
+            return (_mobileOrdinaryMaps?.Find(mapId)?.Creature??throw new InvalidOperationException("ordinary_map_not_configured")).Capture();
+        }
+    }
     internal New_CanonicalCreatureState.Snapshot CaptureOrdinaryCreature()
     {
         lock(_gate)

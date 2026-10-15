@@ -8,7 +8,8 @@ namespace Jianxia2.Client.Networking.MobileBootstrap;
 public sealed record MobileMapPresentation(Guid FacadeId, long ConnectionGeneration, long ScopeEpoch,
     ObjGuid HeroGuid, InstGuid InstanceGuid, Vector3f LoadPosition)
 {
-    public MobileMapDefinition Definition => MobileMapDefinition.Resolve(InstanceGuid.MapId);
+    public bool PortalTravel { get; init; }
+    public MobileMapDefinition Definition => MobileMapDefinition.Resolve(InstanceGuid.MapId, PortalTravel);
     public uint ResourceMapId => Definition.ResourceMapId;
     public uint SourceGsMapId => checked((uint)Definition.SourceGsMapId);
 }

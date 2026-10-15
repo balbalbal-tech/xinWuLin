@@ -294,13 +294,13 @@ public sealed class MobileBootstrapClient : IDisposable
                       previous.InstanceGuid.MapId != load.InstanceGuid.MapId))
                     throw new InvalidDataException("mobile_transition_instance_unsupported");
                 var projected = RequireGodotPresentation
-                    ? MobileBootstrapPresentation.ProjectMap(InstanceId, ConnectionGeneration, ScopeEpoch + 1, load, _selectingCharacter)
+                    ? MobileBootstrapPresentation.ProjectMap(InstanceId, ConnectionGeneration, ScopeEpoch + 1, load, _selectingCharacter) with { PortalTravel = EnableCrossMap }
                     : null;
                 RetireMapScope(); // Every44, including identical instance/position, owns a fresh local view.
                 _worldOwner = new(InstanceId, ConnectionGeneration, AuthenticationGeneration, load.HeroGuid);
                 if (projected is not null)
                     Presentation = new(projected, false, null, EmptyNpcs());
-                if (EnableOrdinaryCreature && MobileMapDefinition.Resolve(load.InstanceGuid.MapId).AllowsOrdinaryCreature) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, 1, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk);
+                if (EnableOrdinaryCreature && projected?.Definition.AllowsOrdinaryCreature == true) OrdinaryScope = new(load.HeroGuid, load.InstanceGuid, 1, OrdinaryAdmissionPolicy.CanonicalCreatureV1, EnableNpcWalk, EnableCrossMap && load.InstanceGuid.MapId == 8);
                 LoadingMap = load; Phase = MobileBootstrapPhase.Loading; LoadCount++; return;
             case 42:
                 var enter = MobileWorldCodec.DecodeEnterMap(packet);
@@ -318,11 +318,11 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Route by the fixed GUID prefix; ordinary body validation stays in its one ingress.
                 var incomingGuid = new PacketReader(packet.Payload).Guid();
                 if (RequireGodotPresentation && incomingGuid != HeroGuid &&
-                    !MobileMapDefinition.Resolve(EnteredMap.InstanceGuid.MapId).AllowsOrdinaryCreature)
+                    Presentation.Map?.Definition.AllowsOrdinaryCreature != true)
                     throw new InvalidDataException("mobile_map_npc_not_configured");
                 if (EnableOrdinaryCreature && incomingGuid != HeroGuid)
                 {
-                    if (incomingGuid != ObjGuid.Create(24849, 10) || !WorldOwnerCurrent ||
+                    if (incomingGuid != (OrdinaryScope?.ExpectedCreatureGuid ?? default) || !WorldOwnerCurrent ||
                         !_objects.TryGetValue(HeroGuid, out var admittedHero) || admittedHero.Body is not HeroCreateBody ||
                         OrdinaryScope is not { } ordinary || !ordinary.Registry.Active)
                         throw new InvalidDataException("mobile_ordinary_owner_or_hero");
@@ -489,7 +489,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     Phase is MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad)
                 {
                     // 43 retains old entities; its following83 must still retire the same creation.
-                    if (removed == ObjGuid.Create(24849, 10))
+                    if (removed == removing.ExpectedCreatureGuid)
                     {
                         bool existed = removing.Registry.FindController(removed) is not null;
                         removing.Receive(packet); if (existed) RemoveCount++;

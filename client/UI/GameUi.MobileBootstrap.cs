@@ -56,7 +56,8 @@ public partial class GameUi
             hud.SetText("$playerName", "等待服务器角色"); hud.SetText("$HeroLevel", "—");
             hud.SetText("$hpLbl", "—"); hud.SetFill("$myHpSlider/fg", 0); hud.SetText("$lblexp", "—");
         }
-        string npc = !snapshot.Map.Definition.AllowsOrdinaryCreature ? "此地图未配置普通NPC" : npcStatus switch { "rendered" => "野叟已显示", "loading" => "野叟资源载入中", "removed" => "野叟已移除", _ => "等待服务器野叟采样" };
+        string npcName = snapshot.Map.InstanceGuid.MapId == 8 ? "明教接引人司行方" : "野叟";
+        string npc = !snapshot.Map.Definition.AllowsOrdinaryCreature ? "此地图未配置普通NPC" : npcStatus switch { "rendered" => npcName + "已显示", "loading" => npcName + "资源载入中", "removed" => npcName + "已移除", _ => "等待服务器" + npcName + "采样" };
         string mapName = snapshot.Map.InstanceGuid.MapId == 25 ? "泉州" : $"地图{snapshot.Map.InstanceGuid.MapId}";
         string phase = !geometryReady ? mapName + "场景载入中" : !snapshot.Entered ? "等待服务器进入确认" :
             !heroReady ? "等待角色资源" : mapName + "角色已显示";

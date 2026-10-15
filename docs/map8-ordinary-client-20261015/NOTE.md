@@ -1,0 +1,17 @@
+# Crossmap Map8 ordinary Creature receiver
+Only the existing exact crossmap profile admits one Map8 Creature: spawn/GUID45132, prototype1797, model4300, npc_10170, name 明教接引人司行方, weapon tuple0/0, initial direction(0,0,-1), heading180. Original worlddb position is(14.93239974975586,0,10.260000228881836); prototype level80 and spawn level0 are separate. Server initialization values/lifetime remain explicit controlled policy; this does not establish an original GS NPC mapping. Map25 retains24849/1116/4075 and its spear. Old fixed Map8 profiles remain without ordinary NPCs. Walk-demo remains Map25 only.
+
+The immutable map presentation carries the authenticated local crossmap capability set by44, never a new wire field. Its single resolved Definition is shared by scope admission, existing geometry/nav paths, actual geometry-complete callback/45 attach, and HUD text. This avoids a default-definition false value skipping Map8 actor attachment.43 retains old scope;44 retires it, so return25 selects a fresh east scope. Ordinary entry/creation checks and asynchronous adapter publication/finally guards are unchanged.
+
+The finite asset loader admits npc_10170.gltf and its actual npc_10170.bin plus the one declared texture, with existing safe-path/size/manifest/mesh checks. Map8 never borrows the east spear/model. Resource files already exist in the repository and are not republished here. Builder retrieved all three actual files and verified official Git blobs; this lane independently checked byte lengths, gltf buffer/image references and PNG header. No engine mesh or texture render is claimed.
+
+Targeted checks call the verbatim production MobileGeometryLoaded method with a ready-view stub and real TCP facade. Cases cover default25, fixed8 without scope, crossmap8 requiring scope attachment, stale/duplicate callbacks, exact west asset/name/heading, invalid model/weapon/direction/spawn atomic rejection,43 retention and44 east replacement. These are not a full physical geometry load.
+
+Requires paired shared New_MobileMapDefinition change SHA2566ec0b4ee34bc0779709d10f3d8f2358b8873e6af0e80acf9bfe99619de225660 from the server candidate, plus prior215 and84-turn updates. No paused portal-marker content is included.
+
+Validation: Debug console and normal Godot Debug builds both completed with zero warnings/errors;21 targeted checks passed. Driver75268 exited0 naturally; stage/driver markers show final09:05:45 UTC. Full engine scene rendering was not run.
+Resource npc_10170.gltf: 54348 bytes, Git blob 9a4b1a3075bf7c70c9b7233c5be79e0faaf3b223.
+Resource npc_10170.bin: 216128 bytes, Git blob d754337754b226a0fdf32be04119a1458b2259d7.
+Resource textures/7f276fbe7483f7c9.png: 20713 bytes, Git blob 8bfd3f9a768ec29edf180c856abfa40ec8b4b044.
+
+V2 correction before publication: an additional receive-path review found the old83 branch still restricted deletion to24849. It now uses the current scope ExpectedCreatureGuid, so45132 is actually retired on83 both InMap and after43. The frozen initial12-file package is historical and not the publish input. Three added checks cover83 deletion, same-GUID82 fresh creation, and43→83 removal; the final small Debug console build passed all24 checks, zero warnings/errors, driver85199 natural exit0 at09:12:28 UTC. The earlier normal Godot build is evidence for the six-source integration before this one typed-compatible networking condition change; no second Godot build is claimed. Other64/84/85/171/172/217 branches use decoded GUID/current-entry application without a fixed spawn ID.

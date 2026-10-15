@@ -1,0 +1,107 @@
+using Jianxia2.MobileWorldProtocol;
+using Jianxia2.Server.GS.MobileRegionSampling;
+using Jianxia2.Server.GS.WalkStep;
+
+namespace Jianxia2.BusinessHost;
+
+// NEW managed ownership for the bounded one-ordinary-NPC-per-map profiles.
+// No template/default values or source/native registration are supplied here.
+internal sealed class MobileOrdinaryMapEntry : IDisposable
+{
+    internal uint MapId => Instance.MapId;
+    internal InstGuid Instance { get; }
+    internal object RegionOwner { get; }
+    internal object CreationIdentity { get; }
+    internal New_CanonicalCreatureState Creature { get; }
+    internal StableSourceSubject Subject { get; }
+    internal NewMobileRuntimeRegistry PlayerRegistry { get; }
+
+    private MobileOrdinaryMapEntry(New_CanonicalCreatureState creature, InstGuid instance,
+        object regionOwner, NewMobileRuntimeRegistry playerRegistry)
+    {
+        Creature = creature; Instance = instance; RegionOwner = regionOwner; PlayerRegistry = playerRegistry;
+        var snapshot = creature.Capture();
+        if (snapshot.Instance != instance || !ReferenceEquals(snapshot.RegionOwner, regionOwner) ||
+            snapshot.Guid.TypeId != 10 || snapshot.Guid.Uid == 0 || !snapshot.Live)
+            throw new InvalidOperationException("ordinary_map_entry_identity");
+        CreationIdentity = snapshot.CreationIdentity;
+        // The callback closes over this one canonical owner, never the Host's active map.
+        Subject = new StableSourceSubject(snapshot.Guid.Uid, 0, creature.ReadSamplingState);
+    }
+
+    internal static MobileOrdinaryMapEntry Create(New_CanonicalCreatureState.Template template,
+        InstGuid instance, TimeProvider time, int nativeX, int nativeY, byte nativeDirection,
+        NewMobileRuntimeRegistry playerRegistry)
+    {
+        ArgumentNullException.ThrowIfNull(playerRegistry);
+        if (instance.MapId is not (25 or 8)) throw new ArgumentOutOfRangeException(nameof(instance));
+        var owner = new object();
+        var creature = new New_CanonicalCreatureState(template, instance, owner, time,
+            nativeX, nativeY, nativeDirection, playerRegistry);
+        try { return new(creature, instance, owner, playerRegistry); }
+        catch { creature.Dispose(); throw; }
+    }
+
+    internal bool Owns(New_CanonicalCreatureState.DeathNotice notice) =>
+        ReferenceEquals(notice.Owner, Creature) && ReferenceEquals(notice.CreationIdentity, CreationIdentity) &&
+        ReferenceEquals(notice.RegionOwner, RegionOwner) && notice.Instance == Instance &&
+        notice.Guid == Creature.Guid && notice.Source.SourceId == Subject.SourceNpcId;
+
+    public void Dispose() => Creature.Dispose(); // Registries belong to the Host, not to an NPC.
+}
+
+// Entries remain present while their map is inactive. Switching maps changes
+// sampler membership only; it must not recreate NPC roots, age or health.
+internal sealed class MobileOrdinaryMapEntries : IDisposable
+{
+    private readonly Dictionary<uint, MobileOrdinaryMapEntry> entries;
+    private bool disposed;
+
+    internal MobileOrdinaryMapEntries(IEnumerable<MobileOrdinaryMapEntry> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        entries = new();
+        foreach (var entry in values)
+        {
+            ArgumentNullException.ThrowIfNull(entry);
+            if (entries.ContainsKey(entry.MapId) || entries.Values.Any(prior =>
+                prior.Creature.Guid == entry.Creature.Guid || ReferenceEquals(prior.Creature, entry.Creature)))
+                throw new InvalidOperationException("ordinary_map_entry_duplicate");
+            entries.Add(entry.MapId, entry);
+        }
+        // Ownership transfers only when construction completes; the caller owns
+        // cleanup of its already-created entries if construction throws.
+    }
+
+    internal MobileOrdinaryMapEntry? Find(uint mapId)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        return entries.GetValueOrDefault(mapId);
+    }
+
+    internal MobileOrdinaryMapEntry? Find(StableSourceSubject subject)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        return entries.Values.FirstOrDefault(entry => ReferenceEquals(entry.Subject, subject));
+    }
+
+    internal MobileOrdinaryMapEntry? Find(New_CanonicalCreatureState.DeathNotice notice)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        var entry = entries.GetValueOrDefault(notice.Instance.MapId);
+        return entry is not null && entry.Owns(notice) ? entry : null;
+    }
+
+    public void Dispose()
+    {
+        if (disposed) return;
+        disposed = true;
+        List<Exception>? failures = null;
+        foreach (var entry in entries.Values)
+        {
+            try { entry.Dispose(); }
+            catch (Exception error) { (failures ??= new()).Add(error); }
+        }
+        if (failures is not null) throw new AggregateException("ordinary_map_entries_disposal", failures);
+    }
+}

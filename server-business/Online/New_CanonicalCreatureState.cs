@@ -15,6 +15,8 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     internal const string Profile = "new-mobile-ordinary-creature-v1";
     internal const string Policy = Profile + "/state-v1";
     internal const string TemplateSha256 = "1fa49e3c33b6884f9e7420e48d0ac91bb61350eccffeb314ba0cb4511d8164b5";
+    internal const string Map8TemplateSha256 = "7b9a649aa68c17a25fe800baaa8849af69cbb2ab579f455a25c2bf51d4f4413a";
+    internal const string Map8TemplateFile = "canonical-creature1797-v1.json";
     internal const string TemplateFile = "canonical-creature1116-v1.json";
     internal sealed record Template(string Schema, string SourceSha256, string DisplaySha256,
         uint SpawnId, uint PrototypeId, uint ModelId, string Name, float X, float Y, float Z,
@@ -77,7 +79,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     {
         ArgumentNullException.ThrowIfNull(template); ArgumentNullException.ThrowIfNull(regionOwner); ArgumentNullException.ThrowIfNull(time);
         ValidateTemplate(template);
-        if (instance != InstGuid.Create(1, 25, 1) || nativeDirection > 63)
+        if (instance != InstGuid.Create(1, template.PrototypeId==1797?(ushort)8:(ushort)25, 1) || nativeDirection > 63)
             throw new InvalidDataException("ordinary_creature_region_contract");
         configuration = template; this.instance = instance; this.regionOwner = regionOwner; this.time = time;
         this.nativeX = nativeX; this.nativeY = nativeY; this.nativeDirection = nativeDirection;
@@ -86,10 +88,10 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         runtime=new(template.SpawnId,checked((int)template.PrototypeId),regionOwner,nativeX,nativeY,checked((sbyte)nativeDirection),playerRegistry:playerRegistry,walkNavigation:walkNavigation,walkOrigin:walkDemo?new MetricPoint(template.X,template.Z):null);
     }
 
-    internal static Template ReadTemplate(string path)
+    internal static Template ReadTemplate(string path,uint mapId=25)
     {
         var bytes = Jianxia2.BusinessScripts.BoundedFile.Read(path, 8192);
-        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != TemplateSha256)
+        if (Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() != (mapId==25?TemplateSha256:mapId==8?Map8TemplateSha256:throw new ArgumentOutOfRangeException(nameof(mapId))))
             throw new InvalidDataException("ordinary_creature_template_identity");
         var value = JsonSerializer.Deserialize<Template>(bytes, new JsonSerializerOptions(JsonSerializerDefaults.Web)
         { UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, PropertyNameCaseInsensitive = false,
@@ -99,6 +101,17 @@ internal sealed class New_CanonicalCreatureState : IDisposable
     }
     private static void ValidateTemplate(Template v)
     {
+        if(v.PrototypeId==1797)
+        {
+            if(v.Schema!="new-canonical-creature-template-v1"||v.SpawnId!=45132||v.ModelId!=4300||
+                v.SourceSha256!="53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"||
+                v.DisplaySha256!="98311ba5bbd458b51092674f074d60a664a73bcc8997d681478e8d1f9a0356d3"||v.Name!="明教接引人司行方"||
+                v.X!=14.93239974975586f||v.Y!=0||v.Z!=10.260000228881836f||v.SourceHeadingDegrees!=180||
+                v.SourceSpawnLevel!=0||v.SourceTemplateLevel!=80||v.Race!=1||v.Camp!=0||v.Element!=0||v.LeftWeapon!=0||v.RightWeapon!=0||
+                v.TemplateWalkSpeed!=0||v.TemplateRunSpeed!=0||v.TemplateWalkTurn!=0||v.TemplateRunTurn!=0)
+                throw new InvalidDataException("ordinary_creature_map8_template_contract");
+            return;
+        }
         if (v.Schema != "new-canonical-creature-template-v1" || v.SpawnId != 24849 || v.PrototypeId != 1116 || v.ModelId != 4075 ||
             v.SourceSha256 != "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686" ||
             v.DisplaySha256 != "84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e" || v.Name != "野叟（游戏指引）" ||
@@ -114,7 +127,7 @@ internal sealed class New_CanonicalCreatureState : IDisposable
         var position=retiredPosition??(motion is {} m?Wire(m.State.Position):new Vector3f(configuration.X,configuration.Y,configuration.Z));
         return new(creation, regionOwner, Guid, instance, revision, live, created,
             configuration, opaque, flags, movement, resources, potentials, relationships,
-            new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
+            configuration.PrototypeId==1797?new(0,0,-1):new(-1,0,0),live?runtime.CaptureHealth().IsDead:retiredDead,false,position,BuildMove(motion?.State));
     }
     internal OrdinaryNpcInspection InspectRuntime()=>runtime.Inspect();
     internal NewMobileMetricSnapshot? CaptureMotion()=>live?runtime.CaptureMotion():null;
