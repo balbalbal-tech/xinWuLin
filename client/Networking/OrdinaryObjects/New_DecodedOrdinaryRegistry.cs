@@ -37,6 +37,12 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if (!entries.TryGetValue(guid, out var entity)) return false;
         RequireCurrent(entity); entity.ApplyDead(dead); return true;
     }
+    public bool ApplyRelocate(ObjGuid guid, Vector3f position, Vector3f direction)
+    {
+        CheckActive();
+        if (!entries.TryGetValue(guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyRelocate(position, direction); return true;
+    }
     public void Retire()
     {
         if (!Active) return;
@@ -91,6 +97,8 @@ public sealed class New_OrdinaryObject
     private readonly ObjGuid hero;
     private long? healthOverlay, maximumOverlay;
     private bool? deadOverlay;
+    private (Vector3f Position, Vector3f Direction)? relocation;
+    public bool HasRelocation => relocation.HasValue;
     public long AppliedHealthMessages { get; private set; }
     public ObjGuid Guid { get; }
     public OrdinaryObjectKind Kind { get; }
@@ -104,7 +112,7 @@ public sealed class New_OrdinaryObject
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { wire = bytes; healthOverlay = maximumOverlay = null; deadOverlay = null; RefreshCount++; }
+    { wire = bytes; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; RefreshCount++; }
     internal void ApplyHealth64(long? health, long? maximum)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
@@ -117,12 +125,22 @@ public sealed class New_OrdinaryObject
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
         deadOverlay = dead;
     }
+    internal void ApplyRelocate(Vector3f position, Vector3f direction)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        relocation = (position, direction);
+    }
     public CreateObjectMessage Snapshot()
     {
         var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
         if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
         if (maximumOverlay.HasValue) result.Body.Values64[4] = maximumOverlay.Value;
         if (deadOverlay.HasValue) result.Body.Unit.IsDead = deadOverlay.Value;
+        if (relocation is { } transform)
+        {
+            result.Body.Locatable.Position = transform.Position;
+            result.Body.Locatable.Direction = transform.Direction;
+        }
         // Canonical ordinary admission already requires stationary movement.
         // Death never changes HP, position, owner or creation identity.
         return result;

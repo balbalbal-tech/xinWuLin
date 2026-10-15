@@ -1,0 +1,15 @@
+# Ordinary Creature64 instantaneous relocation
+
+Increment over published171/172 consumer (978bc984), including the previously published85 health path. Existing explicit ordinary static/repeated profiles only. No server emitter, path prediction, interpolation, ACK or end-to-end NPC movement is added.
+
+Fixed jian2Code28a9d045: GameSessionHandler632–651/register4424 reads GUID8 + positionVec3f12 + directionVec3f12. Existing LocatableController.RelocateRealTransform382–389 sets real position/direction; Locatable.RelocateNetTransform168–177 sets net position/direction. This is64, not217 StopMove4Net with its smoothing state. Unknown objects remain absent.
+
+Four production files: facade fully decodes64 before effects; registry retains an atomic position/direction overlay in the same entry; projection allows its finite horizontal nonzero direction; existing adapter consumes projected heading. Full82 still uses its original fixed(-1,0,0) admission, clears overlays on refresh, and cannot use64's expanded direction domain. Other health/dead/creation state is preserved.83/44/EOF retire current ownership;43 retains old scope;Loading/AwaitingEnter empty scopes noop after full decode;Leaving drops known64. Delayed same-GUID wire events cannot be distinguished by local creation tokens.
+
+Finite position/heading, zero-direction rejection, exact horizontalY=0 and strict full payload checks are NEW bounded guards. Original controller flattens directionY; this consumer rejects unsupported vertical directions instead of silently claiming 3D rotation. Position keeps the existing map RenderActorPosition path. Heading uses atan2(sourceX,sourceZ), exactly as AdventureView.MobileBootstrap.ApplyMobileMotion; ActorView.SetSourceHeading performs the renderer's negative-angle reflection once. Four cardinal angles are checked. No new scale/offset/sign guess is introduced. Existing stationary Creature stays stationary, including dead objects.
+
+Small validation: Debug console build and32 synthetic real-loopback checks; normal Godot Debug compilation for the actual adapter wiring. No Godot engine/visual run, Release/full regression or large audit. Source/static review found no blocker. Tests cover both ordinary profiles, position/four cardinal/nonunit heading, same identity and Hero owner,HP/dead/path preservation,unknownGUID,82reset,43/83/44/EOF,finite/shape guards,original82direction rejection and other-profile rejection.
+
+Test publication paths use normal repository SourceRoot=../..; isolated development used the same target sources over the current official source baseline. This path normalization is not a new execution. Godot compile tree was assembled from the prior verified complete client/shared compile tree, overlaid with the official644 source baseline and the four current production changes (which include published85/171 in the three networking files). No unrelated new BusinessMain diagnostic change was included.
+
+Actual execution: session8048 exited0; console Debug0warnings/errors and32checks PASS; Godot Debug0warnings/errors. SDK released.

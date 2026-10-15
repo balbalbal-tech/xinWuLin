@@ -119,7 +119,9 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         label.Text = value.Name;
         actor.UpdateState(renderPosition(value.Position), moving: false, dead: value.Dead, snap: true);
         // Same NEW static display convention as the finite bootstrap profile.
-        actor.SetSourceHeading(value.Asset == OrdinaryAssetContract.Male1011 ? 0 : 270);
+        // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
+        // Actor applies the renderer reflection once in SetSourceHeading.
+        actor.SetSourceHeading(value.HeadingDegrees ?? (value.Asset == OrdinaryAssetContract.Male1011 ? 0 : 270));
         actor.SetSourceScale(1);
     }
     private static void Release(Node actor)

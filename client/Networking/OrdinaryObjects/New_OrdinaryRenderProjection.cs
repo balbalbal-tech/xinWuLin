@@ -5,9 +5,9 @@ namespace Jianxia2.Client.Networking.OrdinaryObjects;
 public enum OrdinaryAdmissionPolicy { ExistingPreviewV1, CanonicalCreatureV1 }
 public enum OrdinaryAssetContract { Male1011, Creature1116 }
 public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetContract Asset,
-    Vector3f Position, string Name, bool Dead)
+    Vector3f Position, string Name, bool Dead, float? HeadingDegrees = null)
 {
-    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1)
+    public static New_OrdinaryRenderProjection Project(CreateObjectMessage message, ObjGuid hero, InstGuid instance, OrdinaryAdmissionPolicy policy = OrdinaryAdmissionPolicy.ExistingPreviewV1, bool relocated = false)
     {
         var body = message.Body; var loc = body.Locatable; var unit = body.Unit; var move = unit.Move;
         if (message.Guid == hero || message.Guid.Uid == 0 || loc.InstanceGuidConsumedDiscarded != instance ||
@@ -15,8 +15,10 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         bool canonical = policy == OrdinaryAdmissionPolicy.CanonicalCreatureV1;
         if (policy is not (OrdinaryAdmissionPolicy.ExistingPreviewV1 or OrdinaryAdmissionPolicy.CanonicalCreatureV1)) throw Invalid("policy");
         if (canonical && (message.Guid != ObjGuid.Create(24849, 10) || body is not CreatureCreateBody)) throw Invalid("canonical_creature_identity");
-        // Existing adapter uses a fixed NEW display heading270. This profile does not admit rotation updates.
-        if (canonical && loc.Direction != new Vector3f(-1, 0, 0)) throw Invalid("canonical_direction");
+        // Existing adapter uses a fixed NEW display heading270. Full82 still requires this fixed direction; admitted64 updates may rotate.
+        if (canonical && !relocated && loc.Direction != new Vector3f(-1, 0, 0)) throw Invalid("canonical_direction");
+        if (relocated && (!canonical || loc.Direction.Y != 0 || (loc.Direction.X == 0 && loc.Direction.Z == 0)))
+            throw Invalid("relocate_direction");
         // NEW bounded lifetime contract: canonical instances start and remain immortal.
         // Elapsed age is the received uint value, never reset for this observer or refreshed locally.
         if ((!canonical && loc.SpawnElapsedMilliseconds != 0) || loc.LifeTimeMilliseconds != (canonical ? -1 : 0) || loc.MasterGuid != default ||
@@ -33,7 +35,8 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         {
             if (unit.CharPrototypeId != 1116 || loc.ModelId != 4075 || npc.Creature.SpawnId != 24849)
                 throw Invalid("creature_asset");
-            return new(message.Guid, OrdinaryAssetContract.Creature1116, loc.Position, NameOf(npc.Creature.NameOverride), unit.IsDead);
+            return new(message.Guid, OrdinaryAssetContract.Creature1116, loc.Position, NameOf(npc.Creature.NameOverride), unit.IsDead,
+                relocated ? MathF.Atan2(loc.Direction.X, loc.Direction.Z) * (180f / MathF.PI) : null);
         }
         if (message.Guid.TypeId == 11 && body is PlayerCreateBody player && body is not HeroCreateBody)
         {
@@ -106,8 +109,18 @@ public sealed class New_OrdinaryRenderScope
             throw new InvalidOperationException("ordinary_dead_scope");
         return Registry.ApplyDead(guid, dead);
     }
+    public bool ApplyRelocate(ObjGuid guid, Vector3f position, Vector3f direction)
+    {
+        if (AdmissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !Registry.Active)
+            throw new InvalidOperationException("ordinary_relocate_scope");
+        if (!float.IsFinite(position.X) || !float.IsFinite(position.Y) || !float.IsFinite(position.Z) ||
+            !float.IsFinite(direction.X) || !float.IsFinite(direction.Y) || !float.IsFinite(direction.Z) ||
+            direction.Y != 0 || (direction.X == 0 && direction.Z == 0))
+            throw new InvalidDataException("ordinary_relocate_transform");
+        return Registry.ApplyRelocate(guid, position, direction);
+    }
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry) =>
-        New_OrdinaryRenderProjection.Project(entry.Snapshot(), Hero, Instance, AdmissionPolicy);
+        New_OrdinaryRenderProjection.Project(entry.Snapshot(), Hero, Instance, AdmissionPolicy, entry.HasRelocation);
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&
         ReferenceEquals(entry.ScopeIdentity, Registry.ScopeIdentity) && ReferenceEquals(Registry.FindController(entry.Guid), entry);
     public void Retire() { Registry.Retire(); keys.Clear(); }
