@@ -9,6 +9,13 @@ using LegacyPacket=Jianxia2.Shared.Packet;
 namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
+    private void EnterMobileGlobalRecovery()
+    {
+        if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("mobile_global_recovery_gate_required");
+        _unpublishedRecoveryRequired=true;
+        foreach(var peer in _peers.Values){peer.EnterRecoveryMode();peer.Close();}
+    }
+
     internal Action<uint>? BeforeMobileMetricHeartbeatForTest {get;set;}
     private static Vector3f MetricWire(MetricPoint p)=>new((float)p.X,0,(float)p.Z);
     private static Vector3f MetricWire(MetricFacing p)=>new((float)p.X,0,(float)p.Z);
@@ -107,8 +114,7 @@ public sealed partial class BusinessServer
             _mobileLastFailure=error.Message;
             // Source stages already committed are diagnostic only. No retry, no
             // further callback and no pending actor packet may publish afterward.
-            _unpublishedRecoveryRequired=true;
-            foreach(var other in _peers.Values){other.EnterRecoveryMode();other.Close();}
+            EnterMobileGlobalRecovery();
             try {RetireMobilePlayerConnection(scope);}
             finally {scope.Registry.Retire(runtime);scope.Runtime=null;peer.Close();}
         }

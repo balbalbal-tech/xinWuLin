@@ -1,0 +1,10 @@
+{
+  "main_preimage_ref": "7a8a7fe47a62cf6932e4a52803794c4362eedf8c",
+  "preimages": {
+    "server-business/Online/BusinessServer.MobileEquipmentPreview.cs": "1a7eca5adf007361c26e30f4c01aa52e0b8ecafbd179288e0930d99a14a4f006",
+    "server-business/Online/BusinessServer.MobileMetric.cs": "a0fb9875e44a11108668a22b1fb216dd7cb2624906f5fc45cd20e4e799222c4d"
+  },
+  "test_source": "Previously verified mobile-global-fatal-next/source, with candidate production/fixture inputs. Not a complete current-main build.",
+  "helper": "EnterMobileGlobalRecovery; shared heartbeat/equipment; caller must hold _gate",
+  "next_consumer": "MobileIdleTurn author must take this MobileMetric postimage, not overwrite with old preimage"
+}

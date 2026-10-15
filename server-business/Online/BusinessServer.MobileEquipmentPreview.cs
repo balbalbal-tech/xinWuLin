@@ -53,7 +53,7 @@ public sealed partial class BusinessServer
         catch(IOException)
         {
             // A storage replacement failure is never acknowledged as a successful equip.
-            _unpublishedRecoveryRequired=true;peer.Close();
+            EnterMobileGlobalRecovery();
         }
         return true;
     }
