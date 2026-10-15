@@ -3,6 +3,8 @@ using Jianxia2.MobileWorldProtocol;
 namespace Jianxia2.Client.Networking.MobileBootstrap;
 
 public enum NativeLoginPhase { Created, AwaitingLogin, AwaitingCharacterList, ChoosingCharacter, AwaitingCharacter, CharacterAccepted, Failed, Retired }
+public enum NativeHelloAction { Continue, ProtocolUnsupportedClose }
+public sealed record NativeHelloDecision(NativeHelloAction Action, int Error);
 public enum NativeLoginAction { RequestCharacterList, RequestRememberedCharacter, RetryAccountLogin, ShowLoginError, CharacterAccepted, ShowCharacterError }
 public sealed record NativeCharacterOption(uint PlayerId, string? Nickname, uint CharTypeId, uint CreateConfigId,
     byte Career, byte Gender, long Experience, uint Level, uint VipLevel, long CreateTime,
@@ -27,6 +29,7 @@ public sealed class New_NativeLoginOwner
     private readonly MmorpgLogin _login;
     private readonly uint _rememberedCharacter;
     private byte[]? _reconnectToken;
+    private bool _helloSent, _helloReceived;
     public long ConnectionGeneration { get; }
     public NativeLoginPhase Phase { get; private set; } = NativeLoginPhase.Created;
     public uint SelectedCharacter { get; private set; }
@@ -50,10 +53,39 @@ public sealed class New_NativeLoginOwner
             throw new InvalidOperationException("native_login_connection_or_phase");
     }
 
+    /// <summary>Called once for this connected transport; original version is I32 one.</summary>
+    public Packet BeginHello(long generation)
+    {
+        Require(generation, NativeLoginPhase.Created);
+        if (_helloSent) throw new InvalidOperationException("native_hello_already_sent");
+        var packet = MobileWorldCodec.EncodeHello(1);
+        _helloSent = true;
+        return packet;
+    }
+
+    public NativeHelloDecision AcceptHelloResult(long generation, Packet packet)
+    {
+        if (generation != ConnectionGeneration || !_helloSent || _helloReceived || Phase == NativeLoginPhase.Retired)
+            throw new InvalidOperationException("native_hello_connection_or_phase");
+        int error = MobileWorldCodec.DecodeHelloResponse(packet);
+        _helloReceived = true;
+        if (error != 0)
+        {
+            Phase = NativeLoginPhase.Failed;
+            CharacterList = null;
+            SelectedCharacter = 0;
+            _reconnectToken = null;
+            return new(NativeHelloAction.ProtocolUnsupportedClose, error);
+        }
+        // Original successful2 does not unlock22. Real DB completion does.
+        return new(NativeHelloAction.Continue, 0);
+    }
+
     /// <summary>Caller must have completed the original DB/bootstrap prerequisites.</summary>
     public Packet BeginAfterBootstrap(long generation)
     {
         Require(generation, NativeLoginPhase.Created);
+        if (!_helloSent) throw new InvalidOperationException("native_hello_not_sent");
         var packet = MobileWorldCodec.EncodeMmorpgLogin(_login);
         Phase = NativeLoginPhase.AwaitingLogin;
         return packet;
