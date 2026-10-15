@@ -43,6 +43,10 @@ public sealed partial class NewMobileRuntimeRegistry
             ConstructLocalQueueStorage();
             ConstructTaskStorage();
             ConstructSaveOwnerStorage();
+            // NEW admission reset on the persistent owned slot: the source ctor
+            // 4d964d and cleanup 4db6e4 both write -1; checker-owner reset does not.
+            // This remains mutable same-P storage, never a per-tick constant.
+            Put32(0x8731c,uint.MaxValue);
             // NEW metric admission mapping of actual pool membership. This does
             // not claim execution of 4d9010/4dacd6/4dcf06 or their earlier calls.
             Put32(0x0c,checked((uint)index));Put32(0x5f60,checked((uint)index));Put32(0x5fb8,checked((uint)index));
