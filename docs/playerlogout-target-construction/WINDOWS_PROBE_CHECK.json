@@ -1,0 +1,16 @@
+{
+  "fixedMain": "a934c540",
+  "buildScriptGitBlob": "4fbbee81a2a28a31f34b33e03b468f53c6b73f2e",
+  "probeGitBlob": "80cb31922f885c2887f9fd7049fd0beb99e4535d",
+  "derivedSymbols": [
+    "module_loader_close",
+    "module_loader_count",
+    "module_loader_create_local_ymd",
+    "module_loader_error",
+    "module_loader_load"
+  ],
+  "oldNative": "yp-player-root-next/native-bin/libfixed_module_lua.so",
+  "oldNativeSha256": "578568c445206df36fa3d5785a116ce4faa46dcbdf30725381016b7823e7a588",
+  "oldNativeRejectedByRequiredSymbol": true,
+  "scope": "actual official symbol-list extraction and existing Linux library resolution, no Windows build or callbacks executed"
+}
