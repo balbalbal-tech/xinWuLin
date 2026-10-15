@@ -33,20 +33,14 @@ public sealed record NewMobileQueueResult(bool Accepted,string Code);
 public sealed partial class FiniteWalkAuthority
 {
  private MetricState? metric;
- private MetricNavigation? metricNavigation;
- private MetricSpatialAdapter? metricAdapter;
  private readonly Dictionary<ulong,MetricQueued> metricLedger=new();
- private readonly Dictionary<object,MetricPoint> metricMembers=new();
  private sealed record MetricQueued(ulong Token,int Kind,MetricPoint Target,long InsertVersion);
  private ulong metricToken,metricWorldRevision,metricEventIdentity;
- private uint metricSpeedEpoch;
  private bool metricPathUsed,metricRepeated;
  private ulong metricExecutionSequence;
  private MetricQueued? metricCurrent;
  private ulong? metricRouteToken;
- private AcceptedCoreFrame? metricFrame;
  private readonly List<NewMobileMetricEvent> metricEvents=new();
- private Action<int,NewMobileMetricSnapshot>? metricEstablishedCallback;
  internal void BindMetric(MetricNavigation navigation,MetricLifetime lifetime,MetricPoint point,MetricFacing facing,uint speedEpoch,bool repeated=false)
  {
   lock(state.Gate)
@@ -54,14 +48,14 @@ public sealed partial class FiniteWalkAuthority
    RefuseReentry();RequireLiveHeldBinding();
    if(metric is not null || heldRoot is null || speedEpoch==0 || state.Queue.Count!=0)throw new InvalidOperationException("Invalid metric binding.");
    RequireMirror(point,navigation.Map);var initial=MetricState.Initial(lifetime,point,facing,navigation);
-   metricRepeated=repeated;metricNavigation=navigation;metricSpeedEpoch=speedEpoch;metricMembers.Add(heldRoot,point);metric=initial;
-   metricAdapter=new MetricSpatialAdapter(this);
+   var binding=new MetricSpatialBinding(this,navigation,speedEpoch,heldRoot,point);
+   metricRepeated=repeated;metric=initial;metricSpatial=binding;
    // Explicitly unknown live native spatial bytes. Historical construction seed is not authority.
    state.Data=state.Data with {Location=default,Context=default};
   }
  }
  private WalkWorldSnapshot UnavailableNativeWorld()=>new(root.Identity+"/native-world-unavailable-in-metric-mode",revision,-1,-1,0,0,0,new uint?[512],new int?[512],new byte?[512],new byte?[512],new byte?[512],"NEW metric mode: native world/occupancy unavailable; use CaptureMetric and owned metric membership");
- private void RetireMetric(){metricLedger.Clear();metricCurrent=null;metricRouteToken=null;metricMembers.Clear();metricFrame=null;}
+ private void RetireMetric(){metricLedger.Clear();metricCurrent=null;metricRouteToken=null;metricSpatial?.Revoke();}
  private void RequireMirror(MetricPoint point) => RequireMirror(point,metricNavigation!.Map);
  private static void RequireMirror(MetricPoint point,MobileMapDefinition map)
  {if(!MetricProjection.TryBusinessMirror(point,map,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
@@ -169,14 +163,14 @@ public sealed partial class FiniteWalkAuthority
    finally{metricFrame=null;metricEstablishedCallback=null;}
   }
  }
- private sealed class MetricSpatialAdapter(FiniteWalkAuthority authority):INewSelectedSpatialAdapter
+ private sealed class MetricSpatialAdapter(FiniteWalkAuthority authority,MetricSpatialBinding binding):INewSelectedSpatialAdapter
  {
   internal FiniteWalkAuthority Authority=>authority;
   private object? token;
   private MetricQueued? popped;
   private void Check(WalkState s,object visit)
   {
-   if(!ReferenceEquals(s,authority.state) || !s.Visiting || !authority.busy || authority.metricFrame is null || !authority.registrationLive)
+   if(!ReferenceEquals(authority.metricSpatial,binding) || binding.Revoked || !ReferenceEquals(s,authority.state) || !s.Visiting || !authority.busy || authority.metricFrame is null || !authority.registrationLive)
     throw new InvalidOperationException("Invalid metric dispatch visit.");
    if(token is null)token=visit;else if(!ReferenceEquals(token,visit))throw new InvalidOperationException("Foreign metric visit.");
   }

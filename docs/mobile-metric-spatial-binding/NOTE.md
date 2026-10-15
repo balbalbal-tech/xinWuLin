@@ -1,0 +1,13 @@
+# NEW metric spatial lifetime boundary
+
+This is a structural split, not native same-server transfer activation. The persistent FiniteWalkAuthority still owns the exact held NPC root and FIFO, MetricState, pending ledger, current metadata, route token, and all metric sequence counters. No root or state is reconstructed.
+
+A private MetricSpatialBinding now owns navigation, membership dictionary, speed epoch, spatial adapter, accepted frame, and establishment callback. Dispatch validates the exact binding object and its revocation state. Existing MetricWorldLifetime remains the actual membership dictionary, preserving inspection identity. Binding initialization allocates its complete state before publishing it to the authority.
+
+Terminal InvalidateHeldRegistration/DisposeHeldRoot still invoke RetireMetric: pending NEW metadata/current/route token are cleared, membership revoked, frame/callback cleared. They do not clear or reinterpret the actual original FIFO or current/successful command records. Terminal invalidation is therefore not a reversible detach operation. Idle authorities without a metric binding retain their existing terminal path.
+
+No detach, rebind, transfer, or route-stop API is exported. Old-map tokens cannot be silently reused against a new navigation provider. The eventual transfer adapter needs the actual completed action0/callback/158 stop writes at the 640DED immediate13 stage, with companion behavior supplied. Native prefix rejection must leave the route untouched. A normal case13 return also is insufficient evidence: action27 may return early from 5AAEC6, and case13 does not set the outer immediate result. See the transfer lifetime study and separate transfer-stop contract work. Host portal behavior and registration lifetimes are unchanged.
+
+Validation is a focused WalkStep Debug build plus existing NPC identity cases and narrow spatial lifetime/terminal-retirement checks. Tests use reflection only to inspect private ownership; no production test hooks or transfer capability are introduced. No Host build, live client run, native GS execution, or transfer readiness is claimed.
+
+Final validation: driver72632 exited0, Debug 0 warnings/errors, 27 checks passed. The first test compile referenced a nonpublic handle slot; it was corrected to the public inspection slot. The second test attempted a valid enqueue after an intentionally wrong epoch; the existing repeated-profile freeze correctly rejected it. Test order was corrected to queue first and exercise the refusal last. Production code did not change for either test correction. Prior failure logs are retained locally.
