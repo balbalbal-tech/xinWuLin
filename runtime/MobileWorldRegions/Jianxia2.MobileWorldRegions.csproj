@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><UseSharedCompilation>false</UseSharedCompilation></PropertyGroup>
+<ItemGroup><ProjectReference Include="../MobileMetric/Jianxia2.MobileMetric.csproj"/><ProjectReference Include="../../server/GS/RegionTopology/GsFoundation.RegionTopology.csproj"/><ProjectReference Include="../../server/GS/WorldSlotAllocation/Recovered.GsWorldSlotAllocation.csproj"/></ItemGroup>
+</Project>
