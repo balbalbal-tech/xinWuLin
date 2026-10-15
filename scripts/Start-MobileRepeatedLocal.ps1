@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25)
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
@@ -11,7 +11,13 @@ if ($OrdinaryCreature) {
     $SaveFolder = 'runtime/saves-mobile-ordinary-creature-repeated-v1'
     $ClientLauncher = 'Start-MobileOrdinaryRepeated-Client.bat'
 }
-$Python = 'python'
+$MarkerProfile = $Profile
+if ($MobileMap -eq 8) {
+    if (-not $OrdinaryCreature -or $Target -ne 'Server') { throw 'Map8 is a server-only ordinary repeated opt-in. Use the normal ordinary repeated client.' }
+    $SaveFolder = 'runtime/saves-mobile-ordinary-creature-repeated-map8-v1'
+    $MarkerProfile += '/fresh-mobile8-scene8-resource10008-gs105-v1'
+}
+$Python = 'python' 
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
 $Config = @{}
 
@@ -53,7 +59,7 @@ function Start-RepeatedServer {
             $property = $saved.PSObject.Properties[$name]
             if ($null -eq $property -or $property.Value -isnot [string]) { throw 'Unrecognized mobile-bootstrap save marker.' }
         }
-        if ($saved.schema -cne 'mobile-bootstrap-separate-save-v1' -or $saved.profile -cne $Profile -or $saved.sourceSha256 -cne $SourceSha256) {
+        if ($saved.schema -cne 'mobile-bootstrap-separate-save-v1' -or $saved.profile -cne $MarkerProfile -or $saved.sourceSha256 -cne $SourceSha256) {
             throw 'Save profile mismatch. Choose a fresh separate folder; do not edit, migrate or relabel a save.'
         }
     } else {
@@ -71,6 +77,11 @@ function Start-RepeatedServer {
     if ($LASTEXITCODE -ne 0) { throw 'Native DLL validation failed; no server was started.' }
     $BusinessData = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/npc-learning') 'Container'
     $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_quanzhou/navigation.json.gz')
+    $MapArguments = @()
+    if ($MobileMap -eq 8) {
+        $MapNavigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10008_quanzhoufuxi/navigation.json.gz')
+        $MapArguments = @('--mobile-map', '8', '--mobile-navigation', $MapNavigation)
+    }
     $Check = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port)
     try { $Check.Start() } finally { $Check.Stop() }
     Push-Location $Root
@@ -96,10 +107,14 @@ function Start-RepeatedServer {
             '--mobile-bootstrap-profile', $Profile, '--mobile-bootstrap-projection', $Projection,
             '--port', "$Port"
         )
-        Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.'
+        $HostArguments += $MapArguments
+        if ($MobileMap -eq 8) {
+            Write-Host 'NEW fresh map8 / scene8 / resource10008 / GS105 business bridge. Hero repeated movement, no ordinary NPC.'
+            Write-Host 'Separate fresh launch only; no runtime cross-map travel.'
+        } else { Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.' }
         Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.'
         Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
-        if ($OrdinaryCreature) {
+        if ($OrdinaryCreature -and $MobileMap -eq 25) {
             Write-Host 'Canonical ordinary NPC + repeated Hero movement. NPC state lasts only for this server process.'
             Write-Host 'No combat, NPC HP bar or automatic NPC stats refresh is enabled.'
         }
@@ -168,7 +183,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($OrdinaryCreature) { Write-Host 'See docs/windows-ordinary-repeated/README.md.' }
+    if ($MobileMap -eq 8) { Write-Host 'See docs/windows-mobile-map8/README.md.' }
+    elseif ($OrdinaryCreature) { Write-Host 'See docs/windows-ordinary-repeated/README.md.' }
     else { Write-Host 'See docs/windows-mobile-repeated-20261014/README.md.' }
     Write-Host 'Do not edit save markers to bypass errors.'
     exit 1
