@@ -12,6 +12,22 @@ The profile accepts the known prototype 1116/model 4075, fixed direction (-1,0,0
 
 Use a built Godot .NET 4.6.3 client with the existing verified assets/imported resources, native dependencies, and paired server. This is a direct program/scene entry; this package does not add a one-click BAT/PowerShell launcher or claim existing script allowlists support this profile.
 
+The server also requires the existing `business_lua` native bridge before it can reach the listener; the .NET build does not copy this library automatically. There is no native-library CLI argument or `JIANXIA2` native-path environment setting in this entry.
+
+- Linux: the production CLI smoke was verified with `LD_LIBRARY_PATH=/tmp/jianxia-runtime-dependencies-20261014/native-build`, containing the verified `libbusiness_lua.so`. For your installation, set the corresponding verified native directory in the same shell before the server command, preserving any existing search path:
+
+```sh
+export LD_LIBRARY_PATH="<verified-native-directory>${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+```
+
+- Windows: use x64 PowerShell, .NET 8 and Python, plus the matching existing x64 `business_lua.dll` and its dependencies. Following the existing launcher preparation, first run the repository ABI/version probe (which checks x64 PE, required exports, Lua 5.5.1 and bridge API versions):
+
+```text
+python <repo>/tools/modern_lua_business/probe_native.py --library <verified-native-directory>/business_lua.dll
+```
+
+Require probe success. Place that verified DLL beside the exact `Jianxia2.BusinessHost.dll` you will launch, in the selected Debug or Release output directory; if a different DLL is already there, review it rather than overwriting it blindly. Add the verified native/dependency directory to this process's `PATH` before launching the server. This Windows preparation follows the existing scripts and has not been Windows-tested for this new profile. The old bootstrap/repeated launcher profile settings do not select this profile; use the direct server command below after native preparation.
+
 Start the normal server executable (replace placeholders with absolute paths):
 
 ```text
