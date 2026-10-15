@@ -176,3 +176,5 @@ API int module_loader_enable_initialization_without_player(loader*r,construction
 #include "module_loader_pack_item.inc"
 
 #include "module_loader_local_seconds.inc"
+
+#include "module_loader_equip_query.inc"
