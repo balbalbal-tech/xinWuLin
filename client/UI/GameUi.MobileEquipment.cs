@@ -24,10 +24,14 @@ public partial class GameUi
         panel.SetText("$pageLbl",state.Busy?"同步中":"装备预览");
         void Bind(Control slot,MobileEquipmentItem item)
         {
-            VisibleIn(slot,"$itemObj",true);VisibleIn(slot,"$icon",false);TextIn(slot,"$num",item.Name);VisibleIn(slot,"$num",true);
+            VisibleIn(slot,"$itemObj",true);
+            var icon=CombatTestItemIcons.GetMobile(item.TypeId,out var iconDiagnostic);
+            SpriteIn(slot,"$icon",icon);VisibleIn(slot,"$icon",icon is not null);
+            TextIn(slot,"$num",icon is null?item.Name:"");VisibleIn(slot,"$num",icon is null);
             foreach(var b in Tree(slot).OfType<Button>())
             {
-                b.Disabled=state.Busy;b.TooltipText=(item.Storage==1?"装备：":"卸下：")+item.Name;b.Name="MobileEquipment_"+item.Storage+"_"+item.Slot;
+                b.Disabled=state.Busy;b.MouseFilter=MouseFilterEnum.Stop;b.FocusMode=FocusModeEnum.None;
+                b.TooltipText=(item.Storage==1?"装备：":"卸下：")+item.Name+"\n"+iconDiagnostic;b.Name="MobileEquipment_"+item.Storage+"_"+item.Slot;
                 b.Pressed+=()=>{if(!MobileEquipmentOpen||!ReferenceEquals(_mobileEquipment,state)||!ReferenceEquals(_mobileEquipmentPanel,panel)||epoch!=_mobileEquipmentEpoch||!state.Active||state.Busy||!state.Items.Contains(item))return;MobileEquipmentRequested?.Invoke(state,item);};
             }
         }

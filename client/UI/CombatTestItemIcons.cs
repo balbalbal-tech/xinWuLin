@@ -14,8 +14,20 @@ internal static class CombatTestItemIcons
 
     internal static Texture2D? Get(CombatTestItemSnapshot? item,out string diagnostic)
     {
+        return Get(CombatTestItemIconCatalog.Find(item),out diagnostic);
+    }
+
+    // Exact original ItemPrototype.itemIconId for the six preview types.
+    // Reuse atlas metadata/cache; never fabricate a CombatTestItemSnapshot.
+    internal static Texture2D? GetMobile(uint itemTypeId,out string diagnostic)
+    {
+        int iconId=itemTypeId switch{1001=>10001,1010=>30597,2249=>32595,2171=>32578,2177=>32694,7595=>32872,_=>0};
+        return Get(CombatTestItemIconCatalog.Items.SingleOrDefault(x=>x.IconId==iconId),out diagnostic);
+    }
+
+    private static Texture2D? Get(CombatTestItemIconIdentity? identity,out string diagnostic)
+    {
         diagnostic="缺图：原物品图标未闭合";
-        var identity=CombatTestItemIconCatalog.Find(item);
         if(identity is null)return null;
         string key=identity.IconKey;
         if(Sprites.TryGetValue(key,out var cached))
