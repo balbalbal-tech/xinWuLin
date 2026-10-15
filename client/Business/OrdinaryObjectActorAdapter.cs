@@ -14,6 +14,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private sealed record Shown(New_OrdinaryObject Entry, object Creation, OrdinaryAssetContract Asset, ActorView Actor, Label3D Label);
     private readonly Dictionary<ObjGuid, Pending> pending = [];
     private readonly Dictionary<ObjGuid, Shown> shown = [];
+    private readonly Dictionary<ObjGuid, string> equipmentDiagnostics = [];
     private readonly SemaphoreSlim serial = new(1, 1);
     private New_OrdinaryRenderScope scope = null!;
     private Func<bool> bindingCurrent = null!;
@@ -27,6 +28,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     internal Func<ObjGuid, CancellationToken, Task>? BeforePublish { get; set; }
     internal ActorView? Actor(ObjGuid guid) => shown.GetValueOrDefault(guid)?.Actor;
     internal string? DisplayName(ObjGuid guid) => shown.GetValueOrDefault(guid)?.Label.Text;
+    internal string? EquipmentDiagnostic(ObjGuid guid) => equipmentDiagnostics.GetValueOrDefault(guid);
 
     internal void Initialize(New_OrdinaryRenderScope value, Func<bool> current, Func<Vector3f, Vector3> position, string root)
     {
@@ -61,7 +63,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         foreach (var pair in pending.ToArray())
             if (!scope.Current(pair.Value.Entry)) { pending.Remove(pair.Key); pair.Value.Stop.Cancel(); }
         foreach (var pair in shown.ToArray())
-            if (!scope.Current(pair.Value.Entry)) { shown.Remove(pair.Key); Release(pair.Value.Actor); }
+            if (!scope.Current(pair.Value.Entry)) { shown.Remove(pair.Key); equipmentDiagnostics.Remove(pair.Key); Release(pair.Value.Actor); }
         foreach (var entry in scope.Entries)
         {
             var projection = scope.Project(entry);
@@ -133,7 +135,23 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
     private void Apply(ActorView actor, Label3D label, New_OrdinaryRenderProjection value)
     {
         label.Text = value.Name;
-        if (value.Asset == OrdinaryAssetContract.Male1011) actor.SetSourcePlayerWalkMode(value.PlayerWalkMode);
+        if (value.Asset == OrdinaryAssetContract.Male1011)
+        {
+            // Full82/417 replace the admitted visible list on this same entry.
+            // Reuse the Hero's exact model/socket/skin bindings. A missing or
+            // unmapped item clears the previous part; it never changes Actor identity.
+            var equipment = OrdinaryPlayerEquipmentAppearance.Select(value.VisibleEquipment,
+                walking: value.Moving && value.PlayerWalkMode);
+            if (equipmentDiagnostics.GetValueOrDefault(value.Guid) != equipment.Diagnostic)
+            {
+                equipmentDiagnostics[value.Guid] = equipment.Diagnostic;
+                if (equipment.Diagnostic.StartsWith("unsupported_", StringComparison.Ordinal) || equipment.UnmappedItems != 0)
+                    GD.PushWarning("ordinary_equipment:" + value.Guid.Raw.ToString("x16") + ":" + equipment.Diagnostic);
+            }
+            actor.SetCombatTestEquipmentAppearance(equipment.Weapon);
+            actor.SetCombatTestClothingAppearance(equipment.UpperBody);
+            actor.SetSourcePlayerWalkMode(value.PlayerWalkMode);
+        }
         actor.UpdateState(renderPosition(value.Position), moving: value.Moving, dead: value.Dead, snap: true);
         // Same NEW static display convention as the finite bootstrap profile.
         // Same atan2(sourceX, sourceZ) convention as ApplyMobileMotion. The
@@ -150,7 +168,7 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         var retiring = pending.Values.ToArray(); pending.Clear();
         foreach (var load in retiring) load.Stop.Cancel();
         foreach (var value in shown.Values) Release(value.Actor);
-        shown.Clear(); DisposeSerialIfRetired();
+        shown.Clear(); equipmentDiagnostics.Clear(); DisposeSerialIfRetired();
     }
     private void DisposeSerialIfRetired()
     { if (!active && ActiveLoads == 0 && !serialDisposed) { serialDisposed = true; serial.Dispose(); } }
