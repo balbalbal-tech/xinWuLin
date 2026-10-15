@@ -32,6 +32,7 @@ public sealed partial class BusinessServer
             if(_mobilePortalRegistries.Count>0)
                 foreach(var registry in _mobilePortalRegistries.Values)Clean(registry.Dispose);
             else Clean(()=>_mobileRegistry?.Dispose());
+            Clean(()=>_mobilePortalPlayerPool?.Dispose());
             Clean(()=>_wantedWarrant?.Dispose());Clean(()=>_wantedLifecycle?.Dispose());
             Clean(()=>_wantedTurnIn?.Dispose());Clean(()=>_wanted?.Dispose());
             Clean(_npc.Dispose);Clean(_store.Dispose);Clean(_worlds.Dispose);Clean(_stop.Dispose);

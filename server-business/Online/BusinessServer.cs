@@ -844,6 +844,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 RevokeMobilePlayerConnectionsForShutdown();
                 try{if(_mobileOrdinaryMaps is not null)_mobileOrdinaryMaps.Dispose();else _mobileOrdinaryCreature?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{if(_mobilePortalRegistries.Count>0){foreach(var registry in _mobilePortalRegistries.Values)registry.Dispose();}else _mobileRegistry?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_mobilePortalPlayerPool?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_mobileTaskConfiguration?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

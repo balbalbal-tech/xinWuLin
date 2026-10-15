@@ -8,6 +8,9 @@ public sealed partial class BusinessServer
     private Dictionary<uint,MetricNavigation>? _mobilePortalNavigations;
     private readonly Dictionary<uint,NewMobileRuntimeRegistry> _mobilePortalRegistries=new();
     private Peer? _mobilePortalPublishingPeer;
+    // Test-only fault seam after durable replacement and old-scope revocation.
+    // Default null; no network/launcher setting and no gameplay callback stand-in.
+    internal Action? BeforeBoundedPortalCommitForTest {get;set;}
     private sealed record PendingPortal(Peer Peer,MobileSelection Scope,NewMobileRuntimeHandle Runtime,MobileWalkPortal Portal);
     private readonly Dictionary<long,PendingPortal> _mobilePendingPortals=new();
     private void ActivateMobilePortalMap(uint id)
@@ -58,6 +61,7 @@ public sealed partial class BusinessServer
     {
         var peer=pending.Peer;var scope=pending.Scope;var oldRegistry=scope.Registry;
         NewMobileRuntimeHandle? prepared=null;NewMobileRuntimeRegistry? targetRegistry=null;
+        NewMobileRuntimeRegistry.BoundedTransfer? boundedTransfer=null;
         bool attempted=false;var departures=new List<RemoteMotionDelivery>();
         try
         {
@@ -73,9 +77,11 @@ public sealed partial class BusinessServer
             var membership=_npc.PrepareAdventureTransferMembership(new(id,actor.Generation),target.SourceGsMapId);
             var mirror=MobileMetricStorePolicy.Mirror(arrival,target);
             targetRegistry=_mobilePortalRegistries[target.MobileMapId];
-            prepared=targetRegistry.PrepareMetric(new(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),player.CharacterGeneration,
-                peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),epoch,record.Resources.Hp,record.Resources.MaxHp,mirror.XQ16,mirror.YQ16),
-                arrival,MobileMetricStorePolicy.Facing(record),speed,record.Resources.ToRuntime());
+            var nextInput=new NewMobileAdmissionInput(peer.Account!,id.ToString(System.Globalization.CultureInfo.InvariantCulture),player.CharacterGeneration,
+                peer.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),epoch,record.Resources.Hp,record.Resources.MaxHp,mirror.XQ16,mirror.YQ16);
+            if(MobileBoundedPortalLifetimeEnabled)
+                boundedTransfer=oldRegistry.PrepareBoundedTransfer(pending.Runtime,targetRegistry,nextInput,arrival,MobileMetricStorePolicy.Facing(record),speed);
+            else prepared=targetRegistry.PrepareMetric(nextInput,arrival,MobileMetricStorePolicy.Facing(record),speed,record.Resources.ToRuntime());
             var leave=MobileWorldCodec.EncodeLeaveMap(new(scope.Hero,scope.Instance));
             var load=MobileWorldCodec.EncodeLoadMap(new(scope.Hero,InstGuid.Create(1,checked((ushort)target.MobileMapId),target.InstanceType),new((float)arrival.X,0,(float)arrival.Z,0)));
             void Fence()
@@ -85,10 +91,20 @@ public sealed partial class BusinessServer
                     !ReferenceEquals(peer.MobileWorld,scope)||scope.Runtime!=pending.Runtime||!ReferenceEquals(scope.PlayerConnection,lease)||lease.Retired||!oldRegistry.IsLive(pending.Runtime))
                     throw new InvalidOperationException("portal_commit_fence");
                 membership.Validate();
+                if(boundedTransfer is not null)oldRegistry.ValidateBoundedTransfer(boundedTransfer);
             }
             Fence();_store.WritePreparedWholeTransition(proposal.Proposal,proposal.Before,Fence);attempted=true;
             // Durable target is authoritative from here. Any exception requires cold reload.
-            peer.RevokeQuest283PublicationAuthority();RetireMobileSelection(peer,departures);
+            peer.RevokeQuest283PublicationAuthority();
+            // Experimental network-only lifetime transfer revokes sampler/member/
+            // connection scope, but retains the actual Player/NPC and children.
+            // Original native companion/action/map-event business remains deferred.
+            RetireMobileSelection(peer,departures,preserveRuntime:boundedTransfer is not null);
+            if(boundedTransfer is not null)
+            {
+                BeforeBoundedPortalCommitForTest?.Invoke();
+                prepared=oldRegistry.CommitBoundedTransfer(boundedTransfer);
+            }
             membership.Publish();proposal.Publish();_wholeSelectionEpoch=epoch;peer.WholeSelectionEpoch=epoch;_mobileNextSpeedEpoch=speed;
             _mobilePortalPublishingPeer=peer;
             BeginMobileSelection(peer,id,prepared);prepared=null;
@@ -112,9 +128,26 @@ public sealed partial class BusinessServer
             // the mandatory durable failure latch/close above.
             if(prepared is not null)
             {
-                try {targetRegistry!.Retire(prepared);}
+                try
+                {
+                    if(peer.MobileWorld is{} failed&&ReferenceEquals(failed.Runtime,prepared))
+                        RetireMobileSelection(peer,departures);
+                    else targetRegistry!.Retire(prepared);
+                }
                 catch(Exception cleanup) {_mobileLastFailure+=";target_cleanup:"+cleanup.Message;}
             }
+            else if(boundedTransfer is not null&&scope.Runtime is null&&oldRegistry.IsLive(pending.Runtime))
+            {
+                // Detached source retained only if commit did not take ownership.
+                // A durable failure is terminal; never leave it live for reuse.
+                try {oldRegistry.Retire(pending.Runtime);}
+                catch(Exception cleanup){_mobileLastFailure+=";source_cleanup:"+cleanup.Message;}
+            }
+        }
+        finally
+        {
+            try {boundedTransfer?.Dispose();}
+            catch(Exception cleanup){_mobileLastFailure+=";reservation_cleanup:"+cleanup.Message;}
         }
     }
 }

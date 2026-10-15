@@ -31,12 +31,14 @@ public sealed record MobileBootstrapProjection(uint HeroCreateConfigId,uint Hero
 }
 public enum MobileBootstrapAudience { HeadlessFixture, GodotStaticBootstrap, GodotSingleHeroIdleAdmission, GodotSingleHeroMetricAdmission, GodotSingleHeroRepeatedAdmission, GodotCanonicalCreatureAdmission, GodotCanonicalCreatureRepeatedAdmission, GodotCanonicalCreatureRepeatedCrossMapAdmission, GodotCanonicalCreatureWalkDemoAdmission, GodotTwoPlayerRepeatedAdmission, GodotTwoPlayerCrossMapAdmission, GodotEquipmentPreviewAdmission, GodotEquipmentCrossMapAdmission }
 public sealed record MobileBootstrapOptions(MobileBootstrapProjection Projection,int PollMilliseconds=5,
-    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false);
+    MobileBootstrapAudience Audience=MobileBootstrapAudience.HeadlessFixture,bool EnableOwnerHpAdmission=false,uint MobileMapId=25,string? MobileNavigationPath=null,int? NpcStopAfterSteps=null,bool NpcFaceOwnerAfterStop=false,bool EnableBoundedPortalLifetimeTransfer=false);
 
 public sealed partial class BusinessServer
 {
     public const string MobileBootstrapRuntimeMode="gs-business-lua55-mobile-decompressed-bootstrap-v1";
     private MobileBootstrapOptions? _mobileOptions;
+    private NewMobileRuntimeRegistry.SharedPlayerPool? _mobilePortalPlayerPool;
+    private bool MobileBoundedPortalLifetimeEnabled=>_mobileOptions?.EnableBoundedPortalLifetimeTransfer==true;
     private MobileMapDefinition? _mobileActiveMap;
     private bool MobileTwoPlayerCrossMapEnabled => _mobileOptions?.Audience is MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
     private bool MobileEquipmentPreviewEnabled => _mobileOptions?.Audience is MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
@@ -133,6 +135,8 @@ public sealed partial class BusinessServer
         if(mobile.Audience==MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission&&(mobile.MobileMapId!=25||mobile.EnableOwnerHpAdmission||mobile.NpcStopAfterSteps is not null||mobile.NpcFaceOwnerAfterStop))throw new InvalidDataException("mobile_two_player_profile_contract");
         bool cross=mobile.Audience is MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
         if(mobile.Audience is (MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission)&&(mobile.Projection.HeroPrototypeId!=900||mobile.EnableOwnerHpAdmission||mobile.NpcStopAfterSteps is not null||mobile.NpcFaceOwnerAfterStop))throw new InvalidDataException("mobile_two_player_crossmap_contract");
+        if(mobile.EnableBoundedPortalLifetimeTransfer && mobile.Audience is not (MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission))
+            throw new InvalidDataException("bounded_portal_lifetime_requires_network_only_two_player_crossmap");
         var map=MobileMapDefinition.Resolve(mobile.MobileMapId,cross);
         if(map.MobileMapId==8 && (mobile.Audience is not (MobileBootstrapAudience.GodotSingleHeroRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedAdmission or MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission)||string.IsNullOrWhiteSpace(mobile.MobileNavigationPath)))throw new InvalidDataException("mobile_map8_repeated_navigation_required");
         if(cross&&string.IsNullOrWhiteSpace(mobile.MobileNavigationPath))throw new InvalidDataException("mobile_portal_both_navigation_required");
@@ -162,7 +166,15 @@ public sealed partial class BusinessServer
         var projection=options.Projection;
         if(MobileCrossMapEnabled)
         {
-            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
+            int capacity=MobileTwoPlayersEnabled?2:1;
+            if(MobileBoundedPortalLifetimeEnabled)
+            {
+                _mobilePortalPlayerPool=new NewMobileRuntimeRegistry.SharedPlayerPool(capacity);
+                Console.WriteLine("EXPERIMENTAL bounded portal lifetime: known idle network-only transfer; same Player/NPC data; original immediate13 and gameplay map events deferred.");
+            }
+            foreach(var (id,nav) in _mobilePortalNavigations!)_mobilePortalRegistries.Add(id,_mobilePortalPlayerPool is{} pool
+                ?pool.CreateRegistry(nav,rootCapacity:capacity,readSaveOwnerFrame:ReadMobileSaveOwnerFrame)
+                :new NewMobileRuntimeRegistry(nav,NewMobileAdmissionMode.MetricRepeatedV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame));
             ActivateMobilePortalMap(options.MobileMapId);
         }
         else if(MobileMetricEnabled){_mobileMetricNavigation??=MetricNavigation.Load(options.MobileNavigationPath??navigationPath!,MobileMap);_mobileRegistry=new NewMobileRuntimeRegistry(_mobileMetricNavigation,MobileRepeatedEnabled?NewMobileAdmissionMode.MetricRepeatedV1:NewMobileAdmissionMode.MetricV1,capacity:MobileTwoPlayersEnabled?2:1,readSaveOwnerFrame:ReadMobileSaveOwnerFrame);}
@@ -488,7 +500,7 @@ public sealed partial class BusinessServer
         var scope=peer.MobileWorld!;var pos=scope.Position;
         SendMobile(peer,MobileWorldCodec.EncodeLoadMap(new(scope.Hero,scope.Instance,new(pos.X,pos.Y,pos.Z,0))));
     }
-    private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null)
+    private void RetireMobileSelection(Peer peer,List<RemoteMotionDelivery>? deferredDepartures=null,bool preserveRuntime=false)
     {
         if(peer.MobileWorld is not{} scope)return;
         try {if(MobileTwoPlayersEnabled)PublishRemotePlayerDeparture(scope,deferredDepartures);}
@@ -498,7 +510,7 @@ public sealed partial class BusinessServer
         finally
         {
         try {RetireMobilePlayerConnection(scope);}
-        finally {if(scope.Runtime is{} runtime){scope.Registry.Retire(runtime);scope.Runtime=null;}}
+        finally {if(scope.Runtime is{} runtime){if(!preserveRuntime)scope.Registry.Retire(runtime);scope.Runtime=null;}}
         if(scope.Subject is{} subject)scope.Sampler.TryRemoveSubject(subject);
         if(scope.ReceiverIndex!=0)scope.Sampler.TryDetachReceiver(scope.ReceiverIndex);
         // Leaving receiver must not remove the shared static creature from any
