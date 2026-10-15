@@ -48,7 +48,7 @@ public partial class GameUi
         if (snapshot.Entered && snapshot.Hero is { } hero)
         {
             hud.SetText("$playerName", hero.Name); hud.SetText("$HeroLevel", hero.Level.ToString());
-            hud.SetText("$hpLbl", $"{snapshot.CurrentHp}/{hero.MaxHp}"); hud.SetFill("$myHpSlider/fg", snapshot.CurrentHpRatio);
+            hud.SetText("$hpLbl", $"{snapshot.CurrentHp}/{snapshot.CurrentMaxHp}"); hud.SetFill("$myHpSlider/fg", snapshot.CurrentHpRatio);
             hud.SetText("$lblexp", hero.Experience.ToString());
         }
         else

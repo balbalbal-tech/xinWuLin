@@ -379,8 +379,8 @@ public sealed class MobileBootstrapClient : IDisposable
                     {
                         var creation = MobileBootstrapPresentation.ProjectHero(EnteredMap, obj, EnableEquipmentPreview);
                         if(EnableEquipmentPreview)EquipmentState=new(obj.Guid,heroBody);
-                        if (EnableOwnerHpAdmission)
-                            HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64);
+                        if (EnableOwnerHpAdmission || EnableTwoPlayer)
+                            HeroAttributes = new(new(InstanceId, ConnectionGeneration, ScopeEpoch, obj.Guid, creation), ObjectPropertyType.Hero, heroBody.Values64, EnableTwoPlayer ? heroBody.Values32 : null);
                         Presentation = new(Presentation.Map, true, creation, Presentation.Npcs, HeroAttributes);
                     }
                     else
@@ -479,6 +479,22 @@ public sealed class MobileBootstrapClient : IDisposable
                 else if(packet.Opcode==102)equipment.ApplyCreate(MobileWorldCodec.DecodeInventoryCreate(packet));
                 else if(packet.Opcode==106)equipment.ApplySwap(MobileWorldCodec.DecodeInventorySwap(packet));
                 else equipment.Acknowledge(packet);
+                return;
+            case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid()==(_worldOwner?.Hero ?? default):
+                var selfUpdate=AttributeCodec.Decode(packet,ObjectPropertyType.Hero);
+                if(!WorldOwnerCurrent)throw new InvalidDataException("mobile_hero_attributes_owner");
+                // NEW transition boundary:43 retires the previous creation's overlay.
+                // Old queued attributes are decoded but cannot mutate the next map.
+                if(Phase is MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading)return;
+                if(Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingEnter)||
+                    Presentation.Hero is not {} selfHero||HeroAttributes is not {Active:true} selfAttributes||
+                    selfAttributes.Scope.FacadeId!=InstanceId||selfAttributes.Scope.ConnectionGeneration!=ConnectionGeneration||
+                    selfAttributes.Scope.MapEpoch!=ScopeEpoch||!ReferenceEquals(selfAttributes.Scope.CreationIdentity,selfHero)||
+                    !_objects.TryGetValue(HeroGuid,out var selfObject)||selfObject.Body is not HeroCreateBody)
+                    throw new InvalidDataException("mobile_hero_attributes_creation");
+                selfAttributes.ApplyPlayerLimited(selfUpdate);
+                if(selfAttributes.Active&&ReferenceEquals(HeroAttributes,selfAttributes)&&ReferenceEquals(Presentation.Hero,selfHero))
+                    Presentation=new(Presentation.Map,true,selfHero,Presentation.Npcs,selfAttributes);
                 return;
             case 84 or 85 when EnableTwoPlayer && new PacketReader(packet.Payload).Guid().TypeId==11:
                 if(!WorldOwnerCurrent||RemotePlayerScope is not { } playerAttributes||!playerAttributes.Registry.Active||
@@ -606,6 +622,7 @@ public sealed class MobileBootstrapClient : IDisposable
                     ? new(moving.Motion.Position, moving.Motion.Direction, false)
                     : OnePath?.Motion is { } one ? one with { Moving = false } : null;
                 if(EnableEquipmentCrossMap){EquipmentState?.Retire();EquipmentState=null;}
+                if(EnableTwoPlayer){HeroAttributes?.Retire();HeroAttributes=null;}
                 RetireMovement(); Phase = MobileBootstrapPhase.AwaitingLoad; _phaseDeadline.Begin(_milliseconds()); return;
             default: throw new InvalidDataException("mobile_profile_forbids_world_opcode");
         }

@@ -12,22 +12,62 @@ public sealed record MobileAttributeScope(Guid FacadeId, long ConnectionGenerati
 public sealed class MobileAttributeState
 {
     private readonly ulong[] values;
+    private readonly int[]? values32;
+    public bool OwnerHpFixture => values32 is null;
     public MobileAttributeScope Scope { get; }
     public ObjectPropertyType Schema { get; }
     public bool Active { get; private set; } = true;
     public long AppliedMessages { get; private set; }
     public event Action<uint>? PropertyChanged;
     private bool applying;
-    public MobileAttributeState(MobileAttributeScope scope, ObjectPropertyType schema, ReadOnlySpan<long> initial)
+    public MobileAttributeState(MobileAttributeScope scope, ObjectPropertyType schema, ReadOnlySpan<long> initial, int[]? initial32 = null)
     {
         ArgumentNullException.ThrowIfNull(scope); ArgumentNullException.ThrowIfNull(scope.CreationIdentity);
         if(initial.Length != AttributeCodec.GetShape(85, schema).ValueCount) throw new ArgumentException("attribute_initial_schema");
+        if (initial32 is not null && (schema != ObjectPropertyType.Hero || initial32.Length != 38))
+            throw new ArgumentException("attribute_initial32_schema");
+        values32=initial32?.ToArray();
         Scope=scope; Schema=schema; values=new ulong[initial.Length];
         for(int i=0;i<values.Length;i++)values[i]=unchecked((ulong)initial[i]);
     }
     public ulong ReadRaw(ushort index)
     { if(!Active)throw new InvalidOperationException("attribute_scope_retired"); return values[index]; }
     public ulong[] SnapshotRaw() => Active ? (ulong[])values.Clone() : throw new InvalidOperationException("attribute_scope_retired");
+    public int ReadRaw32(ushort index)
+    { if(!Active || values32 is null)throw new InvalidOperationException("attribute32_scope_retired");return values32[index]; }
+    public void ApplyPlayerLimited(AttributeUpdate update)
+    {
+        if (!Active || applying || values32 is null) throw new InvalidOperationException("attribute_scope_retired_or_reentry");
+        if (update.Guid != Scope.Guid || update.ObjectType != ObjectPropertyType.Hero || update.Opcode is not (84 or 85))
+            throw new InvalidDataException("attribute_scope_or_schema");
+        _=AttributeCodec.Encode(update);
+        var mask=update.Mask!.Value.Span;
+        for(int i=0;i<mask.Length;i++)
+        {
+            byte allowed=update.Opcode==84 && i==1 ? (byte)6 : update.Opcode==85 && i==0 ? (byte)24 : (byte)0;
+            if((mask[i]&~allowed)!=0)throw new InvalidDataException("hero_attribute_mask");
+        }
+        foreach(var value in update.Values)
+        {
+            if(update.Opcode==84)
+            {
+                float speed=BitConverter.Int32BitsToSingle(value.AsSigned32());
+                if(value.Index is not (9 or 10)||!float.IsFinite(speed)||speed<0)throw new InvalidDataException("hero_attribute_speed");
+            }
+            else if(value.Index is not (3 or 4)||value.RawBits>int.MaxValue)throw new InvalidDataException("hero_attribute_health");
+        }
+        // NEW atomic commit: no notification can observe only half of an admitted pair.
+        applying=true;
+        try
+        {
+            foreach(var value in update.Values)
+                if(update.Opcode==84)values32[value.Index]=value.AsSigned32();else values[value.Index]=value.RawBits;
+            AppliedMessages++;
+            foreach(var value in update.Values)
+            { if(!Active)break;PropertyChanged?.Invoke((update.Opcode==85?1000u:0u)+value.Index); }
+        }
+        finally{applying=false;}
+    }
     public void Retire() => Active=false;
     public void Apply(AttributeUpdate update)
     {
