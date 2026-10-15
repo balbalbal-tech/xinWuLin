@@ -119,6 +119,17 @@ public sealed class New_OrdinaryRenderScope
             throw new InvalidDataException("ordinary_relocate_transform");
         return Registry.ApplyRelocate(guid, position, direction);
     }
+    public bool ApplyStopCorrection(ObjGuid guid, Vector3f position, Vector3f direction)
+    {
+        if (AdmissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !Registry.Active)
+            throw new InvalidOperationException("ordinary_stop_scope");
+        if (!float.IsFinite(position.X) || !float.IsFinite(position.Y) || !float.IsFinite(position.Z) ||
+            !float.IsFinite(direction.X) || !float.IsFinite(direction.Y) || !float.IsFinite(direction.Z) ||
+            (direction.Y < 2147483648f && (direction.Y != 0 || (direction.X == 0 && direction.Z == 0))))
+            throw new InvalidDataException("ordinary_stop_transform");
+        return Registry.ApplyStopCorrection(guid, position, direction);
+    }
+    public void AdvanceStopCorrections(float seconds) => Registry.AdvanceStopCorrections(seconds);
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry) =>
         New_OrdinaryRenderProjection.Project(entry.Snapshot(), Hero, Instance, AdmissionPolicy, entry.HasRelocation);
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&

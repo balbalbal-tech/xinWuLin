@@ -149,7 +149,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 171 or 172)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 171 or 172 or 217)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -344,6 +344,17 @@ public sealed class MobileBootstrapClient : IDisposable
                     else OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
                 }
                 CreateCount++; return;
+            case 217 when EnableOrdinaryCreature:
+                if (!WorldOwnerCurrent || OrdinaryScope is not { } stopScope || !stopScope.Registry.Active ||
+                    Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_creature_stop_scope");
+                var stopReader = new PacketReader(packet.Payload);
+                var stopGuid = stopReader.Guid();
+                var stopPosition = stopReader.Vec3();
+                var stopDirection = stopReader.Vec3();
+                stopReader.EnsureEnd();
+                stopScope.ApplyStopCorrection(stopGuid, stopPosition, stopDirection);
+                return;
             case 64 when EnableOrdinaryCreature:
                 if (!WorldOwnerCurrent || OrdinaryScope is not { } relocateScope || !relocateScope.Registry.Active ||
                     Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))

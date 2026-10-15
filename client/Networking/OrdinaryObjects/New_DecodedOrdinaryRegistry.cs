@@ -43,6 +43,18 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         if (!entries.TryGetValue(guid, out var entity)) return false;
         RequireCurrent(entity); entity.ApplyRelocate(position, direction); return true;
     }
+    public bool ApplyStopCorrection(ObjGuid guid, Vector3f position, Vector3f direction)
+    {
+        CheckActive();
+        if (!entries.TryGetValue(guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyStopCorrection(position, direction); return true;
+    }
+    public void AdvanceStopCorrections(float seconds)
+    {
+        CheckActive();
+        if (!float.IsFinite(seconds) || seconds < 0) throw new InvalidDataException("ordinary_stop_delta");
+        foreach (var entity in entries.Values) entity.AdvanceStopCorrection(seconds);
+    }
     public void Retire()
     {
         if (!Active) return;
@@ -99,6 +111,9 @@ public sealed class New_OrdinaryObject
     private bool? deadOverlay;
     private (Vector3f Position, Vector3f Direction)? relocation;
     public bool HasRelocation => relocation.HasValue;
+    public Vector3f? StopTarget { get; private set; }
+    public bool StopCorrectionActive { get; private set; }
+    private float stopSpeed;
     public long AppliedHealthMessages { get; private set; }
     public ObjGuid Guid { get; }
     public OrdinaryObjectKind Kind { get; }
@@ -112,7 +127,7 @@ public sealed class New_OrdinaryObject
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { wire = bytes; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; RefreshCount++; }
+    { wire = bytes; healthOverlay = maximumOverlay = null; deadOverlay = null; relocation = null; StopTarget = null; StopCorrectionActive = false; RefreshCount++; }
     internal void ApplyHealth64(long? health, long? maximum)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
@@ -129,6 +144,47 @@ public sealed class New_OrdinaryObject
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
         relocation = (position, direction);
+        // NEW presentation replacement rule: explicit64 supersedes pending217.
+        StopTarget = null; StopCorrectionActive = false;
+    }
+    internal void ApplyStopCorrection(Vector3f target, Vector3f direction)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        var current = Snapshot();
+        var position = current.Body.Locatable.Position;
+        float speed = BitConverter.Int32BitsToSingle(current.Body.Values32[9]);
+        float distance = Distance(target, position);
+        if (!float.IsFinite(speed) || speed < 0 || !float.IsFinite(distance) || !float.IsFinite(distance / .3f))
+            throw new InvalidDataException("ordinary_stop_speed_or_distance");
+        var nextDirection = current.Body.Locatable.Direction;
+        // Original float literal2.1474836E+09f is exactly2147483648 (bits4F000000).
+        if (direction.Y < 2147483648f)
+        {
+            float length = Distance(direction, default);
+            if (!float.IsFinite(length) || length <= .00001f) throw new InvalidDataException("ordinary_stop_direction_length");
+            nextDirection = new(direction.X / length, 0, direction.Z / length);
+        }
+        if (speed * .3f < distance) speed = distance / .3f;
+        relocation = (position, nextDirection);
+        StopTarget = target; stopSpeed = speed; StopCorrectionActive = true;
+    }
+    private static float Distance(Vector3f a, Vector3f b)
+    {
+        float x = a.X - b.X, y = a.Y - b.Y, z = a.Z - b.Z;
+        return MathF.Sqrt(x * x + y * y + z * z);
+    }
+    internal void AdvanceStopCorrection(float seconds)
+    {
+        if (!Alive || !StopCorrectionActive || StopTarget is not { } target || relocation is not { } current) return;
+        float distance = Distance(target, current.Position), step = stopSpeed * seconds;
+        if (step < distance)
+        {
+            float ratio = step / distance;
+            relocation = (new(current.Position.X + (target.X - current.Position.X) * ratio,
+                current.Position.Y + (target.Y - current.Position.Y) * ratio,
+                current.Position.Z + (target.Z - current.Position.Z) * ratio), current.Direction);
+        }
+        else { relocation = (target, current.Direction); StopCorrectionActive = false; }
     }
     public CreateObjectMessage Snapshot()
     {

@@ -33,6 +33,19 @@ internal partial class OrdinaryObjectActorAdapter : Node3D
         if (active || scope is not null) throw new InvalidOperationException("ordinary_adapter_initialized");
         scope = value; bindingCurrent = current; renderPosition = position; project = root; active = true;
     }
+    public override void _Process(double delta)
+    {
+        if (!Current()) return;
+        try
+        {
+            // One presentation-frame advance, separate from packet receipt and
+            // Reconcile. No Hero prediction, path ownership or server tick.
+            scope.AdvanceStopCorrections((float)delta);
+            Reconcile();
+        }
+        catch (Exception error)
+        { Failure = error.GetType().Name; Retire(); }
+    }
     internal void Receive(Packet packet)
     {
         if (!Current()) throw new InvalidOperationException("ordinary_adapter_inactive");
