@@ -88,6 +88,14 @@ public sealed class Recovered_PlayerIndexPermutation
         int position=positions[cursor];
         return position>=Count?0:slots[position+1];
     }
+    // f61386 with consume=1: reserve next free permutation slot, no swap.
+    public int AcquireNextFree()
+    {
+        if(Count>=Capacity-1)return 0;
+        int index=slots[Count+1];
+        Count++;
+        return index;
+    }
     public bool Contains(int index)=>index>0&&index<Capacity&&positions[index]>0&&positions[index]<=Count;
     // Native same-capacity initialization clears count without sorting/resetting entries.
     public void Clear()=>Count=0;
