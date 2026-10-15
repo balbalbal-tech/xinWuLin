@@ -237,6 +237,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                     TravelAuthority(owner,caller.CharacterId,request,true):"not_selected",TravelSourcesSaved,_time);
         InitializeMobileBootstrap(options.MobileBootstrap,options.AdventureNavigationPath);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
+        InitializeMobileTaskConfiguration();
     }
     public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;StartMobileBootstrapLoop();_accept=Task.Run(AcceptLoop);if(_mobileOptions is null&&(_wantedLifecycle is not null||_adventureMovement is not null))_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
     private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
@@ -815,6 +816,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 RevokeMobilePlayerConnectionsForShutdown();
                 try{if(_mobileOrdinaryMaps is not null)_mobileOrdinaryMaps.Dispose();else _mobileOrdinaryCreature?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{if(_mobilePortalRegistries.Count>0){foreach(var registry in _mobilePortalRegistries.Values)registry.Dispose();}else _mobileRegistry?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_mobileTaskConfiguration?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_worlds.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
