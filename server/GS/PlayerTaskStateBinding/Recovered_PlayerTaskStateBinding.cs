@@ -264,12 +264,23 @@ public sealed class New_PlayerSparseTaskReadBridge
         this.readCurrent=readCurrent??throw new ArgumentNullException(nameof(readCurrent));
         _=Configuration.GetConfiguration7e6cd4(); // same normally loaded Host instance
     }
+    public int ReadWithoutMaterializing(int key)
+    {
+        task.Region.EnsureLive();
+        if(key<0||key>65535)throw new ArgumentOutOfRangeException(nameof(key));
+        return readCurrent(key);
+    }
     public int ReadCurrent(int key)
     {
         task.Region.EnsureLive();
         if(key<0||key>65535)throw new ArgumentOutOfRangeException(nameof(key));
-        int value=readCurrent(key); // mandatory fresh authority/value; no missing=0
+        int value=ReadWithoutMaterializing(key); // mandatory fresh authority/value; no missing=0
         task.Region.Write32(checked(key*4),unchecked((uint)value));
         return unchecked((int)task.Region.Read32(checked(key*4)));
     }
 }
+
+/// Expected NEW availability failure only. Identity/provider execution faults use
+/// their original exceptions and must not be mistaken for an incomplete Player.
+public sealed class New_PlayerTaskValueUnavailableException(int key,string reason):InvalidOperationException($"mobile_task_value_unavailable:{key}:{reason}")
+{public int Key {get;}=key;public string Reason {get;}=reason;}

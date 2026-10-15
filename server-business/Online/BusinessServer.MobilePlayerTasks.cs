@@ -1,4 +1,5 @@
 using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Server.GS.PlayerTaskStateBinding;
 namespace Jianxia2.BusinessHost;
 public sealed partial class BusinessServer
 {
@@ -33,8 +34,9 @@ public sealed partial class BusinessServer
             }
             else if(!ReferenceEquals(peer.MobileWorld,scope)||!TryValidateMobilePlayerSender(lease,out var recipient,requireReady:false)||!ReferenceEquals(recipient,peer))
                 throw new InvalidOperationException("mobile_task_selection_stale");
-            if(key<0||key>65535||!current.Tasks.TryGetValue(key,out long value)||value<int.MinValue||value>int.MaxValue)
-                throw new InvalidOperationException("mobile_task_value_unavailable");
+            if(key<0||key>65535)throw new ArgumentOutOfRangeException(nameof(key));
+            if(!current.Tasks.TryGetValue(key,out long value))throw new New_PlayerTaskValueUnavailableException(key,"absent-stored-key");
+            if(value<int.MinValue||value>int.MaxValue)throw new New_PlayerTaskValueUnavailableException(key,"outside-signed32");
             return checked((int)value);
         }
         registry.BindPlayerTaskReadBridge(runtime,configuration,ReadCurrent,keys);

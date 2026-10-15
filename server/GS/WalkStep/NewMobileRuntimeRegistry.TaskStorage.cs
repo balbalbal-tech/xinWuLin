@@ -44,8 +44,12 @@ public sealed partial class NewMobileRuntimeRegistry
             }
             return true;
         }
+        internal int InspectCurrentTaskValue(int key)
+        {Live();return (taskReadBridge??throw new InvalidOperationException("NEW task persisted value provider unavailable.")).ReadWithoutMaterializing(key);}
         private void RetireTaskStorage(){taskReadBridge=null;taskStorage?.Dispose();taskStorage=null;}
     }
+    public int InspectPlayerCurrentTaskValue(NewMobileRuntimeHandle handle,int key)
+    {lock(gate)return ResolvePlayerBacking(handle).Player.InspectCurrentTaskValue(key);}
     public void BindPlayerTaskReadBridge(NewMobileRuntimeHandle handle,Recovered_PlayerTaskConfiguration configuration,Func<int,int> readCurrent,IEnumerable<int> initialKnownKeys)
     {
         ArgumentNullException.ThrowIfNull(initialKnownKeys);

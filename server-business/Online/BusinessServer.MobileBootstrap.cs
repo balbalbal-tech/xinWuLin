@@ -75,6 +75,7 @@ public sealed partial class BusinessServer
     private sealed class MobileSelection(uint character,ObjGuid hero,InstGuid instance,Vector3f position)
     {
         internal readonly uint Character=character;
+        internal MobilePlayerPreCheckerAdmission? PreCheckerAdmission;
         internal readonly ObjGuid Hero=hero;
         internal readonly InstGuid Instance=instance;
         internal Vector3f Position=position;
@@ -462,6 +463,7 @@ public sealed partial class BusinessServer
             catch {try {RetireMobilePlayerConnection(scope);}finally {if(preparedRuntime is null)registry.Retire(runtime);}throw;}
         }
         peer.MobileWorld=scope;
+        if(MobileMetricEnabled)scope.PreCheckerAdmission=InspectMobilePlayerPreCheckerAdmission(scope.Character);
         }
         finally {if(MobileMetricEnabled)_mobilePlayerPreparing=false;}
     }
