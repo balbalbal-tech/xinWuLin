@@ -66,7 +66,7 @@ public sealed partial class NewMobileRuntimeRegistry
    double angle=Math.Atan2(metric.State.Facing.Z,metric.State.Facing.X);
    int direction=((int)Math.Round(angle*32/Math.PI,MidpointRounding.AwayFromZero)%64+64)%64;
    return new(I(e.Root,0x138),I(e.Root,0x1c0+4*0xc1),I(e.Root,0x1358),I(e.Root,0x135c),I(e.Root,0x133c),
-    new(mirror.ScriptX,mirror.ScriptY,(byte)direction,I(e.Root,0x140),checked((byte)((long)metric.Resources.Hp*255/metric.Resources.MaxHp))));
+    new(mirror.ScriptX,mirror.ScriptY,(byte)direction,I(e.Root,0x140),Recovered_SourceHpPercent.Encode(metric.Resources.Hp,metric.Resources.MaxHp)));
   }
  }
 }

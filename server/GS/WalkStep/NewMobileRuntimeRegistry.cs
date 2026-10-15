@@ -178,7 +178,7 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             var e=Resolve(handle);if(Mode!=NewMobileAdmissionMode.IdleV1)throw new InvalidOperationException("Metric registry requires ReadMetricSampleState.");var s=e.Authority.Snapshot().Root;var l=s.Location.Value;
             int hp=I(e.Root,0x1c8),max=I(e.Root,0x1c4);
             return new(I(e.Root,0x138),I(e.Root,0x1c0+4*0xc1),I(e.Root,0x1358),I(e.Root,0x135c),I(e.Root,0x133c),
-                new(l.BaseX+(l.OffsetX>>10),l.BaseY+(l.OffsetY>>10),(byte)l.Direction,I(e.Root,0x140),checked((byte)((long)hp*255/max))));
+                new(l.BaseX+(l.OffsetX>>10),l.BaseY+(l.OffsetY>>10),(byte)l.Direction,I(e.Root,0x140),Recovered_SourceHpPercent.Encode(hp,max)));
         }
     }
     public NewMobileRuntimeInspection Inspect(NewMobileRuntimeHandle handle)
