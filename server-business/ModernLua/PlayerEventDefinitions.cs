@@ -16,6 +16,7 @@ public sealed class PlayerEventDefinitions : IDisposable
         internal readonly string Name = name;
         internal readonly int Id = id;
         internal int? SwitchIndex, InitialWatchCount;
+        internal int CurrentWatchCount;
     }
     private readonly Dictionary<string, Registration> _registrations = new(StringComparer.Ordinal);
     private readonly object _gate = new();
@@ -24,6 +25,7 @@ public sealed class PlayerEventDefinitions : IDisposable
     private readonly Handle _handle;
     private bool _nativeDefinitionsLocked, _initialized, _disposed;
     private int _switchCount;
+    private bool _watchSupport, _registeringWatch;
     private long? _initializationTime;
     private Exception? _callbackFailure;
 
@@ -70,11 +72,49 @@ public sealed class PlayerEventDefinitions : IDisposable
             {
                 int[] fields = new int[7];
                 Check(Native.Inspect(_handle, entry.Name, fields));
-                if (fields[0] != entry.Id || fields[4] != 0 || fields[5] != 1 || fields[6] != 1)
+                if (fields[0] != entry.Id || fields[4] < 0 ||
+                    (fields[4] == 0 ? entry.InitialWatchCount!.Value : fields[4]) != entry.CurrentWatchCount || fields[5] != 1 || fields[6] != 1)
                     throw new InvalidOperationException("event_lua_registry_disagreement");
                 result.Add(new(entry.Name, entry.Id, fields[1], fields[2] != 0, fields[3], entry.SwitchIndex, entry.InitialWatchCount!.Value));
             }
             return result.AsReadOnly();
+        }
+    }
+
+    // Narrow internal stage used only by the owned Armory registration scope.
+    // No public registration/dispatch API; a failure makes the enclosing scope
+    // dispose both VMs rather than exposing a partially registered center.
+    internal void PrepareWatchSupport(byte[] verifiedSource)
+    {
+        lock (_gate)
+        {
+            Guard(); if (_watchSupport) throw new InvalidOperationException("event_watch_support_repeated");
+            Check(Native.LoadWatchSupport(_handle, verifiedSource, (nuint)verifiedSource.Length));
+            _watchSupport = true;
+        }
+    }
+    internal void RegisterArmoryWatch(string eventName, string targetFile, string targetFunction, int? parameter)
+    {
+        lock (_gate)
+        {
+            Guard(); if (!_watchSupport || _registeringWatch) throw new InvalidOperationException("event_watch_stage");
+            _registeringWatch = true;
+            try { Check(Native.RegisterWatch(_handle, eventName, targetFile, targetFunction, parameter.HasValue ? 1 : 0, parameter ?? 0)); }
+            finally { _registeringWatch = false; }
+        }
+    }
+    internal (string File, string Function, int? Parameter, int Count) InspectArmoryWatch(string eventName)
+    {
+        lock (_gate)
+        {
+            Guard(); if (!_watchSupport) throw new InvalidOperationException("event_watch_support_missing");
+            byte[] file = new byte[256], function = new byte[128]; int[] fields = new int[3];
+            Check(Native.InspectWatch(_handle, eventName, file, function, fields));
+            if (!_registrations.TryGetValue(eventName, out var entry) || fields[0] != entry.CurrentWatchCount)
+                throw new InvalidOperationException("event_watch_count_disagreement");
+            return (Encoding.ASCII.GetString(file.AsSpan(0, Array.IndexOf(file, (byte)0))),
+                Encoding.ASCII.GetString(function.AsSpan(0, Array.IndexOf(function, (byte)0))),
+                fields[1] == 0 ? null : fields[2], fields[0]);
         }
     }
 
@@ -87,7 +127,8 @@ public sealed class PlayerEventDefinitions : IDisposable
         value = 0;
         try
         {
-            if (_disposed || _initialized) throw new InvalidOperationException("event_registration_phase");
+            if (_disposed || (_initialized && !_registeringWatch)) throw new InvalidOperationException("event_registration_phase");
+            if (_initialized && operation != 3) throw new InvalidOperationException("event_registration_operation");
             if (operation == 4)
             {
                 if (name != IntPtr.Zero || length != 0 || _initializationTime is not null)
@@ -121,9 +162,11 @@ public sealed class PlayerEventDefinitions : IDisposable
             if (operation == 3)
             {
                 // d6e452: the first reached nonnegative count locks definitions.
-                if (count < 0 || _switchCount == 0 || existing.InitialWatchCount is not null)
+                if (count < 0 || _switchCount == 0 || (!_registeringWatch && existing.InitialWatchCount is not null))
                     throw new InvalidOperationException("event_initial_count_rejected");
-                _nativeDefinitionsLocked = true; existing.InitialWatchCount = count; value = count; return 0;
+                _nativeDefinitionsLocked = true;
+                if (!_registeringWatch) existing.InitialWatchCount = count;
+                existing.CurrentWatchCount = count; value = count; return 0;
             }
             throw new NotSupportedException("event_host_operation");
         }
@@ -151,6 +194,9 @@ public sealed class PlayerEventDefinitions : IDisposable
     private static class Native
     {
         private const string Library = "business_lua";
+        [DllImport(Library, EntryPoint="event_lua_watch_support", CallingConvention=CallingConvention.Cdecl)] internal static extern int LoadWatchSupport(Handle handle, byte[] source, nuint length);
+        [DllImport(Library, EntryPoint="event_lua_register_watch", CallingConvention=CallingConvention.Cdecl)] internal static extern int RegisterWatch(Handle handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string eventName, [MarshalAs(UnmanagedType.LPUTF8Str)] string file, [MarshalAs(UnmanagedType.LPUTF8Str)] string function, int hasParameter, int parameter);
+        [DllImport(Library, EntryPoint="event_lua_inspect_watch", CallingConvention=CallingConvention.Cdecl)] internal static extern int InspectWatch(Handle handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string eventName, [Out] byte[] file256, [Out] byte[] function128, [Out] int[] fields3);
         [DllImport(Library, EntryPoint="event_lua_api_version", CallingConvention=CallingConvention.Cdecl)] internal static extern int ApiVersion();
         [DllImport(Library, EntryPoint="event_lua_create", CallingConvention=CallingConvention.Cdecl)] internal static extern IntPtr Create(Callback callback, IntPtr context, nuint limit, int budget);
         [DllImport(Library, EntryPoint="event_lua_load", CallingConvention=CallingConvention.Cdecl)] internal static extern int Load(Handle handle, byte[] source, nuint length);
