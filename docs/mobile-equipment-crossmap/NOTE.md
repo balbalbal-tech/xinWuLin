@@ -1,0 +1,9 @@
+# NEW equipment crossmap preview
+
+Opt-in profile `new-mobile-two-player-equipment-crossmap-v1`; dedicated marker profile appends `/portal25-8-radius2-v1`. Requires both existing map25/map8 native navigation files. Fixed25 equipment-preview defaults and save marker remain unchanged. This fresh domain is independently selected; no automatic save conversion.
+
+The existing six-item appearance-only records belong to the actual character/generation. The existing whole-state portal persistence retains them; no additional inventory, protocol or combat semantics are introduced. New selections use their actual map registry and current lease. Equipment requests require Ready/current scope. Observer417 requires the same instance and exact known source scope; receiver authorization is rechecked by the existing writer. Wire417 has no epoch: ordering relies on the existing scope stamps and TCP FIFO, not an invented field.
+
+Actual validation: driver3133 naturally exited0; normal Host Debug0 warnings/errors and37 two-account TCP checks. Tests cover equipment on25, old inventory retirement/rejected requests during transfer, new Hero82 preserving SN/GUID, different-map replacement, observer arrival82 using current equipment, target-map417 and return25. The first attempt73149 built successfully but its inherited test wait did not advance the current receive-phase Core; only test polling was corrected. Client facade3c80c39727780621583323659bbd3c8f8c543431475910ea73742577ac87748d was used. Its separate6 controlled consumer checks cover waiting-stage old417 decode/no-apply and malformed input rejection; those are not extra TCP cases. No Windows visual run is claimed.
+
+This three-source server change depends on the paired equipment-preview core and the client equipment-crossmap mode. Publish with the client capability; no launcher changes are included.

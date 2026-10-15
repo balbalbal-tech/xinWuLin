@@ -43,6 +43,7 @@ public sealed class MobileBootstrapClient : IDisposable
     public bool EnableOrdinaryCreature { get; }
     public New_OrdinaryRenderScope? OrdinaryScope { get; private set; }
     public bool EnableEquipmentPreview {get;}
+    public bool EnableEquipmentCrossMap {get;}
     public MobileEquipmentState? EquipmentState {get;private set;}
     private long _equipmentRequestedAt;
     public MobileAttributeState? HeroAttributes { get; private set; }
@@ -95,10 +96,13 @@ public sealed class MobileBootstrapClient : IDisposable
     private bool WorldOwnerCurrent => _worldOwner is { } owner && owner.Facade == InstanceId &&
         owner.Connection == ConnectionGeneration && owner.Authentication == AuthenticationGeneration;
 
-    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false)
+    public MobileBootstrapClient(bool requireGodotPresentation = false, Func<long>? monotonicMilliseconds = null, bool enableOnePath = false, bool enableRepeatedPath = false, bool enableNativeClock = false, Func<long>? unixMilliseconds = null, bool enableOwnerHpAdmission = false, bool enableOrdinaryCreature = false, bool enableCrossMap = false, bool enableNpcWalk = false, bool enableTwoPlayer = false, bool enableTwoPlayerCrossMap = false, bool enableEquipmentPreview = false, bool enableEquipmentCrossMap = false)
     {
+        if(enableEquipmentCrossMap && (enableEquipmentPreview||enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_crossmap_profile_conflict");
+        EnableEquipmentCrossMap=enableEquipmentCrossMap;
         if(enableEquipmentPreview && (enableTwoPlayer||enableTwoPlayerCrossMap||enableCrossMap||enableNpcWalk||!enableOrdinaryCreature||!enableRepeatedPath||!requireGodotPresentation||enableOwnerHpAdmission||enableOnePath))throw new ArgumentException("mobile_equipment_profile_conflict");
-        EnableEquipmentPreview=enableEquipmentPreview;enableTwoPlayer|=enableEquipmentPreview;
+        EnableEquipmentPreview=enableEquipmentPreview||enableEquipmentCrossMap;enableTwoPlayer|=enableEquipmentPreview;
+        enableTwoPlayerCrossMap|=enableEquipmentCrossMap;
         if(enableTwoPlayerCrossMap && (enableTwoPlayer || enableCrossMap || !enableOrdinaryCreature || !enableRepeatedPath || !requireGodotPresentation || enableNpcWalk || enableOwnerHpAdmission || enableOnePath))
             throw new ArgumentException("mobile_two_player_crossmap_conflict");
         EnableTwoPlayerCrossMap=enableTwoPlayerCrossMap;
@@ -238,7 +242,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 var auth = ReadControl<AuthResult>(packet);
                 if (!_pending.TryGetValue(auth.RequestId, out requestOpcode) || requestOpcode is not (Op.AuthLogin or Op.AuthRegister or Op.AuthResume)) return;
                 _pending.Remove(auth.RequestId); _controlDeadline.Complete(auth.RequestId);
-                if (auth.RuntimeMode != (EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
+                if (auth.RuntimeMode != (EnableEquipmentCrossMap ? "new-mobile-two-player-equipment-crossmap-v1" : EnableEquipmentPreview ? "new-mobile-two-player-equipment-preview-v1" : EnableTwoPlayerCrossMap ? TwoPlayerCrossMapRuntimeMode : EnableTwoPlayer ? TwoPlayerRuntimeMode : EnableNpcWalk ? NpcWalkRuntimeMode : EnableCrossMap ? CrossMapRuntimeMode : EnableOrdinaryCreature ? (EnableRepeatedPath ? OrdinaryCreatureRepeatedRuntimeMode : OrdinaryCreatureRuntimeMode) : EnableOwnerHpAdmission ? "new-mobile-owner-hp-fixture-v1" : EnableRepeatedPath ? "new-mobile-repeated-v1" : EnableOnePath ? "new-mobile-metric-v1" : ExpectedRuntimeMode)) { Fail("mobile_runtime_profile_mismatch"); return; }
                 if (auth.Success)
                 {
                     RetireScope(); _pending.Clear(); _controlDeadline.Clear(); ClearControlReplies(); AuthenticationGeneration++;
@@ -443,6 +447,16 @@ public sealed class MobileBootstrapClient : IDisposable
                 lifeScope.ApplyDead(lifeGuid, packet.Opcode == 171);
                 return;
             case 99 or 101 or 102 or 106 or 417 when EnableEquipmentPreview:
+                // NEW finite transition policy: decode queued old-map equipment messages
+                // but never apply them between retirement and the next map becoming active.
+                if(EnableEquipmentCrossMap && WorldOwnerCurrent && Phase is (MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                {
+                    if(packet.Opcode==417)_=MobileWorldCodec.DecodeEquipmentReload(packet);
+                    else if(packet.Opcode==102)_=MobileWorldCodec.DecodeInventoryCreate(packet);
+                    else if(packet.Opcode==106)_=MobileWorldCodec.DecodeInventorySwap(packet);
+                    else new PacketReader(packet.Payload).EnsureEnd();
+                    return;
+                }
                 if(!WorldOwnerCurrent||EquipmentState is not {Active:true} equipment||Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad))throw new InvalidDataException("mobile_equipment_scope");
                 if(packet.Opcode==417)
                 {
@@ -580,6 +594,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 TransitionMotion = RepeatedPath is { } moving
                     ? new(moving.Motion.Position, moving.Motion.Direction, false)
                     : OnePath?.Motion is { } one ? one with { Moving = false } : null;
+                if(EnableEquipmentCrossMap){EquipmentState?.Retire();EquipmentState=null;}
                 RetireMovement(); Phase = MobileBootstrapPhase.AwaitingLoad; _phaseDeadline.Begin(_milliseconds()); return;
             default: throw new InvalidDataException("mobile_profile_forbids_world_opcode");
         }

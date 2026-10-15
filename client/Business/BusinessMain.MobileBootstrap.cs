@@ -19,6 +19,7 @@ public partial class BusinessMain
     private bool _mobileOrdinaryCreatureEnabled;
     private bool _mobileTwoPlayerEnabled;
     private bool _mobileEquipmentPreviewEnabled;
+    private bool _mobileEquipmentCrossMapEnabled;
     private bool _mobileTwoPlayerCrossMapEnabled;
     private bool _mobileCrossMapEnabled;
     private bool _mobileNpcWalkEnabled;
@@ -87,6 +88,8 @@ public partial class BusinessMain
             if (_mobileCrossMapEnabled && (!_mobileOrdinaryCreatureEnabled || !_mobileRepeatedEnabled ||
                 args.Count(a => a == "--mobile-crossmap-v1") != 1))
                 throw new InvalidDataException("mobile_crossmap_profile_conflict");
+            _mobileEquipmentCrossMapEnabled=args.Contains("--mobile-equipment-crossmap-v1",StringComparer.Ordinal);
+            if(_mobileEquipmentCrossMapEnabled && (!_mobileOrdinaryCreatureEnabled||!_mobileRepeatedEnabled||_mobileCrossMapEnabled||_mobileOwnerHpFixtureEnabled||_mobileOnePathEnabled||args.Contains("--mobile-equipment-preview-v1")||args.Contains("--mobile-two-player-v1")||args.Contains("--mobile-two-player-crossmap-v1")||args.Contains("--mobile-npc-walk-demo-v1")||args.Count(x=>x=="--mobile-equipment-crossmap-v1")!=1))throw new InvalidDataException("mobile_equipment_crossmap_profile_conflict");
             _mobileEquipmentPreviewEnabled=args.Contains("--mobile-equipment-preview-v1",StringComparer.Ordinal);
             if(_mobileEquipmentPreviewEnabled && (!_mobileOrdinaryCreatureEnabled||!_mobileRepeatedEnabled||_mobileCrossMapEnabled||_mobileOwnerHpFixtureEnabled||_mobileOnePathEnabled||args.Contains("--mobile-two-player-v1")||args.Contains("--mobile-two-player-crossmap-v1")||args.Contains("--mobile-npc-walk-demo-v1")||args.Count(x=>x=="--mobile-equipment-preview-v1")!=1))throw new InvalidDataException("mobile_equipment_profile_conflict");
             _mobileNpcWalkEnabled=args.Contains("--mobile-npc-walk-demo-v1",StringComparer.Ordinal);
@@ -147,7 +150,7 @@ public partial class BusinessMain
     {
         if (_mobileExiting || _authPending || _authenticated || _logoutPending) return;
         MobileRetireConnection(); _authPending = _mobileConnecting = true;
-        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled, enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled, enableTwoPlayerCrossMap: _mobileTwoPlayerCrossMapEnabled, enableEquipmentPreview: _mobileEquipmentPreviewEnabled);
+        var owner = new MobileBootstrapClient(requireGodotPresentation: true, enableOnePath: _mobileOnePathEnabled, enableRepeatedPath: _mobileRepeatedEnabled, enableNativeClock: true, enableOwnerHpAdmission: _mobileOwnerHpFixtureEnabled, enableOrdinaryCreature: _mobileOrdinaryCreatureEnabled, enableCrossMap: _mobileCrossMapEnabled, enableNpcWalk: _mobileNpcWalkEnabled, enableTwoPlayer: _mobileTwoPlayerEnabled, enableTwoPlayerCrossMap: _mobileTwoPlayerCrossMapEnabled, enableEquipmentPreview: _mobileEquipmentPreviewEnabled, enableEquipmentCrossMap: _mobileEquipmentCrossMapEnabled);
         _mobile = owner; _connection = owner.Connection; // diagnostic-only reference in this profile
         long generation = _connectionGeneration;
         _ui.ClearBusinessPassword();

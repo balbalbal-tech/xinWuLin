@@ -91,7 +91,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             _adventureMaps=new(_adventureNavigation,options.ShaolinNavigationPath is null?null:FactionTravel.ShaolinTravelProfile.Load(options.ShaolinNavigationPath),_combatTestMap?.Navigation);
         }
         IReadOnlyCollection<int> requestedWorlds=options.WantedLifecycleRoot is null?WantedLifecycleWorlds.Default:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot);
-        if(options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission)
+        if(options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotCanonicalCreatureRepeatedCrossMapAdmission or MobileBootstrapAudience.GodotTwoPlayerCrossMapAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission)
         {
             _mobilePortalNavigations=new Dictionary<uint,Jianxia2.MobileMetric.MetricNavigation>
             {
@@ -109,7 +109,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _training=new(_store,_npc);
         try
         {
-            _store.MobileEquipmentPreviewEnabled=options.MobileBootstrap?.Audience==MobileBootstrapAudience.GodotEquipmentPreviewAdmission;
+            _store.MobileEquipmentPreviewEnabled=options.MobileBootstrap?.Audience is MobileBootstrapAudience.GodotEquipmentPreviewAdmission or MobileBootstrapAudience.GodotEquipmentCrossMapAdmission;
             if(_store.MobileEquipmentPreviewEnabled ? _store.State.Characters.Keys.Any(id=>!_store.State.MobileEquipmentPreviews.ContainsKey(id)) : _store.State.MobileEquipmentPreviews.Count!=0)throw new InvalidDataException("mobile_equipment_preview_fresh_profile_required");
             if(options.StarterTownRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.StarterTown is not null))
                 throw new InvalidDataException("starter_town_catalog_required_for_existing_state");
