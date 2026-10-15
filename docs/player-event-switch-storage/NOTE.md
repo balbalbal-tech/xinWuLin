@@ -1,0 +1,13 @@
+# Same-Player event switch storage
+
+The actual owned Player now constructs the original 24-byte empty vector header at P+0x92e40. Native chain4d9474 ->4f452c ->4fa266 writes three null pointers. Construction does not imply event initialization or enablement. Reads before explicit initialization fail.
+
+The separate InitializeAtD6e97a boundary binds the actual live PlayerEventDefinitions owner and its dynamic name/eventID/switchIndex results. It clears/resizes switch bytes to that owner's switch count and writes last tick P+0x92e58=-1. Current fixed definitions produce two switches. The finite max256 defense and managed allocation address reservation P+0xf0100 are NEW, not native heap addresses. Repeated initialization through this adapter is rejected rather than silently resetting a live state.
+
+Native d6e568 maps eventID to a separately allocated one-based switchIndex. d6ea76 reads this Player's byte at switchIndex-1; Increment saturates at255 and Decrement at0. An existing event with no switch returns -1, while an unknown name or unavailable/changed/disposed definitions owner is rejected by the managed finite adapter. No Lua4 table-order numeric constants are assumed. The same owned Player lifetime holds the data; retirement clears the child and stale handles fail even when its pool address is reused.
+
+Actual enabling is driven by event_impl.lua620–652: real handler blacklists and watcher counts produce Inc/Dec calls, including synchronization when script-default enabled and native count0 disagree. base_handler/main.lua38–39 enables dispatch during logout cleanup; its login callback only resets a bit task. Consequently this patch does not invent a login-enabled=true value, execute watcher callbacks, claim the complete watcher graph is loaded, or connect Fire/PreChecker. The adapter provides explicit init/read/inc/dec boundaries for that subsequent real callback integration. The optional Lua feature remains constructed only on explicit demand; default Host startup does not require its native symbols.
+
+Source references: fixed GS ELF SHA256 ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf; d6e97a init, d6e7a6/d6e842/d6e8de name-based increment/decrement/read, d6ea76 byte operations; fixed GS Lua definitions/event_impl and base_handler resources already published. No original GS process was executed.
+
+Validation: single Debug compilation0 warnings/errors,19 real Lua definitions and owned Player checks PASS. Driver90358 naturally exited0; build/test/driver markers all0 at2026-10-15T12:13:01Z. Test compiles the actual Host adapter against actual WalkStep/ModernLua projects and uses the already verified armory native library. No live Host login, Fire, or original GS execution was tested.

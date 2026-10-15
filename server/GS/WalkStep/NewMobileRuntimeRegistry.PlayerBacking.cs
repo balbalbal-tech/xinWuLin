@@ -37,6 +37,7 @@ public sealed partial class NewMobileRuntimeRegistry
             Address=slot.Address;bytes=slot.Bytes;known=slot.Known;slot.Claim(this);
             try
             {
+            ConstructEventSwitchStorage();
             ConstructMissionStorage();
             ConstructCheckerStorage();
             ConstructLocalQueueStorage();
@@ -106,6 +107,7 @@ public sealed partial class NewMobileRuntimeRegistry
         {
             if(bytes is null||retired)return;
             retired=true;ConnectionRegistration=null; // revoke wrapper before any child cleanup
+            RetireEventSwitchStorage();
             try {RetireMissionStorage();}
             finally {try {RetireTaskStorage();}
                 finally {try {RetireLocalQueueStorage();}
