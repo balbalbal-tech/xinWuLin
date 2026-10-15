@@ -59,13 +59,13 @@ public sealed partial class FiniteWalkAuthority
  private void RequireMirror(MetricPoint point) => RequireMirror(point,metricNavigation!.Map);
  private static void RequireMirror(MetricPoint point,MobileMapDefinition map)
  {if(!MetricProjection.TryBusinessMirror(point,map,out var m) || m.XQ16<65536 || m.YQ16<65536 || m.XQ16>100000L*65536 || m.YQ16>100000L*65536)throw new InvalidOperationException("Metric point outside nonnegative business mirror domain.");}
- internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop)
+ internal NewMobileQueueResult QueueMetric(uint epoch,MetricPoint target,bool stop,Func<int,uint?>? readActualPlayerFlags=null)
  {
   lock(state.Gate)
   {
    RefuseReentry();RequireLiveHeldBinding();
    if(metric is null || metricNavigation is null || epoch!=metricSpeedEpoch)return new(false,"metric_epoch_or_mode");
-   var sourcePrefixRejection=RejectMetricQueuedSourcePrefix();
+   var sourcePrefixRejection=RejectMetricQueuedSourcePrefix(stop,readActualPlayerFlags);
    if(sourcePrefixRejection is not null)return new(false,sourcePrefixRejection);
    if(stop && !metricRepeated)
    {

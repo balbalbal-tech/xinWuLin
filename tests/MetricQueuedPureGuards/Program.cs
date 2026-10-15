@@ -1,0 +1,87 @@
+using Jianxia2.Shared;
+using System.Reflection;
+using Jianxia2.MobileMetric;
+using Jianxia2.Server.GS.Actors;
+using Jianxia2.Server.GS.WalkDispatch;
+using Jianxia2.Server.GS.WalkStep;
+using Jianxia2.Server.GS.MobileRegionSampling;
+using Jianxia2.Server.GS.Lifecycle;
+int checks=0;
+void Check(bool value,string label){if(!value)throw new Exception(label);checks++;}
+object Field(object o,string name)=>o.GetType().GetField(name,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)!.GetValue(o)!;
+var nav=MetricNavigation.Load(args[0],MobileMapDefinition.Resolve(25,true));
+var point=new MetricPoint(nav.Map.SpawnX,nav.Map.SpawnZ);
+MetricProjection.TryBusinessMirror(point,nav.Map,out var mirror);
+var target=new[]{new MetricPoint(point.X+1,point.Z),new MetricPoint(point.X-1,point.Z),new MetricPoint(point.X,point.Z+1)}.First(p=>nav.ContainsSegment(point,p));
+void Scenario(Known<int> flags,Known<int> action,string? rejection,bool stop,int? a8=0,int? c1=0,uint playerFlags=0,int? type=null,bool checkHeartbeat=false)
+{
+ using var pool=new NewMobileRuntimeRegistry.SharedPlayerPool(1);using var r=pool.CreateRegistry(nav,1);
+ var h=r.PrepareMetric(new("account","1",1,"player",1,77,100,mirror.XQ16,mirror.YQ16),point,new(1,0),1,new(77,100,31,100,12,100));
+ var connection=new object();r.BindPlayerConnection(h,connection,1);r.Publish(h);
+ var root=(Recovered_NpcFreshConstruction)r.InspectPlayerBacking(h).NpcLifetime;
+ var bridge=Field(root,"currentAuthority");var state=(WalkState)Field(bridge,"state");
+ var dataField=typeof(WalkState).GetField("Data",BindingFlags.Instance|BindingFlags.NonPublic)!;
+ var data=(WalkInitialState)dataField.GetValue(state)!;
+ // Test-only reflection changes the actual current owner storage, never a fake
+ // observation argument or production debug setter. Production reads this root.
+ var attrs=new Dictionary<int,int>(data.Attributes);
+ if(a8 is {} av)attrs[0xa8]=av;else attrs.Remove(0xa8);
+ if(c1 is {} cv)attrs[0xc1]=cv;else attrs.Remove(0xc1);
+ dataField.SetValue(state,data with{Flags1448=flags,Action140=action,Attributes=attrs,Kind15C=type is {} t?Known<int>.Of(t):data.Kind15C});
+ var actualPlayer=r.InspectPlayerBacking(h).PlayerLifetime;
+ actualPlayer.GetType().GetMethod("Put32",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(actualPlayer,new object[]{0x8720c,playerFlags});
+ Check(root.CopyCurrentRange(0x1360,1)[0].IsKnown,"byte1360 source initialized known");
+ Check(data.Flags138.IsKnown&&(data.Flags138.Value&0x200)!=0,"actual Player classification initialized");
+ var before=state.Queue.Capture();var prior=r.InspectMetricQueue(h);
+ var result=stop?r.EnqueueMetricStop(h,1):r.EnqueueMetricWalk(h,1,target);
+ var after=state.Queue.Capture();var next=r.InspectMetricQueue(h);
+ if(rejection is not null)
+ {
+  Check(!result.Accepted&&result.Code==rejection,"exact source/unknown rejection");
+  Check(before.MutationVersion==after.MutationVersion&&before.Count==after.Count&&before.Pending.SequenceEqual(after.Pending),"refusal never writes FIFO");
+  Check(prior==next,"refusal allocates no token or ledger entry");
+  Check(((WalkInitialState)dataField.GetValue(state)!).C==data.C&&((WalkInitialState)dataField.GetValue(state)!).S==data.S,"refusal preserves raw C/S");
+ }
+ else
+ {
+  Check(result.Accepted&&result.Code=="queued_actual_source_fifo","known normal domain preserves existing admission");
+  Check(after.Count==1&&after.MutationVersion==before.MutationVersion+1&&after.Pending[0].KindAt0x00==(stop?1:2),"actual source-kind queue insertion");
+  Check(next.LastToken==prior.LastToken+1&&next.PendingCount==1,"ledger bound to actual FIFO");
+  if(checkHeartbeat)
+  {
+  var clock=new Clock();var core=new KCoreServerShell(clock,new KSubWorldSet(Array.Empty<WorldLoop>()));core.Init();
+  for(int i=0;i<32;i++)
+  {
+   clock.ElapsedMilliseconds+=100;var frame=core.Breathe();
+   var tick=r.ContinueMetric(h,AcceptedCoreFrame.From(frame,clock.ElapsedMilliseconds));
+   Check(tick.Heartbeat.FullHeartbeatCompleted,"normal admission reaches actual source heartbeat");
+   if(stop||MetricPoint.Distance(tick.Snapshot.State.Position,target)<.001)break;
+   if(i==31)throw new Exception("normal walk did not reach target");
+  }
+  Check(stop?!r.CaptureMetric(h).State.Moving:MetricPoint.Distance(r.CaptureMetric(h).State.Position,target)<.001,"normal standing/walk behavior remains live");
+  }
+ }
+ r.Retire(h);
+}
+foreach(bool stop in new[]{false,true})
+{
+ Scenario(Known<int>.Of(0x100000),default,"source_5aca8d_command_blocked",stop,null,null);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5ace20_player1000",stop,null,null,0x1000);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5ace66_A8_mode2",stop,128,null);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5aceb7_C1_bit8",stop,0,8);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5acf0f_A8_mode1or3",stop,64);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5acf0f_A8_mode1or3",stop,192);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"metric_queued_prefix_unknown_A8",stop,null);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),"metric_queued_prefix_unknown_C1",stop,0,null);
+ Scenario(Known<int>.Of(0),Known<int>.Of(20),"source_5acf44_action20",stop);
+ Scenario(Known<int>.Of(0),Known<int>.Of(0),null,stop,checkHeartbeat:true);
+ Scenario(Known<int>.Of(0),Known<int>.Of(1),stop?"source_5acb23_player40000":null,stop,playerFlags:0x40000);
+}
+Scenario(Known<int>.Of(0),Known<int>.Of(23),"source_5acf7e_action23_stop",true,playerFlags:0x40000);
+Scenario(Known<int>.Of(0),Known<int>.Of(23),"source_5acb23_player40000",false,playerFlags:0x40000);
+Scenario(Known<int>.Of(0),Known<int>.Of(0),"source_5ad2da_type3_walk",false,type:3);
+Scenario(Known<int>.Of(0),Known<int>.Of(0),null,false,a8:2); // bit1 is not this common prefix's rejection
+Scenario(Known<int>.Of(0),Known<int>.Of(0),null,false,a8:-64); // signed shift, not unsigned mode
+Console.WriteLine($"PASS {checks} actual root and Player queued pure-guard checks");
+
+sealed class Clock:IFrameClock{public long ElapsedMilliseconds{get;set;}public long WallClockSeconds=>0;}

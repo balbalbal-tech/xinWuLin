@@ -26,7 +26,11 @@ public sealed partial class NewMobileRuntimeRegistry
   lock(gate)
   {
    var e=Resolve(handle);
-   try {var result=e.Authority.QueueMetric(epoch,target,stop);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;return result;}
+   // Per-call exact Player pool resolver; no cached state.Player flags or wire facts.
+   var actual=new ActualCompanionStopSource(this,e);
+   uint? ReadFlags(int index)
+   {var address=actual.ResolvePlayer4d4f3c(index);return address==0?null:actual.ReadPlayer32(address,0x8720c);}
+   try {var result=e.Authority.QueueMetric(epoch,target,stop,ReadFlags);if(!result.Accepted && Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;return result;}
    catch {if(Mode==NewMobileAdmissionMode.MetricRepeatedV1)e.Frozen=true;throw;}
   }
  }
