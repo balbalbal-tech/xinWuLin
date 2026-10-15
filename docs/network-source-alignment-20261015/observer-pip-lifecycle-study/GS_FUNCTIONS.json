@@ -1,0 +1,527 @@
+[
+  {
+    "start": "0x80dd8c",
+    "endExclusive": "0x80de16",
+    "bytes": 138,
+    "instructions": 44,
+    "sha256": "367b556a36b3a1eaf66e13dd621f0b171b3de425819686d8a8e89c67a7ae8fb9",
+    "calls": [
+      {
+        "address": "80dda8",
+        "instruction": "call   4f3ebe <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xb18>"
+      },
+      {
+        "address": "80ddb2",
+        "instruction": "call   1355000 <_Znam@@Base>"
+      },
+      {
+        "address": "80ddc0",
+        "instruction": "call   673cb8 <_ZN16KProtocolProcess14C2S_ActiveCodeEiPhi@@Base+0x75f4>"
+      },
+      {
+        "address": "80ddd0",
+        "instruction": "call   13543c0 <_ZdaPv@@Base>"
+      },
+      {
+        "address": "80de03",
+        "instruction": "call   4f33a6 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base>"
+      },
+      {
+        "address": "80de11",
+        "instruction": "call   44b828 <_Unwind_Resume@plt>"
+      }
+    ]
+  },
+  {
+    "start": "0x80de16",
+    "endExclusive": "0x80de80",
+    "bytes": 106,
+    "instructions": 34,
+    "sha256": "807a09610d14ef04cac94ae7cb280fe474770e8188c78bbacf0d3841bd051a2b",
+    "calls": [
+      {
+        "address": "80de35",
+        "instruction": "call   673d20 <_ZN16iCoreServerShellD1Ev@@Base>"
+      },
+      {
+        "address": "80de3d",
+        "instruction": "call   13543c0 <_ZdaPv@@Base>"
+      },
+      {
+        "address": "80de54",
+        "instruction": "call   4f33a6 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base>"
+      },
+      {
+        "address": "80de62",
+        "instruction": "call   44b828 <_Unwind_Resume@plt>"
+      },
+      {
+        "address": "80de72",
+        "instruction": "call   4f33a6 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base>"
+      }
+    ]
+  },
+  {
+    "start": "0x80de80",
+    "endExclusive": "0x80df2d",
+    "bytes": 173,
+    "instructions": 49,
+    "sha256": "ba85918a0d87798d58b2967e19fe245784cef6ebd78387c4a3150ce2a5d5956a",
+    "calls": [
+      {
+        "address": "80deab",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "80ded4",
+        "instruction": "call   80e0a4 <_ZN8KPiPCoreD1Ev@@Base+0x28e>"
+      },
+      {
+        "address": "80dee7",
+        "instruction": "call   80e140 <_ZN8KPiPCoreD1Ev@@Base+0x32a>"
+      },
+      {
+        "address": "80df0b",
+        "instruction": "call   80e1ee <_ZN8KPiPCoreD1Ev@@Base+0x3d8>"
+      },
+      {
+        "address": "80df26",
+        "instruction": "call   80e29c <_ZN8KPiPCoreD1Ev@@Base+0x486>"
+      }
+    ]
+  },
+  {
+    "start": "0x80df2e",
+    "endExclusive": "0x80e0a3",
+    "bytes": 373,
+    "instructions": 97,
+    "sha256": "fe9f7b4d996c1f8084e8ed4d9ce7c364bc0bb7a9c9d65a0582339b9af1ef4036",
+    "calls": [
+      {
+        "address": "80df5f",
+        "instruction": "call   44b268 <memset@plt>"
+      },
+      {
+        "address": "80df79",
+        "instruction": "call   44b3e8 <strcpy@plt>"
+      },
+      {
+        "address": "80dfa6",
+        "instruction": "call   659182 <_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_@@Base+0xe662>"
+      },
+      {
+        "address": "80dfb7",
+        "instruction": "call   4e3452 <_ZN12KNpcTemplateD1Ev@@Base+0xaca8>"
+      },
+      {
+        "address": "80dfdf",
+        "instruction": "call   44bc18 <strcmp@plt>"
+      },
+      {
+        "address": "80dfef",
+        "instruction": "call   4b9eca <Decrypt@@Base+0xc6fb>"
+      },
+      {
+        "address": "80e013",
+        "instruction": "call   6591e4 <_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_@@Base+0xe6c4>"
+      },
+      {
+        "address": "80e047",
+        "instruction": "call   80e0a4 <_ZN8KPiPCoreD1Ev@@Base+0x28e>"
+      },
+      {
+        "address": "80e05a",
+        "instruction": "call   80e140 <_ZN8KPiPCoreD1Ev@@Base+0x32a>"
+      },
+      {
+        "address": "80e07e",
+        "instruction": "call   80e1ee <_ZN8KPiPCoreD1Ev@@Base+0x3d8>"
+      },
+      {
+        "address": "80e099",
+        "instruction": "call   80e29c <_ZN8KPiPCoreD1Ev@@Base+0x486>"
+      }
+    ]
+  },
+  {
+    "start": "0x80e0a4",
+    "endExclusive": "0x80e13f",
+    "bytes": 155,
+    "instructions": 44,
+    "sha256": "ef53be021663c3b4a287ed2c007d63f661a862c243869453614ed55c54e4cbd6",
+    "calls": [
+      {
+        "address": "80e0ba",
+        "instruction": "call   44b9d8 <time@plt>"
+      },
+      {
+        "address": "80e0c1",
+        "instruction": "call   44c198 <srand@plt>"
+      },
+      {
+        "address": "80e0c6",
+        "instruction": "call   44bee8 <rand@plt>"
+      },
+      {
+        "address": "80e0d3",
+        "instruction": "call   44bee8 <rand@plt>"
+      },
+      {
+        "address": "80e0e2",
+        "instruction": "call   44bee8 <rand@plt>"
+      },
+      {
+        "address": "80e0f4",
+        "instruction": "call   44bee8 <rand@plt>"
+      },
+      {
+        "address": "80e0fb",
+        "instruction": "call   44bee8 <rand@plt>"
+      },
+      {
+        "address": "80e117",
+        "instruction": "call   44bfb8 <sprintf@plt>"
+      },
+      {
+        "address": "80e133",
+        "instruction": "call   44bfc8 <memcpy@plt>"
+      }
+    ]
+  },
+  {
+    "start": "0x80e140",
+    "endExclusive": "0x80e1ee",
+    "bytes": 174,
+    "instructions": 54,
+    "sha256": "f6039bfe6d8b543c6de6dd458b2289c62d89121ce1096aafec11fc062349f123",
+    "calls": [
+      {
+        "address": "80e1a0",
+        "instruction": "call   674cce <_ZN16iCoreServerShellD1Ev@@Base+0xfae>"
+      },
+      {
+        "address": "80e1dc",
+        "instruction": "call   674c46 <_ZN16iCoreServerShellD1Ev@@Base+0xf26>"
+      }
+    ]
+  },
+  {
+    "start": "0x80e1ee",
+    "endExclusive": "0x80e29c",
+    "bytes": 174,
+    "instructions": 51,
+    "sha256": "8264336837a1287e2af1afeeb3630a44dfbee5d8331404f2e3d351da2e7a7b39",
+    "calls": [
+      {
+        "address": "80e215",
+        "instruction": "call   4f387e <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x4d8>"
+      },
+      {
+        "address": "80e230",
+        "instruction": "call   4f3858 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x4b2>"
+      },
+      {
+        "address": "80e247",
+        "instruction": "call   54afbe <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x196f0>"
+      },
+      {
+        "address": "80e262",
+        "instruction": "call   4f3770 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x3ca>"
+      },
+      {
+        "address": "80e276",
+        "instruction": "call   674f70 <_ZN16iCoreServerShellD1Ev@@Base+0x1250>"
+      },
+      {
+        "address": "80e28d",
+        "instruction": "call   4f3770 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x3ca>"
+      }
+    ]
+  },
+  {
+    "start": "0x80e29c",
+    "endExclusive": "0x80e30a",
+    "bytes": 110,
+    "instructions": 32,
+    "sha256": "180ecf87509094d15e8a619bdeb9984681492453c6066cfc326af8f387cfe45b",
+    "calls": [
+      {
+        "address": "80e301",
+        "instruction": "call   rax"
+      }
+    ]
+  },
+  {
+    "start": "0x80e30a",
+    "endExclusive": "0x80e3b9",
+    "bytes": 175,
+    "instructions": 47,
+    "sha256": "76a2e88ea8961b349ce988a4d80f73cea0f66f9d0bc6a2f57a47d92633da39db",
+    "calls": [
+      {
+        "address": "80e325",
+        "instruction": "call   4f387e <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x4d8>"
+      },
+      {
+        "address": "80e347",
+        "instruction": "call   4f3858 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x4b2>"
+      },
+      {
+        "address": "80e35e",
+        "instruction": "call   54afbe <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x196f0>"
+      },
+      {
+        "address": "80e380",
+        "instruction": "call   4f3770 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x3ca>"
+      },
+      {
+        "address": "80e394",
+        "instruction": "call   674f70 <_ZN16iCoreServerShellD1Ev@@Base+0x1250>"
+      },
+      {
+        "address": "80e3b2",
+        "instruction": "call   616950 <_ZN8BinSTreeI17KItemDropRateNodeED1Ev@@Base+0x173bc>"
+      }
+    ]
+  },
+  {
+    "start": "0xe6cd77",
+    "endExclusive": "0xe6ceb6",
+    "bytes": 319,
+    "instructions": 85,
+    "sha256": "991c7a660e2f47f2c2e9a2937b37a75179500aefb44c151c128f60c957ff36bd",
+    "calls": [
+      {
+        "address": "e6cd8b",
+        "instruction": "call   f84cf7 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x33b3>"
+      },
+      {
+        "address": "e6cd9a",
+        "instruction": "call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>"
+      },
+      {
+        "address": "e6cdc8",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "e6cdfa",
+        "instruction": "call   f856fa <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3db6>"
+      },
+      {
+        "address": "e6ce0f",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e6ce33",
+        "instruction": "call   80df2e <_ZN8KPiPCoreD1Ev@@Base+0x118>"
+      },
+      {
+        "address": "e6ce46",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e6ce5e",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e6ce79",
+        "instruction": "call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>"
+      },
+      {
+        "address": "e6cea5",
+        "instruction": "call   80de80 <_ZN8KPiPCoreD1Ev@@Base+0x6a>"
+      }
+    ]
+  },
+  {
+    "start": "0xe6ceb6",
+    "endExclusive": "0xe6cf21",
+    "bytes": 107,
+    "instructions": 29,
+    "sha256": "9a4c02b18c6a15976656090bdb272693795af52fa591be901ec912568b986e1f",
+    "calls": [
+      {
+        "address": "e6cec9",
+        "instruction": "call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>"
+      },
+      {
+        "address": "e6cef4",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "e6cf15",
+        "instruction": "call   80e30a <_ZN8KPiPCoreD1Ev@@Base+0x4f4>"
+      }
+    ]
+  },
+  {
+    "start": "0x674dcc",
+    "endExclusive": "0x674f29",
+    "bytes": 349,
+    "instructions": 86,
+    "sha256": "5fb8ed8b33c519f8b5ba939bd7325489b9f5e7c9fbb757afa76e096a882e23f3",
+    "calls": [
+      {
+        "address": "674dfe",
+        "instruction": "call   4d53e0 <_ZN9KBlueBossD1Ev@@Base+0x8fa>"
+      },
+      {
+        "address": "674e12",
+        "instruction": "call   4b9eca <Decrypt@@Base+0xc6fb>"
+      },
+      {
+        "address": "674e48",
+        "instruction": "call   5ffc8a <_ZN8BinSTreeI17KItemDropRateNodeED1Ev@@Base+0x6f6>"
+      },
+      {
+        "address": "674e8a",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "674eb7",
+        "instruction": "call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>"
+      },
+      {
+        "address": "674ece",
+        "instruction": "call   4b9eca <Decrypt@@Base+0xc6fb>"
+      },
+      {
+        "address": "674eef",
+        "instruction": "call   44b3e8 <strcpy@plt>"
+      },
+      {
+        "address": "674f1a",
+        "instruction": "call   rax"
+      }
+    ]
+  },
+  {
+    "start": "0x6488d0",
+    "endExclusive": "0x64899d",
+    "bytes": 205,
+    "instructions": 55,
+    "sha256": "1c62d26fbbe705935740ca5fd2f0880ddafb559edba67754e360cc6edba3a34b",
+    "calls": [
+      {
+        "address": "64891b",
+        "instruction": "call   659248 <_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_@@Base+0xe728>"
+      },
+      {
+        "address": "64894e",
+        "instruction": "call   44c098 <memcmp@plt>"
+      },
+      {
+        "address": "648983",
+        "instruction": "call   6592aa <_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_@@Base+0xe78a>"
+      }
+    ]
+  },
+  {
+    "start": "0x674fc0",
+    "endExclusive": "0x675074",
+    "bytes": 180,
+    "instructions": 45,
+    "sha256": "d8df0d04d2d8e719775e81a02e6823915ee73831ea86f11c0f11ab118fe99838",
+    "calls": [
+      {
+        "address": "674ff6",
+        "instruction": "call   4d53e0 <_ZN9KBlueBossD1Ev@@Base+0x8fa>"
+      },
+      {
+        "address": "675023",
+        "instruction": "call   64863a <_ZN11KResListSvrD1Ev@@Base+0x1e48a>"
+      },
+      {
+        "address": "675040",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "67506d",
+        "instruction": "call   64863a <_ZN11KResListSvrD1Ev@@Base+0x1e48a>"
+      }
+    ]
+  },
+  {
+    "start": "0x67521e",
+    "endExclusive": "0x67529d",
+    "bytes": 127,
+    "instructions": 34,
+    "sha256": "c11ef85fc8b54ddee014738e1d002189b5e22e141dda340d18f40be4f9943f17",
+    "calls": [
+      {
+        "address": "675246",
+        "instruction": "call   4cba26 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xc9ac>"
+      },
+      {
+        "address": "675263",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "675288",
+        "instruction": "call   4dd1ce <_ZN12KNpcTemplateD1Ev@@Base+0x4a24>"
+      }
+    ]
+  },
+  {
+    "start": "0x67c778",
+    "endExclusive": "0x67c843",
+    "bytes": 203,
+    "instructions": 54,
+    "sha256": "c23cdf6b6aedd686d697ad4be1a041750334022cf98ca632fef456df8dc43ea9",
+    "calls": [
+      {
+        "address": "67c7a1",
+        "instruction": "call   4cba26 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xc9ac>"
+      },
+      {
+        "address": "67c7cb",
+        "instruction": "call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>"
+      },
+      {
+        "address": "67c7fe",
+        "instruction": "call   683f36 <_Z26DummyServerSendMsgToClientiPKvi@@Base+0x8d84>"
+      },
+      {
+        "address": "67c817",
+        "instruction": "call   4b9eca <Decrypt@@Base+0xc6fb>"
+      },
+      {
+        "address": "67c829",
+        "instruction": "call   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>"
+      }
+    ]
+  },
+  {
+    "start": "0x4ca26c",
+    "endExclusive": "0x4ca324",
+    "bytes": 184,
+    "instructions": 52,
+    "sha256": "fabc0a23701122686276a0cf5669956a4222c5a269c53846e2f905baaecbdf2f",
+    "calls": [
+      {
+        "address": "4ca286",
+        "instruction": "call   4ca520 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xb4a6>"
+      },
+      {
+        "address": "4ca29c",
+        "instruction": "call   4d4f7a <_ZN9KBlueBossD1Ev@@Base+0x494>"
+      },
+      {
+        "address": "4ca2c2",
+        "instruction": "call   4ca324 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xb2aa>"
+      },
+      {
+        "address": "4ca2d8",
+        "instruction": "call   4d4f9a <_ZN9KBlueBossD1Ev@@Base+0x4b4>"
+      },
+      {
+        "address": "4ca2f9",
+        "instruction": "call   4cba26 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xc9ac>"
+      },
+      {
+        "address": "4ca30f",
+        "instruction": "call   4d4fba <_ZN9KBlueBossD1Ev@@Base+0x4d4>"
+      }
+    ]
+  }
+]

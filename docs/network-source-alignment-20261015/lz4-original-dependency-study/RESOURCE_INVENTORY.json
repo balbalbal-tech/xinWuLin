@@ -1,0 +1,379 @@
+{
+  "repository": "balbalbal-tech/jianxia2",
+  "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "trees": [
+    {
+      "path": "Assets/Plugins",
+      "sha": "59f9d2af34267686aef011af847091d4cc9f93db",
+      "truncated": false,
+      "entries": 519,
+      "extensions": {
+        "meta": 262,
+        "so": 5,
+        "XML": 4,
+        "dll": 54,
+        "png": 128,
+        "jpg": 1,
+        "cs": 16,
+        "txt": 3,
+        "unity": 3,
+        "lighting": 3,
+        "xml": 2,
+        "json": 1,
+        "cpp": 2,
+        "a": 1,
+        "plist": 1,
+        "bundle/Contents/MacOS/xlua": 1
+      }
+    },
+    {
+      "path": "Assets/Scripts",
+      "sha": "488373e6f5475efb2988b69383a80bc1f48ca657",
+      "truncated": false,
+      "entries": 1469,
+      "extensions": {
+        "meta": 735,
+        "cs": 715
+      }
+    },
+    {
+      "path": "Assets/OtherAssets",
+      "sha": "a88b73d3c3b652098299ea6a7fbbc2ad18294d0c",
+      "truncated": false,
+      "entries": 1854,
+      "extensions": {
+        "meta": 938,
+        "asset": 55,
+        "png": 264,
+        "prefab": 43,
+        "ogg": 545
+      }
+    },
+    {
+      "path": "Assets/Resources",
+      "sha": "8adadf4ba1a619e3cbcf4dc7740194c0a4102595",
+      "truncated": false,
+      "entries": 10568,
+      "extensions": {
+        "anim": 4134,
+        "meta": 5285,
+        "m4v": 1,
+        "prefab": 1065,
+        "asset": 1,
+        "ttf": 2,
+        "png": 11,
+        "shader": 43
+      }
+    }
+  ],
+  "pluginBinaries": [
+    {
+      "path": "Android/libs/arm64-v8a/libxlua.so",
+      "sha": "2a75f51e52238cdb67c3e5b6208b2147f1696131",
+      "size": 993608
+    },
+    {
+      "path": "Android/libs/armeabi-v7a/libxlua.so",
+      "sha": "5743f4e509d25cef384e530f81b4b0685a35b99d",
+      "size": 546108
+    },
+    {
+      "path": "Android/libs/x86/libxlua.so",
+      "sha": "75959f9ddf135c513a78e101686ac62740757186",
+      "size": 588904
+    },
+    {
+      "path": "Demigiant/DOTween/DOTween.dll",
+      "sha": "57112d34beef1b8bb4f78782d752c7bef2452e0c",
+      "size": 175616
+    },
+    {
+      "path": "Demigiant/DOTween/Editor/DOTweenEditor.dll",
+      "sha": "4911a86b3feaad8d13ba041e50ed77832d813651",
+      "size": 70656
+    },
+    {
+      "path": "Demigiant/DOTweenPro/DOTweenPro.dll",
+      "sha": "1c376027b5137fc6b36b3334cf4115922de9adb3",
+      "size": 16384
+    },
+    {
+      "path": "Demigiant/DOTweenPro/Editor/DOTweenProEditor.dll",
+      "sha": "a97f9a285d31bfafb31ff74c1096b9af5f5e370b",
+      "size": 35840
+    },
+    {
+      "path": "Demigiant/DemiLib/Core/DemiLib.dll",
+      "sha": "4ab2cf38d7001682e365dcdbcfbb3b0b50aa319f",
+      "size": 14848
+    },
+    {
+      "path": "Demigiant/DemiLib/Core/Editor/DemiEditor.dll",
+      "sha": "483f860638b4b011f61d588bb2eb60911654f27e",
+      "size": 195072
+    },
+    {
+      "path": "NuGet/McpPlugin.Common.dll",
+      "sha": "8cf1f49b5d6d31fd144fbc69d64a3262d523d332",
+      "size": 60928
+    },
+    {
+      "path": "NuGet/McpPlugin.dll",
+      "sha": "87d691890e73f01165cd468efa89d6aa995d9773",
+      "size": 304128
+    },
+    {
+      "path": "NuGet/Microsoft.AspNetCore.Connections.Abstractions.dll",
+      "sha": "fd4c678fb48436de9288baaf381046b4a07a4d37",
+      "size": 41264
+    },
+    {
+      "path": "NuGet/Microsoft.AspNetCore.Http.Connections.Client.dll",
+      "sha": "5335256ff76f4358463ee16b3b1e18b95ac3f675",
+      "size": 121640
+    },
+    {
+      "path": "NuGet/Microsoft.AspNetCore.Http.Connections.Common.dll",
+      "sha": "78bfada9eafe97aba8ea0d11489ec71ae967be56",
+      "size": 31528
+    },
+    {
+      "path": "NuGet/Microsoft.AspNetCore.SignalR.Client.Core.dll",
+      "sha": "2f79699ae8ea35107cc650339b341bd905f96370",
+      "size": 199448
+    },
+    {
+      "path": "NuGet/Microsoft.AspNetCore.SignalR.Client.dll",
+      "sha": "04025e734a336e6bfc369b904c0dcd7d5f655e44",
+      "size": 24376
+    },
+    {
+      "path": "NuGet/Microsoft.AspNetCore.SignalR.Common.dll",
+      "sha": "eafc3d0aed65924072d5b1625865e267a75df2c8",
+      "size": 44840
+    },
+    {
+      "path": "NuGet/Microsoft.AspNetCore.SignalR.Protocols.Json.dll",
+      "sha": "dfbb36f8d4085b139cb8faa390774e9a72966da1",
+      "size": 39688
+    },
+    {
+      "path": "NuGet/Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha": "421e81245625378b1b5daf9ea3fde30ca7aa5699",
+      "size": 19104
+    },
+    {
+      "path": "NuGet/Microsoft.Bcl.Memory.dll",
+      "sha": "89aaed8db7ccaa986449cf75aba786ecbc2d4444",
+      "size": 74552
+    },
+    {
+      "path": "NuGet/Microsoft.Bcl.TimeProvider.dll",
+      "sha": "a58b8f1c2b4ab9912d4f02e286e6e61d3d4db57c",
+      "size": 32432
+    },
+    {
+      "path": "NuGet/Microsoft.CodeAnalysis.CSharp.dll",
+      "sha": "7320422c8a70059d0e51b2471e5a124da7f81057",
+      "size": 8005280
+    },
+    {
+      "path": "NuGet/Microsoft.CodeAnalysis.dll",
+      "sha": "fb8b3ec1cb7db90b3292051f8347c9ee46a7a94c",
+      "size": 4706480
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Caching.Abstractions.dll",
+      "sha": "f55c9859f24d9047267d4f398ac20d7310b0d5c9",
+      "size": 34576
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Configuration.Abstractions.dll",
+      "sha": "83d1cf3258f8211620737d2f5e83d3bd0fb8d95c",
+      "size": 30992
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha": "ad0f8cb664efb6a2da57a33aae4af8826b42eed9",
+      "size": 63648
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.DependencyInjection.dll",
+      "sha": "920ca03e4143de2fe9e152896775a4eb33d94417",
+      "size": 96040
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Diagnostics.Abstractions.dll",
+      "sha": "4d5f2f4fbf861083e8ad555a06c03fb81def1e7a",
+      "size": 34600
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Features.dll",
+      "sha": "c1655e50745e20301a5742c447abae5e2c914e3d",
+      "size": 29448
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.FileProviders.Abstractions.dll",
+      "sha": "59f06367a6ccd00aa69c42953478e5cc73e846cf",
+      "size": 25864
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Hosting.Abstractions.dll",
+      "sha": "20b4324040af7e6917edaaf5d76a1b4b4e6dbed4",
+      "size": 54568
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha": "790c05b1378b3d300ace88ea124e3c2650c0d6a6",
+      "size": 67864
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Logging.dll",
+      "sha": "fb8ef23cad1b63b5b1a0de86d3a1dd37df62f6a2",
+      "size": 52896
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Options.dll",
+      "sha": "249f941a6407e559a62f07a612e61d84cf786904",
+      "size": 68880
+    },
+    {
+      "path": "NuGet/Microsoft.Extensions.Primitives.dll",
+      "sha": "d7236445efa481c8e3b3798f46b7dfeba41ff139",
+      "size": 49936
+    },
+    {
+      "path": "NuGet/R3.dll",
+      "sha": "e6cfd80cd4af20e3966790edb67a223dd6bc8c7b",
+      "size": 601600
+    },
+    {
+      "path": "NuGet/ReflectorNet.dll",
+      "sha": "02c5ab3e536cfe5b4466217957c679d44dc85cd4",
+      "size": 243200
+    },
+    {
+      "path": "NuGet/System.Buffers.dll",
+      "sha": "c0970c078522845d0ac9420f390fed5c29344d8c",
+      "size": 21376
+    },
+    {
+      "path": "NuGet/System.Collections.Immutable.dll",
+      "sha": "fd518a69af5a3e65d9b4fdf6ac08b74a93df8970",
+      "size": 198776
+    },
+    {
+      "path": "NuGet/System.ComponentModel.Annotations.dll",
+      "sha": "a5adedd39fed1ac2ceb2cbee215e31a565df2305",
+      "size": 89992
+    },
+    {
+      "path": "NuGet/System.Diagnostics.DiagnosticSource.dll",
+      "sha": "f6d75a9cdeff9d183f9dc261af3fea6c8bc37682",
+      "size": 175280
+    },
+    {
+      "path": "NuGet/System.IO.Pipelines.dll",
+      "sha": "600a81f303e3a62645dd4ddfaa688a153b76241a",
+      "size": 84128
+    },
+    {
+      "path": "NuGet/System.Memory.dll",
+      "sha": "1e6aef8020637c81f006d12af87f2310d030851c",
+      "size": 142752
+    },
+    {
+      "path": "NuGet/System.Numerics.Vectors.dll",
+      "sha": "a808165accf4b28833d22169931d4c879defd96d",
+      "size": 163712
+    },
+    {
+      "path": "NuGet/System.Reflection.Metadata.dll",
+      "sha": "29d38f91e5543062c2b4de69ed70a3c979a81b93",
+      "size": 466560
+    },
+    {
+      "path": "NuGet/System.Runtime.CompilerServices.Unsafe.dll",
+      "sha": "6e91f0693626e9bbbc79b2e4d39129bbaa104573",
+      "size": 19256
+    },
+    {
+      "path": "NuGet/System.Text.Encoding.CodePages.dll",
+      "sha": "3b39d4c2526f23c84e255e7e7aa995604b9ff809",
+      "size": 760976
+    },
+    {
+      "path": "NuGet/System.Text.Encodings.Web.dll",
+      "sha": "99c130db27836356287382311546d0de671e6438",
+      "size": 79120
+    },
+    {
+      "path": "NuGet/System.Text.Json.dll",
+      "sha": "c3f088cd0c6a55a4d5ba50a3687d4e1e6dd6600e",
+      "size": 608520
+    },
+    {
+      "path": "NuGet/System.Threading.Channels.dll",
+      "sha": "60b45fba1736bf0bc92cb09923ad5ddfcc029687",
+      "size": 75952
+    },
+    {
+      "path": "NuGet/System.Threading.Tasks.Extensions.dll",
+      "sha": "dfab23478ab4d6bc266ed91ed6b96bcebb3cf8b7",
+      "size": 25984
+    },
+    {
+      "path": "WSA/ARM/xlua.dll",
+      "sha": "4a30eb422a13db20e35ef48f037680fb92eca783",
+      "size": 200704
+    },
+    {
+      "path": "WSA/ARM64/xlua.dll",
+      "sha": "ef3e5a89b8b6477dd781e4afe1f8e2b48e7b0ee9",
+      "size": 267264
+    },
+    {
+      "path": "WSA/x64/xlua.dll",
+      "sha": "ccb6ba19b38bf48197b0235db2c5af433c763a5e",
+      "size": 277504
+    },
+    {
+      "path": "WSA/x86/xlua.dll",
+      "sha": "3aa1890b023b909fe80b8e69c4c31342a21a0872",
+      "size": 221696
+    },
+    {
+      "path": "iOS/libxlua.a",
+      "sha": "ba0987ba80a117d7a0431e6d6f7f4c95f619e2b7",
+      "size": 2573536
+    },
+    {
+      "path": "x86/libxlua.so",
+      "sha": "335b0bf79078b83154a9ad310caf83d9dbac8dd0",
+      "size": 348987
+    },
+    {
+      "path": "x86/xlua.dll",
+      "sha": "33b34ac27084bbf7993b93361e6db9807d9c3c19",
+      "size": 457216
+    },
+    {
+      "path": "x86_64/libxlua.so",
+      "sha": "dec3ab0d4aa6f22d38069bbc3036dd3a64fa172b",
+      "size": 440203
+    },
+    {
+      "path": "x86_64/xlua.dll",
+      "sha": "1b2e9a180c38aef6b0ca71e0c157bb1efdf6b74f",
+      "size": 525824
+    }
+  ],
+  "lz4Stub": {
+    "path": "Assembly-CSharp/Network/lz4.cs",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5070a3c49f22fb5fe4dc62aa57991d34d822e892",
+    "size": 1284,
+    "url": "https://api.github.com/repos/balbalbal-tech/jianxia2/git/blobs/5070a3c49f22fb5fe4dc62aa57991d34d822e892"
+  }
+}

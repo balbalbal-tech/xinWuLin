@@ -1,0 +1,43 @@
+# Original LZ4 and65535: paired transport integration plan
+
+## Result and blocker
+
+Do not enable the client alone. Original KConnection always starts both compression streams on construction; no negotiation bit, magic probe, plaintext handshake or switch packet is visible. A connection must use a matched endpoint/transport configuration from its first byte. Current Host and Client intentionally exchange decompressed ordinary frames; changing either side alone breaks the initial control frames.
+
+Implementation is blocked on the exact lz4 streaming dependency. The pinned jian2Code2024-file index contains KConnection calls but no lz4 class implementation. Assembly-CSharp.csproj references Main; that reference alone does not prove which assembly supplies the class. Official keyword searches of jian2Code and jianxia2 returned no results for CompressStream_New/lz4. This is a bounded negative search, not proof that an unindexed binary cannot contain it. No resource-scene fetch was retried.
+
+Needed evidence: implementation or matching library plus wrapper definitions for CompressStream_New/Compress/Flush/Release and DecompressStream_New/Decompress/Release; supported target architecture/API ownership; actual compressed stream header/block/checksum/dictionary/reset/flush semantics and representative known input/output bytes. A popular LZ4 package is not automatically wire-compatible. No dependency is installed or executed.
+
+## Verified layering
+
+Pinned jian2Code28a9d045635b830e32b03ef55364de13c1c4f6d8:
+
+1. Session.ConnectServer creates a fresh KConnection. KConnection59–70 creates persistent independent compressor and decompressor contexts, each associated with65536-byte circular data pipes; the decompressed incoming buffer is also65536 bytes.
+2. Outbound: ordinary U16-total-length/U16-opcode frames enter SendDoubleBuffer. KConnection311 onward incrementally compresses the contiguous pending plaintext, passing available input/output counts by reference; consumed bytes advance only according to those resulting counts. When ordinary bytes are drained, CompressStream_Flush emits the remaining stream bytes. A flush is a transport operation, not an application packet delimiter.
+3. Inbound: socket bytes enter compressed input pipe; KConnection290–305 calls DecompressStream_Decompress with available compressed bytes and writable decompressed capacity, advancing both pipe positions according to returned counts. Only then does ReadPacketFromBuffer parse ordinary frames. Thus ordinary length denotes decompressed total bytes, never compressed wire length. Neither compressed block length fields nor compression ratio limits are exposed in this C# source.
+4. After a complete ordinary frame is decoded, Session160–200 interprets opcode65535 as fragmentation. Outer body begins U32 group ID. Each fragment contributes body[4..] to that group's aggregate. Body length65531 means continuation; shorter body means final, regardless of declared aggregate length. The final aggregate starts U32 total-large-length and U16 inner opcode; declared total must equal assembled bytes, minimum6. Deliver application bytes after6 exactly once. Inner opcode65535 is not recursively reassembled.
+5. Groups can interleave, and ordinary messages may dispatch while another group remains pending. Reset clears pending groups. Source outbound SendDoubleBuffer only writes ordinary headers and rejects sizes beyond65535; no original large-fragment sender was found in these files. A paired new sender must be explicitly labeled reconstruction, not claimed recovered.
+
+For an inferred conforming sender, split the6-byte large header plus application into chunks of65527 bytes and prepend the4-byte group ID to each outer65535 body. If aggregate size is an exact multiple of65527, an additional ID-only final fragment is required because a full outer body is always continuation. This follows the receiver, but allocation/group-ID policy remains NEW.
+
+## Smallest safe paired implementation, once the dependency is proved
+
+- Keep current decompressed endpoint default. Add explicit matched transport configuration on both Host listener and Client connection; do not sniff or negotiate using an invented opcode. Each connection gets new compression/decompression contexts, never shared across sockets or reconnects.
+- Put compression around the existing frame stream: one serialized writer owns the compression context across all packets and flushes; read stream incrementally decompresses before current FrameCodec. Do not compress each packet into an assumed standalone LZ4 frame. Preserve cancellation/close ownership and discard all partial transport state on disconnect.
+- Reuse shared/OriginalFragmentReceiver.cs, already present and source-pinned. Attach one serial receiver per admitted connection after ordinary frame decoding and before application dispatch. Its mandatory group, group-byte, pending-byte and live-buffer limits are explicit NEW resource policy, not source constants. Completed messages must retain existing connection ownership before entering the receive queue; do not invent a map wire epoch. Clear state on transport retirement. An incomplete fragment never becomes an application packet.
+- Add an explicitly bounded outbound fragment encoder only if an actual enabled application message requires it. Do not silently fragment current small packets or change FrameCodec's65531 payload maximum. Assembled messages need a separate application representation/codec admission because current MobileWorldProtocol defaults also cap payload65531; changing transport alone cannot truthfully claim arbitrary large82 support.
+- Client and Host must both recognize the transport option. Compressed connections require both directions compressed even if only one direction uses large application fragments. Fragment framing is logically separate and could be tested in decompressed mode, but current live profiles have no established required large producer, so enabling it would be feature work rather than a bug fix.
+
+## Bounded acceptance before enablement
+
+Use verified native-wrapper vectors for stream header/flush/partial input/output and bidirectional compatibility. Reuse existing PacketFraming tests for decompressed splits/coalescing/EOF. Reuse OriginalFragmentReceiver tests for multi-group interleave, short final, ID-only final, exact length, no recursive65535, limits and reset. Add one paired Host/Client loopback path with a real admitted large payload and reconnect cleanup. Resource caps and unsupported payload decisions remain explicit. No engine/visual QA is needed for this layer.
+
+No production edits, SDK runs, package installation or server switch were performed.
+
+## Follow-up:65535 on the existing decompressed endpoint
+
+Official pinned7a8a7fe reads confirm Client GameConnection99 and Host BusinessServer272 call FrameCodec.ReadAsync directly; neither calls OriginalFragmentReceiver. Shared receiver blob050728f5ac1db65f48e15fa5f51fbb440f0b35fc is present but not connected. Official docs/ORIGINAL_FRAGMENT_RECEIVER.md expressly states the same isolation and its existing test/limit contracts.
+
+A separate paired opt-in can retain plaintext ordinary TCP frames and omit LZ4 entirely. This should be called decompressed original-fragment transport, not original compressed transport. Minimum pieces are the existing receiver on each admitted read pipeline, a bounded new sender, per-connection groups and disposal/reset, controlled OriginalFragmentException mapping, and application dispatch/queue byte limits. Full fragment frames remain ordinary frames; completed application bytes bypass re-encoding through ordinary FrameCodec. Preserve completion order: ordinary messages may pass a pending group; different groups finish independently. Group ID is a plain U32, not an ACK/sequence/dedup token. Source Reset clears fragments on session reset;43/44 is not such a reset. Do not clear group state at map change or fabricate map ownership from the ID. Same-connection completed packets still follow current application admission.
+
+No necessary live large message was identified: the existing47 point cap4096 fits an ordinary frame (~49KB),54 cap256 fragments is ~7KB and is not enabled live, current equipment/attribute/bootstrap projections are bounded and no oversized fixture was reported. This is not a claim that arbitrary original82 payloads always fit. Current ordinary-frame rejection at65532 application bytes remains an explicit boundary; assembling synthetic junk that the business decoder rejects would not prove useful end-to-end completion. Therefore the actual-large-producer requirement is unmet, and this inspection does not integrate or enable65535.

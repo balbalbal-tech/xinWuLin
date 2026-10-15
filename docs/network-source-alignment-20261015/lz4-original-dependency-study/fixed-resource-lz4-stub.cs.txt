@@ -1,0 +1,58 @@
+using System;
+
+public static class lz4
+{
+	public static IntPtr DecompressStream_New()
+	{
+		return new IntPtr(1);
+	}
+
+	public static IntPtr CompressStream_New()
+	{
+		return new IntPtr(2);
+	}
+
+	public static bool DecompressStream_Decompress(IntPtr ctx, byte[] src, int srcOffset, ref int srcLen, byte[] dst, int dstOffset, ref int dstLen)
+	{
+		if (src == null || dst == null || srcLen <= 0)
+		{
+			srcLen = 0;
+			dstLen = 0;
+			return true;
+		}
+		int count = Math.Min(srcLen, Math.Max(dstLen, 0));
+		Buffer.BlockCopy(src, srcOffset, dst, dstOffset, count);
+		srcLen = count;
+		dstLen = count;
+		return true;
+	}
+
+	public static bool CompressStream_Compress(IntPtr ctx, byte[] src, int srcOffset, ref int srcLen, byte[] dst, int dstOffset, ref int dstLen)
+	{
+		if (src == null || dst == null || srcLen <= 0)
+		{
+			srcLen = 0;
+			dstLen = 0;
+			return true;
+		}
+		int count = Math.Min(srcLen, Math.Max(dstLen, 0));
+		Buffer.BlockCopy(src, srcOffset, dst, dstOffset, count);
+		srcLen = count;
+		dstLen = count;
+		return true;
+	}
+
+	public static bool CompressStream_Flush(IntPtr ctx, byte[] dst, int dstOffset, ref int dstLen)
+	{
+		dstLen = 0;
+		return true;
+	}
+
+	public static void DecompressStream_Release(IntPtr ctx)
+	{
+	}
+
+	public static void CompressStream_Release(IntPtr ctx)
+	{
+	}
+}
