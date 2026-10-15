@@ -16,6 +16,7 @@ var before=a.Inspect(ha);var player=a.InspectPlayerBacking(ha);var mission=a.Bin
 var npcIndex=a.ReadPlayer32(ha,player.PlayerAddress+0x178);var npcAddress=a.ReadPlayer64(ha,player.PlayerAddress+0x180);
 var first=a.PrepareTransfer(ha,b);
 Check(first.TargetRootSlot==2,"full P pool still reserves target root2");
+Check(player.NpcPoolIndex==1&&first.TargetRootSlot!=player.NpcPoolIndex,"target root slot is not source NPC pool index");
 Check(a.IsLive(ha)&&b.IsLive(hb),"both leases remain live");
 Check(a.Inspect(ha)==before,"source exact identities and fields unchanged");
 Check(a.ReadPlayer32(ha,player.PlayerAddress+0x178)==npcIndex&&a.ReadPlayer64(ha,player.PlayerAddress+0x180)==npcAddress,"P NPC fields unchanged");

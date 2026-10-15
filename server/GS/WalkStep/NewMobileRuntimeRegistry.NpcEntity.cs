@@ -13,15 +13,17 @@ public sealed partial class NewMobileRuntimeRegistry
         internal readonly Recovered_NpcFreshConstruction Root;
         internal readonly FiniteWalkAuthority Authority;
         internal readonly ulong Address;
+        internal readonly int PoolIndex;
+        internal readonly uint SourceId;
         private readonly NewMobileRuntimeHandle registration;
         private readonly object fifo;
         private bool revoked,disposed;
 
         internal NpcEntity(NewMobileRuntimeHandle registration,
-            Recovered_NpcFreshConstruction root,FiniteWalkAuthority authority,ulong address)
+            Recovered_NpcFreshConstruction root,int poolIndex,FiniteWalkAuthority authority,ulong address)
         {
             this.registration=registration;
-            Root=root;Authority=authority;Address=address;
+            Root=root;Authority=authority;Address=address;PoolIndex=poolIndex;SourceId=root.CurrentIdentityAt08;
             fifo=root.NewMobileQueueIdentity;
             AssertRegistration(registration);
         }
@@ -31,8 +33,8 @@ public sealed partial class NewMobileRuntimeRegistry
         internal void AssertRegistration(NewMobileRuntimeHandle candidate)
         {
             if(revoked||disposed||!ReferenceEquals(candidate,registration)||
-                Root.CurrentIdentityAt08!=registration.SourceId||
-                Root.CurrentIndexAt0c!=registration.Slot||Address==0||
+                Root.CurrentIdentityAt08!=SourceId||registration.SourceId!=SourceId||
+                PoolIndex<=0||Root.CurrentIndexAt0c!=PoolIndex||Address==0||
                 !ReferenceEquals(Root.NewMobileQueueIdentity,fifo)||
                 !Authority.NewOwnsMobileFifo(Root,fifo))
                 throw new InvalidOperationException("Exact live NPC entity registration required.");

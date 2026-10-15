@@ -138,7 +138,7 @@ public sealed partial class NewMobileRuntimeRegistry
         lock(gate)
         {
             var e=ResolvePlayerBacking(handle);var p=e.Player;
-            return new(p,p.Address,e.Root,e.Topology,p.Index,e.Root.CurrentIndexAt0c,handle.SlotGeneration,
+            return new(p,p.Address,e.Root,e.Topology,p.Index,e.NpcPoolIndex,handle.SlotGeneration,
                 NewPlayerRepresentedExtent,p.KnownCount(),p.ConnectionRegistration is not null);
         }
     }

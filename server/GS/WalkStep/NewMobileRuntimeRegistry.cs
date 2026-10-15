@@ -36,15 +36,16 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
         internal WalkWorldSnapshot Seed(string identity)=>new(identity,0,100,0,1,OriginX,OriginY,
             Terrain,Triggers,Occupancy,Other,Other,NewMobileRuntimeProfile.WorldPolicy+": explicitly configured empty trigger plane, unknown terrain, no movement");
     }
-    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,PlayerReservation? reservation,Region region,FiniteWalkAuthority authority,ulong token)
+    private sealed class Entry(NewMobileRuntimeHandle handle,Recovered_NpcFreshConstruction root,Player player,int playerPoolIndex,int npcPoolIndex,PlayerReservation? reservation,Region region,FiniteWalkAuthority authority,ulong token)
     {
         internal readonly NewMobileRuntimeHandle Handle=handle;
-        internal readonly NpcEntity Entity=new(handle,root,authority,token);
+        internal readonly NpcEntity Entity=new(handle,root,npcPoolIndex,authority,token);
         internal Recovered_NpcFreshConstruction Root=>Entity.Root;
         internal readonly Player Player=player;
         internal readonly int PlayerPoolIndex=playerPoolIndex;
         internal readonly PlayerReservation? Reservation=reservation;
         internal int RootSlot=>Handle.Slot;
+        internal int NpcPoolIndex=>Entity.PoolIndex;
         internal readonly Region Region=region;
         internal FiniteWalkAuthority Authority=>Entity.Authority;
         internal ulong Topology=>Entity.Address;
@@ -116,14 +117,17 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
             FiniteWalkAuthority? authority=null;
             try
             {
-                root.Recovered_StoreIdentityAt4d4878(handle.SourceId);root.Recovered_SetupIndexAt5ae3ee(slot);
+                // Current bounded default allocates the same number. NPC identity/index
+                // belongs to the entity; it is not a target registry root-slot conversion.
+                int npcPoolIndex=slot;
+                root.Recovered_StoreIdentityAt4d4878(handle.SourceId);root.Recovered_SetupIndexAt5ae3ee(npcPoolIndex);
                 root.NewInitializeUnpublishedMobile(new(player.Index,input.Hp,input.MaxHp,cx,cy,fx-(originX+cx*32)*1024,fy-(originY+cy*32)*1024,input.Direction,resources?.Mp??100,resources?.MaxMp??100,resources?.Third??100,resources?.MaxThird??100,
                     resources?.Counter18D4,resources?.Word18B4??0,resources?.Idle18C4??0,resources?.Counter18B0??0,resources?.Counter18CC??0));
                 var region=new Region(root,originX,originY,cx,cy);
                 // Every known root value below is actual typed-writer/constructor readback.
                 var initial=ReadInitial(root,player,region);
                 rootSlots[slot]=root;players[playerSlot]=player; // reserve actual slots before binding; not publicly live
-                if(!ReferenceEquals(rootSlots[root.CurrentIndexAt0c],root) || !ReferenceEquals(players[initial.OwnerIndex.Value],player))
+                if(!ReferenceEquals(rootSlots[slot],root) || root.CurrentIndexAt0c!=npcPoolIndex || !ReferenceEquals(players[initial.OwnerIndex.Value],player))
                     throw new InvalidOperationException("Reserved pools do not resolve the exact root/player.");
                 var seed=new WalkRootSeed {Identity=handle.Identity,Basis=IsMetric?MetricDefinition:NewMobileRuntimeProfile.Definition,
                     RootPoolIndex0C=K(root.CurrentIndexAt0c),PoolCount=K(rootSlots.Length),PoolSlotRootIdentity=K(handle.Identity),
@@ -133,8 +137,8 @@ public sealed partial class NewMobileRuntimeRegistry : IDisposable
                 authority=FiniteWalkAuthority.BindHeldRoot(root,initial,new WalkWorldSeed(region.Seed(handle.Identity+"/region")),seed);
                 if(IsMetric)authority.BindMetric(navigation!,new(uint.Parse(input.CharacterId,System.Globalization.CultureInfo.InvariantCulture),checked((ulong)input.CharacterGeneration),checked((ulong)input.SelectionEpoch)),point!.Value,facing!.Value,speedEpoch,Mode==NewMobileAdmissionMode.MetricRepeatedV1);
                 ulong topology=checked((ulong)serial*0x10000UL); // NEW logical address-space token, never native address
-                if(IsMetric)player.NewBindNpc(root.CurrentIndexAt0c,topology);
-                var entry=new Entry(handle,root,player,playerSlot,reservation,region,authority,topology);
+                if(IsMetric)player.NewBindNpc(npcPoolIndex,topology);
+                var entry=new Entry(handle,root,player,playerSlot,npcPoolIndex,reservation,region,authority,topology);
                 roots[slot]=entry;players[playerSlot]=player;slotGenerations[slot]=nextGeneration;
                 return handle;
             }
