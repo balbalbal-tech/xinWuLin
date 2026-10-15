@@ -1,8 +1,16 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature)
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
 $Port = 9001
+$Profile = 'new-mobile-repeated-v1'
+$SaveFolder = 'runtime/saves-mobile-repeated-v1'
+$ClientLauncher = 'Start-MobileRepeated-Client.bat'
+if ($OrdinaryCreature) {
+    $Profile = 'new-mobile-ordinary-creature-repeated-v1'
+    $SaveFolder = 'runtime/saves-mobile-ordinary-creature-repeated-v1'
+    $ClientLauncher = 'Start-MobileOrdinaryRepeated-Client.bat'
+}
 $Python = 'python'
 $ConfigPath = Join-Path $Root 'runtime/business-launcher.local.json'
 $Config = @{}
@@ -21,14 +29,13 @@ function Get-RepeatedFile([string]$Key, [string]$Label, [string[]]$Candidates) {
     throw "$Label not found. Set $Key in the existing $ConfigPath or use the documented default location. No new software is installed."
 }
 function Start-RepeatedServer {
-    $SaveDirectory = [IO.Path]::GetFullPath((Join-Path $Root 'runtime/saves-mobile-repeated-v1'))
+    $SaveDirectory = [IO.Path]::GetFullPath((Join-Path $Root $SaveFolder))
     $NativeLibrary = Resolve-RepeatedFile 'runtime/native-win64-business-01/business_lua.dll' 'Windows native library'
     $Maps = Get-RepeatedFile 'Maps' 'maps_s.pak' @(
         (Join-Path $Root 'maps_s.pak'),
         (Join-Path $Root 'runtime/maps_s.pak'),
         (Join-Path $Root 'runtime/native-win64-business-01/maps_s.pak')
     )
-    $Profile = 'new-mobile-repeated-v1'
     $SourceSha256 = '84969d34e014c9861f85dbff4eaa14ee265b8b9fe1d620b6fe4d6cb6a758b40e'
     # This marker identifies a separately created profile. It is not a migration or
     # permission to relabel an ordinary save; the Host independently validates it.
@@ -92,8 +99,13 @@ function Start-RepeatedServer {
         Write-Host 'EXPERIMENTAL repeated movement: GS100 / mobile25 type1 / Godot asset10025.'
         Write-Host 'Repeated clear-segment movement only; no automatic server correction or combat.'
         Write-Host 'Hero CharPrototype is NEW diagnostic metadata and is unused by Godot; no verified Unity row is claimed.'
+        if ($OrdinaryCreature) {
+            Write-Host 'Canonical ordinary NPC + repeated Hero movement. NPC state lasts only for this server process.'
+            Write-Host 'No combat, NPC HP bar or automatic NPC stats refresh is enabled.'
+        }
+        Write-Host "Profile: $Profile"
         Write-Host "Separate save: $SaveDirectory"
-        Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then double-click Start-MobileRepeated-Client.bat. Ctrl+C stops the server."
+        Write-Host "Wait for business-ui listening 127.0.0.1:$Port, then double-click $ClientLauncher. Ctrl+C stops the server."
         & dotnet @HostArguments
         if ($LASTEXITCODE -ne 0) { throw "BusinessHost exited with code $LASTEXITCODE" }
     } finally {
@@ -117,6 +129,7 @@ function Start-RepeatedClient {
         if ($LASTEXITCODE -ne 0) { throw 'Godot import failed.' }
         $ClientArguments = @('--path', (Join-Path $Root 'client'), 'res://Business/Business.tscn', '--', '--business-port', "$Port")
         $ClientArguments += @('--business-world-profile', 'mobile-decompressed-bootstrap-v1', '--mobile-repeated-v1')
+        if ($OrdinaryCreature) { $ClientArguments += '--mobile-ordinary-creature-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { Pop-Location }
@@ -139,6 +152,7 @@ try {
             }
         }
     }
+    Write-Host "Profile: $Profile"
     Write-Host "EXPERIMENTAL repeated movement | $Target | repository: $Root | port: $Port" -ForegroundColor Yellow
     if ($Target -eq 'Server') { Start-RepeatedServer } else {
         $directoryName = 'Godot_v4.6.3-stable_mono_win64'
@@ -154,6 +168,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host 'See docs/windows-mobile-repeated-20261014/README.md. Do not edit save markers to bypass errors.'
+    if ($OrdinaryCreature) { Write-Host 'See docs/windows-ordinary-repeated/README.md.' }
+    else { Write-Host 'See docs/windows-mobile-repeated-20261014/README.md.' }
+    Write-Host 'Do not edit save markers to bypass errors.'
     exit 1
 }
