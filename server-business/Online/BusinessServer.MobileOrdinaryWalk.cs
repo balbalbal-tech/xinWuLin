@@ -4,6 +4,22 @@ namespace Jianxia2.BusinessHost;
 
 public sealed partial class BusinessServer
 {
+    private void PublishMobileOrdinaryPathSample(Peer peer,MobileSelection scope,New_CanonicalCreatureState.Snapshot current)
+    {
+        // Called only by the already-qualified 6ce986 -> 64a1ae sample, before
+        // NPC update. PC25 has position/direction, no mobile path cursor: the
+        // index below is the same actual metric snapshot's explicit NEW bridge.
+        if(!MobileNpcWalkDemoEnabled||!current.Move.IsMoving)return;
+        if(!Monitor.IsEntered(_gate)||!ReferenceEquals(peer.MobileWorld,scope)||!scope.CreatureKnown||
+            !scope.OrdinaryCreatureMotion||!current.Live||current.Instance!=scope.Instance||
+            !ReferenceEquals(current.RegionOwner,_mobileOrdinaryRegionOwner)||
+            !ReferenceEquals(current.CreationIdentity,_mobileOrdinaryCreature?.CreationIdentity))
+            throw new InvalidOperationException("ordinary_path_sample_identity");
+        if(scope.PlayerConnection is not{} lease||!TryValidateMobilePlayerSender(lease,out var recipient)||!ReferenceEquals(recipient,peer))return;
+        var writer=new PacketWriter();writer.Guid(current.Guid);writer.Vec3(current.Position);
+        writer.Vec3(current.Direction);writer.U32(current.Move.MovePathIndex);
+        SendMobile(peer,new Packet(216,writer.ToArray()));
+    }
     private void PublishMobileOrdinaryWalk(New_CanonicalCreatureState.WalkNotice notice)
     {
         if(!Monitor.IsEntered(_gate))throw new InvalidOperationException("ordinary_walk_host_gate");
