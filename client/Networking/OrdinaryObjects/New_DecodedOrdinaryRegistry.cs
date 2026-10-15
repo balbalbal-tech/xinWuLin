@@ -24,6 +24,15 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
     public New_OrdinaryObject Receive82(Packet packet) { CheckActive(); return receiver.Receive82(packet); }
     public void Receive83(Packet packet) { CheckActive(); receiver.Receive83(packet); }
     public New_OrdinaryObject? FindController(ObjGuid guid) { CheckActive(); return entries.GetValueOrDefault(guid); }
+    public bool ReceiveMoveChange(Packet packet)
+    {
+        CheckActive();
+        var update = MobileWorldCodec.DecodeUnitMoveChange(packet);
+        if (!allowPath || update.Guid == hero || update.Guid.TypeId != (remotePlayer ? 11 : 10))
+            throw new InvalidDataException("ordinary_move_change_scope");
+        if (!entries.TryGetValue(update.Guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyMoveChange(update); return true;
+    }
     // Bounded NEW health overlay; unknown GUID never creates a controller.
     internal bool ApplyPath(OrdinaryPathPacket packet, bool start)
     {
@@ -193,6 +202,12 @@ public sealed class New_OrdinaryObject
         }
         else {if(path is null)throw new InvalidDataException("ordinary_sync_without_path");path.Sync(packet.Position,packet.Count,snapshot.Body.Locatable.Position,speed);StopTarget=null;StopCorrectionActive=false;}
     }
+    internal void ApplyMoveChange(UnitMoveChange update)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        path ??= OrdinaryPathState.Empty(remotePlayer);
+        path.Change(update);
+    }
     private void RememberPathHeading(Vector3f direction)
     {if(direction.X!=0||direction.Z!=0)PathHeadingDegrees=MathF.Atan2(direction.X,direction.Z)*(180f/MathF.PI);}
     internal void AdvancePath(float seconds)
@@ -350,14 +365,20 @@ internal sealed record OrdinaryPathPacket(ObjGuid Guid, Vector3f Position, Vecto
 internal sealed class OrdinaryPathState
 {
     private readonly System.Numerics.Vector3[] points;
-    private readonly System.Numerics.Vector3 face,target;
+    private System.Numerics.Vector3 face;
+    private readonly System.Numerics.Vector3 target;
     private readonly uint start;
-    private readonly float keep;
+    private float keep;
     private uint count;
     private float adjustTime,scale;
     private bool adjusting,turning;
     private readonly bool instantTurn; // NEW fixed remote-player profile policy; not inferred from prototype.
     private System.Numerics.Vector3 turnTarget;
+    internal void Change(UnitMoveChange update)
+    {
+        if (update.Kind == 0) keep = update.KeepDistance;
+        else face = V(update.FacePosition);
+    }
     internal bool HasSmoothSync => adjusting;
     internal void CopySmoothSyncFrom(OrdinaryPathState previous)
     { adjusting=previous.adjusting;adjustTime=previous.adjustTime;scale=previous.scale; }

@@ -184,7 +184,7 @@ public sealed class MobileBootstrapClient : IDisposable
                 // Known mobile events may already be queued when the local scope
                 // retires. Ignore only that finite set; a legacy/unknown opcode
                 // remains a profile violation even while leave is in flight.
-                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 219 or 220 or 221)) continue;
+                if (Phase == MobileBootstrapPhase.Leaving && (packet.Opcode is 42 or 43 or 44 or 82 or 83 || MovementEnabled && packet.Opcode is 49 or 56 || (EnableOwnerHpAdmission || EnableOrdinaryCreature) && packet.Opcode == 85 || EnableOrdinaryCreature && packet.Opcode is 64 or 84 or 171 or 172 or 215 or 216 or 217 || EnableTwoPlayer && packet.Opcode is 47 or 48 || EnableEquipmentPreview && packet.Opcode is 99 or 101 or 102 or 106 or 417 || (EnableNpcWalk || EnableTwoPlayer) && packet.Opcode is 218 or 219 or 220 or 221)) continue;
                 HandleWorld(new(packet.Opcode, packet.Payload));
             }
             catch (Exception e) when (e is ProtocolException or System.Text.Json.JsonException or InvalidDataException or InvalidOperationException)
@@ -398,6 +398,13 @@ public sealed class MobileBootstrapClient : IDisposable
                     else OnePath = new(HeroGuid, obj.Body.Locatable.Position, obj.Body.Locatable.Direction);
                 }
                 CreateCount++; return;
+            case 218 when EnableNpcWalk || EnableTwoPlayer:
+                if (!WorldOwnerCurrent || Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
+                    throw new InvalidDataException("mobile_move_change_scope");
+                var changeGuid = new PacketReader(packet.Payload).Guid();
+                var changeScope = changeGuid.TypeId == 11 && EnableTwoPlayer ? RemotePlayerScope : changeGuid.TypeId == 10 && EnableNpcWalk ? OrdinaryScope : null;
+                if (changeScope is null || !changeScope.Registry.Active) throw new InvalidDataException("mobile_move_change_scope");
+                changeScope.Registry.ReceiveMoveChange(packet); return;
             case 219 or 220 or 221 when EnableNpcWalk || EnableTwoPlayer:
                 if(!WorldOwnerCurrent||Phase is not (MobileBootstrapPhase.InMap or MobileBootstrapPhase.AwaitingLoad or MobileBootstrapPhase.Loading or MobileBootstrapPhase.AwaitingEnter))
                     throw new InvalidDataException("mobile_unit_turn_scope");
