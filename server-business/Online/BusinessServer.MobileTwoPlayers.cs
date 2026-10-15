@@ -1,4 +1,5 @@
 using Jianxia2.MobileWorldProtocol;
+using Jianxia2.MobileAttributeProtocol;
 using Jianxia2.Server.GS.MobileRegionSampling;
 using Jianxia2.Server.GS.WalkStep;
 
@@ -27,12 +28,14 @@ public sealed partial class BusinessServer
         return !_disposed&&!_stop.IsCancellationRequested&&!peer.Stop.IsCancellationRequested&&MobileAuthority(peer)&&scope is {Ready:true,RemotePlayers:true,Runtime:not null,PlayerConnection:{} lease}&&
             TryValidateMobilePlayerSender(lease,out var actual)&&ReferenceEquals(actual,peer);
     }
-    private PlayerCreateBody BuildRemotePlayer(MobileSelection source)
+    private PlayerCreateBody BuildRemotePlayer(MobileSelection source,byte? sampledPercent=null)
     {
         var stored=_store.State.AdventurePlayers[source.Character];
         if(stored.AppearanceId!=1011||stored.Gender!="male")throw new InvalidOperationException("remote_player_appearance_not_supported");
         var snapshot=source.Registry.CaptureMetric(source.Runtime!);
-        var hero=BuildMobileHero(source); // Real selected character name/config/resources, no foreign Hero state.
+        var hero=BuildMobileHero(source); // Own Hero remains absolute; this separate remote body exposes only a ratio.
+        byte percent=sampledPercent??Recovered_SourceHpPercent.Encode(snapshot.Resources.Hp,snapshot.Resources.MaxHp);
+        hero.Values64[3]=percent;hero.Values64[4]=100; // Explicit NEW PC25 -> mobile ratio encoding, never absolute HP.
         hero.Locatable.Position=MetricWire(snapshot.State.Position);hero.Locatable.Direction=MetricWire(snapshot.State.Facing);
         hero.Player.HasPlayerNavPath=snapshot.State.Moving;
         if(snapshot.State.Moving)hero.Player.PlayerNavPath=RemotePlayerPath(snapshot);
@@ -45,13 +48,13 @@ public sealed partial class BusinessServer
         if(!snapshot.State.Moving||points.Count==0)throw new InvalidOperationException("remote_player_path_missing");
         return new(){TargetPosition=points[^1],KeepDistance=0,MovePathIndex=checked((uint)snapshot.State.WaypointIndex),Points=points};
     }
-    private void SendRemotePlayerCreate(Peer recipient,MobileSelection target,MobileSelection source)
+    private void SendRemotePlayerCreate(Peer recipient,MobileSelection target,MobileSelection source,byte? sampledPercent=null)
     {
         if(ReferenceEquals(target,source)||target.Instance!=source.Instance||!source.Ready)return;
         if(target.KnownPlayers.TryGetValue(source.Character,out var known))
         {if(!ReferenceEquals(known,source))throw new InvalidOperationException("remote_player_creation_requires_prior83");return;}
         if(target.KnownPlayers.Count!=0)throw new InvalidOperationException("remote_player_capacity");
-        SendMobile(recipient,MobileWorldCodec.EncodeCreateObject(new(source.Hero,BuildRemotePlayer(source)),target.Hero));
+        SendMobile(recipient,MobileWorldCodec.EncodeCreateObject(new(source.Hero,BuildRemotePlayer(source,sampledPercent)),target.Hero));
         target.KnownPlayers.Add(source.Character,source);
     }
     private void PublishReadyRemotePlayers(Peer entering,MobileSelection scope)
@@ -95,8 +98,12 @@ public sealed partial class BusinessServer
         var peer=_peers.Values.SingleOrDefault(p=>p.MobileWorld?.ReceiverIndex==sample.RecipientPlayerIndex&&ReferenceEquals(p.MobileWorld.Sampler,sampler));
         if(peer is null||ReferenceEquals(peer,sourcePeer)||!ReadyRemoteRecipient(peer,out var target)||target.Instance!=source.Instance||target.PlayerConnection!.Link!=sample.RecipientLink)return true;
         if(!target.KnownPlayers.TryGetValue(source.Character,out var known))
-        {SendRemotePlayerCreate(peer,target,source);return true;}
+        {SendRemotePlayerCreate(peer,target,source,sample.Sample.HpRatio8);return true;}
         if(!ReferenceEquals(known,source))throw new InvalidOperationException("remote_player_sample_stale_creation");
+        // Preserve the qualified pre-update sample byte. Do not reread HP here.
+        // Splitting PC25 into mobile85 then optional48 is an explicit NEW payload bridge.
+        SendMobile(peer,AttributeCodec.Encode(AttributeCodec.CreateMasked(85,source.Hero,ObjectPropertyType.Player,
+            [new(3,sample.Sample.HpRatio8),new(4,100)])));
         var snapshot=source.Registry.CaptureMetric(source.Runtime!);
         if(!snapshot.State.Moving)return true; // Original48 requires a valid active Player path.
         var writer=new PacketWriter();writer.Guid(source.Hero);writer.U32(0); // Source client consumes/discards this U32; no invented ACK meaning.
