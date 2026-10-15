@@ -1,0 +1,29 @@
+{
+  "driver": 54026,
+  "natural_exit": 0,
+  "build": {
+    "configuration": "Debug",
+    "warnings": 0,
+    "errors": 0
+  },
+  "actual_root_player_fifo_checks": 259,
+  "original_elf_executed": false,
+  "host_smoke": "not rerun for this leaf; exact suffix frozen baseline validated separately by suffix worker",
+  "production_inputs": [
+    {
+      "path": "server/GS/WalkStep/FiniteMetricQueuedAdmission.cs",
+      "sha256": "f3b722d3442d920ba5c2b6025fcf1d85eef0a16ce267b50d26b4991bce3f757f",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/NewMobileMetricHeartbeat.cs",
+      "sha256": "bac5a5e8b8a4f0e1657f6e10b7e6077447093774ffe4af760ff6e0a31d0cbf03",
+      "verified_source_identical": true
+    },
+    {
+      "path": "server/GS/WalkStep/Recovered_QueuedWalkGuard.cs",
+      "sha256": "923cc4389c139b88e1b33d54ec8aeb0b2f7aad33b109c5babb4e5f35127c76b5",
+      "verified_source_identical": true
+    }
+  ]
+}

@@ -50,6 +50,7 @@ public sealed partial class FiniteWalkAuthority
    RequireMirror(point,navigation.Map);var initial=MetricState.Initial(lifetime,point,facing,navigation);
    var binding=new MetricSpatialBinding(this,navigation,speedEpoch,heldRoot,point);
    metricRepeated=repeated;metric=initial;metricSpatial=binding;
+   BindMetricQueuedZeroSkillDomain();
    // Explicitly unknown live native spatial bytes. Historical construction seed is not authority.
    state.Data=state.Data with {Location=default,Context=default};
   }

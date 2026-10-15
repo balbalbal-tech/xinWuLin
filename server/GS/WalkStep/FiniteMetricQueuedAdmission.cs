@@ -54,11 +54,19 @@ public sealed partial class FiniteWalkAuthority
         // kind1 reaches default5ad3e7 without a skill read. Only after that
         // actual validation path may the caller's Player40000 gate be evaluated.
         if(stop)return PlayerGate(0x40000,"source_5acb23_player40000");
-        if(!Read(0x15c,4,out var type))return "metric_queued_prefix_unknown_15c";
-        if(type==3)return "source_5ad2da_type3_walk";
-        // Normal kind2 next requires mandatory SkillManager5d7250 at5ad2fc.
-        // Not executed: continue the existing NEW metric path at this boundary.
-        // In particular do not move the caller's Player40000 gate ahead of it.
-        return null;
+        var walkRefusal=new Recovered_QueuedWalkGuard(new ActualQueuedWalkGuardMemory(this),
+            metricQueuedZeroSkillDomain,heldRoot!,this).Run();
+        return walkRefusal??PlayerGate(0x40000,"source_5acb23_player40000");
+    }
+    private NewFiniteZeroSkillDomain? metricQueuedZeroSkillDomain;
+    private void BindMetricQueuedZeroSkillDomain()
+    {
+        if(heldRoot is null)throw new InvalidOperationException("Actual held root required for the finite zero-skill domain.");
+        metricQueuedZeroSkillDomain=new(heldRoot,this);
+    }
+    private sealed class ActualQueuedWalkGuardMemory(FiniteWalkAuthority authority):IExternal_QueuedWalkGuardMemory
+    {
+        public bool TryRead(int offset,int width,out ulong value)
+            =>authority.heldRoot!.NewTryReadScalar(authority.owner,offset,width,out value);
     }
 }
