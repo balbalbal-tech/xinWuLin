@@ -190,3 +190,5 @@ API int module_loader_enable_initialization_without_player(loader*r,construction
 #include "module_loader_equip_query.inc"
 
 #include "module_loader_player_task.inc"
+
+#include "module_loader_realm_type.inc"

@@ -1,0 +1,26 @@
+{
+  "nativeBaseSha256": "2c269afbeea4d6e3400dbfb59fe73873509b459b8b10ef2a35165046a7e204c1",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "registrationFileOffset": "0x189ae90",
+  "functionStart": "0xe4e575",
+  "functionEndExclusive": "0xe4e5bb",
+  "functionSha256": "80b83cb6a220c39e22383a4b035163527bc897122d700c759b0d1585940fa938",
+  "production": [
+    {
+      "path": "server-business/ModernLua/New_FixedLuaModuleLoader.RealmType.cs",
+      "bytes": 2815,
+      "sha256": "6680440cd6e6857cbbd8fa9bdb1b9ec3f83feffa9d6023b9acbf65020803653d"
+    },
+    {
+      "path": "server-business/ModernLua/native/module_loader_lua.c",
+      "bytes": 19540,
+      "sha256": "c722488be0f88d3f4c0afc3acc66758d0a7a82febced2321278def726c93d7aa"
+    },
+    {
+      "path": "server-business/ModernLua/native/module_loader_realm_type.inc",
+      "bytes": 1825,
+      "sha256": "4a38f836b64b626af86e4a95754b0a44c1098bbe3ea5a0266c9acdd94ebbdb2b"
+    }
+  ],
+  "verification": "60470 natural exit0; native -Wall -Wextra -Werror; Debug0/0; 8 bridge checks plus 2 old-native-process checks; production input bytes identical"
+}
