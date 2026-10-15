@@ -56,7 +56,8 @@ public sealed partial class NewMobileRuntimeRegistry
             }
         }
     }
-    public TypedRegionMembership CreateTypedRegionMembership(New_MobileWorldRegionOwner world)
+    public TypedRegionMembership CreateTypedRegionMembership(New_MobileWorldRegionOwner world,
+        NewRegionObserverDomain observerDomain=NewRegionObserverDomain.Unbound)
     {
         ArgumentNullException.ThrowIfNull(world);
         lock(gate)
@@ -64,7 +65,7 @@ public sealed partial class NewMobileRuntimeRegistry
             ObjectDisposedException.ThrowIf(disposed,this);
             if(!IsMetric||!ReferenceEquals(navigation,world.Navigation)||!ReferenceEquals(navigation!.Map,world.Map))
                 throw new InvalidOperationException("exact_registry_world_navigation_required");
-            return new(this,world);
+            return new(this,world,observerDomain);
         }
     }
     // NEW exact-entity sidecar lists. No native +F0/+5F48 representation,
@@ -76,10 +77,17 @@ public sealed partial class NewMobileRuntimeRegistry
         private readonly Recovered_DualSentinelList[,] chains;
         private readonly Dictionary<int,TypedRegionLease> npcs=new(),players=new();
         private readonly Dictionary<object,TypedRegionLease> playerNodes=new(),playerObjects=new();
+        private readonly NewFiniteObserverEmptyDomain? observers;
+        public NewRegionObserverDomain ObserverDomain {get;}
         private bool retired;
-        internal TypedRegionMembership(NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world)
+        internal TypedRegionMembership(NewMobileRuntimeRegistry registry,New_MobileWorldRegionOwner world,NewRegionObserverDomain observerDomain)
         {
             this.registry=registry;World=world;
+            if(observerDomain is not (NewRegionObserverDomain.Unbound or NewRegionObserverDomain.DisabledForFiniteAvatarDeployment))
+                throw new NotSupportedException("observer_producer_domain_not_supported");
+            ObserverDomain=observerDomain;
+            if(observerDomain==NewRegionObserverDomain.DisabledForFiniteAvatarDeployment)
+                observers=new(this,world.Regions.Count);
             chains=new Recovered_DualSentinelList[world.Regions.Count,3];
             for(int i=0;i<chains.GetLength(0);i++)for(int j=0;j<3;j++)chains[i,j]=Recovered_DualSentinelList.Recovered_ConstructAt4b9cfa(2);
             world.NewBindReceiverFields(this);
@@ -226,7 +234,9 @@ public sealed partial class NewMobileRuntimeRegistry
             lock(registry.gate)
             {
                 int index=Region(region);
-                if(chain!=RegionReceiverChain.OrdinaryAtC8)throw new NotSupportedException("auxiliary_region_membership_not_bound");
+                if(chain==RegionReceiverChain.AuxiliaryAtF8)
+                    return (observers??throw new NotSupportedException("auxiliary_region_membership_not_bound")).First(this,index);
+                if(chain!=RegionReceiverChain.OrdinaryAtC8)throw new ArgumentOutOfRangeException(nameof(chain));
                 foreach(var lease in npcs.Values.Where(x=>x.RegionIndex==index))Exact(lease,true);
                 var node=chains[index,2].Recovered_FirstAt4f23a8();
                 if(node is not null)Exact(playerNodes[node],true);return node;

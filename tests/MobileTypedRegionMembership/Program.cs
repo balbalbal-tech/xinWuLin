@@ -23,7 +23,17 @@ var east=set.FindBySourceMapId(100)!;var west=set.FindBySourceMapId(105)!;
 
 using var pool=new NewMobileRuntimeRegistry.SharedPlayerPool(2);
 using var a=pool.CreateRegistry(eastNav,2);using var b=pool.CreateRegistry(westNav,2);
-using var eastMembers=a.CreateTypedRegionMembership(east);using var westMembers=b.CreateTypedRegionMembership(west);
+Reject(()=>a.CreateTypedRegionMembership(east,NewRegionObserverDomain.ObserverProducerEnabled));
+Reject(()=>a.CreateTypedRegionMembership(east,(NewRegionObserverDomain)77));
+using(var unbound=a.CreateTypedRegionMembership(east))
+    Reject(()=>unbound.First(east.Regions[0],RegionReceiverChain.AuxiliaryAtF8));
+using var eastMembers=a.CreateTypedRegionMembership(east,NewRegionObserverDomain.DisabledForFiniteAvatarDeployment);
+using var westMembers=b.CreateTypedRegionMembership(west,NewRegionObserverDomain.DisabledForFiniteAvatarDeployment);
+Check(eastMembers.ObserverDomain==NewRegionObserverDomain.DisabledForFiniteAvatarDeployment);
+foreach(var r in east.Regions)Check(eastMembers.First(r,RegionReceiverChain.AuxiliaryAtF8)==null);
+foreach(var r in west.Regions)Check(westMembers.First(r,RegionReceiverChain.AuxiliaryAtF8)==null);
+Reject(()=>westMembers.First(east.Regions[0],RegionReceiverChain.AuxiliaryAtF8));
+Reject(()=>eastMembers.First(east.Regions[0],(RegionReceiverChain)77));
 Check(ReferenceEquals(east.ReceiverFields,eastMembers)&&ReferenceEquals(west.ReceiverFields,westMembers));
 Reject(()=>a.CreateTypedRegionMembership(east));Reject(()=>a.CreateTypedRegionMembership(west));
 (NewMobileRuntimeHandle,object) Prepare(NewMobileRuntimeRegistry registry,MetricNavigation nav,uint id)
@@ -41,7 +51,10 @@ var n1=eastMembers.First(region,RegionReceiverChain.OrdinaryAtC8)!;var n2=eastMe
 Check(ReferenceEquals(n1,i1.PlayerNodeLifetime)&&ReferenceEquals(n2,i2.PlayerNodeLifetime)&&eastMembers.Next(n2)==null);
 var player=eastMembers.ResolvePlayer(eastMembers.ReadIndexAt18(n1));
 Check(ReferenceEquals(eastMembers.ResolvePlayerNpcAt178(player),i1.RootLifetime)&&eastMembers.ReadPlayerLinkAt2FC(player)==1&&!eastMembers.PlayerHasFlag4(player));
-Reject(()=>eastMembers.Attach(h1));Reject(()=>eastMembers.First(region,RegionReceiverChain.AuxiliaryAtF8));Reject(()=>eastMembers.ResolveAuxiliary(1));Reject(()=>westMembers.First(region,RegionReceiverChain.OrdinaryAtC8));
+Reject(()=>eastMembers.Attach(h1));Check(eastMembers.First(region,RegionReceiverChain.AuxiliaryAtF8)==null);Reject(()=>eastMembers.ResolveAuxiliary(1));Reject(()=>westMembers.First(region,RegionReceiverChain.OrdinaryAtC8));
+var dispatch=new CaptureDispatch();var budget=new RegionReceiverBudget(100);
+Recovered_RegionReceiverOrder.VisitRegion(region,i1.RootLifetime,budget,eastMembers,dispatch);
+Check(dispatch.Ordinary==2&&dispatch.Auxiliary==0&&budget.Remaining==98);
 Check(!a.Capture(h1).Root.Location.IsKnown&&!a.Capture(h1).Root.Context.IsKnown);
 var arrival=new MetricPoint(MobileWalkPortal.ForMap(25).TargetX,MobileWalkPortal.ForMap(25).TargetZ);
 NewMobileAdmissionInput Input(NewMobileRuntimeHandle h,MetricNavigation nav,MetricPoint p)
@@ -120,3 +133,10 @@ Check(eastMembers.CaptureNpcChain(region).Count==0);
 eastMembers.Dispose();Reject(()=>{_=east.ReceiverFields;});
 Console.WriteLine($"PASS {checks} actual typed-region sidecar, ticket, current-reader and two-map transfer checks; no Host/AOI/native field binding.");
 sealed class Clock:IFrameClock{public long ElapsedMilliseconds{get;set;}public long WallClockSeconds=>0;}
+
+sealed class CaptureDispatch:IRegionReceiverDispatch
+{
+ public int Ordinary,Auxiliary;
+ public void ModifyAndSendOrdinary(object player,object? npc,object source){Ordinary++;}
+ public void SendAuxiliary(object auxiliary){Auxiliary++;throw new Exception("unexpected observer");}
+}
