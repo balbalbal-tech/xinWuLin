@@ -39,6 +39,7 @@ public sealed class MobileRepeatedPathState
     private readonly Queue<MobilePathWriterAction> _outbox = new();
     private const int MaximumPendingActions = 256; // NEW local backpressure, not GS capacity5.
     private readonly ObjGuid _hero;
+    private readonly MobileMovementProofCollector? _proof;
     private NavigationMesh? _navigation;
     private MobileSpeedSettings? _settings;
     private MobilePathOperation? _active;
@@ -46,11 +47,12 @@ public sealed class MobileRepeatedPathState
     private double _x, _z;
     private bool _ready, _retired, _hasStarted;
 
-    public MobileRepeatedPathState(ObjGuid hero, Vector3f position, Vector3f direction)
+    public MobileRepeatedPathState(ObjGuid hero, Vector3f position, Vector3f direction, bool enableMoveProofCollection = false)
     {
         if (hero.TypeId != 11 || !Domain(position) || !Direction(direction))
             throw new InvalidDataException("repeated_motion_initial");
         _hero = hero; _x = position.X; _z = position.Z; _direction = direction;
+        if (enableMoveProofCollection) _proof = new(); // NEW opt-in; no live facade enables it.
     }
     public ObjGuid HeroGuid { get { AssertThread(); return _hero; } }
     public MobilePathOperation? ActiveOperation { get { AssertThread(); return _active; } }
@@ -74,7 +76,9 @@ public sealed class MobileRepeatedPathState
         if (_retired || _settings is not null || settings is null || settings.Speed != 4f)
             throw new InvalidDataException("repeated_speed_policy");
         var packet = MobileWorldCodec.EncodeSpeedAcknowledgment(new(settings.SpeedEpoch, settings.AckKey));
-        EnsureRoom(1); _settings = settings; _outbox.Enqueue(new(packet));
+        EnsureRoom(1);
+        if (_proof?.SyncMoveSpeed(settings.SpeedEpoch, settings.Speed) is { } previous) _outbox.Enqueue(new(previous));
+        _settings = settings; _outbox.Enqueue(new(packet));
     }
     public void AcknowledgmentQueued()
     {
@@ -130,15 +134,36 @@ public sealed class MobileRepeatedPathState
     {
         AssertThread();
         if (_retired || _active is null || !ReferenceEquals(operation, _active) || !double.IsFinite(seconds) || seconds < 0) return;
-        EnsureRoom(2); // fail before changing P/D if an eventual completion cannot be queued
+        EnsureRoom(2); // includes proof room when enabled, before changing P/D
+        _proof?.EnsureAppendable();
         double dx = _target.X - _x, dz = _target.Z - _z, distance = Math.Sqrt(dx * dx + dz * dz);
         double budget = _settings!.Speed * Math.Min(seconds, 0.125d);
-        if (distance <= budget) { _x = _target.X; _z = _target.Z; Finish(); }
-        else if (budget > 0) { _x += dx / distance * budget; _z += dz / distance * budget; }
+        if (distance <= budget)
+        {
+            _x = _target.X; _z = _target.Z;
+            _proof?.Append(Position, _direction, (float)(distance / _settings.Speed));
+            Finish(); // proof of the final consumed segment precedes49
+        }
+        else if (budget > 0)
+        {
+            _x += dx / distance * budget; _z += dz / distance * budget;
+            _proof?.Append(Position, _direction, (float)Math.Min(seconds, 0.125d));
+        }
         // No accumulation/catch-up: source Hero caps EACH render delta. Server
         // accepted18Hz callbacks are an independent authority clock.
 
     }
+
+    /// <summary>Explicit render-frame boundary, matching the source coroutine flush.
+    /// No timer or network send is created. A future enabled facade must call this before draining.</summary>
+    public void EndRenderFrame()
+    {
+        AssertThread();
+        if (_retired || _proof is null) return;
+        EnsureRoom(1); FlushCollectedProof();
+    }
+    private void FlushCollectedProof()
+    { if (_proof?.Flush() is { } packet) _outbox.Enqueue(new(packet)); }
 
     /// <summary>Transfer FIFO ownership once. Writer delay must not re-order or discard old legal49.</summary>
     public IReadOnlyList<MobilePathWriterAction> DrainActions()
@@ -148,7 +173,7 @@ public sealed class MobileRepeatedPathState
     public void Retire()
     {
         AssertThread(); _retired = true; _ready = false; ClearActive(); _navigation = null;
-        _settings = null; _outbox.Clear(); // old scope's untransferred packets must never reach new selection
+        _settings = null; _proof?.Retire(); _outbox.Clear(); // old scope's untransferred packets must never reach new selection
     }
     private void Finish()
     {
@@ -158,11 +183,64 @@ public sealed class MobileRepeatedPathState
     }
     private Packet EncodeStop() => MobileWorldCodec.EncodeStopRequest(new(_settings!.SpeedEpoch, Position, _direction, false));
     private void ClearActive() { _active = null; _target = default; }
-    private void AppendMovement(Packet packet) { _outbox.Enqueue(new(null)); _outbox.Enqueue(new(packet)); }
+    private void AppendMovement(Packet packet) { FlushCollectedProof(); _outbox.Enqueue(new(null)); _outbox.Enqueue(new(packet)); }
     private void EnsureRoom(int count)
-    { if (_outbox.Count > MaximumPendingActions - count) throw new InvalidOperationException("repeated_writer_backpressure"); }
+    { if (_outbox.Count > MaximumPendingActions - count - (_proof is null ? 0 : 1)) throw new InvalidOperationException("repeated_writer_backpressure"); }
     private void AssertThread()
     { if (Environment.CurrentManagedThreadId != _thread) throw new InvalidOperationException("repeated_wrong_thread"); }
     private static bool Domain(Vector3f p) => float.IsFinite(p.X) && float.IsFinite(p.Z) && p.Y == 0 && p.X >= 0 && p.Z >= 0 && p.X <= 100000 && p.Z <= 100000;
     private static bool Direction(Vector3f p) => float.IsFinite(p.X) && float.IsFinite(p.Z) && p.Y == 0 && Math.Abs(p.X) <= 1.001 && Math.Abs(p.Z) <= 1.001;
+}
+
+
+/// <summary>Source-shaped MoveProver fragment state. It has no session, clock or sender.
+/// NEW bounded/retirement policy; not an implementation of a GS proof validator.</summary>
+public sealed class MobileMovementProofCollector
+{
+    private readonly int _thread = Environment.CurrentManagedThreadId;
+    private readonly List<MobileMovementFragment> _fragments = new();
+    private uint _epoch;
+    private float _speed;
+    private bool _retired;
+    private void Live()
+    {
+        if (Environment.CurrentManagedThreadId != _thread) throw new InvalidOperationException("proof_wrong_thread");
+        if (_retired) throw new InvalidOperationException("proof_retired");
+    }
+    public void EnsureAppendable()
+    {
+        Live();
+        if (_fragments.Count >= MobileWorldCodec.MaximumMovementProofFragments)
+            throw new InvalidOperationException("proof_fragment_capacity");
+    }
+    public void Append(Vector3f position, Vector3f direction, float consumedSeconds)
+    {
+        EnsureAppendable();
+        if (!Finite(position) || !Finite(direction) || !float.IsFinite(consumedSeconds) || consumedSeconds < 0)
+            throw new InvalidDataException("proof_fragment_domain");
+        _fragments.Add(new(position, direction, consumedSeconds));
+    }
+    public Packet? SyncMoveSpeed(uint epoch, float speed)
+    {
+        Live();
+        if (!float.IsFinite(speed) || speed < 0) throw new InvalidDataException("proof_speed_domain");
+        var previous = Flush(); // old epoch/speed must be encoded before replacement and future57
+        _epoch = epoch; _speed = speed; return previous;
+    }
+    public Packet? Flush()
+    {
+        Live();
+        if (_fragments.Count == 0) return null;
+        float total = 0;
+        foreach (var fragment in _fragments) total += fragment.CostSeconds;
+        var packet = MobileWorldCodec.EncodeMovementProof(new(total, _speed, _epoch, _fragments));
+        _fragments.Clear(); // no clear if encoding failed
+        return packet;
+    }
+    public void Retire()
+    {
+        if (Environment.CurrentManagedThreadId != _thread) throw new InvalidOperationException("proof_wrong_thread");
+        _retired = true; _fragments.Clear(); _speed = 0; _epoch = 0;
+    }
+    private static bool Finite(Vector3f v) => float.IsFinite(v.X) && float.IsFinite(v.Y) && float.IsFinite(v.Z);
 }
