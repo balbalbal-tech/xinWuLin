@@ -134,7 +134,7 @@ public sealed class WorldLoop(int index, EntityPools pools, IWorldMessageQueue q
 
 /// <summary>Source named container. Fixed managed world registration is NEW;
 /// source strides and unmanaged pool layout are not copied.</summary>
-public sealed class KSubWorldSet(IEnumerable<WorldLoop> worlds)
+public sealed class KSubWorldSet(IEnumerable<WorldLoop> worlds) : ICoreWorldSet
 {
     private readonly WorldLoop[] _worlds = worlds.ToArray();
     public int ActiveRegionCount { get; private set; }

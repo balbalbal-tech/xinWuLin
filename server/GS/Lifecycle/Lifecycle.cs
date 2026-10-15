@@ -28,12 +28,21 @@ public sealed record FidelityStatus
     public string IdentityPolicy { get; } = "NEW checked per-slot generation; original identity generation unknown";
     public string EntityIterationPolicy { get; } = "NEW snapshot with membership and generation recheck; no source ABI claim";
 }
+/// <summary>Execution seam at original core calls 67b668 then 67b698.
+/// An implementation owns all prerequisites and must reject unknown source state.
+/// This interface does not declare any implementation source-complete.</summary>
+public interface ICoreWorldSet
+{
+    void MsgLoop(FrameContext context);
+    void MainLoop(FrameContext context, IFrameClock clock);
+}
+
 public readonly record struct CoreBreatheResult(bool Advanced, long Frame, TimingModel Timing = TimingModel.ObservedGsGate_NewMonotonicClock_CheckedRange);
 public readonly record struct ServerBreatheResult(bool ContinueRunning, bool FrameAdvanced, long Frame, int SleepRequestMicroseconds);
 
 /// <summary>Named boundary from diagnostics at 0x67b442. No business services,
 /// sockets, threads, combat, or saving are implemented by this class.</summary>
-public sealed class KCoreServerShell(IFrameClock clock, KSubWorldSet worlds, Action<string, FrameContext>? boundary = null)
+public sealed class KCoreServerShell(IFrameClock clock, ICoreWorldSet worlds, Action<string, FrameContext>? boundary = null)
 {
     public FidelityStatus Fidelity { get; } = new();
     public const long MaximumElapsedMilliseconds = int.MaxValue / 18;
