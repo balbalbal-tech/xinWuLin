@@ -119,7 +119,10 @@ static int32_t construction_player_index(lua_State*L,int explicit_argument){
     /* A valid index requires the real Player pool and +178/global bound check. */
     return (int32_t)luaL_error(L,"construction_current_player_requires_runtime_provider");
 }
+static int live_player_task_call(lua_State*L,int operation,int*handled);
 static int construction_task_call(lua_State*L){
+    int handled=0;int live_result=live_player_task_call(L,(int)lua_tointeger(L,lua_upvalueindex(2)),&handled);
+    if(handled)return live_result;
     loader*r=owner(L);
     construction_player_binding*b=lua_touserdata(L,lua_upvalueindex(1));
     int operation=(int)lua_tointeger(L,lua_upvalueindex(2)),count=lua_gettop(L);
@@ -178,3 +181,5 @@ API int module_loader_enable_initialization_without_player(loader*r,construction
 #include "module_loader_local_seconds.inc"
 
 #include "module_loader_equip_query.inc"
+
+#include "module_loader_player_task.inc"
