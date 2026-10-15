@@ -1,8 +1,22 @@
 # Windows：手动验证跨图 25 ↔ 8
 
-适用于已同时合入服务端 portal 与客户端 crossmap 的版本。仓库示例为 `D:\xinWuLin`，Godot 为 4.6.3 .NET x64。下面直接调用现有程序；无需新 BAT，也不依赖暂停发布的 Map8 启动器。
+适用于已同时合入服务端 portal 与客户端 crossmap 的版本。仓库示例为 `D:\xinWuLin`，Godot 为 4.6.3 .NET x64。下面直接调用现有程序；也可用于核对启动参数；固定 Map8 启动器并不等于跨图入口。
 
 前提：本机已有 .NET SDK、x64 Python、已验证的 `business_lua.dll` 及其配套依赖、实际 `maps_s.pak`；仓库已有 10025/10008 的模型与 `navigation.json.gz`。不下载资产、不迁移旧档。服务端和客户端各开一个 PowerShell 窗口。端口 9001 必须空闲。
+
+## 先选对网络入口
+
+拉取代码不会自动切换启动配置。两端必须选择同一项；以下入口不能混搭，也不能把旧存档 marker 改名来升级。
+
+- **普通 `Start-Server.bat` / `Start-Client.bat`**：仍走原 Business/legacy 入口。服务端脚本保留原 combat-test 存档选择；不会启用下面的 mobile ordinary、NPC 移动或跨图功能。这里只说明旧入口，不要求进行战斗测试。
+- **`Start-MobileRepeated-Server.bat` / `Start-MobileRepeated-Client.bat`**：`new-mobile-repeated-v1`，Hero 有限重复移动；不是 canonical ordinary NPC 入口。独立存档 `runtime/saves-mobile-repeated-v1`。
+- **`Start-MobileOrdinaryRepeated-Server.bat` / `Start-MobileOrdinaryRepeated-Client.bat`**：`new-mobile-ordinary-creature-repeated-v1`，固定地图25，Hero 重复移动与 canonical NPC；不会自动跨图，也不启动 NPC walk-demo。独立存档 `runtime/saves-mobile-ordinary-creature-repeated-v1`。现有脚本已配好客户端参数。
+- **walk-demo**：使用下面手动命令，但服务端 profile 改为 `new-mobile-ordinary-creature-walk-demo-v1`，`$Save` 改为全新的 `runtime/saves-mobile-npc-walk-demo-v1` 绝对路径，保留 `--mobile-map 25` 并删除整项 `--mobile-navigation`（此时 `--mobile-map 25` 是命令最后一行，也要删掉该行末的续行反引号）。客户端将 `--mobile-crossmap-v1` 替换为 `--mobile-npc-walk-demo-v1`，其余三个 profile 参数保留。这是固定地图25的有限 NPC 移动演示；不能与跨图参数同时启用。
+- **crossmap**：直接使用下文完整命令，profile 为 `new-mobile-ordinary-creature-repeated-crossmap-v1`。启用真实25↔8往返、按保存地图恢复角色，以及各地图已配置的 canonical NPC。首次使用独立新档；以后用同一目录续玩。固定25/8或 ordinary-repeated 的档不会被自动迁入。
+
+所有 mobile 客户端都需 `--business-world-profile mobile-decompressed-bootstrap-v1`；Repeated 另需 `--mobile-repeated-v1`，ordinary-repeated 再加 `--mobile-ordinary-creature-v1`，walk-demo/crossmap 最后分别加上各自参数。参数属于 Godot 命令的 `--` 之后，服务端 profile 名不能当客户端参数。客户端由44选择地图，不加自行猜测的地图 flag。
+
+`Start-MobileOrdinaryRepeated-Map8-Server.bat` 是固定地图8新档入口，配对普通 ordinary-repeated 客户端，不启用跨图。传送门可视标记只是提示；是否跨图取决于双方 crossmap 配置与服务端实际接受的移动。所有 mobile 路线沿用下述 native/资源前提；测试只启动一对进程，避免9001端口冲突。
 
 ## 1. 启动独立新档与配对客户端
 
