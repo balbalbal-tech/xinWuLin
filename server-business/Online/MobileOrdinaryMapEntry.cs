@@ -13,14 +13,18 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     internal InstGuid Instance { get; }
     internal object RegionOwner { get; }
     internal object CreationIdentity { get; }
+    internal New_MobileWorldRegionOwner? LoadedWorld { get; }
     internal New_CanonicalCreatureState Creature { get; }
     internal StableSourceSubject Subject { get; }
     internal NewMobileRuntimeRegistry PlayerRegistry { get; }
     internal StableCurrentRegionSampler Sampler { get; private set; } = null!;
 
     private MobileOrdinaryMapEntry(New_CanonicalCreatureState creature, InstGuid instance,
-        object regionOwner, NewMobileRuntimeRegistry playerRegistry)
+        object regionOwner, NewMobileRuntimeRegistry playerRegistry, New_MobileWorldRegionOwner? loadedWorld=null)
     {
+        if(loadedWorld is not null && (loadedWorld.IsRetired || loadedWorld.Map.MobileMapId!=instance.MapId))
+            throw new InvalidOperationException("ordinary_map_entry_loaded_world_identity");
+        LoadedWorld=loadedWorld;
         Creature = creature; Instance = instance; RegionOwner = regionOwner; PlayerRegistry = playerRegistry;
         var snapshot = creature.Capture();
         if (snapshot.Instance != instance || !ReferenceEquals(snapshot.RegionOwner, regionOwner) ||
@@ -49,7 +53,7 @@ internal sealed class MobileOrdinaryMapEntry : IDisposable
     {
         var owner=new object();
         var creature=New_CanonicalCreatureState.CreateProjected(template,instance,owner,time,direction,registry,world);
-        try{return new(creature,instance,owner,registry);}catch{creature.Dispose();throw;}
+        try{return new(creature,instance,owner,registry,world);}catch{creature.Dispose();throw;}
     }
 
     internal void BindMapSampler(StableCurrentRegionSampler sampler)
@@ -91,7 +95,15 @@ internal sealed class MobileOrdinaryMapEntries : IDisposable
         {
             if(group.Count()>2||group.Select(e=>e.Instance).Distinct().Count()!=1||group.Any(e=>!ReferenceEquals(e.PlayerRegistry,group.First().PlayerRegistry)))
                 throw new InvalidOperationException("ordinary_map_entry_capacity_or_domain");
-            var sampler=new StableCurrentRegionSampler(0,0,0,0,0,group.Select(e=>e.Subject));
+            var world=group.First().LoadedWorld;
+            if(group.Any(e=>!ReferenceEquals(e.LoadedWorld,world)) || world?.IsRetired==true)
+                throw new InvalidOperationException("ordinary_map_sampler_exact_loaded_world_required");
+            // Source 6d9762 gates World+C and World+10 before region visits.
+            // This owner only supports normal6da5a6 loading: both fields receive
+            // the verified source map argument. Never use slot or mobile InstGuid.
+            // Legacy private fixtures have no loaded World and retain their gates.
+            int gate=world?.Descriptor.MapId??0;
+            var sampler=new StableCurrentRegionSampler(0,gate,gate,0,0,group.Select(e=>e.Subject));
             foreach(var entry in group)entry.BindMapSampler(sampler);
         }
         InMapOrder = Array.AsReadOnly(entries.Values.GroupBy(e=>e.MapId).Select(g=>g.First()).OrderBy(entry => entry.MapId == 25 ? 0 : 1).ToArray());
