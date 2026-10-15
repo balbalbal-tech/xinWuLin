@@ -286,7 +286,7 @@ public partial class BusinessMain
                 motion.SetNavigation(MobileOnePathState.LoadNavigation(ProjectSettings.GlobalizePath((owner.Presentation.Map ?? throw new InvalidDataException("mobile_navigation_map_missing")).Definition.ResourceDirectory + "/navigation.json.gz")));
                 _mobileNavigationOwner = motion; _mobileMotionTime = now;
             }
-            motion.Advance(Math.Max(0, now - _mobileMotionTime) / 1000d);
+            owner.AdvanceOnePath(Math.Max(0, now - _mobileMotionTime) / 1000d);
         }
         if (owner.RepeatedPath is { } repeated)
         {

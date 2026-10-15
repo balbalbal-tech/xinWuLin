@@ -704,7 +704,7 @@ public sealed class MobileBootstrapClient : IDisposable
         // this map must cancel that queued 45 before a later leave/reselect.
         _ = Connection.SendPacketAsync(new(ready.Opcode, ready.Payload), _movementScope.Token); return true;
     }
-    private bool CanStartLocalPath()
+    private bool CanUseLocalPath()
     {
         // Original AutoWay.RunAutoFindWay rejects dead Heroes; ClickOnRoad also
         // rejects Unit.IsOutOfMove (mobile I32[13], not native PC flags).
@@ -717,7 +717,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     public bool RequestOnePath(Vector3f target)
     {
-        if (!CanStartLocalPath() || OnePath?.TryWalk(target) is not { } packet) return false;
+        if (!CanUseLocalPath() || OnePath?.TryWalk(target) is not { } packet) return false;
         QueueMovement(packet); return true;
     }
     public bool RequestOnePathStop()
@@ -727,7 +727,7 @@ public sealed class MobileBootstrapClient : IDisposable
     }
     public bool RequestRepeatedPath(Vector3f target)
     {
-        if (!CanStartLocalPath() || RepeatedPath?.TryWalk(target) is null) return false;
+        if (!CanUseLocalPath() || RepeatedPath?.TryWalk(target) is null) return false;
         QueueRepeatedBatch(); return true;
     }
     public bool RequestRepeatedStop()
@@ -735,9 +735,16 @@ public sealed class MobileBootstrapClient : IDisposable
         if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.RequestStop() != true) return false;
         QueueRepeatedBatch(); return true;
     }
+    public void AdvanceOnePath(double seconds)
+    {
+        // Unit.UpdateTurnAndMove checks current aura every frame, including
+        // silent86 writes. Keep the route/animation state; do not emit49.
+        if (!CanUseLocalPath()) return;
+        OnePath?.Advance(seconds);
+    }
     public void AdvanceRepeated(double seconds)
     {
-        if (Phase != MobileBootstrapPhase.InMap || RepeatedPath?.ActiveOperation is not { } operation) return;
+        if (!CanUseLocalPath() || RepeatedPath?.ActiveOperation is not { } operation) return;
         RepeatedPath.Advance(operation, seconds); QueueRepeatedBatch();
     }
     private void QueueRepeatedBatch()
