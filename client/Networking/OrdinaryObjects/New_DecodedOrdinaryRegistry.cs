@@ -31,6 +31,12 @@ public sealed class New_DecodedOrdinaryRegistry : IExternal_OrdinaryObjectRuntim
         entity.ApplyHealth64(health, maximum);
         return true;
     }
+    public bool ApplyDead(ObjGuid guid, bool dead)
+    {
+        CheckActive();
+        if (!entries.TryGetValue(guid, out var entity)) return false;
+        RequireCurrent(entity); entity.ApplyDead(dead); return true;
+    }
     public void Retire()
     {
         if (!Active) return;
@@ -84,6 +90,7 @@ public sealed class New_OrdinaryObject
     private byte[] wire;
     private readonly ObjGuid hero;
     private long? healthOverlay, maximumOverlay;
+    private bool? deadOverlay;
     public long AppliedHealthMessages { get; private set; }
     public ObjGuid Guid { get; }
     public OrdinaryObjectKind Kind { get; }
@@ -97,7 +104,7 @@ public sealed class New_OrdinaryObject
     internal New_OrdinaryObject(ObjGuid guid, OrdinaryObjectKind kind, object scope, ObjGuid hero, byte[] bytes)
     { Guid = guid; Kind = kind; ScopeIdentity = scope; this.hero = hero; wire = bytes; }
     internal void ReplaceWireSnapshot(byte[] bytes)
-    { wire = bytes; healthOverlay = maximumOverlay = null; RefreshCount++; }
+    { wire = bytes; healthOverlay = maximumOverlay = null; deadOverlay = null; RefreshCount++; }
     internal void ApplyHealth64(long? health, long? maximum)
     {
         if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
@@ -105,11 +112,19 @@ public sealed class New_OrdinaryObject
         if (maximum.HasValue) maximumOverlay = maximum.Value;
         AppliedHealthMessages++;
     }
+    internal void ApplyDead(bool dead)
+    {
+        if (!Alive) throw new InvalidOperationException("ordinary_creation_retired");
+        deadOverlay = dead;
+    }
     public CreateObjectMessage Snapshot()
     {
         var result = MobileWorldCodec.DecodeCreateObject(new(82, wire), hero);
         if (healthOverlay.HasValue) result.Body.Values64[3] = healthOverlay.Value;
         if (maximumOverlay.HasValue) result.Body.Values64[4] = maximumOverlay.Value;
-        return result; // Unit.IsDead remains the last explicit creation field.
+        if (deadOverlay.HasValue) result.Body.Unit.IsDead = deadOverlay.Value;
+        // Canonical ordinary admission already requires stationary movement.
+        // Death never changes HP, position, owner or creation identity.
+        return result;
     }
 }

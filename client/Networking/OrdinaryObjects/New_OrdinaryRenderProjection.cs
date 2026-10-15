@@ -100,6 +100,12 @@ public sealed class New_OrdinaryRenderScope
             throw new InvalidDataException("ordinary_health_range");
         return Registry.ApplyHealth64(guid, health, maximum);
     }
+    public bool ApplyDead(ObjGuid guid, bool dead)
+    {
+        if (AdmissionPolicy != OrdinaryAdmissionPolicy.CanonicalCreatureV1 || !Registry.Active)
+            throw new InvalidOperationException("ordinary_dead_scope");
+        return Registry.ApplyDead(guid, dead);
+    }
     public New_OrdinaryRenderProjection Project(New_OrdinaryObject entry) =>
         New_OrdinaryRenderProjection.Project(entry.Snapshot(), Hero, Instance, AdmissionPolicy);
     public bool Current(New_OrdinaryObject entry) => Registry.Active && entry.Alive &&
