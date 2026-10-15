@@ -50,6 +50,7 @@ public sealed record New_OrdinaryRenderProjection(ObjGuid Guid, OrdinaryAssetCon
         {
             var p = player.Player; var path = p.PlayerNavPath; var interactive = p.Interactive;
             if (loc.ModelId != 0 || p.CreateConfigId != 1011 || unit.CharPrototypeId == 0) throw Invalid("player_asset");
+            if (remote && unit.CharPrototypeId != 900) throw Invalid("remote_prototype");
             if (p.VisibleEquipment.Count != 0 || (!remote && (p.HasPlayerNavPath || path.Points.Count != 0 || path.TargetPosition != default ||
                 path.KeepDistance != 0 || path.MovePathIndex != 0)) || interactive.IsInteracting || interactive.LastInteractingTime != 0 ||
                 interactive.ActionId != 0 || interactive.IsFollower || interactive.OtherGuid != default ||

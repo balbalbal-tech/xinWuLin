@@ -118,6 +118,8 @@ public sealed partial class BusinessServer
         if(o.MobileBootstrap is not{} mobile)return;
         if(mobile.Projection is null)throw new InvalidDataException("mobile_bootstrap_source_projection_required");
         mobile.Projection.Validate();
+        if(mobile.Audience==MobileBootstrapAudience.GodotTwoPlayerRepeatedAdmission && mobile.Projection.HeroPrototypeId!=900)
+            throw new InvalidDataException("mobile_two_player_prototype_900_required");
         if(mobile.NpcFaceOwnerAfterStop && (mobile.NpcStopAfterSteps!=2 || mobile.Audience!=MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission || mobile.MobileMapId!=25))
             throw new InvalidDataException("mobile_npc_face_requires_walk_demo_stop2");
         if(mobile.NpcStopAfterSteps is not null && (mobile.NpcStopAfterSteps!=2 || mobile.Audience!=MobileBootstrapAudience.GodotCanonicalCreatureWalkDemoAdmission || mobile.MobileMapId!=25))
