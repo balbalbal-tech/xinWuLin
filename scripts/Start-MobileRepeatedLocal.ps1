@@ -1,4 +1,7 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild, [switch]$BoundedPortalLifetime)
+if ($BoundedPortalLifetime -and ($Target -ne 'Server' -or -not $EquipmentCrossMap -or $EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $SkipClientBuild)) {
+    throw 'BoundedPortalLifetime requires Server with EquipmentCrossMap only; it is an experimental idle-only network transfer with original gameplay map events deferred.'
+}
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
@@ -146,6 +149,10 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
+        if ($BoundedPortalLifetime) {
+            Write-Host 'EXPERIMENTAL: idle-only same Player/NPC portal transfer; original immediate13 and gameplay map events deferred.' -ForegroundColor Yellow
+            $HostArguments += @('--mobile-bounded-portal-lifetime', 'true')
+        }
         if ($EquipmentCrossMap) {
             Write-Host 'NEW two-account equipment cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts and fresh characters.'
             Write-Host 'Six saved appearance-only items follow their character across the existing portal. I or F4 opens the inventory; transfer closes the old inventory scope.'

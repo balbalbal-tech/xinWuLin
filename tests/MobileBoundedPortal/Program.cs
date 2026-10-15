@@ -18,10 +18,28 @@ if(Directory.Exists(output))throw new IOException("fresh output required");
 var projection=MobileBootstrapLaunch.ReadProjection(Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"));
 string navigation=Path.Combine(root,"server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz");
 string west=Path.Combine(root,MobileMapDefinition.Resolve(8).NavigationRelativePath);
+int cliChecks=0;
+string[] Cli(string profile,params string[] extra)=>new[]{"--mobile-bootstrap-profile",profile,"--mobile-bootstrap-projection",Path.Combine(root,"docs/mobile-bootstrap-godot/godot-static-projection.json"),"--business-data",Path.Combine(root,"server-business/ModernLua/data/npc-learning"),"--maps",args[1],"--data-dir",output,"--adventure-navigation",navigation,"--mobile-navigation",west}.Concat(extra).ToArray();
+void CliCheck(bool value,string label){if(!value)throw new Exception("CLI_ASSERT:"+label);cliChecks++;}
+void RejectCli(string[] input,string prefix){try{MobileBootstrapLaunch.Parse(input);throw new Exception("CLI accepted:"+prefix);}catch(ArgumentException e){CliCheck(e.Message.StartsWith(prefix,StringComparison.Ordinal),prefix+":"+e.Message);}}
+const string lifetimeFlag="--mobile-bounded-portal-lifetime";
+var parsedOptions=MobileBootstrapLaunch.Parse(Cli(MobileBootstrapLaunch.EquipmentCrossMapProfile,lifetimeFlag,"true"))!;
+CliCheck(parsedOptions.EnableBoundedPortalLifetimeTransfer&&parsedOptions.Audience==MobileBootstrapAudience.GodotEquipmentCrossMapAdmission,"explicit equipment enablement");
+CliCheck(!MobileBootstrapLaunch.Parse(Cli(MobileBootstrapLaunch.EquipmentCrossMapProfile))!.EnableBoundedPortalLifetimeTransfer,"omitted remains disabled");
+CliCheck(!MobileBootstrapLaunch.Parse(Cli(MobileBootstrapLaunch.EquipmentCrossMapProfile,lifetimeFlag,"false"))!.EnableBoundedPortalLifetimeTransfer,"explicit false disabled");
+CliCheck(MobileBootstrapLaunch.Parse(new[]{"--port","9001"}) is null,"ordinary CLI unchanged");
+foreach(string profile in new[]{MobileBootstrapLaunch.Profile,MobileBootstrapLaunch.IdleProfile,MobileBootstrapLaunch.MetricProfile,MobileBootstrapLaunch.RepeatedProfile,MobileBootstrapLaunch.OrdinaryCreatureProfile,MobileBootstrapLaunch.OrdinaryCreatureRepeatedProfile,MobileBootstrapLaunch.NpcWalkDemoProfile,MobileBootstrapLaunch.CrossMapProfile,MobileBootstrapLaunch.TwoPlayerProfile,MobileBootstrapLaunch.TwoPlayerCrossMapProfile,MobileBootstrapLaunch.EquipmentPreviewProfile})
+ foreach(string value in new[]{"true","false"})RejectCli(Cli(profile,lifetimeFlag,value),"mobile_bounded_portal_requires_equipment_crossmap");
+foreach(string value in new[]{"True","1","yes"})RejectCli(Cli(MobileBootstrapLaunch.EquipmentCrossMapProfile,lifetimeFlag,value),"mobile_bounded_portal_expected_true_or_false");
+RejectCli(Cli(MobileBootstrapLaunch.EquipmentCrossMapProfile,lifetimeFlag),"missing_option_value:");
+RejectCli(Cli(MobileBootstrapLaunch.EquipmentCrossMapProfile,lifetimeFlag,"true",lifetimeFlag,"true"),"duplicate_option:");
+RejectCli(new[]{lifetimeFlag,"true"},"mobile_bootstrap_required_option:");
+CliCheck(!Directory.Exists(output),"all preflights before save mutation");
+Console.WriteLine($"PASS {cliChecks} bounded portal CLI preflight assertions");
 MobileBootstrapLaunch.PrepareSaveDirectory(output,MobileBootstrapAudience.GodotEquipmentCrossMapAdmission);
 var clock=new TestClock();
 var host=new BusinessServer(new(Path.Combine(root,"server-business/ModernLua/data/npc-learning"),output,args[1],0,AdventureNavigationPath:navigation,
-    MobileBootstrap:new(projection,Audience:MobileBootstrapAudience.GodotEquipmentCrossMapAdmission,MobileNavigationPath:west,EnableBoundedPortalLifetimeTransfer:true)),clock);
+    MobileBootstrap:parsedOptions),clock);
 var clients=new List<MobileBootstrapClient>();int checks=0;
 void Check(bool value,string name){if(!value)throw new Exception("ASSERT:"+name);checks++;}
 Check(!new MobileBootstrapOptions(projection).EnableBoundedPortalLifetimeTransfer,"experimental default remains disabled");

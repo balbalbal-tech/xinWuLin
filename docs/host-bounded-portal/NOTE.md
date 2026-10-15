@@ -2,7 +2,7 @@
 
 ## Default and explicit enablement
 
-Default is OFF. New MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer defaults false. Only GodotTwoPlayerCrossMapAdmission and GodotEquipmentCrossMapAdmission can enable it; the existing network-only validation still excludes gameplay modules and owner-HP fixtures. There is no new CLI flag and the current Windows launchers do not enable this experiment.
+Default is OFF. New MobileBootstrapOptions.EnableBoundedPortalLifetimeTransfer defaults false. Only GodotTwoPlayerCrossMapAdmission and GodotEquipmentCrossMapAdmission can enable it; the existing network-only validation still excludes gameplay modules and owner-HP fixtures. The original Host batch supplied code-level enablement only. The subsequent host-bounded-portal-cli note documents the explicit equipment-crossmap-only CLI/script switch; existing launchers still default to disabled.
 
 For a local code-level test/Host construction, use the existing equipment-crossmap options and set:
 
