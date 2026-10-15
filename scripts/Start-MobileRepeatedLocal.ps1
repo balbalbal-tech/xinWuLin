@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$SkipClientBuild)
+param([Parameter(Mandatory=$true)][ValidateSet('Server','Client')][string]$Target, [switch]$OrdinaryCreature, [ValidateSet('25','8')][int]$MobileMap = 25, [switch]$CrossMap, [switch]$TwoPlayer, [switch]$TwoPlayerCrossMap, [switch]$EquipmentPreview, [switch]$EquipmentCrossMap, [switch]$SkipClientBuild)
 # Explicit experimental entry point; never calls or changes the ordinary/combat launcher.
 . (Join-Path $PSScriptRoot 'Windows-BusinessCommon.ps1')
 $Root = Split-Path $PSScriptRoot -Parent
@@ -33,17 +33,24 @@ if ($TwoPlayerCrossMap) {
     $ClientLauncher = 'Start-MobileTwoPlayerCrossMap-Client.bat'
 }
 if ($EquipmentPreview) {
-    if ($TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $MobileMap -ne 25) { throw 'EquipmentPreview is fixed map25; use it alone without other two-player or cross-map flags.' }
+    if ($EquipmentCrossMap -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap -or $MobileMap -ne 25) { throw 'EquipmentPreview is fixed map25; use it alone without other two-player or cross-map flags.' }
     $OrdinaryCreature = $true
     $Profile = 'new-mobile-two-player-equipment-preview-v1'
     $SaveFolder = 'runtime/saves-mobile-two-player-equipment-preview-v1'
     $ClientLauncher = 'Start-MobileEquipmentPreview-Client.bat'
 }
-if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap -and -not $EquipmentPreview) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second two-player client after a successful first launch.' }
-$LockedClientBuild = $TwoPlayerCrossMap -or $EquipmentPreview
+if ($EquipmentCrossMap) {
+    if ($EquipmentPreview -or $TwoPlayer -or $TwoPlayerCrossMap -or $CrossMap) { throw 'Use EquipmentCrossMap alone; do not combine the older equipment, two-player or cross-map flags.' }
+    $OrdinaryCreature = $true
+    $Profile = 'new-mobile-two-player-equipment-crossmap-v1'
+    $SaveFolder = 'runtime/saves-mobile-two-player-equipment-crossmap-v1'
+    $ClientLauncher = 'Start-MobileEquipmentCrossMap-Client.bat'
+}
+if ($SkipClientBuild -and ((-not $TwoPlayer -and -not $TwoPlayerCrossMap -and -not $EquipmentPreview -and -not $EquipmentCrossMap) -or $Target -ne 'Client')) { throw 'SkipClientBuild is only for the second two-player client after a successful first launch.' }
+$LockedClientBuild = $TwoPlayerCrossMap -or $EquipmentPreview -or $EquipmentCrossMap
 $MarkerProfile = $Profile
-if ($CrossMap -or $TwoPlayerCrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
-if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap) {
+if ($CrossMap -or $TwoPlayerCrossMap -or $EquipmentCrossMap) { $MarkerProfile += '/portal25-8-radius2-v1' }
+if ($MobileMap -eq 8 -and -not $TwoPlayerCrossMap -and -not $EquipmentCrossMap) {
     if (-not $OrdinaryCreature -or $Target -ne 'Server') { throw 'Map8 is a server-only ordinary repeated opt-in. Use the normal ordinary repeated client.' }
     $SaveFolder = 'runtime/saves-mobile-ordinary-creature-repeated-map8-v1'
     $MarkerProfile += '/fresh-mobile8-scene8-resource10008-gs105-v1'
@@ -109,7 +116,7 @@ function Start-RepeatedServer {
     $BusinessData = Require-BusinessPath (Join-Path $Root 'server-business/ModernLua/data/npc-learning') 'Container'
     $Navigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10025_quanzhou/navigation.json.gz')
     $MapArguments = @()
-    if ($MobileMap -eq 8 -or $CrossMap -or $TwoPlayerCrossMap) {
+    if ($MobileMap -eq 8 -or $CrossMap -or $TwoPlayerCrossMap -or $EquipmentCrossMap) {
         $MapNavigation = Require-BusinessPath (Join-Path $Root 'client/assets/maps/10008_quanzhoufuxi/navigation.json.gz')
         $MapArguments = @('--mobile-map', "$MobileMap", '--mobile-navigation', $MapNavigation)
     }
@@ -139,7 +146,11 @@ function Start-RepeatedServer {
             '--port', "$Port"
         )
         $HostArguments += $MapArguments
-        if ($EquipmentPreview) {
+        if ($EquipmentCrossMap) {
+            Write-Host 'NEW two-account equipment cross-map25/8 profile. Both navigation files are required. Use two DIFFERENT accounts and fresh characters.'
+            Write-Host 'Six saved appearance-only items follow their character across the existing portal. I or F4 opens the inventory; transfer closes the old inventory scope.'
+            Write-Host 'No combat stats or migration from the fixed-map25 preview save.'
+        } elseif ($EquipmentPreview) {
             Write-Host 'NEW fixed-map25 two-account equipment preview. Use two DIFFERENT accounts and create fresh characters in this separate save.'
             Write-Host 'Each new character owns six saved appearance-test items. I or F4 opens the inventory; equipment changes are server-confirmed.'
             Write-Host 'Appearance only: five verified weapons and male Blue Whale armor. No combat stats or old-save item migration.'
@@ -208,6 +219,7 @@ function Start-RepeatedClient {
         if ($TwoPlayer) { $ClientArguments += '--mobile-two-player-v1' }
         if ($TwoPlayerCrossMap) { $ClientArguments += '--mobile-two-player-crossmap-v1' }
         if ($EquipmentPreview) { $ClientArguments += '--mobile-equipment-preview-v1' }
+        if ($EquipmentCrossMap) { $ClientArguments += '--mobile-equipment-crossmap-v1' }
         & $Godot @ClientArguments
         if ($LASTEXITCODE -ne 0) { throw "Business client exited with code $LASTEXITCODE" }
     } finally { if ($null -ne $ClientBuildLease) { $ClientBuildLease.Dispose() }; Pop-Location }
@@ -246,7 +258,8 @@ try {
     exit 0
 } catch {
     Write-Host "Launch failed: $($_.Exception.Message)" -ForegroundColor Red
-    if ($EquipmentPreview) { Write-Host 'See docs/windows-mobile-equipment-preview/README.md.' }
+    if ($EquipmentCrossMap) { Write-Host 'See docs/windows-mobile-equipment-crossmap/README.md.' }
+    elseif ($EquipmentPreview) { Write-Host 'See docs/windows-mobile-equipment-preview/README.md.' }
     elseif ($TwoPlayerCrossMap) { Write-Host 'See docs/windows-mobile-two-player-crossmap/README.md.' }
     elseif ($TwoPlayer) { Write-Host 'See docs/windows-mobile-two-player/README.md.' }
     elseif ($CrossMap) { Write-Host 'See docs/mobile-portal-travel/WINDOWS.md.' }
