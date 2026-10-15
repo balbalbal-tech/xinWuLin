@@ -126,7 +126,9 @@ EXPORT void event_lua_close(event_lua *r){if(r){lua_close(r->L);free(r);}}
 /* Optional registration-only extension. The caller supplies a verified support
    module; normal definitions initialization and old exports remain unchanged. */
 static int array_length(lua_State *L){luaL_checktype(L,1,LUA_TTABLE);lua_pushinteger(L,(lua_Integer)lua_rawlen(L,1));return 1;}
+static int watch_text(lua_State *L){luaL_tolstring(L,1,NULL);return 1;}
 static int watch_environment(lua_State *L){
+    lua_pushcfunction(L,watch_text);lua_setglobal(L,"tostring");
     lua_pushcfunction(L,array_length);lua_setglobal(L,"getn");
     luaopen_table(L);lua_getfield(L,-1,"insert");lua_setglobal(L,"tinsert");lua_pop(L,1);
     luaopen_string(L);lua_getfield(L,-1,"len");lua_setglobal(L,"strlen");lua_getfield(L,-1,"format");lua_setglobal(L,"format");lua_pop(L,1);
@@ -289,4 +291,50 @@ EXPORT int event_lua_preexport_inspect(event_lua *r,char *access128,char *data81
 EXPORT int event_lua_preexport_inspect_key(event_lua *r,const char *name,char *access128,char *data8192){
     if(!r||r->active||!name||(strcmp(name,"gDebug")&&strcmp(name,"gVal2String")&&strcmp(name,"gInherit")))return -1;
     r->lookup=name;int status=event_lua_preexport_inspect(r,access128,data8192);r->lookup=NULL;return status;
+}
+
+/* Bounded phase3 registration: original handler receives a table containing
+   zero to two actual integer parameters. This is not runtime event dispatch. */
+static int register_integer_watch(lua_State *L){
+    int count=(int)luaL_checkinteger(L,4);
+    lua_getglobal(L,"EventImpl");lua_getfield(L,-1,"watch_event");lua_pushvalue(L,-2);
+    lua_pushvalue(L,1);lua_pushvalue(L,2);lua_pushvalue(L,3);lua_newtable(L);
+    for(int i=0;i<count;i++){lua_pushvalue(L,5+i);lua_rawseti(L,-2,i+1);}lua_call(L,5,1);
+    if(lua_type(L,-1)!=LUA_TNUMBER||lua_tointeger(L,-1)!=1)return luaL_error(L,"event_phase3_registration_rejected");
+    return 0;
+}
+EXPORT int event_lua_register_integer_watch(event_lua *r,const char *event,const char *file,const char *fn,int count,int p0,int p1){
+    if(!r||r->active||r->initialized!=1||!event||!file||!fn||strlen(event)>127||strlen(file)>255||strlen(fn)>127||count<0||count>2)return -1;
+    r->error[0]=0;r->active=1;r->remaining=r->budget;lua_pushcfunction(r->L,register_integer_watch);lua_pushstring(r->L,event);lua_pushstring(r->L,file);lua_pushstring(r->L,fn);lua_pushinteger(r->L,count);lua_pushinteger(r->L,p0);lua_pushinteger(r->L,p1);
+    lua_sethook(r->L,hook,LUA_MASKCOUNT,100);int status=lua_pcall(r->L,6,0,0);lua_sethook(r->L,NULL,0,0);if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);r->active=0;return status;
+}
+static int inspect_integer_watch(lua_State *L){
+    const char *file=luaL_checkstring(L,2),*fn=luaL_checkstring(L,3);int count=(int)luaL_checkinteger(L,4),found=0;
+    lua_getglobal(L,"EventImpl");int impl=lua_gettop(L);lua_getfield(L,impl,"events");lua_pushvalue(L,1);lua_gettable(L,-2);int event=lua_gettop(L);
+    lua_getfield(L,event,"nkey");int keys=(int)luaL_checkinteger(L,-1);lua_pop(L,1);if(keys<0||keys>count||keys>2)return luaL_error(L,"event_phase3_key_count");
+    lua_getfield(L,event,"handler");luaL_checktype(L,-1,LUA_TTABLE);
+    for(int i=0;i<keys;i++){if(lua_tointeger(L,5+i)==-1)lua_getfield(L,impl,"any_key");else lua_pushvalue(L,5+i);lua_gettable(L,-2);lua_remove(L,-2);luaL_checktype(L,-1,LUA_TTABLE);}
+    int list=lua_gettop(L);size_t length=lua_rawlen(L,list);
+    for(size_t i=1;i<=length;i++){
+        lua_rawgeti(L,list,(lua_Integer)i);lua_getfield(L,-1,"file");lua_getfield(L,-2,"func");
+        int match=!strcmp(luaL_checkstring(L,-2),file)&&!strcmp(luaL_checkstring(L,-1),fn);lua_pop(L,2);
+        if(match){
+            if(++found>1)return luaL_error(L,"event_phase3_duplicate_target");
+            lua_getfield(L,-1,"para");luaL_checktype(L,-1,LUA_TTABLE);if(lua_rawlen(L,-1)!=(size_t)count)return luaL_error(L,"event_phase3_parameter_count");
+            for(int j=0;j<count;j++){
+                lua_rawgeti(L,-1,j+1);if(j<keys&&lua_tointeger(L,5+j)==-1)lua_getfield(L,impl,"any_key");else lua_pushvalue(L,5+j);
+                if(!lua_rawequal(L,-1,-2))return luaL_error(L,"event_phase3_parameter_value");
+                lua_pop(L,2);
+            }
+            lua_pop(L,1);
+        }
+        lua_pop(L,1);
+    }
+    if(found!=1)return luaL_error(L,"event_phase3_target_missing");
+    return 0;
+}
+EXPORT int event_lua_inspect_integer_watch(event_lua *r,const char *event,const char *file,const char *fn,int count,int p0,int p1){
+    if(!r||r->active||r->initialized!=1||!event||!file||!fn||count<0||count>2||strlen(event)>127||strlen(file)>255||strlen(fn)>127)return -1;
+    r->error[0]=0;r->active=1;r->remaining=r->budget;lua_pushcfunction(r->L,inspect_integer_watch);lua_pushstring(r->L,event);lua_pushstring(r->L,file);lua_pushstring(r->L,fn);lua_pushinteger(r->L,count);lua_pushinteger(r->L,p0);lua_pushinteger(r->L,p1);
+    lua_sethook(r->L,hook,LUA_MASKCOUNT,100);int status=lua_pcall(r->L,6,0,0);lua_sethook(r->L,NULL,0,0);if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);r->active=0;return status;
 }

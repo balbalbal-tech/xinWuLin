@@ -1,0 +1,41 @@
+using Jianxia2.BusinessScripts;
+int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception(name);checks++;}
+void Reject(Action action,string name){try{action();throw new Exception(name);}catch(InvalidOperationException){checks++;}}
+string resources=args[0],temporary=args[1];Directory.CreateDirectory(temporary);
+long now=new DateTimeOffset(2026,10,15,0,30,0,TimeSpan.Zero).ToUnixTimeSeconds();
+var zone=TimeZoneInfo.CreateCustomTimeZone("test-minus-four",TimeSpan.FromHours(-4),"test-minus-four","test-minus-four");
+var logs=new List<(int Category,string Text,int Flag)>();int reads=0;
+var host=new IsolatePhase3Host(Path.Combine(resources,"isolate_online_time.txt"),Path.Combine(temporary,Guid.NewGuid().ToString()),_=>{},(c,s,f)=>logs.Add((c,s,f)),()=>{reads++;return now;},zone);
+using var scope=IsolatePreExportScope.CreateForFirstThreeModuleCompletion(resources,()=>now);
+var before=scope.Inspect();Check(before.Watches.Count==9,"actual four initial registrations");
+Reject(()=>scope.CompleteFirstThreeModules(host),"cannot skip step2");
+scope.ImportVerifiedGDebug();Check(scope.InspectImports().Imports.Count==4,"same owner four imports");
+scope.CompleteFirstThreeModules(host);var done=scope.InspectCompletion();var state=scope.Inspect();
+Check(done.FirstThreeCompleted&&!done.ModulesCompleted&&!done.Faulted,"three stage complete only");
+Check(done.Completed.Count==3&&done.Completed.All(x=>x.Step==3),"actual three original step3 calls");
+Check(done.Completed.Select(x=>x.Vm).SequenceEqual(before.Receipts.Take(3).Select(x=>x.Vm)),"same VM generations");
+Check(done.Completed.All(x=>x.Owner==before.Receipts[0].Owner),"same owner receipts");
+Check(done.Completed.All(x=>x.LocalDate=="20261014")&&reads==3,"real local date three fresh calls");
+Check(done.Completed.All(x=>!x.OpenTime.Changed&&x.OpenTime.Before==1472381896&&x.OpenTime.Before==x.OpenTime.After&&x.OpenTime.SaveSucceeded==null),"real unchanged open-time branch");
+Check(logs.Count==3&&logs.All(x=>x.Category==6&&x.Flag==0),"actual diagnostic delegate calls");
+Check(logs.Select(x=>x.Text).SequenceEqual(done.Completed.Select((x,i)=>$"[Isolate] {{{i+1}:{x.Path}}} init ok")),"source log order and identities");
+Check(done.Watches.Count==6&&done.Counts.Values.Sum()==before.Counts.Values.Sum()+6,"actual six registrations plus original nine");
+var baseWatch=done.Watches.Where(x=>x.Vm==before.Receipts[1].Vm).ToArray();
+Check(baseWatch.Length==5&&baseWatch.Take(3).Select(x=>x.Event).SequenceEqual(["event_player_login","event_player_logout","event_daily_clear"]),"source sys batch order");
+Check(baseWatch.Take(3).Select(x=>x.Parameters.Single()).SequenceEqual([1,2,3]),"real integer batch indices");
+Check(baseWatch[3].Function=="handle_event_new_day"&&baseWatch[3].Parameters.SequenceEqual([-1]),"real direct newday parameter");
+Check(baseWatch[4].Function=="handle_event_5h"&&baseWatch[4].Parameters.SequenceEqual([5,0]),"zero trailing parameter preserved");
+Check(done.Watches.Single(x=>x.Vm==before.Receipts[2].Vm).Parameters.SequenceEqual([1]),"armory real batch reference");
+Check(done.Completed.All(x=>x.Vm!=before.Receipts[3].Vm)&&done.Watches.All(x=>x.Vm!=before.Receipts[3].Vm),"oldSys remains actual step2");
+Check(state.Statistics.Total==3&&state.Statistics.Filtered==3&&state.Counts["event_gdata_change"]==0,"no business Fire");
+Check(scope.InspectImports().Imports.Count==4,"step2 receipt survives later phase");
+Reject(()=>scope.CompleteFirstThreeModules(host),"repeat completion rejected");
+scope.Dispose();try{host.GetOpenTime(before.Receipts[0].ModulePath);throw new Exception("owned host not retired");}catch(ObjectDisposedException){checks++;}
+using var failed=IsolatePreExportScope.CreateForFirstThreeModuleCompletion(resources,()=>now);failed.ImportVerifiedGDebug();
+var badHost=new IsolatePhase3Host(Path.Combine(resources,"isolate_online_time.txt"),Path.Combine(temporary,Guid.NewGuid().ToString()),_=>{},(_,_,_)=>throw new IOException("test logger failure"),()=>now,zone);
+Reject(()=>failed.CompleteFirstThreeModules(badHost),"logger failure propagates");var fault=failed.InspectCompletion();
+Check(fault.Faulted&&!fault.FirstThreeCompleted&&fault.Completed.Count==0,"failure cannot manufacture receipt");
+Check(fault.Watches.Count==0&&fault.Counts.Values.Sum()==before.Counts.Values.Sum(),"later module watches not advanced after failure");
+Reject(()=>failed.CompleteFirstThreeModules(badHost),"failed phase cannot retry");
+Console.WriteLine($"PASS {checks} actual first-three phase3 checks");

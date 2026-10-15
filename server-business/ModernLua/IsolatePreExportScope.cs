@@ -25,11 +25,12 @@ public sealed partial class IsolatePreExportScope:IDisposable
     private readonly List<Module> _modules=[];private readonly List<IsolateInitReceipt> _receipts=[];private readonly List<IsolateInitWatch> _watches=[];
     private readonly RecoveredEventCenterStatistics _statistics=new();private PlayerEventDefinitions? _center;
     private Module? _current;private bool _disposed,_exporting,_completed;private Exception? _failure;
-    public IsolatePreExportScope(string directory,Func<long> readInitializationTime):this(directory,readInitializationTime,false){}
-    public static IsolatePreExportScope CreateFullExport(string directory,Func<long> readInitializationTime)=>new(directory,readInitializationTime,true);
-    private IsolatePreExportScope(string directory,Func<long> readInitializationTime,bool fullBatch)
+    public IsolatePreExportScope(string directory,Func<long> readInitializationTime):this(directory,readInitializationTime,false,false){}
+    public static IsolatePreExportScope CreateFullExport(string directory,Func<long> readInitializationTime)=>new(directory,readInitializationTime,true,false);
+    public static IsolatePreExportScope CreateForFirstThreeModuleCompletion(string directory,Func<long> readInitializationTime)=>new(directory,readInitializationTime,true,true);
+    private IsolatePreExportScope(string directory,Func<long> readInitializationTime,bool fullBatch,bool phase3Capable)
     {
-        _fullBatch=fullBatch;
+        _fullBatch=fullBatch;_phase3Capable=phase3Capable;
         try
         {
             if(Native.Version()!=1)throw new InvalidOperationException("isolate_init_native_version");
@@ -42,13 +43,17 @@ public sealed partial class IsolatePreExportScope:IDisposable
             _modules.Add(new(2,VerifiedBaseHandlerRegistrationEntry.ModulePath,[..support,..VerifiedBaseHandlerRegistrationEntry.Read(directory)]));
             _modules.Add(new(3,VerifiedArmoryWatcherEntry.ModulePath,[..support,..VerifiedIsolateInitSupport.Armory(directory)]));
             _modules.Add(new(4,VerifiedOldSysRegistrationEntry.ModulePath,[..support,..VerifiedOldSysRegistrationEntry.Read(directory)]));
+            byte[] phase3=phase3Capable?VerifiedIsolatePhase3Support.Read(directory):[];
+            byte[] phase3Dependencies=phase3Capable?VerifiedIsolatePhase3Support.ReadDependencies(directory):[];
             foreach(Module m in _modules)
             {
                 m.Callback=(IntPtr c,int op,IntPtr a,nuint an,IntPtr b,nuint bn,IntPtr d,nuint dn,IntPtr e,nuint en,out long value)=>OnCall(m,op,a,an,b,bn,d,dn,e,en,out value);
                 m.Handle=new(Native.Create(m.Callback,IntPtr.Zero,2*1024*1024,200000));if(m.Handle.IsInvalid)throw new InvalidOperationException("isolate_init_create");
-                _current=m;Check(m,Native.Load(m.Handle,m.Source,(nuint)m.Source.Length));Check(m,Native.Initialize(m.Handle,m.Id,m.Path));m.Initialized=true;
+                _current=m;if(phase3Capable)Check(m,CompletionNative.Enable(m.Handle));
+                byte[] source=phase3Capable?(m.Id==1?[..m.Source,..phase3]:[..phase3Dependencies,..m.Source,..phase3]):m.Source;
+                Check(m,Native.Load(m.Handle,source,(nuint)source.Length));Check(m,Native.Initialize(m.Handle,m.Id,m.Path));m.Initialized=true;
                 Check(m,Native.Inspect(m.Handle,out int count,out int executes));
-                if(count!=m.WatchCount||count!=(m.Id==4?3:2)||executes!=(m.Id==1?(fullBatch?3:2):0))throw new InvalidOperationException("isolate_init_receipt_disagreement");
+                if(count!=m.WatchCount||count!=(m.Id==4?3:2)||executes!=(m.Id==1?(fullBatch?3:2):(phase3Capable?2:0)))throw new InvalidOperationException("isolate_init_receipt_disagreement");
                 _receipts.Add(new(_identity,m.Identity,m.Path,m.Id,count,"PreStep1Registration"));_current=null;
             }
             GuardReceipts();
@@ -100,7 +105,7 @@ public sealed partial class IsolatePreExportScope:IDisposable
             foreach(Module m in _modules){Check(m,Native.Inspect(m.Handle,out int n,out _));if(n!=m.WatchCount)throw new InvalidOperationException("isolate_watch_changed");}
             var stored=_center!.InspectPreExport();return new(_receipts.ToArray(),_watches.ToArray(),_center.InspectInitCounts(),_statistics.Snapshot(),stored.AccessCode,stored.Expression,true,_fullExportCompleted,false);}
     }
-    public void Dispose(){lock(_gate){if(_disposed)return;if(_current!=null&&_completed)throw new InvalidOperationException("isolate_active_dispose");_disposed=true;foreach(Module m in _modules){m.Handle?.Dispose();GC.KeepAlive(m.Callback);}_center?.Dispose();_statistics.Dispose();_receipts.Clear();_watches.Clear();}}
+    public void Dispose(){lock(_gate){if(_disposed)return;if(_current!=null&&_completed)throw new InvalidOperationException("isolate_active_dispose");_disposed=true;foreach(Module m in _modules){m.Handle?.Dispose();GC.KeepAlive(m.Callback);}_center?.Dispose();_statistics.Dispose();_phase3Host?.Dispose();_receipts.Clear();_watches.Clear();}}
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate int Callback(IntPtr context,int op,IntPtr a,nuint an,IntPtr b,nuint bn,IntPtr c,nuint cn,IntPtr d,nuint dn,out long value);
     private sealed class Vm:SafeHandleZeroOrMinusOneIsInvalid
     {
